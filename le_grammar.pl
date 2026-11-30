@@ -829,6 +829,13 @@ le_allowed_target(scasp).
 % LPS: the document is a reactive program, not a query-answering knowledge
 % base. See lps2's docs/user/reference/le-for-lps.md and le_lps.pl.
 le_allowed_target(lps).
+% A program that embeds LE2 may declare a target of its own, for documents that
+% it compiles itself from the clauses LE2 produces (for example the CORE, with
+% `the target language is: core.`): it adds a clause le_embedder_target(core).
+% LE2 declares none, so a document of an unknown target is refused as before.
+le_allowed_target(T) :- catch(le_embedder_target(T), _, fail).
+:- multifile le_embedder_target/1.
+:- dynamic le_embedder_target/1.
 
 % body_first_start(+BodyTokens, -Start): source start of a query body (its first
 % non-indent token), used for the query item's location.

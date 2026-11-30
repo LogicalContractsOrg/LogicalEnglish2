@@ -38,6 +38,8 @@ with no technical training.
   *repository*, *endpoint* and *payload* are replaced by ordinary English, or
   explained where they first appear. Name a file, a predicate or a setting
   only where the reader has to go and look at it.
+- **avoid exaggerated animation of noun phrases** that do not represent animate objects
+- Start sentences with a familiar idea and end sentences with a new idea, when appropriate
 - **One idea per sentence, in the order things happen.** Prefer a subject that
   acts: *the editor checks the document*, rather than *the document is
   checked*.
