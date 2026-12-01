@@ -1442,11 +1442,30 @@ query_reachable(KB, Reached) :-
     ->  Reached = Reached0
     ;   findall(F/A, ( current_predicate(KB:query_info/3),
                        KB:query_info(_, Goal, _),
-                       find_in_body(Goal, L), functor(L, F, A) ), Start0),
+                       find_in_body(Goal, L), functor(L, F, A) ), Start1),
+        findall(FA, lps_sentence_uses(KB, FA), Start2),
+        append(Start1, Start2, Start0),
         sort(Start0, Start),
         reach_closure(KB, Start, Start, Reached),
         nb_setval(le_query_reachable, cache(KB, Reached))
     ).
+
+%   An LPS program is not used through its queries: a run uses it. The
+%   sentences that only LPS has (a reactive rule, a law, a constraint, a rule
+%   with a time, `initially`, a goal) are where a run starts, so a predicate
+%   that one of them uses is reached. Without this, each rule with no time of
+%   an LPS document had the warning `untested_predicate`, in a document that
+%   by its nature has no query.
+lps_sentence_uses(KB, F/A) :-
+    current_predicate(KB:le_lps_item/3),
+    KB:le_lps_item(Kind, Payload, _),
+    Kind \== setting,
+    sub_term(T, Payload),
+    callable(T),
+    functor(T, F, A),
+    current_predicate(KB:F/A),
+    functor(G, F, A),
+    le_kbs:kb_own_predicate(KB, G).
 
 reach_closure(_, [], Reached, Reached) :- !.
 reach_closure(KB, Frontier, Reached0, Reached) :-

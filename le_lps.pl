@@ -65,6 +65,7 @@
     le_lps_json_text/1,          % +LEText
     le_lps_dict/4,               % +Text, +Provenance, +Issues, -Dict
     le_lps_with_scenario/2,      % +ScenarioName, :Goal   (which scenario is the run)
+    le_lps_occurrences/4,        % +KBModule, +LEText, +Offset, -Dict  (where a sentence's predicate is used)
     offset_line_col/4,           % +Text, +Offset, -Line, -Col  (for le_service.pl)
     lps_split_time/5,            % for le_lps_write.pl and the tests
     lps_expand_defaults/2        % +Terms, -Terms   (defaults/1 made explicit)
@@ -1818,3 +1819,136 @@ conj_goals(G, [G]).
 %   The time at which a goal reads the state.
 state_time(holds(_, T), T).
 state_time(happens(_, T, _), T).
+
+
+		 /*******************************
+		 *   where a predicate is used  *
+		 *******************************/
+
+%!  le_lps_occurrences(+KB, +LEText, +Offset, -Dict) is semidet.
+%
+%   The editor's "Show occurrences" for an LE-for-LPS document: the predicate
+%   of the sentence at the character Offset, and each place of the document
+%   that uses it. A search for the words under the cursor finds `the` and
+%   `cell` in every line; this reads the document as the translator does.
+%
+%       _{le: "*a number* is beside *a number*", functor: is_beside, arity: 2,
+%         occurrences: [_{start, end, line, kind}, ...]}
+%
+%   `kind` says what the place is: template (the declaration), fact, head (the
+%   conclusion of a rule with `if`), condition, conclusion (after `then`),
+%   initially, scenario. `line` is the line of `start`. Fails when no sentence
+%   of a declared template is at Offset.
+le_lps_occurrences(KB, LEText, Offset, Dict) :-
+	findall(m(F/A, S, E, K), mention(KB, F/A, S, E, K), Ms0),
+	sort(Ms0, Ms),
+	findall(Len-FA,
+		( member(m(FA, S, E, _), Ms), Offset >= S, Offset =< E, Len is E - S ),
+		At0),
+	keysort(At0, [_-(F/A)|_]),
+	findall(_{start: S, end: E, line: Line, kind: K},
+		( member(m(F/A, S, E, K), Ms), offset_line_col(LEText, S, Line, _) ),
+		Occs0),
+	sort(start, @=<, Occs0, Occs),
+	(   catch(le_kbs:template_of(KB, F, A, _, Label), _, fail)
+	->  true
+	;   format(string(Label), "~w/~w", [F, A])
+	),
+	Dict = _{le: Label, functor: F, arity: A, occurrences: Occs}.
+
+%   Each place of the document that names a predicate, with its characters.
+mention(KB, F/A, S, E, template) :-
+	current_predicate(KB:le_source_info/4),
+	KB:le_source_info(Ref, S, E, template),
+	catch(clause(KB:le_dict(D), true, Ref), _, fail),
+	D =.. [dict, [F|Args]|_],
+	length(Args, A).
+%   A fact or a rule with no time: the head is from the start of the sentence
+%   to its first condition.
+mention(KB, FA, S, E, Kind) :-
+	current_predicate(KB:le_source_info/4),
+	KB:le_source_info(Ref, S0, E0, ID),
+	ID \== template, integer(S0), integer(E0),
+	catch(clause(KB:Head, Body, Ref), _, fail),
+	a_template(KB, Head, HFA),
+	(   Body == true
+	->  FA = HFA, S = S0, E = E0, Kind = fact
+	;   findall(M, in_term(KB, Body, none, condition, M), BodyMs),
+	    (   FA = HFA, S = S0, head_end(BodyMs, E0, E), Kind = head
+	    ;   member(m(FA, S, E, Kind), BodyMs)
+	    )
+	).
+%   The sentences that only LPS has.
+mention(KB, FA, S, E, Kind) :-
+	current_predicate(KB:le_lps_item/3),
+	KB:le_lps_item(ItemKind, Payload, ID),
+	item_mention(KB, ItemKind, Payload, ID, m(FA, S, E, Kind)).
+%   The sentences of the scenarios.
+mention(KB, FA, S, E, Kind) :-
+	current_predicate(KB:scenario/2),
+	KB:scenario(_, Terms), member(Term, Terms),
+	scenario_mention(KB, Term, m(FA, S, E, Kind)).
+
+item_mention(KB, Kind, r(Ante, Cons), _, M) :-
+	memberchk(Kind, [if, when]),
+	(   in_term(KB, Ante, none, condition, M)
+	;   in_term(KB, Cons, none, conclusion, M)
+	).
+item_mention(KB, denial, Body, _, M) :- in_term(KB, Body, none, condition, M).
+item_mention(KB, goal, Body, _, M) :- in_term(KB, Body, none, condition, M).
+item_mention(KB, initially, Body, _, M) :- in_term(KB, Body, none, initially, M).
+item_mention(KB, head_rule, h(WHead, Body), ID, M) :-
+	findall(BM, in_term(KB, Body, none, condition, BM), BodyMs),
+	(   item_start(KB, ID, S0), integer(S0),
+	    unwrapped(WHead, Head), a_template(KB, Head, FA),
+	    head_end(BodyMs, S0, E),
+	    M = m(FA, S0, E, head)
+	;   member(M, BodyMs)
+	).
+
+scenario_mention(KB, fact_with_source(Fact, S, E), m(FA, S, E, scenario)) :-
+	( Fact = lps_observe(Event, _, _) -> true ; Event = Fact ),
+	a_template(KB, Event, FA).
+scenario_mention(KB, lps(initially, Body, _, _, _), M) :-
+	in_term(KB, Body, none, initially, M).
+
+%   The head of a rule ends where its first condition starts.
+head_end(BodyMs, Default, E) :-
+	findall(S, member(m(_, S, _, _), BodyMs), Ss),
+	(   Ss == [] -> E = Default ; min_list(Ss, E0), E is max(E0 - 1, 0) ).
+
+unwrapped(lps_at(G, _), H) :- !, unwrapped(G, H).
+unwrapped(lps_from_to(G, _, _), H) :- !, unwrapped(G, H).
+unwrapped(lps_from(G, _), H) :- !, unwrapped(G, H).
+unwrapped(lps_to(G, _), H) :- !, unwrapped(G, H).
+unwrapped(le_at(G, _, _), H) :- !, unwrapped(G, H).
+unwrapped(G, G).
+
+a_template(KB, G, F/A) :-
+	callable(G), functor(G, F, A),
+	catch(le_kbs:template_of(KB, F, A, _, _), _, fail), !.
+
+%   in_term(+KB, +Term, +Span, +Kind, -Mention): the sentences in a parsed
+%   body. le_at(G, S, E) gives the characters of G. On a conjunction they are
+%   the characters of its first sentence, which has no le_at of its own.
+in_term(_, T, _, _, _) :- var(T), !, fail.
+in_term(KB, le_at(G, S, E), _, Kind, M) :- !,
+	in_term(KB, G, S-E, Kind, M).
+in_term(KB, T, Span, Kind, M) :-
+	connective(T, A, B), !,
+	(   in_term(KB, A, Span, Kind, M)
+	;   in_term(KB, B, none, Kind, M)
+	).
+in_term(KB, T, S-E, Kind, m(FA, S, E, Kind)) :-
+	a_template(KB, T, FA), !.
+in_term(KB, T, Span, Kind, M) :-
+	compound(T),
+	T =.. [_|Args],
+	(   Args = [_] -> Next = Span ; Next = none ),
+	member(Arg, Args),
+	in_term(KB, Arg, Next, Kind, M).
+
+connective(and(A, B), A, B).
+connective(or(A, B), A, B).
+connective((A, B), A, B).
+connective((A ; B), A, B).
