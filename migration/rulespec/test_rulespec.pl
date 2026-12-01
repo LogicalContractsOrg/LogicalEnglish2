@@ -78,6 +78,21 @@ test(path_identifier) :-
     path_module_id('/x/rulespec-us/us/statutes/7/2017/a.yaml', Id), Id == 'us:statutes/7/2017/a',
     path_module_id('/up/us-co/regulations/10-ccr-2506-1/4.207.3.yaml', Id2), Id2 == 'us-co:regulations/10-ccr-2506-1/4.207.3'.
 
+%   library(yaml) fails, without a message, on a file of more than 17
+%   anchors, and refuses an anchor on a scalar; the corpus's Medicaid
+%   fixtures have 70 anchors and `<<` merges (rs_yaml_read/2).
+test(yaml_anchors_aliases_and_merges) :-
+    tmp_file_stream(text, F, O),
+    format(O, "p: &jan 2026-01~nq: *jan~nl:~n", []),
+    forall(between(1, 20, I), format(O, "  - &a~w~n    k~w: ~w~n", [I, I, I])),
+    format(O, "m:~n  <<:~n    - *a3~n    - &b~n      k3: 99~n      z: 1~n  own: 2~nn:~n  <<: *b~n", []),
+    close(O),
+    rs_yaml_read(F, D), delete_file(F),
+    get_dict(p, D, P), get_dict(q, D, Q), P == Q, Q == "2026-01",
+    get_dict(l, D, L), length(L, 20), nth1(20, L, L20), get_dict(k20, L20, 20),
+    get_dict(m, D, M), get_dict(k3, M, 3), get_dict(z, M, 1), get_dict(own, M, 2),
+    get_dict(n, D, N), get_dict(k3, N, 99).
+
 :- end_tests(rulespec_reader).
 
 :- begin_tests(rulespec_twin).
@@ -129,6 +144,38 @@ test(an_import_that_is_not_there_becomes_inputs) :-
     read_file_to_string(LE, Text, []),
     sub_string(Text, _, _, _, "the base of *a person* is"),
     delete_directory_and_contents(D).
+
+%   A derived relation (the engine's docs/rulespec.md example of a SNAP
+%   unit, with a filter of two alternatives): test_fixtures/, whose three
+%   cases Axiom's engine passed (1 December 2026, rulespec_oracle.py with
+%   RULESPEC_ROOT=test_fixtures). The twin concludes the relation by a rule,
+%   the filter written once and negated, so that a member eligible in two
+%   ways counts once; the `member_relation` and the `entity` aliases name the
+%   same relation and the household.
+test(a_derived_relation_becomes_a_rule) :-
+    dir(Here), atomic_list_concat([Here, '/test_fixtures/us/policies/test/derived.yaml'], F),
+    Id = 'us:policies/test/derived',
+    with_upload([Id-F], [], module_migration(Id, [], M)),
+    M = migration(_, program(_, Items), _, _),
+    once(( member(template(_, T1, []), Items), sub_atom(T1, _, _, _, 'is related to *a household* by snap unit') )),
+    once(( member(template(_, T2, _), Items), sub_atom(T2, _, _, _, 'the snap unit size of *a household*') )),
+    once(( member(template(_, T3, _), Items), sub_atom(T3, _, _, _, 'excluded from snap unit') )),
+    tmp_file(rs, D), make_directory_path(D),
+    write_migration(M, D, derived, report(File, _, _, fidelity(P, Fa, E, _))),
+    P == 5, Fa == 0, E == 0,
+    %  and back: a RuleSpec derived relation of the same source
+    read_file_to_string(File, Text, []), le_kbs:load_text(Text, D, KB),
+    export_files(KB, 'us:policies/logical-english/t', Out, _),
+    sub_string(Out, _, _, _, "kind: derived_relation"),
+    sub_string(Out, _, _, _, "source_relation: member_of_household"),
+    delete_directory_and_contents(D).
+
+%   The corpus's one module with a derived relation the engine compiles:
+%   the applicant's household of 42 CFR 435.603(d), the candidate rows a
+%   rule keeps (a relation between two persons).
+test(medicaid_household_twin, [true(F == 0)]) :-
+    twin_file(medicaid, 'us:policies/medicaid/magi_household_income_pipeline', File),
+    passes(File, P, F), P >= 300.
 
 :- end_tests(rulespec_twin).
 

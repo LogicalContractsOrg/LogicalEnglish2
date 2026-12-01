@@ -5,17 +5,17 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-11-26 20:05:11 UTC
+Generated:  2026-12-01 20:54:14 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 902
-Total tests:     11538
-Passed:          11538
+Files processed: 903
+Total tests:     11846
+Passed:          11845
 Failed:          0
-Errors/Timeouts: 0
+Errors/Timeouts: 1
 -------------
 
 Detailed File Summary:
@@ -330,6 +330,7 @@ Detailed File Summary:
   [NONE] examples/migration/legalruleml/ex1_curies/ex1_curies.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/legalruleml/ex3_deontic/deontic.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/legalruleml/ex3_deontic/ex3_deontic.le: 8 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/rulespec/medicaid/us_policies_medicaid_magi_household_income_pipeline.le: 315 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/ssi/us_statutes_42_1382_a_1.le: 5 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/ssi/us_statutes_42_1382_a_2.le: 5 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/ssi/us_statutes_42_1382_a_3.le: 6 Pass, 0 Fail, 0 Error
@@ -754,7 +755,7 @@ Detailed File Summary:
   [PASS] examples/migration/epilog/graphs/graphs.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/mapcoloring/mapcoloring.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/base/base.le: 1 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/catala/apl_accession/apl_accession.le: 8 Pass, 0 Fail, 0 Error
+  [FAIL] examples/migration/catala/apl_accession/apl_accession.le: 0 Pass, 0 Fail, 1 Error
   [NONE] examples/migration/catala/calculette_globale/calculette_globale.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/smic/smic.le: 29 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/catala/eligibilite_al/eligibilite_al.le: 0 Pass, 0 Fail, 0 Error

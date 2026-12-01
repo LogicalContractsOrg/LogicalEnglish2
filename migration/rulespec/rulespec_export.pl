@@ -23,6 +23,10 @@
         dated `versions`;
       - a template no rule or fact concludes → an input the test cases give;
         a two-place sentence between two kinds of thing → a `data_relation`;
+      - a two-place sentence concluded by rules, each of which reads another
+        two-place sentence of the same two things (the source) and
+        conditions on the first of them → a `derived_relation` of that
+        source, its filter the conditions (`true` when there are none);
       - each scenario → a test case: its facts the `input` (a sentence not
         stated is `false`), the answers it expects the `output` (an
         expectation with no answer is `not_holds`), the calculation date the
@@ -130,6 +134,7 @@ export_files(KB, MId, Module, Tests, Problems, Options) :-
 %   t_(Functor, Arity, Shape, Info): what each template becomes.
 %     Shape: derived(scalar|judgment, Entity) | parameter | table(IndexName)
 %            | input(scalar|judgment, Entity) | relation(EntityA, EntityB)
+%            | derived_relation(EntityA, EntityB)
 %   name_(Functor, RuleSpecName)
 
 analyse(KB, MId, Rules, Cases) :-
@@ -225,6 +230,8 @@ classify(T, Rs, Fs) :-
     ->  Places = [K|_], Shape = table(K)
     ;   ValueAt == none, N =:= 2, Ruled == no
     ->  Places = [A, B], Shape = relation(A, B)
+    ;   ValueAt == none, N =:= 2, Ruled == yes, filters_a_relation(F, Rs)
+    ->  Places = [A, B], Shape = derived_relation(A, B)
     ;   N > 2 -> Shape = unsupported(N)
     ;   Ruled == yes, ValueAt \== none,
         findall(H-B-O, ( member(rule(H, B, O), Rs), functor(H, F, N) ), HBs), dated_parameter(HBs, _)
@@ -251,6 +258,22 @@ label_name(F, N, Rs, Name) :-
     ;   Name = L1
     ),
     clean_name(Name, Name).
+
+%   Each rule concluding the two-place sentence F reads another two-place
+%   sentence of the same two things (a derived relation's source).
+filters_a_relation(F, Rs) :-
+    forall(( member(rule(H, B, _), Rs), functor(H, F, 2) ), relation_source(H, B, _, _, _)).
+
+%   The source literal of a derived relation's rule, its functor, whether
+%   it names the two things in the head's order (`same`) or the other way
+%   round (`swapped`), and the other conditions.
+relation_source(H, B, SF, Order, Rest) :-
+    H =.. [F, Y, X], var(Y), var(X),
+    conjuncts(B, Cs),
+    select(S, Cs, Rest), compound(S), S =.. [SF, A1, A2], SF \== F,
+    (   A1 == Y, A2 == X -> Order = same
+    ;   A1 == X, A2 == Y -> Order = swapped
+    ), !.
 
 %   The rule of a dated table: the row in force on the calculation date.
 selects_dated_rows(F, Rs, DF) :-
@@ -287,12 +310,14 @@ value_noun(Places, At, VN) :- ( integer(At) -> nth1(At, Places, VN) ; VN = none 
 %   first, the subject's `of` and the value's `is`.
 rs_name(Words0, Shape, Name) :-
     ( Words0 = [A0|W1], article_word(A0) -> true ; W1 = Words0 ),
-    ( Shape = relation(_, _) -> W1a = W1 ; drop_of_place(W1, W1a) ),
+    ( relation_shape(Shape) -> W1a = W1 ; drop_of_place(W1, W1a) ),
     exclude([X]>>( X = place(_) ), W1a, W2),
     (   value_shape(Shape)
     ->  ( append(W3, [Is], W2), is_word(Is) -> true ; W3 = W2 ),
         ( append(W4, [Of], W3), of_word(Of) -> true ; W4 = W3 )
-    ;   Shape = relation(_, B)
+    ;   relation_shape(Shape), append(_, [By|W4a], W2), memberchk(By, ["by", "par"]), W4a \== []
+    ->  W4 = W4a                    % `*a person* is related to *an other person* by W`: W
+    ;   relation_shape(Shape), Shape =.. [_, _, B]
     ->  ( W2 = ["is", "a"|W5] -> true ; W2 = ["is"|W5] -> true ; W5 = W2 ),
         split_string(B, " ", "", BWs), append(W5, BWs, W4)
     ;   ( W2 = ["is"|W4] -> true ; W4 = W2 )
@@ -306,6 +331,9 @@ rs_name(Words0, Shape, Name) :-
 drop_of_place([], []).
 drop_of_place([W, place(P)|Ws], [place(P)|Out]) :- of_word(W), !, drop_of_place(Ws, Out).
 drop_of_place([W|Ws], [W|Out]) :- drop_of_place(Ws, Out).
+
+relation_shape(relation(_, _)).
+relation_shape(derived_relation(_, _)).
 
 value_shape(derived(scalar, _)).
 value_shape(input(scalar, _)).
@@ -478,7 +506,26 @@ rule_out(F, N, derived(Kind, E), Info, Rs, _, R) :-
     append(EA, [dtype-DT, source-P], Attrs),
     R = rs(Name, derived, Attrs, Vs).
 rule_out(F, N, relation(A, B), _, _, _, rs(Name, data_relation, [arguments-[EA, EB]], [])) :-
-    name_(F, Name), noun_entity(A, EA), noun_entity(B, EB), _ = N.
+    name_(F, Name), place_entity(A, EA), place_entity(B, EB), _ = N.
+%   A derived relation: its source, the slots it reads, and its filter (the
+%   conditions on the related thing, the head's first place) as a judgment
+%   formula of that thing, one version per dated group of rules.
+rule_out(F, N, derived_relation(A, B), _, Rs, _, R) :-
+    findall(H-B0-O, ( member(rule(H, B0, O), Rs), functor(H, F, N) ), HBs),
+    name_(F, Name), place_entity(A, EA), place_entity(B, EB),
+    ( HBs = [_-_-O1|_], opt_prov(O1, P) -> true ; P = none ),
+    findall(SF-Ord, ( member(H-B0-_, HBs), relation_source(H, B0, SF, Ord, _) ), SOs0), sort(SOs0, SOs),
+    (   SOs = [SF-Ord]
+    ->  name_(SF, Src),
+        ( Ord == same -> CS = 1, RS = 0 ; CS = 0, RS = 1 ),
+        findall(filter(Y)-B1-O, ( member(H-B0-O, HBs), relation_source(H, B0, _, _, Rest),
+                                  arg(1, H, Y), list_conj(Rest, B1) ), FHBs),
+        catch(versions(judgment, EA, FHBs, Vs), export_problem(W, M0),
+              ( why(M0, M), problem(W, "~w: ~w", [Name, M]), Vs = [] ))
+    ;   problem(predicate(F/N), "~w: its rules read different relations; a RuleSpec derived relation filters one", [Name]),
+        Src = none, CS = 1, RS = 0, Vs = []
+    ),
+    R = rs(Name, derived_relation, [derived_relation-source(Src, CS, RS, EA, EB), source-P], Vs).
 rule_out(F, _, unsupported(N), info(Text, _, _), Rs, Fs, _) :-
     template_wheres(F, N, Rs, Fs, Ws),
     forall(member(W, Ws), problem(W, "the template \"~w\" has ~w places; RuleSpec's values and relations have at most two", [Text, N])),
@@ -690,6 +737,14 @@ member_of_group(C, X, G) :-
     compound(C), functor(C, F, 2), t_(F, 2, relation(_, _), _),
     arg(1, C, S), S == X, arg(2, C, G), var(G).
 
+%   The entity of a relation's place: `other person` is a Person (a
+%   relation between two things of one kind names the second so).
+place_entity(Noun, E) :-
+    (   split_string(Noun, " ", "", ["other"|Ws]), Ws \== []
+    ->  atomic_list_concat(Ws, ' ', N1), noun_entity(N1, E)
+    ;   noun_entity(Noun, E)
+    ).
+
 %   An entity's key, as the relation from its members names it: TaxUnit,
 %   tax_unit.
 entity_key(E, K) :-
@@ -724,7 +779,7 @@ value_read(table(_), L, _, _, V, index(Name, K)) :- functor(L, F, _), arg(1, L, 
 rank_in_group(Each, Goal, _X, Env, rank(Rel, Key, P)) :-
     ( Each = [each, var(_, Y)] -> true ; Each = [each, Y] ),
     conjuncts(Goal, Gs),
-    select(RL, Gs, Gs1), compound(RL), functor(RL, RF, 2), t_(RF, 2, relation(_, _), _),
+    select(RL, Gs, Gs1), compound(RL), functor(RL, RF, 2), t_(RF, 2, RS, _), relation_shape(RS),
     RL =.. [_, Y1, G], Y1 == Y, member(G1-group, Env), G1 == G, !,
     name_(RF, Rel),
     select(Cmp, Gs1, Gs2), compound(Cmp), Cmp =.. [Op, KY, KX], memberchk(Op, [<, le_lt]), var(KY), var(KX),
@@ -740,7 +795,7 @@ rank_in_group(Each, Goal, _X, Env, rank(Rel, Key, P)) :-
 aggregate(Op, Each, Goal, X, Agg) :-
     ( Each = [each, var(_, Elem)] -> true ; Each = [each, Elem] ),
     conjuncts(Goal, Gs),
-    (   select(RL, Gs, Gs1), compound(RL), functor(RL, RF, 2), t_(RF, 2, relation(_, _), _),
+    (   select(RL, Gs, Gs1), compound(RL), functor(RL, RF, 2), t_(RF, 2, RS, _), relation_shape(RS),
         RL =.. [_, A1, A2], ( A2 == X -> Y = A1 ; A1 == X -> Y = A2 )
     ->  name_(RF, Rel)
     ;   throw(export_problem(none, "an aggregate that does not range over a relation of its subject"))
@@ -893,7 +948,17 @@ write_rule(rs(Name, Kind, Attrs, Vs)) :-
     forall(member(K-V, Attrs), write_attr(K, V)),
     (   Kind == data_relation
     ->  memberchk(arguments-[A, B], Attrs),
-        format("    data_relation:~n      arity: 2~n      arguments: [~w, ~w]~n", [A, B])
+        (   A == B
+        ->  %  two things of one kind: no `arguments`, as rulespec-us writes
+            %  such a relation (the Medicaid pipeline's candidate rows), so
+            %  that the case's subject takes the second slot (Axiom's harness
+            %  puts it in the slot of its kind when the kinds are declared)
+            format("    data_relation:~n      arity: 2~n")
+        ;   format("    data_relation:~n      arity: 2~n      arguments: [~w, ~w]~n", [A, B])
+        )
+    ;   Kind == derived_relation
+    ->  memberchk(derived_relation-source(Src, CS, RS, _, _), Attrs),
+        format("    derived_relation:~n      arity: 2~n      source_relation: ~w~n      current_slot: ~w~n      related_slot: ~w~n", [Src, CS, RS])
     ;   Kind == derived, \+ memberchk(entity-_, Attrs) -> true
     ;   true
     ),
@@ -902,6 +967,7 @@ write_rule(rs(Name, Kind, Attrs, Vs)) :-
     ).
 
 write_attr(arguments, _) :- !.
+write_attr(derived_relation, _) :- !.
 write_attr(source, none) :- !.
 write_attr(_, none) :- !.
 write_attr(dtype, dtype(VN)) :- !, ( VN == none -> T = 'Decimal' ; dtype(VN, T) ), format("    dtype: ~w~n", [T]).
@@ -1043,7 +1109,7 @@ false_inputs(MId, In, Fs, Subject, FIn) :-
 
 relation_inputs(MId, Subject, Fs, RIn) :-
     findall(Key-Items,
-            ( t_(RF, 2, relation(NA, NB), _), name_(RF, Rel), noun_entity(NA, EA), noun_entity(NB, EB),
+            ( t_(RF, 2, relation(NA, NB), _), name_(RF, Rel), place_entity(NA, EA), place_entity(NB, EB),
               findall(Y-ME, ( member(F, Fs), functor(F, RF, 2), F =.. [_, A, B],
                               ( B == Subject -> Y = A, ME = EA ; A == Subject -> Y = B, ME = EB ) ), Ys), Ys \== [],
               format(atom(Key), '~w#relation.~w', [MId, Rel]),
@@ -1057,7 +1123,7 @@ relation_inputs(MId, Subject, Fs, RIn) :-
 subject_entity(Fs, S, E) :-
     (   S == none -> true
     ;   member(F, Fs), functor(F, RF, 2), t_(RF, 2, relation(NA, NB), _), F =.. [_, A, B],
-        ( B == S -> noun_entity(NB, E) ; A == S -> noun_entity(NA, E) ) -> true
+        ( B == S -> place_entity(NB, E) ; A == S -> place_entity(NA, E) ) -> true
     ;   true
     ).
 

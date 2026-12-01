@@ -1,6 +1,6 @@
 # Axiom RuleSpec and Logical English
 
-*Kind: integration guide · Audience: users · Status: current (2026-10-05)*
+*Kind: integration guide · Audience: users · Status: current (2026-12-01)*
 
 The Axiom Foundation publishes United States law as programs. Each program
 covers one provision of a statute, a regulation or the policy of an agency. An
@@ -113,7 +113,7 @@ scenario household_not_certified_eligible_receives_no_regular_month_allotment is
 | Writes | one Logical English program: the file and each file that it uses, each provision below a comment that gives its name |
 | Tests | the companion `.test.yaml`, if it is there: one scenario for each test case |
 | Way back | **File ▸ Export to Another System… ▸ Axiom RuleSpec**: one RuleSpec file, with the scenarios as its tests |
-| Checked against | the engine of Axiom, `axiom-rules-engine`. Axiom has 39 programs that come as twins. The twins give all 473 answers that the checked tests expect. The check does not include 13 more answers, in 3 test cases of section 2014(c) of title 7: the check could not get those answers from the engine of Axiom. LE wrote 37 of the 39 twins back as RuleSpec, and each of the 37 passes all its tests on the engine of Axiom. The export refused the other 2 twins, and gave the reason |
+| Checked against | the engine of Axiom, `axiom-rules-engine`. Axiom has 40 programs that come as twins. The twins give all 788 answers that the checked tests expect. The check does not include 22 more answers, in 4 test cases: the engine of Axiom does not give the answers of those tests (3 test cases of section 2014(c) of title 7, and 1 test case of the Medicaid household). LE wrote 38 of the 40 twins back as RuleSpec, and each of the 38 passes all its tests on the engine of Axiom. The export refused the other 2 twins, and gave the reason |
 
 ## How to use it
 
@@ -138,8 +138,9 @@ the RuleSpec file in its `sources/` folder.
 
 The twins of the Axiom programs are in the examples, in `migration/rulespec/`.
 The folders are `snap/` (food assistance), `ctc/` (the Child Tax Credit),
-`eitc/` (the Earned Income Tax Credit) and `ssi/` (Supplemental Security
-Income). Start with `snap/us_statutes_7_2017_a.le`. That program is section
+`eitc/` (the Earned Income Tax Credit), `ssi/` (Supplemental Security
+Income) and `medicaid/` (the household income of a person who applies for
+Medicaid). Start with `snap/us_statutes_7_2017_a.le`. That program is section
 2017(a), with the four provisions that it uses.
 
 ## How RuleSpec maps to Logical English
@@ -155,6 +156,7 @@ Income). Start with `snap/us_statutes_7_2017_a.le`. That program is section
 | `if … else …`, `match` | an `otherwise` cascade: the first branch with conditions that are true gives the value |
 | `and`, `or`, `not` | the conditions; each alternative of an `or` is a separate rule |
 | `len`, `sum`, `count_where`, `sum_where` over a relation | `the count of each …`, `the sum of each …` |
+| a derived relation (`derived_relation`): a relation that keeps the items of another relation when a condition is true | a two-place sentence that a rule concludes: the other relation is true, and the item is not *excluded from* the relation. The rules of *excluded from* are the opposite of the condition. A condition that is always true adds no condition |
 | dated versions | each version is a rule that is true from its start date; LE compares that date with `the calculation date` that the scenario states |
 
 Two differences of meaning are important:
@@ -189,14 +191,47 @@ refuses these parts:
   dated versions of that value;
 - a template with three places or more.
 
+A two-place sentence that rules conclude from another two-place sentence
+becomes a derived relation (`derived_relation`). Its condition is the other
+conditions of the rules.
+
+## Derived relations
+
+A *derived relation* is a relation that a rule calculates. For example, the
+household of a person who applies for Medicaid holds some of the people that
+the case gives: section 435.603(d) of title 42 of the Code of Federal
+Regulations tells which people. The twin of
+`medicaid/us_policies_medicaid_magi_household_income_pipeline.le` shows this
+rule:
+
+```
+rule medicaid_household_member_of_applicant with provenance "42 CFR 435.603(d)(1), executable member-first applicant traversal":
+a person is related to a second person by medicaid household member of applicant if
+    the calculation date is a date D
+    and 2014-01-01 <= D
+    and the person is related to the second person by medicaid household candidate row for applicant.
+```
+
+The rules that count or add up over the household use this sentence. In the
+Medicaid program, a person and the people of the household are all persons.
+Thus the questions of that twin name the person of the case, `person_1`: the
+engine of Axiom also answers for that person only.
+
+When a condition of a derived relation can be true in two ways, LE could count
+an item two times. Thus the twin writes the condition one time, as its
+opposite: `it is not the case that the person is excluded from snap unit`.
+
 ## What is not supported yet
 
 - **Compositions.** LE does not read the composed programs of Axiom
   (`module.kind: composition`).
-- **Relations that a rule calculates** (`derived_relation`), the date functions
-  (`days_between`, `date_add_days`, …) and the sums over periods. LE keeps them
+- **The date functions** (`days_between`, `date_add_days`, …) and the sums
+  over periods. LE keeps them
   in the program as blocks that it did not translate. The blocks have a mark:
   a person or the Contract Assistant must translate them.
+- **A derived relation that tests another relation** in its condition (a
+  membership test), or that reads a value of the group in its condition. LE
+  keeps such a relation as a block that it did not translate.
 - **Rounding of a money value** (`rounding:`). The ledger records this rounding
   as an approximation. It occurs in 6 rules of the full collection, and in none
   of the twins.

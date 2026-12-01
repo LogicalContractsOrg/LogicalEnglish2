@@ -20,6 +20,9 @@
         (`; undefined`); a Boolean input is a sentence, stated when true;
       - a `data_relation` → a two-place sentence (`*a person* is a member
         of *a household*`);
+      - a `derived_relation` (a source relation filtered by a judgment) → a
+        two-place sentence of its own, concluded by a rule: the source
+        relation holds, and the filter holds of the related record;
       - dated versions → each version's rule guarded by `the calculation
         date`, which every scenario states (N9, roadmap §7.5); a rule with
         one version open at its end carries no guard;
@@ -28,7 +31,7 @@
 
     What the twin cannot say is residue: a formula using a function with no
     LE counterpart here (`days_between`, `date_add_*`, the `*_over_periods`
-    reductions), a `derived_relation`, a reference the translator cannot
+    reductions), a reference the translator cannot
     place. Each is a residue block with the formula, and the expectations
     that depend on it are pending.
 
@@ -49,6 +52,7 @@
 :- use_module(rulespec_reader).
 
 :- dynamic sym/3, uses/3, residue_rule/2, rel_swapped/1, cross_entity/3, by_period/1, period_rel_used/1,
+           derived_rel/2, rel_alias/2, entity_alias/2, rel_declared/1, declared_boolean/1,
            person_ent/1, fr_accent/2.
 
 
@@ -69,6 +73,8 @@ module_twin_name(Id, Name) :-
 module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Tests)) :-
     retractall(sym(_, _, _)), retractall(uses(_, _, _)), retractall(doc_written(_)), retractall(residue_rule(_, _)), retractall(rel_swapped(_)), retractall(cross_entity(_, _, _)),
     retractall(by_period(_)), retractall(period_rel_used(_)), retractall(person_ent(_)),
+    retractall(derived_rel(_, _)), retractall(rel_alias(_, _)), retractall(entity_alias(_, _)), retractall(rel_declared(_)),
+    retractall(declared_boolean(_)),
     nb_setval(rs_residues, 0),
     nb_setval(rs_period_kind, calc), b_setval(rs_period_var, _),
     option(language(Lang), Options, en), nb_setval(rs_lang, Lang),
@@ -153,7 +159,7 @@ source_file_rel(Id, F) :-
 %     Kind: parameter(Indexed) Indexed = none | by(IndexName)
 %           derived(scalar|judgment)
 %           relation(Args)                 Args = [EntityA, EntityB]
-%           derived_relation
+%                                          (a derived relation too: derived_rel/2 says so)
 %           input(scalar|judgment)
 %     Info: info(Module, Rule, Entity, Dtype)
 %   uses(Input, Position, Entity): an input read in Position by a rule of Entity
@@ -162,6 +168,21 @@ symbols(Modules) :-
     retractall(overridable(_)),
     forall(( member(module(MId, D), Modules), rules_of(D, Rs), member(R, Rs) ),
            add_rule_symbol(MId, R)),
+    relation_entities(Modules),
+    derived_relations(Modules),
+    %  a rule scoped to a derived relation's `entity` is of its current
+    %  entity (the engine's id of a SNAP unit is its household's)
+    forall(( entity_alias(EA, CE), sym(N, K, info(M, R, EA, T)) ),
+           ( retract(sym(N, K, info(M, R, EA, T))), assertz(sym(N, K, info(M, R, CE, T))) )),
+    %  which relations' sentences name their second argument first
+    %  (rel_swapped/1): the rules are written before the templates, and a
+    %  rule's literal must already know (`*a person* is a dependent of *a
+    %  tax unit*`, declared [TaxUnit, Person])
+    forall(( sym(N, relation(As), _), \+ rel_alias(N, _) ), ignore(relation_text(N, As, _))),
+    %  the inputs a module declares yes-or-no (its `inputs:` list)
+    forall(( member(module(_, D), Modules), get_dict(inputs, D, Is), is_list(Is), member(I, Is), is_dict(I),
+             get_dict(name, I, N0), get_dict(dtype, I, T0), atom_string(T, T0), judgment_dtype(T) ),
+           ( atom_string(N, N0), assertz(declared_boolean(N)) )),
     %  (a value a test may state although a rule gives it: Catala's context)
     forall(( member(module(_, D), Modules), rules_of(D, Rs), member(R, Rs),
              get_dict(overridable, R, true), rule_name(R, N) ),
@@ -179,6 +200,11 @@ symbols(Modules) :-
              catch(parse_formula(F, T), _, fail),
              position_of(R, P) ),
            note_uses(T, P, E)),
+    %  what the filter of a derived relation reads, of the related record
+    forall(( derived_rel(N, spec(_, _, _, _, RE, _)), sym(N, _, info(_, R, _, _)),
+             rule_versions(R, Vs), member(V, Vs), get_dict(formula, V, F),
+             catch(parse_formula(F, T), _, fail) ),
+           note_uses(T, judgment, RE)),
     forall(( uses(N, _, E), \+ sym(N, _, _), N \== period_start, N \== period_end ),
            add_input(N)).
 
@@ -188,7 +214,11 @@ rule_versions(R, Vs) :- ( get_dict(versions, R, Vs0), is_list(Vs0) -> Vs = Vs0 ;
 
 rule_name(R, N) :- get_dict(name, R, S), atom_string(N, S).
 
-rule_entity(R, E) :- ( get_dict(entity, R, S), S \== null -> atom_string(E, S) ; E = none ).
+rule_entity(R, E) :-
+    (   get_dict(entity, R, S), S \== null
+    ->  atom_string(E0, S), ( entity_alias(E0, E1) -> E = E1 ; E = E0 )
+    ;   E = none
+    ).
 
 rule_dtype(R, T) :- ( get_dict(dtype, R, S), S \== null -> atom_string(T, S) ; T = 'Decimal' ).
 
@@ -207,10 +237,87 @@ add_rule_symbol(MId, R) :-
     ;   K == parameter -> ( get_dict(indexed_by, R, B), B \== null -> atom_string(BA, B), Ix = by(BA) ; Ix = none ),
         assertz(sym(N, parameter(Ix), Info))
     ;   K == derived -> ( judgment_dtype(T) -> P = judgment ; P = scalar ), assertz(sym(N, derived(P), Info))
-    ;   K == data_relation -> relation_args(R, As), note_person_entity(N, As), assertz(sym(N, relation(As), Info))
-    ;   K == derived_relation -> assertz(sym(N, derived_relation, Info))
+    ;   K == data_relation -> relation_args(R, As), note_person_entity(N, As), assertz(sym(N, relation(As), Info)),
+        ( get_dict(data_relation, R, DR), get_dict(arguments, DR, _) -> assertz(rel_declared(N)) ; true )
+    ;   K == derived_relation -> true            % derived_relations/1, once its source is known
     ;   K == input -> ( judgment_dtype(T) -> P = judgment ; P = scalar ), assertz(sym(N, input(P), Info))
     ;   true                                      % a source_relation: provenance only
+    ).
+
+%!  relation_entities(+Modules) is det.
+%
+%   A data relation that does not declare its `arguments` (the Medicaid
+%   household pipeline's candidate rows, `arity: 2` only) is taken to be a
+%   person's membership of a household (relation_args/2). When the rules
+%   that count or add up over it say otherwise, they decide: the group is
+%   the entity of those rules (the applicant, a Person), the member the
+%   entity of the values they read of each member. The engine binds the
+%   relation's slots the same way: the query's entity is the current one,
+%   each record of the relation a related one.
+relation_entities(Modules) :-
+    forall(( sym(N, relation([A0, B0]), Info), \+ rel_declared(N),
+             aggregated_entities(Modules, N, Gs, Ms), Gs = [G], G \== none ),
+           (   ( Ms = [M] -> true ; A0 = M ),
+               (   [M, G] == [A0, B0] -> true
+               ;   retract(sym(N, relation([A0, B0]), Info)), assertz(sym(N, relation([M, G]), Info))
+               )
+           )).
+
+%   The entities of the rules that aggregate over relation N, directly or
+%   through a derived relation of N (Gs), and of the values they read of
+%   each member (Ms).
+aggregated_entities(Modules, N, Gs, Ms) :-
+    findall(E-Rd, ( member(module(_, D), Modules), rules_of(D, Rs), member(R, Rs),
+                    get_dict(kind, R, "derived"), rule_entity(R, E),
+                    rule_versions(R, Vs), member(V, Vs), get_dict(formula, V, F),
+                    catch(parse_formula(F, T), _, fail),
+                    sub_term(C, T), compound(C), C = call(Fn, As), relation_call(Fn, As, R1, Fd, Pd),
+                    relation_over(Modules, R1, N),
+                    ( member(Rd, [Fd, Pd]), Rd \== none ; Rd = none ) ), Ps),
+    findall(E, member(E-_, Ps), Gs0), sort(Gs0, Gs),
+    findall(ME, ( member(_-Rd, Ps), Rd \== none, sym(Rd, _, info(_, _, ME, _)), ME \== none ), Ms0), sort(Ms0, Ms).
+
+%   R is N, or a derived relation whose source (or its source's) is N.
+relation_over(_, N, N) :- !.
+relation_over(Modules, R, N) :-
+    member(module(_, D), Modules), rules_of(D, Rs), member(Rule, Rs),
+    rule_name(Rule, R), get_dict(derived_relation, Rule, DR), get_dict(source_relation, DR, S0), !,
+    key_local(S0, S), relation_over(Modules, S, N).
+
+%!  derived_relations(+Modules) is det.
+%
+%   Each `derived_relation` (format reference: "executable runtime
+%   predicates computed by filtering a source relation with a judgment
+%   formula") a two-place relation of its own, its related record first and
+%   its current entity second, as a data relation's member and group; and
+%   derived_rel(Name, spec(Source, CurrentSlot, RelatedSlot, CurrentEntity,
+%   RelatedEntity, Alias)). Its `member_relation` alias names the same
+%   relation (rel_alias/2), and its `entity`, which rules may be scoped to,
+%   is its current entity (entity_alias/2): the engine's runtime id of a
+%   filtered entity is the source relation's current entity id.
+derived_relations(Modules) :-
+    forall(( member(module(MId, D), Modules), rules_of(D, Rs), member(R, Rs),
+             get_dict(kind, R, "derived_relation"), rule_name(R, N), \+ sym(N, _, _) ),
+           derived_relation_symbol(MId, R, N)).
+
+derived_relation_symbol(MId, R, N) :-
+    get_dict(derived_relation, R, DR),
+    (   get_dict(source_relation, DR, S0), key_local(S0, S), sym(S, relation([A, B]), _)
+    ->  ( get_dict(current_slot, DR, CS) -> true ; CS = 1 ),
+        ( get_dict(related_slot, DR, RS) -> true ; RS is 1 - CS ),
+        ( get_dict(slot_entities, DR, [SE0, SE1]) -> atom_string(E0, SE0), atom_string(E1, SE1) ; E0 = A, E1 = B ),
+        nth0(CS, [E0, E1], CE), nth0(RS, [E0, E1], RE),
+        ( get_dict(member_relation, DR, MR0) -> atom_string(MR, MR0) ; MR = none ),
+        assertz(sym(N, relation([RE, CE]), info(MId, R, none, 'Relation'))),
+        assertz(derived_rel(N, spec(S, CS, RS, CE, RE, MR))),
+        ( MR == none -> true ; assertz(rel_alias(MR, N)), assertz(sym(MR, relation([RE, CE]), info(MId, none, none, 'Relation'))) ),
+        (   get_dict(entity, DR, EA0), atom_string(EA, EA0), EA \== CE
+        ->  assertz(entity_alias(EA, CE))
+        ;   true
+        )
+    ;   %  a source this program does not hold: the relation is residue
+        assertz(sym(N, relation(['Person', 'Household']), info(MId, R, none, 'Relation'))),
+        assertz(derived_rel(N, unknown_source))
     ).
 
 relation_args(R, [A, B]) :-
@@ -246,6 +353,10 @@ note(and(A, B), _, E) :- !, note(A, judgment, E), note(B, judgment, E).
 note(or(A, B), _, E) :- !, note(A, judgment, E), note(B, judgment, E).
 note(not(A), _, E) :- !, note(A, judgment, E).
 note(cmp(_, A, bool(_)), _, E) :- !, note(A, judgment, E).
+%   Two names compared for equality: yes-or-no values, or numbers — the
+%   other uses of each name decide (add_input/1).
+note(cmp(Op, id(A), id(B)), _, E) :- memberchk(Op, [==, \=]), !,
+    assertz(uses(A, eq, E)), assertz(uses(B, eq, E)).
 note(cmp(_, A, B), _, E) :- !, note(A, scalar, E), note(B, scalar, E).
 note(bin(_, A, B), _, E) :- !, note(A, scalar, E), note(B, scalar, E).
 note(neg(A), _, E) :- !, note(A, scalar, E).
@@ -286,7 +397,7 @@ related_entity(R, E, RE) :-
     ).
 
 add_input(N) :-
-    (   uses(N, judgment, _), \+ uses(N, scalar, _) -> P = judgment ; P = scalar ),
+    (   \+ uses(N, scalar, _), ( uses(N, judgment, _) ; declared_boolean(N) ) -> P = judgment ; P = scalar ),
     (   uses(N, P, E) -> true ; uses(N, _, E) ),
     assertz(sym(N, input(P), info(none, none, E, none))).
 
@@ -664,6 +775,10 @@ relation_text(N, [A, B], Text) :-
         format(string(Text), "*~w ~w* est lié à *~w ~w* par ~w", [AA, NA, AB, NB, W])
     ).
 relation_text(N, [A, B], Text) :-
+    A == B, \+ nb_current(rs_lang, fr), !,       % a person and another person: two places of one kind
+    words_of(N, Ws), entity_noun(A, NA), article(NA, AA), atomic_list_concat(Ws, ' ', W),
+    format(string(Text), "*~w ~w* is related to *an other ~w* by ~w", [AA, NA, NA, W]).
+relation_text(N, [A, B], Text) :-
     words_of(N, Ws), entity_noun(A, NA), entity_noun(B, NB), article(NA, AA), article(NB, AB),
     atomic_list_concat(NBWs, ' ', NB), atomic_list_concat(NAWs, ' ', NA),
     (   append(Pre, [of|NBWs], Ws), Pre \== []
@@ -675,7 +790,7 @@ relation_text(N, [A, B], Text) :-
     ).
 
 %   The functor of a symbol's template.
-functor_of(N, F) :- atom_concat(rs_, N, F).
+functor_of(N, F) :- ( rel_alias(N, R) -> atom_concat(rs_, R, F) ; atom_concat(rs_, N, F) ).
 
 %   The literal of a symbol: Args the entity (when it has one) then the value.
 lit(N, Args, L) :- functor_of(N, F), L =.. [F|Args].
@@ -800,8 +915,10 @@ template_item(N, input(scalar), info(_, _, E, _), template(F, Text, [undefined])
 
 template_item(N, input(judgment), info(_, _, E, _), template(F, Text, [undefined])) :-
     functor_of(N, F), judgment_text(N, E, Text).
-template_item(N, relation(As), _, template(F, Text, [undefined])) :-
-    functor_of(N, F), relation_text(N, As, Text).
+template_item(N, relation(As), _, template(F, Text, Adds)) :-
+    \+ rel_alias(N, _),
+    functor_of(N, F), relation_text(N, As, Text),
+    ( derived_rel(N, _) -> Adds = [] ; Adds = [undefined] ).
 %   A value read many times by the rules that follow it (the states of a
 %   Catala function, each reading the one before more than once): worked
 %   out once per question (`; memorable`, language.md).
@@ -864,11 +981,89 @@ rule_items(N, R, Items) :-
     sym(N, K, _),
     (   K = parameter(_) -> parameter_items(N, K, R, Items0)
     ;   K = derived(P) -> derived_items(N, P, R, Items0)
-    ;   K == derived_relation -> residue_items(N, R, 'a derived relation (a relation filtered by a judgment), which this translator does not read', Items0)
+    ;   K = relation(_), derived_rel(N, Spec) -> derived_relation_items(N, Spec, R, Items0)
     ;   Items0 = []
     ),
     must_items(N, R, Musts),
     append(Items0, Musts, Items).
+
+%!  derived_relation_items(+Name, +Spec, +Rule, -Items) is det.
+%
+%   A derived relation: the source relation's records whose filter holds,
+%   the related record first and the current entity second. One rule for
+%   each dated version of the filter:
+%
+%       *a related* is related to *a current* by <relation> if
+%           <the source relation holds of them>
+%           and <the filter holds of the related record>.
+%
+%   A filter that always holds (`true`; `p or not p`, the Medicaid
+%   pipeline's) adds no condition. Any other filter is written once,
+%   negated: the related record is in the relation unless it is *excluded
+%   from* it, a judgment whose rules are the filter's negation. A filter
+%   that holds in two ways (two alternatives, or a judgment of two rules)
+%   would otherwise give the record twice, and an aggregate counts every
+%   proof. What
+%   the translator does not read in a filter: a membership test of another
+%   relation (the reference evaluator's `relation_member`), and a value the
+%   filter reads of the current entity when that is of another kind than
+%   the related record; each is residue, with its reason.
+derived_relation_items(N, unknown_source, R, Items) :- !,
+    residue_items(N, R, 'a derived relation whose source relation is not in this program', Items).
+derived_relation_items(N, spec(S, CS, _RS, CE, RE, _), R, Items) :-
+    rule_versions(R, Vs), provenance(R, Prov),
+    version_spans(Vs, Spans),
+    ( Prov == [] -> Opts = [] ; label_of(N, L), Opts = [label(L), provenance(Prov)] ),
+    rel_args_lit(N, Y, X, Head),
+    ( CS =:= 1 -> rel_args_lit(S, Y, X, SL) ; rel_args_lit(S, X, Y, SL) ),
+    catch(( findall(Is, ( member(V-Guard, Spans), once(relation_version(N, V, Guard, Head, SL, X, Y, CE, RE, Opts, Is)) ), Iss),
+            ( Iss == [] -> relation_version(N, _{formula:true}, true, Head, SL, X, Y, CE, RE, Opts, Items0) ; append(Iss, Items0) ),
+            Res = ok(Items0) ),
+          rs_residue(Why), Res = residue(Why)),
+    (   Res = ok(Items) -> true
+    ;   Res = residue(W), why_text(W, WT), residue_items(N, R, WT, Items)
+    ).
+
+relation_version(N, V, Guard, Head, SL, _X, Y, CE, RE, Opts, Items) :-
+    ( get_dict(formula, V, F) -> true ; F = true ),
+    (   F == true -> T = bool(true)
+    ;   catch(parse_formula(F, T), _, throw(rs_residue('a filter this translator could not parse')))
+    ),
+    (   sub_term(id(M), T), sym(M, relation(_), _)
+    ->  throw(rs_residue(format("a filter testing membership of the relation ~w", [M])))
+    ;   true
+    ),
+    (   CE \== RE, sub_term(id(M), T), sym(M, _, info(_, _, CE, _))
+    ->  throw(rs_residue(format("a filter reading ~w of the current ~w", [M, CE])))
+    ;   true
+    ),
+    (   always_holds(T)
+    ->  Body0 = SL, Extra = []
+    ;   %  once, negated: a filter proved in two ways (two alternatives, or
+        %  a judgment of two rules) would give the record twice, and an
+        %  aggregate counts each proof
+        jbody(not(T), ctx(RE, Y), NB), disjuncts(NB, NDs),
+        atom_concat(excluded_from_, N, FN),
+        (   sym(FN, _, _) -> true
+        ;   assertz(sym(FN, derived(judgment), info(none, none, RE, 'Judgment')))
+        ),
+        lit(FN, [Y], FL),
+        Body0 = and(SL, not(FL)),
+        length(NDs, NN),
+        alt_rules(NDs, 1, NN, FL, RE, Y, Guard, [], Extra)
+    ),
+    and_guard(Guard, Body0, Body),
+    copy_term(rule(Head, Body, Opts), Item),
+    append(Extra, [Item], Items).
+
+%   An expression whose value is yes or no.
+yes_or_no(id(N)) :- !, sym(N, K, _), ( K = derived(judgment) ; K = input(judgment) ).
+yes_or_no(T) :- functor(T, F, _), memberchk(F, [not, and, or, cmp]).
+
+%   A filter that holds of every record.
+always_holds(bool(true)).
+always_holds(or(A, not(B))) :- A == B.
+always_holds(or(not(A), B)) :- A == B.
 
 %!  must_items(+Name, +Rule, -Items) is det.
 %
@@ -1569,7 +1764,8 @@ entity_arg(_, ctx(_, X), [X]) :- nonvar(X), !.
 entity_arg(_, ctx(_, X), [X]).
 
 rel_lit(R, [A, B], E, X, Y, L) :-
-    (   A == E -> rel_args_lit(R, X, Y, L)
+    (   A == B -> rel_args_lit(R, Y, X, L)     % (two places of one kind: the member first, the case's subject second)
+    ;   A == E -> rel_args_lit(R, X, Y, L)
     ;   B == E -> rel_args_lit(R, Y, X, L)
     ;   rel_args_lit(R, Y, X, L)
     ).
@@ -1608,6 +1804,13 @@ jbody(neg(A), Ctx, Body) :- !, jbody(cmp(\=, neg(A), num(0)), Ctx, Body).
 jbody(cmp(==, A, bool(true)), Ctx, B) :- !, jbody(A, Ctx, B).
 jbody(cmp(==, A, bool(false)), Ctx, not(B)) :- !, jbody(A, Ctx, B).
 jbody(cmp(\=, A, bool(B0)), Ctx, B) :- !, ( B0 == true -> jbody(not(A), Ctx, B) ; jbody(A, Ctx, B) ).
+%   Two yes-or-no values equal (`a == b` of two Booleans): both hold, or
+%   neither; different: one holds and the other does not.
+jbody(cmp(Op, A, B), Ctx, Body) :-
+    memberchk(Op, [==, \=]), yes_or_no(A), yes_or_no(B), !,
+    (   Op == (==) -> jbody(or(and(A, B), and(not(A), not(B))), Ctx, Body)
+    ;   jbody(or(and(A, not(B)), and(not(A), B)), Ctx, Body)
+    ).
 jbody(cmp(Op, A, B), Ctx, cmpgrp(Body)) :- !,
     scalar(A, Ctx, XA, G0, G1), scalar(B, Ctx, XB, G1, [C]),
     comparison(Op, XA, XB, C),
@@ -1783,9 +1986,14 @@ query_goal(N, G) :-
     %  case is about, not for every period the case names (which answered
     %  `rfr` for the case's year and the two before it)
     ( by_period(N) -> Per = [P] ; Per = [] ),
+    %  when the case's records are of its subject's own kind (an applicant's
+    %  candidate rows, each a person), the question is about the subject,
+    %  the first of them, as the engine's query names one entity: asked of
+    %  every person, it answered for each row as well
+    ( E \== none, sym(_, relation([E, E2]), _), E2 == E -> entity_constant(E, 1, S) ; true ),
     (   K = parameter(none) -> lit(N, [_], G0)
-    ;   K = derived(scalar) -> append(Per, [_], Vs), head_args(E, _, Vs, As), lit(N, As, G0)
-    ;   K = derived(judgment) -> head_args(E, _, Per, As), lit(N, As, G0)
+    ;   K = derived(scalar) -> append(Per, [_], Vs), head_args(E, S, Vs, As), lit(N, As, G0)
+    ;   K = derived(judgment) -> head_args(E, S, Per, As), lit(N, As, G0)
     ),
     ( Per = [P] -> G = and(rs_calculation_period(P), G0) ; G = G0 ).
 
@@ -1798,7 +2006,7 @@ tests(Id, Options, Tests) :-
     retractall(wanted_output(_)),
     module_file(Id, File),
     file_name_extension(Base, yaml, File), atom_concat(Base, '.test.yaml', TF),
-    (   exists_file(TF) -> yaml_read(TF, Cases0), ( is_list(Cases0) -> Cases = Cases0 ; Cases = [] ) ; Cases = [] ),
+    (   exists_file(TF) -> rs_yaml_read(TF, Cases0), ( is_list(Cases0) -> Cases = Cases0 ; Cases = [] ) ; Cases = [] ),
     ( memberchk(oracle_runs(Run), Options) -> true ; Run = none ),
     source_file_rel(Id, Src0), atom_concat(Base0, '.yaml', Src0), atom_concat(Base0, '.test.yaml', Doc),
     findall(T, ( nth1(I, Cases, C), case_test(I, C, Run, Doc, T) ), Tests0),
@@ -2098,7 +2306,7 @@ fact_value(V0, V) :-
 %   The case's subject a member (a person's case, the members of its group
 %   listed): one group, the items its members, the first of them the subject.
 relation_facts(R, Items, QE, X, Facts) :-
-    sym(R, relation(Args), _), Args = [A, B], A == QE, QE \== none,
+    sym(R, relation(Args), _), Args = [A, B], A == QE, QE \== none, A \== B,
     person_entity(PE), B \== PE, !,     % (a tax unit's people: the other clause)
     entity_type(B, BT), entity_type(A, AT),
     findall(F, ( nth1(I, Items, It), ( I == 1 -> M = X ; entity_constant(A, I, M) ),
@@ -2130,7 +2338,10 @@ relation_facts(R, Items, QE, X, Facts) :-
     (   sym(R, relation(Args), _) -> true ; person_entity(PE0), Args = [PE0, QE] ),
     ( Args = [A, B], A == QE -> Other = B ; Args = [A, _] -> Other = A ),
     entity_type(Other, OT),
-    findall(F, ( nth1(I0, Items, It), item_place(It, I0, I), entity_constant(Other, I, Y),
+    %  records of the subject's own kind (an applicant's candidate rows, each
+    %  a person): numbered after the subject, who is the first
+    ( Other == QE -> Off = 1 ; Off = 0 ),
+    findall(F, ( nth1(I0, Items, It), item_place(It, I0, I1), I is I1 + Off, entity_constant(Other, I, Y),
                  ( F = is_a(Y, OT)
                  ; rel_lit(R, Args, QE, X, Y, RL), F = RL
                  ; dict_pairs(It, _, Ps), member(K-V, Ps), \+ item_key(K),

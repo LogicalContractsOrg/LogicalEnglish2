@@ -15,7 +15,9 @@ can be written back as a RuleSpec module whose tests Axiom's engine runs.
 It uses the shared migration machinery of LE2 (`le_writer.pl`,
 `le_migration.pl`; LE2's `docs/dev/migration.md`).
 
-**Where it stands (5 October 2026): steps 0 to 3 are done.**
+**Where it stands (5 October 2026): steps 0 to 3 are done. 1 December 2026:
+derived relations (`derived_relation`) are translated both ways, and the
+Medicaid household pipeline is the fortieth twin.**
 
 - **The gate (step 1).** Axiom's engine, run by this translator's own
   runner (`rulespec_oracle.py`; Axiom's harness itself was not run),
@@ -27,31 +29,53 @@ It uses the shared migration machinery of LE2 (`le_writer.pl`,
   `us:statutes/7/2014/c#input.snap_total_gross_income`), which the runner
   hands to the engine as one input. The reader's parse of every formula equals the engine's own
   lowering of it: **351 of 351** (`gate.pl`, `runs/gate.txt`).
-- **The twins (step 2).** 39 twins (89 modules counting imports) in LE2's
-  `examples/migration/rulespec/{snap,ctc,eitc,ssi}/`: **1,248 ledger
-  elements encoded, 10 approximated (a rule reading a value another entity
-  declares, noted), no residue; 473 of 473
-  expectations pass**; 13 more are pending, those of the 3 cases of 2014(c)
-  that the runner does not reproduce on the engine.
+- **The twins (step 2).** 40 twins (97 modules counting imports) in LE2's
+  `examples/migration/rulespec/{snap,ctc,eitc,ssi,medicaid}/`: **1,512 ledger
+  elements encoded, 11 approximated (a rule reading a value another entity
+  declares, noted), no residue; 788 of 788
+  expectations pass**; 22 more are pending, those of the 3 cases of 2014(c)
+  that the runner does not reproduce on the engine, and the 9 of the one
+  Medicaid case the engine itself fails.
 - **File ▸ Open and the way back (step 3).** `rulespec_import.pl` opens a
   module, alone or zipped with its imports. `rulespec_export.pl` writes a
   Logical English program as a RuleSpec module with its scenarios as test
-  cases: **37 of the 39 twins, exported, compile and pass every case on
-  Axiom's engine**; 2 are refused with their reason (a `match` nested in
-  an `if`), none disagrees (`roundtrip.pl`,
+  cases: **38 of the 40 twins, exported, compile and pass every case on
+  Axiom's engine**; 2 are refused with their reason (a value concluded
+  only under conditions), none disagrees (`roundtrip.pl`,
   `runs/roundtrip.txt`).
+- **Derived relations (1 December 2026).** A `derived_relation`, "a
+  source relation filtered with a judgment formula" (the engine's
+  docs/rulespec.md), is a rule concluding a two-place sentence: the source
+  relation, and the related record not *excluded from* the relation (the
+  filter, written once and negated, so that a record that passes it in two
+  ways counts once), its `member_relation` and `entity` aliases the same
+  relation and its current entity. Of the 5,020 rule files of the corpus, 2
+  use one: the Medicaid household pipeline (42 CFR 435.603, an applicant's
+  candidate rows, a relation between two persons), now a twin, 315 of 315,
+  and written back 43 of 43 cases on the engine; and CalFresh's modified
+  categorical eligibility, which imports a composition (not translated).
+  `test_fixtures/` holds a module of the engine's own SNAP-unit example,
+  with a filter of two alternatives, checked on the engine (3 of 3) and
+  in `test_rulespec.pl` both ways. The work also fixed two things a rebuild
+  of the 39 twins would have met: a relation whose sentence names its
+  second argument first (`*a person* is a dependent of *a tax unit*`,
+  declared [TaxUnit, Person]) is known before the rules are written, and a
+  Boolean compared with `==` is read as yes or no; and `rs_yaml_read/2`
+  reads the YAML that library(yaml) does not (more than 17 anchors, an
+  anchor on a scalar, `<<` merges).
 
 | File | What it does |
 |---|---|
 | `fetch_sources.sh`, `corpus.pl`, `prepare_root.py` | the corpus: `rulespec-us` at commit `f468c8d` (4 October 2026) into `.cache/rulespec-us`; the copy the engine loads, `.cache/root/rulespec-us`, with only the metadata the engine refuses normalised (below); the modules written as twins |
 | `fetch_oracle.sh`, `rulespec_oracle.py` | the oracle: the engine built from source at commit `e9757b4` (5 October 2026), and a runner that turns each test case into an execution request as Axiom's own harness does (`axiom-encode`), runs it in explain mode and keeps the results in `runs/<module>.json` |
-| `rulespec_reader.pl` | YAML (SWI-Prolog's `library(yaml)`), the import closure, and a parser of the formula language written after the format reference (`docs/rulespec-format.md` of the engine) |
+| `rulespec_reader.pl` | YAML (SWI-Prolog's `library(yaml)`, with the anchors and merges it does not read expanded first: `rs_yaml_read/2`), the import closure, and a parser of the formula language written after the format reference (`docs/rulespec-format.md` of the engine) |
 | `gate.pl` | the reader's parse of every formula against the engine's lowering |
 | `rulespec_twin.pl` | a module and its imports → the migration term: templates, rules, facts, tests as scenarios, the ledger |
 | `rulespec_build.pl`, `build.pl` | builds the twins into LE2 (`le2_paths:twins_dir(rulespec, D)`), with the originals under each group's `sources/` |
 | `rulespec_import.pl` | File ▸ Open (LE2's `le_import.pl` registry, `../le_importers.pl`) |
 | `rulespec_export.pl`, `roundtrip.pl` | File ▸ Export to Another System… → RuleSpec, and the round trip through Axiom's engine |
-| `test_rulespec.pl` | plunit: the grammar, the closure, the wording, two twins, an import with a missing module, the export and its refusals, the round trip's last run |
+| `test_rulespec.pl` | plunit: the grammar, the YAML anchors and merges, the closure, the wording, three twins, a derived relation both ways, an import with a missing module, the export and its refusals, the round trip's last run |
+| `test_fixtures/` | a module of the engine's SNAP-unit example of a derived relation, and its tests (written for the translator's tests; the engine passes them) |
 | `results.py` | the table below |
 
 ## How to run
@@ -100,21 +124,26 @@ composition`) are compiled by another command and are not translated.
 | `match x:` with `_` | the same, comparing `x` with each pattern; without `_`, the cascade has no last branch: no value, where the engine stops with an evaluation error (the format reference asks for the `_` arm) |
 | `and`, `or`, `not` in a judgment | the conditions in disjunctive normal form: each alternative a rule of its own (`rule …_1`, `…_2`), negations pushed inward, a comparison one unit; past 12 alternatives, nested |
 | `exactly_one(a, b, c)` | the alternatives written out: a and not b and not c, … |
-| `data_relation` (`arguments: [Person, Household]`) | a two-place sentence, `*a person* is a member of *a household*` |
+| `data_relation` (`arguments: [Person, Household]`) | a two-place sentence, `*a person* is a member of *a household*`; without `arguments`, the entities of the rules that aggregate over it (the group) and of the values they read of each record (the member); two of one kind, `*a person* is related to *an other person* by …`, the case's subject the second, its records `person_2`, `person_3`, … and each question asked of the subject |
+| `derived_relation` (`source_relation`, `current_slot`, `related_slot`, `member_relation`, `entity`) | a rule concluding a two-place sentence: the source relation holds, and the related record is not *excluded from* the relation, a judgment whose rules are the filter's negation (none when the filter always holds); the alias names the same sentence, and a rule scoped to the `entity` is of the current entity. A filter that tests membership of a relation, or reads a value of the current entity of another kind, is residue |
 | `len`, `sum`, `count_where`, `sum_where` over a relation | `the count of each person such that …`, `the sum of each amount such that …` |
 | `period_start` | `the calculation date`, which the scenario states |
 | dated `versions` | each version a rule guarded by the calculation date (on or after its start, before the next or on or before its end; convention N9 of roadmap §7.5); a rule with one version open at its end that starts before 2000 carries no guard (it is in force for every test) |
 | an `else: 0` branch, a rule naming its subject only under a negation | the condition `the household is a household`, each scenario stating `household_1 is a household`, so the answer names the household |
 | `rounding:` on a money output | approximated in the ledger (6 rules of the whole corpus, none in scope); `lib/rounding` (N8) has the modes |
 | a test case | a scenario citing the test file and the case; its inputs facts, a relation's items related things with their own facts, each output an expectation of the query named after the rule (`q_snap_regular_month_allotment`); `not_holds` an expectation with no answer |
-| `derived_relation`, `days_between`, `date_add_*`, `*_over_periods` | residue blocks with the rule's YAML (none in the twins of scope) |
+| `a == b` of two yes-or-no values (a declared `Boolean` input, a judgment) | both hold, or neither |
+| `days_between`, `date_add_*`, `*_over_periods` | residue blocks with the rule's YAML (none in the twins of scope) |
 
 ## The way back
 
 `rulespec_export.pl` reads a loaded program (`le_writer:kb_to_ir/2`), not its
 text. A template concluded by rules becomes a derived rule; a fact without a
 subject a parameter; facts with a key an indexed parameter; a two-place
-sentence no rule concludes a data relation; anything else an input. A rule's
+sentence no rule concludes a data relation (without `arguments` when its two
+places are of one kind); a two-place sentence its rules conclude from
+another two-place sentence of the same two things a `derived_relation` of
+that source, its filter the rules' other conditions; anything else an input. A rule's
 conditions become its formula: the values its conditions read become names,
 its arithmetic the formula, its comparisons and sentences the conditions;
 several rules for one sentence `or`; an `otherwise` cascade `if … else`, or
@@ -136,6 +165,7 @@ module as a commented block (one file); `export_files/4` writes the two.
 | ctc | `us_statutes_26_24_h` | 1 | 24 | 0 | 0 | 20 | 0 | 0 | 0 | 4 of 4 |
 | eitc | `us_statutes_26_32` | 10 | 202 | 2 | 0 | 28 | 0 | 0 | 0 | 5 of 5 |
 | eitc | `us_statutes_26_32_c_2` | 2 | 25 | 0 | 0 | 4 | 0 | 0 | 0 | 4 of 4 |
+| medicaid | `us_policies_medicaid_magi_household_income_pipeline` | 8 | 264 | 1 | 0 | 315 | 0 | 0 | 9 | 42 of 43 |
 | snap | `us_policies_usda_snap_fy_2024_cola_deductions` | 2 | 20 | 0 | 0 | 18 | 0 | 0 | 0 | 6 of 6 |
 | snap | `us_policies_usda_snap_fy_2024_cola_income_eligibility_standards` | 1 | 32 | 0 | 0 | 45 | 0 | 0 | 0 | 5 of 5 |
 | snap | `us_policies_usda_snap_fy_2024_cola_maximum_allotments` | 1 | 17 | 0 | 0 | 4 | 0 | 0 | 0 | 4 of 4 |
@@ -170,7 +200,7 @@ module as a commented block (one file); `export_files/4` writes the two.
 | ssi | `us_statutes_42_1382a_b_2` | 1 | 15 | 0 | 0 | 5 | 0 | 0 | 0 | 5 of 5 |
 | ssi | `us_statutes_42_1382a_b_4` | 1 | 16 | 0 | 0 | 20 | 0 | 0 | 0 | 5 of 5 |
 | ssi | `us_statutes_42_1382b_a` | 1 | 16 | 0 | 0 | 4 | 0 | 0 | 0 | 4 of 4 |
-| **all** | 39 twins | 89 | 1248 | 10 | 0 | **473** | 0 | 0 | 13 | 168 of 171 |
+| **all** | 40 twins | 97 | 1512 | 11 | 0 | **788** | 0 | 0 | 22 | 210 of 214 |
 
 "Engine on the test file" is the run of `rulespec_oracle.py` on the twin's
 own module; a twin's expectations are the test file's, and the cases the

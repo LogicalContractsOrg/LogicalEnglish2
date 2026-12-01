@@ -22,6 +22,7 @@ group_title(snap, "SNAP, the Supplemental Nutrition Assistance Program (7 U.S.C.
 group_title(ctc, "The Child Tax Credit (26 U.S.C. 24)").
 group_title(eitc, "The Earned Income Tax Credit (26 U.S.C. 32)").
 group_title(ssi, "Supplemental Security Income (42 U.S.C. 1382, 1382a, 1382b)").
+group_title(medicaid, "Medicaid: the household income of MAGI-based eligibility (42 CFR 435.603)").
 
 :- dynamic twin_module/2.
 
@@ -64,3 +65,7 @@ twin_module('us:statutes/7/2015/d/2/F', snap).
 twin_module('us:statutes/7/2015/e', snap).
 twin_module('us:statutes/7/2015/f', snap).
 twin_module('us:statutes/7/2017/a', snap).
+%  the one module of the corpus with a derived relation that the engine
+%  compiles (the other, CalFresh's modified categorical eligibility, imports
+%  a composition): an applicant's household, the candidate rows a rule keeps
+twin_module('us:policies/medicaid/magi_household_income_pipeline', medicaid).
