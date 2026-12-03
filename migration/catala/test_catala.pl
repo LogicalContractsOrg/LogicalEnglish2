@@ -92,3 +92,31 @@ test(section_132_as_catala, [condition(twin(section_132, _))]) :-
     sub_string(T, _, _, _, "assertion program.qualified_employee_discount = 500.0").
 
 :- end_tests(catala_export).
+
+%   The Catala export shares RuleSpec's reading; its refusals name Catala,
+%   and a condition it has no form for is said in its template's words, not
+%   as a term with variables like _123 (testing/migration_smoke).
+:- begin_tests(catala_export_refusals).
+
+test(refusal_names_catala_and_the_template) :-
+    T = "the target language is: prolog.
+
+the templates are:
+    *a person* is the parent of *a person*.
+    *a person* is a grandparent.
+
+the knowledge base family includes:
+
+a person is a grandparent if
+    the person is the parent of a second person
+    and the second person is the parent of a third person.
+",
+    le_kbs:load_text(T, KB),
+    catala_export:check_catala(KB, [text(T)], Ps),
+    assertion(Ps \== []),
+    forall(member(problem(_, M), Ps),
+           ( assertion(\+ sub_string(M, _, _, _, "RuleSpec")),
+             assertion(\+ re_match("_[0-9]", M)) )),
+    assertion(( member(problem(_, M1), Ps), sub_string(M1, _, _, _, "the Catala export") )).
+
+:- end_tests(catala_export_refusals).

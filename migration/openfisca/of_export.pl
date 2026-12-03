@@ -35,7 +35,9 @@
 
 applies_openfisca(KB) :- applies_rulespec(KB).
 
-check_openfisca(KB, Options, Problems) :- check_rulespec(KB, Options, Problems).
+check_openfisca(KB, Options, Problems) :-
+    check_rulespec(KB, Options, Problems0),
+    retarget_problems("the OpenFisca export", Problems0, Problems).
 
 export_openfisca(KB, Options, Result) :-
     le_writer:kb_to_ir(KB, program(H, _)),
@@ -61,7 +63,8 @@ openfisca_module(KB, Text, Tests) :-
 
 openfisca_module(KB, Options, Text, Tests) :-
     rulespec_export:analyse(KB, 'of:program', Rules, Cases, Options),
-    findall(problem(W, M), rulespec_export:problem_(W, M), Problems),
+    findall(problem(W, M), rulespec_export:problem_(W, M), Problems0),
+    retarget_problems("the OpenFisca export", Problems0, Problems),
     (   Problems \== [] -> throw(error(of_export_refused(Problems), _)) ; true ),
     entities(Rules, Groups),
     retractall(text_input(_)), retractall(date_input(_)),

@@ -38,8 +38,9 @@ applies_catala(KB) :- applies_rulespec(KB).
 
 check_catala(KB, Options, Problems) :-              % (Catala has a value for no case: impossible)
     setup_call_cleanup(nb_setval(rs_export_no_value, keep),
-                       check_rulespec(KB, Options, Problems),
-                       nb_setval(rs_export_no_value, refuse)).
+                       check_rulespec(KB, Options, Problems0),
+                       nb_setval(rs_export_no_value, refuse)),
+    retarget_problems("the Catala export", Problems0, Problems).
 
 export_catala(KB, Options, Result) :-
     le_writer:kb_to_ir(KB, program(H, _)),
@@ -71,7 +72,8 @@ catala_module(KB, Options, Text, Tests) :-
     setup_call_cleanup(nb_setval(rs_export_no_value, keep),
                        rulespec_export:analyse(KB, 'cat:program', Rules, Cases, Options),
                        nb_setval(rs_export_no_value, refuse)),
-    findall(problem(W, M), rulespec_export:problem_(W, M), Problems0),
+    findall(problem(W, M), rulespec_export:problem_(W, M), Problems1),
+    retarget_problems("the Catala export", Problems1, Problems0),
     (   Problems0 \== [] -> throw(error(catala_export_refused(Problems0), _)) ; true ),
     retractall(enum_value(_, _)), retractall(stated(_)),
     retractall(date_value(_)),

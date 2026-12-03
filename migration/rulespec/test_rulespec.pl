@@ -206,4 +206,29 @@ test(round_trip_on_the_engine, [condition(engine_built)]) :-
     exists_file(R), read_file_to_string(R, S, []),
     sub_string(S, _, _, _, "the engine disagrees or fails: 0").
 
+%   Facts about the things a program decides on (an L4 twin's `the age of
+%   alice is 25.`) are those things' data, not a lookup table keyed by them:
+%   the export was refused with "a value no condition gives"
+%   (testing/migration_smoke).
+test(facts_about_subjects_are_inputs) :-
+    T = "the target language is: prolog.
+
+the functions are:
+    the age of *an applicant* is *a number*.
+
+the templates are:
+    *an applicant* is an adult.
+
+the knowledge base adults includes:
+
+an applicant is an adult if
+    the age of the applicant >= 18.
+
+the age of alice is 25.
+the age of charlie is 16.
+",
+    le_kbs:load_text(T, KB),
+    check_rulespec(KB, [text(T)], Ps),
+    assertion(Ps == []).
+
 :- end_tests(rulespec_export).

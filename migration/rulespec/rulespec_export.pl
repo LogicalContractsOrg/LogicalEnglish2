@@ -54,7 +54,7 @@
 */
 
 :- module(rulespec_export, [export_rulespec/3, applies_rulespec/1, check_rulespec/3, export_files/4,
-                            provenance_text/2, place_problems/3]).
+                            provenance_text/2, place_problems/3, retarget_problems/3]).
 
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -159,6 +159,7 @@ analyse(KB, MId, Rules, Cases, Options) :-
     findall(rule(H, B, O), member(rule(H, B, O), Items), Rs),
     findall(fact(H, O), ( member(fact(H, O), Items), \+ functor(H, le_text_at, _), \+ functor(H, le_published_at, _) ), Fs),
     assertz(prog_(Rs, Fs)),                 % (where a problem found while writing is)
+    subject_nouns(Ts, SNs), b_setval(rs_subject_nouns, SNs),
     forall(member(T, Ts), classify(T, Rs, Fs)),
     given_inputs,
     rules_out(Rs, Fs, Rules0),
@@ -198,6 +199,15 @@ strip_at(V, V) :- var(V), !.
 strip_at(le_at(G, _, _), G1) :- !, strip_at(G, G1).
 strip_at(T, T) :- \+ compound(T), !.
 strip_at(T, T1) :- T =.. [F|As], maplist(strip_at, As, Bs), T1 =.. [F|Bs].
+
+%   The nouns of the things the program decides about: the place of each
+%   one-place yes-or-no template (`*an applicant* is eligible`).
+subject_nouns(Ts, Nouns) :-
+    findall(P, ( member(T, Ts), ( T = template(_, Text, _) ; T = function(_, Text, _) ),
+                 template_parts(Text, Words, [P]), value_place(Words, [P], At), At == none ), Ns),
+    sort(Ns, Nouns).
+
+subject_noun(K) :- nb_current(rs_subject_nouns, Ns), memberchk(K, Ns).
 
 template_parts(Text, Words, Places) :-
     split_string(Text, " ", "", Ws0), exclude(==(""), Ws0, Ws),
@@ -240,6 +250,11 @@ classify(T, Rs, Fs) :-
     ;   ValueAt == none -> Shape = input(judgment, Entity)
     ;   Ruled == yes -> Shape = derived(scalar, Entity)
     ;   Facted == yes, N =:= 1 -> Shape = parameter
+    ;   Facted == yes, N =:= 2, Places = [K, _], subject_noun(K)
+    ->  %  facts about the things the program decides on (an L4 twin's
+        %  `the age of alice is 25.`): the thing's data, not a lookup table
+        %  keyed by it, whose lookups bound no value (testing/migration_smoke)
+        Shape = input(scalar, Entity)
     ;   Facted == yes, N =:= 2 -> Places = [K, _], Shape = table(K)
     ;   Shape = input(scalar, Entity)
     ),
@@ -705,8 +720,17 @@ env_conds([C|Cs], X, Env0, Env, Conds) :-
     ->  env_conds(Cs, X, [G-group|Env0], Env, Conds)        % the group the subject is a member of
     ;   test(C, X)
     ->  Conds = [C|Conds1], env_conds(Cs, X, Env0, Env, Conds1)
-    ;   term_string(C, S), throw(export_problem(none, format("a condition RuleSpec has no form for: ~w", [S])))
+    ;   condition_text(C, S), throw(export_problem(none, format("a condition RuleSpec has no form for: ~w", [S])))
     ).
+
+%   A condition, as a reader knows it: its template's words, or the term
+%   with its variables lettered (A, B, ...), never _123.
+condition_text(C, S) :-
+    callable(C), functor(C, F, N), t_(F, N, _, info(Text, _, _)), !,
+    format(string(S), "\"~w\"", [Text]).
+condition_text(C, S) :-
+    copy_term(C, C1), numbervars(C1, 0, _),
+    format(string(S), "~W", [C1, [numbervars(true), quoted(true)]]).
 
 binding(le_assign(V, E), _, _, V, arith(E)) :- var(V), !.
 %   `the text is equal to "SUA"`, on a variable no condition has given a
@@ -902,7 +926,7 @@ value_expr(T, Env, E) :- T =.. [Op, A, B], memberchk(Op, [+, -, *, /, //]), !,
     value_expr(A, Env, EA), value_expr(B, Env, EB), E = bin(Op, EA, EB).
 value_expr(-(A), Env, neg(EA)) :- !, value_expr(A, Env, EA).
 value_expr(T, Env, call(G, [EA])) :- T =.. [F, A], fn(F, G), !, value_expr(A, Env, EA).
-value_expr(T, _, _) :- term_string(T, S), throw(export_problem(none, format("arithmetic RuleSpec has no form for: ~w", [S]))).
+value_expr(T, _, _) :- condition_text(T, S), throw(export_problem(none, format("arithmetic RuleSpec has no form for: ~w", [S]))).
 
 fn(floor, floor).
 fn(ceiling, ceil).
@@ -1172,3 +1196,25 @@ write_input(K, Items) :- is_list(Items), !,
            ;   Item = [K1-V1|Rest], format("    - ~w: ~w~n", [K1, V1]), forall(member(K2-V2, Rest), format("      ~w: ~w~n", [K2, V2]))
            )).
 write_input(K, V) :- format("    ~w: ~w~n", [K, V]).
+
+%!  retarget_problems(+Target:string, +Problems0, -Problems) is det.
+%
+%   The problems of this reading, as the exporter that shares it says them
+%   (OpenFisca, Catala: of_export.pl, catala_export.pl). The reading's own
+%   messages name RuleSpec; a Catala export refused "because RuleSpec's
+%   values and relations have at most two places" named the wrong system
+%   (testing/migration_smoke). Target is the phrase that replaces it, e.g.
+%   "the Catala export".
+retarget_problems(Target, Ps0, Ps) :-
+    maplist(retarget_problem(Target), Ps0, Ps).
+
+retarget_problem(Target, problem(W, M0), problem(W, M)) :- !,
+    format(string(M0s), "~w", [M0]),
+    format(string(Poss), "~w's", [Target]),
+    format(string(Rel), "a derived relation of ~w", [Target]),
+    foldl(replace_all, ["a RuleSpec derived relation"-Rel, "RuleSpec's"-Poss, "RuleSpec"-Target], M0s, M).
+retarget_problem(_, P, P).
+
+replace_all(From-To, S0, S) :-
+    atomic_list_concat(Parts, From, S0),
+    atomic_list_concat(Parts, To, A), atom_string(A, S).
