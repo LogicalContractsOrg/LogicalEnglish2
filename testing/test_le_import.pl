@@ -100,9 +100,16 @@ check_arrows(KB, _Options, Problems) :-
     %  and arrows know only `is ready`: a program that concludes `is done`
     %  has a problem with that predicate as a whole
     (   catch(clause(KB:is_done(_), _), _, fail)
-    ->  Problems = [problem(predicate(is_done/1), "arrows have no form for is done")|Problems0]
-    ;   Problems = Problems0
+    ->  Problems1 = [problem(predicate(is_done/1), "arrows have no form for is done")|Problems0]
+    ;   Problems1 = Problems0
+    ),
+    %  and, when a test asks for it, a problem with the program as a whole
+    (   arrows_whole_program_problem
+    ->  Problems = [problem(none, "arrows need a title")|Problems1]
+    ;   Problems = Problems1
     ).
+
+:- dynamic arrows_whole_program_problem/0.
 
 zip_of(Zip, Members) :-
     setup_call_cleanup(zip_open(Zip, write, Z, []),
@@ -373,6 +380,22 @@ test(partial_export_needs_places) :-
     Doc = "the target language is: prolog.\n\nthe templates are:\n    *a thing* is ready.\n\nthe knowledge base t includes:\n\nb is ready if\n    a is ready\n    and 3 > 2.\n",
     le_kbs:load_text(Doc, KB),
     export_kb(arrows, KB, [partial(true)], R),             % no text: no places
+    assertion(\+ get_dict(document, R, _)),
+    assertion(get_dict(partial_impossible, R, _)).
+
+%   A problem with no place is known before the reader asks: the first
+%   refusal says that a partial export is impossible, so the editors offer
+%   no "Write anyway" button that could only be refused again. A refusal
+%   whose problems all have places still offers it.
+test(no_place_said_with_the_first_refusal) :-
+    Doc = "the target language is: prolog.\n\nthe templates are:\n    *a thing* is ready.\n\nthe knowledge base t includes:\n\nb is ready if\n    a is ready\n    and 3 > 2.\n",
+    le_kbs:load_text(Doc, KB),
+    export_kb(arrows, KB, [text(Doc)], R0),
+    assertion(\+ get_dict(partial_impossible, R0, _)),
+    retractall(test_le_import:arrows_whole_program_problem),
+    assertz(test_le_import:arrows_whole_program_problem),
+    call_cleanup(export_kb(arrows, KB, [text(Doc)], R),
+                 retractall(test_le_import:arrows_whole_program_problem)),
     assertion(\+ get_dict(document, R, _)),
     assertion(get_dict(partial_impossible, R, _)).
 

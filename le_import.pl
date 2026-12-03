@@ -815,7 +815,13 @@ export_kb(Id0, KB, Options, Reply) :-
         ;   Outcome = refused(Problems1)
         ->  resolve_problem_places(KB, Problems1, Problems),
             export_refusal(Title, Problems, Options, Reply1),
-            (   option(partial(true), Options)
+            %  Said with the first refusal when a problem names no place:
+            %  the editors then offer no "Write anyway", which could only
+            %  give the same refusal again.
+            (   (   option(partial(true), Options)
+                ;   member(P, Problems), \+ P = problem(_, _)
+                ;   memberchk(problem(none, _), Problems)
+                )
             ->  le_i18n:le_msg(export_partial_impossible, [], PM),
                 Reply = Reply1.put(partial_impossible, PM)
             ;   Reply = Reply1
@@ -1074,7 +1080,19 @@ uses_predicate(Body, F/N) :-
     sub_term(T, Body), callable(T), functor(T, F, N), !.
 
 %   erase/1 fails on a clause already erased: never let that fail the export.
-erase_removed(Ref-_) :- ( catch(erase(Ref), _, true) -> true ; true ).
+erase_removed(Ref-_) :-
+    %  The clause that binds a decision table to its template
+    %  (`Head :- le_table(Name, _)`) takes the table with it: the table is
+    %  facts of its own (le_table/6, le_table_row/6), not a clause of the
+    %  program, and an exporter that still found it would refuse it again,
+    %  with no place left to name (live smoke test, 3 December 2026).
+    (   catch(clause(M:_, Body, Ref), _, fail),
+        Body = le_table(Name, _)
+    ->  catch(retractall(M:le_table(Name, _, _, _, _, _)), _, true),
+        catch(retractall(M:le_table_row(Name, _, _, _, _, _)), _, true)
+    ;   true
+    ),
+    ( catch(erase(Ref), _, true) -> true ; true ).
 
 %   A clause about to be removed, as a residue: its line and text, read
 %   before the clause is erased (its source info is keyed by its reference).

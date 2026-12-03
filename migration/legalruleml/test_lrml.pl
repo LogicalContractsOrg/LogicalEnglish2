@@ -237,6 +237,24 @@ test(aggregate_refused) :-
     check_lrml(KB, [text(T)], Ps),
     assertion(( member(problem(at(_, _), M), Ps), sub_string(M, _, _, _, "sum") )).
 
+%   "Write anyway, with residues" on a program with a decision table: the
+%   table is left out with the rule that binds it, and the rest is written.
+%   It was refused a second time, the table found again with no place
+%   (le_import.pl, erase_removed/1; live smoke test, 3 December 2026).
+test(partial_export_leaves_a_table_out) :-
+    module_property(lrml_export, file(F)),
+    file_directory_name(F, D),
+    atomic_list_concat([D, '/../../examples/migration/dmn/tck/0112_ruleorder_hitpolicy_singleinoutcol/0112_ruleorder_hitpolicy_singleinoutcol.le'], File),
+    read_file_to_string(File, T, []),
+    le_kbs:load_text(T, KB),
+    le_import:export_kb(legalruleml, KB, [text(T)], R0),
+    assertion(\+ get_dict(document, R0, _)),
+    le_import:export_kb(legalruleml, KB, [text(T), partial(true)], R),
+    assertion(get_dict(document, R, _)),
+    findall(L, ( member(X, R.residues), L = X.line ), Ls),
+    assertion(memberchk(21, Ls)),
+    assertion(once(KB:le_table(_, _, _, _, _, _))).     % the program itself keeps it
+
 %   An LE for LPS program's IR has templates only (its rules are its LPS
 %   reading's terms): the exporter still applies, so both IDEs' export menus
 %   (le_import:export_formats/2) offer it.

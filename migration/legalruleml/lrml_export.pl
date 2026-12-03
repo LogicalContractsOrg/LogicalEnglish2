@@ -706,7 +706,10 @@ term_element(G, element('ruleml:Reify', [], [El])) :-          % a sentence as a
     ).
 term_element(T, element('ruleml:Ind', [], [A])) :-
     format(atom(A), '~q', [T]),
-    format(string(N), "a structured value (~w): LegalRuleML could only name it, not state what it is made of", [A]), problem(N).
+    %  shown with its unknowns as A, B, ..., not as _123
+    copy_term(T, T1), numbervars(T1, 0, _),
+    format(string(Shown), '~W', [T1, [numbervars(true), quoted(true)]]),
+    format(string(N), "a structured value (~w): LegalRuleML could only name it, not state what it is made of", [Shown]), problem(N).
 
 %   Variables named in order of appearance, per statement: X1, X2, ...
 var_name(V, N) :-
