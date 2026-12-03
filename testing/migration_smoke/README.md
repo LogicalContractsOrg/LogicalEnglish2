@@ -43,6 +43,58 @@ run takes a few minutes. Run it after a change to a translator, an exporter,
 
 The exit status is 1 when anything failed.
 
+## On the public servers, in a browser: `live.mjs`
+
+`live.mjs` does the same with the editors themselves, driven by Playwright:
+File ▸ Open of each row's file in LE2's editor or LPS2's IDE, LE2's test
+report (Run ▸ Test report) or LPS2's error markers, every format of File ▸
+Export (LPS2: Misc ▸ Export to another system, after Misc ▸ Convert to
+Logical English for an `.lps` program), "Write anyway, with residues" on a
+refusal, and each written file saved with Save… and opened again in LE2's
+editor. It checks what `smoke.py` cannot: the menus and dialogs, the sign-in,
+and the server image (a program the image lacks, a file it does not copy).
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH=0 node testing/migration_smoke/live.mjs              # le2. and lps2.logicalcontracts.com
+PLAYWRIGHT_BROWSERS_PATH=0 node testing/migration_smoke/live.mjs --only dmn,daml --out /tmp/run
+PLAYWRIGHT_BROWSERS_PATH=0 node testing/migration_smoke/live.mjs --le2 http://localhost:3050 --lps2 http://localhost:3060
+```
+
+It uses the editor's Playwright (`editor/node_modules`). It signs in with
+`LIVE_EMAIL` and `LIVE_PASSWORD`, else with the account of the editor's own
+end-to-end tests: on a public server the translators are for signed-in
+visitors. `--out` keeps `results.json`, the written files (`exports/`) and a
+screenshot of each failure. A run of all rows takes about twenty minutes.
+
+Besides the results of `smoke.py`, it reports `REFUSED AGAIN after Write
+anyway`: the refusal offered the button and the partial export was refused
+too, with no reason given for it. That is a failure: a refusal that cannot be
+written in part must say so (`partial_impossible`), at once when it can, and
+then the editors offer no button. When the second refusal does give the
+reason, the result is `impossible, found on trying`: leaving out the parts
+named left a program the target cannot be written from at all (RUML with no
+sentence left to be its root), which only trying could show.
+
+The first run on the public servers (3 December 2026) found, and these were
+fixed:
+
+- The LE2 image had no `lib/` (the LOMO door: `Unknown procedure
+  le_temporal_iso/2`), no PyYAML (the OpenFisca door, and the way back of
+  every OpenFisca export: `No module named 'yaml'`) and no LPS2 (LE2's Drools
+  door: `Unknown procedure drl_parse/3`): `Dockerfile`, `vendor_lps2.sh`,
+  `buildPush.sh`. The image build now checks all three.
+- LPS2's IDE showed an export's refusal as one line in the status bar, with
+  neither its problems nor "Write anyway": the API client throws on a reply
+  with `ok: false` (LPS2 `ui/src/main.js`).
+- A refusal whose problem names no place in the program (RUML's missing root,
+  LOMO's missing provision addresses, every Solidity refusal) offered "Write
+  anyway", which could only be refused again (`le_import.pl` and LPS2's
+  `lps_api.pl` now say so with the first refusal;
+  `testing/test_le_import.pl`, LPS2 `tools/m8a_test.pl`).
+- A partial export left a decision table in the program after removing the
+  rule that binds it, so LegalRuleML refused the table again with no place
+  (`le_import.pl`, erase_removed/1; `migration/legalruleml/test_lrml.pl`).
+
 ## What it reports
 
 For each row of `manifest.tsv`: the program the file became, whether it loads
