@@ -70,6 +70,13 @@ program.le with RESIDUE blocks ──Contract Assistant, mode residue──▶ r
 
 ## 0. Opening another system's file (`le_import.pl`)
 
+**The smoke test of all the doors.** `testing/migration_smoke/` opens one
+small file of each system on running LE2 and LPS2 servers, writes each
+resulting program in every format the server offers, and opens each written
+file again (`python3 testing/migration_smoke/smoke.py`; its README says how to
+start the servers). Run it after a change to a translator, an exporter or this
+module.
+
 `File > Open` in the editor, and the LPS2 IDE's `File > Open` for a `.sol`,
 send a file that is not Logical English to the operation `importForeign`,
 which hands it to the translator registered for it. A translator registers

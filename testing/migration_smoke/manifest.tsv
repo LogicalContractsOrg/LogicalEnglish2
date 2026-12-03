@@ -1,0 +1,28 @@
+# The migration smoke test: one small file of each system (testing/migration_smoke/README.md).
+# Columns (tab-separated): id, system, server (le2 | lps2), file, importer (optional, else the server decides).
+# A file path may start with $LE2 (this repository), $LPS2 (LPS2's) or $LPSPLUS (the private repository).
+# A folder is sent as a zip archive of its contents. A row whose file is missing is skipped, with the reason.
+legalruleml	LegalRuleML	le2	$LE2/examples/migration/legalruleml/ex5_section29new/sources/ex5-section29new-normal.lrml	legalruleml
+scasp	s(CASP) and Prolog	le2	$LE2/examples/migration/scasp/birds/sources/birds.pl	scasp
+blawx	Blawx	le2	$LE2/examples/migration/blawx/bird/sources/bird.yaml	blawx
+epilog	Epilog (a ruleset)	le2	$LE2/testing/migration_smoke/samples/kinship.epilog	epilog
+epilog_game	Epilog (a game)	lps2	$LPS2/examples/migration/epilog/tictactoe/sources/tictactoe.hrf
+l4	L4 (rules)	le2	$LE2/examples/migration/l4/eligibility_rule/sources/eligibility-rule.l4	l4
+l4_contract	L4 (a contract)	lps2	$LPS2/examples/migration/l4/sale_contract/sources/sale-contract.l4
+lomo	LOMO	le2	$LE2/examples/migration/lomo/other/sources/financial-reporting-dir_2013_34-lomo-manual.ttl	lomo
+rulespec	Axiom RuleSpec	le2	$LE2/examples/migration/rulespec/snap/sources/us/policies/usda/snap/fy-2024-cola/maximum-allotments.yaml	rulespec
+openfisca	PolicyEngine and OpenFisca	le2	$LE2/testing/migration_smoke/samples/flat_tax.py	openfisca
+catala	Catala	le2	$LE2/examples/migration/catala/section_132/sources/us_tax_code/section_132.catala_en	catala
+ruml	RUML	le2	$LE2/examples/migration/ruml/spec/4_14_haertefall/sources/haertefall.ruml	ruml
+drools	Drools	lps2	$LPS2/examples/migration/drools/insurance/sources/insurance.drl
+drools_le	Drools (LE2's translator, LE for LPS)	le2	$LPS2/examples/migration/drools/insurance/sources/insurance.drl	drools
+dmn	DMN	le2	$LE2/examples/migration/dmn/tck/0112_ruleorder_hitpolicy_singleinoutcol/sources/0112-ruleOrder-hitpolicy-singleinoutcol.dmn	dmn
+oia	Oracle Intelligent Advisor	le2	$LE2/migration/oia/tests/synthetic_rulebase/rulebase.xml	oia
+spreadsheet	Excel workbooks	le2	$LE2/migration/spreadsheet/testdata/tax.xlsx	spreadsheet
+socotra	Socotra	le2	$LE2/migration/socotra/sources/.cache/product-library/Drone	socotra
+oipa	Oracle Insurance Policy Administration	le2	$LE2/examples/migration/oipa/termlife_grace_check/sources	oipa
+rune	Rune	le2	$LE2/testing/migration_smoke/samples/adult.rosetta	rune
+ponens	Ponens	lps2	$LPS2/examples/migration/ponens/ponens_defaults/sources/policies/approval_before_deploy.json
+solidity	Solidity	lps2	$LPS2/examples/migration/solidity/ownable/sources/RefOwnable.sol
+daml	Daml	lps2	$LPS2/examples/migration/daml/simple_iou/sources/daml/SimpleIou.daml
+miniscript	Bitcoin Miniscript	le2	$LE2/examples/migration/miniscript/liana_inheritance/sources/liana_inheritance.policy	miniscript

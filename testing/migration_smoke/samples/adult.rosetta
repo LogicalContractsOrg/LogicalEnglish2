@@ -1,0 +1,16 @@
+namespace smoke.adult
+version "1"
+
+// A small Rune model written for the migration smoke test (testing/migration_smoke).
+
+type Person:
+    name string (1..1)
+    age int (1..1)
+
+func IsAdult:
+    inputs:
+        person Person (1..1)
+    output:
+        result boolean (1..1)
+    set result:
+        person -> age >= 18
