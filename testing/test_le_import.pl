@@ -180,6 +180,18 @@ test(archive_nobody_reads) :-
     import_upload("other.zip", base64(B64), R, []),
     get_dict(error, R, _).
 
+%   A binary file no translator reads (an .xlsx opened by a visitor who has
+%   not signed in, testing/migration_smoke) is refused with the reason, not
+%   turned into a comment of its bytes (once: a representation error).
+test(binary_file_nobody_reads) :-
+    tmp_file_stream(Bin, S, [extension(bin)]), close(S),
+    zip_of(Bin, ['x/other.txt'-"nothing"]),
+    base64_of_file(Bin, B64),
+    import_upload("book.xyzbin", base64(B64), R, []),
+    get_dict(error, R, M),
+    atomic(M),
+    \+ sub_atom(M, _, _, _, representation_error).
+
 test(file_names_are_names, [fail]) :-
     import_upload("..", text("a => b"), _, []).
 

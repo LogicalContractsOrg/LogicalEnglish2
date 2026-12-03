@@ -239,12 +239,36 @@ import_upload(FileName0, Content, Reply, Options) :-
         ;   Outcome = failed(Why),
             fallback(Id, OutDir, Stem, Input, Title, Why, Reply)
         )
-    ;   Ext == zip
-    ->  no_translator_message(FileName, M),
+    ;   ( Ext == zip ; binary_file(InFile) )
+    ->  %  an archive, a spreadsheet, a Word file: its bytes would make no
+        %  program, not even a comment of its text
+        no_translator_message(FileName, M),
         Reply = _{error: M}
     ;   no_translator_message(FileName, Why),
         keep_originals(Input, OutDir),
         fallback(Id, OutDir, Stem, Input, null, Why, Reply)
+    ).
+
+%!  binary_file(+File) is semidet.
+%
+%   File is not text: a NUL among its first bytes (an archive, a
+%   spreadsheet, a picture). Its text read as UTF-8 is not a comment that
+%   any program can carry: the fallback of such a file once crashed with a
+%   representation error in place of telling the visitor to sign in
+%   (testing/migration_smoke, an .xlsx opened without a sign-in).
+binary_file(File) :-
+    setup_call_cleanup(open(File, read, In, [type(binary)]),
+                       read_some_bytes(In, 8192, Bytes),
+                       close(In)),
+    memberchk(0, Bytes).
+
+read_some_bytes(_, 0, []) :- !.
+read_some_bytes(In, N, Bytes) :-
+    get_byte(In, B),
+    (   B == -1
+    ->  Bytes = []
+    ;   Bytes = [B|Bs], N1 is N - 1,
+        read_some_bytes(In, N1, Bs)
     ).
 
 %!  no_translator_message(+FileName, -Message) is det.
