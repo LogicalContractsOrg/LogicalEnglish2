@@ -263,7 +263,12 @@ provenance_line(L0, L) :-
 %   library's operators, library for its other relations, own otherwise.
 templates(Items, Ts) :-
     findall(t(F, N, Text, Kind),
-            ( ( member(template(F, Text0, _), Items) ; member(fluent(F, Text0, _), Items)
+            ( ( member(template(F, Text0, _), Items) ; member(template(F, Text0), Items)
+              %  a function's template (`the functions are:`, language.md §2.3) states
+              %  facts and conditions as any other: without it an OIPA twin's
+              %  `the grace period days of the plan is 31.` was refused
+              ; member(function(F, Text0, _), Items) ; member(function(F, Text0), Items)
+              ; member(fluent(F, Text0, _), Items)
               ; member(event(F, Text0, _), Items) ; member(action(F, Text0, _), Items)
               ; member(constant(F, Name, _), Items), format(string(Text0), "~w is *a value*", [Name]) ),
               atom_string(Text0, Text), places(Text, N), template_kind(Text, Kind) ), Ts).
@@ -391,6 +396,13 @@ item_statement(_-table(Name, _, _, _), S0-F0, S0-F0) :- !,
     format(string(N), "the decision table ~w: LegalRuleML has no tables (write its rows as rules to export them)", [Name]), problem(W, N).
 item_statement(_, Acc, Acc).
 
+%   Where a cited document is (`the text of D is at "U"`, `D is published at
+%   "U"`): declarations a translator writes for the sources it cites, never
+%   statements, in LE for LPS as in LE (an Epilog game's twin was refused for
+%   its le_text_at/2 fact; testing/migration_smoke).
+source_declaration(le_text_at(_, _)).
+source_declaration(le_published_at(_, _)).
+
 %   Where a fact of the program is: its source (the IR item's options), else
 %   its clause's range, else every clause of its predicate.
 fact_where(_, O, at(S, E)) :- memberchk(source(_, S, E), O), integer(S), !.
@@ -460,15 +472,31 @@ key_of(L, K) :- format(atom(K0), '~w', [L]), atomic_list_concat(Ws, ' ', K0), at
 note_untranslatable(rule(H, B, O)) :-
     (   nb_current(lrml_export_bodies, Bs), member(R-B0, Bs), R =@= rule(H, B, O), R = rule(H, B, O),
         culprit(B0, W0, G)
-    ->  construct_name(G, What),
+    ->  construct_name(G, What0),
         ( W0 == none -> nb_getval(lrml_export_where, W) ; W = W0 )
-    ;   sub_term(X, B), nonvar(X), untranslatable(X, What) -> nb_getval(lrml_export_where, W)
-    ;   conj_list(B, Gs), member(G, Gs), \+ formula_ok(G), callable(G) -> construct_name(G, What), nb_getval(lrml_export_where, W)
-    ;   What = "a construct", nb_getval(lrml_export_where, W)
+    ;   sub_term(X, B), nonvar(X), untranslatable(X, What0) -> nb_getval(lrml_export_where, W)
+    ;   conj_list(B, Gs), member(G, Gs), \+ formula_ok(G), callable(G) -> construct_name(G, What0), nb_getval(lrml_export_where, W)
+    ;   What0 = "a construct", nb_getval(lrml_export_where, W)
     ),
-    ( template_of(H, t(_, _, Text, _)) -> true ; format(string(Text), "~q", [H]) ),
+    (   template_of(H, t(_, _, Text, _))
+    ->  What = What0
+    ;   %  a conclusion with no template of its own: the opposite form of a
+        %  template (`; opposite: *a thing* can not fly`, a strong negation).
+        %  Said in its words, not as the term (`can_not_fly(_9374)`, as an
+        %  s(CASP) twin's refusal once read; testing/migration_smoke).
+        head_words(H, Text),
+        (   What0 == "a construct"
+        ->  What = "a conclusion in the opposite form of a template (a strong negation)"
+        ;   What = What0
+        )
+    ),
     format(string(N), "a rule for \"~w\" uses ~w, which LegalRuleML cannot state", [Text, What]),
     problem(W, N).
+
+head_words(H, Text) :-
+    callable(H), functor(H, F, _), !,
+    atomic_list_concat(Ws, '_', F), atomic_list_concat(Ws, ' ', A), atom_string(A, Text).
+head_words(H, Text) :- format(string(Text), "~p", [H]).
 
 %   culprit(+PositionedFormula, -Where, -Goal): the innermost part that has
 %   no LegalRuleML form: a part whose own parts (those with positions) all
@@ -648,7 +676,8 @@ builtin(G, Rel, [X, Y]) :-
                        (>)-'pred:numeric-greater-than', le_gt-'pred:numeric-greater-than',
                        (>=)-'pred:numeric-greater-than-or-equal', le_ge-'pred:numeric-greater-than-or-equal',
                        (is)-'pred:numeric-equal', le_assign-'pred:numeric-equal', (=:=)-'pred:numeric-equal',
-                       (=)-'pred:equal', (\=)-'pred:not-equal', le_not_equal_to-'pred:not-equal',
+                       (=)-'pred:equal', le_equal_to-'pred:equal',      % `X is equal to Y` (a Catala twin's)
+                       (\=)-'pred:not-equal', le_not_equal_to-'pred:not-equal',
                        is_a-'rdf:type']).                  % `alice is a person`
 
 atom_element(G, element('ruleml:Atom', [], [RelEl|AEs])) :-
@@ -754,7 +783,8 @@ lps_statements(KB, Options, _Items, Stmts, Facts) :-
     b_setval(lrml_export_where, none),
     findall(src(Ls, F), ( nth1(I, Terms, initial_state(Fs)), lps_where(Prov, I), lps_lines(Prov, I, Ls),
                           member(X, Fs), lps_fact_or_problem(X, F) ), Facts0),
-    findall(src(Ls, F), ( nth1(I, Terms, T), timeless_fact(T), lps_where(Prov, I), lps_lines(Prov, I, Ls),
+    findall(src(Ls, F), ( nth1(I, Terms, T), timeless_fact(T), \+ source_declaration(T),
+                          lps_where(Prov, I), lps_lines(Prov, I, Ls),
                           lps_fact_or_problem(T, F) ), Facts1),
     append(Facts0, Facts1, Facts),
     note("LegalRuleML has no time of events (its temporal characteristics tell when a norm is in force, not when a thing occurs): the LPS program's reactive rules are written as obligations of the one who acts, its constraints on actions as prohibitions, its causal laws as constitutive rules from the event to the effect; when each holds is not carried"),

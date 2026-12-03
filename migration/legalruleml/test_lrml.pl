@@ -119,6 +119,103 @@ initially alice owes 10.
     assertion(sub_string(XML, _, _, _, "lrml:Prohibition")),
     assertion(( member(N, Notes), sub_string(N, _, _, _, "no time") )).
 
+%   A twin's declaration of where a cited source is (`the text of D is at
+%   "U"`, le_text_at/2) is not a statement: an LE for LPS program with one
+%   still exports (testing/migration_smoke: an Epilog game was refused).
+test(lps_source_declaration_is_not_a_statement) :-
+    T = "the target language is: lps.
+
+the actions are:
+    *a payer* pays *an amount*.
+
+the fluents are:
+    *a payer* owes *an amount*.
+
+the knowledge base cited includes:
+
+when a payer pays an amount
+then it is not the case that the payer owes the amount.
+
+the text of the contract is at \"sources/contract.txt\".
+
+initially alice owes 10.
+",
+    le_kbs:load_text(T, KB),
+    export_lrml(KB, [text(T)], R),
+    assertion(R = exported(_, _, _, _)).
+
+%   A function's template (`the functions are:`) states facts like any
+%   other template: the OIPA twin's `the grace period days of the plan is
+%   31.` was refused as "a fact LegalRuleML cannot state".
+test(function_facts_are_statements) :-
+    T = "the target language is: prolog.
+
+the functions are:
+    the grace period days of the plan is *a number*.
+
+the templates are:
+    *an activity* is late.
+
+the knowledge base plan includes:
+
+the grace period days of the plan is 31.
+
+an activity is late if
+    the grace period days of the plan is a number N
+    and N > 30.
+",
+    le_kbs:load_text(T, KB),
+    export_lrml(KB, [text(T)], R),
+    assertion(R = exported(_, _, _, _)),
+    R = exported(_, XML, _, _),
+    assertion(sub_string(XML, _, _, _, "lrml:FactualStatement")).
+
+%   A conclusion in the opposite form of a template (an s(CASP) twin's
+%   strong negation) is refused in words: once `can_not_fly(_9374)` and
+%   "a construct" (testing/migration_smoke).
+test(opposite_conclusion_said_in_words) :-
+    T = "the target language is: prolog.
+
+the templates are:
+    *a thing* can fly; opposite: *a thing* can not fly.
+    *a thing* is a penguin.
+
+the knowledge base birds includes:
+
+a thing can not fly if
+    the thing is a penguin.
+",
+    le_kbs:load_text(T, KB),
+    export_lrml(KB, [text(T)], R),
+    (   R = refused(Ps)
+    ->  forall(member(problem(_, M), Ps),
+               ( assertion(\+ re_match("_[0-9]", M)),
+                 assertion(\+ sub_string(M, _, _, _, "a construct")) ))
+    ;   true
+    ).
+
+%   `is equal to` is RIF's pred:equal, as `is not equal to` is pred:not-equal
+%   (a Catala twin's `the case is property` was refused for le_equal_to/2;
+%   testing/migration_smoke).
+test(equal_to_is_pred_equal) :-
+    T = "the target language is: prolog.
+
+the templates are:
+    the kind of *a case* is *a kind*.
+    *a case* is property.
+
+the knowledge base kinds includes:
+
+a case is property if
+    the kind of the case is a kind K
+    and K is equal to goods.
+",
+    le_kbs:load_text(T, KB),
+    export_lrml(KB, [text(T)], R),
+    assertion(R = exported(_, _, _, _)),
+    R = exported(_, XML, _, _),
+    assertion(sub_string(XML, _, _, _, "pred:equal")).
+
 %   What LegalRuleML cannot state refuses the export, each with its line:
 %   bank_transfer's constraints relate two actions.
 test(lps_refused_with_lines) :-
