@@ -20,6 +20,11 @@ You do not need an account, and you do not have to install software. When the
 licence of the other system does not let us publish the twin, the page tells you.
 Then the video shows the twin when it runs.
 
+The [map of the systems](/docs/user/integrations/systems-map.html) shows the
+twenty-one systems and the ideas that they share, for example exceptions, decision
+tables and obligations. Click a system on the map to see its ideas and its result,
+with links to its guide and to a twin.
+
 The organisations that make these systems did not write, examine or approve the
 translators or the twins. The names of the systems are the trademarks of their
 owners.
@@ -131,6 +136,8 @@ its source before you rely on it.
 
 ## See also
 
+- [The map of the systems](/docs/user/integrations/systems-map.html): the ideas that
+  the twenty-one systems share, on a map that you can move and zoom.
 - [Other systems: importing and exporting](/docs/user/integrations/index): how the
   translators work, and the guide to each system.
 - [Signing in, and what a licence adds](/docs/user/guide/accounts).

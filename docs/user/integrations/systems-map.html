@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule Systems Map</title>
+<meta name="description" content="The twenty-one rule systems that Logical English reads, and the ideas they share: an interactive map with links to the guide of each system.">
+<style>
+:root {
+    --bg0: #0b1530; --bg1: #13244d; --ink: #e8eefb; --muted: #9fb0d0; --faint: #5d6f96;
+    --line: rgba(160, 185, 235, 0.16); --panel: rgba(14, 26, 58, 0.94); --panel-edge: rgba(160, 185, 235, 0.22);
+    --amber: #f2b347; --amber-soft: rgba(242, 179, 71, 0.18);
+    --fam1: #7fb2ff; --fam2: #6fdca0; --fam3: #f08ccf; --fam4: #ffb070; --fam5: #b9a2ff;
+    --mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:root[data-theme="light"] {
+    --bg0: #f3f6fc; --bg1: #dfe7f6; --ink: #1d2433; --muted: #4f5b73; --faint: #8a97b2;
+    --line: rgba(35, 62, 115, 0.16); --panel: rgba(255, 255, 255, 0.96); --panel-edge: rgba(35, 62, 115, 0.2);
+    --amber: #b86e00; --amber-soft: rgba(199, 125, 10, 0.14);
+    --fam1: #2f6fd6; --fam2: #1f9a5a; --fam3: #c23d93; --fam4: #c8650f; --fam5: #6e4fd6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+    background: radial-gradient(ellipse at 50% 45%, var(--bg1) 0%, var(--bg0) 70%) fixed, var(--bg0);
+    color: var(--ink); font: 15px/1.5 var(--sans); overflow: hidden;
+}
+a { color: var(--amber); }
+header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 5; padding: 14px 20px 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    background: linear-gradient(var(--bg0), transparent); pointer-events: none;
+}
+header > * { pointer-events: auto; }
+h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: .01em; }
+h1 small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.spacer { flex: 1; }
+.seg { display: inline-flex; border: 1px solid var(--panel-edge); border-radius: 999px; overflow: hidden; }
+.seg button, .chip, .tool {
+    font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 0; cursor: pointer;
+}
+.seg button { padding: 5px 14px; }
+.seg button[aria-pressed="true"] { background: var(--amber); color: #1b1400; font-weight: 600; }
+.tool { border: 1px solid var(--panel-edge); border-radius: 999px; padding: 5px 12px; }
+.tool:hover, .chip:hover { border-color: var(--amber); }
+#legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--panel-edge); border-radius: 999px; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chip[aria-pressed="false"] { opacity: .38; }
+#stage { position: fixed; inset: 0; }
+svg#map { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+svg#map.dragging { cursor: grabbing; }
+.edge { stroke: var(--line); fill: none; transition: stroke .2s, stroke-opacity .2s; }
+.edge.w2 { stroke-width: 2.2; }
+.edge.w1 { stroke-width: 1; stroke-dasharray: 3 4; }
+.node { cursor: pointer; outline: none; }
+.node:focus-visible .halo { stroke-opacity: .6; }
+.node text { fill: var(--ink); font-size: 12.5px; paint-order: stroke; stroke: var(--bg0); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.node.feat text { font-size: 14px; font-weight: 700; fill: var(--amber); }
+.node .halo { fill: none; stroke-width: 10; stroke-opacity: 0; transition: stroke-opacity .2s; }
+.node:hover .halo, .node.sel .halo { stroke-opacity: .35; }
+.dim .edge:not(.hot) { stroke-opacity: .12; }
+.dim .node:not(.hot) { opacity: .16; }
+.edge.hot { stroke: var(--amber); stroke-opacity: .9; }
+.hidden { display: none; }
+#matrix { position: fixed; inset: 0; overflow: auto; padding: 110px 20px 40px; }
+#matrix table { border-collapse: separate; border-spacing: 0; margin: 0 auto; }
+#matrix th, #matrix td { padding: 0; }
+#matrix thead th { height: 120px; vertical-align: bottom; position: sticky; top: 0; }
+#matrix thead th div { transform: rotate(-50deg); transform-origin: 14px 100%; width: 28px; white-space: nowrap; font-size: 13px; color: var(--amber); font-weight: 600; cursor: pointer; }
+#matrix tbody th { text-align: right; font-weight: 400; padding-right: 12px; white-space: nowrap; font-size: 13.5px; cursor: pointer; }
+#matrix tbody th i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 8px; }
+#matrix tr.famrow th { text-align: left; padding: 14px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); cursor: default; }
+#matrix td.cell { width: 40px; height: 30px; text-align: center; }
+#matrix td.cell span { display: inline-block; border-radius: 50%; vertical-align: middle; }
+#matrix td.cell span.v2 { width: 16px; height: 16px; background: currentColor; }
+#matrix td.cell span.v1 { width: 12px; height: 12px; border: 2px solid currentColor; }
+#matrix tbody tr:hover th, #matrix tbody tr:hover td { background: var(--amber-soft); }
+#matrix td.col-hot { background: var(--amber-soft); }
+#panel {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); z-index: 8;
+    background: var(--panel); border-left: 1px solid var(--panel-edge); backdrop-filter: blur(8px);
+    transform: translateX(105%); transition: transform .28s ease; overflow-y: auto; padding: 22px 22px 40px;
+}
+#panel.open { transform: none; }
+#panel .close { position: absolute; top: 10px; right: 12px; font-size: 22px; background: none; border: 0; color: var(--muted); cursor: pointer; }
+#panel h2 { margin: 0 32px 2px 0; font-size: 22px; }
+#panel .fam { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+#panel p { margin: 10px 0; }
+#panel .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 13.5px; margin: 12px 0; }
+#panel .facts dt { color: var(--muted); }
+#panel .facts dd { margin: 0; }
+#panel .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+#panel .links a { text-decoration: none; border: 1px solid var(--amber); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; }
+#panel .links a.main { background: var(--amber); color: #1b1400; font-weight: 600; }
+#panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 6px; }
+#panel ul { list-style: none; padding: 0; margin: 0; }
+#panel li { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 14px; cursor: pointer; }
+#panel li b { color: var(--amber); font-weight: 600; }
+#panel li small { display: block; color: var(--muted); }
+#panel li .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+#hint { position: fixed; left: 20px; bottom: 14px; color: var(--faint); font-size: 12.5px; z-index: 4; }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 8px; padding: 6px 10px; font-size: 13px; max-width: 300px; display: none; }
+@media (max-width: 700px) {
+    header { padding: 10px 16px; }
+    h1 small { display: none; }
+    #panel { top: auto; height: 62vh; width: 100vw; border-left: 0; border-top: 1px solid var(--panel-edge); transform: translateY(105%); border-radius: 14px 14px 0 0; }
+    #hint { display: none; }
+    #matrix { padding-top: 150px; }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>Twenty-one rule systems, one readable language
+        <small>Each dot is a system that Logical English reads. Each amber star is an idea that the systems share.</small></h1>
+    <div class="spacer"></div>
+    <div class="seg" role="group" aria-label="View">
+        <button id="vMap" aria-pressed="true">Map</button>
+        <button id="vMatrix" aria-pressed="false">Table</button>
+    </div>
+    <button class="tool" id="fit" title="Show all of the map">Fit</button>
+    <button class="tool" id="theme" title="Light or dark">◐</button>
+    <a class="tool" style="text-decoration:none" href="/docs/user/integrations/gallery" title="The Migration Gallery: the result of each system, with a link to its twin and its video">Gallery</a>
+    <div id="legend" style="flex-basis:100%"></div>
+</header>
+<div id="stage"><svg id="map" aria-label="Map of the rule systems and their shared ideas"><g id="vp"><g id="edges"></g><g id="nodes"></g></g></svg></div>
+<div id="matrix" class="hidden"></div>
+<aside id="panel" aria-live="polite"><button class="close" aria-label="Close">×</button><div id="pbody"></div></aside>
+<div id="tip"></div>
+<div id="hint">Drag to move · scroll or pinch to zoom · click a dot or a star · Esc closes</div>
+
+<script>
+/* ---------------- The data ----------------
+   Sources: docs/user/integrations/gallery.md (results, links, videos), the guide of each system
+   and the README of each translator in migration/. A feature is rated 2 (central to the system),
+   1 (present) or absent. */
+const LE2 = 'https://le2.logicalcontracts.com', LPS2 = 'https://lps2.logicalcontracts.com';
+/*DATA-BEGIN*/
+const FAMILIES = [{"id": "legal", "name": "Legal and academic formalisms", "color": "fam1"}, {"id": "rac", "name": "Rules as Code", "color": "fam2"}, {"id": "dec", "name": "Decision management", "color": "fam3"}, {"id": "ind", "name": "Industry, finance, compliance", "color": "fam4"}, {"id": "led", "name": "Ledgers and contracts", "color": "fam5"}];
+const FEATURES = [
+ {
+  "id": "exceptions",
+  "name": "Exceptions and priorities",
+  "short": "Exceptions",
+  "desc": "A rule can give way to another rule: an exception, an override, a priority or a default.",
+  "le": "A rule says \"it is not the case that\" the exception holds; an override becomes such a condition."
+ },
+ {
+  "id": "deontic",
+  "name": "Obligations and permissions",
+  "short": "Obligations",
+  "desc": "Who must, who may, and who must not do something, and what happens when a duty is broken.",
+  "le": "Templates such as \"a party is obliged that…\", with \"violated\" and \"in breach\" from the library deontic.le."
+ },
+ {
+  "id": "arith",
+  "name": "Amounts and formulas",
+  "short": "Amounts",
+  "desc": "Calculations with numbers and money: sums, rates, rounding, minimum and maximum.",
+  "le": "Each step of a calculation is a sentence, for example \"N = Q + T * R\", so that an explanation can show it."
+ },
+ {
+  "id": "tables",
+  "name": "Decision tables",
+  "short": "Tables",
+  "desc": "A table where each row gives an answer for a range of inputs, with a rule to choose among the rows that match.",
+  "le": "A table stays a table: \"the table approval is, with all matches:\"."
+ },
+ {
+  "id": "time",
+  "name": "Dates and periods",
+  "short": "Time",
+  "desc": "Dates, deadlines, durations, and versions of a rule that are in force from a date.",
+  "le": "Dates are values; a version in force from a date is a condition on the date of the calculation; deadlines run in LE for LPS."
+ },
+ {
+  "id": "events",
+  "name": "Events and change",
+  "short": "Events",
+  "desc": "Actions that change the state of the world: a transaction, a move, a payment, a new fact.",
+  "le": "LE for LPS: \"when an event happens then a fact starts or stops\" (a causal law), run in LPS2."
+ },
+ {
+  "id": "unknown",
+  "name": "Unknowns and negation",
+  "short": "Unknowns",
+  "desc": "What to do when a fact is false, missing or unknown: negation, missing values, three answers instead of two.",
+  "le": "\"it is not the case that…\" is negation as failure; a missing value is false unless the twin says otherwise."
+ },
+ {
+  "id": "aggr",
+  "name": "Counts and totals",
+  "short": "Totals",
+  "desc": "A count, a sum, a minimum or a threshold over a set of things, for example 2 signatures of 3.",
+  "le": "\"a number N is the count of each K such that…\" and the sum of each…."
+ },
+ {
+  "id": "types",
+  "name": "Types and records",
+  "short": "Records",
+  "desc": "Kinds of things and their fields: a household, a trade, a policy and its parts.",
+  "le": "Templates name the things and their parts; the fields of a record become sentences."
+ },
+ {
+  "id": "legal",
+  "name": "Links to the legal text",
+  "short": "Legal text",
+  "desc": "Each rule points to the article, section or document it comes from, or sits beside its words.",
+  "le": "\"rule x with provenance … at section 3:\" keeps the link; File ▸ Show the Original shows the source."
+ },
+ {
+  "id": "parties",
+  "name": "Parties and roles",
+  "short": "Parties",
+  "desc": "Who acts and who has authority: signatories, owners, keys, the parties of a contract.",
+  "le": "Parties are things in the sentences; who may act becomes a constraint: \"it must not be true that…\"."
+ }
+];
+const SYSTEMS = [
+ {
+  "id": "legalruleml",
+  "name": "LegalRuleML",
+  "short": "LegalRuleML",
+  "fam": "legal",
+  "blurb": "An international standard for writing legal rules in XML, including who must, may or must not do what, and what overrides what.",
+  "paradigm": "Legal rules with duties and exceptions",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "SPINdle, the defeasible logic reasoner that tested the standard, on a theory written from each example: 68 of 68 answers in 7 examples · both ways",
+  "answers": 68,
+  "guide": "/docs/user/integrations/legalruleml",
+  "open": "/editor/index.html?example=migration/legalruleml/ex5_section29new/ex5_section29new",
+  "video": "https://www.youtube.com/watch?v=oPdimQmfE4M",
+  "private": null,
+  "tests": null,
+  "f": {
+   "exceptions": [
+    2,
+    "Override, defeasible strength, defeaters become guards"
+   ],
+   "deontic": [
+    2,
+    "obligations, permissions, prohibitions, violations, reparations"
+   ],
+   "arith": [
+    1,
+    "RIF numeric built-ins on the way back"
+   ],
+   "time": [
+    1,
+    "TemporalCharacteristics: start and end of a status"
+   ],
+   "unknown": [
+    1,
+    "Naf and Neg, kept distinct"
+   ],
+   "legal": [
+    2,
+    "LegalSources, Associations, Context: rule cites source"
+   ],
+   "parties": [
+    1,
+    "Bearer of a duty; Authority, Jurisdiction (as comments)"
+   ]
+  }
+ },
+ {
+  "id": "s-casp-and-prolog",
+  "name": "s(CASP) and Prolog",
+  "short": "s(CASP) · Prolog",
+  "fam": "legal",
+  "blurb": "A logic programming language that gives answers with their justification and can reason with unknown facts, assumptions and explicit \"not\".",
+  "paradigm": "A logic program",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "s(CASP) itself: 21 of 21 answers, 2 more waiting · both ways: 93 LE examples written as s(CASP) and read again, 87 give the same program",
+  "answers": 21,
+  "guide": "/docs/user/integrations/scasp",
+  "open": "/editor/index.html?example=migration/scasp/loanwithcure/loanwithcure",
+  "video": "https://www.youtube.com/watch?v=BI6TJf6TVHk",
+  "private": null,
+  "tests": "the ?- queries became scenarios with s(CASP)'s answers",
+  "f": {
+   "exceptions": [
+    1,
+    "\"abnormal\" pattern; defaults via negation as failure"
+   ],
+   "arith": [
+    1,
+    "constraint comparisons #>, #="
+   ],
+   "time": [
+    1,
+    "LE1 dates as Unix time, is_days_after"
+   ],
+   "unknown": [
+    2,
+    "classical -p, not p, constructive negation, abducibles"
+   ]
+  }
+ },
+ {
+  "id": "blawx",
+  "name": "Blawx",
+  "short": "Blawx",
+  "fam": "legal",
+  "blurb": "A visual tool where you paste a law, then encode each section with drag-and-drop blocks and test the answers.",
+  "paradigm": "A logic program",
+  "dir": "into",
+  "target": "Logical English",
+  "checked": "the reasoner of Blawx v1 (its s(CASP) program, run with the s(CASP) library of SWI-Prolog): 163 of 163 answers in 15 projects",
+  "answers": 163,
+  "guide": "/docs/user/integrations/blawx",
+  "open": "/editor/index.html?example=migration/blawx/rps/rps",
+  "video": "https://www.youtube.com/watch?v=_CdWVsLthhk",
+  "private": null,
+  "tests": "project tests became scenarios with Blawx's answers",
+  "f": {
+   "exceptions": [
+    2,
+    "sections override sections; blawx_defeated, according_to"
+   ],
+   "arith": [
+    1,
+    "numerical constraints, date arithmetic"
+   ],
+   "time": [
+    1,
+    "dates, durations; blawx_as_of/becomes events kept as residue"
+   ],
+   "events": [
+    1,
+    "blawx_becomes, initially, ultimately (residue)"
+   ],
+   "unknown": [
+    2,
+    "s(CASP): classical negation, abducibles in tests"
+   ],
+   "aggr": [
+    1,
+    "findall over lists (residue)"
+   ],
+   "types": [
+    2,
+    "categories, attributes, relationships, objects"
+   ],
+   "legal": [
+    2,
+    "Act text in the project; each rule cites its section"
+   ]
+  }
+ },
+ {
+  "id": "epilog",
+  "name": "Epilog",
+  "short": "Epilog",
+  "fam": "legal",
+  "blurb": "A teaching language from Stanford that keeps facts, rules that derive facts, and actions that change the facts apart.",
+  "paradigm": "A logic program",
+  "dir": "into",
+  "target": "Logical English, and Logical English for LPS",
+  "checked": "EpilogJS: 21 of 21 query answers in 6 rulesets; 71 of 75 games and 2 programs with operations end in the state of EpilogJS",
+  "answers": 92,
+  "guide": "/docs/user/integrations/epilog",
+  "open": "/editor/index.html?example=migration/epilog/kinship/kinship",
+  "video": "https://www.youtube.com/watch?v=hqGWqiyA4So",
+  "private": null,
+  "tests": null,
+  "f": {
+   "arith": [
+    1,
+    "evaluate(plus(…)), min/max"
+   ],
+   "events": [
+    2,
+    "operations a :: cond ==> effects change the data"
+   ],
+   "unknown": [
+    1,
+    "~p negation as failure, stratified"
+   ],
+   "aggr": [
+    1,
+    "countofall"
+   ],
+   "parties": [
+    1,
+    "game roles, control(R), legal moves"
+   ]
+  }
+ },
+ {
+  "id": "l4",
+  "name": "L4",
+  "short": "L4",
+  "fam": "legal",
+  "blurb": "A typed language from Singapore for writing laws and contracts so that they read like legal text and can be run and checked.",
+  "paradigm": "Calculations",
+  "dir": "into",
+  "target": "Logical English, and Logical English for LPS",
+  "checked": "the evaluator of L4 (April 2026): 621 of 621 rule answers; contracts in LE for LPS: 87 of 95 runs end where L4 ends",
+  "answers": 708,
+  "guide": "/docs/user/integrations/l4",
+  "open": "/editor/index.html?example=migration/l4/british_citizen_act/british_citizen_act",
+  "video": "https://www.youtube.com/watch?v=Rb0rHYy1Ys8",
+  "private": null,
+  "tests": "#EVAL/#TRACE became scenarios and runs",
+  "f": {
+   "exceptions": [
+    1,
+    "UNLESS; IF/THEN/ELSE, CONSIDER cascades"
+   ],
+   "deontic": [
+    2,
+    "DEONTIC contracts: MUST/MAY/SHANT, HENCE/LEST, breach"
+   ],
+   "arith": [
+    1,
+    "arithmetic, MODULO, sum, TRUNC"
+   ],
+   "time": [
+    2,
+    "WITHIN deadlines, day dates (daydate), traces AT day"
+   ],
+   "events": [
+    2,
+    "#TRACE party actions drive contract state (LPS)"
+   ],
+   "unknown": [
+    1,
+    "NOT; MAYBE values"
+   ],
+   "aggr": [
+    1,
+    "sum, length, all/any over lists"
+   ],
+   "types": [
+    2,
+    "typed functions, records (DECLARE … HAS), choices (IS ONE OF)"
+   ],
+   "legal": [
+    1,
+    "§ sections, @ref citations"
+   ],
+   "parties": [
+    2,
+    "PARTY who must act; breach BY a party"
+   ]
+  }
+ },
+ {
+  "id": "lomo",
+  "name": "LOMO",
+  "short": "LOMO",
+  "fam": "legal",
+  "blurb": "A vocabulary of the European institutions that describes, for each rule of EU law, who must do what, by when, and where it is written.",
+  "paradigm": "A description of the rules of a law",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "LOMO's own 7 search queries (rdflib): the same 1,977 rows, 131 of 131 files; its validity rules (pySHACL): the same 166 results · both ways: 131 of 131",
+  "answers": 1977,
+  "guide": "/docs/user/integrations/lomo",
+  "open": "/editor/index.html?example=migration/lomo/other/financial_reporting_dir_2013_34_lomo_manual&query=obligations",
+  "video": "https://youtu.be/7vOGJLsDIlQ",
+  "private": null,
+  "tests": null,
+  "f": {
+   "exceptions": [
+    1,
+    "derogations (a rule that makes an exception to another)"
+   ],
+   "deontic": [
+    2,
+    "modality: obligation, permission, prohibition, right"
+   ],
+   "time": [
+    2,
+    "deadlines, durations (P12M), triggers, validity periods"
+   ],
+   "events": [
+    1,
+    "actions, steps with hasNext; duties through time in LPS"
+   ],
+   "unknown": [
+    1,
+    "open-world RDF: a description has no conditions"
+   ],
+   "types": [
+    2,
+    "an ontology: rule, action, agent, role, result classes"
+   ],
+   "legal": [
+    2,
+    "ELI address and exact words of each provision"
+   ],
+   "parties": [
+    2,
+    "agents with roles: addresser, addressee, beneficiary"
+   ]
+  }
+ },
+ {
+  "id": "axiom-rulespec",
+  "name": "Axiom RuleSpec",
+  "short": "RuleSpec",
+  "fam": "rac",
+  "blurb": "Publishes United States benefit and tax law as small data files, one per provision, that compute amounts and eligibility.",
+  "paradigm": "Calculations",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "the engine of Axiom: 788 of 788 answers in 40 programs · both ways: written back, 38 of 40 pass on Axiom, 2 refused with the reasons",
+  "answers": 788,
+  "guide": "/docs/user/integrations/rulespec",
+  "open": "/editor/index.html?example=migration/rulespec/snap/us_policies_usda_snap_fy_2024_cola_maximum_allotments",
+  "video": "https://youtu.be/lEL4jQ1CThE",
+  "private": null,
+  "tests": "companion .test.yaml per provision became scenarios",
+  "f": {
+   "arith": [
+    2,
+    "formula expressions over Money, Rate; min/max"
+   ],
+   "tables": [
+    1,
+    "indexed_by parameter tables (allotment by household size)"
+   ],
+   "time": [
+    2,
+    "every rule has dated versions with effective_from"
+   ],
+   "unknown": [
+    1,
+    "missing input stops engine; LE reads it as false"
+   ],
+   "aggr": [
+    1,
+    "sum, count_where, sum_where over relations"
+   ],
+   "types": [
+    1,
+    "entity: Household, dtype, unit, derived relations"
+   ],
+   "legal": [
+    2,
+    "source, citation paths, proof atoms per value"
+   ]
+  }
+ },
+ {
+  "id": "policyengine-and-openfisca",
+  "name": "PolicyEngine and OpenFisca",
+  "short": "OpenFisca",
+  "fam": "rac",
+  "blurb": "Writes a country's taxes and benefits as Python formulas, to calculate what each household pays and receives.",
+  "paradigm": "Calculations",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "the engines of the models: 719 of 774 test answers in 6 programmes of 3 models (the 55 differences are in the ledgers); French income tax 2,286 of 2,302 · twins private (AGPL)",
+  "answers": 3076,
+  "guide": "/docs/user/integrations/openfisca",
+  "open": null,
+  "video": "https://www.youtube.com/watch?v=WgYGTqR1GJE",
+  "private": "Not published: the licence of the models (AGPL-3.0) would apply to the twins.",
+  "tests": "YAML test files became scenarios",
+  "f": {
+   "arith": [
+    2,
+    "formulas over amounts, rounding, max_/min_"
+   ],
+   "tables": [
+    1,
+    "parameter tables by state/size; bracketed tax scales"
+   ],
+   "time": [
+    2,
+    "dated parameters, formula_2016_12 versions, month/year periods"
+   ],
+   "unknown": [
+    1,
+    "inputs with default values (e.g. takes up benefit)"
+   ],
+   "aggr": [
+    2,
+    "household.sum, any, counts over group members"
+   ],
+   "types": [
+    2,
+    "entities Person/Household, group roles, enums"
+   ],
+   "legal": [
+    1,
+    "variable label and reference URL cited per rule"
+   ]
+  }
+ },
+ {
+  "id": "catala",
+  "name": "Catala",
+  "short": "Catala",
+  "fam": "rac",
+  "blurb": "A programming language for laws: each article of the law sits beside the code that says what it computes.",
+  "paradigm": "Calculations",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "the interpreter of Catala: 129 of 129 in 9 programs, 15 more waiting · both ways: 4 programs written back, 42 of 42 tests pass, 2 refused",
+  "answers": 129,
+  "guide": "/docs/user/integrations/catala",
+  "open": "/editor/index.html?example=migration/catala/smic/smic",
+  "video": "https://www.youtube.com/watch?v=GEm6ybIKyWM",
+  "private": null,
+  "tests": "test scopes with assertions became scenarios",
+  "f": {
+   "exceptions": [
+    2,
+    "default logic: exception definitions, conflicts are errors"
+   ],
+   "arith": [
+    2,
+    "money, decimals, percentages; rounding to the cent"
+   ],
+   "time": [
+    2,
+    "dates, durations, amounts by date ranges (SMIC, BMAF)"
+   ],
+   "unknown": [
+    1,
+    "empty/conflicting definitions raise errors, not false"
+   ],
+   "aggr": [
+    1,
+    "sums over lists; folds left as residue"
+   ],
+   "types": [
+    2,
+    "scopes with inputs/outputs, structures, enumerations"
+   ],
+   "legal": [
+    2,
+    "literate: code beneath the article it translates"
+   ]
+  }
+ },
+ {
+  "id": "ruml",
+  "name": "RUML",
+  "short": "RUML",
+  "fam": "rac",
+  "blurb": "Draws a law's decision as a tree of yes-or-no questions, each answered from its children or from the case's data.",
+  "paradigm": "A decision model",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "RUML's 103 evaluation tests and generated cases: 3,508 of 3,508 in 80 rulemaps · both ways: 80 of 80 rulemaps give the same results",
+  "answers": 3508,
+  "guide": "/docs/user/integrations/ruml",
+  "open": "/editor/index.html?example=migration/ruml/spec/4_14_haertefall/4_14_haertefall",
+  "video": "https://youtu.be/3pDlUJKa1jI",
+  "private": null,
+  "tests": "103 evaluation tests of the specification",
+  "f": {
+   "arith": [
+    1,
+    "JSONata comparisons on leaves, computed data points"
+   ],
+   "time": [
+    1,
+    "validFrom, status: inForce version metadata"
+   ],
+   "unknown": [
+    2,
+    "three answers: true, false, undefined (missing values)"
+   ],
+   "aggr": [
+    1,
+    "$count($children[...]) thresholds on DELEGATED nodes"
+   ],
+   "types": [
+    1,
+    "typed data points; sets of members (e.g. guarantors)"
+   ],
+   "legal": [
+    2,
+    "ruml:text-reference to law texts, Akoma Ntoso"
+   ]
+  }
+ },
+ {
+  "id": "drools",
+  "name": "Drools",
+  "short": "Drools",
+  "fam": "dec",
+  "blurb": "Business rules that watch a store of facts and, when a pattern matches, add, change or remove facts.",
+  "paradigm": "Production rules: rules that react to facts",
+  "dir": "into",
+  "target": "Logical English, and Logical English for LPS",
+  "checked": "a session of Drools 10.2: 5 of 5 small rule bases end with the same working memory as Drools · the Java code in the rules is not translated",
+  "answers": 5,
+  "guide": "https://lps2.logicalcontracts.com/docs/user/integrations/drools",
+  "open": "https://lps2.logicalcontracts.com/ide?example=migration/drools/insurance/insurance.le",
+  "video": "https://www.youtube.com/watch?v=sdb3BJdb5jE",
+  "private": null,
+  "tests": null,
+  "f": {
+   "exceptions": [
+    1,
+    "salience priorities; kept as comment, approximated"
+   ],
+   "arith": [
+    1,
+    "Java expressions in constraints and consequences"
+   ],
+   "time": [
+    1,
+    "timer, calendars, date-effective exist; not translated"
+   ],
+   "events": [
+    2,
+    "working memory insert/modify/retract become events"
+   ],
+   "unknown": [
+    1,
+    "not Policy(...) patterns, closed working memory"
+   ],
+   "aggr": [
+    1,
+    "accumulate( …; sum(...) ) becomes aggregate sentence"
+   ],
+   "types": [
+    2,
+    "declare fact types, Java objects with fields"
+   ]
+  }
+ },
+ {
+  "id": "dmn",
+  "name": "DMN",
+  "short": "DMN",
+  "fam": "dec",
+  "blurb": "A standard way to write business decisions as connected decision tables and formulas, so that many different engines can run them.",
+  "paradigm": "A decision model",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "the expected results of the DMN TCK: 138 of 138; Benefit Decision Toolkit 195 of 195; Dutch RONL models 399 of 399 on Camunda 7 and Drools · both ways: 422 of 424 TCK cases on Drools",
+  "answers": 732,
+  "guide": "/docs/user/integrations/dmn",
+  "open": "/editor/index.html?example=migration/dmn/bdt/homestead_exemption/homestead_exemption",
+  "video": "https://www.youtube.com/watch?v=CiCwgb599Tk",
+  "private": null,
+  "tests": "TCK test files become scenarios",
+  "f": {
+   "exceptions": [
+    1,
+    "hit policies FIRST, PRIORITY, RULE ORDER choose among rows"
+   ],
+   "arith": [
+    1,
+    "FEEL arithmetic, exact decimals, decimal() rounding"
+   ],
+   "tables": [
+    2,
+    "decision tables with hit policies: the core of DMN"
+   ],
+   "time": [
+    1,
+    "FEEL dates, durations of years and months"
+   ],
+   "unknown": [
+    1,
+    "FEEL null: three-valued logic kept by the twin"
+   ],
+   "aggr": [
+    1,
+    "COLLECT with SUM, COUNT, MIN, MAX"
+   ],
+   "types": [
+    1,
+    "item definitions: structures, lists, typed inputs"
+   ]
+  }
+ },
+ {
+  "id": "oracle-intelligent-advisor",
+  "name": "Oracle Intelligent Advisor",
+  "short": "Oracle Intelligent Advisor",
+  "fam": "dec",
+  "blurb": "Oracle's product for writing eligibility and entitlement rules in Word and Excel, then using them to interview people and decide their cases.",
+  "paradigm": "Rules in the words of a policy document",
+  "dir": "into",
+  "target": "Logical English",
+  "checked": "the projects' own tests: 475 of 476 in the 2 public projects with test files; the one difference is OIA's unknown, read as false · twins private",
+  "answers": 476,
+  "guide": "/docs/user/integrations/oia",
+  "open": null,
+  "video": "https://www.youtube.com/watch?v=i4qEYqAnvUs",
+  "private": "Not published: the projects state no licence.",
+  "tests": "Excel test cases become scenarios",
+  "f": {
+   "exceptions": [
+    1,
+    "automatic \"otherwise false\"; rule tables with first match, Else row"
+   ],
+   "arith": [
+    1,
+    "value conclusions (fee = price * 0.07), Round, Minimum"
+   ],
+   "tables": [
+    1,
+    "rule tables become first-match decision tables"
+   ],
+   "time": [
+    1,
+    "add-months, current-date; change points left as residue"
+   ],
+   "unknown": [
+    2,
+    "unknown and uncertain values; the one test difference"
+   ],
+   "aggr": [
+    1,
+    "InstanceCount, InstanceSum over entity instances"
+   ],
+   "types": [
+    1,
+    "entities, relationships, roles (\"the Father\", \"the claim\")"
+   ],
+   "legal": [
+    2,
+    "rules written in Word, [s 40-75] citations per line"
+   ]
+  }
+ },
+ {
+  "id": "excel-workbooks",
+  "name": "Excel workbooks",
+  "short": "Excel",
+  "fam": "dec",
+  "blurb": "Workbooks of cells and formulas that agencies and firms publish as calculators, such as tax, benefit or rebate worksheets.",
+  "paradigm": "A spreadsheet",
+  "dir": "into",
+  "target": "Logical English",
+  "checked": "the values Excel saved, and new cases calculated by Formualizer: 2,588 values in 7 workbooks agree, 484 more waiting; this published workbook 854 of 854",
+  "answers": 2588,
+  "guide": "/docs/user/integrations/spreadsheets",
+  "open": "/editor/index.html?example=migration/spreadsheet/cms_mlr/cms_mlr",
+  "video": "https://www.youtube.com/watch?v=cVKjigqVvlo",
+  "private": null,
+  "tests": "saved values and publishers' worked examples serve as tests",
+  "f": {
+   "arith": [
+    2,
+    "formulas: SUM, ROUND, MIN, MAX, IF"
+   ],
+   "tables": [
+    1,
+    "VLOOKUP/INDEX-MATCH ranges become (banded) decision tables"
+   ],
+   "time": [
+    1,
+    "EDATE, YEAR, MONTH, date cells"
+   ],
+   "unknown": [
+    1,
+    "error values (#N/A) give no answer; empty cell is 0"
+   ],
+   "aggr": [
+    1,
+    "SUM, SUMIF, COUNTIF over ranges"
+   ]
+  }
+ },
+ {
+  "id": "socotra",
+  "name": "Socotra",
+  "short": "Socotra",
+  "fam": "ind",
+  "blurb": "A cloud platform for insurance companies, where each insurance product is set up as fields, rate tables and small pricing scripts.",
+  "paradigm": "The configuration of a product",
+  "dir": "into",
+  "target": "Logical English",
+  "checked": "the Liquid scripts of the products, run by a separate Liquid interpreter on generated quotes: 992 of 992, 100 more waiting, 17 products · twins private",
+  "answers": 992,
+  "guide": "/docs/user/integrations/socotra",
+  "open": null,
+  "video": "https://www.youtube.com/watch?v=bNIW68EFP2c",
+  "private": "Not published: the product library states no licence.",
+  "tests": null,
+  "f": {
+   "exceptions": [
+    1,
+    "later underwriting decision replaces earlier: provisional cascade"
+   ],
+   "arith": [
+    2,
+    "premiums, commissions, taxes, fees; Liquid rounding"
+   ],
+   "tables": [
+    2,
+    "carrier's CSV rate tables, looked up by key"
+   ],
+   "time": [
+    1,
+    "only year of a date; date arithmetic left as residue"
+   ],
+   "unknown": [
+    1,
+    "nil counts as 0; missing table row gives 0"
+   ],
+   "aggr": [
+    1,
+    "gross premium sums over exposures and perils"
+   ],
+   "types": [
+    2,
+    "policy, exposures, perils and their fields in JSON"
+   ]
+  }
+ },
+ {
+  "id": "oracle-insurance-policy-administration-oipa",
+  "name": "Oracle Insurance Policy Administration",
+  "short": "OIPA",
+  "fam": "ind",
+  "blurb": "Oracle's system for running life and annuity policies, set up in XML: each transaction's calculations, checks and the transactions it starts.",
+  "paradigm": "The configuration of a product",
+  "dir": "into",
+  "target": "Logical English",
+  "checked": "a calculator of the transaction formulas that we wrote from Oracle's public configuration guide (not Oracle's engine): 103 of 103 values in 6 transactions",
+  "answers": 103,
+  "guide": "/docs/user/integrations/oipa",
+  "open": "/editor/index.html?example=migration/oipa/termlife_grace_check/termlife_grace_check",
+  "video": "https://www.youtube.com/watch?v=IFxy2gi_BjU",
+  "private": null,
+  "tests": null,
+  "f": {
+   "exceptions": [
+    1,
+    "MathIF reassignment: latest assignment wins, as a cascade"
+   ],
+   "arith": [
+    2,
+    "the Math section: ROUND, truncation, Min/Max"
+   ],
+   "tables": [
+    1,
+    "RATE lookups in the plan's rate table"
+   ],
+   "time": [
+    1,
+    "DaysDiffOf, MonthsAdd, DurationOf, age at nearest birthday"
+   ],
+   "events": [
+    2,
+    "transactions on a policy: spawns, copies to policy fields"
+   ],
+   "types": [
+    1,
+    "activity, policy and plan fields, typed"
+   ]
+  }
+ },
+ {
+  "id": "rune-digital-regulatory-reporting",
+  "name": "Rune (Digital Regulatory Reporting)",
+  "short": "Rune (DRR)",
+  "fam": "ind",
+  "blurb": "Rules that compute, field by field, the reports a bank must send to regulators about each derivatives trade.",
+  "paradigm": "Calculations",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "the expected reports of DRR's test pack: 99.1% of 103,504 fields in 28 reports · both ways: 2,197 of 2,249 reports identical on DRR's engine · twins private",
+  "answers": 103504,
+  "guide": "/docs/user/integrations/rune",
+  "open": null,
+  "video": null,
+  "private": "Not published: the licence of DRR lets you share its rules only without changes.",
+  "tests": "DRR test pack instructions + expected reports became scenarios",
+  "f": {
+   "deontic": [
+    1,
+    "computes what a firm must report; no violations"
+   ],
+   "arith": [
+    1,
+    "amounts, notionals, prices, conversions"
+   ],
+   "time": [
+    1,
+    "dates, timestamps, effective/expiry dates of trades"
+   ],
+   "events": [
+    1,
+    "CDM describes trade lifecycle events; rules read them"
+   ],
+   "unknown": [
+    2,
+    "optional values: exists, \"the value or nothing\""
+   ],
+   "aggr": [
+    1,
+    "filter/extract over lists, count, distinct, only element"
+   ],
+   "types": [
+    2,
+    "the CDM: typed trade objects, cardinalities, attributes"
+   ],
+   "legal": [
+    2,
+    "docReference cites regulation article/field and provision"
+   ],
+   "parties": [
+    1,
+    "reporting party, counterparties, party roles"
+   ]
+  }
+ },
+ {
+  "id": "ponens",
+  "name": "Ponens",
+  "short": "Ponens",
+  "fam": "ind",
+  "blurb": "Checks, step by step, whether what an AI agent did in a working session followed the rules of a code or regulation.",
+  "paradigm": "Policies over time, on what an agent did",
+  "dir": "both",
+  "target": "Logical English for LPS (runs in LPS2)",
+  "checked": "ponens trace check, the evaluator of Ponens: 11,236 of 11,236 verdicts (212 policies × 53 traces) · both ways: the same 11,236",
+  "answers": 11236,
+  "guide": "https://lps2.logicalcontracts.com/docs/user/integrations/ponens",
+  "open": "https://lps2.logicalcontracts.com/ide?example=migration/ponens/esma_mifid_ai_investment_services/esma_mifid_ai_investment_services.le",
+  "video": null,
+  "private": null,
+  "tests": "Ponens's traces (53) became the scenarios",
+  "f": {
+   "deontic": [
+    2,
+    "each policy is a requirement; a failing step is a breach"
+   ],
+   "time": [
+    2,
+    "temporal logic: always (G), previously (P), eventually (F)"
+   ],
+   "events": [
+    2,
+    "a trace of agent actions; laws record breaches at steps"
+   ],
+   "unknown": [
+    1,
+    "\"no earlier step shows…\", negation over the trace"
+   ],
+   "aggr": [
+    1,
+    "∀/∃ over the trace's residuals"
+   ],
+   "types": [
+    1,
+    "typed steps (Deploy, Decision…), tags, residual items"
+   ],
+   "legal": [
+    2,
+    "rationale cites ESMA ¶, NIST, MISRA clauses per policy"
+   ],
+   "parties": [
+    1,
+    "human approval gates (UserApproval), agent vs user"
+   ]
+  }
+ },
+ {
+  "id": "solidity",
+  "name": "Solidity",
+  "short": "Solidity",
+  "fam": "led",
+  "blurb": "Programs that run on the Ethereum blockchain and hold and move money or tokens between accounts, by rules nobody can change.",
+  "paradigm": "Contracts on a ledger",
+  "dir": "both",
+  "target": "Logical English for LPS (runs in LPS2)",
+  "checked": "the Ethereum main network: 822 logged USDC transfers, mints and burns replayed as calls, 849 of 849 values agree · both ways: back via the Solidity compiler and an EVM",
+  "answers": 849,
+  "guide": "https://lps2.logicalcontracts.com/docs/user/integrations/solidity",
+  "open": "https://lps2.logicalcontracts.com/ide?example=migration/solidity/replay/usdc_window.le",
+  "video": "https://www.youtube.com/watch?v=xksKg0QvW6Y",
+  "private": null,
+  "tests": null,
+  "f": {
+   "deontic": [
+    1,
+    "reverts as prohibitions (integrity constraints)"
+   ],
+   "arith": [
+    2,
+    "uint256 balances, supply, overflow/underflow reverts"
+   ],
+   "events": [
+    2,
+    "state variables become fluents, functions actions, writes laws"
+   ],
+   "unknown": [
+    1,
+    "\"it is not the case that\" in constraints/laws"
+   ],
+   "aggr": [
+    1,
+    "loops over array parameters become aggregates (airdrop)"
+   ],
+   "types": [
+    1,
+    "mappings, addresses, typed state variables"
+   ],
+   "parties": [
+    2,
+    "msg.sender, onlyOwner/onlyMinters, roles, blacklist"
+   ]
+  }
+ },
+ {
+  "id": "daml",
+  "name": "Daml",
+  "short": "Daml",
+  "fam": "led",
+  "blurb": "Writes agreements between companies as contracts on a shared ledger, saying who must sign, who may see and who may act.",
+  "paradigm": "Contracts on a ledger",
+  "dir": "both",
+  "target": "Logical English for LPS (runs in LPS2)",
+  "checked": "a Canton sandbox: 18 of 22 scripts end with exactly Daml's active contracts (the guide explains the other 4) · both ways: 22 of 22 exported",
+  "answers": 22,
+  "guide": "https://lps2.logicalcontracts.com/docs/user/integrations/daml",
+  "open": "https://lps2.logicalcontracts.com/ide?example=migration/daml/simple_iou/simple_iou.le",
+  "video": "https://www.youtube.com/watch?v=9Svirhcghb4",
+  "private": null,
+  "tests": "Daml Script tests became the scenarios",
+  "f": {
+   "deontic": [
+    1,
+    "controllers' rights to exercise choices (permissions)"
+   ],
+   "arith": [
+    1,
+    "Decimal amounts, splits and merges"
+   ],
+   "time": [
+    1,
+    "4 scripts set ledger time; deadlines in some"
+   ],
+   "events": [
+    2,
+    "contracts created/archived, choices, the ledger"
+   ],
+   "unknown": [
+    1,
+    "\"it is not the case that\" the contract is active"
+   ],
+   "types": [
+    2,
+    "templates with typed fields, records (data Cash)"
+   ],
+   "parties": [
+    2,
+    "signatory, observer, controller"
+   ]
+  }
+ },
+ {
+  "id": "bitcoin-miniscript",
+  "name": "Bitcoin Miniscript",
+  "short": "Miniscript",
+  "fam": "led",
+  "blurb": "Says who can spend a Bitcoin coin and when: which signatures, after how long, or with which secret.",
+  "paradigm": "Contracts on a ledger",
+  "dir": "both",
+  "target": "Logical English",
+  "checked": "an evaluator written from the specification (BIP 379), and a Bitcoin test chain: 361 of 361; of 90 spends sent, the node accepted 16 and refused 74, as the twins say · both ways",
+  "answers": 361,
+  "guide": "/docs/user/integrations/miniscript",
+  "open": "/editor/index.html?example=migration/miniscript/liana_inheritance/liana_inheritance",
+  "video": "https://www.youtube.com/watch?v=04Vbk13G7K4",
+  "private": null,
+  "tests": null,
+  "f": {
+   "deontic": [
+    1,
+    "\"can be spent\" is a permission"
+   ],
+   "time": [
+    2,
+    "relative/absolute timelocks (older, after)"
+   ],
+   "events": [
+    1,
+    "a spending transaction on a confirmed coin"
+   ],
+   "aggr": [
+    2,
+    "thresh: k of n signatures (a count)"
+   ],
+   "legal": [
+    1,
+    "rules cite the README's words (confer)"
+   ],
+   "parties": [
+    2,
+    "keys, signatures, roles of the heirs"
+   ]
+  }
+ }
+];
+/*DATA-END*/
+</script>
+<script>
+/* ---------------- The map ---------------- */
+(function () {
+'use strict';
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const famById = Object.fromEntries(FAMILIES.map(f => [f.id, f]));
+const featById = Object.fromEntries(FEATURES.map(f => [f.id, f]));
+const sysById = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
+const famColor = id => getComputedStyle(document.documentElement).getPropertyValue('--' + famById[id].color).trim();
+const onServer = location.hostname.startsWith('le2.') || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const abs = u => !u ? u : (u.startsWith('/') && !onServer && location.protocol === 'file:') ? LE2 + u : u;
+let famOn = new Set(FAMILIES.map(f => f.id));
+
+/* theme */
+try { const t = localStorage.getItem('le-map-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+$('#theme').onclick = () => {
+    const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('le-map-theme', t); } catch (e) {}
+    paintColors(); buildMatrix();
+};
+
+/* ---- the graph: systems and features are nodes; a rating is an edge ---- */
+const nodes = [], edges = [];
+FEATURES.forEach((f, i) => {
+    const a = 2 * Math.PI * i / FEATURES.length;
+    nodes.push({ id: f.id, kind: 'feat', ref: f, x: 170 * Math.cos(a), y: 170 * Math.sin(a), vx: 0, vy: 0, r: 13 });
+});
+SYSTEMS.forEach((s, i) => {
+    const a = 2 * Math.PI * i / SYSTEMS.length;
+    const n = Object.values(s.f).filter(v => v && v[0]).length;
+    nodes.push({ id: s.id, kind: 'sys', ref: s, x: 420 * Math.cos(a), y: 420 * Math.sin(a), vx: 0, vy: 0,
+                 r: 7 + Math.min(9, Math.log10(1 + (s.answers || 10)) * 2.2) });
+    for (const [fid, v] of Object.entries(s.f)) if (v && v[0]) edges.push({ s: s.id, f: fid, w: v[0], why: v[1] });
+});
+const nodeById = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+/* a small force simulation: repulsion, springs on the edges, a pull to the centre */
+let alpha = 1;
+function tick() {
+    const vis = nodes.filter(visible);
+    for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
+        const a = vis[i], b = vis[j];
+        let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 1, d = Math.sqrt(d2);
+        const k = (a.kind === 'feat' && b.kind === 'feat' ? 26000 : 6500) / d2;
+        /* labels run to the right of a dot and below a star: two nodes on one line need more room */
+        const lab = Math.max(a.lw || 0, b.lw || 0);
+        const e = Math.sqrt((dx / (1 + lab / 60)) ** 2 + (dy * 1.6) ** 2) || 1;
+        const minD = a.r + b.r + 26;
+        const push = k + (e < minD ? (minD - e) * 0.35 : 0);
+        dx /= d; dy /= d;
+        a.vx -= dx * push * alpha; a.vy -= dy * push * alpha;
+        b.vx += dx * push * alpha; b.vy += dy * push * alpha;
+    }
+    for (const e of edges) {
+        const a = nodeById[e.s], b = nodeById[e.f];
+        if (!visible(a)) continue;
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        const rest = e.w === 2 ? 120 : 230, k = (e.w === 2 ? 0.02 : 0.006) * (d - rest) / d;
+        a.vx += dx * k * alpha; a.vy += dy * k * alpha; b.vx -= dx * k * alpha * 0.3; b.vy -= dy * k * alpha * 0.3;
+    }
+    for (const n of vis) {
+        if (n.fixed) { n.vx = n.vy = 0; continue; }
+        n.vx -= n.x * 0.004 * alpha; n.vy -= n.y * 0.004 * alpha;
+        n.vx *= 0.6; n.vy *= 0.6; n.x += n.vx; n.y += n.vy;
+    }
+    alpha *= 0.985;
+}
+function visible(n) { return n.kind === 'feat' || famOn.has(n.ref.fam); }
+
+/* ---- drawing ---- */
+const gE = $('#edges'), gN = $('#nodes'), svg = $('#map'), vp = $('#vp');
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+for (const e of edges) e.el = el('path', { class: 'edge w' + e.w }, gE);
+for (const n of nodes) {
+    const g = el('g', { class: 'node ' + n.kind, tabindex: 0, role: 'button', 'aria-label': n.kind === 'feat' ? n.ref.name : n.ref.name }, gN);
+    if (n.kind === 'feat') {
+        el('circle', { class: 'halo', r: n.r + 6 }, g);
+        const pts = [];
+        for (let i = 0; i < 10; i++) { const rr = i % 2 ? n.r * 0.48 : n.r * 1.15, a = Math.PI / 5 * i - Math.PI / 2; pts.push((rr * Math.cos(a)).toFixed(1) + ',' + (rr * Math.sin(a)).toFixed(1)); }
+        n.shape = el('polygon', { points: pts.join(' ') }, g);
+        el('text', { y: n.r + 18, 'text-anchor': 'middle' }, g).textContent = n.ref.short;
+        n.lw = n.ref.short.length * 4;
+    } else {
+        n.halo = el('circle', { class: 'halo', r: n.r + 5 }, g);
+        n.shape = el('circle', { r: n.r }, g);
+        if (n.ref.dir === 'both') n.ring = el('circle', { r: n.r + 3.5, fill: 'none', 'stroke-width': 1.5 }, g);
+        el('text', { x: n.r + 6, y: 4 }, g).textContent = n.ref.short || n.ref.name;
+        n.lw = (n.ref.short || n.ref.name).length * 7;
+    }
+    n.el = g;
+    g.addEventListener('pointerenter', ev => { hover(n); showTip(n, ev); });
+    g.addEventListener('pointermove', ev => showTip(n, ev));
+    g.addEventListener('pointerleave', () => { hover(null); $('#tip').style.display = 'none'; });
+    g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n); } });
+    g.addEventListener('pointerdown', ev => startNodeDrag(n, ev));
+}
+function paintColors() {
+    const amber = getComputedStyle(document.documentElement).getPropertyValue('--amber').trim();
+    for (const n of nodes) {
+        if (n.kind === 'feat') { n.shape.setAttribute('fill', amber); n.el.querySelector('.halo').setAttribute('stroke', amber); }
+        else {
+            const c = famColor(n.ref.fam);
+            n.shape.setAttribute('fill', c); n.halo.setAttribute('stroke', c);
+            if (n.ring) n.ring.setAttribute('stroke', c);
+        }
+    }
+    buildLegend();
+}
+function draw() {
+    for (const e of edges) {
+        const a = nodeById[e.s], b = nodeById[e.f], on = visible(a);
+        e.el.classList.toggle('hidden', !on);
+        if (!on) continue;
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
+        e.el.setAttribute('d', `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${(mx - dy * 0.12).toFixed(1)},${(my + dx * 0.12).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`);
+    }
+    for (const n of nodes) {
+        n.el.classList.toggle('hidden', !visible(n));
+        n.el.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);
+    }
+}
+function loop() { if (alpha > 0.004 && !$('#stage').classList.contains('hidden')) { tick(); draw(); } requestAnimationFrame(loop); }
+for (let i = 0; i < 600; i++) tick();
+alpha = 0.25;
+
+/* ---- zoom and pan ---- */
+let view = { x: 0, y: 0, k: 1 };
+function applyView() { vp.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`); }
+function fit() {
+    const vis = nodes.filter(visible), W = svg.clientWidth, H = svg.clientHeight;
+    const top = $('header').offsetHeight + 10, bottom = 30;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const n of vis) { x0 = Math.min(x0, n.x - 20); y0 = Math.min(y0, n.y - 20); x1 = Math.max(x1, n.x + 140); y1 = Math.max(y1, n.y + 30); }
+    const k = Math.min(W / (x1 - x0), (H - top - bottom) / (y1 - y0), 1.6);
+    view = { k, x: W / 2 - k * (x0 + x1) / 2, y: top + (H - top - bottom) / 2 - k * (y0 + y1) / 2 };
+    applyView();
+}
+const pointers = new Map(); let pan = null, pinch = null, dragNode = null;
+svg.addEventListener('pointerdown', ev => {
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pointers.size === 2) { const [p, q] = [...pointers.values()]; pinch = { d: Math.hypot(p.x - q.x, p.y - q.y), k: view.k, cx: (p.x + q.x) / 2, cy: (p.y + q.y) / 2, x: view.x, y: view.y }; pan = null; }
+    else if (!dragNode) { pan = { x: ev.clientX - view.x, y: ev.clientY - view.y, moved: false }; svg.classList.add('dragging'); }
+    svg.setPointerCapture(ev.pointerId);
+});
+svg.addEventListener('pointermove', ev => {
+    if (pointers.has(ev.pointerId)) pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (dragNode) {
+        const p = toWorld(ev.clientX, ev.clientY);
+        if (Math.hypot(p.x - dragNode.x, p.y - dragNode.y) > 2) dragNode.moved = true;
+        dragNode.x = p.x; dragNode.y = p.y; alpha = Math.max(alpha, 0.3);
+    } else if (pinch && pointers.size === 2) {
+        const [p, q] = [...pointers.values()], k = Math.min(4, Math.max(0.25, pinch.k * Math.hypot(p.x - q.x, p.y - q.y) / pinch.d));
+        view = { k, x: pinch.cx - (pinch.cx - pinch.x) * k / pinch.k, y: pinch.cy - (pinch.cy - pinch.y) * k / pinch.k }; applyView();
+    } else if (pan) { view.x = ev.clientX - pan.x; view.y = ev.clientY - pan.y; pan.moved = true; applyView(); }
+});
+function endPointer(ev) {
+    pointers.delete(ev.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (dragNode) { const n = dragNode; n.fixed = false; dragNode = null; if (!n.moved && ev.type === 'pointerup') select(n); n.moved = false; pan = null; svg.classList.remove('dragging'); return; }
+    if (pan && !pan.moved && ev.type === 'pointerup') clearSelection();
+    pan = null; svg.classList.remove('dragging');
+}
+svg.addEventListener('pointerup', endPointer); svg.addEventListener('pointercancel', endPointer);
+svg.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    const k = Math.min(4, Math.max(0.25, view.k * Math.exp(-ev.deltaY * 0.0015)));
+    view.x = ev.clientX - (ev.clientX - view.x) * k / view.k; view.y = ev.clientY - (ev.clientY - view.y) * k / view.k; view.k = k; applyView();
+}, { passive: false });
+function toWorld(cx, cy) { const r = svg.getBoundingClientRect(); return { x: (cx - r.left - view.x) / view.k, y: (cy - r.top - view.y) / view.k }; }
+function startNodeDrag(n, ev) { ev.stopPropagation(); dragNode = n; n.fixed = true; n.moved = false; svg.setPointerCapture(ev.pointerId); pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); }
+$('#fit').onclick = fit;
+window.addEventListener('resize', fit);
+
+/* ---- highlight, tooltip, panel ---- */
+let selected = null;
+function neighbours(n) {
+    const hot = new Set([n.id]), hotE = new Set();
+    for (const e of edges) if (e.s === n.id || e.f === n.id) { hot.add(e.s); hot.add(e.f); hotE.add(e); }
+    return { hot, hotE };
+}
+function highlight(n) {
+    const g = $('#vp');
+    if (!n) { g.classList.remove('dim'); nodes.forEach(m => m.el.classList.remove('hot', 'sel')); edges.forEach(e => e.el.classList.remove('hot')); return; }
+    const { hot, hotE } = neighbours(n);
+    g.classList.add('dim');
+    nodes.forEach(m => { m.el.classList.toggle('hot', hot.has(m.id)); m.el.classList.toggle('sel', m === n); });
+    edges.forEach(e => e.el.classList.toggle('hot', hotE.has(e)));
+}
+function hover(n) { highlight(n || selected); }
+function showTip(n, ev) {
+    const t = $('#tip');
+    t.innerHTML = n.kind === 'feat' ? `<b>${esc(n.ref.name)}</b><br>${esc(n.ref.desc)}` : `<b>${esc(n.ref.name)}</b><br>${esc(n.ref.blurb)}`;
+    t.style.display = 'block';
+    const x = Math.min(ev.clientX + 14, innerWidth - t.offsetWidth - 8), y = Math.min(ev.clientY + 14, innerHeight - t.offsetHeight - 8);
+    t.style.left = x + 'px'; t.style.top = y + 'px';
+}
+function clearSelection() { selected = null; highlight(null); $('#panel').classList.remove('open'); markMatrix(null); setHash(''); }
+function select(n) {
+    selected = n; highlight(n); markMatrix(n); setHash(n.id);
+    const p = $('#pbody');
+    if (n.kind === 'sys') {
+        const s = n.ref, fam = famById[s.fam];
+        const feats = FEATURES.filter(f => s.f[f.id] && s.f[f.id][0]).sort((a, b) => s.f[b.id][0] - s.f[a.id][0]);
+        p.innerHTML = `
+          <div class="fam" style="color:${famColor(s.fam)}">${esc(fam.name)}</div>
+          <h2>${esc(s.name)}</h2>
+          <p>${esc(s.blurb)}</p>
+          <div class="links">
+            <a class="main" href="${abs(s.guide)}" target="_blank" rel="noopener">The guide</a>
+            ${s.open ? `<a href="${abs(s.open)}" target="_blank" rel="noopener">Open a twin</a>` : ''}
+            ${s.video ? `<a href="${s.video}" target="_blank" rel="noopener">Video</a>` : ''}
+          </div>
+          <dl class="facts">
+            <dt>Kind</dt><dd>${esc(s.paradigm)}</dd>
+            <dt>Direction</dt><dd>${s.dir === 'both' ? 'Both ways: into Logical English, and back' : 'Into Logical English'}</dd>
+            <dt>Twin in</dt><dd>${esc(s.target)}</dd>
+            <dt>Checked against</dt><dd>${esc(s.checked)}</dd>
+            ${s.tests ? `<dt>Its tests</dt><dd>${esc(s.tests)}</dd>` : ''}
+            ${s.open ? '' : `<dt>Twins</dt><dd>${esc(s.private || 'Not published: the licence of the source does not allow it.')}</dd>`}
+          </dl>
+          <h3>Ideas in this system</h3>
+          <ul>${feats.map(f => `<li data-id="${f.id}"><b>${s.f[f.id][0] === 2 ? '★★' : '★'}</b> ${esc(f.name)}<small>${esc(s.f[f.id][1] || '')}</small></li>`).join('')}</ul>
+          ${s.other ? `<h3>Also</h3><p>${esc(s.other)}</p>` : ''}`;
+    } else {
+        const f = n.ref;
+        const rows = SYSTEMS.filter(s => s.f[f.id] && s.f[f.id][0]).sort((a, b) => b.f[f.id][0] - a.f[f.id][0] || a.name.localeCompare(b.name));
+        p.innerHTML = `
+          <div class="fam" style="color:var(--amber)">An idea that systems share</div>
+          <h2>${esc(f.name)}</h2>
+          <p>${esc(f.desc)}</p>
+          ${f.le ? `<p><b>In Logical English:</b> ${esc(f.le)}</p>` : ''}
+          <h3>${rows.length} of ${SYSTEMS.length} systems</h3>
+          <ul>${rows.map(s => `<li data-id="${s.id}"><span class="dot" style="background:${famColor(s.fam)}"></span>${esc(s.name)} ${s.f[f.id][0] === 2 ? '<b>★★</b>' : ''}<small>${esc(s.f[f.id][1] || '')}</small></li>`).join('')}</ul>`;
+    }
+    p.querySelectorAll('li[data-id]').forEach(li => li.onclick = () => { const m = nodeById[li.dataset.id]; if (m) select(m); });
+    $('#panel').classList.add('open');
+}
+$('#panel .close').onclick = clearSelection;
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') clearSelection(); });
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function setHash(id) { try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} }
+
+/* ---- the legend: a family can be hidden ---- */
+function buildLegend() {
+    const L = $('#legend'); L.innerHTML = '';
+    for (const f of FAMILIES) {
+        const b = document.createElement('button');
+        b.className = 'chip'; b.setAttribute('aria-pressed', famOn.has(f.id));
+        b.innerHTML = `<i style="background:${famColor(f.id)}"></i>${esc(f.name)}`;
+        b.title = 'Show or hide this family';
+        b.onclick = () => { famOn.has(f.id) ? famOn.delete(f.id) : famOn.add(f.id); if (!famOn.size) famOn = new Set(FAMILIES.map(x => x.id)); alpha = 0.6; buildLegend(); buildMatrix(); };
+        L.appendChild(b);
+    }
+    const ring = document.createElement('span');
+    ring.className = 'chip'; ring.style.cursor = 'default';
+    ring.innerHTML = '<svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="currentColor"/><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> a ring: both ways';
+    L.appendChild(ring);
+}
+
+/* ---- the table view ---- */
+function buildMatrix() {
+    const M = $('#matrix');
+    let h = '<table><thead><tr><th></th>' + FEATURES.map(f => `<th data-f="${f.id}"><div title="${esc(f.desc)}">${esc(f.short)}</div></th>`).join('') + '</tr></thead><tbody>';
+    for (const fam of FAMILIES) {
+        if (!famOn.has(fam.id)) continue;
+        h += `<tr class="famrow"><th colspan="${FEATURES.length + 1}" style="color:${famColor(fam.id)}">${esc(fam.name)}</th></tr>`;
+        for (const s of SYSTEMS.filter(x => x.fam === fam.id)) {
+            h += `<tr data-s="${s.id}"><th>${esc(s.name)}<i style="background:${famColor(s.fam)}"></i></th>` + FEATURES.map(f => {
+                const v = s.f[f.id];
+                return `<td class="cell" data-f="${f.id}" style="color:${famColor(s.fam)}" ${v && v[0] ? `title="${esc(f.name + ': ' + (v[1] || ''))}"` : ''}>${v && v[0] ? `<span class="v${v[0]}"></span>` : ''}</td>`;
+            }).join('') + '</tr>';
+        }
+    }
+    M.innerHTML = h + '</tbody></table><p class="hint" style="text-align:center;color:var(--muted);font-size:13px;margin-top:18px">A full dot: an idea that is central to the system. A ring: an idea that the system has. Click a row or a column.</p>';
+    M.querySelectorAll('tbody tr[data-s] th').forEach(th => th.onclick = () => select(nodeById[th.parentNode.dataset.s]));
+    M.querySelectorAll('thead th[data-f]').forEach(th => th.onclick = () => select(nodeById[th.dataset.f]));
+    M.querySelectorAll('td.cell').forEach(td => td.onclick = () => select(nodeById[td.parentNode.dataset.s]));
+    markMatrix(selected);
+}
+function markMatrix(n) {
+    document.querySelectorAll('#matrix .col-hot').forEach(td => td.classList.remove('col-hot'));
+    if (n && n.kind === 'feat') document.querySelectorAll(`#matrix td[data-f="${n.id}"]`).forEach(td => td.classList.add('col-hot'));
+}
+function setView(v) {
+    $('#vMap').setAttribute('aria-pressed', v === 'map'); $('#vMatrix').setAttribute('aria-pressed', v !== 'map');
+    $('#stage').classList.toggle('hidden', v !== 'map'); $('#matrix').classList.toggle('hidden', v === 'map');
+    $('#fit').classList.toggle('hidden', v !== 'map'); $('#hint').classList.toggle('hidden', v !== 'map');
+    if (v === 'map') fit();
+}
+$('#vMap').onclick = () => setView('map'); $('#vMatrix').onclick = () => setView('table');
+
+paintColors(); buildMatrix(); draw(); fit(); loop();
+const start = decodeURIComponent(location.hash.slice(1));
+if (new URLSearchParams(location.search).get('view') === 'table') setView('table');
+if (nodeById[start]) select(nodeById[start]);
+})();
+</script>
+</body>
+</html>
