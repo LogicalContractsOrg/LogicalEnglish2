@@ -1,0 +1,65 @@
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+*una criatura* fuma.
+*una criatura* es progenitor de *un dragón*.
+*una criatura* está sana.
+*una criatura* está sano. 
+*una criatura* es feliz.
+*una criatura* es un dragón.
+*una criatura* es una dragona. 
+
+la base de conocimiento dragón feliz incluye:
+
+una criatura fuma si
+    una otra criatura es progenitor de la criatura
+    y la otra criatura es un dragón
+        o la otra criatura es una dragona
+    y la otra criatura fuma.
+
+una criatura está sana 
+    si la criatura es una dragona
+    y no es el caso que
+	  la criatura fuma.
+
+una criatura está sano
+    si la criatura es un dragón
+    y no es el caso que
+	  la criatura fuma.
+
+una criatura es feliz 	
+    si la criatura es un dragón
+        o la criatura es una dragona
+    y para todos los casos en que 
+        la criatura es progenitor de una otra criatura
+        es el caso que
+            la otra criatura está sana 
+            o la otra criatura está sano. 
+
+escenario fuma es:
+    bob es un dragón.
+    alicia es una dragona. 
+    alicia es progenitor de bob.
+    feliz espera respuestas ["bob es feliz", "alicia es feliz"].
+    sano espera respuestas ["bob está sano"].
+    sana espera respuestas ["alicia está sana"].
+
+escenario maría es:
+    bob es un dragón.
+    alicia es una dragona. 
+    alicia es progenitor de bob.
+    alicia es progenitor de maría. 
+    maría es una dragona.
+    maría está sana. 
+    bob está sano. 
+
+consulta feliz es:
+    cuál dragón es feliz. 
+
+consulta sano es:
+    cuál dragón está sano. 
+
+consulta sana es:
+    cuál dragona está sana. 
+
+
