@@ -42,4 +42,20 @@ test(failed_section_is_an_issue) :-
     assertion(M:le_issue(error, section_not_processed, _, _, 5, 9)),
     assertion(( M:le_issue(_, _, Desc, _, _, _), sub_atom(Desc, _, _, _, constants) )).
 
+%   An expectation written among the rules of a knowledge base, not in a
+%   scenario, failed the second pass of the whole knowledge base: no rule of
+%   it was loaded, and Sentry reported "the operation failed without an
+%   exception, at process_section(kb)" (3 December 2026). It is an error at
+%   its own line, and the rules load.
+test(expectation_outside_scenario_is_an_issue) :-
+    Doc = "the target language is: prolog.\n\nthe templates are:\n    *a thing* is fine.\n\nthe knowledge base t includes:\na is fine.\none expects answers [a is fine].\nb is fine if a is fine.\n",
+    le_api:handle_load(_{le: Doc}, R),
+    assertion(get_dict(sessionModule, R, _)),
+    sub_string(Doc, S, _, _, "one expects"),
+    get_dict(issues, R, Is),
+    assertion(( member(I, Is), get_dict(type, I, expectation_outside_scenario), get_dict(start, I, S) )),
+    assertion(\+ ( member(I2, Is), get_dict(type, I2, section_not_processed) )),
+    le_kbs:load_text(Doc, KB),
+    assertion(predicate_property(KB:is_fine(_), number_of_clauses(2))).
+
 :- end_tests(load_refusals).

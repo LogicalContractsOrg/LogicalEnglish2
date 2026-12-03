@@ -3673,6 +3673,23 @@ second_pass_item(Templates, denial(BodyTokens, Indent, Start, End), clause(le_co
 % the current section for the rules that follow (see process_item/2).
 second_pass_item(_Templates, section_marker(Name, Start, End), section_marker(Name, Start, End), _M).
 
+% Outside a scenario an expectation ("q expects answers [...]") tests nothing:
+% an error at its line that says where to write it. It used to fail the second
+% pass of the whole knowledge base, which then failed to load as a section
+% (Sentry: "failed without an exception, at process_section(kb)", 3 December
+% 2026), every rule of it left out.
+second_pass_item(_Templates, expected(_, _, _, Start, End), clause(le_expectation_outside_scenario, true, Start, End, ActualID), _M) :- !,
+    expectation_outside_scenario(Start, End, ActualID).
+second_pass_item(_Templates, expected_changes(_, _, Start, End), clause(le_expectation_outside_scenario, true, Start, End, ActualID), _M) :- !,
+    expectation_outside_scenario(Start, End, ActualID).
+
+expectation_outside_scenario(Start, End, ActualID) :-
+    format(atom(ActualID), 'rule_~w', [Start]),
+    le_kbs:current_compiling_module(M),
+    le_i18n:le_msg(expectation_outside_scenario_desc, [], Desc),
+    le_i18n:le_msg(expectation_outside_scenario_fix, [], Fix),
+    ( nonvar(M) -> assertz(M:le_issue(error, expectation_outside_scenario, Desc, Fix, Start, End)) ; true ).
+
 % Outside a scenario a negated fact states nothing a query reads: an error that
 % says so (and where to write it), rather than a sentence silently ignored.
 second_pass_item(_Templates, negated_fact(_Head, Start, End), clause(le_negated_fact_outside_scenario, true, Start, End, ActualID), _M) :-
