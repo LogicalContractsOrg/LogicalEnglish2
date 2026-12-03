@@ -23,8 +23,11 @@ FROM swipl:latest
 # wording that comes as a PDF (lpsPlus contract_assistant/le_contract_assistant.pl,
 # ensure_text_file/5, vendored by vendor_lpsplus.sh). python3 runs the Rune
 # reader (migration/rune/parser/rosetta2json.py, standard library only)
-# when a .rosetta file is opened.
-RUN apt-get update && apt-get install -y curl git gnupg make poppler-utils python3 && \
+# when a .rosetta file is opened. python3-yaml is PyYAML, which the OpenFisca
+# reader (migration/openfisca/of_static.py) imports to read the parameters:
+# without it a .py opened as a TODO comment ("No module named 'yaml'",
+# found by the live smoke test, 3 December 2026).
+RUN apt-get update && apt-get install -y curl git gnupg make poppler-utils python3 python3-yaml && \
     curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
     apt-get install -y nodejs && \
     npm install -g opencode-ai mcp-remote && \
@@ -42,6 +45,12 @@ WORKDIR /app
 
 # Copy the Prolog source files and examples into the container
 COPY *.pl ./
+# The libraries of Logical English that programs include and that the
+# translators copy beside the twins they write (le_migration.pl,
+# copy_library/2: temporal, lomo, feel, ...). Without them File ▸ Open of a
+# LOMO description failed with "Unknown procedure le_temporal_iso/2" (live
+# smoke test, 3 December 2026).
+COPY lib/ ./lib/
 #  classic_web_api.pl loads wasm/pack.pl (which example trees a static export
 #  leaves out); the rest of wasm/ is the WebAssembly build, not for the image.
 COPY wasm/pack.pl ./wasm/pack.pl
@@ -56,6 +65,11 @@ COPY migration/ ./migration/
 # vendor/lpsplus the image still works: every visitor is anonymous (le_plus.pl).
 COPY vendor/ ./vendor/
 ENV LPS_PLUS_DIR=/app/vendor/lpsplus
+# LPS2's core and syntax, copied by vendor_lps2.sh: the Drools door
+# (migration/drools/drl_twin.pl) reads a .drl with LPS2's front end, and
+# without it answered "Unknown procedure drl_twin:drl_parse/3" (live smoke
+# test, 3 December 2026). migration/le2_paths.pl finds it through LPS2_DIR.
+ENV LPS2_DIR=/app/vendor/lps2
 # Where LE2 is, for the translators that run in a child process.
 ENV LE2_DIR=/app
 # The Solidity door (File ▸ Open of a `.sol`) runs solcjs against
@@ -78,6 +92,14 @@ RUN if [ -d vendor/caches/rune ]; then \
       ls migration/rune/.cache/json/*.json > /dev/null && \
       python3 --version ; \
     else echo "no vendor/caches/rune: File > Open of .rosetta will not work in this image" ; fi
+# The doors that need something beside this repository, checked at build time
+# rather than by the first visitor: PyYAML (OpenFisca), the libraries (LOMO)
+# and LPS2's DRL front end (Drools).
+RUN python3 -c "import yaml" && \
+    ls lib/temporal.pl lib/lomo.pl > /dev/null && \
+    if [ -f vendor/lps2/lps ]; then \
+      swipl -q -g "use_module('migration/drools/drl_twin'), ( current_predicate(lps_drools:drl_parse/3) -> halt(0) ; halt(1) )" ; \
+    else echo "no vendor/lps2: File > Open of .drl will not work in this image" ; fi
 # The sheet engine (services/sheet): Formualizer, an Excel formula engine
 # compiled to WebAssembly, run by Node. It answers the sheet: services
 # address (language.md §17.6) and evaluates workbooks for the spreadsheet

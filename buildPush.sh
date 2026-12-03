@@ -28,6 +28,9 @@ fi
 # The downloaded files a translator reads when a visitor opens a file (the
 # Rune door's copy of DRR), into vendor/caches/.
 ./vendor_caches.sh
+# LPS2's core and syntax, which the Drools door reads a .drl with, into
+# vendor/lps2/ (the Dockerfile sets LPS2_DIR to it).
+./vendor_lps2.sh "${LPS2_DIR:-../lps2}"
 
 # the following (together with .dockerignore) avoids the symlink problems with le_extensions.pl and restricted examples:
 TARFILE=$(mktemp -t docker-context.XXXXXX.tar)
