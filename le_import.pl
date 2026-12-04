@@ -226,7 +226,7 @@ import_upload(FileName0, Content, Reply, Options) :-
     ;   Input = InFile
     ),
     le_stem(Stem0, Stem),
-    (   choose_importer(Ext, Input, Options, importer(_, Title, _, File, Import, _))
+    (   choose_importer(Ext, Input, Options, importer(ImpId, Title, _, File, Import, _))
     ->  load_importer(File),
         catch(( import_call(Import, Input, OutDir, Options, imported(LEFile0, Notes0)) -> Outcome = ok(LEFile0, Notes0)
               ; Outcome = failed("the translator failed") ),
@@ -235,7 +235,8 @@ import_upload(FileName0, Content, Reply, Options) :-
         (   Outcome = ok(LEFile, Notes)
         ->  embed_originals(Input, LEFile),
             prepend_ledger_summary(LEFile),
-            imported_reply(Id, OutDir, LEFile, Title, Notes, Reply)
+            imported_reply(Id, OutDir, LEFile, Title, Notes, Reply0),
+            put_dict(importerId, Reply0, ImpId, Reply)
         ;   Outcome = failed(Why),
             fallback(Id, OutDir, Stem, Input, Title, Why, Reply)
         )

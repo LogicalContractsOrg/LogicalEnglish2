@@ -7,6 +7,22 @@
 #   ./eventScale.sh status   what each app runs now
 #   DRY_RUN=1 ./eventScale.sh up    print the commands, change nothing
 #
+#   ./eventScale.sh up   event-keys.env    also give both apps the language-model
+#   ./eventScale.sh down event-keys.env    keys of the file, and take them away
+#
+# The keys file (keep it out of git) has one NAME=VALUE on each line, for
+# example:
+#     OPENAI_API_KEY=sk-...
+#     LE_SERVER_LLM_MODELS=gpt-6-luna
+# LE_SERVER_LLM_MODELS limits the server's keys to the models it lists,
+# separated by commas: a model ("gpt-6-luna", "openai/gpt-6-luna") or a whole
+# provider ("groq"). A visitor who enters their own key in the assistant's
+# settings is not limited by it. Without LE_SERVER_LLM_MODELS, the server's
+# keys serve every model of their providers. (docs/user/guide/assistants.md,
+# "The limit of the server's keys"; llm/llm_client.pl, server_key_allows/1.)
+# "up" sets the keys as fly.io secrets of both apps; "down" removes the
+# secrets that the file names. The values are never printed.
+#
 # Each app runs on ONE machine (see /lps2/docs/dev/deploy.md, "One machine,
 # and one only"): sessions live in the memory of one process, so a second
 # machine loses half of them. So this script makes the machine bigger
@@ -58,8 +74,43 @@ change() {
     done
 }
 
+# The names of the keys file, one per line (comments and blank lines skipped).
+key_names() {
+    grep -E '^[A-Za-z_][A-Za-z0-9_]*=' "$1" | cut -d= -f1
+}
+
+set_keys() {
+    local file="$1" app
+    for row in "${APPS[@]}"; do
+        IFS='|' read -r app _ _ _ _ <<< "$row"
+        echo "== $app: secrets $(key_names "$file" | tr '\n' ' ')(restarts the machine)"
+        echo "+ $FLY secrets import -a $app < $file"
+        if [ -z "${DRY_RUN:-}" ]; then
+            grep -E '^[A-Za-z_][A-Za-z0-9_]*=' "$file" | "$FLY" secrets import -a "$app"
+        fi
+    done
+}
+
+unset_keys() {
+    local file="$1" app names
+    names=$(key_names "$file" | tr '\n' ' ')
+    [ -n "$names" ] || return 0
+    for row in "${APPS[@]}"; do
+        IFS='|' read -r app _ _ _ _ <<< "$row"
+        # shellcheck disable=SC2086
+        run "$FLY" secrets unset -a "$app" $names
+    done
+}
+
+KEYS_FILE="${2:-}"
+if [ -n "$KEYS_FILE" ] && [ ! -r "$KEYS_FILE" ]; then
+    echo "$0: cannot read the keys file $KEYS_FILE" >&2
+    exit 2
+fi
+
 case "${1:-}" in
     up)
+        [ -n "$KEYS_FILE" ] && set_keys "$KEYS_FILE"
         for row in "${APPS[@]}"; do
             IFS='|' read -r app upsize upmem _ _ <<< "$row"
             echo "== $app -> $upsize, ${upmem} MB, auto-stop off"
@@ -67,6 +118,7 @@ case "${1:-}" in
         done
         ;;
     down)
+        [ -n "$KEYS_FILE" ] && unset_keys "$KEYS_FILE"
         for row in "${APPS[@]}"; do
             IFS='|' read -r app _ _ downsize downmem <<< "$row"
             echo "== $app -> $downsize, ${downmem} MB, auto-stop on"
@@ -81,7 +133,7 @@ case "${1:-}" in
         done
         ;;
     *)
-        echo "usage: $0 up | down | status   (DRY_RUN=1 to print the commands only)" >&2
+        echo "usage: $0 up [keys-file] | down [keys-file] | status   (DRY_RUN=1 to print the commands only)" >&2
         exit 2
         ;;
 esac

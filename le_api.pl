@@ -27,6 +27,7 @@
 :- module(le_api, [
     handle_operation/2,         % +RequestDict, -ReplyDict
     llm_payer/3,                % +RequestDict, -Cost, -Payer          semidet
+    llm_model_not_served/2,     % +RequestDict, -Model                 semidet
     operation_time_limit/2,     % +RequestDict, -Seconds
     query_time_limit/2,         % +RequestDict, -Seconds
     folder_blurb/2,             % +Dir, -HtmlBlurb   (the landing page's, too)
@@ -48,6 +49,7 @@
 :- use_module(le_documents).
 :- use_module(le_original_text).
 :- use_module(le_import).
+:- use_module(le_import_time).
 :- use_module(le_why_not).
 :- use_module(le_lps_legal).
 :- use_module(le_readable, [readable_document/3]).
@@ -116,6 +118,21 @@ llm_payer(Dict, Cost, Payer) :-
     llm_operation_models(Op, Dict, Models),
     ( get_dict(api_keys, Dict, Keys), is_dict(Keys) -> true ; Keys = _{} ),
     (   forall(member(M, Models), user_key_for_model(M, Keys)) -> Payer = user ; Payer = server ).
+
+%!  llm_model_not_served(+Dict, -Model) is semidet.
+%
+%   A model of this operation that would use the server's key (the browser
+%   sent no key for its provider) but that the server's keys do not serve
+%   (LE_SERVER_LLM_MODELS, llm_client:server_key_allows/1). Fails when
+%   every model is served, or the operation calls no model.
+llm_model_not_served(Dict, Model) :-
+    get_dict(operation, Dict, Op0), atom_string(Op, Op0),
+    llm_operation(Op, _, _),
+    llm_operation_models(Op, Dict, Models),
+    ( get_dict(api_keys, Dict, Keys), is_dict(Keys) -> true ; Keys = _{} ),
+    member(Model, Models),
+    \+ user_key_for_model(Model, Keys),
+    \+ llm_client:server_key_allows(Model), !.
 
 llm_operation(assistant_command, 'LE_ASSISTANT_COST', 10).
 llm_operation(nl_to_le,          'LE_NL_COST',         3).
@@ -256,7 +273,8 @@ handle_operation(Dict, Response) :-
         ; Op == "nl_to_le" -> handle_nl_to_le(Dict, Response)
         ; Op == "applyFactsBackground" -> handle_apply_facts_background(Dict, Response)
         ; Op == "importForeign" -> handle_import_foreign(Dict, Response)
-        ; Op == "importFormats" -> ( le_import:import_formats(Fs), Response = _{formats: Fs} )
+        ; Op == "importFormats" -> ( le_import:import_formats(Fs0), maplist(with_import_rate, Fs0, Fs), Response = _{formats: Fs} )
+        ; Op == "cancelImport" -> handle_cancel_import(Dict, Response)
         ; Op == "exportFormats" -> handle_export_formats(Dict, Response)
         ; Op == "exportForeign" -> handle_export_foreign(Dict, Response)
         ; Op == "evaluateFormats" -> ( le_import:evaluate_formats(Fs), Response = _{formats: Fs} )
@@ -629,7 +647,14 @@ handle_list_models(_Dict, Response) :-
     llm_list_models(Rows),
     maplist(row_to_dict, Rows, Models),
     findall(P, (member(P, [openai, groq, anthropic, together, gemini]), catch(llm_client:api_key(P, _), _, fail)), ServerKeys),
-    Response = _{models: Models, server_keys: ServerKeys}.
+    %  server_models: the models that the server's keys serve, when the
+    %  server limits them (LE_SERVER_LLM_MODELS); absent, every model of a
+    %  provider in server_keys.
+    (   llm_client:server_key_models(_)
+    ->  findall(S, ( member(M, Models), S = M.short, llm_client:server_key_allows(S) ), Served),
+        Response = _{models: Models, server_keys: ServerKeys, server_models: Served}
+    ;   Response = _{models: Models, server_keys: ServerKeys}
+    ).
 
 %!  handle_nl_to_le(+Dict, -Response) is det.
 %
@@ -645,12 +670,90 @@ handle_list_models(_Dict, Response) :-
 %   warnings:[<message>...], background: null or the facts background step's
 %   lists} (warnings empty when it verified clean) or
 %   {result:"error", error:"<message>"}.
+%   A format of File ▸ Open with the time its translator takes on this
+%   server (le_import_time.pl): `fixedSeconds`, and `secondsPerKB` of the
+%   upload. The editor estimates a translation's time from them, and warns
+%   before a long one.
+with_import_rate(F0, F) :-
+    get_dict(id, F0, Id),
+    le_import_time:import_time_rate(Id, Fixed, PerKB),
+    F = F0.put(_{fixedSeconds: Fixed, secondsPerKB: PerKB}).
+
+%!  handle_cancel_import(+Dict, -Response) is det.
+%
+%   The editor's Cancel during a translation: `importId`, the id that its
+%   importForeign request carried. The thread that translates it is
+%   stopped; a translation already finished is not affected. Only the
+%   server has threads to stop: in the browser's WebAssembly build, the
+%   editor stops waiting, and nothing else.
+handle_cancel_import(Dict, _{cancelled: Done}) :-
+    (   get_dict(importId, Dict, Id0), Id0 \== null,
+        atom_string(Id, Id0),
+        with_mutex(le_import_running, import_running(Id, Worker)),
+        catch(thread_signal(Worker, abort), _, fail)
+    ->  Done = true
+    ;   Done = false
+    ).
+
+:- dynamic import_running/2.    % ImportId, WorkerThread
+:- dynamic import_result/2.     % ImportId, Reply
+
 %!  handle_import_foreign(+Dict, -Response) is det.
 %
 %   File ▸ Open of another system's file (le_import.pl): `name` and either
-%   `text` or `base64` (an archive); optional `importer`. Replies with the
-%   translated program and where it was written (`source`), or `error`.
+%   `text` or `base64` (an archive); optional `importer`; optional
+%   `importId`, with which the editor can cancel it (handle_cancel_import/2).
+%   Replies with the translated program and where it was written
+%   (`source`), or `error`. A finished translation's time is recorded
+%   (le_import_time.pl), to make the next estimates.
 handle_import_foreign(Dict, Response) :-
+    get_time(T0),
+    (   get_dict(importId, Dict, Id0), Id0 \== null, Id0 \== "",
+        current_prolog_flag(threads, true)
+    ->  atom_string(Id, Id0),
+        import_in_worker(Id, Dict, Response)
+    ;   handle_import_foreign_(Dict, Response)
+    ),
+    get_time(T1),
+    (   get_dict(importerId, Response, Imp), \+ get_dict(error, Response, _)
+    ->  ( get_dict(base64, Dict, B), B \== null -> string_length(B, L64), Bytes is L64 * 3 // 4
+        ; get_dict(text, Dict, T), string(T) -> string_length(T, Bytes)
+        ; Bytes = 0 ),
+        Secs is T1 - T0,
+        catch(le_import_time:import_time_record(Imp, Bytes, Secs), _, true)
+    ;   true
+    ).
+
+%   A cancellable translation runs in a thread of its own, with the
+%   request's entitlements and language: Cancel stops that thread
+%   (abort), and the HTTP worker that waits for it replies.
+import_in_worker(Id, Dict, Response) :-
+    le_entitlements:current_entitlements(Caps),
+    le_i18n:le_active_language(Lang),
+    Goal = ( le_entitlements:with_entitlements(Caps,
+                 le_i18n:with_le_language(Lang, le_api:handle_import_foreign_(Dict, R)))
+           -> assertz(import_result(Id, R))
+           ;  true ),
+    setup_call_cleanup(
+        ( thread_create(Goal, Worker, []),
+          with_mutex(le_import_running, assertz(import_running(Id, Worker))) ),
+        thread_join(Worker, Status),
+        ( with_mutex(le_import_running, retractall(import_running(Id, _))),
+          (   var(Status)       % the waiting was interrupted (its time limit)
+          ->  catch(thread_signal(Worker, abort), _, true),
+              catch(thread_join(Worker, _), _, true)
+          ;   true
+          ) )),
+    (   retract(import_result(Id, Reply))
+    ->  Response = Reply
+    ;   Status = exception(unwind(abort))
+    ->  le_i18n:le_msg(import_cancelled, [], M), Response = _{error: M, cancelled: true}
+    ;   Status = exception(E)
+    ->  print_message(error, E), term_string(E, ES), Response = _{error: ES}
+    ;   Response = _{error: "the translator failed"}
+    ).
+
+handle_import_foreign_(Dict, Response) :-
     get_dict(name, Dict, Name),
     (   get_dict(base64, Dict, B), B \== null -> Content = base64(B)
     ;   get_dict(text, Dict, T) -> Content = text(T)

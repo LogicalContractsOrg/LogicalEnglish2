@@ -90,6 +90,20 @@ When a request is over the limit, the assistant tells you how long to wait. **Wi
 your own key for the provider of the model, there is no limit.** The editor sends
 your key with your request, and the server does not count that request.
 
+A server can also limit its keys to some models. For example, at a class, the
+server can let all visitors use one OpenAI model with its key. Then the dialog
+gives the models that the server's key serves, below the field of the provider.
+When you select a different model without a key of your own, the assistant tells
+you which models you can use. With your own key, you can use all the models of
+that provider.
+
+The administrator of a server sets this limit with the environment variable
+`LE_SERVER_LLM_MODELS`. Its value is a list of models, separated by commas. An
+item is a model (`gpt-6-luna` or `openai/gpt-6-luna`), or all the models of a
+provider (`groq`). Without this variable, the keys of the server serve all the
+models of their providers. On the hosted servers, the script `eventScale.sh` sets
+the keys and this variable for an event, and removes them after the event.
+
 ## The LE Assistant
 
 The **LE Assistant** tab is in the bottom panel of the editor. It is a chat about the

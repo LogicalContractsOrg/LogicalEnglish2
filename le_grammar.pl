@@ -30,24 +30,26 @@
 :- use_module(le_i18n).
 :- use_module(library(dcg/basics)).
 :- use_module(library(uri)).
+:- use_module(library(rbtrees)).
 
-:- thread_local current_token_pos/1.
 % Source offsets at which a line's first token begins (see record_line_starts/1):
 % what tells a section header from the same word inside a sentence.
 :- thread_local line_start_offset/1.
 
 %!  set_token_pos(+Pos:integer) is det.
 %
-%   Sets the current token position in a thread-local fact.
+%   Sets the current token position in a global variable (of this thread,
+%   and not undone on backtracking, like the thread-local fact it was: a
+%   retract and an assert at every token matched were a tenth of the time
+%   of loading a large program).
 set_token_pos(Pos) :-
-    retractall(current_token_pos(_)),
-    assertz(current_token_pos(Pos)).
+    nb_setval(le_current_token_pos, Pos).
 
 %!  get_token_pos(-Pos:integer) is det.
 %
-%   Gets the current token position from a thread-local fact.
+%   Gets the current token position (0 when none was set in this thread).
 get_token_pos(Pos) :-
-    ( current_token_pos(P) -> Pos = P; Pos = 0).
+    ( nb_current(le_current_token_pos, P) -> Pos = P; Pos = 0).
 
 :- thread_local current_le_target/1.
 
@@ -908,7 +910,14 @@ reconstruct_name_acc([W1, W2 | Rest], Name) :-
     reconstruct_name_acc([W2 | Rest], RestName),
     atomic_list_concat([W1, Sep, RestName], '', Name).
 
-is_punct(W) :- member(W, ['-', '.', ',', ':', ';', '(', ')', '[', ']', '{', '}', '/', '\\', '\'', '"', '*', '>=', '<=', '==', '!=', '=', '>', '<', '+']).
+%   (facts, indexed on the word: it is asked of every word read)
+is_punct(W) :- punct_word(W).
+
+punct_word('-'). punct_word('.'). punct_word(','). punct_word(':'). punct_word(';').
+punct_word('('). punct_word(')'). punct_word('['). punct_word(']'). punct_word('{').
+punct_word('}'). punct_word('/'). punct_word('\\'). punct_word('\''). punct_word('"').
+punct_word('*'). punct_word('>='). punct_word('<='). punct_word('=='). punct_word('!=').
+punct_word('='). punct_word('>'). punct_word('<'). punct_word('+').
 
 % consume_until_next_section(Tokens) consumes all tokens until the start of a new section.
 consume_until_next_section([T|Ts]) -->
@@ -2232,20 +2241,67 @@ body_tokens([]) --> [].
 body_token(T) --> [T].
 
 % is_terminator matches tokens that end a template instance (period, comma, or 'if').
-is_terminator --> any_indent, kw(only_if).
-is_terminator --> any_indent, t(punctuation(';', _)).
-is_terminator --> any_indent, kw(if), t(punctuation(':', _)).
-is_terminator --> any_indent, kw(unless), t(punctuation(':', _)).
-is_terminator --> any_indent, t(punctuation('.', _)), peek_terminator.
-is_terminator --> any_indent, t(punctuation(',', _)), { \+ get_allow_commas(true) }.
-is_terminator --> any_indent, t(punctuation(',', _)), peek_terminator.
-is_terminator --> any_indent, kw(if).
-is_terminator --> any_indent, kw(unless).
-is_terminator --> any_indent, kw(either).
-is_terminator --> any_indent, kw(any_of).
-is_terminator --> any_indent, kw(all_of).
-is_terminator --> any_indent, kw(and_unless).
-is_terminator --> any_indent, kw(expects).
+%
+% It is asked before every word of every sentence, and its alternatives
+% look up the words of eight keywords each time (a third of the time of
+% loading a workbook's twin): a token that cannot begin any of them is
+% refused at once. The alternatives are tried only before one of ; . , or
+% before a word that begins one of the eight keywords (any of their
+% synonyms), and a token refused here matches none of them: nothing else
+% changes, the position noted by t//1 included.
+is_terminator --> terminator_may_start, is_terminator_.
+
+terminator_may_start(S, S) :-
+    terminator_words(Ws),
+    (   Ws == any
+    ->  true
+    ;   terminator_skip(S, S1),
+        S1 = [T|_],
+        (   T = punctuation(P, _) -> memberchk(P, [';', '.', ','])
+        ;   T = word(W, _) -> memberchk(W, Ws)
+        )
+    ).
+
+terminator_skip([T|Ts], S) :-
+    ( T = indent(_, _) ; T = line_comment(_, _) ; T = multi_comment(_, _) ), !,
+    terminator_skip(Ts, S).
+terminator_skip(S, S).
+
+terminator_keys([only_if, if, unless, either, any_of, all_of, and_unless, expects]).
+
+%   The first words of the keywords' synonyms in the active language (`any`
+%   when one of them has no words, and matches before anything), kept for
+%   that language and that generation of the keyword tables
+%   (le_i18n:load_i18n/0).
+:- dynamic terminator_words_cache/3.
+terminator_words(Ws) :-
+    le_i18n:le_active_language(Lang),
+    flag(le_i18n_generation, N, N),
+    (   terminator_words_cache(Lang, N, Ws0)
+    ->  Ws = Ws0
+    ;   terminator_keys(Keys),
+        findall(Words, ( member(K, Keys), le_i18n:kw_synonym_words(K, Words) ), All),
+        (   memberchk([], All) -> Ws = any
+        ;   findall(W, member([W|_], All), Ws1), sort(Ws1, Ws)
+        ),
+        retractall(terminator_words_cache(Lang, _, _)),
+        assertz(terminator_words_cache(Lang, N, Ws))
+    ).
+
+is_terminator_ --> any_indent, kw(only_if).
+is_terminator_ --> any_indent, t(punctuation(';', _)).
+is_terminator_ --> any_indent, kw(if), t(punctuation(':', _)).
+is_terminator_ --> any_indent, kw(unless), t(punctuation(':', _)).
+is_terminator_ --> any_indent, t(punctuation('.', _)), peek_terminator.
+is_terminator_ --> any_indent, t(punctuation(',', _)), { \+ get_allow_commas(true) }.
+is_terminator_ --> any_indent, t(punctuation(',', _)), peek_terminator.
+is_terminator_ --> any_indent, kw(if).
+is_terminator_ --> any_indent, kw(unless).
+is_terminator_ --> any_indent, kw(either).
+is_terminator_ --> any_indent, kw(any_of).
+is_terminator_ --> any_indent, kw(all_of).
+is_terminator_ --> any_indent, kw(and_unless).
+is_terminator_ --> any_indent, kw(expects).
 
 peek_terminator, [T] --> [T], { is_indent_or_comment(T) }, !.
 peek_terminator --> eos.
@@ -2954,7 +3010,9 @@ template_partition(Templates, Ms, Metas, Rest) :-
 
 template_partition(Templates, Ms, Metas, Rest, Index) :-
     (   catch(b_getval(le_template_partition, part(Cached, M0, R0, I0)), _, fail),
-        Cached == Templates
+        %  (the very list most often: same_term/2 says so at once, where
+        %  ==/2 compares the two lists, template by template, every time)
+        ( same_term(Cached, Templates) -> true ; Cached == Templates )
     ->  Metas = M0, Rest = R0, Index = I0
     ;   partition(meta_candidate(Ms), Templates, Metas, Rest),
         template_index(Rest, Index),
@@ -3096,6 +3154,8 @@ second_pass(Sections, NewSections, M) :-
     %  Likewise the templates that define global names: a condition that
     %  names none failed, and undid the note with it (check_global_abbreviation/5).
     global_templates(SortedDicts, _),
+    %  And the main template of each predicate (primary_template_wv/4).
+    primary_template_index(SortedDicts),
     % Collect types from templates
     forall(member(dict(_, NTs, _, _, _, _, _, _, _, _), SortedDicts),
            forall(member(_-Type, NTs),
@@ -4332,11 +4392,41 @@ maybe_record_synonym_use(M, Templates, Literal, Instance, Start, End) :-
 % words, so the main is the dict whose OWN words derive the functor F (default
 % rendering, item_to_instance, likewise uses this first/main dict).
 primary_template_wv(Templates, F, A, WV) :-
+    atom(F), integer(A),
+    nb_current(le_primary_templates, primary(T0, Index)),
+    same_term(T0, Templates), !,
+    rb_lookup(F/A, WV0, Index),
+    WV = WV0.
+primary_template_wv(Templates, F, A, WV) :-
     once(( member(Dict, Templates),
            dict_fa_wv(Dict, [F|Args], WV0),
            length(Args, A),
            wv_functor(WV0, F) )),
     WV = WV0.
+
+%   The main template of every F/A of Templates, found in one walk of the
+%   list and kept (in a backtrackable global variable, noted by second_pass/3
+%   outside the literals' alternatives) for that very list: the walk for
+%   each literal was a fifth of the time of loading a workbook's twin (2,000
+%   templates, 29,000 literals). Each entry is the first dict of F/A whose
+%   words derive F, the one the walk above finds.
+primary_template_index(Templates) :-
+    (   is_list(Templates)
+    ->  rb_new(I0),
+        foldl(primary_template_entry, Templates, I0, Index),
+        b_setval(le_primary_templates, primary(Templates, Index))
+    ;   true
+    ).
+
+primary_template_entry(Dict, I0, I) :-
+    (   dict_fa_wv(Dict, FA, WV0),
+        nonvar(FA), FA = [F|Args], atom(F), is_list(Args),
+        length(Args, A),
+        \+ rb_lookup(F/A, _, I0),
+        wv_functor(WV0, F)
+    ->  rb_insert_new(I0, F/A, WV0, I)
+    ;   I = I0
+    ).
 
 dict_fa_wv(dict(FA, _, WV, _, _, _, _, _, _, _), FA, WV) :- !.
 dict_fa_wv(dict(FA, _, WV, _, _, _, _, _, _), FA, WV) :- !.

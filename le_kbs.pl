@@ -2493,12 +2493,34 @@ template_of(KB, F, A, Dict, Label) :-
     ;   Dict = dict(FA, NTs, WV, _, _)       ; Dict = dict(FA, NTs, WV, _)
     ;   Dict = dict(FA, NTs, WV)
     ),
-    \+ le_system_templates:le_system_template(dict(FA, NTs, WV)),
+    \+ ( may_be_system_functor(FA),
+         le_system_templates:le_system_template(dict(FA, NTs, WV)) ),
     FA = [F|Args],
     length(Args, A),
     copy_term(NTs-WV, NTsC-WVC),
     maplist(starred_type, NTsC),
     canonical_string(WVC, Label).
+
+%   FA = [F|_] can be a system template's: F is the functor of one, in the
+%   language in force (or FA is not a list headed by an atom). Asking
+%   le_system_template/1 itself builds every system template for every
+%   template of the program: on a twin of 7,000 templates that was a third
+%   of its loading. The answer for F is kept, for that language and that
+%   generation of the tables (le_i18n:load_i18n/0).
+may_be_system_functor(FA) :-
+    (   nonvar(FA), FA = [F|_], atom(F)
+    ->  le_i18n:le_active_language(Lang),
+        flag(le_i18n_generation, Gen, Gen),
+        (   system_functor_known(Lang, Gen, F, Known)
+        ->  Known == true
+        ;   ( \+ \+ le_system_templates:le_system_template(dict([F|_], _, _)) -> Known = true ; Known = false ),
+            assertz(system_functor_known(Lang, Gen, F, Known)),
+            Known == true
+        )
+    ;   true
+    ).
+
+:- dynamic system_functor_known/4.
 
 starred_type(V-Type) :-
     ( atom(Type) -> format(atom(V), "*~w*", [Type]) ; V = '*variable*' ).

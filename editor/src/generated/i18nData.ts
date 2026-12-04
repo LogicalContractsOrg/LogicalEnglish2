@@ -13602,6 +13602,7 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Open the ledger": "Abrir o registo",
     "The ledger says, for each element of the source, whether it was translated with its meaning unchanged, with a change of meaning (and why), or not at all. File > Show the Ledger opens it later.": "O registo diz, para cada elemento da origem, se foi traduzido sem mudança de significado, com uma mudança de significado (e porquê), ou não foi traduzido. Ficheiro > Mostrar o registo abre-o mais tarde.",
     "The server has a key: enter yours to use it instead": "O servidor tem uma chave: introduza a sua para a usar em vez dela",
+    "The server's key serves only these models:": "A chave do servidor serve apenas estes modelos:",
     "Without a key of your own, the server's key is used, within a daily limit. With your own key, there is no limit.": "Sem uma chave sua, é usada a chave do servidor, dentro de um limite diário. Com a sua própria chave, não há limite.",
     "Find Cases": "Procurar casos",
     "Find cases": "Procurar casos",
@@ -13828,7 +13829,13 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Stopped: the goal cannot be proved.": "Parado: o objetivo não pode ser provado.",
     "Stopped: an error happened in the goal.": "Parado: ocorreu um erro no objetivo.",
     "Stopped at a breakpoint.": "Parado num ponto de paragem.",
-    "Stopped.": "Parado."
+    "Stopped.": "Parado.",
+    "Translating {file}: this takes about {time}. You can cancel it.": "A traduzir {file}: demora cerca de {time}. Pode cancelar.",
+    "Translating {file} takes longer than expected. You can cancel it.": "A tradução de {file} demora mais do que o previsto. Pode cancelar.",
+    "Time so far:": "Tempo decorrido:",
+    "{n} seconds": "{n} segundos",
+    "{n} minutes": "{n} minutos",
+    "The translation was cancelled.": "A tradução foi cancelada."
   },
   "es": {
     "+ Add": "+ Añadir",
@@ -14499,6 +14506,7 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Open the ledger": "Abrir el registro",
     "The ledger says, for each element of the source, whether it was translated with its meaning unchanged, with a change of meaning (and why), or not at all. File > Show the Ledger opens it later.": "El registro dice, para cada elemento del origen, si se tradujo sin cambio de significado, con un cambio de significado (y por qué), o no se tradujo. Archivo > Mostrar el registro lo abre más tarde.",
     "The server has a key: enter yours to use it instead": "El servidor tiene una clave: introduzca la suya para usarla en su lugar",
+    "The server's key serves only these models:": "La clave del servidor solo sirve estos modelos:",
     "Without a key of your own, the server's key is used, within a daily limit. With your own key, there is no limit.": "Sin una clave propia, se usa la clave del servidor, dentro de un límite diario. Con su propia clave, no hay límite.",
     "Find Cases": "Buscar casos",
     "Find cases": "Buscar casos",
@@ -14725,7 +14733,13 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Stopped: the goal cannot be proved.": "Detenido: el objetivo no se puede probar.",
     "Stopped: an error happened in the goal.": "Detenido: se produjo un error en el objetivo.",
     "Stopped at a breakpoint.": "Detenido en un punto de interrupción.",
-    "Stopped.": "Detenido."
+    "Stopped.": "Detenido.",
+    "Translating {file}: this takes about {time}. You can cancel it.": "Traduciendo {file}: tarda unos {time}. Puede cancelarlo.",
+    "Translating {file} takes longer than expected. You can cancel it.": "La traducción de {file} tarda más de lo previsto. Puede cancelarla.",
+    "Time so far:": "Tiempo transcurrido:",
+    "{n} seconds": "{n} segundos",
+    "{n} minutes": "{n} minutos",
+    "The translation was cancelled.": "La traducción se canceló."
   },
   "fr": {
     "+ Add": "+ Ajouter",
@@ -15396,6 +15410,7 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Open the ledger": "Ouvrir le registre",
     "The ledger says, for each element of the source, whether it was translated with its meaning unchanged, with a change of meaning (and why), or not at all. File > Show the Ledger opens it later.": "Le registre dit, pour chaque élément de la source, s'il a été traduit sans changement de sens, avec un changement de sens (et pourquoi), ou pas du tout. Fichier > Afficher le registre l'ouvre plus tard.",
     "The server has a key: enter yours to use it instead": "Le serveur a une clé : saisissez la vôtre pour l'utiliser à sa place",
+    "The server's key serves only these models:": "La clé du serveur ne sert que ces modèles :",
     "Without a key of your own, the server's key is used, within a daily limit. With your own key, there is no limit.": "Sans clé à vous, la clé du serveur est utilisée, dans une limite quotidienne. Avec votre propre clé, il n'y a pas de limite.",
     "Find Cases": "Chercher des cas",
     "Find cases": "Chercher des cas",
@@ -15622,7 +15637,13 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Stopped: the goal cannot be proved.": "Arrêté : le but ne peut pas être prouvé.",
     "Stopped: an error happened in the goal.": "Arrêté : une erreur s'est produite dans le but.",
     "Stopped at a breakpoint.": "Arrêté à un point d'arrêt.",
-    "Stopped.": "Arrêté."
+    "Stopped.": "Arrêté.",
+    "Translating {file}: this takes about {time}. You can cancel it.": "Traduction de {file} : environ {time}. Vous pouvez l'annuler.",
+    "Translating {file} takes longer than expected. You can cancel it.": "La traduction de {file} prend plus de temps que prévu. Vous pouvez l'annuler.",
+    "Time so far:": "Temps écoulé :",
+    "{n} seconds": "{n} secondes",
+    "{n} minutes": "{n} minutes",
+    "The translation was cancelled.": "La traduction a été annulée."
   },
   "it": {
     "+ Add": "+ Aggiungi",
@@ -16293,6 +16314,7 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Open the ledger": "Apri il registro",
     "The ledger says, for each element of the source, whether it was translated with its meaning unchanged, with a change of meaning (and why), or not at all. File > Show the Ledger opens it later.": "Il registro dice, per ogni elemento della fonte, se è stato tradotto senza cambiamento di significato, con un cambiamento di significato (e perché), o per niente. File > Mostra il registro lo apre più tardi.",
     "The server has a key: enter yours to use it instead": "Il server ha una chiave: inserisca la sua per usarla al suo posto",
+    "The server's key serves only these models:": "La chiave del server serve solo questi modelli:",
     "Without a key of your own, the server's key is used, within a daily limit. With your own key, there is no limit.": "Senza una chiave sua, si usa la chiave del server, entro un limite giornaliero. Con una sua chiave, non c'è limite.",
     "Find Cases": "Cerca casi",
     "Find cases": "Cerca casi",
@@ -16519,7 +16541,13 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Stopped: the goal cannot be proved.": "Fermo: l'obiettivo non può essere dimostrato.",
     "Stopped: an error happened in the goal.": "Fermo: si è verificato un errore nell'obiettivo.",
     "Stopped at a breakpoint.": "Fermo a un punto di interruzione.",
-    "Stopped.": "Fermo."
+    "Stopped.": "Fermo.",
+    "Translating {file}: this takes about {time}. You can cancel it.": "Traduzione di {file}: richiede circa {time}. Può annullarla.",
+    "Translating {file} takes longer than expected. You can cancel it.": "La traduzione di {file} richiede più del previsto. Può annullarla.",
+    "Time so far:": "Tempo trascorso:",
+    "{n} seconds": "{n} secondi",
+    "{n} minutes": "{n} minuti",
+    "The translation was cancelled.": "La traduzione è stata annullata."
   },
   "de": {
     "+ Add": "+ Hinzufügen",
@@ -17192,6 +17220,7 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Open the ledger": "Migrationsprotokoll öffnen",
     "The ledger says, for each element of the source, whether it was translated with its meaning unchanged, with a change of meaning (and why), or not at all. File > Show the Ledger opens it later.": "Das Migrationsprotokoll sagt für jedes Element der Quelle, ob es mit unveränderter Bedeutung, mit geänderter Bedeutung (und warum) oder gar nicht übersetzt wurde. Datei > Migrationsprotokoll anzeigen öffnet es später.",
     "The server has a key: enter yours to use it instead": "Der Server hat einen Schlüssel: Geben Sie Ihren eigenen ein, um ihn stattdessen zu verwenden",
+    "The server's key serves only these models:": "Der Schlüssel des Servers dient nur diesen Modellen:",
     "Without a key of your own, the server's key is used, within a daily limit. With your own key, there is no limit.": "Ohne eigenen Schlüssel wird der Schlüssel des Servers verwendet, innerhalb einer täglichen Grenze. Mit Ihrem eigenen Schlüssel gibt es keine Grenze.",
     "Find Cases": "Fälle suchen",
     "Find cases": "Fälle suchen",
@@ -17418,7 +17447,13 @@ export const uiCatalog: Record<string, Record<string, string>> = {
     "Stopped: the goal cannot be proved.": "Angehalten: Das Ziel kann nicht bewiesen werden.",
     "Stopped: an error happened in the goal.": "Angehalten: Im Ziel ist ein Fehler aufgetreten.",
     "Stopped at a breakpoint.": "An einem Haltepunkt angehalten.",
-    "Stopped.": "Angehalten."
+    "Stopped.": "Angehalten.",
+    "Translating {file}: this takes about {time}. You can cancel it.": "Übersetzung von {file}: dauert etwa {time}. Sie können sie abbrechen.",
+    "Translating {file} takes longer than expected. You can cancel it.": "Die Übersetzung von {file} dauert länger als erwartet. Sie können sie abbrechen.",
+    "Time so far:": "Bisherige Zeit:",
+    "{n} seconds": "{n} Sekunden",
+    "{n} minutes": "{n} Minuten",
+    "The translation was cancelled.": "Die Übersetzung wurde abgebrochen."
   }
 } as const;
 

@@ -1,5 +1,6 @@
 :- module(rune_reader, [
     load_rune_model/1,      % +JsonDir: the rosetta2json output of a corpus
+    load_rune_model/2,      % +JsonDir, +Options: term_cache(Dir)
     rune_expression/3,      % ?Where, ?Text, ?AST (AST = error(...) when unparsed)
     resolve_name/4,         % +Scope, +Name, ?Kind, -QName
     type_attribute/3,       % +Type, ?Attr, -attr(Type, Card, Meta, Anns): own and inherited
@@ -41,6 +42,7 @@ later, by the typing (rune_types.pl), with `resolve_name/4`.
 :- use_module(library(json)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(readutil)).
 :- use_module(rune_expr).
 
 :- dynamic rune_model:rune_ns/1, rune_model:rune_file/4, rune_model:rune_member/4,
@@ -55,18 +57,52 @@ model_predicates([rune_ns/1, rune_file/4, rune_member/4, rune_type/3, rune_attr/
 
 %!  load_rune_model(+JsonDir) is det.
 load_rune_model(Dir) :-
+    load_rune_model(Dir, []).
+
+%!  load_rune_model(+JsonDir, +Options) is det.
+%
+%   Option term_cache(CacheDir): CacheDir holds JSON files of the same
+%   converter (rosetta2json's output for DRR, rune_import_run.pl); a file of
+%   JsonDir with the same text as the one of that name there is read from
+%   the term kept beside it (`<name>.term`, written the first time). Reading
+%   DRR's 20 MB of JSON was half of the time of loading its model.
+load_rune_model(Dir, Options) :-
     model_predicates(Ps),
     forall(member(P/N, Ps), (functor(H, P, N), retractall(rune_model:H))),
     directory_files(Dir, Fs0), msort(Fs0, Fs),
     forall(( member(F, Fs), file_name_extension(_, json, F), F \== 'namespaces.json' ),
            ( directory_file_path(Dir, F, Path),
-             setup_call_cleanup(open(Path, read, S, [encoding(utf8)]),
-                                json_read(S, T, [value_string_as(atom)]),
-                                close(S)),
+             json_term(Path, F, Options, T),
              json_ordered_dict(T, D),
              load_members(D) )),
     forall(rune_model:rune_ns(NS), load_namespace_body(NS)),
     resolve_pending_types.
+
+json_term(Path, F, Options, T) :-
+    (   memberchk(term_cache(CD), Options),
+        directory_file_path(CD, F, CPath), exists_file(CPath),
+        size_file(CPath, Size), size_file(Path, Size),
+        read_file_to_string(CPath, Text, [encoding(utf8)]),
+        read_file_to_string(Path, Text, [encoding(utf8)])
+    ->  atom_concat(CPath, '.term', TermFile),
+        (   catch(setup_call_cleanup(open(TermFile, read, In, [type(binary)]),
+                                     fast_read(In, T), close(In)), _, fail)
+        ->  true
+        ;   json_file_term(Path, T),
+            %  written beside it, then put in its place: another import may
+            %  be reading it
+            current_prolog_flag(pid, Pid), format(atom(Tmp), '~w.~w', [TermFile, Pid]),
+            catch(( setup_call_cleanup(open(Tmp, write, Out, [type(binary)]),
+                                       fast_write(Out, T), close(Out)),
+                    rename_file(Tmp, TermFile) ), _, true)
+        )
+    ;   json_file_term(Path, T)
+    ).
+
+json_file_term(Path, T) :-
+    setup_call_cleanup(open(Path, read, S, [encoding(utf8)]),
+                       json_read(S, T, [value_string_as(atom)]),
+                       close(S)).
 
 :- dynamic loaded_dict/2.
 

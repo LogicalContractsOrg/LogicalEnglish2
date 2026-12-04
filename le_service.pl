@@ -109,6 +109,7 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
+:- use_module(le_import_time).
 :- use_module(library(error)).
 
 %   The payload predicates keep their names and their meaning; only the way
@@ -204,9 +205,18 @@ le_lps_from_internal(Terms, Options, LEText, Issues) :-
 %!  le_import_formats(-Formats:list(dict)) is det.
 %
 %   The translators from other systems this installation has (le_import.pl):
-%   `{id, title, extensions}`. An embedder's File ▸ Open offers their
-%   extensions and hands such a file to le_import:import_upload/4.
-le_import_formats(Formats) :- le_import:import_formats(Formats).
+%   `{id, title, extensions, fixedSeconds, secondsPerKB}`: the last two
+%   estimate the time of a translation (le_import_time.pl), so that the
+%   embedder can warn before a long one. An embedder's File ▸ Open offers
+%   their extensions and hands such a file to le_import:import_upload/4.
+le_import_formats(Formats) :-
+    le_import:import_formats(Fs0),
+    maplist(with_import_rate, Fs0, Formats).
+
+with_import_rate(F0, F) :-
+    get_dict(id, F0, Id),
+    le_import_time:import_time_rate(Id, Fixed, PerKB),
+    put_dict(_{fixedSeconds: Fixed, secondsPerKB: PerKB}, F0, F).
 
 %!  le_export_formats(+LEText, +Options, -Formats:list(dict)) is det.
 %

@@ -54,6 +54,7 @@
 
 :- module(lrml_spindle, [
     spindle_conclusions/3,       % +Model, +Scenario, -Conclusions
+    spindle_conclusions_all/3,   % +Model, +Scenarios, -ConclusionsList
     spindle_theory/3,            % +Model, +Scenario, -DFLText
     spindle_available/0
   ]).
@@ -85,6 +86,70 @@ spindle_conclusions(Model, Scenario, Conclusions) :-
                 decode_lines(Lines, Names, Conclusions) ),
               E, ( message_to_string(E, S), Conclusions = unavailable(S) ))
     ).
+
+%!  spindle_conclusions_all(+Model, +Scenarios, -ConclusionsList) is det.
+%
+%   spindle_conclusions/3 of each scenario, in order. The theories are
+%   given to one run of SPINdle, which reads several files one after the
+%   other: a run starts a Java machine, and starting it took more time than
+%   reasoning on a document's theories (four scenarios: 1.8 of the import's
+%   2 seconds). When a theory cannot be written, the output is not one
+%   section per file, or SPINdle reports an exception, each scenario is run
+%   alone, as before, so that each says its own reason.
+spindle_conclusions_all(Model, Scenarios, Conclusions) :-
+    (   Scenarios = [_, _|_],
+        spindle_jar(Jar),
+        catch(spindle_batch(Jar, Model, Scenarios, Conclusions), _, fail)
+    ->  true
+    ;   maplist(spindle_conclusions(Model), Scenarios, Conclusions)
+    ).
+
+spindle_batch(Jar, Model, Scenarios, Conclusions) :-
+    maplist(batch_theory(Model), Scenarios, Theories),
+    setup_call_cleanup(
+        true,
+        ( maplist(batch_file, Theories, Files),
+          process_create(path(java), ['-jar', Jar | Files], [stdout(pipe(Out)), stderr(null), process(Pid)]),
+          call_cleanup(( read_string(Out, _, Str), process_wait(Pid, exit(0)) ), close(Out)) ),
+        forall(( member(th(_, _, _, F0), Theories), nonvar(F0) ),
+               ( catch(delete_file(F0), _, true), file_name_extension(F0, dfl, F),
+                 catch(delete_file(F), _, true) ))),
+    \+ sub_string(Str, _, _, _, "Exception"),
+    split_string(Str, "\n", " \t", Lines),
+    batch_sections(Lines, Files, Sections),
+    maplist(batch_decode, Theories, Sections, Conclusions).
+
+%   theory/4 of a scenario, and the relation tokens it made (decode_lines/3
+%   reads them from the global variable theory/4 sets).
+batch_theory(Model, Scenario, th(Text, Names, RelTs, _)) :-
+    theory(Model, Scenario, Text, Names),
+    nb_getval(lrml_rel_tokens, RelTs).
+
+batch_file(th(Text, _, _, File0), File) :-
+    tmp_file_stream(text, File0, S0), close(S0),
+    file_name_extension(File0, dfl, File),
+    setup_call_cleanup(open(File, write, S), write(S, Text), close(S)).
+
+%   The lines SPINdle wrote for each file, in the order of Files: each
+%   section opens with the line that names the file it reads.
+batch_sections(Lines, Files, Sections) :-
+    batch_sections_(Files, Lines, Sections).
+
+batch_sections_([], _, []).
+batch_sections_([F|Fs], Lines0, [Section|Sections]) :-
+    append(_, [Open|Lines1], Lines0),
+    sub_string(Open, _, _, _, "Load theory from url"),
+    sub_atom(Open, _, _, 0, F), !,
+    (   append(Section, [Next|Rest], Lines1),
+        sub_string(Next, _, _, _, "Load theory from url")
+    ->  Lines2 = [Next|Rest]
+    ;   Section = Lines1, Lines2 = []
+    ),
+    batch_sections_(Fs, Lines2, Sections).
+
+batch_decode(th(_, Names, RelTs, _), Lines, Conclusions) :-
+    nb_setval(lrml_rel_tokens, RelTs),
+    decode_lines(Lines, Names, Conclusions).
 
 %!  spindle_theory(+Model, +Scenario, -Text) is det.
 spindle_theory(Model, Scenario, Text) :- theory(Model, Scenario, Text, _).

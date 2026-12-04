@@ -479,6 +479,8 @@ reload_i18n :-
 %   point where it is still knowable, instead of leaking out downstream.
 load_i18n :-
     i18n_dir(Dir),
+    %  (a new generation of the tables: le_grammar keeps words of them)
+    flag(le_i18n_generation, G, G + 1),
     catch(load_i18n_files(Dir), E, i18n_load_failed(Dir, E)),
     !.
 load_i18n :-

@@ -349,6 +349,10 @@ const queryChannel = new BroadcastChannel('le-query-editor');
         let loadTimeout: any = null;
         let availableModels: any[] = [];
         let serverKeys: string[] = [];
+        // The models the server's keys serve, when the server limits them
+        // (LE_SERVER_LLM_MODELS on the server); null: every model of a
+        // provider in serverKeys.
+        let serverModels: string[] | null = null;
 
         // Fetch build info and set tooltip
         fetch('/build_info')
@@ -1391,7 +1395,7 @@ const queryChannel = new BroadcastChannel('le-query-editor');
     // it includes and cites, in a folder of its own; the program is opened as
     // that "example", so its includes and cited documents resolve. What the
     // translator could not translate is in the program as TODO comments.
-    let importFormats: { id: string, title: string, extensions: string[] }[] | null = null;
+    let importFormats: { id: string, title: string, extensions: string[], fixedSeconds?: number, secondsPerKB?: number }[] | null = null;
     const loadImportFormats = async () => {
         if (importFormats) return importFormats;
         try {
@@ -1413,17 +1417,83 @@ const queryChannel = new BroadcastChannel('le-query-editor');
         }
         return btoa(bin);
     };
+    // How long the translation of a file should take on this server: the
+    // slowest translator for its extension, from the rates that importFormats
+    // gives (le_import_time.pl). null when no translator knows the extension.
+    const estimateImportSeconds = (file: File): number | null => {
+        const ext = (file.name.match(/\.([^.]+)$/) || [])[1]?.toLowerCase() || '';
+        const kb = file.size / 1024;
+        const secs = (importFormats || [])
+            .filter(f => f.extensions.includes(ext) && typeof f.fixedSeconds === 'number')
+            .map(f => (f.fixedSeconds || 0) + (f.secondsPerKB || 0) * kb);
+        return secs.length ? Math.max(...secs) : null;
+    };
+    const durationText = (secs: number) => secs < 90
+        ? t('{n} seconds').replace('{n}', String(Math.max(1, Math.round(secs))))
+        : t('{n} minutes').replace('{n}', String(Math.round(secs / 60)));
+    // A translation expected to take more than SLOW_IMPORT seconds shows its
+    // estimate at once, with Cancel; a quicker one shows the box only if it
+    // is still running after SLOW_IMPORT seconds.
+    const SLOW_IMPORT = 4;
+    const showImportProgress = (file: File, estimate: number | null, onCancel: () => void) => {
+        document.getElementById('import-progress')?.remove();
+        const box = document.createElement('div');
+        box.id = 'import-progress';
+        box.style.cssText = 'position:fixed;top:70px;right:16px;max-width:460px;z-index:3001;background:var(--menu-bg,#eee);'
+            + 'color:inherit;border:1px solid #888;border-radius:6px;padding:10px 12px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.3)';
+        const text = document.createElement('div');
+        const elapsed = document.createElement('div');
+        elapsed.style.cssText = 'margin-top:4px;opacity:.8';
+        const slow = estimate !== null && estimate > SLOW_IMPORT;
+        text.textContent = slow
+            ? t('Translating {file}: this takes about {time}. You can cancel it.').replace('{file}', file.name).replace('{time}', durationText(estimate!))
+            : t('Translating {file} takes longer than expected. You can cancel it.').replace('{file}', file.name);
+        const cancel = document.createElement('button');
+        cancel.id = 'import-progress-cancel';
+        cancel.textContent = t('Cancel');
+        cancel.style.cssText = 'margin-top:8px';
+        cancel.onclick = () => { onCancel(); box.remove(); };
+        box.append(text, elapsed, cancel);
+        document.body.appendChild(box);
+        const started = Date.now();
+        const tick = () => {
+            if (!box.isConnected) return;
+            elapsed.textContent = `${t('Time so far:')} ${durationText((Date.now() - started) / 1000 + (slow ? 0 : SLOW_IMPORT))}`;
+            setTimeout(tick, 1000);
+        };
+        tick();
+        return box;
+    };
     const importForeignFile = async (file: File) => {
-        const body: any = { token: 'myToken123', operation: 'importForeign', name: file.name };
+        const importId = `imp${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+        const body: any = { token: 'myToken123', operation: 'importForeign', name: file.name, importId };
         if (isBinaryUpload(file.name)) body.base64 = toBase64(await file.arrayBuffer());
         else body.text = await file.text();
+        await loadImportFormats();
+        const estimate = estimateImportSeconds(file);
+        const controller = new AbortController();
+        let cancelled = false;
+        const cancelImport = () => {
+            cancelled = true;
+            controller.abort();
+            fetch('/leapi', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: 'myToken123', operation: 'cancelImport', importId })
+            }).catch(() => { /* the server stops it, or it has finished */ });
+            showImportReport([`${file.name}: ${t('The translation was cancelled.')}`]);
+        };
+        let progress: HTMLElement | null = null;
+        const slowTimer = (estimate !== null && estimate > SLOW_IMPORT)
+            ? (progress = showImportProgress(file, estimate, cancelImport), null)
+            : setTimeout(() => { progress = showImportProgress(file, null, cancelImport); }, SLOW_IMPORT * 1000);
         document.body.style.cursor = 'progress';
         try {
             const r = await fetch('/leapi', {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(body)
+                body: JSON.stringify(body), signal: controller.signal
             });
             const data = await r.json();
+            if (cancelled) return;
             if (data.error || !data.document) {
                 alert(`${t('Could not open')} ${file.name}: ${data.error || t('no answer from the server')}`);
                 return;
@@ -1439,8 +1509,10 @@ const queryChannel = new BroadcastChannel('le-query-editor');
             ];
             showImportReport(lines, data.ledger ? () => showLedger({ example }) : undefined);
         } catch (err: any) {
-            alert(`${t('Could not open')} ${file.name}: ${err.message}`);
+            if (!cancelled) alert(`${t('Could not open')} ${file.name}: ${err.message}`);
         } finally {
+            if (slowTimer) clearTimeout(slowTimer);
+            (progress as HTMLElement | null)?.remove();
             document.body.style.cursor = '';
         }
     };
@@ -2370,10 +2442,12 @@ const queryChannel = new BroadcastChannel('le-query-editor');
                     const hasKey = (provider: string) => {
                         const serverP = provider === 'google' ? 'gemini' : provider;
                         const localP = provider === 'gemini' ? 'google' : provider;
-                        return (data.server_keys && data.server_keys.includes(serverP)) || 
+                        return (data.server_keys && data.server_keys.includes(serverP) &&
+                                (!Array.isArray(data.server_models) || data.models.some((m: any) => m.provider === provider && data.server_models.includes(m.short)))) ||
                                localStorage.getItem(`le-${localP}-key`);
                     };
-                    const bestModel = data.models.find((m: any) => hasKey(m.provider)) || data.models[0];
+                    const bestModel = (Array.isArray(data.server_models) && data.models.find((m: any) => data.server_models.includes(m.short) && hasKey(m.provider)))
+                        || data.models.find((m: any) => hasKey(m.provider)) || data.models[0];
                     if (bestModel) {
                         modelSelect.value = bestModel.short;
                         localStorage.setItem('le-assistant-model', bestModel.short);
@@ -2382,10 +2456,14 @@ const queryChannel = new BroadcastChannel('le-query-editor');
             }
             if (data.server_keys) {
                 serverKeys = data.server_keys;
+                serverModels = Array.isArray(data.server_models) ? data.server_models : null;
                 const keys = ['openai', 'anthropic', 'google', 'groq', 'together'];
                 keys.forEach(k => {
                     const input = document.getElementById(`${k}-key`) as HTMLInputElement;
-                    const serverKey = data.server_keys.includes(k === 'google' ? 'gemini' : k);
+                    const p = k === 'google' ? 'gemini' : k;
+                    const served = serverModels === null ? null
+                        : (data.models || []).filter((m: any) => m.provider === p && serverModels!.includes(m.short)).map((m: any) => m.short);
+                    const serverKey = data.server_keys.includes(p) && (served === null || served.length > 0);
                     if (serverKey && input) {
                         // The server has a key for this provider; the user may still
                         // bring their own: it is used instead, and with it the assistants
@@ -2401,9 +2479,10 @@ const queryChannel = new BroadcastChannel('le-query-editor');
                             note.style.fontSize = '10px';
                             note.style.color = '#89d185';
                             note.style.marginTop = '2px';
-                            note.textContent = t("Without a key of your own, the server's key is used, within a daily limit. With your own key, there is no limit.");
                             input.parentElement?.appendChild(note);
                         }
+                        note.textContent = t("Without a key of your own, the server's key is used, within a daily limit. With your own key, there is no limit.")
+                            + (served ? ' ' + t("The server's key serves only these models:") + ' ' + served.join(', ') + '.' : '');
                     } else if (input) {
                         input.disabled = false;
                         input.placeholder = '';
@@ -4465,9 +4544,13 @@ const queryChannel = new BroadcastChannel('le-query-editor');
         const serverP = provider === 'google' ? 'gemini' : provider;
         const localP = provider === 'gemini' ? 'google' : provider;
         
-        const hasServerKey = serverKeys.includes(serverP);
+        const hasServerKey = serverKeys.includes(serverP) && (!serverModels || serverModels.includes(selectedModel));
         const hasLocalKey = !!localStorage.getItem(`le-${localP}-key`);
 
+        if (provider && !hasServerKey && !hasLocalKey && serverModels && serverKeys.includes(serverP)) {
+            addChatMessage('assistant', `${t("The server's key serves only these models:")} **${serverModels.join(', ')}**.`);
+            return;
+        }
         if (provider && !hasServerKey && !hasLocalKey) {
             addChatMessage('assistant', `Warning: You have selected model **${selectedModel}** but no API key is configured for provider **${provider}**. Please go to **Misc > API Keys...** to set it up.`);
             return;

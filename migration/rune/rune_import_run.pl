@@ -136,9 +136,13 @@ build_twin(Input, Fs, DRRRosetta, Out, File, Notes) :-
            ( directory_file_path(DRRRosetta, D, From), directory_file_path(RD, D, To), copy_file(From, To) )),
     forall(member(F, Fs), ( file_base_name(F, B), directory_file_path(RD, B, To), copy_file(F, To) )),
     rune_home(H), directory_file_path(H, 'parser/rosetta2json.py', R2J),
-    process_create(path(python3), [R2J, RD, JD], [stdout(null), stderr(null), process(P)]),
+    (   catch(pristine_json(R2J, DRRRosetta, PJ), _, fail)
+    ->  Args = [R2J, RD, JD, '--reuse', PJ, DRRRosetta]
+    ;   Args = [R2J, RD, JD], PJ = _
+    ),
+    process_create(path(python3), Args, [stdout(null), stderr(null), process(P)]),
     process_wait(P, _),
-    load_rune_model(JD),
+    (   nonvar(PJ) -> load_rune_model(JD, [term_cache(PJ)]) ; load_rune_model(JD) ),
     %  the upload's namespaces, and the reports they declare
     findall(NS, ( member(F, Fs), file_namespace(F, NS) ), NSs0), sort(NSs0, NSs),
     (   NSs == [] -> throw(rune_import("the file declares no namespace")) ; true ),
@@ -176,6 +180,38 @@ build_twin(Input, Fs, DRRRosetta, Out, File, Notes) :-
     ),
     append([N1, SN, N3], Extra, Notes),
     delete_directory_and_contents(Tmp).
+
+%!  pristine_json(+R2J, +DRRRosetta, -Dir) is semidet.
+%
+%   rosetta2json's output for DRR's own files, kept in .cache/import_json:
+%   the converter is given it (--reuse), and reads again only the
+%   namespaces the upload changes or adds to. Reading the whole of DRR (506
+%   files) took 14 of the 27 seconds of opening a small Rune file. The
+%   folder is written again, once, when the converter's text or DRR's files
+%   are not those it was written from (its `stamp`).
+pristine_json(R2J, DRRRosetta, Dir) :-
+    rune_home(H), directory_file_path(H, '.cache/import_json', Dir),
+    read_file_to_string(R2J, Code, []),
+    directory_files(DRRRosetta, Ds0), msort(Ds0, Ds),
+    findall(D-Size-Time, ( member(D, Ds), file_name_extension(_, rosetta, D),
+                           directory_file_path(DRRRosetta, D, F),
+                           size_file(F, Size), time_file(F, Time) ), Sig),
+    variant_sha1(stamp(Code, Sig), Stamp),
+    directory_file_path(Dir, stamp, StampFile),
+    (   exists_file(StampFile), read_file_to_string(StampFile, Stamp1, []), atom_string(Stamp, Stamp1)
+    ->  true
+    ;   %  written beside it, then put in its place: another import may be
+        %  reading the old one
+        current_prolog_flag(pid, Pid), format(atom(New), '~w.~w', [Dir, Pid]),
+        ( exists_directory(New) -> delete_directory_and_contents(New) ; true ),
+        process_create(path(python3), [R2J, DRRRosetta, New], [stdout(null), stderr(null), process(P)]),
+        process_wait(P, exit(0)),
+        directory_file_path(New, stamp, NewStamp),
+        setup_call_cleanup(open(NewStamp, write, S), write(S, Stamp), close(S)),
+        format(atom(Old), '~w.old.~w', [Dir, Pid]),
+        ( exists_directory(Dir) -> rename_file(Dir, Old), delete_directory_and_contents(Old) ; true ),
+        rename_file(New, Dir)
+    ).
 
 file_namespace(F, NS) :-
     read_file_to_string(F, T, []), split_string(T, "\n", "", Ls),

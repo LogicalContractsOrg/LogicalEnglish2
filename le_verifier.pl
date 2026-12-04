@@ -19,6 +19,7 @@
 :- use_module(le_background, []).   % the checks of a facts background
 :- use_module(library(ordsets)).
 :- use_module(library(assoc)).
+:- use_module(library(rbtrees)).
 :- use_module(library(isub)).
 
 %!  verify(+KBModule:atom, -Issues:list) is det.
@@ -1330,9 +1331,10 @@ unconsumed_facts(KB, issue(unused_constant, Description, Fix, Start, End)) :-
     le_i18n:le_msg(unused_constant_desc, [constant-Name], Description),
     le_i18n:le_msg(unused_constant_fix, [], Fix).
 unconsumed_facts(KB, issue(unconsumed_facts, Description, Fix, Start, End)) :-
+    scenario_data_index(KB, Index),
     le_kbs:template_of(KB, F, A, _Dict, Label),
     \+ ( current_predicate(KB:le_constant/2), KB:le_constant(_, F/A) ),
-    once(template_data(KB, F, A, Where, Start, End)),
+    once(template_data(KB, Index, F, A, Where, Start, End)),
     % `current_predicate` FIRST, always. is_intensional/3 probes the predicate
     % with predicate_property/clause, and probing one the KB never defined —
     % every `; undefined` template is one — creates it in the module, which
@@ -1369,6 +1371,38 @@ template_data(KB, F, A, scenario(Name), Start, End) :-
     ( Term = (Head :- _) -> true ; Head = Term ),
     compound(Head),
     functor(Head, F, A).
+
+%   template_data/6 with the scenario facts found in Index
+%   (scenario_data_index/2): the walk through every scenario for each
+%   template took seconds on a workbook's twin (2,000 templates, 13
+%   scenarios of 1,700 facts).
+template_data(KB, _, F, A, knowledge_base, Start, End) :-
+    template_data(KB, F, A, knowledge_base, Start, End).
+template_data(_, Index, F, A, scenario(Name), Start, End) :-
+    rb_lookup(F/A, at(Name, Start, End), Index).
+
+%   The first scenario fact of each F/A (the one template_data/6 finds
+%   first): at(Scenario, Start, End).
+scenario_data_index(KB, Index) :-
+    rb_new(I0),
+    (   current_predicate(KB:scenario/2)
+    ->  findall(Name-Terms, KB:scenario(Name, Terms), Scenarios),
+        foldl(scenario_data_entries, Scenarios, I0, Index)
+    ;   Index = I0
+    ).
+
+scenario_data_entries(Name-Terms, I0, I) :-
+    foldl(scenario_data_entry(Name), Terms, I0, I).
+
+scenario_data_entry(Name, Item, I0, I) :-
+    (   ( Item = fact_with_source(Term, Start, End) -> true ; Term = Item, Start = 0, End = 0 ),
+        ( Term = (Head :- _) -> true ; Head = Term ),
+        compound(Head),
+        functor(Head, F, A),
+        \+ rb_lookup(F/A, _, I0)
+    ->  rb_insert_new(I0, F/A, at(Name, Start, End), I)
+    ;   I = I0
+    ).
 
 %!  template_consumed(+KB, +F, +A) is semidet.
 %

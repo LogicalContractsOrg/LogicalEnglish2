@@ -71,8 +71,23 @@ judge_rows(TTL, PerQuery) :-
     judged(C, Dict),
     absolute_file_name(TTL, K),
     (   get_dict(K, Dict, PerQuery) -> true
+    ;   same_text_judged(K, Dict, PerQuery) -> true
     ;   judge_files([TTL], D1), get_dict(K, D1, PerQuery)
     ).
+
+%   A file of the corpus uploaded again (the editor's File > Open of a
+%   published example, a copy elsewhere): the rows the judge gave for the
+%   file of the same text. (A blank node is named differently by every run
+%   of the judge, and the rows never use those names: str/2.) Running the
+%   judge took most of the time of opening a description.
+same_text_judged(File, Dict, PerQuery) :-
+    size_file(File, Size),
+    read_file_to_codes(File, Codes, [type(binary)]),
+    dict_pairs(Dict, _, Pairs),
+    member(K-PerQuery, Pairs),
+    atom(K), exists_file(K),
+    size_file(K, Size),
+    read_file_to_codes(K, Codes, [type(binary)]), !.
 
 :- dynamic judged_/2.
 judged(C, D) :- judged_(C, D), !.

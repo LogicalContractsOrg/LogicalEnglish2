@@ -411,7 +411,13 @@ handle_dap(Request) :-
 %   With the user's own key, or for any other operation, Verdict is `allow`.
 %   A refusal is a reply with `error`, which every assistant shows.
 llm_budget(Request, Dict, Verdict) :-
-    (   catch(llm_payer(Dict, Cost, server), _, fail)
+    (   catch(llm_model_not_served(Dict, Model), _, fail)
+    ->  %  the server's keys serve only the models of LE_SERVER_LLM_MODELS
+        llm_client:server_key_models(Items),
+        atomic_list_concat(Items, ', ', Allowed),
+        le_i18n:le_msg(llm_model_not_served, [models-Allowed, model-Model], Message),
+        Verdict = refuse(0, Message)
+    ;   catch(llm_payer(Dict, Cost, server), _, fail)
     ->  throttle_identity(Request, Identity0),
         assistant_session(Identity0, Dict, Identity),
         throttle_admit(Identity, Cost, [], V),

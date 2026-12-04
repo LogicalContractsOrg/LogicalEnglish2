@@ -28,6 +28,7 @@ Usage:
 import argparse
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -1148,19 +1149,66 @@ def merge_namespace(parts, filenames):
     return {k: merged[k] for k in TOP_ORDER if k in merged}
 
 
-def convert(src_dir, out_dir, only=None, write_namespaces=False):
+def reusable(src, reuse):
+    """(cached, known): the namespaces whose JSON in reuse=(JSON_DIR,
+    PRISTINE_DIR) is the JSON this run would write, and for each file of
+    src known there, its namespace. JSON_DIR is this converter's output for
+    PRISTINE_DIR (a corpus, such as DRR's, that a few uploaded files are laid
+    over in src). A namespace is reused when every file of it is in src
+    unchanged and no other file of src is new or changed: the files of src
+    that are not in PRISTINE_DIR as they are, and the namespaces they were
+    in, are read again. A JSON file of another version of this converter is
+    never reused."""
+    json_dir, pristine = Path(reuse[0]), Path(reuse[1])
+    ns_files = {}
+    for f in sorted(json_dir.glob('*.json')):
+        if f.name == 'namespaces.json':
+            continue
+        with open(f, encoding='utf-8') as fh:
+            d = json.load(fh)
+        if d.get('provenance') != PROVENANCE or not d.get('namespace'):
+            continue
+        ns_files[d['namespace']] = d.get('originalFiles', [])
+    file_ns = {fn: ns for ns, fns in ns_files.items() for fn in fns}
+    same = set()
+    for path in src.glob('*.rosetta'):
+        orig = pristine / path.name
+        if path.name in file_ns and orig.is_file() and orig.read_bytes() == path.read_bytes():
+            same.add(path.name)
+    dirty = {file_ns[fn] for fn in file_ns if fn not in same}
+    cached = {ns for ns, fns in ns_files.items()
+              if ns not in dirty and all(fn in same for fn in fns)}
+    known = {fn: file_ns[fn] for fn in same}
+    return cached, known
+
+
+def convert(src_dir, out_dir, only=None, write_namespaces=False, reuse=None):
     src = Path(src_dir)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    cached, known = reusable(src, reuse) if reuse else (set(), {})
+    paths = sorted(src.glob('*.rosetta'))
+    parts = {p: parse_file(p) for p in paths if known.get(p.name) not in cached}
+    # a new file in a namespace of the corpus: that namespace is read again
+    cached -= {part.get('namespace') for part in parts.values()}
+    parts.update({p: parse_file(p) for p in paths if p not in parts and known.get(p.name) not in cached})
     by_namespace = {}
-    for path in sorted(src.glob('*.rosetta')):
-        part = parse_file(path)
+    for path in paths:
+        if path not in parts:
+            continue
+        part = parts[path]
         ns = part.get('namespace')
         if not ns:
             print(f'WARNING: {path.name}: no namespace found, skipped', file=sys.stderr)
             continue
         by_namespace.setdefault(ns, []).append((path.name, part))
     written = []
+    for ns in sorted(cached):
+        if only and ns != only:
+            continue
+        target = out / f'{ns}.json'
+        shutil.copyfile(Path(reuse[0]) / f'{ns}.json', target)
+        written.append(target)
     for ns in sorted(by_namespace):
         if only and ns != only:
             continue
@@ -1187,8 +1235,13 @@ def main():
     ap.add_argument('--only', help='convert a single namespace')
     ap.add_argument('--namespaces-json', action='store_true',
                     help='also write namespaces.json (namespace -> file list)')
+    ap.add_argument('--reuse', nargs=2, metavar=('JSON_DIR', 'PRISTINE_DIR'),
+                    help="take a namespace's JSON from JSON_DIR (this converter's output "
+                         "for PRISTINE_DIR) when its files are in src unchanged")
     args = ap.parse_args()
-    written, by_ns = convert(args.src, args.out, args.only, args.namespaces_json)
+    if args.reuse and args.namespaces_json:
+        ap.error('--reuse and --namespaces-json: the reused namespaces are not read')
+    written, by_ns = convert(args.src, args.out, args.only, args.namespaces_json, args.reuse)
     print(f'{len(written)} namespace files written to {args.out} '
           f'({len(by_ns)} namespaces discovered)')
 

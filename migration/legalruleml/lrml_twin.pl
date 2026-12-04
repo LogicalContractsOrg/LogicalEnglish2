@@ -95,7 +95,9 @@ twin_migration(File, Options, migration(Meta, program(Header, Items), Ledger, Te
     twin_ir(Model, Wording, Name, ir(Header0, Items0, Info)),
     %  the tests: SPINdle on the source, per scenario; else the document's
     %  own scenario blocks (an exported LE program's), with no expectations
-    maplist(scenario_test(Model, Info), Scenarios, Tests0, Outcomes),
+    Info = info(Sigs, _, _, _), b_setval(lrml_sigs, Sigs),
+    spindle_conclusions_all(Model, Scenarios, Concls),
+    maplist(scenario_test(Model, Info), Scenarios, Concls, Tests0, Outcomes),
     (   Tests0 == [] -> document_scenarios(Model, Info, Tests) ; Tests = Tests0 ),
     format(string(C0), "The Logical English twin of a LegalRuleML document, written by the LegalRuleML translator~nfrom ~w (kept in sources/).~nObligations, permissions and prohibitions are the deontic library's (deontic.le).~nEvery expected answer in the scenarios is SPINdle's (defeasible deontic logic) on the source.", [Copy]),
     Header = [comment(C0)|Header0],
@@ -897,7 +899,7 @@ query_for(F, N, Sigs, QN, G) :-
 
 %   A scenario as a test: its facts, and for each query SPINdle's answers on
 %   the source. (Drafted, not stated in the source: no provenance.)
-scenario_test(Model, info(Sigs, Queries, _, _), scenario(Name, Facts, Opts),
+scenario_test(_Model, info(Sigs, Queries, _, _), scenario(Name, Facts, Opts), Concl,
               test(Name, none, none, Lines, Expects), Name-Outcome) :-
     b_setval(lrml_sigs, Sigs),
     findall(L, ( member(lit(Iri, Vs), Facts), length(Vs, N), memberchk(sig(Iri, N, F/N, _, _), Sigs), L =.. [F|Vs] ), FLines),
@@ -905,7 +907,6 @@ scenario_test(Model, info(Sigs, Queries, _, _), scenario(Name, Facts, Opts),
     findall(interpretation_adopted(A), ( member(alternative(A0), Opts), camel_snake(A0, A) ), ALines),
     findall(comment(C), member(comment(C), Opts), CLines),
     append([CLines, FLines, DLines, ALines], Lines),
-    spindle_conclusions(Model, scenario(Name, Facts, Opts), Concl),
     (   Concl = unavailable(Why)
     ->  findall(pending(Why, expects(QN, [])), member(q(QN, _, _), Queries), Expects),
         Outcome = unavailable(Why)

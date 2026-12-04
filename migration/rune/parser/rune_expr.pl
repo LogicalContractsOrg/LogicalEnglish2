@@ -102,7 +102,9 @@ ident_codes([C|Cs]) --> [C], { code_type(C, csymf) }, ident_rest(Cs).
 ident_rest([C|Cs]) --> [C], { code_type(C, csym) }, !, ident_rest(Cs).
 ident_rest([]) --> [].
 
-hyphen_keyword(K) --> { hyphen_keyword(K), atom_codes(K, Cs) }, Cs, \+ ident_more.
+%   (the keywords by their first character, as codes: trying each keyword's
+%   codes at every token was a third of the time of loading DRR's model)
+hyphen_keyword(K) --> [C], { hyphen_keyword_codes(C, K, Cs) }, Cs, \+ ident_more.
 ident_more --> [C], { code_type(C, csym) }.
 
 hyphen_keyword('only-element').
@@ -117,6 +119,9 @@ hyphen_keyword('to-date').
 hyphen_keyword('one-of').
 hyphen_keyword('with-meta').
 hyphen_keyword('as-key').
+
+:- dynamic hyphen_keyword_codes/3.
+:- forall(hyphen_keyword(K), ( atom_codes(K, [C|Cs]), assertz(hyphen_keyword_codes(C, K, Cs)) )).
 
 punct('...') --> "...".
 punct('->>') --> "->>".

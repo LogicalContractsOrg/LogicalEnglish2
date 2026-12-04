@@ -41,7 +41,9 @@
       llm_model/3,          % +ShortName, -Provider, -APIModel
       llm_list_models/1,    % -Rows
       llm_print_models/0,   % pretty-print registry
-      api_key/2             % +Provider, -Key
+      api_key/2,            % +Provider, -Key
+      server_key_allows/1,  % +Model
+      server_key_models/1   % -Items
     ]).
 
 :- use_module(library(http/http_client)).
@@ -186,7 +188,13 @@ llm_request(Model, Query, Answer, Options) :-
     normalise_messages(Query, Messages),
     (   option(api_key(Key), Options)
     ->  true
-    ;   api_key(Provider, Key)
+    ;   server_key_allows(Model)
+    ->  api_key(Provider, Key)
+    ;   server_key_models(Items),
+        atomic_list_concat(Items, ', ', Allowed),
+        format(atom(Msg), "The server's keys serve only these models: ~w. Model '~w' needs your own key.",
+               [Allowed, Model]),
+        throw(error(llm_model_not_allowed(Model), context(llm_client, Msg)))
     ),
     request_fields(Provider, APIModel, Options, CleanOptions, Timeout),
     build_body(Provider, APIModel, Messages, CleanOptions, BodyPairs),
@@ -601,6 +609,46 @@ api_key(Provider, _) :-
         "No API key for provider '~w'. Set env var or set_prolog_flag(llm_~w_key, 'KEY').",
         [Provider, Provider]),
     throw(error(llm_no_api_key(Provider), context(llm_client, Msg))).
+
+%% server_key_allows(+Model) is semidet.
+%
+%  The server's own keys (the environment variables above) serve every model,
+%  unless the environment variable LE_SERVER_LLM_MODELS lists the models that
+%  they serve. The list is separated by commas. Each item is a model, by its
+%  short name or its API name ("gpt-6-luna"), a provider and a model
+%  ("openai/gpt-6-luna"), or a whole provider ("groq", or "groq/*"). An item
+%  that is the short name of a model is read as that model first (the Groq
+%  model "openai/gpt-oss-120b"). A key that the user sends is not limited by
+%  the list.
+server_key_allows(Model) :-
+    (   server_key_models(Items)
+    ->  atom_string(Model, M),
+        (   catch(resolve_model(Model, P, API0, _), _, fail)
+        ->  atom_string(API0, API)
+        ;   P = '', API = M
+        ),
+        member(I, Items),
+        allowed_item(I, M, P, API), !
+    ;   true
+    ).
+
+%% server_key_models(-Items) is semidet.
+%  The items of LE_SERVER_LLM_MODELS, as strings; fails when it is not set.
+server_key_models(Items) :-
+    getenv('LE_SERVER_LLM_MODELS', V),
+    split_string(V, ",", " \t", Is0),
+    exclude(==(""), Is0, Items),
+    Items \== [].
+
+allowed_item(I, M, _, _)   :- I == M, !.
+allowed_item(I, _, _, API) :- I == API, !.
+allowed_item(I, _, P, _)   :- atom_string(P, I), !.
+allowed_item(I, M, P, API) :-
+    once(sub_string(I, B, 1, A, "/")),
+    sub_string(I, 0, B, _, PI),
+    sub_string(I, _, A, 0, MI),
+    atom_string(P, PI),
+    ( MI == "*" ; MI == M ; MI == API ), !.
 
 key_from_flag_or_env(Flag, EnvVar, Key) :-
     ( (current_prolog_flag(Flag, Key), Key \= '') -> true; getenv(EnvVar, Key)).

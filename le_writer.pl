@@ -182,7 +182,37 @@ collect_issues(Issues) :-
 
 %!  ir_dicts(+IR, -Dicts) is det.
 ir_dicts(program(_, Items), Dicts) :-
-    findall(TD, ( member(I, Items), item_td(I, TD) ), Dicts).
+    findall(TD, ( member(I, Items), item_td(I, TD) ), Dicts),
+    td_index(Dicts).
+
+%   An index of Dicts by functor and arity, for lookup_td/4 and
+%   lookup_td_for/3: they looked for a template by walking the whole list,
+%   once for every literal written, and a workbook's twin (2,000 templates,
+%   thousands of scenario facts) spent minutes there. The index is kept in
+%   thread-local facts, and a (backtrackable) global variable names the list
+%   it was made from: it is used only for that very list (same_term/2), and
+%   any other list is walked as before.
+td_index(Dicts) :-
+    flag(le_writer_td_index, Id, Id + 1),
+    findall(K-TD, ( member(TD, Dicts), td_key(TD, F, N), K = F/N ), KTDs),
+    sort(1, @=<, KTDs, Sorted),          % stable: keeps the order of Dicts
+    group_pairs_by_key(Sorted, Groups),
+    %  (the index of the last few lists only: a writer may be at work inside
+    %  another, the hoisting pass inside le_write/3)
+    forall(( td_index_live(Old), Old < Id - 3 ),
+           ( retract(td_index_live(Old)), retractall(td_indexed(Old, _, _, _)) )),
+    forall(member((F/N)-TDs, Groups), assertz(td_indexed(Id, F, N, TDs))),
+    assertz(td_index_live(Id)),
+    b_setval(le_writer_td_index, td_index(Dicts, Id)).
+
+:- thread_local td_indexed/4, td_index_live/1.
+
+indexed_tds(Dicts, F, N, TDs) :-
+    atom(F), integer(N),
+    nb_current(le_writer_td_index, td_index(D0, Id)),
+    same_term(D0, Dicts),
+    td_index_live(Id), !,
+    (   td_indexed(Id, F, N, TDs0) -> TDs = TDs0 ; TDs = [] ).
 
 item_td(Item, TD) :-
     template_item(Item, _, _, _, Adds),
@@ -282,6 +312,9 @@ is_indent(indent(_, _)).
 td_key(td(F0, N, _, _, _, _, _), F, N) :- ( F0 = F/_ -> true ; F = F0 ).
 
 lookup_td(Dicts, F, N, TD) :-
+    indexed_tds(Dicts, F, N, TDs), !,
+    TDs = [TD|_].
+lookup_td(Dicts, F, N, TD) :-
     member(TD, Dicts),
     td_key(TD, F, N), !.
 
@@ -289,7 +322,10 @@ lookup_td(Dicts, F, N, TD) :-
 %   with the type hints of the literal's variables; otherwise the first.
 lookup_td_for(Dicts, G, TD) :-
     functor(G, F, N),
-    findall(TD0, ( member(TD0, Dicts), td_key(TD0, F, N) ), [First|More]),
+    (   indexed_tds(Dicts, F, N, TDs0) -> true
+    ;   findall(TD0, ( member(TD0, Dicts), td_key(TD0, F, N) ), TDs0)
+    ),
+    TDs0 = [First|More],
     (   More \== [], G =.. [_|Args],
         member(TD, [First|More]),
         TD = td(_, _, WV, NTs, _, _, _),
@@ -1155,7 +1191,8 @@ name_globals(Ctx, T0, T) :-
 
 global_goal(ctx(Dicts, _, _), G, V, Name) :-
     compound(G), functor(G, F, 1), arg(1, G, V), var(V),
-    member(TD, Dicts), td_key(TD, F, 1), TD = td(_, _, _, _, _, Adds, _),
+    (   indexed_tds(Dicts, F, 1, TDs) -> true ; TDs = Dicts ),
+    member(TD, TDs), td_key(TD, F, 1), TD = td(_, _, _, _, _, Adds, _),
     memberchk(defines_global(Name), Adds), !.
 
 		 /*******************************
