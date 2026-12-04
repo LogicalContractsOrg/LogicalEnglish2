@@ -21,6 +21,9 @@ twin(pt_irs_simplificado, 'pt_irs_simplificado.xlsx', private,         % OCC: no
 twin(sc_mva_ajustada,     'sc_mva_ajustada.xlsx',     private, []).   % SEF/SC: no licence stated
 twin(ok_child_support,    'ok_child_support.xlsm',    private, []).   % Oklahoma DHS: no licence stated
 twin(cms_mlr,             'cms_mlr_2025.xlsm',        public,  [cases(6)]).   % CMS: a US federal work, public domain
+twin(cms_mlr_preliminary, 'cms_mlr_2025.xlsm',        public,          % the same workbook, only the preliminary MLR:
+     [cases(3), outputs(["'Pt 3 MLR and Rebate Calculation'!C25",     % a twin that loads in about a second; with
+                         "'Pt 3 MLR and Rebate Calculation'!D25"])]).   % two columns the labels name the column
 twin(eba_lcr,             'eba_lcr_tool.xlsx',        private, [cases(6)]).   % EBA: information only
 twin(ky_withholding,      'ky_withholding_2026.xlsx', private, []).   % Kentucky DOR: no licence stated; one rule over each row
 

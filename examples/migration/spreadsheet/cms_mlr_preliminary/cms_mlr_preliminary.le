@@ -1,0 +1,1503 @@
+% The workbook cms_mlr_2025.xlsm (sheets: Start Here, Formula Reference, Company Information, Pt 1 Summary of Data, Pt 2 Premium and Claims, Pt 3 MLR and Rebate Calculation, Pt 4 Rebate Disbursement, Pt 5 Additional Responses, PY Rebate Liability, Attestation, Reference Tables) as Logical English: 160 inputs, 2 outputs.
+% Each formula is a rule; each output has a query; the scenarios expect the values the workbook itself computes (as saved by Excel, and cases computed by the sheet engine).
+% Translated by LE2 migration/spreadsheet (the design notes Excel.md §7.2).
+% The workbook also holds 1 macro module(s) with code (VBA programs run by its buttons): not translated (the ledger lists them; their code is in sources/ when oletools is installed).
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the business in state of is *a text*; scenario element.
+    the federal tax exempt is *a text*; scenario element.
+    the pt 1 ln 1 2 is *a number*; scenario element.
+    the pt 1 ln 1 2 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 1 2 for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 1 3 is *a number*; scenario element.
+    the pt 1 ln 1 3 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 1 3 for 5 health insurance individual deferred is *a number*; scenario element.
+    the n1a federal income taxes deductible from premium in is *a number*; scenario element.
+    the n1a federal income taxes deductible from premium in for 4 health insurance individual deferred is *a number*; scenario element.
+    the n1a federal income taxes deductible from premium in for 5 health insurance individual deferred is *a number*; scenario element.
+    the n1b patient centered outcomes research institute fee is *a number*; scenario element.
+    the n1b patient centered outcomes research institute fee for 4 health insurance individual deferred is *a number*; scenario element.
+    the n1b patient centered outcomes research institute fee for 5 health insurance individual deferred is *a number*; scenario element.
+    the n1c reserved is *a number*; scenario element.
+    the n1c reserved for 4 health insurance individual deferred is *a number*; scenario element.
+    the n1c reserved for 5 health insurance individual deferred is *a number*; scenario element.
+    the n1d other federal taxes and assessments deductible from is *a number*; scenario element.
+    the n1d other federal taxes and assessments deductible from for 4 health insurance individual deferred is *a number*; scenario element.
+    the n1d other federal taxes and assessments deductible from for 5 health insurance individual deferred is *a number*; scenario element.
+    the n2a state income excise business and other taxes is *a number*; scenario element.
+    the n2a state income excise business and other taxes for 4 health insurance individual deferred is *a number*; scenario element.
+    the n2a state income excise business and other taxes for 5 health insurance individual deferred is *a number*; scenario element.
+    the n2b state premium taxes is *a number*; scenario element.
+    the n2b state premium taxes for 4 health insurance individual deferred is *a number*; scenario element.
+    the n2b state premium taxes for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln n16a is *a number*; scenario element.
+    the pt 1 ln n16a for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln n16a for 5 health insurance individual deferred is *a number*; scenario element.
+    the n3a federal transitional reinsurance program contributions is *a number*; scenario element.
+    the n3a federal transitional reinsurance program contributions for 4 health insurance individual deferred is *a number*; scenario element.
+    the n3a federal transitional reinsurance program contributions for 5 health insurance individual deferred is *a number*; scenario element.
+    the n3b other federal and state regulatory authority licenses is *a number*; scenario element.
+    the n3b other federal and state regulatory authority licenses for 4 health insurance individual deferred is *a number*; scenario element.
+    the n3b other federal and state regulatory authority licenses for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 1 is *a number*; scenario element.
+    the pt 1 ln 6 1 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 1 for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 2 is *a number*; scenario element.
+    the pt 1 ln 6 2 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 2 for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 3 is *a number*; scenario element.
+    the pt 1 ln 6 3 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 3 for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 4 is *a number*; scenario element.
+    the pt 1 ln 6 4 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 4 for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 5 is *a number*; scenario element.
+    the pt 1 ln 6 5 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 1 ln 6 5 for 5 health insurance individual deferred is *a number*; scenario element.
+    the 1 direct premium written is *a number*; scenario element.
+    the 1 direct premium written for 4 health insurance individual deferred is *a number*; scenario element.
+    the 1 direct premium written for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 1 2 is *a number*; scenario element.
+    the pt 2 ln 1 2 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 1 2 for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 1 3 is *a number*; scenario element.
+    the pt 2 ln 1 3 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 1 3 for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 1 9 is *a number*; scenario element.
+    the pt 2 ln 1 9 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 1 9 for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 1 10 is *a number*; scenario element.
+    the pt 2 ln 1 10 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 1 10 for 5 health insurance individual deferred is *a number*; scenario element.
+    the 9 federal transitional reinsurance program payments is *a number*; scenario element.
+    the 9 federal transitional reinsurance program payments for 4 health insurance individual deferred is *a number*; scenario element.
+    the 9 federal transitional reinsurance program payments for 5 health insurance individual deferred is *a number*; scenario element.
+    the 10 federal risk adjustment program net payments expected is *a number*; scenario element.
+    the 10 federal risk adjustment program net payments expected for 4 health insurance individual deferred is *a number*; scenario element.
+    the 10 federal risk adjustment program net payments expected for 5 health insurance individual deferred is *a number*; scenario element.
+    the 11 reserved is *a number*; scenario element.
+    the 11 reserved for 4 health insurance individual deferred is *a number*; scenario element.
+    the 11 reserved for 5 health insurance individual deferred is *a number*; scenario element.
+    the n1b claims incurred only during mlr reporting year is *a number*; scenario element.
+    the n1b claims incurred only during mlr reporting year for 4 health insurance individual deferred is *a number*; scenario element.
+    the n1b claims incurred only during mlr reporting year for 5 health insurance individual deferred is *a number*; scenario element.
+    the n2b liability for claims incurred only during mlr is *a number*; scenario element.
+    the n2b liability for claims incurred only during mlr for 4 health insurance individual deferred is *a number*; scenario element.
+    the n2b liability for claims incurred only during mlr for 5 health insurance individual deferred is *a number*; scenario element.
+    the n4b reserves for claims incurred only during mlr is *a number*; scenario element.
+    the n4b reserves for claims incurred only during mlr for 4 health insurance individual deferred is *a number*; scenario element.
+    the n4b reserves for claims incurred only during mlr for 5 health insurance individual deferred is *a number*; scenario element.
+    the n6b direct contract reserves 3 or 31 dual is *a number*; scenario element.
+    the n6b direct contract reserves 3 or 31 dual for 4 health insurance individual deferred is *a number*; scenario element.
+    the n6b direct contract reserves 3 or 31 dual for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 2 7 is *a number*; scenario element.
+    the pt 2 ln 2 7 for 4 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln 2 7 for 5 health insurance individual deferred is *a number*; scenario element.
+    the n8b experience rating refunds associated with premium earned is *a number*; scenario element.
+    the n8b experience rating refunds associated with premium earned for 4 health insurance individual deferred is *a number*; scenario element.
+    the n8b experience rating refunds associated with premium earned for 5 health insurance individual deferred is *a number*; scenario element.
+    the n9b reserves specific to mlr reporting year through is *a number*; scenario element.
+    the n9b reserves specific to mlr reporting year through for 4 health insurance individual deferred is *a number*; scenario element.
+    the n9b reserves specific to mlr reporting year through for 5 health insurance individual deferred is *a number*; scenario element.
+    the pt 2 ln n211a is *a number*; scenario element.
+    the pt 2 ln n211a at g45 is *a number*; scenario element.
+    the pt 2 ln n211a at h45 is *a number*; scenario element.
+    the pt 2 ln n211b is *a number*; scenario element.
+    the pt 2 ln n211b at g46 is *a number*; scenario element.
+    the pt 2 ln n211b at h46 is *a number*; scenario element.
+    the pt 2 ln n212a is *a number*; scenario element.
+    the pt 2 ln n212a at g49 is *a number*; scenario element.
+    the pt 2 ln n212a at h49 is *a number*; scenario element.
+    the 13 contingent benefit and lawsuit reserves is *a number*; scenario element.
+    the 13 contingent benefit and lawsuit reserves at g51 is *a number*; scenario element.
+    the 13 contingent benefit and lawsuit reserves at h51 is *a number*; scenario element.
+    the pt 2 ln 2 13 is *a number*; scenario element.
+    the pt 2 ln 2 13 at g52 is *a number*; scenario element.
+    the pt 2 ln 2 13 at h52 is *a number*; scenario element.
+    the pt 2 ln 2 14 is *a number*; scenario element.
+    the pt 2 ln 2 14 at g53 is *a number*; scenario element.
+    the pt 2 ln 2 14 at h53 is *a number*; scenario element.
+    the 16 state reinsurance program payments is *a number*; scenario element.
+    the 16 state reinsurance program payments at g54 is *a number*; scenario element.
+    the 16 state reinsurance program payments at h54 is *a number*; scenario element.
+    the n18a total fraud reduction expense is *a number*; scenario element.
+    the n18a total fraud reduction expense at g57 is *a number*; scenario element.
+    the n18a total fraud reduction expense at h57 is *a number*; scenario element.
+    the pt 2 ln 3 is *a number*; scenario element.
+    the pt 2 ln 3 at g58 is *a number*; scenario element.
+    the pt 2 ln 3 at h58 is *a number*; scenario element.
+    the 19 reconciled payments of cost sharing reductions is *a number*; scenario element.
+    the 19 reconciled payments of cost sharing reductions at g59 is *a number*; scenario element.
+    the 19 reconciled payments of cost sharing reductions at h59 is *a number*; scenario element.
+    the 2 adjusted incurred claims as of 3 or is *a number*; scenario element.
+    the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is *a number*; scenario element.
+    the 2 adjusted incurred claims as of 3 or for 5 health insurance coverage small is *a number*; scenario element.
+    the 2 adjusted incurred claims as of 3 or for 6 health insurance coverage small is *a number*; scenario element.
+    the 3 improving health care quality expenses is *a number*; scenario element.
+    the 3 improving health care quality expenses for 2 health insurance coverage individual is *a number*; scenario element.
+    the 3 improving health care quality expenses for 5 health insurance coverage small is *a number*; scenario element.
+    the 3 improving health care quality expenses for 6 health insurance coverage small is *a number*; scenario element.
+    the 4 reconciled payments of cost sharing reductions is *a number*; scenario element.
+    the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is *a number*; scenario element.
+    the 5 federal transitional reinsurance program payments from hhs is *a number*; scenario element.
+    the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is *a number*; scenario element.
+    the 6 federal risk adjustment program net payments expected is *a number*; scenario element.
+    the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is *a number*; scenario element.
+    the 6 federal risk adjustment program net payments expected for 5 health insurance coverage small is *a number*; scenario element.
+    the 6 federal risk adjustment program net payments expected for 6 health insurance coverage small is *a number*; scenario element.
+    the 7 reserved is *a number*; scenario element.
+    the 7 reserved for 2 health insurance coverage individual is *a number*; scenario element.
+    the 7 reserved for 5 health insurance coverage small is *a number*; scenario element.
+    the 7 reserved for 6 health insurance coverage small is *a number*; scenario element.
+    the 8 shared savings payments to enrollees is *a number*; scenario element.
+    the 8 shared savings payments to enrollees for 2 health insurance coverage individual is *a number*; scenario element.
+    the 8 shared savings payments to enrollees for 3 health insurance coverage individual is *a number*; scenario element.
+    the 8 shared savings payments to enrollees for 5 health insurance coverage small is *a number*; scenario element.
+    the 8 shared savings payments to enrollees for 6 health insurance coverage small is *a number*; scenario element.
+    the 1 premium earned including federal and state high is *a number*; scenario element.
+    the 1 premium earned including federal and state high for 2 health insurance coverage individual is *a number*; scenario element.
+    the 1 premium earned including federal and state high for 5 health insurance coverage small is *a number*; scenario element.
+    the 1 premium earned including federal and state high for 6 health insurance coverage small is *a number*; scenario element.
+    the 2 federal and state taxes and licensing or is *a number*; scenario element.
+    the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is *a number*; scenario element.
+    the 2 federal and state taxes and licensing or for 5 health insurance coverage small is *a number*; scenario element.
+    the 2 federal and state taxes and licensing or for 6 health insurance coverage small is *a number*; scenario element.
+    the 1 life years is *a number*; scenario element.
+    the 1 life years for 2 health insurance coverage individual is *a number*; scenario element.
+    the 1 total direct premium earned is *a number*; memorable.
+    the 4 health insurance individual deferred 1 total direct premium earned is *a number*; memorable.
+    the 5 health insurance individual deferred 1 total direct premium earned is *a number*; memorable.
+    the 1 total incurred claims is *a number*; memorable.
+    the 4 health insurance individual deferred 1 total incurred claims is *a number*; memorable.
+    the 5 health insurance individual deferred 1 total incurred claims is *a number*; memorable.
+    the pt 1 ln 4 10 fee for service and is *a number*; memorable.
+    the 4 health insurance individual deferred pt 1 ln 4 is *a number*; memorable.
+    the 5 health insurance individual deferred pt 1 ln 4 is *a number*; memorable.
+    the 6 total allowable quality improvement expenses is *a number*; memorable.
+    the 4 health insurance individual deferred 6 total allowable quality improvement expenses is *a number*; memorable.
+    the 5 health insurance individual deferred 6 total allowable quality improvement expenses is *a number*; memorable.
+    the pt 2 ln 2 15 is *a number*; memorable.
+    the 16 state reinsurance program payments pt 2 ln 2 15 at g55 is *a number*; memorable.
+    the 16 state reinsurance program payments pt 2 ln 2 15 at h55 is *a number*; memorable.
+    the pt 1 ln 4 16 state reinsurance program payments is *a number*; memorable.
+    the 16 state reinsurance program payments pt 1 ln 4 at g56 is *a number*; memorable.
+    the 16 state reinsurance program payments pt 1 ln 4 at h56 is *a number*; memorable.
+    the 2 adjusted incurred claims as of 3 or for 3 health insurance coverage individual is *a number*; memorable.
+    the 4 health insurance coverage individual total of *a row* is *a number*; memorable.
+    the 3 improving health care quality expenses for 3 health insurance coverage individual is *a number*; memorable.
+    the 4 reconciled payments of cost sharing reductions for 3 health insurance coverage individual is *a number*; memorable.
+    the 5 federal transitional reinsurance program payments from hhs for 3 health insurance coverage individual is *a number*; memorable.
+    the 6 federal risk adjustment program net payments expected for 3 health insurance coverage individual is *a number*; memorable.
+    the 7 reserved for 3 health insurance coverage individual is *a number*; memorable.
+    the 9 mlr numerator is *a number*; memorable.
+    the 2 health insurance coverage individual 9 mlr numerator is *a number*; memorable.
+    the 1 premium earned including federal and state high for 3 health insurance coverage individual is *a number*; memorable.
+    the 1 premium earned including federal and state high for 4 health insurance coverage individual is *a number*; memorable.
+    the 2 federal and state taxes and licensing or for 3 health insurance coverage individual is *a number*; memorable.
+    the 2 federal and state taxes and licensing or for 4 health insurance coverage individual is *a number*; memorable.
+    the 3 mlr denominator is *a number*; memorable.
+    the 2 health insurance coverage individual 3 mlr denominator is *a number*; memorable.
+    the 1 preliminary mlr is *a value*; memorable.
+    the 2 health insurance coverage individual 1 preliminary mlr is *a value*; memorable.
+
+the knowledge base cms_mlr_preliminary includes:
+
+% Pt 1 Summary of Data!E5: =SUM('Pt 2 Premium and Claims'!E$5,'Pt 2 Premium and Claims'!E$6,-'Pt 2 Premium and Claims'!E$7,-'Pt 2 Premium and Claims'!E$13,'Pt 2 Premium and Claims'!E$14:'Pt 2 Premium and Claims'!E$17)
+the 1 total direct premium earned is a number N if
+    the 1 direct premium written is a number M
+    and the pt 2 ln 1 2 is a number K
+    and the pt 2 ln 1 3 is a number P
+    and the pt 2 ln 1 9 is a number Q
+    and the pt 2 ln 1 10 is a number R
+    and the 9 federal transitional reinsurance program payments is a number S
+    and the 10 federal risk adjustment program net payments expected is a number T
+    and the 11 reserved is a number U
+    and N = M + K + 0 - P + 0 - Q + R + S + T + U.
+
+% Pt 1 Summary of Data!G5: =SUM('Pt 2 Premium and Claims'!G$5,'Pt 2 Premium and Claims'!G$6,-'Pt 2 Premium and Claims'!G$7,-'Pt 2 Premium and Claims'!G$13,'Pt 2 Premium and Claims'!G$14:'Pt 2 Premium and Claims'!G$17)
+the 4 health insurance individual deferred 1 total direct premium earned is a number N if
+    the 1 direct premium written for 4 health insurance individual deferred is a number M
+    and the pt 2 ln 1 2 for 4 health insurance individual deferred is a number K
+    and the pt 2 ln 1 3 for 4 health insurance individual deferred is a number P
+    and the pt 2 ln 1 9 for 4 health insurance individual deferred is a number Q
+    and the pt 2 ln 1 10 for 4 health insurance individual deferred is a number R
+    and the 9 federal transitional reinsurance program payments for 4 health insurance individual deferred is a number S
+    and the 10 federal risk adjustment program net payments expected for 4 health insurance individual deferred is a number T
+    and the 11 reserved for 4 health insurance individual deferred is a number U
+    and N = M + K + 0 - P + 0 - Q + R + S + T + U.
+
+% Pt 1 Summary of Data!H5: =SUM('Pt 2 Premium and Claims'!H$5,'Pt 2 Premium and Claims'!H$6,-'Pt 2 Premium and Claims'!H$7,-'Pt 2 Premium and Claims'!H$13,'Pt 2 Premium and Claims'!H$14:'Pt 2 Premium and Claims'!H$17)
+the 5 health insurance individual deferred 1 total direct premium earned is a number N if
+    the 1 direct premium written for 5 health insurance individual deferred is a number M
+    and the pt 2 ln 1 2 for 5 health insurance individual deferred is a number K
+    and the pt 2 ln 1 3 for 5 health insurance individual deferred is a number P
+    and the pt 2 ln 1 9 for 5 health insurance individual deferred is a number Q
+    and the pt 2 ln 1 10 for 5 health insurance individual deferred is a number R
+    and the 9 federal transitional reinsurance program payments for 5 health insurance individual deferred is a number S
+    and the 10 federal risk adjustment program net payments expected for 5 health insurance individual deferred is a number T
+    and the 11 reserved for 5 health insurance individual deferred is a number U
+    and N = M + K + 0 - P + 0 - Q + R + S + T + U.
+
+% Pt 1 Summary of Data!E12: ='Pt 2 Premium and Claims'!E$55
+the 1 total incurred claims is a number if
+    the pt 2 ln 2 15 is the number.
+
+% Pt 1 Summary of Data!G12: ='Pt 2 Premium and Claims'!G$55
+the 4 health insurance individual deferred 1 total incurred claims is a number if
+    the 16 state reinsurance program payments pt 2 ln 2 15 at g55 is the number.
+
+% Pt 1 Summary of Data!H12: ='Pt 2 Premium and Claims'!H$55
+the 5 health insurance individual deferred 1 total incurred claims is a number if
+    the 16 state reinsurance program payments pt 2 ln 2 15 at h55 is the number.
+
+% Pt 1 Summary of Data!E22: ='Pt 2 Premium and Claims'!E$56
+the pt 1 ln 4 10 fee for service and is a number if
+    the pt 1 ln 4 16 state reinsurance program payments is the number.
+
+% Pt 1 Summary of Data!G22: ='Pt 2 Premium and Claims'!G$56
+the 4 health insurance individual deferred pt 1 ln 4 is a number if
+    the 16 state reinsurance program payments pt 1 ln 4 at g56 is the number.
+
+% Pt 1 Summary of Data!H22: ='Pt 2 Premium and Claims'!H$56
+the 5 health insurance individual deferred pt 1 ln 4 is a number if
+    the 16 state reinsurance program payments pt 1 ln 4 at h56 is the number.
+
+% Pt 1 Summary of Data!E42: =SUM(E37:E41)
+the 6 total allowable quality improvement expenses is a number N if
+    the pt 1 ln 6 1 is a number M
+    and the pt 1 ln 6 2 is a number K
+    and the pt 1 ln 6 3 is a number P
+    and the pt 1 ln 6 4 is a number Q
+    and the pt 1 ln 6 5 is a number R
+    and N = M + K + P + Q + R.
+
+% Pt 1 Summary of Data!G42: =SUM(G37:G41)
+the 4 health insurance individual deferred 6 total allowable quality improvement expenses is a number N if
+    the pt 1 ln 6 1 for 4 health insurance individual deferred is a number M
+    and the pt 1 ln 6 2 for 4 health insurance individual deferred is a number K
+    and the pt 1 ln 6 3 for 4 health insurance individual deferred is a number P
+    and the pt 1 ln 6 4 for 4 health insurance individual deferred is a number Q
+    and the pt 1 ln 6 5 for 4 health insurance individual deferred is a number R
+    and N = M + K + P + Q + R.
+
+% Pt 1 Summary of Data!H42: =SUM(H37:H41)
+the 5 health insurance individual deferred 6 total allowable quality improvement expenses is a number N if
+    the pt 1 ln 6 1 for 5 health insurance individual deferred is a number M
+    and the pt 1 ln 6 2 for 5 health insurance individual deferred is a number K
+    and the pt 1 ln 6 3 for 5 health insurance individual deferred is a number P
+    and the pt 1 ln 6 4 for 5 health insurance individual deferred is a number Q
+    and the pt 1 ln 6 5 for 5 health insurance individual deferred is a number R
+    and N = M + K + P + Q + R.
+
+% Pt 2 Premium and Claims!E55: =E24+E27+E31+E35-E36+E39+E42+E45+E46-E49+E51+E52+E53-E54
+the pt 2 ln 2 15 is a number N if
+    the n1b claims incurred only during mlr reporting year is a number M
+    and the n2b liability for claims incurred only during mlr is a number K
+    and the n4b reserves for claims incurred only during mlr is a number P
+    and the n6b direct contract reserves 3 or 31 dual is a number Q
+    and the pt 2 ln 2 7 is a number R
+    and the n8b experience rating refunds associated with premium earned is a number S
+    and the n9b reserves specific to mlr reporting year through is a number T
+    and the pt 2 ln n211a is a number U
+    and the pt 2 ln n211b is a number V
+    and the pt 2 ln n212a is a number W
+    and the 13 contingent benefit and lawsuit reserves is a number X
+    and the pt 2 ln 2 13 is a number Y
+    and the pt 2 ln 2 14 is a number Z
+    and the 16 state reinsurance program payments is a number B
+    and N = M + K + P + Q - R + S + T + U + V - W + X + Y + Z - B.
+
+% Pt 2 Premium and Claims!G55: =G24+G27+G31+G35-G36+G39+G42+G45+G46-G49+G51+G52+G53-G54
+the 16 state reinsurance program payments pt 2 ln 2 15 at g55 is a number N if
+    the n1b claims incurred only during mlr reporting year for 4 health insurance individual deferred is a number M
+    and the n2b liability for claims incurred only during mlr for 4 health insurance individual deferred is a number K
+    and the n4b reserves for claims incurred only during mlr for 4 health insurance individual deferred is a number P
+    and the n6b direct contract reserves 3 or 31 dual for 4 health insurance individual deferred is a number Q
+    and the pt 2 ln 2 7 for 4 health insurance individual deferred is a number R
+    and the n8b experience rating refunds associated with premium earned for 4 health insurance individual deferred is a number S
+    and the n9b reserves specific to mlr reporting year through for 4 health insurance individual deferred is a number T
+    and the pt 2 ln n211a at g45 is a number U
+    and the pt 2 ln n211b at g46 is a number V
+    and the pt 2 ln n212a at g49 is a number W
+    and the 13 contingent benefit and lawsuit reserves at g51 is a number X
+    and the pt 2 ln 2 13 at g52 is a number Y
+    and the pt 2 ln 2 14 at g53 is a number Z
+    and the 16 state reinsurance program payments at g54 is a number B
+    and N = M + K + P + Q - R + S + T + U + V - W + X + Y + Z - B.
+
+% Pt 2 Premium and Claims!H55: =H24+H27+H31+H35-H36+H39+H42+H45+H46-H49+H51+H52+H53-H54
+the 16 state reinsurance program payments pt 2 ln 2 15 at h55 is a number N if
+    the n1b claims incurred only during mlr reporting year for 5 health insurance individual deferred is a number M
+    and the n2b liability for claims incurred only during mlr for 5 health insurance individual deferred is a number K
+    and the n4b reserves for claims incurred only during mlr for 5 health insurance individual deferred is a number P
+    and the n6b direct contract reserves 3 or 31 dual for 5 health insurance individual deferred is a number Q
+    and the pt 2 ln 2 7 for 5 health insurance individual deferred is a number R
+    and the n8b experience rating refunds associated with premium earned for 5 health insurance individual deferred is a number S
+    and the n9b reserves specific to mlr reporting year through for 5 health insurance individual deferred is a number T
+    and the pt 2 ln n211a at h45 is a number U
+    and the pt 2 ln n211b at h46 is a number V
+    and the pt 2 ln n212a at h49 is a number W
+    and the 13 contingent benefit and lawsuit reserves at h51 is a number X
+    and the pt 2 ln 2 13 at h52 is a number Y
+    and the pt 2 ln 2 14 at h53 is a number Z
+    and the 16 state reinsurance program payments at h54 is a number B
+    and N = M + K + P + Q - R + S + T + U + V - W + X + Y + Z - B.
+
+% Pt 2 Premium and Claims!E56: =MIN(MAX(0,E57),MAX(0,E58))
+the pt 1 ln 4 16 state reinsurance program payments is a number N if
+    the n18a total fraud reduction expense is a number M
+    and the maximum of 0 and M is a number K
+    and the pt 2 ln 3 is a number P
+    and the maximum of 0 and P is a number Q
+    and the minimum of K and Q is N.
+
+% Pt 2 Premium and Claims!G56: =MIN(MAX(0,G57),MAX(0,G58))
+the 16 state reinsurance program payments pt 1 ln 4 at g56 is a number N if
+    the n18a total fraud reduction expense at g57 is a number M
+    and the maximum of 0 and M is a number K
+    and the pt 2 ln 3 at g58 is a number P
+    and the maximum of 0 and P is a number Q
+    and the minimum of K and Q is N.
+
+% Pt 2 Premium and Claims!H56: =MIN(MAX(0,H57),MAX(0,H58))
+the 16 state reinsurance program payments pt 1 ln 4 at h56 is a number N if
+    the n18a total fraud reduction expense at h57 is a number M
+    and the maximum of 0 and M is a number K
+    and the pt 2 ln 3 at h58 is a number P
+    and the maximum of 0 and P is a number Q
+    and the minimum of K and Q is N.
+
+% Pt 3 MLR and Rebate Calculation!E6: =SUM('Pt 1 Summary of Data'!$E$12,'Pt 1 Summary of Data'!$E$22)+SUM('Pt 1 Summary of Data'!$G$12,'Pt 1 Summary of Data'!$G$22)-SUM('Pt 1 Summary of Data'!$H$12,'Pt 1 Summary of Data'!$H$22)
+the 2 adjusted incurred claims as of 3 or for 3 health insurance coverage individual is a number N if
+    the 1 total incurred claims is a number M
+    and the pt 1 ln 4 10 fee for service and is a number K
+    and the 4 health insurance individual deferred 1 total incurred claims is a number P
+    and the 4 health insurance individual deferred pt 1 ln 4 is a number Q
+    and the 5 health insurance individual deferred 1 total incurred claims is a number R
+    and the 5 health insurance individual deferred pt 1 ln 4 is a number S
+    and N = M + K + (P + Q) - (R + S).
+
+% Pt 3 MLR and Rebate Calculation!F6: =SUM(C6:E6)
+the 4 health insurance coverage individual total of a row is a number N if
+    the 2 adjusted incurred claims as of 3 or is a number M
+    and the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is a number K
+    and the 2 adjusted incurred claims as of 3 or for 3 health insurance coverage individual is a number P
+    and N = M + K + P.
+
+% Pt 3 MLR and Rebate Calculation!E7: ='Pt 1 Summary of Data'!$E$42+'Pt 1 Summary of Data'!$G$42-'Pt 1 Summary of Data'!$H$42
+the 3 improving health care quality expenses for 3 health insurance coverage individual is a number N if
+    the 6 total allowable quality improvement expenses is a number M
+    and the 4 health insurance individual deferred 6 total allowable quality improvement expenses is a number K
+    and the 5 health insurance individual deferred 6 total allowable quality improvement expenses is a number P
+    and N = M + K - P.
+
+% Pt 3 MLR and Rebate Calculation!E8: ='Pt 2 Premium and Claims'!$E$59+'Pt 2 Premium and Claims'!$G$59-'Pt 2 Premium and Claims'!$H$59
+the 4 reconciled payments of cost sharing reductions for 3 health insurance coverage individual is a number N if
+    the 19 reconciled payments of cost sharing reductions is a number M
+    and the 19 reconciled payments of cost sharing reductions at g59 is a number K
+    and the 19 reconciled payments of cost sharing reductions at h59 is a number P
+    and N = M + K - P.
+
+% Pt 3 MLR and Rebate Calculation!E9: ='Pt 2 Premium and Claims'!$E$15+'Pt 2 Premium and Claims'!$G$15-'Pt 2 Premium and Claims'!$H$15
+the 5 federal transitional reinsurance program payments from hhs for 3 health insurance coverage individual is a number N if
+    the 9 federal transitional reinsurance program payments is a number M
+    and the 9 federal transitional reinsurance program payments for 4 health insurance individual deferred is a number K
+    and the 9 federal transitional reinsurance program payments for 5 health insurance individual deferred is a number P
+    and N = M + K - P.
+
+% Pt 3 MLR and Rebate Calculation!E10: ='Pt 2 Premium and Claims'!$E$16+'Pt 2 Premium and Claims'!$G$16-'Pt 2 Premium and Claims'!$H$16
+the 6 federal risk adjustment program net payments expected for 3 health insurance coverage individual is a number N if
+    the 10 federal risk adjustment program net payments expected is a number M
+    and the 10 federal risk adjustment program net payments expected for 4 health insurance individual deferred is a number K
+    and the 10 federal risk adjustment program net payments expected for 5 health insurance individual deferred is a number P
+    and N = M + K - P.
+
+% Pt 3 MLR and Rebate Calculation!E11: ='Pt 2 Premium and Claims'!$E$17+'Pt 2 Premium and Claims'!$G$17-'Pt 2 Premium and Claims'!$H$17
+the 7 reserved for 3 health insurance coverage individual is a number N if
+    the 11 reserved is a number M
+    and the 11 reserved for 4 health insurance individual deferred is a number K
+    and the 11 reserved for 5 health insurance individual deferred is a number P
+    and N = M + K - P.
+
+% Pt 3 MLR and Rebate Calculation!C13: =SUM(C$6:C$7,C$12)-SUM(C$8:C$11)+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM($C$6:$F$12,$C$15:$F$16,$C$19:$D$19)<>0),SUM(G$6:G$7,G$12)-SUM(G$10:G$11),0)
+the 9 mlr numerator is a number N if
+    the 2 adjusted incurred claims as of 3 or is a number M
+    and the 3 improving health care quality expenses is a number K
+    and the 8 shared savings payments to enrollees is a number P
+    and the 4 reconciled payments of cost sharing reductions is a number Q
+    and the 5 federal transitional reinsurance program payments from hhs is a number R
+    and the 6 federal risk adjustment program net payments expected is a number S
+    and the 7 reserved is a number T
+    and the business in state of is a text
+    and the business in state of is a second text
+    and the business in state of is a third text
+    and the 2 adjusted incurred claims as of 3 or is a number U
+    and the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is a number V
+    and the 2 adjusted incurred claims as of 3 or for 3 health insurance coverage individual is a number W
+    and the 4 health insurance coverage individual total of row_6 is a number X
+    and the 3 improving health care quality expenses is a number Y
+    and the 3 improving health care quality expenses for 2 health insurance coverage individual is a number Z
+    and the 3 improving health care quality expenses for 3 health insurance coverage individual is a number B
+    and the 4 health insurance coverage individual total of row_7 is a number C
+    and the 4 reconciled payments of cost sharing reductions is a number D
+    and the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is a number E
+    and the 4 reconciled payments of cost sharing reductions for 3 health insurance coverage individual is a number F
+    and the 4 health insurance coverage individual total of row_8 is a number G
+    and the 5 federal transitional reinsurance program payments from hhs is a number H
+    and the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is a number J
+    and the 5 federal transitional reinsurance program payments from hhs for 3 health insurance coverage individual is a number L
+    and the 4 health insurance coverage individual total of row_9 is a number NN
+    and the 6 federal risk adjustment program net payments expected is a number NM
+    and the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is a number NK
+    and the 6 federal risk adjustment program net payments expected for 3 health insurance coverage individual is a number NP
+    and the 4 health insurance coverage individual total of row_10 is a number NQ
+    and the 7 reserved is a number NR
+    and the 7 reserved for 2 health insurance coverage individual is a number NS
+    and the 7 reserved for 3 health insurance coverage individual is a number NT
+    and the 4 health insurance coverage individual total of row_11 is a number NU
+    and the 8 shared savings payments to enrollees is a number NV
+    and the 8 shared savings payments to enrollees for 2 health insurance coverage individual is a number NW
+    and the 8 shared savings payments to enrollees for 3 health insurance coverage individual is a number NX
+    and the 4 health insurance coverage individual total of row_12 is a number NY
+    and the 1 premium earned including federal and state high is a number NZ
+    and the 1 premium earned including federal and state high for 2 health insurance coverage individual is a number NB
+    and the 1 premium earned including federal and state high for 3 health insurance coverage individual is a number NC
+    and the 1 premium earned including federal and state high for 4 health insurance coverage individual is a number ND
+    and the 2 federal and state taxes and licensing or is a number NE
+    and the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is a number NF
+    and the 2 federal and state taxes and licensing or for 3 health insurance coverage individual is a number NG
+    and the 2 federal and state taxes and licensing or for 4 health insurance coverage individual is a number NH
+    and the 1 life years is a number NJ
+    and the 1 life years for 2 health insurance coverage individual is a number NL
+    and U + V + W + X + Y + Z + B + C + D + E + F + G + H + J + L + NN + NM + NK + NP + NQ + NR + NS + NT + NU + NV + NW + NX + NY + NZ + NB + NC + ND + NE + NF + NG + NH + NJ + NL is not equal to 0
+        and it is not the case that
+            it is not the case that "District of Columbia" is equal to the text
+            and it is not the case that "Massachusetts" is equal to the second text
+            and it is not the case that "Maine" is equal to the third text
+        and the 2 adjusted incurred claims as of 3 or for 5 health insurance coverage small is a number MN
+            and the 3 improving health care quality expenses for 5 health insurance coverage small is a number MM
+            and the 8 shared savings payments to enrollees for 5 health insurance coverage small is a number MK
+            and the 6 federal risk adjustment program net payments expected for 5 health insurance coverage small is a number MP
+            and the 7 reserved for 5 health insurance coverage small is a number MQ
+            and a thing MR = MN + MM + MK - (MP + MQ)
+        otherwise a thing MR is equal to 0
+    and N = M + K + P - (Q + R + S + T) + MR.
+
+% Pt 3 MLR and Rebate Calculation!D13: =SUM(D$6:D$7,D$12)-SUM(D$8:D$11)+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM($C$6:$F$12,$C$15:$F$16,$C$19:$D$19)<>0),SUM(H$6:H$7,H$12)-SUM(H$10:H$11),0)
+the 2 health insurance coverage individual 9 mlr numerator is a number N if
+    the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is a number M
+    and the 3 improving health care quality expenses for 2 health insurance coverage individual is a number K
+    and the 8 shared savings payments to enrollees for 2 health insurance coverage individual is a number P
+    and the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is a number Q
+    and the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is a number R
+    and the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is a number S
+    and the 7 reserved for 2 health insurance coverage individual is a number T
+    and the business in state of is a text
+    and the business in state of is a second text
+    and the business in state of is a third text
+    and the 2 adjusted incurred claims as of 3 or is a number U
+    and the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is a number V
+    and the 2 adjusted incurred claims as of 3 or for 3 health insurance coverage individual is a number W
+    and the 4 health insurance coverage individual total of row_6 is a number X
+    and the 3 improving health care quality expenses is a number Y
+    and the 3 improving health care quality expenses for 2 health insurance coverage individual is a number Z
+    and the 3 improving health care quality expenses for 3 health insurance coverage individual is a number B
+    and the 4 health insurance coverage individual total of row_7 is a number C
+    and the 4 reconciled payments of cost sharing reductions is a number D
+    and the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is a number E
+    and the 4 reconciled payments of cost sharing reductions for 3 health insurance coverage individual is a number F
+    and the 4 health insurance coverage individual total of row_8 is a number G
+    and the 5 federal transitional reinsurance program payments from hhs is a number H
+    and the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is a number J
+    and the 5 federal transitional reinsurance program payments from hhs for 3 health insurance coverage individual is a number L
+    and the 4 health insurance coverage individual total of row_9 is a number NN
+    and the 6 federal risk adjustment program net payments expected is a number NM
+    and the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is a number NK
+    and the 6 federal risk adjustment program net payments expected for 3 health insurance coverage individual is a number NP
+    and the 4 health insurance coverage individual total of row_10 is a number NQ
+    and the 7 reserved is a number NR
+    and the 7 reserved for 2 health insurance coverage individual is a number NS
+    and the 7 reserved for 3 health insurance coverage individual is a number NT
+    and the 4 health insurance coverage individual total of row_11 is a number NU
+    and the 8 shared savings payments to enrollees is a number NV
+    and the 8 shared savings payments to enrollees for 2 health insurance coverage individual is a number NW
+    and the 8 shared savings payments to enrollees for 3 health insurance coverage individual is a number NX
+    and the 4 health insurance coverage individual total of row_12 is a number NY
+    and the 1 premium earned including federal and state high is a number NZ
+    and the 1 premium earned including federal and state high for 2 health insurance coverage individual is a number NB
+    and the 1 premium earned including federal and state high for 3 health insurance coverage individual is a number NC
+    and the 1 premium earned including federal and state high for 4 health insurance coverage individual is a number ND
+    and the 2 federal and state taxes and licensing or is a number NE
+    and the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is a number NF
+    and the 2 federal and state taxes and licensing or for 3 health insurance coverage individual is a number NG
+    and the 2 federal and state taxes and licensing or for 4 health insurance coverage individual is a number NH
+    and the 1 life years is a number NJ
+    and the 1 life years for 2 health insurance coverage individual is a number NL
+    and U + V + W + X + Y + Z + B + C + D + E + F + G + H + J + L + NN + NM + NK + NP + NQ + NR + NS + NT + NU + NV + NW + NX + NY + NZ + NB + NC + ND + NE + NF + NG + NH + NJ + NL is not equal to 0
+        and it is not the case that
+            it is not the case that "District of Columbia" is equal to the text
+            and it is not the case that "Massachusetts" is equal to the second text
+            and it is not the case that "Maine" is equal to the third text
+        and the 2 adjusted incurred claims as of 3 or for 6 health insurance coverage small is a number MN
+            and the 3 improving health care quality expenses for 6 health insurance coverage small is a number MM
+            and the 8 shared savings payments to enrollees for 6 health insurance coverage small is a number MK
+            and the 6 federal risk adjustment program net payments expected for 6 health insurance coverage small is a number MP
+            and the 7 reserved for 6 health insurance coverage small is a number MQ
+            and a thing MR = MN + MM + MK - (MP + MQ)
+        otherwise a thing MR is equal to 0
+    and N = M + K + P - (Q + R + S + T) + MR.
+
+% Pt 3 MLR and Rebate Calculation!E15: =SUM('Pt 1 Summary of Data'!$E$5:$E$7)+SUM('Pt 1 Summary of Data'!$G$5:$G$7)-SUM('Pt 1 Summary of Data'!$H$5:$H$7)-SUM(E$9:E$11)
+the 1 premium earned including federal and state high for 3 health insurance coverage individual is a number N if
+    the 1 total direct premium earned is a number M
+    and the pt 1 ln 1 2 is a number K
+    and the pt 1 ln 1 3 is a number P
+    and the 4 health insurance individual deferred 1 total direct premium earned is a number Q
+    and the pt 1 ln 1 2 for 4 health insurance individual deferred is a number R
+    and the pt 1 ln 1 3 for 4 health insurance individual deferred is a number S
+    and the 5 health insurance individual deferred 1 total direct premium earned is a number T
+    and the pt 1 ln 1 2 for 5 health insurance individual deferred is a number U
+    and the pt 1 ln 1 3 for 5 health insurance individual deferred is a number V
+    and the 5 federal transitional reinsurance program payments from hhs for 3 health insurance coverage individual is a number W
+    and the 6 federal risk adjustment program net payments expected for 3 health insurance coverage individual is a number X
+    and the 7 reserved for 3 health insurance coverage individual is a number Y
+    and N = M + K + P + (Q + R + S) - (T + U + V) - (W + X + Y).
+
+% Pt 3 MLR and Rebate Calculation!F15: =SUM(C15:E15)
+the 1 premium earned including federal and state high for 4 health insurance coverage individual is a number N if
+    the 1 premium earned including federal and state high is a number M
+    and the 1 premium earned including federal and state high for 2 health insurance coverage individual is a number K
+    and the 1 premium earned including federal and state high for 3 health insurance coverage individual is a number P
+    and N = M + K + P.
+
+% Pt 3 MLR and Rebate Calculation!E16: =SUM('Pt 1 Summary of Data'!$E$25:$E$28,'Pt 1 Summary of Data'!$E$30,'Pt 1 Summary of Data'!$E$34:$E$35)+SUM('Pt 1 Summary of Data'!$G$25:$G$28,'Pt 1 Summary of Data'!$G$30,'Pt 1 Summary of Data'!$G$34:$G$35)-SUM('Pt 1 Summary of Data'!$H$25:$H$28,'Pt 1 Summary of Data'!$H$30,'Pt 1 Summary of Data'!$H$34:$H$35)+IF('Company Information'!$C$15="No",IF(MAX('Pt 1 Summary of Data'!$E$31:$E$32)=0,MIN('Pt 1 Summary of Data'!$E$31:$E$32),MAX('Pt 1 Summary of Data'!$E$31:$E$32))+IF(MAX('Pt 1 Summary of Data'!$G$31:$G$32)=0,MIN('Pt 1 Summary of Data'!$G$31:$G$32),MAX('Pt 1 Summary of Data'!$G$31:$G$32))-IF(MAX('Pt 1 Summary of Data'!$H$31:$H$32)=0,MIN('Pt 1 Summary of Data'!$H$31:$H$32),MAX('Pt 1 Summary of Data'!$H$31:$H$32)),SUM('Pt 1 Summary of Data'!$E$31:$E$32)+SUM('Pt 1 Summary of Data'!$G$31:$G$32)-SUM('Pt 1 Summary of Data'!$H$31:$H$32))
+the 2 federal and state taxes and licensing or for 3 health insurance coverage individual is a number N if
+    the n1a federal income taxes deductible from premium in is a number M
+    and the n1b patient centered outcomes research institute fee is a number K
+    and the n1c reserved is a number P
+    and the n1d other federal taxes and assessments deductible from is a number Q
+    and the n2a state income excise business and other taxes is a number R
+    and the n3a federal transitional reinsurance program contributions is a number S
+    and the n3b other federal and state regulatory authority licenses is a number T
+    and the n1a federal income taxes deductible from premium in for 4 health insurance individual deferred is a number U
+    and the n1b patient centered outcomes research institute fee for 4 health insurance individual deferred is a number V
+    and the n1c reserved for 4 health insurance individual deferred is a number W
+    and the n1d other federal taxes and assessments deductible from for 4 health insurance individual deferred is a number X
+    and the n2a state income excise business and other taxes for 4 health insurance individual deferred is a number Y
+    and the n3a federal transitional reinsurance program contributions for 4 health insurance individual deferred is a number Z
+    and the n3b other federal and state regulatory authority licenses for 4 health insurance individual deferred is a number B
+    and the n1a federal income taxes deductible from premium in for 5 health insurance individual deferred is a number C
+    and the n1b patient centered outcomes research institute fee for 5 health insurance individual deferred is a number D
+    and the n1c reserved for 5 health insurance individual deferred is a number E
+    and the n1d other federal taxes and assessments deductible from for 5 health insurance individual deferred is a number F
+    and the n2a state income excise business and other taxes for 5 health insurance individual deferred is a number G
+    and the n3a federal transitional reinsurance program contributions for 5 health insurance individual deferred is a number H
+    and the n3b other federal and state regulatory authority licenses for 5 health insurance individual deferred is a number J
+    and the federal tax exempt is a text
+    and "No" is equal to the text
+        and the n2b state premium taxes is a number L
+            and the pt 1 ln n16a is a number NN
+            and the maximum of L and NN is a number NM
+            and 0 is equal to NM
+                and the n2b state premium taxes is a number NK
+                    and the pt 1 ln n16a is a number NP
+                    and the minimum of NK and NP is a number NQ
+                otherwise the n2b state premium taxes is a number NR
+                and the pt 1 ln n16a is a number NS
+                and the maximum of NR and NS is a number NQ
+            and the n2b state premium taxes for 4 health insurance individual deferred is a number NT
+            and the pt 1 ln n16a for 4 health insurance individual deferred is a number NU
+            and the maximum of NT and NU is a number NV
+            and 0 is equal to NV
+                and the n2b state premium taxes for 4 health insurance individual deferred is a number NW
+                    and the pt 1 ln n16a for 4 health insurance individual deferred is a number NX
+                    and the minimum of NW and NX is a number NY
+                otherwise the n2b state premium taxes for 4 health insurance individual deferred is a number NZ
+                and the pt 1 ln n16a for 4 health insurance individual deferred is a number NB
+                and the maximum of NZ and NB is a number NY
+            and the n2b state premium taxes for 5 health insurance individual deferred is a number NC
+            and the pt 1 ln n16a for 5 health insurance individual deferred is a number ND
+            and the maximum of NC and ND is a number NE
+            and 0 is equal to NE
+                and the n2b state premium taxes for 5 health insurance individual deferred is a number NF
+                    and the pt 1 ln n16a for 5 health insurance individual deferred is a number NG
+                    and the minimum of NF and NG is a number NH
+                otherwise the n2b state premium taxes for 5 health insurance individual deferred is a number NJ
+                and the pt 1 ln n16a for 5 health insurance individual deferred is a number NL
+                and the maximum of NJ and NL is a number NH
+            and a thing MN = NQ + NY - NH
+        otherwise the n2b state premium taxes is a number MM
+        and the pt 1 ln n16a is a number MK
+        and the n2b state premium taxes for 4 health insurance individual deferred is a number MP
+        and the pt 1 ln n16a for 4 health insurance individual deferred is a number MQ
+        and the n2b state premium taxes for 5 health insurance individual deferred is a number MR
+        and the pt 1 ln n16a for 5 health insurance individual deferred is a number MS
+        and a thing MN = MM + MK + (MP + MQ) - (MR + MS)
+    and N = M + K + P + Q + R + S + T + (U + V + W + X + Y + Z + B) - (C + D + E + F + G + H + J) + MN.
+
+% Pt 3 MLR and Rebate Calculation!F16: =SUM(C16:E16)
+the 2 federal and state taxes and licensing or for 4 health insurance coverage individual is a number N if
+    the 2 federal and state taxes and licensing or is a number M
+    and the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is a number K
+    and the 2 federal and state taxes and licensing or for 3 health insurance coverage individual is a number P
+    and N = M + K + P.
+
+% Pt 3 MLR and Rebate Calculation!C17: =C$15-C$16+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM($C$6:$F$12,$C$15:$F$16,$C$19:$D$19)<>0),G$15-G$16,0)
+the 3 mlr denominator is a number N if
+    the 1 premium earned including federal and state high is a number M
+    and the 2 federal and state taxes and licensing or is a number K
+    and the business in state of is a text
+    and the business in state of is a second text
+    and the business in state of is a third text
+    and the 2 adjusted incurred claims as of 3 or is a number P
+    and the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is a number Q
+    and the 2 adjusted incurred claims as of 3 or for 3 health insurance coverage individual is a number R
+    and the 4 health insurance coverage individual total of row_6 is a number S
+    and the 3 improving health care quality expenses is a number T
+    and the 3 improving health care quality expenses for 2 health insurance coverage individual is a number U
+    and the 3 improving health care quality expenses for 3 health insurance coverage individual is a number V
+    and the 4 health insurance coverage individual total of row_7 is a number W
+    and the 4 reconciled payments of cost sharing reductions is a number X
+    and the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is a number Y
+    and the 4 reconciled payments of cost sharing reductions for 3 health insurance coverage individual is a number Z
+    and the 4 health insurance coverage individual total of row_8 is a number B
+    and the 5 federal transitional reinsurance program payments from hhs is a number C
+    and the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is a number D
+    and the 5 federal transitional reinsurance program payments from hhs for 3 health insurance coverage individual is a number E
+    and the 4 health insurance coverage individual total of row_9 is a number F
+    and the 6 federal risk adjustment program net payments expected is a number G
+    and the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is a number H
+    and the 6 federal risk adjustment program net payments expected for 3 health insurance coverage individual is a number J
+    and the 4 health insurance coverage individual total of row_10 is a number L
+    and the 7 reserved is a number NN
+    and the 7 reserved for 2 health insurance coverage individual is a number NM
+    and the 7 reserved for 3 health insurance coverage individual is a number NK
+    and the 4 health insurance coverage individual total of row_11 is a number NP
+    and the 8 shared savings payments to enrollees is a number NQ
+    and the 8 shared savings payments to enrollees for 2 health insurance coverage individual is a number NR
+    and the 8 shared savings payments to enrollees for 3 health insurance coverage individual is a number NS
+    and the 4 health insurance coverage individual total of row_12 is a number NT
+    and the 1 premium earned including federal and state high is a number NU
+    and the 1 premium earned including federal and state high for 2 health insurance coverage individual is a number NV
+    and the 1 premium earned including federal and state high for 3 health insurance coverage individual is a number NW
+    and the 1 premium earned including federal and state high for 4 health insurance coverage individual is a number NX
+    and the 2 federal and state taxes and licensing or is a number NY
+    and the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is a number NZ
+    and the 2 federal and state taxes and licensing or for 3 health insurance coverage individual is a number NB
+    and the 2 federal and state taxes and licensing or for 4 health insurance coverage individual is a number NC
+    and the 1 life years is a number ND
+    and the 1 life years for 2 health insurance coverage individual is a number NE
+    and P + Q + R + S + T + U + V + W + X + Y + Z + B + C + D + E + F + G + H + J + L + NN + NM + NK + NP + NQ + NR + NS + NT + NU + NV + NW + NX + NY + NZ + NB + NC + ND + NE is not equal to 0
+        and it is not the case that
+            it is not the case that "District of Columbia" is equal to the text
+            and it is not the case that "Massachusetts" is equal to the second text
+            and it is not the case that "Maine" is equal to the third text
+        and the 1 premium earned including federal and state high for 5 health insurance coverage small is a number NF
+            and the 2 federal and state taxes and licensing or for 5 health insurance coverage small is a number NG
+            and a thing NH = NF - NG
+        otherwise a thing NH is equal to 0
+    and N = M - K + NH.
+
+% Pt 3 MLR and Rebate Calculation!D17: =D$15-D$16+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM($C$6:$F$12,$C$15:$F$16,$C$19:$D$19)<>0),H$15-H$16,0)
+the 2 health insurance coverage individual 3 mlr denominator is a number N if
+    the 1 premium earned including federal and state high for 2 health insurance coverage individual is a number M
+    and the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is a number K
+    and the business in state of is a text
+    and the business in state of is a second text
+    and the business in state of is a third text
+    and the 2 adjusted incurred claims as of 3 or is a number P
+    and the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is a number Q
+    and the 2 adjusted incurred claims as of 3 or for 3 health insurance coverage individual is a number R
+    and the 4 health insurance coverage individual total of row_6 is a number S
+    and the 3 improving health care quality expenses is a number T
+    and the 3 improving health care quality expenses for 2 health insurance coverage individual is a number U
+    and the 3 improving health care quality expenses for 3 health insurance coverage individual is a number V
+    and the 4 health insurance coverage individual total of row_7 is a number W
+    and the 4 reconciled payments of cost sharing reductions is a number X
+    and the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is a number Y
+    and the 4 reconciled payments of cost sharing reductions for 3 health insurance coverage individual is a number Z
+    and the 4 health insurance coverage individual total of row_8 is a number B
+    and the 5 federal transitional reinsurance program payments from hhs is a number C
+    and the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is a number D
+    and the 5 federal transitional reinsurance program payments from hhs for 3 health insurance coverage individual is a number E
+    and the 4 health insurance coverage individual total of row_9 is a number F
+    and the 6 federal risk adjustment program net payments expected is a number G
+    and the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is a number H
+    and the 6 federal risk adjustment program net payments expected for 3 health insurance coverage individual is a number J
+    and the 4 health insurance coverage individual total of row_10 is a number L
+    and the 7 reserved is a number NN
+    and the 7 reserved for 2 health insurance coverage individual is a number NM
+    and the 7 reserved for 3 health insurance coverage individual is a number NK
+    and the 4 health insurance coverage individual total of row_11 is a number NP
+    and the 8 shared savings payments to enrollees is a number NQ
+    and the 8 shared savings payments to enrollees for 2 health insurance coverage individual is a number NR
+    and the 8 shared savings payments to enrollees for 3 health insurance coverage individual is a number NS
+    and the 4 health insurance coverage individual total of row_12 is a number NT
+    and the 1 premium earned including federal and state high is a number NU
+    and the 1 premium earned including federal and state high for 2 health insurance coverage individual is a number NV
+    and the 1 premium earned including federal and state high for 3 health insurance coverage individual is a number NW
+    and the 1 premium earned including federal and state high for 4 health insurance coverage individual is a number NX
+    and the 2 federal and state taxes and licensing or is a number NY
+    and the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is a number NZ
+    and the 2 federal and state taxes and licensing or for 3 health insurance coverage individual is a number NB
+    and the 2 federal and state taxes and licensing or for 4 health insurance coverage individual is a number NC
+    and the 1 life years is a number ND
+    and the 1 life years for 2 health insurance coverage individual is a number NE
+    and P + Q + R + S + T + U + V + W + X + Y + Z + B + C + D + E + F + G + H + J + L + NN + NM + NK + NP + NQ + NR + NS + NT + NU + NV + NW + NX + NY + NZ + NB + NC + ND + NE is not equal to 0
+        and it is not the case that
+            it is not the case that "District of Columbia" is equal to the text
+            and it is not the case that "Massachusetts" is equal to the second text
+            and it is not the case that "Maine" is equal to the third text
+        and the 1 premium earned including federal and state high for 6 health insurance coverage small is a number NF
+            and the 2 federal and state taxes and licensing or for 6 health insurance coverage small is a number NG
+            and a thing NH = NF - NG
+        otherwise a thing NH is equal to 0
+    and N = M - K + NH.
+
+% Pt 3 MLR and Rebate Calculation!C25: =IF(C$17<=0,"",C$13/C$17)
+the 1 preliminary mlr is a value V if
+    the 3 mlr denominator is a number N
+    and N <= 0
+        and V is equal to ""
+        otherwise the 9 mlr numerator is a number M
+        and the 3 mlr denominator is a number K
+        and V = M / K.
+
+% Pt 3 MLR and Rebate Calculation!D25: =IF(D$17<=0,"",D$13/D$17)
+the 2 health insurance coverage individual 1 preliminary mlr is a value V if
+    the 2 health insurance coverage individual 3 mlr denominator is a number N
+    and N <= 0
+        and V is equal to ""
+        otherwise the 2 health insurance coverage individual 9 mlr numerator is a number M
+        and the 2 health insurance coverage individual 3 mlr denominator is a number K
+        and V = M / K.
+
+scenario as_saved is, as stated in "cms_mlr_2025.xlsm" at the values saved in the file:
+    the business in state of is "Alaska".
+    the federal tax exempt is "No".
+    the pt 1 ln 1 2 is 0.
+    the pt 1 ln 1 2 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 1 2 for 5 health insurance individual deferred is 0.
+    the pt 1 ln 1 3 is 0.
+    the pt 1 ln 1 3 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 1 3 for 5 health insurance individual deferred is 0.
+    the n1a federal income taxes deductible from premium in is 0.
+    the n1a federal income taxes deductible from premium in for 4 health insurance individual deferred is 0.
+    the n1a federal income taxes deductible from premium in for 5 health insurance individual deferred is 0.
+    the n1b patient centered outcomes research institute fee is 0.
+    the n1b patient centered outcomes research institute fee for 4 health insurance individual deferred is 0.
+    the n1b patient centered outcomes research institute fee for 5 health insurance individual deferred is 0.
+    the n1c reserved is 0.
+    the n1c reserved for 4 health insurance individual deferred is 0.
+    the n1c reserved for 5 health insurance individual deferred is 0.
+    the n1d other federal taxes and assessments deductible from is 0.
+    the n1d other federal taxes and assessments deductible from for 4 health insurance individual deferred is 0.
+    the n1d other federal taxes and assessments deductible from for 5 health insurance individual deferred is 0.
+    the n2a state income excise business and other taxes is 0.
+    the n2a state income excise business and other taxes for 4 health insurance individual deferred is 0.
+    the n2a state income excise business and other taxes for 5 health insurance individual deferred is 0.
+    the n2b state premium taxes is 0.
+    the n2b state premium taxes for 4 health insurance individual deferred is 0.
+    the n2b state premium taxes for 5 health insurance individual deferred is 0.
+    the pt 1 ln n16a is 0.
+    the pt 1 ln n16a for 4 health insurance individual deferred is 0.
+    the pt 1 ln n16a for 5 health insurance individual deferred is 0.
+    the n3a federal transitional reinsurance program contributions is 0.
+    the n3a federal transitional reinsurance program contributions for 4 health insurance individual deferred is 0.
+    the n3a federal transitional reinsurance program contributions for 5 health insurance individual deferred is 0.
+    the n3b other federal and state regulatory authority licenses is 0.
+    the n3b other federal and state regulatory authority licenses for 4 health insurance individual deferred is 0.
+    the n3b other federal and state regulatory authority licenses for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 1 is 0.
+    the pt 1 ln 6 1 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 1 for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 2 is 0.
+    the pt 1 ln 6 2 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 2 for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 3 is 0.
+    the pt 1 ln 6 3 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 3 for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 4 is 0.
+    the pt 1 ln 6 4 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 4 for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 5 is 0.
+    the pt 1 ln 6 5 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 5 for 5 health insurance individual deferred is 0.
+    the 1 direct premium written is 0.
+    the 1 direct premium written for 4 health insurance individual deferred is 0.
+    the 1 direct premium written for 5 health insurance individual deferred is 0.
+    the pt 2 ln 1 2 is 0.
+    the pt 2 ln 1 2 for 4 health insurance individual deferred is 0.
+    the pt 2 ln 1 2 for 5 health insurance individual deferred is 0.
+    the pt 2 ln 1 3 is 0.
+    the pt 2 ln 1 3 for 4 health insurance individual deferred is 0.
+    the pt 2 ln 1 3 for 5 health insurance individual deferred is 0.
+    the pt 2 ln 1 9 is 0.
+    the pt 2 ln 1 9 for 4 health insurance individual deferred is 0.
+    the pt 2 ln 1 9 for 5 health insurance individual deferred is 0.
+    the pt 2 ln 1 10 is 0.
+    the pt 2 ln 1 10 for 4 health insurance individual deferred is 0.
+    the pt 2 ln 1 10 for 5 health insurance individual deferred is 0.
+    the 9 federal transitional reinsurance program payments is 0.
+    the 9 federal transitional reinsurance program payments for 4 health insurance individual deferred is 0.
+    the 9 federal transitional reinsurance program payments for 5 health insurance individual deferred is 0.
+    the 10 federal risk adjustment program net payments expected is 0.
+    the 10 federal risk adjustment program net payments expected for 4 health insurance individual deferred is 0.
+    the 10 federal risk adjustment program net payments expected for 5 health insurance individual deferred is 0.
+    the 11 reserved is 0.
+    the 11 reserved for 4 health insurance individual deferred is 0.
+    the 11 reserved for 5 health insurance individual deferred is 0.
+    the n1b claims incurred only during mlr reporting year is 0.
+    the n1b claims incurred only during mlr reporting year for 4 health insurance individual deferred is 0.
+    the n1b claims incurred only during mlr reporting year for 5 health insurance individual deferred is 0.
+    the n2b liability for claims incurred only during mlr is 0.
+    the n2b liability for claims incurred only during mlr for 4 health insurance individual deferred is 0.
+    the n2b liability for claims incurred only during mlr for 5 health insurance individual deferred is 0.
+    the n4b reserves for claims incurred only during mlr is 0.
+    the n4b reserves for claims incurred only during mlr for 4 health insurance individual deferred is 0.
+    the n4b reserves for claims incurred only during mlr for 5 health insurance individual deferred is 0.
+    the n6b direct contract reserves 3 or 31 dual is 0.
+    the n6b direct contract reserves 3 or 31 dual for 4 health insurance individual deferred is 0.
+    the n6b direct contract reserves 3 or 31 dual for 5 health insurance individual deferred is 0.
+    the pt 2 ln 2 7 is 0.
+    the pt 2 ln 2 7 for 4 health insurance individual deferred is 0.
+    the pt 2 ln 2 7 for 5 health insurance individual deferred is 0.
+    the n8b experience rating refunds associated with premium earned is 0.
+    the n8b experience rating refunds associated with premium earned for 4 health insurance individual deferred is 0.
+    the n8b experience rating refunds associated with premium earned for 5 health insurance individual deferred is 0.
+    the n9b reserves specific to mlr reporting year through is 0.
+    the n9b reserves specific to mlr reporting year through for 4 health insurance individual deferred is 0.
+    the n9b reserves specific to mlr reporting year through for 5 health insurance individual deferred is 0.
+    the pt 2 ln n211a is 0.
+    the pt 2 ln n211a at g45 is 0.
+    the pt 2 ln n211a at h45 is 0.
+    the pt 2 ln n211b is 0.
+    the pt 2 ln n211b at g46 is 0.
+    the pt 2 ln n211b at h46 is 0.
+    the pt 2 ln n212a is 0.
+    the pt 2 ln n212a at g49 is 0.
+    the pt 2 ln n212a at h49 is 0.
+    the 13 contingent benefit and lawsuit reserves is 0.
+    the 13 contingent benefit and lawsuit reserves at g51 is 0.
+    the 13 contingent benefit and lawsuit reserves at h51 is 0.
+    the pt 2 ln 2 13 is 0.
+    the pt 2 ln 2 13 at g52 is 0.
+    the pt 2 ln 2 13 at h52 is 0.
+    the pt 2 ln 2 14 is 0.
+    the pt 2 ln 2 14 at g53 is 0.
+    the pt 2 ln 2 14 at h53 is 0.
+    the 16 state reinsurance program payments is 0.
+    the 16 state reinsurance program payments at g54 is 0.
+    the 16 state reinsurance program payments at h54 is 0.
+    the n18a total fraud reduction expense is 0.
+    the n18a total fraud reduction expense at g57 is 0.
+    the n18a total fraud reduction expense at h57 is 0.
+    the pt 2 ln 3 is 0.
+    the pt 2 ln 3 at g58 is 0.
+    the pt 2 ln 3 at h58 is 0.
+    the 19 reconciled payments of cost sharing reductions is 0.
+    the 19 reconciled payments of cost sharing reductions at g59 is 0.
+    the 19 reconciled payments of cost sharing reductions at h59 is 0.
+    the 2 adjusted incurred claims as of 3 or is 0.
+    the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is 0.
+    the 2 adjusted incurred claims as of 3 or for 5 health insurance coverage small is 0.
+    the 2 adjusted incurred claims as of 3 or for 6 health insurance coverage small is 0.
+    the 3 improving health care quality expenses is 0.
+    the 3 improving health care quality expenses for 2 health insurance coverage individual is 0.
+    the 3 improving health care quality expenses for 5 health insurance coverage small is 0.
+    the 3 improving health care quality expenses for 6 health insurance coverage small is 0.
+    the 4 reconciled payments of cost sharing reductions is 0.
+    the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is 0.
+    the 5 federal transitional reinsurance program payments from hhs is 0.
+    the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is 0.
+    the 6 federal risk adjustment program net payments expected is 0.
+    the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is 0.
+    the 6 federal risk adjustment program net payments expected for 5 health insurance coverage small is 0.
+    the 6 federal risk adjustment program net payments expected for 6 health insurance coverage small is 0.
+    the 7 reserved is 0.
+    the 7 reserved for 2 health insurance coverage individual is 0.
+    the 7 reserved for 5 health insurance coverage small is 0.
+    the 7 reserved for 6 health insurance coverage small is 0.
+    the 8 shared savings payments to enrollees is 0.
+    the 8 shared savings payments to enrollees for 2 health insurance coverage individual is 0.
+    the 8 shared savings payments to enrollees for 3 health insurance coverage individual is 0.
+    the 8 shared savings payments to enrollees for 5 health insurance coverage small is 0.
+    the 8 shared savings payments to enrollees for 6 health insurance coverage small is 0.
+    the 1 premium earned including federal and state high is 0.
+    the 1 premium earned including federal and state high for 2 health insurance coverage individual is 0.
+    the 1 premium earned including federal and state high for 5 health insurance coverage small is 0.
+    the 1 premium earned including federal and state high for 6 health insurance coverage small is 0.
+    the 2 federal and state taxes and licensing or is 0.
+    the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is 0.
+    the 2 federal and state taxes and licensing or for 5 health insurance coverage small is 0.
+    the 2 federal and state taxes and licensing or for 6 health insurance coverage small is 0.
+    the 1 life years is 0.
+    the 1 life years for 2 health insurance coverage individual is 0.
+
+scenario case_1 is, as stated in "cms_mlr_2025.xlsm" at a case the sheet computed case_1:
+    the business in state of is "Maryland".
+    the federal tax exempt is "No".
+    the pt 1 ln 1 2 is 1.
+    the pt 1 ln 1 2 for 4 health insurance individual deferred is 1.
+    the pt 1 ln 1 2 for 5 health insurance individual deferred is 341.
+    the pt 1 ln 1 3 is 0.
+    the pt 1 ln 1 3 for 4 health insurance individual deferred is 791.
+    the pt 1 ln 1 3 for 5 health insurance individual deferred is 1.
+    the n1a federal income taxes deductible from premium in is 705.
+    the n1a federal income taxes deductible from premium in for 4 health insurance individual deferred is 706.
+    the n1a federal income taxes deductible from premium in for 5 health insurance individual deferred is 1.
+    the n1b patient centered outcomes research institute fee is 435.
+    the n1b patient centered outcomes research institute fee for 4 health insurance individual deferred is 1.
+    the n1b patient centered outcomes research institute fee for 5 health insurance individual deferred is 605.
+    the n1c reserved is 0.
+    the n1c reserved for 4 health insurance individual deferred is 1.
+    the n1c reserved for 5 health insurance individual deferred is 0.
+    the n1d other federal taxes and assessments deductible from is 327.
+    the n1d other federal taxes and assessments deductible from for 4 health insurance individual deferred is 82.
+    the n1d other federal taxes and assessments deductible from for 5 health insurance individual deferred is 534.
+    the n2a state income excise business and other taxes is 0.
+    the n2a state income excise business and other taxes for 4 health insurance individual deferred is 668.
+    the n2a state income excise business and other taxes for 5 health insurance individual deferred is 1.
+    the n2b state premium taxes is 1.
+    the n2b state premium taxes for 4 health insurance individual deferred is 1.
+    the n2b state premium taxes for 5 health insurance individual deferred is 680.
+    the pt 1 ln n16a is 1.
+    the pt 1 ln n16a for 4 health insurance individual deferred is 0.
+    the pt 1 ln n16a for 5 health insurance individual deferred is 57.
+    the n3a federal transitional reinsurance program contributions is 0.
+    the n3a federal transitional reinsurance program contributions for 4 health insurance individual deferred is 0.
+    the n3a federal transitional reinsurance program contributions for 5 health insurance individual deferred is 628.
+    the n3b other federal and state regulatory authority licenses is 1.
+    the n3b other federal and state regulatory authority licenses for 4 health insurance individual deferred is 177.
+    the n3b other federal and state regulatory authority licenses for 5 health insurance individual deferred is 784.
+    the pt 1 ln 6 1 is 230.
+    the pt 1 ln 6 1 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 1 for 5 health insurance individual deferred is 628.
+    the pt 1 ln 6 2 is 580.
+    the pt 1 ln 6 2 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 2 for 5 health insurance individual deferred is 1.
+    the pt 1 ln 6 3 is 799.
+    the pt 1 ln 6 3 for 4 health insurance individual deferred is 260.
+    the pt 1 ln 6 3 for 5 health insurance individual deferred is 400.
+    the pt 1 ln 6 4 is 416.
+    the pt 1 ln 6 4 for 4 health insurance individual deferred is 1.
+    the pt 1 ln 6 4 for 5 health insurance individual deferred is 672.
+    the pt 1 ln 6 5 is 0.
+    the pt 1 ln 6 5 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 5 for 5 health insurance individual deferred is 0.
+    the 1 direct premium written is 557.
+    the 1 direct premium written for 4 health insurance individual deferred is 1.
+    the 1 direct premium written for 5 health insurance individual deferred is 502.
+    the pt 2 ln 1 2 is 1.
+    the pt 2 ln 1 2 for 4 health insurance individual deferred is 0.
+    the pt 2 ln 1 2 for 5 health insurance individual deferred is 1.
+    the pt 2 ln 1 3 is 0.
+    the pt 2 ln 1 3 for 4 health insurance individual deferred is 735.
+    the pt 2 ln 1 3 for 5 health insurance individual deferred is 0.
+    the pt 2 ln 1 9 is 671.
+    the pt 2 ln 1 9 for 4 health insurance individual deferred is 906.
+    the pt 2 ln 1 9 for 5 health insurance individual deferred is 0.
+    the pt 2 ln 1 10 is 539.
+    the pt 2 ln 1 10 for 4 health insurance individual deferred is 1.
+    the pt 2 ln 1 10 for 5 health insurance individual deferred is 1.
+    the 9 federal transitional reinsurance program payments is 119.
+    the 9 federal transitional reinsurance program payments for 4 health insurance individual deferred is 363.
+    the 9 federal transitional reinsurance program payments for 5 health insurance individual deferred is 0.
+    the 10 federal risk adjustment program net payments expected is 0.
+    the 10 federal risk adjustment program net payments expected for 4 health insurance individual deferred is 1.
+    the 10 federal risk adjustment program net payments expected for 5 health insurance individual deferred is 0.
+    the 11 reserved is 587.
+    the 11 reserved for 4 health insurance individual deferred is 204.
+    the 11 reserved for 5 health insurance individual deferred is 19.
+    the n1b claims incurred only during mlr reporting year is 1.
+    the n1b claims incurred only during mlr reporting year for 4 health insurance individual deferred is 0.
+    the n1b claims incurred only during mlr reporting year for 5 health insurance individual deferred is 1.
+    the n2b liability for claims incurred only during mlr is 0.
+    the n2b liability for claims incurred only during mlr for 4 health insurance individual deferred is 0.
+    the n2b liability for claims incurred only during mlr for 5 health insurance individual deferred is 12.
+    the n4b reserves for claims incurred only during mlr is 504.
+    the n4b reserves for claims incurred only during mlr for 4 health insurance individual deferred is 139.
+    the n4b reserves for claims incurred only during mlr for 5 health insurance individual deferred is 689.
+    the n6b direct contract reserves 3 or 31 dual is 0.
+    the n6b direct contract reserves 3 or 31 dual for 4 health insurance individual deferred is 0.
+    the n6b direct contract reserves 3 or 31 dual for 5 health insurance individual deferred is 0.
+    the pt 2 ln 2 7 is 1.
+    the pt 2 ln 2 7 for 4 health insurance individual deferred is 1.
+    the pt 2 ln 2 7 for 5 health insurance individual deferred is 298.
+    the n8b experience rating refunds associated with premium earned is 1.
+    the n8b experience rating refunds associated with premium earned for 4 health insurance individual deferred is 0.
+    the n8b experience rating refunds associated with premium earned for 5 health insurance individual deferred is 1.
+    the n9b reserves specific to mlr reporting year through is 1.
+    the n9b reserves specific to mlr reporting year through for 4 health insurance individual deferred is 850.
+    the n9b reserves specific to mlr reporting year through for 5 health insurance individual deferred is 580.
+    the pt 2 ln n211a is 856.
+    the pt 2 ln n211a at g45 is 1.
+    the pt 2 ln n211a at h45 is 0.
+    the pt 2 ln n211b is 394.
+    the pt 2 ln n211b at g46 is 0.
+    the pt 2 ln n211b at h46 is 0.
+    the pt 2 ln n212a is 1.
+    the pt 2 ln n212a at g49 is 381.
+    the pt 2 ln n212a at h49 is 0.
+    the 13 contingent benefit and lawsuit reserves is 1.
+    the 13 contingent benefit and lawsuit reserves at g51 is 300.
+    the 13 contingent benefit and lawsuit reserves at h51 is 1.
+    the pt 2 ln 2 13 is 1.
+    the pt 2 ln 2 13 at g52 is 228.
+    the pt 2 ln 2 13 at h52 is 57.
+    the pt 2 ln 2 14 is 1.
+    the pt 2 ln 2 14 at g53 is 1.
+    the pt 2 ln 2 14 at h53 is 0.
+    the 16 state reinsurance program payments is 0.
+    the 16 state reinsurance program payments at g54 is 0.
+    the 16 state reinsurance program payments at h54 is 746.
+    the n18a total fraud reduction expense is 1.
+    the n18a total fraud reduction expense at g57 is 515.
+    the n18a total fraud reduction expense at h57 is 0.
+    the pt 2 ln 3 is 269.
+    the pt 2 ln 3 at g58 is 265.
+    the pt 2 ln 3 at h58 is 815.
+    the 19 reconciled payments of cost sharing reductions is 1.
+    the 19 reconciled payments of cost sharing reductions at g59 is 427.
+    the 19 reconciled payments of cost sharing reductions at h59 is 366.
+    the 2 adjusted incurred claims as of 3 or is 614.
+    the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is 1.
+    the 2 adjusted incurred claims as of 3 or for 5 health insurance coverage small is 834.
+    the 2 adjusted incurred claims as of 3 or for 6 health insurance coverage small is 0.
+    the 3 improving health care quality expenses is 0.
+    the 3 improving health care quality expenses for 2 health insurance coverage individual is 1.
+    the 3 improving health care quality expenses for 5 health insurance coverage small is 855.
+    the 3 improving health care quality expenses for 6 health insurance coverage small is 809.
+    the 4 reconciled payments of cost sharing reductions is 978.
+    the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is 543.
+    the 5 federal transitional reinsurance program payments from hhs is 1.
+    the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is 600.
+    the 6 federal risk adjustment program net payments expected is 0.
+    the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is 806.
+    the 6 federal risk adjustment program net payments expected for 5 health insurance coverage small is 355.
+    the 6 federal risk adjustment program net payments expected for 6 health insurance coverage small is 0.
+    the 7 reserved is 78.
+    the 7 reserved for 2 health insurance coverage individual is 0.
+    the 7 reserved for 5 health insurance coverage small is 828.
+    the 7 reserved for 6 health insurance coverage small is 974.
+    the 8 shared savings payments to enrollees is 68.
+    the 8 shared savings payments to enrollees for 2 health insurance coverage individual is 1.
+    the 8 shared savings payments to enrollees for 3 health insurance coverage individual is 152.
+    the 8 shared savings payments to enrollees for 5 health insurance coverage small is 0.
+    the 8 shared savings payments to enrollees for 6 health insurance coverage small is 0.
+    the 1 premium earned including federal and state high is 0.
+    the 1 premium earned including federal and state high for 2 health insurance coverage individual is 1.
+    the 1 premium earned including federal and state high for 5 health insurance coverage small is 161.
+    the 1 premium earned including federal and state high for 6 health insurance coverage small is 119.
+    the 2 federal and state taxes and licensing or is 1.
+    the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is 0.
+    the 2 federal and state taxes and licensing or for 5 health insurance coverage small is 1.
+    the 2 federal and state taxes and licensing or for 6 health insurance coverage small is 1.
+    the 1 life years is 1000.
+    the 1 life years for 2 health insurance coverage individual is 635.
+    q_1_preliminary_mlr expects answers ["the 1 preliminary mlr is"].
+    q_2_health_insurance_coverage_individual expects answers ["the 2 health insurance coverage individual 1 preliminary mlr is -1946"].
+
+scenario case_2 is, as stated in "cms_mlr_2025.xlsm" at a case the sheet computed case_2:
+    the business in state of is "Louisiana".
+    the federal tax exempt is "No".
+    the pt 1 ln 1 2 is 205.
+    the pt 1 ln 1 2 for 4 health insurance individual deferred is 1.
+    the pt 1 ln 1 2 for 5 health insurance individual deferred is 958.
+    the pt 1 ln 1 3 is 1.
+    the pt 1 ln 1 3 for 4 health insurance individual deferred is 1.
+    the pt 1 ln 1 3 for 5 health insurance individual deferred is 588.
+    the n1a federal income taxes deductible from premium in is 1.
+    the n1a federal income taxes deductible from premium in for 4 health insurance individual deferred is 0.
+    the n1a federal income taxes deductible from premium in for 5 health insurance individual deferred is 0.
+    the n1b patient centered outcomes research institute fee is 735.
+    the n1b patient centered outcomes research institute fee for 4 health insurance individual deferred is 0.
+    the n1b patient centered outcomes research institute fee for 5 health insurance individual deferred is 1.
+    the n1c reserved is 1.
+    the n1c reserved for 4 health insurance individual deferred is 1.
+    the n1c reserved for 5 health insurance individual deferred is 689.
+    the n1d other federal taxes and assessments deductible from is 1.
+    the n1d other federal taxes and assessments deductible from for 4 health insurance individual deferred is 1.
+    the n1d other federal taxes and assessments deductible from for 5 health insurance individual deferred is 1.
+    the n2a state income excise business and other taxes is 0.
+    the n2a state income excise business and other taxes for 4 health insurance individual deferred is 602.
+    the n2a state income excise business and other taxes for 5 health insurance individual deferred is 388.
+    the n2b state premium taxes is 297.
+    the n2b state premium taxes for 4 health insurance individual deferred is 1.
+    the n2b state premium taxes for 5 health insurance individual deferred is 1.
+    the pt 1 ln n16a is 706.
+    the pt 1 ln n16a for 4 health insurance individual deferred is 733.
+    the pt 1 ln n16a for 5 health insurance individual deferred is 751.
+    the n3a federal transitional reinsurance program contributions is 183.
+    the n3a federal transitional reinsurance program contributions for 4 health insurance individual deferred is 243.
+    the n3a federal transitional reinsurance program contributions for 5 health insurance individual deferred is 742.
+    the n3b other federal and state regulatory authority licenses is 896.
+    the n3b other federal and state regulatory authority licenses for 4 health insurance individual deferred is 18.
+    the n3b other federal and state regulatory authority licenses for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 1 is 622.
+    the pt 1 ln 6 1 for 4 health insurance individual deferred is 1.
+    the pt 1 ln 6 1 for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 2 is 807.
+    the pt 1 ln 6 2 for 4 health insurance individual deferred is 1.
+    the pt 1 ln 6 2 for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 3 is 592.
+    the pt 1 ln 6 3 for 4 health insurance individual deferred is 192.
+    the pt 1 ln 6 3 for 5 health insurance individual deferred is 1.
+    the pt 1 ln 6 4 is 1.
+    the pt 1 ln 6 4 for 4 health insurance individual deferred is 1.
+    the pt 1 ln 6 4 for 5 health insurance individual deferred is 320.
+    the pt 1 ln 6 5 is 686.
+    the pt 1 ln 6 5 for 4 health insurance individual deferred is 545.
+    the pt 1 ln 6 5 for 5 health insurance individual deferred is 180.
+    the 1 direct premium written is 128.
+    the 1 direct premium written for 4 health insurance individual deferred is 714.
+    the 1 direct premium written for 5 health insurance individual deferred is 1.
+    the pt 2 ln 1 2 is 0.
+    the pt 2 ln 1 2 for 4 health insurance individual deferred is 1.
+    the pt 2 ln 1 2 for 5 health insurance individual deferred is 0.
+    the pt 2 ln 1 3 is 812.
+    the pt 2 ln 1 3 for 4 health insurance individual deferred is 713.
+    the pt 2 ln 1 3 for 5 health insurance individual deferred is 83.
+    the pt 2 ln 1 9 is 575.
+    the pt 2 ln 1 9 for 4 health insurance individual deferred is 875.
+    the pt 2 ln 1 9 for 5 health insurance individual deferred is 704.
+    the pt 2 ln 1 10 is 0.
+    the pt 2 ln 1 10 for 4 health insurance individual deferred is 388.
+    the pt 2 ln 1 10 for 5 health insurance individual deferred is 880.
+    the 9 federal transitional reinsurance program payments is 0.
+    the 9 federal transitional reinsurance program payments for 4 health insurance individual deferred is 1.
+    the 9 federal transitional reinsurance program payments for 5 health insurance individual deferred is 811.
+    the 10 federal risk adjustment program net payments expected is 1.
+    the 10 federal risk adjustment program net payments expected for 4 health insurance individual deferred is 129.
+    the 10 federal risk adjustment program net payments expected for 5 health insurance individual deferred is 0.
+    the 11 reserved is 459.
+    the 11 reserved for 4 health insurance individual deferred is 0.
+    the 11 reserved for 5 health insurance individual deferred is 1.
+    the n1b claims incurred only during mlr reporting year is 1.
+    the n1b claims incurred only during mlr reporting year for 4 health insurance individual deferred is 125.
+    the n1b claims incurred only during mlr reporting year for 5 health insurance individual deferred is 101.
+    the n2b liability for claims incurred only during mlr is 587.
+    the n2b liability for claims incurred only during mlr for 4 health insurance individual deferred is 126.
+    the n2b liability for claims incurred only during mlr for 5 health insurance individual deferred is 536.
+    the n4b reserves for claims incurred only during mlr is 798.
+    the n4b reserves for claims incurred only during mlr for 4 health insurance individual deferred is 335.
+    the n4b reserves for claims incurred only during mlr for 5 health insurance individual deferred is 0.
+    the n6b direct contract reserves 3 or 31 dual is 85.
+    the n6b direct contract reserves 3 or 31 dual for 4 health insurance individual deferred is 1.
+    the n6b direct contract reserves 3 or 31 dual for 5 health insurance individual deferred is 131.
+    the pt 2 ln 2 7 is 628.
+    the pt 2 ln 2 7 for 4 health insurance individual deferred is 0.
+    the pt 2 ln 2 7 for 5 health insurance individual deferred is 523.
+    the n8b experience rating refunds associated with premium earned is 1.
+    the n8b experience rating refunds associated with premium earned for 4 health insurance individual deferred is 0.
+    the n8b experience rating refunds associated with premium earned for 5 health insurance individual deferred is 251.
+    the n9b reserves specific to mlr reporting year through is 0.
+    the n9b reserves specific to mlr reporting year through for 4 health insurance individual deferred is 296.
+    the n9b reserves specific to mlr reporting year through for 5 health insurance individual deferred is 0.
+    the pt 2 ln n211a is 0.
+    the pt 2 ln n211a at g45 is 88.
+    the pt 2 ln n211a at h45 is 0.
+    the pt 2 ln n211b is 170.
+    the pt 2 ln n211b at g46 is 0.
+    the pt 2 ln n211b at h46 is 0.
+    the pt 2 ln n212a is 0.
+    the pt 2 ln n212a at g49 is 1.
+    the pt 2 ln n212a at h49 is 1.
+    the 13 contingent benefit and lawsuit reserves is 1.
+    the 13 contingent benefit and lawsuit reserves at g51 is 0.
+    the 13 contingent benefit and lawsuit reserves at h51 is 439.
+    the pt 2 ln 2 13 is 486.
+    the pt 2 ln 2 13 at g52 is 0.
+    the pt 2 ln 2 13 at h52 is 222.
+    the pt 2 ln 2 14 is 962.
+    the pt 2 ln 2 14 at g53 is 472.
+    the pt 2 ln 2 14 at h53 is 1.
+    the 16 state reinsurance program payments is 1.
+    the 16 state reinsurance program payments at g54 is 265.
+    the 16 state reinsurance program payments at h54 is 51.
+    the n18a total fraud reduction expense is 1.
+    the n18a total fraud reduction expense at g57 is 0.
+    the n18a total fraud reduction expense at h57 is 0.
+    the pt 2 ln 3 is 821.
+    the pt 2 ln 3 at g58 is 10.
+    the pt 2 ln 3 at h58 is 954.
+    the 19 reconciled payments of cost sharing reductions is 135.
+    the 19 reconciled payments of cost sharing reductions at g59 is 1.
+    the 19 reconciled payments of cost sharing reductions at h59 is 1.
+    the 2 adjusted incurred claims as of 3 or is 899.
+    the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is 377.
+    the 2 adjusted incurred claims as of 3 or for 5 health insurance coverage small is 17.
+    the 2 adjusted incurred claims as of 3 or for 6 health insurance coverage small is 0.
+    the 3 improving health care quality expenses is 985.
+    the 3 improving health care quality expenses for 2 health insurance coverage individual is 0.
+    the 3 improving health care quality expenses for 5 health insurance coverage small is 0.
+    the 3 improving health care quality expenses for 6 health insurance coverage small is 0.
+    the 4 reconciled payments of cost sharing reductions is 691.
+    the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is 386.
+    the 5 federal transitional reinsurance program payments from hhs is 80.
+    the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is 899.
+    the 6 federal risk adjustment program net payments expected is 1.
+    the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is 0.
+    the 6 federal risk adjustment program net payments expected for 5 health insurance coverage small is 916.
+    the 6 federal risk adjustment program net payments expected for 6 health insurance coverage small is 0.
+    the 7 reserved is 1.
+    the 7 reserved for 2 health insurance coverage individual is 1.
+    the 7 reserved for 5 health insurance coverage small is 908.
+    the 7 reserved for 6 health insurance coverage small is 0.
+    the 8 shared savings payments to enrollees is 0.
+    the 8 shared savings payments to enrollees for 2 health insurance coverage individual is 1.
+    the 8 shared savings payments to enrollees for 3 health insurance coverage individual is 982.
+    the 8 shared savings payments to enrollees for 5 health insurance coverage small is 910.
+    the 8 shared savings payments to enrollees for 6 health insurance coverage small is 335.
+    the 1 premium earned including federal and state high is 0.
+    the 1 premium earned including federal and state high for 2 health insurance coverage individual is 489.
+    the 1 premium earned including federal and state high for 5 health insurance coverage small is 195.
+    the 1 premium earned including federal and state high for 6 health insurance coverage small is 0.
+    the 2 federal and state taxes and licensing or is 0.
+    the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is 167.
+    the 2 federal and state taxes and licensing or for 5 health insurance coverage small is 0.
+    the 2 federal and state taxes and licensing or for 6 health insurance coverage small is 244.
+    the 1 life years is 1305.
+    the 1 life years for 2 health insurance coverage individual is 0.
+    q_1_preliminary_mlr expects answers ["the 1 preliminary mlr is"].
+    q_2_health_insurance_coverage_individual expects answers ["the 2 health insurance coverage individual 1 preliminary mlr is -2.8198757763975157"].
+
+scenario case_3 is, as stated in "cms_mlr_2025.xlsm" at a case the sheet computed case_3:
+    the business in state of is "Virgin Islands".
+    the federal tax exempt is "No".
+    the pt 1 ln 1 2 is 225.
+    the pt 1 ln 1 2 for 4 health insurance individual deferred is 674.
+    the pt 1 ln 1 2 for 5 health insurance individual deferred is 0.
+    the pt 1 ln 1 3 is 953.
+    the pt 1 ln 1 3 for 4 health insurance individual deferred is 1.
+    the pt 1 ln 1 3 for 5 health insurance individual deferred is 936.
+    the n1a federal income taxes deductible from premium in is 572.
+    the n1a federal income taxes deductible from premium in for 4 health insurance individual deferred is 0.
+    the n1a federal income taxes deductible from premium in for 5 health insurance individual deferred is 753.
+    the n1b patient centered outcomes research institute fee is 717.
+    the n1b patient centered outcomes research institute fee for 4 health insurance individual deferred is 1.
+    the n1b patient centered outcomes research institute fee for 5 health insurance individual deferred is 590.
+    the n1c reserved is 0.
+    the n1c reserved for 4 health insurance individual deferred is 184.
+    the n1c reserved for 5 health insurance individual deferred is 1.
+    the n1d other federal taxes and assessments deductible from is 520.
+    the n1d other federal taxes and assessments deductible from for 4 health insurance individual deferred is 0.
+    the n1d other federal taxes and assessments deductible from for 5 health insurance individual deferred is 1.
+    the n2a state income excise business and other taxes is 568.
+    the n2a state income excise business and other taxes for 4 health insurance individual deferred is 236.
+    the n2a state income excise business and other taxes for 5 health insurance individual deferred is 0.
+    the n2b state premium taxes is 1.
+    the n2b state premium taxes for 4 health insurance individual deferred is 1.
+    the n2b state premium taxes for 5 health insurance individual deferred is 341.
+    the pt 1 ln n16a is 713.
+    the pt 1 ln n16a for 4 health insurance individual deferred is 0.
+    the pt 1 ln n16a for 5 health insurance individual deferred is 868.
+    the n3a federal transitional reinsurance program contributions is 91.
+    the n3a federal transitional reinsurance program contributions for 4 health insurance individual deferred is 0.
+    the n3a federal transitional reinsurance program contributions for 5 health insurance individual deferred is 87.
+    the n3b other federal and state regulatory authority licenses is 1.
+    the n3b other federal and state regulatory authority licenses for 4 health insurance individual deferred is 147.
+    the n3b other federal and state regulatory authority licenses for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 1 is 1.
+    the pt 1 ln 6 1 for 4 health insurance individual deferred is 379.
+    the pt 1 ln 6 1 for 5 health insurance individual deferred is 0.
+    the pt 1 ln 6 2 is 1.
+    the pt 1 ln 6 2 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 2 for 5 health insurance individual deferred is 924.
+    the pt 1 ln 6 3 is 336.
+    the pt 1 ln 6 3 for 4 health insurance individual deferred is 0.
+    the pt 1 ln 6 3 for 5 health insurance individual deferred is 466.
+    the pt 1 ln 6 4 is 0.
+    the pt 1 ln 6 4 for 4 health insurance individual deferred is 413.
+    the pt 1 ln 6 4 for 5 health insurance individual deferred is 911.
+    the pt 1 ln 6 5 is 774.
+    the pt 1 ln 6 5 for 4 health insurance individual deferred is 599.
+    the pt 1 ln 6 5 for 5 health insurance individual deferred is 0.
+    the 1 direct premium written is 95.
+    the 1 direct premium written for 4 health insurance individual deferred is 269.
+    the 1 direct premium written for 5 health insurance individual deferred is 0.
+    the pt 2 ln 1 2 is 261.
+    the pt 2 ln 1 2 for 4 health insurance individual deferred is 658.
+    the pt 2 ln 1 2 for 5 health insurance individual deferred is 1.
+    the pt 2 ln 1 3 is 848.
+    the pt 2 ln 1 3 for 4 health insurance individual deferred is 1.
+    the pt 2 ln 1 3 for 5 health insurance individual deferred is 0.
+    the pt 2 ln 1 9 is 584.
+    the pt 2 ln 1 9 for 4 health insurance individual deferred is 520.
+    the pt 2 ln 1 9 for 5 health insurance individual deferred is 693.
+    the pt 2 ln 1 10 is 1.
+    the pt 2 ln 1 10 for 4 health insurance individual deferred is 1.
+    the pt 2 ln 1 10 for 5 health insurance individual deferred is 1.
+    the 9 federal transitional reinsurance program payments is 0.
+    the 9 federal transitional reinsurance program payments for 4 health insurance individual deferred is 706.
+    the 9 federal transitional reinsurance program payments for 5 health insurance individual deferred is 1.
+    the 10 federal risk adjustment program net payments expected is 802.
+    the 10 federal risk adjustment program net payments expected for 4 health insurance individual deferred is 0.
+    the 10 federal risk adjustment program net payments expected for 5 health insurance individual deferred is 390.
+    the 11 reserved is 693.
+    the 11 reserved for 4 health insurance individual deferred is 1.
+    the 11 reserved for 5 health insurance individual deferred is 182.
+    the n1b claims incurred only during mlr reporting year is 587.
+    the n1b claims incurred only during mlr reporting year for 4 health insurance individual deferred is 0.
+    the n1b claims incurred only during mlr reporting year for 5 health insurance individual deferred is 1.
+    the n2b liability for claims incurred only during mlr is 187.
+    the n2b liability for claims incurred only during mlr for 4 health insurance individual deferred is 136.
+    the n2b liability for claims incurred only during mlr for 5 health insurance individual deferred is 1.
+    the n4b reserves for claims incurred only during mlr is 0.
+    the n4b reserves for claims incurred only during mlr for 4 health insurance individual deferred is 277.
+    the n4b reserves for claims incurred only during mlr for 5 health insurance individual deferred is 0.
+    the n6b direct contract reserves 3 or 31 dual is 0.
+    the n6b direct contract reserves 3 or 31 dual for 4 health insurance individual deferred is 171.
+    the n6b direct contract reserves 3 or 31 dual for 5 health insurance individual deferred is 744.
+    the pt 2 ln 2 7 is 975.
+    the pt 2 ln 2 7 for 4 health insurance individual deferred is 1.
+    the pt 2 ln 2 7 for 5 health insurance individual deferred is 438.
+    the n8b experience rating refunds associated with premium earned is 788.
+    the n8b experience rating refunds associated with premium earned for 4 health insurance individual deferred is 236.
+    the n8b experience rating refunds associated with premium earned for 5 health insurance individual deferred is 1.
+    the n9b reserves specific to mlr reporting year through is 0.
+    the n9b reserves specific to mlr reporting year through for 4 health insurance individual deferred is 0.
+    the n9b reserves specific to mlr reporting year through for 5 health insurance individual deferred is 0.
+    the pt 2 ln n211a is 63.
+    the pt 2 ln n211a at g45 is 1.
+    the pt 2 ln n211a at h45 is 1.
+    the pt 2 ln n211b is 1.
+    the pt 2 ln n211b at g46 is 727.
+    the pt 2 ln n211b at h46 is 584.
+    the pt 2 ln n212a is 0.
+    the pt 2 ln n212a at g49 is 0.
+    the pt 2 ln n212a at h49 is 176.
+    the 13 contingent benefit and lawsuit reserves is 797.
+    the 13 contingent benefit and lawsuit reserves at g51 is 0.
+    the 13 contingent benefit and lawsuit reserves at h51 is 198.
+    the pt 2 ln 2 13 is 687.
+    the pt 2 ln 2 13 at g52 is 1.
+    the pt 2 ln 2 13 at h52 is 0.
+    the pt 2 ln 2 14 is 983.
+    the pt 2 ln 2 14 at g53 is 22.
+    the pt 2 ln 2 14 at h53 is 245.
+    the 16 state reinsurance program payments is 77.
+    the 16 state reinsurance program payments at g54 is 537.
+    the 16 state reinsurance program payments at h54 is 908.
+    the n18a total fraud reduction expense is 0.
+    the n18a total fraud reduction expense at g57 is 41.
+    the n18a total fraud reduction expense at h57 is 1.
+    the pt 2 ln 3 is 0.
+    the pt 2 ln 3 at g58 is 31.
+    the pt 2 ln 3 at h58 is 1.
+    the 19 reconciled payments of cost sharing reductions is 255.
+    the 19 reconciled payments of cost sharing reductions at g59 is 438.
+    the 19 reconciled payments of cost sharing reductions at h59 is 209.
+    the 2 adjusted incurred claims as of 3 or is 1.
+    the 2 adjusted incurred claims as of 3 or for 2 health insurance coverage individual is 379.
+    the 2 adjusted incurred claims as of 3 or for 5 health insurance coverage small is 37.
+    the 2 adjusted incurred claims as of 3 or for 6 health insurance coverage small is 0.
+    the 3 improving health care quality expenses is 1.
+    the 3 improving health care quality expenses for 2 health insurance coverage individual is 1.
+    the 3 improving health care quality expenses for 5 health insurance coverage small is 270.
+    the 3 improving health care quality expenses for 6 health insurance coverage small is 0.
+    the 4 reconciled payments of cost sharing reductions is 379.
+    the 4 reconciled payments of cost sharing reductions for 2 health insurance coverage individual is 671.
+    the 5 federal transitional reinsurance program payments from hhs is 467.
+    the 5 federal transitional reinsurance program payments from hhs for 2 health insurance coverage individual is 20.
+    the 6 federal risk adjustment program net payments expected is 1.
+    the 6 federal risk adjustment program net payments expected for 2 health insurance coverage individual is 11.
+    the 6 federal risk adjustment program net payments expected for 5 health insurance coverage small is 838.
+    the 6 federal risk adjustment program net payments expected for 6 health insurance coverage small is 545.
+    the 7 reserved is 529.
+    the 7 reserved for 2 health insurance coverage individual is 0.
+    the 7 reserved for 5 health insurance coverage small is 323.
+    the 7 reserved for 6 health insurance coverage small is 0.
+    the 8 shared savings payments to enrollees is 734.
+    the 8 shared savings payments to enrollees for 2 health insurance coverage individual is 0.
+    the 8 shared savings payments to enrollees for 3 health insurance coverage individual is 121.
+    the 8 shared savings payments to enrollees for 5 health insurance coverage small is 0.
+    the 8 shared savings payments to enrollees for 6 health insurance coverage small is 0.
+    the 1 premium earned including federal and state high is 35.
+    the 1 premium earned including federal and state high for 2 health insurance coverage individual is 1.
+    the 1 premium earned including federal and state high for 5 health insurance coverage small is 1.
+    the 1 premium earned including federal and state high for 6 health insurance coverage small is 1.
+    the 2 federal and state taxes and licensing or is 951.
+    the 2 federal and state taxes and licensing or for 2 health insurance coverage individual is 587.
+    the 2 federal and state taxes and licensing or for 5 health insurance coverage small is 48.
+    the 2 federal and state taxes and licensing or for 6 health insurance coverage small is 554.
+    the 1 life years is 1262.
+    the 1 life years for 2 health insurance coverage individual is 0.
+    q_1_preliminary_mlr expects answers ["the 1 preliminary mlr is"].
+    q_2_health_insurance_coverage_individual expects answers ["the 2 health insurance coverage individual 1 preliminary mlr is"].
+
+query q_1_preliminary_mlr is:
+    the 1 preliminary mlr is which value.
+
+query q_2_health_insurance_coverage_individual is:
+    the 2 health insurance coverage individual 1 preliminary mlr is which value.
+
+
+% ASKING THE WORKBOOK ITSELF. Instead of this translation, a program can ask
+% the workbook (sources/cms_mlr_2025.xlsm) for its answers: declare it as a
+% service, give a template to each answer it needs, and say which cells answer
+% the template (Logical English 2, docs/user/integrations/spreadsheets.md). A
+% draft, to copy out of the comment, keeping the answers needed and rewording
+% them:
+%
+%   the knowledge base cms_mlr_preliminary service includes these services:
+%       workbook at sheet:sources/cms_mlr_2025.xlsm as a calculator.
+%
+%   the cells of service workbook are:
+%       (a sentence of each template, with the cell of each place in quotes)
+%
+%   The cells the import read as inputs:
+%       "'Company Information'!C12" business in state of
+%       "'Company Information'!C15" federal tax exempt
+%       "'Pt 1 Summary of Data'!E6" pt 1 ln 1 2
+%       "'Pt 1 Summary of Data'!G6" pt 1 ln 1 2 for
+%       "'Pt 1 Summary of Data'!H6" pt 1 ln 1 2 for
+%       "'Pt 1 Summary of Data'!E7" pt 1 ln 1 3
+%       "'Pt 1 Summary of Data'!G7" pt 1 ln 1 3 for
+%       "'Pt 1 Summary of Data'!H7" pt 1 ln 1 3 for
+%       "'Pt 1 Summary of Data'!E25" n1a federal income taxes deductible from
+%       "'Pt 1 Summary of Data'!G25" n1a federal income taxes deductible from
+%       "'Pt 1 Summary of Data'!H25" n1a federal income taxes deductible from
+%       "'Pt 1 Summary of Data'!E26" n1b patient centered outcomes research institute
+%       "'Pt 1 Summary of Data'!G26" n1b patient centered outcomes research institute
+%       "'Pt 1 Summary of Data'!H26" n1b patient centered outcomes research institute
+%       "'Pt 1 Summary of Data'!E27" n1c reserved
+%       "'Pt 1 Summary of Data'!G27" n1c reserved for 4 health insurance
+%       "'Pt 1 Summary of Data'!H27" n1c reserved for 5 health insurance
+%       "'Pt 1 Summary of Data'!E28" n1d other federal taxes and assessments
+%       "'Pt 1 Summary of Data'!G28" n1d other federal taxes and assessments
+%       "'Pt 1 Summary of Data'!H28" n1d other federal taxes and assessments
+%       "'Pt 1 Summary of Data'!E30" n2a state income excise business and
+%       "'Pt 1 Summary of Data'!G30" n2a state income excise business and
+%       "'Pt 1 Summary of Data'!H30" n2a state income excise business and
+%       "'Pt 1 Summary of Data'!E31" n2b state premium taxes
+%       "'Pt 1 Summary of Data'!G31" n2b state premium taxes for 4
+%       "'Pt 1 Summary of Data'!H31" n2b state premium taxes for 5
+%       "'Pt 1 Summary of Data'!E32" pt 1 ln n16a
+%       "'Pt 1 Summary of Data'!G32" pt 1 ln n16a for 4
+%       "'Pt 1 Summary of Data'!H32" pt 1 ln n16a for 5
+%       "'Pt 1 Summary of Data'!E34" n3a federal transitional reinsurance program contributions
+%       "'Pt 1 Summary of Data'!G34" n3a federal transitional reinsurance program contributions
+%       "'Pt 1 Summary of Data'!H34" n3a federal transitional reinsurance program contributions
+%       "'Pt 1 Summary of Data'!E35" n3b other federal and state regulatory
+%       "'Pt 1 Summary of Data'!G35" n3b other federal and state regulatory
+%       "'Pt 1 Summary of Data'!H35" n3b other federal and state regulatory
+%       "'Pt 1 Summary of Data'!E37" pt 1 ln 6 1
+%       "'Pt 1 Summary of Data'!G37" pt 1 ln 6 1 for
+%       "'Pt 1 Summary of Data'!H37" pt 1 ln 6 1 for
+%       "'Pt 1 Summary of Data'!E38" pt 1 ln 6 2
+%       "'Pt 1 Summary of Data'!G38" pt 1 ln 6 2 for
+%       and 120 more
+%   and as answers:
+%       "'Pt 3 MLR and Rebate Calculation'!C25" 1 preliminary mlr
+%       "'Pt 3 MLR and Rebate Calculation'!D25" 2 health insurance coverage individual 1

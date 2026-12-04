@@ -22,6 +22,12 @@ translator writes their twins into a private place (`migration/README.md`).
   the Centers for Medicare & Medicaid Services). 2,015 elements translated,
   163 approximated, 17 left as residue; 854 of 854 of the workbook's own
   answers reproduced, 49 more waiting for the residue.
+- [The preliminary MLR of the same workbook](cms_mlr_preliminary/cms_mlr_preliminary.le)
+  — the twin of only two answer cells of the calculator: the preliminary
+  Medical Loss Ratio of individual coverage (columns C and D of the sheet
+  "Pt 3 MLR and Rebate Calculation"), and the cells they read. The
+  translator option `outputs([...])` makes it. It loads in about a second;
+  the twin of the whole workbook, above, takes minutes to load.
 
 ## Where the workbook comes from
 
