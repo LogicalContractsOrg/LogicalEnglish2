@@ -110,6 +110,51 @@ test(linked_condition_of_the_same_kind) :-
     assertion(length(Ds, 2)),
     assertion(\+ ( member(D, Ds), sub_string(D, _, _, _, "name of") )).
 
+%   A user's report (2026-12-05): `*a claim* is accountable` and `*a report*
+%   is accountable` loaded without a word, and `which report is accountable`
+%   listed the accountable claims as well. A query whose variable only the
+%   name says the kind of is reported; one that another condition fixes is
+%   not.
+query_program(Query, Text) :-
+    format(string(Text), "the target language is: prolog.
+
+the templates are:
+    *a claim* is accountable.
+    *a report* is accountable.
+    *a claim* is signed; undefined.
+    *a report* contains *a claim*; undefined.
+    *a report* is filed; undefined.
+
+the knowledge base k includes:
+
+a claim is accountable
+    if the claim is signed.
+
+a report is accountable
+    if the report contains a claim
+    and the claim is signed.
+
+scenario s is:
+    c1 is signed.
+    r1 contains c1.
+    r1 is filed.
+
+query q is:
+    ~w.
+", [Query]).
+
+test(query_by_name_alone) :-
+    query_program("which report is accountable", T),
+    le_kbs:load_text(T, KB),
+    findall(D, KB:le_issue(warning, homonym_templates, D, _, _, _), Ds),
+    assertion(Ds = [_]).
+
+test(query_fixed_by_another_condition) :-
+    query_program("which report is filed and the report is accountable", T),
+    le_kbs:load_text(T, KB),
+    findall(D, KB:le_issue(warning, homonym_templates, D, _, _, _), Ds),
+    assertion(Ds == []).
+
 test(line_label_with_letter_matches) :-
     line_label_program(T),
     le_kbs:load_text(T, KB),

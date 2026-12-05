@@ -661,12 +661,13 @@ unmatched_tokens_text(Tokens, Text) :-
 % Reuse the s(CASP) dependency-graph analysis: a cycle through a `not` edge means
 % the program is not stratified. Advisory — s(CASP) handles such programs under
 % stable-model semantics, so we point the user at that engine rather than error.
-non_stratified(KB, issue(non_stratified, Description, "", Start, End)) :-
+non_stratified(KB, issue(non_stratified, Description, Fix, Start, End)) :-
     catch(le_scasp:le_scasp_stratification(KB, Cycles), _, fail),
     Cycles \== [],
     member(Cycle, Cycles),
     cycle_names(Cycle, NamesAtom),
     le_i18n:le_msg(non_stratified_desc, [name-NamesAtom], Description),
+    le_i18n:le_msg(non_stratified_fix, [], Fix),
     ( cycle_source(KB, Cycle, Start, End) -> true ; Start = 0, End = 0 ).
 
 % cycle_names(+Cycle:list(F/A), -Atom): a readable "p, q and r" list of the
@@ -2249,7 +2250,7 @@ drop_negations(T, P) :-
 % sums every interest form's. (A Form 1040 program counted tax withheld twice
 % this way.) One relation for several kinds of thing is often meant (`the
 % name of *a person*`, `the name of *a company*`), and does no harm while
-% each rule says which thing it is about. The harm comes from a condition
+% each rule says which thing it is about. The harm comes from a condition (or a query)
 % that tells the kinds apart by the name alone: in the place where the names
 % differ it has a variable that the rule's conclusion does not name and that
 % no other condition fixes, the other conditions naming it being of the same
@@ -2305,7 +2306,7 @@ homonym_pair(KB, pair(Start, End, FA, Is, Label, Label0)) :-
 %   (Places). The name in the sentence is all that tells the kinds apart,
 %   and the name does not count.
 kind_by_name_alone(KB, F, A, Is, Places) :-
-    kb_rule(KB, Head, Body, _),
+    rule_or_query(KB, Head, Body),
     sub_term(Lit, Body), compound(Lit), functor(Lit, F, A),
     member(I, Is), arg(I, Lit, V), var(V),
     \+ occurrences_of_var(V, Head, 1),
@@ -2314,6 +2315,17 @@ kind_by_name_alone(KB, F, A, Is, Places) :-
              once(( KB:le_dict(D2), arg(1, D2, [F2|As2]), length(As2, A2) )),
              arg(J, L2, V2), V2 == V ),
            ( memberchk(F2/A2-Is2, Places), memberchk(J, Is2) )).
+
+%   A query is the same case as a condition, with no conclusion: `which
+%   report is accountable`, where `*a claim* is accountable` has the same
+%   words, also answers with every accountable claim (a user's report,
+%   2026-12-05: the two templates loaded without a word, and the query
+%   listed claims as reports).
+rule_or_query(KB, Head, Body) :-
+    kb_rule(KB, Head, Body, _).
+rule_or_query(KB, none, Goal) :-
+    current_predicate(KB:query_info/3),
+    KB:query_info(_, Goal, _).
 
 %   `*a funding record*` beside `*a record*`, `*a financial service*` beside
 %   `*a service*`: in each place where the names differ, one is the head

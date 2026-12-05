@@ -188,7 +188,14 @@ of the same kind does not tell it either, for example
 *a return*`. One
 relation for two kinds of thing is often correct, for example `the name of *a
 person*` and `the name of *a company*`, when each rule says which thing it is
-about. A pair where one name is the last word of the other name, `*a funding
+about.
+
+A query of this kind also causes the warning. Consider `*a claim* is
+accountable` and `*a report* is accountable`. The query `which report is
+accountable` also gives each accountable claim, because only the name `report`
+tells the two kinds apart. The query `which report is filed and the report is
+accountable` does not cause the warning, because `is filed` tells which kind of
+thing it is. A pair where one name is the last word of the other name, `*a funding
 record*` and `*a record*`, is not reported.  
 **Fix:** Give one of the two templates a word of its own, outside the argument
 places: `*a dividend form* shows dividend tax withheld of *an amount*`. If the
