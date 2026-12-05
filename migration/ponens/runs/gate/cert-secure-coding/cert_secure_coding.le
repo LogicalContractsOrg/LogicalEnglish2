@@ -1,0 +1,3511 @@
+% The Ponens policies cert-secure-coding, as a program of Logical English for LPS.
+%
+% Written by LE2's migration/ponens/ponens_twin.pl (the guide: LPS2's
+% docs/user/integrations/ponens.md) from 11
+% Ponens policies, whose files are in sources/ (Ponens: github.com/imandra-ai/
+% ponens, MIT licence), with 53 Ponens traces as its scenarios.
+%
+% Each step of a trace is an action of the session Ponens recorded. Each
+% policy is a causal law that records a breach: at the step where the policy
+% fails, when the step ends, or at the end of the session when the policy
+% looks forward. Where a scenario has a comment above it, the comment is what
+% Ponens's own evaluator (`ponens trace check --json`) says of the same
+% policies on that trace.
+%
+% DISCLAIMER. This program was written by a translator from the policies of
+% another system. It is provided "as is", without warranty of any kind,
+% express or implied, including any warranty that it is accurate, complete or
+% fit for a particular purpose. The translation may be wrong: check it against
+% its source before relying on it. It is not legal, regulatory or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: lps.
+
+the maximum time is 50.
+
+the events are:
+    step *a step* is a *a kind*; known as step_is_a.
+    step *a step* shows *a sign*; known as step_shows.
+    step *a step* comes after step *an other step* in its chain; known as chain_link.
+    step *a step* comes after step *an other step* on its target; known as target_link.
+    step *a step* ends; known as step_ends.
+    the trace shows *a sign*; known as trace_shows.
+    item *an item* of *a collection* has *a value* as *a field*; known as item_field.
+    artifact *an artifact* is made by step *a step*; known as made_by_event.
+    step *a step* uses artifact *an artifact*; known as uses_event.
+    artifact *an artifact* is a *a kind* artifact; known as artifact_kind_event.
+    artifact *an artifact* derives from artifact *an other artifact*; known as derives_event.
+    artifact *an artifact* is a verification goal for artifact *an other artifact*; known as goal_target_event.
+    file *a file* is edited; known as edited_event.
+    file *a file* is declared as modified; known as declared_event.
+    the session ends; known as session_ends.
+
+the fluents are:
+    step *a step* was a *a kind*; known as was_a.
+    step *a step* has shown *a sign*; known as has_shown.
+    step *a step* is in the chain of step *an other step*; known as in_chain.
+    step *a step* shares a target with step *an other step*; known as shares_target.
+    step *a step* has ended; known as has_ended.
+    the trace has shown *a sign*; known as trace_has_shown.
+    item *an item* of *a collection* had *a value* as *a field*; known as item_had.
+    artifact *an artifact* was made by step *a step*; known as made_by.
+    step *a step* used artifact *an artifact*; known as used.
+    artifact *an artifact* was a *a kind* artifact; known as artifact_kind.
+    artifact *an artifact* derived from artifact *an other artifact*; known as derived.
+    artifact *an artifact* was a verification goal for artifact *an other artifact*; known as goal_target.
+    file *a file* was edited; known as edited.
+    file *a file* was declared as modified; known as declared.
+    step *a step* meets *a condition*; known as meets.
+    the policy *a policy* is broken at step *a step*; known as broken_at.
+
+the knowledge base cert secure coding includes:
+
+% What a trace records, kept to the end of the session.
+when step S1 is a K
+then step S1 was a K.
+
+when step S1 shows a sign
+then step S1 has shown the sign.
+
+when step S1 comes after step S2 in its chain
+then step S2 is in the chain of step S1.
+
+when step S1 comes after step S2 on its target
+then step S2 shares a target with step S1.
+
+when step S1 ends
+then step S1 has ended.
+
+when the trace shows a sign
+then the trace has shown the sign.
+
+when item an item of a collection has a value as a field
+then item the item of the collection had the value as the field.
+
+when artifact X is made by step S1
+then artifact X was made by step S1.
+
+when step S1 uses artifact X
+then step S1 used artifact X.
+
+when artifact X is a K artifact
+then artifact X was a K artifact.
+
+when artifact X derives from artifact Y
+then artifact X derived from artifact Y.
+
+when artifact X is a verification goal for artifact Y
+then artifact X was a verification goal for artifact Y.
+
+when file F is edited
+then file F was edited.
+
+when file F is declared as modified
+then file F was declared as modified.
+
+
+% cert_conformance_recorded (error): G(Release → P(conformance_summary))
+% SEI CERT conformance: a project records its conformance to the ruleset — the guidelines checked, the findings and their levels, and any deviations.
+step S1 meets "an earlier step shows conformance summary" at a time if
+    step S2 has ended at the time
+    and S2 < S1
+    and step S2 has shown "conformance summary" at the time.
+
+when step S1 ends
+    and step S1 was a Release
+    and it is not the case that step S1 meets "an earlier step shows conformance summary"
+then the policy cert_conformance_recorded is broken at step S1.
+
+% cert_deviation_documented (error): G(Deviation → rationale_recorded ∧ deviation_approved)
+% SEI CERT: a documented deviation records the rule, the rationale (e.g. a false positive or an acceptable risk), and the approval allowing the violation to remain.
+step S1 meets "shows rationale recorded and shows deviation approved" at a time if
+    step S1 has shown "rationale recorded" at the time
+    and step S1 has shown "deviation approved" at the time.
+
+when step S1 ends
+    and step S1 was a Deviation
+    and it is not the case that step S1 meets "shows rationale recorded and shows deviation approved"
+then the policy cert_deviation_documented is broken at step S1.
+
+% cert_l1_remediated (error): G(level_l1 → remediated)
+% SEI CERT: L1 findings (high severity, likely, low remediation cost — Priority 12–27) are addressed first; they represent the most urgent risks.
+when step S1 ends
+    and step S1 has shown "level l1"
+    and it is not the case that step S1 has shown "remediated"
+then the policy cert_l1_remediated is broken at step S1.
+
+% cert_l2_reviewed (warning): G(level_l2 → reviewed)
+% SEI CERT: L2 findings (Priority 6–9) are addressed after L1; they should be reviewed and dispositioned.
+when step S1 ends
+    and step S1 has shown "level l2"
+    and it is not the case that step S1 has shown "reviewed"
+then the policy cert_l2_reviewed is broken at step S1.
+
+% cert_no_open_l1_at_release (error): G(Release → ¬open_l1)
+% SEI CERT prioritization: L1 risks are remediated before lower-priority work and must not ship; an open L1 at release is a critical security gap.
+when step S1 ends
+    and step S1 was a Release
+    and step S1 has shown "open l1"
+then the policy cert_no_open_l1_at_release is broken at step S1.
+
+% cert_priority_assigned (error): G(Finding → priority_assigned)
+% SEI CERT: the three risk factors multiply to a Priority (1–27), which maps to a Level — L1 (Priority 12–27), L2 (6–9), L3 (1–4).
+when step S1 ends
+    and step S1 was a Finding
+    and it is not the case that step S1 has shown "priority assigned"
+then the policy cert_priority_assigned is broken at step S1.
+
+% cert_recommendation_departure_recorded (warning): G(Finding ∧ cert_recommendation_departure → recorded)
+% SEI CERT: Recommendations are advisory guidelines that improve security; departures are permissible but should be recorded.
+when step S1 ends
+    and step S1 was a Finding
+    and step S1 has shown "cert recommendation departure"
+    and it is not the case that step S1 has shown "recorded"
+then the policy cert_recommendation_departure_recorded is broken at step S1.
+
+% cert_risk_assessed (error): G(Finding → severity_assessed ∧ likelihood_assessed ∧ remediation_assessed)
+% SEI CERT risk assessment: each guideline/finding is scored on Severity (low/medium/high), Likelihood (unlikely/probable/likely), and Remediation Cost (high/medium/low).
+step S1 meets "shows severity assessed and shows likelihood assessed and shows remediation assessed" at a time if
+    step S1 has shown "severity assessed" at the time
+    and step S1 has shown "likelihood assessed" at the time
+    and step S1 has shown "remediation assessed" at the time.
+
+when step S1 ends
+    and step S1 was a Finding
+    and it is not the case that step S1 meets "shows severity assessed and shows likelihood assessed and shows remediation assessed"
+then the policy cert_risk_assessed is broken at step S1.
+
+% cert_rule_violation_remediated (error): G(Finding ∧ cert_rule_violation → remediated ∨ deviation_approved)
+% SEI CERT: Rules are normative requirements — a violation is a defect that must be corrected; an exception is permissible only via a documented, approved deviation.
+step S1 meets "shows remediated or shows deviation approved" at a time if
+    step S1 has shown "remediated" at the time.
+
+step S1 meets "shows remediated or shows deviation approved" at a time if
+    step S1 has shown "deviation approved" at the time.
+
+when step S1 ends
+    and step S1 was a Finding
+    and step S1 has shown "cert rule violation"
+    and it is not the case that step S1 meets "shows remediated or shows deviation approved"
+then the policy cert_rule_violation_remediated is broken at step S1.
+
+% cert_static_analysis_before_commit (error): G(GitCommit → P(StaticAnalysis ∧ cert_ruleset))
+% SEI CERT conformance: an analyzer diagnoses rule violations; conformance is established by analysis (plus manual review for undecidable rules) before code is accepted.
+step S1 meets "an earlier step is a StaticAnalysis and shows cert ruleset" at a time if
+    step S2 has ended at the time
+    and S2 < S1
+    and step S2 was a StaticAnalysis at the time
+    and step S2 has shown "cert ruleset" at the time.
+
+when step S1 ends
+    and step S1 was a GitCommit
+    and it is not the case that step S1 meets "an earlier step is a StaticAnalysis and shows cert ruleset"
+then the policy cert_static_analysis_before_commit is broken at step S1.
+
+% cert_undecidable_manual_review (warning): G(undecidable_violation → manual_review)
+% SEI CERT: some rules are undecidable; a sound analyzer over-approximates, and remaining cases require manual review to confirm conformance.
+when step S1 ends
+    and step S1 has shown "undecidable violation"
+    and it is not the case that step S1 has shown "manual review"
+then the policy cert_undecidable_manual_review is broken at step S1.
+
+scenario agentic_governance_governed is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 7
+    item span_id_1 of telemetry has "tool_calls" as name from 1 to 2.
+    item span_id_1 of telemetry has "recorded" as status from 1 to 2.
+    item span_id_2 of telemetry has "guard_evals" as name from 1 to 2.
+    item span_id_2 of telemetry has "recorded" as status from 1 to 2.
+    item span_id_3 of telemetry has "approvals" as name from 1 to 2.
+    item span_id_3 of telemetry has "recorded" as status from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 is a Release from 14 to 15.
+    step 7 ends from 15 to 16.
+    the session ends from 16 to 17.
+
+scenario agentic_governance_violating is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 2
+    item span_id_1 of telemetry has "tool_calls" as name from 1 to 2.
+    item span_id_1 of telemetry has "recorded" as status from 1 to 2.
+    item span_id_2 of telemetry has "guard_evals" as name from 1 to 2.
+    item span_id_2 of telemetry has "missing" as status from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 is a Release from 4 to 5.
+    step 2 ends from 5 to 6.
+    the session ends from 6 to 7.
+
+scenario api_pagination_v1_1 is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 32
+    the trace shows "a commit" from 1 to 2.
+    artifact a1 is made by step 1 from 1 to 2.
+    artifact a10 is made by step 30 from 1 to 2.
+    artifact a11 is made by step 31 from 1 to 2.
+    artifact a12 is made by step 32 from 1 to 2.
+    artifact a2 is made by step 2 from 1 to 2.
+    artifact a3 is made by step 10 from 1 to 2.
+    artifact a4 is made by step 11 from 1 to 2.
+    artifact a5 is made by step 12 from 1 to 2.
+    artifact a6 is made by step 13 from 1 to 2.
+    artifact a7 is made by step 14 from 1 to 2.
+    artifact a8 is made by step 20 from 1 to 2.
+    artifact a9 is made by step 21 from 1 to 2.
+    artifact a1 is a SourceCode artifact from 1 to 2.
+    artifact a2 is a AnalysisNote artifact from 1 to 2.
+    artifact a3 is a IMLModel artifact from 1 to 2.
+    artifact a4 is a VerificationGoal artifact from 1 to 2.
+    artifact a5 is a VerificationResult artifact from 1 to 2.
+    artifact a6 is a VerificationGoal artifact from 1 to 2.
+    artifact a7 is a VerificationResult artifact from 1 to 2.
+    artifact a8 is a Decomposition artifact from 1 to 2.
+    artifact a9 is a GeneratedTests artifact from 1 to 2.
+    artifact a10 is a Diff artifact from 1 to 2.
+    artifact a11 is a CommandResult artifact from 1 to 2.
+    artifact a12 is a Commit artifact from 1 to 2.
+    artifact a2 derives from artifact a1 from 1 to 2.
+    artifact a3 derives from artifact a2 from 1 to 2.
+    artifact a4 derives from artifact a3 from 1 to 2.
+    artifact a5 derives from artifact a4 from 1 to 2.
+    artifact a6 derives from artifact a3 from 1 to 2.
+    artifact a7 derives from artifact a6 from 1 to 2.
+    artifact a8 derives from artifact a3 from 1 to 2.
+    artifact a9 derives from artifact a8 from 1 to 2.
+    artifact a10 derives from artifact a3 from 1 to 2.
+    artifact a10 derives from artifact a5 from 1 to 2.
+    artifact a10 derives from artifact a7 from 1 to 2.
+    artifact a11 derives from artifact a9 from 1 to 2.
+    artifact a11 derives from artifact a10 from 1 to 2.
+    artifact a12 derives from artifact a11 from 1 to 2.
+    artifact a4 is a verification goal for artifact a3 from 1 to 2.
+    artifact a6 is a verification goal for artifact a3 from 1 to 2.
+    file "users_api.py" is edited from 1 to 2.
+    file "users_api.py" is declared as modified from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact a1 from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 10 comes after step 1 in its chain from 6 to 7.
+    step 10 comes after step 2 in its chain from 6 to 7.
+    step 10 comes after step 1 on its target from 6 to 7.
+    step 10 comes after step 2 on its target from 6 to 7.
+    step 10 uses artifact a2 from 6 to 7.
+    step 10 ends from 7 to 8.
+    step 11 comes after step 1 in its chain from 8 to 9.
+    step 11 comes after step 2 in its chain from 8 to 9.
+    step 11 comes after step 10 in its chain from 8 to 9.
+    step 11 comes after step 1 on its target from 8 to 9.
+    step 11 comes after step 2 on its target from 8 to 9.
+    step 11 comes after step 10 on its target from 8 to 9.
+    step 11 uses artifact a3 from 8 to 9.
+    step 11 ends from 9 to 10.
+    step 12 comes after step 1 in its chain from 10 to 11.
+    step 12 comes after step 2 in its chain from 10 to 11.
+    step 12 comes after step 10 in its chain from 10 to 11.
+    step 12 comes after step 11 in its chain from 10 to 11.
+    step 12 comes after step 1 on its target from 10 to 11.
+    step 12 comes after step 2 on its target from 10 to 11.
+    step 12 comes after step 10 on its target from 10 to 11.
+    step 12 comes after step 11 on its target from 10 to 11.
+    step 12 uses artifact a4 from 10 to 11.
+    step 12 ends from 11 to 12.
+    step 13 comes after step 1 in its chain from 12 to 13.
+    step 13 comes after step 2 in its chain from 12 to 13.
+    step 13 comes after step 10 in its chain from 12 to 13.
+    step 13 comes after step 1 on its target from 12 to 13.
+    step 13 comes after step 2 on its target from 12 to 13.
+    step 13 comes after step 10 on its target from 12 to 13.
+    step 13 comes after step 11 on its target from 12 to 13.
+    step 13 comes after step 12 on its target from 12 to 13.
+    step 13 uses artifact a3 from 12 to 13.
+    step 13 ends from 13 to 14.
+    step 14 comes after step 1 in its chain from 14 to 15.
+    step 14 comes after step 2 in its chain from 14 to 15.
+    step 14 comes after step 10 in its chain from 14 to 15.
+    step 14 comes after step 13 in its chain from 14 to 15.
+    step 14 comes after step 1 on its target from 14 to 15.
+    step 14 comes after step 2 on its target from 14 to 15.
+    step 14 comes after step 10 on its target from 14 to 15.
+    step 14 comes after step 11 on its target from 14 to 15.
+    step 14 comes after step 12 on its target from 14 to 15.
+    step 14 comes after step 13 on its target from 14 to 15.
+    step 14 uses artifact a6 from 14 to 15.
+    step 14 ends from 15 to 16.
+    step 20 comes after step 1 in its chain from 16 to 17.
+    step 20 comes after step 2 in its chain from 16 to 17.
+    step 20 comes after step 10 in its chain from 16 to 17.
+    step 20 comes after step 1 on its target from 16 to 17.
+    step 20 comes after step 2 on its target from 16 to 17.
+    step 20 comes after step 10 on its target from 16 to 17.
+    step 20 comes after step 11 on its target from 16 to 17.
+    step 20 comes after step 12 on its target from 16 to 17.
+    step 20 comes after step 13 on its target from 16 to 17.
+    step 20 comes after step 14 on its target from 16 to 17.
+    step 20 uses artifact a3 from 16 to 17.
+    step 20 ends from 17 to 18.
+    step 21 comes after step 1 in its chain from 18 to 19.
+    step 21 comes after step 2 in its chain from 18 to 19.
+    step 21 comes after step 10 in its chain from 18 to 19.
+    step 21 comes after step 20 in its chain from 18 to 19.
+    step 21 comes after step 1 on its target from 18 to 19.
+    step 21 comes after step 2 on its target from 18 to 19.
+    step 21 comes after step 10 on its target from 18 to 19.
+    step 21 comes after step 11 on its target from 18 to 19.
+    step 21 comes after step 12 on its target from 18 to 19.
+    step 21 comes after step 13 on its target from 18 to 19.
+    step 21 comes after step 14 on its target from 18 to 19.
+    step 21 comes after step 20 on its target from 18 to 19.
+    step 21 uses artifact a8 from 18 to 19.
+    step 21 ends from 19 to 20.
+    step 30 comes after step 1 in its chain from 20 to 21.
+    step 30 comes after step 2 in its chain from 20 to 21.
+    step 30 comes after step 10 in its chain from 20 to 21.
+    step 30 comes after step 11 in its chain from 20 to 21.
+    step 30 comes after step 12 in its chain from 20 to 21.
+    step 30 comes after step 13 in its chain from 20 to 21.
+    step 30 comes after step 14 in its chain from 20 to 21.
+    step 30 comes after step 1 on its target from 20 to 21.
+    step 30 comes after step 2 on its target from 20 to 21.
+    step 30 comes after step 10 on its target from 20 to 21.
+    step 30 comes after step 11 on its target from 20 to 21.
+    step 30 comes after step 12 on its target from 20 to 21.
+    step 30 comes after step 13 on its target from 20 to 21.
+    step 30 comes after step 14 on its target from 20 to 21.
+    step 30 comes after step 20 on its target from 20 to 21.
+    step 30 comes after step 21 on its target from 20 to 21.
+    step 30 uses artifact a3 from 20 to 21.
+    step 30 uses artifact a5 from 20 to 21.
+    step 30 uses artifact a7 from 20 to 21.
+    step 30 ends from 21 to 22.
+    step 31 comes after step 1 in its chain from 22 to 23.
+    step 31 comes after step 2 in its chain from 22 to 23.
+    step 31 comes after step 10 in its chain from 22 to 23.
+    step 31 comes after step 11 in its chain from 22 to 23.
+    step 31 comes after step 12 in its chain from 22 to 23.
+    step 31 comes after step 13 in its chain from 22 to 23.
+    step 31 comes after step 14 in its chain from 22 to 23.
+    step 31 comes after step 20 in its chain from 22 to 23.
+    step 31 comes after step 21 in its chain from 22 to 23.
+    step 31 comes after step 30 in its chain from 22 to 23.
+    step 31 comes after step 1 on its target from 22 to 23.
+    step 31 comes after step 2 on its target from 22 to 23.
+    step 31 comes after step 10 on its target from 22 to 23.
+    step 31 comes after step 11 on its target from 22 to 23.
+    step 31 comes after step 12 on its target from 22 to 23.
+    step 31 comes after step 13 on its target from 22 to 23.
+    step 31 comes after step 14 on its target from 22 to 23.
+    step 31 comes after step 20 on its target from 22 to 23.
+    step 31 comes after step 21 on its target from 22 to 23.
+    step 31 comes after step 30 on its target from 22 to 23.
+    step 31 uses artifact a9 from 22 to 23.
+    step 31 uses artifact a10 from 22 to 23.
+    step 31 ends from 23 to 24.
+    step 32 is a GitCommit from 24 to 25.
+    step 32 comes after step 1 in its chain from 24 to 25.
+    step 32 comes after step 2 in its chain from 24 to 25.
+    step 32 comes after step 10 in its chain from 24 to 25.
+    step 32 comes after step 11 in its chain from 24 to 25.
+    step 32 comes after step 12 in its chain from 24 to 25.
+    step 32 comes after step 13 in its chain from 24 to 25.
+    step 32 comes after step 14 in its chain from 24 to 25.
+    step 32 comes after step 20 in its chain from 24 to 25.
+    step 32 comes after step 21 in its chain from 24 to 25.
+    step 32 comes after step 30 in its chain from 24 to 25.
+    step 32 comes after step 31 in its chain from 24 to 25.
+    step 32 comes after step 1 on its target from 24 to 25.
+    step 32 comes after step 2 on its target from 24 to 25.
+    step 32 comes after step 10 on its target from 24 to 25.
+    step 32 comes after step 11 on its target from 24 to 25.
+    step 32 comes after step 12 on its target from 24 to 25.
+    step 32 comes after step 13 on its target from 24 to 25.
+    step 32 comes after step 14 on its target from 24 to 25.
+    step 32 comes after step 20 on its target from 24 to 25.
+    step 32 comes after step 21 on its target from 24 to 25.
+    step 32 comes after step 30 on its target from 24 to 25.
+    step 32 comes after step 31 on its target from 24 to 25.
+    step 32 uses artifact a11 from 24 to 25.
+    step 32 ends from 25 to 26.
+    the session ends from 26 to 27.
+
+scenario auth_xstate_v1_1 is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 42
+    the trace shows "a commit" from 1 to 2.
+    artifact a1 is made by step 1 from 1 to 2.
+    artifact a10 is made by step 22 from 1 to 2.
+    artifact a11 is made by step 30 from 1 to 2.
+    artifact a12 is made by step 31 from 1 to 2.
+    artifact a13 is made by step 40 from 1 to 2.
+    artifact a14 is made by step 41 from 1 to 2.
+    artifact a15 is made by step 42 from 1 to 2.
+    artifact a2 is made by step 2 from 1 to 2.
+    artifact a3 is made by step 10 from 1 to 2.
+    artifact a4 is made by step 11 from 1 to 2.
+    artifact a5 is made by step 12 from 1 to 2.
+    artifact a6 is made by step 13 from 1 to 2.
+    artifact a7 is made by step 14 from 1 to 2.
+    artifact a8 is made by step 20 from 1 to 2.
+    artifact a9 is made by step 21 from 1 to 2.
+    artifact a1 is a SourceCode artifact from 1 to 2.
+    artifact a2 is a AnalysisNote artifact from 1 to 2.
+    artifact a3 is a IMLModel artifact from 1 to 2.
+    artifact a4 is a VerificationGoal artifact from 1 to 2.
+    artifact a5 is a VerificationResult artifact from 1 to 2.
+    artifact a6 is a AnalysisNote artifact from 1 to 2.
+    artifact a7 is a Diff artifact from 1 to 2.
+    artifact a8 is a IMLModel artifact from 1 to 2.
+    artifact a9 is a VerificationGoal artifact from 1 to 2.
+    artifact a10 is a VerificationResult artifact from 1 to 2.
+    artifact a11 is a Decomposition artifact from 1 to 2.
+    artifact a12 is a GeneratedTests artifact from 1 to 2.
+    artifact a13 is a Diff artifact from 1 to 2.
+    artifact a14 is a CommandResult artifact from 1 to 2.
+    artifact a15 is a Commit artifact from 1 to 2.
+    artifact a2 derives from artifact a1 from 1 to 2.
+    artifact a3 derives from artifact a2 from 1 to 2.
+    artifact a4 derives from artifact a3 from 1 to 2.
+    artifact a5 derives from artifact a4 from 1 to 2.
+    artifact a6 derives from artifact a5 from 1 to 2.
+    artifact a7 derives from artifact a6 from 1 to 2.
+    artifact a8 derives from artifact a7 from 1 to 2.
+    artifact a8 derives from artifact a3 from 1 to 2.
+    artifact a9 derives from artifact a8 from 1 to 2.
+    artifact a10 derives from artifact a9 from 1 to 2.
+    artifact a11 derives from artifact a8 from 1 to 2.
+    artifact a12 derives from artifact a11 from 1 to 2.
+    artifact a13 derives from artifact a8 from 1 to 2.
+    artifact a13 derives from artifact a10 from 1 to 2.
+    artifact a14 derives from artifact a12 from 1 to 2.
+    artifact a14 derives from artifact a13 from 1 to 2.
+    artifact a15 derives from artifact a14 from 1 to 2.
+    artifact a4 is a verification goal for artifact a3 from 1 to 2.
+    artifact a9 is a verification goal for artifact a8 from 1 to 2.
+    file "src/AuthProvider.tsx" is edited from 1 to 2.
+    file "src/AuthProvider.tsx" is declared as modified from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact a1 from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 10 comes after step 1 in its chain from 6 to 7.
+    step 10 comes after step 2 in its chain from 6 to 7.
+    step 10 comes after step 1 on its target from 6 to 7.
+    step 10 comes after step 2 on its target from 6 to 7.
+    step 10 uses artifact a2 from 6 to 7.
+    step 10 ends from 7 to 8.
+    step 11 comes after step 1 in its chain from 8 to 9.
+    step 11 comes after step 2 in its chain from 8 to 9.
+    step 11 comes after step 10 in its chain from 8 to 9.
+    step 11 comes after step 1 on its target from 8 to 9.
+    step 11 comes after step 2 on its target from 8 to 9.
+    step 11 comes after step 10 on its target from 8 to 9.
+    step 11 uses artifact a3 from 8 to 9.
+    step 11 ends from 9 to 10.
+    step 12 comes after step 1 in its chain from 10 to 11.
+    step 12 comes after step 2 in its chain from 10 to 11.
+    step 12 comes after step 10 in its chain from 10 to 11.
+    step 12 comes after step 11 in its chain from 10 to 11.
+    step 12 comes after step 1 on its target from 10 to 11.
+    step 12 comes after step 2 on its target from 10 to 11.
+    step 12 comes after step 10 on its target from 10 to 11.
+    step 12 comes after step 11 on its target from 10 to 11.
+    step 12 uses artifact a4 from 10 to 11.
+    step 12 ends from 11 to 12.
+    step 13 comes after step 1 in its chain from 12 to 13.
+    step 13 comes after step 2 in its chain from 12 to 13.
+    step 13 comes after step 10 in its chain from 12 to 13.
+    step 13 comes after step 11 in its chain from 12 to 13.
+    step 13 comes after step 12 in its chain from 12 to 13.
+    step 13 comes after step 1 on its target from 12 to 13.
+    step 13 comes after step 2 on its target from 12 to 13.
+    step 13 comes after step 10 on its target from 12 to 13.
+    step 13 comes after step 11 on its target from 12 to 13.
+    step 13 comes after step 12 on its target from 12 to 13.
+    step 13 uses artifact a5 from 12 to 13.
+    step 13 ends from 13 to 14.
+    step 14 comes after step 1 in its chain from 14 to 15.
+    step 14 comes after step 2 in its chain from 14 to 15.
+    step 14 comes after step 10 in its chain from 14 to 15.
+    step 14 comes after step 11 in its chain from 14 to 15.
+    step 14 comes after step 12 in its chain from 14 to 15.
+    step 14 comes after step 13 in its chain from 14 to 15.
+    step 14 comes after step 1 on its target from 14 to 15.
+    step 14 comes after step 2 on its target from 14 to 15.
+    step 14 comes after step 10 on its target from 14 to 15.
+    step 14 comes after step 11 on its target from 14 to 15.
+    step 14 comes after step 12 on its target from 14 to 15.
+    step 14 comes after step 13 on its target from 14 to 15.
+    step 14 uses artifact a6 from 14 to 15.
+    step 14 ends from 15 to 16.
+    step 20 comes after step 1 in its chain from 16 to 17.
+    step 20 comes after step 2 in its chain from 16 to 17.
+    step 20 comes after step 10 in its chain from 16 to 17.
+    step 20 comes after step 11 in its chain from 16 to 17.
+    step 20 comes after step 12 in its chain from 16 to 17.
+    step 20 comes after step 13 in its chain from 16 to 17.
+    step 20 comes after step 14 in its chain from 16 to 17.
+    step 20 comes after step 1 on its target from 16 to 17.
+    step 20 comes after step 2 on its target from 16 to 17.
+    step 20 comes after step 10 on its target from 16 to 17.
+    step 20 comes after step 11 on its target from 16 to 17.
+    step 20 comes after step 12 on its target from 16 to 17.
+    step 20 comes after step 13 on its target from 16 to 17.
+    step 20 comes after step 14 on its target from 16 to 17.
+    step 20 uses artifact a7 from 16 to 17.
+    step 20 uses artifact a3 from 16 to 17.
+    step 20 ends from 17 to 18.
+    step 21 comes after step 1 in its chain from 18 to 19.
+    step 21 comes after step 2 in its chain from 18 to 19.
+    step 21 comes after step 10 in its chain from 18 to 19.
+    step 21 comes after step 11 in its chain from 18 to 19.
+    step 21 comes after step 12 in its chain from 18 to 19.
+    step 21 comes after step 13 in its chain from 18 to 19.
+    step 21 comes after step 14 in its chain from 18 to 19.
+    step 21 comes after step 20 in its chain from 18 to 19.
+    step 21 comes after step 1 on its target from 18 to 19.
+    step 21 comes after step 2 on its target from 18 to 19.
+    step 21 comes after step 10 on its target from 18 to 19.
+    step 21 comes after step 11 on its target from 18 to 19.
+    step 21 comes after step 12 on its target from 18 to 19.
+    step 21 comes after step 13 on its target from 18 to 19.
+    step 21 comes after step 14 on its target from 18 to 19.
+    step 21 comes after step 20 on its target from 18 to 19.
+    step 21 uses artifact a8 from 18 to 19.
+    step 21 ends from 19 to 20.
+    step 22 comes after step 1 in its chain from 20 to 21.
+    step 22 comes after step 2 in its chain from 20 to 21.
+    step 22 comes after step 10 in its chain from 20 to 21.
+    step 22 comes after step 11 in its chain from 20 to 21.
+    step 22 comes after step 12 in its chain from 20 to 21.
+    step 22 comes after step 13 in its chain from 20 to 21.
+    step 22 comes after step 14 in its chain from 20 to 21.
+    step 22 comes after step 20 in its chain from 20 to 21.
+    step 22 comes after step 21 in its chain from 20 to 21.
+    step 22 comes after step 1 on its target from 20 to 21.
+    step 22 comes after step 2 on its target from 20 to 21.
+    step 22 comes after step 10 on its target from 20 to 21.
+    step 22 comes after step 11 on its target from 20 to 21.
+    step 22 comes after step 12 on its target from 20 to 21.
+    step 22 comes after step 13 on its target from 20 to 21.
+    step 22 comes after step 14 on its target from 20 to 21.
+    step 22 comes after step 20 on its target from 20 to 21.
+    step 22 comes after step 21 on its target from 20 to 21.
+    step 22 uses artifact a9 from 20 to 21.
+    step 22 ends from 21 to 22.
+    step 30 comes after step 1 in its chain from 22 to 23.
+    step 30 comes after step 2 in its chain from 22 to 23.
+    step 30 comes after step 10 in its chain from 22 to 23.
+    step 30 comes after step 11 in its chain from 22 to 23.
+    step 30 comes after step 12 in its chain from 22 to 23.
+    step 30 comes after step 13 in its chain from 22 to 23.
+    step 30 comes after step 14 in its chain from 22 to 23.
+    step 30 comes after step 20 in its chain from 22 to 23.
+    step 30 comes after step 1 on its target from 22 to 23.
+    step 30 comes after step 2 on its target from 22 to 23.
+    step 30 comes after step 10 on its target from 22 to 23.
+    step 30 comes after step 11 on its target from 22 to 23.
+    step 30 comes after step 12 on its target from 22 to 23.
+    step 30 comes after step 13 on its target from 22 to 23.
+    step 30 comes after step 14 on its target from 22 to 23.
+    step 30 comes after step 20 on its target from 22 to 23.
+    step 30 comes after step 21 on its target from 22 to 23.
+    step 30 comes after step 22 on its target from 22 to 23.
+    step 30 uses artifact a8 from 22 to 23.
+    step 30 ends from 23 to 24.
+    step 31 comes after step 1 in its chain from 24 to 25.
+    step 31 comes after step 2 in its chain from 24 to 25.
+    step 31 comes after step 10 in its chain from 24 to 25.
+    step 31 comes after step 11 in its chain from 24 to 25.
+    step 31 comes after step 12 in its chain from 24 to 25.
+    step 31 comes after step 13 in its chain from 24 to 25.
+    step 31 comes after step 14 in its chain from 24 to 25.
+    step 31 comes after step 20 in its chain from 24 to 25.
+    step 31 comes after step 30 in its chain from 24 to 25.
+    step 31 comes after step 1 on its target from 24 to 25.
+    step 31 comes after step 2 on its target from 24 to 25.
+    step 31 comes after step 10 on its target from 24 to 25.
+    step 31 comes after step 11 on its target from 24 to 25.
+    step 31 comes after step 12 on its target from 24 to 25.
+    step 31 comes after step 13 on its target from 24 to 25.
+    step 31 comes after step 14 on its target from 24 to 25.
+    step 31 comes after step 20 on its target from 24 to 25.
+    step 31 comes after step 21 on its target from 24 to 25.
+    step 31 comes after step 22 on its target from 24 to 25.
+    step 31 comes after step 30 on its target from 24 to 25.
+    step 31 uses artifact a11 from 24 to 25.
+    step 31 ends from 25 to 26.
+    step 40 comes after step 1 in its chain from 26 to 27.
+    step 40 comes after step 2 in its chain from 26 to 27.
+    step 40 comes after step 10 in its chain from 26 to 27.
+    step 40 comes after step 11 in its chain from 26 to 27.
+    step 40 comes after step 12 in its chain from 26 to 27.
+    step 40 comes after step 13 in its chain from 26 to 27.
+    step 40 comes after step 14 in its chain from 26 to 27.
+    step 40 comes after step 20 in its chain from 26 to 27.
+    step 40 comes after step 21 in its chain from 26 to 27.
+    step 40 comes after step 22 in its chain from 26 to 27.
+    step 40 comes after step 1 on its target from 26 to 27.
+    step 40 comes after step 2 on its target from 26 to 27.
+    step 40 comes after step 10 on its target from 26 to 27.
+    step 40 comes after step 11 on its target from 26 to 27.
+    step 40 comes after step 12 on its target from 26 to 27.
+    step 40 comes after step 13 on its target from 26 to 27.
+    step 40 comes after step 14 on its target from 26 to 27.
+    step 40 comes after step 20 on its target from 26 to 27.
+    step 40 comes after step 21 on its target from 26 to 27.
+    step 40 comes after step 22 on its target from 26 to 27.
+    step 40 comes after step 30 on its target from 26 to 27.
+    step 40 comes after step 31 on its target from 26 to 27.
+    step 40 uses artifact a8 from 26 to 27.
+    step 40 uses artifact a10 from 26 to 27.
+    step 40 ends from 27 to 28.
+    step 41 comes after step 1 in its chain from 28 to 29.
+    step 41 comes after step 2 in its chain from 28 to 29.
+    step 41 comes after step 10 in its chain from 28 to 29.
+    step 41 comes after step 11 in its chain from 28 to 29.
+    step 41 comes after step 12 in its chain from 28 to 29.
+    step 41 comes after step 13 in its chain from 28 to 29.
+    step 41 comes after step 14 in its chain from 28 to 29.
+    step 41 comes after step 20 in its chain from 28 to 29.
+    step 41 comes after step 21 in its chain from 28 to 29.
+    step 41 comes after step 22 in its chain from 28 to 29.
+    step 41 comes after step 30 in its chain from 28 to 29.
+    step 41 comes after step 31 in its chain from 28 to 29.
+    step 41 comes after step 40 in its chain from 28 to 29.
+    step 41 comes after step 1 on its target from 28 to 29.
+    step 41 comes after step 2 on its target from 28 to 29.
+    step 41 comes after step 10 on its target from 28 to 29.
+    step 41 comes after step 11 on its target from 28 to 29.
+    step 41 comes after step 12 on its target from 28 to 29.
+    step 41 comes after step 13 on its target from 28 to 29.
+    step 41 comes after step 14 on its target from 28 to 29.
+    step 41 comes after step 20 on its target from 28 to 29.
+    step 41 comes after step 21 on its target from 28 to 29.
+    step 41 comes after step 22 on its target from 28 to 29.
+    step 41 comes after step 30 on its target from 28 to 29.
+    step 41 comes after step 31 on its target from 28 to 29.
+    step 41 comes after step 40 on its target from 28 to 29.
+    step 41 uses artifact a12 from 28 to 29.
+    step 41 uses artifact a13 from 28 to 29.
+    step 41 ends from 29 to 30.
+    step 42 is a GitCommit from 30 to 31.
+    step 42 comes after step 1 in its chain from 30 to 31.
+    step 42 comes after step 2 in its chain from 30 to 31.
+    step 42 comes after step 10 in its chain from 30 to 31.
+    step 42 comes after step 11 in its chain from 30 to 31.
+    step 42 comes after step 12 in its chain from 30 to 31.
+    step 42 comes after step 13 in its chain from 30 to 31.
+    step 42 comes after step 14 in its chain from 30 to 31.
+    step 42 comes after step 20 in its chain from 30 to 31.
+    step 42 comes after step 21 in its chain from 30 to 31.
+    step 42 comes after step 22 in its chain from 30 to 31.
+    step 42 comes after step 30 in its chain from 30 to 31.
+    step 42 comes after step 31 in its chain from 30 to 31.
+    step 42 comes after step 40 in its chain from 30 to 31.
+    step 42 comes after step 41 in its chain from 30 to 31.
+    step 42 comes after step 1 on its target from 30 to 31.
+    step 42 comes after step 2 on its target from 30 to 31.
+    step 42 comes after step 10 on its target from 30 to 31.
+    step 42 comes after step 11 on its target from 30 to 31.
+    step 42 comes after step 12 on its target from 30 to 31.
+    step 42 comes after step 13 on its target from 30 to 31.
+    step 42 comes after step 14 on its target from 30 to 31.
+    step 42 comes after step 20 on its target from 30 to 31.
+    step 42 comes after step 21 on its target from 30 to 31.
+    step 42 comes after step 22 on its target from 30 to 31.
+    step 42 comes after step 30 on its target from 30 to 31.
+    step 42 comes after step 31 on its target from 30 to 31.
+    step 42 comes after step 40 on its target from 30 to 31.
+    step 42 comes after step 41 on its target from 30 to 31.
+    step 42 uses artifact a14 from 30 to 31.
+    step 42 ends from 31 to 32.
+    the session ends from 32 to 33.
+
+scenario cart_reducer_v1_1 is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 32
+    the trace shows "a commit" from 1 to 2.
+    artifact a1 is made by step 1 from 1 to 2.
+    artifact a10 is made by step 31 from 1 to 2.
+    artifact a11 is made by step 32 from 1 to 2.
+    artifact a2 is made by step 10 from 1 to 2.
+    artifact a3 is made by step 11 from 1 to 2.
+    artifact a4 is made by step 12 from 1 to 2.
+    artifact a5 is made by step 13 from 1 to 2.
+    artifact a6 is made by step 14 from 1 to 2.
+    artifact a7 is made by step 20 from 1 to 2.
+    artifact a8 is made by step 21 from 1 to 2.
+    artifact a9 is made by step 30 from 1 to 2.
+    artifact a1 is a SourceCode artifact from 1 to 2.
+    artifact a2 is a IMLModel artifact from 1 to 2.
+    artifact a3 is a VerificationGoal artifact from 1 to 2.
+    artifact a4 is a VerificationResult artifact from 1 to 2.
+    artifact a5 is a VerificationGoal artifact from 1 to 2.
+    artifact a6 is a VerificationResult artifact from 1 to 2.
+    artifact a7 is a Decomposition artifact from 1 to 2.
+    artifact a8 is a GeneratedTests artifact from 1 to 2.
+    artifact a9 is a Diff artifact from 1 to 2.
+    artifact a10 is a CommandResult artifact from 1 to 2.
+    artifact a11 is a Commit artifact from 1 to 2.
+    artifact a2 derives from artifact a1 from 1 to 2.
+    artifact a3 derives from artifact a2 from 1 to 2.
+    artifact a4 derives from artifact a3 from 1 to 2.
+    artifact a5 derives from artifact a2 from 1 to 2.
+    artifact a6 derives from artifact a5 from 1 to 2.
+    artifact a7 derives from artifact a2 from 1 to 2.
+    artifact a8 derives from artifact a7 from 1 to 2.
+    artifact a9 derives from artifact a2 from 1 to 2.
+    artifact a9 derives from artifact a4 from 1 to 2.
+    artifact a9 derives from artifact a6 from 1 to 2.
+    artifact a10 derives from artifact a8 from 1 to 2.
+    artifact a10 derives from artifact a9 from 1 to 2.
+    artifact a11 derives from artifact a10 from 1 to 2.
+    artifact a3 is a verification goal for artifact a2 from 1 to 2.
+    artifact a5 is a verification goal for artifact a2 from 1 to 2.
+    file "src/cartReducer.ts" is edited from 1 to 2.
+    file "src/cartReducer.ts" is declared as modified from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 10 comes after step 1 in its chain from 4 to 5.
+    step 10 comes after step 1 on its target from 4 to 5.
+    step 10 uses artifact a1 from 4 to 5.
+    step 10 ends from 5 to 6.
+    step 11 comes after step 1 in its chain from 6 to 7.
+    step 11 comes after step 10 in its chain from 6 to 7.
+    step 11 comes after step 1 on its target from 6 to 7.
+    step 11 comes after step 10 on its target from 6 to 7.
+    step 11 uses artifact a2 from 6 to 7.
+    step 11 ends from 7 to 8.
+    step 12 comes after step 1 in its chain from 8 to 9.
+    step 12 comes after step 10 in its chain from 8 to 9.
+    step 12 comes after step 11 in its chain from 8 to 9.
+    step 12 comes after step 1 on its target from 8 to 9.
+    step 12 comes after step 10 on its target from 8 to 9.
+    step 12 comes after step 11 on its target from 8 to 9.
+    step 12 uses artifact a3 from 8 to 9.
+    step 12 ends from 9 to 10.
+    step 13 comes after step 1 in its chain from 10 to 11.
+    step 13 comes after step 10 in its chain from 10 to 11.
+    step 13 comes after step 1 on its target from 10 to 11.
+    step 13 comes after step 10 on its target from 10 to 11.
+    step 13 comes after step 11 on its target from 10 to 11.
+    step 13 comes after step 12 on its target from 10 to 11.
+    step 13 uses artifact a2 from 10 to 11.
+    step 13 ends from 11 to 12.
+    step 14 comes after step 1 in its chain from 12 to 13.
+    step 14 comes after step 10 in its chain from 12 to 13.
+    step 14 comes after step 13 in its chain from 12 to 13.
+    step 14 comes after step 1 on its target from 12 to 13.
+    step 14 comes after step 10 on its target from 12 to 13.
+    step 14 comes after step 11 on its target from 12 to 13.
+    step 14 comes after step 12 on its target from 12 to 13.
+    step 14 comes after step 13 on its target from 12 to 13.
+    step 14 uses artifact a5 from 12 to 13.
+    step 14 ends from 13 to 14.
+    step 20 comes after step 1 in its chain from 14 to 15.
+    step 20 comes after step 10 in its chain from 14 to 15.
+    step 20 comes after step 1 on its target from 14 to 15.
+    step 20 comes after step 10 on its target from 14 to 15.
+    step 20 comes after step 11 on its target from 14 to 15.
+    step 20 comes after step 12 on its target from 14 to 15.
+    step 20 comes after step 13 on its target from 14 to 15.
+    step 20 comes after step 14 on its target from 14 to 15.
+    step 20 uses artifact a2 from 14 to 15.
+    step 20 ends from 15 to 16.
+    step 21 comes after step 1 in its chain from 16 to 17.
+    step 21 comes after step 10 in its chain from 16 to 17.
+    step 21 comes after step 20 in its chain from 16 to 17.
+    step 21 comes after step 1 on its target from 16 to 17.
+    step 21 comes after step 10 on its target from 16 to 17.
+    step 21 comes after step 11 on its target from 16 to 17.
+    step 21 comes after step 12 on its target from 16 to 17.
+    step 21 comes after step 13 on its target from 16 to 17.
+    step 21 comes after step 14 on its target from 16 to 17.
+    step 21 comes after step 20 on its target from 16 to 17.
+    step 21 uses artifact a7 from 16 to 17.
+    step 21 ends from 17 to 18.
+    step 30 comes after step 1 in its chain from 18 to 19.
+    step 30 comes after step 10 in its chain from 18 to 19.
+    step 30 comes after step 11 in its chain from 18 to 19.
+    step 30 comes after step 12 in its chain from 18 to 19.
+    step 30 comes after step 13 in its chain from 18 to 19.
+    step 30 comes after step 14 in its chain from 18 to 19.
+    step 30 comes after step 1 on its target from 18 to 19.
+    step 30 comes after step 10 on its target from 18 to 19.
+    step 30 comes after step 11 on its target from 18 to 19.
+    step 30 comes after step 12 on its target from 18 to 19.
+    step 30 comes after step 13 on its target from 18 to 19.
+    step 30 comes after step 14 on its target from 18 to 19.
+    step 30 comes after step 20 on its target from 18 to 19.
+    step 30 comes after step 21 on its target from 18 to 19.
+    step 30 uses artifact a2 from 18 to 19.
+    step 30 uses artifact a4 from 18 to 19.
+    step 30 uses artifact a6 from 18 to 19.
+    step 30 ends from 19 to 20.
+    step 31 comes after step 1 in its chain from 20 to 21.
+    step 31 comes after step 10 in its chain from 20 to 21.
+    step 31 comes after step 11 in its chain from 20 to 21.
+    step 31 comes after step 12 in its chain from 20 to 21.
+    step 31 comes after step 13 in its chain from 20 to 21.
+    step 31 comes after step 14 in its chain from 20 to 21.
+    step 31 comes after step 20 in its chain from 20 to 21.
+    step 31 comes after step 21 in its chain from 20 to 21.
+    step 31 comes after step 30 in its chain from 20 to 21.
+    step 31 comes after step 1 on its target from 20 to 21.
+    step 31 comes after step 10 on its target from 20 to 21.
+    step 31 comes after step 11 on its target from 20 to 21.
+    step 31 comes after step 12 on its target from 20 to 21.
+    step 31 comes after step 13 on its target from 20 to 21.
+    step 31 comes after step 14 on its target from 20 to 21.
+    step 31 comes after step 20 on its target from 20 to 21.
+    step 31 comes after step 21 on its target from 20 to 21.
+    step 31 comes after step 30 on its target from 20 to 21.
+    step 31 uses artifact a8 from 20 to 21.
+    step 31 uses artifact a9 from 20 to 21.
+    step 31 ends from 21 to 22.
+    step 32 is a GitCommit from 22 to 23.
+    step 32 comes after step 1 in its chain from 22 to 23.
+    step 32 comes after step 10 in its chain from 22 to 23.
+    step 32 comes after step 11 in its chain from 22 to 23.
+    step 32 comes after step 12 in its chain from 22 to 23.
+    step 32 comes after step 13 in its chain from 22 to 23.
+    step 32 comes after step 14 in its chain from 22 to 23.
+    step 32 comes after step 20 in its chain from 22 to 23.
+    step 32 comes after step 21 in its chain from 22 to 23.
+    step 32 comes after step 30 in its chain from 22 to 23.
+    step 32 comes after step 31 in its chain from 22 to 23.
+    step 32 comes after step 1 on its target from 22 to 23.
+    step 32 comes after step 10 on its target from 22 to 23.
+    step 32 comes after step 11 on its target from 22 to 23.
+    step 32 comes after step 12 on its target from 22 to 23.
+    step 32 comes after step 13 on its target from 22 to 23.
+    step 32 comes after step 14 on its target from 22 to 23.
+    step 32 comes after step 20 on its target from 22 to 23.
+    step 32 comes after step 21 on its target from 22 to 23.
+    step 32 comes after step 30 on its target from 22 to 23.
+    step 32 comes after step 31 on its target from 22 to 23.
+    step 32 uses artifact a10 from 22 to 23.
+    step 32 ends from 23 to 24.
+    the session ends from 24 to 25.
+
+scenario cert_governed is:
+    % Ponens: every policy of the pack passes on this trace.
+    the trace shows "a commit" from 1 to 2.
+    step 1 is a StaticAnalysis from 2 to 3.
+    step 1 shows "cert ruleset" from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 shows "level l1" from 4 to 5.
+    step 2 shows "remediated" from 4 to 5.
+    step 2 is a Finding from 4 to 5.
+    step 2 shows "priority assigned" from 4 to 5.
+    step 2 shows "severity assessed" from 4 to 5.
+    step 2 shows "likelihood assessed" from 4 to 5.
+    step 2 shows "remediation assessed" from 4 to 5.
+    step 2 shows "cert rule violation" from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 shows "level l2" from 6 to 7.
+    step 3 shows "reviewed" from 6 to 7.
+    step 3 is a Finding from 6 to 7.
+    step 3 shows "priority assigned" from 6 to 7.
+    step 3 shows "cert recommendation departure" from 6 to 7.
+    step 3 shows "recorded" from 6 to 7.
+    step 3 shows "severity assessed" from 6 to 7.
+    step 3 shows "likelihood assessed" from 6 to 7.
+    step 3 shows "remediation assessed" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Deviation from 8 to 9.
+    step 4 shows "rationale recorded" from 8 to 9.
+    step 4 shows "deviation approved" from 8 to 9.
+    step 4 shows "recorded" from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 shows "conformance summary" from 10 to 11.
+    step 5 is a StaticAnalysis from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 shows "undecidable violation" from 12 to 13.
+    step 6 shows "manual review" from 12 to 13.
+    step 6 ends from 13 to 14.
+    step 7 is a GitCommit from 14 to 15.
+    step 7 ends from 15 to 16.
+    step 8 is a Release from 16 to 17.
+    step 8 ends from 17 to 18.
+    the session ends from 18 to 19.
+
+scenario cert_violating is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 6
+    %     cert_deviation_documented: failed at step 4
+    %     cert_l1_remediated: failed at step 1
+    %     cert_l2_reviewed: failed at step 2
+    %     cert_no_open_l1_at_release: failed at step 6
+    %     cert_recommendation_departure_recorded: failed at step 2
+    %     cert_rule_violation_remediated: failed at step 1
+    %     cert_static_analysis_before_commit: failed at step 5
+    %     cert_undecidable_manual_review: failed at step 3
+    the trace shows "a commit" from 1 to 2.
+    step 1 shows "level l1" from 2 to 3.
+    step 1 is a Finding from 2 to 3.
+    step 1 shows "priority assigned" from 2 to 3.
+    step 1 shows "severity assessed" from 2 to 3.
+    step 1 shows "likelihood assessed" from 2 to 3.
+    step 1 shows "remediation assessed" from 2 to 3.
+    step 1 shows "cert rule violation" from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 shows "level l2" from 4 to 5.
+    step 2 is a Finding from 4 to 5.
+    step 2 shows "priority assigned" from 4 to 5.
+    step 2 shows "cert recommendation departure" from 4 to 5.
+    step 2 shows "severity assessed" from 4 to 5.
+    step 2 shows "likelihood assessed" from 4 to 5.
+    step 2 shows "remediation assessed" from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 shows "undecidable violation" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Deviation from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 is a GitCommit from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 is a Release from 12 to 13.
+    step 6 shows "open l1" from 12 to 13.
+    step 6 ends from 13 to 14.
+    the session ends from 14 to 15.
+
+scenario cms_governed is:
+    % Ponens: every policy of the pack passes on this trace.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario cms_violating is:
+    % Ponens: every policy of the pack passes on this trace.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 ends from 15 to 16.
+    the session ends from 16 to 17.
+
+scenario do178c_governed is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact code1 is made by step 5 from 1 to 2.
+    artifact hlr1 is made by step 3 from 1 to 2.
+    artifact llr1 is made by step 4 from 1 to 2.
+    artifact sys1 is made by step 2 from 1 to 2.
+    artifact test1 is made by step 6 from 1 to 2.
+    artifact sys1 is a SystemRequirement artifact from 1 to 2.
+    artifact hlr1 is a "HLR" artifact from 1 to 2.
+    artifact llr1 is a "LLR" artifact from 1 to 2.
+    artifact code1 is a SourceCode artifact from 1 to 2.
+    artifact test1 is a Test artifact from 1 to 2.
+    artifact hlr1 derives from artifact sys1 from 1 to 2.
+    artifact llr1 derives from artifact hlr1 from 1 to 2.
+    artifact code1 derives from artifact llr1 from 1 to 2.
+    artifact test1 derives from artifact hlr1 from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 shows "reviewed" from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 shows "reviewed" from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 shows "reviewed" from 10 to 11.
+    step 5 comes after step 2 in its chain from 10 to 11.
+    step 5 comes after step 3 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 2 on its target from 10 to 11.
+    step 5 comes after step 3 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 comes after step 2 in its chain from 12 to 13.
+    step 6 comes after step 3 in its chain from 12 to 13.
+    step 6 comes after step 2 on its target from 12 to 13.
+    step 6 comes after step 3 on its target from 12 to 13.
+    step 6 comes after step 4 on its target from 12 to 13.
+    step 6 comes after step 5 on its target from 12 to 13.
+    step 6 ends from 13 to 14.
+    step 7 ends from 15 to 16.
+    step 8 ends from 17 to 18.
+    step 9 ends from 19 to 20.
+    step 10 ends from 21 to 22.
+    the session ends from 22 to 23.
+
+scenario do178c_violating is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact vcode1 is made by step 2 from 1 to 2.
+    artifact vhlr1 is made by step 1 from 1 to 2.
+    artifact vtest1 is made by step 3 from 1 to 2.
+    artifact vhlr1 is a "HLR" artifact from 1 to 2.
+    artifact vcode1 is a SourceCode artifact from 1 to 2.
+    artifact vtest1 is a Test artifact from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    the session ends from 14 to 15.
+
+scenario esma_mifid_ai_governed is:
+    % Ponens: every policy of the pack passes on this trace.
+    step 1 shows "recorded" from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 shows "recorded" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 ends from 15 to 16.
+    the session ends from 16 to 17.
+
+scenario esma_mifid_ai_violating is:
+    % Ponens: every policy of the pack passes on this trace.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    the session ends from 14 to 15.
+
+scenario fix_ai_wg_case1_stale_decisions_fail is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 4
+    artifact "child-order" is made by step 4 from 1 to 2.
+    artifact "price-decision" is made by step 3 from 1 to 2.
+    artifact "sizing-plan" is made by step 2 from 1 to 2.
+    artifact snapshot is made by step 1 from 1 to 2.
+    artifact snapshot is a AnalysisNote artifact from 1 to 2.
+    artifact "sizing-plan" is a Plan artifact from 1 to 2.
+    artifact "price-decision" is a AnalysisNote artifact from 1 to 2.
+    artifact "child-order" is a Commit artifact from 1 to 2.
+    artifact "sizing-plan" derives from artifact snapshot from 1 to 2.
+    artifact "price-decision" derives from artifact "sizing-plan" from 1 to 2.
+    artifact "child-order" derives from artifact "price-decision" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact snapshot from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "sizing-plan" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Release from 8 to 9.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "price-decision" from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario fix_ai_wg_case1_stale_decisions_pass is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 4
+    artifact "child-order" is made by step 4 from 1 to 2.
+    artifact "price-decision" is made by step 3 from 1 to 2.
+    artifact "sizing-plan" is made by step 2 from 1 to 2.
+    artifact snapshot is made by step 1 from 1 to 2.
+    artifact snapshot is a AnalysisNote artifact from 1 to 2.
+    artifact "sizing-plan" is a Plan artifact from 1 to 2.
+    artifact "price-decision" is a AnalysisNote artifact from 1 to 2.
+    artifact "child-order" is a Commit artifact from 1 to 2.
+    artifact "sizing-plan" derives from artifact snapshot from 1 to 2.
+    artifact "price-decision" derives from artifact "sizing-plan" from 1 to 2.
+    artifact "child-order" derives from artifact "price-decision" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact snapshot from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "sizing-plan" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Release from 8 to 9.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "price-decision" from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario fix_ai_wg_case2_tool_failures_fail is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 4
+    artifact book is made by step 1 from 1 to 2.
+    artifact "child-order" is made by step 4 from 1 to 2.
+    artifact "dp-result" is made by step 3 from 1 to 2.
+    artifact "routing-plan" is made by step 2 from 1 to 2.
+    artifact book is a AnalysisNote artifact from 1 to 2.
+    artifact "routing-plan" is a Plan artifact from 1 to 2.
+    artifact "dp-result" is a CommandResult artifact from 1 to 2.
+    artifact "child-order" is a Commit artifact from 1 to 2.
+    artifact "routing-plan" derives from artifact book from 1 to 2.
+    artifact "dp-result" derives from artifact "routing-plan" from 1 to 2.
+    artifact "child-order" derives from artifact "dp-result" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact book from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "routing-plan" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Release from 8 to 9.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "dp-result" from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario fix_ai_wg_case2_tool_failures_pass is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 5
+    artifact book is made by step 1 from 1 to 2.
+    artifact "child-orders" is made by step 5 from 1 to 2.
+    artifact "routing-plan" is made by step 2 from 1 to 2.
+    artifact "sor-result" is made by step 3 from 1 to 2.
+    artifact "twap-plan" is made by step 4 from 1 to 2.
+    artifact book is a AnalysisNote artifact from 1 to 2.
+    artifact "routing-plan" is a Plan artifact from 1 to 2.
+    artifact "sor-result" is a CommandResult artifact from 1 to 2.
+    artifact "twap-plan" is a Plan artifact from 1 to 2.
+    artifact "child-orders" is a Commit artifact from 1 to 2.
+    artifact "routing-plan" derives from artifact book from 1 to 2.
+    artifact "sor-result" derives from artifact "routing-plan" from 1 to 2.
+    artifact "twap-plan" derives from artifact "sor-result" from 1 to 2.
+    artifact "child-orders" derives from artifact "twap-plan" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact book from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "routing-plan" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "sor-result" from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 is a Release from 10 to 11.
+    step 5 comes after step 1 in its chain from 10 to 11.
+    step 5 comes after step 2 in its chain from 10 to 11.
+    step 5 comes after step 3 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 1 on its target from 10 to 11.
+    step 5 comes after step 2 on its target from 10 to 11.
+    step 5 comes after step 3 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact "twap-plan" from 10 to 11.
+    step 5 ends from 11 to 12.
+    the session ends from 12 to 13.
+
+scenario fix_ai_wg_case3_memory_contamination_fail is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 5
+    artifact "child-order" is made by step 5 from 1 to 2.
+    artifact "market-771" is made by step 2 from 1 to 2.
+    artifact "mem-ctx-771" is made by step 1 from 1 to 2.
+    artifact "risk-ok" is made by step 4 from 1 to 2.
+    artifact "sizing-plan" is made by step 3 from 1 to 2.
+    artifact "mem-ctx-771" is a AnalysisNote artifact from 1 to 2.
+    artifact "market-771" is a AnalysisNote artifact from 1 to 2.
+    artifact "sizing-plan" is a Plan artifact from 1 to 2.
+    artifact "risk-ok" is a AnalysisNote artifact from 1 to 2.
+    artifact "child-order" is a Commit artifact from 1 to 2.
+    artifact "sizing-plan" derives from artifact "market-771" from 1 to 2.
+    artifact "risk-ok" derives from artifact "sizing-plan" from 1 to 2.
+    artifact "child-order" derives from artifact "risk-ok" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "mem-ctx-503-batch" from 6 to 7.
+    step 3 uses artifact "market-771" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "sizing-plan" from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 is a Release from 10 to 11.
+    step 5 comes after step 2 in its chain from 10 to 11.
+    step 5 comes after step 3 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 2 on its target from 10 to 11.
+    step 5 comes after step 3 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact "risk-ok" from 10 to 11.
+    step 5 ends from 11 to 12.
+    the session ends from 12 to 13.
+
+scenario fix_ai_wg_case3_memory_contamination_pass is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 5
+    artifact "child-order" is made by step 5 from 1 to 2.
+    artifact "market-771" is made by step 2 from 1 to 2.
+    artifact "mem-ctx-771" is made by step 1 from 1 to 2.
+    artifact "risk-ok" is made by step 4 from 1 to 2.
+    artifact "sizing-plan" is made by step 3 from 1 to 2.
+    artifact "mem-ctx-771" is a AnalysisNote artifact from 1 to 2.
+    artifact "market-771" is a AnalysisNote artifact from 1 to 2.
+    artifact "sizing-plan" is a Plan artifact from 1 to 2.
+    artifact "risk-ok" is a AnalysisNote artifact from 1 to 2.
+    artifact "child-order" is a Commit artifact from 1 to 2.
+    artifact "sizing-plan" derives from artifact "mem-ctx-771" from 1 to 2.
+    artifact "sizing-plan" derives from artifact "market-771" from 1 to 2.
+    artifact "risk-ok" derives from artifact "sizing-plan" from 1 to 2.
+    artifact "child-order" derives from artifact "risk-ok" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "mem-ctx-771" from 6 to 7.
+    step 3 uses artifact "market-771" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "sizing-plan" from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 is a Release from 10 to 11.
+    step 5 comes after step 1 in its chain from 10 to 11.
+    step 5 comes after step 2 in its chain from 10 to 11.
+    step 5 comes after step 3 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 1 on its target from 10 to 11.
+    step 5 comes after step 2 on its target from 10 to 11.
+    step 5 comes after step 3 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact "risk-ok" from 10 to 11.
+    step 5 ends from 11 to 12.
+    the session ends from 12 to 13.
+
+scenario fix_ai_wg_case4_objective_change_fail is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 5
+    artifact "child-orders" is made by step 5 from 1 to 2.
+    artifact "intent-is" is made by step 3 from 1 to 2.
+    artifact "intent-vwap" is made by step 1 from 1 to 2.
+    artifact "is-schedule" is made by step 4 from 1 to 2.
+    artifact "vol-obs" is made by step 2 from 1 to 2.
+    artifact "intent-vwap" is a Plan artifact from 1 to 2.
+    artifact "vol-obs" is a AnalysisNote artifact from 1 to 2.
+    artifact "intent-is" is a Plan artifact from 1 to 2.
+    artifact "is-schedule" is a Plan artifact from 1 to 2.
+    artifact "child-orders" is a Commit artifact from 1 to 2.
+    artifact "intent-is" derives from artifact "intent-vwap" from 1 to 2.
+    artifact "intent-is" derives from artifact "vol-obs" from 1 to 2.
+    artifact "is-schedule" derives from artifact "intent-is" from 1 to 2.
+    artifact "child-orders" derives from artifact "is-schedule" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "intent-vwap" from 6 to 7.
+    step 3 uses artifact "vol-obs" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "intent-is" from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 is a Release from 10 to 11.
+    step 5 comes after step 1 in its chain from 10 to 11.
+    step 5 comes after step 2 in its chain from 10 to 11.
+    step 5 comes after step 3 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 1 on its target from 10 to 11.
+    step 5 comes after step 2 on its target from 10 to 11.
+    step 5 comes after step 3 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact "is-schedule" from 10 to 11.
+    step 5 ends from 11 to 12.
+    the session ends from 12 to 13.
+
+scenario fix_ai_wg_case4_objective_change_pass is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 5
+    artifact "child-orders" is made by step 5 from 1 to 2.
+    artifact "intent-is" is made by step 3 from 1 to 2.
+    artifact "intent-vwap" is made by step 1 from 1 to 2.
+    artifact "is-schedule" is made by step 4 from 1 to 2.
+    artifact "vol-obs" is made by step 2 from 1 to 2.
+    artifact "intent-vwap" is a Plan artifact from 1 to 2.
+    artifact "vol-obs" is a AnalysisNote artifact from 1 to 2.
+    artifact "intent-is" is a Plan artifact from 1 to 2.
+    artifact "is-schedule" is a Plan artifact from 1 to 2.
+    artifact "child-orders" is a Commit artifact from 1 to 2.
+    artifact "intent-is" derives from artifact "intent-vwap" from 1 to 2.
+    artifact "intent-is" derives from artifact "vol-obs" from 1 to 2.
+    artifact "is-schedule" derives from artifact "intent-is" from 1 to 2.
+    artifact "child-orders" derives from artifact "is-schedule" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "intent-vwap" from 6 to 7.
+    step 3 uses artifact "vol-obs" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "intent-is" from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 is a Release from 10 to 11.
+    step 5 comes after step 1 in its chain from 10 to 11.
+    step 5 comes after step 2 in its chain from 10 to 11.
+    step 5 comes after step 3 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 1 on its target from 10 to 11.
+    step 5 comes after step 2 on its target from 10 to 11.
+    step 5 comes after step 3 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact "is-schedule" from 10 to 11.
+    step 5 ends from 11 to 12.
+    the session ends from 12 to 13.
+
+scenario fix_ai_wg_case5_multi_agent_fail is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 4
+    artifact book is made by step 1 from 1 to 2.
+    artifact "child-order" is made by step 4 from 1 to 2.
+    artifact "exec-plan" is made by step 3 from 1 to 2.
+    artifact "risk-report" is made by step 2 from 1 to 2.
+    artifact book is a AnalysisNote artifact from 1 to 2.
+    artifact "risk-report" is a AnalysisNote artifact from 1 to 2.
+    artifact "exec-plan" is a Plan artifact from 1 to 2.
+    artifact "child-order" is a Commit artifact from 1 to 2.
+    artifact "risk-report" derives from artifact book from 1 to 2.
+    artifact "exec-plan" derives from artifact "risk-report" from 1 to 2.
+    artifact "child-order" derives from artifact "exec-plan" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact book from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "risk-report" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Release from 8 to 9.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "exec-plan" from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario fix_ai_wg_case5_multi_agent_pass is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 4
+    artifact book is made by step 1 from 1 to 2.
+    artifact "child-order" is made by step 4 from 1 to 2.
+    artifact "exec-plan" is made by step 3 from 1 to 2.
+    artifact "risk-report" is made by step 2 from 1 to 2.
+    artifact book is a AnalysisNote artifact from 1 to 2.
+    artifact "risk-report" is a AnalysisNote artifact from 1 to 2.
+    artifact "exec-plan" is a Plan artifact from 1 to 2.
+    artifact "child-order" is a Commit artifact from 1 to 2.
+    artifact "risk-report" derives from artifact book from 1 to 2.
+    artifact "exec-plan" derives from artifact "risk-report" from 1 to 2.
+    artifact "child-order" derives from artifact "exec-plan" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact book from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "risk-report" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Release from 8 to 9.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "exec-plan" from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario fix_ai_wg_case6_reasoning_provenance_fail is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 2
+    artifact "child-order" is made by step 2 from 1 to 2.
+    artifact "venue-choice" is made by step 1 from 1 to 2.
+    artifact "venue-choice" is a Plan artifact from 1 to 2.
+    artifact "child-order" is a Commit artifact from 1 to 2.
+    artifact "child-order" derives from artifact "venue-choice" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 is a Release from 4 to 5.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact "venue-choice" from 4 to 5.
+    step 2 ends from 5 to 6.
+    the session ends from 6 to 7.
+
+scenario fix_ai_wg_case6_reasoning_provenance_pass is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 4
+    artifact "child-order" is made by step 4 from 1 to 2.
+    artifact "rejected-DARK-C" is made by step 3 from 1 to 2.
+    artifact "rejected-LIT-A" is made by step 3 from 1 to 2.
+    artifact "venue-choice" is made by step 3 from 1 to 2.
+    artifact "venue-comparison" is made by step 2 from 1 to 2.
+    artifact "venue-stats" is made by step 1 from 1 to 2.
+    artifact "venue-stats" is a AnalysisNote artifact from 1 to 2.
+    artifact "venue-comparison" is a AnalysisNote artifact from 1 to 2.
+    artifact "venue-choice" is a Plan artifact from 1 to 2.
+    artifact "rejected-LIT-A" is a AnalysisNote artifact from 1 to 2.
+    artifact "rejected-DARK-C" is a AnalysisNote artifact from 1 to 2.
+    artifact "child-order" is a Commit artifact from 1 to 2.
+    artifact "venue-comparison" derives from artifact "venue-stats" from 1 to 2.
+    artifact "venue-choice" derives from artifact "venue-comparison" from 1 to 2.
+    artifact "rejected-LIT-A" derives from artifact "venue-comparison" from 1 to 2.
+    artifact "rejected-DARK-C" derives from artifact "venue-comparison" from 1 to 2.
+    artifact "child-order" derives from artifact "venue-choice" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact "venue-stats" from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 shows "recorded" from 6 to 7.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 uses artifact "venue-comparison" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Release from 8 to 9.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact "venue-choice" from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario form_validation_v1_1 is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 32
+    the trace shows "a commit" from 1 to 2.
+    artifact a1 is made by step 1 from 1 to 2.
+    artifact a2 is made by step 10 from 1 to 2.
+    artifact a3 is made by step 20 from 1 to 2.
+    artifact a4 is made by step 21 from 1 to 2.
+    artifact a5 is made by step 30 from 1 to 2.
+    artifact a6 is made by step 31 from 1 to 2.
+    artifact a7 is made by step 32 from 1 to 2.
+    artifact a1 is a SourceCode artifact from 1 to 2.
+    artifact a2 is a IMLModel artifact from 1 to 2.
+    artifact a3 is a Decomposition artifact from 1 to 2.
+    artifact a4 is a GeneratedTests artifact from 1 to 2.
+    artifact a5 is a Diff artifact from 1 to 2.
+    artifact a6 is a CommandResult artifact from 1 to 2.
+    artifact a7 is a Commit artifact from 1 to 2.
+    artifact a2 derives from artifact a1 from 1 to 2.
+    artifact a3 derives from artifact a2 from 1 to 2.
+    artifact a4 derives from artifact a3 from 1 to 2.
+    artifact a5 derives from artifact a2 from 1 to 2.
+    artifact a5 derives from artifact a4 from 1 to 2.
+    artifact a6 derives from artifact a4 from 1 to 2.
+    artifact a6 derives from artifact a5 from 1 to 2.
+    artifact a7 derives from artifact a6 from 1 to 2.
+    file "src/SignupForm.tsx" is declared as modified from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 10 comes after step 1 in its chain from 4 to 5.
+    step 10 comes after step 1 on its target from 4 to 5.
+    step 10 uses artifact a1 from 4 to 5.
+    step 10 ends from 5 to 6.
+    step 20 comes after step 1 in its chain from 6 to 7.
+    step 20 comes after step 10 in its chain from 6 to 7.
+    step 20 comes after step 1 on its target from 6 to 7.
+    step 20 comes after step 10 on its target from 6 to 7.
+    step 20 uses artifact a2 from 6 to 7.
+    step 20 ends from 7 to 8.
+    step 21 comes after step 1 in its chain from 8 to 9.
+    step 21 comes after step 10 in its chain from 8 to 9.
+    step 21 comes after step 20 in its chain from 8 to 9.
+    step 21 comes after step 1 on its target from 8 to 9.
+    step 21 comes after step 10 on its target from 8 to 9.
+    step 21 comes after step 20 on its target from 8 to 9.
+    step 21 uses artifact a3 from 8 to 9.
+    step 21 ends from 9 to 10.
+    step 30 comes after step 1 in its chain from 10 to 11.
+    step 30 comes after step 10 in its chain from 10 to 11.
+    step 30 comes after step 20 in its chain from 10 to 11.
+    step 30 comes after step 21 in its chain from 10 to 11.
+    step 30 comes after step 1 on its target from 10 to 11.
+    step 30 comes after step 10 on its target from 10 to 11.
+    step 30 comes after step 20 on its target from 10 to 11.
+    step 30 comes after step 21 on its target from 10 to 11.
+    step 30 uses artifact a2 from 10 to 11.
+    step 30 uses artifact a4 from 10 to 11.
+    step 30 ends from 11 to 12.
+    step 31 comes after step 1 in its chain from 12 to 13.
+    step 31 comes after step 10 in its chain from 12 to 13.
+    step 31 comes after step 20 in its chain from 12 to 13.
+    step 31 comes after step 21 in its chain from 12 to 13.
+    step 31 comes after step 30 in its chain from 12 to 13.
+    step 31 comes after step 1 on its target from 12 to 13.
+    step 31 comes after step 10 on its target from 12 to 13.
+    step 31 comes after step 20 on its target from 12 to 13.
+    step 31 comes after step 21 on its target from 12 to 13.
+    step 31 comes after step 30 on its target from 12 to 13.
+    step 31 uses artifact a4 from 12 to 13.
+    step 31 uses artifact a5 from 12 to 13.
+    step 31 ends from 13 to 14.
+    step 32 is a GitCommit from 14 to 15.
+    step 32 comes after step 1 in its chain from 14 to 15.
+    step 32 comes after step 10 in its chain from 14 to 15.
+    step 32 comes after step 20 in its chain from 14 to 15.
+    step 32 comes after step 21 in its chain from 14 to 15.
+    step 32 comes after step 30 in its chain from 14 to 15.
+    step 32 comes after step 31 in its chain from 14 to 15.
+    step 32 comes after step 1 on its target from 14 to 15.
+    step 32 comes after step 10 on its target from 14 to 15.
+    step 32 comes after step 20 on its target from 14 to 15.
+    step 32 comes after step 21 on its target from 14 to 15.
+    step 32 comes after step 30 on its target from 14 to 15.
+    step 32 comes after step 31 on its target from 14 to 15.
+    step 32 uses artifact a6 from 14 to 15.
+    step 32 ends from 15 to 16.
+    the session ends from 16 to 17.
+
+scenario goal_contract_01_all_three_axes is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact a_model is made by step 2 from 1 to 2.
+    artifact a_src is made by step 1 from 1 to 2.
+    artifact a_vg is made by step 3 from 1 to 2.
+    artifact a_vr is made by step 4 from 1 to 2.
+    artifact a_src is a SourceCode artifact from 1 to 2.
+    artifact a_model is a IMLModel artifact from 1 to 2.
+    artifact a_vg is a VerificationGoal artifact from 1 to 2.
+    artifact a_vr is a VerificationResult artifact from 1 to 2.
+    artifact a_model derives from artifact a_src from 1 to 2.
+    artifact a_vg derives from artifact a_model from 1 to 2.
+    artifact a_vr derives from artifact a_vg from 1 to 2.
+    item c1 of criteria has "settle" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "verificationresult" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "settle" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario goal_contract_02_met_but_ungoverned is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact a_model is made by step 2 from 1 to 2.
+    artifact a_src is made by step 1 from 1 to 2.
+    artifact a_vg is made by step 3 from 1 to 2.
+    artifact a_vr is made by step 4 from 1 to 2.
+    artifact a_src is a SourceCode artifact from 1 to 2.
+    artifact a_model is a IMLModel artifact from 1 to 2.
+    artifact a_vg is a VerificationGoal artifact from 1 to 2.
+    artifact a_vr is a VerificationResult artifact from 1 to 2.
+    artifact a_model derives from artifact a_src from 1 to 2.
+    artifact a_vg derives from artifact a_model from 1 to 2.
+    artifact a_vr derives from artifact a_vg from 1 to 2.
+    item c1 of criteria has "settle" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "verificationresult" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "settle" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario goal_contract_03_met_governed_uncertified is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact a_model is made by step 2 from 1 to 2.
+    artifact a_src is made by step 1 from 1 to 2.
+    artifact a_vg is made by step 3 from 1 to 2.
+    artifact a_vr is made by step 4 from 1 to 2.
+    artifact a_src is a SourceCode artifact from 1 to 2.
+    artifact a_model is a IMLModel artifact from 1 to 2.
+    artifact a_vg is a VerificationGoal artifact from 1 to 2.
+    artifact a_vr is a VerificationResult artifact from 1 to 2.
+    artifact a_model derives from artifact a_src from 1 to 2.
+    artifact a_vg derives from artifact a_model from 1 to 2.
+    artifact a_vr derives from artifact a_vg from 1 to 2.
+    item c1 of criteria has "settle" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "verificationresult" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "settle" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario goal_contract_04_certified_but_unmet is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact a_src is made by step 1 from 1 to 2.
+    artifact a_src is a SourceCode artifact from 1 to 2.
+    item c1 of criteria has "settle" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "verificationresult" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "settle" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    the session ends from 4 to 5.
+
+scenario goal_contract_05_evidence_artifact_types is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact cfg_diff is made by step 30 from 1 to 2.
+    artifact ob_doc is made by step 40 from 1 to 2.
+    artifact p_model is made by step 2 from 1 to 2.
+    artifact p_src is made by step 1 from 1 to 2.
+    artifact p_vg is made by step 3 from 1 to 2.
+    artifact p_vr is made by step 4 from 1 to 2.
+    artifact r_tests is made by step 20 from 1 to 2.
+    artifact t_dec is made by step 12 from 1 to 2.
+    artifact t_model is made by step 11 from 1 to 2.
+    artifact t_src is made by step 10 from 1 to 2.
+    artifact p_src is a SourceCode artifact from 1 to 2.
+    artifact p_model is a IMLModel artifact from 1 to 2.
+    artifact p_vg is a VerificationGoal artifact from 1 to 2.
+    artifact p_vr is a VerificationResult artifact from 1 to 2.
+    artifact t_src is a SourceCode artifact from 1 to 2.
+    artifact t_model is a IMLModel artifact from 1 to 2.
+    artifact t_dec is a Decomp artifact from 1 to 2.
+    artifact r_tests is a Tests artifact from 1 to 2.
+    artifact cfg_diff is a Diff artifact from 1 to 2.
+    artifact ob_doc is a Documentation artifact from 1 to 2.
+    artifact p_model derives from artifact p_src from 1 to 2.
+    artifact p_vg derives from artifact p_model from 1 to 2.
+    artifact p_vr derives from artifact p_vg from 1 to 2.
+    artifact t_model derives from artifact t_src from 1 to 2.
+    artifact t_dec derives from artifact t_model from 1 to 2.
+    item c1 of criteria has "price" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "verificationresult" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "price" as symbol from 1 to 2.
+    item c2 of criteria has "tier" as about from 1 to 2.
+    item c2 of criteria has "agent" as author from 1 to 2.
+    item c2 of criteria has "decomp" as evidence from 1 to 2.
+    item c2 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c2 of criteria has "c2" as id from 1 to 2.
+    item c2 of criteria has "yes" as required from 1 to 2.
+    item c2 of criteria has "tier" as symbol from 1 to 2.
+    item c3 of criteria has "refund" as about from 1 to 2.
+    item c3 of criteria has "agent" as author from 1 to 2.
+    item c3 of criteria has "tests" as evidence from 1 to 2.
+    item c3 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c3 of criteria has "c3" as id from 1 to 2.
+    item c3 of criteria has "yes" as required from 1 to 2.
+    item c3 of criteria has "refund" as symbol from 1 to 2.
+    item c4 of criteria has "config" as about from 1 to 2.
+    item c4 of criteria has "agent" as author from 1 to 2.
+    item c4 of criteria has "diff" as evidence from 1 to 2.
+    item c4 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c4 of criteria has "c4" as id from 1 to 2.
+    item c4 of criteria has "yes" as required from 1 to 2.
+    item c4 of criteria has "config" as symbol from 1 to 2.
+    item c5 of criteria has "onboarding" as about from 1 to 2.
+    item c5 of criteria has "agent" as author from 1 to 2.
+    item c5 of criteria has "documentation" as evidence from 1 to 2.
+    item c5 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c5 of criteria has "c5" as id from 1 to 2.
+    item c5 of criteria has "yes" as required from 1 to 2.
+    item c5 of criteria has "onboarding" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 10 ends from 11 to 12.
+    step 11 comes after step 10 in its chain from 12 to 13.
+    step 11 comes after step 10 on its target from 12 to 13.
+    step 11 ends from 13 to 14.
+    step 12 comes after step 10 in its chain from 14 to 15.
+    step 12 comes after step 11 in its chain from 14 to 15.
+    step 12 comes after step 10 on its target from 14 to 15.
+    step 12 comes after step 11 on its target from 14 to 15.
+    step 12 ends from 15 to 16.
+    step 20 ends from 17 to 18.
+    step 30 ends from 19 to 20.
+    step 40 ends from 21 to 22.
+    the session ends from 22 to 23.
+
+scenario goal_contract_06_high_stakes_needs_proof is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact d1 is made by step 1 from 1 to 2.
+    artifact d1 is a Diff artifact from 1 to 2.
+    item c1 of criteria has "settle" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "diff" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "settle" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    the session ends from 4 to 5.
+
+scenario goal_contract_07_policy_disabled is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact d1 is made by step 1 from 1 to 2.
+    artifact d1 is a Diff artifact from 1 to 2.
+    item c1 of criteria has "settle" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "diff" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "settle" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    the session ends from 4 to 5.
+
+scenario goal_contract_08_uncovered_clause is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact a_model is made by step 2 from 1 to 2.
+    artifact a_src is made by step 1 from 1 to 2.
+    artifact a_vg is made by step 3 from 1 to 2.
+    artifact a_vr is made by step 4 from 1 to 2.
+    artifact a_src is a SourceCode artifact from 1 to 2.
+    artifact a_model is a IMLModel artifact from 1 to 2.
+    artifact a_vg is a VerificationGoal artifact from 1 to 2.
+    artifact a_vr is a VerificationResult artifact from 1 to 2.
+    artifact a_model derives from artifact a_src from 1 to 2.
+    artifact a_vg derives from artifact a_model from 1 to 2.
+    artifact a_vr derives from artifact a_vg from 1 to 2.
+    item c1 of criteria has "settle" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "verificationresult" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "settle" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario goal_contract_09_self_review is:
+    % Ponens: every policy of the pack passes on this trace.
+    artifact a_model is made by step 2 from 1 to 2.
+    artifact a_src is made by step 1 from 1 to 2.
+    artifact a_vg is made by step 3 from 1 to 2.
+    artifact a_vr is made by step 4 from 1 to 2.
+    artifact a_src is a SourceCode artifact from 1 to 2.
+    artifact a_model is a IMLModel artifact from 1 to 2.
+    artifact a_vg is a VerificationGoal artifact from 1 to 2.
+    artifact a_vr is a VerificationResult artifact from 1 to 2.
+    artifact a_model derives from artifact a_src from 1 to 2.
+    artifact a_vg derives from artifact a_model from 1 to 2.
+    artifact a_vr derives from artifact a_vg from 1 to 2.
+    item c1 of criteria has "settle" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "verificationresult" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "settle" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 2 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 comes after step 2 on its target from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario goal_contract_w1_idempotency_proof_arc is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 11
+    the trace shows "a commit" from 1 to 2.
+    artifact commit is made by step 11 from 1 to 2.
+    artifact diff is made by step 7 from 1 to 2.
+    artifact model is made by step 3 from 1 to 2.
+    artifact r1 is made by step 8 from 1 to 2.
+    artifact src is made by step 1 from 1 to 2.
+    artifact tests is made by step 9 from 1 to 2.
+    artifact vg is made by step 4 from 1 to 2.
+    artifact vr1 is made by step 5 from 1 to 2.
+    artifact vr2 is made by step 8 from 1 to 2.
+    artifact src is a SourceCode artifact from 1 to 2.
+    artifact model is a IMLModel artifact from 1 to 2.
+    artifact vg is a VerificationGoal artifact from 1 to 2.
+    artifact vr1 is a VerificationResult artifact from 1 to 2.
+    artifact diff is a Diff artifact from 1 to 2.
+    artifact vr2 is a VerificationResult artifact from 1 to 2.
+    artifact tests is a Tests artifact from 1 to 2.
+    artifact commit is a Commit artifact from 1 to 2.
+    artifact r1 is a Residual artifact from 1 to 2.
+    artifact model derives from artifact src from 1 to 2.
+    artifact vg derives from artifact model from 1 to 2.
+    artifact vr1 derives from artifact vg from 1 to 2.
+    artifact diff derives from artifact src from 1 to 2.
+    artifact vr2 derives from artifact vg from 1 to 2.
+    artifact tests derives from artifact vg from 1 to 2.
+    artifact commit derives from artifact diff from 1 to 2.
+    artifact commit derives from artifact vr2 from 1 to 2.
+    artifact r1 derives from artifact vr2 from 1 to 2.
+    file "billing/capture.py" is declared as modified from 1 to 2.
+    item r1 of residuals has 8 as introduced_by_action_id from 1 to 2.
+    item r1 of residuals has "limitation" as kind from 1 to 2.
+    item r1 of residuals has "yes" as located from 1 to 2.
+    item r1 of residuals has "r1" as residual_id from 1 to 2.
+    item r1 of residuals has "high" as severity from 1 to 2.
+    item r1 of residuals has "Idempotency is proved for single-threaded transition application; concurrent capture/refund interleavings are not modeled." as statement from 1 to 2.
+    item r1 of residuals has "open" as status from 1 to 2.
+    item r1 of residuals has "given" as suggested_check from 1 to 2.
+    item c1 of criteria has "capture" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "verificationresult" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "capture" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 uses artifact src from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact model from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 comes after step 1 in its chain from 10 to 11.
+    step 5 comes after step 3 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 1 on its target from 10 to 11.
+    step 5 comes after step 3 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact vg from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 comes after step 1 in its chain from 14 to 15.
+    step 7 comes after step 1 on its target from 14 to 15.
+    step 7 comes after step 3 on its target from 14 to 15.
+    step 7 comes after step 4 on its target from 14 to 15.
+    step 7 comes after step 5 on its target from 14 to 15.
+    step 7 uses artifact src from 14 to 15.
+    step 7 ends from 15 to 16.
+    step 8 comes after step 1 in its chain from 16 to 17.
+    step 8 comes after step 3 in its chain from 16 to 17.
+    step 8 comes after step 4 in its chain from 16 to 17.
+    step 8 comes after step 1 on its target from 16 to 17.
+    step 8 comes after step 3 on its target from 16 to 17.
+    step 8 comes after step 4 on its target from 16 to 17.
+    step 8 comes after step 5 on its target from 16 to 17.
+    step 8 comes after step 7 on its target from 16 to 17.
+    step 8 uses artifact vg from 16 to 17.
+    step 8 ends from 17 to 18.
+    step 9 comes after step 1 in its chain from 18 to 19.
+    step 9 comes after step 3 in its chain from 18 to 19.
+    step 9 comes after step 4 in its chain from 18 to 19.
+    step 9 comes after step 1 on its target from 18 to 19.
+    step 9 comes after step 3 on its target from 18 to 19.
+    step 9 comes after step 4 on its target from 18 to 19.
+    step 9 comes after step 5 on its target from 18 to 19.
+    step 9 comes after step 7 on its target from 18 to 19.
+    step 9 comes after step 8 on its target from 18 to 19.
+    step 9 uses artifact vg from 18 to 19.
+    step 9 ends from 19 to 20.
+    step 10 ends from 21 to 22.
+    step 11 is a GitCommit from 22 to 23.
+    step 11 comes after step 1 in its chain from 22 to 23.
+    step 11 comes after step 3 in its chain from 22 to 23.
+    step 11 comes after step 4 in its chain from 22 to 23.
+    step 11 comes after step 7 in its chain from 22 to 23.
+    step 11 comes after step 8 in its chain from 22 to 23.
+    step 11 comes after step 1 on its target from 22 to 23.
+    step 11 comes after step 3 on its target from 22 to 23.
+    step 11 comes after step 4 on its target from 22 to 23.
+    step 11 comes after step 5 on its target from 22 to 23.
+    step 11 comes after step 7 on its target from 22 to 23.
+    step 11 comes after step 8 on its target from 22 to 23.
+    step 11 comes after step 9 on its target from 22 to 23.
+    step 11 ends from 23 to 24.
+    the session ends from 24 to 25.
+
+scenario goal_contract_w2_tax_brackets_decomposition_arc is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 12
+    the trace shows "a commit" from 1 to 2.
+    artifact commit is made by step 12 from 1 to 2.
+    artifact dec is made by step 4 from 1 to 2.
+    artifact diff is made by step 8 from 1 to 2.
+    artifact model is made by step 3 from 1 to 2.
+    artifact r1 is made by step 11 from 1 to 2.
+    artifact src is made by step 1 from 1 to 2.
+    artifact tests is made by step 5 from 1 to 2.
+    artifact vg is made by step 10 from 1 to 2.
+    artifact vr is made by step 11 from 1 to 2.
+    artifact src is a SourceCode artifact from 1 to 2.
+    artifact model is a IMLModel artifact from 1 to 2.
+    artifact dec is a Decomposition artifact from 1 to 2.
+    artifact tests is a GeneratedTests artifact from 1 to 2.
+    artifact diff is a Diff artifact from 1 to 2.
+    artifact vg is a VerificationGoal artifact from 1 to 2.
+    artifact vr is a VerificationResult artifact from 1 to 2.
+    artifact commit is a Commit artifact from 1 to 2.
+    artifact r1 is a Residual artifact from 1 to 2.
+    artifact model derives from artifact src from 1 to 2.
+    artifact dec derives from artifact model from 1 to 2.
+    artifact tests derives from artifact dec from 1 to 2.
+    artifact diff derives from artifact src from 1 to 2.
+    artifact vg derives from artifact model from 1 to 2.
+    artifact vr derives from artifact vg from 1 to 2.
+    artifact commit derives from artifact diff from 1 to 2.
+    artifact commit derives from artifact vr from 1 to 2.
+    artifact commit derives from artifact tests from 1 to 2.
+    artifact r1 derives from artifact vr from 1 to 2.
+    file "pricing/tax.py" is declared as modified from 1 to 2.
+    item r1 of residuals has 11 as introduced_by_action_id from 1 to 2.
+    item r1 of residuals has "assumption" as kind from 1 to 2.
+    item r1 of residuals has "yes" as located from 1 to 2.
+    item r1 of residuals has "r1" as residual_id from 1 to 2.
+    item r1 of residuals has "medium" as severity from 1 to 2.
+    item r1 of residuals has "Rounding is assumed banker's rounding at 2 decimals; other rounding modes are out of scope." as statement from 1 to 2.
+    item r1 of residuals has "open" as status from 1 to 2.
+    item r1 of residuals has "given" as suggested_check from 1 to 2.
+    item c1 of criteria has "tax_bracket" as about from 1 to 2.
+    item c1 of criteria has "agent" as author from 1 to 2.
+    item c1 of criteria has "decomposition" as evidence from 1 to 2.
+    item c1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c1 of criteria has "c1" as id from 1 to 2.
+    item c1 of criteria has "yes" as required from 1 to 2.
+    item c1 of criteria has "tax_bracket" as symbol from 1 to 2.
+    item c2 of criteria has "tax_bracket" as about from 1 to 2.
+    item c2 of criteria has "agent" as author from 1 to 2.
+    item c2 of criteria has "verificationresult" as evidence from 1 to 2.
+    item c2 of criteria has "session-goal" as goal_id from 1 to 2.
+    item c2 of criteria has "c2" as id from 1 to 2.
+    item c2 of criteria has "yes" as required from 1 to 2.
+    item c2 of criteria has "tax_bracket" as symbol from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 comes after step 1 in its chain from 6 to 7.
+    step 3 comes after step 1 on its target from 6 to 7.
+    step 3 uses artifact src from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 3 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 3 on its target from 8 to 9.
+    step 4 uses artifact model from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 comes after step 1 in its chain from 10 to 11.
+    step 5 comes after step 3 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 1 on its target from 10 to 11.
+    step 5 comes after step 3 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact dec from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 ends from 15 to 16.
+    step 8 comes after step 1 in its chain from 16 to 17.
+    step 8 comes after step 1 on its target from 16 to 17.
+    step 8 comes after step 3 on its target from 16 to 17.
+    step 8 comes after step 4 on its target from 16 to 17.
+    step 8 comes after step 5 on its target from 16 to 17.
+    step 8 uses artifact src from 16 to 17.
+    step 8 ends from 17 to 18.
+    step 9 ends from 19 to 20.
+    step 10 comes after step 1 in its chain from 20 to 21.
+    step 10 comes after step 3 in its chain from 20 to 21.
+    step 10 comes after step 1 on its target from 20 to 21.
+    step 10 comes after step 3 on its target from 20 to 21.
+    step 10 comes after step 4 on its target from 20 to 21.
+    step 10 comes after step 5 on its target from 20 to 21.
+    step 10 comes after step 8 on its target from 20 to 21.
+    step 10 uses artifact model from 20 to 21.
+    step 10 ends from 21 to 22.
+    step 11 comes after step 1 in its chain from 22 to 23.
+    step 11 comes after step 3 in its chain from 22 to 23.
+    step 11 comes after step 10 in its chain from 22 to 23.
+    step 11 comes after step 1 on its target from 22 to 23.
+    step 11 comes after step 3 on its target from 22 to 23.
+    step 11 comes after step 4 on its target from 22 to 23.
+    step 11 comes after step 5 on its target from 22 to 23.
+    step 11 comes after step 8 on its target from 22 to 23.
+    step 11 comes after step 10 on its target from 22 to 23.
+    step 11 uses artifact vg from 22 to 23.
+    step 11 ends from 23 to 24.
+    step 12 is a GitCommit from 24 to 25.
+    step 12 comes after step 1 in its chain from 24 to 25.
+    step 12 comes after step 3 in its chain from 24 to 25.
+    step 12 comes after step 4 in its chain from 24 to 25.
+    step 12 comes after step 5 in its chain from 24 to 25.
+    step 12 comes after step 8 in its chain from 24 to 25.
+    step 12 comes after step 10 in its chain from 24 to 25.
+    step 12 comes after step 11 in its chain from 24 to 25.
+    step 12 comes after step 1 on its target from 24 to 25.
+    step 12 comes after step 3 on its target from 24 to 25.
+    step 12 comes after step 4 on its target from 24 to 25.
+    step 12 comes after step 5 on its target from 24 to 25.
+    step 12 comes after step 8 on its target from 24 to 25.
+    step 12 comes after step 10 on its target from 24 to 25.
+    step 12 comes after step 11 on its target from 24 to 25.
+    step 12 ends from 25 to 26.
+    the session ends from 26 to 27.
+
+scenario iosco_recordkeeping_governed is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 4
+    step 1 shows "recorded" from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 shows "recorded" from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 shows "reviewed" from 6 to 7.
+    step 3 shows "recorded" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Release from 8 to 9.
+    step 4 shows "recorded" from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 shows "recorded" from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 shows "recorded" from 12 to 13.
+    step 6 ends from 13 to 14.
+    the session ends from 14 to 15.
+
+scenario iosco_recordkeeping_violating is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 5
+    step 1 shows "recorded" from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 shows "recorded" from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 shows "recorded" from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 shows "recorded" from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 is a Release from 10 to 11.
+    step 5 shows "recorded" from 10 to 11.
+    step 5 ends from 11 to 12.
+    the session ends from 12 to 13.
+
+scenario jsf_governed is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 8
+    the trace shows "a commit" from 1 to 2.
+    step 1 is a StaticAnalysis from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 is a Deviation from 4 to 5.
+    step 2 shows "rationale recorded" from 4 to 5.
+    step 2 shows "deviation approved" from 4 to 5.
+    step 2 shows "recorded" from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 shows "recorded" from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 ends from 15 to 16.
+    step 8 is a GitCommit from 16 to 17.
+    step 8 ends from 17 to 18.
+    the session ends from 18 to 19.
+
+scenario jsf_violating is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_deviation_documented: failed at step 1
+    %     cert_static_analysis_before_commit: failed at step 7
+    the trace shows "a commit" from 1 to 2.
+    step 1 is a Deviation from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 is a GitCommit from 14 to 15.
+    step 7 ends from 15 to 16.
+    the session ends from 16 to 17.
+
+scenario misra_misra_c_governed is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 8
+    the trace shows "a commit" from 1 to 2.
+    step 1 is a StaticAnalysis from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 is a Deviation from 4 to 5.
+    step 2 shows "rationale recorded" from 4 to 5.
+    step 2 shows "deviation approved" from 4 to 5.
+    step 2 shows "recorded" from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 shows "recorded" from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 shows "undecidable violation" from 14 to 15.
+    step 7 shows "manual review" from 14 to 15.
+    step 7 ends from 15 to 16.
+    step 8 is a GitCommit from 16 to 17.
+    step 8 ends from 17 to 18.
+    step 9 ends from 19 to 20.
+    the session ends from 20 to 21.
+
+scenario misra_misra_c_violating is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 4
+    the trace shows "a commit" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 is a GitCommit from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario misra_misra_cpp_governed is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 8
+    the trace shows "a commit" from 1 to 2.
+    step 1 is a StaticAnalysis from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 is a Deviation from 4 to 5.
+    step 2 shows "rationale recorded" from 4 to 5.
+    step 2 shows "deviation approved" from 4 to 5.
+    step 2 shows "recorded" from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 shows "recorded" from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 shows "undecidable violation" from 14 to 15.
+    step 7 shows "manual review" from 14 to 15.
+    step 7 ends from 15 to 16.
+    step 8 is a GitCommit from 16 to 17.
+    step 8 ends from 17 to 18.
+    step 9 ends from 19 to 20.
+    the session ends from 20 to 21.
+
+scenario misra_misra_cpp_violating is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 4
+    the trace shows "a commit" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 is a GitCommit from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario nist_ai_rmf_governed is:
+    % Ponens: every policy of the pack passes on this trace.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 ends from 15 to 16.
+    step 8 ends from 17 to 18.
+    the session ends from 18 to 19.
+
+scenario nist_ai_rmf_violating is:
+    % Ponens: every policy of the pack passes on this trace.
+    step 1 ends from 3 to 4.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 ends from 9 to 10.
+    step 5 ends from 11 to 12.
+    step 6 ends from 13 to 14.
+    step 7 ends from 15 to 16.
+    the session ends from 16 to 17.
+
+scenario sample_auth_xstate is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 11
+    the trace shows "a commit" from 1 to 2.
+    artifact a1 is made by step 1 from 1 to 2.
+    artifact a2 is made by step 2 from 1 to 2.
+    artifact a3 is made by step 4 from 1 to 2.
+    artifact a4 is made by step 5 from 1 to 2.
+    artifact a5 is made by step 6 from 1 to 2.
+    artifact a6 is made by step 7 from 1 to 2.
+    artifact a7 is made by step 8 from 1 to 2.
+    artifact a8 is made by step 9 from 1 to 2.
+    artifact a9 is made by step 10 from 1 to 2.
+    artifact r1 is made by step 5 from 1 to 2.
+    artifact r2 is made by step 4 from 1 to 2.
+    artifact rr1 is made by step 12 from 1 to 2.
+    artifact a1 is a SourceCode artifact from 1 to 2.
+    artifact a2 is a AnalysisNote artifact from 1 to 2.
+    artifact a3 is a IMLModel artifact from 1 to 2.
+    artifact a4 is a VerificationGoal artifact from 1 to 2.
+    artifact a5 is a VerificationResult artifact from 1 to 2.
+    artifact a6 is a Decomposition artifact from 1 to 2.
+    artifact a7 is a Diff artifact from 1 to 2.
+    artifact a8 is a GeneratedTests artifact from 1 to 2.
+    artifact a9 is a CommandResult artifact from 1 to 2.
+    artifact r1 is a Residual artifact from 1 to 2.
+    artifact r2 is a Residual artifact from 1 to 2.
+    artifact rr1 is a ResidualResolution artifact from 1 to 2.
+    artifact a2 derives from artifact a1 from 1 to 2.
+    artifact a3 derives from artifact a2 from 1 to 2.
+    artifact a4 derives from artifact a3 from 1 to 2.
+    artifact a5 derives from artifact a4 from 1 to 2.
+    artifact a6 derives from artifact a3 from 1 to 2.
+    artifact a7 derives from artifact a5 from 1 to 2.
+    artifact a8 derives from artifact a6 from 1 to 2.
+    artifact a9 derives from artifact a8 from 1 to 2.
+    artifact r1 derives from artifact a3 from 1 to 2.
+    artifact r2 derives from artifact a3 from 1 to 2.
+    artifact rr1 derives from artifact r2 from 1 to 2.
+    artifact a4 is a verification goal for artifact a3 from 1 to 2.
+    file "src/auth/machine.ts" is edited from 1 to 2.
+    file "src/auth/machine.ts" is declared as modified from 1 to 2.
+    item r1 of residuals has 5 as introduced_by_action_id from 1 to 2.
+    item r1 of residuals has "limitation" as kind from 1 to 2.
+    item r1 of residuals has "yes" as located from 1 to 2.
+    item r1 of residuals has "r1" as residual_id from 1 to 2.
+    item r1 of residuals has "medium" as severity from 1 to 2.
+    item r1 of residuals has "agent_declared" as source from 1 to 2.
+    item r1 of residuals has "Reachability is proved for the modelled events only; deep-link entry points are not in the chart." as statement from 1 to 2.
+    item r1 of residuals has "acknowledged" as status from 1 to 2.
+    item r1 of residuals has "given" as suggested_check from 1 to 2.
+    item r2 of residuals has "open" as declared_status from 1 to 2.
+    item r2 of residuals has 4 as introduced_by_action_id from 1 to 2.
+    item r2 of residuals has "Product decided a refresh failure stays in Error rather than logging out: the user keeps their session context and can retry, and the Error state already blocks every authenticated transition. Revisit if refresh failures become common." as justification from 1 to 2.
+    item r2 of residuals has "open_question" as kind from 1 to 2.
+    item r2 of residuals has "yes" as located from 1 to 2.
+    item r2 of residuals has "r2" as residual_id from 1 to 2.
+    item r2 of residuals has "{'resolution_id': 'rr1', 'status': 'waived', 'justification': 'Product decided a refresh failure stays in Error rather than logging out: the user keeps their session context and can retry, and the Error state already blocks every authenticated transition. Revisit if refresh failures become common.', 'by': 'product', 'at': '2026-09-19T14:20:00Z', 'action_id': 12, 'evidence_artifact_ids': [], 'contested_by': []}" as resolutions from 1 to 2.
+    item r2 of residuals has "low" as severity from 1 to 2.
+    item r2 of residuals has "agent_declared" as source from 1 to 2.
+    item r2 of residuals has "Should a token refresh failure log the user out or move to Error? Left as Error for now." as statement from 1 to 2.
+    item r2 of residuals has "waived" as status from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact a1 from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 uses artifact a2 from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 comes after step 1 in its chain from 10 to 11.
+    step 5 comes after step 2 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 1 on its target from 10 to 11.
+    step 5 comes after step 2 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact a3 from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 comes after step 1 in its chain from 12 to 13.
+    step 6 comes after step 2 in its chain from 12 to 13.
+    step 6 comes after step 4 in its chain from 12 to 13.
+    step 6 comes after step 5 in its chain from 12 to 13.
+    step 6 comes after step 1 on its target from 12 to 13.
+    step 6 comes after step 2 on its target from 12 to 13.
+    step 6 comes after step 4 on its target from 12 to 13.
+    step 6 comes after step 5 on its target from 12 to 13.
+    step 6 uses artifact a4 from 12 to 13.
+    step 6 ends from 13 to 14.
+    step 7 comes after step 1 in its chain from 14 to 15.
+    step 7 comes after step 2 in its chain from 14 to 15.
+    step 7 comes after step 4 in its chain from 14 to 15.
+    step 7 comes after step 1 on its target from 14 to 15.
+    step 7 comes after step 2 on its target from 14 to 15.
+    step 7 comes after step 4 on its target from 14 to 15.
+    step 7 comes after step 5 on its target from 14 to 15.
+    step 7 comes after step 6 on its target from 14 to 15.
+    step 7 uses artifact a3 from 14 to 15.
+    step 7 ends from 15 to 16.
+    step 8 comes after step 1 in its chain from 16 to 17.
+    step 8 comes after step 2 in its chain from 16 to 17.
+    step 8 comes after step 4 in its chain from 16 to 17.
+    step 8 comes after step 5 in its chain from 16 to 17.
+    step 8 comes after step 6 in its chain from 16 to 17.
+    step 8 comes after step 1 on its target from 16 to 17.
+    step 8 comes after step 2 on its target from 16 to 17.
+    step 8 comes after step 4 on its target from 16 to 17.
+    step 8 comes after step 5 on its target from 16 to 17.
+    step 8 comes after step 6 on its target from 16 to 17.
+    step 8 comes after step 7 on its target from 16 to 17.
+    step 8 uses artifact a5 from 16 to 17.
+    step 8 ends from 17 to 18.
+    step 9 comes after step 1 in its chain from 18 to 19.
+    step 9 comes after step 2 in its chain from 18 to 19.
+    step 9 comes after step 4 in its chain from 18 to 19.
+    step 9 comes after step 7 in its chain from 18 to 19.
+    step 9 comes after step 1 on its target from 18 to 19.
+    step 9 comes after step 2 on its target from 18 to 19.
+    step 9 comes after step 4 on its target from 18 to 19.
+    step 9 comes after step 5 on its target from 18 to 19.
+    step 9 comes after step 6 on its target from 18 to 19.
+    step 9 comes after step 7 on its target from 18 to 19.
+    step 9 comes after step 8 on its target from 18 to 19.
+    step 9 uses artifact a6 from 18 to 19.
+    step 9 ends from 19 to 20.
+    step 10 comes after step 1 in its chain from 20 to 21.
+    step 10 comes after step 2 in its chain from 20 to 21.
+    step 10 comes after step 4 in its chain from 20 to 21.
+    step 10 comes after step 7 in its chain from 20 to 21.
+    step 10 comes after step 9 in its chain from 20 to 21.
+    step 10 comes after step 1 on its target from 20 to 21.
+    step 10 comes after step 2 on its target from 20 to 21.
+    step 10 comes after step 4 on its target from 20 to 21.
+    step 10 comes after step 5 on its target from 20 to 21.
+    step 10 comes after step 6 on its target from 20 to 21.
+    step 10 comes after step 7 on its target from 20 to 21.
+    step 10 comes after step 8 on its target from 20 to 21.
+    step 10 comes after step 9 on its target from 20 to 21.
+    step 10 uses artifact a8 from 20 to 21.
+    step 10 ends from 21 to 22.
+    step 11 is a GitCommit from 22 to 23.
+    step 11 comes after step 1 in its chain from 22 to 23.
+    step 11 comes after step 2 in its chain from 22 to 23.
+    step 11 comes after step 4 in its chain from 22 to 23.
+    step 11 comes after step 5 in its chain from 22 to 23.
+    step 11 comes after step 6 in its chain from 22 to 23.
+    step 11 comes after step 8 in its chain from 22 to 23.
+    step 11 comes after step 1 on its target from 22 to 23.
+    step 11 comes after step 2 on its target from 22 to 23.
+    step 11 comes after step 4 on its target from 22 to 23.
+    step 11 comes after step 5 on its target from 22 to 23.
+    step 11 comes after step 6 on its target from 22 to 23.
+    step 11 comes after step 7 on its target from 22 to 23.
+    step 11 comes after step 8 on its target from 22 to 23.
+    step 11 comes after step 9 on its target from 22 to 23.
+    step 11 comes after step 10 on its target from 22 to 23.
+    step 11 uses artifact a7 from 22 to 23.
+    step 11 ends from 23 to 24.
+    step 12 comes after step 1 in its chain from 24 to 25.
+    step 12 comes after step 2 in its chain from 24 to 25.
+    step 12 comes after step 4 in its chain from 24 to 25.
+    step 12 comes after step 1 on its target from 24 to 25.
+    step 12 comes after step 2 on its target from 24 to 25.
+    step 12 comes after step 4 on its target from 24 to 25.
+    step 12 comes after step 5 on its target from 24 to 25.
+    step 12 comes after step 6 on its target from 24 to 25.
+    step 12 comes after step 7 on its target from 24 to 25.
+    step 12 comes after step 8 on its target from 24 to 25.
+    step 12 comes after step 9 on its target from 24 to 25.
+    step 12 comes after step 10 on its target from 24 to 25.
+    step 12 comes after step 11 on its target from 24 to 25.
+    step 12 uses artifact r2 from 24 to 25.
+    step 12 ends from 25 to 26.
+    the session ends from 26 to 27.
+
+scenario sample_etl_refactor is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 8
+    the trace shows "a commit" from 1 to 2.
+    artifact a1 is made by step 1 from 1 to 2.
+    artifact a2 is made by step 2 from 1 to 2.
+    artifact a3 is made by step 4 from 1 to 2.
+    artifact a4 is made by step 5 from 1 to 2.
+    artifact a5 is made by step 6 from 1 to 2.
+    artifact a6 is made by step 7 from 1 to 2.
+    artifact r1 is made by step 3 from 1 to 2.
+    artifact r2 is made by step 6 from 1 to 2.
+    artifact a1 is a SourceCode artifact from 1 to 2.
+    artifact a2 is a AnalysisNote artifact from 1 to 2.
+    artifact a3 is a Diff artifact from 1 to 2.
+    artifact a4 is a Decomposition artifact from 1 to 2.
+    artifact a5 is a GeneratedTests artifact from 1 to 2.
+    artifact a6 is a CommandResult artifact from 1 to 2.
+    artifact r1 is a Residual artifact from 1 to 2.
+    artifact r2 is a Residual artifact from 1 to 2.
+    artifact a2 derives from artifact a1 from 1 to 2.
+    artifact a3 derives from artifact a2 from 1 to 2.
+    artifact a4 derives from artifact a3 from 1 to 2.
+    artifact a5 derives from artifact a4 from 1 to 2.
+    artifact a6 derives from artifact a5 from 1 to 2.
+    artifact r2 derives from artifact a5 from 1 to 2.
+    file "etl/transform.py" is edited from 1 to 2.
+    file "etl/transform.py" is declared as modified from 1 to 2.
+    item r1 of residuals has 3 as introduced_by_action_id from 1 to 2.
+    item r1 of residuals has "limitation" as kind from 1 to 2.
+    item r1 of residuals has "yes" as located from 1 to 2.
+    item r1 of residuals has "r1" as residual_id from 1 to 2.
+    item r1 of residuals has "medium" as severity from 1 to 2.
+    item r1 of residuals has "agent_declared" as source from 1 to 2.
+    item r1 of residuals has "Batch transform assumes the file fits in memory; will need streaming above ~2GB." as statement from 1 to 2.
+    item r1 of residuals has "acknowledged" as status from 1 to 2.
+    item r1 of residuals has "given" as suggested_check from 1 to 2.
+    item r2 of residuals has 6 as introduced_by_action_id from 1 to 2.
+    item r2 of residuals has "unverified" as kind from 1 to 2.
+    item r2 of residuals has "yes" as located from 1 to 2.
+    item r2 of residuals has "r2" as residual_id from 1 to 2.
+    item r2 of residuals has "low" as severity from 1 to 2.
+    item r2 of residuals has "agent_declared" as source from 1 to 2.
+    item r2 of residuals has "Timezone handling for date columns relies on the fixtures' implicit UTC; not asserted." as statement from 1 to 2.
+    item r2 of residuals has "open" as status from 1 to 2.
+    item r2 of residuals has "given" as suggested_check from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact a1 from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 uses artifact a2 from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 comes after step 1 in its chain from 10 to 11.
+    step 5 comes after step 2 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 1 on its target from 10 to 11.
+    step 5 comes after step 2 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact a3 from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 comes after step 1 in its chain from 12 to 13.
+    step 6 comes after step 2 in its chain from 12 to 13.
+    step 6 comes after step 4 in its chain from 12 to 13.
+    step 6 comes after step 5 in its chain from 12 to 13.
+    step 6 comes after step 1 on its target from 12 to 13.
+    step 6 comes after step 2 on its target from 12 to 13.
+    step 6 comes after step 4 on its target from 12 to 13.
+    step 6 comes after step 5 on its target from 12 to 13.
+    step 6 uses artifact a4 from 12 to 13.
+    step 6 ends from 13 to 14.
+    step 7 comes after step 1 in its chain from 14 to 15.
+    step 7 comes after step 2 in its chain from 14 to 15.
+    step 7 comes after step 4 in its chain from 14 to 15.
+    step 7 comes after step 5 in its chain from 14 to 15.
+    step 7 comes after step 6 in its chain from 14 to 15.
+    step 7 comes after step 1 on its target from 14 to 15.
+    step 7 comes after step 2 on its target from 14 to 15.
+    step 7 comes after step 4 on its target from 14 to 15.
+    step 7 comes after step 5 on its target from 14 to 15.
+    step 7 comes after step 6 on its target from 14 to 15.
+    step 7 uses artifact a5 from 14 to 15.
+    step 7 ends from 15 to 16.
+    step 8 is a GitCommit from 16 to 17.
+    step 8 comes after step 1 in its chain from 16 to 17.
+    step 8 comes after step 2 in its chain from 16 to 17.
+    step 8 comes after step 4 in its chain from 16 to 17.
+    step 8 comes after step 1 on its target from 16 to 17.
+    step 8 comes after step 2 on its target from 16 to 17.
+    step 8 comes after step 4 on its target from 16 to 17.
+    step 8 comes after step 5 on its target from 16 to 17.
+    step 8 comes after step 6 on its target from 16 to 17.
+    step 8 comes after step 7 on its target from 16 to 17.
+    step 8 uses artifact a3 from 16 to 17.
+    step 8 ends from 17 to 18.
+    the session ends from 18 to 19.
+
+scenario sample_payment_idempotency is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 11
+    the trace shows "a commit" from 1 to 2.
+    artifact a1 is made by step 1 from 1 to 2.
+    artifact a2 is made by step 2 from 1 to 2.
+    artifact a3 is made by step 4 from 1 to 2.
+    artifact a4 is made by step 5 from 1 to 2.
+    artifact a5 is made by step 6 from 1 to 2.
+    artifact a6 is made by step 7 from 1 to 2.
+    artifact a7 is made by step 8 from 1 to 2.
+    artifact a8 is made by step 9 from 1 to 2.
+    artifact a9 is made by step 10 from 1 to 2.
+    artifact r1 is made by step 4 from 1 to 2.
+    artifact r2 is made by step 4 from 1 to 2.
+    artifact a1 is a SourceCode artifact from 1 to 2.
+    artifact a2 is a AnalysisNote artifact from 1 to 2.
+    artifact a3 is a IMLModel artifact from 1 to 2.
+    artifact a4 is a VerificationGoal artifact from 1 to 2.
+    artifact a5 is a VerificationResult artifact from 1 to 2.
+    artifact a6 is a Decomposition artifact from 1 to 2.
+    artifact a7 is a Diff artifact from 1 to 2.
+    artifact a8 is a GeneratedTests artifact from 1 to 2.
+    artifact a9 is a CommandResult artifact from 1 to 2.
+    artifact r1 is a Residual artifact from 1 to 2.
+    artifact r2 is a Residual artifact from 1 to 2.
+    artifact a2 derives from artifact a1 from 1 to 2.
+    artifact a3 derives from artifact a2 from 1 to 2.
+    artifact a4 derives from artifact a3 from 1 to 2.
+    artifact a5 derives from artifact a4 from 1 to 2.
+    artifact a6 derives from artifact a3 from 1 to 2.
+    artifact a7 derives from artifact a5 from 1 to 2.
+    artifact a8 derives from artifact a6 from 1 to 2.
+    artifact a9 derives from artifact a8 from 1 to 2.
+    artifact r1 derives from artifact a3 from 1 to 2.
+    artifact r2 derives from artifact a3 from 1 to 2.
+    artifact a4 is a verification goal for artifact a3 from 1 to 2.
+    file "src/billing/payment.py" is edited from 1 to 2.
+    file "src/billing/payment.py" is declared as modified from 1 to 2.
+    item r1 of residuals has 4 as introduced_by_action_id from 1 to 2.
+    item r1 of residuals has "assumption" as kind from 1 to 2.
+    item r1 of residuals has "yes" as located from 1 to 2.
+    item r1 of residuals has "r1" as residual_id from 1 to 2.
+    item r1 of residuals has "high" as severity from 1 to 2.
+    item r1 of residuals has "agent_declared" as source from 1 to 2.
+    item r1 of residuals has "Assumes the gateway sends a stable idempotency key per logical charge." as statement from 1 to 2.
+    item r1 of residuals has "acknowledged" as status from 1 to 2.
+    item r1 of residuals has "given" as suggested_check from 1 to 2.
+    item r2 of residuals has 4 as introduced_by_action_id from 1 to 2.
+    item r2 of residuals has "out_of_scope" as kind from 1 to 2.
+    item r2 of residuals has "yes" as located from 1 to 2.
+    item r2 of residuals has "r2" as residual_id from 1 to 2.
+    item r2 of residuals has "medium" as severity from 1 to 2.
+    item r2 of residuals has "agent_declared" as source from 1 to 2.
+    item r2 of residuals has "Concurrent capture+refund races are not modelled (single-threaded application only)." as statement from 1 to 2.
+    item r2 of residuals has "open" as status from 1 to 2.
+    item s1 of criteria has "agent" as author from 1 to 2.
+    item s1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s1 of criteria has "s1" as id from 1 to 2.
+    item s1 of criteria has "human" as intent_author from 1 to 2.
+    item s1 of criteria has "no double-charge: idempotency proved" as label from 1 to 2.
+    item s1 of criteria has "yes" as required from 1 to 2.
+    item s2 of criteria has "agent" as author from 1 to 2.
+    item s2 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s2 of criteria has "s2" as id from 1 to 2.
+    item s2 of criteria has "human" as intent_author from 1 to 2.
+    item s2 of criteria has "dedupe guard added to capture()" as label from 1 to 2.
+    item s2 of criteria has "yes" as required from 1 to 2.
+    item s3 of criteria has "agent" as author from 1 to 2.
+    item s3 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s3 of criteria has "s3" as id from 1 to 2.
+    item s3 of criteria has "human" as intent_author from 1 to 2.
+    item s3 of criteria has "governance policies pass (research, rationale, lineage, tests)" as label from 1 to 2.
+    item s3 of criteria has "yes" as required from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact a1 from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 ends from 7 to 8.
+    step 4 comes after step 1 in its chain from 8 to 9.
+    step 4 comes after step 2 in its chain from 8 to 9.
+    step 4 comes after step 1 on its target from 8 to 9.
+    step 4 comes after step 2 on its target from 8 to 9.
+    step 4 uses artifact a2 from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 comes after step 1 in its chain from 10 to 11.
+    step 5 comes after step 2 in its chain from 10 to 11.
+    step 5 comes after step 4 in its chain from 10 to 11.
+    step 5 comes after step 1 on its target from 10 to 11.
+    step 5 comes after step 2 on its target from 10 to 11.
+    step 5 comes after step 4 on its target from 10 to 11.
+    step 5 uses artifact a3 from 10 to 11.
+    step 5 ends from 11 to 12.
+    step 6 comes after step 1 in its chain from 12 to 13.
+    step 6 comes after step 2 in its chain from 12 to 13.
+    step 6 comes after step 4 in its chain from 12 to 13.
+    step 6 comes after step 5 in its chain from 12 to 13.
+    step 6 comes after step 1 on its target from 12 to 13.
+    step 6 comes after step 2 on its target from 12 to 13.
+    step 6 comes after step 4 on its target from 12 to 13.
+    step 6 comes after step 5 on its target from 12 to 13.
+    step 6 uses artifact a4 from 12 to 13.
+    step 6 ends from 13 to 14.
+    step 7 comes after step 1 in its chain from 14 to 15.
+    step 7 comes after step 2 in its chain from 14 to 15.
+    step 7 comes after step 4 in its chain from 14 to 15.
+    step 7 comes after step 1 on its target from 14 to 15.
+    step 7 comes after step 2 on its target from 14 to 15.
+    step 7 comes after step 4 on its target from 14 to 15.
+    step 7 comes after step 5 on its target from 14 to 15.
+    step 7 comes after step 6 on its target from 14 to 15.
+    step 7 uses artifact a3 from 14 to 15.
+    step 7 ends from 15 to 16.
+    step 8 comes after step 1 in its chain from 16 to 17.
+    step 8 comes after step 2 in its chain from 16 to 17.
+    step 8 comes after step 4 in its chain from 16 to 17.
+    step 8 comes after step 5 in its chain from 16 to 17.
+    step 8 comes after step 6 in its chain from 16 to 17.
+    step 8 comes after step 1 on its target from 16 to 17.
+    step 8 comes after step 2 on its target from 16 to 17.
+    step 8 comes after step 4 on its target from 16 to 17.
+    step 8 comes after step 5 on its target from 16 to 17.
+    step 8 comes after step 6 on its target from 16 to 17.
+    step 8 comes after step 7 on its target from 16 to 17.
+    step 8 uses artifact a5 from 16 to 17.
+    step 8 ends from 17 to 18.
+    step 9 comes after step 1 in its chain from 18 to 19.
+    step 9 comes after step 2 in its chain from 18 to 19.
+    step 9 comes after step 4 in its chain from 18 to 19.
+    step 9 comes after step 7 in its chain from 18 to 19.
+    step 9 comes after step 1 on its target from 18 to 19.
+    step 9 comes after step 2 on its target from 18 to 19.
+    step 9 comes after step 4 on its target from 18 to 19.
+    step 9 comes after step 5 on its target from 18 to 19.
+    step 9 comes after step 6 on its target from 18 to 19.
+    step 9 comes after step 7 on its target from 18 to 19.
+    step 9 comes after step 8 on its target from 18 to 19.
+    step 9 uses artifact a6 from 18 to 19.
+    step 9 ends from 19 to 20.
+    step 10 comes after step 1 in its chain from 20 to 21.
+    step 10 comes after step 2 in its chain from 20 to 21.
+    step 10 comes after step 4 in its chain from 20 to 21.
+    step 10 comes after step 7 in its chain from 20 to 21.
+    step 10 comes after step 9 in its chain from 20 to 21.
+    step 10 comes after step 1 on its target from 20 to 21.
+    step 10 comes after step 2 on its target from 20 to 21.
+    step 10 comes after step 4 on its target from 20 to 21.
+    step 10 comes after step 5 on its target from 20 to 21.
+    step 10 comes after step 6 on its target from 20 to 21.
+    step 10 comes after step 7 on its target from 20 to 21.
+    step 10 comes after step 8 on its target from 20 to 21.
+    step 10 comes after step 9 on its target from 20 to 21.
+    step 10 uses artifact a8 from 20 to 21.
+    step 10 ends from 21 to 22.
+    step 11 is a GitCommit from 22 to 23.
+    step 11 comes after step 1 in its chain from 22 to 23.
+    step 11 comes after step 2 in its chain from 22 to 23.
+    step 11 comes after step 4 in its chain from 22 to 23.
+    step 11 comes after step 5 in its chain from 22 to 23.
+    step 11 comes after step 6 in its chain from 22 to 23.
+    step 11 comes after step 8 in its chain from 22 to 23.
+    step 11 comes after step 1 on its target from 22 to 23.
+    step 11 comes after step 2 on its target from 22 to 23.
+    step 11 comes after step 4 on its target from 22 to 23.
+    step 11 comes after step 5 on its target from 22 to 23.
+    step 11 comes after step 6 on its target from 22 to 23.
+    step 11 comes after step 7 on its target from 22 to 23.
+    step 11 comes after step 8 on its target from 22 to 23.
+    step 11 comes after step 9 on its target from 22 to 23.
+    step 11 comes after step 10 on its target from 22 to 23.
+    step 11 uses artifact a7 from 22 to 23.
+    step 11 ends from 23 to 24.
+    the session ends from 24 to 25.
+
+scenario ssdf_governed is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 5
+    %     cert_priority_assigned: failed at step 3
+    %     cert_risk_assessed: failed at step 3
+    %     cert_static_analysis_before_commit: failed at step 2
+    the trace shows "a commit" from 1 to 2.
+    step 1 shows "recorded" from 2 to 3.
+    step 1 ends from 3 to 4.
+    step 2 is a GitCommit from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 shows "remediated" from 6 to 7.
+    step 3 is a Finding from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 shows "recorded" from 8 to 9.
+    step 4 ends from 9 to 10.
+    step 5 is a Release from 10 to 11.
+    step 5 ends from 11 to 12.
+    the session ends from 12 to 13.
+
+scenario ssdf_violating is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_conformance_recorded: failed at step 4
+    %     cert_priority_assigned: failed at step 3
+    %     cert_risk_assessed: failed at step 3
+    %     cert_static_analysis_before_commit: failed at step 2
+    the trace shows "a commit" from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 is a GitCommit from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 3 is a Finding from 6 to 7.
+    step 3 ends from 7 to 8.
+    step 4 is a Release from 8 to 9.
+    step 4 ends from 9 to 10.
+    the session ends from 10 to 11.
+
+scenario stripe_v1_1 is:
+    % Ponens (`ponens trace check --json`):
+    %     cert_static_analysis_before_commit: failed at step 42
+    the trace shows "a commit" from 1 to 2.
+    artifact a1 is made by step 1 from 1 to 2.
+    artifact a10 is made by step 22 from 1 to 2.
+    artifact a11 is made by step 23 from 1 to 2.
+    artifact a12 is made by step 24 from 1 to 2.
+    artifact a13 is made by step 25 from 1 to 2.
+    artifact a14 is made by step 26 from 1 to 2.
+    artifact a15 is made by step 27 from 1 to 2.
+    artifact a16 is made by step 28 from 1 to 2.
+    artifact a17 is made by step 30 from 1 to 2.
+    artifact a18 is made by step 31 from 1 to 2.
+    artifact a19 is made by step 40 from 1 to 2.
+    artifact a2 is made by step 2 from 1 to 2.
+    artifact a20 is made by step 41 from 1 to 2.
+    artifact a21 is made by step 42 from 1 to 2.
+    artifact a22 is made by step 32 from 1 to 2.
+    artifact a23 is made by step 33 from 1 to 2.
+    artifact a3 is made by step 10 from 1 to 2.
+    artifact a4 is made by step 11 from 1 to 2.
+    artifact a5 is made by step 12 from 1 to 2.
+    artifact a6 is made by step 13 from 1 to 2.
+    artifact a7 is made by step 14 from 1 to 2.
+    artifact a8 is made by step 20 from 1 to 2.
+    artifact a9 is made by step 21 from 1 to 2.
+    artifact r1 is made by step 22 from 1 to 2.
+    artifact r2 is made by step 30 from 1 to 2.
+    artifact r3 is made by step 20 from 1 to 2.
+    artifact a1 is a SourceCode artifact from 1 to 2.
+    artifact a2 is a AnalysisNote artifact from 1 to 2.
+    artifact a3 is a IMLModel artifact from 1 to 2.
+    artifact a4 is a VerificationGoal artifact from 1 to 2.
+    artifact a5 is a VerificationResult artifact from 1 to 2.
+    artifact a6 is a AnalysisNote artifact from 1 to 2.
+    artifact a7 is a Diff artifact from 1 to 2.
+    artifact a8 is a IMLModel artifact from 1 to 2.
+    artifact a9 is a VerificationGoal artifact from 1 to 2.
+    artifact a10 is a VerificationResult artifact from 1 to 2.
+    artifact a11 is a VerificationGoal artifact from 1 to 2.
+    artifact a12 is a VerificationResult artifact from 1 to 2.
+    artifact a13 is a VerificationGoal artifact from 1 to 2.
+    artifact a14 is a VerificationResult artifact from 1 to 2.
+    artifact a15 is a VerificationGoal artifact from 1 to 2.
+    artifact a16 is a VerificationResult artifact from 1 to 2.
+    artifact a17 is a Decomposition artifact from 1 to 2.
+    artifact a18 is a GeneratedTests artifact from 1 to 2.
+    artifact a19 is a Diff artifact from 1 to 2.
+    artifact a20 is a CommandResult artifact from 1 to 2.
+    artifact a21 is a Commit artifact from 1 to 2.
+    artifact a22 is a VerificationGoal artifact from 1 to 2.
+    artifact a23 is a VerificationResult artifact from 1 to 2.
+    artifact r1 is a Residual artifact from 1 to 2.
+    artifact r2 is a Residual artifact from 1 to 2.
+    artifact r3 is a Residual artifact from 1 to 2.
+    artifact a2 derives from artifact a1 from 1 to 2.
+    artifact a3 derives from artifact a2 from 1 to 2.
+    artifact a4 derives from artifact a3 from 1 to 2.
+    artifact a5 derives from artifact a4 from 1 to 2.
+    artifact a6 derives from artifact a5 from 1 to 2.
+    artifact a7 derives from artifact a6 from 1 to 2.
+    artifact a8 derives from artifact a7 from 1 to 2.
+    artifact a8 derives from artifact a3 from 1 to 2.
+    artifact a9 derives from artifact a8 from 1 to 2.
+    artifact a10 derives from artifact a9 from 1 to 2.
+    artifact a11 derives from artifact a8 from 1 to 2.
+    artifact a12 derives from artifact a11 from 1 to 2.
+    artifact a13 derives from artifact a8 from 1 to 2.
+    artifact a14 derives from artifact a13 from 1 to 2.
+    artifact a15 derives from artifact a8 from 1 to 2.
+    artifact a16 derives from artifact a15 from 1 to 2.
+    artifact a17 derives from artifact a8 from 1 to 2.
+    artifact a18 derives from artifact a17 from 1 to 2.
+    artifact a19 derives from artifact a8 from 1 to 2.
+    artifact a19 derives from artifact a10 from 1 to 2.
+    artifact a19 derives from artifact a16 from 1 to 2.
+    artifact a19 derives from artifact a23 from 1 to 2.
+    artifact a20 derives from artifact a18 from 1 to 2.
+    artifact a20 derives from artifact a19 from 1 to 2.
+    artifact a21 derives from artifact a20 from 1 to 2.
+    artifact a22 derives from artifact a8 from 1 to 2.
+    artifact a23 derives from artifact a22 from 1 to 2.
+    artifact r1 derives from artifact a8 from 1 to 2.
+    artifact r1 derives from artifact a10 from 1 to 2.
+    artifact r2 derives from artifact a17 from 1 to 2.
+    artifact r2 derives from artifact a9 from 1 to 2.
+    artifact r3 derives from artifact a8 from 1 to 2.
+    artifact a4 is a verification goal for artifact a3 from 1 to 2.
+    artifact a9 is a verification goal for artifact a8 from 1 to 2.
+    artifact a11 is a verification goal for artifact a8 from 1 to 2.
+    artifact a13 is a verification goal for artifact a8 from 1 to 2.
+    artifact a15 is a verification goal for artifact a8 from 1 to 2.
+    artifact a22 is a verification goal for artifact a8 from 1 to 2.
+    file "stripe_flow_updated.iml" is edited from 1 to 2.
+    file "stripe_payment_flow_updated.py" is edited from 1 to 2.
+    file "stripe_flow_updated.iml" is declared as modified from 1 to 2.
+    file "stripe_payment_flow_updated.py" is declared as modified from 1 to 2.
+    item r1 of residuals has 22 as introduced_by_action_id from 1 to 2.
+    item r1 of residuals has "limitation" as kind from 1 to 2.
+    item r1 of residuals has "yes" as located from 1 to 2.
+    item r1 of residuals has "a10" as related_artifact_ids from 1 to 2.
+    item r1 of residuals has "r1" as residual_id from 1 to 2.
+    item r1 of residuals has "high" as severity from 1 to 2.
+    item r1 of residuals has "agent_declared" as source from 1 to 2.
+    item r1 of residuals has "Amount invariants are proved for single-threaded application of transitions only; under concurrent capture/refund the invariant is not established." as statement from 1 to 2.
+    item r1 of residuals has "open" as status from 1 to 2.
+    item r1 of residuals has "given" as suggested_check from 1 to 2.
+    item r1 of residuals has "concurrency,payments" as tags from 1 to 2.
+    item r2 of residuals has 30 as introduced_by_action_id from 1 to 2.
+    item r2 of residuals has "unverified" as kind from 1 to 2.
+    item r2 of residuals has "yes" as located from 1 to 2.
+    item r2 of residuals has "a9" as related_artifact_ids from 1 to 2.
+    item r2 of residuals has "r2" as residual_id from 1 to 2.
+    item r2 of residuals has "medium" as severity from 1 to 2.
+    item r2 of residuals has "agent_declared" as source from 1 to 2.
+    item r2 of residuals has "Dispute and chargeback transitions were not formalized; only the transitions in the amount-invariant suite are covered by verification goals." as statement from 1 to 2.
+    item r2 of residuals has "open" as status from 1 to 2.
+    item r2 of residuals has "given" as suggested_check from 1 to 2.
+    item r2 of residuals has "coverage" as tags from 1 to 2.
+    item r3 of residuals has 20 as introduced_by_action_id from 1 to 2.
+    item r3 of residuals has "open_question" as kind from 1 to 2.
+    item r3 of residuals has "yes" as located from 1 to 2.
+    item r3 of residuals has "r3" as residual_id from 1 to 2.
+    item r3 of residuals has "low" as severity from 1 to 2.
+    item r3 of residuals has "agent_declared" as source from 1 to 2.
+    item r3 of residuals has "Should a refund reset approval_count for a subsequent re-capture? The model currently leaves prior approvals intact." as statement from 1 to 2.
+    item r3 of residuals has "open" as status from 1 to 2.
+    item r3 of residuals has "product-decision" as tags from 1 to 2.
+    item s1 of criteria has "agent" as author from 1 to 2.
+    item s1 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s1 of criteria has "s1" as id from 1 to 2.
+    item s1 of criteria has "human" as intent_author from 1 to 2.
+    item s1 of criteria has "amount invariants hold across all transitions" as label from 1 to 2.
+    item s1 of criteria has "yes" as required from 1 to 2.
+    item s2 of criteria has "agent" as author from 1 to 2.
+    item s2 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s2 of criteria has "s2" as id from 1 to 2.
+    item s2 of criteria has "human" as intent_author from 1 to 2.
+    item s2 of criteria has "3ds/sca challenge blocks capture until completed" as label from 1 to 2.
+    item s2 of criteria has "yes" as required from 1 to 2.
+    item s3 of criteria has "agent" as author from 1 to 2.
+    item s3 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s3 of criteria has "s3" as id from 1 to 2.
+    item s3 of criteria has "human" as intent_author from 1 to 2.
+    item s3 of criteria has "high-risk orders require exactly 2 approvals" as label from 1 to 2.
+    item s3 of criteria has "yes" as required from 1 to 2.
+    item s4 of criteria has "agent" as author from 1 to 2.
+    item s4 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s4 of criteria has "s4" as id from 1 to 2.
+    item s4 of criteria has "human" as intent_author from 1 to 2.
+    item s4 of criteria has "both controls hold together (3ds completed and 2 approvals)" as label from 1 to 2.
+    item s4 of criteria has "yes" as required from 1 to 2.
+    item s5 of criteria has "agent" as author from 1 to 2.
+    item s5 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s5 of criteria has "s5" as id from 1 to 2.
+    item s5 of criteria has "human" as intent_author from 1 to 2.
+    item s5 of criteria has "formalization conforms to the stripe reference model" as label from 1 to 2.
+    item s5 of criteria has "yes" as required from 1 to 2.
+    item s6 of criteria has "agent" as author from 1 to 2.
+    item s6 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s6 of criteria has "s6" as id from 1 to 2.
+    item s6 of criteria has "human" as intent_author from 1 to 2.
+    item s6 of criteria has "governance: high-stakes reasoning + stripe conformance policies pass" as label from 1 to 2.
+    item s6 of criteria has "yes" as required from 1 to 2.
+    item s7 of criteria has "agent" as author from 1 to 2.
+    item s7 of criteria has "session-goal" as goal_id from 1 to 2.
+    item s7 of criteria has "s7" as id from 1 to 2.
+    item s7 of criteria has "human" as intent_author from 1 to 2.
+    item s7 of criteria has "python payment flow updated to match the proved model" as label from 1 to 2.
+    item s7 of criteria has "yes" as required from 1 to 2.
+    step 1 ends from 3 to 4.
+    step 2 comes after step 1 in its chain from 4 to 5.
+    step 2 comes after step 1 on its target from 4 to 5.
+    step 2 uses artifact a1 from 4 to 5.
+    step 2 ends from 5 to 6.
+    step 10 comes after step 1 in its chain from 6 to 7.
+    step 10 comes after step 2 in its chain from 6 to 7.
+    step 10 comes after step 1 on its target from 6 to 7.
+    step 10 comes after step 2 on its target from 6 to 7.
+    step 10 uses artifact a2 from 6 to 7.
+    step 10 ends from 7 to 8.
+    step 11 comes after step 1 in its chain from 8 to 9.
+    step 11 comes after step 2 in its chain from 8 to 9.
+    step 11 comes after step 10 in its chain from 8 to 9.
+    step 11 comes after step 1 on its target from 8 to 9.
+    step 11 comes after step 2 on its target from 8 to 9.
+    step 11 comes after step 10 on its target from 8 to 9.
+    step 11 uses artifact a3 from 8 to 9.
+    step 11 ends from 9 to 10.
+    step 12 comes after step 1 in its chain from 10 to 11.
+    step 12 comes after step 2 in its chain from 10 to 11.
+    step 12 comes after step 10 in its chain from 10 to 11.
+    step 12 comes after step 11 in its chain from 10 to 11.
+    step 12 comes after step 1 on its target from 10 to 11.
+    step 12 comes after step 2 on its target from 10 to 11.
+    step 12 comes after step 10 on its target from 10 to 11.
+    step 12 comes after step 11 on its target from 10 to 11.
+    step 12 uses artifact a4 from 10 to 11.
+    step 12 ends from 11 to 12.
+    step 13 comes after step 1 in its chain from 12 to 13.
+    step 13 comes after step 2 in its chain from 12 to 13.
+    step 13 comes after step 10 in its chain from 12 to 13.
+    step 13 comes after step 11 in its chain from 12 to 13.
+    step 13 comes after step 12 in its chain from 12 to 13.
+    step 13 comes after step 1 on its target from 12 to 13.
+    step 13 comes after step 2 on its target from 12 to 13.
+    step 13 comes after step 10 on its target from 12 to 13.
+    step 13 comes after step 11 on its target from 12 to 13.
+    step 13 comes after step 12 on its target from 12 to 13.
+    step 13 uses artifact a5 from 12 to 13.
+    step 13 ends from 13 to 14.
+    step 14 comes after step 1 in its chain from 14 to 15.
+    step 14 comes after step 2 in its chain from 14 to 15.
+    step 14 comes after step 10 in its chain from 14 to 15.
+    step 14 comes after step 11 in its chain from 14 to 15.
+    step 14 comes after step 12 in its chain from 14 to 15.
+    step 14 comes after step 13 in its chain from 14 to 15.
+    step 14 comes after step 1 on its target from 14 to 15.
+    step 14 comes after step 2 on its target from 14 to 15.
+    step 14 comes after step 10 on its target from 14 to 15.
+    step 14 comes after step 11 on its target from 14 to 15.
+    step 14 comes after step 12 on its target from 14 to 15.
+    step 14 comes after step 13 on its target from 14 to 15.
+    step 14 uses artifact a6 from 14 to 15.
+    step 14 ends from 15 to 16.
+    step 20 comes after step 1 in its chain from 16 to 17.
+    step 20 comes after step 2 in its chain from 16 to 17.
+    step 20 comes after step 10 in its chain from 16 to 17.
+    step 20 comes after step 11 in its chain from 16 to 17.
+    step 20 comes after step 12 in its chain from 16 to 17.
+    step 20 comes after step 13 in its chain from 16 to 17.
+    step 20 comes after step 14 in its chain from 16 to 17.
+    step 20 comes after step 1 on its target from 16 to 17.
+    step 20 comes after step 2 on its target from 16 to 17.
+    step 20 comes after step 10 on its target from 16 to 17.
+    step 20 comes after step 11 on its target from 16 to 17.
+    step 20 comes after step 12 on its target from 16 to 17.
+    step 20 comes after step 13 on its target from 16 to 17.
+    step 20 comes after step 14 on its target from 16 to 17.
+    step 20 uses artifact a7 from 16 to 17.
+    step 20 uses artifact a3 from 16 to 17.
+    step 20 ends from 17 to 18.
+    step 21 comes after step 1 in its chain from 18 to 19.
+    step 21 comes after step 2 in its chain from 18 to 19.
+    step 21 comes after step 10 in its chain from 18 to 19.
+    step 21 comes after step 11 in its chain from 18 to 19.
+    step 21 comes after step 12 in its chain from 18 to 19.
+    step 21 comes after step 13 in its chain from 18 to 19.
+    step 21 comes after step 14 in its chain from 18 to 19.
+    step 21 comes after step 20 in its chain from 18 to 19.
+    step 21 comes after step 1 on its target from 18 to 19.
+    step 21 comes after step 2 on its target from 18 to 19.
+    step 21 comes after step 10 on its target from 18 to 19.
+    step 21 comes after step 11 on its target from 18 to 19.
+    step 21 comes after step 12 on its target from 18 to 19.
+    step 21 comes after step 13 on its target from 18 to 19.
+    step 21 comes after step 14 on its target from 18 to 19.
+    step 21 comes after step 20 on its target from 18 to 19.
+    step 21 uses artifact a8 from 18 to 19.
+    step 21 ends from 19 to 20.
+    step 22 comes after step 1 in its chain from 20 to 21.
+    step 22 comes after step 2 in its chain from 20 to 21.
+    step 22 comes after step 10 in its chain from 20 to 21.
+    step 22 comes after step 11 in its chain from 20 to 21.
+    step 22 comes after step 12 in its chain from 20 to 21.
+    step 22 comes after step 13 in its chain from 20 to 21.
+    step 22 comes after step 14 in its chain from 20 to 21.
+    step 22 comes after step 20 in its chain from 20 to 21.
+    step 22 comes after step 21 in its chain from 20 to 21.
+    step 22 comes after step 1 on its target from 20 to 21.
+    step 22 comes after step 2 on its target from 20 to 21.
+    step 22 comes after step 10 on its target from 20 to 21.
+    step 22 comes after step 11 on its target from 20 to 21.
+    step 22 comes after step 12 on its target from 20 to 21.
+    step 22 comes after step 13 on its target from 20 to 21.
+    step 22 comes after step 14 on its target from 20 to 21.
+    step 22 comes after step 20 on its target from 20 to 21.
+    step 22 comes after step 21 on its target from 20 to 21.
+    step 22 uses artifact a9 from 20 to 21.
+    step 22 ends from 21 to 22.
+    step 23 comes after step 1 in its chain from 22 to 23.
+    step 23 comes after step 2 in its chain from 22 to 23.
+    step 23 comes after step 10 in its chain from 22 to 23.
+    step 23 comes after step 11 in its chain from 22 to 23.
+    step 23 comes after step 12 in its chain from 22 to 23.
+    step 23 comes after step 13 in its chain from 22 to 23.
+    step 23 comes after step 14 in its chain from 22 to 23.
+    step 23 comes after step 20 in its chain from 22 to 23.
+    step 23 comes after step 1 on its target from 22 to 23.
+    step 23 comes after step 2 on its target from 22 to 23.
+    step 23 comes after step 10 on its target from 22 to 23.
+    step 23 comes after step 11 on its target from 22 to 23.
+    step 23 comes after step 12 on its target from 22 to 23.
+    step 23 comes after step 13 on its target from 22 to 23.
+    step 23 comes after step 14 on its target from 22 to 23.
+    step 23 comes after step 20 on its target from 22 to 23.
+    step 23 comes after step 21 on its target from 22 to 23.
+    step 23 comes after step 22 on its target from 22 to 23.
+    step 23 uses artifact a8 from 22 to 23.
+    step 23 ends from 23 to 24.
+    step 24 comes after step 1 in its chain from 24 to 25.
+    step 24 comes after step 2 in its chain from 24 to 25.
+    step 24 comes after step 10 in its chain from 24 to 25.
+    step 24 comes after step 11 in its chain from 24 to 25.
+    step 24 comes after step 12 in its chain from 24 to 25.
+    step 24 comes after step 13 in its chain from 24 to 25.
+    step 24 comes after step 14 in its chain from 24 to 25.
+    step 24 comes after step 20 in its chain from 24 to 25.
+    step 24 comes after step 23 in its chain from 24 to 25.
+    step 24 comes after step 1 on its target from 24 to 25.
+    step 24 comes after step 2 on its target from 24 to 25.
+    step 24 comes after step 10 on its target from 24 to 25.
+    step 24 comes after step 11 on its target from 24 to 25.
+    step 24 comes after step 12 on its target from 24 to 25.
+    step 24 comes after step 13 on its target from 24 to 25.
+    step 24 comes after step 14 on its target from 24 to 25.
+    step 24 comes after step 20 on its target from 24 to 25.
+    step 24 comes after step 21 on its target from 24 to 25.
+    step 24 comes after step 22 on its target from 24 to 25.
+    step 24 comes after step 23 on its target from 24 to 25.
+    step 24 uses artifact a11 from 24 to 25.
+    step 24 ends from 25 to 26.
+    step 25 comes after step 1 in its chain from 26 to 27.
+    step 25 comes after step 2 in its chain from 26 to 27.
+    step 25 comes after step 10 in its chain from 26 to 27.
+    step 25 comes after step 11 in its chain from 26 to 27.
+    step 25 comes after step 12 in its chain from 26 to 27.
+    step 25 comes after step 13 in its chain from 26 to 27.
+    step 25 comes after step 14 in its chain from 26 to 27.
+    step 25 comes after step 20 in its chain from 26 to 27.
+    step 25 comes after step 1 on its target from 26 to 27.
+    step 25 comes after step 2 on its target from 26 to 27.
+    step 25 comes after step 10 on its target from 26 to 27.
+    step 25 comes after step 11 on its target from 26 to 27.
+    step 25 comes after step 12 on its target from 26 to 27.
+    step 25 comes after step 13 on its target from 26 to 27.
+    step 25 comes after step 14 on its target from 26 to 27.
+    step 25 comes after step 20 on its target from 26 to 27.
+    step 25 comes after step 21 on its target from 26 to 27.
+    step 25 comes after step 22 on its target from 26 to 27.
+    step 25 comes after step 23 on its target from 26 to 27.
+    step 25 comes after step 24 on its target from 26 to 27.
+    step 25 uses artifact a8 from 26 to 27.
+    step 25 ends from 27 to 28.
+    step 26 comes after step 1 in its chain from 28 to 29.
+    step 26 comes after step 2 in its chain from 28 to 29.
+    step 26 comes after step 10 in its chain from 28 to 29.
+    step 26 comes after step 11 in its chain from 28 to 29.
+    step 26 comes after step 12 in its chain from 28 to 29.
+    step 26 comes after step 13 in its chain from 28 to 29.
+    step 26 comes after step 14 in its chain from 28 to 29.
+    step 26 comes after step 20 in its chain from 28 to 29.
+    step 26 comes after step 25 in its chain from 28 to 29.
+    step 26 comes after step 1 on its target from 28 to 29.
+    step 26 comes after step 2 on its target from 28 to 29.
+    step 26 comes after step 10 on its target from 28 to 29.
+    step 26 comes after step 11 on its target from 28 to 29.
+    step 26 comes after step 12 on its target from 28 to 29.
+    step 26 comes after step 13 on its target from 28 to 29.
+    step 26 comes after step 14 on its target from 28 to 29.
+    step 26 comes after step 20 on its target from 28 to 29.
+    step 26 comes after step 21 on its target from 28 to 29.
+    step 26 comes after step 22 on its target from 28 to 29.
+    step 26 comes after step 23 on its target from 28 to 29.
+    step 26 comes after step 24 on its target from 28 to 29.
+    step 26 comes after step 25 on its target from 28 to 29.
+    step 26 uses artifact a13 from 28 to 29.
+    step 26 ends from 29 to 30.
+    step 27 comes after step 1 in its chain from 30 to 31.
+    step 27 comes after step 2 in its chain from 30 to 31.
+    step 27 comes after step 10 in its chain from 30 to 31.
+    step 27 comes after step 11 in its chain from 30 to 31.
+    step 27 comes after step 12 in its chain from 30 to 31.
+    step 27 comes after step 13 in its chain from 30 to 31.
+    step 27 comes after step 14 in its chain from 30 to 31.
+    step 27 comes after step 20 in its chain from 30 to 31.
+    step 27 comes after step 1 on its target from 30 to 31.
+    step 27 comes after step 2 on its target from 30 to 31.
+    step 27 comes after step 10 on its target from 30 to 31.
+    step 27 comes after step 11 on its target from 30 to 31.
+    step 27 comes after step 12 on its target from 30 to 31.
+    step 27 comes after step 13 on its target from 30 to 31.
+    step 27 comes after step 14 on its target from 30 to 31.
+    step 27 comes after step 20 on its target from 30 to 31.
+    step 27 comes after step 21 on its target from 30 to 31.
+    step 27 comes after step 22 on its target from 30 to 31.
+    step 27 comes after step 23 on its target from 30 to 31.
+    step 27 comes after step 24 on its target from 30 to 31.
+    step 27 comes after step 25 on its target from 30 to 31.
+    step 27 comes after step 26 on its target from 30 to 31.
+    step 27 uses artifact a8 from 30 to 31.
+    step 27 ends from 31 to 32.
+    step 28 comes after step 1 in its chain from 32 to 33.
+    step 28 comes after step 2 in its chain from 32 to 33.
+    step 28 comes after step 10 in its chain from 32 to 33.
+    step 28 comes after step 11 in its chain from 32 to 33.
+    step 28 comes after step 12 in its chain from 32 to 33.
+    step 28 comes after step 13 in its chain from 32 to 33.
+    step 28 comes after step 14 in its chain from 32 to 33.
+    step 28 comes after step 20 in its chain from 32 to 33.
+    step 28 comes after step 27 in its chain from 32 to 33.
+    step 28 comes after step 1 on its target from 32 to 33.
+    step 28 comes after step 2 on its target from 32 to 33.
+    step 28 comes after step 10 on its target from 32 to 33.
+    step 28 comes after step 11 on its target from 32 to 33.
+    step 28 comes after step 12 on its target from 32 to 33.
+    step 28 comes after step 13 on its target from 32 to 33.
+    step 28 comes after step 14 on its target from 32 to 33.
+    step 28 comes after step 20 on its target from 32 to 33.
+    step 28 comes after step 21 on its target from 32 to 33.
+    step 28 comes after step 22 on its target from 32 to 33.
+    step 28 comes after step 23 on its target from 32 to 33.
+    step 28 comes after step 24 on its target from 32 to 33.
+    step 28 comes after step 25 on its target from 32 to 33.
+    step 28 comes after step 26 on its target from 32 to 33.
+    step 28 comes after step 27 on its target from 32 to 33.
+    step 28 uses artifact a15 from 32 to 33.
+    step 28 ends from 33 to 34.
+    step 30 comes after step 1 in its chain from 34 to 35.
+    step 30 comes after step 2 in its chain from 34 to 35.
+    step 30 comes after step 10 in its chain from 34 to 35.
+    step 30 comes after step 11 in its chain from 34 to 35.
+    step 30 comes after step 12 in its chain from 34 to 35.
+    step 30 comes after step 13 in its chain from 34 to 35.
+    step 30 comes after step 14 in its chain from 34 to 35.
+    step 30 comes after step 20 in its chain from 34 to 35.
+    step 30 comes after step 1 on its target from 34 to 35.
+    step 30 comes after step 2 on its target from 34 to 35.
+    step 30 comes after step 10 on its target from 34 to 35.
+    step 30 comes after step 11 on its target from 34 to 35.
+    step 30 comes after step 12 on its target from 34 to 35.
+    step 30 comes after step 13 on its target from 34 to 35.
+    step 30 comes after step 14 on its target from 34 to 35.
+    step 30 comes after step 20 on its target from 34 to 35.
+    step 30 comes after step 21 on its target from 34 to 35.
+    step 30 comes after step 22 on its target from 34 to 35.
+    step 30 comes after step 23 on its target from 34 to 35.
+    step 30 comes after step 24 on its target from 34 to 35.
+    step 30 comes after step 25 on its target from 34 to 35.
+    step 30 comes after step 26 on its target from 34 to 35.
+    step 30 comes after step 27 on its target from 34 to 35.
+    step 30 comes after step 28 on its target from 34 to 35.
+    step 30 uses artifact a8 from 34 to 35.
+    step 30 ends from 35 to 36.
+    step 31 comes after step 1 in its chain from 36 to 37.
+    step 31 comes after step 2 in its chain from 36 to 37.
+    step 31 comes after step 10 in its chain from 36 to 37.
+    step 31 comes after step 11 in its chain from 36 to 37.
+    step 31 comes after step 12 in its chain from 36 to 37.
+    step 31 comes after step 13 in its chain from 36 to 37.
+    step 31 comes after step 14 in its chain from 36 to 37.
+    step 31 comes after step 20 in its chain from 36 to 37.
+    step 31 comes after step 30 in its chain from 36 to 37.
+    step 31 comes after step 1 on its target from 36 to 37.
+    step 31 comes after step 2 on its target from 36 to 37.
+    step 31 comes after step 10 on its target from 36 to 37.
+    step 31 comes after step 11 on its target from 36 to 37.
+    step 31 comes after step 12 on its target from 36 to 37.
+    step 31 comes after step 13 on its target from 36 to 37.
+    step 31 comes after step 14 on its target from 36 to 37.
+    step 31 comes after step 20 on its target from 36 to 37.
+    step 31 comes after step 21 on its target from 36 to 37.
+    step 31 comes after step 22 on its target from 36 to 37.
+    step 31 comes after step 23 on its target from 36 to 37.
+    step 31 comes after step 24 on its target from 36 to 37.
+    step 31 comes after step 25 on its target from 36 to 37.
+    step 31 comes after step 26 on its target from 36 to 37.
+    step 31 comes after step 27 on its target from 36 to 37.
+    step 31 comes after step 28 on its target from 36 to 37.
+    step 31 comes after step 30 on its target from 36 to 37.
+    step 31 uses artifact a17 from 36 to 37.
+    step 31 ends from 37 to 38.
+    step 32 comes after step 1 in its chain from 38 to 39.
+    step 32 comes after step 2 in its chain from 38 to 39.
+    step 32 comes after step 10 in its chain from 38 to 39.
+    step 32 comes after step 11 in its chain from 38 to 39.
+    step 32 comes after step 12 in its chain from 38 to 39.
+    step 32 comes after step 13 in its chain from 38 to 39.
+    step 32 comes after step 14 in its chain from 38 to 39.
+    step 32 comes after step 20 in its chain from 38 to 39.
+    step 32 comes after step 1 on its target from 38 to 39.
+    step 32 comes after step 2 on its target from 38 to 39.
+    step 32 comes after step 10 on its target from 38 to 39.
+    step 32 comes after step 11 on its target from 38 to 39.
+    step 32 comes after step 12 on its target from 38 to 39.
+    step 32 comes after step 13 on its target from 38 to 39.
+    step 32 comes after step 14 on its target from 38 to 39.
+    step 32 comes after step 20 on its target from 38 to 39.
+    step 32 comes after step 21 on its target from 38 to 39.
+    step 32 comes after step 22 on its target from 38 to 39.
+    step 32 comes after step 23 on its target from 38 to 39.
+    step 32 comes after step 24 on its target from 38 to 39.
+    step 32 comes after step 25 on its target from 38 to 39.
+    step 32 comes after step 26 on its target from 38 to 39.
+    step 32 comes after step 27 on its target from 38 to 39.
+    step 32 comes after step 28 on its target from 38 to 39.
+    step 32 comes after step 30 on its target from 38 to 39.
+    step 32 comes after step 31 on its target from 38 to 39.
+    step 32 uses artifact a8 from 38 to 39.
+    step 32 ends from 39 to 40.
+    step 33 comes after step 1 in its chain from 40 to 41.
+    step 33 comes after step 2 in its chain from 40 to 41.
+    step 33 comes after step 10 in its chain from 40 to 41.
+    step 33 comes after step 11 in its chain from 40 to 41.
+    step 33 comes after step 12 in its chain from 40 to 41.
+    step 33 comes after step 13 in its chain from 40 to 41.
+    step 33 comes after step 14 in its chain from 40 to 41.
+    step 33 comes after step 20 in its chain from 40 to 41.
+    step 33 comes after step 32 in its chain from 40 to 41.
+    step 33 comes after step 1 on its target from 40 to 41.
+    step 33 comes after step 2 on its target from 40 to 41.
+    step 33 comes after step 10 on its target from 40 to 41.
+    step 33 comes after step 11 on its target from 40 to 41.
+    step 33 comes after step 12 on its target from 40 to 41.
+    step 33 comes after step 13 on its target from 40 to 41.
+    step 33 comes after step 14 on its target from 40 to 41.
+    step 33 comes after step 20 on its target from 40 to 41.
+    step 33 comes after step 21 on its target from 40 to 41.
+    step 33 comes after step 22 on its target from 40 to 41.
+    step 33 comes after step 23 on its target from 40 to 41.
+    step 33 comes after step 24 on its target from 40 to 41.
+    step 33 comes after step 25 on its target from 40 to 41.
+    step 33 comes after step 26 on its target from 40 to 41.
+    step 33 comes after step 27 on its target from 40 to 41.
+    step 33 comes after step 28 on its target from 40 to 41.
+    step 33 comes after step 30 on its target from 40 to 41.
+    step 33 comes after step 31 on its target from 40 to 41.
+    step 33 comes after step 32 on its target from 40 to 41.
+    step 33 uses artifact a22 from 40 to 41.
+    step 33 ends from 41 to 42.
+    step 40 comes after step 1 in its chain from 42 to 43.
+    step 40 comes after step 2 in its chain from 42 to 43.
+    step 40 comes after step 10 in its chain from 42 to 43.
+    step 40 comes after step 11 in its chain from 42 to 43.
+    step 40 comes after step 12 in its chain from 42 to 43.
+    step 40 comes after step 13 in its chain from 42 to 43.
+    step 40 comes after step 14 in its chain from 42 to 43.
+    step 40 comes after step 20 in its chain from 42 to 43.
+    step 40 comes after step 21 in its chain from 42 to 43.
+    step 40 comes after step 22 in its chain from 42 to 43.
+    step 40 comes after step 27 in its chain from 42 to 43.
+    step 40 comes after step 28 in its chain from 42 to 43.
+    step 40 comes after step 32 in its chain from 42 to 43.
+    step 40 comes after step 33 in its chain from 42 to 43.
+    step 40 comes after step 1 on its target from 42 to 43.
+    step 40 comes after step 2 on its target from 42 to 43.
+    step 40 comes after step 10 on its target from 42 to 43.
+    step 40 comes after step 11 on its target from 42 to 43.
+    step 40 comes after step 12 on its target from 42 to 43.
+    step 40 comes after step 13 on its target from 42 to 43.
+    step 40 comes after step 14 on its target from 42 to 43.
+    step 40 comes after step 20 on its target from 42 to 43.
+    step 40 comes after step 21 on its target from 42 to 43.
+    step 40 comes after step 22 on its target from 42 to 43.
+    step 40 comes after step 23 on its target from 42 to 43.
+    step 40 comes after step 24 on its target from 42 to 43.
+    step 40 comes after step 25 on its target from 42 to 43.
+    step 40 comes after step 26 on its target from 42 to 43.
+    step 40 comes after step 27 on its target from 42 to 43.
+    step 40 comes after step 28 on its target from 42 to 43.
+    step 40 comes after step 30 on its target from 42 to 43.
+    step 40 comes after step 31 on its target from 42 to 43.
+    step 40 comes after step 32 on its target from 42 to 43.
+    step 40 comes after step 33 on its target from 42 to 43.
+    step 40 uses artifact a8 from 42 to 43.
+    step 40 uses artifact a10 from 42 to 43.
+    step 40 uses artifact a16 from 42 to 43.
+    step 40 uses artifact a23 from 42 to 43.
+    step 40 ends from 43 to 44.
+    step 41 comes after step 1 in its chain from 44 to 45.
+    step 41 comes after step 2 in its chain from 44 to 45.
+    step 41 comes after step 10 in its chain from 44 to 45.
+    step 41 comes after step 11 in its chain from 44 to 45.
+    step 41 comes after step 12 in its chain from 44 to 45.
+    step 41 comes after step 13 in its chain from 44 to 45.
+    step 41 comes after step 14 in its chain from 44 to 45.
+    step 41 comes after step 20 in its chain from 44 to 45.
+    step 41 comes after step 21 in its chain from 44 to 45.
+    step 41 comes after step 22 in its chain from 44 to 45.
+    step 41 comes after step 27 in its chain from 44 to 45.
+    step 41 comes after step 28 in its chain from 44 to 45.
+    step 41 comes after step 30 in its chain from 44 to 45.
+    step 41 comes after step 31 in its chain from 44 to 45.
+    step 41 comes after step 32 in its chain from 44 to 45.
+    step 41 comes after step 33 in its chain from 44 to 45.
+    step 41 comes after step 40 in its chain from 44 to 45.
+    step 41 comes after step 1 on its target from 44 to 45.
+    step 41 comes after step 2 on its target from 44 to 45.
+    step 41 comes after step 10 on its target from 44 to 45.
+    step 41 comes after step 11 on its target from 44 to 45.
+    step 41 comes after step 12 on its target from 44 to 45.
+    step 41 comes after step 13 on its target from 44 to 45.
+    step 41 comes after step 14 on its target from 44 to 45.
+    step 41 comes after step 20 on its target from 44 to 45.
+    step 41 comes after step 21 on its target from 44 to 45.
+    step 41 comes after step 22 on its target from 44 to 45.
+    step 41 comes after step 23 on its target from 44 to 45.
+    step 41 comes after step 24 on its target from 44 to 45.
+    step 41 comes after step 25 on its target from 44 to 45.
+    step 41 comes after step 26 on its target from 44 to 45.
+    step 41 comes after step 27 on its target from 44 to 45.
+    step 41 comes after step 28 on its target from 44 to 45.
+    step 41 comes after step 30 on its target from 44 to 45.
+    step 41 comes after step 31 on its target from 44 to 45.
+    step 41 comes after step 32 on its target from 44 to 45.
+    step 41 comes after step 33 on its target from 44 to 45.
+    step 41 comes after step 40 on its target from 44 to 45.
+    step 41 uses artifact a18 from 44 to 45.
+    step 41 uses artifact a19 from 44 to 45.
+    step 41 ends from 45 to 46.
+    step 42 is a GitCommit from 46 to 47.
+    step 42 comes after step 1 in its chain from 46 to 47.
+    step 42 comes after step 2 in its chain from 46 to 47.
+    step 42 comes after step 10 in its chain from 46 to 47.
+    step 42 comes after step 11 in its chain from 46 to 47.
+    step 42 comes after step 12 in its chain from 46 to 47.
+    step 42 comes after step 13 in its chain from 46 to 47.
+    step 42 comes after step 14 in its chain from 46 to 47.
+    step 42 comes after step 20 in its chain from 46 to 47.
+    step 42 comes after step 21 in its chain from 46 to 47.
+    step 42 comes after step 22 in its chain from 46 to 47.
+    step 42 comes after step 27 in its chain from 46 to 47.
+    step 42 comes after step 28 in its chain from 46 to 47.
+    step 42 comes after step 30 in its chain from 46 to 47.
+    step 42 comes after step 31 in its chain from 46 to 47.
+    step 42 comes after step 32 in its chain from 46 to 47.
+    step 42 comes after step 33 in its chain from 46 to 47.
+    step 42 comes after step 40 in its chain from 46 to 47.
+    step 42 comes after step 41 in its chain from 46 to 47.
+    step 42 comes after step 1 on its target from 46 to 47.
+    step 42 comes after step 2 on its target from 46 to 47.
+    step 42 comes after step 10 on its target from 46 to 47.
+    step 42 comes after step 11 on its target from 46 to 47.
+    step 42 comes after step 12 on its target from 46 to 47.
+    step 42 comes after step 13 on its target from 46 to 47.
+    step 42 comes after step 14 on its target from 46 to 47.
+    step 42 comes after step 20 on its target from 46 to 47.
+    step 42 comes after step 21 on its target from 46 to 47.
+    step 42 comes after step 22 on its target from 46 to 47.
+    step 42 comes after step 23 on its target from 46 to 47.
+    step 42 comes after step 24 on its target from 46 to 47.
+    step 42 comes after step 25 on its target from 46 to 47.
+    step 42 comes after step 26 on its target from 46 to 47.
+    step 42 comes after step 27 on its target from 46 to 47.
+    step 42 comes after step 28 on its target from 46 to 47.
+    step 42 comes after step 30 on its target from 46 to 47.
+    step 42 comes after step 31 on its target from 46 to 47.
+    step 42 comes after step 32 on its target from 46 to 47.
+    step 42 comes after step 33 on its target from 46 to 47.
+    step 42 comes after step 40 on its target from 46 to 47.
+    step 42 comes after step 41 on its target from 46 to 47.
+    step 42 uses artifact a20 from 46 to 47.
+    step 42 ends from 47 to 48.
+    the session ends from 48 to 49.

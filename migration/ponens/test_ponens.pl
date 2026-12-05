@@ -56,14 +56,14 @@ policy(Id, Formula, P) :-
 test(law_of_a_comes_before_policy, [nondet]) :-
     policy("tested_first", "G(Deploy → P(tested ∧ validated))", P),
     twin_text(t, [P], [], twin(Text, [E])),
-    sub_atom(Text, _, _, _, 'step a step meets "an earlier step shows tested and shows validated" at a time if'),
-    sub_atom(Text, _, _, _, 'when step a step ends\n    and step the step was a Deploy\n    and it is not the case that step the step meets "an earlier step shows tested and shows validated"\nthen the policy tested_first is broken at step the step.'),
+    sub_atom(Text, _, _, _, 'step S1 meets "an earlier step shows tested and shows validated" at a time if'),
+    sub_atom(Text, _, _, _, 'when step S1 ends\n    and step S1 was a Deploy\n    and it is not the case that step S1 meets "an earlier step shows tested and shows validated"\nthen the policy tested_first is broken at step S1.'),
     E.verdict == encoded.
 
 test(forward_looking_policy_waits_for_the_end, [nondet]) :-
     policy("verify_after", "G(Formalize → F(Verify))", P),
     twin_text(t, [P], [], twin(Text, _)),
-    sub_atom(Text, _, _, _, 'when the session ends\n    and step a step has ended').
+    sub_atom(Text, _, _, _, 'when the session ends\n    and step S1 has ended').
 
 test(unreadable_formula_is_residue) :-
     policy("two_person", "G(EditFile → P(UserApproval ∧ approver_2 ≠ approver_1))", P),

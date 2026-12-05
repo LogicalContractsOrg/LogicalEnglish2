@@ -7,16 +7,16 @@
     written back as a Ponens policy: the law is the policy's violation, its
     named conditions the sub-formulas.
 
-      - `when step a step ends and <conditions> then the policy P is broken at
-        step the step`, and the same law on `the session ends` with `step a
-        step has ended`, is `G(φ)` with φ the condition the law's
+      - `when step S1 ends and <conditions> then the policy P is broken at
+        step S1`, and the same law on `the session ends` with `step S1 has
+        ended`, is `G(φ)` with φ the condition the law's
         conditions break: `G(T → C)` when the last condition is a negation
         (`it is not the case that C`) and others come before it, `G(C)` when
         it stands alone, `G(¬(…))` when none is negated.
       - `when the session ends and <conditions> then the policy P is broken`
         is a formula about the whole trace.
       - A named condition is the formula of its rules: two rules an `∨`;
-        `step a second step has ended and the second step < the step and …`
+        `step S2 has ended and S2 < S1 and …`
         a `P(…)`; `>=` an `F(…)`; `is in the chain of` a `P_chain(…)`;
         `shares a target with` a `P_target(…)`; the gap of `S_last` its
         right side.
@@ -241,8 +241,8 @@ temporal(_, _, _, _, _, Rest, raw(T)) :- term_string(Rest, T).
 negate(not(X), X) :- !.
 negate(X, not(X)).
 
-%   The formula a step between two others meets (`step a step meets N with
-%   step an other step`, a third step between them).
+%   The formula a step between two others meets (`step S1 meets N with
+%   step S2`, a third step S3 between them).
 between_formula(Terms, Name, F) :-
     (   member(l_int(holds(meets_with(_, N, _), _), Body), Terms), N == Name
     ->  include([C]>>( C = holds(has_ended(_), _) -> fail ; \+ compound_cmp(C) ), Body, B1),

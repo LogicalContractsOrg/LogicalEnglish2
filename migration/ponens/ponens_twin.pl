@@ -227,8 +227,67 @@ twin_text(Pack, Policies, Traces, twin(Text, Ledger)) :-
     atomic_list_concat([Laws, Used], '\n', Used2),
     declarations(Used2, Decls),
     pack_kb_name(Pack, KB),
+    readable_ids(Laws, Laws1),
+    readable_ids(PolicyText, PolicyText1),
     format(atom(Text), '~w~n~nthe target language is: lps.~n~nthe maximum time is ~w.~n~n~w~nthe knowledge base ~w includes:~n~n~w~n~w~n~w',
-           [Header, MaxT, Decls, KB, Laws, PolicyText, ScenText]).
+           [Header, MaxT, Decls, KB, Laws1, PolicyText1, ScenText]).
+
+/*  The rules name their steps S1, S2, S3, not `a step`, `the second step`.
+    Each template of a step starts with the word `step`, so that a scenario
+    reads `step 3 was a Deploy`; with a variable written as a phrase, a rule
+    read `step a step was a Deploy`, `step the second step has ended`. An id
+    (a short name in capitals, LE's language.md §6.1) reads `step S1 was a
+    Deploy`, `S2 < S1`. The same for the kind (K), a file (F) and the
+    artifacts (X, Y, Z: the scenarios name artifacts a1, a2, …, and A1
+    beside a1 would read as the same thing). The text is rewritten after it
+    is written, outside quotes and comments, so that the rules that write
+    it, the probes that keep the recording laws a scenario needs and the
+    declarations are unchanged. The way back (ponens_writer.pl) reads the
+    program's LPS terms, where the names are gone. */
+readable_ids(Text0, Text) :-
+    atomic_list_concat(Lines0, '\n', Text0),
+    maplist(readable_line, Lines0, Lines),
+    atomic_list_concat(Lines, '\n', Text).
+
+readable_line(L0, L) :-
+    (   sub_atom(L0, B, _, _, '%'), sub_atom(L0, 0, B, _, Pre), normalize_space(atom(''), Pre)
+    ->  L = L0                                       % a comment line
+    ;   atomic_list_concat(Parts0, '"', L0),
+        readable_parts(Parts0, outside, Parts),
+        atomic_list_concat(Parts, '"', L)
+    ).
+
+readable_parts([], _, []).
+readable_parts([P0|Ps0], outside, [P|Ps]) :- !,
+    foldl(readable_id, [ 'a second step'-'S2', 'the second step'-'S2',
+                         'a third step'-'S3', 'the third step'-'S3',
+                         'an other step'-'S2', 'the other step'-'S2',
+                         'a step'-'S1', 'the step'-'S1',
+                         'an other artifact'-'Y', 'the other artifact'-'Y',
+                         'a third artifact'-'Z', 'the third artifact'-'Z',
+                         'an artifact'-'X', 'the artifact'-'X',
+                         'a a kind'-'a K', 'a the kind'-'a K',
+                         'a file'-'F', 'the file'-'F' ], P0, P),
+    readable_parts(Ps0, inside, Ps).
+readable_parts([P|Ps0], inside, [P|Ps]) :-
+    readable_parts(Ps0, outside, Ps).
+
+%   Old as whole words only: `the step` and not `the steps`.
+readable_id(Old-New, In, Out) :-
+    atomic_list_concat(Parts, Old, In),
+    join_words(Parts, Old, New, Out).
+
+join_words([P], _, _, P) :- !.
+join_words([P1, P2|Ps], Old, New, Out) :-
+    (   ( sub_atom(P1, _, 1, 0, C1) -> \+ word_char(C1) ; true ),
+        ( sub_atom(P2, 0, 1, _, C2) -> \+ word_char(C2) ; true )
+    ->  Sep = New
+    ;   Sep = Old
+    ),
+    join_words([P2|Ps], Old, New, Rest),
+    atomic_list_concat([P1, Sep, Rest], Out).
+
+word_char(C) :- char_type(C, alnum) ; C == '_'.
 
 pack_kb_name(Pack, KB) :-
     atomic_list_concat(Ws, '-', Pack), atomic_list_concat(Ws, ' ', KB).
