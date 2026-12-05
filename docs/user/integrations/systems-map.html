@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rule Systems Map</title>
-<meta name="description" content="The twenty-one rule systems that Logical English reads, and the ideas they share: an interactive map with links to the guide of each system.">
+<meta name="description" content="The twenty-two rule systems that Logical English and LPS read, and the ideas they share: an interactive map with links to the guide of each system.">
 <style>
 :root {
     --bg0: #0b1530; --bg1: #13244d; --ink: #e8eefb; --muted: #9fb0d0; --faint: #5d6f96;
@@ -113,8 +113,8 @@ svg#map.dragging { cursor: grabbing; }
 </head>
 <body>
 <header>
-    <h1>Twenty-one rule systems, one readable language
-        <small>Each dot is a system that Logical English reads. Each amber star is an idea that the systems share.</small></h1>
+    <h1>Twenty-two rule systems, one readable language
+        <small>Each dot is a system that Logical English or LPS reads. Each amber star is an idea that the systems share.</small></h1>
     <div class="spacer"></div>
     <div class="seg" role="group" aria-label="View">
         <button id="vMap" aria-pressed="true">Map</button>
@@ -498,6 +498,37 @@ const SYSTEMS = [
    "parties": [
     2,
     "agents with roles: addresser, addressee, beneficiary"
+   ]
+  }
+ },
+ {
+  "id": "pddl",
+  "name": "PDDL",
+  "short": "PDDL",
+  "fam": "legal",
+  "blurb": "The Planning Domain Definition Language of automated planning: actions with what each needs and what each changes, and a problem with a first state and a goal.",
+  "paradigm": "A planning domain and a problem",
+  "dir": "into-lps",
+  "target": "LPS (runs in LPS2; read by LPS2 itself, not through Logical English)",
+  "checked": "a separate PDDL plan simulator that reads the PDDL, not the translation: 14 of 14 example problems get a plan, and the simulator accepts all 14; the 12 with a known shortest plan get it (and A* search must find it, as a test)",
+  "answers": 14,
+  "guide": "https://lps2.logicalcontracts.com/docs/user/integrations/pddl",
+  "open": "https://lps2.logicalcontracts.com/ide?example=planning/blocks-p1.pddl",
+  "video": null,
+  "private": null,
+  "tests": "the goal of each problem; each plan is replayed by the simulator",
+  "f": {
+   "events": [
+    2,
+    "each action is a causal law: what it starts and what it ends"
+   ],
+   "unknown": [
+    1,
+    "negative preconditions and goals; or, exists, forall become denials and conditions"
+   ],
+   "types": [
+    1,
+    "typed objects become timeless facts; a typed parameter becomes a denial"
    ]
   }
  },
@@ -1421,7 +1452,7 @@ function select(n) {
           </div>
           <dl class="facts">
             <dt>Kind</dt><dd>${esc(s.paradigm)}</dd>
-            <dt>Direction</dt><dd>${s.dir === 'both' ? 'Both ways: into Logical English, and back' : 'Into Logical English'}</dd>
+            <dt>Direction</dt><dd>${s.dir === 'both' ? 'Both ways: into Logical English, and back' : s.dir === 'into-lps' ? 'Into LPS, in one direction only' : 'Into Logical English'}</dd>
             <dt>Twin in</dt><dd>${esc(s.target)}</dd>
             <dt>Checked against</dt><dd>${esc(s.checked)}</dd>
             ${s.tests ? `<dt>Its tests</dt><dd>${esc(s.tests)}</dd>` : ''}

@@ -1,4 +1,4 @@
-# The Migration Gallery: twenty-one systems, and how each twin was checked
+# The Migration Gallery: twenty-two systems, and how each twin was checked
 
 *Kind: gallery · Audience: anyone deciding whether Logical English can read their rules · Status: current (2026-11-24)*
 
@@ -9,7 +9,7 @@ tests of the other system, written as *scenarios*. A scenario is a set of facts,
 together with the answers that the other system gives. When you run the scenarios,
 you check the twin against the other system.
 
-This page lists the twenty-one systems that the translators read. For each system, the
+This page lists the twenty-two systems that the translators read. For each system, the
 page tells what the twin was checked against, and the result. When we can run the
 engine of the other system, the twin is checked against that engine. For some
 systems, there is no engine that we can run. Then the page tells what the twin was
@@ -21,7 +21,7 @@ licence of the other system does not let us publish the twin, the page tells you
 Then the video shows the twin when it runs.
 
 The [map of the systems](/docs/user/integrations/systems-map.html) shows the
-twenty-one systems and the ideas that they share, for example exceptions, decision
+twenty-two systems and the ideas that they share, for example exceptions, decision
 tables and obligations. Click a system on the map to see its ideas and its result,
 with links to its guide and to a twin.
 
@@ -31,20 +31,21 @@ owners.
 
 ## Contents
 
-- [The Migration Gallery: twenty-one systems, and how each twin was checked](#the-migration-gallery-twenty-one-systems-and-how-each-twin-was-checked)
+- [The Migration Gallery: twenty-two systems, and how each twin was checked](#the-migration-gallery-twenty-two-systems-and-how-each-twin-was-checked)
   - [Contents](#contents)
-  - [The twenty-one systems](#the-twenty-one-systems)
+  - [The twenty-two systems](#the-twenty-two-systems)
   - [How to read the results](#how-to-read-the-results)
   - [Try one in two minutes](#try-one-in-two-minutes)
   - [A free twin of your own program](#a-free-twin-of-your-own-program)
   - [See also](#see-also)
 
-## The twenty-one systems
+## The twenty-two systems
 
 "Both ways" means that the editor can also write a Logical English program back in
 the format of the other system. *LE for LPS* is Logical English for programs that act
 over time, for example contracts. LE for LPS runs in the sister editor, LPS2 (Logic
-Production Systems 2).
+Production Systems 2). LPS2 reads one system, PDDL, without Logical English. The
+result is an LPS program, not a Logical English twin.
 
 | System | Direction | Checked against | Result | Twin | Video | Guide |
 |---|---|---|---|---|---|---|
@@ -62,6 +63,7 @@ Production Systems 2).
 | **LOMO** (descriptions of the rules of EU law: the Legal Obligation Metadata Ontology of the European institutions) | both ways | LOMO's seven search queries, run by rdflib on the RDF data; LOMO's validity rules, run by pySHACL. A description has no cases: the cases of the guide were written with answers worked out from the text | The seven search queries of LOMO: the same 1,977 rows on the data and on the registers, 131 of 131 files. The validity rules: the same 166 results as pySHACL, 134 of 134 files. Written back: 131 of 131 registers give the same graph again; 93 of LE2's 99 programs that cite provisions become valid descriptions, and the export refuses the other 6, with the reasons | [Open](/editor/index.html?example=migration/lomo/other/financial_reporting_dir_2013_34_lomo_manual&query=obligations) | [watch](https://youtu.be/7vOGJLsDIlQ) | [guide](/docs/user/integrations/lomo) |
 | **Oracle Insurance Policy Administration (OIPA)** (life and annuity transactions) | into LE | a calculator of the transaction formulas that we wrote from the public configuration guide of Oracle. It is not the engine of Oracle. The twins were not run on OIPA | 103 of 103 values, in 6 example transactions that we wrote. They are not configurations of Oracle | [Open](/editor/index.html?example=migration/oipa/termlife_grace_check/termlife_grace_check) | [watch](https://www.youtube.com/watch?v=IFxy2gi_BjU) | [guide](/docs/user/integrations/oipa) |
 | **Oracle Intelligent Advisor** (rules for public services and insurance) | into LE | the test results of the projects | 475 of 476 test results, in the 2 public projects that have test files (5 projects are translated). The one difference is the *unknown* value of Oracle Intelligent Advisor. When a test gives no answer to a question that a rule table needs, Oracle Intelligent Advisor gives no result. Logical English reads the missing answer as false | not published: the five projects state no licence. Instead, [Open](/editor/index.html?example=regulatory/dfe_funding/dfe_16_19_funding&scenario=full_time&query=OnProgPayment) the full 16 to 19 funding rulebase of England. The Department for Education publishes this rulebase as rule documents. A coding assistant (Claude Code, with the model Claude Opus 5.5) wrote it by hand from these documents. It is not a translation. It was checked against an independent second reading, not against the engine of Oracle | [watch](https://www.youtube.com/watch?v=i4qEYqAnvUs) | [guide](/docs/user/integrations/oia) |
+| **PDDL** (the Planning Domain Definition Language of automated planning: actions, a first state and a goal) | into LPS, in one direction only. LPS2 reads the PDDL files itself, not through Logical English | a PDDL plan simulator. The simulator reads the PDDL files, not the translation, and replays each plan | 14 of 14 example problems get a plan, and the simulator accepts all 14. A shortest plan is known for 12 problems, and the planner finds it for all 12. The largest problem, `logistics-p1`, takes about three minutes | [Open in LPS2](https://lps2.logicalcontracts.com/ide?example=planning/blocks-p1.pddl) (four blocks, stacked into one tower) | (not yet on the channel) | [guide](https://lps2.logicalcontracts.com/docs/user/integrations/pddl) |
 | **PolicyEngine and OpenFisca** (tax and benefit models) | both ways, *preliminary* | the engines of the models | 719 of the 774 test answers that the twins can check, in 6 programmes of 3 models (the country template of OpenFisca, PolicyEngine US, PolicyEngine UK). The ledger of each twin lists the 55 answers that are different. On the model of France: 2,286 of 2,302 income tax answers, in 432 test cases | not published: the licence of the models (AGPL-3.0) would apply to the twins | [watch](https://www.youtube.com/watch?v=WgYGTqR1GJE) | [guide](/docs/user/integrations/openfisca) |
 | **Ponens** (policies that examine the record of the session of an AI agent. Its packs follow texts of ESMA, NIST, IOSCO, MISRA, DO-178C and others) | both ways, as LE for LPS | `ponens trace check`, the evaluator of Ponens | 11,236 of 11,236 verdicts: 212 of the 213 policies of Ponens (13 packs, and the policies in no pack), each on 53 traces. Ponens gives no verdict on the other policy. Written back: the same 11,236 | [Open in LPS2](https://lps2.logicalcontracts.com/ide?example=migration/ponens/esma_mifid_ai_investment_services/esma_mifid_ai_investment_services.le) | (not yet on the channel) | [guide](https://lps2.logicalcontracts.com/docs/user/integrations/ponens) |
 | **RUML** (rulemaps of laws: the Rulemapping Logic Format, published by Law as Code Institut GmbH, Berlin) | both ways. Logical English also evaluates a rulemap; it does not claim conformance to RUML | the 103 evaluation tests of RUML; on generated cases, an evaluator that the authors of the translator wrote from the specification (the publisher of RUML has published none) | 3,508 of 3,508, in 80 rulemaps: 384 from the tests of RUML, and 3,124 from generated cases. The evaluation: 103 of 103 tests of RUML, in both modes. Written back: 80 of 80 rulemaps give the same results (1,575 of 1,575 node results) | [Open](/editor/index.html?example=migration/ruml/spec/4_14_haertefall/4_14_haertefall) | [watch](https://youtu.be/3pDlUJKa1jI) | [guide](/docs/user/integrations/ruml) |
@@ -137,9 +139,11 @@ its source before you rely on it.
 ## See also
 
 - [The map of the systems](/docs/user/integrations/systems-map.html): the ideas that
-  the twenty-one systems share, on a map that you can move and zoom.
+  the twenty-two systems share, on a map that you can move and zoom.
 - [Other systems: importing and exporting](/docs/user/integrations/index): how the
   translators work, and the guide to each system.
+- [The Migration Gallery in LPS2](https://lps2.logicalcontracts.com/docs/user/integrations/gallery):
+  the systems whose programs run in LPS2, with an example of each to open there.
 - [Signing in, and what a licence adds](/docs/user/guide/accounts).
 - The videos, all on one channel:
   <https://www.youtube.com/@logicalcontracts>.
