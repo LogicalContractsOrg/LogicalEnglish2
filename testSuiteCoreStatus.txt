@@ -5,17 +5,17 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-06 15:59:23 WET
-SWI-Prolog: 10.0.0
-Tree:       /Users/mc/git/LogicalEnglish2/
+Generated:  2026-12-06 19:03:16 UTC
+SWI-Prolog: 10.1.12
+Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 905
-Total tests:     11862
-Passed:          11862
+Files processed: 908
+Total tests:     11894
+Passed:          11893
 Failed:          0
-Errors/Timeouts: 0
+Errors/Timeouts: 1
 -------------
 
 Detailed File Summary:
@@ -126,6 +126,7 @@ Detailed File Summary:
   [NONE] examples/regulatory/semantic_llm.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/semantic_match.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/dmn_export/childcare_support.le: 5 Pass, 0 Fail, 0 Error
+  [PASS] examples/regulatory/pt_distribuicao_seguros/deveres_do_mediador.le: 9 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/customs/apparel_cbp.le: 32 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/customs/apparel_ebti.le: 13 Pass, 0 Fail, 0 Error
   [NONE] examples/regulatory/customs/by_hand.le: 0 Pass, 0 Fail, 0 Error
@@ -168,6 +169,7 @@ Detailed File Summary:
   [PASS] examples/regulatory/customs/background/watch_usage.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/customs/background/watches.le: 10 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/uk_civil_legal_aid_means/civil_legal_aid_means.le: 77 Pass, 0 Fail, 0 Error
+  [PASS] examples/regulatory/es_riesgos_extraordinarios/quien_paga.le: 14 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/medicaid_community_engagement/medicaid_community_engagement.le: 72 Pass, 0 Fail, 0 Error
   [NONE] examples/regulatory/medicaid_community_engagement/temporal.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/regulatory/medicare/aeds.le: 0 Pass, 0 Fail, 0 Error
@@ -295,6 +297,7 @@ Detailed File Summary:
   [NONE] examples/regulatory/medicare/wheelchair_seating.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/medicare/wheelchair_seating_cases.le: 30 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/pt_prestacao_social_unica/prestacao_social_unica.le: 67 Pass, 0 Fail, 0 Error
+  [PASS] examples/regulatory/fr_reglement_ia/agents_de_courtage.le: 16 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/dfe_funding/dfe_16_19_funding.le: 376 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/dfe_funding/dfe_16_19_funding_tests.le: 920 Pass, 0 Fail, 0 Error
   [NONE] examples/regulatory/dfe_funding/temporal.le: 0 Pass, 0 Fail, 0 Error
@@ -756,7 +759,7 @@ Detailed File Summary:
   [PASS] examples/migration/epilog/graphs/graphs.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/mapcoloring/mapcoloring.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/base/base.le: 1 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/catala/apl_accession/apl_accession.le: 8 Pass, 0 Fail, 0 Error
+  [FAIL] examples/migration/catala/apl_accession/apl_accession.le: 0 Pass, 0 Fail, 1 Error
   [NONE] examples/migration/catala/calculette_globale/calculette_globale.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/smic/smic.le: 29 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/catala/eligibilite_al/eligibilite_al.le: 0 Pass, 0 Fail, 0 Error
