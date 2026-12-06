@@ -36,6 +36,7 @@ This document gives a summary of the constructs of Logical English (LE) that the
     - [6.0 Definite descriptions: back-reference or global constant](#60-definite-descriptions-back-reference-or-global-constant)
     - [6.1 Variable names and types](#61-variable-names-and-types)
     - [6.2 Type checking](#62-type-checking)
+    - [6.3 A variable in a fact: "each", not "one"](#63-a-variable-in-a-fact-each-not-one)
   - [7. Arithmetic and Comparisons](#7-arithmetic-and-comparisons)
     - [7.1 Date Handling and Comparisons](#71-date-handling-and-comparisons)
   - [8. Taxonomy (Ontology)](#8-taxonomy-ontology)
