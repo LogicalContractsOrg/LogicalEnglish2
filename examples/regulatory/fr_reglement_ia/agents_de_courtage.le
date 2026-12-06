@@ -1,0 +1,387 @@
+% Les agents d'intelligence artificielle d'un courtier en assurance et le
+% règlement européen sur l'IA, en Français Logique : quel agent est un système
+% à haut risque, quelles obligations pèsent sur son fournisseur et sur le
+% courtier qui l'utilise, et à partir de quelle date.
+%
+% Source : règlement (UE) 2024/1689 du 13 juin 2024 (règlement sur
+% l'intelligence artificielle), articles 4, 6, 16, 26, 49, 50, 86, 111 et 113
+% et annexe III, point 5. Les articles 4, 111 et 113 sont lus dans la
+% rédaction du règlement (UE) 2026/1744 du 8 juillet 2026, qui a reporté au
+% 2 décembre 2027 les règles des systèmes à haut risque de l'annexe III. Les
+% extraits sont à côté de ce programme, dans
+% reglement_ue_2024_1689_extraits.txt.
+%
+% À QUOI IL SERT. Une entreprise fournit des agents d'IA à des courtiers :
+% un agent qui demande des devis, un poste de souscription, un tri des
+% demandes. Avant de mettre un agent sur un nouveau marché, elle demande à ce
+% programme ce que le règlement exige. Le programme répond, et chaque réponse
+% donne l'article, le paragraphe et le point sur lesquels elle repose.
+%
+% COMMENT IL A ÉTÉ FAIT. Écrit à la main, avec un agent d'IA, à partir du
+% texte publié. C'est une démonstration, donnée « telle quelle » : ce n'est
+% pas un conseil juridique, et aucun juriste ni aucune autorité ne l'a relue.
+%
+% CE QUI RESTE DEHORS : les pratiques interdites (article 5), les exigences
+% détaillées des systèmes à haut risque (articles 8 à 15, résumées ici en une
+% seule obligation), les points b) et c) de la dérogation de l'article 6, les
+% autres domaines de l'annexe III, les modèles d'IA à usage général, les
+% sanctions. Le README.md dit pourquoi.
+
+la langue cible est : prolog.
+
+les modèles sont :
+
+% ---------------------------------------------------------------- qui fournit, qui utilise
+
+*un fournisseur* met sur le marché *un système*; indéfini.
+*un déployeur* utilise *un système*; indéfini.
+*un système* est sur le marché depuis *une date*; indéfini.
+la date courante est *une date*; indéfini.
+
+% ---------------------------------------------------------------- ce que fait le système
+
+*un système* sert à évaluer les risques et à tarifer en *une branche*; indéfini.
+*un système* porte sur des personnes physiques; indéfini.
+*un système* accomplit seulement une tâche procédurale étroite; indéfini.
+*un système* exécute seulement une tâche préparatoire; indéfini.
+*un système* effectue un profilage de personnes physiques; indéfini.
+*un système* interagit directement avec des personnes physiques; indéfini.
+*un système* génère des contenus de synthèse; indéfini.
+*un déployeur* prend des décisions sur des personnes physiques avec *un système*; indéfini.
+
+% ---------------------------------------------------------------- ce que les règles décident
+
+*un système* relève de l'annexe III.
+*un système* bénéficie de la dérogation.
+*un système* est à haut risque.
+*un système* est classé *un classement*.
+*un groupe de règles* s'applique à partir de *une date*.
+*un opérateur* doit assurer *une obligation* pour *un système* à compter de *une date*.
+*un opérateur* doit dès maintenant assurer *une obligation* pour *un système*.
+*un opérateur* devra plus tard assurer *une obligation* pour *un système*.
+*un déployeur* doit expliquer les décisions prises avec *un système*.
+
+la base de connaissances agents_de_courtage comprend :
+
+le règlement IA est publié à "https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=fr".
+le texte du règlement IA est à "reglement_ue_2024_1689_extraits.txt".
+
+% ================================================================ quel système est à haut risque (article 6 et annexe III)
+
+règle annexe_III_assurance_vie avec pour source le règlement IA à "annexe III, point 5, c)",
+    confer "pour l'évaluation des risques et la tarification en ce qui concerne les personnes physiques en matière d'assurance-vie et d'assurance maladie" :
+un système relève de l'annexe III
+    si le système sert à évaluer les risques et à tarifer en "assurance-vie"
+    et le système porte sur des personnes physiques.
+
+règle annexe_III_assurance_maladie avec pour source le règlement IA à "annexe III, point 5, c)",
+    confer "pour l'évaluation des risques et la tarification en ce qui concerne les personnes physiques en matière d'assurance-vie et d'assurance maladie" :
+un système relève de l'annexe III
+    si le système sert à évaluer les risques et à tarifer en "assurance maladie"
+    et le système porte sur des personnes physiques.
+
+% La dérogation : un système de l'annexe III qui ne pèse pas sur la décision.
+% Elle ne vaut jamais pour un système qui fait du profilage.
+règle derogation_tache_procedurale avec pour source le règlement IA à "article 6, paragraphe 3, point a)",
+    confer "tâche procédurale étroite" :
+un système bénéficie de la dérogation
+    si le système relève de l'annexe III
+    et le système accomplit seulement une tâche procédurale étroite
+    et il n'est pas vrai que
+        le système effectue un profilage de personnes physiques.
+
+règle derogation_tache_preparatoire avec pour source le règlement IA à "article 6, paragraphe 3, point d)",
+    confer "le système d'IA est destiné à exécuter une tâche préparatoire en vue d'une évaluation pertinente aux fins des cas d'utilisation visés à l'annexe III" :
+un système bénéficie de la dérogation
+    si le système relève de l'annexe III
+    et le système exécute seulement une tâche préparatoire
+    et il n'est pas vrai que
+        le système effectue un profilage de personnes physiques.
+
+règle haut_risque avec pour source le règlement IA à "article 6, paragraphes 2 et 3",
+    confer "les systèmes d'IA visés à l'annexe III sont considérés comme étant à haut risque" :
+un système est à haut risque
+    si le système relève de l'annexe III
+    et il n'est pas vrai que
+        le système bénéficie de la dérogation.
+
+% Le classement, en un mot. Ces trois règles sont le résumé de ce programme.
+règle classement_haut_risque avec pour source le règlement IA à "article 6, paragraphe 2",
+    confer "les systèmes d'IA visés à l'annexe III sont considérés comme étant à haut risque" :
+un système est classé "à haut risque"
+    si le système est à haut risque.
+
+règle classement_derogation avec pour source le règlement IA à "article 6, paragraphe 3",
+    confer "un système d'IA visé à l'annexe III n'est pas considéré comme étant à haut risque" :
+un système est classé "annexe III, sans haut risque"
+    si le système bénéficie de la dérogation.
+
+règle classement_hors_annexe avec pour source le règlement IA à "annexe III",
+    confer "sont les systèmes d'IA répertoriés dans l'un des domaines suivants" :
+un système est classé "hors annexe III"
+    si un fournisseur met sur le marché le système
+    et il n'est pas vrai que
+        le système relève de l'annexe III.
+
+% ================================================================ les dates (article 113)
+
+règle date_maitrise avec pour source le règlement IA à "article 113, troisième alinéa, point a)",
+    confer "les chapitres I et II sont applicables à partir du 2 février 2025" :
+"la maîtrise de l'IA" s'applique à partir de une date
+    si la date = 2025-02-02.
+
+règle date_generale avec pour source le règlement IA à "article 113, deuxième alinéa",
+    confer "Il est applicable à partir du 2 août 2026" :
+"la transparence" s'applique à partir de une date
+    si la date = 2026-08-02.
+
+règle date_haut_risque avec pour source le règlement IA à "article 113, troisième alinéa, point c), i)",
+    confer "du 2 décembre 2027 en ce qui concerne les systèmes d'IA classés comme étant à haut risque en vertu de l'article 6, paragraphe 2, et de l'annexe III" :
+"les systèmes à haut risque de l'annexe III" s'applique à partir de une date
+    si la date = 2027-12-02.
+
+% ================================================================ tout fournisseur, tout déployeur (article 4)
+
+règle maitrise_fournisseur avec pour source le règlement IA à "article 4, paragraphe 1",
+    confer "prennent des mesures pour favoriser le développement de la maîtrise de l'IA par leur personnel" :
+un fournisseur doit assurer "des mesures de maîtrise de l'IA par son personnel" pour un système à compter de une date
+    si le fournisseur met sur le marché le système
+    et "la maîtrise de l'IA" s'applique à partir de la date.
+
+règle maitrise_deployeur avec pour source le règlement IA à "article 4, paragraphe 1",
+    confer "prennent des mesures pour favoriser le développement de la maîtrise de l'IA par leur personnel" :
+un déployeur doit assurer "des mesures de maîtrise de l'IA par son personnel" pour un système à compter de une date
+    si le déployeur utilise le système
+    et "la maîtrise de l'IA" s'applique à partir de la date.
+
+% ================================================================ la transparence (article 50)
+
+règle informer_de_l_interaction avec pour source le règlement IA à "article 50, paragraphe 1",
+    confer "les personnes physiques concernées soient informées qu'elles interagissent avec un système d'IA" :
+un fournisseur doit assurer "l'information des personnes sur le fait qu'elles parlent à une IA" pour un système à compter de une date
+    si le fournisseur met sur le marché le système
+    et le système interagit directement avec des personnes physiques
+    et "la transparence" s'applique à partir de la date.
+
+% Un système déjà sur le marché avant le 2 août 2026 a jusqu'au 2 décembre
+% 2026 pour marquer ses contenus (article 111, paragraphe 4).
+règle marquer_les_contenus avec pour source le règlement IA à "article 50, paragraphe 2",
+    confer "marquées dans un format lisible par machine et identifiables comme ayant été générées ou manipulées par une IA" :
+un fournisseur doit assurer "le marquage des contenus générés par l'IA" pour un système à compter de une date
+    si le fournisseur met sur le marché le système
+    et le système génère des contenus de synthèse
+    et "la transparence" s'applique à partir de la date
+    et le système est sur le marché depuis un jour
+    et le jour est postérieur ou égal à la date.
+
+règle marquer_les_contenus_delai avec pour source le règlement IA à "article 111, paragraphe 4",
+    confer "qui ont été mis sur le marché avant le 2 août 2026 prennent les mesures nécessaires pour se conformer à l'article 50, paragraphe 2, d'ici au 2 décembre 2026" :
+un fournisseur doit assurer "le marquage des contenus générés par l'IA" pour un système à compter de une date
+    si le fournisseur met sur le marché le système
+    et le système génère des contenus de synthèse
+    et le système est sur le marché depuis un jour
+    et le jour est antérieur à 2026-08-02
+    et la date = 2026-12-02.
+
+% ================================================================ un système de l'annexe III jugé sans haut risque (articles 6 et 49)
+
+règle documenter_l_evaluation avec pour source le règlement IA à "article 6, paragraphe 4",
+    confer "documente son évaluation avant que ce système ne soit mis sur le marché ou mis en service" :
+un fournisseur doit assurer "la documentation de son évaluation du risque" pour un système à compter de une date
+    si le fournisseur met sur le marché le système
+    et le système bénéficie de la dérogation
+    et "les systèmes à haut risque de l'annexe III" s'applique à partir de la date.
+
+% L'article 49 est dans la section 5 du chapitre III, que l'article 113 ne
+% reporte pas. Ce programme lui donne la date de l'article 6, qui y renvoie :
+% voir le README.md.
+règle enregistrer_le_systeme avec pour source le règlement IA à "article 49, paragraphe 2",
+    confer "s'enregistre dans la base de données de l'UE visée à l'article 71 et y enregistre aussi ce système" :
+un fournisseur doit assurer "l'enregistrement du système dans la base de données de l'UE" pour un système à compter de une date
+    si le fournisseur met sur le marché le système
+    et le système bénéficie de la dérogation
+    et "les systèmes à haut risque de l'annexe III" s'applique à partir de la date.
+
+% ================================================================ un système à haut risque : le fournisseur (article 16)
+
+% Une seule ligne pour toutes les exigences des articles 8 à 15 : gestion des
+% risques, données, documentation, journaux, contrôle humain, exactitude.
+règle conformite_du_fournisseur avec pour source le règlement IA à "article 16, point a)",
+    confer "veillent à ce que leurs systèmes d'IA à haut risque soient conformes aux exigences énoncées à la section 2" :
+un fournisseur doit assurer "la conformité du système aux exigences des systèmes à haut risque" pour un système à compter de une date
+    si le fournisseur met sur le marché le système
+    et le système est à haut risque
+    et "les systèmes à haut risque de l'annexe III" s'applique à partir de la date.
+
+% ================================================================ un système à haut risque : le déployeur (article 26)
+
+règle notice_d_utilisation avec pour source le règlement IA à "article 26, paragraphe 1",
+    confer "utilisent ces systèmes conformément aux notices d'utilisation accompagnant les systèmes" :
+un déployeur doit assurer "une utilisation conforme à la notice du système" pour un système à compter de une date
+    si le déployeur utilise le système
+    et le système est à haut risque
+    et "les systèmes à haut risque de l'annexe III" s'applique à partir de la date.
+
+règle controle_humain avec pour source le règlement IA à "article 26, paragraphe 2",
+    confer "confient le contrôle humain à des personnes physiques qui disposent des compétences, de la formation et de l'autorité nécessaires" :
+un déployeur doit assurer "un contrôle humain confié à des personnes compétentes" pour un système à compter de une date
+    si le déployeur utilise le système
+    et le système est à haut risque
+    et "les systèmes à haut risque de l'annexe III" s'applique à partir de la date.
+
+règle journaux avec pour source le règlement IA à "article 26, paragraphe 6",
+    confer "pendant une période adaptée à la destination du système d'IA à haut risque, d'au moins six mois" :
+un déployeur doit assurer "la conservation des journaux pendant six mois au moins" pour un système à compter de une date
+    si le déployeur utilise le système
+    et le système est à haut risque
+    et "les systèmes à haut risque de l'annexe III" s'applique à partir de la date.
+
+règle informer_les_personnes avec pour source le règlement IA à "article 26, paragraphe 11",
+    confer "informent lesdites personnes physiques qu'elles sont soumises à l'utilisation du système d'IA à haut risque" :
+un déployeur doit assurer "l'information des personnes soumises au système" pour un système à compter de une date
+    si le déployeur prend des décisions sur des personnes physiques avec le système
+    et le système est à haut risque
+    et "les systèmes à haut risque de l'annexe III" s'applique à partir de la date.
+
+% Le droit à l'explication (article 86). Ce programme ne lui donne pas de
+% date : voir le README.md.
+règle droit_a_l_explication avec pour source le règlement IA à "article 86, paragraphe 1",
+    confer "le droit d'obtenir du déployeur des explications claires et pertinentes sur le rôle du système d'IA dans la procédure décisionnelle et sur les principaux éléments de la décision prise" :
+un déployeur doit expliquer les décisions prises avec un système
+    si le déployeur prend des décisions sur des personnes physiques avec le système
+    et le système est à haut risque.
+
+% ================================================================ aujourd'hui, ou plus tard
+
+% Ces deux règles sont de ce programme, pas du règlement : elles comparent
+% la date de chaque obligation à la date du jour.
+un opérateur doit dès maintenant assurer une obligation pour un système
+    si l'opérateur doit assurer l'obligation pour le système à compter de une date
+    et la date courante est un jour
+    et la date est antérieure ou égale au jour.
+
+un opérateur devra plus tard assurer une obligation pour un système
+    si l'opérateur doit assurer l'obligation pour le système à compter de une date
+    et la date courante est un jour
+    et la date est postérieure au jour.
+
+% ================================================================ cas
+
+% Un agent qui demande des devis d'assurance automobile et habitation sur
+% les portails des assureurs, et qui écrit aux clients du courtier. Il ne
+% tarife rien : il n'est pas dans l'annexe III.
+scénario agent_de_devis est :
+    Hermine IA met sur le marché l'agent de devis.
+    l'agent de devis est sur le marché depuis 2025-03-01.
+    le cabinet Martin utilise l'agent de devis.
+    l'agent de devis interagit directement avec des personnes physiques.
+    l'agent de devis génère des contenus de synthèse.
+    la date courante est 2026-12-06.
+    haut_risque attend les réponses [].
+    classement attend les réponses ["l'agent de devis est classé hors annexe III"].
+    maintenant attend les réponses [
+        "Hermine IA doit dès maintenant assurer des mesures de maîtrise de l'IA par son personnel pour l'agent de devis",
+        "le cabinet Martin doit dès maintenant assurer des mesures de maîtrise de l'IA par son personnel pour l'agent de devis",
+        "Hermine IA doit dès maintenant assurer l'information des personnes sur le fait qu'elles parlent à une IA pour l'agent de devis",
+        "Hermine IA doit dès maintenant assurer le marquage des contenus générés par l'IA pour l'agent de devis"].
+    plus_tard attend les réponses [].
+
+% Un poste de souscription en assurance maladie, utilisé par une agence de
+% souscription : il évalue le risque de personnes et propose un tarif.
+scénario poste_de_souscription est :
+    Hermine IA met sur le marché le poste de souscription.
+    le poste de souscription est sur le marché depuis 2026-10-01.
+    Azur Souscription utilise le poste de souscription.
+    le poste de souscription sert à évaluer les risques et à tarifer en "assurance maladie".
+    le poste de souscription porte sur des personnes physiques.
+    Azur Souscription prend des décisions sur des personnes physiques avec le poste de souscription.
+    la date courante est 2026-12-06.
+    haut_risque attend les réponses ["le poste de souscription est à haut risque"].
+    classement attend les réponses ["le poste de souscription est classé à haut risque"].
+    maintenant attend les réponses [
+        "Hermine IA doit dès maintenant assurer des mesures de maîtrise de l'IA par son personnel pour le poste de souscription",
+        "Azur Souscription doit dès maintenant assurer des mesures de maîtrise de l'IA par son personnel pour le poste de souscription"].
+    plus_tard attend les réponses [
+        "Hermine IA devra plus tard assurer la conformité du système aux exigences des systèmes à haut risque pour le poste de souscription",
+        "Azur Souscription devra plus tard assurer une utilisation conforme à la notice du système pour le poste de souscription",
+        "Azur Souscription devra plus tard assurer un contrôle humain confié à des personnes compétentes pour le poste de souscription",
+        "Azur Souscription devra plus tard assurer la conservation des journaux pendant six mois au moins pour le poste de souscription",
+        "Azur Souscription devra plus tard assurer l'information des personnes soumises au système pour le poste de souscription"].
+    explications attend les réponses ["Azur Souscription doit expliquer les décisions prises avec le poste de souscription"].
+
+% Un tri des demandes en assurance-vie : il lit les pièces et prépare le
+% dossier, sans rien décider. Annexe III, mais dérogation.
+scénario tri_des_demandes est :
+    Hermine IA met sur le marché le tri des demandes.
+    le tri des demandes est sur le marché depuis 2026-10-01.
+    Azur Souscription utilise le tri des demandes.
+    le tri des demandes sert à évaluer les risques et à tarifer en "assurance-vie".
+    le tri des demandes porte sur des personnes physiques.
+    le tri des demandes exécute seulement une tâche préparatoire.
+    la date courante est 2026-12-06.
+    haut_risque attend les réponses [].
+    derogation attend les réponses ["le tri des demandes bénéficie de la dérogation"].
+    classement attend les réponses ["le tri des demandes est classé annexe III, sans haut risque"].
+    plus_tard attend les réponses [
+        "Hermine IA devra plus tard assurer la documentation de son évaluation du risque pour le tri des demandes",
+        "Hermine IA devra plus tard assurer l'enregistrement du système dans la base de données de l'UE pour le tri des demandes"].
+
+% Le même tri, mais il classe les personnes par profil : plus de dérogation.
+scénario tri_avec_profilage est :
+    Hermine IA met sur le marché le tri des demandes.
+    le tri des demandes est sur le marché depuis 2026-10-01.
+    Azur Souscription utilise le tri des demandes.
+    le tri des demandes sert à évaluer les risques et à tarifer en "assurance-vie".
+    le tri des demandes porte sur des personnes physiques.
+    le tri des demandes exécute seulement une tâche préparatoire.
+    le tri des demandes effectue un profilage de personnes physiques.
+    la date courante est 2026-12-06.
+    haut_risque attend les réponses ["le tri des demandes est à haut risque"].
+    classement attend les réponses ["le tri des demandes est classé à haut risque"].
+    derogation attend les réponses [].
+
+requête haut_risque est :
+    quel système est à haut risque.
+
+requête classement est :
+    quel système est classé quel classement.
+
+requête derogation est :
+    quel système bénéficie de la dérogation.
+
+requête obligations est :
+    quel opérateur doit assurer quelle obligation pour quel système à compter de quelle date.
+
+requête maintenant est :
+    quel opérateur doit dès maintenant assurer quelle obligation pour quel système.
+
+requête plus_tard est :
+    quel opérateur devra plus tard assurer quelle obligation pour quel système.
+
+requête explications est :
+    quel déployeur doit expliquer les décisions prises avec quel système.
+
+% ================================================================ l'écran du responsable de la conformité
+
+la vue tableau de conformité est :
+    le titre est "Règlement sur l'IA : ce que chaque agent exige".
+    le cas est un scénario.
+    les faits concernant "le système" sont
+        un fournisseur met sur le marché un système,
+        un déployeur utilise un système,
+        un système est sur le marché depuis une date,
+        la date courante est une date.
+    les faits concernant "ce que fait le système" sont
+        un système sert à évaluer les risques et à tarifer en une branche,
+        un système porte sur des personnes physiques,
+        un système accomplit seulement une tâche procédurale étroite,
+        un système exécute seulement une tâche préparatoire,
+        un système effectue un profilage de personnes physiques,
+        un système interagit directement avec des personnes physiques,
+        un système génère des contenus de synthèse,
+        un déployeur prend des décisions sur des personnes physiques avec un système.
+    les autres faits peuvent être ajoutés.
+    le résultat est la réponse à la requête classement, mené par le classement.
+    les réponses à "quel opérateur doit dès maintenant assurer quelle obligation pour quel système" sont listées comme "Obligations déjà applicables".
+    les réponses à "quel opérateur doit assurer quelle obligation pour quel système à compter de quelle date" sont listées comme "Toutes les obligations, avec leur date".
+    le résultat montre ses citations.

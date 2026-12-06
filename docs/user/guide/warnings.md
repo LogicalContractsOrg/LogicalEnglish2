@@ -236,7 +236,9 @@ with more than one.
 name, make one: `person one likes cats.` Do not write `any person`: the system
 reads these two words as a name. If the fact must be true for each person, write a
 rule with a condition: `a person likes cats if the person is a resident.` Then the
-reader sees that the sentence is general.
+reader sees that the sentence is general. A different system that reads LE can give
+`some` the meaning "there is one" in a fact. A fact that names its individual has the
+same meaning in the two systems.
 
 ## Rule without variables: ...
 

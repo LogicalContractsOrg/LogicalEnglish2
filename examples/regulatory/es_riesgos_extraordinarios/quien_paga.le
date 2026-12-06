@@ -1,0 +1,419 @@
+% ¿Quién paga este siniestro, la aseguradora o el Consorcio de Compensación
+% de Seguros? El seguro de riesgos extraordinarios, en Español Lógico: qué es
+% un acontecimiento extraordinario, qué pólizas y qué bienes quedan
+% amparados, el plazo de carencia de siete días y los daños excluidos.
+%
+% Fuente: Reglamento del seguro de riesgos extraordinarios, aprobado por el
+% Real Decreto 300/2004, de 20 de febrero, artículos 1 a 9, texto
+% consolidado del Boletín Oficial del Estado (última actualización publicada
+% el 2 de diciembre de 2015). El texto está junto a este programa, en
+% real_decreto_300_2004_articulos_1_a_9.txt.
+%
+% PARA QUÉ SIRVE. Un corredor, o un agente de inteligencia artificial que
+% trabaja para un corredor, recibe el aviso de un siniestro tras un temporal.
+% Antes de tramitarlo, pregunta a este programa a quién se dirige la
+% reclamación. El programa responde, y cada respuesta dice el artículo, el
+% apartado y la letra en que se apoya.
+%
+% CÓMO SE HIZO. Escrito a mano, con un agente de IA, a partir del texto
+% publicado. Es una demostración, que se entrega "tal cual": no es
+% asesoramiento jurídico, y no la ha revisado un jurista ni el Consorcio.
+%
+% LO QUE QUEDA FUERA: los seguros de personas, la pérdida de beneficios
+% (artículo 3), el infraseguro (artículo 5, apartado 3), los gastos
+% complementarios (artículo 7), la franquicia (artículo 9: la fija una orden
+% ministerial) y varias exclusiones del artículo 6 (letras a, d, e, f, h, i,
+% l). El README.md dice por qué.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+
+% ---------------------------------------------------------------- el siniestro
+
+la causa de *un siniestro* es *una causa*; indefinido.
+la fecha de *un siniestro* es *una fecha*; indefinido.
+*un siniestro* tiene rachas de viento de *un número* km por hora; indefinido.
+*un siniestro* daña *un bien*; indefinido.
+*un siniestro* se debe a la manifiesta falta de mantenimiento; indefinido.
+el Gobierno califica *un siniestro* de catástrofe o calamidad nacional; indefinido.
+
+% ---------------------------------------------------------------- el bien y la póliza
+
+*un bien* es un inmueble situado en el territorio nacional; indefinido.
+*un bien* es un vehículo con matrícula española; indefinido.
+*una póliza* asegura *un bien*; indefinido.
+el ramo de *una póliza* es *un ramo*; indefinido.
+la fecha de efecto de *una póliza* es *una fecha*; indefinido.
+*una póliza* reemplaza a otra sin solución de continuidad; indefinido.
+la primera prima de *una póliza* está pagada; indefinido.
+
+% ---------------------------------------------------------------- lo que deciden las reglas
+
+*un siniestro* es una inundación extraordinaria.
+*un siniestro* es una tempestad ciclónica atípica.
+*un siniestro* es un fenómeno de la naturaleza del reglamento.
+*un siniestro* es un acontecimiento extraordinario.
+*un bien* es un riesgo situado en España.
+*una póliza* lleva recargo obligatorio a favor del Consorcio.
+*un siniestro* ocurre en el plazo de carencia de *una póliza*.
+el Consorcio no indemniza *un siniestro* por *un motivo*.
+el Consorcio indemniza *un siniestro* con cargo a *una póliza*.
+el Consorcio garantiza el valor de *un vehículo* tras *un siniestro*.
+la respuesta sobre *un siniestro* es *una respuesta*.
+
+la base de conocimiento quien_paga incluye:
+
+el Real Decreto 300/2004 está publicado en "https://www.boe.es/buscar/act.php?id=BOE-A-2004-3373".
+el texto de el Real Decreto 300/2004 está en "real_decreto_300_2004_articulos_1_a_9.txt".
+
+% ================================================================ qué es una inundación extraordinaria (art. 2.1.c)
+
+regla inundacion_por_lluvia con procedencia el Real Decreto 300/2004 en "artículo 2, apartado 1, letra c)",
+    véase "el anegamiento del terreno producido por la acción directa de las aguas de lluvia":
+un siniestro es una inundación extraordinaria
+    si la causa del siniestro es "el anegamiento del terreno por aguas de lluvia".
+
+regla inundacion_por_desbordamiento con procedencia el Real Decreto 300/2004 en "artículo 2, apartado 1, letra c)",
+    véase "cuando éstos se desbordan de sus cauces normales":
+un siniestro es una inundación extraordinaria
+    si la causa del siniestro es "el desbordamiento de un río o de un cauce natural".
+
+regla inundacion_por_embate_de_mar con procedencia el Real Decreto 300/2004 en "artículo 2, apartado 1, letra c)",
+    véase "así como los embates de mar en las costas":
+un siniestro es una inundación extraordinaria
+    si la causa del siniestro es "el embate de mar en la costa".
+
+% El reglamento dice también lo que NO es una inundación extraordinaria: la
+% lluvia que cae sobre el bien o que recoge su cubierta ("ni la lluvia caída
+% directamente sobre el riesgo asegurado, o la recogida por su cubierta o
+% azotea") y el agua de una conducción hecha por el hombre que se rompe.
+% Ninguna regla concluye nada de esas causas: el siniestro queda fuera.
+
+% ================================================================ qué es una tempestad ciclónica atípica (art. 2.1.e)
+
+regla vientos_extraordinarios con procedencia el Real Decreto 300/2004 en "artículo 2, apartado 1, letra e), 4.º",
+    véase "aquellos que presenten rachas que superen los 120 km por hora":
+un siniestro es una tempestad ciclónica atípica
+    si el siniestro tiene rachas de viento de un número km por hora
+    y el número > 120.
+
+regla tornado con procedencia el Real Decreto 300/2004 en "artículo 2, apartado 1, letra e), 3.º",
+    véase "Tornados, definidos como borrascas extratropicales de origen ciclónico":
+un siniestro es una tempestad ciclónica atípica
+    si la causa del siniestro es "un tornado".
+
+% ================================================================ los acontecimientos extraordinarios (art. 1.1)
+
+regla naturaleza_inundacion con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1, letra a)",
+    véase "las inundaciones extraordinarias":
+un siniestro es un fenómeno de la naturaleza del reglamento
+    si el siniestro es una inundación extraordinaria.
+
+regla naturaleza_tempestad con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1, letra a)",
+    véase "la tempestad ciclónica atípica":
+un siniestro es un fenómeno de la naturaleza del reglamento
+    si el siniestro es una tempestad ciclónica atípica.
+
+regla naturaleza_terremoto con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1, letra a)",
+    véase "los terremotos y maremotos":
+un siniestro es un fenómeno de la naturaleza del reglamento
+    si la causa del siniestro es "un terremoto"
+    o la causa del siniestro es "un maremoto".
+
+regla naturaleza_volcan con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1, letra a)",
+    véase "las erupciones volcánicas":
+un siniestro es un fenómeno de la naturaleza del reglamento
+    si la causa del siniestro es "una erupción volcánica".
+
+regla extraordinario_naturaleza con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1, letra a)",
+    véase "Los siguientes fenómenos de la naturaleza":
+un siniestro es un acontecimiento extraordinario
+    si el siniestro es un fenómeno de la naturaleza del reglamento.
+
+regla extraordinario_violencia con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1, letra b)",
+    véase "Los ocasionados violentamente como consecuencia de terrorismo, rebelión, sedición, motín y tumulto popular":
+un siniestro es un acontecimiento extraordinario
+    si la causa del siniestro es "el terrorismo"
+    o la causa del siniestro es "un tumulto popular".
+
+% ================================================================ los riesgos situados en España (art. 1.2)
+
+regla situado_vehiculo con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 2, letra a)",
+    véase "Los vehículos con matrícula española":
+un bien es un riesgo situado en España
+    si el bien es un vehículo con matrícula española.
+
+regla situado_inmueble con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 2, letra b)",
+    véase "Los bienes inmuebles situados en el territorio nacional":
+un bien es un riesgo situado en España
+    si el bien es un inmueble situado en el territorio nacional.
+
+% ================================================================ las pólizas con recargo (art. 4.1.a)
+
+regla recargo_danos con procedencia el Real Decreto 300/2004 en "artículo 4, apartado 1, letra a)",
+    véase "las pólizas de vehículos terrestres, vehículos ferroviarios, incendios y eventos de la naturaleza":
+una póliza lleva recargo obligatorio a favor del Consorcio
+    si el ramo de la póliza es "incendios y eventos de la naturaleza"
+    o el ramo de la póliza es "vehículos terrestres"
+    o el ramo de la póliza es "responsabilidad civil en vehículos terrestres automóviles".
+
+% Los seguros agrarios combinados y el transporte de mercancías no llevan
+% recargo ("quedan excluidas, en todo caso, las pólizas de los seguros
+% agrarios combinados"): ninguna regla los incluye.
+
+% ================================================================ el plazo de carencia (art. 8)
+
+% La póliza tiene que estar en vigor siete días naturales antes del
+% siniestro. La carencia solo vale para los fenómenos de la naturaleza, y no
+% vale para una póliza que reemplaza a otra sin interrupción (apartado 1.a).
+regla carencia con procedencia el Real Decreto 300/2004 en "artículo 8, apartado 1",
+    véase "no preceda en siete días naturales a aquel en que ha ocurrido el siniestro":
+un siniestro ocurre en el plazo de carencia de una póliza
+    si el siniestro es un fenómeno de la naturaleza del reglamento
+    y la fecha del siniestro es un día
+    y la fecha de efecto de la póliza es un inicio
+    y un límite es 7 días después del inicio
+    y el día es anterior al límite
+    y no es el caso que
+        la póliza reemplaza a otra sin solución de continuidad.
+
+% ================================================================ por qué el Consorcio no indemniza (art. 6)
+
+regla excluido_fenomeno_distinto con procedencia el Real Decreto 300/2004 en "artículo 6, letra g)",
+    véase "Los producidos por fenómenos de la naturaleza distintos a los señalados en el artículo 1":
+el Consorcio no indemniza un siniestro por "no ser un acontecimiento extraordinario del artículo 1"
+    si la causa del siniestro es una causa
+    y no es el caso que
+        el siniestro es un acontecimiento extraordinario.
+
+regla excluido_poliza_sin_recargo con procedencia el Real Decreto 300/2004 en "artículo 6, letra b)",
+    véase "Los ocasionados en personas o bienes asegurados por contrato de seguro no incluido entre los mencionados en el artículo 4":
+el Consorcio no indemniza un siniestro por "una póliza que no lleva recargo a favor del Consorcio"
+    si el siniestro daña un bien
+    y una póliza asegura el bien
+    y no es el caso que
+        la póliza lleva recargo obligatorio a favor del Consorcio.
+
+regla excluido_mantenimiento con procedencia el Real Decreto 300/2004 en "artículo 6, letra c)",
+    véase "Los debidos a vicio o defecto propio de la cosa asegurada, o a su manifiesta falta de mantenimiento":
+el Consorcio no indemniza un siniestro por "la manifiesta falta de mantenimiento"
+    si el siniestro se debe a la manifiesta falta de mantenimiento.
+
+regla excluido_carencia con procedencia el Real Decreto 300/2004 en "artículo 6, letra j)",
+    véase "Los derivados de siniestros cuya ocurrencia haya tenido lugar en el plazo de carencia establecido en el artículo 8":
+el Consorcio no indemniza un siniestro por "el plazo de carencia de siete días"
+    si el siniestro daña un bien
+    y una póliza asegura el bien
+    y el siniestro ocurre en el plazo de carencia de la póliza.
+
+regla excluido_primera_prima con procedencia el Real Decreto 300/2004 en "artículo 6, letra k)",
+    véase "Los correspondientes a siniestros producidos antes del pago de la primera prima":
+el Consorcio no indemniza un siniestro por "la primera prima sin pagar"
+    si el siniestro daña un bien
+    y una póliza asegura el bien
+    y no es el caso que
+        la primera prima de la póliza está pagada.
+
+regla excluido_calamidad_nacional con procedencia el Real Decreto 300/2004 en "artículo 6, letra m)",
+    véase "Los siniestros que por su magnitud y gravedad sean calificados por el Gobierno de la Nación":
+el Consorcio no indemniza un siniestro por "la calificación de catástrofe o calamidad nacional"
+    si el Gobierno califica el siniestro de catástrofe o calamidad nacional.
+
+regla excluido_fuera_de_espana con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1",
+    véase "acaecidos en España y que afecten a riesgos en ella situados":
+el Consorcio no indemniza un siniestro por "un bien que no es un riesgo situado en España"
+    si el siniestro daña un bien
+    y no es el caso que
+        el bien es un riesgo situado en España.
+
+% ================================================================ cuándo indemniza el Consorcio (arts. 1 y 5)
+
+regla consorcio_indemniza con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1",
+    véase "indemnizar, en la forma en él establecida, en régimen de compensación, las pérdidas derivadas de acontecimientos extraordinarios":
+el Consorcio indemniza un siniestro con cargo a una póliza
+    si el siniestro es un acontecimiento extraordinario
+    y el siniestro daña un bien
+    y la póliza asegura el bien
+    y no es el caso que
+        el Consorcio no indemniza el siniestro por un motivo.
+
+% Un coche con seguro "a terceros": el Consorcio paga el valor del coche,
+% aunque la póliza no cubra los daños propios.
+regla vehiculo_solo_responsabilidad_civil con procedencia el Real Decreto 300/2004 en "artículo 5, apartado 4, letra b)",
+    véase "garantizará el valor del vehículo en el estado en que se encuentre en el momento inmediatamente anterior a la ocurrencia del siniestro":
+el Consorcio garantiza el valor de un vehículo tras un siniestro
+    si el Consorcio indemniza el siniestro con cargo a una póliza
+    y la póliza asegura el vehículo
+    y el vehículo es un vehículo con matrícula española
+    y el ramo de la póliza es "responsabilidad civil en vehículos terrestres automóviles".
+
+% ================================================================ a quién se dirige la reclamación
+
+regla reclamacion_al_consorcio con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1",
+    véase "El Consorcio de Compensación de Seguros tiene por objeto":
+la respuesta sobre un siniestro es "reclamar al Consorcio de Compensación de Seguros"
+    si el Consorcio indemniza el siniestro con cargo a una póliza.
+
+% Lo que no es un acontecimiento extraordinario queda fuera del reglamento:
+% lo decide la póliza ordinaria. Este programa no lee esa póliza.
+regla reclamacion_a_la_aseguradora con procedencia el Real Decreto 300/2004 en "artículo 6, letra g)",
+    véase "Los producidos por fenómenos de la naturaleza distintos a los señalados en el artículo 1":
+la respuesta sobre un siniestro es "reclamar a la aseguradora, según la póliza ordinaria"
+    si la causa del siniestro es una causa
+    y no es el caso que
+        el siniestro es un acontecimiento extraordinario.
+
+% Un acontecimiento extraordinario que el reglamento excluye: el Consorcio
+% no paga. La consulta "exclusiones" dice el motivo y su artículo.
+regla respuesta_sin_indemnizacion con procedencia el Real Decreto 300/2004 en "artículo 6",
+    véase "Quedan excluidos de cobertura por el Consorcio de Compensación de Seguros":
+la respuesta sobre un siniestro es "el Consorcio no indemniza"
+    si el siniestro es un acontecimiento extraordinario
+    y el Consorcio no indemniza el siniestro por un motivo.
+
+% ================================================================ casos
+
+% La riada del 29 de octubre de 2024: el barranco se desborda y anega un
+% garaje asegurado desde 2023.
+escenario garaje_anegado es:
+    la causa de la riada de Paiporta es "el desbordamiento de un río o de un cauce natural".
+    la fecha de la riada de Paiporta es 2024-10-29.
+    la riada de Paiporta daña el garaje de Paiporta.
+    el garaje de Paiporta es un inmueble situado en el territorio nacional.
+    la póliza de hogar asegura el garaje de Paiporta.
+    el ramo de la póliza de hogar es "incendios y eventos de la naturaleza".
+    la fecha de efecto de la póliza de hogar es 2023-03-01.
+    la primera prima de la póliza de hogar está pagada.
+    quien_paga espera respuestas ["la respuesta sobre la riada de Paiporta es reclamar al Consorcio de Compensación de Seguros"].
+    exclusiones espera respuestas [].
+
+% El mismo día, la riada arrastra una furgoneta asegurada solo "a terceros".
+escenario coche_a_terceros es:
+    la causa de la riada de Sedaví es "el desbordamiento de un río o de un cauce natural".
+    la fecha de la riada de Sedaví es 2024-10-29.
+    la riada de Sedaví daña la furgoneta de Lucía.
+    la furgoneta de Lucía es un vehículo con matrícula española.
+    la póliza de automóvil asegura la furgoneta de Lucía.
+    el ramo de la póliza de automóvil es "responsabilidad civil en vehículos terrestres automóviles".
+    la fecha de efecto de la póliza de automóvil es 2024-01-15.
+    la primera prima de la póliza de automóvil está pagada.
+    quien_paga espera respuestas ["la respuesta sobre la riada de Sedaví es reclamar al Consorcio de Compensación de Seguros"].
+    vehiculos espera respuestas ["el Consorcio garantiza el valor de la furgoneta de Lucía tras la riada de Sedaví"].
+
+% Una póliza contratada cuatro días antes de la riada: plazo de carencia.
+escenario poliza_reciente es:
+    la causa de la riada de Aldaia es "el desbordamiento de un río o de un cauce natural".
+    la fecha de la riada de Aldaia es 2024-10-29.
+    la riada de Aldaia daña el local de Aldaia.
+    el local de Aldaia es un inmueble situado en el territorio nacional.
+    la póliza de comercio asegura el local de Aldaia.
+    el ramo de la póliza de comercio es "incendios y eventos de la naturaleza".
+    la fecha de efecto de la póliza de comercio es 2024-10-25.
+    la primera prima de la póliza de comercio está pagada.
+    quien_paga espera respuestas ["la respuesta sobre la riada de Aldaia es el Consorcio no indemniza"].
+    exclusiones espera respuestas ["el Consorcio no indemniza la riada de Aldaia por el plazo de carencia de siete días"].
+
+% La misma póliza, pero reemplaza a otra sin interrupción: no hay carencia.
+escenario poliza_que_reemplaza es:
+    la causa de la riada de Aldaia es "el desbordamiento de un río o de un cauce natural".
+    la fecha de la riada de Aldaia es 2024-10-29.
+    la riada de Aldaia daña el local de Aldaia.
+    el local de Aldaia es un inmueble situado en el territorio nacional.
+    la póliza de comercio asegura el local de Aldaia.
+    el ramo de la póliza de comercio es "incendios y eventos de la naturaleza".
+    la fecha de efecto de la póliza de comercio es 2024-10-25.
+    la póliza de comercio reemplaza a otra sin solución de continuidad.
+    la primera prima de la póliza de comercio está pagada.
+    quien_paga espera respuestas ["la respuesta sobre la riada de Aldaia es reclamar al Consorcio de Compensación de Seguros"].
+    exclusiones espera respuestas [].
+
+% Una gotera: la lluvia entra por la cubierta. No es una inundación
+% extraordinaria.
+escenario gotera es:
+    la causa de la gotera de Ruzafa es "la lluvia recogida por la cubierta".
+    la fecha de la gotera de Ruzafa es 2024-10-29.
+    la gotera de Ruzafa daña el ático de Ruzafa.
+    el ático de Ruzafa es un inmueble situado en el territorio nacional.
+    la póliza de hogar asegura el ático de Ruzafa.
+    el ramo de la póliza de hogar es "incendios y eventos de la naturaleza".
+    la fecha de efecto de la póliza de hogar es 2022-06-01.
+    la primera prima de la póliza de hogar está pagada.
+    quien_paga espera respuestas ["la respuesta sobre la gotera de Ruzafa es reclamar a la aseguradora, según la póliza ordinaria"].
+    exclusiones espera respuestas ["el Consorcio no indemniza la gotera de Ruzafa por no ser un acontecimiento extraordinario del artículo 1"].
+
+% Un vendaval con rachas de 112 km por hora: por debajo de los 120.
+escenario vendaval es:
+    la causa de la borrasca de Lugo es "el viento".
+    la borrasca de Lugo tiene rachas de viento de 112 km por hora.
+    la fecha de la borrasca de Lugo es 2025-01-27.
+    la borrasca de Lugo daña la nave de Lugo.
+    la nave de Lugo es un inmueble situado en el territorio nacional.
+    la póliza de industria asegura la nave de Lugo.
+    el ramo de la póliza de industria es "incendios y eventos de la naturaleza".
+    la fecha de efecto de la póliza de industria es 2020-09-01.
+    la primera prima de la póliza de industria está pagada.
+    quien_paga espera respuestas ["la respuesta sobre la borrasca de Lugo es reclamar a la aseguradora, según la póliza ordinaria"].
+
+% El mismo vendaval con rachas de 131 km por hora: vientos extraordinarios.
+escenario vendaval_extraordinario es:
+    la causa de la borrasca de Lugo es "el viento".
+    la borrasca de Lugo tiene rachas de viento de 131 km por hora.
+    la fecha de la borrasca de Lugo es 2025-01-27.
+    la borrasca de Lugo daña la nave de Lugo.
+    la nave de Lugo es un inmueble situado en el territorio nacional.
+    la póliza de industria asegura la nave de Lugo.
+    el ramo de la póliza de industria es "incendios y eventos de la naturaleza".
+    la fecha de efecto de la póliza de industria es 2020-09-01.
+    la primera prima de la póliza de industria está pagada.
+    quien_paga espera respuestas ["la respuesta sobre la borrasca de Lugo es reclamar al Consorcio de Compensación de Seguros"].
+
+% Una cosecha con seguro agrario combinado: esa póliza no lleva recargo.
+escenario cosecha es:
+    la causa de la riada de Algemesí es "el desbordamiento de un río o de un cauce natural".
+    la fecha de la riada de Algemesí es 2024-10-29.
+    la riada de Algemesí daña la huerta de Algemesí.
+    la huerta de Algemesí es un inmueble situado en el territorio nacional.
+    la póliza agraria asegura la huerta de Algemesí.
+    el ramo de la póliza agraria es "seguros agrarios combinados".
+    la fecha de efecto de la póliza agraria es 2024-02-01.
+    la primera prima de la póliza agraria está pagada.
+    quien_paga espera respuestas ["la respuesta sobre la riada de Algemesí es el Consorcio no indemniza"].
+    exclusiones espera respuestas ["el Consorcio no indemniza la riada de Algemesí por una póliza que no lleva recargo a favor del Consorcio"].
+
+consulta quien_paga es:
+    la respuesta sobre cuál siniestro es cuál respuesta.
+
+consulta exclusiones es:
+    el Consorcio no indemniza cuál siniestro por cuál motivo.
+
+consulta consorcio es:
+    el Consorcio indemniza cuál siniestro con cargo a cuál póliza.
+
+consulta vehiculos es:
+    el Consorcio garantiza el valor de cuál vehículo tras cuál siniestro.
+
+% ================================================================ la pantalla del tramitador
+
+la vista mesa de siniestros es:
+    el título es "¿Aseguradora o Consorcio? (Real Decreto 300/2004)".
+    el caso es un escenario.
+    los hechos sobre "el siniestro" son
+        la causa de un siniestro es una causa,
+        la fecha de un siniestro es una fecha,
+        un siniestro tiene rachas de viento de un número km por hora,
+        un siniestro daña un bien,
+        un siniestro se debe a la manifiesta falta de mantenimiento.
+    los hechos sobre "el bien y la póliza" son
+        un bien es un inmueble situado en el territorio nacional,
+        un bien es un vehículo con matrícula española,
+        una póliza asegura un bien,
+        el ramo de una póliza es un ramo,
+        la fecha de efecto de una póliza es una fecha,
+        una póliza reemplaza a otra sin solución de continuidad,
+        la primera prima de una póliza está pagada.
+    los demás hechos pueden añadirse.
+    el resultado es la respuesta a la consulta quien_paga, encabezado por la respuesta.
+    las respuestas a "el Consorcio no indemniza cuál siniestro por cuál motivo" se listan como "Por qué el Consorcio no indemniza".
+    el resultado muestra sus citas.
+    el resultado puede invertirse.

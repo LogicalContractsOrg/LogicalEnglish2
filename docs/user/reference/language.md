@@ -952,6 +952,14 @@ in the knowledge base and in a scenario: refer to [Warnings](../guide/warnings.m
 `any person` is not a variable. The system reads the two words as the name of one
 individual.
 
+Do not use `some` in a fact or in the conclusion of a rule. A different system that
+reads LE can give `some` the meaning "there is one" in these positions. Then the
+same program gives different answers in the two systems. A program that names its
+individuals gives the same answers in the two systems. An example is
+`examples/moreExamples/collections/logical-thinking-talk/leniency.le`. Its scenarios
+name `the non-aggressive attitude`, and two facts about that attitude are about the
+same attitude.
+
 ## 7. Arithmetic and Comparisons
 - **Math:** `+`, `-`, `*`, `/`, `( )`, integer division `//` and remainder `mod` (`S = B // 3 + B mod 3`). Contract code that keeps a fixed number of decimals uses this arithmetic. (For example, contracts on Ethereum keep an amount as a whole number of a small unit: 1 ether is 10^18 wei.)
 - **Functions:** the arithmetic functions `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`, `sign` and `sqrt` each take one argument in brackets, as in `the result is the multiple * ceiling(the amount / the multiple)`. Prolog calculates them with `is/2` while the query runs.

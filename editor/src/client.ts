@@ -4906,6 +4906,35 @@ const queryChannel = new BroadcastChannel('le-query-editor');
         refreshTabs();
     }
 
+    // The program's text goes into the address bar (?text=) once typing
+    // pauses, not at every change: Safari throws "Attempt to use
+    // history.replaceState() more than 100 times per 10 seconds" when a held
+    // key or a long edit command writes it at every change (Sentry, 2026-12-06).
+    let textUrlTimeout: ReturnType<typeof setTimeout> | null = null;
+    function scheduleTextInUrl() {
+        if (textUrlTimeout) clearTimeout(textUrlTimeout);
+        textUrlTimeout = setTimeout(flushTextInUrl, 400);
+    }
+    function cancelTextInUrl() {
+        if (textUrlTimeout) clearTimeout(textUrlTimeout);
+        textUrlTimeout = null;
+    }
+    function flushTextInUrl() {
+        if (!textUrlTimeout) return;
+        textUrlTimeout = null;
+        if (!panelDoc.textInUrl) return;
+        const url = new URL(window.location.href);
+        url.searchParams.set('text', panelDoc.model.getValue());
+        try {
+            window.history.replaceState({}, '', url.toString());
+        } catch (e) {
+            // still over the browser's limit: the next pause writes it
+            console.warn('Could not put the program in the address bar:', e);
+        }
+    }
+    // A reload or a bookmark right after typing still gets the last change.
+    window.addEventListener('pagehide', flushTextInUrl);
+
     // Any change to a document's text, typed or not, in front or not.
     function docChanged(doc: EditorDoc) {
         setDirty(doc, true);
@@ -4924,9 +4953,7 @@ const queryChannel = new BroadcastChannel('le-query-editor');
                 if (!isLoaded && !isLoading) loadModule();
             }, 1500);
             doc.textInUrl = true;
-            const url = new URL(window.location.href);
-            url.searchParams.set('text', doc.model.getValue());
-            window.history.replaceState({}, '', url.toString());
+            scheduleTextInUrl();
         } else if (doc.panel) {
             // its program, set aside, is out of date: reloaded when it is back
             doc.panel.isLoaded = false;
@@ -5059,6 +5086,7 @@ const queryChannel = new BroadcastChannel('le-query-editor');
     // The address bar names the program in the panels: its example (or its
     // text, once edited) and its scenario/query/engine selections.
     function syncUrlForPanel() {
+        cancelTextInUrl();   // the text written below is the current one
         const url = new URL(window.location.href);
         for (const k of ['example', 'text', 'filename', 'line', 'scenario', 'query', 'engine', 'answer']) {
             url.searchParams.delete(k);

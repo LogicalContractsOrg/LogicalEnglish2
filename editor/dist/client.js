@@ -25521,6 +25521,32 @@ ${t("It lists every fact a case can state as one group, and shows the result of 
     doc.dirty = dirty;
     refreshTabs();
   }
+  let textUrlTimeout = null;
+  function scheduleTextInUrl() {
+    if (textUrlTimeout)
+      clearTimeout(textUrlTimeout);
+    textUrlTimeout = setTimeout(flushTextInUrl, 400);
+  }
+  function cancelTextInUrl() {
+    if (textUrlTimeout)
+      clearTimeout(textUrlTimeout);
+    textUrlTimeout = null;
+  }
+  function flushTextInUrl() {
+    if (!textUrlTimeout)
+      return;
+    textUrlTimeout = null;
+    if (!panelDoc.textInUrl)
+      return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("text", panelDoc.model.getValue());
+    try {
+      window.history.replaceState({}, "", url.toString());
+    } catch (e) {
+      console.warn("Could not put the program in the address bar:", e);
+    }
+  }
+  window.addEventListener("pagehide", flushTextInUrl);
   function docChanged(doc) {
     setDirty(doc, true);
     lspChange(doc);
@@ -25540,9 +25566,7 @@ ${t("It lists every fact a case can state as one group, and shows the result of 
           loadModule();
       }, 1500);
       doc.textInUrl = true;
-      const url = new URL(window.location.href);
-      url.searchParams.set("text", doc.model.getValue());
-      window.history.replaceState({}, "", url.toString());
+      scheduleTextInUrl();
     } else if (doc.panel) {
       doc.panel.isLoaded = false;
       doc.panel.scenarioOptions = `<option value="">${t("[Empty Scenario]")}</option>`;
@@ -25685,6 +25709,7 @@ ${t("It lists every fact a case can state as one group, and shows the result of 
       loadModule();
   }
   function syncUrlForPanel() {
+    cancelTextInUrl();
     const url = new URL(window.location.href);
     for (const k of ["example", "text", "filename", "line", "scenario", "query", "engine", "answer"]) {
       url.searchParams.delete(k);

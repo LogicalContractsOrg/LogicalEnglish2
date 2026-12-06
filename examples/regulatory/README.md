@@ -16,6 +16,9 @@ language reference, §17; two large models apply them all to real regulation.
 - [medicaid_community_engagement/](medicaid_community_engagement/medicaid_community_engagement.le?scenario=renewal_short&query=decision) — the US Medicaid work requirement of 1 January 2027 (42 CFR 435.551–560), each rule citing its paragraph, with a caseworker's screen.
 - [uk_civil_legal_aid_means/](uk_civil_legal_aid_means/civil_legal_aid_means.le?scenario=pensioner_disregard&query=result) — the civil legal aid means test of England and Wales as in force in October 2026, from the regulations, the Lord Chancellor's guidance and the threshold card.
 - [pt_prestacao_social_unica/](pt_prestacao_social_unica/prestacao_social_unica.le?scenario=casal_com_filhos&query=montante) — Portugal's single social benefit (Decreto-Lei 166/2026), its means test and amounts, in Português Lógico.
+- [pt_distribuicao_seguros/](pt_distribuicao_seguros/deveres_do_mediador.le?scenario=proposta_apressada&query=faltas) — the duties of a Portuguese insurance broker before a contract (Lei 7/2019, articles 30 to 33), in Português Lógico: is a proposal ready, what is missing, and the article that says so.
+- [es_riesgos_extraordinarios/](es_riesgos_extraordinarios/quien_paga.le?scenario=poliza_reciente&query=exclusiones) — who pays a claim after a flood or a storm in Spain, the insurer or the Consorcio de Compensación de Seguros (Real Decreto 300/2004, articles 1 to 9), in Español Lógico.
+- [fr_reglement_ia/](fr_reglement_ia/agents_de_courtage.le?scenario=poste_de_souscription&query=obligations) — the European regulation on artificial intelligence applied to the AI agents of an insurance broker (Regulation (EU) 2024/1689, with the dates of July 2026), in Français Logique.
 - [fema/](fema/) — an experiment: the US flood insurance policy for dwellings, drafted by the LE Contract Assistant from its web address, three schedules and seventeen claims, with the one rule we wrote by hand.
 
 ## Try this

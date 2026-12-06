@@ -1,0 +1,388 @@
+% Os deveres do mediador de seguros antes de celebrar um contrato, em
+% Português Lógico: o que tem de ser dito ao cliente, as exigências e
+% necessidades, o documento de informação sobre o produto, o suporte da
+% informação, e a concordância do tomador antes de qualquer ato.
+%
+% Fonte: Lei n.º 7/2019, de 16 de janeiro, anexo I (regime jurídico da
+% distribuição de seguros e de resseguros), artigos 30.º a 33.º, como
+% publicados no Diário da República em 2019. O texto está ao lado deste
+% programa, em lei_7_2019_artigos_30_a_33.txt. As alterações posteriores à
+% lei não foram verificadas.
+%
+% PARA QUE SERVE. Um mediador, ou um agente de inteligência artificial que
+% trabalha para um mediador, prepara uma proposta de seguro. Antes de a
+% enviar, pergunta a este programa se a proposta está pronta. O programa
+% responde, e cada resposta diz o artigo, o número e a alínea em que assenta.
+% Quando a proposta não está pronta, o programa diz o que falta.
+%
+% COMO FOI FEITO. Escrito à mão, com um agente de IA, a partir do texto
+% publicado. É uma demonstração, dada "tal como está": não é aconselhamento
+% jurídico, e não foi revista por um jurista nem pela ASF (Autoridade de
+% Supervisão de Seguros e Fundos de Pensões).
+%
+% O QUE FICA DE FORA: as alíneas c), d), i) e k) do n.º 1 do artigo 31.º
+% (participações qualificadas, honorários, outros pagamentos), os n.os 3, 5 e
+% 8 do artigo 31.º, a informação num sítio na Internet (artigo 32.º, n.º 3),
+% a venda à distância (artigo 32.º, n.º 6) e os produtos de investimento com
+% base em seguros (artigo 30.º, n.º 2). O README.md diz porquê.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+
+% ---------------------------------------------------------------- a proposta
+
+*um mediador* propõe *um produto* a *um cliente*; indefinido.
+*um produto* é um seguro Não Vida; indefinido.
+*um produto* é um seguro de grandes riscos; indefinido.
+*um mediador* presta aconselhamento a *um cliente*; indefinido.
+
+% ---------------------------------------------------------------- as exigências e necessidades
+
+*um cliente* pede cobertura para *um risco*; indefinido.
+*um produto* dá cobertura para *um risco*; indefinido.
+*um mediador* especificou as exigências e necessidades de *um cliente*; indefinido.
+*um mediador* explicou a *um cliente* as razões para propor *um produto*; indefinido.
+*um mediador* transmitiu a *um cliente* uma recomendação personalizada sobre *um produto*; indefinido.
+
+% ---------------------------------------------------------------- a informação prestada
+
+*um mediador* informou *um cliente* sobre *um elemento*; indefinido.
+*um mediador* entregou a *um cliente* o documento de informação sobre *um produto*; indefinido.
+*um mediador* presta a informação a *um cliente* em suporte duradouro eletrónico; indefinido.
+*um cliente* indicou um endereço de correio eletrónico; indefinido.
+*um cliente* escolheu receber a informação em suporte duradouro eletrónico; indefinido.
+
+% ---------------------------------------------------------------- os atos sobre um contrato que já existe
+
+*um mediador* pretende praticar *um ato* sobre a apólice de *um tomador*; indefinido.
+*um mediador* informou previamente *um tomador* sobre *um ato*; indefinido.
+*um tomador* concordou com *um ato*; indefinido.
+
+% ---------------------------------------------------------------- o que as regras decidem
+
+*um elemento* é informação devida por *um mediador* a *um cliente*.
+*um produto* deixa por cobrir *um risco* pedido por *um cliente*.
+a proposta de *um produto* a *um cliente* tem em falta *uma falta*.
+a proposta de *um produto* a *um cliente* está pronta para celebrar.
+*um mediador* pode praticar *um ato* sobre a apólice de *um tomador*.
+*um mediador* não pode praticar *um ato* sobre a apólice de *um tomador*.
+
+a base de conhecimento deveres_do_mediador inclui:
+
+a Lei 7/2019 está publicada em "https://diariodarepublica.pt/dr/detalhe/lei/7-2019-117821873".
+o texto da Lei 7/2019 está em "lei_7_2019_artigos_30_a_33.txt".
+
+% ================================================================ o que o mediador tem de dizer ao cliente (art. 31.º, n.os 1 e 2)
+
+regra informar_identidade com proveniência a Lei 7/2019 em "artigo 31.º, n.º 1, alínea a)",
+    confira "Da sua identidade e endereço":
+"a identidade e o endereço do mediador" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_registo com proveniência a Lei 7/2019 em "artigo 31.º, n.º 1, alínea b)",
+    confira "Do número e da data da inscrição no registo e dos meios para verificar se foi efetivamente registado":
+"o número e a data da inscrição no registo" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_premios com proveniência a Lei 7/2019 em "artigo 31.º, n.º 1, alínea e)",
+    confira "Se está ou não autorizado a receber prémios para serem entregues à empresa de seguros":
+"a autorização para receber prémios" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_intervencao com proveniência a Lei 7/2019 em "artigo 31.º, n.º 1, alínea f)",
+    confira "Se a sua intervenção se esgota com a celebração do contrato de seguro":
+"o âmbito da intervenção do mediador" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_natureza_da_remuneracao com proveniência a Lei 7/2019 em "artigo 31.º, n.º 1, alínea g)",
+    confira "Da natureza da remuneração recebida em relação ao contrato de seguro":
+"a natureza da remuneração" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_forma_da_remuneracao com proveniência a Lei 7/2019 em "artigo 31.º, n.º 1, alínea h)",
+    confira "Se, em relação ao contrato de seguro, é remunerado":
+"a forma da remuneração" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_direito_ao_montante com proveniência a Lei 7/2019 em "artigo 31.º, n.º 1, alínea j)",
+    confira "Do direito de o cliente solicitar informação sobre o montante da remuneração":
+"o direito de pedir o montante da remuneração" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_reclamacoes com proveniência a Lei 7/2019 em "artigo 31.º, n.º 1, alínea l)",
+    confira "que permitem aos clientes e a outras partes interessadas apresentarem reclamações":
+"os procedimentos de reclamação" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_empresas com proveniência a Lei 7/2019 em "artigo 31.º, n.º 1, alínea m)",
+    confira "o nome das empresas de seguros ou mediadores de seguros que intervêm no mesmo":
+"as empresas de seguros que intervêm no contrato" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_representacao com proveniência a Lei 7/2019 em "artigo 31.º, n.º 2, alínea a)",
+    confira "Se atua em representação do cliente ou em nome e por conta da empresa de seguros":
+"em nome de quem o mediador atua" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_aconselhamento com proveniência a Lei 7/2019 em "artigo 31.º, n.º 2, alínea b)",
+    confira "Se presta ou não aconselhamento":
+"se o mediador presta aconselhamento" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+regra informar_analise_imparcial com proveniência a Lei 7/2019 em "artigo 31.º, n.º 2, alínea c)",
+    confira "Se baseia ou não o aconselhamento prestado numa análise imparcial e pessoal":
+"se o aconselhamento assenta numa análise imparcial e pessoal" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente
+    e o mediador presta aconselhamento ao cliente.
+
+regra informar_exclusividade com proveniência a Lei 7/2019 em "artigo 31.º, n.º 2, alínea d)",
+    confira "Se tem ou não a obrigação contratual de exercer a atividade de distribuição de seguros exclusivamente":
+"a obrigação de exclusividade" é informação devida por um mediador a um cliente
+    se o mediador propõe um produto ao cliente.
+
+% ================================================================ o que falta a uma proposta
+
+% Os grandes riscos estão dispensados destas informações (art. 31.º, n.º 7).
+regra falta_informacao com proveniência a Lei 7/2019 em "artigo 31.º, n.os 1, 2 e 7",
+    confira "o mediador de seguros deve informar o cliente, pelo menos":
+a proposta de um produto a um cliente tem em falta um elemento
+    se um mediador propõe o produto ao cliente
+    e não é o caso que
+        o produto é um seguro de grandes riscos
+    e o elemento é informação devida pelo mediador ao cliente
+    e não é o caso que
+        o mediador informou o cliente sobre o elemento.
+
+regra falta_exigencias_e_necessidades com proveniência a Lei 7/2019 em "artigo 31.º, n.os 6 e 7",
+    confira "o mediador de seguros deve especificar, no mínimo, as respetivas exigências e necessidades":
+a proposta de um produto a um cliente tem em falta "a especificação das exigências e necessidades do cliente"
+    se um mediador propõe o produto ao cliente
+    e não é o caso que
+        o produto é um seguro de grandes riscos
+    e não é o caso que
+        o mediador especificou as exigências e necessidades do cliente.
+
+regra falta_razoes com proveniência a Lei 7/2019 em "artigo 31.º, n.os 6 e 7",
+    confira "as razões que nortearam as informações ou o aconselhamento prestado quanto a um determinado produto":
+a proposta de um produto a um cliente tem em falta "as razões da proposta"
+    se um mediador propõe o produto ao cliente
+    e não é o caso que
+        o produto é um seguro de grandes riscos
+    e não é o caso que
+        o mediador explicou ao cliente as razões para propor o produto.
+
+regra produto_aquem com proveniência a Lei 7/2019 em "artigo 30.º, n.º 1, alínea c)",
+    confira "Respeitando as necessidades e exigências do cliente e as informações por este prestadas":
+um produto deixa por cobrir um risco pedido por um cliente
+    se um mediador propõe o produto ao cliente
+    e o cliente pede cobertura para o risco
+    e não é o caso que
+        o produto dá cobertura para o risco.
+
+regra falta_contrato_conveniente com proveniência a Lei 7/2019 em "artigo 30.º, n.º 1, alínea c)",
+    confira "sobre o contrato ou os contratos de seguro mais convenientes à transferência de risco":
+a proposta de um produto a um cliente tem em falta "um contrato conveniente às necessidades do cliente"
+    se um mediador propõe o produto ao cliente
+    e o produto deixa por cobrir um risco pedido pelo cliente.
+
+regra falta_recomendacao com proveniência a Lei 7/2019 em "artigo 31.º, n.os 4 e 7",
+    confira "transmitir ao cliente uma recomendação personalizada":
+a proposta de um produto a um cliente tem em falta "a recomendação personalizada"
+    se um mediador propõe o produto ao cliente
+    e o mediador presta aconselhamento ao cliente
+    e não é o caso que
+        o produto é um seguro de grandes riscos
+    e não é o caso que
+        o mediador transmitiu ao cliente uma recomendação personalizada sobre o produto.
+
+% O documento de informação sobre o produto de seguros (art. 33.º, n.os 1 e 5).
+regra falta_documento_do_produto com proveniência a Lei 7/2019 em "artigo 33.º, n.os 1 e 5",
+    confira "deve entregar ao cliente, antes da celebração do contrato, um documento normalizado de informação sobre o produto de seguro":
+a proposta de um produto a um cliente tem em falta "o documento de informação sobre o produto de seguros"
+    se um mediador propõe o produto ao cliente
+    e o produto é um seguro Não Vida
+    e não é o caso que
+        o produto é um seguro de grandes riscos
+    e não é o caso que
+        o mediador entregou ao cliente o documento de informação sobre o produto.
+
+% A informação fora do papel (art. 32.º, n.os 2 e 4): correio eletrónico,
+% mensagem, área pessoal.
+regra falta_escolha_do_suporte com proveniência a Lei 7/2019 em "artigo 32.º, n.º 2, alínea b)",
+    confira "tendo o mesmo escolhido este último suporte":
+a proposta de um produto a um cliente tem em falta "a escolha do cliente entre o papel e o suporte duradouro"
+    se um mediador propõe o produto ao cliente
+    e o mediador presta a informação ao cliente em suporte duradouro eletrónico
+    e não é o caso que
+        o cliente escolheu receber a informação em suporte duradouro eletrónico.
+
+regra falta_suporte_apropriado com proveniência a Lei 7/2019 em "artigo 32.º, n.º 2, alínea a), e n.º 4",
+    confira "a indicação pelo cliente de um endereço de correio eletrónico":
+a proposta de um produto a um cliente tem em falta "um endereço de correio eletrónico indicado pelo cliente"
+    se um mediador propõe o produto ao cliente
+    e o mediador presta a informação ao cliente em suporte duradouro eletrónico
+    e não é o caso que
+        o cliente indicou um endereço de correio eletrónico.
+
+% ================================================================ a proposta pronta
+
+% Esta regra é o resumo deste programa, não uma frase da lei: uma proposta
+% está pronta quando nenhuma das regras acima lhe encontra uma falta.
+regra proposta_pronta com proveniência a Lei 7/2019 em "artigos 30.º a 33.º",
+    confira "Com a devida antecedência em relação à celebração de qualquer contrato de seguro inicial":
+a proposta de um produto a um cliente está pronta para celebrar
+    se um mediador propõe o produto ao cliente
+    e não é o caso que
+        a proposta do produto ao cliente tem em falta uma falta.
+
+% ================================================================ nenhum ato sem o tomador (art. 30.º, n.º 1, alínea d))
+
+regra ato_permitido com proveniência a Lei 7/2019 em "artigo 30.º, n.º 1, alínea d)",
+    confira "Não praticar quaisquer atos relacionados com um contrato de seguro sem informar previamente o respetivo tomador do seguro e obter a sua concordância":
+um mediador pode praticar um ato sobre a apólice de um tomador
+    se o mediador pretende praticar o ato sobre a apólice do tomador
+    e o mediador informou previamente o tomador sobre o ato
+    e o tomador concordou com o ato.
+
+regra ato_vedado com proveniência a Lei 7/2019 em "artigo 30.º, n.º 1, alínea d)",
+    confira "sem informar previamente o respetivo tomador do seguro e obter a sua concordância":
+um mediador não pode praticar um ato sobre a apólice de um tomador
+    se o mediador pretende praticar o ato sobre a apólice do tomador
+    e não é o caso que
+        o mediador pode praticar o ato sobre a apólice do tomador.
+
+% ================================================================ casos
+
+% Uma proposta completa, enviada por correio eletrónico.
+cenário proposta_completa é:
+    Lima Seguros propõe Casa Segura a Marta.
+    Casa Segura é um seguro Não Vida.
+    Lima Seguros presta aconselhamento a Marta.
+    Marta pede cobertura para tempestades.
+    Marta pede cobertura para inundações.
+    Casa Segura dá cobertura para tempestades.
+    Casa Segura dá cobertura para inundações.
+    Lima Seguros especificou as exigências e necessidades de Marta.
+    Lima Seguros explicou a Marta as razões para propor Casa Segura.
+    Lima Seguros transmitiu a Marta uma recomendação personalizada sobre Casa Segura.
+    Lima Seguros informou Marta sobre "a identidade e o endereço do mediador".
+    Lima Seguros informou Marta sobre "o número e a data da inscrição no registo".
+    Lima Seguros informou Marta sobre "a autorização para receber prémios".
+    Lima Seguros informou Marta sobre "o âmbito da intervenção do mediador".
+    Lima Seguros informou Marta sobre "a natureza da remuneração".
+    Lima Seguros informou Marta sobre "a forma da remuneração".
+    Lima Seguros informou Marta sobre "o direito de pedir o montante da remuneração".
+    Lima Seguros informou Marta sobre "os procedimentos de reclamação".
+    Lima Seguros informou Marta sobre "as empresas de seguros que intervêm no contrato".
+    Lima Seguros informou Marta sobre "em nome de quem o mediador atua".
+    Lima Seguros informou Marta sobre "se o mediador presta aconselhamento".
+    Lima Seguros informou Marta sobre "se o aconselhamento assenta numa análise imparcial e pessoal".
+    Lima Seguros informou Marta sobre "a obrigação de exclusividade".
+    Lima Seguros entregou a Marta o documento de informação sobre Casa Segura.
+    Lima Seguros presta a informação a Marta em suporte duradouro eletrónico.
+    Marta indicou um endereço de correio eletrónico.
+    Marta escolheu receber a informação em suporte duradouro eletrónico.
+    pronta espera respostas ["a proposta de Casa Segura a Marta está pronta para celebrar"].
+    faltas espera respostas [].
+
+% A mesma mediadora, com uma proposta preparada à pressa por um agente de
+% IA: o produto mais barato não cobre os sismos que o cliente pediu, falta a
+% natureza da remuneração, falta o documento do produto, e o cliente nunca
+% escolheu receber a informação por mensagem.
+cenário proposta_apressada é:
+    Lima Seguros propõe Casa Económica a Rui.
+    Casa Económica é um seguro Não Vida.
+    Lima Seguros presta aconselhamento a Rui.
+    Rui pede cobertura para tempestades.
+    Rui pede cobertura para fenómenos sísmicos.
+    Casa Económica dá cobertura para tempestades.
+    Lima Seguros especificou as exigências e necessidades de Rui.
+    Lima Seguros explicou a Rui as razões para propor Casa Económica.
+    Lima Seguros transmitiu a Rui uma recomendação personalizada sobre Casa Económica.
+    Lima Seguros informou Rui sobre "a identidade e o endereço do mediador".
+    Lima Seguros informou Rui sobre "o número e a data da inscrição no registo".
+    Lima Seguros informou Rui sobre "a autorização para receber prémios".
+    Lima Seguros informou Rui sobre "o âmbito da intervenção do mediador".
+    Lima Seguros informou Rui sobre "a forma da remuneração".
+    Lima Seguros informou Rui sobre "o direito de pedir o montante da remuneração".
+    Lima Seguros informou Rui sobre "os procedimentos de reclamação".
+    Lima Seguros informou Rui sobre "as empresas de seguros que intervêm no contrato".
+    Lima Seguros informou Rui sobre "em nome de quem o mediador atua".
+    Lima Seguros informou Rui sobre "se o mediador presta aconselhamento".
+    Lima Seguros informou Rui sobre "se o aconselhamento assenta numa análise imparcial e pessoal".
+    Lima Seguros informou Rui sobre "a obrigação de exclusividade".
+    Lima Seguros presta a informação a Rui em suporte duradouro eletrónico.
+    Rui indicou um endereço de correio eletrónico.
+    pronta espera respostas [].
+    faltas espera respostas [
+        "a proposta de Casa Económica a Rui tem em falta a natureza da remuneração",
+        "a proposta de Casa Económica a Rui tem em falta um contrato conveniente às necessidades do cliente",
+        "a proposta de Casa Económica a Rui tem em falta o documento de informação sobre o produto de seguros",
+        "a proposta de Casa Económica a Rui tem em falta a escolha do cliente entre o papel e o suporte duradouro"].
+    por_cobrir espera respostas ["Casa Económica deixa por cobrir fenómenos sísmicos pedido por Rui"].
+
+% Um seguro de grandes riscos: a lei dispensa as informações e o documento
+% do produto.
+cenário grandes_riscos é:
+    Lima Seguros propõe Frota Marítima a Navegação Atlântica.
+    Frota Marítima é um seguro Não Vida.
+    Frota Marítima é um seguro de grandes riscos.
+    pronta espera respostas ["a proposta de Frota Marítima a Navegação Atlântica está pronta para celebrar"].
+    faltas espera respostas [].
+
+% Dois atos num contrato que já existe. O tomador concordou com o aumento
+% do capital. Foi avisado da anulação, mas não concordou.
+cenário atos_no_contrato é:
+    Lima Seguros pretende praticar o aumento de capital sobre a apólice de Rui.
+    Lima Seguros informou previamente Rui sobre o aumento de capital.
+    Rui concordou com o aumento de capital.
+    Lima Seguros pretende praticar a anulação sobre a apólice de Rui.
+    Lima Seguros informou previamente Rui sobre a anulação.
+    atos espera respostas ["Lima Seguros pode praticar o aumento de capital sobre a apólice de Rui"].
+    vedados espera respostas ["Lima Seguros não pode praticar a anulação sobre a apólice de Rui"].
+
+consulta pronta é:
+    a proposta de qual produto a qual cliente está pronta para celebrar.
+
+consulta faltas é:
+    a proposta de qual produto a qual cliente tem em falta qual falta.
+
+consulta por_cobrir é:
+    qual produto deixa por cobrir qual risco pedido por qual cliente.
+
+consulta atos é:
+    qual mediador pode praticar qual ato sobre a apólice de qual tomador.
+
+consulta vedados é:
+    qual mediador não pode praticar qual ato sobre a apólice de qual tomador.
+
+% ================================================================ o ecrã do mediador
+
+a vista balcão de mediação é:
+    o título é "Antes de celebrar: os deveres do mediador (Lei 7/2019)".
+    o caso é um cenário.
+    os factos sobre "a proposta" são
+        um mediador propõe um produto a um cliente,
+        um produto é um seguro Não Vida,
+        um produto é um seguro de grandes riscos,
+        um mediador presta aconselhamento a um cliente.
+    os factos sobre "as exigências e necessidades" são
+        um cliente pede cobertura para um risco,
+        um produto dá cobertura para um risco,
+        um mediador especificou as exigências e necessidades de um cliente,
+        um mediador explicou a um cliente as razões para propor um produto,
+        um mediador transmitiu a um cliente uma recomendação personalizada sobre um produto.
+    os factos sobre "a informação prestada" são
+        um mediador informou um cliente sobre um elemento,
+        um mediador entregou a um cliente o documento de informação sobre um produto,
+        um mediador presta a informação a um cliente em suporte duradouro eletrónico,
+        um cliente indicou um endereço de correio eletrónico,
+        um cliente escolheu receber a informação em suporte duradouro eletrónico.
+    os outros factos podem ser acrescentados.
+    o resultado é a resposta à consulta pronta.
+    o resultado diz "Pode celebrar: os deveres dos artigos 30.º a 33.º estão cumpridos" quando se verifica.
+    o resultado diz "Ainda não pode celebrar" quando não se verifica.
+    as respostas a "a proposta de qual produto a qual cliente tem em falta qual falta" são listadas como "O que falta".
+    o resultado mostra as suas citações.
+    o resultado pode ser invertido.

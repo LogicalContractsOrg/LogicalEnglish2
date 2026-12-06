@@ -747,4 +747,31 @@ test.describe('Logical English Editor', () => {
     await bobAnswer.hover();
     await expect(tooltip).toBeHidden();
   });
+
+  // Safari throws "Attempt to use history.replaceState() more than 100 times
+  // per 10 seconds" (Sentry, 2026-12-06). The program's text goes into the
+  // address bar once typing pauses, not at every change.
+  test('many quick edits write the address bar once, with the last text', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.goto('index.html');
+    await page.waitForFunction(() => (window as any).monaco?.editor?.getEditors().length > 0);
+    const calls = await page.evaluate(() => {
+      const w = window as any;
+      w.__urlWrites = 0;
+      const orig = history.replaceState.bind(history);
+      history.replaceState = (...a: any[]) => { w.__urlWrites++; return (orig as any)(...a); };
+      const model = w.monaco.editor.getEditors()[0].getModel();
+      model.setValue('');
+      for (let i = 0; i < 150; i++) {
+        const end = model.getFullModelRange().getEndPosition();
+        model.applyEdits([{ range: { startLineNumber: end.lineNumber, startColumn: end.column,
+                                     endLineNumber: end.lineNumber, endColumn: end.column }, text: 'x' }]);
+      }
+      return w.__urlWrites;
+    });
+    expect(calls).toBeLessThan(5);
+    await expect.poll(() => new URL(page.url()).searchParams.get('text')).toBe('x'.repeat(150));
+    expect(errors).toEqual([]);
+  });
 });

@@ -477,6 +477,11 @@ escreva uma regra com uma condição
 facto com uma variável (`single_variable_fact`), na base de conhecimento e num
 cenário.
 
+Não use `algum`/`alguma` (em inglês, `some`) num facto nem na conclusão de uma
+regra. Outro sistema que leia LE pode dar-lhe aí o significado "existe um", e o
+mesmo programa dá então respostas diferentes nos dois sistemas. Um programa que
+nomeia os seus indivíduos dá as mesmas respostas nos dois.
+
 ## 7. Aritmética e comparações
 - **Matemática:** `+`, `-`, `*`, `/`, `( )`, divisão inteira `//` e resto `mod` (`R = N // 3 + N mod 3`)
 - **Funções:** `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`, `sign`, `sqrt`, aplicadas a um argumento entre parênteses; avaliadas por `is/2` do Prolog.
