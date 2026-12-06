@@ -201,4 +201,18 @@ test(explicit_reasoning_effort_is_forwarded_alone) :-
     include([O]>>(O = reasoning_effort(_)), Body, Efforts),
     assertion(Efforts == [reasoning_effort(low)]).
 
+% The Claude 5 models think by default; reasoning(minimal) lowers their
+% effort. Claude 4.x thinks only when asked: nothing is added there.
+test(anthropic_claude5_minimal_reasoning_is_low_effort) :-
+    llm_client:request_fields(anthropic, 'claude-haiku-5-5',
+                              [api_key(k), max_tokens(10), reasoning(minimal)], Body, _),
+    assertion(memberchk(output_config(_{effort: low}), Body)),
+    llm_client:build_body(anthropic, 'claude-haiku-5-5', [_{role:user, content:"x"}], Body, JSON),
+    assertion(JSON.output_config.effort == low).
+
+test(anthropic_claude4_minimal_reasoning_adds_nothing) :-
+    llm_client:request_fields(anthropic, 'claude-haiku-4-5-20251001',
+                              [api_key(k), max_tokens(10), reasoning(minimal)], Body, _),
+    assertion(Body == [max_tokens(10)]).
+
 :- end_tests(llm_request_options).

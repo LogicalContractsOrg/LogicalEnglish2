@@ -130,8 +130,12 @@ agent_loop(JobID, Model, Keys, Messages, Program, Step, LastVerifyStatus, MaxSte
         le_i18n:le_msg(assistant_calling_llm, [step-Step], CallingMsg),
         format(string(ProgressMsg), "~w\n", [CallingMsg]),
         assertz(le_assistant:assistant_job_output(JobID, stdout, ProgressMsg)),
+        % The reply holds a whole program, and on the Claude 5 models (which
+        % always think) the thinking counts against max_tokens too: with 4096
+        % Claude Haiku 5.5 spent it all thinking about one article and
+        % answered nothing (December 2026). 16000 stays non-streaming-safe.
         catch(
-            llm_client:llm_request(Model, Messages, Reply, [api_key(Key), max_tokens(4096)]),
+            llm_client:llm_request(Model, Messages, Reply, [api_key(Key), max_tokens(16000)]),
             Error,
             (   % Log error and rethrow
                 term_string(Error, ErrorStr),

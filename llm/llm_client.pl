@@ -290,7 +290,15 @@ request_fields(Provider, APIModel, Options, BodyOptions, Timeout) :-
 %   - OpenAI-compatible reasoning models take reasoning_effort.
 %   - Together serves GLM/Qwen-style models via vLLM, whose chat templates
 %     take chat_template_kwargs.enable_thinking.
-%   - Anthropic thinking is off unless explicitly enabled: nothing to do.
+%   - Anthropic: up to Claude 4.x thinking is off unless enabled, so nothing
+%     to do. The Claude 5 models think by default (adaptive thinking, effort
+%     "medium" on Haiku 5.5 and Opus 5.5), and the thinking counts against
+%     max_tokens; they take output_config.effort, whose floor is "low".
+reasoning_fields(anthropic, Model, minimal, Fields) :- !,
+    (   anthropic_fixed_temperature(Model)
+    ->  Fields = [output_config(_{effort: low})]
+    ;   Fields = []
+    ).
 reasoning_fields(groq, Model, minimal, Fields) :- !,
     (   reasoning_effort_model(Model)
     ->  Fields = [reasoning_effort(low)]
