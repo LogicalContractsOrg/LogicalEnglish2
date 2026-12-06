@@ -85,10 +85,10 @@ test(spent_refuses_server_key, [setup(done), cleanup((done, unsetenv('ANTHROPIC_
     setenv('LE_SERVER_LLM_BUDGET_USD', '0.01'),
     llm_budget_add(0.02),
     llm_budget_spent,
-    catch(llm_request('claude-haiku-5-5', "hello", _), E, true),
+    catch(llm_client:llm_request('claude-haiku-5-5', "hello", _), E, true),
     E = error(llm_budget_spent, _),
     % the server's key passed explicitly is still the server's
-    catch(llm_request('claude-haiku-5-5', [role(user, "hello")], _,
+    catch(llm_client:llm_request('claude-haiku-5-5', [role(user, "hello")], _,
                       [api_key('sk-ant-test-server')]), E2, true),
     E2 = error(llm_budget_spent, _).
 
@@ -96,11 +96,11 @@ test(server_key_passed_explicitly_obeys_model_list,
      [setup(done), cleanup((done, unsetenv('ANTHROPIC_API_KEY')))]) :-
     setenv('ANTHROPIC_API_KEY', 'sk-ant-test-server'),
     setenv('LE_SERVER_LLM_MODELS', 'claude-haiku-5-5'),
-    catch(llm_request('claude-opus-5-5', [role(user, "hello")], _,
+    catch(llm_client:llm_request('claude-opus-5-5', [role(user, "hello")], _,
                       [api_key('sk-ant-test-server')]), E, true),
     E = error(llm_model_not_allowed(_), _).
 
 test(haiku_in_the_model_list) :-
-    llm_model('claude-haiku-5-5', anthropic, 'claude-haiku-5-5').
+    llm_client:llm_model('claude-haiku-5-5', anthropic, 'claude-haiku-5-5').
 
 :- end_tests(llm_budget).

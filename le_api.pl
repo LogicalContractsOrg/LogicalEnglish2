@@ -649,11 +649,15 @@ handle_list_models(_Dict, Response) :-
     findall(P, (member(P, [openai, groq, anthropic, together, gemini]), catch(llm_client:api_key(P, _), _, fail)), ServerKeys),
     %  server_models: the models that the server's keys serve, when the
     %  server limits them (LE_SERVER_LLM_MODELS); absent, every model of a
-    %  provider in server_keys.
+    %  provider in server_keys. server_budget: `none` (no limit of money),
+    %  `available` or `spent` (LE_SERVER_LLM_BUDGET_USD, llm/llm_budget.pl);
+    %  never the amount, which the visitors do not see.
+    catch(llm_budget:llm_budget_state(Budget), _, Budget = none),
     (   llm_client:server_key_models(_)
     ->  findall(S, ( member(M, Models), S = M.short, llm_client:server_key_allows(S) ), Served),
-        Response = _{models: Models, server_keys: ServerKeys, server_models: Served}
-    ;   Response = _{models: Models, server_keys: ServerKeys}
+        Response = _{models: Models, server_keys: ServerKeys, server_models: Served,
+                     server_budget: Budget}
+    ;   Response = _{models: Models, server_keys: ServerKeys, server_budget: Budget}
     ).
 
 %!  handle_nl_to_le(+Dict, -Response) is det.

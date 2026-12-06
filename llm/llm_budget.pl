@@ -54,7 +54,8 @@
     llm_budget_charge/5,        % +Model, +Provider, +APIModel, +Response, +Texts
     llm_budget_add/1,           % +USD
     llm_budget_estimate/6,      % +Model, +Provider, +APIModel, +InTokens, +OutTokens, -USD
-    llm_budget_status/1         % -Dict
+    llm_budget_status/1,        % -Dict
+    llm_budget_state/1          % -State: none, available or spent
 ]).
 
 :- use_module(library(lists)).
@@ -186,6 +187,15 @@ llm_budget_add(USD) :-
 llm_budget_estimate(Model, Provider, APIModel, In, Out, USD) :-
     model_price(Model, Provider, APIModel, PIn, POut),
     USD is In * PIn + Out * POut.
+
+%!  llm_budget_state(-State) is det.
+%   What the settings dialog may tell a visitor, without an amount: `none`
+%   (no budget), `available` or `spent`.
+llm_budget_state(State) :-
+    (   \+ llm_budget_limit(_) -> State = none
+    ;   llm_budget_spent -> State = spent
+    ;   State = available
+    ).
 
 %!  llm_budget_status(-Dict) is det.
 llm_budget_status(Status) :-

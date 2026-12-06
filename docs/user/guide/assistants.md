@@ -111,6 +111,11 @@ tells you to enter your own key. **With your own key, you can continue.** The
 administrator sets this limit, in US dollars, with the environment variable
 `LE_SERVER_LLM_BUDGET_USD`. The server does not show the amount.
 
+The dialog **Misc ▸ API Keys & Assistant Settings** shows the state of the server's
+keys. A note at the top of the dialog tells you which models the server's keys
+serve, or that you must enter your own key. In the list of models, each model shows
+who pays for it: "the server's key", "your key", or "needs your key".
+
 ## The LE Assistant
 
 The **LE Assistant** tab is in the bottom panel of the editor. It is a chat about the

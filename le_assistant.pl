@@ -58,6 +58,7 @@ assistant_file_counter(1).
 :- dynamic assistant_job_output/3. % JobID, Stream, Text
 :- dynamic assistant_job_status/2. % JobID, Status
 :- dynamic assistant_job_content/2. % JobID, NewContent (after completion)
+:- dynamic assistant_job_recovered/1. % JobID: NewContent is the last program sent to the verifier
 
 normalize_path(P, N) :-
     ( atom(P) -> A = P ; atom_string(A, P) ),
@@ -463,6 +464,10 @@ wait_for_job(JobID, PID, TempFile, ASessionID, OldContent, WorkDir, StartTime) :
         ( string(VerifiedText) -> true ; atom(VerifiedText) ),
         VerifiedText \== ""
     ->  NewContent = VerifiedText,
+        %   Only offered to the user, not applied: the agent may have sent
+        %   the verifier a trial and then decided to change nothing
+        %   ("I have not changed the program").
+        assertz(assistant_job_recovered(JobID)),
         format(user_error, "DEBUG: Recovered verified program for job ~w (file was unchanged)~n", [JobID])
     ;   NewContent = FileContent
     ),
@@ -513,8 +518,11 @@ handle_assistant_status(Dict, Response) :-
                   ; format(string(FinalStdout), "~w\n\n~w", [StdoutWithoutJSON, Explanation])
                   )
                 ),
-                ( get_dict(new_content, JSONDict, ContentFromJson) -> FinalNewContent = ContentFromJson ; FinalNewContent = NewContent )
-            ;   FinalStdout = Stdout, FinalNewContent = NewContent
+                ( get_dict(new_content, JSONDict, ContentFromJson)
+                ->  FinalNewContent = ContentFromJson, Recovered = false
+                ;   FinalNewContent = NewContent, job_recovered(JobID, Recovered)
+                )
+            ;   FinalStdout = Stdout, FinalNewContent = NewContent, job_recovered(JobID, Recovered)
             ),
             
             Response = _{
@@ -524,6 +532,7 @@ handle_assistant_status(Dict, Response) :-
                 stdout: FinalStdout,
                 stderr: Stderr,
                 new_content: FinalNewContent,
+                recovered: Recovered,
                 session_id: ActualSID
             }
         ;   Response = _{
@@ -535,6 +544,9 @@ handle_assistant_status(Dict, Response) :-
         )
     ;   Response = _{result: error, error: "Job not found"}
     ).
+
+job_recovered(JobID, Recovered) :-
+    ( assistant_job_recovered(JobID) -> Recovered = true ; Recovered = false ).
 
 %!  handle_assistant_interrupt(+Dict, -Response) is det.
 handle_assistant_interrupt(Dict, Response) :-

@@ -353,6 +353,9 @@ const queryChannel = new BroadcastChannel('le-query-editor');
         // (LE_SERVER_LLM_MODELS on the server); null: every model of a
         // provider in serverKeys.
         let serverModels: string[] | null = null;
+        // The server's budget of money for its keys (LE_SERVER_LLM_BUDGET_USD):
+        // 'none' (no budget), 'available' or 'spent'. Never an amount.
+        let serverBudget: string = 'none';
 
         // Fetch build info and set tooltip
         fetch('/build_info')
@@ -2413,6 +2416,125 @@ const queryChannel = new BroadcastChannel('le-query-editor');
     const modelSelect = document.getElementById('assistant-model-select') as HTMLSelectElement;
     const assistantMaxStepsInput = document.getElementById('assistant-max-steps') as HTMLInputElement;
 
+    // The key of the user's own for a provider: what the dialog's field holds
+    // while the dialog is open, else what the browser has stored.
+    const keyInputs: Record<string, HTMLInputElement> = {
+        openai: openaiKeyInput, anthropic: anthropicKeyInput, google: googleKeyInput,
+        groq: groqKeyInput, together: togetherKeyInput,
+    };
+    const localKeyOf = (provider: string): string => {
+        const localP = provider === 'gemini' ? 'google' : provider;
+        const input = keyInputs[localP];
+        const dialogOpen = !!apiKeysModal && apiKeysModal.style.display === 'flex';
+        return ((dialogOpen && input) ? input.value : (localStorage.getItem(`le-${localP}-key`) || '')).trim();
+    };
+    // Whether the server's keys serve a model now: a key for its provider, the
+    // model in LE_SERVER_LLM_MODELS (when the server limits them), and money
+    // left in the server's budget.
+    const serverServes = (short: string, provider: string): boolean => {
+        const serverP = provider === 'google' ? 'gemini' : provider;
+        return serverKeys.includes(serverP) && (!serverModels || serverModels.includes(short))
+            && serverBudget !== 'spent';
+    };
+    // Who pays for a model: 'user' (a key of the user's own), 'server', or
+    // 'none' (the model cannot be used).
+    const modelPayer = (short: string, provider: string): 'user' | 'server' | 'none' =>
+        localKeyOf(provider) ? 'user' : serverServes(short, provider) ? 'server' : 'none';
+
+    // What the dialog says about the server's keys, the label of each model,
+    // the note under each key field, and the warning under the model list.
+    // Called when the models arrive and when the user types in a key field.
+    const refreshKeyStates = () => {
+        const modal = apiKeysModal?.querySelector('.modal-body');
+        let status = document.getElementById('server-keys-status');
+        if (!status && modal) {
+            status = document.createElement('div');
+            status.id = 'server-keys-status';
+            status.style.cssText = 'font-size: 12px; line-height: 1.4; margin: 0 0 10px 0; padding: 8px 10px; border-radius: 4px; background: var(--item-hover-bg);';
+            modal.insertBefore(status, modal.firstChild);
+        }
+        if (status) {
+            const servedModels = serverKeys.length === 0 ? [] : availableModels
+                .filter((m: any) => serverKeys.includes(m.provider === 'google' ? 'gemini' : m.provider)
+                                    && (!serverModels || serverModels.includes(m.short)))
+                .map((m: any) => m.short);
+            let text: string;
+            if (serverKeys.length === 0 || servedModels.length === 0) {
+                text = t('This server has no language-model keys of its own.') + ' '
+                     + t('To use the assistants, enter a key of your own below.');
+            } else if (serverBudget === 'spent') {
+                text = t('The server has used all the money it may spend on language models for now.') + ' '
+                     + t('To use the assistants, enter a key of your own below.');
+            } else {
+                text = (serverModels
+                        ? t("Without a key of your own, the assistants can use the server's keys with these models:") + ' ' + servedModels.join(', ') + '.'
+                        : t("Without a key of your own, the assistants can use the server's keys with all the models of these providers:") + ' ' + serverKeys.join(', ') + '.')
+                     + ' ' + t("The server's keys have limits.") + ' '
+                     + t('With a key of your own, you can use every model of its provider, without limits.');
+            }
+            status.textContent = text;
+            status.style.color = (serverBudget === 'spent' || servedModels.length === 0) ? '#e5a35c' : '#89d185';
+        }
+        // The label of each model says who pays for it.
+        Array.from(modelSelect.options).forEach(opt => {
+            const m = availableModels.find((x: any) => x.short === opt.value);
+            if (!m) return;
+            const payer = modelPayer(m.short, m.provider);
+            const tag = payer === 'user' ? t('your key') : payer === 'server' ? t("the server's key") : t('needs your key');
+            opt.textContent = `${m.short} (${m.provider}) — ${tag}`;
+        });
+        // The warning under the model list.
+        let warn = document.getElementById('model-key-warning');
+        if (!warn && modelSelect.parentElement) {
+            warn = document.createElement('div');
+            warn.id = 'model-key-warning';
+            warn.style.cssText = 'font-size: 11px; color: #e5a35c; margin-top: 3px;';
+            modelSelect.parentElement.appendChild(warn);
+        }
+        if (warn) {
+            const m = availableModels.find((x: any) => x.short === modelSelect.value);
+            warn.textContent = (m && modelPayer(m.short, m.provider) === 'none')
+                ? t('This model needs a key of your own for its provider.') : '';
+        }
+        // The note under each key field.
+        ['openai', 'anthropic', 'google', 'groq', 'together'].forEach(k => {
+            const input = keyInputs[k];
+            if (!input) return;
+            const p = k === 'google' ? 'gemini' : k;
+            const served = availableModels
+                .filter((m: any) => m.provider === p && (!serverModels || serverModels.includes(m.short)))
+                .map((m: any) => m.short);
+            const serverKey = serverKeys.includes(p) && served.length > 0;
+            let note = input.parentElement?.querySelector('.server-key-note') as HTMLElement | null;
+            if (!serverKey) {
+                input.placeholder = '';
+                if (note) note.remove();
+                return;
+            }
+            if (!note) {
+                note = document.createElement('div');
+                note.className = 'server-key-note';
+                note.style.fontSize = '10px';
+                note.style.marginTop = '2px';
+                input.parentElement?.appendChild(note);
+            }
+            if (serverBudget === 'spent') {
+                input.placeholder = t('Enter your key to continue');
+                note.style.color = '#e5a35c';
+                note.textContent = t("The server's key cannot be used now: enter yours to continue.");
+            } else {
+                // The user may still bring their own key: it is used instead, and
+                // with it the assistants have no limit.
+                input.placeholder = t('The server has a key: enter yours to use it instead');
+                note.style.color = '#89d185';
+                note.textContent = t("Without a key of your own, the server's key is used, within the server's limits. With your own key, there is no limit.")
+                    + (serverModels ? ' ' + t("The server's key serves only these models:") + ' ' + served.join(', ') + '.' : '');
+            }
+        });
+    };
+    Object.values(keyInputs).forEach(i => i?.addEventListener('input', refreshKeyStates));
+    modelSelect.addEventListener('change', refreshKeyStates);
+
     const loadModels = async () => {
         try {
             const response = await fetch('/leapi', {
@@ -2434,63 +2556,25 @@ const queryChannel = new BroadcastChannel('le-query-editor');
                     modelSelect.appendChild(opt);
                 });
                 
+                serverKeys = Array.isArray(data.server_keys) ? data.server_keys : [];
+                serverModels = Array.isArray(data.server_models) ? data.server_models : null;
+                serverBudget = typeof data.server_budget === 'string' ? data.server_budget : 'none';
                 let savedModel = localStorage.getItem('le-assistant-model');
-                if (savedModel) {
+                if (savedModel && data.models.some((m: any) => m.short === savedModel)) {
                     modelSelect.value = savedModel;
                 } else {
-                    // Pick a default model that has a key
-                    const hasKey = (provider: string) => {
-                        const serverP = provider === 'google' ? 'gemini' : provider;
-                        const localP = provider === 'gemini' ? 'google' : provider;
-                        return (data.server_keys && data.server_keys.includes(serverP) &&
-                                (!Array.isArray(data.server_models) || data.models.some((m: any) => m.provider === provider && data.server_models.includes(m.short)))) ||
-                               localStorage.getItem(`le-${localP}-key`);
-                    };
-                    const bestModel = (Array.isArray(data.server_models) && data.models.find((m: any) => data.server_models.includes(m.short) && hasKey(m.provider)))
-                        || data.models.find((m: any) => hasKey(m.provider)) || data.models[0];
+                    // A default model that can answer: one the server's keys serve,
+                    // else one whose provider has a key of the user's own.
+                    const bestModel = data.models.find((m: any) => modelPayer(m.short, m.provider) === 'server')
+                        || data.models.find((m: any) => modelPayer(m.short, m.provider) === 'user')
+                        || data.models[0];
                     if (bestModel) {
                         modelSelect.value = bestModel.short;
                         localStorage.setItem('le-assistant-model', bestModel.short);
                     }
                 }
             }
-            if (data.server_keys) {
-                serverKeys = data.server_keys;
-                serverModels = Array.isArray(data.server_models) ? data.server_models : null;
-                const keys = ['openai', 'anthropic', 'google', 'groq', 'together'];
-                keys.forEach(k => {
-                    const input = document.getElementById(`${k}-key`) as HTMLInputElement;
-                    const p = k === 'google' ? 'gemini' : k;
-                    const served = serverModels === null ? null
-                        : (data.models || []).filter((m: any) => m.provider === p && serverModels!.includes(m.short)).map((m: any) => m.short);
-                    const serverKey = data.server_keys.includes(p) && (served === null || served.length > 0);
-                    if (serverKey && input) {
-                        // The server has a key for this provider; the user may still
-                        // bring their own: it is used instead, and with it the assistants
-                        // have no limit (the server's key is used within a daily budget,
-                        // le_throttle.pl).
-                        input.disabled = false;
-                        input.placeholder = t('The server has a key: enter yours to use it instead');
-                        // Add a note if not already there
-                        let note = input.parentElement?.querySelector('.server-key-note');
-                        if (!note) {
-                            note = document.createElement('div');
-                            note.className = 'server-key-note';
-                            note.style.fontSize = '10px';
-                            note.style.color = '#89d185';
-                            note.style.marginTop = '2px';
-                            input.parentElement?.appendChild(note);
-                        }
-                        note.textContent = t("Without a key of your own, the server's key is used, within a daily limit. With your own key, there is no limit.")
-                            + (served ? ' ' + t("The server's key serves only these models:") + ' ' + served.join(', ') + '.' : '');
-                    } else if (input) {
-                        input.disabled = false;
-                        input.placeholder = '';
-                        const note = input.parentElement?.querySelector('.server-key-note');
-                        if (note) note.remove();
-                    }
-                });
-            }
+            refreshKeyStates();
         } catch (err) {
             console.error('Failed to load models', err);
         }
@@ -2508,8 +2592,9 @@ const queryChannel = new BroadcastChannel('le-query-editor');
             if (assistantMaxStepsInput) {
                 assistantMaxStepsInput.value = localStorage.getItem('le-assistant-max-steps') || '10';
             }
-            loadModels();
             apiKeysModal.style.display = 'flex';
+            refreshKeyStates();
+            loadModels();
         }
     };
 
@@ -4525,6 +4610,7 @@ const queryChannel = new BroadcastChannel('le-query-editor');
 
         history.appendChild(msg);
         history.scrollTop = history.scrollHeight;
+        return msg;
     };
 
     let currentJobId: string | null = null;
@@ -4544,9 +4630,15 @@ const queryChannel = new BroadcastChannel('le-query-editor');
         const serverP = provider === 'google' ? 'gemini' : provider;
         const localP = provider === 'gemini' ? 'google' : provider;
         
-        const hasServerKey = serverKeys.includes(serverP) && (!serverModels || serverModels.includes(selectedModel));
+        const hasServerKey = serverKeys.includes(serverP) && (!serverModels || serverModels.includes(selectedModel))
+            && serverBudget !== 'spent';
         const hasLocalKey = !!localStorage.getItem(`le-${localP}-key`);
 
+        if (provider && !hasLocalKey && serverBudget === 'spent' && serverKeys.includes(serverP)) {
+            addChatMessage('assistant', t('The server has used all the money it may spend on language models for now.') + ' '
+                + t('Enter a key of your own in Misc ▸ API Keys & Assistant Settings.'));
+            return;
+        }
         if (provider && !hasServerKey && !hasLocalKey && serverModels && serverKeys.includes(serverP)) {
             addChatMessage('assistant', `${t("The server's key serves only these models:")} **${serverModels.join(', ')}**.`);
             return;
@@ -4655,10 +4747,36 @@ const queryChannel = new BroadcastChannel('le-query-editor');
                         addChatMessage('assistant', 'The assistant finished with some logs but no direct output.', data.stderr, jobHistory);
                     }
 
-                    if (newContent && newContent !== jobDoc.model.getValue() && docs.includes(jobDoc)) {
+                    // The same program but for spaces at the ends of lines and blank
+                    // lines at the end is no change: the editor keeps its text, and the
+                    // chat does not claim an update that did not happen.
+                    const sameProgram = (a: string, b: string) => {
+                        const norm = (x: string) => x.replace(/\r\n/g, '\n').split('\n').map(l => l.trimEnd()).join('\n').trimEnd();
+                        return norm(a) === norm(b);
+                    };
+                    const putInEditor = (text: string) => {
                         // a whole-text edit, undoable in its tab
-                        jobDoc.model.pushEditOperations([], [{ range: jobDoc.model.getFullModelRange(), text: newContent }], () => null);
-                        addChatMessage('assistant', t('I have updated the editor content with the changes.'), undefined, jobHistory);
+                        jobDoc.model.pushEditOperations([], [{ range: jobDoc.model.getFullModelRange(), text }], () => null);
+                    };
+                    if (newContent && !sameProgram(newContent, jobDoc.model.getValue()) && docs.includes(jobDoc)) {
+                        if (data.recovered) {
+                            // The Deep Assistant left its file unchanged; this is the last
+                            // program it sent to the verifier, which may be a trial and not
+                            // a change it meant. Offer it; do not apply it.
+                            const msg = addChatMessage('assistant', t('The assistant checked a changed version of the program, but did not save it.'), undefined, jobHistory);
+                            const btn = document.createElement('button');
+                            btn.textContent = t('Put that version in the editor');
+                            btn.style.cssText = 'margin-top: 6px; cursor: pointer;';
+                            btn.addEventListener('click', () => {
+                                if (docs.includes(jobDoc)) putInEditor(newContent);
+                                btn.disabled = true;
+                                btn.textContent = t('I have updated the editor content with the changes.');
+                            });
+                            (msg?.querySelector('.message-content') || msg)?.appendChild(btn);
+                        } else {
+                            putInEditor(newContent);
+                            addChatMessage('assistant', t('I have updated the editor content with the changes.'), undefined, jobHistory);
+                        }
                     }
                     addChatMessage('assistant', `_${t('Request completed in {n} seconds.').replace('{n}', String(duration))}_`, undefined, jobHistory);
                     finishAssistantRequest();

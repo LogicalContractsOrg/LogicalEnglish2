@@ -3774,11 +3774,33 @@ second_pass_item(Templates, fact(Head, Start, End), clause(NewHead, NewBody, Sta
     format(atom(ActualID), 'rule_~w', [Start]),
     (   parse_literal(Head, Templates, [], VMOut, NewHead, HeadInst, true) ->
         maybe_record_synonym_use(Templates, NewHead, HeadInst, Start, End),
+        record_fact_written(NewHead, Start, End),
         collect_extra_goals(VMOut, ExtraGoals),
         ( ExtraGoals == [] -> NewBody = true ; list_to_conj(ExtraGoals, NewBody) )
         ;
         NewHead = unknown_template(Head),
         NewBody = true
+    ).
+
+%!  record_fact_written(+Head, +Start, +End) is det.
+%
+%   Keeps the words of a fact that has a variable, as its author wrote them:
+%   le_fact_written(Start, End, Text) in the module being compiled. The
+%   verifier's warning about such a fact (single_variable_fact) quotes it, and
+%   the sentence rebuilt from the clause says `a person` where the author
+%   wrote `some person`. A fact without a variable records nothing.
+record_fact_written(Head, Start, End) :-
+    (   \+ ground(Head),
+        le_kbs:current_compiling_module(M), nonvar(M), M \== (-),
+        source_substring(Start, End, Raw)
+    ->  normalize_space(string(S0), Raw),
+        (   sub_string(S0, Before, 1, 0, "."), Before > 0
+        ->  sub_string(S0, 0, Before, _, S1), normalize_space(atom(Text), S1)
+        ;   atom_string(Text, S0)
+        ),
+        dynamic(M:le_fact_written/3),
+        assertz(M:le_fact_written(Start, End, Text))
+    ;   true
     ).
 
 % A fact with provenance trailers: compile the fact exactly as a plain fact —
@@ -3991,6 +4013,7 @@ second_pass_scenario_item(Templates, fact(Head, Start, End), clause(NewHead, New
     % applies to arguments of the proper type.
     ( parse_literal(Head, Templates, [], VMOut8, NewHead, HeadInst, indefinite) ->
         maybe_record_synonym_use(M, Templates, NewHead, HeadInst, Start, End),
+        record_fact_written(NewHead, Start, End),
         collect_extra_goals(VMOut8, ExtraGoals),
         build_type_restriction(NewHead, Templates, TypeRestriction),
         ( TypeRestriction == true -> Goals = ExtraGoals ; append(ExtraGoals, [TypeRestriction], Goals) ),

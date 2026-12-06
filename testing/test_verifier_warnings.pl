@@ -97,6 +97,53 @@ test(ground_scenario_facts_are_not_flagged) :-
 
 :- end_tests(single_variable_scenario_fact).
 
+:- begin_tests(variable_in_fact).
+
+%  issue_texts(+Text, -Descriptions): the texts of the single_variable_fact
+%  warnings of a program.
+issue_texts(Text, Ds) :-
+    le_kbs:load_text(Text, M),
+    le_verifier:verify(M, Issues),
+    findall(D, member(issue(single_variable_fact, D, _, _, _), Issues), Ds).
+
+% The warning quotes the fact as its author wrote it: `some person`, not the
+% `a person` of the template.
+test(some_is_quoted_as_written) :-
+    Text = "the target language is: prolog.\nthe templates are:\n    *a person* likes *a thing*.\n\nthe knowledge base vif1 includes:\n\nsome person likes cats.\n",
+    issue_texts(Text, [D]),
+    assertion(sub_atom(D, _, _, _, 'some person likes cats')).
+
+% A fact with two variables holds for everything too, and is reported.
+test(two_variables_are_flagged) :-
+    Text = "the target language is: prolog.\nthe templates are:\n    *a person* likes *a thing*.\n\nthe knowledge base vif2 includes:\n\na person likes a thing.\n",
+    issue_texts(Text, [D]),
+    assertion(sub_atom(D, _, _, _, 'a person likes a thing')).
+
+test(two_variables_in_a_scenario_are_flagged) :-
+    Text = "the target language is: prolog.\nthe templates are:\n    *a person* likes *a thing*.\n\nthe knowledge base vif3 includes:\n\nbob likes tea.\n\nscenario one is:\n    a person likes a thing.\n",
+    issue_texts(Text, [D]),
+    assertion(sub_atom(D, _, _, _, 'scenario')).
+
+% The advice must not offer `any`: `any person` is a name, not "everyone".
+test(the_advice_does_not_offer_any) :-
+    Text = "the target language is: prolog.\nthe templates are:\n    *a person* likes *a thing*.\n\nthe knowledge base vif4 includes:\n\na person likes cats.\n",
+    le_kbs:load_text(Text, M),
+    le_verifier:verify(M, Issues),
+    member(issue(single_variable_fact, _, Fix, _, _), Issues), !,
+    assertion(\+ sub_atom(Fix, _, _, _, 'any')).
+
+% A fact is another fact when it only UNIFIES with an earlier one: the general
+% fact after the particular one is kept, and the particular one after the
+% general one is kept. The same fact written twice is still kept once.
+test(a_fact_that_unifies_with_an_earlier_one_is_kept) :-
+    Text = "the target language is: prolog.\nthe templates are:\n    *a person* likes *a thing*.\n\nthe knowledge base vif5 includes:\n\nbob likes tea.\na person likes a thing.\nann likes tea.\nbob likes tea.\n",
+    le_kbs:load_text(Text, M),
+    findall(A-B, clause(M:likes(A, B), true), L),
+    assertion(L = [bob-tea, X-Y, ann-tea]),
+    assertion((var(X), var(Y))).
+
+:- end_tests(variable_in_fact).
+
 :- begin_tests(unmarked_meta_template).
 
 % Chained non-prepositional templates absorb the tail of the sentence into a

@@ -1593,7 +1593,16 @@ process_item(clause(Head, Body, Start, End, ID), M) :-
     functor(Head, F, N),
     dynamic(M:F/N),
     ( current_section(Section) -> true ; Section = main ),
-    ( clause(M:Head, Body) -> true
+    %  The same clause written twice is kept once. "The same" is up to the
+    %  names of the variables, never by unification: `a person likes a thing`
+    %  after `bob likes tea` is another fact, and so is `bob likes tea` after it.
+    %  The copy of the head finds the candidates through the clause index (a
+    %  table of thousands of facts is read once per fact otherwise); the
+    %  clause found is then read as stored, and compared.
+    copy_term(Head, Probe),
+    functor(Stored, F, N),
+    ( clause(M:Probe, _, StoredRef), clause(M:Stored, StoredBody, StoredRef),
+      (Stored :- StoredBody) =@= (Head :- Body) -> true
     ; assertz(M:Clause, Ref),
       assertz(M:le_source_info(Ref, Start, End, ActualID)),
       assertz(M:le_source_section(Section, ActualID))
@@ -3478,6 +3487,10 @@ is_system_predicate(le_constraint/1).
 % Per-rule map of explicit source variable identifiers (e.g. X, Y), keyed by
 % rule ID, recorded at parse time so the Proof Game can show variable names.
 is_system_predicate(le_var_names/2).
+% The words of a fact that has a variable, as its author wrote them, keyed by
+% the fact's source range (le_grammar:record_fact_written/3). The verifier
+% quotes them in its warning about such a fact.
+is_system_predicate(le_fact_written/3).
 % Per-use-site record that a goal at source range Start-End was written with a
 % synonym surface form (Skeleton = its word pattern, arg positions as '$v'). Lets
 % explanations render the goal with the form actually written, rather than the

@@ -1927,25 +1927,36 @@ count_facts(KB, Count) :-
     ), L1),
     length(L1, Count).
 
-% --- 8. Fact with a single, likely-accidental variable ---
-% A ground fact written as "the mad hatter is a lofty creature." quietly turns
-% the subject into a *variable* (because "a"/"an"/"the"/"some" + noun introduces
-% one), so the fact becomes universally true rather than a statement about one
-% individual. The author usually does not realise this. We warn whenever a fact
-% (a clause with a 'true' body) has exactly one variable. Subjects written as a
-% proper name ("fluffy") or with "any" ("any beast") become constants, so such
-% facts carry no variable and are not flagged.
+% --- 8. Fact with a likely-accidental variable ---
+% A fact written as "a person likes cats." or "some person likes cats." turns
+% the subject into a *variable* (because "a"/"an"/"some" + noun introduces
+% one), so the fact is true of everything rather than a statement about one
+% individual: LE has no "there is one" reading of a fact. The author usually
+% does not realise this. We warn whenever a fact (a clause with a 'true' body)
+% has a variable, one or several ("a person likes a thing."). A subject written
+% as a proper name ("fluffy") is a constant, so such a fact carries no variable
+% and is not flagged. The issue keeps the name it had when the check was for
+% exactly one variable. The fact is quoted as its author wrote it
+% (le_fact_written/3), so that "some" is not shown as "a".
 single_variable_fact(KB, issue(single_variable_fact, Description, Fix, Start, End)) :-
     current_predicate(KB:F/A),
     \+ is_system_predicate(F/A),
     functor(Head, F, A),
     \+ predicate_property(KB:Head, imported_from(_)),
     clause(KB:Head, true, Ref),
-    term_variables(Head, [_]),
-    fact_le_text(KB, Head, Text),
+    \+ ground(Head),
+    ( clause(KB:le_source_info(Ref, Start, End, _), true) -> true ; Start = 0, End = 0 ),
+    fact_written_text(KB, Head, Start, End, Text),
     le_i18n:le_msg(single_variable_fact_desc, [text-Text], Description),
-    le_i18n:le_msg(single_variable_fact_fix, [], Fix),
-    ( clause(KB:le_source_info(Ref, Start, End, _), true) -> true ; Start = 0, End = 0 ).
+    le_i18n:le_msg(single_variable_fact_fix, [], Fix).
+
+%   The fact as its author wrote it, when the grammar kept that; otherwise the
+%   sentence rebuilt from the clause.
+fact_written_text(KB, _Head, Start, End, Text) :-
+    current_predicate(KB:le_fact_written/3),
+    KB:le_fact_written(Start, End, Text), !.
+fact_written_text(KB, Head, _Start, _End, Text) :-
+    fact_le_text(KB, Head, Text).
 
 % --- 8b. A condition that shares nothing with the rest of its rule ---
 % "a proposal has an established regulatory basis for a provider if the
@@ -2372,7 +2383,7 @@ strip_type_checks(T, T) :- \+ compound(T), !.
 strip_type_checks(T, P) :-
     T =.. [F|As], maplist(strip_type_checks, As, Bs), P =.. [F|Bs].
 
-% --- 8a. Scenario fact with a single, likely-accidental variable ---
+% --- 8a. Scenario fact with a likely-accidental variable ---
 % The same trap as single_variable_fact, but inside a scenario: "a person is
 % happy" quietly introduces a *variable*, so the scenario fact holds for every
 % person. ("the individual is happy" is safe: a definite phrase that nothing
@@ -2392,12 +2403,14 @@ single_variable_scenario_fact(KB, issue(single_variable_fact, Description, Fix, 
     ),
     compound(Head),
     Head \= unknown_template(_),
-    term_variables(Head, [_]),
-    fact_le_text(KB, Head, Text),
+    \+ ground(Head),
+    fact_written_text(KB, Head, Start, End, Text),
     le_i18n:le_msg(single_variable_scenario_fact_desc, [text-Text, scenario-Name], Description),
     le_i18n:le_msg(single_variable_scenario_fact_fix, [], Fix).
 
 body_only_type_checks((A, B)) :- !, body_only_type_checks(A), body_only_type_checks(B).
+%  two type checks or more are joined by and/2 (le_grammar:build_type_restriction/3)
+body_only_type_checks(and(A, B)) :- !, body_only_type_checks(A), body_only_type_checks(B).
 body_only_type_checks(le_type_check(_, _)).
 body_only_type_checks(true).
 

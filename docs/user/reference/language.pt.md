@@ -458,6 +458,25 @@ confirma, p.ex. `este pagamento é um pagamento`.
   - Números: `42`, `3,14` (vírgula decimal; ver §7)
   - Datas: `2023-10-27`
 
+### 6.3 Uma variável num facto: "cada", não "um certo"
+Uma frase indefinida (`uma pessoa`, `um montante`) introduz uma variável em todas
+as frases. O significado da variável depende do lugar da frase:
+
+- **Numa condição de uma regra**, uma variável que não está na conclusão significa
+  "existe um". `uma pessoa é feliz se a pessoa tem um gato` verifica-se quando a
+  pessoa tem um gato ou mais.
+- **Na conclusão de uma regra, e num facto**, uma variável significa "cada". O
+  facto `uma pessoa gosta de gatos.` diz que cada pessoa gosta de gatos. A consulta
+  `42 gosta de gatos` tem sucesso.
+
+O LE não tem um facto com o significado "um indivíduo, cujo nome não se conhece,
+gosta de gatos". Para dizer que tal indivíduo existe, dê-lhe um nome
+(`pessoa um gosta de gatos.`). Para dizer que a frase vale para cada indivíduo,
+escreva uma regra com uma condição
+(`uma pessoa gosta de gatos se a pessoa é residente.`). O verificador assinala um
+facto com uma variável (`single_variable_fact`), na base de conhecimento e num
+cenário.
+
 ## 7. Aritmética e comparações
 - **Matemática:** `+`, `-`, `*`, `/`, `( )`, divisão inteira `//` e resto `mod` (`R = N // 3 + N mod 3`)
 - **Funções:** `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`, `sign`, `sqrt`, aplicadas a um argumento entre parênteses; avaliadas por `is/2` do Prolog.

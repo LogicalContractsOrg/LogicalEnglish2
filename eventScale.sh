@@ -75,8 +75,19 @@ run() {
     if [ -z "${DRY_RUN:-}" ]; then "$@"; fi
 }
 
+# The ids of an app's machines (14 hexadecimal digits each). flyctl's output
+# differs between versions, so: the ids anywhere in the quiet list, else the
+# "id" fields of the JSON list.
 machines_of() {
-    "$FLY" machines list -a "$1" -q 2>/dev/null | grep -E '^[0-9a-f]{10,}$' || true
+    local ids
+    ids=$("$FLY" machines list -a "$1" -q 2>/dev/null \
+          | sed 's/\x1b\[[0-9;]*m//g' | tr -d '\r' \
+          | grep -oE '(^|[^0-9a-f])[0-9a-f]{14}([^0-9a-f]|$)' | grep -oE '[0-9a-f]{14}' | sort -u || true)
+    if [ -z "$ids" ]; then
+        ids=$("$FLY" machines list -a "$1" --json 2>/dev/null \
+              | grep -oE '"id": *"[0-9a-f]{14}"' | grep -oE '[0-9a-f]{14}' | sort -u || true)
+    fi
+    echo "$ids"
 }
 
 change() {
@@ -85,7 +96,8 @@ change() {
     ids=$(machines_of "$app")
     n=$(echo "$ids" | grep -c . || true)
     if [ "$n" -eq 0 ]; then
-        echo "$app: no machine found (is flyctl signed in? try: $FLY auth login)" >&2
+        echo "$app: no machine id found in the output of '$FLY machines list -a $app'. It said:" >&2
+        "$FLY" machines list -a "$app" >&2 || true
         return 1
     fi
     if [ "$n" -gt 1 ]; then
@@ -160,13 +172,14 @@ if [ -n "$BUDGET" ] && ! { [[ "$BUDGET" =~ ^[0-9]+([.][0-9]+)?$ ]] && awk "BEGIN
     exit 2
 fi
 
+FAILED=0
 case "${1:-}" in
     up)
         if [ -n "$KEYS_FILE" ]; then apply_keys "$KEYS_FILE"; fi
         for row in "${APPS[@]}"; do
             IFS='|' read -r app upsize upmem _ _ <<< "$row"
             echo "== $app -> $upsize, ${upmem} MB, auto-stop off"
-            change "$app" "$upsize" "$upmem" off
+            change "$app" "$upsize" "$upmem" off || FAILED=1
         done
         ;;
     down)
@@ -174,7 +187,7 @@ case "${1:-}" in
         for row in "${APPS[@]}"; do
             IFS='|' read -r app _ _ downsize downmem <<< "$row"
             echo "== $app -> $downsize, ${downmem} MB, auto-stop on"
-            change "$app" "$downsize" "$downmem" stop
+            change "$app" "$downsize" "$downmem" stop || FAILED=1
         done
         ;;
     status)
@@ -189,3 +202,4 @@ case "${1:-}" in
         exit 2
         ;;
 esac
+exit "$FAILED"

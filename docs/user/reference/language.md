@@ -628,6 +628,7 @@ Refer to `examples/moreExamples/language/memoization/` (`lattice_paths.le`,
 ## 3. Rules and Facts
 - **Fact:** a plain statement that ends with a full stop.
   - `Alice is a person.`
+  - A fact must name its individuals. A phrase with `a`, `an` or `some` in a fact is a variable, and the fact is then true for each value: refer to §6.3.
 - **Rule:** a statement with a head and a body. The head is the conclusion. The body gives the conditions.
   - `Head if Body.`
   - `*a person* is eligible if *a person* is a citizen.`
@@ -917,6 +918,39 @@ In an explanation, the system shows a type check as the statement that it checks
   - Strings: `"Hello"`, `'World'`
   - Numbers: `42`, `3.14`
   - Dates: `2023-10-27`
+
+### 6.3 A variable in a fact: "each", not "one"
+An indefinite phrase (`a person`, `an amount`, `some person`) starts a variable in
+all sentences. The meaning of the variable changes with the position of the phrase:
+
+- **In a condition of a rule**, a variable that is not in the conclusion has the
+  meaning "there is one". `a person is happy if the person owns a cat` is true when
+  the person owns one cat or more.
+- **In the conclusion of a rule, and in a fact**, a variable has the meaning "each".
+  The fact `a person likes cats.` says that each person likes cats. The fact
+  `some person likes cats.` has the same meaning, although in English "some" does
+  not mean "each". The query `42 likes cats` succeeds with each of the two facts.
+
+LE has no fact with the meaning "one individual, whose name is not known, likes
+cats". With the Prolog target, each variable of a fact or of a conclusion applies to
+all values. To say that one such individual exists, give a name to the individual:
+
+```le
+person one likes cats.
+```
+
+To say that the sentence is true for each individual, write a rule with a
+condition. Then the reader sees that the sentence is general:
+
+```le
+a person likes cats
+    if the person is a resident.
+```
+
+The verifier gives a warning for a fact with a variable (`single_variable_fact`),
+in the knowledge base and in a scenario: refer to [Warnings](../guide/warnings.md).
+`any person` is not a variable. The system reads the two words as the name of one
+individual.
 
 ## 7. Arithmetic and Comparisons
 - **Math:** `+`, `-`, `*`, `/`, `( )`, integer division `//` and remainder `mod` (`S = B // 3 + B mod 3`). Contract code that keeps a fixed number of decimals uses this arithmetic. (For example, contracts on Ethereum keep an amount as a whole number of a small unit: 1 ether is 10^18 wei.)

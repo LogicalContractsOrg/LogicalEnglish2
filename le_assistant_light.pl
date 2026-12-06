@@ -19,6 +19,37 @@
 :- use_module(llm/llm_client).
 :- use_module(restricted_paths).
 
+%   same_program_text(+A, +B): the same text but for spaces at the ends of
+%   lines and blank lines at the end.
+same_program_text(A, B) :-
+    norm_program_text(A, NA),
+    norm_program_text(B, NB),
+    NA == NB.
+
+norm_program_text(T, N) :-
+    ( string(T) ; atom(T) ), !,
+    split_string(T, "\n", "", Lines0),
+    maplist(strip_line_end, Lines0, Lines),
+    atomic_list_concat(Lines, '\n', A),
+    atom_codes(A, Cs0),
+    reverse(Cs0, R0),
+    drop_end_codes(R0, R),
+    reverse(R, Cs),
+    string_codes(N, Cs).
+
+strip_line_end(L0, L) :-
+    string_codes(L0, Cs0),
+    reverse(Cs0, R0),
+    drop_blank_codes(R0, R),
+    reverse(R, Cs),
+    string_codes(L, Cs).
+
+drop_blank_codes([C|Cs], R) :- memberchk(C, [0' , 0'\t, 0'\r]), !, drop_blank_codes(Cs, R).
+drop_blank_codes(Cs, Cs).
+
+drop_end_codes([C|Cs], R) :- memberchk(C, [0' , 0'\t, 0'\r, 0'\n]), !, drop_end_codes(Cs, R).
+drop_end_codes(Cs, Cs).
+
 %!  run_light_assistant_thread(+JobID, +Command, +Program0, +Model, +Keys, +UserRoles, +MaxSteps) is det.
 %!  run_light_assistant_thread(+JobID, +Command, +Program0, +Model, +Keys, +UserRoles, +MaxSteps, +Base) is det.
 %
@@ -30,7 +61,10 @@ run_light_assistant_thread(JobID, Command, Program0, Model, Keys, UserRoles, Max
 run_light_assistant_thread(JobID, Command, Program0, Model, Keys, UserRoles, MaxSteps, Base) :-
     asserta(le_assistant:assistant_job_status(JobID, running)),
     catch(
-        (   run_light_assistant(JobID, Command, Program0, Model, Keys, UserRoles, MaxSteps, Base, FinalExplanation, FinalProgram),
+        (   run_light_assistant(JobID, Command, Program0, Model, Keys, UserRoles, MaxSteps, Base, FinalExplanation, FinalProgram1),
+            %   A model that changed nothing may still copy the program back
+            %   with other spaces: the user's own text is what goes back.
+            ( same_program_text(FinalProgram1, Program0) -> FinalProgram = Program0 ; FinalProgram = FinalProgram1 ),
             asserta(le_assistant:assistant_job_content(JobID, FinalProgram)),
             % Format the final output as JSON so that handle_assistant_status can parse it
             JSONDict = _{explanation: FinalExplanation, new_content: FinalProgram},
@@ -532,7 +566,7 @@ You MUST respond with EXACTLY one JSON object in one of the following formats:
 IMPORTANT RULES:
 - You MUST use the `verify` action after any edit to ensure the program is correct and all tests pass.
 - Do NOT finish after an edit until the program has no errors or warnings, and all tests pass.
-- If the user only asks a question and nothing in the program needs to change, `finish` as soon as you can answer, with the answer as `explanation` and the program unchanged as `new_content`. When the documentation answers it, end the explanation with at most three links to it (from the section \"Documentation that may help\" or from a `docs` action), with the URLs exactly as given; never invent one.
+- If the user only asks a question and nothing in the program needs to change, `finish` as soon as you can answer, with the answer as `explanation` and no `new_content`: the program then stays exactly as it is. Never copy an unchanged program into `new_content`. When the documentation answers it, end the explanation with at most three links to it (from the section \"Documentation that may help\" or from a `docs` action), with the URLs exactly as given; never invent one.
 - Your response must contain EXACTLY one JSON block.
 ".
 

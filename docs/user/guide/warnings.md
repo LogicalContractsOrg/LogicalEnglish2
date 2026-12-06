@@ -221,6 +221,23 @@ a template.
 **Fix:** Write the possessive with *of*, in the template and in the sentences:
 `the licence of *a provider* covers *a proposal*`.
 
+## Fact '...' introduces a variable ('a/an/some ...') rather than naming an individual
+
+A fact contains a phrase with "a", "an" or "some", for example
+`a person likes cats.` or `some person likes cats.` Such a phrase starts a variable.
+A variable is a part of a sentence that different values can fill. In a fact, a
+variable has the meaning "each": the fact is true for each person. Thus the query
+`bob likes cats` succeeds, and the query `42 likes cats` succeeds also. Logical
+English has no sentence with the meaning "one person, whose name is not known,
+likes cats". The warning shows the fact as you wrote it. The system gives the warning
+for a fact of the knowledge base and for a fact of a scenario, with one variable or
+with more than one.  
+**Fix:** Give a name to the individual: `bob likes cats.` When you do not know the
+name, make one: `person one likes cats.` Do not write `any person`: the system
+reads these two words as a name. If the fact must be true for each person, write a
+rule with a condition: `a person likes cats if the person is a resident.` Then the
+reader sees that the sentence is general.
+
 ## Rule without variables: ...
 
 The conclusion of the rule and the conditions of the rule do not contain a variable.
