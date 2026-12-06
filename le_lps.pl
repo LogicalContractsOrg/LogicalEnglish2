@@ -142,9 +142,10 @@ le_grammar:parse_node_extension(Tokens, Children, Templates, VMIn, VMOut, Logic)
 %   -- lps_at(and(...), T) -- which says something the author did not.
 le_grammar:parse_node_extension(Tokens, Children, Templates, VMIn, VMOut, Logic) :-
 	le_grammar:lps_target,
-	lps_split_time(Tokens, Core, Suffix, VMIn, VM1),
+	lps_split_time_in(Tokens, Templates, Core, Suffix, VMIn, VM1),
 	Core \== [],
-	\+ template_to_number(Suffix, Tokens, Templates, VMIn),
+	\+ ( template_to_number(Suffix, Tokens, Templates, VMIn),
+	     \+ timed_sentence(Suffix, Core, Templates, VM1) ),
 	le_grammar:parse_node(Core, [], Templates, VM1, VM2, Inner),
 	wrap_time(Suffix, Inner, Wrapped),
 	(   Children == []
@@ -179,6 +180,25 @@ template_to_number(_Suffix, Tokens, Templates, VMIn) :-
 	\+ \+ ( le_grammar:parse_literal(Tokens, Templates, VMIn, _, Lit, _, true),
 	        \+ functor(Lit, le_is, 2),
 	        sub_term(S, Lit), S == V ).
+
+%   The time is a bare name (`at T2`), and the sentence without the time is a
+%   sentence of a declared fluent, event or action. Then the name is the
+%   time, even if a template that ends in a slot could take the name as part
+%   of its last value: `the train is in a station at T2` says where the train
+%   is at T2, and the station is not T2.
+timed_sentence(Suffix, Core, Templates, VM1) :-
+	Suffix =.. [_|Times],
+	last(Times, T), var(T),
+	declared_sentence(Core, Templates, VM1).
+
+declared_sentence(Core, Templates, VM) :-
+	(   le_grammar:naf_prefix_tokens(Core, Positive), Positive \== []
+	->  true
+	;   Positive = Core
+	),
+	\+ \+ ( le_grammar:parse_literal(Positive, Templates, VM, _, Lit, _, true),
+	        callable(Lit), functor(Lit, F, N),
+	        le_grammar:lps_section_role(F/N, _) ).
 
 inner_ctx(lps_from_to(_, A, B), _, from_to(A, B)) :- !.
 inner_ctx(lps_from(_, T), _, from_to(T, _)) :- !.
@@ -318,7 +338,7 @@ le_grammar:second_pass_item_extension(Templates, rule(Head, BodyToks, Indent, St
 				      lps(head_rule, h(WHead, Body), Start, End, ID), _M) :-
 	le_grammar:lps_target,
 	is_list(BodyToks),
-	lps_split_time(Head, Core, Suffix, [], VM0),
+	lps_split_time_in(Head, Templates, Core, Suffix, [], VM0),
 	Core \== [],
 	( var(ID0) -> item_id(Start, ID) ; ID = ID0 ),
 	le_grammar:parse_literal(Core, Templates, VM0, VM1, Literal, _, true),
@@ -446,6 +466,44 @@ time_then_tail(Tokens, VMIn, VMOut, T, Tail) :-
 	TToks \== [], Tail \== [],
 	time_term(TToks, VMIn, VMOut, T), !.
 
+%!  lps_split_time_in(+Tokens, +Templates, -Core, -Suffix, +VMIn, -VMOut) is semidet.
+%
+%   lps_split_time/5, and when that finds no time, the same with a NEW bare
+%   name accepted as a time: `the driver stops the train from T1 to T2`, `if
+%   there is an emergency at T`, where the rule has not named T1, T2 or T
+%   before. A new name is a time only when the two tests of new_time_name/5
+%   hold, so `the train goes from B to C` keeps its two places.
+lps_split_time_in(Tokens, _Templates, Core, Suffix, VMIn, VMOut) :-
+	lps_split_time(Tokens, Core, Suffix, VMIn, VMOut), !.
+lps_split_time_in(Tokens, Templates, Core, Suffix, VMIn, VMOut) :-
+	last(Tokens, word(W, _)),
+	le_grammar:is_id(W),
+	setup_call_cleanup(
+	    b_setval(le_lps_new_time_names, true),
+	    lps_split_time(Tokens, Core, Suffix, VMIn, VMOut),
+	    b_setval(le_lps_new_time_names, false)), !,
+	Core \== [],
+	new_time_name(Tokens, Core, Templates, VMIn, VMOut).
+
+%   1. The sentence without the time is a sentence of a declared fluent,
+%      event or action (or the negation of one).
+%   2. The whole sentence is not a sentence of a template that takes the last
+%      name as one of its values: with a template `*a person* pays *a person*
+%      at *a place*`, the words `at LSE` name a place.
+new_time_name(Tokens, Core, Templates, VMIn, VM1) :-
+	declared_sentence(Core, Templates, VM1),
+	last(Tokens, word(W, _)),
+	\+ ( le_grammar:parse_literal(Tokens, Templates, VMIn, VM2, Lit2, _, true),
+	     \+ functor(Lit2, le_is, 2), \+ functor(Lit2, is_a, 2),
+	     Lit2 =.. [_|Args],
+	     member(A, Args),
+	     (   A == W
+	     ;   var(A), le_grammar:member_var_name(W, V, VM2), V == A
+	     ) ).
+
+new_time_names :-
+	catch(b_getval(le_lps_new_time_names, true), _, fail).
+
 %   Before/After around the LAST occurrence of a keyword, at word level.
 last_split(Tokens, Key, Before, After) :-
 	findall(B-A, kw_split(Tokens, Key, B, A), Splits),
@@ -471,6 +529,12 @@ time_term([number(N, _)], VM, VM, N) :- !.
 time_term([word(W, _)], VM, VM, Var) :-
 	le_grammar:is_id(W),
 	le_grammar:member_var_name(W, Var, VM), !.
+%   A bare name that the rule has not used before: a time only for
+%   lps_split_time_in/6, which checks the rest of the sentence.
+time_term([word(W, _)], VMIn, VMOut, Var) :-
+	new_time_names,
+	le_grammar:is_id(W), !,
+	le_grammar:unify_with_vmap(W, Var, VMIn, VMOut, true).
 time_term(Tokens, VMIn, VMOut, Var) :-
 	Tokens \== [],
 	maplist(word_of, Tokens, Words),

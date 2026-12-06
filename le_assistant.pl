@@ -14,6 +14,7 @@
 :- use_module(library(http/http_json)).
 :- use_module(library(pcre)).
 :- use_module(llm/llm_client, [llm_model/3]).
+:- use_module(llm/llm_budget, []).
 :- use_module(le_assistant_light).
 :- use_module(le_tools, [get_last_verified_program/3]).
 :- use_module(le_docs_search).
@@ -208,6 +209,30 @@ get_most_recent_opencode_session(Dir, SessionID) :-
     ).
 
 
+%   charge_deep_job(+Model, +APIKeys): the Deep Assistant runs `opencode` in
+%   a sub-process, which reports no token counts to this server. When it uses
+%   the server's key (the visitor sent none for the model's provider) and
+%   there is a budget (LE_SERVER_LLM_BUDGET_USD, llm/llm_budget.pl), each
+%   request is charged an estimate: LE_DEEP_ASSISTANT_TOKENS input tokens
+%   (default 300000: the agent reads the program, the documentation and its
+%   own earlier turns several times) and a twentieth of that as output.
+charge_deep_job(Model, APIKeys) :-
+    catch(charge_deep_job_(Model, APIKeys), E,
+          print_message(warning, format("Deep Assistant budget charge: ~w", [E]))).
+
+charge_deep_job_(Model, APIKeys) :-
+    (   llm_budget:llm_budget_limit(_),
+        Model \== "", Model \== null,
+        catch(llm_client:resolve_model(Model, Provider, APIModel, _), _, fail),
+        ( Provider == gemini -> KeyName = google ; KeyName = Provider ),
+        \+ ( is_dict(APIKeys), get_dict(KeyName, APIKeys, V), V \== null, V \== "" )
+    ->  (   getenv('LE_DEEP_ASSISTANT_TOKENS', T0), atom_number(T0, T), T > 0 -> true ; T = 300000 ),
+        Out is T // 20,
+        llm_budget:llm_budget_estimate(Model, Provider, APIModel, T, Out, USD),
+        llm_budget:llm_budget_add(USD)
+    ;   true
+    ).
+
 session_exists(ID) :-
     get_directory_for_session(ID, _).
 
@@ -387,6 +412,7 @@ handle_assistant_command(Dict, Response) :-
         get_time(StartTime),
 
         process_create(path(opencode), Args, [stdin(null), stdout(pipe(Out)), stderr(pipe(Err)), env(Env), cwd(WorkDir), process(PID)]),
+        charge_deep_job(Model, APIKeys),
         asserta(assistant_job(JobID, PID)),
         asserta(assistant_job_status(JobID, running)),
 

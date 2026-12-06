@@ -92,7 +92,8 @@ main :-
 	foldl(check, Files, 0-0, Pass-Fail),
 	Total is Pass + Fail,
 	format('~nM8c: ~w of ~w programs match their expectation~n', [Pass, Total]),
-	foldl(check_twin, [named_times, named_places], 0-0, TPass-TFail),
+	foldl(check_twin, [named_times, named_places, new_times, new_time_condition,
+			   time_after_slot, new_places], 0-0, TPass-TFail),
 	TTotal is TPass + TFail,
 	format('M8c: ~w of ~w pairs of equivalent wordings translate alike~n', [TPass, TTotal]),
 	( Fail =:= 0, TFail =:= 0 -> true ; halt(1) ).
@@ -122,6 +123,37 @@ twin(named_places, Prelude-Original, Prelude-Named) :-
 	Prelude = "the target language is: lps.\n\nthe events are:\n    the train goes from *a place* to *an other place*.\n    the trip happens.\n    the train departs from *a place*.\n\nthe knowledge base trains includes:\n\n",
 	Original = "the trip happens from a time to an other time\nif the train departs from a place from the time to the other time\nand the train goes from an other place to a third place\nand the train goes from the other place to the third place.\n",
 	Named = "the trip happens from a time T1 to a time T2\nif the train departs from a place A from T1 to T2\nand the train goes from a place B to a place C\nand the train goes from B to C.\n".
+
+%   A bare name that the rule has NOT used before, at the end of a sentence
+%   of a declared event: `from T1 to T2` in the head, with no `a time`. The
+%   head matched no template ("Missing template for 'the driver stops the
+%   train from T1 to T2'", lps2/examples/le/underground2.le, 2026-12-06).
+twin(new_times, Prelude-Original, Prelude-Named) :-
+	twin(named_times, Prelude-Original, _),
+	Named = "I alert the driver to an emergency from T1 to T2\nif I press the alarm signal button from T1 to T2.\n".
+
+%   The same in the condition of a reactive rule: `if there is an emergency
+%   at T`. The condition was read as the generic `X is a Y`, and the engine
+%   warned that is_a/2 is not declared.
+twin(new_time_condition, Prelude-Original, Prelude-Named) :-
+	Prelude = "the target language is: lps.\n\nthe events are:\n    the driver stops the train.\n\nthe fluents are:\n    there is an emergency.\n\nthe knowledge base underground includes:\n\n",
+	Original = "if there is an emergency at a time\nthen the driver stops the train from the time.\n",
+	Named = "if there is an emergency at T\nthen the driver stops the train from T.\n".
+
+%   A known bare name after a template that ends in a slot: `the train is in
+%   a station at T2` says where the train is at T2. The slot took `a station
+%   at T2` whole, and the station became the time T2.
+twin(time_after_slot, Prelude-Original, Prelude-Named) :-
+	Prelude = "the target language is: lps.\n\nthe events are:\n    the driver stops the train.\n    I alert the driver.\n\nthe fluents are:\n    the train is in *a location*.\n\nthe knowledge base underground includes:\n\n",
+	Original = "the driver stops the train from a time to an other time\nif I alert the driver from the time to the other time\nand the train is in a station at the other time.\n",
+	Named = "the driver stops the train from T1 to T2\nif I alert the driver from T1 to T2\nand the train is in a station at T2.\n".
+
+%   New bare names that a template uses are not times: `the train goes from
+%   B to C` keeps its two places when B and C are new.
+twin(new_places, Prelude-Original, Prelude-Named) :-
+	twin(named_places, Prelude-_, _),
+	Original = "the trip happens from a time to an other time\nif the train goes from a place to an other place from the time to the other time.\n",
+	Named = "the trip happens from T1 to T2\nif the train goes from B to C from T1 to T2.\n".
 
 check_twin(Name, P0-F0, P-F) :-
 	twin(Name, PA-A, PB-B),

@@ -179,7 +179,14 @@ in [editor/README.md](../../editor/README.md).
   machine. A request already sent back (`fly-replay-src`), or with a body over
   1 MB, is answered here ("Session expired": the editor reloads). Off fly.io
   nothing changes; `LE_MACHINE_ID` sets the id for tests, `LE_MACHINE_REPLAY=off`
-  turns the sending back off. `testing/test_machine.pl`.
+  turns the sending back off. `testing/test_machine.pl`. How to add
+  machines, and what to know first: `docs/dev/scaling.md`.
+- **The budget of the server's keys** (`llm/llm_budget.pl`):
+  `LE_SERVER_LLM_BUDGET_USD` is the most that the server may spend with its own
+  language-model keys. `llm_client:llm_request/4` counts the cost of each call
+  made with them, and refuses calls once the total reaches the budget;
+  `classic_web_api.pl` refuses the requests before they start. The keys files
+  and `eventScale.sh`: `docs/dev/scaling.md`, section 3.
 - **Published ontologies on the server** (`le_ontology.pl`): the image does not
   hold WordNet. The first query that needs it downloads it (10 MB) and
   converts it (about 13 s) into `/app/tmp/ontologies/`. A fly.io machine that

@@ -53,6 +53,7 @@
 :- use_module(library(option)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(llm_budget, [llm_budget_check/0, llm_budget_charge/5]).
 
 
 % ═══════════════════════════════════════════════════════════════════
@@ -87,6 +88,7 @@ llm_model_entry('qwen/qwen3.8-27b',         groq, 'qwen/qwen3.8-27b',       'htt
 % https://platform.claude.com/docs/en/about-claude/models/overview
 %  Native Messages API (NOT OpenAI-compat) – handled separately in call_api/6.
 llm_model_entry('claude-opus-5-5',           anthropic, 'claude-opus-5-5',           'https://api.anthropic.com/v1').
+llm_model_entry('claude-haiku-5-5',          anthropic, 'claude-haiku-5-5',          'https://api.anthropic.com/v1').
 llm_model_entry('claude-sonnet-5',           anthropic, 'claude-sonnet-5',           'https://api.anthropic.com/v1').
 llm_model_entry('claude-haiku-4-5-20251001', anthropic, 'claude-haiku-4-5-20251001', 'https://api.anthropic.com/v1').
 
@@ -186,22 +188,39 @@ llm_request(Model, Query, Answer) :-
 llm_request(Model, Query, Answer, Options) :-
     resolve_model(Model, Provider, APIModel, BaseURL),
     normalise_messages(Query, Messages),
-    (   option(api_key(Key), Options)
-    ->  true
+    %   Payer: `user` for a key of the visitor's own, `server` for one of the
+    %   server's keys — also when a caller passed the server's key explicitly
+    %   (the Light Assistant does), so that LE_SERVER_LLM_MODELS and the
+    %   budget (LE_SERVER_LLM_BUDGET_USD, llm_budget.pl) hold for every call.
+    (   option(api_key(Key0), Options), Key0 \== "", Key0 \== '',
+        \+ server_key(Provider, Key0)
+    ->  Key = Key0, Payer = user
     ;   server_key_allows(Model)
-    ->  api_key(Provider, Key)
+    ->  api_key(Provider, Key), Payer = server
     ;   server_key_models(Items),
         atomic_list_concat(Items, ', ', Allowed),
         format(atom(Msg), "The server's keys serve only these models: ~w. Model '~w' needs your own key.",
                [Allowed, Model]),
         throw(error(llm_model_not_allowed(Model), context(llm_client, Msg)))
     ),
+    ( Payer == server -> llm_budget_check ; true ),
     request_fields(Provider, APIModel, Options, CleanOptions, Timeout),
     build_body(Provider, APIModel, Messages, CleanOptions, BodyPairs),
     retractall(llm_last_usage(_)),
     call_api(Provider, BaseURL, Key, BodyPairs, Timeout, RawJSON),
     record_usage(RawJSON),
-    extract_answer(Provider, RawJSON, Answer).
+    extract_answer(Provider, RawJSON, Answer),
+    (   Payer == server
+    ->  findall(C, ( member(M, Messages), is_dict(M), get_dict(content, M, C) ), Sent),
+        append(Sent, [Answer], Texts),
+        catch(llm_budget_charge(Model, Provider, APIModel, RawJSON, Texts), _, true)
+    ;   true
+    ).
+
+%   Key is one of the server's own keys for Provider.
+server_key(Provider, Key) :-
+    catch(api_key(Provider, SK), _, fail),
+    atom_string(SK, S), atom_string(Key, S).
 
 %!  llm_last_usage(-Usage:dict) is semidet.
 %

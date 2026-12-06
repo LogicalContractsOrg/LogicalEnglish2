@@ -51,6 +51,7 @@
 :- use_module(dap_server).
 :- use_module(llm/llm_client, [llm_list_models/1]).
 :- use_module(llm/llm_prices, [llm_prices_start/0]).
+:- use_module(llm/llm_budget, []).
 :- use_module(nl_to_le, [english_to_le/8]).
 :- use_module(le_throttle).
 :- use_module(le_machine).
@@ -416,6 +417,11 @@ llm_budget(Request, Dict, Verdict) :-
         llm_client:server_key_models(Items),
         atomic_list_concat(Items, ', ', Allowed),
         le_i18n:le_msg(llm_model_not_served, [models-Allowed, model-Model], Message),
+        Verdict = refuse(0, Message)
+    ;   catch(llm_payer(Dict, _, server), _, fail),
+        llm_budget:llm_budget_spent
+    ->  %  the server has spent LE_SERVER_LLM_BUDGET_USD (llm/llm_budget.pl)
+        le_i18n:le_msg(llm_server_budget_spent, [], Message),
         Verdict = refuse(0, Message)
     ;   catch(llm_payer(Dict, Cost, server), _, fail)
     ->  throttle_identity(Request, Identity0),

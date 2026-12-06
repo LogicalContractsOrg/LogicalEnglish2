@@ -102,7 +102,14 @@ The administrator of a server sets this limit with the environment variable
 item is a model (`gpt-6-luna` or `openai/gpt-6-luna`), or all the models of a
 provider (`groq`). Without this variable, the keys of the server serve all the
 models of their providers. On the hosted servers, the script `eventScale.sh` sets
-the keys and this variable for an event, and removes them after the event.
+the keys and this variable. It uses one set of keys during an event and a different
+set on other days.
+
+A server can also limit the money that it spends on its keys. When the server has
+spent that money, the assistants stop using the server's keys. Then the assistant
+tells you to enter your own key. **With your own key, you can continue.** The
+administrator sets this limit, in US dollars, with the environment variable
+`LE_SERVER_LLM_BUDGET_USD`. The server does not show the amount.
 
 ## The LE Assistant
 
