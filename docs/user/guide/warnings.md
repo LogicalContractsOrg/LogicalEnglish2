@@ -157,6 +157,32 @@ the facts of the case.
 **Fix:** Before the negations, add a condition that names the thing. Use a fact
 that each case gives about it, for example `if the proposal occurs on a date`.
 
+## In the rule for '...', a thing of the conclusion is in no condition
+
+The conclusion of the rule has a variable, and no condition of the rule names the
+variable. Examine this rule:
+
+```
+a person likes cats
+    if the weather is fine.
+```
+
+No condition names the person. Thus the rule has the meaning "each person likes cats
+when the weather is fine", as the fact `a person likes cats.` has the meaning "each
+person likes cats". The query `42 likes cats` succeeds. The answer to
+`which person likes cats` shows the person as `_`, a variable without a name. The
+type of the variable (`person`) does not stop the value 42. The system rejects a value
+only when a fact gives the value a different type. A conclusion with `some`
+(`some person likes cats if ...`) has the same meaning, and gets the same warning.
+The system gives the warning only when no variable of the conclusion is in a
+condition. A rule whose conditions name some of the variables of its conclusion
+gets no warning.  
+**Fix:** Add a condition that names the thing:
+`a person likes cats if the person is a resident and the weather is fine.` If you
+mean one individual, give its name in the conclusion:
+`person one likes cats if the weather is fine.` If the rule must be true for each
+value, you can keep the rule as it is.
+
 ## The template '...' has the same words as '...'
 
 Two templates have the same words. Only the names in their argument places are

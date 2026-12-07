@@ -425,3 +425,39 @@ test(unmarked_argument_places_are_flagged) :-
     assertion(\+ (member(D, Ds), sub_atom(D, _, _, _, 'sky'))).
 
 :- end_tests(template_without_arguments).
+
+% A rule whose conclusion has variables that no condition names is a fact with
+% a side condition: `a person likes cats if the weather is fine` is true of 42
+% (GitHub issue #45). A rule whose conditions name some of the conclusion's
+% variables is not reported, nor one whose only mention is under a negation
+% (that is negation_only_variable).
+:- begin_tests(unnamed_conclusion_variable).
+
+ucv_kinds(Rules, Kinds) :-
+    format(string(Text), "the target language is: prolog.\nthe templates are:\n    *a person* likes *a thing*.\n    the weather is fine.\n    *a person* is a resident.\n    *a person* lives on *a date*.\nthe knowledge base cats includes:\n~w\nthe weather is fine.\nbob is a resident.\n", [Rules]),
+    le_kbs:load_text(Text, M),
+    le_verifier:verify(M, [skip_tests], Issues),
+    findall(K, member(issue(K, _, _, _, _), Issues), Kinds).
+
+test(no_condition_names_the_person) :-
+    ucv_kinds("a person likes cats\n    if the weather is fine.\n", Kinds),
+    assertion(memberchk(unnamed_conclusion_variable, Kinds)).
+
+test(some_in_a_conclusion) :-
+    ucv_kinds("some person likes cats\n    if the weather is fine.\n", Kinds),
+    assertion(memberchk(unnamed_conclusion_variable, Kinds)).
+
+test(a_condition_names_the_person) :-
+    ucv_kinds("a person likes cats\n    if the person is a resident\n    and the weather is fine.\n", Kinds),
+    assertion(\+ memberchk(unnamed_conclusion_variable, Kinds)).
+
+test(a_condition_names_one_of_two_variables) :-
+    ucv_kinds("a person lives on a date\n    if the person is a resident.\n", Kinds),
+    assertion(\+ memberchk(unnamed_conclusion_variable, Kinds)).
+
+test(only_a_negation_names_the_person) :-
+    ucv_kinds("a person likes cats\n    if it is not the case that\n        the person is a resident.\n", Kinds),
+    assertion(\+ memberchk(unnamed_conclusion_variable, Kinds)),
+    assertion(memberchk(negation_only_variable, Kinds)).
+
+:- end_tests(unnamed_conclusion_variable).

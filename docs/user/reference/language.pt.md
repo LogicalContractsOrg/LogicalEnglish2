@@ -475,7 +475,9 @@ gosta de gatos". Para dizer que tal indivíduo existe, dê-lhe um nome
 escreva uma regra com uma condição
 (`uma pessoa gosta de gatos se a pessoa é residente.`). O verificador assinala um
 facto com uma variável (`single_variable_fact`), na base de conhecimento e num
-cenário.
+cenário. Assinala também uma regra quando nenhuma condição nomeia uma variável da
+conclusão (`unnamed_conclusion_variable`): `uma pessoa gosta de gatos se o tempo está
+bom.` significa "cada pessoa".
 
 Não use `algum`/`alguma` (em inglês, `some`) num facto nem na conclusão de uma
 regra. Outro sistema que leia LE pode dar-lhe aí o significado "existe um", e o

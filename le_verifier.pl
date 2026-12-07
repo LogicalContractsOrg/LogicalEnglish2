@@ -105,6 +105,7 @@ check_issue(KB, _, Issue) :- single_variable_fact(KB, Issue).
 check_issue(KB, _, Issue) :- detached_condition(KB, Issue).
 check_issue(KB, _, Issue) :- restated_cases_rule(KB, Issue).
 check_issue(KB, _, Issue) :- negation_only_variable(KB, Issue).
+check_issue(KB, _, Issue) :- unnamed_conclusion_variable(KB, Issue).
 check_issue(KB, _, Issue) :- article_variant_constant(KB, Issue).
 check_issue(KB, _, Issue) :- negation_in_name(KB, Issue).
 check_issue(KB, _, Issue) :- name_like_number(KB, Issue).
@@ -2245,6 +2246,35 @@ negation_only_variable(KB, issue(negation_only_variable, Description, Fix, Start
     fact_le_text(KB, Head, Text),
     le_i18n:le_msg(negation_only_variable_desc, [text-Text], Description),
     le_i18n:le_msg(negation_only_variable_fix, [], Fix),
+    ( clause(KB:le_source_info(Ref, Start, End, _), true) -> true ; Start = 0, End = 0 ).
+
+% --- A conclusion whose things no condition names ---
+% `a person likes cats if the weather is fine.` reads "for every person", like
+% the fact `a person likes cats.` (§6.3): the person is in no condition, so
+% `42 likes cats` succeeds and `which person likes cats` answers `_ likes
+% cats`. The type check that LE adds for a conclusion's variable does not
+% prevent this: it accepts a value of no known type, and it is added only
+% where two templates disagree about the type of a place. `some` in a
+% conclusion is a variable too, so the check reports it as well.
+% Reported: a rule whose conclusion has variables and none of them is in any
+% condition (under `it is not the case that` included: a variable only there
+% is negation_only_variable). The rule is then a fact with a side condition.
+% A rule whose conditions name SOME of the conclusion's variables is not
+% reported: `a group at a total percent outweighs an other group at an other
+% total percent if the total > the other total` (a helper whose caller always
+% gives the groups) and `a person satisfies section 3(3)(b) on a date if ...`
+% (true on every date) leave a variable free on purpose. On the examples, the
+% wider check (any variable in no condition) reported 153 rules, mostly such
+% ones; this one reports 5, all of them "for every" by accident or by design.
+unnamed_conclusion_variable(KB, issue(unnamed_conclusion_variable, Description, Fix, Start, End)) :-
+    kb_rule(KB, Head, Body, Ref),
+    strip_type_checks(Body, Plain),
+    term_variables(Head, HVs), HVs \== [],
+    term_variables(Plain, BVs),
+    \+ ( member(V, HVs), member(W, BVs), W == V ),
+    fact_le_text(KB, Head, Text),
+    le_i18n:le_msg(unnamed_conclusion_variable_desc, [text-Text], Description),
+    le_i18n:le_msg(unnamed_conclusion_variable_fix, [], Fix),
     ( clause(KB:le_source_info(Ref, Start, End, _), true) -> true ; Start = 0, End = 0 ).
 
 drop_negations(V, V) :- var(V), !.

@@ -949,7 +949,10 @@ a person likes cats
 ```
 
 The verifier gives a warning for a fact with a variable (`single_variable_fact`),
-in the knowledge base and in a scenario: refer to [Warnings](../guide/warnings.md).
+in the knowledge base and in a scenario. The verifier also gives a warning for a rule
+when no condition names a variable of its conclusion
+(`unnamed_conclusion_variable`): `a person likes cats if the weather is fine.` has the
+meaning "each person". Refer to [Warnings](../guide/warnings.md).
 `any person` is not a variable. The system reads the two words as the name of one
 individual.
 
