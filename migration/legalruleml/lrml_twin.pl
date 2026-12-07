@@ -99,7 +99,7 @@ twin_migration(File, Options, migration(Meta, program(Header, Items), Ledger, Te
     spindle_conclusions_all(Model, Scenarios, Concls),
     maplist(scenario_test(Model, Info), Scenarios, Concls, Tests0, Outcomes),
     (   Tests0 == [] -> document_scenarios(Model, Info, Tests) ; Tests = Tests0 ),
-    format(string(C0), "The Logical English twin of a LegalRuleML document, written by the LegalRuleML translator~nfrom ~w (kept in sources/).~nObligations, permissions and prohibitions are the deontic library's (deontic.le).~nEvery expected answer in the scenarios is SPINdle's (defeasible deontic logic) on the source.", [Copy]),
+    format(string(C0), "The Logical English twin of a LegalRuleML document, written by the LegalRuleML translator~nfrom ~w (kept in sources/).~nObligations, permissions and prohibitions are the deontic library's (deontic.le).~nEvery expected answer in the scenarios is SPINdle's (defeasible deontic logic) on the source.~nThe expected answers required SPINdle (and Java) on the machine that wrote this twin:~nwithout it the translator leaves them out, as comments that say so.", [Copy]),
     Header = [comment(C0)|Header0],
     atomic_list_concat(['sources/', Copy], CopyRel),
     drop_unused_templates(Items0, Tests, Items1, Dropped),

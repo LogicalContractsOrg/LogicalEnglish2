@@ -1059,10 +1059,14 @@ initial_state_entry(KB, Body, Start, [e(initial_state(Fluents), Start)], Issues)
 bare_fluent(holds(F, _), F) :- !.
 bare_fluent(F, F).
 
+%   Each observation carries the place of its sentence in the scenario, as a
+%   rule does: the IDE's explanations link "the observation" to it. Until
+%   December 2026 they carried none, and lps2 kept the line of the generated
+%   text instead, which in the editor is some line of the opening comments.
 observations(KB, Es, Issues) :-
 	run_scenario(KB, Scenario, Issues),
-	findall(e(observe([Event], T2), none),
-		( observed(KB, Scenario, Event0, T2), rename(Event0, Event) ),
+	findall(e(observe([Event], T2), Src),
+		( observed(KB, Scenario, Event0, T2, Src), rename(Event0, Event) ),
 		Es).
 
 %!  le_lps_with_scenario(+Name, :Goal)
@@ -1105,16 +1109,18 @@ run_scenario(KB, Scenario, Issues) :-
 	;   Scenario = none, Issues = []
 	).
 
-observed(KB, Scenario, Event0, T2) :-
+observed(KB, Scenario, Event0, T2, Src) :-
 	(   Scenario \== none,
 	    KB:scenario(Scenario, Terms), member(Term, Terms),
-	    scenario_observation(Term, Event0, _T1, T2)
+	    scenario_observation(Term, Event0, _T1, T2, Src)
 	;   current_predicate(KB:lps_observe/3),
-	    KB:lps_observe(Event0, _T1, T2)
+	    KB:lps_observe(Event0, _T1, T2),
+	    Src = none
 	).
 
-scenario_observation(fact_with_source(lps_observe(E, T1, T2), _, _), E, T1, T2).
-scenario_observation(lps_observe(E, T1, T2), E, T1, T2).
+scenario_observation(fact_with_source(lps_observe(E, T1, T2), S, _), E, T1, T2, Src) :-
+	( integer(S), S > 0 -> Src = S ; Src = none ).
+scenario_observation(lps_observe(E, T1, T2), E, T1, T2, none).
 
 %!  timeless(+KB, -Entries, -Issues) is det.
 %

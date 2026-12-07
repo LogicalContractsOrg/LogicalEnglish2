@@ -26,8 +26,9 @@ FROM swipl:latest
 # when a .rosetta file is opened. python3-yaml is PyYAML, which the OpenFisca
 # reader (migration/openfisca/of_static.py) imports to read the parameters:
 # without it a .py opened as a TODO comment ("No module named 'yaml'",
-# found by the live smoke test, 3 December 2026).
-RUN apt-get update && apt-get install -y curl git gnupg make poppler-utils python3 python3-yaml && \
+# found by the live smoke test, 3 December 2026). default-jre-headless is
+# Java, which runs SPINdle, the LegalRuleML door's reasoner (below).
+RUN apt-get update && apt-get install -y curl git gnupg make poppler-utils python3 python3-yaml default-jre-headless && \
     curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
     apt-get install -y nodejs && \
     npm install -g opencode-ai mcp-remote && \
@@ -92,6 +93,15 @@ RUN if [ -d vendor/caches/rune ]; then \
       ls migration/rune/.cache/json/*.json > /dev/null && \
       python3 --version ; \
     else echo "no vendor/caches/rune: File > Open of .rosetta will not work in this image" ; fi
+# The LegalRuleML door (File ▸ Open of a .lrml) writes its scenarios' expected
+# answers from SPINdle (H.-P. Lam and G. Governatori, NICTA; LGPL-3, its LICENSE
+# is downloaded with it), run by Java: without it they were left out, as
+# comments, and the twin had no tests (JURIX 2026 tutorial, 7 December 2026).
+# fetch_spindle.sh downloads it into migration/legalruleml/oracle/spindle
+# (kept out of git and of the build context); the build fails unless SPINdle
+# answers every scenario of the tutorial's document, section 29.
+RUN sh migration/legalruleml/oracle/fetch_spindle.sh && \
+    swipl -q -g "use_module('migration/legalruleml/lrml_twin'), use_module('migration/legalruleml/lrml_spindle'), use_module('migration/legalruleml/corpus'), lrml_example('ex5-section29new', F, O), memberchk(scenarios(S0), O), maplist(lrml_twin:scenario_term, S0, S), lrml_reader:read_lrml(F, M), spindle_conclusions_all(M, S, Cs), ( forall(member(C, Cs), is_list(C)) -> halt(0) ; print(Cs), nl, halt(1) )" -t halt
 # The doors that need something beside this repository, checked at build time
 # rather than by the first visitor: PyYAML (OpenFisca), the libraries (LOMO)
 # and LPS2's DRL front end (Drools).

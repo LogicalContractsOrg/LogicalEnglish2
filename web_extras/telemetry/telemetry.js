@@ -121,7 +121,56 @@
             /* beforeSend sees errors only; this sees the feedback too. */
             var client = S.getClient && S.getClient();
             if (client && client.on) client.on('beforeSendEvent', cleanEvent);
+            /* The feedback button can be dragged out of the way of what is
+             * under it; a plain click still opens the form. It stays where it
+             * was put until the page is closed. */
+            draggableFeedbackButton();
         });
+    }
+
+    /* Sentry draws its button inside the shadow root of #sentry-feedback, as
+     * an element with `position: fixed` and `inset: var(--actor-inset)`. A
+     * drag sets that variable on the host, in pixels from the top left. A
+     * press that moves less than 5 pixels is a click. */
+    function draggableFeedbackButton() {
+        var tries = 0;
+        (function find() {
+            var host = document.getElementById('sentry-feedback');
+            var actor = host && host.shadowRoot && host.shadowRoot.querySelector('.widget__actor');
+            if (!actor) { if (++tries < 40) setTimeout(find, 250); return; }
+            if (host.dataset.draggable) return;
+            host.dataset.draggable = '1';
+            actor.style.touchAction = 'none';
+            actor.title = actor.title || 'Drag to move';
+            var drag = null, moved = false;
+            actor.addEventListener('pointerdown', function (e) {
+                if (e.button !== 0) return;
+                var r = actor.getBoundingClientRect(), cs = getComputedStyle(actor);
+                drag = { x: e.clientX, y: e.clientY, left: r.left - parseFloat(cs.marginLeft || 0),
+                         top: r.top - parseFloat(cs.marginTop || 0), w: r.width, h: r.height,
+                         ml: parseFloat(cs.marginLeft || 0), mt: parseFloat(cs.marginTop || 0) };
+                moved = false;
+                actor.setPointerCapture(e.pointerId);
+            });
+            actor.addEventListener('pointermove', function (e) {
+                if (!drag) return;
+                var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+                if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+                moved = true;
+                var maxL = window.innerWidth - drag.w - 2 * drag.ml, maxT = window.innerHeight - drag.h - 2 * drag.mt;
+                var left = Math.max(-drag.ml, Math.min(drag.left + dx, maxL));
+                var top = Math.max(-drag.mt, Math.min(drag.top + dy, maxT));
+                host.style.setProperty('--actor-inset', top + 'px auto auto ' + left + 'px');
+            });
+            var end = function () { drag = null; };
+            actor.addEventListener('pointerup', end);
+            actor.addEventListener('pointercancel', end);
+            /* The click that ends a drag must not open the form: caught on
+             * the host, on its way down, before it reaches the button. */
+            host.addEventListener('click', function (e) {
+                if (moved) { moved = false; e.preventDefault(); e.stopImmediatePropagation(); }
+            }, true);
+        })();
     }
 
     /* Cloudflare Web Analytics: the dashboard's snippet,
