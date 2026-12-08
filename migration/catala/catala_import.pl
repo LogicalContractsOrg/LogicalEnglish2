@@ -59,7 +59,8 @@ import_catala(Input, OutDir0, imported(LEFile, Notes)) :-
     ;   format(string(Header), "~w — Catala opened in Logical English (scopes ~w).~nTranslated by LE2 migration/catala, from the files alone: Catala was not run.", [Name, RA]),
         Subj = 'the case'
     ),
-    with_upload([Id-ModFile], [], module_migration(Id, [header(Header), language(Lang), subject(none), judgment_subject(Subj)], Migration)),
+    with_upload([Id-ModFile], [], module_migration(Id, [header(Header), language(Lang), subject(none), judgment_subject(Subj),
+                                                 source('Catala'), translator('LE2 migration/catala'), licence(none)], Migration)),
     copy_originals(Dir, Files, ModFile, OutDir),
     write_migration(Migration, OutDir, Name, report(LEFile, Issues, counts(En, A, R), Fid)),
     include([issue(S, _, _)]>>(S == error), Issues, Errs), length(Errs, NE),
