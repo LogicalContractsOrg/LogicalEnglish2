@@ -1,7 +1,7 @@
 # Logisches Deutsch
 
 Programme auf Deutsch. Jedes Programm beginnt mit dem Satz
-`die Zielsprache ist: prolog.`
+`die Zielsprache ist: prolog.` Eine Einführung für Einsteiger, auf Deutsch: [Einführung in Logisches Deutsch](../../docs/user/tutorials/intro-de.md).
 
 ## Die Programme
 - [Die britische Staatsangehörigkeit](staatsangehoerigkeit.le): das klassische Beispiel des British Nationality Act. Es zeigt Nebensätze mit `wenn` und `dass`, den Genitiv (`die Mutter der Person`) und Daten mit `am`.
@@ -9,9 +9,7 @@ Programme auf Deutsch. Jedes Programm beginnt mit dem Satz
 - [Die Vergütung](verguetung.le): Rechnen und Vergleichen, mit Zahlen in deutscher Schreibweise (`1.250.000`, `10.000,50`) und `mindestens`.
 
 ## Ausprobieren
-1. Öffnen Sie [die britische Staatsangehörigkeit](staatsangehoerigkeit.le?scenario=alice&query=eins) und klicken Sie auf **Abfrage** (in den englischen Menüs: **Query**). Die Antwort ist „John erwirbt am 2021-10-09 die britische Staatsangehörigkeit“.
-2. Klicken Sie auf die Antwort. Die Erklärung nennt die Regel und die Fakten, aus denen die Antwort folgt.
-3. Wählen Sie das Szenario `alice_harry`. Dort erklärt Alice, dass Harry der Vater ist, und die zweite Regel gibt dieselbe Antwort.
+Die [Einführung in Logisches Deutsch](../../docs/user/tutorials/intro-de.md) führt Schritt für Schritt durch diese Programme: Menüs auf Deutsch, Abfrage, Erklärung, ein eigenes Szenario und ein Test. Wer nur kurz hineinsehen möchte, öffnet [die britische Staatsangehörigkeit](staatsangehoerigkeit.le?scenario=alice&query=eins) und klickt auf **Abfrage**.
 
 ## Wie man Logisches Deutsch schreibt
 - Eine Vorlage ist ein Hauptsatz: `*eine Person* wurde an *einem Datum* in *einem Ort* geboren`.
