@@ -1,0 +1,147 @@
+{
+  "counts": {"approximated":0,"encoded":8,"residue":0},
+  "entries": [
+    {
+      "element":"the applicant is eligible for a concession bus pass",
+      "in_program":"template \"the applicant is eligible for a concession bus pass\"",
+      "kind":"attribute",
+      "mapping":"boolean attribute -> template",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"the annual pass fee",
+      "in_program":"template \"the annual pass fee is *a fee*\"",
+      "kind":"attribute",
+      "mapping":"currency attribute -> value template",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"the applicant lives in the city",
+      "in_program":"template \"the applicant lives in the city\"",
+      "kind":"attribute",
+      "mapping":"boolean attribute -> template",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"the applicant's age",
+      "in_program":"template \"the applicant's age is *a number*\"",
+      "kind":"attribute",
+      "mapping":"number attribute -> value template",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"the applicant is registered disabled",
+      "in_program":"template \"the applicant is registered disabled\"",
+      "kind":"attribute",
+      "mapping":"boolean attribute -> template",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Concession Bus Pass Rules.docx rule 1: applicant is eligible for a concession bus pass",
+      "in_program":"concession_bus_pass_rules_r1",
+      "kind":"rule",
+      "mapping":"conclusion if conditions -> rule",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Concession Bus Pass Rules.docx rule 2: annual pass fee",
+      "in_program":"concession_bus_pass_rules_r2",
+      "kind":"rule",
+      "mapping":"rule table -> otherwise cascade",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Concession Bus Pass Tests.xlsx",
+      "in_program":"scenarios",
+      "kind":"test file",
+      "mapping":"Excel test cases -> scenarios with expectations",
+      "note":"5 case(s)",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":10,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_annual_pass_fee",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_aged_70_in_city"
+      },
+      {
+	"detail":"",
+	"query":"q_applicant_eligible_for_concession_bus_pass",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_aged_70_in_city"
+      },
+      {
+	"detail":"",
+	"query":"q_annual_pass_fee",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_disabled_in_city"
+      },
+      {
+	"detail":"",
+	"query":"q_applicant_eligible_for_concession_bus_pass",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_disabled_in_city"
+      },
+      {
+	"detail":"",
+	"query":"q_annual_pass_fee",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_aged_70_outside_city"
+      },
+      {
+	"detail":"",
+	"query":"q_applicant_eligible_for_concession_bus_pass",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_aged_70_outside_city"
+      },
+      {
+	"detail":"",
+	"query":"q_annual_pass_fee",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_aged_30_in_city"
+      },
+      {
+	"detail":"",
+	"query":"q_applicant_eligible_for_concession_bus_pass",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_aged_30_in_city"
+      },
+      {
+	"detail":"",
+	"query":"q_annual_pass_fee",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_disabled_outside_city"
+      },
+      {
+	"detail":"",
+	"query":"q_applicant_eligible_for_concession_bus_pass",
+	"result":"pass",
+	"scenario":"concession_bus_pass_tests_disabled_outside_city"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": [
+      "sources/Rules/Concession Bus Pass Rules.docx, sources/projectDataModel.xml, sources/Concession Bus Pass Tests.xlsx"
+    ],
+    "licence":"written by Logical Contracts as an illustration in the file format of Oracle Intelligent Advisor, not taken from Oracle; Apache-2.0 (README.md)",
+    "program":"Concession Bus Pass",
+    "source":"Oracle Intelligent Advisor (Oracle Policy Automation)",
+    "translator":"LE2 migration/oia (oia_reader.pl, oia_ir.pl)"
+  },
+  "pending_expectations":0,
+  "source_tests":5
+}

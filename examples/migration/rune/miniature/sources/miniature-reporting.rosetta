@@ -1,0 +1,48 @@
+namespace miniature.reporting : <"A miniature trade report of an imaginary regulator.">
+version "1"
+
+// Written by Logical Contracts as an illustration, in the file format of Rune (the Rune DSL of FINOS).
+// It is not taken from ISDA's Digital Regulatory Reporting, the CDM or Rune's own examples. Apache-2.0.
+
+body Authority MiniRegulator <"An imaginary regulator.">
+
+corpus Regulation "Mini Reporting Rules" MiniRules
+
+type Trade:
+    tradeId string (1..1)
+    notional number (1..1)
+    currency string (1..1)
+    cleared boolean (1..1)
+
+type MiniTradeReport:
+    tradeIdentifier string (1..1)
+        [ruleReference TradeIdentifier]
+    notionalAmount number (1..1)
+        [ruleReference NotionalAmount]
+    largeTrade boolean (1..1)
+        [ruleReference LargeTrade]
+
+func IsLargeTrade: <"A trade of one million or more.">
+    inputs:
+        trade Trade (1..1)
+    output:
+        result boolean (1..1)
+    set result:
+        trade -> notional >= 1000000
+
+report MiniRegulator MiniRules in T+1
+    from Trade
+    when IsReportable
+    with type MiniTradeReport
+
+eligibility rule IsReportable from Trade: <"A trade that is not cleared is reported.">
+    filter cleared = False
+
+reporting rule TradeIdentifier from Trade: <"Trade identifier">
+    tradeId
+
+reporting rule NotionalAmount from Trade: <"Notional amount">
+    notional
+
+reporting rule LargeTrade from Trade: <"Large trade">
+    IsLargeTrade(item)

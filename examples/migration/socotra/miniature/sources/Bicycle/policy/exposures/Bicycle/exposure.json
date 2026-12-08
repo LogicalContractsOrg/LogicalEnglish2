@@ -1,0 +1,23 @@
+{
+  "name": "Bicycle",
+  "displayName": "Tell us about your bicycle",
+  "fields": [
+    {
+      "name": "bicycle_type",
+      "title": "Type of bicycle",
+      "type": "select",
+      "values": ["Road", "Mountain", "Electric", "Cargo"]
+    },
+    {
+      "name": "bicycle_price",
+      "title": "What did the bicycle cost?",
+      "type": "number"
+    },
+    {
+      "name": "stored_indoors",
+      "title": "Is the bicycle kept indoors at night?",
+      "type": "select",
+      "values": ["Yes", "No"]
+    }
+  ]
+}

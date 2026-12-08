@@ -1,0 +1,90 @@
+% Concession Bus Pass: an LE twin of the Oracle Intelligent Advisor project, translated by
+% the OIA translator. Source licence: written by Logical Contracts as an illustration in the file format of Oracle Intelligent Advisor, not taken from Oracle; Apache-2.0 (README.md).
+% The ledger is concession_bus_pass.ledger.md.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the applicant is eligible for a concession bus pass.
+    the annual pass fee is *a fee*.
+    the applicant lives in the city; scenario element.
+    the applicant's age is *a number*; scenario element.
+    the applicant is registered disabled; scenario element.
+
+the knowledge base concession_bus_pass includes:
+
+the text of "Concession Bus Pass Rules.docx" is at "sources/concession_bus_pass_rules.txt".
+
+rule concession_bus_pass_rules_r1 with provenance "Concession Bus Pass Rules.docx",
+        confer "the applicant is eligible for a concession bus pass if":
+the applicant is eligible for a concession bus pass if
+    the applicant lives in the city
+    and the applicant's age is a number N
+        and N >= 65
+        or the applicant is registered disabled.
+
+rule concession_bus_pass_rules_r2 with provenance "Concession Bus Pass Rules.docx",
+        confer "the annual pass fee | 0 | the applicant is eligible for a concession bus pass and | the applicant is registered disabled | 20 | the applicant is eligible for a concession bus pass | 60 | otherwise":
+the annual pass fee is a fee if
+    the applicant is eligible for a concession bus pass
+    and the applicant is registered disabled
+    and the fee is equal to 0
+    otherwise the applicant is eligible for a concession bus pass
+    and the fee is equal to 20
+    otherwise the fee is equal to 60.
+
+scenario concession_bus_pass_tests_aged_70_in_city is, as stated in "Concession Bus Pass Tests.xlsx" at test case aged_70_in_city:
+    the applicant lives in the city.
+    the applicant's age is 70.
+    q_annual_pass_fee expects answers ["the annual pass fee is 20"].
+    q_applicant_eligible_for_concession_bus_pass expects answers ["the applicant is eligible for a concession bus pass"].
+
+scenario concession_bus_pass_tests_disabled_in_city is, as stated in "Concession Bus Pass Tests.xlsx" at test case disabled_in_city:
+    the applicant is registered disabled.
+    the applicant lives in the city.
+    the applicant's age is 40.
+    q_annual_pass_fee expects answers ["the annual pass fee is 0"].
+    q_applicant_eligible_for_concession_bus_pass expects answers ["the applicant is eligible for a concession bus pass"].
+
+scenario concession_bus_pass_tests_aged_70_outside_city is, as stated in "Concession Bus Pass Tests.xlsx" at test case aged_70_outside_city:
+    the applicant's age is 70.
+    q_annual_pass_fee expects answers ["the annual pass fee is 60"].
+    q_applicant_eligible_for_concession_bus_pass expects answers [].
+
+scenario concession_bus_pass_tests_aged_30_in_city is, as stated in "Concession Bus Pass Tests.xlsx" at test case aged_30_in_city:
+    the applicant lives in the city.
+    the applicant's age is 30.
+    q_annual_pass_fee expects answers ["the annual pass fee is 60"].
+    q_applicant_eligible_for_concession_bus_pass expects answers [].
+
+scenario concession_bus_pass_tests_disabled_outside_city is, as stated in "Concession Bus Pass Tests.xlsx" at test case disabled_outside_city:
+    the applicant is registered disabled.
+    the applicant's age is 40.
+    q_annual_pass_fee expects answers ["the annual pass fee is 60"].
+    q_applicant_eligible_for_concession_bus_pass expects answers [].
+
+query q_annual_pass_fee is:
+    the annual pass fee is which fee.
+
+query q_applicant_eligible_for_concession_bus_pass is:
+    the applicant is eligible for a concession bus pass.
+
+the view interview is:
+    the title is "Concession Bus Pass".
+    the facts about "the case" are
+        the applicant lives in the city,
+        the applicant's age is a number,
+        the applicant is registered disabled.
+    the facts are asked one at a time.
+    the result is the answer to query q_annual_pass_fee.
+    the result shows its reasons.
+    the result can be flipped.
+

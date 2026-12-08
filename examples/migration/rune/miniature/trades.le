@@ -1,0 +1,42 @@
+% MiniRegulator MiniRules: the scenarios of the model's own test pack, group trades, one per input, with the values of its expected report.
+
+the target language is: prolog.
+
+the knowledge base trades includes these resources:
+    miniregulator_minirules.
+
+the knowledge base trades includes:
+
+scenario trades_large_trade is:
+    the cleared of instruction is "false".
+    the notional of instruction is 2500000.
+    the trade id of instruction is "T-1001".
+    eligible expects answers ["instruction is reportable"].
+    field_trade_identifier expects answers ["the MiniRegulator MiniRules field tradeIdentifier of instruction is T-1001"].
+    field_notional_amount expects answers ["the MiniRegulator MiniRules field notionalAmount of instruction is 2500000"].
+    field_large_trade expects answers ["the MiniRegulator MiniRules field largeTrade of instruction is true"].
+
+scenario trades_small_trade is:
+    the cleared of instruction is "false".
+    the notional of instruction is 40000.
+    the trade id of instruction is "T-1002".
+    eligible expects answers ["instruction is reportable"].
+    field_trade_identifier expects answers ["the MiniRegulator MiniRules field tradeIdentifier of instruction is T-1002"].
+    field_notional_amount expects answers ["the MiniRegulator MiniRules field notionalAmount of instruction is 40000"].
+    field_large_trade expects answers ["the MiniRegulator MiniRules field largeTrade of instruction is false"].
+
+query report is:
+    the MiniRegulator MiniRules field which field of instruction is which value.
+
+query eligible is:
+    instruction is reportable.
+
+query field_large_trade is:
+    the MiniRegulator MiniRules field largeTrade of instruction is which value.
+
+query field_notional_amount is:
+    the MiniRegulator MiniRules field notionalAmount of instruction is which value.
+
+query field_trade_identifier is:
+    the MiniRegulator MiniRules field tradeIdentifier of instruction is which value.
+

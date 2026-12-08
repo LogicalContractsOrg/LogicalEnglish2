@@ -1,0 +1,16 @@
+{
+  "id" : "test-pack-report-mini-trade-trades",
+  "pipelineId" : "pipeline-report-mini-trade",
+  "name" : "Trades",
+  "samples" : [ {
+    "id" : "large-trade",
+    "name" : "A large trade",
+    "inputPath" : "input/trades/large-trade.json",
+    "outputPath" : "output/mini-trade-report/trades/large-trade.json"
+  }, {
+    "id" : "small-trade",
+    "name" : "A small trade",
+    "inputPath" : "input/trades/small-trade.json",
+    "outputPath" : "output/mini-trade-report/trades/small-trade.json"
+  } ]
+}

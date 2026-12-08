@@ -1,0 +1,80 @@
+% flat_tax — OpenFisca / PolicyEngine code opened in Logical English.
+% Translated by LE2 migration/openfisca, from the files alone: the package's engine was not run.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the salary of *a person* is *an amount*; memorable.
+    the taxes flat tax rate is *a number*.
+    the flat tax of *a person* is *an amount*; memorable.
+    the salary given of *a person* is *an amount*; scenario element.
+
+the knowledge base of_flat_tax includes:
+
+
+% flat_tax (an upload) — of:flat_tax
+the text of "Salary — the package's default, where the case states no value" is at "sources/of/flat_tax.yaml".
+
+the text of "Rate of the flat tax on salaries" is at "sources/of/flat_tax.yaml".
+
+the text of "Flat tax on the salary" is at "sources/of/flat_tax.yaml".
+
+rule salary with provenance "Salary — the package's default, where the case states no value":
+the salary of a person is an amount N if
+    the salary given of the person is N
+    otherwise the person is a person
+    and N = 0.
+
+rule taxes_flat_tax_rate with provenance "Rate of the flat tax on salaries":
+the taxes flat tax rate is 0.2 if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and D <= 2025-12-31.
+
+rule taxes_flat_tax_rate with provenance "Rate of the flat tax on salaries":
+the taxes flat tax rate is 0.25 if
+    the calculation date is a date D
+    and 2026-01-01 <= D.
+
+rule flat_tax with provenance "Flat tax on the salary":
+the flat tax of a person is an amount N if
+    the salary of the person is an amount M
+    and the taxes flat tax rate is a number K
+    and N = M * K.
+
+% The twin keeps the parameters' values from 2025-01-01 to 2026-12-31 only: a case dated outside them is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2025-01-01.
+
+it must not be true that
+    the calculation date is a date D
+    and 2026-12-31 < D.
+
+scenario The_flat_tax_in_2025_at_20_percent is, as stated in "sources/of/flat_tax.test.yaml" at case 1:
+    person_1 is a person.
+    the calculation date is 2025-06-01.
+    the salary given of person_1 is 2000.
+    q_flat_tax expects answers ["the flat tax of person_1 is 400"].
+
+scenario The_flat_tax_in_2026_at_25_percent is, as stated in "sources/of/flat_tax.test.yaml" at case 2:
+    person_1 is a person.
+    the calculation date is 2026-06-01.
+    the salary given of person_1 is 2000.
+    q_flat_tax expects answers ["the flat tax of person_1 is 500"].
+
+query q_flat_tax is:
+    the flat tax of which person is which amount.
+
+query q_flat_tax is:
+    the flat tax of which person is which amount.
+

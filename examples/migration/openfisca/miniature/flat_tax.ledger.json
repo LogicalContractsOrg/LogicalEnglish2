@@ -1,0 +1,58 @@
+{
+  "counts": {"approximated":0,"encoded":3,"residue":0},
+  "entries": [
+    {
+      "element":"of:flat_tax#salary",
+      "in_program":"rs_salary",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:flat_tax#taxes_flat_tax_rate",
+      "in_program":"rs_taxes_flat_tax_rate",
+      "kind":"parameter",
+      "mapping":"parameter -> a fact, cited, 2 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:flat_tax#flat_tax",
+      "in_program":"rs_flat_tax",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":2,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_flat_tax",
+	"result":"pass",
+	"scenario":"The_flat_tax_in_2025_at_20_percent"
+      },
+      {
+	"detail":"",
+	"query":"q_flat_tax",
+	"result":"pass",
+	"scenario":"The_flat_tax_in_2026_at_25_percent"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/of/flat_tax.yaml" ],
+    "date":"2026-12-08",
+    "licence":"CC-BY-4.0 (rulespec-us, Axiom Foundation)",
+    "program":"of_flat_tax",
+    "source":"Axiom RuleSpec",
+    "translator":"LE2 migration/rulespec"
+  },
+  "pending_expectations":0,
+  "source_tests":2
+}

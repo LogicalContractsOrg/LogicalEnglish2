@@ -1,0 +1,405 @@
+{
+ "product": "Bicycle",
+ "semantics": {
+  "rounding": "half away from zero (reference Liquid)",
+  "arithmetic": "integers as integers, other numbers as IEEE doubles (reference Liquid)",
+  "nil": "a comparison with nil is false (reference Liquid)",
+  "engine": "python-liquid 2.3.7"
+ },
+ "cases": [
+  {
+   "id": "base",
+   "policy": {
+    "channel": "Direct"
+   },
+   "exposures": [
+    {
+     "type": "Bicycle",
+     "dir": "Bicycle",
+     "fields": {
+      "bicycle_type": "Road",
+      "bicycle_price": 1000,
+      "stored_indoors": "Yes"
+     },
+     "perils": [
+      {
+       "name": "theft",
+       "file": "theft",
+       "chars": {
+        "indemnity_per_item": 0,
+        "indemnity_per_event": 0,
+        "indemnity_in_aggregate": 8000,
+        "deductible": 50,
+        "lump_sum_payment": 0
+       },
+       "fields": {}
+      }
+     ]
+    }
+   ],
+   "policy_dates": {
+    "start": "2026-01-01",
+    "end": "2027-01-01"
+   },
+   "outputs": {
+    "perils": [
+     {
+      "exposure": 0,
+      "peril": "theft",
+      "file": "theft",
+      "out": {
+       "set_year_premium": 40.0
+      }
+     }
+    ],
+    "policy": {
+     "gross_premium": 40.0,
+     "gross_taxes": 0,
+     "underwriting": {
+      "set_underwriting_decision": "accept"
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "id": "policy_channel_Agent",
+   "policy": {
+    "channel": "Agent"
+   },
+   "exposures": [
+    {
+     "type": "Bicycle",
+     "dir": "Bicycle",
+     "fields": {
+      "bicycle_type": "Road",
+      "bicycle_price": 1000,
+      "stored_indoors": "Yes"
+     },
+     "perils": [
+      {
+       "name": "theft",
+       "file": "theft",
+       "chars": {
+        "indemnity_per_item": 0,
+        "indemnity_per_event": 0,
+        "indemnity_in_aggregate": 8000,
+        "deductible": 50,
+        "lump_sum_payment": 0
+       },
+       "fields": {}
+      }
+     ]
+    }
+   ],
+   "policy_dates": {
+    "start": "2026-01-01",
+    "end": "2027-01-01"
+   },
+   "outputs": {
+    "perils": [
+     {
+      "exposure": 0,
+      "peril": "theft",
+      "file": "theft",
+      "out": {
+       "year_commission": [
+        [
+         "Agent",
+         4.0
+        ]
+       ],
+       "set_year_premium": 40.0
+      }
+     }
+    ],
+    "policy": {
+     "gross_premium": 40.0,
+     "gross_taxes": 0,
+     "underwriting": {
+      "set_underwriting_decision": "accept"
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "id": "exposure_Bicycle_bicycle_type_Mountain",
+   "policy": {
+    "channel": "Direct"
+   },
+   "exposures": [
+    {
+     "type": "Bicycle",
+     "dir": "Bicycle",
+     "fields": {
+      "bicycle_type": "Mountain",
+      "bicycle_price": 1000,
+      "stored_indoors": "Yes"
+     },
+     "perils": [
+      {
+       "name": "theft",
+       "file": "theft",
+       "chars": {
+        "indemnity_per_item": 0,
+        "indemnity_per_event": 0,
+        "indemnity_in_aggregate": 8000,
+        "deductible": 50,
+        "lump_sum_payment": 0
+       },
+       "fields": {}
+      }
+     ]
+    }
+   ],
+   "policy_dates": {
+    "start": "2026-01-01",
+    "end": "2027-01-01"
+   },
+   "outputs": {
+    "perils": [
+     {
+      "exposure": 0,
+      "peril": "theft",
+      "file": "theft",
+      "out": {
+       "set_year_premium": 40.0
+      }
+     }
+    ],
+    "policy": {
+     "gross_premium": 40.0,
+     "gross_taxes": 0,
+     "underwriting": {
+      "set_underwriting_decision": "accept"
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "id": "exposure_Bicycle_bicycle_type_Electric",
+   "policy": {
+    "channel": "Direct"
+   },
+   "exposures": [
+    {
+     "type": "Bicycle",
+     "dir": "Bicycle",
+     "fields": {
+      "bicycle_type": "Electric",
+      "bicycle_price": 1000,
+      "stored_indoors": "Yes"
+     },
+     "perils": [
+      {
+       "name": "theft",
+       "file": "theft",
+       "chars": {
+        "indemnity_per_item": 0,
+        "indemnity_per_event": 0,
+        "indemnity_in_aggregate": 8000,
+        "deductible": 50,
+        "lump_sum_payment": 0
+       },
+       "fields": {}
+      }
+     ]
+    }
+   ],
+   "policy_dates": {
+    "start": "2026-01-01",
+    "end": "2027-01-01"
+   },
+   "outputs": {
+    "perils": [
+     {
+      "exposure": 0,
+      "peril": "theft",
+      "file": "theft",
+      "out": {
+       "set_year_premium": 56.0
+      }
+     }
+    ],
+    "policy": {
+     "gross_premium": 56.0,
+     "gross_taxes": 0,
+     "underwriting": {
+      "set_underwriting_decision": "accept"
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "id": "exposure_Bicycle_bicycle_type_Cargo",
+   "policy": {
+    "channel": "Direct"
+   },
+   "exposures": [
+    {
+     "type": "Bicycle",
+     "dir": "Bicycle",
+     "fields": {
+      "bicycle_type": "Cargo",
+      "bicycle_price": 1000,
+      "stored_indoors": "Yes"
+     },
+     "perils": [
+      {
+       "name": "theft",
+       "file": "theft",
+       "chars": {
+        "indemnity_per_item": 0,
+        "indemnity_per_event": 0,
+        "indemnity_in_aggregate": 8000,
+        "deductible": 50,
+        "lump_sum_payment": 0
+       },
+       "fields": {}
+      }
+     ]
+    }
+   ],
+   "policy_dates": {
+    "start": "2026-01-01",
+    "end": "2027-01-01"
+   },
+   "outputs": {
+    "perils": [
+     {
+      "exposure": 0,
+      "peril": "theft",
+      "file": "theft",
+      "out": {
+       "set_year_premium": 40.0
+      }
+     }
+    ],
+    "policy": {
+     "gross_premium": 40.0,
+     "gross_taxes": 0,
+     "underwriting": {
+      "set_underwriting_decision": "accept"
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "id": "exposure_Bicycle_bicycle_price_12000",
+   "policy": {
+    "channel": "Direct"
+   },
+   "exposures": [
+    {
+     "type": "Bicycle",
+     "dir": "Bicycle",
+     "fields": {
+      "bicycle_type": "Road",
+      "bicycle_price": 12000,
+      "stored_indoors": "Yes"
+     },
+     "perils": [
+      {
+       "name": "theft",
+       "file": "theft",
+       "chars": {
+        "indemnity_per_item": 0,
+        "indemnity_per_event": 0,
+        "indemnity_in_aggregate": 8000,
+        "deductible": 50,
+        "lump_sum_payment": 0
+       },
+       "fields": {}
+      }
+     ]
+    }
+   ],
+   "policy_dates": {
+    "start": "2026-01-01",
+    "end": "2027-01-01"
+   },
+   "outputs": {
+    "perils": [
+     {
+      "exposure": 0,
+      "peril": "theft",
+      "file": "theft",
+      "out": {
+       "set_year_premium": 480.0
+      }
+     }
+    ],
+    "policy": {
+     "gross_premium": 480.0,
+     "gross_taxes": 0,
+     "underwriting": {
+      "set_underwriting_decision": "reject",
+      "notes": [
+       "The bicycle cost more than 6000: refer it to an underwriter"
+      ]
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "id": "exposure_Bicycle_stored_indoors_No",
+   "policy": {
+    "channel": "Direct"
+   },
+   "exposures": [
+    {
+     "type": "Bicycle",
+     "dir": "Bicycle",
+     "fields": {
+      "bicycle_type": "Road",
+      "bicycle_price": 1000,
+      "stored_indoors": "No"
+     },
+     "perils": [
+      {
+       "name": "theft",
+       "file": "theft",
+       "chars": {
+        "indemnity_per_item": 0,
+        "indemnity_per_event": 0,
+        "indemnity_in_aggregate": 8000,
+        "deductible": 50,
+        "lump_sum_payment": 0
+       },
+       "fields": {}
+      }
+     ]
+    }
+   ],
+   "policy_dates": {
+    "start": "2026-01-01",
+    "end": "2027-01-01"
+   },
+   "outputs": {
+    "perils": [
+     {
+      "exposure": 0,
+      "peril": "theft",
+      "file": "theft",
+      "out": {
+       "set_year_premium": 50.0
+      }
+     }
+    ],
+    "policy": {
+     "gross_premium": 50.0,
+     "gross_taxes": 0,
+     "underwriting": {
+      "set_underwriting_decision": "accept"
+     }
+    }
+   },
+   "errors": []
+  }
+ ]
+}

@@ -53,7 +53,11 @@ in_group(G, pair(_, In, _)) :- group_of(In, G).
 %   <base>_cdm.le, the CDM's, with the attributes' templates; then the
 %   library rune.le.
 write_rules(R, Base, Dir, Layers, Ledger) :-
-    (   rune_model:rune_report(R, _, _, _, _, _)
+    (   own_report(R)
+    ->  le_writer:writer_word(twin_disclaimer, D),
+        format(atom(C), "~w, a report of the upload's own Rune model, its rules as Logical English: written by LE2 migration/rune from Rune, read by rosetta2json and LE2 migration/rune. A definition the translator cannot write yet is a residue block. ~w", [R, D]),
+        G = ''
+    ;   rune_model:rune_report(R, _, _, _, _, _)
     ->  format(atom(C), "~w (DRR 7.14.0), the report's rules as Logical English: written by LE2 migration/rune/build.pl from ISDA's Digital Regulatory Reporting, read by rosetta2json and LE2 migration/rune. Each rule cites the passage of the regulation DRR's Rune cites (as stated in ... confer ...), and the industry's reading as according to. A definition the translator cannot write yet is a residue block. DRR is ISDA's, under the ISDA DRR License (September 2023), which allows its use without modifications: this twin is private (rune.md, section 6).", [R]),
         glossary(G)
     ;   sub_atom(Base, 0, _, _, cdm_)
@@ -107,6 +111,13 @@ write_layer(R, Base, Dir, C, G, Layers, Order, L, N0, N) :-
 
 nextto_all(L, Order, Below) :- append(_, [L|Below], Order).
 
+%   A report of an upload's own model (File > Open of one's own Rune, with
+%   its own test pack), not one of DRR's: its twin is not DRR's, and says so.
+own_report(R) :-
+    ( var(R) -> catch(nb_getval(rune_report, R), _, fail) ; true ),
+    catch(rune_model:rune_report(R, _, _, _, _, TypeQ), _, fail),
+    \+ sub_atom(TypeQ, 0, _, _, 'drr.').
+
 layer_file(Base, main, Base) :- !.
 layer_file(Base, L, KB) :- format(atom(KB), '~w_~w', [Base, L]).
 
@@ -119,13 +130,20 @@ layer_comment(main, R, Base, C, G, Comment) :-
     ).
 %   Where the scenarios are: this file has none, and a query needs one.
 scenarios_sentence(S) :-
-    (   catch(nb_getval(rune_scenario_groups, Gs), _, fail), Gs \== []
+    (   own_report(_), catch(nb_getval(rune_scenario_groups, Gs), _, fail), Gs \== []
+    ->  maplist([G, F]>>format(atom(F), '~w.le', [G]), Gs, Fs),
+        atomic_list_concat(Fs, ', ', FL),
+        format(atom(S), " The scenarios of the model's own test pack, one per input with the values of its expected report, are in the files beside this one (~w): open one of them to ask a query or to run the tests.", [FL])
+    ;   catch(nb_getval(rune_scenario_groups, Gs), _, fail), Gs \== []
     ->  maplist([G, F]>>format(atom(F), '~w.le', [G]), Gs, Fs),
         atomic_list_concat(Fs, ', ', FL),
         format(atom(S), " The scenarios of DRR's test pack, one per instruction with the values of DRR's report, are in the files beside this one (~w): open one of them to ask a query or to run the tests.", [FL])
     ;   S = ''
     ).
 
+layer_comment(drr, R, Base, _, _, Comment) :-
+    own_report(R), !,
+    format(atom(Comment), "~w: the rules and functions of DRR 7.14.0's namespaces that the upload's own model uses (when it uses any), included by ~w.le. Written by LE2 migration/rune/build.pl. A rule of DRR here is ISDA's, under the ISDA DRR License: a twin that holds one is not to be published.", [R, Base]).
 layer_comment(drr, R, Base, _, _, Comment) :-
     format(atom(Comment), "~w (DRR 7.14.0): the rules and functions of DRR's other namespaces that it uses (the critical data elements, DRR's common rules), included by ~w.le. Written by LE2 migration/rune/build.pl. DRR is ISDA's, under the ISDA DRR License: private.", [R, Base]).
 layer_comment(cdm, R, Base, _, _, Comment) :-
@@ -171,7 +189,10 @@ write_scenarios(R, Base, Dir, Fields, Pairs, NFiles) :-
              eligibility_goal(R, instruction, EG),
              Qs = [query(report, report_field(_, instruction, _)), query(eligible, EG)|Qs1],
              append([Ts, Qs, Scs], Items),
-             format(atom(C), "~w: the scenarios of DRR's test pack, group ~w, one per instruction, with the values of DRR's expected report.", [R, G]),
+             (   own_report(R)
+             ->  format(atom(C), "~w: the scenarios of the model's own test pack, group ~w, one per input, with the values of its expected report.", [R, G])
+             ;   format(atom(C), "~w: the scenarios of DRR's test pack, group ~w, one per instruction, with the values of DRR's expected report.", [R, G])
+             ),
              IR = program([kb(G), includes([Base]), comment(C)], Items),
              le_write(IR, Text, _),
              directory_file_path(Dir, G, F0), file_name_extension(F0, le, File),

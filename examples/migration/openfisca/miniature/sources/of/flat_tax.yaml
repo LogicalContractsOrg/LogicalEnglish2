@@ -1,0 +1,39 @@
+format: rulespec/v1
+module:
+  title: flat_tax (an upload)
+  summary: Variables of an upload read by flat_tax, written for the twin builder.
+  covers:
+  - '2025-01-01'
+  - '2026-12-31'
+rules:
+- name: salary
+  kind: derived
+  overridable: true
+  entity: Person
+  dtype: Money
+  period: Month
+  source: Salary — the package's default, where the case states no value
+  versions:
+  - effective_from: '1900-01-01'
+    formula: '0'
+  memorable: true
+- name: taxes_flat_tax_rate
+  kind: parameter
+  dtype: Decimal
+  source: Rate of the flat tax on salaries
+  versions:
+  - effective_from: '2025-01-01'
+    formula: '0.2'
+    effective_to: '2025-12-31'
+  - effective_from: '2026-01-01'
+    formula: '0.25'
+- name: flat_tax
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Month
+  source: Flat tax on the salary
+  versions:
+  - effective_from: '1900-01-01'
+    formula: (salary * taxes_flat_tax_rate)
+  memorable: true

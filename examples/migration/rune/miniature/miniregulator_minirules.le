@@ -1,0 +1,74 @@
+% MiniRegulator MiniRules, a report of the upload's own Rune model, its rules as Logical English: written by LE2 migration/rune from Rune, read by rosetta2json and LE2 migration/rune. A definition the translator cannot write yet is a residue block. DISCLAIMER. This program was written by a translator from a program of another system. It is provided "as is", without warranty of any kind, express or implied, including any warranty that it is accurate, complete or fit for a particular purpose. The translation may be wrong: check it against its source before relying on it. It is not legal, tax, insurance, financial or other professional advice. Its authors accept no liability for any loss or damage arising from its use.  This file holds the report's own rules and its fields; the rules of DRR's other namespaces it uses are in miniregulator_minirules_drr.le, and those of the CDM in miniregulator_minirules_cdm.le.
+
+the target language is: prolog.
+
+the knowledge base miniregulator_minirules includes these resources:
+    miniregulator_minirules_drr.
+
+the templates are:
+    the MiniRegulator MiniRules field *a field* of *a trade* is *a value*.
+    the cleared of *a trade* is *a flag*; one value.
+    the notional of *a trade* is *a notional*; one value.
+    the trade id of *a trade* is *a trade id*; one value.
+    *a trade* is large trade; memorable.
+    *a trade* is reportable; memorable.
+    the large trade of *a trade* is *a value*; memorable.
+    the notional amount of *a trade* is *a value*; memorable.
+    the trade identifier of *a trade* is *a value*; memorable.
+    *a value* meets condition 1 of large trade beside *a second value*.
+    *a value* meets condition 2 of large trade beside *a second value*.
+
+the knowledge base miniregulator_minirules includes:
+
+% function miniature.reporting.IsLargeTrade: A trade of one million or more.
+a trade is large trade if
+    the notional of the trade is a notional N
+    and N >= 1000000.
+
+% eligibility rule miniature.reporting.IsReportable: A trade that is not cleared is reported.
+a trade is reportable if
+    the cleared of the trade is "false".
+
+% reporting rule miniature.reporting.LargeTrade: Large trade
+the large trade of a trade is a value if
+    the trade meets condition 1 of large trade beside the value
+    or the trade meets condition 2 of large trade beside the value.
+
+a value meets condition 2 of large trade beside a second value if
+    it is not the case that the value is large trade
+    and the second value is equal to "false".
+
+a value meets condition 1 of large trade beside a second value if
+    it is not the case that
+        it is not the case that the value is large trade
+    and the second value is equal to "true".
+
+% reporting rule miniature.reporting.NotionalAmount: Notional amount
+the notional amount of a trade is a value if
+    the notional of the trade is the value.
+
+% reporting rule miniature.reporting.TradeIdentifier: Trade identifier
+the trade identifier of a trade is a value if
+    the trade id of the trade is the value.
+
+the MiniRegulator MiniRules field tradeIdentifier of a trade is a value if
+    the trade identifier of the trade is the value
+    and the value is not equal to "".
+
+the MiniRegulator MiniRules field notionalAmount of a trade is a value if
+    the notional amount of the trade is the value
+    and the value is not equal to "".
+
+the MiniRegulator MiniRules field largeTrade of a trade is a value if
+    the large trade of the trade is the value
+    and the value is not equal to "".
+
+query field_trade_identifier is:
+    the MiniRegulator MiniRules field tradeIdentifier of instruction is which value.
+
+query field_notional_amount is:
+    the MiniRegulator MiniRules field notionalAmount of instruction is which value.
+
+query field_large_trade is:
+    the MiniRegulator MiniRules field largeTrade of instruction is which value.
+

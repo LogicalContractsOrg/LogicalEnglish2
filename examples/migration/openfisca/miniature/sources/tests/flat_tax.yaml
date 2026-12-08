@@ -1,0 +1,14 @@
+# Written by Logical Contracts as an illustration, in the file format of OpenFisca. Apache-2.0.
+- name: The flat tax in 2025, at 20 percent
+  period: 2025-06
+  input:
+    salary: 2000
+  output:
+    flat_tax: 400
+
+- name: The flat tax in 2026, at 25 percent
+  period: 2026-06
+  input:
+    salary: 2000
+  output:
+    flat_tax: 500

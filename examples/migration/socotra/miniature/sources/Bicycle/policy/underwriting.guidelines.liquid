@@ -1,0 +1,17 @@
+{% comment %}
+	Written by Logical Contracts as an illustration, in the file format of Socotra.
+	It is not taken from Socotra's products, documentation or customers. Apache-2.0.
+{% endcomment %}
+{% assign exposure_v = data.policy.exposures[0].characteristics[0].field_values %}
+
+{{ "accept" | set_underwriting_decision }}
+
+{% if exposure_v.bicycle_price > 6000 %}
+	{{ "reject" | set_underwriting_decision }}
+	{{ "The bicycle cost more than 6000: refer it to an underwriter" | add_underwriting_note }}
+{% endif %}
+
+{% if exposure_v.bicycle_type == "Cargo" and exposure_v.stored_indoors == "No" %}
+	{{ "reject" | set_underwriting_decision }}
+	{{ "A cargo bicycle must be kept indoors at night" | add_underwriting_note }}
+{% endif %}

@@ -1,0 +1,12 @@
+- name: The_flat_tax_in_2025_at_20_percent
+  period: 2025-06
+  input:
+    of:flat_tax#input.salary: 2000
+  output:
+    of:flat_tax#flat_tax: 400
+- name: The_flat_tax_in_2026_at_25_percent
+  period: 2026-06
+  input:
+    of:flat_tax#input.salary: 2000
+  output:
+    of:flat_tax#flat_tax: 500

@@ -43,11 +43,17 @@ build/private/
 # Twins that must never be published here (migration/README.md, "Twins that
 # are not published"): a translator run with a wrong output folder would
 # write them, and their sources, into these places.
-/examples/migration/oia/
-/examples/migration/socotra/
-/examples/migration/openfisca/
+# The miniature of each is ours (written for the documentation, with a
+# disclaimer in its README.md) and is published: <system>/miniature/.
+/examples/migration/oia/*
+!/examples/migration/oia/miniature/
+/examples/migration/socotra/*
+!/examples/migration/socotra/miniature/
+/examples/migration/openfisca/*
+!/examples/migration/openfisca/miniature/
 /examples/migration/policyengine/
-/examples/migration/rune/
+/examples/migration/rune/*
+!/examples/migration/rune/miniature/
 /examples/migration/dmn/sttr/
 
 # the language-model keys of the servers (eventScale.sh up event-keys.env,

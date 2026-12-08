@@ -1,0 +1,248 @@
+% bicycle: a Logical English twin of the Socotra product configuration "Bicycle",
+% imported with File > Open and translated by the Logical English translator for Socotra (2026-12-08).
+% Every rule cites the source file it comes from (copied into sources/Bicycle/ beside this program) and its passage there;
+% a script the translator cannot follow is kept as a TODO block with its Liquid.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the functions are:
+    the yearly premium for *a peril* on *an exposure* is *an amount*.
+    the theft premium for *a bicycle* is *a number*.
+    the stored indoors of *a bicycle* is *a value*; scenario element.
+    the theft premium at step two for *a bicycle* is *a number*.
+    the bicycle type of *a bicycle* is *a value*; scenario element.
+    the bicycle price of *a bicycle* is *a number*; scenario element.
+    the yearly commission to *a recipient* for *a peril* on *an exposure* is *an amount*.
+    the channel of *a policy* is *a value*; scenario element.
+    the underwriting decision for *a policy* is *a decision*.
+    the provisional underwriting decision for *a policy* is *a decision*.
+    the provisional underwriting decision at step two for *a policy* is *a decision*.
+
+the templates are:
+    *an exposure* is insured under *a policy*; scenario element.
+    *an exposure* is covered for *a peril*; scenario element.
+    the underwriting notes for *a policy* include *a note*.
+
+the knowledge base bicycle includes:
+
+the text of "Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid" is at "sources/Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid".
+
+the text of "Bicycle/policy/underwriting.guidelines.liquid" is at "sources/Bicycle/policy/underwriting.guidelines.liquid".
+
+the text of Bicycle rating quotes is at "quotes.json".
+
+rule theft_premium_2 with provenance "Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid",
+        confer "{% assign premium = exp_v.bicycle_price | times: 0.05 %} {% if exp_v.bicycle_type == 'Electric' %} {% assign premium = premium | plus: 20 %} {% endif %}":
+the theft premium at step two for a bicycle is a number N if
+    the bicycle price of the bicycle is a number M
+    and the bicycle type of the bicycle is "Electric"
+        and N = M * 0.05 + 20
+        otherwise N = M * 0.05.
+
+rule theft_premium_1 with provenance "Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid",
+        confer "{% if exp_v.stored_indoors == 'Yes' %} {% assign premium = premium | times: 0.8 %} {% endif %}":
+the theft premium for a bicycle is a number N if
+    the theft premium at step two for the bicycle is a number M
+    and the stored indoors of the bicycle is "Yes"
+        and N = M * 0.8
+        otherwise N is equal to M.
+
+rule theft_yearly_premium_final with provenance "Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid",
+        confer "{{ premium | round: 2 | set_year_premium }}":
+the yearly premium for theft on an exposure is an amount N if
+    the exposure is covered for theft
+    and N = round(the theft premium for the exposure * 100) / 100.0.
+
+rule theft_year_commission_one_final with provenance "Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid" at line 16:
+the yearly commission to "Agent" for theft on an exposure is an amount N if
+    the exposure is covered for theft
+    and the exposure is insured under a policy
+    and the channel of the policy is "Agent"
+    and N = round(the theft premium for the exposure * 0.1 * 100) / 100.0.
+
+rule underwriting_underwriting_decision_2 with provenance "Bicycle/policy/underwriting.guidelines.liquid" at lines 7 to 17:
+the provisional underwriting decision at step two for a policy is a decision if
+    an exposure is insured under the policy
+    and the bicycle price of the exposure is a number N
+    and N > 6000
+    and the decision is equal to "reject"
+    otherwise the decision is equal to "accept".
+
+rule underwriting_underwriting_decision_1 with provenance "Bicycle/policy/underwriting.guidelines.liquid" at lines 7 to 17:
+the provisional underwriting decision for a policy is a decision if
+    an exposure is insured under the policy
+    and the bicycle type of the exposure is "Cargo"
+    and a second exposure is insured under the policy
+    and the stored indoors of the second exposure is "No"
+    and the decision is equal to "reject"
+    otherwise the provisional underwriting decision at step two for the policy is a second decision
+    and the decision is equal to the second decision.
+
+rule underwriting_underwriting_decision_final with provenance "Bicycle/policy/underwriting.guidelines.liquid" at lines 7 to 15:
+the underwriting decision for a policy is the provisional underwriting decision for the policy if
+    the policy is a policy.
+
+rule underwriting_note_one_final with provenance "Bicycle/policy/underwriting.guidelines.liquid" at line 11:
+the underwriting notes for a policy include "The bicycle cost more than 6000: refer it to an underwriter" if
+    the policy is a policy
+    and an exposure is insured under the policy
+    and the bicycle price of the exposure > 6000.
+
+rule underwriting_note_two_final with provenance "Bicycle/policy/underwriting.guidelines.liquid" at line 16:
+the underwriting notes for a policy include "A cargo bicycle must be kept indoors at night" if
+    the policy is a policy
+    and an exposure is insured under the policy
+    and the bicycle type of the exposure is "Cargo"
+    and a second exposure is insured under the policy
+    and the stored indoors of the second exposure is "No".
+
+scenario quote_base is, as stated in Bicycle rating quotes at quote base:
+    policy 1 is a policy.
+    the channel of policy 1 is "Direct".
+    bicycle 1 is a bicycle.
+    bicycle 1 is an exposure.
+    bicycle 1 is insured under policy 1.
+    the bicycle type of bicycle 1 is "Road".
+    the bicycle price of bicycle 1 is 1000.
+    the stored indoors of bicycle 1 is "Yes".
+    bicycle 1 is covered for theft.
+    underwriting_decision expects answers ["the underwriting decision for policy 1 is accept"].
+    underwriting_notes expects answers [].
+    yearly_commissions expects answers [].
+    yearly_premiums expects answers ["the yearly premium for theft on bicycle 1 is 40.0"].
+
+scenario quote_policy_channel_Agent is, as stated in Bicycle rating quotes at quote policy_channel_Agent:
+    policy 1 is a policy.
+    the channel of policy 1 is "Agent".
+    bicycle 1 is a bicycle.
+    bicycle 1 is an exposure.
+    bicycle 1 is insured under policy 1.
+    the bicycle type of bicycle 1 is "Road".
+    the bicycle price of bicycle 1 is 1000.
+    the stored indoors of bicycle 1 is "Yes".
+    bicycle 1 is covered for theft.
+    underwriting_decision expects answers ["the underwriting decision for policy 1 is accept"].
+    underwriting_notes expects answers [].
+    yearly_commissions expects answers ["the yearly commission to Agent for theft on bicycle 1 is 4.0"].
+    yearly_premiums expects answers ["the yearly premium for theft on bicycle 1 is 40.0"].
+
+scenario quote_exposure_Bicycle_bicycle_type_Mountain is, as stated in Bicycle rating quotes at quote exposure_Bicycle_bicycle_type_Mountain:
+    policy 1 is a policy.
+    the channel of policy 1 is "Direct".
+    bicycle 1 is a bicycle.
+    bicycle 1 is an exposure.
+    bicycle 1 is insured under policy 1.
+    the bicycle type of bicycle 1 is "Mountain".
+    the bicycle price of bicycle 1 is 1000.
+    the stored indoors of bicycle 1 is "Yes".
+    bicycle 1 is covered for theft.
+    underwriting_decision expects answers ["the underwriting decision for policy 1 is accept"].
+    underwriting_notes expects answers [].
+    yearly_commissions expects answers [].
+    yearly_premiums expects answers ["the yearly premium for theft on bicycle 1 is 40.0"].
+
+scenario quote_exposure_Bicycle_bicycle_type_Electric is, as stated in Bicycle rating quotes at quote exposure_Bicycle_bicycle_type_Electric:
+    policy 1 is a policy.
+    the channel of policy 1 is "Direct".
+    bicycle 1 is a bicycle.
+    bicycle 1 is an exposure.
+    bicycle 1 is insured under policy 1.
+    the bicycle type of bicycle 1 is "Electric".
+    the bicycle price of bicycle 1 is 1000.
+    the stored indoors of bicycle 1 is "Yes".
+    bicycle 1 is covered for theft.
+    underwriting_decision expects answers ["the underwriting decision for policy 1 is accept"].
+    underwriting_notes expects answers [].
+    yearly_commissions expects answers [].
+    yearly_premiums expects answers ["the yearly premium for theft on bicycle 1 is 56.0"].
+
+scenario quote_exposure_Bicycle_bicycle_type_Cargo is, as stated in Bicycle rating quotes at quote exposure_Bicycle_bicycle_type_Cargo:
+    policy 1 is a policy.
+    the channel of policy 1 is "Direct".
+    bicycle 1 is a bicycle.
+    bicycle 1 is an exposure.
+    bicycle 1 is insured under policy 1.
+    the bicycle type of bicycle 1 is "Cargo".
+    the bicycle price of bicycle 1 is 1000.
+    the stored indoors of bicycle 1 is "Yes".
+    bicycle 1 is covered for theft.
+    underwriting_decision expects answers ["the underwriting decision for policy 1 is accept"].
+    underwriting_notes expects answers [].
+    yearly_commissions expects answers [].
+    yearly_premiums expects answers ["the yearly premium for theft on bicycle 1 is 40.0"].
+
+scenario quote_exposure_Bicycle_bicycle_price_12000 is, as stated in Bicycle rating quotes at quote exposure_Bicycle_bicycle_price_12000:
+    policy 1 is a policy.
+    the channel of policy 1 is "Direct".
+    bicycle 1 is a bicycle.
+    bicycle 1 is an exposure.
+    bicycle 1 is insured under policy 1.
+    the bicycle type of bicycle 1 is "Road".
+    the bicycle price of bicycle 1 is 12000.
+    the stored indoors of bicycle 1 is "Yes".
+    bicycle 1 is covered for theft.
+    underwriting_decision expects answers ["the underwriting decision for policy 1 is reject"].
+    underwriting_notes expects answers ["the underwriting notes for policy 1 include The bicycle cost more than 6000: refer it to an underwriter"].
+    yearly_commissions expects answers [].
+    yearly_premiums expects answers ["the yearly premium for theft on bicycle 1 is 480.0"].
+
+scenario quote_exposure_Bicycle_stored_indoors_No is, as stated in Bicycle rating quotes at quote exposure_Bicycle_stored_indoors_No:
+    policy 1 is a policy.
+    the channel of policy 1 is "Direct".
+    bicycle 1 is a bicycle.
+    bicycle 1 is an exposure.
+    bicycle 1 is insured under policy 1.
+    the bicycle type of bicycle 1 is "Road".
+    the bicycle price of bicycle 1 is 1000.
+    the stored indoors of bicycle 1 is "No".
+    bicycle 1 is covered for theft.
+    underwriting_decision expects answers ["the underwriting decision for policy 1 is accept"].
+    underwriting_notes expects answers [].
+    yearly_commissions expects answers [].
+    yearly_premiums expects answers ["the yearly premium for theft on bicycle 1 is 50.0"].
+
+query yearly_premiums is:
+    the yearly premium for which peril on which exposure is which amount.
+
+query yearly_commissions is:
+    the yearly commission to which recipient for which peril on which exposure is which amount.
+
+query underwriting_decision is:
+    the underwriting decision for which policy is which decision.
+
+query underwriting_notes is:
+    the underwriting notes for which policy include which note.
+
+query declined is:
+    the underwriting decision for which policy is "reject".
+
+the view quote desk is:
+    the title is "Bicycle quote desk".
+    the case is a scenario.
+    the facts about "the policy" are
+        the channel of a policy is a value.
+    the facts about "the bicycle" are
+        the stored indoors of a bicycle is a value,
+        the bicycle type of a bicycle is a value,
+        the bicycle price of a bicycle is a number.
+    the facts about "the coverage" are
+        an exposure is insured under a policy,
+        an exposure is covered for a peril.
+    the case is flagged as "Declined by underwriting: this policy cannot be bound" when query declined has an answer.
+    the result is the answer to query yearly_premiums, headed by the amount.
+    the numbers are shown with 2 decimals.
+    the result shows its reasons.
+    the result shows its citations.
+    the answers to "the yearly commission to which recipient for which peril on which exposure is which amount" are listed as "Commissions".
+    the answers to "the underwriting decision for which policy is which decision" are listed as "Underwriting decision".
+    the answers to "the underwriting notes for which policy include which note" are listed as "Underwriting notes".
+    the draft reads "Bicycle quote — {the case}\n\nThe facts it rests on:\n{the facts}\n\nYearly premiums:\n{the answers}\n\nComputed by the rules of the Bicycle product (Logical English twin); each amount can be traced to its rule and source file." when it holds.
+

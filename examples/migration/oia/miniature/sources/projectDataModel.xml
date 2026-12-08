@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Logical Contracts as an illustration, in the file format of Oracle Intelligent Advisor. It is not taken from Oracle's products, documentation or customers. Apache-2.0. -->
+<root product-version="12.2.7.797">
+  <entities>
+    <entity ref="global">
+      <attribute name="eligible" public-name="eligible" type="boolean"><text><base>the applicant is eligible for a concession bus pass</base></text></attribute>
+      <attribute name="lives_in_city" public-name="lives_in_city" type="boolean"><text><base>the applicant lives in the city</base></text></attribute>
+      <attribute name="age" public-name="age" type="number"><text><base>the applicant's age</base></text></attribute>
+      <attribute name="registered_disabled" public-name="registered_disabled" type="boolean"><text><base>the applicant is registered disabled</base></text></attribute>
+      <attribute name="annual_fee" public-name="annual_fee" type="currency"><text><base>the annual pass fee</base></text></attribute>
+    </entity>
+  </entities>
+  <relationships />
+</root>

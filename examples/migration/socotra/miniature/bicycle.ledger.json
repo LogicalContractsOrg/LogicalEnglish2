@@ -1,0 +1,314 @@
+{
+  "counts": {"approximated":1,"encoded":16,"residue":0},
+  "entries": [
+    {
+      "element":"Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid",
+      "in_program":"the theft premium at step two for *a bicycle* is *a number* (theft_premium_2)",
+      "kind":"branch merge",
+      "mapping":"if/elsif/else or case: a quantity defined by an otherwise cascade (first matching branch)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid",
+      "in_program":"the theft premium for *a bicycle* is *a number* (theft_premium_1)",
+      "kind":"branch merge",
+      "mapping":"if/elsif/else or case: a quantity defined by an otherwise cascade (first matching branch)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid",
+      "in_program":"theft_yearly_premium_final",
+      "kind":"output",
+      "mapping":"set_* filter: the conclusion of a rule",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid",
+      "in_program":"theft_year_commission_one_final",
+      "kind":"output",
+      "mapping":"add_* filter: the conclusion of a rule, under the conditions of its branch",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid",
+      "in_program":"the rules labelled with its name",
+      "kind":"script",
+      "mapping":"Liquid script: symbolic execution into rules",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/underwriting.guidelines.liquid",
+      "in_program":"the provisional underwriting decision at step two for *a policy* is *a decision* (underwriting_underwriting_decision_2)",
+      "kind":"branch merge",
+      "mapping":"if/elsif/else or case: a quantity defined by an otherwise cascade (first matching branch)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/underwriting.guidelines.liquid",
+      "in_program":"the provisional underwriting decision for *a policy* is *a decision* (underwriting_underwriting_decision_1)",
+      "kind":"branch merge",
+      "mapping":"if/elsif/else or case: a quantity defined by an otherwise cascade (first matching branch)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/underwriting.guidelines.liquid",
+      "in_program":"underwriting_underwriting_decision_final",
+      "kind":"output",
+      "mapping":"set_* filter: the conclusion of a rule",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/underwriting.guidelines.liquid",
+      "in_program":"underwriting_note_one_final",
+      "kind":"output",
+      "mapping":"add_* filter: the conclusion of a rule, under the conditions of its branch",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/underwriting.guidelines.liquid",
+      "in_program":"underwriting_note_two_final",
+      "kind":"output",
+      "mapping":"add_* filter: the conclusion of a rule, under the conditions of its branch",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Bicycle/policy/underwriting.guidelines.liquid",
+      "in_program":"the rules labelled with its name",
+      "kind":"script",
+      "mapping":"Liquid script: symbolic execution into rules",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"policy.json field channel",
+      "in_program":"the channel of *a policy* is *a value*",
+      "kind":"select",
+      "mapping":"a field: a scenario-element template",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"exposures/Bicycle/exposure.json field bicycle_type",
+      "in_program":"the bicycle type of *a bicycle* is *a value*",
+      "kind":"select",
+      "mapping":"a field: a scenario-element template",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"exposures/Bicycle/exposure.json field bicycle_price",
+      "in_program":"the bicycle price of *a bicycle* is *a number*",
+      "kind":"number",
+      "mapping":"a field: a scenario-element template",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"exposures/Bicycle/exposure.json field stored_indoors",
+      "in_program":"the stored indoors of *a bicycle* is *a value*",
+      "kind":"select",
+      "mapping":"a field: a scenario-element template",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"exposures/Bicycle/perils/theft.json",
+      "in_program":"theft",
+      "kind":"peril",
+      "mapping":"a peril: `*an exposure* is covered for *a peril*`, its characteristics scenario facts",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"data.policy.exposures[0]",
+      "in_program":"",
+      "kind":"data access",
+      "mapping":"the first exposure of the policy: read as an exposure of the policy",
+      "note":"equivalent when the policy has one exposure of the kind",
+      "verdict":"approximated"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":28,
+    "tests": [
+      {"detail":"","query":"underwriting_decision","result":"pass","scenario":"quote_base"},
+      {"detail":"","query":"underwriting_notes","result":"pass","scenario":"quote_base"},
+      {"detail":"","query":"yearly_commissions","result":"pass","scenario":"quote_base"},
+      {"detail":"","query":"yearly_premiums","result":"pass","scenario":"quote_base"},
+      {
+	"detail":"",
+	"query":"underwriting_decision",
+	"result":"pass",
+	"scenario":"quote_policy_channel_Agent"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_notes",
+	"result":"pass",
+	"scenario":"quote_policy_channel_Agent"
+      },
+      {
+	"detail":"",
+	"query":"yearly_commissions",
+	"result":"pass",
+	"scenario":"quote_policy_channel_Agent"
+      },
+      {
+	"detail":"",
+	"query":"yearly_premiums",
+	"result":"pass",
+	"scenario":"quote_policy_channel_Agent"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_decision",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Mountain"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_notes",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Mountain"
+      },
+      {
+	"detail":"",
+	"query":"yearly_commissions",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Mountain"
+      },
+      {
+	"detail":"",
+	"query":"yearly_premiums",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Mountain"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_decision",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Electric"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_notes",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Electric"
+      },
+      {
+	"detail":"",
+	"query":"yearly_commissions",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Electric"
+      },
+      {
+	"detail":"",
+	"query":"yearly_premiums",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Electric"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_decision",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Cargo"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_notes",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Cargo"
+      },
+      {
+	"detail":"",
+	"query":"yearly_commissions",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Cargo"
+      },
+      {
+	"detail":"",
+	"query":"yearly_premiums",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_type_Cargo"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_decision",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_price_12000"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_notes",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_price_12000"
+      },
+      {
+	"detail":"",
+	"query":"yearly_commissions",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_price_12000"
+      },
+      {
+	"detail":"",
+	"query":"yearly_premiums",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_bicycle_price_12000"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_decision",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_stored_indoors_No"
+      },
+      {
+	"detail":"",
+	"query":"underwriting_notes",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_stored_indoors_No"
+      },
+      {
+	"detail":"",
+	"query":"yearly_commissions",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_stored_indoors_No"
+      },
+      {
+	"detail":"",
+	"query":"yearly_premiums",
+	"result":"pass",
+	"scenario":"quote_exposure_Bicycle_stored_indoors_No"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": [
+      "policy.json",
+      "exposures/",
+      "perils/",
+      "*.premium.liquid",
+      "underwriting.guidelines.liquid",
+      "policy.calculations.liquid",
+      "taxes/",
+      "tables/"
+    ],
+    "date":"2026-12-08",
+    "program":"Bicycle",
+    "source":"an imported Socotra product configuration",
+    "translator":"LE2 migration/socotra/socotra_reader.pl"
+  },
+  "pending_expectations":0,
+  "source_tests":7
+}

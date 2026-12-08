@@ -1,0 +1,19 @@
+{% comment %}
+	Written by Logical Contracts as an illustration, in the file format of Socotra.
+	It is not taken from Socotra's products, documentation or customers. Apache-2.0.
+{% endcomment %}
+{% assign policy_v = data.policy_characteristics.field_values %}
+{% assign exp_v = data.exposure_characteristics.field_values %}
+
+{% assign premium = exp_v.bicycle_price | times: 0.05 %}
+{% if exp_v.bicycle_type == 'Electric' %}
+	{% assign premium = premium | plus: 20 %}
+{% endif %}
+{% if exp_v.stored_indoors == 'Yes' %}
+	{% assign premium = premium | times: 0.8 %}
+{% endif %}
+{% if policy_v.channel == 'Agent' %}
+	{{ premium | times: 0.1 | round: 2 | add_year_commission: "Agent" }}
+{% endif %}
+
+{{ premium | round: 2 | set_year_premium }}

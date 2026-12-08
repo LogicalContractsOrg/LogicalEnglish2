@@ -1,0 +1,10 @@
+{
+  "id" : "pipeline-report-mini-trade",
+  "name" : "MiniRegulator / Trade",
+  "transform" : {
+    "type" : "REPORT",
+    "function" : "miniature.reporting.reports.MiniRegulatorMiniRulesReportFunction",
+    "inputType" : "miniature.reporting.Trade",
+    "outputType" : "miniature.reporting.MiniTradeReport"
+  }
+}
