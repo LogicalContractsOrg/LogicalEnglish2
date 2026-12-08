@@ -4442,6 +4442,41 @@ def period_inputs(system, mid, infos, by_period, periods, base, raw_at, inp, cas
     return True
 
 
+def year_values_at_months(system, mid, inp, wanted):
+    """A yearly value a test gives for its year (`revenu_activite: {2022: …}`)
+    also stated at each month of that year the case names. A monthly formula
+    that reads `period.n_2` or `period.last_year` names that period by a
+    month of the year (`2022-09`, two years before `2024-09`), and a value
+    stated for `2022` alone was not read there: the twin of an upload, which
+    has no engine to state the value at `2022-09`, read nothing, and a
+    family above its ceiling of resources was paid. OpenFisca reads a yearly
+    variable at the year that holds the period, so the year's value is the
+    value at that month. Only for a variable defined for a year, and only
+    where the test gives no value for the month itself."""
+    pre = f'{mid}#at_period.'
+    months = [w for w in wanted if isinstance(w, str) and re.fullmatch(r'\d{4}-\d{2}', w)]
+    if not months:
+        return
+
+    def fill(name, d):
+        var = system.variables.get(name)
+        if var is None or str(var.definition_period).lower() != 'year' or not isinstance(d, dict):
+            return
+        for w in months:
+            if w not in d and w[:4] in d:
+                d[w] = d[w[:4]]
+
+    for key, val in inp.items():
+        if key.startswith(pre):
+            fill(key[len(pre):], val)
+        elif isinstance(val, list):
+            for item in val:
+                if isinstance(item, dict):
+                    for k2, v2 in item.items():
+                        if str(k2).startswith(pre):
+                            fill(str(k2)[len(pre):], v2)
+
+
 def convert_tests(system, mid, infos, files, relations=(), rels_used=(), by_period=(), periods=()):
     """The package's tests whose outputs are variables of the programme, as
     RuleSpec test cases. A case whose period is not the one its outputs are
@@ -4731,6 +4766,7 @@ def convert_tests(system, mid, infos, files, relations=(), rels_used=(), by_peri
                             raw_at.setdefault(k, v0)
             if not period_inputs(system, mid, infos, by_period, periods, period, raw_at, inp, case, alone):
                 ok = False
+            year_values_at_months(system, mid, inp, case.get('periods') or [])
             case['input'] = inp
             case['output'] = outp
             case['translatable'] = ok

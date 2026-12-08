@@ -107,8 +107,16 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     ledger(Modules, Ledger),
     get_time(T), format_time(atom(Date), '%F', T),
     findall(F, ( member(module(MI, _), Modules), source_file_rel(MI, F) ), Arts),
-    Meta = [source('Axiom RuleSpec'), artifacts(Arts), translator('LE2 migration/rulespec'),
-            program(KB), date(Date), licence('CC-BY-4.0 (rulespec-us, Axiom Foundation)')].
+    %  The ledger's header names the source, the translator and the
+    %  source's licence. The defaults are RuleSpec's; a door that writes its
+    %  twins with this builder names its own (an OpenFisca upload said
+    %  "Axiom RuleSpec" and "CC-BY-4.0" in its ledger), and licence(none)
+    %  leaves the line out where the translator cannot know the licence.
+    option(source(Src), Options, 'Axiom RuleSpec'),
+    option(translator(Tr), Options, 'LE2 migration/rulespec'),
+    option(licence(Lic), Options, 'CC-BY-4.0 (rulespec-us, Axiom Foundation)'),
+    ( Lic == none -> LicM = [] ; LicM = [licence(Lic)] ),
+    append([source(Src), artifacts(Arts), translator(Tr), program(KB), date(Date)], LicM, Meta).
 
 %   A module that keeps the parameters of some years only (an OpenFisca
 %   twin keeps the values of the years its tests ask about) says so with
@@ -1971,8 +1979,13 @@ or_fold([X|Xs], A, R) :- or_fold(Xs, or(A, X), R).
 		 *******************************/
 
 %   One query per derived value or parameter a test of the twin reads.
+%   wanted_output/1 holds once per test that reads N, so N is taken once:
+%   the goals of two copies differ only in their variables, which sort/2
+%   does not merge, and every twin declared a query once per test that read
+%   it (151 duplicates among the published twins, all identical).
 queries(Items) :-
-    findall(query(Q, G), ( wanted_output(N), query_goal(N, G), query_name(N, Q) ), Items0),
+    findall(N, wanted_output(N), Ns0), sort(Ns0, Ns),
+    findall(query(Q, G), ( member(N, Ns), query_name(N, Q), once(query_goal(N, G)) ), Items0),
     sort(Items0, Items).
 
 :- dynamic wanted_output/1.

@@ -1,0 +1,105 @@
+format: rulespec/v1
+module:
+  title: aide_rentree (an upload of openfisca-france)
+  summary: Variables of an upload of openfisca-france read by aide_rentree, written for the twin builder.
+  covers:
+  - '2024-01-01'
+  - '2025-12-31'
+rules:
+- name: member_of_famille
+  kind: data_relation
+  data_relation:
+    arity: 2
+    arguments:
+    - Individu
+    - Famille
+- name: is_enfant_in_famille
+  kind: input
+  entity: Individu
+  dtype: Judgment
+  source: 'a person given the role enfant in the famille (the tests'' enfants: lists)'
+- name: is_parent_in_famille
+  kind: input
+  entity: Individu
+  dtype: Judgment
+  source: 'a person given the role parent in the famille (the tests'' parents: lists)'
+- name: revenu_activite
+  kind: input
+  by_period: true
+  entity: Individu
+  dtype: Money
+  source: Revenus d'activité de l'année
+- name: age
+  kind: derived
+  overridable: true
+  entity: Individu
+  dtype: Money
+  period: Month
+  source: Âge de l'individu — the package's default, where the case states no value
+  versions:
+  - effective_from: '1900-01-01'
+    formula: '0'
+  memorable: true
+- name: prestations_aide_rentree_plafond_ressources
+  kind: parameter
+  dtype: Decimal
+  source: Plafond des ressources de l'année N-2 pour l'aide de rentrée
+  versions:
+  - effective_from: '2024-08-01'
+    formula: '30000'
+- name: prestations_aide_rentree_montant_par_enfant
+  kind: parameter
+  dtype: Decimal
+  source: Montant de l'aide de rentrée par enfant
+  versions:
+  - effective_from: '2024-08-01'
+    formula: '400'
+    effective_to: '2025-07-31'
+  - effective_from: '2025-08-01'
+    formula: '410'
+- name: age_below_18
+  kind: derived
+  entity: Individu
+  dtype: Judgment
+  source: 'each member: age < 18'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: age < 18
+  memorable: true
+- name: aide_rentree
+  kind: derived
+  entity: Famille
+  dtype: Money
+  period: Month
+  source: 'Aide de rentrée : un montant par enfant de moins de 18 ans, sous plafond de ressources'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: '((if (sum(member_of_famille.member_part_of_aide_rentree_2) <= prestations_aide_rentree_plafond_ressources): count_where(member_of_famille, counts_for_aide_rentree_3) else: 0) * prestations_aide_rentree_montant_par_enfant)'
+  memorable: true
+- name: counts_for_aide_rentree_3
+  kind: derived
+  entity: Individu
+  dtype: Judgment
+  source: 'each member: (is_enfant_in_famille and age_below_18)'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: (is_enfant_in_famille and age_below_18)
+  memorable: true
+- name: member_part_of_aide_rentree
+  kind: derived
+  entity: Individu
+  dtype: Money
+  source: 'each member: at_period(revenu_activite, years_before(period, 2))'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: at_period(revenu_activite, years_before(period, 2))
+  memorable: true
+- name: member_part_of_aide_rentree_2
+  kind: derived
+  entity: Individu
+  dtype: Money
+  source: 'each member: (if is_parent_in_famille: member_part_of_aide_rentree else: 0)'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: '(if is_parent_in_famille: member_part_of_aide_rentree else: 0)'
+  memorable: true

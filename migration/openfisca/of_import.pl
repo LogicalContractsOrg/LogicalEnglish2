@@ -62,7 +62,13 @@ import_openfisca(Input, OutDir0, imported(LEFile, Notes)) :-
     ;   Lang = en,
         format(string(Header), "~w — OpenFisca / PolicyEngine code opened in Logical English.~nTranslated by LE2 migration/openfisca, from the files alone: the package's engine was not run.", [Name])
     ),
-    with_upload([Id-ModFile], [], module_migration(Id, [header(Header), language(Lang)], Migration)),
+    %  The ledger names this door and the upload, not the RuleSpec defaults
+    %  of the twin builder; the upload's licence is its own, which the
+    %  files do not tell the translator, so the ledger states none.
+    (   Lang == fr -> Src = 'openfisca-france code (an upload)' ; Src = 'OpenFisca or PolicyEngine code (an upload)' ),
+    with_upload([Id-ModFile], [],
+                module_migration(Id, [header(Header), language(Lang), source(Src),
+                                      translator('LE2 migration/openfisca'), licence(none)], Migration)),
     copy_originals(Dir, ModFile, OutDir),
     write_migration(Migration, OutDir, Name, report(LEFile, Issues, counts(En, A, R), Fid)),
     include([issue(S, _, _)]>>(S == error), Issues, Errs), length(Errs, NE),

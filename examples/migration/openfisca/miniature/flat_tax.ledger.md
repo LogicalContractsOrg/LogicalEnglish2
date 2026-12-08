@@ -1,9 +1,8 @@
 # Migration ledger: of_flat_tax
 
-Source: Axiom RuleSpec — sources/of/flat_tax.yaml
-Translator: LE2 migration/rulespec
+Source: OpenFisca or PolicyEngine code (an upload) — sources/of/flat_tax.yaml
+Translator: LE2 migration/openfisca
 Date: 2026-12-08
-Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
 

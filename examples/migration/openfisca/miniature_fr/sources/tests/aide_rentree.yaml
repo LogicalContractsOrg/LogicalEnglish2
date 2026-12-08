@@ -1,0 +1,63 @@
+# Écrit par Logical Contracts pour illustrer le format d'OpenFisca-France. Apache-2.0.
+- name: Un parent seul avec un enfant, en septembre 2024
+  period: 2024-09
+  input:
+    individus:
+      parent1:
+        age: 35
+        revenu_activite:
+          2022: 21000
+      enfant1:
+        age: 9
+    familles:
+      famille_1:
+        parents: [parent1]
+        enfants: [enfant1]
+  output:
+    aide_rentree: 400
+
+- name: Un couple avec deux enfants, dont un de 19 ans, en septembre 2025
+  period: 2025-09
+  input:
+    individus:
+      parent1:
+        age: 41
+        revenu_activite:
+          2023: 18000
+      parent2:
+        age: 39
+        revenu_activite:
+          2023: 9000
+      enfant1:
+        age: 12
+      enfant2:
+        age: 19
+    familles:
+      famille_1:
+        parents: [parent1, parent2]
+        enfants: [enfant1, enfant2]
+  output:
+    aide_rentree: 410
+
+- name: Le même couple au-dessus du plafond, en septembre 2025
+  period: 2025-09
+  input:
+    individus:
+      parent1:
+        age: 41
+        revenu_activite:
+          2023: 24000
+      parent2:
+        age: 39
+        revenu_activite:
+          2023: 9000
+      enfant1:
+        age: 12
+      enfant2:
+        age: 19
+    familles:
+      famille_1:
+        parents: [parent1, parent2]
+        enfants: [enfant1, enfant2]
+  output:
+    aide_rentree: 0

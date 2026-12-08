@@ -1,0 +1,135 @@
+{
+  "counts": {"approximated":0,"encoded":12,"residue":0},
+  "entries": [
+    {
+      "element":"of:aide_rentree#member_of_famille",
+      "in_program":"rs_member_of_famille",
+      "kind":"data_relation",
+      "mapping":"data relation -> a two-place sentence the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#is_enfant_in_famille",
+      "in_program":"rs_is_enfant_in_famille",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#is_parent_in_famille",
+      "in_program":"rs_is_parent_in_famille",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#revenu_activite",
+      "in_program":"rs_revenu_activite",
+      "kind":"input",
+      "mapping":"input of each period -> a sentence with a place for the period, which the scenario states for every period the calculation reads",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#age",
+      "in_program":"rs_age",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#prestations_aide_rentree_plafond_ressources",
+      "in_program":"rs_prestations_aide_rentree_plafond_ressources",
+      "kind":"parameter",
+      "mapping":"parameter -> a fact, cited, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#prestations_aide_rentree_montant_par_enfant",
+      "in_program":"rs_prestations_aide_rentree_montant_par_enfant",
+      "kind":"parameter",
+      "mapping":"parameter -> a fact, cited, 2 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#age_below_18",
+      "in_program":"rs_age_below_18",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#aide_rentree",
+      "in_program":"rs_aide_rentree",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#counts_for_aide_rentree_3",
+      "in_program":"rs_counts_for_aide_rentree_3",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#member_part_of_aide_rentree",
+      "in_program":"rs_member_part_of_aide_rentree",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:aide_rentree#member_part_of_aide_rentree_2",
+      "in_program":"rs_member_part_of_aide_rentree_2",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":3,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_aide_rentree",
+	"result":"pass",
+	"scenario":"Un_parent_seul_avec_un_enfant_en_septembre_2024"
+      },
+      {
+	"detail":"",
+	"query":"q_aide_rentree",
+	"result":"pass",
+	"scenario":"Un_couple_avec_deux_enfants_dont_un_de_19_ans_en_septembre_2025"
+      },
+      {
+	"detail":"",
+	"query":"q_aide_rentree",
+	"result":"pass",
+	"scenario":"Le_même_couple_au_dessus_du_plafond_en_septembre_2025"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/of/aide_rentree.yaml" ],
+    "date":"2026-12-08",
+    "program":"of_aide_rentree",
+    "source":"openfisca-france code (an upload)",
+    "translator":"LE2 migration/openfisca"
+  },
+  "pending_expectations":0,
+  "source_tests":3
+}

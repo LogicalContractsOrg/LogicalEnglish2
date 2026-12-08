@@ -1,74 +1,61 @@
-# OpenFisca and PolicyEngine → Logical English (Phase 3b)
+# OpenFisca and PolicyEngine → Logical English
 
-*Copyright Miguel Calejo · Apache License 2.0 · published "as is": the tests pass on the versions named below, and there is no promise to follow later versions of the other system. The translators' overview is [`../README.md`](../README.md).*
+*Copyright Miguel Calejo · Apache License 2.0 · published "as is": the tests pass on the versions named below, and there is no promise to follow later versions of the other system. The translators' overview is [`../README.md`](../README.md). The user guides are [`docs/user/integrations/openfisca.md`](../../docs/user/integrations/openfisca.md) and, in French, [`openfisca-france.md`](../../docs/user/integrations/openfisca-france.md).*
 
-The translator of the design notes `roadmap.md` §5.5 and §8, Phase 3b, for
-**OpenFisca** (the tax-and-benefit microsimulation framework; the country
-template, France, New Zealand…) and **PolicyEngine** (a separate non-profit
-organisation: its engine, PolicyEngine Core, is a fork of OpenFisca-Core made
-in 2022, and it has its own models of the United States and the United
-Kingdom). A country package
-is Python: a `Variable` class per quantity, with dated `formula` methods
-written over NumPy arrays, parameters in YAML, and tests in YAML. A
-*programme* — the variables one root variable reads, within its folder of
-the package — becomes a Logical English program, each variable a rule
-citing its label and reference, each parameter dated facts citing its
-reference, the package's tests as scenarios. And a Logical English
-program can be written back as an OpenFisca package (one module) that
-openfisca-core runs.
+## What it reads and writes
 
-All the packages are under the GNU Affero General Public License, version 3
-(AGPL-3.0; openfisca-core and the country template say "or later"). A twin is
-a translation of its package, so the AGPL-3.0 applies to the twin too. This
-repository is Apache-2.0, so no twin of these packages is written into it:
-`of_build.pl` writes them to the private place of `../le2_paths.pl`
-(`private_root/1`), under `examples/migration/{openfisca,policyengine}/`
-there. The record below was written when the translator was in a private
-repository: where it says "this repository" of a twin, or names
-`examples/migration/openfisca/…`, it means that private place. Whoever gives
-a twin to someone else must give it under the AGPL-3.0, with the package's
-licence and notices.
+It reads an OpenFisca or PolicyEngine country package: `Variable` classes
+with dated `formula` methods written over NumPy arrays, parameters in YAML,
+tests in YAML. Two paths read it:
 
-None of the files here contains code of OpenFisca or PolicyEngine. The reader
-of an upload (`of_static.py`) reads the upload's files as text and needs
-neither a package nor an engine. The scripts that load a
-package or its engine (`of_extract.py`, `of_oracle.py`, `of_run.py`,
-`of_survey.py`, `of_crosscheck.py gen`, `of_roundtrip_run.py`) are separate
-programs: each runs in a Python environment where the user installed the
-package (`fetch_sources.sh`), and nothing of that environment is in this
-repository.
+- **File ▸ Open** of an upload (`of_import.pl`, `of_static.py`): a `.py` of
+  variables, or a zip of a package or part of one. The files are read as
+  text (`ast` for the Python, the YAML as OpenFisca reads it); nothing is
+  installed and no code of the upload runs. A variable the upload reads but
+  does not define is an input the scenarios state; the expected answers are
+  the tests' own.
+- **The build of the twins of whole packages** (`of_build.pl`,
+  `of_extract.py`, `of_oracle.py`): the package is installed with its
+  engine, so every parameter has the engine's own values (PolicyEngine's
+  uprating included), and each test is run on the engine first.
 
-**Where it stands (13 October 2026; first written 5 October)** — five
-rounds of 12–13 October took the list of 11 October and the two programmes
-of the October plan that were never built: **six twins of
-`openfisca-france`** now (the income tax, **2,286 of the 2,302 expectations
-it checks, with no residue left**; the housing allowance, 50 of 50, and its cross-check with the
-twin of Catala's housing allowance example, 216 of 216; the RSA and prime
-d'activité, 28 of 28; the family benefits and the payslip contributions,
-both new and both still behind their residue), their sentences French
-throughout, and no writer error in any of them. The English-language
-twins were rebuilt with the same reader and none moved against its engine
-(the country template 32 of 32, Child Benefit 4 of 4, Universal Credit 219
-of 222 — 26 expectations more than before, with one newly reached case that
-differs in the fifteenth decimal; SNAP 361 of 409 of this
-checkout's cases, the CTC 56 of 57, the EITC 46 of 50). See [the fourth round](#the-fourth-round-1213-october-2026).
+Either way, a *programme* (the variables one or more root variables read,
+within a folder of the package) becomes a Logical English program: each
+variable a rule citing its label and reference, each parameter dated rules
+citing its reference, the package's tests as scenarios, plus a ledger and
+the originals in `sources/`. A package whose entities are OpenFisca-France's
+(it has a `foyer_fiscal`) gives a program in Français Logique.
 
-The rest of this document is the record of each round, newest last; the work left of the roadmap, done on 7 October: see [below](#the-work-left-7-october-2026); and on 8 October: [below](#the-work-left-8-october-2026). Six English-language twins, 694 of 748 checked expectations against the packages' own engines (598 of 598 on 8 October, 366 on 7 October: the cases a twin can state went up, [below](#the-income-tax-twin-answers-its-cases-11-october-2026)); residue 9 blocks (19); the way back on openfisca-core: five twins, every case (191 of 191). Since 9 October, **`openfisca-france` as well** (Phase 3b′: [below](#openfisca-france-phase-3b-steps-1-to-4-9-october-2026)) — 682 of 988 of its computed variables translate, and its income tax is a twin in Français Logique, with values of other years and roles in a tax household, which agrees with 1,585 of the 1,944 expectations of the package's own tests (11 October). Its housing allowance is a twin too (39 of 39, with the 36,682-row table of zones by commune as a CSV file), cross-checked with the Catala twin of the CNAF's programme: the two encodings differ only in where they round to the cent ([below](#steps-5-to-7-of-phase-3b-the-housing-allowance-its-cross-check-with-catala-the-rsa-11-october-2026), 11 October, afternoon).
+It writes back (`of_export.pl`, File ▸ Export to Another System… ▸
+OpenFisca) one Python module for openfisca-core: the entities, a `Variable`
+per template, the parameters as a `ParameterNode`, `system()`, and the
+scenarios as YAML tests in `TESTS`.
 
-> The figures for the six English-language twins were measured where their
-> engines were installed. This repository's `.cache/venv` holds one
-> environment per engine now (see *How to run*), and a machine that has not
-> installed them cannot reproduce those figures — it reports
-> `ModuleNotFoundError`, not a translation failure.
+The twin builder is the RuleSpec translator's (`../rulespec/rulespec_twin.pl`):
+`of_extract.py` writes each formula in the expression language of
+`../rulespec/rulespec_reader.pl`, and the tests in RuleSpec's test shape.
 
-As first written (5 October) — six twins (the country template;
-SNAP, EITC and CTC from `policyengine-us`; Universal Credit and Child
-Benefit from `policyengine-uk`): every expectation the twins can check
-passes (99 of 99), against the answers of the packages' own engines; most
-test cases still wait for residue, and no programme's root variable (the
-benefit itself) is checked yet. Written back, the country template's and
-the EITC's modules pass every case on openfisca-core, CTC's all but one.
-See [Results](#results).
+## What it needs
+
+- To open an upload: python3 with PyYAML. Neither OpenFisca nor the package.
+- To build the twins of whole packages: the packages and their engines, one
+  Python environment per engine (`fetch_sources.sh` clones the pinned
+  commits into `.cache/`): `.cache/venv` for the country template and the
+  PolicyEngine packages (openfisca-core 45.0.5, openfisca-country-template
+  8.1.0, policyengine-core 3.32.17), `.cache/venv-fr` for openfisca-france
+  176.1.2 (it needs an openfisca-core below 45; 44.7.1). The editable install
+  of openfisca-france in `.cache/venv-fr` points at the path of the machine
+  that made it: run it with `PYTHONPATH=.cache/openfisca-france` if that
+  path is gone.
+- To check the way back: openfisca-core and PyYAML in the environment that
+  runs `of_roundtrip_run.py`.
+
+A machine without these environments reports `ModuleNotFoundError` for the
+steps that need them, not a translation failure; `test_openfisca.pl` skips
+what it cannot check.
+
+## The files
+
 
 | File | What it does |
 |---|---|
@@ -115,6 +102,11 @@ them.
 
 ## The mapping
 
+The user guide has the mapping in OpenFisca's terms
+([`openfisca.md`](../../docs/user/integrations/openfisca.md#how-openfisca-maps-to-logical-english)),
+and `../rulespec/README.md` the LE side of the twin builder. What the reader
+does with the Python:
+
 The reader writes each variable in the shape of a RuleSpec rule, so the
 twin builder of Phase 3a writes the program (`../rulespec/README.md` has
 the LE side of the mapping). What the reader does with the Python:
@@ -138,7 +130,7 @@ the LE side of the mapping). What the reader does with the Python:
 | a yearly test of monthly variables whose twelve months are equal (the oracle checks it) | one month, at a twelfth of the yearly figures |
 | loops, comprehensions over computed lists, helpers of the package, other periods, roles | residue: the Python kept in the program, its reason, the cases that need it left out |
 
-## The way back
+### The way back
 
 `of_export.pl` reads a program as the RuleSpec exporter does
 (`../rulespec/rulespec_export.pl`: the same templates, rules, refusals) and
@@ -151,7 +143,129 @@ vector style (`where`, `select`, `max_`, `min_`, `np.floor`, `&`, `|`, `~`,
 rule reading a value of another entity (OpenFisca reads one only through
 members or roles).
 
-## Results
+## How it is checked
+
+- `test_openfisca.pl` (plunit, `testing/run_tests.sh migration openfisca`):
+  the reader's shapes, the static reader, the import of an upload, the
+  export, and the export's run on openfisca-core where an environment has it.
+  On 8 December 2026 all its tests passed.
+- The twins of whole packages against the packages' engines. The oracle
+  (`of_oracle.py`) is this translator's own program, not OpenFisca's test
+  runner: it builds each case with the engine's `SimulationBuilder`, one case
+  per period, in double precision. A case it does not reproduce is left out
+  and is not a test the package fails (most of SNAP's give a parameter among
+  their inputs, which PolicyEngine's runner applies as a reform). Each
+  twin's ledger, 13 October 2026 (12 October for `rsa`); the unit is the
+  expected answer, one output of one test case:
+
+  | Twin | Package | Agree | Differ | Pending |
+  |---|---|---|---|---|
+  | `country_template` | openfisca-country-template 8.1.0 | 32 | 0 | 0 |
+  | `child_benefit` | policyengine-uk | 4 | 0 | 0 |
+  | `universal_credit` | policyengine-uk | 219 | 3 | 48 |
+  | `snap` | policyengine-us | 362 | 47 | 56 |
+  | `ctc` | policyengine-us | 56 | 1 | 0 |
+  | `eitc` | policyengine-us | 46 | 4 | 0 |
+  | `impot_revenu` | openfisca-france 176.1.2 | 2,286 | 16 | 0 |
+  | `aides_logement` | openfisca-france 176.1.2 | 50 | 0 | 0 |
+  | `aides_logement_croise` | openfisca-france 176.1.2 (the engine's answers on 36 situations) | 216 | 0 | 0 |
+  | `prestations_familiales` | openfisca-france 176.1.2 | 55 | 0 | 0 |
+  | `rsa` | openfisca-france 176.1.2 | 28 | 0 | 12 |
+  | `cotisations_sociales` | openfisca-france 176.1.2 | 4 | 0 | 46 |
+
+  In all, 719 of 774 expected answers agree for the six English-language
+  twins, and 2,639 of 2,655 expected answers for the six of openfisca-france. The `rsa` twin is the one measured on 12
+  October; the reader of 13 October would write it as a 12 MB program that
+  the test thread cannot load (see the fifth round below).
+- The way back, on openfisca-core 45.0.5 (`runs/roundtrip.txt`, 8 October
+  2026): all 191 test cases of five twins (the country template 26, the EITC
+  28, the CTC 32, Child Benefit 2, Universal Credit 103); SNAP refused, with
+  its reason.
+- The cross-check of the housing allowance with the Catala twin of
+  `catala-examples`' `aides_logement` (`of_crosscheck.py`, `runs/croise/report.md`).
+- The published miniatures (`examples/migration/openfisca/miniature/` and
+  `miniature_fr/`, 8 December 2026): their tests pass on openfisca-core
+  46.1.1 (and, for `miniature_fr`, 44.7.1), and the twins give every
+  expected answer in LE2's example suite (the 2 and the 3 expected answers
+  of their tests).
+
+## What is not translated
+
+A formula the reader cannot write is kept as a residue block, with its
+Python, its reason and the sentence a translation must conclude; every
+expected answer that needs it is pending (`le_migration.pl`'s
+`migration_pending`). The reasons are the `Residue(...)` messages of
+`of_extract.py`; the commonest are loops and comprehensions over computed
+lists, helpers of the package the reader cannot follow (`apply_bareme` of
+openfisca-france's payslips), parameters read at a date the formula
+computes, an instant used as a value, a parameter the package no longer has
+(`rsa_socle` before June 2009), and the simulation's random draws. A test
+with `reforms`, `parameters` or `extensions` is not converted, and reforms
+in an upload are not read.
+
+## Licences
+
+All the packages are under the GNU Affero General Public License, version 3
+(AGPL-3.0; openfisca-core and the country template say "or later"). A twin is
+a translation of its package, so the AGPL-3.0 applies to the twin too. This
+repository is Apache-2.0, so no twin of these packages is written into it:
+`of_build.pl` writes them to the private place of `../le2_paths.pl`
+(`private_root/1`: `$LE_PRIVATE_TWINS_DIR`, a private checkout beside LE2, or
+`build/private/`), under `examples/migration/{openfisca,policyengine}/`
+there. Whoever gives a twin to someone else must give it under the AGPL-3.0,
+with the package's licence and notices. The two miniatures of
+`examples/migration/openfisca/` are ours, written for the documentation,
+and are Apache-2.0.
+
+None of the files here contains code of OpenFisca or PolicyEngine. The
+scripts that load a package or its engine (`of_extract.py`, `of_oracle.py`,
+`of_run.py`, `of_survey.py`, `of_crosscheck.py gen`, `of_roundtrip_run.py`)
+are separate programs that run in a Python environment where the user
+installed the package; nothing of that environment is in this repository.
+
+## History
+
+The record of each round, oldest first (the survey of 9 October, which came before Phase 3b′, is near the end). It was written while the translator
+was in a private repository: where it says "this repository" of a twin, or
+names `examples/migration/openfisca/…`, it means the private place above.
+Figures in it are those of their day; the current ones are under *How it is
+checked*.
+
+### Where it stood on 13 October 2026, and as first written (5 October)
+
+**Where it stands (13 October 2026; first written 5 October)** — five
+rounds of 12–13 October took the list of 11 October and the two programmes
+of the October plan that were never built: **six twins of
+`openfisca-france`** now (the income tax, **2,286 of the 2,302 expectations
+it checks, with no residue left**; the housing allowance, 50 of 50, and its cross-check with the
+twin of Catala's housing allowance example, 216 of 216; the RSA and prime
+d'activité, 28 of 28; the family benefits and the payslip contributions,
+both new and both still behind their residue), their sentences French
+throughout, and no writer error in any of them. The English-language
+twins were rebuilt with the same reader and none moved against its engine
+(the country template 32 of 32, Child Benefit 4 of 4, Universal Credit 219
+of 222 — 26 expectations more than before, with one newly reached case that
+differs in the fifteenth decimal; SNAP 361 of 409 of this
+checkout's cases, the CTC 56 of 57, the EITC 46 of 50). See [the fourth round](#the-fourth-round-1213-october-2026).
+
+The rest of this document is the record of each round, newest last; the work left of the roadmap, done on 7 October: see [below](#the-work-left-7-october-2026); and on 8 October: [below](#the-work-left-8-october-2026). Six English-language twins, 694 of 748 checked expectations against the packages' own engines (598 of 598 on 8 October, 366 on 7 October: the cases a twin can state went up, [below](#the-income-tax-twin-answers-its-cases-11-october-2026)); residue 9 blocks (19); the way back on openfisca-core: five twins, every case (191 of 191). Since 9 October, **`openfisca-france` as well** (Phase 3b′: [below](#openfisca-france-phase-3b-steps-1-to-4-9-october-2026)) — 682 of 988 of its computed variables translate, and its income tax is a twin in Français Logique, with values of other years and roles in a tax household, which agrees with 1,585 of the 1,944 expectations of the package's own tests (11 October). Its housing allowance is a twin too (39 of 39, with the 36,682-row table of zones by commune as a CSV file), cross-checked with the Catala twin of the CNAF's programme: the two encodings differ only in where they round to the cent ([below](#steps-5-to-7-of-phase-3b-the-housing-allowance-its-cross-check-with-catala-the-rsa-11-october-2026), 11 October, afternoon).
+
+> The figures for the six English-language twins were measured where their
+> engines were installed. This repository's `.cache/venv` holds one
+> environment per engine now (see *How to run*), and a machine that has not
+> installed them cannot reproduce those figures — it reports
+> `ModuleNotFoundError`, not a translation failure.
+
+As first written (5 October) — six twins (the country template;
+SNAP, EITC and CTC from `policyengine-us`; Universal Credit and Child
+Benefit from `policyengine-uk`): every expectation the twins can check
+passes (99 of 99), against the answers of the packages' own engines; most
+test cases still wait for residue, and no programme's root variable (the
+benefit itself) is checked yet. Written back, the country template's and
+the EITC's modules pass every case on openfisca-core, CTC's all but one.
+See [Results, 7 October 2026](#results-7-october-2026).
+
+### Results, 7 October 2026
 
 Step 0, the share of formulas the reader writes without a person
 (`of_classify.py`, first residue reason in brackets): the country template
@@ -255,7 +369,7 @@ beginning of time; and a rule whose aggregate comes before any condition
 naming its subject names it first. The review of this work is not
 published.
 
-## The work left, 7 October 2026
+### The work left, 7 October 2026
 
 The roadmap's list (the design notes `roadmap.md` §8, *Phase 3b — work left*),
 item by item:
@@ -332,7 +446,7 @@ the way back a count over the members of the person's own group. The
 integrity constraints of the review (years outside the twin, inputs whose
 default is "yes") are not written yet.
 
-## The work left, 8 October 2026
+### The work left, 8 October 2026
 
 The roadmap's *Phase 3b — work left* of 7 October, in its order:
 
@@ -425,7 +539,7 @@ Also fixed for the way back: a test with no groups names its one person in
 each group's list without stating its facts twice (the second, a default 0,
 won in the exported YAML).
 
-## openfisca-france: Phase 3b′, steps 1 to 4 (9 October 2026)
+### openfisca-france: Phase 3b′, steps 1 to 4 (9 October 2026)
 
 The plan is the roadmap's
 Phase 3b′ (a working paper of the author, not published). Its decisions
@@ -556,7 +670,7 @@ cd .cache && venv-fr/bin/python ../of_survey.py france --json ../runs/france_sur
 cd /work && OF_SKIP_EXTRACT=1 ./myswipl.sh -q migration/openfisca/of_build.pl -- impot_revenu
 ```
 
-## openfisca-france, and the answers a twin can be asked: 10 October 2026
+### openfisca-france, and the answers a twin can be asked: 10 October 2026
 
 Steps 5 to 7 of Phase 3b′ (a working paper of the author, not published)
 were "not started" on 9 October, and the income-tax twin of steps 3 and 4 was
@@ -652,7 +766,7 @@ same law); step 6 (RSA and prime d'activité, then the contributions and the
 payslips); step 7's review and the French integration document. The two
 Universal Credit cases above, and SNAP's way back.
 
-## The income-tax twin answers its cases: 11 October 2026
+### The income-tax twin answers its cases: 11 October 2026
 
 The pick-up list below was followed in its order. Its first item, "the
 figure that matters — how many of the 434 cases the twin itself answers",
@@ -748,7 +862,7 @@ regressions. Tracing them needs runs that take most of an 8 GB machine's
 memory. Twice the machine stopped such a run, so they are left for a
 larger one.
 
-### Where to pick this up (written 10 October 2026, 07:40 UTC; done 11 October, see above)
+#### Where to pick this up (written 10 October 2026, 07:40 UTC; done 11 October, see above)
 
 The machine this ran on stopped three times in the middle of a build, so
 **three twins were not rebuilt after the reader changed** and their recorded
@@ -789,7 +903,7 @@ but 14 of 801 unit tests, and each of those failures was checked to be older
 than this work — except `apl_accession`'s two, which are the ones named in
 `../catala/README.md`.
 
-## Steps 5 to 7 of Phase 3b′: the housing allowance, its cross-check with Catala, the RSA (11 October 2026)
+### Steps 5 to 7 of Phase 3b′: the housing allowance, its cross-check with Catala, the RSA (11 October 2026)
 
 The roadmap's Phase 3b′ (a working paper of the author, not published)
 left steps 5 and 6 and part of step 7 to do. A five-hour session took them
@@ -970,7 +1084,7 @@ and the engine's run of 17:53 are in `.cache/out/of/`), then read the
 Duflot-Pinel-Denormandie and high-income contribution cases.
 
 
-### Where to pick this up (written 11 October 2026, 19:40 UTC; followed 11–12 October, see below)
+#### Where to pick this up (written 11 October 2026, 19:40 UTC; followed 11–12 October, see below)
 
 0. **The income-tax twin**: rebuild it alone (command above), and check
    that the 10 Duflot-Pinel-Denormandie cases now answer; then the 6
@@ -1001,7 +1115,7 @@ Duflot-Pinel-Denormandie and high-income contribution cases.
    `of_build.pl` once crashed SWI-Prolog (a segmentation fault; each alone
    builds).
 
-## The pick-up list of 11 October, 19:40, followed (11–12 October 2026)
+### The pick-up list of 11 October, 19:40, followed (11–12 October 2026)
 
 The list above was taken in its order, with LE2's test suite first (two
 failures). Every figure below comes from a build or a run of that night.
@@ -1133,7 +1247,7 @@ stopped runs had not been given that long. 2 of the 434 cases are left out.
 - 170 of the 193 disagreements are no answer at all, mostly `iai` and
   `reductions`: the next thing to trace, case by case.
 
-### Where to pick this up (written 12 October 2026)
+#### Where to pick this up (written 12 October 2026)
 
 1. **The income tax**: the 170 expectations without an answer (start with
    `reduc_pinel_metro_3`), then the flat-rate cases of the high-income
@@ -1145,7 +1259,7 @@ stopped runs had not been given that long. 2 of the 434 cases are left out.
    the tests' years.
 4. Items 5, 6 and 8 of the list above.
 
-## The second round, 12 October 2026
+### The second round, 12 October 2026
 
 Three CPU-hours, taken in the order of the pick-up list just above.
 
@@ -1225,7 +1339,7 @@ was *la aide logement*): `le_writer.pl`, `elide_words/4`, test
 `writer_elides_at_line_start`. The articles of the variables' names (*le
 zone*, *le pensions*) are not done.
 
-### Where to pick this up (written 12 October 2026, second round)
+#### Where to pick this up (written 12 October 2026, second round)
 
 1. **Rebuild the income tax** with the reader of this round (no
    `OF_SKIP_EXTRACT`, no `OF_REUSE_ORACLE`: the cases changed): the 8 cases
@@ -1235,7 +1349,7 @@ zone*, *le pensions*) are not done.
    not a defect of the twin.
 3. The articles of the French twins (item 5); the contributions (item 6).
 
-## The third round, 12 October 2026
+### The third round, 12 October 2026
 
 **The six one-euro differences are the engine's floating point.** The
 calculator's tests give a yearly salary (50,000 €); the engine divides it
@@ -1280,7 +1394,7 @@ periods, so its sentence has a place for the period, and the read was one
 place short. Such a read is now made at the year (or first month) by name
 (`of_extract.py`, the `other` branch of `read`). RSA rebuilt with its engine: no writer error any more, 28 of 28.
 
-## The fourth round, 12–13 October 2026
+### The fourth round, 12–13 October 2026
 
 Eight machine-hours, taken in the order of the third round's list, with two
 programmes of the October plan that had never been built.
@@ -1350,7 +1464,7 @@ another program, and is left out now (`of_static.py`, `read_variables/1`), as
 a test naming one already was. The twin of an upload of the country template
 is back to every case passing.
 
-### Two programmes of the October plan built for the first time
+#### Two programmes of the October plan built for the first time
 
 Both are twins of `openfisca-france` that the plan names and no round had
 built: the payslip contributions and the family benefits.
@@ -1480,7 +1594,7 @@ checks, against the package's own tests.
 | `snap` | policyengine_us | 79 / 4 / 113 | 105 | 962 of 1103 | 332 / 30 / 4 | 361 / 48 | 713 |
 | `universal_credit` | policyengine_uk | 58 / 5 / 70 | 85 | 182 of 196 | 243 / 9 / 5 | 219 / 3 | 29 |
 
-### Where to pick this up (written 13 October 2026, fourth round)
+#### Where to pick this up (written 13 October 2026, fourth round)
 
 1. **`apply_bareme`** (the design above): the forty residue blocks of the
    payslips, and with them the nine payslip tests, wait on that one helper.
@@ -1517,7 +1631,7 @@ checks, against the package's own tests.
    2,891 ledger elements and the 1,948 expectations, each of which runs
    against the program's rules.
 
-## The fifth round, 13 October 2026
+### The fifth round, 13 October 2026
 
 Two hours, taken in the order of the fourth round's list: items 2 and 3.
 
@@ -1650,7 +1764,7 @@ time. The other **6 answer nothing**: the tax to pay in four cases, a credit
 in one, and the tax to pay of a case expecting 63 €. That is the first new
 work this round leaves.
 
-### Where to pick this up (written 13 October 2026, fifth round)
+#### Where to pick this up (written 13 October 2026, fifth round)
 
 1. **`apply_bareme`**: the forty residue blocks of the payslips, and with
    them the nine payslip tests, wait on that one helper of the package. The
@@ -1674,7 +1788,7 @@ work this round leaves.
    the tax a household has to pay, in four cases, a credit in one, and a
    case expecting 63 €.
 
-## openfisca-france: the survey of 9 October 2026
+### openfisca-france: the survey of 9 October 2026
 
 `openfisca-france` runs in an environment of its own (`.cache/venv-fr`:
 it needs an openfisca-core below 45; the country template was installed
@@ -1689,3 +1803,34 @@ roadmap's Phase 3b′ (a working paper of the author, not published).
 cd .cache && python3 -m venv venv-fr && venv-fr/bin/pip install -e ./openfisca-france
 cd .cache && venv-fr/bin/python ../of_survey.py france --json ../runs/france_survey.json
 ```
+
+### 8 December 2026: the miniatures and three fixes
+
+Found while writing the user guides' examples:
+
+- **The ledger of an upload named RuleSpec.** The twin builder's metadata
+  was RuleSpec's (source "Axiom RuleSpec", translator "LE2
+  migration/rulespec", licence "CC-BY-4.0"). `module_migration/3` now takes
+  `source/1`, `translator/1` and `licence/1` options (RuleSpec's by default;
+  `licence(none)` leaves the line out), and `of_import.pl` names this door
+  and states no licence, which the upload's files do not give.
+  `of_build.pl` and `catala_build.pl` already relabelled theirs;
+  `catala_import.pl` does not yet.
+- **One query per test.** `queries/1` made one `query` item per test that
+  reads a value, so a twin declared the same query once per test (151
+  duplicates among the published RuleSpec, Catala and OpenFisca twins, all
+  identical). Each value now has one query. The published twins other than
+  the miniatures keep their duplicates until they are rebuilt.
+- **A yearly value at a month of N-2.** A monthly formula that reads
+  `period.n_2` names that period by a month (`2023-09`, two years before
+  `2025-09`), while a test gives a yearly variable for `2023`; an upload,
+  which has no engine to state the value at `2023-09`, read nothing there,
+  and a family over its income ceiling was paid. `of_extract.py`'s
+  `year_values_at_months/3` now states a yearly value also at each month of
+  its year that the case names, where the test gives none for that month.
+  The twins of whole packages were built with the engine's values at those
+  periods and were not rebuilt.
+
+`testing/run_tests.sh migration openfisca rulespec`, before and after: the
+OpenFisca tests pass; the RuleSpec suite fails `medicaid_household_twin`
+(one failing scenario of the published Medicaid twin) both times.

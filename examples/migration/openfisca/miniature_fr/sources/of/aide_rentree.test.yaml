@@ -1,0 +1,97 @@
+- name: Un_parent_seul_avec_un_enfant_en_septembre_2024
+  period: 2024-09
+  input:
+    of:aide_rentree#relation.member_of_famille:
+    - id: 1
+      of:aide_rentree#input.is_parent_in_famille: true
+      of:aide_rentree#input.is_enfant_in_famille: false
+      of:aide_rentree#input.age: 35
+      of:aide_rentree#at_period.revenu_activite:
+        '2022': 21000
+        2022-09: 21000
+    - id: 2
+      of:aide_rentree#input.is_parent_in_famille: false
+      of:aide_rentree#input.is_enfant_in_famille: true
+      of:aide_rentree#input.age: 9
+    of:aide_rentree#input.calculation_period: 2024-09
+    of:aide_rentree#period_rel.years_before:
+    - - 2022-09
+      - 2
+      - 2024-09
+    of:aide_rentree#period_rel.first_day:
+    - - '2022-09-01'
+      - 2022-09
+  output:
+    of:aide_rentree#aide_rentree: 400
+- name: Un_couple_avec_deux_enfants_dont_un_de_19_ans_en_septembre_2025
+  period: 2025-09
+  input:
+    of:aide_rentree#relation.member_of_famille:
+    - id: 1
+      of:aide_rentree#input.is_parent_in_famille: true
+      of:aide_rentree#input.is_enfant_in_famille: false
+      of:aide_rentree#input.age: 41
+      of:aide_rentree#at_period.revenu_activite:
+        '2023': 18000
+        2023-09: 18000
+    - id: 2
+      of:aide_rentree#input.is_parent_in_famille: true
+      of:aide_rentree#input.is_enfant_in_famille: false
+      of:aide_rentree#input.age: 39
+      of:aide_rentree#at_period.revenu_activite:
+        '2023': 9000
+        2023-09: 9000
+    - id: 3
+      of:aide_rentree#input.is_parent_in_famille: false
+      of:aide_rentree#input.is_enfant_in_famille: true
+      of:aide_rentree#input.age: 12
+    - id: 4
+      of:aide_rentree#input.is_parent_in_famille: false
+      of:aide_rentree#input.is_enfant_in_famille: true
+      of:aide_rentree#input.age: 19
+    of:aide_rentree#input.calculation_period: 2025-09
+    of:aide_rentree#period_rel.years_before:
+    - - 2023-09
+      - 2
+      - 2025-09
+    of:aide_rentree#period_rel.first_day:
+    - - '2023-09-01'
+      - 2023-09
+  output:
+    of:aide_rentree#aide_rentree: 410
+- name: Le_même_couple_au_dessus_du_plafond_en_septembre_2025
+  period: 2025-09
+  input:
+    of:aide_rentree#relation.member_of_famille:
+    - id: 1
+      of:aide_rentree#input.is_parent_in_famille: true
+      of:aide_rentree#input.is_enfant_in_famille: false
+      of:aide_rentree#input.age: 41
+      of:aide_rentree#at_period.revenu_activite:
+        '2023': 24000
+        2023-09: 24000
+    - id: 2
+      of:aide_rentree#input.is_parent_in_famille: true
+      of:aide_rentree#input.is_enfant_in_famille: false
+      of:aide_rentree#input.age: 39
+      of:aide_rentree#at_period.revenu_activite:
+        '2023': 9000
+        2023-09: 9000
+    - id: 3
+      of:aide_rentree#input.is_parent_in_famille: false
+      of:aide_rentree#input.is_enfant_in_famille: true
+      of:aide_rentree#input.age: 12
+    - id: 4
+      of:aide_rentree#input.is_parent_in_famille: false
+      of:aide_rentree#input.is_enfant_in_famille: true
+      of:aide_rentree#input.age: 19
+    of:aide_rentree#input.calculation_period: 2025-09
+    of:aide_rentree#period_rel.years_before:
+    - - 2023-09
+      - 2
+      - 2025-09
+    of:aide_rentree#period_rel.first_day:
+    - - '2023-09-01'
+      - 2023-09
+  output:
+    of:aide_rentree#aide_rentree: 0
