@@ -773,12 +773,20 @@ write_law(LawId, Defs, Params, Outputs, Actions) :-
     format("        output:~n"),
     forall(( member(F, Outputs), rr_name(F, N), member(action(N, if(Cs0, D)), Actions) ),
            ( append(Cs0, [x-D], Cs),
-             (   tmpl_(F, Tx), sub_string(Tx, _, _, 0, "date*") -> T = date ; output_type(Cs, T) ),
+             (   tmpl_(F, Tx), sub_string(Tx, _, _, 0, "date*") -> T = date
+             ;   compared_with_text(N, Actions) -> T = string            % used as a text
+             ;   output_type(Cs, T)
+             ),
              format("          - name: ~w~n            type: ~w~n            nullable: true~n", [N, T]) )),
     format("        actions:~n"),
     forall(member(action(N, if(Cs, D)), Actions),
            ( format("          - output: ~w~n            value:~n", [N]),
              write_if(Cs, D, 26) )).
+
+%   compared_with_text(+N, +Actions): some condition compares $N with a text.
+compared_with_text(N, Actions) :-
+    sub_term(cmp(_, ref(N), lit(V)), Actions), ( atom(V) ; string(V) ),
+    \+ memberchk(V, [true, false, null]), \+ ( atom_string(V, S), sub_string(S, 4, 1, _, "-") ), !.
 
 output_type(Cs, T) :-
     (   forall(member(_-Th, Cs), ( Th = lit(V), memberchk(V, [true, false, null]) )) -> T = boolean
