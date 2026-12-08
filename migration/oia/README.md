@@ -1,21 +1,39 @@
-# Oracle Intelligent Advisor → LE (Phase 1c)
+# Oracle Intelligent Advisor → LE
 
-*Copyright Miguel Calejo · Apache License 2.0 · published "as is": the tests pass on the versions named below, and there is no promise to follow later versions of the other system. The translators' overview is [`../README.md`](../README.md).*
+*Copyright Miguel Calejo · Apache License 2.0 · published "as is": the tests pass on the versions named below, and there is no promise to follow later versions of the other system. The translators' overview is [`../README.md`](../README.md). The user guide is [`docs/user/integrations/oia.md`](../../docs/user/integrations/oia.md).*
 
 A deterministic translator from Oracle Intelligent Advisor (OIA, formerly
-Oracle Policy Automation) projects to Logical English twins, following the
-mapping of the design notes `roadmap.md` §5.1 on the shared LE2
-infrastructure of Phase 0 (`le_writer.pl`, `le_migration.pl`,
-`lib/temporal`). The twins are not published: the translator writes them
-under `examples/migration/oia/` of the private place
-(`le2_paths:private_root/1`, [`../README.md`](../README.md)).
+Oracle Policy Automation) projects to Logical English twins, built on LE2's
+shared migration code (`le_writer.pl`, `le_migration.pl`, `lib/temporal`),
+and an adapter that answers OIA's callers from the twins.
 
-Oracle is a registered trademark of Oracle and/or its affiliates. This
-translator and its adapter are not Oracle products, and Oracle does not
-endorse them. No Oracle code, WSDL or schema is copied here. The READMEs
-of `sources/extra/` quote a few sentences of Oracle's documentation, each
-marked and attributed, and Simple Benefits restates the rules of an example
-that Oracle's documentation gives (its README says which pages).
+## What it reads and writes
+
+It reads the rules as Policy Modeling compiles them — one compiled rule
+document (`bin/<Document>.docx.xgen`), or a deployed `rulebase.xml` with its
+`rulebase.stxt` — and as authors write them: Word rule documents (`.docx`),
+`.ruletxt`, and Intelligent Advisor Hub projects exported as JSON (decision
+services, flows). It takes the types, entities and public names from
+`projectDataModel.xml` or the Hub contracts, and the tests from the Excel test
+files (with `testResults.xml` cited), or from Oracle's SOAP Assess exchanges.
+
+It writes, per project: the twin (`<name>.le`), its ledger
+(`<name>.ledger.md`, `.ledger.json`), the paragraphs of each rule document
+(`sources/<doc>.txt`, which the rules' `confer` quotations are checked
+against), `lib/temporal` beside the twin when the rules use dates, and the
+adapter's mapping (`<name>.oia_map.json`). The twins of the projects in
+`sources/` are not published: the translator writes them under
+`examples/migration/oia/` of the private place (`le2_paths:private_root/1`,
+[`../README.md`](../README.md)). The one published twin is
+`examples/migration/oia/miniature/`, a project written for the documentation.
+
+## What it needs
+
+SWI-Prolog, and python3 with `openpyxl` for the Excel test files (without
+it they are skipped, with a note). `oia_docx.py` uses the standard library
+only. `sources/fetch.sh` needs git and network access.
+
+## The files
 
 | File | What it is |
 |---|---|
@@ -29,25 +47,64 @@ that Oracle's documentation gives (its README says which pages).
 | `oia_text.pl` | the rules **as authors write them** → the same model: Word rule documents (`.docx`, through `oia_docx.py`), `.ruletxt` (the Ministry of Justice's text form of Word rules) and Intelligent Advisor Hub projects exported as JSON (decision services, flows); `projectDataModel.xml` or the Hub contracts for entities, relationships, types and public names |
 | `oia_docx.py` | Word `.docx` → JSON lines (paragraph styles, levels, rule tables), standard library only |
 | `oia_assess.pl` | Oracle's Assess messages: a SOAP Assess request/response pair → a test case (a customer's logged traffic replays as regression tests); Assess responses written back (`oia_adapter.pl`) |
+| `oia_adapter.pl` | the OIA adapter: the Hub's sign-in, decision services, Batch Assess and SOAP Assess answered from the twins, on LE2's adapter kit `le_adapter.pl` (user guide: `docs/user/integrations/adapters.md`); access by `../adapter_access.pl` |
+| `tests/` | the synthetic projects of `test_oia.pl` (a compiled rulebase, an `.xgen`) |
 | `sources/fetch.sh` | clones the public projects into `sources/.cache/` (gitignored) |
 | `sources/extra/` | what this repository adds: synthetic test cases for the projects that publish none (each with the `make_tests.py` that computes its expected values, independently of the twin), and four projects written for this repository (their README says from what); `make_docx.py` writes their Word rule documents. Oracle's two published Assess exchanges of Simple Benefits are not copied here: they are read from the private place when they are there |
 
-## Sources
+## How to run
 
-None of the three repositories of the first corpus states a licence, so
-nothing of them is copied here: `sources/fetch.sh` clones them into
-`sources/.cache/`, which git ignores, and their twins — **derived works** —
-are written to the private place and are not published. Every twin and
-ledger says so in its header (`licence` in the ledger metadata).
+```sh
+migration/oia/sources/fetch.sh                          # once, from the root of LE2
+./myswipl.sh -q -g "consult('migration/oia/oia_migrate.pl')" -g "oia_migrate:main" -t halt
+./myswipl.sh -q -g run_tests -t halt migration/oia/test_oia.pl
+```
 
-Oracle's own samples, `oracle-samples/ia-tools-samples`, are different:
-they are under the Universal Permissive License 1.0 (copyright Oracle and/or
-its affiliates). The samples themselves are not copied here either. The test
-cases that this repository wrote for three of them
-(`sources/extra/do_i_need_to_file/`, `student_benefits/`,
-`taxpayer_information/`) name the samples' attributes and values, so the
-samples' copyright notice and licence are beside them, unchanged:
-`sources/extra/LICENSE-UPL-1.0.txt`.
+`main` rewrites every twin (about 10 s) and prints, per project, the writer's
+issues, the ledger counts and the fidelity (source expectations reproduced).
+`migrate(Name)` does one project; `migrate(Name, OutRoot, Report)` writes
+elsewhere. Needs python3 with openpyxl for the Excel files. The tests take
+about 10 s, 8 of them VIBECT's end-to-end translation.
+
+To write the published miniature again, with its mapping, from the root of
+LE2 (the README of `examples/migration/oia/miniature/` has the same command
+without the mapping):
+
+```sh
+./myswipl.sh -q -g "use_module('migration/oia/oia_migrate'), use_module(library(http/json)), D = 'examples/migration/oia/miniature', atom_concat(D, '/sources', S), atom_concat(S, '/Concession Bus Pass Tests.xlsx', T), oia_migrate:read_model(S, docx, concession_bus_pass, M), oia_migrate:with_line_start(oia_ir:oia_migration(M, [T], [title(\"Concession Bus Pass\"), licence('written by Logical Contracts as an illustration in the file format of Oracle Intelligent Advisor, not taken from Oracle; Apache-2.0 (README.md)'), artifacts(['sources/Rules/Concession Bus Pass Rules.docx, sources/projectDataModel.xml, sources/Concession Bus Pass Tests.xlsx'])], G)), oia_ir:oia_adapter_map(M, [title(\"Concession Bus Pass\")], Map), atom_concat(D, '/concession_bus_pass.oia_map.json', MF), setup_call_cleanup(open(MF, write, MS, [encoding(utf8)]), json_write_dict(MS, Map, [width(100)]), close(MS)), oia_migrate:write_doc_texts(M, D), oia_migrate:with_line_start(le_migration:write_migration(G, D, concession_bus_pass, R)), R = report(_, _, C, fidelity(P, F, E, _)), format('~w; fidelity ~w pass, ~w fail, ~w error~n', [C, P, F, E]), halt."
+```
+
+`oia_adapter_map/3` reads the state that `oia_migration/4` leaves, so it must
+run after it, as above. The adapter finds a twin only in the private place's
+`examples/migration/oia/` and in the folders of `$OIA_ADAPTER_DIRS`
+(colon-separated); to serve the miniature, start the server with
+`OIA_ADAPTER_DIRS=examples/migration/oia/miniature` (an absolute path is
+safer).
+
+### File ▸ Open (the editor's importer)
+
+`oia_import.pl` is what LE2's editor calls when an OIA file is opened
+(registry `le_import.pl` in LE2; the row is in `../le_importers.pl`). It
+accepts one compiled rule document (`<doc>.docx.xgen`), a deployed
+`rulebase.xml` (with `rulebase.stxt` when both are zipped), or a zip of a
+Policy Modeling project folder — the `.xprj`, `bin/`, `projectDataModel.xml`,
+the Excel test files and `testResults.xml` — and writes the same twin as
+`oia_migrate.pl` would: the program, its ledger, the rule documents'
+paragraphs and lib/temporal. A rule the translator cannot map is a residue
+block (a `TODO` comment with the rule's XML); a rule document that cannot be
+read at all is a `TODO` comment of its own; a project without test files
+gets its rules' analysis as scenarios. Excel test files need python3 with
+openpyxl (without it they are skipped, with a note).
+
+```prolog
+?- use_module('migration/oia/oia_import').
+?- detect_oia('/tmp/up/Warranty Claims (Intro)').
+?- import_oia('/tmp/up/Warranty Claims (Intro)', '/tmp/out', imported(LE, Notes)).
+```
+
+## The projects
+
+### The first corpus (September 2026)
 
 | Repository | Projects used | Format |
 |---|---|---|
@@ -59,7 +116,7 @@ samples' copyright notice and licence are beside them, unchanged:
 No public project ships `.tsc` test scripts; the Excel test files are the
 form all of them use, so that is what is read (`.tsc` is a gap, below).
 
-### The second corpus (15 October 2026)
+### The second corpus (October 2026)
 
 Ten more projects, chosen for the features that experienced OIA authors
 use: Oracle's own samples, a government's production rulebases,
@@ -67,7 +124,7 @@ entities, inferred instances, string building, the Hub's newer formats. The
 public web holds few OIA projects (Policy Modeling projects are their owners'
 property, and the example projects that Oracle's documentation describes
 come with the product, under its licence); this is all that could be found.
-Four more projects were written for this repository: Simple Benefits, from
+Four of the ten were written for this repository: Simple Benefits, from
 the rules that Oracle's documentation gives for its example of that name,
 and three that take the name and the theme of an example that Oracle's
 documentation describes in a sentence or two. The rules of those three are
@@ -86,43 +143,9 @@ this repository's, not Oracle's.
 | `aged_care_approval` | written for this repository after Oracle's description of its *Aged Care Approval* example; the rules are ours | Word; `YearDifference`, `DayDifference`, `AddMonths`, current date, an entity summed | 8 synthetic cases |
 | `social_services_screening` | written for this repository after Oracle's description of its *Social Services Screening* example; the rules are ours | Word; `ForAll`, `Exists`, `InstanceCountIf`, `InstanceSum`, a table with a formula row | 6 synthetic cases |
 
-Licences of the second corpus: `oracle-samples/ia-tools-samples` is under the
-Universal Permissive License 1.0; `govuk-elements-for-oracle-policy-automation`
-is under the MIT licence (Ministry of Justice); the other two repositories
-state none. No file of any of them is copied here.
-
 Every expected value of a synthetic case is computed by the `make_tests.py`
 beside it — a Python model of the rules, written from the source, never the
 twin — or taken from Oracle's published results.
-
-**Word documents read directly, checked against Oracle's compilation.**
-For the four public projects that ship both their Word documents and
-Policy Modeling's compiled `.xgen` (Warranty Claims, MOM Paternity Leave,
-GST at Settlement, Check Answers), `oia_text.pl` reads the Word documents
-and the result is compared, rule by rule, with what `oia_reader.pl` reads
-from Oracle's compilation: **120 of 120 rules identical** (the test
-`word_equals_oracle_compilation` repeats the comparison for MOM Paternity
-Leave). Getting there settled four of Policy
-Modeling's conventions: a line without a connector takes the connective of
-its group (`and` under a conclusion, `or` under `either`); a line with no
-connector before an `either` block is a conjunct, not an inline conclusion;
-a line break inside a paragraph adds nothing to a string literal; the
-negative form of an attribute ("does not contain", "has not submitted") is
-recognised against the data model.
-
-## How to run
-
-```sh
-migration/oia/sources/fetch.sh                          # once, from the root of LE2
-./myswipl.sh -q -g "consult('migration/oia/oia_migrate.pl')" -g "oia_migrate:main" -t halt
-./myswipl.sh -q -g run_tests -t halt migration/oia/test_oia.pl
-```
-
-`main` rewrites every twin (about 10 s) and prints, per project, the writer's
-issues, the ledger counts and the fidelity (source expectations reproduced).
-`migrate(Name)` does one project; `migrate(Name, OutRoot, Report)` writes
-elsewhere. Needs python3 with openpyxl for the Excel files. The tests take
-about 10 s, 8 of them VIBECT's end-to-end translation.
 
 ## The formats, as found in the real files
 
@@ -187,7 +210,7 @@ titles may sit above the heading row; values `(uncertain)`, `(unknown)`.
 Cited in the ledger (GST: 55 of 55 passed on 2018-11-10), so the Excel
 expectations are known to be OIA's own behaviour.
 
-## The mapping, as implemented
+## The mapping
 
 | OIA | LE twin | Ledger |
 |---|---|---|
@@ -197,7 +220,7 @@ expectations are known to be OIA's own behaviour.
 | Word text | kept as the author wrote it, made LE-safe: `%` → `percent`, `/` → `or`, no punctuation, reserved words (`if` → `in case`, `unless`, `either`, `otherwise`, `only if`, `any of`, `all of`) replaced | encoded |
 | conclusion `if` conditions, `otherwise false` | rule; the automatic *otherwise false* is negation as failure | encoded |
 | negative conclusion (`false-value`) | rule concluding the opposite form | encoded |
-| Word levels (`and`/`or` groups) | nested body (core LE, the twins as published); the reader asks the writer for a numbered outline `1. ... 2. either: 2.1 ...` when levels mix `and` and `or` (as the Word document shows them), which the writer honours only for a document with `extensions(true)` in its header, since the outline needs `le_extensions.pl` | encoded |
+| Word levels (`and`/`or`/`any`/`all` groups) | conditions nested by indentation (core LE, as every published twin has them: `examples/migration/oia/miniature/concession_bus_pass.le`, rule r1). The reader also asks the writer for a numbered outline `1. ... 2. either: 2.1 ...` when levels mix `and` and `or`, which the writer honours only for a document with `extensions(true)` in its header (the outline needs `le_extensions.pl`); no twin of this translator is written that way | encoded |
 | inline conclusion (a level that concludes) | a rule of its own, labelled `<parent>_<functor>`, and its conclusion as the condition | encoded |
 | `not` | `it is not the case that` | approximated (closed world) |
 | value conclusion `the fee = the price * 0.07` | relational arithmetic: `the price is a price P and F = P * 7 / 100`; decimal constants as fractions (OIA's arithmetic is decimal) | encoded |
@@ -225,12 +248,12 @@ LE's closed world: an unknown input is false, and a conclusion that would
 be unknown is not derived. For every rule whose meaning this can change
 (`not`, `not-equals`, `known`/`unknown`, `uncertain`, the current date) the
 ledger says *approximated* and why. On the real tests this costs one
-expectation out of 476 (below). The §5.1 alternative — `; assumable`
+expectation out of 476 (below). The alternative — `; assumable`
 inputs reported as unknowns — was not used: it would make every unanswered
 input an assumption in every case, where OIA's tests state their inputs
 completely.
 
-### The mapping of entities, functions and chains (October 2026)
+### Entities, functions and chains (October 2026)
 
 | OIA | LE twin |
 |---|---|
@@ -248,7 +271,24 @@ completely.
 | `X = null`, `is currently known`, `it is certain whether` | known / unknown tests (a conclusion with OIA's automatic "otherwise false" is always known) |
 | consecutive value conclusions of one attribute | one `otherwise` cascade; each alternative reads the value and gives it to the result with `is equal to`, so that a question that fixes the result ("is the parent form Not known?") cannot pass an earlier alternative's guard |
 
-## Results
+## How it is checked
+
+**Word documents read directly, checked against Oracle's compilation.**
+For the four public projects that ship both their Word documents and
+Policy Modeling's compiled `.xgen` (Warranty Claims, MOM Paternity Leave,
+GST at Settlement, Check Answers), `oia_text.pl` reads the Word documents
+and the result is compared, rule by rule, with what `oia_reader.pl` reads
+from Oracle's compilation: **120 of 120 rules identical** (the test
+`word_equals_oracle_compilation` repeats the comparison for MOM Paternity
+Leave). Getting there settled four of Policy
+Modeling's conventions: a line without a connector takes the connective of
+its group (`and` under a conclusion, `or` under `either`); a line with no
+connector before an `either` block is a conjunct, not an inline conclusion;
+a line break inside a paragraph adds nothing to a string literal; the
+negative form of an attribute ("does not contain", "has not submitted") is
+recognised against the data model.
+
+### Results per project
 
 | Project | Source | Attributes | Rules (tables) | Tests | Fidelity | Ledger E / A / R | Twin |
 |---|---|---|---|---|---|---|---|
@@ -288,9 +328,118 @@ measured cost of the approximation, and is kept as a *pending* expectation
 with the reason, and counted in the ledger, so the twin runs green while the
 difference stays on record.
 
-## The E5 verdict (§7.3)
+**Run of 8 December 2026.** Each of the fifteen private twins was run with
+`runTestsFor` (LE2 branch `doc-rewrite`): 953 expectations pass, 0 fail, 0
+errors, GST's case 5 still pending. The miniature: 10 of 10 (its expected
+values worked out by hand; Oracle's engine was not run). `test_oia.pl` also
+tests the adapter (`oia_adapter` unit): a decision service's contract,
+Oracle's published Simple Benefits case with a decision report, a lookup
+table with dates, Loan Advisor's chain through a decision service, the
+OpenAPI description, and a SOAP response.
 
-**The relational arithmetic is readable; E5 is not needed for OIA.** The
+How the 954 expectations divide by where their expected values come from:
+the projects' own Excel test cases (GST 207, VIBECT 269: 476, one pending);
+the rules' own analysis with an evaluator of the OIA model (Warranty Claims
+20, MOM 56, DCTAD 112: 188); synthetic cases from a Python model of the rules
+or public criteria (272); Simple Benefits, Oracle's two published Assess
+exchanges and five more cases (18). The Migration Gallery's "475 of 476" is
+the first of these alone, the figure of 13 September 2026.
+
+## What is not translated
+
+- **Rule table headings.** A decision table's columns are named after the
+  attributes they test and conclude, and the table after what it concludes
+  (`notification_type_table`: `branch id | country match flag | business
+  event type | notification type`), as a review by an OIA user asked. The variables of the rules that read a table are
+  still named by the writer from their types (`for the id with the flag …`).
+- **`.tsc` test scripts** are not read (none in the public corpus); nor are
+  Excel entity-instance sheets (none of the tested projects uses one).
+- **Entities**: since October 2026 entity-level conclusions, `ForAll`,
+  `Exists`, `InstanceCount`/`Sum`/`CountIf`/`Minimum`/`Maximum`, `For`
+  through one-to-one relationships, inferred instances and chains are mapped
+  (above). Not mapped: many-to-many relationships given as input
+  (`IsMemberOf`), entities nested more than one level under the case, and
+  inferred instances whose identity cannot be inverted (a chain's identity
+  must be "index + k") — residue if met.
+- **`If(c, a, b)`** as an expression, `Number(text)`, `Substring`,
+  `ExtractDate` and the other text-to-value functions are not read yet.
+- **Temporal**: the current date is case data; change points, `ValueAt`,
+  `WhenLast` and interval sums are not modelled (residue if met).
+- **Three-valued logic**: closed world, above. s(CASP) was not tried.
+  A possible later step: read OIA's unknown with Logical English's own
+  unknowns (abducibles), scenario by scenario.
+- **Interview screens** (`.xint`) are not read; the View is generated from
+  the rules (one question per undefined attribute).
+- **Roles** are found from Oracle's parse, which only `.xgen` attributes carry
+  (a rulebase's `.stxt` has none): VIBECT and DCTAD have no role-like
+  subjects anyway. A mention of a role in the middle of a sentence becomes a
+  place only before a verb or as a possessor ("the Child's Mother"); an
+  object such as "the applicant is the purchaser" keeps its words.
+- Two LE core behaviours shaped the output (worth fixing in LE, the
+  translator works round them): an `otherwise` alternative drops `V is equal
+  to C` from the next alternative's guard when nothing else in the
+  alternative mentions `V`, even when `V` is bound by the rule already (the
+  translator writes the instance test of an entity table constant first,
+  `"1-DCTA-EVENT-MISSING" is equal to the code`); and an opposite-form head
+  holding a global compiles to a predicate of its own, which the positive
+  sentence's conditions do not reach (such sentences keep their words).
+- Word headings that Policy Modeling compiled as unconditional conclusions
+  (GST `Property Details`) are kept as facts, faithfully.
+
+## Licences
+
+Oracle is a registered trademark of Oracle and/or its affiliates. This
+translator and its adapter are not Oracle products, and Oracle does not
+endorse them. No Oracle code, WSDL or schema is copied here. The READMEs
+of `sources/extra/` quote a few sentences of Oracle's documentation, each
+marked and attributed, and Simple Benefits restates the rules of an example
+that Oracle's documentation gives (its README says which pages).
+
+None of the three repositories of the first corpus states a licence, nor
+do two of the second (`NealOKelly/govuk-opa-maf-template` and the Ministry
+of Justice's `laa-ccms-opa-feedback-form-v23-ruletxt`), so
+nothing of them is copied here: `sources/fetch.sh` clones them into
+`sources/.cache/`, which git ignores, and their twins — **derived works** —
+are written to the private place and are not published. Every twin and
+ledger says so in its header (`licence` in the ledger metadata). Oracle's
+samples (`oracle-samples/ia-tools-samples`) are under the Universal
+Permissive License 1.0 and the Ministry of Justice's
+`govuk-elements-for-oracle-policy-automation` under MIT; their files are not
+copied here either, and their twins are kept with the others in the private
+place. The test cases written here for three of Oracle's samples name the
+samples' attributes and values, so the samples' notice and licence are beside
+them: `sources/extra/LICENSE-UPL-1.0.txt`. The miniature
+(`examples/migration/oia/miniature/`) is this repository's own, Apache-2.0.
+
+## History
+
+### The first corpus (13 September 2026)
+
+*13 September 2026: the first corpus done, in `migration/oia` (reader, mapping,
+tests) and `examples/migration/oia` of the private place (five twins with
+ledgers and Views).*
+The reader takes both compiled forms — the `.xgen` of Policy Modeling
+projects (Word rule documents with their paragraphs, levels, citations and
+Oracle's own sentence parse) and the `rulebase.xml`/`.stxt` of deployed
+rulebases (entities, relationships, sentence forms) — and the Excel test
+files (with `testResults.xml` cited). *Revised the same day:* the roles of the global entity ("the Father",
+"the Child") are typed places and named constants rather than words of
+propositions, the three projects without test files get their rules'
+analysis as scenarios (warranty 20/20, MOM 56/56, DCTAD 112/112, outcomes
+by an evaluator of the OIA model), DCTAD has a View, and File ▸ Open reads
+OIA material through `oia_import.pl`. Everything in the public corpus maps:
+no residue in five projects (8–217 attributes, 3–105 rules, 11 rule
+tables, 3 entities); rule tables become LE decision tables or `otherwise`
+cascades, inferred entity instances rules whose instances are their
+identifying values, and the date arithmetic uses lib/temporal. The two
+projects with tests reproduce 475 of 476 source expectations (VIBECT 269/269,
+GST 206/207); the one miss is OIA's unknown state, the documented cost of
+the closed-world reading, which the ledgers mark as *approximated* rule by
+rule (78 of 552 elements; test files with expected unknowns included). The relational arithmetic of the real rulebases reads well (below).
+
+### Is the relational arithmetic readable? (September 2026)
+
+**The relational arithmetic is readable; functional notation for arithmetic is not needed for OIA.** The
 largest arithmetic rule of the corpus, GST's withholding table (Amount_To_Pay,
 rule 0: five rows, the Act's sections cited), reads:
 
@@ -323,10 +472,9 @@ week is a number M and V = N * M`. What hurt readability was not arithmetic
 but the OIA sentences themselves (Word headings compiled as attributes,
 authors' typos, `the value of` prefixes forced by LE's section words) — no
 functional sugar would change those. Caveat: the public OIA corpus is light
-on arithmetic; Guidewire's Gosu (Phase 2) remains the second test the
-roadmap sets.
+on arithmetic; Guidewire's Gosu would be a second test.
 
-## What the second corpus changed in Logical English itself (LE2)
+### What the second corpus changed in Logical English itself (October 2026)
 
 The translator works round nothing it can fix at the source. The second
 corpus led to these changes in LE2 (each documented in
@@ -352,90 +500,9 @@ corpus led to these changes in LE2 (each documented in
   `"<dd class='x'>"` and `"Bob's"` as written), so generated HTML is the
   source's to the byte.
 
-## Gaps
+### December 2026
 
-- **Rule table headings.** A decision table's columns are named after the
-  attributes they test and conclude, and the table after what it concludes
-  (`notification_type_table`: `branch id | country match flag | business
-  event type | notification type`), as the OIA user review asked
-  (a review that is not published). The variables of the rules that read a table are
-  still named by the writer from their types (`for the id with the flag …`).
-- **`.tsc` test scripts** are not read (none in the public corpus); nor are
-  Excel entity-instance sheets (none of the tested projects uses one).
-- **Entities**: since October 2026 entity-level conclusions, `ForAll`,
-  `Exists`, `InstanceCount`/`Sum`/`CountIf`/`Minimum`/`Maximum`, `For`
-  through one-to-one relationships, inferred instances and chains are mapped
-  (above). Not mapped: many-to-many relationships given as input
-  (`IsMemberOf`), entities nested more than one level under the case, and
-  inferred instances whose identity cannot be inverted (a chain's identity
-  must be "index + k") — residue if met.
-- **`If(c, a, b)`** as an expression, `Number(text)`, `Substring`,
-  `ExtractDate` and the other text-to-value functions are not read yet.
-- **Temporal**: the current date is case data; change points, `ValueAt`,
-  `WhenLast` and interval sums are not modelled (residue if met).
-- **Three-valued logic**: closed world, above. s(CASP) was not tried.
-  TODO: read OIA's unknown with Logical English's own unknowns (abducibles),
-  scenario by scenario — the plan is roadmap §8 Phase 1c TODO (a working paper of the author, not published).
-- **Interview screens** (`.xint`) are not read; the View is generated from
-  the rules (one question per undefined attribute).
-- **Roles** are found from Oracle's parse, which only `.xgen` attributes carry
-  (a rulebase's `.stxt` has none): VIBECT and DCTAD have no role-like
-  subjects anyway. A mention of a role in the middle of a sentence becomes a
-  place only before a verb or as a possessor ("the Child's Mother"); an
-  object such as "the applicant is the purchaser" keeps its words.
-- Two LE core behaviours shaped the output (worth fixing in LE, the
-  translator works round them): an `otherwise` alternative drops `V is equal
-  to C` from the next alternative's guard when nothing else in the
-  alternative mentions `V`, even when `V` is bound by the rule already (the
-  translator writes the instance test of an entity table constant first,
-  `"1-DCTA-EVENT-MISSING" is equal to the code`); and an opposite-form head
-  holding a global compiles to a predicate of its own, which the positive
-  sentence's conditions do not reach (such sentences keep their words).
-- Word headings that Policy Modeling compiled as unconditional conclusions
-  (GST `Property Details`) are kept as facts, faithfully.
-
-## File ▸ Open (the IDE's importer)
-
-`oia_import.pl` is what LE2's editor calls when an OIA file is opened
-(registry `le_import.pl` in LE2; the row is in `../le_importers.pl`). It
-accepts one compiled rule document (`<doc>.docx.xgen`), a deployed
-`rulebase.xml` (with `rulebase.stxt` when both are zipped), or a zip of a
-Policy Modeling project folder — the `.xprj`, `bin/`, `projectDataModel.xml`,
-the Excel test files and `testResults.xml` — and writes the same twin as
-`oia_migrate.pl` would: the program, its ledger, the rule documents'
-paragraphs and lib/temporal. A rule the translator cannot map is a residue
-block (a `TODO` comment with the rule's XML); a rule document that cannot be
-read at all is a `TODO` comment of its own; a project without test files
-gets its rules' analysis as scenarios. Excel test files need python3 with
-openpyxl (without it they are skipped, with a note).
-
-```prolog
-?- use_module('migration/oia/oia_import').
-?- detect_oia('/tmp/up/Warranty Claims (Intro)').
-?- import_oia('/tmp/up/Warranty Claims (Intro)', '/tmp/out', imported(LE, Notes)).
-```
-
-## Implementation status (§8 Phase 1c)
-
-*13 September 2026: done, in `migration/oia` (reader, mapping,
-tests) and `examples/migration/oia` of the private place (five twins with
-ledgers and Views).*
-The reader takes both compiled forms — the `.xgen` of Policy Modeling
-projects (Word rule documents with their paragraphs, levels, citations and
-Oracle's own sentence parse) and the `rulebase.xml`/`.stxt` of deployed
-rulebases (entities, relationships, sentence forms) — and the Excel test
-files (with `testResults.xml` cited). *Revised the same day:* the roles of the global entity ("the Father",
-"the Child") are typed places and named constants rather than words of
-propositions, the three projects without test files get their rules'
-analysis as scenarios (warranty 20/20, MOM 56/56, DCTAD 112/112, outcomes
-by an evaluator of the OIA model), DCTAD has a View, and File ▸ Open reads
-OIA material through `oia_import.pl`. Everything in the public corpus maps:
-no residue in five projects (8–217 attributes, 3–105 rules, 11 rule
-tables, 3 entities); rule tables become LE decision tables or `otherwise`
-cascades, inferred entity instances rules whose instances are their
-identifying values, and the date arithmetic uses lib/temporal (E3). The two
-projects with tests reproduce 475 of 476 source expectations (VIBECT 269/269,
-GST 206/207); the one miss is OIA's unknown state, the documented cost of
-the closed-world reading, which the ledgers mark as *approximated* rule by
-rule (78 of 552 elements; test files with expected unknowns included). E5 verdict: not needed — the relational
-arithmetic of the real rulebases reads well.
+The user guide was rewritten around a published miniature,
+`examples/migration/oia/miniature/` (a concession bus pass: Word rule
+document, `.ruletxt`, data model, Excel test file, twin, ledger and adapter
+mapping), and the figures were checked again (above).
