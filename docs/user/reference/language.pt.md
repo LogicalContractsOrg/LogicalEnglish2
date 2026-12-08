@@ -11,9 +11,8 @@ declara a linguagem na sua **primeira frase**: `a linguagem alvo é: prolog.`
 
 O Português Lógico tem o estado *piloto* (`i18n/languages.csv`): cobre a linguagem
 inteira, e algumas construções ainda não funcionam em português. Cada secção afetada
-di-lo no sítio próprio; os casos são o facto desconhecido (§3), os recursos escritos em
-inglês, que incluem as bibliotecas e as ontologias (§14, §14.2, §14.6, §17.8), o passo
-de leitura do contexto dos factos (§14.5) e o carácter `#` como comentário (§10).
+di-lo no sítio próprio; os casos são os recursos escritos em
+inglês, que incluem as bibliotecas e as ontologias (§14, §14.2, §14.6, §17.8) e o carácter `#` como comentário (§10).
 
 As secções deste documento têm os mesmos números que as da referência inglesa,
 [language.md](language.md), pelo que uma citação "§" das mensagens do verificador vale
@@ -690,13 +689,10 @@ Ver `examples/moreExamples/language/memoization/` (`lattice_paths.le`,
   condições.
   - `Cabeça se Corpo.`
   - `uma pessoa é elegível se a pessoa é cidadã.`
-- **Facto desconhecido:** em inglês, `it is unknown whether <frase>.` diz que uma
-  frase de um modelo é desconhecida. **Esta construção não funciona em Português
-  Lógico.** A forma portuguesa seria `é desconhecido se <frase>.`, mas `se` é também
-  a palavra das regras: na base de conhecimento, o sistema lê a linha como uma regra
-  cuja conclusão é `é desconhecido` e assinala o erro `missing_template`; num cenário,
-  aceita a linha sem a aplicar. Para que uma frase possa ser assumida, marque o modelo
-  com `; assumível` (§2.1.4).
+- **Facto desconhecido:** `é desconhecido se <frase>.` diz que uma frase de um modelo
+  é desconhecida (em inglês, `it is unknown whether <frase>.`). O sistema lê esta forma
+  antes de procurar uma regra, por isso o `se` não a torna numa regra.
+  - `é desconhecido se ana é residente.`
 - **Facto negado:** num `cenário`, uma afirmação de que uma frase de um modelo *não* se
   verifica: `não é o caso que` seguido da frase.
   - `não é o caso que s2 é por d1.`
@@ -1550,10 +1546,10 @@ o raciocinador:
 
 **Estado em Português Lógico.** O sistema lê a secção e verifica-a (os avisos acima
 aparecem), e um programa de contexto em português carrega-se e testa-se como qualquer
-outro. **O passo de leitura, porém, não funciona ainda com um programa de contexto em
-português:** aplicado a factos anotados em português, não devolve nenhum facto (o
-passo `run_programs` de `le_background.pl` falha). Os exemplos funcionais estão em
-inglês, em `examples/moreExamples/language/includes/facts_background/`.
+outro. O passo de leitura também funciona em português: aplicado a factos anotados em
+português, devolve os factos que o contexto deriva (`o tipo de artigo um é camisola, de
+acordo com fundo, …`). Os exemplos completos estão em inglês, em
+`examples/moreExamples/language/includes/facts_background/`.
 
 ### 14.6 Ontologias publicadas (`examples/ontologies/`)
 Uma **ontologia** é uma tabela publicada de palavras e das ligações entre elas, das
@@ -2314,7 +2310,7 @@ ler uma consulta que **falha**:
   Para uma pessoa que não é residente, a consulta `etapa` responde
   `a consulta falha em aplicabilidade`.
 - **A explicação de uma falha começa pela lista**:
-  `lista de secções: aplicabilidade passou, questão falhou, remédio não alcançada`.
+  `lista de secções: aplicabilidade: verifica-se, questão: não se verifica, remédio: por examinar`.
   Um programa que não usa os nomes reservados não muda.
 
 Ver `examples/regulatory/sections_benefit.le` (em inglês).
@@ -2751,8 +2747,7 @@ todos os casos que um programa permite, sem cenário.
   que G é verdadeiro. Cada resposta é um caso, em termos gerais, e nomeia também os
   cenários do programa que o satisfazem, ou diz que nenhum cenário o cobre. Para o
   programa da §17.4, a resposta é
-  `caso 1 de 1: um pessoa é residente e o pessoa tem baixos rendimentos; coberto pelo cenário rui`.
-  (Os artigos destas respostas são sempre masculinos, mesmo quando o tipo é feminino.)
+  `caso 1 de 1: uma pessoa é residente e a pessoa tem baixos rendimentos; coberto pelo cenário rui`.
   Um caso que nenhum cenário cobre é um caso que os testes do programa nunca
   experimentaram. Para listar os casos em que G falha, pergunte por
   `não é o caso que G`.

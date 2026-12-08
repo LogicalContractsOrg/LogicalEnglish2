@@ -4496,6 +4496,12 @@ export const keywords: Record<string, KeywordTable> = {
         "próxima"
       ],
       [
+        "primer"
+      ],
+      [
+        "tercer"
+      ],
+      [
         "cuarto"
       ],
       [
@@ -12722,6 +12728,17 @@ export const keywords: Record<string, KeywordTable> = {
         "nie"
       ]
     ],
+    "genitive_article": [
+      [
+        "eines"
+      ],
+      [
+        "einer"
+      ],
+      [
+        "des"
+      ]
+    ],
     "lps_if_as_when": [
       [
         "falls"
@@ -12925,6 +12942,7 @@ export const keywordCategories: Record<string, string> = {
   "notice_start": "notice",
   "lps_time_noun": "lps",
   "negation_word": "class",
+  "genitive_article": "class",
   "lps_if_as_when": "lps"
 } as const;
 

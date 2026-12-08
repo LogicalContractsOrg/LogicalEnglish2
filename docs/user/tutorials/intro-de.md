@@ -348,11 +348,10 @@ Vaterschaft befugt; Harry ist niedergelassen. Die Antwort ist dieselbe, aber die
 Erklärung hat eine Ebene mehr: Unter „Harry ist der Vater …“ stehen die beiden
 Fakten, aus denen die Vaterschaft folgt.
 
-An dieser Erklärung sehen Sie zwei Schwächen der heutigen deutschen Ausgabe. Vor
-einem Namen in einer Genitiv-Leerstelle fehlt das `von`: Die Zeile lautet „Harry
-ist der Vater John“. Und ein Satz nach `dass` erscheint in der Wortstellung der
-Vorlage: „Alice erklärt dass Harry ist der Vater John“. Das Programm selbst ist
-davon nicht betroffen; nur die Erklärung liest sich holprig.
+An dieser Erklärung sehen Sie eine Schwäche der heutigen deutschen Ausgabe: Ein
+Satz nach `dass` erscheint in der Wortstellung der Vorlage: „Alice erklärt dass
+Harry ist der Vater von John“. Das Programm selbst ist davon nicht betroffen; nur
+die Erklärung liest sich holprig.
 
 ---
 

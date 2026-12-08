@@ -13,7 +13,7 @@ plantillas del sistema). Un programa declara su idioma en su **primera frase**:
 El Español Lógico tiene el estado de *borrador* (`draft` en `i18n/languages.csv`):
 sus palabras clave cubren el lenguaje entero, pero algunas construcciones todavía no
 funcionan en español, y la versión inglesa sigue siendo la de referencia. Cada sección
-afectada lo dice en su lugar. Los casos conocidos son el hecho desconocido (§3), el
+afectada lo dice en su lugar. Los casos conocidos son el
 carácter `#` como comentario (§10) y los recursos escritos en inglés: las bibliotecas,
 la ontología publicada y la biblioteca de precedentes (§14, §14.2, §14.6, §17.8). Lo
 que es propio del español (las contracciones `del` y `al`, el género de las palabras
@@ -726,12 +726,10 @@ responden a `cuál antepasado es antepasado de Carla` con `Bea es antepasado de 
   las condiciones.
   - `Cabeza si Cuerpo.`
   - `una persona es feliz si la persona está sana.`
-- **Hecho desconocido:** en inglés, `it is unknown whether <frase>.` dice que una frase
-  concreta de una plantilla es desconocida. **No está disponible en Español Lógico
-  todavía.** La forma española sería `es desconocido si <frase>.`, pero `si` es también
-  la palabra de las reglas: en la base de conocimiento, el sistema lee la línea como una
-  regla cuya conclusión es `es desconocido`, y señala el error `missing_template`. Para
-  que una frase pueda suponerse, se marca la plantilla con `; asumible` (§2.1.4).
+- **Hecho desconocido:** `es desconocido si <frase>.` dice que una frase concreta de una
+  plantilla es desconocida (en inglés, `it is unknown whether <frase>.`). El sistema lee
+  esta forma antes de buscar una regla, así que el `si` no la convierte en una regla.
+  - `es desconocido si ana es residente.`
 - **Hecho negado:** en un `escenario`, una afirmación de que una frase de una plantilla
   *no* se cumple: `no es el caso que` seguido de la frase.
   - `no es el caso que acme está fuera de la clase de suministradoras.`
@@ -1242,9 +1240,8 @@ o un nombre:
 - **Jerarquía es-un:** `<Subtipo> es un <Supertipo>` o `<Subtipo> es una <Supertipo>`
   (también `es de`).
 - **Ejemplo:** `un estudiante es una persona.`, en la sección `la ontología es:`. Con el
-  hecho `luis es un estudiante.`, la consulta `luis es una persona` tiene éxito. La
-  respuesta se escribe `luis es un persona`: el sistema pone siempre `un` en las frases
-  `es un` que genera (§18.1).
+  hecho `luis es un estudiante.`, la consulta `luis es una persona` tiene éxito, y la
+  respuesta se escribe `luis es una persona`.
 
 ## 9. Palabras ignorables
 Cuando compara una frase con una plantilla, el sistema ignora algunas palabras de
@@ -2401,8 +2398,8 @@ de leer una consulta que **fracasa**:
   `la consulta falla en la sección aplicabilidad`; para una persona residente sin
   ingresos bajos, `la consulta falla en la sección cuestión`.
 - **La explicación de un fracaso empieza por la lista de secciones**:
-  `lista de secciones: aplicabilidad superada, cuestión fallida, remedio no alcanzada`
-  (las palabras `superada`, `fallida` y `no alcanzada` son fijas, §18.1). Un programa que
+  `lista de secciones: aplicabilidad: se cumple, cuestión: no se cumple, remedio: sin examinar`.
+  Un programa que
   no usa los nombres reservados no cambia.
 
 Ver, en inglés, `examples/regulatory/sections_benefit.le`.
@@ -2874,9 +2871,9 @@ casos examina todos los casos que el programa permite, sin escenario.
 - **`qué casos hacen que G`** (o `qué caso hace que G`) lista cada caso en que G es
   verdadero. Cada respuesta es un caso, en términos generales. Con la regla de la §17.7,
   la consulta `casos` responde
-  *caso 1 de 1: un persona tiene ingresos bajos y no es el caso que el persona recibe
-  otras prestaciones; ningún escenario lo cubre* (el artículo `un`/`el` lo pone el
-  sistema, §18.1). Cada respuesta nombra también los escenarios del programa que
+  *caso 1 de 1: una persona tiene ingresos bajos y no es el caso que la persona recibe
+  otras prestaciones; ningún escenario lo cubre* (el artículo concuerda con el que las
+  plantillas dan al tipo). Cada respuesta nombra también los escenarios del programa que
   satisfacen el caso, o dice que ninguno lo cubre. Un caso que ningún escenario cubre es
   un caso que las pruebas del programa nunca probaron. Para listar los casos en que G
   fracasa, se pregunta por `no es el caso que G`.
@@ -2977,13 +2974,6 @@ género ni de número con el valor que rellena el hueco. Con la plantilla
 formas, se declaran dos plantillas: `examples/es/dragon_feliz.le` declara
 `*una criatura* está sana` y `*una criatura* está sano`, y las une con `o`.
 
-**Las palabras que pone el sistema tampoco concuerdan.** Algunas frases las escribe el
-sistema, no el programa, y usan una forma fija:
-- la taxonomía (§8) responde `luis es un persona` a la consulta `luis es una persona`;
-- una búsqueda de casos (§17.11) escribe
-  `un persona tiene ingresos bajos y no es el caso que el persona recibe otras prestaciones`;
-- la lista de secciones (§17.4) escribe `remedio no alcanzada`.
-
 ### 18.2 Artículos y calificativos: `una otra persona`
 Una variable empieza por un artículo indefinido (§6.0). En español, `otra persona` sin
 artículo es la forma natural, pero el sistema **no** la lee como una variable nueva: la
@@ -3041,7 +3031,5 @@ el hecho `eva nació el 08/12/1990.` hace mayor a eva, y el hecho
   propia línea, empezando por `si` o por `y`.
 - **Una etiqueta de regla necesita un cuerpo** (§15.5): un hecho con etiqueta no se
   acepta. La etiqueta termina con `:`.
-- **`si` es a la vez la palabra de las reglas y la de `es desconocido si`**; por eso el
-  hecho desconocido no está disponible (§3).
 - **Los asistentes** del editor reciben esta referencia entera cuando el programa está
   en español, y escriben el Español Lógico con estas palabras clave.

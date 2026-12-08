@@ -2368,9 +2368,23 @@ user_rule_name(RuleID) :- atom(RuleID), RuleID \== '', \+ atom_concat('rule_', _
 %   The words rendered between an aggregate's result and element variables:
 %   "is the <op> of each" in English, from the aggregate lexicon keys.
 aggregate_render_words(Op, Words) :-
-    ( le_i18n:kw_main_words(is_the, IsThe) -> true ; IsThe = [is, the] ),
+    aggregate_render_words(Op, m, Words).
+
+%   With the article of the operator's own gender ("è il conteggio", "ist
+%   die Summe": i18n/writer_words.csv, `aggregate_is_the_<op>`) and, for an
+%   element of type G = f, `of_each_f` ("von jeder").
+aggregate_render_words(Op, G, Words) :-
+    (   atom_concat(aggregate_is_the_, Op, Key), le_writer:writer_word(Key, IsTheA)
+    ->  atomic_list_concat(IsThe, ' ', IsTheA)
+    ;   le_i18n:kw_main_words(is_the, IsThe) -> true
+    ;   IsThe = [is, the]
+    ),
     ( le_i18n:kw_main_words(Op, OpWords) -> true ; OpWords = [Op] ),
-    ( le_i18n:kw_main_words(of_each, OfEach) -> true ; OfEach = [of, each] ),
+    (   G == f, le_writer:writer_word(of_each_f, OfEachA)
+    ->  atomic_list_concat(OfEach, ' ', OfEachA)
+    ;   le_i18n:kw_main_words(of_each, OfEach) -> true
+    ;   OfEach = [of, each]
+    ),
     append([IsThe, OpWords, OfEach], Words).
 
 forall_render_words(Words) :-
@@ -2724,13 +2738,13 @@ item_to_instance(KBmodule, Head, WordsAndVars) :-
     (   Head = is_a(Type, SuperType) ->
         maybe_transform_value(KBmodule, Type, TypeI),
         maybe_transform_value(KBmodule, SuperType, SuperTypeI),
-        ( le_i18n:kw_main_words(is_a, IsAWords) -> true ; IsAWords = [is, a] ),
+        isa_words(KBmodule, SuperType, IsAWords),
         flatten([TypeI, IsAWords, SuperTypeI], WordsAndVars)
     ;   Head = le_type_check(Arg, Type) ->
         % A type-restriction goal renders like the type assertion it checks:
         % le_type_check('this payment', payment) -> "this payment is a payment".
         maybe_transform_value(KBmodule, Arg, ArgI),
-        le_i18n:indefinite_isa_words(Type, IsaWords),
+        isa_words(KBmodule, Type, IsaWords),
         flatten([ArgI, IsaWords, Type], WordsAndVars)
     ;   compound(Head), Head =.. [Op, [each, Var], AggGoal, [Result]],
         memberchk(Op, [sum, count, min, max, average, list]) ->
@@ -2815,14 +2829,106 @@ item_to_instance(KBmodule, Head, WordsAndVars) :-
         copula_render_word(Cop),
         flatten([GlobalName, Cop, ValueI], WordsAndVars)
     ;   copy_term(Head, HeadCopy),
-        (   (KBmodule:le_dict(dict([Functor|Args], NTs, WordsAndVars0, _, _, _, _)) ; KBmodule:le_dict(dict([Functor|Args], NTs, WordsAndVars0, _)) ; KBmodule:le_dict(dict([Functor|Args], NTs, WordsAndVars0))), HeadCopy =.. [Functor|Args],
+        (   (KBmodule:le_dict(dict([Functor|Args], NTs, WordsAndVars0, _, _, _, _)) ; KBmodule:le_dict(dict([Functor|Args], NTs, WordsAndVars0, _)) ; KBmodule:le_dict(dict([Functor|Args], NTs, WordsAndVars0))),
+            genitive_marks(KBmodule, Functor, Args, WordsAndVars0, Marks),
+            HeadCopy =.. [Functor|Args],
             check_types(NTs)
         ->  maplist(maybe_transform_value(KBmodule), WordsAndVars0, WordsAndVars1),
-            maplist(fill_variable_name(NTs), WordsAndVars1, WordsAndVars2),
+            maplist(fill_variable_name(NTs), WordsAndVars1, WordsAndVars2a),
+            genitive_names(Marks, WordsAndVars2a, WordsAndVars2),
             flatten(WordsAndVars2, WordsAndVars)
         ;   builtin_goal_string(Head, Str) -> WordsAndVars = [Str]
         ;   term_string(Head, Str), WordsAndVars = [Str]
         )
+    ).
+
+%!  type_gender(+KB, +Type, -Gender) is det.
+%
+%   The grammatical gender of a type (m or f), for an article the system
+%   writes before it: the gender of the article the templates of KB give
+%   the type ("*uma pessoa*": f; i18n/writer_words.csv,
+%   `feminine_articles`), else the guess from the noun's ending
+%   (le_writer:gender/2).
+type_gender(KB, Type, G) :-
+    (   atom(KB), KB \== none,
+        catch(current_predicate(KB:le_type_article/2), _, fail),
+        KB:le_type_article(Type, Art)
+    ->  (   le_writer:writer_word(feminine_articles, Fs), Fs \== '',
+            atomic_list_concat(FL, '|', Fs),
+            downcase_atom(Art, A), memberchk(A, FL)
+        ->  G = f
+        ;   G = m
+        )
+    ;   le_writer:gender(Type, G)
+    ).
+
+%!  isa_words(+KB, +Type, -Words) is det.
+%
+%   "is a" before Type, with the article of Type's gender: "es una
+%   persona", not "es un persona" (the synonym of `is_a` whose last word is
+%   that article).
+isa_words(KB, Type, Words) :-
+    le_i18n:le_active_language(Lang),
+    (   Lang \== en,
+        catch(type_article(KB, indefinite, Type, Art), _, fail),
+        le_i18n:kw_synonym_words(is_a, Words), last(Words, Art)
+    ->  true
+    ;   le_i18n:indefinite_isa_words(Type, Words)
+    ).
+
+%!  type_article(+KB, +Kind, +Type, -Article) is det.
+%
+%   The indefinite (Kind = indefinite) or definite (Kind = definite)
+%   article of Type, in the gender of type_gender/3.
+type_article(KB, Kind, Type, Art) :-
+    le_i18n:le_active_language(Lang),
+    (   Lang == en
+    ->  (   Kind == definite -> Art = the
+        ;   le_i18n:indefinite_isa_words(Type, [_|[Art|_]]) -> true
+        ;   Art = a
+        )
+    ;   type_gender(KB, Type, G),
+        atomic_list_concat([Kind, '_', G], Key),
+        le_writer:writer_word(Key, Art)
+    ).
+
+%!  genitive_marks(+KB, +Functor, +Args, +WV, -Marks) is det.
+%!  genitive_names(+Marks, +WV0, -WV) is det.
+%
+%   A name in a place of a template written as a genitive (le_grammar:
+%   record_genitive_slots/2) is written after the language's genitive
+%   preposition: "Harry ist der Vater von John", which the parser reads
+%   back, not "der Vater John". A value with its own article ("der
+%   Person"), a number or a date is written as it is. Marks has one element
+%   for each element of the template's words: the preposition where the
+%   place is a genitive, else `-`. (Marks = none: the template has none.)
+genitive_marks(KB, Functor, Args, WV, Marks) :-
+    (   catch(current_predicate(KB:le_genitive_slot/2), _, fail),
+        KB:le_genitive_slot(Functor, _),
+        le_i18n:le_active_language(Lang),
+        catch(le_i18n:language_param(Lang, genitive_preposition, [Prep|_]), _, fail)
+    ->  maplist(genitive_mark(KB, Functor, Args, Prep), WV, Marks)
+    ;   Marks = none
+    ).
+
+genitive_mark(KB, Functor, Args, Prep, W, Mark) :-
+    (   var(W), nth1(N, Args, A), A == W, KB:le_genitive_slot(Functor, N)
+    ->  Mark = Prep
+    ;   Mark = (-)
+    ).
+
+genitive_names(none, WV, WV) :- !.
+genitive_names(Marks, WV0, WV) :-
+    maplist(genitive_name, Marks, WV0, WV).
+
+genitive_name(Mark, W1, W) :-
+    (   Mark \== (-),
+        atom(W1), \+ atom_number(W1, _),
+        atomic_list_concat([First|_], ' ', W1),
+        \+ le_i18n:class_member(article, First),
+        \+ ( sub_atom(First, 0, 1, _, C), char_type(C, digit) )
+    ->  W = [Mark, W1]
+    ;   W = W1
     ).
 
 %!  aggregate_words(+KB, +Op, +Var, +Goal, +Result, -Words) is det.
@@ -2833,27 +2939,53 @@ item_to_instance(KBmodule, Head, WordsAndVars) :-
 aggregate_words(KBmodule, Op, Var, Goal, Result, Words) :-
     copy_term(Var-Goal-Result, VarC-GoalC-ResultC),
     extract_name(VarC, VarName),
-    variable_reference(VarName, VarRef),
+    variable_reference(KBmodule, VarName, VarRef),
     (   VarC = var(_, V), var(V) -> V = '$le_var_name'(VarRef)
     ;   var(VarC) -> VarC = '$le_var_name'(VarRef)
     ;   true
     ),
     (   ResultC = var(RName, RV)
-    ->  ( var(RV) -> variable_reference(RName, ResultI) ; maybe_transform_value(KBmodule, RV, ResultI) )
+    ->  ( var(RV) -> variable_reference(KBmodule, RName, ResultI) ; maybe_transform_value(KBmodule, RV, ResultI) )
     ;   maybe_transform_value(KBmodule, ResultC, ResultI)
     ),
-    aggregate_render_words(Op, OpWords),
-    ( le_i18n:kw_main_words(such_that, SuchThat) -> true ; SuchThat = [such, that] ),
+    (   atom(VarName), noun_name(VarName), type_gender(KBmodule, VarName, f)
+    ->  G = f
+    ;   G = m
+    ),
+    aggregate_render_words(Op, G, OpWords),
+    (   atom_concat(such_that_, G, STKey), le_writer:writer_word(STKey, STA)
+    ->  atomic_list_concat(SuchThat, ' ', STA)
+    ;   le_i18n:kw_main_words(such_that, SuchThat) -> true
+    ;   SuchThat = [such, that]
+    ),
     ( item_to_instance(KBmodule, GoalC, GoalLE) -> true ; GoalLE = [] ),
     flatten([ResultI, OpWords, VarName, SuchThat, GoalLE], Words).
 
 %   How a sentence refers to a variable: by its name if the name is a
-%   capitalised one ("I", "N"), else as "the <name>" ("the amount").
+%   capitalised one ("I", "N"), else as "the <name>" ("the amount"), with
+%   the article of the name's gender (type_gender/3: "la persona", "die
+%   Person"). In a language that writes nouns with a capital (German,
+%   languages.csv `sentence_capitals`) a name is a variable's own only when
+%   it has capitals only.
 variable_reference(Name, Ref) :-
-    (   atom(Name), sub_atom(Name, 0, 1, _, C), char_type(C, lower(_))
-    ->  ( le_i18n:class_words(definite_article, [The|_]) -> true ; The = the ),
+    variable_reference(none, Name, Ref).
+
+variable_reference(KB, Name, Ref) :-
+    (   atom(Name), noun_name(Name)
+    ->  (   catch(type_article(KB, definite, Name, The), _, fail) -> true
+        ;   le_i18n:class_words(definite_article, [The|_]) -> true
+        ;   The = the
+        ),
         atomic_list_concat([The, Name], ' ', Ref)
     ;   Ref = Name
+    ).
+
+noun_name(Name) :-
+    sub_atom(Name, 0, 1, _, C),
+    (   char_type(C, lower(_)) -> true
+    ;   le_i18n:le_active_language(Lang),
+        catch(le_i18n:language_param(Lang, sentence_capitals, true), _, fail),
+        atom_codes(Name, Cs), member(X, Cs), code_type(X, lower(_)), !
     ).
 
 %!  flip_changes_words(+KB, +Changes, -Words) is det.
@@ -3507,6 +3639,13 @@ is_system_predicate(le_fact_image/3).
 % Per-template image addition (no-variable templates only), keyed by functor;
 % the Bento Box falls back to it when a fact carries no image of its own.
 is_system_predicate(le_template_image/2).
+% A place of a template written as a genitive after a noun ("der Vater
+% *einer Person*"): a name there is written with `von` (le_grammar:
+% record_genitive_slots/2).
+is_system_predicate(le_genitive_slot/2).
+% The article of each type in the templates (le_grammar:record_type_articles/1),
+% for the gender of the type (type_gender/3).
+is_system_predicate(le_type_article/2).
 % Include bookkeeping (see fetch_resources/3 and load_prolog_resource/4).
 is_system_predicate(le_included_resource/3).
 is_system_predicate(le_included_scenarios/3).
@@ -3822,6 +3961,14 @@ same_article_word(W0, W) :-
         ;   le_writer:writer_word(Key, _, A1)
         ),
         downcase_atom(A1, A)
+    ->  W = "#article"
+    ;   %  the preposition of a genitive (languages.csv,
+        %  `genitive_preposition`: German "von") is read as an article is:
+        %  an answer writes "der Vater von John", which an expected answer
+        %  written before 8 December 2026 gave as "der Vater John"
+        catch(le_i18n:le_active_language(L), _, fail),
+        catch(le_i18n:language_param(L, genitive_preposition, Preps), _, fail),
+        memberchk(A, Preps)
     ->  W = "#article"
     ;   W = W0
     ).

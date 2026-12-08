@@ -16,8 +16,7 @@ geprüft, und es gibt erst wenige Beispielprogramme. Die Sprache deckt den ganze
 von Logical English ab; einige Sprachmittel funktionieren auf Deutsch noch nicht. Jeder
 betroffene Abschnitt sagt das an seiner Stelle. Die Fälle sind die in englischer
 Sprache geschriebenen Ressourcen, also die Bibliotheken, die Ontologien und das
-Präjudizienmuster (§14, §14.2, §14.6, §17.8), der Leseschritt des Faktenhintergrunds
-(§14.5) und das Zeichen `#` als Kommentar (§10).
+Präjudizienmuster (§14, §14.2, §14.6, §17.8) und das Zeichen `#` als Kommentar (§10).
 
 Die Abschnitte tragen dieselben Nummern wie in der englischen Referenz,
 [language.md](language.md), damit ein Verweis mit „§“ in einer Meldung der Prüfung für
@@ -906,11 +905,10 @@ Ein Aggregat berechnet einen Wert aus der vollständigen Menge der Antworten.
 - **Form:** `<Ergebnisvariable> ist die <Operator> von jedem <Variable>, so dass <Ziel>`
   (statt `von jedem` auch `von jeder`; statt `so dass` auch `sodass` oder
   `für die gilt, dass`). Der Artikel vor dem Operator darf `die`, `der` oder `das` sein.
-- **Wortstellung:** Die Aggregatbedingung selbst steht **in der Stellung der Vorlage**,
-  mit `ist` an zweiter Stelle, auch nach `und` oder `wenn`; die Bedingungen nach
-  `so dass` stehen mit dem Verb am Ende. Mit dem Verb am Ende
-  (`und der Betrag die Summe von jedem Teilbetrag ist, so dass …`) liest das System die
-  Bedingung nicht als Aggregat und gibt **ohne Meldung keine Antwort**.
+- **Wortstellung:** Die Aggregatbedingung steht in der Stellung der Vorlage, mit `ist`
+  an zweiter Stelle, oder mit dem Verb am Ende
+  (`und der Betrag die Summe von jedem Teilbetrag ist, so dass …`); die Bedingungen nach
+  `so dass` stehen mit dem Verb am Ende.
 - **Beispiel:**
   ```le
   Eine Person zahlt insgesamt einen Betrag,
@@ -1225,7 +1223,7 @@ Eine Vorlage kann einen ganzen Satz als Argument nehmen.
   Allaussage ein oder setzt eine Aussage hinein.
 
 Eine Erklärung zeigt den Satz nach `dass` in der Stellung der Vorlage, ohne Komma:
-`Alice erklärt dass Harry ist der Vater John` (§18.14).
+`Alice erklärt dass Harry ist der Vater von John` (§18.14).
 
 ## 12. Tests und Erwartungen
 Ein Szenario kann die Antworten nennen, die eine Abfrage geben muss; der Testlauf prüft
@@ -1241,9 +1239,9 @@ sie.
   `<Abfragename> erwartet die Änderungen [["hinzufügen: <Fakt>"], ["entfernen: <Fakt>"]].`
 - **Wie man eine erwartete Antwort schreibt.** Genau so, wie die Antwort erscheint, mit
   den Eigenheiten von §18.14: das Datum mit dem Jahr zuerst, Zahlen ohne Tausenderpunkte
-  und mit Dezimalkomma, ohne `von` vor einem Namen in einer Genitiv-Leerstelle, ohne
-  Komma vor `dass`. Eine erwartete Antwort mit Tausenderpunkten (`1.750.000`) besteht
-  den Test nicht. Die Schreibung `von`/`vom` vor einer Zahl gleicht das System selbst an.
+  und mit Dezimalkomma, ohne Komma vor `dass`. Eine erwartete Antwort mit
+  Tausenderpunkten (`1.750.000`) besteht den Test nicht. Die Schreibung `von`/`vom` vor
+  einer Zahl gleicht das System selbst an.
 - **Wann die Tests laufen:** Der Testlauf (`runTests`, `runTestsFor/2`, im Editor
   **Sonstiges → Tests des Programms ausführen…**) führt alle Erwartungen aus. Auch die
   Prüfung beim Laden eines Programms führt sie aus, in begrenzter Zeit (die
@@ -1478,13 +1476,12 @@ Hintergrundprogramm. Widersprechen sich Fakten, ist ein Fakt des Textes stärker
 Fakt einer Hintergrundregel, und zwei verschiedene Werte einer Vorlage mit einem Wert
 werden zu Alternativen, aus denen das System mehrere Szenarien bildet.
 
-**Nicht verfügbar in Logischem Deutsch:** der Leseschritt. Das System liest und prüft den
-Abschnitt (die Warnungen unten erscheinen auf Deutsch), und ein Hintergrundprogramm in
-Logischem Deutsch lässt sich laden und testen. Der Schritt, der die notierten Fakten durch
-die Hintergrundprogramme schickt, baut aber eine englische Szenarioüberschrift
-(`scenario … is:`) und scheitert an einem deutschen Programm mit dem Fehler
-`unknown_section`. Die funktionierenden Beispiele sind englisch, in
-`examples/moreExamples/language/includes/facts_background/`.
+Das System liest und prüft den Abschnitt (die Warnungen unten erscheinen auf Deutsch),
+und ein Hintergrundprogramm in Logischem Deutsch lässt sich laden und testen. Auch der
+Leseschritt funktioniert auf Deutsch: Er schickt die notierten Fakten unter einer
+deutschen Szenarioüberschrift (`Szenario … ist:`) durch die Hintergrundprogramme
+(`die Art von Artikel1 ist Hemd, gemäß Hinter, …`). Die vollständigen Beispiele sind
+englisch, in `examples/moreExamples/language/includes/facts_background/`.
 
 **Die Prüfung** zeigt diese Warnungen an der Zeile des Abschnitts:
 
@@ -2198,12 +2195,10 @@ Die Vorlagen sind:
   (die Begründung schreibt der Dienst, hier der englische Ersatz). Ein Beweis mit `gemäß`
   (§17.5) nimmt die Antwort nur unter `gemäß Dienst abgleicher` an, oder unter einem
   Bereich, nach dem der Dienst zulässig ist.
-- **Wortstellung.** Steht die Frage an den Dienst als Bedingung mit dem Verb am Ende und
-  enthält sie eine Liste in eckigen Klammern
+- **Wortstellung.** Die Frage an den Dienst darf als Bedingung mit dem Verb am Ende
+  stehen, auch mit einer Liste in eckigen Klammern
   (`und die beste Übereinstimmung von dem Text unter [obst, fahrzeug] die Kategorie ist`),
-  gibt das System **ohne Meldung keine Antwort**. In der Stellung der Vorlage
-  (`und die beste Übereinstimmung von dem Text unter [obst, fahrzeug, werkzeug] ist die Kategorie`)
-  oder mit der Liste in einer Variablen funktioniert die Bedingung (§18.15).
+  oder in der Stellung der Vorlage (§18.15).
 - **Ein Dienst, den das System nicht erreicht:** Gibt es keine früher aufbewahrte Antwort,
   wird die Frage zur Unbekannten; die Abfrage antwortet weiter, mit dieser Bedingung.
 - **Die Antworten als Fakten schreiben:**
@@ -2503,10 +2498,9 @@ Fälle, die ein Programm zulässt, ohne Szenario. Die Sätze nach `bewirken, das
   `le_cases_seconds` (60 Sekunden), `le_cases_max_negation_proofs` (40) und
   `le_cases_max_denials` (64).
 - **Die Wörter der Antwort.** Eine Antwort der Fallsuche beschreibt die Individuen mit
-  Artikeln, die das System nicht nach dem Genus beugt, und schreibt „von“ vor einer Zahl
-  als „vom“: `Fall 1 vom 1: ein Person ist ansässig und der Person hat ein geringes
-  Einkommen und es ist nicht der Fall dass der Person erhält andere Leistungen; abgedeckt
-  durch Szenario s` (§18.14).
+  dem Artikel, den die Vorlagen ihrem Typ geben:
+  `Fall 1 von 1: eine Person ist ansässig und die Person hat ein geringes Einkommen;
+  abgedeckt durch Szenario rui` (§18.14).
 - **Ohne geschriebene Abfrage:** Wie jeden Abfragerumpf kann man eine Fallsuche auch in
   das Feld für eigene Abfragen des Editors tippen.
 
@@ -2592,12 +2586,6 @@ Auch die Systemvorlagen (§7) stehen in einem Nebensatz mit dem Verb am Ende:
 `wenn das Minimum von dem Betrag und dem zweiten Betrag der dritte Betrag ist`.
 
 **Grenzen.**
-- Eine **Aggregatbedingung** steht in der Stellung der Vorlage:
-  `und der Betrag ist die Summe von jedem Teilbetrag, so dass …` (§5). Mit dem Verb am
-  Ende gibt die Regel ohne Meldung keine Antwort.
-- Eine Bedingung mit einer **Liste in eckigen Klammern** steht ebenfalls in der Stellung
-  der Vorlage, oder die Liste steht in einer Variablen (§17.6). Mit dem Verb am Ende gibt
-  die Regel ohne Meldung keine Antwort.
 - Eine Abfrage und ein Fakt stehen in der Stellung der Vorlage.
 
 ### 18.3 Trennbare Verben
@@ -2801,8 +2789,6 @@ Mit `die Bestellung von Kunz ist wirksam.`, `Kunz schuldet 1.250,50.`,
   Eimers` ist für das System `Eimers`, nicht der Name `der Eimer`. In einer
   Genitiv-Leerstelle verwendet man Namen ohne Artikel, mit `von` (`der Verwendungszweck
   von Posten 74`).
-- Antworten und Erklärungen lassen das `von` vor einem Namen in einer Genitiv-Leerstelle
-  weg (§18.14).
 
 ### 18.12 Kurzformen: `am`, `im`, `zum` …
 **Form.** `am`, `im`, `zum`, `zur`, `vom`, `beim`, `ins` und `ans` stehen für `an dem`,
@@ -2812,8 +2798,9 @@ Mit `die Bestellung von Kunz ist wirksam.`, `Kunz schuldet 1.250,50.`,
 Regel und zu `am 09.10.2021` in einem Fakt. Vor einer Zahl oder einem Datum steht die
 Kurzform nur für die Präposition (`am 2021-10-09` ist `an 2021-10-09`;
 `value_contractions`). Eine Antwort schreibt dort wieder die Kurzform:
-`John erwirbt am 2021-10-09 die britische Staatsangehörigkeit`. Das gilt für jede
-Präposition der Liste, also auch für `von` vor einer Zahl (§18.14).
+`John erwirbt am 2021-10-09 die britische Staatsangehörigkeit`. Das gilt nur vor einem
+Datum: Vor einer Zahl schreibt eine Antwort die Präposition allein
+(`Alice hat ein Gehalt von 1250000`).
 
 ### 18.13 Zahlen und Daten
 **Form.**
@@ -2853,20 +2840,16 @@ Antwort genau so.
 | Eigenheit | Programm | Antwort oder Erklärung |
 |---|---|---|
 | Jeder Satz in der Stellung der Vorlage, auch eine Bedingung | `wenn Herr Adler Bello hält` | `Herr Adler hält Bello` |
-| Ein Satz nach `dass` in der Stellung der Vorlage, ohne Komma | `Alice erklärt, dass Harry der Vater von John ist.` | `Alice erklärt dass Harry ist der Vater John` |
+| Ein Satz nach `dass` in der Stellung der Vorlage, ohne Komma | `Alice erklärt, dass Harry der Vater von John ist.` | `Alice erklärt dass Harry ist der Vater von John` |
 | Eine verneinte Bedingung einer Abfrage ebenso | `und es ist nicht der Fall, dass die Person traurig ist` | `… und es ist nicht der Fall dass Anna ist traurig` |
-| `von` vor einem Namen in einer Genitiv-Leerstelle fehlt | `das Einkommen von Carla ist 30.000.` | `das Einkommen Carla ist 30000` |
-| `von` vor einer Zahl wird `vom` | `Alice hat ein Gehalt von 1.250.000.` | `Alice hat ein Gehalt vom 1250000` |
-| Zahlen ohne Tausenderpunkte, mit Dezimalkomma | `Bob hat einen Bonus von 10.000,50.` | `Bob hat eine Gesamtvergütung vom 100000,5` |
+| Zahlen ohne Tausenderpunkte, mit Dezimalkomma | `Bob hat einen Bonus von 10.000,50.` | `Bob hat eine Gesamtvergütung von 100000,5` |
 | Daten mit dem Jahr zuerst, mit Kurzform | `John wurde am 09.10.2021 … geboren.` | `John wurde am 2021-10-09 … geboren` |
 | Rechenschritte einer Erklärung mit Dezimalpunkt | `der Betrag = der Grundbetrag + der Bonusbetrag` | `100000,5 = 90000+10000.5` |
-| Fallsuche: Artikel nicht nach Genus gebeugt | `welche Fälle bewirken, dass eine Person Mietzuschuss erhält` | `Fall 1 vom 1: ein Person ist ansässig und der Person hat …` |
 
 In einer Erwartung:
-- schreibt man eine Antwort mit Genitiv-Leerstelle ohne `von`
-  (`"das Einkommen Carla ist 30000"`); mit `von` besteht der Test nicht;
-- ist `von` oder `vom` vor einer Zahl gleich: Das System gleicht die Erwartung an
-  (`"Alice hat eine Gesamtvergütung von 1750000"` besteht);
+- ist eine Antwort mit Genitiv-Leerstelle mit oder ohne `von` gleich
+  (`"das Einkommen von Carla ist 30000"` und `"das Einkommen Carla ist 30000"`
+  bestehen);
 - schreibt man Zahlen ohne Tausenderpunkte: `"… von 1.750.000"` besteht nicht;
 - schreibt man Daten mit dem Jahr zuerst.
 
@@ -2895,7 +2878,5 @@ fehlgeschlagener Test.
 | Ein Plural: `Anna und Bert sind volljährig.` | Fehler `missing_template` | Ein Fakt pro Individuum |
 | Ein Punkt nach einer Ordnungszahl: `das 18. Lebensjahr` | Der Satz endet am Punkt; Fehler `missing_template` | `das achtzehnte Lebensjahr` |
 | Eine Zahl `1.5`, `1 000`, `1.250,50 €`; ein Datum `2. März 2026` | Ein Name; Warnung `name_like_number` | `1,5`, `1.000`, `1.250,50` (Einheit in der Vorlage), `02.03.2026` |
-| Eine Aggregatbedingung mit dem Verb am Ende | **Keine Meldung**; keine Antwort | Die Stellung der Vorlage (§5) |
-| Eine Bedingung mit einer Liste in eckigen Klammern und dem Verb am Ende | **Keine Meldung**; keine Antwort | Die Stellung der Vorlage, oder die Liste in einer Variablen (§17.6) |
 | Eine englische Ressource oder Bibliothek | Fehler `unknown_section` in der Ressource | Eine eigene Ressource in Logischem Deutsch (§14, §14.2) |
 | Ein Komma vor `wer` oder `die` in einem Satz einer Ansicht | Fehler `view_unknown_sentence` | Ohne Komma (§17.10) |

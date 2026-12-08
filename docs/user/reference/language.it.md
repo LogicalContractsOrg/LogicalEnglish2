@@ -14,9 +14,9 @@ L'Italiano Logico è per ora una **bozza** (`i18n/languages.csv`): le parole chi
 state tradotte prima da una macchina e sono ancora in revisione, e gli esempi in
 italiano sono pochi (`examples/it/`). Alcune costruzioni non funzionano ancora in
 italiano; ogni sezione interessata lo dice in una frase, nella forma «Non ancora
-disponibile in Italiano Logico: …». Sono il fatto sconosciuto (§3), le risorse scritte
+disponibile in Italiano Logico: …». Sono le risorse scritte
 in inglese, cioè le librerie, le ontologie e la libreria dei precedenti (§14, §14.2,
-§14.6, §17.8), e il passo di lettura del contesto dei fatti (§14.5).
+§14.6, §17.8).
 
 Le sezioni hanno gli stessi numeri di quelle del riferimento inglese,
 [language.md](language.md): un rimando «§» in un messaggio del verificatore vale per
@@ -697,13 +697,10 @@ Si vedano, in inglese, `examples/moreExamples/language/memoization/`
 - **Regola:** un'affermazione con una conclusione e delle condizioni.
   - `Conclusione se Condizioni.`
   - `una persona è idonea se la persona è cittadina.`
-- **Fatto sconosciuto:** in inglese, `it is unknown whether <frase>.` dice che una
-  frase di un modello è sconosciuta. Non ancora disponibile in Italiano Logico: la
-  forma `è sconosciuto se <frase>.` non funziona, perché `se` è anche la parola delle
-  regole. Nella base di conoscenza il sistema legge la riga come una regola con la
-  conclusione `è sconosciuto` e segnala l'errore `missing_template`; in uno scenario
-  accetta la riga ma non la applica. Perché una frase possa essere assunta, si marca il
-  modello con `; assumibile` (§2.1.4).
+- **Fatto sconosciuto:** `è sconosciuto se <frase>.` dice che una frase di un modello
+  è sconosciuta (in inglese, `it is unknown whether <frase>.`). Il sistema legge questa
+  forma prima di cercare una regola, quindi il `se` non la rende una regola.
+  - `è sconosciuto se ana è residente.`
 - **Fatto negato:** in uno `scenario`, l'affermazione che una frase di un modello *non*
   è vera: `non è il caso che` (o `non risulta che`), seguito dalla frase.
   - `non è il caso che l'acquedotto di valle è fuori dalla classe dei gestori idrici.`
@@ -952,11 +949,9 @@ Un aggregato calcola un valore da un insieme completo di risposte.
   dà un avviso per la prima forma (`unbound_aggregate_variable`).
 - **Risposte e spiegazioni** mostrano un aggregato come una frase, con il valore
   trovato e le condizioni. Quando un nome indica la cosa che l'aggregato conta o somma,
-  la frase usa `il <nome>` in quelle condizioni. In italiano l'articolo di questa frase
-  non è ancora accordato: l'interrogazione
-  `N è il conteggio di ogni persona tale che la persona è felice` risponde
-  `2 è la conteggio di ogni persona tale che gli persona è felice`. Un test che attende
-  la frase corretta (§12) fallisce; il numero è giusto.
+  la frase usa `il <nome>` in quelle condizioni, con l'articolo accordato:
+  l'interrogazione `N è il conteggio di ogni persona tale che la persona è felice`
+  risponde `2 è il conteggio di ogni persona tale che la persona è felice`.
 
 ## 6. Variabili e costanti
 - **Variabili:**
@@ -1669,10 +1664,9 @@ cambiano il ragionatore.
 
 Il sistema legge e controlla la sezione in italiano (gli avvisi qui sopra compaiono), e
 un programma di contesto in italiano si carica e si mette alla prova come qualunque
-altro. Non ancora disponibile in Italiano Logico: il passo di lettura. Applicato a fatti
-annotati in italiano non restituisce alcun fatto, perché `le_background.pl` vi aggiunge
-un'intestazione di scenario inglese (`scenario … is:`) che il programma italiano non
-legge. Gli esempi funzionanti sono in inglese, in
+altro, e il passo di lettura funziona anche in italiano: lo scenario che
+`le_background.pl` aggiunge ha l'intestazione nella lingua del programma (`scenario …
+è:`). Gli esempi completi sono in inglese, in
 `examples/moreExamples/language/includes/facts_background/`.
 
 ### 14.6 Ontologie pubblicate (`examples/ontologies/`)
@@ -2420,7 +2414,7 @@ leggere un'interrogazione che **fallisce**:
   `l'interrogazione fallisce alla sezione applicabilità` (la risposta stampata scioglie
   le contrazioni: `lo interrogazione fallisce a la sezione applicabilità`, §18).
 - **La spiegazione di un fallimento comincia con l'elenco delle sezioni:**
-  `elenco delle sezioni: applicabilità fallita, questione non raggiunta, rimedio non raggiunta`
+  `elenco delle sezioni: applicabilità: non vale, questione: da esaminare, rimedio: da esaminare`
   (le parole sono quelle di `i18n/messages.csv`). Questo non cambia nulla in un
   programma che non usa i nomi riservati.
 
@@ -2907,9 +2901,7 @@ programma permette, senza scenario.
   copre è un caso che i test del programma non hanno mai provato. Per elencare i casi in
   cui G fallisce, si chiede `non è il caso che G`. Con le regole del §17.7 la prima
   interrogazione risponde, nell'ortografia attuale del sistema:
-  `caso 1 di 1: un persona è residente e il persona ha un reddito basso e non è il caso che il persona riceve altri sussidi; nessuno scenario lo copre`.
-  Gli articoli davanti al tipo (`un persona`, `il persona`) non sono ancora accordati in
-  italiano.
+  `caso 1 di 1: una persona è residente e la persona ha un reddito basso e non è il caso che la persona riceve altri sussidi; nessuno scenario lo copre`.
 - **`c'è un caso in cui G`** (o `può essere il caso che G`) cerca un caso che violi una
   proprietà. G si scrive come la situazione che non deve mai verificarsi. Ogni risposta è
   un caso in cui la situazione si verifica. Quando non c'è, l'unica risposta lo dice, e
@@ -3027,9 +3019,7 @@ Limiti misurati:
 - una spiegazione elide `di` davanti a una vocale anche dove l'italiano non lo fa:
   `il reddito d'anna è 20000`, `la migliore corrispondenza d'a red bicycle …`;
 - le frasi delle indicazioni nelle spiegazioni usano `stando a` e `a il`
-  (`stando a il perito, … a il pagina 3`), e le frasi degli aggregati e delle ricerche di
-  casi non accordano l'articolo (`la conteggio`, `gli persona`, `un persona`; §5,
-  §17.11).
+  (`stando a il perito, … a il pagina 3`).
 
 ### 18.2 Genere e numero delle parole fisse
 Le parole fisse di un modello non si accordano al nome che riempie lo spazio. Nel

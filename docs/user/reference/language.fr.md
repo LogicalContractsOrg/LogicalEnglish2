@@ -16,7 +16,7 @@ la langue, et les suites de tests du système exécutent régulièrement des pro
 et l'exemple réglementaire `examples/regulatory/fr_reglement_ia/`). Quelques
 constructions ne fonctionnent pas encore en français ; chaque section concernée le dit
 en une phrase, sous la forme « Pas encore disponible en Français Logique : … ». Ce sont
-le fait inconnu (§3), les ressources écrites dans une autre langue, dont les
+les ressources écrites dans une autre langue, dont les
 bibliothèques et les ontologies (§14, §14.2, §14.6, §17.8), et le commentaire `#` placé avant la première phrase
 (§10).
 
@@ -640,11 +640,10 @@ répond `Anne est un ancêtre de Carla` et `Bruno est un ancêtre de Carla`. Voi
   `une personne a droit à un préavis si la personne travaille pour une entreprise.`
   Chaque condition peut commencer une nouvelle ligne ; les suivantes commencent par
   `et` ou `ou` (§4).
-- **Fait inconnu.** Pas encore disponible en Français Logique : la forme
-  `il est inconnu si <phrase>.` (en anglais `it is unknown whether …`) est lue comme
-  une règle, parce que `si` est aussi le mot de la condition, et le scénario ne
-  déclare rien. Pour qu'une réponse dépende d'une phrase non prouvée, marquez son
-  modèle `; supposable` (§2.1.4).
+- **Fait inconnu** : `il est inconnu si <phrase>.` (en anglais `it is unknown whether
+  …`) dit qu'une phrase d'un modèle est inconnue. Le système lit cette forme avant de
+  chercher une règle : le `si` n'en fait pas une règle.
+  `il est inconnu si ana est résidente.`
 - **Fait nié** : dans une section `scénario`, un énoncé qui dit qu'une phrase n'est
   *pas* vraie : `il n'est pas vrai que`, suivi de la phrase.
   ```le
@@ -2165,7 +2164,7 @@ lire une requête qui **échoue** :
   `Bob a un faible revenu.`), cette requête répond `la requête échoue à applicabilité`,
   quand la requête de l'aide est la première du programme.
 - **L'explication d'un échec commence par l'état des sections** :
-  `état des sections : applicabilité : satisfaite, question : échec, conséquences : non examinée`.
+  `état des sections : applicabilité : succès, question : échec, conséquences : sans examen`.
   Cela ne change rien à un programme qui n'emploie pas les noms réservés.
 
 Voir `examples/regulatory/sections_benefit.le` (en anglais).
@@ -2571,10 +2570,9 @@ permet, sans scénario.
   programme qui le remplissent, ou dit qu'aucun ne le couvre ; un cas qu'aucun scénario
   ne couvre est un cas que les tests du programme n'ont jamais essayé. Sur le
   programme du §17.7, la seconde réponse est
-  `cas 2 sur 2 : un personne travaille à temps partiel et le personne a un faible revenu et il ne est pas vrai que le personne est inéligible ; aucun scénario ne le couvre`.
-  Les articles de ces descriptions sont toujours au masculin (`un personne`,
-  `le personne`) et les formes ne sont pas élidées : c'est un défaut d'affichage connu
-  (§18.2). Pour lister les cas où G échoue, demandez `il n'est pas vrai que G`.
+  `cas 2 sur 2 : une personne travaille à temps partiel et la personne a un faible revenu et il ne est pas vrai que la personne est inéligible ; aucun scénario ne le couvre`.
+  Les articles de ces descriptions ont le genre que les modèles donnent au type, mais
+  les formes ne sont pas élidées : c'est un défaut d'affichage connu (§18.2). Pour lister les cas où G échoue, demandez `il n'est pas vrai que G`.
 - **`il y a un cas où G`** (aussi `peut-il être vrai que G`) cherche un cas qui viole
   une propriété. Écrivez G comme la situation qui ne doit jamais se produire. Chaque
   réponse est un cas où elle se produit. Quand il n'y en a pas, l'unique réponse le dit,
@@ -2650,11 +2648,9 @@ comme `si il` et `s'ils` comme `si ils`. Avec le modèle
 `la personne naît au Royaume-Uni à la date` remplit le trou du lieu avec
 `le Royaume-Uni`.
 
-`des` n'est pas lu comme `de les`, parce que c'est aussi l'article indéfini pluriel :
-avec le modèle `*une personne* est propriétaire de *un animal*`, le fait
-`Ann est propriétaire des chats.` ne correspond à aucun modèle, et le vérificateur
-signale un modèle manquant. Donnez un nom sans article (`Ann est propriétaire de
-Minou`), ou écrivez `de les chats`.
+Le système lit aussi `des` comme `de les` : avec le modèle
+`*une personne* est propriétaire de *un animal*`, le fait
+`Ann est propriétaire des chats.` remplit le trou de l'animal avec `les chats`.
 
 **Ce qui s'affiche.**
 - Les **explications** rétablissent les contractions et les élisions :
@@ -2666,8 +2662,7 @@ Minou`), ou écrivez `de les chats`.
 - Dans un **test**, la réponse attendue peut s'écrire sous l'une ou l'autre forme
   (§12) : `naissance attend les réponses ["Marie naît au Royaume-Uni à 2022-03-01"].`
   réussit.
-- Les **descriptions de cas** d'une recherche de cas (§17.11) mettent l'article au
-  masculin, quel que soit le genre du type (`un personne`, `le personne`), sans
+- Les **descriptions de cas** d'une recherche de cas (§17.11) s'affichent sans
   élision.
 
 Pour que les réponses se lisent bien, rédigez les modèles de sorte qu'aucun trou dont

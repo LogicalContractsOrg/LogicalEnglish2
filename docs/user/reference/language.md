@@ -489,8 +489,11 @@ Important details:
   of a function is a rule.
 - **Arithmetic.** You can write the function as an operand of arithmetic (an
   operand is a value that `+`, `-`, `*`, `/` or `mod` operates on), as in most
-  programming languages: `the total is the price of a cup with capacity 200 ml + 5`.
-  You can write a constant (§2.3) in the same way. These rules apply:
+  programming languages, in a condition:
+  `the amount = the price of a cup with capacity 200 ml + 5`.
+  You can write a constant (§2.3) in the same way. A fact or the head of a rule does
+  not calculate: the fact `the total is the price of a cup with capacity 200 ml + 5.`
+  gives the answer `the total is 20+5`. These rules apply:
   - The operand is all the words and numbers up to the next operator, so the
     function operates first: `the double of the price of the cup + the fee` is the
     double of the price, plus the fee.
@@ -905,6 +908,7 @@ The system uses the **type** of a variable (§6.1) to reject values that are not
   an amount  in respect of a claim if the amount  is in respect of the claim.
   ```
   The fact `this payment is in respect of this claim`, together with `this payment is a payment`, matches **only** the first rule, because the head of the second rule asks for an `amount` and rejects `this payment`. The system checks the head of a rule in this way **only when the templates do not agree** about the type of a place. Here, the first argument is a `payment` in one template and an `amount` in the other template. When the templates agree, the type cannot distinguish one rule from the other, so the system does not check the head. A single `affiliate` template is an example: a `company` can correctly operate as an `affiliate`.
+  The two templates are still one predicate: only the head of a rule is checked. A condition or a query that tells the two kinds apart by the name alone, such as the query `which payment is in respect of which claim`, also matches the facts and conclusions about amounts, and the verifier warns about it (`homonym_templates`). The two bridge rules alone do not give this warning, because each conclusion names its kind.
 
 In an explanation, the system shows a type check as the statement that it checks, for example `this payment is a payment`.
 
@@ -961,7 +965,7 @@ same attitude.
 ## 7. Arithmetic and Comparisons
 - **Math:** `+`, `-`, `*`, `/`, `( )`, integer division `//` and remainder `mod` (`S = B // 3 + B mod 3`). Contract code that keeps a fixed number of decimals uses this arithmetic. (For example, contracts on Ethereum keep an amount as a whole number of a small unit: 1 ether is 10^18 wei.)
 - **Functions:** the arithmetic functions `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`, `sign` and `sqrt` each take one argument in brackets, as in `the result is the multiple * ceiling(the amount / the multiple)`. Prolog calculates them with `is/2` while the query runs.
-- **Constants and functions as operands:** the name of a constant (§2.3) and a function written without its last place (§2.4) can be operands, as in `the total is the price of a cup with capacity 200 ml + the fee`.
+- **Constants and functions as operands:** the name of a constant (§2.3) and a function written without its last place (§2.4) can be operands, as in the condition `the amount = the price of a cup with capacity 200 ml + the fee`.
 - **Comparison:** `=`, `>`, `<`, `>=`, `<=`, `==`, `!=` (`==` is `is equal to`, `!=` is `is different from`). A formula can be on **each side**: `N mod 3 = 2`, `2 = N mod 3`, `N mod 3 == 2` and `N mod 3 is equal to 2` all calculate `N mod 3` and compare the numbers. When one side has no value yet, `=` gives it the value of the other side, as in `R = N mod 3`. The system compares values that are not formulas (names, pieces of text, dates) exactly as they are written.
 - **Variable names in expressions:** in an arithmetic expression, the system takes a word as a variable only when the word is an **id**. An id is one capital letter, or a short word in capital letters (see §6.1), as in `ENT = ETI * ATR - TO`. A descriptive word in lower case or mixed case, such as `amount` or `exposure`, is part of a *type* and not a variable name, so in an expression it is not the same thing as a variable of the head of the rule. Use ids (for example `EXP`, `IAOR`, `A`) for variables in arithmetic.
 - **System Templates:**

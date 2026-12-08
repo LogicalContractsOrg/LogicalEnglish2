@@ -203,3 +203,229 @@ test(reset_language) :-
     le_i18n:set_le_language(default).
 
 :- end_tests(multilingual_gaps).
+
+% --- Gaps found by the authors of the tutorials and references (2026-12-08) --
+:- begin_tests(multilingual_gaps_references).
+
+:- use_module('../le_background').
+
+%   The program Text passes all its own tests, and there is at least one.
+ml_passes(Text) :-
+    tmp_file_stream(text, File0, S0), close(S0),
+    atom_concat(File0, '.le', File),
+    setup_call_cleanup(
+        ( open(File, write, S, [encoding(utf8)]), write(S, Text), close(S) ),
+        le_kbs:runTestsFor(File, test_file(_, Results)),
+        ( catch(delete_file(File), _, true), catch(delete_file(File0), _, true),
+          le_i18n:set_le_language(default) )),
+    Results \== [],
+    forall(member(R, Results), R = pass(_, _)).
+
+%   The literals of an explanation of query Q in scenario S of Text.
+ml_literals(Text, Q, S, Lits) :-
+    le_api:handle_explain(_{document: Text, theQuery: Q, scenario: S}, R),
+    le_i18n:set_le_language(default),
+    get_dict(results, R, Rs),
+    findall(L, ml_lit(Rs, L), Lits).
+
+ml_lit(N, L) :- is_dict(N), get_dict(literal, N, L).
+ml_lit(N, L) :- is_dict(N), get_dict(children, N, Cs), member(C, Cs), ml_lit(C, L).
+ml_lit(Ns, L) :- is_list(Ns), member(N, Ns), ml_lit(N, L).
+
+%   German: "von dem" is "vom" before a date only, not before a number.
+test(de_vom_only_before_a_date) :-
+    le_i18n:with_le_language(de,
+        le_writer:elide_text(de, "ein Gehalt von 1250000 an 2021-10-09 von 2021-01-01", T)),
+    T == "ein Gehalt von 1250000 am 2021-10-09 vom 2021-01-01".
+
+%   German: a name in a genitive place is written with "von"; an expected
+%   answer may still leave it out.
+test(de_genitive_von, [nondet]) :-
+    Text = "die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+*eine Person* ist der Vater *einer Person*.
+*eine Person* hat ein Gehalt von *einem Betrag*.
+
+die Wissensbasis k enthält:
+
+Szenario s ist:
+    Harry ist der Vater von John.
+    Harry hat ein Gehalt von 1.250.000.
+    v erwartet die Antworten [\"Harry ist der Vater John\"].
+    g erwartet die Antworten [\"Harry hat ein Gehalt von 1250000\"].
+
+Abfrage v ist:
+    Harry ist der Vater welcher Person.
+
+Abfrage g ist:
+    welche Person hat ein Gehalt von welchem Betrag.
+",
+    ml_passes(Text),
+    ml_literals(Text, "v", "s", L1), memberchk("Harry ist der Vater von John", L1),
+    ml_literals(Text, "g", "s", L2), memberchk("Harry hat ein Gehalt von 1250000", L2).
+
+%   A case search and an aggregate write the type with the article its
+%   templates give it.
+test(pt_case_and_aggregate_articles) :-
+    Text = "a linguagem alvo é: prolog.
+
+os modelos são:
+*uma pessoa* é residente.
+*uma pessoa* tem baixos rendimentos.
+*uma pessoa* recebe ajuda.
+*uma pessoa* é feliz.
+*um número* pessoas são felizes.
+
+a base de conhecimento ajuda inclui:
+uma pessoa recebe ajuda
+    se a pessoa é residente
+    e a pessoa tem baixos rendimentos.
+um número N pessoas são felizes
+    se N é a contagem de cada pessoa tal que
+        a pessoa é feliz.
+
+cenário rui é:
+    rui é residente.
+    rui tem baixos rendimentos.
+    rui é feliz.
+
+consulta casos é:
+    que casos fazem com que uma pessoa recebe ajuda.
+
+consulta conta é:
+    qual número pessoas são felizes.
+",
+    ml_literals(Text, "casos", "rui", L1),
+    memberchk("caso 1 de 1: uma pessoa é residente e a pessoa tem baixos rendimentos; coberto pelo cenário rui", L1),
+    ml_literals(Text, "conta", "rui", L2),
+    memberchk("1 é a contagem de cada pessoa tal que a pessoa é feliz", L2).
+
+test(it_aggregate_article) :-
+    Text = "il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+*una persona* è felice.
+*un numero* persone sono felici.
+
+la base di conoscenza k include:
+un numero N persone sono felici
+    se N è il conteggio di ogni persona tale che
+        la persona è felice.
+
+scenario s è:
+    rui è felice.
+    ana è felice.
+
+interrogazione q è:
+    quale numero persone sono felici.
+",
+    ml_literals(Text, "q", "s", L),
+    member(A, L), sub_string(A, 0, _, _, "2 è il conteggio"),
+    sub_string(A, _, _, 0, "tale che la persona è felice"), !.
+
+test(es_taxonomy_article) :-
+    Text = "el lenguaje objetivo es: prolog.
+
+las plantillas son:
+*una persona* es feliz.
+
+la base de conocimiento k incluye:
+una persona es una persona si la persona es feliz.
+
+escenario s es:
+    luis es feliz.
+
+consulta q es:
+    qué persona es una persona.
+",
+    ml_literals(Text, "q", "s", L),
+    memberchk("luis es una persona", L).
+
+%   French: "des" is "de les", and written back short.
+test(fr_des) :-
+    tokenizer:tokenize("Ann est propriétaire des chats", ',', '.', fr, Ts),
+    findall(W, member(word(W, _), Ts), Ws),
+    Ws == ['Ann', est, propriétaire, de, les, chats],
+    le_i18n:with_le_language(fr, le_writer:elide_text(fr, "propriétaire de les chats", T)),
+    T == "propriétaire des chats".
+
+%   French: the negation of an explanation's (elided) literal.
+test(fr_negation_of_elided_literal) :-
+    le_i18n:with_le_language(fr, (
+        le_api:negate_literal("il n'est pas vrai que Léa est triste", A),
+        le_api:negate_literal("elle est triste", B) )),
+    A == "Léa est triste",
+    B == "il n'est pas vrai qu'elle est triste".
+
+%   The facts background's reading scenario is in the program's language.
+test(background_scenario_header) :-
+    le_kbs:load_text("a linguagem alvo é: prolog.\n\nos modelos são:\n*uma coisa* é boa.\n\na base de conhecimento k inclui:\nlua é boa.\n", MP),
+    le_kbs:load_text("die Zielsprache ist: prolog.\n\ndie Vorlagen sind:\n*ein Ding* ist gut.\n\ndie Wissensbasis k enthält:\nMond ist gut.\n", MD),
+    le_i18n:set_le_language(default),
+    le_background:scenario_header(MP, r, P),
+    le_background:scenario_header(MD, r, D),
+    le_background:scenario_header(none, r, E),
+    P == "cenário r é:", D == "Szenario r ist:", E == "scenario r is:".
+
+%   No English word or wrong gender in these messages.
+test(messages_in_the_language) :-
+    le_i18n:with_le_language(es, le_i18n:le_msg(quote_where_rule, [id-r1], R)),
+    R == 'La regla r1',
+    le_i18n:with_le_language(pt, le_i18n:le_msg(section_not_reached, [section-'remédio'], N)),
+    N == 'remédio: por examinar',
+    le_i18n:with_le_language(it, le_i18n:le_msg(known_as_not_lps_fix, [], F)),
+    \+ sub_atom(F, _, _, _, 'the target').
+
+%   "é desconhecido se …" is an unknown fact, not a rule ("se" is also "if").
+test(pt_unknown_fact) :-
+    le_kbs:load_text("a linguagem alvo é: prolog.\n\nos modelos são:\n*uma pessoa* é residente.\n*uma pessoa* recebe ajuda.\n\na base de conhecimento k inclui:\numa pessoa recebe ajuda\n    se a pessoa é residente.\né desconhecido se rui é residente.\n\ncenário s é:\n    é desconhecido se ana é residente.\n", M),
+    le_i18n:set_le_language(default),
+    M:le_unknown(é_residente(rui)),
+    M:scenario(s, Ts),
+    memberchk(fact_with_source(le_unknown(é_residente(ana)), _, _), Ts),
+    \+ M:le_issue(error, _, _, _, _, _).
+
+%   German: an aggregate and a condition with a list, the verb last.
+test(de_verb_last_aggregate_and_list) :-
+    ml_passes("die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+*eine Person* ist ein Kunde.
+*eine Person* zahlt *einen Betrag*.
+*eine Person* zahlt insgesamt *einen Betrag*.
+die Wahl von *einem Ding* unter *einer Liste* ist *eine Kategorie*.
+*ein Ding* gehört zu *einer Kategorie*.
+*ein Ding* ist ein Ding.
+
+die Wissensbasis Test enthält:
+
+Eine Person zahlt insgesamt einen Betrag,
+    wenn die Person ein Kunde ist
+    und der Betrag die Summe von jedem Teilbetrag ist, so dass
+        die Person den Teilbetrag zahlt.
+
+ein Ding gehört zu einer Kategorie,
+    wenn das Ding ein Ding ist
+    und die Wahl von dem Ding unter [obst, fahrzeug] die Kategorie ist.
+
+Szenario s ist:
+    Bob ist ein Kunde.
+    Bob zahlt 50.
+    Bob zahlt 20.
+    Apfel ist ein Ding.
+    die Wahl von Apfel unter [obst, fahrzeug] ist obst.
+    q erwartet die Antworten [\"Bob zahlt insgesamt 70\"].
+    r erwartet die Antworten [\"Apfel gehört zu obst\"].
+
+Abfrage q ist:
+    welche Person zahlt insgesamt welchen Betrag.
+
+Abfrage r ist:
+    welches Ding gehört zu welcher Kategorie.
+").
+
+test(reset_language_references) :-
+    le_i18n:set_le_language(default).
+
+:- end_tests(multilingual_gaps_references).

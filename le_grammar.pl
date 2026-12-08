@@ -1295,6 +1295,17 @@ kb_item(Item) -->
     kw(rule), !, (t(word(ID)) | t(number(ID))), t(punctuation(':')),
     labelled_item(ID, Item).
 
+% kb_item(unknown_fact(Head, Start, End)) parses "it is unknown whether <template instance>."
+% It is tried before a rule: in a language whose word for "whether" is also
+% its word for "if" (Portuguese and Italian `se`, Spanish and French `si`),
+% "é desconhecido se a pessoa é residente." was read as a rule whose
+% conclusion is "é desconhecido".
+kb_item(unknown_fact(Head, Start, End)) -->
+    kw(it_is), unknown_keyword, kw(whether),
+    template_instance(Head),
+    { Head = [First|_], get_token_start(First, Start) },
+    any_indent, t(punctuation('.', loc(_, End))).
+
 kb_item(rule(Head, Body, Indent, Start, End, ID)) -->
     template_instance(Head),
     { Head = [First|_], get_token_start(First, Start) },
@@ -1319,13 +1330,6 @@ kb_item(rule(Head, Body, Indent, Start, End, ID)) -->
 % that <subject>" for arguments, and silently stated nothing.
 kb_item(negated_fact(Head, Start, End)) -->
     kw(not_the_case), template_instance(Head),
-    { Head = [First|_], get_token_start(First, Start) },
-    any_indent, t(punctuation('.', loc(_, End))).
-
-% kb_item(unknown_fact(Head, Start, End)) parses "it is unknown whether <template instance>."
-kb_item(unknown_fact(Head, Start, End)) -->
-    kw(it_is), unknown_keyword, kw(whether),
-    template_instance(Head),
     { Head = [First|_], get_token_start(First, Start) },
     any_indent, t(punctuation('.', loc(_, End))).
 
@@ -1752,6 +1756,8 @@ template(Dicts) -->
     template_instance(Tokens),
     { Tokens = [First|_], get_token_start(First, Start), last(Tokens, Last), get_token_end(Last, End) },
     { process_template(Tokens, FunctorArgs, NamesTypes, WordsAndVars) },
+    { record_genitive_slots(Tokens, FunctorArgs) },
+    { record_type_articles(Tokens) },
     template_additions(Globals, Opposite, OppositeWV, Prep, Unknown, Synonyms, NamesTypes, FunctorArgs, Start, End),
     { warn_template_over_lines(Start, End) },
     { validate_prepositional_template(Prep, FunctorArgs, WordsAndVars, Start, End) },
@@ -2046,6 +2052,60 @@ record_service_template(FunctorArgs, Service) :-
     (   le_kbs:current_compiling_module(M), M \== (-)
     ->  FunctorArgs = [F|Args], length(Args, A),
         assertz(M:le_service_template(F/A, Service))
+    ;   true
+    ).
+
+%!  record_genitive_slots(+Tokens, +FunctorArgs) is det.
+%
+%   In a language that says a genitive with a preposition as well
+%   (languages.csv, `genitive_preposition`: German `von`), a place of a
+%   template written as a genitive after a noun ("der Vater *einer
+%   Person*") takes a name with that preposition: the parser reads "der
+%   Vater von John", and an answer or an explanation writes it so, not "der
+%   Vater John". Stores le_genitive_slot(Functor, N) for the N-th place. A
+%   place is a genitive when its article is a genitive article of the
+%   language (keywords.csv, class `genitive_article`: `eines`, `einer`,
+%   `des`) and the word before it is a noun (it
+%   has a capital) after an article.
+record_genitive_slots(Tokens, FunctorArgs) :-
+    (   le_kbs:current_compiling_module(M), M \== (-),
+        FunctorArgs = [F|_],
+        le_i18n:le_active_language(Lang),
+        catch(le_i18n:language_param(Lang, genitive_preposition, [_|_]), _, fail)
+    ->  findall(N, genitive_slot(Tokens, N), Ns),
+        forall(member(N, Ns),
+               ( M:le_genitive_slot(F, N) -> true ; assertz(M:le_genitive_slot(F, N)) ))
+    ;   true
+    ).
+
+genitive_slot(Tokens, N) :-
+    include([T]>>(T = var(_, _) ; T = var(_)), Tokens, Vars),
+    nth1(N, Vars, Var),
+    nth1(I, Tokens, Var), I >= 3,
+    ( Var = var([A|_], _) ; Var = var([A|_]) ),
+    le_i18n:class_member(genitive_article, A),
+    I1 is I - 1, I2 is I - 2,
+    nth1(I1, Tokens, word(Noun, _)),
+    nth1(I2, Tokens, word(Art, _)),
+    sub_atom(Noun, 0, 1, _, C), char_type(C, upper(_)),
+    (   le_i18n:class_member(article, Art) -> true
+    ;   le_i18n:class_member(definite_article, Art)
+    ).
+
+%!  record_type_articles(+Tokens) is det.
+%
+%   The article each type has in the templates ("*uma pessoa*": pessoa,
+%   uma), the first one met, as le_type_article(Type, Article): the system
+%   writes the type with an article of the same gender where it names a
+%   place itself (a case of a case search, the element of an aggregate:
+%   le_kbs:type_gender/3).
+record_type_articles(Tokens) :-
+    (   le_kbs:current_compiling_module(M), M \== (-)
+    ->  forall(( member(T, Tokens), ( T = var(Words, _) ; T = var(Words) ),
+                 Words = [Art, _|_], is_article(Art),
+                 extract_var_info_from_words(Words, _, Type),
+                 \+ M:le_type_article(Type, _) ),
+               assertz(M:le_type_article(Type, Art)))
     ;   true
     ).
 
@@ -4549,9 +4609,23 @@ verb_moved_tokens(From, Tokens, Moved) :-
 %   ("ein zweiter | Zahler"). Without this, "ein Zahler einen Betrag an einen
 %   Empfänger überweist" was first tried as "ein überweist Zahler …", and
 %   the template took "ein" and "Zahler einen Betrag" for its two values.
+%   Nor inside a list in square brackets: "die Wahl von dem Ding unter
+%   [obst, fahrzeug] die Kategorie ist" had been tried as "… unter [ ist
+%   obst, fahrzeug] …", and the template took "[" for the list.
 verb_place(Before) :-
     last(Before, T),
-    \+ noun_phrase_opener(T).
+    \+ noun_phrase_opener(T),
+    \+ open_bracket(Before).
+
+open_bracket(Tokens) :-
+    foldl([T, D0, D]>>(   bracket_token(T, '[') -> D is D0 + 1
+                      ;   bracket_token(T, ']') -> D is D0 - 1
+                      ;   D = D0 ), Tokens, 0, Depth),
+    Depth > 0.
+
+bracket_token(punctuation(B, _), B).
+bracket_token(punct(B, _), B).
+bracket_token(punct(B), B).
 
 noun_phrase_opener(T) :-
     ( T = word(W, _) ; T = word(W) ), atom(W),
@@ -5540,12 +5614,27 @@ is_aggregate(Tokens, Op, ElementTokens, ResultTokens) :-
     le_i18n:kw_synonym_words(Op, OpWords),
     le_i18n:kw_synonym_words(is_the, IsThe),
     le_i18n:kw_synonym_words(of_each, OfEach),
-    append([IsThe, OpWords, OfEach], MidWords),
+    (   append([IsThe, OpWords, OfEach], MidWords),
+        Rest1 = Rest
+    ;   %  The verb last, in a language whose verb moves (languages.csv,
+        %  `word_order`: German "und der Betrag die Summe von jedem
+        %  Teilbetrag ist, so dass"): the copula of "is the" stands after the
+        %  element, before "such that".
+        verb_last_language,
+        IsThe = [Verb|ArticleWords], ArticleWords \== [],
+        append(Rest1, [VerbTok], Rest),
+        extract_simple_word(VerbTok, Verb),
+        append([ArticleWords, OpWords, OfEach], MidWords)
+    ),
     length(MidWords, ML), length(MidTokens, ML),
-    append(ResultTokens, MidPlus, Rest),
+    append(ResultTokens, MidPlus, Rest1),
     append(MidTokens, ElementTokens, MidPlus),
     tokens_match_words(MidTokens, MidWords),
     !.
+
+verb_last_language :-
+    le_i18n:le_active_language(Lang),
+    catch(le_i18n:language_param(Lang, word_order, verb_moves), _, fail).
 
 build_aggregate_list(Tokens, VMIn, VMOut, List) :-
     ( Tokens = [word(W, _)|Rest], le_i18n:class_member(and, W) -> TokensToUse = Rest; TokensToUse = Tokens),

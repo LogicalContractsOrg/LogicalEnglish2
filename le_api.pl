@@ -1939,10 +1939,8 @@ append_nor_phrase(T, Acc, Out) :-
 % strip_naf_prefix(+Text, -Stripped): drop a leading LE negation phrase ("it is not
 % the case that ") when present; otherwise Stripped is Text (as a string).
 strip_naf_prefix(Text, Stripped) :-
-    negation_words(Ws), atomic_list_concat(Ws, ' ', Phrase),
-    string_concat(Phrase, " ", Prefix),
     atom_string(Text, TextS),
-    ( string_concat(Prefix, Rest, TextS) -> Stripped = Rest ; Stripped = TextS ).
+    ( naf_prefix(Prefix), string_concat(Prefix, Rest, TextS) -> Stripped = Rest ; Stripped = TextS ).
 
 % collect_leaf_failures(+Nodes, +Index, +ParentPath, +Depth, -Leaves): the LEAF
 % failure nodes of the forest, in pre-order, each as fnode(Depth, Path, Node).
@@ -2049,14 +2047,36 @@ node_reason_text(Node, Text) :-
 
 % negate_literal(+Lit, -Negated): the LE negation of a literal, reusing the single
 % negation phrase (le_kbs:negation_words/1).
+%   An explanation's literal is written as the language writes it ("il
+%   n'est pas vrai que …", le_kbs:display_string/2): the phrase is looked
+%   for in that form too, and the negated text is written so ("il n'est pas
+%   vrai que Léa …", not "il ne est pas vrai que il n'est pas vrai que").
 negate_literal(Lit, Negated) :-
+    atom_string(Lit, LitS),
+    (   naf_prefix(PrefixS), string_concat(PrefixS, Rest, LitS)   % already NAF -> strip the prefix
+    ->  Negated = Rest
+    ;   negation_words(Ws),
+        atomic_list_concat(Ws, ' ', Phrase),
+        string_concat(Phrase, " ", PrefixS),        % "it is not the case that "
+        string_concat(PrefixS, LitS, Negated0),     % plain -> add the prefix
+        display_text(Negated0, Negated)
+    ).
+
+%   The negation phrase followed by a space, as the program's language
+%   writes it in an explanation and as it is in full.
+naf_prefix(Prefix) :-
     negation_words(Ws),
     atomic_list_concat(Ws, ' ', Phrase),
-    string_concat(Phrase, " ", PrefixS),            % "it is not the case that "
-    atom_string(Lit, LitS),
-    (   string_concat(PrefixS, Rest, LitS)          % already NAF -> strip the prefix
-    ->  Negated = Rest
-    ;   string_concat(PrefixS, LitS, Negated)       % plain -> add the prefix
+    string_concat(Phrase, " ", Prefix0),
+    (   Prefix = Prefix0
+    ;   display_text(Prefix0, Prefix), Prefix \== Prefix0
+    ).
+
+display_text(S0, S) :-
+    (   catch(le_i18n:le_active_language(Lang), _, fail), Lang \== en,
+        catch(le_writer:elide_text(Lang, S0, S1), _, fail)
+    ->  atom_string(S1, S)
+    ;   atom_string(S0, S)
     ).
 % reason_children(+KB, +Children, +ParentPath, +Index, +Understood, +Sum0, -Sum, +Cand0, -Cand):
 % each child gets path "ParentPath.Index" (1-based), matching the client's rendering.

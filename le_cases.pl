@@ -1083,7 +1083,7 @@ literal_text(KM, Names, L, Text) :-
     ;   lit_goal(L, G0),
         bind_places(Names, G0, G),
         goal_text(KM, G, S),
-        replace_place_marks(S, Names, Text)
+        replace_place_marks(KM, S, Names, Text)
     ).
 
 %!  goal_text(+KM, +Goal, -Text) is det.
@@ -1174,11 +1174,11 @@ bind_place(Names, V0, V) :-
     ;   V = '§thing§1§'
     ).
 
-replace_place_marks(S, _Names, Text) :-
+replace_place_marks(KM, S, _Names, Text) :-
     atom_string(A, S),
-    replace_marks(A, Text).
+    replace_marks(KM, A, Text).
 
-replace_marks(A, Text) :-
+replace_marks(KM, A, Text) :-
     (   sub_atom(A, B, _, _, '§'),
         sub_atom(A, B, _, 0, Rest), sub_atom(Rest, 1, _, 0, R1),
         sub_atom(R1, B1, _, _, '§'), sub_atom(R1, 0, B1, _, Type),
@@ -1187,26 +1187,42 @@ replace_marks(A, Text) :-
         B4 is B3 + 1, sub_atom(R2, B4, _, 0, After)
     ->  sub_atom(A, 0, B, _, Before),
         atom_number(NA, N),
-        place_phrase(Type, N, Phrase),
-        replace_marks(After, AfterText),
+        place_phrase(KM, Type, N, Phrase),
+        replace_marks(KM, After, AfterText),
         atomic_list_concat([Before, Phrase, AfterText], Text)
     ;   Text = A
     ).
 
-place_phrase(Type, N, Phrase) :-
+%   The articles agree with the type's gender, as the program's templates
+%   give it (le_kbs:type_gender/3): "uma pessoa", "a pessoa", "uma outra
+%   pessoa" (the messages cases_place_*_f).
+place_phrase(KM, Type, N, Phrase) :-
+    le_kbs:type_gender(KM, Type, G),
     (   place_seen(Type-N)
-    ->  definite_phrase(Type, N, Phrase)
+    ->  definite_phrase(KM, G, Type, N, Phrase)
     ;   assertz(place_seen(Type-N)),
-        indefinite_phrase(Type, N, Phrase)
+        indefinite_phrase(KM, G, Type, N, Phrase)
     ).
 
-indefinite_phrase(Type, 1, P) :- !, le_i18n:indefinite_isa_words(Type, [_|Art]), atomic_list_concat(Art, ' ', A), atomic_list_concat([A, Type], ' ', P0), strip_is(P0, P).
-indefinite_phrase(Type, 2, P) :- !, le_msg(cases_place_other, [type-Type], P).
-indefinite_phrase(Type, N, P) :- ordinal(N, O), le_msg(cases_place_nth, [type-Type, n-O], P).
+indefinite_phrase(KM, _, Type, 1, P) :- !, le_kbs:type_article(KM, indefinite, Type, A), atomic_list_concat([A, Type], ' ', P0), strip_is(P0, P).
+indefinite_phrase(_, G, Type, 2, P) :- !, gendered_msg(cases_place_other, G, [type-Type], P).
+indefinite_phrase(_, G, Type, N, P) :- ordinal(N, G, O), gendered_msg(cases_place_nth, G, [type-Type, n-O], P).
 
-definite_phrase(Type, 1, P) :- !, le_msg(cases_place_the, [type-Type], P).
-definite_phrase(Type, 2, P) :- !, le_msg(cases_place_the_other, [type-Type], P).
-definite_phrase(Type, N, P) :- ordinal(N, O), le_msg(cases_place_the_nth, [type-Type, n-O], P).
+definite_phrase(_, G, Type, 1, P) :- !, gendered_msg(cases_place_the, G, [type-Type], P).
+definite_phrase(_, G, Type, 2, P) :- !, gendered_msg(cases_place_the_other, G, [type-Type], P).
+definite_phrase(_, G, Type, N, P) :- ordinal(N, G, O), gendered_msg(cases_place_the_nth, G, [type-Type, n-O], P).
+
+gendered_msg(Id, m, Args, P) :- !, le_msg(Id, Args, P).
+gendered_msg(Id, f, Args, P) :- atom_concat(Id, '_f', IdF), le_msg(IdF, Args, P).
+
+%   An ordinal in the type's gender: writer_words.csv `ordinal_<n>_<g>`
+%   where there is one, else the message cases_ordinal_<n>.
+ordinal(N, G, O) :-
+    (   G == f, N =< 6, format(atom(Key), 'ordinal_~d_f', [N]),
+        catch(le_writer:writer_word(Key, O0), _, fail)
+    ->  O = O0
+    ;   ordinal(N, O)
+    ).
 
 ordinal(N, O) :-
     (   N =< 9, atom_concat(cases_ordinal_, N, Id), le_msg(Id, [], O0), \+ sub_atom(O0, 0, _, _, 'missing message')

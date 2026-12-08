@@ -501,7 +501,8 @@ through_fed(Before, d(K, FT, DL0, P, R, Pa0, From0), d(K, FT, DL, P, R, Pa, From
 run_program(KB, BM, KBName, Text, Base, Input, Before, New) :-
     reading_scenario(SN),
     string_length(Text, L0),
-    format(string(Header), "\n\nscenario ~w is:\n", [SN]),
+    scenario_header(BM, SN, ScenarioLine),
+    format(string(Header), "\n\n~w\n", [ScenarioLine]),
     string_length(Header, LH),
     ScStart is L0 + LH,
     foldl([Line, O0-Acc0, O-[r(O0, O1, Line)|Acc0]]>>(
@@ -863,9 +864,24 @@ stated_facts_lines(KB, Programs, Given, Stated) :-
             Stated0),
     sort(Stated0, Stated).
 
-given_terms(_BM, Text, Base, Given, Terms) :-
+%   "scenario <name> is:" in the language of the background program BM
+%   ("cenário <name> é:", "Szenario <name> ist:"): a reading scenario written
+%   in English is not read in a program of another language.
+scenario_header(BM, SN, Header) :-
+    (   atom(BM), catch(BM:le_lang(Lang0), _, fail) -> Lang = Lang0 ; Lang = en ),
+    (   once(le_i18n:kw_synonym_words(Lang, scenario, SW)),
+        once(le_i18n:kw_synonym_words(Lang, marker_is, IW))
+    ->  true
+    ;   SW = [scenario], IW = [is]
+    ),
+    atomic_list_concat(SW, ' ', Scen),
+    atomic_list_concat(IW, ' ', Is),
+    format(string(Header), "~w ~w ~w:", [Scen, SN, Is]).
+
+given_terms(BM, Text, Base, Given, Terms) :-
     reading_scenario(SN),
-    format(string(Header), "~w\n\nscenario ~w is:\n", [Text, SN]),
+    scenario_header(BM, SN, ScenarioLine),
+    format(string(Header), "~w\n\n~w\n", [Text, ScenarioLine]),
     string_length(Header, ScStart),
     foldl([Line, O0-Acc0, O-[r(O0, O1, Line)|Acc0]]>>(
               string_length(Line, LL), O1 is O0 + 4 + LL, O is O1 + 1 ),

@@ -398,14 +398,14 @@ quoted_citation(KB, Doc, Quote, Start, End, What) :-
     KB:le_fact_provenance(Start, End, _, prov(_, doc(Doc, _), Loc, _)),
     Loc \== none,
     le_provenance:quoted_text(Loc, Quote),
-    What = "fact".
+    le_i18n:le_msg(quote_where_fact, [], What).
 quoted_citation(KB, Doc, Quote, Start, End, What) :-
     current_predicate(KB:le_rule_provenance/2),
     KB:le_rule_provenance(ID, prov(_, doc(Doc, _), Loc, _)),
     Loc \== none,
     le_provenance:quoted_text(Loc, Quote),
     ( clause(KB:le_source_info(_, Start, End, ID), true) -> true ; Start = 0, End = 0 ),
-    format(string(What), "rule ~w", [ID]).
+    le_i18n:le_msg(quote_where_rule, [id-ID], What).
 
 % --- Services (docs/user/reference/language.md §17.6) ---
 % "; via service X" naming no declared service, or a built-in semantic

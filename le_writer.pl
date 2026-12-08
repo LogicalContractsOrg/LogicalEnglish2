@@ -413,7 +413,9 @@ elide_line(Els, Cons, L0, L) :-
     atomic_list_concat(Ws, ' ', L).
 
 elide_list([W1, W2|Ws0], Els, Cons, [CS, W2|Ws]) :-   % an 2021-10-09 → am 2021-10-09
-    string_codes(W2, [C|_]), code_type(C, digit),
+    %  Only before a date: "am 2021-10-09" takes the article of the day's
+    %  name, a bare number has none ("ein Gehalt von 1250000", not "vom").
+    date_word(W2),
     \+ variable_word(W1),
     lower_atom(W1, A),
     le_i18n:le_active_language(Lang),
@@ -460,6 +462,11 @@ contracts_first(Els, Cons) :-
 variable_word(W) :-
     string_length(W, N), N >= 2,
     string_upper(W, W), string_lower(W, L), L \== W.
+
+%   A date as an answer writes it: 2021-10-09, or 09.10.2021.
+date_word(W) :-
+    split_string(W, "-.", "", Ps), Ps = [_, _, _],
+    forall(member(P, Ps), ( P \== "", string_codes(P, Cs), forall(member(C, Cs), code_type(C, digit)) )).
 
 %   A word written in capitals, one letter or more: a variable (A, NE), never
 %   an article. "o máximo de A e J" had become "o máximo da e J".
