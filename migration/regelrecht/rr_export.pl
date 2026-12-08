@@ -70,6 +70,11 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     findall(F-T, member(template(F, T, _), Items), Templates),
     retractall(kind_(_, _)),
     forall(( member(F-_, Templates), template_kind(F, Templates, K) ), assertz(kind_(F, K))),
+    retractall(rel_orient_(_, _)),
+    forall(( member(rule(H, B, _), Items), arg(1, H, S), var(S), sub_term(A, B), nonvar(A),
+             aggregate_goal(A, _, Goal, _, _), sub_term(R, Goal), compound(R), R =.. [F, X, _],
+             kind_(F, relation), X == S, \+ rel_orient_(F, _) ),
+           assertz(rel_orient_(F, first))),
     retractall(table_fact_(_)), retractall(table_rule_(_, _)),
     forall(( member(fact(G, _), Items), functor(G, F, _), kind_(F, table) ), assertz(table_fact_(G))),
     forall(( member(rule(H, B, _), Items), functor(H, F, _), kind_(F, table) ), assertz(table_rule_(H, B))),
@@ -122,7 +127,7 @@ step(Name, G) :-
     ;   call(G)
     ).
 
-:- thread_local kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2.
+:- thread_local kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2, rel_orient_/2.
 
 %   A template about the members of a relation: used on the aggregated thing
 %   of a count or sum, or stated in a scenario about a member.
@@ -184,10 +189,9 @@ template_kind_(F, Templates, value1) :-
     member(F-T, Templates), sub_string(T, 0, _, _, "the "),
     split_string(T, "*", "", Parts), length(Parts, 3),
     sub_string(T, _, _, 0, "*"), sub_string(T, _, _, _, " is *"), !.
-template_kind_(F, Templates, sentence) :-           % one thing, and words after it
+template_kind_(F, Templates, sentence) :-           % one thing, words around it, no value
     member(F-T, Templates),
-    split_string(T, "*", "", Parts), length(Parts, 3),
-    \+ sub_string(T, _, _, 0, "*"), !.
+    split_string(T, "*", "", Parts), length(Parts, 3), !.
 
 template_kind_(F, Templates, relation) :-             % *a thing* ... *a second thing*
     member(F-T, Templates), sub_string(T, 0, _, _, "*"),
@@ -210,7 +214,12 @@ ignored_template(le_text_at).
 
 %   member_thing(+Facts, +Templates, ?M): M is a member of a relation in a scenario.
 member_thing(Ss, Templates, M) :-
-    scenario_fact(Ss, G), G =.. [F, M, _], template_kind(F, Templates, relation).
+    scenario_fact(Ss, G), G =.. [F, A, B], template_kind(F, Templates, relation),
+    ( subject_first(F) -> M = B ; M = A ).
+
+%   subject_first(+F): the relation F is written with the subject first
+%   (`the tax unit is related to a coverage month by …`), as a rule reads it.
+subject_first(F) :- rel_orient_(F, first), !.
 
 scenario_fact(Ss, G) :- member(Fa, Ss), ( Fa = fact(G) ; Fa = fact(G, _) ), G \= is_a(_, _).
 
@@ -528,6 +537,8 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     ->  expr(A, Bs, EA), expr(B, Bs, EB),
         (   X == Val -> Bs1 = Bs, T1 = op(Op, [EA, EB]) ; Bs1 = [X-op(Op, [EA, EB])|Bs], T1 = T ),
         Cs1 = Cs
+    ;   G = le_assign(L, E), nonvar(L)                       % `A - B = 0`: a test
+    ->  expr(L, Bs, EL), expr(E, Bs, EE), Cs1 = [cmp('EQUALS', EL, EE)|Cs], Bs1 = Bs, T1 = T
     ;   G = le_assign(X, E), var(X), bound(X, Bs)            % `X = E` on a known X: a test
     ->  expr(X, Bs, EX), expr(E, Bs, EE), Cs1 = [cmp('EQUALS', EX, EE)|Cs], Bs1 = Bs, T1 = T
     ;   G = le_assign(X, E), var(X), \+ bound(X, Bs)          % an intermediate value
@@ -558,6 +569,8 @@ bound(X, Bs) :- member(Y-_, Bs), Y == X, !.
 foreach_expr(Subj, V, Goal, Agg, Bs, foreach(ref(Coll), Filter, Body)) :-
     conjuncts(Goal, Cs),
     (   select(R, Cs, Rest0), R =.. [F, M, S], kind(F, relation), S == Subj
+    ->  true
+    ;   select(R, Cs, Rest0), R =.. [F, S, M], kind(F, relation), S == Subj
     ->  true
     ;   throw(error(rr_unsupported("an aggregate that is not over a relation of the rule's subject"), _))
     ),
@@ -692,7 +705,7 @@ write_law(LawId, Defs, Params, Outputs, Actions) :-
     format("        actions:~n"),
     forall(member(action(N, if(Cs, D)), Actions),
            ( format("          - output: ~w~n            value:~n", [N]),
-             write_if(Cs, D, 14) )).
+             write_if(Cs, D, 26) )).
 
 output_type(Cs, T) :-
     (   forall(member(_-Th, Cs), ( Th = lit(V), memberchk(V, [true, false, null]) )) -> T = boolean
@@ -702,10 +715,10 @@ output_type(Cs, T) :-
 write_if([], D, I) :- !, write_expr(D, I).
 write_if(Cs, D, I) :-
     ind(I), format("operation: IF~n"), ind(I), format("cases:~n"),
-    I2 is I + 2, I4 is I + 4, I6 is I + 6,
+    I2 is I + 2, I8 is I + 8,                % keys of a `- ` item align two columns after the dash
     forall(member(W-Th, Cs),
-           ( ind(I2), format("- when:~n"), write_expr(W, I6),
-             ind(I4), format("then:"), write_value(Th, I6) )),
+           ( ind(I2), format("- when:~n"), write_expr(W, I8),
+             ind(I2), format("  then:"), write_value(Th, I8) )),
     ind(I), format("default:"), write_value(D, I + 2).
 
 write_value(lit(V), _) :- !, format(" "), scalar(V), nl.
@@ -757,7 +770,7 @@ scalar(false) :- !, format("false").
 scalar(V) :- number(V), !, format("~w", [V]).
 scalar(V) :- format("'~w'", [V]).
 
-ind(I0) :- I is I0, forall(between(1, I, _), put_char(' ')).
+ind(I0) :- I is I0 // 2, forall(between(1, I, _), put_char(' ')).   % one space a level: RegelRecht's 1 MB limit
 
 % ---------------------------------------------------------------- Gherkin
 
@@ -790,7 +803,7 @@ write_feature(LawId, Templates, Scenarios, Queries) :-
 %   array of records, each with the member's attributes (sentences true or
 %   false, values when stated).
 relation_records(Ss, F, Json) :-
-    findall(M, ( scenario_fact(Ss, G), G =.. [F, M, _] ), Ms),
+    findall(M, ( scenario_fact(Ss, G), G =.. [F, A, B], ( subject_first(F) -> M = B ; M = A ) ), Ms),
     findall(Rec, ( member(M, Ms),
                    findall(K-V, ( attr_(A), rr_name(A, K),
                                   (   kind(A, sentence) -> ( scenario_fact(Ss, G1), G1 =.. [A, M] -> V = true ; V = false )
