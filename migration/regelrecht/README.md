@@ -8,14 +8,14 @@ Gherkin scenarios. This folder translates RegelRecht into Logical English (LE)
 and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
 "Phase 3d", revised on 8 December 2026. This README says how far the work got.
 
-## State on 8 December 2026, evening (work stopped at a time limit)
+## State on 8 December 2026, late evening
 
 | Step of the plan | State |
 |---|---|
 | 0. By hand, both ways, on one law | **Done.** BW 5:42 (boundary planting) with the Amsterdam ordinance that fills its open term: the LE twin passes its 21 scenarios; the twin written back by hand as RegelRecht YAML passes 21 of 21 on RegelRecht's engine; the original law passes 21 of 21 too. |
-| 1. Oracle and readers | **Done, first cut.** The engine builds without root (`fetch_oracle.sh`). `rr_reader.pl` reads all 110 law files of the pinned corpus. `rr_gherkin.pl` reads all 117 `.feature` files (253 scenarios). `gate.pl` runs 74 features: 92 expectations the same, 9 different, 135 engine errors, 682 not run (they need data tables). |
-| 2. Twins written by a program | **Not started.** The only twin is the hand-written one of step 0. |
-| 3. LE → RegelRecht (`rr_export.pl`) | **Works on three families of programs.** The step-0 twin: 21 of 21 on the engine. **The 41 RuleSpec twins (Axiom's US rules: SNAP, SSI, CTC, EITC, Medicaid; never RegelRecht): 41 of 41 export, and on RegelRecht's engine all 793 of their expected values are the same, 0 different, 0 errors** (`batch_export.pl`, 8 December 2026, evening). **The Catala twins (French law, in Français Logique): 9 of 13 export, and on the engine 116 of their 124 expected values are the same, 0 different, 8 errors** (`apl_locatif` 49 of 49, `smic` 29 of 29, `apl_foyer` 14 of 14, `section_132` 8 of 8, `bmaf` 6 of 6, `prestations_familiales` 4 of 4, `al_locatif` 5 of 5, `monthly_base` 1 of 1; `apl_accession` is over the engine's 1 MB limit, 8 errors). Refused: `calculette_globale` and `eligibilite_al` (a rule whose value its conditions do not give), `section_121` (an aggregate over a relation of another thing), `eligibilite_apl` (a variable no condition gives a value). What is written: values of a thing (`the W of *a s* is *a v*`) and with no subject (a parameter, a definition when the program states it, an output when a query asks for it); one-place sentences of any shape (booleans); relations (an array parameter of records, either orientation) and `count`/`sum` over them (`FOREACH` with `filter` and `combine: ADD`), derived relations (their base relation, filtered) and what rules derive about a member (inlined inside the `FOREACH` as conditions or as a nested `IF`); tables of any other shape (keyed or dated facts, or rules with a key: unfolded into `IF` cases, up to 64 rows, never recursive); `otherwise` (also nested, its guards as `NOT`), `or` (one case per branch, recursively, up to 64), `not`, comparisons, arithmetic, `A - B = 0`, `floor`/`ceiling`, minimum and maximum, the calculation date; `is in` (IN), `round`, `//` (FLOOR of DIVIDE), `months after` (DATE_ADD, or DATE_DIFF in months when the number is the unknown); propositions (templates with no place) as booleans; in another language than English, the kinds of template by the position of their places; values that a scenario does not state are passed as `null` (absent), not left out (which RegelRecht reads as unknown). A scenario about several things takes the thing with most facts as its subject. The YAML is written at one space a level, with simple comparisons in flow style, to stay under the engine's 1 MB limit (Medicaid: 794 KB). Refused: a query about a template read as a table (`the W for *a thing* is *a value*`, e.g. `examples/regulatory/otherwise_table.le`). In the scenarios an array parameter is a JSON cell (`rr_oracle` reads it; RegelRecht's own BDD runner may want a data table: to check). |
+| 1. Oracle and readers | **Done.** The engine and RegelRecht's own BDD runner build without root (`sh fetch_oracle.sh bdd`). `rr_reader.pl` reads all 110 law files of the pinned corpus; `rr_gherkin.pl` reads all 117 `.feature` files. Two oracles: **the BDD runner** (`rr_bdd.pl`) runs every scenario, data tables and findings too: **536 scenarios, 536 passed** (124 of `corpus/regulation`, 412 of `corpus/demo`; about two minutes). **The `evaluate` command** (`rr_oracle.pl`, `gate.pl`), for the scenarios with parameters only: **221 expectations the same, 0 different, 0 errors**; 697 need the runner (data tables or findings). Where both run a scenario (129), they agree on all 129. The 135 errors and 9 differences of the first cut were all ours, none RegelRecht's (see *What step 1 taught*). |
+| 2. Twins written by a program | **First cut** (`rr_twin.pl`). A law is lowered to rules in RuleSpec's shape, as the Catala translator does, and RuleSpec's twin builder writes the program, its ledger and its scenarios. **Three twins, all their expectations pass in LE: `zvw_werkgeversbijdrage` 20 of 20, `besluit_kerninstallaties` 29 of 29, `alcoholwet_vergunning` 4 of 4**; written back by `rr_export.pl` they give the same values on RegelRecht's engine (with the step-0 twin: 74 of 74). What is lowered: parameters (a yes-or-no that the law tests for absence as a text, "yes" or "no"), outputs and their actions (IF, comparisons, AND/OR/NOT, arithmetic, MIN/MAX, ROUND, FLOOR, CEIL, IN, also over a list definition, DATE_DIFF), definitions, an input read from another output of the law, an open term's default; a presence test is dropped, an absence test is `absent(x)` (a function added to RuleSpec's twin builder: `it is not the case that … is a value`); a test case per scenario that gives parameters only, with its calculation date. Of 65 law versions with scenarios, the others are refused: an input from another law (29), a list or record parameter (20), scenarios that need data tables (7), AGE (3), DATE_ADD (2), a decision value (1). |
+| 3. LE → RegelRecht (`rr_export.pl`) | **Works on three families of programs.** The step-0 twin: 21 of 21 on the engine. **The 41 RuleSpec twins (Axiom's US rules: SNAP, SSI, CTC, EITC, Medicaid; never RegelRecht): 41 of 41 export, and on RegelRecht's engine all 793 of their expected values are the same, 0 different, 0 errors** (`batch_export.pl`, 8 December 2026, evening). **The Catala twins (French law, in Français Logique): 9 of 13 export, and on the engine all 124 of their expected values are the same, 0 different, 0 errors** (`apl_locatif` 49 of 49, `smic` 29 of 29, `apl_foyer` 14 of 14, `section_132` 8 of 8, `apl_accession` 8 of 8, `bmaf` 6 of 6, `al_locatif` 5 of 5, `prestations_familiales` 4 of 4, `monthly_base` 1 of 1). The rules of `calculette_globale`, `eligibilite_al` and `eligibilite_apl` are written now; the three are refused only because their expected answers are pending in the LE twins too (they wait on residue), so there is nothing to test. `section_121` is refused: a sum over a set of periods, which for two persons rules derive. **`examples/regulatory/otherwise_table.le`** (an otherwise cascade, a decision table, three customers): 6 of 6. What is written: values of a thing (`the W of *a s* is *a v*`) and with no subject (a parameter, a definition when the program states it, an output when a query asks for it); one-place sentences of any shape (booleans); relations (an array parameter of records, either orientation) and `count`/`sum` over them (`FOREACH` with `filter` and `combine: ADD`), derived relations (their base relation, filtered) and what rules derive about a member (inlined inside the `FOREACH` as conditions or as a nested `IF`); tables of any other shape (keyed or dated facts, or rules with a key: unfolded into `IF` cases, up to 64 rows, never recursive); decision tables (`… under table T`, §17.3: an `IF` with a case per row, `first match` and `unique match`; `all matches` refused); `otherwise` (also nested, its guards as `NOT`), a value computed on the way by a cascade or an `or` (each branch gives the same one variable) written once as an output of its own (`<output>_value_<k>`) instead of multiplying the rule's cases, `or` (one case per branch, recursively, up to 64), `not`, comparisons, arithmetic, `A - B = 0`, `floor`/`ceiling`, minimum and maximum, the calculation date; `is in` (IN), `round`, `//` (FLOOR of DIVIDE), `months after` (DATE_ADD, or DATE_DIFF in months when the number is the unknown); propositions (templates with no place) as booleans; in another language than English, the kinds of template by the position of their places; values that a scenario does not state are passed as `null` (absent), not left out (which RegelRecht reads as unknown). A scenario about several things whose expected answers name them is written as one Gherkin scenario per thing (`<scenario>_<thing>`), with that thing's facts and the expectations that name it; otherwise the thing with most facts is the subject. The YAML is written at one space a level, simple comparisons in flow style and on the line of their `-`, and a presence test is left out where the value is only compared with `EQUALS` to a literal (false when absent; the type checker asks for none there), to stay under the engine's 1 MB limit (Medicaid: 794 KB, `apl_accession`: 965 KB, from 2.6 MB). In the scenarios an array parameter is a JSON cell, and RegelRecht's own BDD runner takes it so (`rr_bdd:bdd_check_law/3`, checked on `us_policies_test_derived`). **Articles:** one per document the rules cite (`with provenance D` or `… at L`), numbered by the locator when there is one (else the document), in the order of their first output; the article's text names the document and quotes the passages the rules quote (`confer "…"`), and says where the document's text is (`the text of D is at …`); each output's action cites it as `legal_basis` (`{law: D, article: L}`, or `{article: D}`); an article reads another article's output as an `input` whose `source` is that output (RegelRecht passes the scenario's parameters on, checked on the engine); outputs whose rules cite nothing are in article `1`. `$id` is the program's knowledge base name. Medicaid's pipeline: 86 articles; `apl_accession`: 18 articles, 981 KB (close to the 1 MB limit). |
 | 4. Logisch Nederlands (Dutch LE) | **Not started.** |
 | 5. File ▸ Open and Export, user guide, reviews, video | **Export registered**: `le_importers.pl` has `exporter(regelrecht, …)` and `export_check(regelrecht, …)`, so File ▸ Export offers RegelRecht and refuses with the reasons (`le_import`'s tests pass). Not done: File ▸ Open (needs step 2), the user guide and its `nav.json` entry, the gallery row, the reviews, the video. |
 
@@ -34,10 +34,15 @@ and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
 - `rr_oracle.pl`: runs `evaluate` on one law with a scenario's parameters
   (`check_feature/3`, `summary/2`). RegelRecht's "unknown" is a dict
   `{"__unknown": true, …}`; the oracle counts it as `null`.
-- `gate.pl`: step 1's gate over the corpus (`swipl -g "consult(gate), gate, halt."`).
+- `gate.pl`: step 1's gate over the corpus with `evaluate` (`swipl -g "consult(gate), gate, halt."`).
+- `rr_bdd.pl`: RegelRecht's own BDD runner as the oracle (`bdd_run/2` per corpus,
+  results kept in `.cache/bdd_<corpus>.pl`; `bdd_check_law/3` for one exported law;
+  `swipl -g "consult(rr_bdd), bdd_gate, halt."` runs both corpora and compares
+  the two oracles).
 - `rr_export.pl`: LE → RegelRecht YAML and a `.feature` file (`export_file/3`).
 - `batch_export.pl`: tries the exporter on every program of a folder.
-- `test_regelrecht.pl`: 5 plunit tests (`testing/run_tests.sh migration regelrecht`).
+- `rr_twin.pl`: RegelRecht → LE twins (`twin/1`, `twins/0`; step 2).
+- `test_regelrecht.pl`: 17 plunit tests (`testing/run_tests.sh migration regelrecht`).
 - The twin and the written-back files are in LE2
   `examples/migration/regelrecht/burgerlijk_wetboek_boek_5/`:
   - `erfgrens_2024-01-01.le`: the twin.
@@ -75,44 +80,77 @@ and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
    oracle should drive that runner, or `packages/engine/src/bin/*`, not
    `evaluate`.
 
+## What step 1 taught (8 December 2026, late evening)
+
+1. **The first gate's 135 errors and 9 differences were our reader's.** Five
+   causes: `When I evaluate outputs "a, b" of "L"` names several outputs
+   (110 errors); each `When` names its own law, not the feature's first one;
+   `parameter "k" is 40000` has no quotes, and `parameter "k" is the
+   collection:` takes a table; a cell `{…}` is a JSON object (a decision
+   value of the AWB); `is absent` is `null`, while `is unknown` is
+   RegelRecht's unknown, and the two are not the same. A scenario's own
+   calculation date comes after the Background's. `rr_oracle` also passes
+   the laws a law cites (`regulation: X`, at any depth), as the runner has
+   the whole corpus loaded, and finds a law's version by an index of the
+   corpus (the gate: 28 seconds, from several minutes).
+2. **The runner needs the C compiler to take Rust's target names.** zig
+   refuses `--target=x86_64-unknown-linux-gnu`; `fetch_oracle.sh`'s
+   wrappers drop the vendor part. `RUSTFLAGS` is set because the
+   workspace's cargo configuration links with `mold`.
+3. **`UK` and `DU` were variables that LE does not read as variables.**
+   `le_grammar:is_id/1` leaves `UK` out (*the UK* is a place), and French
+   reads `DU` as *de le*. `le_writer`'s variable names now skip both kinds
+   (`ok_id/3`, `contraction_id/1`). The twins that had them were rebuilt
+   by their translators: Catala `apl_accession`, `apl_locatif`,
+   `al_locatif`, and the spreadsheet `cms_mlr` (all their tests still pass;
+   `cms_mlr` needs `pip install oletools` to keep its macros in the
+   ledger). In each, a case that used the variable could never apply.
+
 ## Next, in order (for the agent who picks this up)
 
-1. **The oracle for data tables.** Run RegelRecht's BDD runner on the pinned
-   corpus and keep its results per scenario. Then explain the 135 engine
-   errors and the 9 differences of `gate.pl`. Some come from
-   `Given law … is loaded` laws that the CLI resolves only through
-   `extra_laws`, and some from open terms.
-2. **The rest of the Catala twins, then other programs.** RuleSpec is done
-   (41 of 41, 793 of 793); Catala 9 of 13 (116 the same, 0 different, 8
-   errors). Next, in order:
-   - `apl_accession`: over 1 MB; write repeated sub-expressions once (an
-     output per derived value read twice) instead of inlining them;
-   - `eligibilite_apl`, `calculette_globale`, `eligibilite_al`: find the
-     variable that no condition gives a value (`RR_DEBUG=1` times each step;
-     the refusal quotes the rule's body);
-   - `section_121`: an aggregate over a relation of another thing than the
-     rule's subject;
-   - `the W for *a thing* is *a value*` asked about by a query is a value now;
-     LE decision tables (`… under table …`, `otherwise_table.le`) are not
-     written yet;
-   - the plan's other candidates (FEMA, an OpenFisca-France allowance, a LOMO
-     program); check that RegelRecht's BDD runner takes an array parameter as
-     a JSON cell.
-3. **The exporter's structure.** It writes one article now. It should write
-   one article per LE `section`, the article's `text` from the quoted
-   source, and `legal_basis` from the trailers (`as stated in … at …`). It
-   should write a `source` with `regulation` and `output` from an include.
-   It should take `$id`, `valid_from` and the dates from the program, not
-   fixed values. It should also share the analysis with
+1. **The rest of the candidates.** RuleSpec is done (41 of 41, 793 of
+   793); Catala 9 of 13 (124 of 124), and three of the other four wait on
+   expected answers that the LE twins do not have yet. Left:
+   - `section_121`: a sum over a set of things (`*a period* is in …`)
+     that is not a relation of the rule's subject; for two persons the set
+     is itself derived by rules;
+   - FEMA (`examples/regulatory/fema`): relations between a claim and its
+     losses (`arises under`, `has`) and queries about a template read as
+     a table;
+   - OpenFisca-France's `prime_rentree` (a miniature): periods (`2024-09`),
+     period arithmetic and a three-place value (income of a person for a
+     period);
+   - LOMO: the programs describe rules and have no expected answers, so
+     there is nothing to check on RegelRecht; `deontic.le` reads
+     `le_holds/1`.
+2. **What is left of the exporter's structure.** Articles, their text and
+   `legal_basis` are written (above). Left: an included program
+   (`includes these resources:`) as a law of its own, read through
+   `source: {regulation: …, output: …}` (no twin includes one, so nothing
+   tests it yet); `valid_from` and the publication date from the program
+   (no program states them; `1900-01-01` now); sharing the analysis with
    `../rulespec/rulespec_export.pl` where the two agree (decision 7 of the
-   October plan).
-4. **Step 2, `rr_twin.pl`.** Write each IR of `rr_reader.pl` as LE text, after
-   the step-0 twin's patterns (`the W of *a s* is *a v*`, cascades, absence
-   as `it is not the case that … is a X`). Turn each scenario's parameters
-   into facts, in lower case or quoted. Start with the laws whose scenarios
-   use parameters only: BW 5, the participation act's `bijstand` (22 of 22
-   the same), `wet_open_overheid` (16), `vreemdelingenwet_2000` (4).
-5. **Steps 4 and 5** as the plan says: a Dutch column on German's word-order
+   October plan). LE keeps one of a rule's locator and its quote: with
+   both (`at section 3, confer "…"`), the quote replaces the locator
+   (`le_provenance:light_provenance/2`), so such an article is numbered by
+   its document.
+3. **Step 2, the rest.** In order of the laws they would bring:
+   - an input from another law (`source: regulation: …, output: …`):
+     lower the cited laws into the same module (the twin builder merges
+     imports the same way), the input read as that law's output;
+   - data tables: a `source: {}` input takes the scenario's row whose key
+     is the case's (`Given the following "T" data with key "K"`); with
+     the first item this brings most of the demo corpus (wet_brp's
+     `leeftijd` and the laws that read it);
+   - `AGE` (whole years: `whole_years(date of birth, calculation date)`)
+     and `DATE_ADD` (`add_months`, days);
+   - record and list parameters (a relation and its members, as for
+     RuleSpec's relations), the AWB's decision values;
+   - an open term's implementing regulation (BW 5:42 with the Amsterdam
+     ordinance, which step 0 wrote by hand);
+   - expectations of no value (`is absent`), which the twin builder cannot
+     state yet: left out now and counted.
+4. **Steps 4 and 5** as the plan says: a Dutch column on German's word-order
    machinery (`i18n/languages.csv` and the other CSVs), `le_importers.pl`
    rows (an importer that finds a law by its `$schema`, and an exporter that
    returns `exported(File, Text, Notes, [])` like the other writers), the

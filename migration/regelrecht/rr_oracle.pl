@@ -10,16 +10,17 @@
     extra_laws (the YAML text of the laws the scenario loads), and writes
     `outputs` or `error`.
 
-    What it does not run yet: scenarios that give data tables
-    (`Given the following "T" data with key "K"`). The CLI has no data
-    sources; RegelRecht's own BDD runner (`cargo test --test bdd` in
-    packages/engine) has. Such scenarios are counted as `needs_data`.
+    What it does not run: scenarios that give data tables
+    (`Given the following "T" data with key "K"`) or findings (`Given the
+    following findings:`, open terms decided per case). The CLI takes
+    neither; RegelRecht's own BDD runner does (rr_bdd.pl). Such scenarios
+    are counted as `needs_data`.
 
     check_feature(+LawFile, +FeatureFile, -Results): Results is a list of
     result(Scenario, Output, Expected, Got) with Got = value or error(Msg)
     or needs_data, for each `Then output` of each scenario.
 */
-:- module(rr_oracle, [check_feature/3, evaluate/5, engine_path/1, summary/2]).
+:- module(rr_oracle, [check_feature/3, evaluate/5, engine_path/1, summary/2, corpus_law_file/3]).
 
 :- use_module(library(process)).
 :- use_module(library(json)).
@@ -60,28 +61,67 @@ evaluate(LawYaml, Outputs, Params0, Date, Answer) :-
 
 check_feature(LawFile, FeatureFile, Results) :-
     read_file_to_string(LawFile, LawYaml, []),
+    law_header(LawYaml, LawId, _),
     feature_file(FeatureFile, feature(_, Background, Scenarios)),
     findall(R, ( member(scenario(Name, Tags, Steps), Scenarios),
                  append(Background, Steps, All),
-                 scenario_results(LawFile, LawYaml, Name, Tags, All, R) ),
+                 scenario_results(LawFile-LawId-LawYaml, Name, Tags, All, R) ),
             Rs),
     append(Rs, Results).
 
-scenario_results(LawFile, LawYaml, Name, Tags, Steps, Results) :-
-    ( member(date(Date), Steps) -> true ; Date = "2025-01-01" ),
-    findall(K-V, ( member(params(KVs), Steps), member(K-V0, KVs), param_value(V0, V) ), Params0),
-    findall(Y, ( member(load(L), Steps), law_yaml_for(LawFile, L, Date, Y) ), Extra),
-    Params = ['$extra_laws'-Extra|Params0],
-    (   memberchk(data(_, _, _), Steps) -> NeedsData = true ; NeedsData = false ),
+%   Each `When I evaluate` runs on the law it names: LawFile when that is
+%   LawFile's own $id and LawFile is not of the corpus, otherwise the corpus
+%   version in force at the scenario's date.
+%   The other laws the engine gets (`extra_laws`): those the scenario loads,
+%   and every law they and the evaluated law cite (`regulation: X`, at any
+%   depth), as RegelRecht's own BDD runner has the whole corpus loaded.
+scenario_results(Main, Name, Tags, Steps, Results) :-
+    (   findall(D, member(date(D), Steps), Ds), last(Ds, Date) -> true ; Date = "2025-01-01" ),  % the scenario's own date over the Background's
+    findall(K-V, ( member(params(KVs), Steps), member(K-V0, KVs), param_value(V0, V) ), Params),
+    findall(L, member(load(L), Steps), Loaded),
+    (   ( memberchk(data(_, _, _), Steps) ; memberchk(findings(_), Steps) )   % the CLI takes neither
+    ->  NeedsData = true ; NeedsData = false ),
     eval_groups(Steps, Groups),
     findall(result(Name-Tags, O, Exp, Got),
-            ( member(eval(O0, _)-Exps, Groups),
+            ( member(eval(O0, L)-Exps, Groups),
               (   NeedsData == true -> Ans = needs_data
-              ;   evaluate(LawYaml, [O0], Params, Date, Ans)
+              ;   eval_law(Main, L, Date, Yaml, Id)
+              ->  extra_laws(Id, Yaml, Loaded, Date, Extra),
+                  split_string(O0, ",", " ", Os),
+                  evaluate(Yaml, Os, ['$extra_laws'-Extra|Params], Date, Ans)
+              ;   format(string(M), "Law not in the corpus at ~w: ~w", [Date, L]), Ans = error(M)
               ),
               member(expect(O, Exp), Exps),
               got(Ans, O, Got) ),
             Results).
+
+eval_law(F-Id-Yaml, L, _, Yaml, Id) :-
+    atom_string(Id, L), law_index_ready, \+ law_index(_, _, F), !.     % a law not of the corpus (an exported one)
+eval_law(_, L, Date, Yaml, Id) :-
+    corpus_law_file(L, Date, F), read_file_to_string(F, Yaml, []), atom_string(Id, L).
+
+extra_laws(Id, Yaml, Loaded, Date, Extra) :-
+    findall(R, cites(Yaml, R), Rs0),
+    append(Loaded, Rs0, Start),
+    closure(Start, Date, [Id], [], Extra).
+
+closure([], _, _, Acc, Extra) :- reverse(Acc, Extra).
+closure([L0|Ls], Date, Seen, Acc, Extra) :-
+    atom_string(L, L0),
+    (   memberchk(L, Seen) -> closure(Ls, Date, Seen, Acc, Extra)
+    ;   corpus_law_file(L, Date, F)
+    ->  read_file_to_string(F, Y, []),
+        findall(R, cites(Y, R), Rs),
+        append(Ls, Rs, Ls1),
+        closure(Ls1, Date, [L|Seen], [Y|Acc], Extra)
+    ;   closure(Ls, Date, [L|Seen], Acc, Extra)
+    ).
+
+cites(Yaml, R) :-
+    split_string(Yaml, "\n", "", Lines), member(Line, Lines),
+    normalize_space(string(T), Line),
+    sub_string(T, 0, _, _, "regulation: "), sub_string(T, 12, _, 0, R0),
+    split_string(R0, "", "\"' ", [R1]), R1 \== "", atom_string(R, R1).
 
 % eval_groups: each `When I evaluate` with the `Then output` steps after it.
 eval_groups([], []).
@@ -97,23 +137,49 @@ got(needs_data, _, needs_data) :- !.
 got(error(E), _, error(E)) :- !.
 got(outputs(Os), O, V) :- atom_string(K, O), ( get_dict(K, Os, V) -> true ; V = missing ).
 
+%   A cell: an array or object (JSON), true/false/null, a number, text in
+%   double quotes (`"56102"` is text), or other text. A collection is a list
+%   of records, each cell typed the same way.
+param_value(collection(Rows), V) :- !,
+    maplist([R, D]>>( maplist([K-C, K1-CV]>>( atom_string(K1, K), param_value(C, CV) ), R, Ps),
+                      dict_pairs(D, _, Ps) ), Rows, V).
 param_value(S, V) :-
-    (   sub_string(S, 0, 1, _, "["), catch(atom_json_dict(S, V0, []), _, fail) -> V = V0   % an array of records
+    (   ( sub_string(S, 0, 1, _, "[") ; sub_string(S, 0, 1, _, "{") ),
+        catch(atom_json_dict(S, V0, []), _, fail) -> V = V0
     ;   S == "true" -> V = true ; S == "false" -> V = false
     ;   S == "null" -> V = null
     ;   number_string(N, S) -> V = N
+    ;   sub_string(S, 0, 1, _, "\""), sub_string(S, _, 1, 0, "\""), string_length(S, Len), Len >= 2
+    ->  sub_string(S, 1, _, 1, V)
     ;   V = S
     ).
 
-% The YAML of a law the scenario loads: by its $id, the version in force at Date.
-law_yaml_for(_, Id, Date, Yaml) :-
+%!  corpus_law_file(+Id, +Date, -File) is semidet.
+%   The version of law Id in force at Date (the latest valid_from not after it).
+corpus_law_file(Id0, Date, F) :-
+    atom_string(Id, Id0),
+    law_index_ready,
+    findall(VF-F0, ( law_index(Id, VF, F0), VF @=< Date ), Cands),
+    sort(0, @>=, Cands, [_-F|_]).
+
+:- dynamic law_index/3, law_index_built/0.
+
+law_index_ready :- law_index_built, !.
+law_index_ready :-
     law_files(Fs),
-    findall(VF-F, ( member(F, Fs), catch(read_law(F, law(M, _)), _, fail),
-                    get_dict(id, M, Id0), atom_string(Id0, Id),
-                    ( get_dict(valid_from, M, VF0) -> format(string(VF), '~w', [VF0]) ; VF = "0000" ),
-                    VF @=< Date ), Cands),
-    sort(0, @>=, Cands, [_-F|_]),
-    read_file_to_string(F, Yaml, []).
+    forall(( member(F, Fs), read_file_to_string(F, Y, []), law_header(Y, Id, VF) ),
+           assertz(law_index(Id, VF, F))),
+    assertz(law_index_built).
+
+%   $id and valid_from from the top-level lines of a law's YAML.
+law_header(Yaml, Id, VF) :-
+    split_string(Yaml, "\n", "", Lines),
+    (   member(L, Lines), top_value(L, "$id", Id0) -> atom_string(Id, Id0) ; Id = '' ),
+    (   member(L2, Lines), top_value(L2, "valid_from", VF0) -> VF = VF0 ; VF = "0000" ).
+
+top_value(Line, Key, V) :-
+    string_concat(Key, ":", K1), sub_string(Line, 0, Len, _, K1), !,
+    sub_string(Line, Len, _, 0, V0), split_string(V0, "", "\"' \r", [V]).
 
 %!  summary(+Results, -Counts) is det.
 summary(Results, counts(Same, Different, Errors, NeedsData)) :-
@@ -123,7 +189,7 @@ summary(Results, counts(Same, Different, Errors, NeedsData)) :-
     aggregate_all(count, member(result(_, _, _, error(_)), Results), Errors),
     aggregate_all(count, member(result(_, _, _, needs_data), Results), NeedsData).
 
-same(null, G) :- is_dict(G), get_dict('__unknown', G, true), !.   % RFC-036: an unknown value
+same(unknown, G) :- is_dict(G), get_dict('__unknown', G, true), !.   % RFC-036: an input not given
 same(E, G) :- number(E), number(G), !, abs(E - G) < 1.0e-9.
 same(E, G) :- E == G, !.
 same(E, G) :- string(E), atom(G), atom_string(G, E), !.

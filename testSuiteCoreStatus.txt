@@ -5,15 +5,15 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-08 04:44:50 UTC
+Generated:  2026-12-08 21:09:28 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 929
-Total tests:     12006
-Passed:          12006
+Files processed: 933
+Total tests:     12080
+Passed:          12080
 Failed:          0
 Errors/Timeouts: 0
 -------------
@@ -771,6 +771,10 @@ Detailed File Summary:
   [NONE] examples/migration/lomo/lfds/temporal.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/openfisca/miniature_fr/prime_rentree.le: 3 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/openfisca/miniature/flat_tax.le: 2 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/alcoholwet_vergunning/alcoholwet_vergunning_2024-01-01.le: 4 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/burgerlijk_wetboek_boek_5/erfgrens_2024-01-01.le: 21 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/zvw_werkgeversbijdrage/zvw_werkgeversbijdrage_2024-01-01.le: 20 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/besluit_kerninstallaties/besluit_kerninstallaties_2024-01-01.le: 29 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/blocks/blocks.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/kinship/kinship.le: 5 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/metalevel/metalevel.le: 1 Pass, 0 Fail, 0 Error

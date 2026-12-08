@@ -1,6 +1,6 @@
 % The workbook cms_mlr_2025.xlsm (sheets: Start Here, Formula Reference, Company Information, Pt 1 Summary of Data, Pt 2 Premium and Claims, Pt 3 MLR and Rebate Calculation, Pt 4 Rebate Disbursement, Pt 5 Additional Responses, PY Rebate Liability, Attestation, Reference Tables) as Logical English: 1597 inputs, 129 outputs.
 % Each formula is a rule; each output has a query; the scenarios expect the values the workbook itself computes (as saved by Excel, and cases computed by the sheet engine).
-% Translated by LE2 migration/spreadsheet.
+% Translated by LE2 migration/spreadsheet (the design notes Excel.md §7.2).
 % The workbook also holds 2 macro module(s) with code (VBA programs run by its buttons): not translated (the ledger lists them; their code is in sources/ when oletools is installed).
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -9249,34 +9249,34 @@ the 6 optional paid rebate liability for 1 health insurance coverage individual 
                         and the 5 credibility adjustment for 8 health insurance coverage small for 8 health insurance coverage small at j9 is a rate UN
                         and a number TE = TH - TJ / TL - UN
                     and the maximum of 0 and TE is a number UM
-                    and the 3 mlr denominator for 6 health insurance coverage small for 6 health insurance coverage small at h7 is a number UK
                     and the 3 mlr denominator for 6 health insurance coverage small for 6 health insurance coverage small at h7 is a number UP
-                    and UP <= 0
-                        and a number UQ is equal to 0
-                        otherwise the 1 mlr standard for 6 health insurance coverage small is a rate UR
-                        and a number US = 80 / 100
-                        and the maximum of US and UR is a number UT
-                        and the 9 mlr numerator for 6 health insurance coverage small for 6 health insurance coverage small at h5 is a number UU
-                        and the 3 mlr denominator for 6 health insurance coverage small for 6 health insurance coverage small at h7 is a number UV
-                        and the 5 credibility adjustment for 8 health insurance coverage small for 8 health insurance coverage small at j9 is a rate UW
-                        and a number UQ = UT - UU / UV - UW
-                    and the maximum of 0 and UQ is a number UX
-                    and the 3 mlr denominator for 7 health insurance coverage small for 7 health insurance coverage small at i7 is a number UY
+                    and the 3 mlr denominator for 6 health insurance coverage small for 6 health insurance coverage small at h7 is a number UQ
+                    and UQ <= 0
+                        and a number UR is equal to 0
+                        otherwise the 1 mlr standard for 6 health insurance coverage small is a rate US
+                        and a number UT = 80 / 100
+                        and the maximum of UT and US is a number UU
+                        and the 9 mlr numerator for 6 health insurance coverage small for 6 health insurance coverage small at h5 is a number UV
+                        and the 3 mlr denominator for 6 health insurance coverage small for 6 health insurance coverage small at h7 is a number UW
+                        and the 5 credibility adjustment for 8 health insurance coverage small for 8 health insurance coverage small at j9 is a rate UX
+                        and a number UR = UU - UV / UW - UX
+                    and the maximum of 0 and UR is a number UY
                     and the 3 mlr denominator for 7 health insurance coverage small for 7 health insurance coverage small at i7 is a number UZ
-                    and UZ <= 0
-                        and a number UB is equal to 0
-                        otherwise the 5 health insurance coverage small 1 mlr standard is a rate UC
-                        and UC counts in arithmetic as a number UD
-                        and the 9 mlr numerator for 7 health insurance coverage small for 7 health insurance coverage small at i5 is a number UE
-                        and the 3 mlr denominator for 7 health insurance coverage small for 7 health insurance coverage small at i7 is a number UF
-                        and the 5 credibility adjustment for 8 health insurance coverage small for 8 health insurance coverage small at j9 is a rate UG
-                        and a number UB = UD - UE / UF - UG
-                    and the maximum of 0 and UB is a number UH
-                    and a thing UJ = TR * TS * TB / (TC * UM + UK * UX + UY * UH)
-                    otherwise a thing UJ is equal to 0
-                and a thing UL = TQ + UJ
-                otherwise a thing UL is equal to 0
-            and V = KS + QN + UL.
+                    and the 3 mlr denominator for 7 health insurance coverage small for 7 health insurance coverage small at i7 is a number UB
+                    and UB <= 0
+                        and a number UC is equal to 0
+                        otherwise the 5 health insurance coverage small 1 mlr standard is a rate UD
+                        and UD counts in arithmetic as a number UE
+                        and the 9 mlr numerator for 7 health insurance coverage small for 7 health insurance coverage small at i5 is a number UF
+                        and the 3 mlr denominator for 7 health insurance coverage small for 7 health insurance coverage small at i7 is a number UG
+                        and the 5 credibility adjustment for 8 health insurance coverage small for 8 health insurance coverage small at j9 is a rate UH
+                        and a number UC = UE - UF / UG - UH
+                    and the maximum of 0 and UC is a number UJ
+                    and a thing UL = TR * TS * TB / (TC * UM + UP * UY + UZ * UJ)
+                    otherwise a thing UL is equal to 0
+                and a thing VN = TQ + UL
+                otherwise a thing VN is equal to 0
+            and V = KS + QN + VN.
 
 % Pt 3 MLR and Rebate Calculation!D34: =IF(OR(D$33="",'PY Rebate Liability'!E$19+'PY Rebate Liability'!E$21=0),"",IF(SUM('PY Rebate Liability'!C$29:F$32)<>0,SUM('PY Rebate Liability'!E$32)+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM('PY Rebate Liability'!G$29:J$32)<>0),SUM('PY Rebate Liability'!I$32),0),IFERROR('PY Rebate Liability'!F$28*'PY Rebate Liability'!E$21*MAX(0,IF('PY Rebate Liability'!E$21<=0,0,D$29-'PY Rebate Liability'!E$19/'PY Rebate Liability'!E$21-'PY Rebate Liability'!F$23))/('PY Rebate Liability'!C$21*MAX(0,IF('PY Rebate Liability'!C$21<=0,0,MAX(80%,'PY Rebate Liability'!C$25)-'PY Rebate Liability'!C$19/'PY Rebate Liability'!C$21-'PY Rebate Liability'!F$23))+'PY Rebate Liability'!D$21*MAX(0,IF('PY Rebate Liability'!D$21<=0,0,C$29-'PY Rebate Liability'!D$19/'PY Rebate Liability'!D$21-'PY Rebate Liability'!F$23))+'PY Rebate Liability'!E$21*MAX(0,IF('PY Rebate Liability'!E$21<=0,0,D$29-'PY Rebate Liability'!E$19/'PY Rebate Liability'!E$21-'PY Rebate Liability'!F$23))),0)+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM($C$6:$F$11,$C$15:$F$16,$C$19:$D$19)<>0),IFERROR('PY Rebate Liability'!J$28*'PY Rebate Liability'!I$21*MAX(0,IF('PY Rebate Liability'!I$21<=0,0,H$29-'PY Rebate Liability'!I$19/'PY Rebate Liability'!I$21-'PY Rebate Liability'!J$23))/('PY Rebate Liability'!G$21*MAX(0,IF('PY Rebate Liability'!G$21<=0,0,MAX(80%,'PY Rebate Liability'!G$25)-'PY Rebate Liability'!G$19/'PY Rebate Liability'!G$21-'PY Rebate Liability'!J$23))+'PY Rebate Liability'!H$21*MAX(0,IF('PY Rebate Liability'!H$21<=0,0,G$29-'PY Rebate Liability'!H$19/'PY Rebate Liability'!H$21-'PY Rebate Liability'!J$23))+'PY Rebate Liability'!I$21*MAX(0,IF('PY Rebate Liability'!I$21<=0,0,H$29-'PY Rebate Liability'!I$19/'PY Rebate Liability'!I$21-'PY Rebate Liability'!J$23))),0),0)))
 the 6 optional paid rebate liability for 2 health insurance coverage individual for 2 health insurance coverage individual at d34 is a value V if
@@ -9738,35 +9738,35 @@ the 6 optional paid rebate liability for 5 health insurance coverage small for 5
                         and the 3 mlr denominator medical loss ratio denominator for 1 health insurance coverage individual at c7 is a number UN
                         and the 5 credibility adjustment credibility adjustment for 4 health insurance coverage individual at f9 is a rate UM
                         and a number TF = TJ - TL / UN - UM
-                    and the maximum of 0 and TF is a number UK
-                    and the 3 mlr denominator for 2 health insurance coverage individual for 2 health insurance coverage individual at d7 is a number UP
+                    and the maximum of 0 and TF is a number UP
                     and the 3 mlr denominator for 2 health insurance coverage individual for 2 health insurance coverage individual at d7 is a number UQ
-                    and UQ <= 0
-                        and a number UR is equal to 0
-                        otherwise the 1 mlr standard for 2 health insurance coverage individual is a rate US
-                        and a number UT = 80 / 100
-                        and the maximum of UT and US is a number UU
-                        and the 9 mlr numerator for 2 health insurance coverage individual for 2 health insurance coverage individual at d5 is a number UV
-                        and the 3 mlr denominator for 2 health insurance coverage individual for 2 health insurance coverage individual at d7 is a number UW
-                        and the 5 credibility adjustment credibility adjustment for 4 health insurance coverage individual at f9 is a rate UX
-                        and a number UR = UU - UV / UW - UX
-                    and the maximum of 0 and UR is a number UY
-                    and the 3 mlr denominator for 3 health insurance coverage individual for 3 health insurance coverage individual at e7 is a number UZ
+                    and the 3 mlr denominator for 2 health insurance coverage individual for 2 health insurance coverage individual at d7 is a number UR
+                    and UR <= 0
+                        and a number US is equal to 0
+                        otherwise the 1 mlr standard for 2 health insurance coverage individual is a rate UT
+                        and a number UU = 80 / 100
+                        and the maximum of UU and UT is a number UV
+                        and the 9 mlr numerator for 2 health insurance coverage individual for 2 health insurance coverage individual at d5 is a number UW
+                        and the 3 mlr denominator for 2 health insurance coverage individual for 2 health insurance coverage individual at d7 is a number UX
+                        and the 5 credibility adjustment credibility adjustment for 4 health insurance coverage individual at f9 is a rate UY
+                        and a number US = UV - UW / UX - UY
+                    and the maximum of 0 and US is a number UZ
                     and the 3 mlr denominator for 3 health insurance coverage individual for 3 health insurance coverage individual at e7 is a number UB
-                    and UB <= 0
-                        and a number UC is equal to 0
-                        otherwise the 1 mlr standard rebate calculation for 1 health insurance coverage individual at c29 is a rate UD
-                        and UD counts in arithmetic as a number UE
-                        and the 9 mlr numerator for 3 health insurance coverage individual for 3 health insurance coverage individual at e5 is a number UF
-                        and the 3 mlr denominator for 3 health insurance coverage individual for 3 health insurance coverage individual at e7 is a number UG
-                        and the 5 credibility adjustment credibility adjustment for 4 health insurance coverage individual at f9 is a rate UH
-                        and a number UC = UE - UF / UG - UH
-                    and the maximum of 0 and UC is a number UJ
-                    and a thing UL = TS * TT * TC / (TD * UK + UP * UY + UZ * UJ)
-                    otherwise a thing UL is equal to 0
-                and a thing VN = TR + UL
-                otherwise a thing VN is equal to 0
-            and V = KS + QN + VN.
+                    and the 3 mlr denominator for 3 health insurance coverage individual for 3 health insurance coverage individual at e7 is a number UC
+                    and UC <= 0
+                        and a number UD is equal to 0
+                        otherwise the 1 mlr standard rebate calculation for 1 health insurance coverage individual at c29 is a rate UE
+                        and UE counts in arithmetic as a number UF
+                        and the 9 mlr numerator for 3 health insurance coverage individual for 3 health insurance coverage individual at e5 is a number UG
+                        and the 3 mlr denominator for 3 health insurance coverage individual for 3 health insurance coverage individual at e7 is a number UH
+                        and the 5 credibility adjustment credibility adjustment for 4 health insurance coverage individual at f9 is a rate UJ
+                        and a number UD = UF - UG / UH - UJ
+                    and the maximum of 0 and UD is a number UL
+                    and a thing VN = TS * TT * TC / (TD * UP + UQ * UZ + UB * UL)
+                    otherwise a thing VN is equal to 0
+                and a thing VM = TR + VN
+                otherwise a thing VM is equal to 0
+            and V = KS + QN + VM.
 
 % Pt 3 MLR and Rebate Calculation!H34: =IF(OR(H$33="",'PY Rebate Liability'!I$19+'PY Rebate Liability'!I$21=0),"",IF(SUM('PY Rebate Liability'!G$29:J$32)<>0,SUM('PY Rebate Liability'!I$32)+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM('PY Rebate Liability'!C$29:F$32)<>0),SUM('PY Rebate Liability'!E$32),0),IFERROR('PY Rebate Liability'!J$28*'PY Rebate Liability'!I$21*MAX(0,IF('PY Rebate Liability'!I$21<=0,0,H$29-'PY Rebate Liability'!I$19/'PY Rebate Liability'!I$21-'PY Rebate Liability'!J$23))/('PY Rebate Liability'!G$21*MAX(0,IF('PY Rebate Liability'!G$21<=0,0,MAX(80%,'PY Rebate Liability'!G$25)-'PY Rebate Liability'!G$19/'PY Rebate Liability'!G$21-'PY Rebate Liability'!J$23))+'PY Rebate Liability'!H$21*MAX(0,IF('PY Rebate Liability'!H$21<=0,0,G$29-'PY Rebate Liability'!H$19/'PY Rebate Liability'!H$21-'PY Rebate Liability'!J$23))+'PY Rebate Liability'!I$21*MAX(0,IF('PY Rebate Liability'!I$21<=0,0,H$29-'PY Rebate Liability'!I$19/'PY Rebate Liability'!I$21-'PY Rebate Liability'!J$23))),0)+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM($G$6:$J$11,$G$15:$J$16,$G$19:$H$19)<>0),IFERROR('PY Rebate Liability'!F$28*'PY Rebate Liability'!E$21*MAX(0,IF('PY Rebate Liability'!E$21<=0,0,D$29-'PY Rebate Liability'!E$19/'PY Rebate Liability'!E$21-'PY Rebate Liability'!F$23))/('PY Rebate Liability'!C$21*MAX(0,IF('PY Rebate Liability'!C$21<=0,0,MAX(80%,'PY Rebate Liability'!C$25)-'PY Rebate Liability'!C$19/'PY Rebate Liability'!C$21-'PY Rebate Liability'!F$23))+'PY Rebate Liability'!D$21*MAX(0,IF('PY Rebate Liability'!D$21<=0,0,C$29-'PY Rebate Liability'!D$19/'PY Rebate Liability'!D$21-'PY Rebate Liability'!F$23))+'PY Rebate Liability'!E$21*MAX(0,IF('PY Rebate Liability'!E$21<=0,0,D$29-'PY Rebate Liability'!E$19/'PY Rebate Liability'!E$21-'PY Rebate Liability'!F$23))),0),0)))
 the 6 optional paid rebate liability for 6 health insurance coverage small for 6 health insurance coverage small at h34 is a value V if
@@ -10430,16 +10430,16 @@ the 6 optional paid rebate liability for 13 mini med plans individual for 13 min
                         and a number TL is equal to 0
                         otherwise the 17 mini med plans small 1 mlr standard is a rate UN
                         and UN counts in arithmetic as a number UM
-                        and the 9 mlr numerator for 19 mini med plans small for 19 mini med plans small at u5 is a number UK
-                        and the 3 mlr denominator for 19 mini med plans small for 19 mini med plans small at u7 is a number UP
-                        and the 5 credibility adjustment for 20 mini med plans small for 20 mini med plans small at v9 is a rate UQ
-                        and a number TL = UM - UK / UP - UQ
-                    and the maximum of 0 and TL is a number UR
-                    and a thing US = SZ * SB * SL / (TN * TV + TW * TG + TH * UR)
-                    otherwise a thing US is equal to 0
-                and a thing UT = SY + US
-                otherwise a thing UT is equal to 0
-            and V = KT + QM + UT.
+                        and the 9 mlr numerator for 19 mini med plans small for 19 mini med plans small at u5 is a number UP
+                        and the 3 mlr denominator for 19 mini med plans small for 19 mini med plans small at u7 is a number UQ
+                        and the 5 credibility adjustment for 20 mini med plans small for 20 mini med plans small at v9 is a rate UR
+                        and a number TL = UM - UP / UQ - UR
+                    and the maximum of 0 and TL is a number US
+                    and a thing UT = SZ * SB * SL / (TN * TV + TW * TG + TH * US)
+                    otherwise a thing UT is equal to 0
+                and a thing UU = SY + UT
+                otherwise a thing UU is equal to 0
+            and V = KT + QM + UU.
 
 % Pt 3 MLR and Rebate Calculation!P34: =IF(OR(P$33="",'PY Rebate Liability'!Q$19+'PY Rebate Liability'!Q$21=0),"",IF(SUM('PY Rebate Liability'!O$29:R$32)<>0,SUM('PY Rebate Liability'!Q$32)+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM('PY Rebate Liability'!S$29:V$32)<>0),SUM('PY Rebate Liability'!U$32),0),IFERROR('PY Rebate Liability'!R$28*'PY Rebate Liability'!Q$21*MAX(0,IF('PY Rebate Liability'!Q$21<=0,0,P$29-'PY Rebate Liability'!Q$19/'PY Rebate Liability'!Q$21-'PY Rebate Liability'!R$23))/('PY Rebate Liability'!O$21*MAX(0,IF('PY Rebate Liability'!O$21<=0,0,MAX(80%,'PY Rebate Liability'!O$25)-'PY Rebate Liability'!O$19/'PY Rebate Liability'!O$21-'PY Rebate Liability'!R$23))+'PY Rebate Liability'!P$21*MAX(0,IF('PY Rebate Liability'!P$21<=0,0,O$29-'PY Rebate Liability'!P$19/'PY Rebate Liability'!P$21-'PY Rebate Liability'!R$23))+'PY Rebate Liability'!Q$21*MAX(0,IF('PY Rebate Liability'!Q$21<=0,0,P$29-'PY Rebate Liability'!Q$19/'PY Rebate Liability'!Q$21-'PY Rebate Liability'!R$23))),0)+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM($O$6:$R$7,$O$15:$R$16,$O$19:$P$19)<>0),IFERROR('PY Rebate Liability'!V$28*'PY Rebate Liability'!U$21*MAX(0,IF('PY Rebate Liability'!U$21<=0,0,T$29-'PY Rebate Liability'!U$19/'PY Rebate Liability'!U$21-'PY Rebate Liability'!V$23))/('PY Rebate Liability'!S$21*MAX(0,IF('PY Rebate Liability'!S$21<=0,0,MAX(80%,'PY Rebate Liability'!S$25)-'PY Rebate Liability'!S$19/'PY Rebate Liability'!S$21-'PY Rebate Liability'!V$23))+'PY Rebate Liability'!T$21*MAX(0,IF('PY Rebate Liability'!T$21<=0,0,S$29-'PY Rebate Liability'!T$19/'PY Rebate Liability'!T$21-'PY Rebate Liability'!V$23))+'PY Rebate Liability'!U$21*MAX(0,IF('PY Rebate Liability'!U$21<=0,0,T$29-'PY Rebate Liability'!U$19/'PY Rebate Liability'!U$21-'PY Rebate Liability'!V$23))),0),0)))
 the 6 optional paid rebate liability for 14 mini med plans individual for 14 mini med plans individual at p34 is a value V if
@@ -24519,10 +24519,11 @@ query q_9_student_health_plans_individual_x7_k11 is:
 
 
 % ASKING THE WORKBOOK ITSELF. Instead of this translation, a program can ask
-% the workbook (sources/cms_mlr_2025.xlsm) for its answers: declare it as a service, give a
-% template to each answer it needs, and say which cells answer the template
-% (Logical English 2, docs/user/integrations/spreadsheets.md). A draft, to
-% copy out of the comment, keeping the answers needed and rewording them:
+% the workbook (sources/cms_mlr_2025.xlsm) for its answers: declare it as a
+% service, give a template to each answer it needs, and say which cells answer
+% the template (Logical English 2, docs/user/integrations/spreadsheets.md). A
+% draft, to copy out of the comment, keeping the answers needed and rewording
+% them:
 %
 %   the knowledge base cms_mlr service includes these services:
 %       workbook at sheet:sources/cms_mlr_2025.xlsm as a calculator.

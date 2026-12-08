@@ -2333,8 +2333,19 @@ pick_id(Type, Taken, Used, Id) :-
 
 id_pool(['N','M','K','P','Q','R','S','T','U','V','W','X','Y','Z','B','C','D','E','F','G','H','J','L']).
 
+%   An id that is a contraction of a language of LE (French DU, AU; German
+%   AM, IM; Spanish AL): its parser reads it as the words it stands for, so
+%   `round(46,37 * (DU - 1))` became the text `De le - 1` (apl_accession,
+%   8 December 2026). Left out whatever the program's language.
+contraction_id(Id) :-
+    downcase_atom(Id, Low),
+    le_i18n:lang_entry(_, Ps), memberchk(contractions-Cs, Ps), memberchk(Low-_, Cs), !.
+
 ok_id(Id, Taken, Used) :-
     \+ memberchk(Id, ['A', 'I', 'O']),
+    ( atom_length(Id, 1) -> true ; le_grammar:is_id(Id) ),     % `UK` is a place, never a variable
+                                                               % (apl_accession: `UK >= 2019-10-01` compared a text)
+    \+ contraction_id(Id),
     \+ memberchk(Id, Used),
     downcase_atom(Id, Low), \+ memberchk(Low, Taken), \+ memberchk(Id, Taken).
 

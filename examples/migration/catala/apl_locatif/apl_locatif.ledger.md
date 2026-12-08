@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/apl_locatif.yaml
 Translator: LE2 migration/catala
-Date: 2026-10-11
+Date: 2026-12-08
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary

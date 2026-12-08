@@ -1848,6 +1848,10 @@ jbody(call(at_period, [id(V), PE]), Ctx, B) :- !,
 jbody(call(starts_with, [A, B]), Ctx, cmpgrp(Body)) :- !,
     scalar(A, Ctx, XA, G0, G1), scalar(B, Ctx, XB, G1, [le_starts_with(XA, XB)]),
     conj(G0, Body).
+%   A value that the case does not give (`absent(x)`: RegelRecht's test
+%   for absence, rr_twin.pl): it is not the case that x has a value.
+jbody(call(absent, [A]), Ctx, not(Body)) :- !,
+    scalar(A, Ctx, _, G0, []), conj(G0, Body).
 jbody(call(exactly_one, As), Ctx, Body) :- !,
     jbodies(As, Ctx, Bs),
     exactly_one_alts(Bs, Bs, 1, Alts),

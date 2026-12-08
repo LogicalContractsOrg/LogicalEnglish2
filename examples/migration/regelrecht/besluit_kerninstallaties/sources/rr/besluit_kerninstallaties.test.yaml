@@ -1,0 +1,110 @@
+- input:
+    rr:besluit_kerninstallaties#input.aantal_deskundigen: 2
+    rr:besluit_kerninstallaties#input.financiele_zekerheid_bedrag: 100000000
+    rr:besluit_kerninstallaties#input.heeft_beveiligingsplan: true
+    rr:besluit_kerninstallaties#input.heeft_noodplan: true
+  name: Alle administratieve eisen voldaan
+  output:
+    rr:besluit_kerninstallaties#administratieve_eisen_voldaan: true
+    rr:besluit_kerninstallaties#beveiligingsplan_voldoet: true
+    rr:besluit_kerninstallaties#deskundigheid_voldoende: true
+    rr:besluit_kerninstallaties#financiele_zekerheid_gesteld: true
+    rr:besluit_kerninstallaties#noodplan_voldoet: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_kerninstallaties#input.aantal_deskundigen: 2
+    rr:besluit_kerninstallaties#input.financiele_zekerheid_bedrag: 50000000
+    rr:besluit_kerninstallaties#input.heeft_beveiligingsplan: true
+    rr:besluit_kerninstallaties#input.heeft_noodplan: true
+  name: Financiële zekerheid te laag
+  output:
+    rr:besluit_kerninstallaties#administratieve_eisen_voldaan: false
+    rr:besluit_kerninstallaties#financiele_zekerheid_gesteld: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_kerninstallaties#input.aantal_deskundigen: 2
+    rr:besluit_kerninstallaties#input.financiele_zekerheid_bedrag: 100000000
+    rr:besluit_kerninstallaties#input.heeft_beveiligingsplan: false
+    rr:besluit_kerninstallaties#input.heeft_noodplan: true
+  name: Geen beveiligingsplan
+  output:
+    rr:besluit_kerninstallaties#administratieve_eisen_voldaan: false
+    rr:besluit_kerninstallaties#beveiligingsplan_voldoet: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_kerninstallaties#input.aantal_deskundigen: 2
+    rr:besluit_kerninstallaties#input.financiele_zekerheid_bedrag: 100000000
+    rr:besluit_kerninstallaties#input.heeft_beveiligingsplan: true
+    rr:besluit_kerninstallaties#input.heeft_noodplan: false
+  name: Geen noodplan
+  output:
+    rr:besluit_kerninstallaties#administratieve_eisen_voldaan: false
+    rr:besluit_kerninstallaties#noodplan_voldoet: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_kerninstallaties#input.aantal_deskundigen: 0
+    rr:besluit_kerninstallaties#input.financiele_zekerheid_bedrag: 100000000
+    rr:besluit_kerninstallaties#input.heeft_beveiligingsplan: true
+    rr:besluit_kerninstallaties#input.heeft_noodplan: true
+  name: Onvoldoende deskundigen
+  output:
+    rr:besluit_kerninstallaties#administratieve_eisen_voldaan: false
+    rr:besluit_kerninstallaties#deskundigheid_voldoende: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_kerninstallaties#input.aantal_deskundigen: 0
+    rr:besluit_kerninstallaties#input.financiele_zekerheid_bedrag: 10000000
+    rr:besluit_kerninstallaties#input.heeft_beveiligingsplan: false
+    rr:besluit_kerninstallaties#input.heeft_noodplan: false
+  name: Meerdere eisen niet voldaan
+  output:
+    rr:besluit_kerninstallaties#administratieve_eisen_voldaan: false
+    rr:besluit_kerninstallaties#beveiligingsplan_voldoet: false
+    rr:besluit_kerninstallaties#deskundigheid_voldoende: false
+    rr:besluit_kerninstallaties#financiele_zekerheid_gesteld: false
+    rr:besluit_kerninstallaties#noodplan_voldoet: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_kerninstallaties#input.aantal_deskundigen: 1
+    rr:besluit_kerninstallaties#input.financiele_zekerheid_bedrag: 100000000
+    rr:besluit_kerninstallaties#input.heeft_beveiligingsplan: true
+    rr:besluit_kerninstallaties#input.heeft_noodplan: true
+  name: Minimale financiële zekerheid precies voldoende
+  output:
+    rr:besluit_kerninstallaties#administratieve_eisen_voldaan: true
+    rr:besluit_kerninstallaties#deskundigheid_voldoende: true
+    rr:besluit_kerninstallaties#financiele_zekerheid_gesteld: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_kerninstallaties#input.aantal_deskundigen: 10
+    rr:besluit_kerninstallaties#input.financiele_zekerheid_bedrag: 500000000
+    rr:besluit_kerninstallaties#input.heeft_beveiligingsplan: true
+    rr:besluit_kerninstallaties#input.heeft_noodplan: true
+  name: Ruim voldoende financiële zekerheid en deskundigen
+  output:
+    rr:besluit_kerninstallaties#administratieve_eisen_voldaan: true
+    rr:besluit_kerninstallaties#deskundigheid_voldoende: true
+    rr:besluit_kerninstallaties#financiele_zekerheid_gesteld: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_kerninstallaties#input.aantal_deskundigen: 5
+    rr:besluit_kerninstallaties#input.financiele_zekerheid_bedrag: 1000000000
+    rr:besluit_kerninstallaties#input.heeft_beveiligingsplan: false
+    rr:besluit_kerninstallaties#input.heeft_noodplan: false
+  name: Zeer hoge financiële zekerheid maar geen plannen
+  output:
+    rr:besluit_kerninstallaties#administratieve_eisen_voldaan: false
+    rr:besluit_kerninstallaties#beveiligingsplan_voldoet: false
+    rr:besluit_kerninstallaties#deskundigheid_voldoende: true
+    rr:besluit_kerninstallaties#financiele_zekerheid_gesteld: true
+    rr:besluit_kerninstallaties#noodplan_voldoet: false
+  period:
+    start: 2024-07-01

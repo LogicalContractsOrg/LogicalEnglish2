@@ -6,10 +6,15 @@
         Given the calculation date is "D"            -> date(D)
         Given law "L" is loaded                      -> load(L)
         Given the following parameters: | k | v |    -> params([k-v])
-        Given parameter "k" is "v"                   -> params([k-v])
+        Given parameter "k" is "v" / is 40000        -> params([k-v])
+        Given parameter "k" is the collection: | f | -> params([k-collection(Rows)])  (Rows: [[f-v]])
         Given the following "T" data with key "K":   -> data(T, K, Rows)  (Rows: [[k-v]])
+        Given the following findings: | k | v |      -> findings([k-v])  (open terms decided per case)
         When I evaluate "O" of "L"                   -> eval(O, L)
-        Then output "O" equals V / is true|false|unknown -> expect(O, V)
+        When I evaluate outputs "O1, O2" of "L"      -> eval("O1, O2", L)  (rr_oracle splits it)
+        Then output "O" equals V / is true|false     -> expect(O, V)
+        Then output "O" is absent                    -> expect(O, null)     (no value)
+        Then output "O" is unknown                   -> expect(O, unknown)  (an input not given, RFC-036)
         Then the execution succeeds                  -> succeeds
         anything else                                -> step(Text)  (kept, counted)
 
@@ -97,13 +102,21 @@ step(T, _, load(L)) :- quoted_after(T, "law ", [L]), sub_string(T, _, _, 0, "is 
 step(T, Rows, params(KVs)) :-
     sub_string(T, 0, _, _, "the following parameters"), !,
     findall(K-V, member([K, V], Rows), KVs).
+step(T, Rows, params([K-collection(Recs)])) :-
+    quoted_after(T, "parameter ", [K]), sub_string(T, _, _, 0, "is the collection:"), !,
+    table_records(Rows, Recs).
 step(T, _, params([K-V])) :- quoted_after(T, "parameter ", [K, V]), !.
+step(T, _, params([K-V])) :-                    % parameter "k" is 40000 (a number or true/false, unquoted)
+    quoted_after(T, "parameter ", [K]),
+    split_string(T, "\"", "", Parts), last(Parts, Tail0),
+    normalize_space(string(Tail), Tail0), sub_string(Tail, 0, _, _, "is "), !,
+    sub_string(Tail, 3, _, 0, V).
+step(T, Rows, findings(KVs)) :-
+    sub_string(T, 0, _, _, "the following findings"), !,
+    findall(K-V, member([K, V], Rows), KVs).
 step(T, Rows, data(Table, Key, Recs)) :-
     sub_string(T, 0, _, _, "the following "), quoted(T, [Table, Key|_]), !,
-    (   Rows = [Header|Body]
-    ->  findall(R, ( member(Row, Body), pairs_keys_values(R, Header, Row) ), Recs)
-    ;   Recs = []
-    ).
+    table_records(Rows, Recs).
 step(T, _, eval(O, L)) :- quoted_after(T, "I evaluate ", [O, L]), !.
 step(T, _, expect(O, V)) :-
     quoted_after(T, "output ", [O]), !,
@@ -117,11 +130,16 @@ step("the execution succeeds", _, succeeds) :- !.
 step(T, _, fails) :- sub_string(T, 0, _, _, "the execution fails"), !.
 step(T, Rows, step(T, Rows)).
 
+table_records([Header|Body], Recs) :- !,
+    findall(R, ( member(Row, Body), pairs_keys_values(R, Header, Row) ), Recs).
+table_records([], []).
+
 value(S0, V) :-
     normalize_space(string(S), S0),
     (   S == "true" -> V = true
     ;   S == "false" -> V = false
-    ;   ( S == "unknown" ; S == "null" ) -> V = null
+    ;   S == "unknown" -> V = unknown
+    ;   ( S == "absent" ; S == "null" ) -> V = null
     ;   number_string(N, S) -> V = N
     ;   sub_string(S, 0, 1, _, "\""), sub_string(S, 1, _, 1, In) -> V = In
     ;   V = S

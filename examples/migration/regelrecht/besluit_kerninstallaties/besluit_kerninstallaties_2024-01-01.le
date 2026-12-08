@@ -1,0 +1,191 @@
+% besluit_kerninstallaties — a twin of the RegelRecht law besluit_kerninstallaties (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule heeft beveiligingsplan holds; scenario element.
+    the rule heeft noodplan holds; scenario element.
+    the financiele zekerheid bedrag is *a number*; scenario element.
+    the aantal deskundigen is *a number*; scenario element.
+    the minimaal financiele zekerheid is *a number*.
+    the minimum aantal deskundigen is *a number*.
+    the rule voldoet aan voorwaarden holds.
+    the rule financiele zekerheid gesteld holds.
+    the rule beveiligingsplan voldoet holds.
+    the rule noodplan voldoet holds.
+    the rule deskundigheid voldoende holds.
+    the rule administratieve eisen voldaan holds.
+
+the knowledge base rr_besluit_kerninstallaties includes:
+
+
+% Besluit kerninstallaties, splijtstoffen en ertsen — rr:besluit_kerninstallaties
+the text of "besluit_kerninstallaties, article 1" is at "sources/rr/besluit_kerninstallaties.yaml".
+
+rule minimaal_financiele_zekerheid with provenance "besluit_kerninstallaties, article 1":
+the minimaal financiele zekerheid is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 100000000.
+
+rule minimum_aantal_deskundigen with provenance "besluit_kerninstallaties, article 1":
+the minimum aantal deskundigen is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 1.
+
+rule voldoet_aan_voorwaarden with provenance "besluit_kerninstallaties, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the financiele zekerheid bedrag is a number N
+    and N >= 0.
+
+rule financiele_zekerheid_gesteld with provenance "besluit_kerninstallaties, article 1":
+the rule financiele zekerheid gesteld holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the financiele zekerheid bedrag is a number N
+    and the minimaal financiele zekerheid is a number M
+    and N >= M.
+
+rule beveiligingsplan_voldoet with provenance "besluit_kerninstallaties, article 1":
+the rule beveiligingsplan voldoet holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule heeft beveiligingsplan holds.
+
+rule noodplan_voldoet with provenance "besluit_kerninstallaties, article 1":
+the rule noodplan voldoet holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule heeft noodplan holds.
+
+rule deskundigheid_voldoende with provenance "besluit_kerninstallaties, article 1":
+the rule deskundigheid voldoende holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the aantal deskundigen is a number N
+    and the minimum aantal deskundigen is a number M
+    and N >= M.
+
+rule administratieve_eisen_voldaan with provenance "besluit_kerninstallaties, article 1":
+the rule administratieve eisen voldaan holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule financiele zekerheid gesteld holds
+    and the rule beveiligingsplan voldoet holds
+    and the rule noodplan voldoet holds
+    and the rule deskundigheid voldoende holds.
+
+scenario Alle_administratieve_eisen_voldaan is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 1:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 2.
+    the financiele zekerheid bedrag is 100000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    q_administratieve_eisen_voldaan expects answers ["the rule administratieve eisen voldaan holds"].
+    q_beveiligingsplan_voldoet expects answers ["the rule beveiligingsplan voldoet holds"].
+    q_deskundigheid_voldoende expects answers ["the rule deskundigheid voldoende holds"].
+    q_financiele_zekerheid_gesteld expects answers ["the rule financiele zekerheid gesteld holds"].
+    q_noodplan_voldoet expects answers ["the rule noodplan voldoet holds"].
+
+scenario Financiële_zekerheid_te_laag is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 2:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 2.
+    the financiele zekerheid bedrag is 50000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    q_administratieve_eisen_voldaan expects answers [].
+    q_financiele_zekerheid_gesteld expects answers [].
+
+scenario Geen_beveiligingsplan is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 3:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 2.
+    the financiele zekerheid bedrag is 100000000.
+    the rule heeft noodplan holds.
+    q_administratieve_eisen_voldaan expects answers [].
+    q_beveiligingsplan_voldoet expects answers [].
+
+scenario Geen_noodplan is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 4:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 2.
+    the financiele zekerheid bedrag is 100000000.
+    the rule heeft beveiligingsplan holds.
+    q_administratieve_eisen_voldaan expects answers [].
+    q_noodplan_voldoet expects answers [].
+
+scenario Onvoldoende_deskundigen is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 5:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 0.
+    the financiele zekerheid bedrag is 100000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    q_administratieve_eisen_voldaan expects answers [].
+    q_deskundigheid_voldoende expects answers [].
+
+scenario Meerdere_eisen_niet_voldaan is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 6:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 0.
+    the financiele zekerheid bedrag is 10000000.
+    q_administratieve_eisen_voldaan expects answers [].
+    q_beveiligingsplan_voldoet expects answers [].
+    q_deskundigheid_voldoende expects answers [].
+    q_financiele_zekerheid_gesteld expects answers [].
+    q_noodplan_voldoet expects answers [].
+
+scenario Minimale_financiële_zekerheid_precies_voldoende is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 7:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 1.
+    the financiele zekerheid bedrag is 100000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    q_administratieve_eisen_voldaan expects answers ["the rule administratieve eisen voldaan holds"].
+    q_deskundigheid_voldoende expects answers ["the rule deskundigheid voldoende holds"].
+    q_financiele_zekerheid_gesteld expects answers ["the rule financiele zekerheid gesteld holds"].
+
+scenario Ruim_voldoende_financiële_zekerheid_en_deskundigen is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 8:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 10.
+    the financiele zekerheid bedrag is 500000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    q_administratieve_eisen_voldaan expects answers ["the rule administratieve eisen voldaan holds"].
+    q_deskundigheid_voldoende expects answers ["the rule deskundigheid voldoende holds"].
+    q_financiele_zekerheid_gesteld expects answers ["the rule financiele zekerheid gesteld holds"].
+
+scenario Zeer_hoge_financiële_zekerheid_maar_geen_plannen is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 9:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 5.
+    the financiele zekerheid bedrag is 1000000000.
+    q_administratieve_eisen_voldaan expects answers [].
+    q_beveiligingsplan_voldoet expects answers [].
+    q_deskundigheid_voldoende expects answers ["the rule deskundigheid voldoende holds"].
+    q_financiele_zekerheid_gesteld expects answers ["the rule financiele zekerheid gesteld holds"].
+    q_noodplan_voldoet expects answers [].
+
+query q_administratieve_eisen_voldaan is:
+    the rule administratieve eisen voldaan holds.
+
+query q_beveiligingsplan_voldoet is:
+    the rule beveiligingsplan voldoet holds.
+
+query q_deskundigheid_voldoende is:
+    the rule deskundigheid voldoende holds.
+
+query q_financiele_zekerheid_gesteld is:
+    the rule financiele zekerheid gesteld holds.
+
+query q_noodplan_voldoet is:
+    the rule noodplan voldoet holds.
+

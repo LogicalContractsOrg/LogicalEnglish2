@@ -1,0 +1,55 @@
+- input:
+    rr:alcoholwet/vergunning#input.is_ingeschreven_svh_register: true
+    rr:alcoholwet/vergunning#input.is_onder_curatele: false
+    rr:alcoholwet/vergunning#input.is_van_slecht_levensgedrag: false
+    rr:alcoholwet/vergunning#input.leeftijd_leidinggevende: 30
+    rr:alcoholwet/vergunning#input.type_bedrijf: horecabedrijf
+    rr:alcoholwet/vergunning#input.vloeroppervlakte: 50
+  name: Ingeschreven in het Register sociale hygiëne (artikel 8 lid 3)
+  output:
+    rr:alcoholwet/vergunning#voldoet_aan_svh_eis: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:alcoholwet/vergunning#input.heeft_bemoeienis_bedrijfsvoering: false
+    rr:alcoholwet/vergunning#input.is_ingeschreven_svh_register: false
+    rr:alcoholwet/vergunning#input.is_onder_curatele: false
+    rr:alcoholwet/vergunning#input.is_van_slecht_levensgedrag: false
+    rr:alcoholwet/vergunning#input.leeftijd_leidinggevende: 30
+    rr:alcoholwet/vergunning#input.schriftelijke_verklaring_bevestigd: true
+    rr:alcoholwet/vergunning#input.type_bedrijf: horecabedrijf
+    rr:alcoholwet/vergunning#input.vloeroppervlakte: 50
+  name: Niet ingeschreven, maar uitzondering lid 4 van toepassing
+  output:
+    rr:alcoholwet/vergunning#voldoet_aan_svh_eis: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:alcoholwet/vergunning#input.heeft_bemoeienis_bedrijfsvoering: true
+    rr:alcoholwet/vergunning#input.is_ingeschreven_svh_register: false
+    rr:alcoholwet/vergunning#input.is_onder_curatele: false
+    rr:alcoholwet/vergunning#input.is_van_slecht_levensgedrag: false
+    rr:alcoholwet/vergunning#input.leeftijd_leidinggevende: 30
+    rr:alcoholwet/vergunning#input.schriftelijke_verklaring_bevestigd: true
+    rr:alcoholwet/vergunning#input.type_bedrijf: horecabedrijf
+    rr:alcoholwet/vergunning#input.vloeroppervlakte: 50
+  name: Niet ingeschreven en wel bemoeienis met de bedrijfsvoering (uitzondering geldt
+    niet)
+  output:
+    rr:alcoholwet/vergunning#voldoet_aan_svh_eis: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:alcoholwet/vergunning#input.heeft_bemoeienis_bedrijfsvoering: false
+    rr:alcoholwet/vergunning#input.is_ingeschreven_svh_register: false
+    rr:alcoholwet/vergunning#input.is_onder_curatele: false
+    rr:alcoholwet/vergunning#input.is_van_slecht_levensgedrag: false
+    rr:alcoholwet/vergunning#input.leeftijd_leidinggevende: 30
+    rr:alcoholwet/vergunning#input.schriftelijke_verklaring_bevestigd: false
+    rr:alcoholwet/vergunning#input.type_bedrijf: horecabedrijf
+    rr:alcoholwet/vergunning#input.vloeroppervlakte: 50
+  name: Niet ingeschreven, geen schriftelijke verklaring (uitzondering geldt niet)
+  output:
+    rr:alcoholwet/vergunning#voldoet_aan_svh_eis: false
+  period:
+    start: 2024-06-01

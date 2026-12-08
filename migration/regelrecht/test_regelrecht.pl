@@ -6,7 +6,8 @@
 
     The reader and Gherkin tests need fetch_sources.sh (they are skipped
     without the pinned corpus); the engine tests need fetch_oracle.sh (skipped
-    without the `evaluate` binary).
+    without the `evaluate` binary); the BDD runner tests need
+    `fetch_oracle.sh bdd` (skipped without the runner).
 */
 :- module(test_regelrecht, []).
 
@@ -19,6 +20,8 @@
 :- use_module(rr_gherkin).
 :- use_module(rr_oracle).
 :- use_module(rr_export).
+:- use_module(rr_bdd).
+:- use_module(rr_twin).
 
 twin('/examples/migration/regelrecht/burgerlijk_wetboek_boek_5/erfgrens_2024-01-01.le').
 
@@ -26,6 +29,7 @@ twin_file(F) :- le2_paths:le2_dir(D), twin(T), atom_concat(D, T, F).
 
 have_corpus :- corpus_dir(D), exists_directory(D).
 have_engine :- catch(engine_path(_), _, fail).
+have_runner :- catch(bdd_runner(_), _, fail).
 
 :- begin_tests(regelrecht).
 
@@ -61,11 +65,20 @@ test(export_runs_on_the_engine, [condition(have_engine)]) :-
     summary(Rs, counts(21, 0, 0, 0)).
 
 test(export_check_refuses_other_shapes) :-
-    le2_paths:le2_dir(D), atom_concat(D, '/examples/regulatory/otherwise_table.le', F),
-    read_file_to_string(F, Text, []),
+    Text = "the target language is: prolog.\n\nthe templates are:\n    the fee of *a person* is *an amount*.\n\nthe knowledge base k includes:\n\nthe fee of alice is an amount A if A = 5.\n\nscenario s is:\n    q expects answers [\"the fee of alice is 5\"].\n\nquery q is:\n    the fee of which person is which amount.\n",
     le_kbs:load_text(Text, _, KB),
     check_regelrecht(KB, [], Problems),
-    Problems = [_|_].
+    member(problem(_, M), Problems), sub_string(M, _, _, _, "a rule about a particular thing"), !.
+
+test(decision_table_and_several_customers_on_the_engine, [condition(have_engine)]) :-
+    le2_paths:le2_dir(D), atom_concat(D, '/examples/regulatory/otherwise_table.le', F),
+    tmp_file(rr, Base),
+    export_file(F, le_program, Base),
+    atom_concat(Base, '.feature', Fe), read_file_to_string(Fe, Feature, []),
+    sub_string(Feature, _, _, _, "Scenario: three_customers_cy"),      % a scenario a customer
+    atom_concat(Base, '.yaml', Y),
+    check_feature(Y, Fe, Rs),
+    summary(Rs, counts(6, 0, 0, 0)).
 
 test(export_check_passes_the_twin) :-
     twin_file(F),
@@ -89,5 +102,64 @@ test(relation_as_foreach_on_the_engine, [condition(have_engine)]) :-
     read_file_to_string(Y, Yaml, []), sub_string(Yaml, _, _, _, "operation: FOREACH"),
     check_feature(Y, Fe, Rs),
     summary(Rs, counts(2, 0, 0, 0)).
+
+test(gherkin_reads_the_step_forms, [condition(have_corpus)]) :-
+    corpus_dir(R),
+    atom_concat(R, '/corpus/regulation/nl/wet/participatiewet/scenarios/kostendelersnorm.feature', F),
+    feature_file(F, feature(_, _, [scenario(_, _, Steps)|_])),
+    memberchk(params(["leeftijd"-"35"]), Steps),                       % an unquoted value
+    memberchk(params(["medebewoners"-collection([_, _, _])]), Steps).  % a collection
+
+test(corpus_scenarios_the_same_on_evaluate, [condition(have_engine)]) :-
+    corpus_dir(R),
+    atom_concat(R, '/corpus/demo/regulation/nl/archiefwet/scenarios/archiefwet_NATIONAAL_ARCHIEF-2024-06-01.feature', F),
+    corpus_law_file("archiefwet/overbrenging", "2024-06-01", LF),
+    check_feature(LF, F, Rs),                     % several outputs a step; each step its own law
+    summary(Rs, counts(S, 0, 0, _)), S > 20.
+
+test(an_array_parameter_as_a_json_cell_on_the_runner, [condition(have_runner)]) :-
+    le2_paths:le2_dir(D), atom_concat(D, '/examples/migration/rulespec/miniature/us_policies_test_derived.le', F),
+    tmp_file(rr, Base),
+    export_file(F, le_program, Base),
+    atom_concat(Base, '.yaml', Y), atom_concat(Base, '.feature', Fe),
+    bdd_check_law(Y, Fe, Rs),
+    Rs = [_|_], forall(member(bdd(_, _, _, St), Rs), St == passed).
+
+test(an_article_per_cited_document_on_the_engine, [condition(have_engine)]) :-
+    le2_paths:le2_dir(D), atom_concat(D, '/examples/migration/rulespec/snap/us_policies_usda_snap_fy_2024_cola_deductions.le', F),
+    tmp_file(rr, Base),
+    export_file(F, le_program, Base),
+    atom_concat(Base, '.yaml', Y), atom_concat(Base, '.feature', Fe),
+    read_file_to_string(Y, Yaml, []),
+    sub_string(Yaml, _, _, _, "  - number: '7 USC 2012(j)'"),
+    sub_string(Yaml, _, _, _, "legal_basis: {article: 'USDA SNAP FY 2024 cost-of-living adjustments'}"),
+    sub_string(Yaml, _, _, _, "source:\n              output: "),          % one article reads another's output
+    check_feature(Y, Fe, Rs),
+    summary(Rs, counts(18, 0, 0, 0)).
+
+test(an_article_per_document_and_locator) :-
+    Text = "the target language is: prolog.\n\nthe templates are:\n    the rate is *a number*.\n    the allowance of *a person* is *an amount*.\n    the income of *a person* is *an amount*.\n\nthe knowledge base k includes:\n\nrule rate with provenance the Allowance Act at section 2, confer \"The rate is a tenth of the income\":\nthe rate is 10.\n\nrule allowance with provenance the Allowance Act at section 3:\nthe allowance of a person is an amount A\n    if the income of the person is an amount I\n    and the rate is a number R\n    and A = I / R.\n\nscenario s is:\n    the income of bob is 500.\n    q expects answers [\"the allowance of bob is 50\"].\n\nquery q is:\n    the allowance of which person is which amount.\n",
+    le_kbs:load_text(Text, _, KB),
+    export_regelrecht(KB, allowance, Yaml, _),
+    sub_string(Yaml, _, _, _, "  - number: 'section 3'"),
+    sub_string(Yaml, _, _, _, "legal_basis: {law: 'the Allowance Act', article: 'section 3'}"),
+    sub_string(Yaml, _, _, _, "the Allowance Act, section 3").
+
+test(a_law_lowered_for_the_twin_builder, [condition(have_corpus)]) :-
+    rr_oracle:corpus_law_file("zvw/werkgeversbijdrage", "2024-06-01", F),
+    lower_law(F, 'rr:zvw/werkgeversbijdrage', Module, tests(Cases, 0)),
+    get_dict(rules, Module, Rules),
+    member(R, Rules), get_dict(name, R, N), atom_string(N, "zvw_werkgeversbijdrage"), !,
+    R.versions = [V], sub_string(V.formula, _, _, _, "round("),
+    length(Cases, 10).
+
+test(the_built_twins_pass_their_scenarios) :-
+    le2_paths:twins_dir(regelrecht, D),
+    forall(member(T, ['zvw_werkgeversbijdrage/zvw_werkgeversbijdrage_2024-01-01.le',
+                      'besluit_kerninstallaties/besluit_kerninstallaties_2024-01-01.le',
+                      'alcoholwet_vergunning/alcoholwet_vergunning_2024-01-01.le']),
+           ( atomic_list_concat([D, '/', T], F),
+             le_kbs:runTestsFor(F, test_file(_, Results)),
+             Results = [_|_], forall(member(X, Results), X = pass(_, _)) )).
 
 :- end_tests(regelrecht).

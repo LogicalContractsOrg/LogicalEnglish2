@@ -80,6 +80,20 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
              aggregate_goal(A, _, Goal, _, _), sub_term(R, Goal), compound(R), R =.. [F, X, _],
              kind_(F, relation), X == S, \+ rel_orient_(F, _) ),
            assertz(rel_orient_(F, first))),
+    retractall(out_doc_(_, _)), retractall(doc_file_(_, _)), retractall(art_law_(_, _, _)), retractall(art_quote_(_, _)),
+    forall(( member(rule(H, _, O), Items), functor(H, F, _), memberchk(provenance(Ps), O),
+             memberchk(as_stated_in(Doc), Ps), rr_name(F, N) ),
+           (   (   memberchk(at(Loc), Ps)
+               ->  format(atom(Art0), "~w", [Loc]),          % the same locator in two documents: two articles
+                   ( art_law_(Art0, Doc0, _), Doc0 \== Doc -> format(atom(Art), "~w, ~w", [Doc, Loc]) ; Art = Art0 )
+               ;   format(atom(Art), "~w", [Doc])
+               ),
+               ( out_doc_(N, _) -> true ; assertz(out_doc_(N, Art)) ),
+               ( art_law_(Art, _, _) -> true ; ( nonvar(Loc) -> L = Loc ; L = none ), assertz(art_law_(Art, Doc, L)) ),
+               forall(( member(confer(Q), Ps), \+ art_quote_(Art, Q) ), assertz(art_quote_(Art, Q))) )),
+    forall(member(fact(le_text_at(Doc, File), _), Items), ( atom_string(DA, Doc), assertz(doc_file_(DA, File)) )),
+    retractall(dtable_(_, _, _, _)),
+    forall(member(table(TN, TOpts, TCols, TRows), Items), assertz(dtable_(TN, TOpts, TCols, TRows))),
     retractall(table_fact_(_)), retractall(table_rule_(_, _)),
     forall(( member(fact(G, _), Items), functor(G, F, _), kind_(F, table) ), assertz(table_fact_(G))),
     forall(( member(rule(H, B, _), Items), functor(H, F, _), kind_(F, table) ), assertz(table_rule_(H, B))),
@@ -110,7 +124,7 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     list_to_set(Attrs1, Attrs), step(attrs, true),
     findall(F, ( member(F-_, Templates), \+ memberchk(F, Fs0), \+ memberchk(F, Attrs),
                  \+ ( rr_name(F, N), memberchk(N-_, Defs0) ),
-                 \+ template_kind(F, Templates, table) ), Inputs),
+                 \+ template_kind(F, Templates, table), \+ template_kind(F, Templates, dtable) ), Inputs),
     retractall(attr_(_)), forall(member(F, Attrs), assertz(attr_(F))),
     retractall(rule_(_, _)), forall(member(H-B, Rules), assertz(rule_(H, B))),
     step(refusals, refusals(Templates, Rules, Scenarios, Problems)),
@@ -119,7 +133,10 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     retractall(ptype_(_, _)), forall(member(param(N, Ty), Params), assertz(ptype_(N, Ty))),
     retractall(output_(_)), forall(member(F, Outputs), assertz(output_(F))),
     retractall(def_(_)), forall(member(N-_, Defs), assertz(def_(N))),
-    step(actions, maplist(output_action(Rules), Outputs, Actions1)),
+    retractall(aux_(_, _)), retractall(aux_of_(_, _)),
+    step(actions, maplist(output_action(Rules), Outputs, Actions0)),
+    findall(action(N, if(Cs, D)), aux_(N, if(Cs, D)), AuxActions),
+    append(AuxActions, Actions0, Actions1),
     findall(F, member(F-_-_, AskedDefs), AskedFs), append(Outputs, AskedFs, Outputs2),
     findall(action(N, if([], lit(V))), member(_-N-V, AskedDefs), ConstActions),
     append(ConstActions, Actions1, Actions),
@@ -134,7 +151,7 @@ step(Name, G) :-
     ;   call(G)
     ).
 
-:- thread_local ptype_/2, tmpl_/2, lang_/1, prog_states_/1, rr_query_/1, kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2, rel_orient_/2.
+:- thread_local art_law_/3, art_quote_/2, out_doc_/2, doc_file_/2, aux_of_/2, dtable_/4, aux_/2, ptype_/2, tmpl_/2, lang_/1, prog_states_/1, rr_query_/1, kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2, rel_orient_/2.
 
 %   A template about the members of a relation: used on the aggregated thing
 %   of a count or sum, or stated in a scenario about a member.
@@ -192,8 +209,11 @@ refusals(Templates, Rules, Scenarios, Problems) :-
             ( member(H-_, Rules), H =.. [F, S, _], nonvar(S) ), P5),
     append([P1, P2, P3, P4, P5, P6], Problems).
 
-%   template_kind(+F, +Templates, -Kind): value2 `the W of *a s* is *a v*`,
+%   template_kind(+F, +Templates, -Kind): dtable `… under table T` (a
+%   decision table's template, dtable_read/5), value2 `the W of *a s* is *a v*`,
 %   value1 `the W is *a v*` (no subject), sentence `*a s* is W` (one place).
+template_kind_(F, Templates, dtable) :-
+    member(F-T, Templates), sub_string(T, _, _, _, " under table "), !.
 template_kind_(F, Templates, value2) :- value_template2(F, Templates), !.
 template_kind_(F, Templates, value2) :-                % `the W for *a s* is *a v*`, asked about a thing
     member(F-T, Templates), sub_string(T, 0, _, _, "the "), sub_string(T, _, _, 0, "*"),
@@ -305,7 +325,8 @@ export_regelrecht(KB, _Options, Result) :-
                [Yaml, Name, Commented]),
         format(atom(File), '~w.yaml', [Name]),
         Notes = ["The law file is one RegelRecht YAML file; its scenarios follow it as a commented Gherkin block.",
-                 "Run it with RegelRecht's engine (packages/engine, the evaluate binary or the BDD runner). First cut: one article, no legal_basis yet (migration/regelrecht/README.md)."],
+                 "Run it with RegelRecht's engine (packages/engine, the evaluate binary or the BDD runner).",
+                 "Each document the rules cite (`with provenance ...`) is an article: its text quotes the passages the rules quote, and each output cites it as its legal_basis. Outputs that cite nothing are in article 1."],
         Result = exported(File, Text, Notes, [])
     ).
 
@@ -332,6 +353,7 @@ param_entry(Rules, Scenarios, Templates, F, param(N, Type)) :-
 
 output_action(Rules, F, action(N, if(Cases, Default))) :-
     rr_name(F, N),
+    b_setval(rr_aux_of, N),
     findall(Cs, ( member(H-B, Rules), functor(H, F, _), rule_case(H, B, Cs) ), Css),
     append(Css, Cases0),
     path_tidy(Cases0, [], Cases, Default0),
@@ -344,14 +366,34 @@ output_action(Rules, F, action(N, if(Cases, Default))) :-
 path_tidy([], _, [], lit(null)).
 path_tidy([W0-T0|Cs], Absent, Out, Default) :-
     drop_known(W0, Absent, W1),
-    present_tidy(W1, [], W, Present),
+    present_tidy(W1, [], W2, Present),
     tidy_value(Present, T0, T),
+    drop_eq_presence(W2, T, W),
     (   W == lit(true)
     ->  Out = [], Default = T
     ;   ( W = cmp('EQUALS', ref(X), lit(null)) -> Absent1 = [X|Absent] ; Absent1 = Absent ),
         Out = [W-T|Out1],
         path_tidy(Cs, Absent1, Out1, Default)
     ).
+
+%   drop_eq_presence(+When, +Then, -When1): a presence test of a value that
+%   the same AND reads only in EQUALS with a literal is redundant, because
+%   RegelRecht's EQUALS of an absent value and a literal is false (and its
+%   type checker asks for no presence test there, unlike ordering
+%   comparisons and arithmetic, N4). Kept when Then reads the value.
+%   (apl_accession: a third of its size.)
+drop_eq_presence(op('AND', Cs0), T, W) :- !,
+    exclude(eq_presence(Cs0, T), Cs0, Cs),
+    (   Cs == [] -> W = lit(true) ; Cs = [C] -> W = C ; W = op('AND', Cs) ).
+drop_eq_presence(W, _, W).
+
+eq_presence(Cs, T, op('NOT', [cmp('EQUALS', ref(X), lit(null))])) :-
+    \+ sub_term(ref(X), T),
+    member(cmp('EQUALS', ref(Y), lit(V)), Cs), Y == X, V \== null, !,
+    forall(( member(C, Cs), sub_term(ref(Z), C), Z == X ),
+           (   C = op('NOT', [cmp('EQUALS', ref(_), lit(null))])
+           ;   C = cmp('EQUALS', ref(_), lit(V1)), V1 \== null
+           )).
 
 drop_known(op('AND', Cs0), Absent, W) :- !,
     exclude(present_test(Absent), Cs0, Cs),
@@ -402,7 +444,9 @@ rule_case(H, B, Cases) :-
     ),
     strip(B, B0),
     unfold(B0, [], B1),
-    alternatives(B1, Alts0),
+    b_setval(rr_cur_val, Val),
+    alternatives(B1, Alts00),
+    maplist(mark_value_ors, Alts00, Alts0),
     foldl(expand_ors, Alts0, [], RAlts), reverse(RAlts, Alts),
     maplist(alt_case(Subj, Val), Alts, Cases).
 
@@ -423,6 +467,50 @@ branch_count(C, N0, N) :-
     ->  disjuncts(C, Bs), foldl(branch_size, Bs, 0, K), N is N0 * K
     ;   N = N0
     ).
+
+%   mark_value_ors(+Alt, -Alt1): a value cascade among Alt's conditions whose
+%   variable the conditions before it do not mention is wrapped as vor(G),
+%   which expand_ors leaves whole and cond/3 writes as one IF.
+mark_value_ors(Alt, Alt1) :-
+    conjuncts(Alt, Cs),
+    mark_cs(Cs, [], Cs1),
+    list_conj(Cs1, Alt1).
+
+mark_cs([], _, []).
+mark_cs([C|Cs], Prev, [C1|Cs1]) :-
+    (   value_or(C, X, _), \+ ( term_variables(Prev, Vs), memberchk_eq(X, Vs) ) -> C1 = vor(C) ; C1 = C ),
+    mark_cs(Cs, [C|Prev], Cs1).
+
+memberchk_eq(X, [Y|Ys]) :- ( X == Y -> true ; memberchk_eq(X, Ys) ).
+
+%   value_or(+G, -X, -Alts): G is an `or` (an otherwise cascade or a plain
+%   disjunction) each of whose branches gives a value to the same variable X
+%   (by `X = E` or by reading a value, `the W is a X`),
+%   which is not the rule's own value: a value computed on the way. It is
+%   written once, as an IF (cond/3), instead of multiplying the cases of the
+%   rule by its branches, with the earlier branches repeated as guards
+%   (apl_accession: 2.6 MB, over RegelRecht's 1 MB limit).
+value_or(G, X, Alts) :-
+    G = or(_, _),
+    alternatives(G, Alts0),
+    (   Alts0 = [_, _|_] -> Alts = Alts0 ; disjuncts(G, Alts) ),
+    Alts = [A1|_],
+    conjuncts(A1, Cs1),
+    given_by_all(Cs1, Alts, Xs0),        % no findall: it would copy the variables
+    term_variables(Xs0, [X]),            % exactly one: a table's rows give the key and the values too
+    (   nb_current(rr_cur_val, V) -> X \== V ; true ).
+
+given_by_all([], _, []).
+given_by_all([G|Gs], Alts, Xs) :-
+    (   gives(G, X0), var(X0),
+        forall(member(A, Alts), ( conjuncts(A, Cs), member(Gy, Cs), gives(Gy, Y), Y == X0 ))
+    ->  Xs = [X0|Xs1] ; Xs = Xs1 ),
+    given_by_all(Gs, Alts, Xs1).
+
+gives(le_assign(X, _), X).
+gives(le_is(X, _), X).
+gives(le_equal_to(X, _), X).
+gives(G, X) :- compound(G), G =.. [F, X], kind_(F, value1).      % a value read: `the W is a V`
 
 branch_size(Br, K0, K) :- conjuncts(Br, Cs), foldl(branch_count, Cs, 1, N), K is K0 + N.
 
@@ -539,6 +627,15 @@ conjuncts(A, [A]).
 cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     (   G = is_a(_, _)                                   % a type: no condition
     ->  Cs1 = Cs, Bs1 = Bs, T1 = T
+    ;   compound(G), functor(G, F, _), kind_(F, dtable)   % a decision table: an IF over its rows
+    ->  G =.. [F|Args], append(Ins, [Out], Args),
+        dtable_read(F, Ins, Bs, IfE),
+        (   nb_current(rr_aux_of, Of), Of \== '$item' -> aux_output(Of, IfE, Aux), Ex = ref(Aux) ; Ex = IfE ),
+        (   var(Out), \+ bound(Out, Bs)
+        ->  Cs1 = [op('NOT', [cmp('EQUALS', Ex, lit(null))])|Cs],
+            (   Out == Val -> Bs1 = Bs, T1 = Ex ; Bs1 = [Out-Ex|Bs], T1 = T )
+        ;   expr(Out, Bs, EO), Cs1 = [cmp('EQUALS', Ex, EO)|Cs], Bs1 = Bs, T1 = T
+        )
     ;   atom(G), kind(G, prop)
     ->  rr_name(G, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(true))|Cs], Bs1 = Bs, T1 = T
     ;   G = not(N), atom(N), kind(N, prop)
@@ -567,12 +664,24 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
         throw(error(rr_unsupported(Msg), _))
     ;   G =.. [Op, X, E], memberchk(Op-_, [le_is-x, le_assign-x]), X == Val
     ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = Bs, T1 = Ex
+    ;   G =.. [Op, X, E], memberchk(Op, [le_equal_to, le_eq]), X == Val, var(X), \+ bound(X, Bs)
+    ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = Bs, T1 = Ex          % `the code is equal to "X"`: the value
     ;   aggregate_goal(G, V, Goal, N, Agg)                 % count / sum over a relation
     ->  foreach_expr(Subj, V, Goal, Agg, Bs, Ex),
         (   N == Val -> Bs1 = Bs, T1 = Ex ; Bs1 = [N-Ex|Bs], T1 = T ),
         Cs1 = Cs
-    ;   G = or(_, _)                                       % a disjunction of tests
-    ->  disjuncts(G, Ds),
+    ;   ( G = vor(G0) -> true ; G0 = G ),
+        value_or(G0, X, Alts), \+ bound(X, Bs)              % a value computed on the way
+    ->  maplist(value_case(Subj, X, Bs), Alts, Cases0),
+        path_tidy(Cases0, [], Cases, Default),
+        IfE = if(Cases, Default),
+        (   nb_current(rr_aux_of, Of), Of \== '$item'
+        ->  aux_output(Of, IfE, Aux), Ex = ref(Aux)
+        ;   Ex = IfE
+        ),
+        Cs1 = [op('NOT', [cmp('EQUALS', Ex, lit(null))])|Cs], Bs1 = [X-Ex|Bs], T1 = T
+    ;   ( G = vor(G1) -> true ; G1 = G ), G1 = or(_, _)          % a disjunction of tests
+    ->  disjuncts(G1, Ds),
         maplist(branch_cond(Subj, Val, Bs), Ds, Ws),
         Cs1 = [op('OR', Ws)|Cs], Bs1 = Bs, T1 = T
     ;   ( G = le_minimum(A, B, X), Op = 'MIN' ; G = le_maximum(A, B, X), Op = 'MAX' ), var(X)   % the minimum of A and B is X
@@ -615,6 +724,85 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     ).
 
 bound(X, Bs) :- member(Y-_, Bs), Y == X, !.
+
+%   dtable_read(+F, +Ins, +Bs, -IfE): the decision table of template F read
+%   with the input arguments Ins: an IF with a case per row, in order, whose
+%   value is the row's last cell. `first match` is the IF's own order;
+%   `unique match` too (LE stops with an error when two rows apply, and
+%   RegelRecht answers the first); `all matches` is refused. A row whose
+%   inputs are all `any` is the default, and the rows after it are dropped.
+dtable_read(F, Ins, Bs, if(Cases, Default)) :-
+    tmpl_(F, Tx), sub_string(Tx, B, Len, _, " under table "), B1 is B + Len,
+    sub_string(Tx, B1, _, 0, N0), split_string(N0, "", " .", [N1]), atom_string(TN, N1),
+    (   dtable_(TN, Opts, Cols, Rows) -> true
+    ;   format(string(M), "the decision table ~w is not in the program", [TN]), throw(error(rr_unsupported(M), _))
+    ),
+    (   memberchk(policy(all), Opts) -> throw(error(rr_unsupported("a decision table with all matches"), _)) ; true ),
+    length(Ins, NI), length(Cols, NC),
+    (   NC =:= NI + 2 -> Named = true
+    ;   NC =:= NI + 1 -> Named = false
+    ;   throw(error(rr_unsupported("a decision table with a citation column"), _))
+    ),
+    maplist(dtable_arg(Bs), Ins, IEs),
+    %  the inputs present, in each case: the IF is an output of its own, and
+    %  the type checker asks for it before a comparison (N4); LE reads the
+    %  table only with its inputs known, so nothing changes
+    findall(op('NOT', [cmp('EQUALS', ref(R), lit(null))]), ( member(ref(R), IEs), \+ def_(R) ), Present),
+    findall(W-lit(V), ( member(Row0, Rows), ( Named == true -> Row0 = [_|Row] ; Row = Row0 ),
+                        append(Cells, [V0], Row), dtable_value(V0, V),
+                        maplist(cell_cond, Cells, IEs, Ws1), exclude(==(lit(true)), Ws1, Ws2),
+                        ( Ws2 == [] -> Ws = Ws2 ; append(Present, Ws2, Ws) ),
+                        ( Ws == [] -> W = lit(true) ; Ws = [W] -> true ; W = op('AND', Ws) ) ),
+            Cases0),
+    path_tidy(Cases0, [], Cases, Default).
+
+dtable_arg(Bs, X, E) :-
+    (   var(X), \+ bound(X, Bs) -> throw(error(rr_unsupported("a decision table read with an input that has no value"), _))
+    ;   expr(X, Bs, E)
+    ).
+
+dtable_value(V0, V) :-
+    (   atomic(V0) -> V = V0
+    ;   value_term(V0, [], lit(V)) -> true
+    ;   format(string(M), "a decision table answer the writer does not know: ~q", [V0]), throw(error(rr_unsupported(M), _))
+    ).
+
+%   cell_cond(+Cell, +Arg, -W): what an input cell says of its argument.
+cell_cond(C, _, lit(true)) :- ( var(C) ; memberchk(C, ['-', any, '']) ), !.
+cell_cond(cond(C), A, W) :- !, cell_test(C, A, W).
+cell_cond(or(X, Y), A, op('OR', [WX, WY])) :- !, cell_cond(X, A, WX), cell_cond(Y, A, WY).
+cell_cond(V0, A, cmp('EQUALS', A, lit(V))) :- dtable_value(V0, V).
+
+cell_test(and(X, Y), A, op('AND', [WX, WY])) :- !, cell_test(X, A, WX), cell_test(Y, A, WY).
+cell_test(or(X, Y), A, op('OR', [WX, WY])) :- !, cell_test(X, A, WX), cell_test(Y, A, WY).
+cell_test(Op-V0, A, W) :-
+    dtable_value(V0, V),
+    (   memberchk(Op-ROp, [(<)-'LESS_THAN', (=<)-'LESS_THAN_OR_EQUAL', (<=)-'LESS_THAN_OR_EQUAL', (>)-'GREATER_THAN',
+                           (>=)-'GREATER_THAN_OR_EQUAL', (=)-'EQUALS', (==)-'EQUALS'])
+    ->  W = cmp(ROp, A, lit(V))
+    ;   memberchk(Op, [(\=), '!=', (\==)])
+    ->  W = op('NOT', [cmp('EQUALS', A, lit(V))])
+    ;   format(string(M), "a decision table cell the writer does not know: ~q", [Op-V0]), throw(error(rr_unsupported(M), _))
+    ).
+
+%   value_case(+Subj, +X, +Bs, +Branch, -Case): a branch of a value cascade
+%   as an IF case whose value is the one the branch gives X.
+value_case(Subj, X, Bs, Br, When-Then) :-
+    conjuncts(Br, Cs),
+    foldl(cond(Subj, X), Cs, s([], Bs, none), s(Conds0, _, Then)),
+    (   Then == none -> throw(error(rr_unsupported("a cascade branch that gives no value"), _)) ; true ),
+    reverse(Conds0, Conds1), list_to_set(Conds1, Conds),
+    (   Conds == [] -> When = lit(true) ; Conds = [C] -> When = C ; When = op('AND', Conds) ).
+
+%   aux_output(+Of, +IfE, -Name): the output that holds IfE, named after the
+%   output whose rules compute it (`<output>_value_<k>`); the same IF twice
+%   is one output.
+aux_output(_, IfE, Name) :- aux_(Name, E), E =@= IfE, !.
+aux_output(Of, IfE, Name) :-
+    aggregate_all(count, ( aux_(N0, _), atom_concat(Of, '_value_', P), sub_atom(N0, 0, _, _, P) ), K0),
+    K is K0 + 1,
+    format(atom(Name), "~w_value_~d", [Of, K]),
+    assertz(aux_(Name, IfE)), assertz(aux_of_(Name, Of)).
 
 %   foreach_expr(+Subj, +V, +Goal, +Agg, +Bs, -Expr): the relation of Goal
 %   whose second thing is Subj is the collection; for a count V is the
@@ -691,12 +879,14 @@ derived_relation(_, _, _, _, _) :-
 %   derived_item_value(+F, -Expr): the rules of the value F about one member,
 %   as an IF expression on `$item`.
 derived_item_value(F, E) :-
+    b_setval(rr_aux_of, '$item'),          % no output of its own inside a FOREACH: inlined
     findall(Cs, ( rule_(H0, B0), functor(H0, F, 2), copy_term(H0-B0, H-B), rule_case(H, B, Cs) ), Css),
     append(Css, Cases0),
     path_tidy(Cases0, [], Cases, Default),
     itemize(if(Cases, Default), E).
 
 derived_item_cond(F, W) :-
+    b_setval(rr_aux_of, '$item'),
     findall(Cs, ( rule_(H0, B0), functor(H0, F, 1), copy_term(H0-B0, H-B), rule_case(H, B, Cs) ), Css),
     append(Css, Cases),
     findall(Wh, member(Wh-lit(true), Cases), Whs),
@@ -757,30 +947,86 @@ value_term(X, _, _) :- format(string(M), "a value the writer does not know: ~q",
 
 sentence_t(F, Templates) :- template_kind(F, Templates, sentence).
 
+%   write_law(+LawId, +Defs, +Params, +Outputs, +Actions): one article per
+%   document that the rules cite (`as stated in D`), in the order of their
+%   first output; an output whose rules cite none, and the values computed
+%   on the way for it, go with it (or to an article `1`). An article reads
+%   another article's output as an `input` whose `source` is that output
+%   (RegelRecht passes the parameters on), and declares the parameters and
+%   definitions it reads. Each action cites its document (`legal_basis`).
 write_law(LawId, Defs, Params, Outputs, Actions) :-
     format("---~n# Written by Logical English (migration/regelrecht/rr_export.pl).~n"),
     format("$schema: https://raw.githubusercontent.com/MinBZK/regelrecht/refs/tags/schema-v0.5.7/schema/v0.5.7/schema.json~n"),
     format("$id: ~w~nregulatory_layer: WET~npublication_date: '1900-01-01'~nvalid_from: '1900-01-01'~n~narticles:~n", [LawId]),
-    format("  - number: '1'~n    text: |~n      (The program's text goes here: see README, State.)~n    machine_readable:~n"),
-    (   Defs == [] -> true
+    findall(N-T, ( member(F, Outputs), rr_name(F, N), member(action(N, if(Cs0, D)), Actions),
+                   append(Cs0, [x-D], Cs),
+                   (   tmpl_(F, Tx), sub_string(Tx, _, _, 0, "date*") -> T = date
+                   ;   compared_with_text(N, Actions) -> T = string            % used as a text
+                   ;   output_type(Cs, T)
+                   ) ), OutTypes0),
+    findall(N-T, ( member(action(N, if(Cs0, D)), Actions), aux_(N, _),       % values computed on the way
+                   append(Cs0, [x-D], Cs),
+                   (   member(_-lit(V), Cs), atom(V), atom_string(V, S), sub_string(S, 4, 1, _, "-"),
+                       sub_string(S, 7, 1, _, "-") -> T = date
+                   ;   output_type(Cs, T)
+                   ) ), AuxTypes),
+    append(OutTypes0, AuxTypes, OutTypes),
+    findall(N-A, ( member(N-_, OutTypes), action_article(N, A) ), NAs),
+    findall(A, member(_-A, NAs), As0), list_to_set(As0, Arts),
+    forall(nth1(I, Arts, A),
+           write_article(I, A, NAs, OutTypes, Defs, Params, Actions)).
+
+action_article(N, A) :-
+    (   aux_of_(N, Of) -> action_article(Of, A)
+    ;   out_doc_(N, A) -> true
+    ;   A = '1'
+    ).
+
+write_article(I, A, NAs, OutTypes, Defs, Params, Actions) :-
+    findall(N, member(N-A, NAs), Ns),
+    findall(action(N, If), ( member(action(N, If), Actions), memberchk(N, Ns) ), Acts),
+    findall(R, ( sub_term(ref(R), Acts), atom(R) ), Rs0), sort(Rs0, Rs),
+    findall(param(N, T), ( member(param(N, T), Params), once(( memberchk(N, Rs) ; I == 1 )) ), Ps),
+    findall(N-V, ( member(N-V, Defs), memberchk(N, Rs) ), Ds),
+    findall(N-T, ( member(N, Rs), \+ memberchk(N, Ns), member(N-T, OutTypes) ), Ins),
+    format("  - number: "), scalar(A), nl,
+    format("    text: |~n"),
+    (   \+ art_law_(A, _, _)                    % outputs whose rules cite no document
+    ->  format("      (The rules of the program that cite no document.)~n")
+    ;   art_law_(A, Doc, Loc),
+        (   Loc == none -> format("      ~w~n", [Doc]) ; format("      ~w, ~w~n", [Doc, Loc]) ),
+        forall(art_quote_(A, Q), format("~n      > ~w~n", [Q])),          % the passages the rules quote
+        (   atom_string(DA, Doc), doc_file_(DA, File) -> format("~n      The text is in ~w.~n", [File]) ; true )
+    ),
+    format("    machine_readable:~n"),
+    (   Ds == [] -> true
     ;   format("      definitions:~n"),
-        forall(member(N-V, Defs), ( format("        ~w:~n          value: ", [N]), scalar(V), nl ))
+        forall(member(N-V, Ds), ( format("        ~w:~n          value: ", [N]), scalar(V), nl ))
     ),
     format("      execution:~n"),
-    format("        parameters:~n"),
-    forall(member(param(N, T), Params),
-           format("          - name: ~w~n            type: ~w~n            nullable: true~n            required: false~n", [N, T])),
+    (   Ps == [] -> true
+    ;   format("        parameters:~n"),
+        forall(member(param(N, T), Ps),
+               format("          - name: ~w~n            type: ~w~n            nullable: true~n            required: false~n", [N, T]))
+    ),
+    (   Ins == [] -> true
+    ;   format("        input:~n"),
+        forall(member(N-T, Ins),
+               format("          - name: ~w~n            type: ~w~n            nullable: true~n            source:~n              output: ~w~n", [N, T, N]))
+    ),
     format("        output:~n"),
-    forall(( member(F, Outputs), rr_name(F, N), member(action(N, if(Cs0, D)), Actions) ),
-           ( append(Cs0, [x-D], Cs),
-             (   tmpl_(F, Tx), sub_string(Tx, _, _, 0, "date*") -> T = date
-             ;   compared_with_text(N, Actions) -> T = string            % used as a text
-             ;   output_type(Cs, T)
-             ),
-             format("          - name: ~w~n            type: ~w~n            nullable: true~n", [N, T]) )),
+    forall(( member(N, Ns), member(N-T, OutTypes) ),
+           format("          - name: ~w~n            type: ~w~n            nullable: true~n", [N, T])),
     format("        actions:~n"),
-    forall(member(action(N, if(Cs, D)), Actions),
-           ( format("          - output: ~w~n            value:~n", [N]),
+    forall(member(action(N, if(Cs, D)), Acts),
+           ( format("          - output: ~w~n", [N]),
+             (   A \== '1', \+ aux_(N, _), art_law_(A, Doc, Loc)   % a value computed on the way: its output's article says it
+             ->  (   Loc == none -> format("            legal_basis: {article: "), scalar(Doc), format("}~n")
+                 ;   format("            legal_basis: {law: "), scalar(Doc), format(", article: "), scalar(Loc), format("}~n")
+                 )
+             ;   true
+             ),
+             format("            value:~n"),
              write_if(Cs, D, 26) )).
 
 %   compared_with_text(+N, +Actions): some condition compares $N with a text.
@@ -820,7 +1066,11 @@ write_expr(op('NOT', [E]), I) :- !,
 write_expr(op(Op, Es), I) :- memberchk(Op, ['AND', 'OR']), !,
     ind(I), format("operation: ~w~n", [Op]), ind(I), format("conditions:~n"),
     I2 is I + 2, I4 is I + 4,
-    forall(member(E, Es), ( ind(I2), format("-~n"), write_expr(E, I4) )).
+    forall(member(E, Es),
+           (   E \= lit(true), flow(E, Text)            % `- {…}` on one line: the 1 MB limit
+           ->  ind(I2), format("- ~s~n", [Text])
+           ;   ind(I2), format("-~n"), write_expr(E, I4)
+           )).
 write_expr(op(Op, Es), I) :- !,
     ind(I), format("operation: ~w~n", [Op]), ind(I), format("values:~n"),
     I2 is I + 2, I4 is I + 4,
@@ -874,7 +1124,8 @@ scalar(null) :- !, format("null").
 scalar(true) :- !, format("true").
 scalar(false) :- !, format("false").
 scalar(V) :- number(V), !, format("~w", [V]).
-scalar(V) :- format("'~w'", [V]).
+scalar(V) :- format(string(S), "~w", [V]), split_string(S, "'", "", Parts),
+    atomic_list_concat(Parts, "''", Q), format("'~w'", [Q]).        % a quote is written twice
 
 ind(I0) :- I is I0 // 2, forall(between(1, I, _), put_char(' ')).   % one space a level: RegelRecht's 1 MB limit
 
@@ -884,34 +1135,68 @@ write_feature(LawId, Templates, Scenarios, Queries) :-
     format("Feature: ~w, written by Logical English~n~n", [LawId]),
     findall(F, ( member(F-_, Templates), kind(F, sentence) ), Sentences0), list_to_set(Sentences0, Sentences),
     forall(member(scenario(Name, Ss, _), Scenarios),
-           ( (   scenario_fact(Ss, the_calculation_date_is(date(Y, M, D)))
-             ->  format(string(Date), "~d-~|~`0t~d~2+-~|~`0t~d~2+", [Y, M, D])
-             ;   Date = "2024-06-01"
+           (   scenario_subjects(Ss, Templates, Subjects), Subjects = [_, _|_]
+           ->  forall(member(S, Subjects),
+                      ( format(atom(NameS), "~w_~w", [Name, S]),
+                        write_scenario(LawId, Templates, Sentences, Queries, NameS, Ss, S, about(S, Subjects)) ))
+           ;   main_subject(Ss, Templates, Main),
+               write_scenario(LawId, Templates, Sentences, Queries, Name, Ss, Main, all)
+           )).
+
+%   scenario_subjects(+Facts, +Templates, -Subjects): the things of a scenario
+%   about several (customers, say) that its expected answers name, each
+%   written as a Gherkin scenario of its own (RegelRecht evaluates a law for
+%   one subject at a time). [] or one thing: the scenario is written whole.
+scenario_subjects(Ss, Templates, Subjects) :-
+    findall(X, ( scenario_fact(Ss, G), G =.. [F, X|_], atom(X), memberchk(F-_, Templates),
+                 \+ template_kind(F, Templates, relation), \+ template_kind(F, Templates, value1),
+                 \+ member_thing(Ss, Templates, X) ), Xs0),
+    sort(Xs0, Xs),
+    include(named_by_an_answer(Ss), Xs, Subjects).
+
+named_by_an_answer(Ss, X) :-
+    member(expects(_, Answers, _), Ss), member(A, Answers), answer_names(A, X), !.
+
+answer_names(A, X) :- split_string(A, " ", "", Ws), atom_string(X, XS), memberchk(XS, Ws).
+
+about_or_none(S, Subjects, A) :- ( answer_names(A, S) -> true ; \+ ( member(S2, Subjects), answer_names(A, S2) ) ).
+
+%   write_scenario(..., +Name, +Facts, +Main, +Which): Which = all, or
+%   about(S, Subjects): only the expectations that name S or no subject.
+write_scenario(LawId, Templates, Sentences, Queries, Name, Ss, Main, Which) :-
+    (   scenario_fact(Ss, the_calculation_date_is(date(Y, M, D)))
+    ->  format(string(Date), "~d-~|~`0t~d~2+-~|~`0t~d~2+", [Y, M, D])
+    ;   Date = "2024-06-01"
+    ),
+    format("  Scenario: ~w~n    Given the calculation date is \"~w\"~n    Given the following parameters:~n", [Name, Date]),
+    forall(( scenario_fact(Ss, G), G =.. [F, V], kind(F, value1) ),
+           ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
+    forall(( scenario_fact(Ss, G), G =.. [F, X0, V], kind(F, value2), X0 == Main ),
+           ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
+    %  a value that the scenario does not state is null (absent), not "not given" (unknown)
+    forall(( ptype_(N, Ty), \+ memberchk(Ty, [boolean, array]),
+             member(F-_, Templates), rr_name(F, N), memberchk(K, [value1, value2]), kind(F, K),
+             \+ ( scenario_fact(Ss, G), functor(G, F, _), ( K == value1 ; arg(1, G, X1), X1 == Main ) ) ),
+           format("      | ~w | null |~n", [N])),
+    forall(( member(F-_, Templates), kind(F, relation), \+ output_(F) ),
+           ( rr_name(F, N), relation_records(Ss, F, Recs),
+             format("      | ~w | ~w |~n", [N, Recs]) )),
+    forall(member(F, Sentences),
+           ( rr_name(F, N),
+             ( scenario_fact(Ss, G), G =.. [F, Who], Who == Main -> X = true ; X = false ),
+             ( \+ rule_concludes(F) -> format("      | ~w | ~w |~n", [N, X]) ; true ) )),
+    forall(( member(F-_, Templates), kind(F, prop), \+ rule_concludes(F) ),
+           ( rr_name(F, N), ( scenario_fact(Ss, F) -> X = true ; X = false ),
+             format("      | ~w | ~w |~n", [N, X]) )),
+    forall(member(expects(Q, Answers0, _), Ss),
+           ( (   Which = about(S, Subjects)
+             ->  include(about_or_none(S, Subjects), Answers0, Answers)
+             ;   Answers = Answers0
              ),
-             format("  Scenario: ~w~n    Given the calculation date is \"~w\"~n    Given the following parameters:~n", [Name, Date]),
-             forall(( scenario_fact(Ss, G), G =.. [F, V], kind(F, value1) ),
-                    ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
-             main_subject(Ss, Templates, Main),
-             forall(( scenario_fact(Ss, G), G =.. [F, X0, V], kind(F, value2), X0 == Main ),
-                    ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
-             %  a value that the scenario does not state is null (absent), not "not given" (unknown)
-             forall(( ptype_(N, Ty), \+ memberchk(Ty, [boolean, array]),
-                      member(F-_, Templates), rr_name(F, N), memberchk(K, [value1, value2]), kind(F, K),
-                      \+ ( scenario_fact(Ss, G), functor(G, F, _), ( K == value1 ; arg(1, G, X1), X1 == Main ) ) ),
-                    format("      | ~w | null |~n", [N])),
-             forall(( member(F-_, Templates), kind(F, relation), \+ output_(F) ),
-                    ( rr_name(F, N), relation_records(Ss, F, Recs),
-                      format("      | ~w | ~w |~n", [N, Recs]) )),
-             forall(member(F, Sentences),
-                    ( rr_name(F, N),
-                      ( scenario_fact(Ss, G), G =.. [F, Who], Who == Main -> X = true ; X = false ),
-                      ( \+ rule_concludes(F) -> format("      | ~w | ~w |~n", [N, X]) ; true ) )),
-             forall(( member(F-_, Templates), kind(F, prop), \+ rule_concludes(F) ),
-                    ( rr_name(F, N), ( scenario_fact(Ss, F) -> X = true ; X = false ),
-                      format("      | ~w | ~w |~n", [N, X]) )),
-             forall(member(expects(Q, Answers, _), Ss),
-                    feature_expects(LawId, Q, Answers, Queries)),
-             nl )).
+             (   Answers == [], Answers0 \== [] -> true
+             ;   feature_expects(LawId, Q, Answers, Queries)
+             ) )),
+    nl.
 
 %   relation_records(+Facts, +F, -Json): the members of relation F as a JSON
 %   array of records, each with the member's attributes (sentences true or

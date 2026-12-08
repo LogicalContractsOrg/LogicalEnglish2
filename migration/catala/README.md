@@ -590,6 +590,22 @@ the housing allowance back at once.
   for the two eligibility scopes; folds; lists built in a definition; the way
   back for sums over lists and for nested cascades; item 8's form.
 
+### 8 December 2026
+
+- **Three twins rebuilt: two variable names that LE does not read as
+  variables.** The RegelRecht exporter found that `apl_accession`
+  compared the text `'UK'` with a date, in a ceiling of the monthly
+  payment: the writer had named a variable `UK`, which LE reads as a
+  place (*the UK*), and after a first fix `DU`, which French reads as
+  *de le*. A case that used such a variable could never apply. The
+  writer's variable names now skip both kinds (`le_writer:ok_id/3`), and
+  `apl_accession`, `apl_locatif` and `al_locatif`, the three twins that
+  had them, were rebuilt: 8 of 8, 49 of 49 and 5 of 5, as before (the
+  tests did not reach those cases). The rebuild also brings the articles
+  of the writer's later work (`la zone`, `les ressources ménage`).
+  `apl_accession` answers all 8 of its expectations (the two
+  disagreements of 10 October were gone before this rebuild).
+
 ### The review
 
 The translator was reviewed (the review is not published).

@@ -76,13 +76,13 @@ les modèles sont:
     la participation minimale est *un montant*.
     la participation personnelle est *un montant*.
     le plafond loyer d823 16 2 est *un montant*.
-    le ressources ménage arrondies est *un montant*; élément de scénario.
+    les ressources ménage arrondies est *un montant*; élément de scénario.
     la réduction loyer solidarité est *un montant*; élément de scénario.
     la résidence est *un code*; élément de scénario.
     la situation familiale calcul apl est *un code*; élément de scénario.
     le taux composition familiale est *un nombre*.
     le type aide est *un code*; élément de scénario.
-    le zone est *un code*; élément de scénario.
+    la zone est *un code*; élément de scénario.
     la condition âgées ou handicap adultes hébergées onéreux particuliers est remplie; élément de scénario.
 
 la base de connaissances cat_al_locatif comprend:
@@ -136,7 +136,7 @@ le texte de "Article 7 | JORFARTI000044547643" est à "sources/aides_logement/au
 le texte de "Article L832-3 | LEGIARTI000038814872" est à "sources/aides_logement/code_construction_legislatif.catala_fr".
 
 règle aide_finale_formule_initiale avec pour source "Article D842-1 | LEGIARTI000038878687; Article D842-4 | LEGIARTI000038878681":
-la aide finale formule initiale est un montant M si
+l'aide finale formule initiale est un montant M si
     le changement logement d842 4 est un code
     et le code est égal à "Changement"
     et le loyer principal est un montant N
@@ -3224,484 +3224,484 @@ le calcul apl locatif plafond loyer d823 16 2 est un montant M si
     et M = 369,88 + round(53,01 * UN * 100) / 100
     sinon le calcul apl locatif date courante est une date UM
     et UM >= 2023-10-01
-    et le calcul apl locatif date courante est une date UK
-    et UK < 2024-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code UP
-    et UP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre UQ
-    et UQ = 0
-    et le calcul apl locatif zone est un code UR
-    et UR est égal à "Zone1"
+    et le calcul apl locatif date courante est une date UP
+    et UP < 2024-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code UQ
+    et UQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre UR
+    et UR = 0
+    et le calcul apl locatif zone est un code US
+    et US est égal à "Zone1"
     et M = 319,3
     sinon le calcul apl locatif date courante est une date UM
     et UM >= 2023-10-01
-    et le calcul apl locatif date courante est une date UK
-    et UK < 2024-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code UP
-    et UP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre UQ
-    et UQ = 0
-    et le calcul apl locatif zone est un code US
-    et US est égal à "Zone2"
+    et le calcul apl locatif date courante est une date UP
+    et UP < 2024-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code UQ
+    et UQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre UR
+    et UR = 0
+    et le calcul apl locatif zone est un code UT
+    et UT est égal à "Zone2"
     et M = 278,28
     sinon le calcul apl locatif date courante est une date UM
     et UM >= 2023-10-01
-    et le calcul apl locatif date courante est une date UK
-    et UK < 2024-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code UP
-    et UP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre UQ
-    et UQ = 0
-    et le calcul apl locatif zone est un code UT
-    et UT est égal à "Zone3"
+    et le calcul apl locatif date courante est une date UP
+    et UP < 2024-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code UQ
+    et UQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre UR
+    et UR = 0
+    et le calcul apl locatif zone est un code UU
+    et UU est égal à "Zone3"
     et M = 260,82
-    sinon le calcul apl locatif date courante est une date UU
-    et UU >= 2023-10-01
-    et le calcul apl locatif date courante est une date UV
-    et UV < 2024-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code UW
-    et UW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre UX
-    et UX = 0
-    et le calcul apl locatif zone est un code UY
-    et UY est égal à "Zone1"
-    et M = 385,09
-    sinon le calcul apl locatif date courante est une date UU
-    et UU >= 2023-10-01
-    et le calcul apl locatif date courante est une date UV
-    et UV < 2024-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code UW
-    et UW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre UX
-    et UX = 0
+    sinon le calcul apl locatif date courante est une date UV
+    et UV >= 2023-10-01
+    et le calcul apl locatif date courante est une date UW
+    et UW < 2024-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code UX
+    et UX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre UY
+    et UY = 0
     et le calcul apl locatif zone est un code UZ
-    et UZ est égal à "Zone2"
-    et M = 340,62
-    sinon le calcul apl locatif date courante est une date UU
-    et UU >= 2023-10-01
-    et le calcul apl locatif date courante est une date UV
-    et UV < 2024-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code UW
-    et UW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre UX
-    et UX = 0
+    et UZ est égal à "Zone1"
+    et M = 385,09
+    sinon le calcul apl locatif date courante est une date UV
+    et UV >= 2023-10-01
+    et le calcul apl locatif date courante est une date UW
+    et UW < 2024-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code UX
+    et UX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre UY
+    et UY = 0
     et le calcul apl locatif zone est un code UB
-    et UB est égal à "Zone3"
+    et UB est égal à "Zone2"
+    et M = 340,62
+    sinon le calcul apl locatif date courante est une date UV
+    et UV >= 2023-10-01
+    et le calcul apl locatif date courante est une date UW
+    et UW < 2024-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code UX
+    et UX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre UY
+    et UY = 0
+    et le calcul apl locatif zone est un code UC
+    et UC est égal à "Zone3"
     et M = 316,17
-    sinon le calcul apl locatif date courante est une date UC
-    et UC >= 2023-10-01
-    et le calcul apl locatif date courante est une date UD
-    et UD < 2024-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre UE
-    et UE >= 1
-    et le calcul apl locatif zone est un code UF
-    et UF est égal à "Zone1"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre UG
-    et M = 435,24 + round(63,15 * UG * 100) / 100
-    sinon le calcul apl locatif date courante est une date UC
-    et UC >= 2023-10-01
-    et le calcul apl locatif date courante est une date UD
-    et UD < 2024-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre UE
-    et UE >= 1
-    et le calcul apl locatif zone est un code UH
-    et UH est égal à "Zone2"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre UJ
-    et M = 383,28 + round(55,79 * UJ * 100) / 100
-    sinon le calcul apl locatif date courante est une date UC
-    et UC >= 2023-10-01
-    et le calcul apl locatif date courante est une date UD
-    et UD < 2024-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre UE
-    et UE >= 1
-    et le calcul apl locatif zone est un code UL
-    et UL est égal à "Zone3"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre VN
-    et M = 354,51 + round(50,81 * VN * 100) / 100
-    sinon le calcul apl locatif date courante est une date VM
-    et VM >= 2022-07-01
-    et le calcul apl locatif date courante est une date VK
-    et VK < 2023-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code VP
-    et VP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre VQ
-    et VQ = 0
-    et le calcul apl locatif zone est un code VR
-    et VR est égal à "Zone1"
-    et M = 308,5
-    sinon le calcul apl locatif date courante est une date VM
-    et VM >= 2022-07-01
-    et le calcul apl locatif date courante est une date VK
-    et VK < 2023-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code VP
-    et VP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre VQ
-    et VQ = 0
+    sinon le calcul apl locatif date courante est une date UD
+    et UD >= 2023-10-01
+    et le calcul apl locatif date courante est une date UE
+    et UE < 2024-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre UF
+    et UF >= 1
+    et le calcul apl locatif zone est un code UG
+    et UG est égal à "Zone1"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre UH
+    et M = 435,24 + round(63,15 * UH * 100) / 100
+    sinon le calcul apl locatif date courante est une date UD
+    et UD >= 2023-10-01
+    et le calcul apl locatif date courante est une date UE
+    et UE < 2024-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre UF
+    et UF >= 1
+    et le calcul apl locatif zone est un code UJ
+    et UJ est égal à "Zone2"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre UL
+    et M = 383,28 + round(55,79 * UL * 100) / 100
+    sinon le calcul apl locatif date courante est une date UD
+    et UD >= 2023-10-01
+    et le calcul apl locatif date courante est une date UE
+    et UE < 2024-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre UF
+    et UF >= 1
+    et le calcul apl locatif zone est un code VN
+    et VN est égal à "Zone3"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre VM
+    et M = 354,51 + round(50,81 * VM * 100) / 100
+    sinon le calcul apl locatif date courante est une date VK
+    et VK >= 2022-07-01
+    et le calcul apl locatif date courante est une date VP
+    et VP < 2023-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code VQ
+    et VQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre VR
+    et VR = 0
     et le calcul apl locatif zone est un code VS
-    et VS est égal à "Zone2"
-    et M = 268,87
-    sinon le calcul apl locatif date courante est une date VM
-    et VM >= 2022-07-01
-    et le calcul apl locatif date courante est une date VK
-    et VK < 2023-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code VP
-    et VP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre VQ
-    et VQ = 0
+    et VS est égal à "Zone1"
+    et M = 308,5
+    sinon le calcul apl locatif date courante est une date VK
+    et VK >= 2022-07-01
+    et le calcul apl locatif date courante est une date VP
+    et VP < 2023-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code VQ
+    et VQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre VR
+    et VR = 0
     et le calcul apl locatif zone est un code VT
-    et VT est égal à "Zone3"
+    et VT est égal à "Zone2"
+    et M = 268,87
+    sinon le calcul apl locatif date courante est une date VK
+    et VK >= 2022-07-01
+    et le calcul apl locatif date courante est une date VP
+    et VP < 2023-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code VQ
+    et VQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre VR
+    et VR = 0
+    et le calcul apl locatif zone est un code VU
+    et VU est égal à "Zone3"
     et M = 252
-    sinon le calcul apl locatif date courante est une date VU
-    et VU >= 2022-07-01
-    et le calcul apl locatif date courante est une date VV
-    et VV < 2023-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code VW
-    et VW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre VX
-    et VX = 0
-    et le calcul apl locatif zone est un code VY
-    et VY est égal à "Zone1"
-    et M = 372,07
-    sinon le calcul apl locatif date courante est une date VU
-    et VU >= 2022-07-01
-    et le calcul apl locatif date courante est une date VV
-    et VV < 2023-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code VW
-    et VW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre VX
-    et VX = 0
+    sinon le calcul apl locatif date courante est une date VV
+    et VV >= 2022-07-01
+    et le calcul apl locatif date courante est une date VW
+    et VW < 2023-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code VX
+    et VX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre VY
+    et VY = 0
     et le calcul apl locatif zone est un code VZ
-    et VZ est égal à "Zone2"
-    et M = 329,1
-    sinon le calcul apl locatif date courante est une date VU
-    et VU >= 2022-07-01
-    et le calcul apl locatif date courante est une date VV
-    et VV < 2023-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code VW
-    et VW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre VX
-    et VX = 0
+    et VZ est égal à "Zone1"
+    et M = 372,07
+    sinon le calcul apl locatif date courante est une date VV
+    et VV >= 2022-07-01
+    et le calcul apl locatif date courante est une date VW
+    et VW < 2023-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code VX
+    et VX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre VY
+    et VY = 0
     et le calcul apl locatif zone est un code VB
-    et VB est égal à "Zone3"
+    et VB est égal à "Zone2"
+    et M = 329,1
+    sinon le calcul apl locatif date courante est une date VV
+    et VV >= 2022-07-01
+    et le calcul apl locatif date courante est une date VW
+    et VW < 2023-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code VX
+    et VX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre VY
+    et VY = 0
+    et le calcul apl locatif zone est un code VC
+    et VC est égal à "Zone3"
     et M = 305,48
-    sinon le calcul apl locatif date courante est une date VC
-    et VC >= 2022-07-01
-    et le calcul apl locatif date courante est une date VD
-    et VD < 2023-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre VE
-    et VE >= 1
-    et le calcul apl locatif zone est un code VF
-    et VF est égal à "Zone1"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre VG
-    et M = 420,52 + round(61,01 * VG * 100) / 100
-    sinon le calcul apl locatif date courante est une date VC
-    et VC >= 2022-07-01
-    et le calcul apl locatif date courante est une date VD
-    et VD < 2023-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre VE
-    et VE >= 1
-    et le calcul apl locatif zone est un code VH
-    et VH est égal à "Zone2"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre VJ
-    et M = 370,32 + round(53,9 * VJ * 100) / 100
-    sinon le calcul apl locatif date courante est une date VC
-    et VC >= 2022-07-01
-    et le calcul apl locatif date courante est une date VD
-    et VD < 2023-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre VE
-    et VE >= 1
-    et le calcul apl locatif zone est un code VL
-    et VL est égal à "Zone3"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre WN
-    et M = 342,52 + round(49,09 * WN * 100) / 100
-    sinon le calcul apl locatif date courante est une date WM
-    et WM >= 2021-10-01
-    et le calcul apl locatif date courante est une date WK
-    et WK < 2022-07-01
-    et le calcul apl locatif situation familiale calcul apl est un code WP
-    et WP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre WQ
-    et WQ = 0
-    et le calcul apl locatif zone est un code WR
-    et WR est égal à "Zone1"
-    et M = 298,07
-    sinon le calcul apl locatif date courante est une date WM
-    et WM >= 2021-10-01
-    et le calcul apl locatif date courante est une date WK
-    et WK < 2022-07-01
-    et le calcul apl locatif situation familiale calcul apl est un code WP
-    et WP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre WQ
-    et WQ = 0
+    sinon le calcul apl locatif date courante est une date VD
+    et VD >= 2022-07-01
+    et le calcul apl locatif date courante est une date VE
+    et VE < 2023-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre VF
+    et VF >= 1
+    et le calcul apl locatif zone est un code VG
+    et VG est égal à "Zone1"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre VH
+    et M = 420,52 + round(61,01 * VH * 100) / 100
+    sinon le calcul apl locatif date courante est une date VD
+    et VD >= 2022-07-01
+    et le calcul apl locatif date courante est une date VE
+    et VE < 2023-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre VF
+    et VF >= 1
+    et le calcul apl locatif zone est un code VJ
+    et VJ est égal à "Zone2"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre VL
+    et M = 370,32 + round(53,9 * VL * 100) / 100
+    sinon le calcul apl locatif date courante est une date VD
+    et VD >= 2022-07-01
+    et le calcul apl locatif date courante est une date VE
+    et VE < 2023-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre VF
+    et VF >= 1
+    et le calcul apl locatif zone est un code WN
+    et WN est égal à "Zone3"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre WM
+    et M = 342,52 + round(49,09 * WM * 100) / 100
+    sinon le calcul apl locatif date courante est une date WK
+    et WK >= 2021-10-01
+    et le calcul apl locatif date courante est une date WP
+    et WP < 2022-07-01
+    et le calcul apl locatif situation familiale calcul apl est un code WQ
+    et WQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre WR
+    et WR = 0
     et le calcul apl locatif zone est un code WS
-    et WS est égal à "Zone2"
-    et M = 259,78
-    sinon le calcul apl locatif date courante est une date WM
-    et WM >= 2021-10-01
-    et le calcul apl locatif date courante est une date WK
-    et WK < 2022-07-01
-    et le calcul apl locatif situation familiale calcul apl est un code WP
-    et WP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre WQ
-    et WQ = 0
+    et WS est égal à "Zone1"
+    et M = 298,07
+    sinon le calcul apl locatif date courante est une date WK
+    et WK >= 2021-10-01
+    et le calcul apl locatif date courante est une date WP
+    et WP < 2022-07-01
+    et le calcul apl locatif situation familiale calcul apl est un code WQ
+    et WQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre WR
+    et WR = 0
     et le calcul apl locatif zone est un code WT
-    et WT est égal à "Zone3"
+    et WT est égal à "Zone2"
+    et M = 259,78
+    sinon le calcul apl locatif date courante est une date WK
+    et WK >= 2021-10-01
+    et le calcul apl locatif date courante est une date WP
+    et WP < 2022-07-01
+    et le calcul apl locatif situation familiale calcul apl est un code WQ
+    et WQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre WR
+    et WR = 0
+    et le calcul apl locatif zone est un code WU
+    et WU est égal à "Zone3"
     et M = 243,48
-    sinon le calcul apl locatif date courante est une date WU
-    et WU >= 2021-10-01
-    et le calcul apl locatif date courante est une date WV
-    et WV < 2022-07-01
-    et le calcul apl locatif situation familiale calcul apl est un code WW
-    et WW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre WX
-    et WX = 0
-    et le calcul apl locatif zone est un code WY
-    et WY est égal à "Zone1"
-    et M = 359,49
-    sinon le calcul apl locatif date courante est une date WU
-    et WU >= 2021-10-01
-    et le calcul apl locatif date courante est une date WV
-    et WV < 2022-07-01
-    et le calcul apl locatif situation familiale calcul apl est un code WW
-    et WW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre WX
-    et WX = 0
+    sinon le calcul apl locatif date courante est une date WV
+    et WV >= 2021-10-01
+    et le calcul apl locatif date courante est une date WW
+    et WW < 2022-07-01
+    et le calcul apl locatif situation familiale calcul apl est un code WX
+    et WX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre WY
+    et WY = 0
     et le calcul apl locatif zone est un code WZ
-    et WZ est égal à "Zone2"
-    et M = 317,97
-    sinon le calcul apl locatif date courante est une date WU
-    et WU >= 2021-10-01
-    et le calcul apl locatif date courante est une date WV
-    et WV < 2022-07-01
-    et le calcul apl locatif situation familiale calcul apl est un code WW
-    et WW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre WX
-    et WX = 0
+    et WZ est égal à "Zone1"
+    et M = 359,49
+    sinon le calcul apl locatif date courante est une date WV
+    et WV >= 2021-10-01
+    et le calcul apl locatif date courante est une date WW
+    et WW < 2022-07-01
+    et le calcul apl locatif situation familiale calcul apl est un code WX
+    et WX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre WY
+    et WY = 0
     et le calcul apl locatif zone est un code WB
-    et WB est égal à "Zone3"
+    et WB est égal à "Zone2"
+    et M = 317,97
+    sinon le calcul apl locatif date courante est une date WV
+    et WV >= 2021-10-01
+    et le calcul apl locatif date courante est une date WW
+    et WW < 2022-07-01
+    et le calcul apl locatif situation familiale calcul apl est un code WX
+    et WX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre WY
+    et WY = 0
+    et le calcul apl locatif zone est un code WC
+    et WC est égal à "Zone3"
     et M = 295,15
-    sinon le calcul apl locatif date courante est une date WC
-    et WC >= 2021-10-01
-    et le calcul apl locatif date courante est une date WD
-    et WD < 2022-07-01
-    et le calcul apl locatif nombre personnes à charge est un nombre WE
-    et WE >= 1
-    et le calcul apl locatif zone est un code WF
-    et WF est égal à "Zone1"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre WG
-    et M = 406,3 + round(58,95 * WG * 100) / 100
-    sinon le calcul apl locatif date courante est une date WC
-    et WC >= 2021-10-01
-    et le calcul apl locatif date courante est une date WD
-    et WD < 2022-07-01
-    et le calcul apl locatif nombre personnes à charge est un nombre WE
-    et WE >= 1
-    et le calcul apl locatif zone est un code WH
-    et WH est égal à "Zone2"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre WJ
-    et M = 357,8 + round(52,08 * WJ * 100) / 100
-    sinon le calcul apl locatif date courante est une date WC
-    et WC >= 2021-10-01
-    et le calcul apl locatif date courante est une date WD
-    et WD < 2022-07-01
-    et le calcul apl locatif nombre personnes à charge est un nombre WE
-    et WE >= 1
-    et le calcul apl locatif zone est un code WL
-    et WL est égal à "Zone3"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre XN
-    et M = 330,94 + round(47,43 * XN * 100) / 100
-    sinon le calcul apl locatif date courante est une date XM
-    et XM < 2021-10-01
-    et le calcul apl locatif date courante est une date XK
-    et XK >= 2020-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code XP
-    et XP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre XQ
-    et XQ = 0
-    et le calcul apl locatif zone est un code XR
-    et XR est égal à "Zone1"
-    et M = 296,82
-    sinon le calcul apl locatif date courante est une date XM
-    et XM < 2021-10-01
-    et le calcul apl locatif date courante est une date XK
-    et XK >= 2020-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code XP
-    et XP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre XQ
-    et XQ = 0
+    sinon le calcul apl locatif date courante est une date WD
+    et WD >= 2021-10-01
+    et le calcul apl locatif date courante est une date WE
+    et WE < 2022-07-01
+    et le calcul apl locatif nombre personnes à charge est un nombre WF
+    et WF >= 1
+    et le calcul apl locatif zone est un code WG
+    et WG est égal à "Zone1"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre WH
+    et M = 406,3 + round(58,95 * WH * 100) / 100
+    sinon le calcul apl locatif date courante est une date WD
+    et WD >= 2021-10-01
+    et le calcul apl locatif date courante est une date WE
+    et WE < 2022-07-01
+    et le calcul apl locatif nombre personnes à charge est un nombre WF
+    et WF >= 1
+    et le calcul apl locatif zone est un code WJ
+    et WJ est égal à "Zone2"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre WL
+    et M = 357,8 + round(52,08 * WL * 100) / 100
+    sinon le calcul apl locatif date courante est une date WD
+    et WD >= 2021-10-01
+    et le calcul apl locatif date courante est une date WE
+    et WE < 2022-07-01
+    et le calcul apl locatif nombre personnes à charge est un nombre WF
+    et WF >= 1
+    et le calcul apl locatif zone est un code XN
+    et XN est égal à "Zone3"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre XM
+    et M = 330,94 + round(47,43 * XM * 100) / 100
+    sinon le calcul apl locatif date courante est une date XK
+    et XK < 2021-10-01
+    et le calcul apl locatif date courante est une date XP
+    et XP >= 2020-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code XQ
+    et XQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre XR
+    et XR = 0
     et le calcul apl locatif zone est un code XS
-    et XS est égal à "Zone2"
-    et M = 258,59
-    sinon le calcul apl locatif date courante est une date XM
-    et XM < 2021-10-01
-    et le calcul apl locatif date courante est une date XK
-    et XK >= 2020-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code XP
-    et XP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre XQ
-    et XQ = 0
+    et XS est égal à "Zone1"
+    et M = 296,82
+    sinon le calcul apl locatif date courante est une date XK
+    et XK < 2021-10-01
+    et le calcul apl locatif date courante est une date XP
+    et XP >= 2020-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code XQ
+    et XQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre XR
+    et XR = 0
     et le calcul apl locatif zone est un code XT
-    et XT est égal à "Zone3"
+    et XT est égal à "Zone2"
+    et M = 258,59
+    sinon le calcul apl locatif date courante est une date XK
+    et XK < 2021-10-01
+    et le calcul apl locatif date courante est une date XP
+    et XP >= 2020-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code XQ
+    et XQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre XR
+    et XR = 0
+    et le calcul apl locatif zone est un code XU
+    et XU est égal à "Zone3"
     et M = 242,46
-    sinon le calcul apl locatif date courante est une date XU
-    et XU < 2021-10-01
-    et le calcul apl locatif date courante est une date XV
-    et XV >= 2020-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code XW
-    et XW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre XX
-    et XX = 0
-    et le calcul apl locatif zone est un code XY
-    et XY est égal à "Zone1"
-    et M = 357,99
-    sinon le calcul apl locatif date courante est une date XU
-    et XU < 2021-10-01
-    et le calcul apl locatif date courante est une date XV
-    et XV >= 2020-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code XW
-    et XW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre XX
-    et XX = 0
+    sinon le calcul apl locatif date courante est une date XV
+    et XV < 2021-10-01
+    et le calcul apl locatif date courante est une date XW
+    et XW >= 2020-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code XX
+    et XX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre XY
+    et XY = 0
     et le calcul apl locatif zone est un code XZ
-    et XZ est égal à "Zone2"
-    et M = 316,64
-    sinon le calcul apl locatif date courante est une date XU
-    et XU < 2021-10-01
-    et le calcul apl locatif date courante est une date XV
-    et XV >= 2020-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code XW
-    et XW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre XX
-    et XX = 0
+    et XZ est égal à "Zone1"
+    et M = 357,99
+    sinon le calcul apl locatif date courante est une date XV
+    et XV < 2021-10-01
+    et le calcul apl locatif date courante est une date XW
+    et XW >= 2020-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code XX
+    et XX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre XY
+    et XY = 0
     et le calcul apl locatif zone est un code XB
-    et XB est égal à "Zone3"
+    et XB est égal à "Zone2"
+    et M = 316,64
+    sinon le calcul apl locatif date courante est une date XV
+    et XV < 2021-10-01
+    et le calcul apl locatif date courante est une date XW
+    et XW >= 2020-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code XX
+    et XX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre XY
+    et XY = 0
+    et le calcul apl locatif zone est un code XC
+    et XC est égal à "Zone3"
     et M = 293,92
-    sinon le calcul apl locatif date courante est une date XC
-    et XC < 2021-10-01
-    et le calcul apl locatif date courante est une date XD
-    et XD >= 2020-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre XE
-    et XE >= 1
-    et le calcul apl locatif zone est un code XF
-    et XF est égal à "Zone1"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre XG
-    et M = 404,6 + round(58,7 * XG * 100) / 100
-    sinon le calcul apl locatif date courante est une date XC
-    et XC < 2021-10-01
-    et le calcul apl locatif date courante est une date XD
-    et XD >= 2020-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre XE
-    et XE >= 1
-    et le calcul apl locatif zone est un code XH
-    et XH est égal à "Zone2"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre XJ
-    et M = 356,3 + round(51,86 * XJ * 100) / 100
-    sinon le calcul apl locatif date courante est une date XC
-    et XC < 2021-10-01
-    et le calcul apl locatif date courante est une date XD
-    et XD >= 2020-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre XE
-    et XE >= 1
-    et le calcul apl locatif zone est un code XL
-    et XL est égal à "Zone3"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre YN
-    et M = 329,56 + round(47,23 * YN * 100) / 100
-    sinon le calcul apl locatif date courante est une date YM
-    et YM >= 2024-10-01
-    et le calcul apl locatif date courante est une date YK
-    et YK < 2025-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code YP
-    et YP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre YQ
-    et YQ = 0
-    et le calcul apl locatif zone est un code YR
-    et YR est égal à "Zone1"
-    et M = 329,71
-    sinon le calcul apl locatif date courante est une date YM
-    et YM >= 2024-10-01
-    et le calcul apl locatif date courante est une date YK
-    et YK < 2025-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code YP
-    et YP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre YQ
-    et YQ = 0
+    sinon le calcul apl locatif date courante est une date XD
+    et XD < 2021-10-01
+    et le calcul apl locatif date courante est une date XE
+    et XE >= 2020-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre XF
+    et XF >= 1
+    et le calcul apl locatif zone est un code XG
+    et XG est égal à "Zone1"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre XH
+    et M = 404,6 + round(58,7 * XH * 100) / 100
+    sinon le calcul apl locatif date courante est une date XD
+    et XD < 2021-10-01
+    et le calcul apl locatif date courante est une date XE
+    et XE >= 2020-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre XF
+    et XF >= 1
+    et le calcul apl locatif zone est un code XJ
+    et XJ est égal à "Zone2"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre XL
+    et M = 356,3 + round(51,86 * XL * 100) / 100
+    sinon le calcul apl locatif date courante est une date XD
+    et XD < 2021-10-01
+    et le calcul apl locatif date courante est une date XE
+    et XE >= 2020-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre XF
+    et XF >= 1
+    et le calcul apl locatif zone est un code YN
+    et YN est égal à "Zone3"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre YM
+    et M = 329,56 + round(47,23 * YM * 100) / 100
+    sinon le calcul apl locatif date courante est une date YK
+    et YK >= 2024-10-01
+    et le calcul apl locatif date courante est une date YP
+    et YP < 2025-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code YQ
+    et YQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre YR
+    et YR = 0
     et le calcul apl locatif zone est un code YS
-    et YS est égal à "Zone2"
-    et M = 287,35
-    sinon le calcul apl locatif date courante est une date YM
-    et YM >= 2024-10-01
-    et le calcul apl locatif date courante est une date YK
-    et YK < 2025-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code YP
-    et YP est égal à "PersonneSeule"
-    et le calcul apl locatif nombre personnes à charge est un nombre YQ
-    et YQ = 0
+    et YS est égal à "Zone1"
+    et M = 329,71
+    sinon le calcul apl locatif date courante est une date YK
+    et YK >= 2024-10-01
+    et le calcul apl locatif date courante est une date YP
+    et YP < 2025-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code YQ
+    et YQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre YR
+    et YR = 0
     et le calcul apl locatif zone est un code YT
-    et YT est égal à "Zone3"
+    et YT est égal à "Zone2"
+    et M = 287,35
+    sinon le calcul apl locatif date courante est une date YK
+    et YK >= 2024-10-01
+    et le calcul apl locatif date courante est une date YP
+    et YP < 2025-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code YQ
+    et YQ est égal à "PersonneSeule"
+    et le calcul apl locatif nombre personnes à charge est un nombre YR
+    et YR = 0
+    et le calcul apl locatif zone est un code YU
+    et YU est égal à "Zone3"
     et M = 269,32
-    sinon le calcul apl locatif date courante est une date YU
-    et YU >= 2024-10-01
-    et le calcul apl locatif date courante est une date YV
-    et YV < 2025-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code YW
-    et YW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre YX
-    et YX = 0
-    et le calcul apl locatif zone est un code YY
-    et YY est égal à "Zone1"
-    et M = 397,64
-    sinon le calcul apl locatif date courante est une date YU
-    et YU >= 2024-10-01
-    et le calcul apl locatif date courante est une date YV
-    et YV < 2025-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code YW
-    et YW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre YX
-    et YX = 0
+    sinon le calcul apl locatif date courante est une date YV
+    et YV >= 2024-10-01
+    et le calcul apl locatif date courante est une date YW
+    et YW < 2025-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code YX
+    et YX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre YY
+    et YY = 0
     et le calcul apl locatif zone est un code YZ
-    et YZ est égal à "Zone2"
-    et M = 351,72
-    sinon le calcul apl locatif date courante est une date YU
-    et YU >= 2024-10-01
-    et le calcul apl locatif date courante est une date YV
-    et YV < 2025-10-01
-    et le calcul apl locatif situation familiale calcul apl est un code YW
-    et YW est égal à "Couple"
-    et le calcul apl locatif nombre personnes à charge est un nombre YX
-    et YX = 0
+    et YZ est égal à "Zone1"
+    et M = 397,64
+    sinon le calcul apl locatif date courante est une date YV
+    et YV >= 2024-10-01
+    et le calcul apl locatif date courante est une date YW
+    et YW < 2025-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code YX
+    et YX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre YY
+    et YY = 0
     et le calcul apl locatif zone est un code YB
-    et YB est égal à "Zone3"
+    et YB est égal à "Zone2"
+    et M = 351,72
+    sinon le calcul apl locatif date courante est une date YV
+    et YV >= 2024-10-01
+    et le calcul apl locatif date courante est une date YW
+    et YW < 2025-10-01
+    et le calcul apl locatif situation familiale calcul apl est un code YX
+    et YX est égal à "Couple"
+    et le calcul apl locatif nombre personnes à charge est un nombre YY
+    et YY = 0
+    et le calcul apl locatif zone est un code YC
+    et YC est égal à "Zone3"
     et M = 326,48
-    sinon le calcul apl locatif date courante est une date YC
-    et YC >= 2024-10-01
-    et le calcul apl locatif date courante est une date YD
-    et YD < 2025-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre YE
-    et YE >= 1
-    et le calcul apl locatif zone est un code YF
-    et YF est égal à "Zone1"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre YG
-    et M = 449,43 + round(65,21 * YG * 100) / 100
-    sinon le calcul apl locatif date courante est une date YC
-    et YC >= 2024-10-01
-    et le calcul apl locatif date courante est une date YD
-    et YD < 2025-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre YE
-    et YE >= 1
-    et le calcul apl locatif zone est un code YH
-    et YH est égal à "Zone2"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre YJ
-    et M = 395,77 + round(57,61 * YJ * 100) / 100
-    sinon le calcul apl locatif date courante est une date YC
-    et YC >= 2024-10-01
-    et le calcul apl locatif date courante est une date YD
-    et YD < 2025-10-01
-    et le calcul apl locatif nombre personnes à charge est un nombre YE
-    et YE >= 1
-    et le calcul apl locatif zone est un code YL
-    et YL est égal à "Zone3"
-    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre ZN
-    et M = 366,07 + round(52,47 * ZN * 100) / 100.
+    sinon le calcul apl locatif date courante est une date YD
+    et YD >= 2024-10-01
+    et le calcul apl locatif date courante est une date YE
+    et YE < 2025-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre YF
+    et YF >= 1
+    et le calcul apl locatif zone est un code YG
+    et YG est égal à "Zone1"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre YH
+    et M = 449,43 + round(65,21 * YH * 100) / 100
+    sinon le calcul apl locatif date courante est une date YD
+    et YD >= 2024-10-01
+    et le calcul apl locatif date courante est une date YE
+    et YE < 2025-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre YF
+    et YF >= 1
+    et le calcul apl locatif zone est un code YJ
+    et YJ est égal à "Zone2"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre YL
+    et M = 395,77 + round(57,61 * YL * 100) / 100
+    sinon le calcul apl locatif date courante est une date YD
+    et YD >= 2024-10-01
+    et le calcul apl locatif date courante est une date YE
+    et YE < 2025-10-01
+    et le calcul apl locatif nombre personnes à charge est un nombre YF
+    et YF >= 1
+    et le calcul apl locatif zone est un code ZN
+    et ZN est égal à "Zone3"
+    et le calcul apl locatif multiplicateur majoration plafond loyer d823 16 2 est un nombre ZM
+    et M = 366,07 + round(52,47 * ZM * 100) / 100.
 
 règle calcul_apl_locatif_plafond_suppression_d823_16 avec pour source "Article 10 | LEGIARTI000039160745":
 le calcul apl locatif plafond suppression d823 16 est un montant M si
@@ -3769,7 +3769,7 @@ le calcul apl locatif rapport loyers est un nombre N si
 
 règle calcul_apl_locatif_ressources_ménage_arrondies avec pour source "Article D842-1 | LEGIARTI000038878687":
 le calcul apl locatif ressources ménage arrondies est un montant si
-    le ressources ménage arrondies est le montant.
+    les ressources ménage arrondies est le montant.
 
 règle calcul_apl_locatif_réduction_loyer_solidarité avec pour source "Article D842-1 | LEGIARTI000038878687":
 le calcul apl locatif réduction loyer solidarité est un montant si
@@ -5368,7 +5368,7 @@ le calcul apl locatif type aide est un code si
 
 règle calcul_apl_locatif_zone avec pour source "Article D842-1 | LEGIARTI000038878687":
 le calcul apl locatif zone est un code si
-    le zone est le code.
+    la zone est le code.
 
 règle calcul_apl_locatif_âgées_ou_handicap_adultes_hébergées_onéreux_particuliers avec pour source "Article D842-1 | LEGIARTI000038878687":
 la condition calcul apl locatif âgées ou handicap adultes hébergées onéreux particuliers est remplie si
@@ -5399,48 +5399,48 @@ scénario Exemple1 est, comme indiqué dans "sources/cat/al_locatif.test.yaml" �
     la date courante est 2021-09-29.
     le loyer principal est 425.
     le nombre personnes à charge est 2.
-    le ressources ménage arrondies est 11500.
+    les ressources ménage arrondies est 11500.
     la réduction loyer solidarité est 0.
     la résidence est "Métropole".
     la situation familiale calcul apl est "Couple".
     le type aide est "AllocationLogementFamiliale".
-    le zone est "Zone2".
+    la zone est "Zone2".
 
 scénario Exemple2 est, comme indiqué dans "sources/cat/al_locatif.test.yaml" à cas 2:
     le changement logement d842 4 est "PasDeChangement".
     la date courante est 2022-05-01.
     le loyer principal est 425.
     le nombre personnes à charge est 2.
-    le ressources ménage arrondies est 11500.
+    les ressources ménage arrondies est 11500.
     la réduction loyer solidarité est 0.
     la résidence est "Métropole".
     la situation familiale calcul apl est "Couple".
     le type aide est "AllocationLogementFamiliale".
-    le zone est "Zone2".
+    la zone est "Zone2".
 
 scénario Exemple3 est, comme indiqué dans "sources/cat/al_locatif.test.yaml" à cas 3:
     le changement logement d842 4 est "PasDeChangement".
     la date courante est 2023-03-01.
     le loyer principal est 375.
     le nombre personnes à charge est 1.
-    le ressources ménage arrondies est 9500.
+    les ressources ménage arrondies est 9500.
     la réduction loyer solidarité est 0.
     la résidence est "LaRéunion".
     la situation familiale calcul apl est "Couple".
     le type aide est "AllocationLogementFamiliale".
-    le zone est "Zone2".
+    la zone est "Zone2".
 
 scénario Exemple4 est, comme indiqué dans "sources/cat/al_locatif.test.yaml" à cas 4:
     le changement logement d842 4 est "PasDeChangement".
     la date courante est 2023-04-01.
     le loyer principal est 500.
     le nombre personnes à charge est 2.
-    le ressources ménage arrondies est 12500.
+    les ressources ménage arrondies est 12500.
     la réduction loyer solidarité est 0.
     la résidence est "SaintPierreEtMiquelon".
     la situation familiale calcul apl est "PersonneSeule".
     le type aide est "AllocationLogementFamiliale".
-    le zone est "Zone2".
+    la zone est "Zone2".
     q_montant_forfaitaire_charges_d823_16 attend les réponses ["le montant forfaitaire charges d823 16 est 81,56"].
     q_participation_minimale attend les réponses ["la participation minimale est 42,99"].
     q_participation_personnelle attend les réponses ["la participation personnelle est 131,3"].

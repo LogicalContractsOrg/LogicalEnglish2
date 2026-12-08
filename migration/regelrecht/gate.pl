@@ -23,7 +23,7 @@ gate_feature(F, counts(S0,D0,E0,N0), counts(S,D,E,N)) :-
     (   catch(( feature_file(F, feature(_, B, Sc)),
                 ( member(eval(_, L), B) ; member(scenario(_, _, St), Sc), member(eval(_, L), St) ), !,
                 ( member(date(Dt), B) -> true ; Dt = "2099-01-01" ),
-                law_file_for(L, Dt, LF),
+                corpus_law_file(L, Dt, LF),
                 check_feature(LF, F, Rs),
                 true ), _, fail)
     ->  true
@@ -34,11 +34,3 @@ gate_feature(F, counts(S0,D0,E0,N0), counts(S,D,E,N)) :-
     file_base_name(F, BN),
     format("~w: ~d same, ~d different, ~d error, ~d needs data~n", [BN, S1, D1, E1, N1]),
     S is S0+S1, D is D0+D1, E is E0+E1, N is N0+N1.
-
-law_file_for(Id, Date, F) :-
-    law_files(Fs),
-    findall(VF-F0, ( member(F0, Fs), catch(read_law(F0, law(M, _)), _, fail),
-                     get_dict(id, M, Id0), atom_string(Id0, Id),
-                     ( get_dict(valid_from, M, VF0) -> format(string(VF), '~w', [VF0]) ; VF = "0000" ),
-                     VF @=< Date ), Cands),
-    sort(0, @>=, Cands, [_-F|_]).
