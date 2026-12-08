@@ -366,7 +366,7 @@ swipl -g "use_module(le_kbs), runTestsFor('examples/migration/rune/miniature/tra
 
 Writing the twin again needs DRR 7.14.0, which
 `migration/rune/fetch_sources.sh` downloads; the command is in the
-miniature's [README](../../../examples/migration/rune/miniature/README.md).
+miniature's [README](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/rune/miniature/README.md).
 
 ## How Rune maps to Logical English
 
@@ -592,7 +592,7 @@ tokens (7 October 2026); the twin of the CDM's `cdm.product.qualification`
 agrees with the CDM's Java on all 22,000 questions (its 100 functions on
 each of 220 products, 8 October 2026); and the miniature passes its 8
 expected answers (8 December 2026). The per-report details are in the
-translator's [README](../../../migration/rune/README.md#how-it-is-checked).
+translator's [README](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/rune/README.md#how-it-is-checked).
 
 ## The published twins
 
@@ -608,7 +608,7 @@ qualification (whose scenarios come from DRR's test pack), are kept
 privately by Logical Contracts. A local installation writes them to the
 folder named by `LE_PRIVATE_TWINS_DIR`, or to `build/private/`. How to build
 and measure them, and the record of the work, are in the translator's
-[README](../../../migration/rune/README.md).
+[README](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/rune/README.md).
 
 ## See also
 

@@ -66,7 +66,7 @@ The second is a rule table for the fee:
 | 60 | otherwise |
 
 The same paragraphs, with their style names, are in
-[`Concession Bus Pass Rules.ruletxt`](../../../examples/migration/oia/miniature/sources/Rules/Concession%20Bus%20Pass%20Rules.ruletxt).
+[`Concession Bus Pass Rules.ruletxt`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/oia/miniature/sources/Rules/Concession%20Bus%20Pass%20Rules.ruletxt).
 The data model, `projectDataModel.xml`, declares five attributes of the global
 entity:
 
@@ -585,7 +585,7 @@ compilation: all 120 rules are identical.
 The miniature of [A small example](#a-small-example) gives its 10 expected
 values; those were worked out by hand. The translator's README lists each
 project with its source, its size and its result:
-[`migration/oia/README.md`](../../../migration/oia/README.md).
+[`migration/oia/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/oia/README.md).
 
 ## The published twins
 

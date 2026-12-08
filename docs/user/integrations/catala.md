@@ -644,7 +644,7 @@ was read from, a selection and not the whole example; `sources/cat/` holds two
 files that the translator wrote, the rules as it read them and the test cases,
 which the scenarios cite. The twins are under Apache-2.0, as is this
 repository. The translator itself, how to rebuild the twins and the record of
-its development are in [`migration/catala/README.md`](../../../migration/catala/README.md).
+its development are in [`migration/catala/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/catala/README.md).
 
 ## See also
 

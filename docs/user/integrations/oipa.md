@@ -635,7 +635,7 @@ and face amount, and an insured who has just turned 18 at the nearest
 birthday.
 
 The translator's README describes the calculator, the build and the tests:
-[`migration/oipa/README.md`](../../../migration/oipa/README.md).
+[`migration/oipa/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/oipa/README.md).
 
 ## The published twins
 

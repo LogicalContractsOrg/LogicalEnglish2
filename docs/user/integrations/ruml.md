@@ -658,7 +658,7 @@ combiner draws `$random()`, which is not translated.
 | A second evaluator, `ruml-tooling` by TechPrototyper (MIT licence, which its author calls experimental), on the generated cases with data points | agrees on 527 of 562 evaluations; every difference at the root is the missing value under `=` (see [Differences in meaning](#differences-in-meaning)) |
 
 The translator's README gives the scripts, the reports of each run and how
-to repeat them: [`migration/ruml/README.md`](../../../migration/ruml/README.md).
+to repeat them: [`migration/ruml/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/ruml/README.md).
 
 ## The published twins
 

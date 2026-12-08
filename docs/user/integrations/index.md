@@ -92,7 +92,7 @@ the [glossary](../reference/glossary.md).
 system and writes Logical English (an *importer*), or reads a Logical English
 program and writes the other system's format (an *exporter*). Each translator is
 a folder of `migration/` in LE2; the list is in
-[the overview of the translators](../../../migration/README.md).
+[the overview of the translators](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/README.md).
 
 **Twin.** The Logical English program that an importer writes from a program of
 another system. A twin says what its source says, in Logical English sentences,
@@ -538,4 +538,4 @@ Server, Camunda 7 and Camunda 8. See [Adapters](adapters.md).
   and [other systems in LPS2](https://lps2.logicalcontracts.com/docs/user/integrations/index).
 - For developers: how the translators work, the ledger, and how to add a translator,
   [migration](../../dev/migration.md); the code of the translators,
-  [the folder `migration/`](../../../migration/README.md).
+  [the folder `migration/`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/README.md).

@@ -694,7 +694,7 @@ the comparison with the evaluator are the translator's own tests, which run
 in a checkout of LE2 with
 `swipl -q -g run_tests -t halt migration/miniscript/test_miniscript.pl`.
 The translator's README describes them, the chain tools and the history of
-the runs: [`migration/miniscript/README.md`](../../../migration/miniscript/README.md).
+the runs: [`migration/miniscript/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/miniscript/README.md).
 
 ## The published twins
 

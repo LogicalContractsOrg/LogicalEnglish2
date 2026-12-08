@@ -474,7 +474,7 @@ Known limits of a smaller kind:
 The oracle is EpilogJS, Stanford's interpreter, in the version that the
 Epilog site served on 31 October 2026. The twins were built that day, and the
 translator's tests were last run on 8 December 2026 with SWI-Prolog 10.1.12
-and LPS2 of that date; [`migration/epilog/README.md`](../../../migration/epilog/README.md)
+and LPS2 of that date; [`migration/epilog/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/epilog/README.md)
 records the runs.
 
 For a ruleset, the unit is a view's query. EpilogJS answers the view's open
@@ -519,7 +519,7 @@ sentences with the same variables.
 The Examples page has 23 items. Besides the six rulesets and two programs
 above, buttonsandlights and tictactoe are the games of the same names, and
 the others have no twin, for the reasons that the catalogue in
-[`examples/migration/epilog/README.md`](../../../examples/migration/epilog/README.md)
+[`examples/migration/epilog/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/epilog/README.md)
 gives one by one: mostly functional terms (boolean, satisfiability, zebra),
 list patterns with infinite open queries (lists, sets, nlp), or no Epilog
 text on the page.
@@ -549,7 +549,7 @@ University did not make or review the translator.
 
 The translator, how to rebuild the twins and how to check a new Epilog
 program against EpilogJS are in
-[`migration/epilog/README.md`](../../../migration/epilog/README.md) and in the
+[`migration/epilog/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/epilog/README.md) and in the
 catalogue's section "Checking a new Epilog program".
 
 ## See also

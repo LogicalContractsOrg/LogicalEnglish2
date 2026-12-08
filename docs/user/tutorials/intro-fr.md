@@ -547,16 +547,16 @@ requêtes, les explications et les tests. Pour la suite :
   construction de la langue, avec ses mots-clés français.
 - Le guide [Logical English in other languages](../guide/languages.md) (en
   anglais) compare les six langues et dit comment régler la langue des menus.
-- Le dossier [`examples/fr/`](../../../examples/fr/README.md) contient l'exemple de
+- Le dossier [`examples/fr/`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/fr/README.md) contient l'exemple de
   la citoyenneté. Un exemple plus important, le règlement européen sur
   l'intelligence artificielle appliqué aux agents d'un courtier en assurance, se
   trouve dans
-  [`examples/regulatory/fr_reglement_ia/`](../../../examples/regulatory/fr_reglement_ia/README.md) ;
+  [`examples/regulatory/fr_reglement_ia/`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/regulatory/fr_reglement_ia/README.md) ;
   chaque règle y cite l'article dont elle vient.
 - Si vous connaissez Catala, les programmes Catala de la législation sociale
   française (allocations familiales, aides au logement, SMIC) ont des jumeaux en
   Français Logique dans `examples/migration/catala/`, par exemple
-  [`bmaf`](../../../examples/migration/catala/bmaf/bmaf.le) ; le guide
+  [`bmaf`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/catala/bmaf/bmaf.le) ; le guide
   [Catala and Logical English](../integrations/catala.md) les présente.
 - L'introduction anglaise,
   [A Gentle Introduction to Logical English 2](intro-to-le/intro-to-le.md), montre

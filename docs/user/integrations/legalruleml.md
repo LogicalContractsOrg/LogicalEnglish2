@@ -706,7 +706,7 @@ penalty that a court can order, and the example states each penalty as an
 obligation, so the twin does too.
 
 The translator, how to rebuild the twins and the record of its development
-are in [`migration/legalruleml/README.md`](../../../migration/legalruleml/README.md).
+are in [`migration/legalruleml/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/legalruleml/README.md).
 
 ## See also
 

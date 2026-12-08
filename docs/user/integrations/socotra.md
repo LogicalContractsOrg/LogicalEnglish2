@@ -384,7 +384,7 @@ command line in the root of the repository:
 swipl -g "use_module(le_kbs), runTestsFor('examples/migration/socotra/miniature/bicycle.le', R), print_test_result(R), halt."
 ```
 
-The translator's README, [`migration/socotra/README.md`](../../../migration/socotra/README.md),
+The translator's README, [`migration/socotra/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/socotra/README.md),
 says how to translate a product from the command line.
 
 ## How Socotra maps to Logical English

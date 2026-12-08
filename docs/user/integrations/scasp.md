@@ -543,7 +543,7 @@ are LE1 translations from `test/le_programs`; four are classics from
 from. Each twin has its ledger (`<name>.ledger.md`). The twins are under
 Apache-2.0, as is this repository. The translator, how to rebuild the twins
 and the record of its development are in
-[`migration/scasp/README.md`](../../../migration/scasp/README.md).
+[`migration/scasp/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/scasp/README.md).
 
 ## See also
 

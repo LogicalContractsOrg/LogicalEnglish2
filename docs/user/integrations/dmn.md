@@ -126,7 +126,7 @@ the yearly salary is 120000                     (rule yearly_salary_1, the model
 
 The TCK's `0004-simpletable-U` decides a loan approval with a decision table
 of hit policy UNIQUE. As a modeller shows it (the 135 lines of XML are in
-[`0004-simpletable-U.dmn`](../../../examples/migration/dmn/tck/0004_simpletable_u/sources/0004-simpletable-U.dmn)):
+[`0004-simpletable-U.dmn`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/dmn/tck/0004_simpletable_u/sources/0004-simpletable-U.dmn)):
 
 | U | Age (number) | RiskCategory (string) | isAffordable (boolean) | Approval Status (string) |
 |---|---|---|---|---|
@@ -549,7 +549,7 @@ The other two directions:
   original models.
 
 The translator's README describes the scripts, the engines used as oracles
-and how to run them: [`migration/dmn/README.md`](../../../migration/dmn/README.md).
+and how to run them: [`migration/dmn/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/dmn/README.md).
 
 ## The published twins
 

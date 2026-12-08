@@ -557,7 +557,7 @@ Fakten und Regeln in der Wissensbasis, Szenarien, Abfragen, Erklärungen und Tes
 Für den nächsten Schritt:
 
 - Die drei Beispielprogramme und eine Kurzübersicht der deutschen Grammatik stehen
-  im Ordner [`examples/de/`](../../../examples/de/README.md).
+  im Ordner [`examples/de/`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/de/README.md).
 - Die englische Einführung
   [A Gentle Introduction to Logical English 2](intro-to-le/intro-to-le.md) zeigt die
   übrigen Werkzeuge des Editors: **Szenariovarianten** („was wäre, wenn“),

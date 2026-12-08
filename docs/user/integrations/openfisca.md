@@ -277,7 +277,7 @@ country template's tax and benefit system, replaces the template's own
 `run_tests`, the function behind `openfisca test`. On 8 December 2026 it
 passed both tests with OpenFisca-Core 46.1.1 and openfisca-country-template
 8.2.3. The command that translates the example again is in its
-[README](../../../examples/migration/openfisca/miniature/README.md).
+[README](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/openfisca/miniature/README.md).
 
 ## How OpenFisca maps to Logical English
 
@@ -499,7 +499,7 @@ Benefit 2, Universal Credit 103). SNAP was refused, because one of its rules
 about a SNAP unit reads a value of a person outside an aggregate.
 
 The translator's README describes the scripts, the environments and the
-record of the work: [`migration/openfisca/README.md`](../../../migration/openfisca/README.md).
+record of the work: [`migration/openfisca/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/openfisca/README.md).
 
 ## The published twins
 

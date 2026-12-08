@@ -65,7 +65,7 @@ not checked. Before you open a workbook, look for these:
 The translator's options (`inputs`, `outputs` for the answer cells of a large
 model) are given when you run it on your own installation; the editor uses
 the defaults. The [translator's
-README](../../../migration/spreadsheet/README.md) has the commands.
+README](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/spreadsheet/README.md) has the commands.
 
 ## A small example
 

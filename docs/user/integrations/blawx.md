@@ -441,7 +441,7 @@ and in `sources/` the project file unchanged, the text of the Act that the
 translator took out of it, and Blawx's MIT licence (`BLAWX_LICENSE`), which
 covers the project and the twin made from it. The translator, how to rebuild
 the twins and the record of its development are in
-[`migration/blawx/README.md`](../../../migration/blawx/README.md).
+[`migration/blawx/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/blawx/README.md).
 
 ## See also
 

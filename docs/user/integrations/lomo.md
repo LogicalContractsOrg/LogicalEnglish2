@@ -314,7 +314,7 @@ requirements document that its description can answer (see
 a scenario that names parties, their types and the dates of events, as the
 example does; to write the conditions of a rule, start a program that
 includes the register, as `gdpr_article_6_conditions.le` does. The guide
-[`migration/lomo/CONDITIONS_GUIDE.md`](../../../migration/lomo/CONDITIONS_GUIDE.md)
+[`migration/lomo/CONDITIONS_GUIDE.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/lomo/CONDITIONS_GUIDE.md)
 gives the method in full, from reading the provisions to the tests.
 
 To try the example above instead, open
@@ -605,7 +605,7 @@ program passes its six expected answers.
   `xsd:duration`.
 
 The translator's files, how to run the checks and the record of its
-development are in [`migration/lomo/README.md`](../../../migration/lomo/README.md).
+development are in [`migration/lomo/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/lomo/README.md).
 
 ## The published twins
 

@@ -525,7 +525,7 @@ paramètres, puis appelle `run_tests`, la fonction d'OpenFisca qui sert à
 OpenFisca-Core 46.1.1 comme sur 44.7.1, la version qu'utilise
 OpenFisca-France 176.1.2 ; le paquet openfisca-france n'est pas nécessaire.
 La commande qui refait la traduction est dans le
-[README](../../../examples/migration/openfisca/miniature_fr/README.md) de
+[README](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/openfisca/miniature_fr/README.md) de
 l'exemple.
 
 ## Ce qui est propre à OpenFisca-France
@@ -685,7 +685,7 @@ sur OpenFisca-Core, et le jumeau donne les trois réponses attendues.
 
 Le README du traducteur décrit les scripts, les environnements Python et
 l'historique des travaux :
-[`migration/openfisca/README.md`](../../../migration/openfisca/README.md).
+[`migration/openfisca/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/openfisca/README.md).
 
 ## Deux formalisations des aides au logement comparées
 
