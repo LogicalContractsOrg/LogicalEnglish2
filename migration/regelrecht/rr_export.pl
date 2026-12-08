@@ -50,6 +50,7 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(readutil)).
+:- use_module(library(json)).
 :- use_module('../le2_paths', []).
 :- use_module(le2(le_writer), []).
 :- use_module(le2(le_kbs), []).
@@ -70,13 +71,17 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     retractall(kind_(_, _)),
     forall(( member(F-_, Templates), template_kind(F, Templates, K) ), assertz(kind_(F, K))),
     findall(H-B, member(rule(H, B, _), Items), Rules),
+    findall(Sc, ( member(Sc, Items), Sc = scenario(_, _, _) ), Scenarios),
     findall(F, ( member(H-_, Rules), functor(H, F, _) ), Fs0), list_to_set(Fs0, Outputs),
     findall(N-V, ( member(fact(G, _), Items), G =.. [F, V0], memberchk(F-_, Templates),
                    \+ memberchk(F, Fs0), \+ ( member(F2-_, Templates), F2 == F, sentence_t(F2, Templates) ),
                    rr_name(F, N), value_term(V0, [], lit(V)) ), Defs),
-    findall(F, ( member(F-_, Templates), \+ memberchk(F, Fs0),
+    findall(F, ( member(F-_, Templates), template_kind(F, Templates, K), \+ memberchk(F, Fs0),
+                 K \== relation, member_attribute(F, Rules, Scenarios, Templates) ), Attrs0),
+    list_to_set(Attrs0, Attrs),
+    findall(F, ( member(F-_, Templates), \+ memberchk(F, Fs0), \+ memberchk(F, Attrs),
                  \+ ( rr_name(F, N), memberchk(N-_, Defs) ) ), Inputs),
-    findall(Sc, member(Sc, Items), Scs0), include([X]>>(X = scenario(_, _, _)), Scs0, Scenarios),
+    retractall(attr_(_)), forall(member(F, Attrs), assertz(attr_(F))),
     refusals(Templates, Rules, Scenarios, Problems),
     (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
     maplist(param_entry(Rules, Scenarios, Templates), Inputs, Params),
@@ -87,7 +92,19 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     findall(Q-G, member(query(Q, G), Items), Queries),
     with_output_to(string(Feature), write_feature(LawId, Templates, Scenarios, Queries)).
 
-:- thread_local kind_/2, output_/1, def_/1.
+:- thread_local kind_/2, output_/1, def_/1, attr_/1.
+
+%   A template about the members of a relation: used on the aggregated thing
+%   of a count or sum, or stated in a scenario about a member.
+member_attribute(F, Rules, Scenarios, Templates) :-
+    (   member(_-B, Rules), sub_term(A, B), nonvar(A), aggregate_goal(A, P, Goal, _, _),
+        sub_term(G, Goal), nonvar(G), G =.. [F, Q|_], Q == P
+    ;   member(scenario(_, Ss, _), Scenarios), scenario_fact(Ss, G), G =.. [F, M|_],
+        member_thing(Ss, Templates, M)
+    ), !.
+
+aggregate_goal(count([each, var(_, P)], Goal, [var(_, N)]), P, Goal, N, count).
+aggregate_goal(sum([each, var(_, V)], Goal, [var(_, N)]), V, Goal, N, sum).
 kind(F, K) :- kind_(F, K), !.
 
 refusals(Templates, Rules, Problems) :-
@@ -104,7 +121,9 @@ refusals(Templates, Rules, Scenarios, Problems) :-
             ( Scenarios \== none, \+ ( member(scenario(_, Ss, _), Scenarios), member(expects(_, [_|_], _), Ss) ) ), P3),
     findall(problem(Name, "a scenario about more than one thing"),
             ( member(scenario(Name, Ss, _), Scenarios),
-              findall(X, ( scenario_fact(Ss, G), G =.. [F, X, _], F \== is_a ), Xs0), sort(Xs0, Xs), Xs = [_, _|_] ), P4),
+              findall(X, ( scenario_fact(Ss, G), G =.. [F, X, _], F \== is_a,
+                           \+ template_kind(F, Templates, relation), \+ member_thing(Ss, Templates, X) ), Xs0),
+              sort(Xs0, Xs), Xs = [_, _|_] ), P4),
     findall(problem(F, "a rule about a particular thing"),
             ( member(H-_, Rules), H =.. [F, S, _], nonvar(S) ), P5),
     append([P1, P2, P3, P4, P5], Problems).
@@ -121,6 +140,10 @@ template_kind(F, Templates, sentence) :-           % one thing, and words after 
     split_string(T, "*", "", Parts), length(Parts, 3),
     \+ sub_string(T, _, _, 0, "*"), !.
 
+template_kind(F, Templates, relation) :-             % *a thing* ... *a second thing*
+    member(F-T, Templates), sub_string(T, 0, _, _, "*"),
+    split_string(T, "*", "", Parts), length(Parts, 5), !.
+
 value_template(F, Templates) :- template_kind(F, Templates, _).
 
 value_template2(F, Templates) :-
@@ -129,6 +152,10 @@ value_template2(F, Templates) :-
     sub_string(T, _, _, 0, "*"), sub_string(T, _, _, _, " of *"), sub_string(T, _, _, _, "* is *").
 
 ignored_template(le_text_at).
+
+%   member_thing(+Facts, +Templates, ?M): M is a member of a relation in a scenario.
+member_thing(Ss, Templates, M) :-
+    scenario_fact(Ss, G), G =.. [F, M, _], template_kind(F, Templates, relation).
 
 scenario_fact(Ss, G) :- member(Fa, Ss), ( Fa = fact(G) ; Fa = fact(G, _) ), G \= is_a(_, _).
 
@@ -195,7 +222,8 @@ param_entry(Rules, Scenarios, Templates, F, param(N, Type)) :-
     findall(V, ( ( member(_-B, Rules), sub_term(G, B) ; member(scenario(_, Ss, _), Scenarios), scenario_fact(Ss, G) ),
                  nonvar(G), ( G =.. [F, _, V] ; kind(F, value1), G =.. [F, V] ), nonvar(V) ), Vs),
     member(F-T, Templates),
-    (   kind(F, sentence) -> Type = boolean
+    (   kind(F, relation) -> Type = array
+    ;   kind(F, sentence) -> Type = boolean
     ;   sub_string(T, _, _, _, "*a date*") -> Type = date
     ;   Vs \== [], forall(member(V, Vs), memberchk(V, [yes, no, unknown])) -> Type = boolean
     ;   Vs \== [], forall(member(V, Vs), number(V)) -> Type = number
@@ -298,6 +326,10 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     ->  throw(error(rr_unsupported("a negation other than the absence of a value"), _))
     ;   G =.. [Op, X, E], memberchk(Op-_, [le_is-x, le_assign-x]), X == Val
     ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = Bs, T1 = Ex
+    ;   aggregate_goal(G, V, Goal, N, Agg)                 % count / sum over a relation
+    ->  foreach_expr(Subj, V, Goal, Agg, Bs, Ex),
+        (   N == Val -> Bs1 = Bs, T1 = Ex ; Bs1 = [N-Ex|Bs], T1 = T ),
+        Cs1 = Cs
     ;   G = or(_, _)                                       % a disjunction of tests
     ->  disjuncts(G, Ds),
         maplist(branch_cond(Subj, Val, Bs), Ds, Ws),
@@ -327,6 +359,36 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
 
 bound(X, Bs) :- member(Y-_, Bs), Y == X, !.
 
+%   foreach_expr(+Subj, +V, +Goal, +Agg, +Bs, -Expr): the relation of Goal
+%   whose second thing is Subj is the collection; for a count V is the
+%   member, for a sum V is the member's value; the other conditions about
+%   the member are the filter, reading `$item.<field>`.
+foreach_expr(Subj, V, Goal, Agg, Bs, foreach(ref(Coll), Filter, Body)) :-
+    conjuncts(Goal, Cs),
+    (   select(R, Cs, Rest), R =.. [F, M, S], kind(F, relation), S == Subj
+    ->  rr_name(F, Coll)
+    ;   throw(error(rr_unsupported("an aggregate that is not over a relation of the rule's subject"), _))
+    ),
+    (   Agg == count, M == V -> Body = lit(1), Rest1 = Rest
+    ;   Agg == sum, select(VG, Rest, Rest1), VG =.. [VF, M2, X], M2 == M, X == V
+    ->  rr_name(VF, VN), atom_concat('item.', VN, IR), Body = ref(IR)
+    ;   throw(error(rr_unsupported("an aggregate whose value is not a value of the member"), _))
+    ),
+    maplist(item_cond(M, Bs), Rest1, Fs),
+    (   Fs == [] -> Filter = none ; Fs = [Fi] -> Filter = Fi ; Filter = op('AND', Fs) ).
+
+item_cond(M, _, G, cmp('EQUALS', ref(R), lit(true))) :-
+    G =.. [F, X], X == M, !, item_ref(F, R).
+item_cond(M, _, not(G), cmp('EQUALS', ref(R), lit(false))) :-
+    G =.. [F, X], X == M, !, item_ref(F, R).
+item_cond(M, Bs, G, cmp('EQUALS', ref(R), E)) :-
+    G =.. [F, X, V], X == M, nonvar(V), !, item_ref(F, R), value_term(V, Bs, E).
+item_cond(_, _, G, _) :-
+    format(string(Msg), "a condition on a member the writer does not know: ~q", [G]),
+    throw(error(rr_unsupported(Msg), _)).
+
+item_ref(F, R) :- rr_name(F, N), atom_concat('item.', N, R).
+
 disjuncts(or(A, B), Ds) :- !, disjuncts(A, DA), disjuncts(B, DB), append(DA, DB, Ds).
 disjuncts(A, [A]).
 
@@ -349,6 +411,8 @@ expr(A+B, Bs, op('ADD', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
 expr(A-B, Bs, op('SUBTRACT', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
 expr(A*B, Bs, op('MULTIPLY', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
 expr(A/B, Bs, op('DIVIDE', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
+expr(floor(A), Bs, round('FLOOR', EA)) :- !, expr(A, Bs, EA).
+expr(ceiling(A), Bs, round('CEIL', EA)) :- !, expr(A, Bs, EA).
 expr(X, Bs, E) :- value_term(X, Bs, E).
 
 value_term(X, Bs, E) :- var(X), !, ( member(Y-E, Bs), Y == X -> true ; E = unbound ).
@@ -402,7 +466,7 @@ write_if(Cs, D, I) :-
 
 write_value(lit(V), _) :- !, format(" "), scalar(V), nl.
 write_value(ref(N), _) :- !, format(" $~w~n", [N]).
-write_value(E, I) :- nl, write_expr(E, I).
+write_value(E, I0) :- I is I0, nl, write_expr(E, I).
 
 write_expr(lit(true), I) :- !, ind(I), format("operation: EQUALS~n"), ind(I), format("subject: 1~n"), ind(I), format("value: 1~n").
 write_expr(cmp(Op, S, V), I) :- !,
@@ -411,14 +475,27 @@ write_expr(cmp(Op, S, V), I) :- !,
     ind(I), format("value:"), write_value(V, I + 2).
 write_expr(op('NOT', [E]), I) :- !,
     ind(I), format("operation: NOT~n"), ind(I), format("value:~n"), I2 is I + 2, write_expr(E, I2).
-write_expr(op('AND', Es), I) :- !,
-    ind(I), format("operation: AND~n"), ind(I), format("conditions:~n"),
+write_expr(op(Op, Es), I) :- memberchk(Op, ['AND', 'OR']), !,
+    ind(I), format("operation: ~w~n", [Op]), ind(I), format("conditions:~n"),
     I2 is I + 2, I4 is I + 4,
     forall(member(E, Es), ( ind(I2), format("-~n"), write_expr(E, I4) )).
 write_expr(op(Op, Es), I) :- !,
     ind(I), format("operation: ~w~n", [Op]), ind(I), format("values:~n"),
     I2 is I + 2, I4 is I + 4,
     forall(member(E, Es), ( ind(I2), format("-"), write_value(E, I4) )).
+write_expr(round(Op, E), I) :- !,
+    ind(I), format("operation: ~w~n", [Op]),
+    ind(I), format("precision: 0~n"),
+    ind(I), format("value:"), write_value(E, I + 2).
+write_expr(foreach(Coll, Filter, Body), I) :- !,
+    ind(I), format("operation: FOREACH~n"),
+    ind(I), format("collection:"), write_value(Coll, I + 2),
+    ind(I), format("as: item~n"),
+    (   Filter == none -> true
+    ;   ind(I), format("filter:~n"), I2 is I + 2, write_expr(Filter, I2)
+    ),
+    ind(I), format("body:"), write_value(Body, I + 2),
+    ind(I), format("combine: ADD~n").
 write_expr(date_diff(F, T, U), I) :- !,
     ind(I), format("operation: DATE_DIFF~n"),
     ind(I), format("from:"), write_value(F, I + 2),
@@ -449,13 +526,29 @@ write_feature(LawId, Templates, Scenarios, Queries) :-
                     ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
              forall(( scenario_fact(Ss, G), G =.. [F, _, V], kind(F, value2) ),
                     ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
-             forall(member(F, Sentences),
+             forall(( member(F-_, Templates), kind(F, relation), \+ output_(F) ),
+                    ( rr_name(F, N), relation_records(Ss, F, Recs),
+                      format("      | ~w | ~w |~n", [N, Recs]) )),
+             forall(( member(F, Sentences), \+ attr_(F) ),
                     ( rr_name(F, N),
                       ( scenario_fact(Ss, G), functor(G, F, 1) -> X = true ; X = false ),
                       ( \+ rule_concludes(F) -> format("      | ~w | ~w |~n", [N, X]) ; true ) )),
              forall(member(expects(Q, Answers, _), Ss),
                     feature_expects(LawId, Q, Answers, Queries)),
              nl )).
+
+%   relation_records(+Facts, +F, -Json): the members of relation F as a JSON
+%   array of records, each with the member's attributes (sentences true or
+%   false, values when stated).
+relation_records(Ss, F, Json) :-
+    findall(M, ( scenario_fact(Ss, G), G =.. [F, M, _] ), Ms),
+    findall(Rec, ( member(M, Ms),
+                   findall(K-V, ( attr_(A), rr_name(A, K),
+                                  (   kind(A, sentence) -> ( scenario_fact(Ss, G1), G1 =.. [A, M] -> V = true ; V = false )
+                                  ;   scenario_fact(Ss, G2), G2 =.. [A, M, V0], value_term(V0, [], lit(V))
+                                  ) ), KVs),
+                   dict_pairs(Rec, _, KVs) ), Recs),
+    with_output_to(string(Json), json_write_dict(current_output, Recs, [width(0)])).
 
 rule_concludes(F) :- kind_(F, _), clause(output_(F), true).
 

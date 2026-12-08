@@ -81,4 +81,13 @@ test(rulespec_twin_runs_on_the_engine, [condition(have_engine)]) :-
     check_feature(Y, Fe, Rs),
     summary(Rs, counts(12, 0, 0, 0)).
 
+test(relation_as_foreach_on_the_engine, [condition(have_engine)]) :-
+    le2_paths:le2_dir(D), atom_concat(D, '/examples/migration/rulespec/snap/us_statutes_7_2012_j.le', F),
+    tmp_file(rr, Base),
+    export_file(F, le_program, Base),
+    atom_concat(Base, '.yaml', Y), atom_concat(Base, '.feature', Fe),
+    read_file_to_string(Y, Yaml, []), sub_string(Yaml, _, _, _, "operation: FOREACH"),
+    check_feature(Y, Fe, Rs),
+    summary(Rs, counts(2, 0, 0, 0)).
+
 :- end_tests(regelrecht).

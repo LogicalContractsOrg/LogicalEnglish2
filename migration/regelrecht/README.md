@@ -15,7 +15,7 @@ and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
 | 0. By hand, both ways, on one law | **Done.** BW 5:42 (boundary planting) with the Amsterdam ordinance that fills its open term: the LE twin passes its 21 scenarios; the twin written back by hand as RegelRecht YAML passes 21 of 21 on RegelRecht's engine; the original law passes 21 of 21 too. |
 | 1. Oracle and readers | **Done, first cut.** The engine builds without root (`fetch_oracle.sh`). `rr_reader.pl` reads all 110 law files of the pinned corpus. `rr_gherkin.pl` reads all 117 `.feature` files (253 scenarios). `gate.pl` runs 74 features: 92 expectations the same, 9 different, 135 engine errors, 682 not run (they need data tables). |
 | 2. Twins written by a program | **Not started.** The only twin is the hand-written one of step 0. |
-| 3. LE → RegelRecht (`rr_export.pl`) | **Works on two families of programs.** The step-0 twin: 21 of 21 on the engine. The RuleSpec twins (Axiom's US rules, never RegelRecht): **17 of 41 export, and on RegelRecht's engine 118 of their 120 expected values are the same, 0 different**. The 2 errors are scenarios that ask for a constant directly, which a RegelRecht output cannot answer. The 24 refused: 14 use relations between two things (`*a person* is a member of *a household*` with counts and sums over them), and the rest use negations or disjunctions that give a value. `examples/regulatory`: 0 of 199 (no scenarios of their own, or other shapes). Shapes written: `the W of *a s* is *a v*`, `the W is *a v*` (as a parameter, or as a definition when stated as a fact), one-thing sentences (as booleans), `otherwise`, `or`, `not`, comparisons, arithmetic, minimum and maximum, the calculation date. |
+| 3. LE → RegelRecht (`rr_export.pl`) | **Works on two families of programs.** The step-0 twin: 21 of 21 on the engine. The RuleSpec twins (Axiom's US rules, never RegelRecht): **22 of 41 export, and on RegelRecht's engine 136 of their 139 expected values are the same, 0 different**. 2 of the 3 errors are scenarios that ask for a constant directly, which a RegelRecht output cannot answer; 1 is in the miniature, whose `.feature` gives the parameter `earned_income` twice (a member attribute also written as a parameter: to fix). The 19 refused: 10 use template shapes not written yet (three places, or a relation that a rule concludes), 3 a disjunction that gives the value, 3 a negation that is not a plain test, 3 an `X = 1` on a value bound earlier. Shapes written: `the W of *a s* is *a v*`, `the W is *a v*` (a parameter, or a definition when the program states it as a fact), one-thing sentences (booleans), **relations as `FOREACH`** (`*a person* is a member of *a household*`: an array parameter, one record per member with the member's facts as fields; `the count of each …` and `the sum of each …` → `FOREACH` with `as: item`, a `filter` from the conditions about the member and `combine: ADD`), `otherwise`, `or`, `not`, comparisons, arithmetic, `floor`/`ceiling`, minimum and maximum, the calculation date. In the scenarios an array parameter is a JSON cell (`| a_member_of | [{"…": true}] |`): `rr_oracle` reads it, but RegelRecht's own BDD grammar may want a data table instead (to check). `examples/regulatory`: 0 of 199. |
 | 4. Logisch Nederlands (Dutch LE) | **Not started.** |
 | 5. File ▸ Open and Export, user guide, reviews, video | **Export registered**: `le_importers.pl` has `exporter(regelrecht, …)` and `export_check(regelrecht, …)`, so File ▸ Export offers RegelRecht and refuses with the reasons (`le_import`'s tests pass). Not done: File ▸ Open (needs step 2), the user guide and its `nav.json` entry, the gallery row, the reviews, the video. |
 
@@ -82,18 +82,15 @@ and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
    errors and the 9 differences of `gate.pl`. Some come from
    `Given law … is loaded` laws that the CLI resolves only through
    `extra_laws`, and some from open terms.
-2. **Relations, then measure again.** 14 of the 24 refused RuleSpec twins
-   use a relation between two things (`*a person* is a member of *a
-   household*`) with `the count of each …` or `the sum of each …`. Write the
-   relation as an array parameter (`type: array`, one record per member)
-   and the aggregate as `FOREACH` with `combine: ADD`. Write the scenario's
-   facts as a table. Check how `evaluate` takes an array parameter in
-   `packages/engine/src/bin/evaluate.rs` and the corpus's own `FOREACH`
-   uses. Then re-run
+2. **The 19 refused RuleSpec twins, then other programs.** Run
    `swipl -g "consult(batch_export), batch('examples/migration/rulespec'), halt."`
-   (17 of 41 now, 118 same, 0 different) and the plan's other candidates
-   (FEMA, an OpenFisca-France allowance, a LOMO program). These need
-   scenarios about one thing, or relations.
+   (22 of 41 now, 136 the same, 0 different) and read the reasons.
+   Templates of three places and relations that a rule concludes come
+   first, because they are the most common reason. Also check that RegelRecht's own BDD runner
+   accepts an array parameter as written in the `.feature` file (a JSON cell),
+   or write it as a `Given the following "…" data` table. Then try the
+   plan's other candidates (FEMA, an OpenFisca-France allowance, a LOMO
+   program).
 3. **The exporter's structure.** It writes one article now. It should write
    one article per LE `section`, the article's `text` from the quoted
    source, and `legal_basis` from the trailers (`as stated in … at …`). It

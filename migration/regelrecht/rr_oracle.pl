@@ -98,7 +98,8 @@ got(error(E), _, error(E)) :- !.
 got(outputs(Os), O, V) :- atom_string(K, O), ( get_dict(K, Os, V) -> true ; V = missing ).
 
 param_value(S, V) :-
-    (   S == "true" -> V = true ; S == "false" -> V = false
+    (   sub_string(S, 0, 1, _, "["), catch(atom_json_dict(S, V0, []), _, fail) -> V = V0   % an array of records
+    ;   S == "true" -> V = true ; S == "false" -> V = false
     ;   S == "null" -> V = null
     ;   number_string(N, S) -> V = N
     ;   V = S
