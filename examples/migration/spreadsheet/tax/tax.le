@@ -71,24 +71,6 @@ scenario case_1 is, as stated in "tax.xlsx" at a case the sheet computed case_1:
     q_tax_due expects answers ["the tax due is not resident"].
     q_surcharge expects answers ["the surcharge is 250"].
 
-scenario case_10 is, as stated in "tax.xlsx" at a case the sheet computed case_10:
-    the income is 49999.
-    the answer to is taxpayer resident is "y".
-    q_tax_due expects answers ["the tax due is 9999.8"].
-    q_surcharge expects answers ["the surcharge is 0"].
-
-scenario case_11 is, as stated in "tax.xlsx" at a case the sheet computed case_11:
-    the income is 7395.
-    the answer to is taxpayer resident is "n".
-    q_tax_due expects answers ["the tax due is not resident"].
-    q_surcharge expects answers ["the surcharge is 250"].
-
-scenario case_12 is, as stated in "tax.xlsx" at a case the sheet computed case_12:
-    the income is 7342.
-    the answer to is taxpayer resident is "n".
-    q_tax_due expects answers ["the tax due is not resident"].
-    q_surcharge expects answers ["the surcharge is 250"].
-
 scenario case_2 is, as stated in "tax.xlsx" at a case the sheet computed case_2:
     the income is 100001.
     the answer to is taxpayer resident is "y".
@@ -133,6 +115,24 @@ scenario case_8 is, as stated in "tax.xlsx" at a case the sheet computed case_8:
 
 scenario case_9 is, as stated in "tax.xlsx" at a case the sheet computed case_9:
     the income is 9956.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_10 is, as stated in "tax.xlsx" at a case the sheet computed case_10:
+    the income is 49999.
+    the answer to is taxpayer resident is "y".
+    q_tax_due expects answers ["the tax due is 9999.8"].
+    q_surcharge expects answers ["the surcharge is 0"].
+
+scenario case_11 is, as stated in "tax.xlsx" at a case the sheet computed case_11:
+    the income is 7395.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_12 is, as stated in "tax.xlsx" at a case the sheet computed case_12:
+    the income is 7342.
     the answer to is taxpayer resident is "n".
     q_tax_due expects answers ["the tax due is not resident"].
     q_surcharge expects answers ["the surcharge is 250"].

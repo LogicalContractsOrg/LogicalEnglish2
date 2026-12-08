@@ -179,14 +179,34 @@ the workbook with it, and checks that an `.xls` file is refused.
 ## What is not translated
 
 A formula that uses a function `xlsx_ir:fn_val//4` does not read
-(`OFFSET`, `INDIRECT`, `XLOOKUP`, `IFS`, `SUMPRODUCT`, `TODAY`, `EOMONTH`,
-the text functions), text joined with `&`, a range used as one value, a sum
+(`OFFSET`, `INDIRECT`, `XLOOKUP`, `IFS`, `LET`, `LAMBDA`, `SUMPRODUCT`,
+`DATE`, `TODAY`, `EOMONTH`, the text functions), text joined with `&`, a
+structured reference (`Tbl[Amount]`), a spill reference (`A1#`), a link to
+another workbook, a whole-column or whole-row range (`A:A`; the reader
+rejects it before the range could be trimmed, and the ledger's reason then
+wrongly names the function, e.g. "the function SUMIF"), a range used as one
+value, a sum
 or conditional sum over more than 400 cells, a `MATCH` of match type other
 than 0 or 1, `#REF!`, a reference to another row of copied rows, a power
 with an exponent that is not a small whole number, or a number minus a date,
 becomes a residue block (`le_writer`), for the Contract Assistant's residue
 mode. Each `throw(residue(Reason))` in `xlsx_ir.pl` is one such case.
 Macros are not translated (their text is kept when `olevba` is installed).
+Cells that read each other in a loop (a circular reference) are nobody's
+output, and in a small test they were left out of the twin and of the
+ledger.
+
+Known gaps that the ledger does not mark (found with small probe workbooks
+on 8 December 2026, not in the pilot results):
+
+- `cell_tests//2` lets a comparison criterion of `COUNTIF`/`SUMIF` hold only
+  for a number, so `COUNTIF(G2:G4,">m")` counts nothing where Excel compares
+  the texts; the formula is still marked encoded.
+- An empty cell inside a range a formula reads is an input, and
+  `counts_in_sum/1` always counts an input: `AVERAGE` divides by it and
+  `MIN`/`MAX` see its 0, where Excel skips the blank.
+- An approximate lookup on numbers is turned into bands in the sheet's row
+  order; the order of the keys is not checked.
 
 ## Asking the sheet instead: the `sheet:` address
 
@@ -232,4 +252,8 @@ translator is not a Microsoft product, and Microsoft does not endorse it.
 - 4 December 2026: `cms_mlr_preliminary`, a twin of two answer cells that
   loads in about a second.
 - 8 December 2026: `examples/migration/spreadsheet/tax/` (the user guide's
-  example) and this README reorganised.
+  example) and this README reorganised. In `testdata/tax.xlsx`, B4 is now
+  unlocked as well as validated (a locked cell on a protected sheet cannot
+  be filled in Excel). Generated cases are written in the order of their
+  numbers (`case_2` before `case_10`; `xlsx_tests:workbook_tests/4`); the
+  published twins keep their old order until they are rebuilt.

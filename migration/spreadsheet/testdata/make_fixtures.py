@@ -17,7 +17,7 @@ calc["A4"], calc["B4"] = "Is the taxpayer resident?", "y"
 calc["A5"], calc["B5"] = "Tax due", '=IF(B4="y",B3,"not resident")'
 calc["A6"], calc["B6"] = "Surcharge", '=IF(OR(B1>100000,B4="n"),"$250.00",0)+0'
 dv = DataValidation(type="list", formula1='"y,n"'); calc.add_data_validation(dv); dv.add("B4")
-calc["B1"].protection = Protection(locked=False)
+calc["B1"].protection = Protection(locked=False); calc["B4"].protection = Protection(locked=False)
 calc.protection.sheet = True
 wb.save("tax.xlsx")
 

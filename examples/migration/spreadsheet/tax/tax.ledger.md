@@ -23,7 +23,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | Calc!B1 | input | encoded | a cell the user fills in | the income is *a number* | unlocked on a protected sheet |
-| Calc!B4 | input | encoded | a cell the user fills in | the answer to is taxpayer resident is *a text* | has a list of allowed values |
+| Calc!B4 | input | encoded | a cell the user fills in | the answer to is taxpayer resident is *a text* | unlocked on a protected sheet |
 | Brackets A2 to B4 | table | encoded | 3 rows, with first match | rate |  |
 | Calc!B2 | formula | encoded | =VLOOKUP(B1,Brackets!A2:B4,2,TRUE) | the rate is *a number* |  |
 | Calc!B3 | formula | encoded | =IF(B1<12000,0,ROUND(B1*B2,2)) | the tax is *a number* |  |
@@ -36,12 +36,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|
 | case_1 | q_tax_due | pass |  |
 | case_1 | q_surcharge | pass |  |
-| case_10 | q_tax_due | pass |  |
-| case_10 | q_surcharge | pass |  |
-| case_11 | q_tax_due | pass |  |
-| case_11 | q_surcharge | pass |  |
-| case_12 | q_tax_due | pass |  |
-| case_12 | q_surcharge | pass |  |
 | case_2 | q_tax_due | pass |  |
 | case_2 | q_surcharge | pass |  |
 | case_3 | q_tax_due | pass |  |
@@ -58,4 +52,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | case_8 | q_surcharge | pass |  |
 | case_9 | q_tax_due | pass |  |
 | case_9 | q_surcharge | pass |  |
+| case_10 | q_tax_due | pass |  |
+| case_10 | q_surcharge | pass |  |
+| case_11 | q_tax_due | pass |  |
+| case_11 | q_surcharge | pass |  |
+| case_12 | q_tax_due | pass |  |
+| case_12 | q_surcharge | pass |  |
 

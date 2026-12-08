@@ -37,7 +37,10 @@ workbook_tests(File, info(Inputs, Outputs, QNames), Options, Tests) :-
     (   N > 0, Inputs \== [], Outputs \== []
     ->  set_random(seed(Seed)),
         findall(Case, ( between(1, N, I), once(draw_case(I, Inputs, Case)) ), Cases0),
-        sort(Cases0, Cases1),          % the same draw twice is one case
+        sort(Cases0, Cases2),          % the same draw twice is one case
+        %  in the order of their numbers: case_2 before case_10
+        findall(K-C, ( member(C, Cases2), C = case(Id, _), atom_concat(case_, KA, Id), atom_number(KA, K) ), KCs),
+        keysort(KCs, KCs1), pairs_values(KCs1, Cases1),
         oracle(File, Cases1, Outputs, Results),
         option(expect_errors(EE), Options, false),
         findall(T, ( member(case(Id, Vals)-Res, Results), generated_test(Doc, Id, Inputs, Vals, Res, Outputs, QNames, EE, T) ), Gen)

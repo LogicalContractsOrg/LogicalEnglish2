@@ -14,7 +14,7 @@
       "in_program":"the answer to is taxpayer resident is *a text*",
       "kind":"input",
       "mapping":"a cell the user fills in",
-      "note":"has a list of allowed values",
+      "note":"unlocked on a protected sheet",
       "verdict":"encoded"
     },
     {
@@ -65,12 +65,6 @@
     "tests": [
       {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_1"},
       {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_1"},
-      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_10"},
-      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_10"},
-      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_11"},
-      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_11"},
-      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_12"},
-      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_12"},
       {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_2"},
       {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_2"},
       {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_3"},
@@ -86,7 +80,13 @@
       {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_8"},
       {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_8"},
       {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_9"},
-      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_9"}
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_9"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_10"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_10"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_11"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_11"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_12"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_12"}
     ]
   },
   "meta": {
