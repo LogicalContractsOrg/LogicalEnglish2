@@ -5,15 +5,15 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-08 03:22:51 UTC
+Generated:  2026-12-08 04:44:50 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
 Files processed: 929
-Total tests:     12003
-Passed:          12003
+Total tests:     12006
+Passed:          12006
 Failed:          0
 Errors/Timeouts: 0
 -------------
@@ -370,10 +370,10 @@ Detailed File Summary:
   [PASS] examples/migration/rulespec/snap/us_statutes_7_2015_e.le: 20 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/snap/us_statutes_7_2015_f.le: 35 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/snap/us_statutes_7_2017_a.le: 17 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/rulespec/miniature/us_policies_test_derived.le: 5 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/ctc/us_statutes_26_24.le: 28 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/ctc/us_statutes_26_24_d.le: 32 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/ctc/us_statutes_26_24_h.le: 20 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/rulespec/minimum_allotment/upload_snap_minimum_allotment.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/eitc/us_statutes_26_32.le: 28 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/eitc/us_statutes_26_32_c_2.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/spreadsheet/cms_mlr/cms_mlr.le: 854 Pass, 0 Fail, 0 Error
