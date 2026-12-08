@@ -4,26 +4,25 @@
 
 Three functions of Logical English 2 (LE2) use a large language model (LLM) to write
 Logical English for you. An LLM is a program that learned from very large quantities
-of text. Thus it can read and write usual language. These are the three functions:
+of text, so that it can read and write ordinary language. The three functions are:
 
 - the **LE Assistant**: a chat panel in the editor. It reads, writes and examines the
   program that you have open.
 - **Write it in English**: a function in the Scenario Editor and the Query Editor. It
   changes sentences into facts or a query that use the templates of your program. (A
   template is the pattern of a sentence, with slots for the values.)
-- the **Contract Assistant**: a separate web page. It changes a contract (wording,
-  schedule, cases) into a tested program. It can also write one scenario or one query
-  for a program that you already have. It does this work as a background job.
+- the **Contract Assistant**: a separate web page that changes a contract (wording,
+  schedule, cases) into a tested program, as a background job. It can also write one
+  scenario or one query for a program that you already have.
 
-In all three functions, the Logical English verifier examines the text of the model
-before you receive the text. The verifier tells you about each problem that it
-finds. The model never decides the answers. Your program decides them, when you run
-it.
+In all three functions, the Logical English verifier examines the model's text
+before you receive it, and reports each problem that it finds. The model never
+decides the answers: your program decides them, when you run it.
 
 Two functions in the editor do not need a model:
 
 - **Generate LE view** in the header of the LE Assistant. This function makes a draft
-  of a view from the program itself (refer to
+  of a view from the program itself (see
   [the editor guide](editor.md#generate-le-view-le-assistant)).
 - The translators of the files of other systems
   ([importing and exporting](../integrations/index.md)).
@@ -54,8 +53,8 @@ settings:
   has its provider (OpenAI, Anthropic, Google, Groq, Together).
 - There is one **API key** field for each provider. (API means Application
   Programming Interface.) An API key is the pass phrase that lets the editor use the
-  models of that provider. Sometimes the server already has a key for a provider.
-  Then the field says so. You need your own key for a provider that has no key on
+  models of that provider. When the server already has a key for a provider, the
+  field says so. You need your own key for a provider that has no key on
   the server. For a provider that has a key on the server, your own key is
   optional: if you enter it, the editor uses it instead of the key of the server,
   and the assistants have no limit ([The limit of the server's keys](#the-limit-of-the-servers-keys)).
@@ -63,18 +62,18 @@ settings:
   the LE Assistant can use for one request. If you do not change the number, the
   maximum is 10.
 
-Your browser keeps the keys and the settings in its own store. The editor sends them
-with each request that needs them. The LE Assistant and Write it in English use the
-same model and the same keys. The Contract Assistant page reads the same stored keys.
-Thus a key that you set in one place operates in the two places.
+Your browser keeps the keys and the settings in its own store, and the editor sends
+them with each request that needs them. The LE Assistant and Write it in English use
+the same model and the same keys, and the Contract Assistant page reads the same
+stored keys, so a key that you set in one place works in both.
 
-Sometimes you did not select a model, or the provider of the selected model has no
-key. Then the LE Assistant answers with a warning that refers you to this dialog.
-Write it in English then makes its **Generate** button unavailable.
+If you have not selected a model, or the selected model's provider has no key, the
+LE Assistant answers with a warning that refers you to this dialog, and Write it in
+English makes its **Generate** button unavailable.
 
 ### The limit of the server's keys
 
-The server pays for the requests that use its own keys. Thus these requests have a
+The server pays for the requests that use its own keys, so these requests have a
 limit. The limit is the same as the limit of the tools for other assistants
 ([Logical English over MCP](../api/mcp.md#limits-and-keys)):
 
@@ -86,15 +85,15 @@ limit. The limit is the same as the limit of the tools for other assistants
 - If you sign in and hold a licence, the limit is larger: 300 units in a minute and
   50,000 units in a day.
 
-When a request is over the limit, the assistant tells you how long to wait. **With
+When a request is over the limit, the assistant says how long to wait. **With
 your own key for the provider of the model, there is no limit.** The editor sends
 your key with your request, and the server does not count that request.
 
 A server can also limit its keys to some models. For example, at a class, the
 server can let all visitors use one OpenAI model with its key. Then the dialog
 gives the models that the server's key serves, below the field of the provider.
-When you select a different model without a key of your own, the assistant tells
-you which models you can use. With your own key, you can use all the models of
+When you select another model without a key of your own, the assistant lists the
+models that you can use. With your own key, you can use all the models of
 that provider.
 
 The administrator of a server sets this limit with the environment variable
@@ -102,17 +101,17 @@ The administrator of a server sets this limit with the environment variable
 item is a model (`gpt-6-luna` or `openai/gpt-6-luna`), or all the models of a
 provider (`groq`). Without this variable, the keys of the server serve all the
 models of their providers. On the hosted servers, the script `eventScale.sh` sets
-the keys and this variable. It uses one set of keys during an event and a different
+the keys and this variable. It uses one set of keys during an event and another
 set on other days.
 
 A server can also limit the money that it spends on its keys. When the server has
-spent that money, the assistants stop using the server's keys. Then the assistant
-tells you to enter your own key. **With your own key, you can continue.** The
+spent that money, the assistants stop using the server's keys, and the assistant
+asks you to enter your own key. **With your own key, you can continue.** The
 administrator sets this limit, in US dollars, with the environment variable
 `LE_SERVER_LLM_BUDGET_USD`. The server does not show the amount.
 
 The dialog **Misc ▸ API Keys & Assistant Settings** shows the state of the server's
-keys. A note at the top of the dialog tells you which models the server's keys
+keys. A note at the top of the dialog says which models the server's keys
 serve, or that you must enter your own key. In the list of models, each model shows
 who pays for it: "the server's key", "your key", or "needs your key".
 
@@ -127,22 +126,21 @@ Enter). Some examples of requests are:
 - *Add a rule: a person is a citizen if a parent is a citizen.*
 - *Draft a program for the following regulation: …*
 
-While the assistant works, a line below the input box tells what it does at that
-time. **Interrupt** stops the assistant. When the assistant is done, the panel shows
-its explanation, with headings and lists. Sometimes the assistant changed the
-program. Then the new version replaces the text in the editor, and the panel says
-*I have updated the editor content with the changes.* The full replacement is one
-edit. Thus **Undo** in the editor immediately gives back the previous text. A reply
-can also have a folded *System Logs (stderr)* section. This section contains the
-technical record of the run.
+While the assistant works, a line below the input box shows what it is doing.
+**Interrupt** stops the assistant. When the assistant is done, the panel shows its
+explanation, with headings and lists. If the assistant changed the program, the new
+version replaces the text in the editor, and the panel says *I have updated the
+editor content with the changes.* The full replacement is one edit, so **Undo** in
+the editor immediately gives back the previous text. A reply can also have a folded
+*System Logs (stderr)* section, which contains the technical record of the run.
 
 Each open tab has its own conversation. A reply comes back to the program that asked
-for it. This is true also if you went to a different tab during the work.
+for it, even if you went to another tab during the work.
 
 You can also ask the assistant about Logical English or about the editor. Examples
 are *How do I write a decision table?* and *What does "otherwise" do?* The assistant
 searches this documentation for your question and gives a short answer. At the end,
-it gives a maximum of three links to the sections that tell you more. A link opens in
+it gives a maximum of three links to the sections that say more. A link opens in
 a new browser tab. A request to change the program gets no links.
 
 ### Light and Deep modes
@@ -171,8 +169,8 @@ Your browser keeps your selection.
 
 In the **Scenario Editor** (Edit ▸ Edit Scenarios…), the last item of the **Add fact**
 menu is **Write it in English**. In the **Query Editor** (Edit ▸ Edit Queries…), the
-same item is the last item of **Add condition**. When you select the item, a dialog
-opens. Do these steps:
+same item is the last item of **Add condition**. Selecting the item opens a dialog.
+Follow these steps:
 
 1. Type one or more sentences. For facts, an example is *Alice is the mother of John,
    and John was born in the UK on 2021-10-09.* For a query, type a question.
@@ -180,22 +178,20 @@ opens. Do these steps:
    uses.
 
 The model writes facts, or query conditions. It uses **only the templates that your
-program already has**. The model selects the words and the tense. Sometimes your
-sentence gives no value for a blank. Then the model keeps the words of the blank, for
-example `a date`. The editor then compares the result with your program. The editor
-counts only the problems that your program did not already have. If there are such
-problems, the editor asks the model to correct them, for some rounds.
+program already has**, and chooses the words and the tense. If your sentence gives no
+value for a blank, the model keeps the words of the blank, for example `a date`. The
+editor then compares the result with your program, counting only the problems that
+your program did not already have. If there are such problems, the editor asks the
+model to correct them, for some rounds.
 
 If there is no new problem, the editor immediately adds the result as usual rows. You
 can edit these rows. If problems stay, the dialog shows the text and the list of
-problems, with the errors first. Then you can click **Insert anyway**. Or you can
-write your sentence in different words and click **Regenerate**. An *[error]* means
-that the text does not do what it says. Thus it is usually better to write the
-sentence in different words.
+problems, with the errors first. You can then click **Insert anyway**, or write your
+sentence in other words and click **Regenerate**. An *[error]* means that the text
+does not do what it says, so rewording the sentence is usually better.
 
-Sometimes your sentence needs a kind of statement that the program does not have.
-Then add the template for that statement first, in the editor or with the LE
-Assistant.
+If your sentence needs a kind of statement that the program does not have, add the
+template for that statement first, in the editor or with the LE Assistant.
 
 **From a document.** In the Scenario Editor, the dialog has a folded **From a
 document** section. Give the name of the document there. You can also give the
@@ -204,10 +200,10 @@ address of its text: a web address, or a file next to the program. Then click
 cites the passage that states it, as `confer "…"`. The scenario gives the name of the
 document.
 
-**With a facts background.** A program can name a facts background (the language
-reference, §14.5). Then the model writes only what the text says, and the rules of the
+**With a facts background.** If a program names a facts background (the language
+reference, §14.5), the model writes only what the text says, and the rules of the
 background add the facts that follow. The dialog shows each added fact with the name of
-the background program that gave it. Refer to
+the background program that gave it. See
 [the editor guide](editor.md#with-a-facts-background). The LE Assistant also knows the
 facts background of the program: to add a scenario from a text, it notes the facts and
 uses its action `read_facts`, which runs the same step.
@@ -218,82 +214,80 @@ The Contract Assistant is a separate web page, at
 **`/web_extras/contract_assistant/index.html`** on the server. It is a part of the
 **LE Contract Assistant** licence. You must sign in with an account that has
 that licence ([signing in](accounts.md)). The Contract Assistant runs longer tasks on
-the server. Each task stays within a budget that you set. One run can call the model
-many times. A run can take some minutes or some hours. The cost depends on the models
-and on the effort that you select.
+the server, each within a budget that you set. One run can call the model many times,
+and can take from some minutes to some hours. The cost depends on the models and on
+the effort that you select.
 
 The Contract Assistant needs a model and a key for the model (**3. Model**). A key
 field appears for the provider of each model that you selected. When the server has
 a key for that provider, the field is optional: with your own key, the job has no
 limit ([The limit of the server's keys](#the-limit-of-the-servers-keys)). The **Judge model** does only two
-things: it merges the vocabulary samples, and it writes the coverage ledger. Thus a
-less expensive model is usually sufficient. **Branches also drafted by** gives the
-name of a second model. Sometimes a run writes two or more competing drafts. Then the
-main model and the second model write them in turn, and the same tests select the
-best draft. For example, you can use a model from one company together with an
-"open-weight" model. An open-weight model is a model with published weights. Then you
-let the tests select. **Additional instructions** and the **Effort budget** (refer to
-[A whole program](#a-whole-program)) apply in each mode.
+things: it merges the vocabulary samples, and it writes the coverage ledger, so a
+less expensive model is usually enough. **Branches also drafted by** names a second
+model. When a run writes two or more competing drafts, the main model and the second
+model write them in turn, and the same tests select the best draft. You can, for
+example, pair a model from one company with an "open-weight" model (a model whose
+weights are published) and let the tests choose. **Additional instructions** and the
+**Effort budget** (see [A whole program](#a-whole-program)) apply in each mode.
 
 ### What to generate
 
 - **A whole program**: a contract wording, with its schedule and its specific cases,
   becomes a full program (templates, rules, scenarios, queries). The program has a
-  coverage ledger, clause by clause. Refer to [A whole program](#a-whole-program).
+  coverage ledger, clause by clause. See [A whole program](#a-whole-program).
 - **Agreements under regulations**: some agreements (contracts), the regulations
   that apply to all of them, and cases about the whole set. A case gives the facts,
   the questions and the expected answers. You receive a zip file with one program
   for each regulation, one program for each agreement, and one program for the
-  cases. Refer to [Agreements under regulations](#agreements-under-regulations).
+  cases. See [Agreements under regulations](#agreements-under-regulations).
 - **One scenario**: paste a Logical English program that you think is correct.
   Describe a situation in English. You receive one `scenario … is:` block for the
-  situation. **Expected answers** selects if the scenario gets `expects answers`
+  situation. **Expected answers** selects whether the scenario gets `expects answers`
   lines. There are three choices:
   - *auto*: only when your text states the result.
   - *always*: where a query is applicable.
   - *never*.
 - **One query**: the same, for a question. You receive one `query … is:` block.
-- **Migration residue**: paste a program that a translator wrote from a different
+- **Migration residue**: paste a program that a translator wrote from another
   system, when the program still has `RESIDUE` blocks
   ([importing and exporting](../integrations/index.md#what-could-not-be-translated)).
-  The assistant translates only these blocks. Then it runs the tests of the program.
-  Sometimes a test passed before, and gives different answers after the translation.
-  That is damage, and the assistant must repair it. Sometimes the answers of a test
-  stay correct, but now they depend on different unknowns. That is not damage. The
-  reason is that the translation of a block changes what an answer depends on. You
-  can add background text, for example the documentation of the other system. But
-  this is not necessary.
+  The assistant translates only these blocks, then runs the program's tests. A test
+  that passed before and gives other answers after the translation is damage, which
+  the assistant must repair. A test whose answers stay correct but now depend on
+  other unknowns is not damage, because translating a block changes what an answer
+  depends on. You can add background text, for example the other system's
+  documentation, but you do not have to.
 
   More about the migration residue mode:
   - In a program with many blocks, the assistant translates approximately twenty
-    blocks at a time. Thus each request stays small.
-  - Sometimes a block stays as it was. Sometimes the assistant translates a block
-    into rules that only examine again what the rule that uses the block already
-    examines. In these two conditions, the block counts as not done.
-  - Sometimes a block gives its source (a `% provenance:` line). Then each rule that
-    the assistant writes for the block cites that source. The other rules of the
-    program cite their sources in the same way.
-  - Sometimes the assistant translates a block into one rule. The assistant then
-    moves the conditions of that rule into the rules that use the block, and removes
-    the block. This is folding. The text of the block stays as a comment above each
+    blocks at a time, so that each request stays small.
+  - A block counts as not done if it stays as it was, or if the assistant translates
+    it into rules that only examine again what the rule that uses the block already
+    examines.
+  - If a block gives its source (a `% provenance:` line), each rule that the
+    assistant writes for the block cites that source, as the other rules of the
+    program cite theirs.
+  - When the assistant translates a block into one rule, it moves the conditions of
+    that rule into the rules that use the block, and removes the block. This is
+    folding. The text of the block stays as a comment above each
     of these rules. The assistant also keeps the program from before the folding.
   - The assistant does not fold a block when a scenario gives the name of the block.
 
 ### Agreements under regulations
 
 Use this mode when one set of regulations applies to two or more agreements. A
-regulation and the agreements use one vocabulary. A *template* (the pattern of a
-sentence, such as `*a provider* meets the licensing requirement for *a service*`)
-can be a part of both. The assistant finds these shared templates only when it reads
-the documents together. Thus it writes one program for the whole set, in stages, and
-then divides that program into files.
+regulation and the agreements use one vocabulary: a template, such as
+`*a provider* meets the licensing requirement for *a service*`, can be part of both.
+The assistant finds these shared templates only when it reads the documents together,
+so it writes one program for the whole set, in stages, and then divides that program
+into files.
 
 To make a set of programs:
 
 1. Select **Agreements under regulations** in **What to generate**.
 2. In **Regulations**, select the files of the regulations. You can also type their
-   web addresses, one on each line. The assistant gets each address one time. When
-   it got the same address in the last day, it uses its copy. Give only the parts of
+   web addresses, one on each line. The assistant fetches each address once, and uses
+   its copy if it fetched the same address in the last day. Give only the parts of
    a regulation that apply: an address that shows a full Act makes every call of the
    stage very long and expensive.
 3. Put the regulations in the necessary sequence: start their file names with
@@ -336,7 +330,7 @@ What the assistant does:
    needed`." 
 6. The assistant loads the program of the cases with the programs that it includes,
    and runs the tests. The results must be the same as the results of the whole
-   program. If they are not the same, the ledger tells you.
+   program. If they are not the same, the ledger says so.
 
 In this mode, the assistant does not hold back a case to examine the program
 without it, because a set has few cases and each case must guide the repairs. The
@@ -344,7 +338,7 @@ expected answers go to a separate step that writes the tests, and the step that
 writes the program does not see them. You can change these two settings in
 **Advanced**.
 
-Each stage is one full run, with its own budget. Thus a set with three regulations
+Each stage is one full run, with its own budget, so a set with three regulations
 takes about three times as long as one program.
 
 The names of the programs come from the names of the files. The number at the start
@@ -353,9 +347,9 @@ of a file name only gives the sequence: `2_exemption_order.md` gives the program
 example `corporations_act_2001.le`. Its program also says where the document is
 published (`... is published at "<address>".`).
 
-Sometimes a stage stops before it delivers its program, for example because the
-account of the model provider has no credit left. Then the program of that
-regulation has no rules. It starts with a `% NOT ENCODED YET` line that gives the
+If a stage stops before it delivers its program, for example because the model
+provider's account has no credit left, the program of that regulation has no
+rules. It starts with a `% NOT ENCODED YET` line that gives the
 reason, and the ledger also gives the reason. To continue:
 
 1. Correct the cause, for example add credit to the account.
@@ -380,10 +374,9 @@ have the other files of the set. The whole program is not in the zip. It stays o
 server, in the folder of the run (`system/whole.le`).
 
 In the scenario, query and residue modes, the assistant only reads the program that
-you paste. It never changes that program. The assistant does not make new templates.
-Sometimes your text needs words that the program does not declare. Then the assistant
-writes what it can. In a `%` comment on the block, it tells what it could not
-express. You can give the block a **Name**, but this is not necessary.
+you paste, and never changes that program. The assistant does not make new templates.
+If your text needs words that the program does not declare, the assistant writes what
+it can, and a `%` comment on the block says what it could not express. You can give the block a **Name**, but this is not necessary.
 
 These three modes do the same work as *Write it in English*, but with a budget.
 *Write it in English* is one call to the model, and you wait some seconds. Use the
@@ -391,15 +384,15 @@ Contract Assistant when the block is sufficiently important to pay for more chec
 
 ### A whole program
 
-Do these steps:
+Follow these steps:
 
 1. **Documents.** Give the documents:
    - The **contract wording** is necessary: a file, or the web address where it is
      published.
    - **Schedule** and **cases / claims** are optional. Each one can be more than one
      file.
-   - **Held-out cases** are optional. Give cases from a different source here, for
-     example cases from a different author or a published set of test cases. The
+   - **Held-out cases** are optional. Give cases from another source here, for
+     example cases from another author or a published set of test cases. The
      model that writes the program never sees these cases. The assistant uses them
      only to give a score to the finished program. With held-out cases, the
      assistant uses all the cases of **cases / claims** to develop the program.
@@ -412,9 +405,8 @@ Do these steps:
    if the necessary tools are installed. These formats are a Word file (`.docx`, with
    the pandoc tool), a web page, and a PDF. For a PDF, the server uses pdftotext or
    PyMuPDF4LLM. These tools read a page with two columns one column at a time.
-   Schedules and cases can also be in JSON or CSV. JSON and CSV are two usual formats
-   for structured data as text. A JSON list of claims gives one case, and thus one
-   scenario, for each item in the list.
+   Schedules and cases can also be in JSON or CSV. A JSON list of claims gives one
+   case, and so one scenario, for each item in the list.
 2. **Target section** (optional, but strongly recommended). Give a section title or a
    span:
    - A section title selects that section, with its subsections and the general
@@ -426,8 +418,8 @@ Do these steps:
    For the full wording, keep the field empty.
 3. **Kind of document**, **Referenced documents** and **Write the program in**
    (three settings below the target section):
-   - **Kind of document** selects a *profile*. A profile is a file that tells the
-     assistant about one kind of document: which parts are rules, which parts are
+   - **Kind of document** selects a *profile*: a file that describes one kind of
+     document for the assistant: which parts are rules, which parts are
      the data of each case, and which parts are procedure; how the document
      numbers its clauses; and which other documents it names. There are six
      profiles: an insurance policy with a schedule, a coverage policy (for example
@@ -450,7 +442,7 @@ Do these steps:
      wording. It does not get the documents that those documents name.
    - **Write the program in**: **Logical English**, or **Logical English for LPS**.
      For **Logical English**, the assistant writes the rules first in Prolog.
-     Prolog is the programming language that Logical English runs on. Refer to
+     Prolog is the programming language that Logical English runs on. See
      [How the assistant writes the program](#how-the-assistant-writes-the-program).
      LPS (Logic Production Systems) is the language of programs that act over
      time: events, actions, and states that start and stop. Select it for a
@@ -463,28 +455,25 @@ Do these steps:
      **Download .pl**.
 4. **Existing LE code** (optional). Give templates, scenarios with the answers that you
    expect, and rules that you already wrote. The program that the assistant writes
-   must contain your code and must agree with it. The result tells how much of your
+   must contain your code and must agree with it. The result says how much of your
    code stayed word for word. With existing code, the assistant writes the Logical
    English directly, not from Prolog.
 
    **Programs to include** (optional, only for **A whole program**). Select one or more
    Logical English files (`.le`), for example the program of a regulation that you
    already have. The new program *includes* these programs: it names them in an
-   `includes these resources:` statement, and it does not contain them. A template is
-   the pattern of a sentence that a program can state, for example
-   `*a person* is licensed.` The templates of the included programs control the new
-   program:
-   - The new program uses their templates word for word.
-   - The new program does not declare their templates again.
-   - The new program has no rule that concludes what their rules conclude.
+   `includes these resources:` statement, and it does not contain them. The templates
+   of the included programs control the new program, which:
+   - uses their templates word for word;
+   - does not declare their templates again;
+   - has no rule that concludes what their rules conclude.
 
    The assistant checks these three rules after each draft. The result does not contain
    the included programs. Keep the new program in the folder that holds them, so that
    it can find them.
 5. **Additional instructions** (optional). Write any text that you want. The assistant
-   adds it to each request for a draft and to each request for a repair. Sometimes
-   your instructions are different from the usual conventions of the assistant. Then
-   your instructions have priority. The assistant writes scenarios only for the cases
+   adds it to each request for a draft and to each request for a repair. Where your
+   instructions differ from the assistant's usual conventions, yours have priority. The assistant writes scenarios only for the cases
    that you give, unless your instructions ask for more.
 6. **Effort budget**. **Draft** takes approximately 15 minutes, **Standard**
    approximately 45 minutes and **Thorough** approximately 2 hours. When the
@@ -499,7 +488,7 @@ Do these steps:
    yourself. After you select a wording file, the page shows an **estimate of the
    cost** before you start.
 
-   The **Effort dial** is a different way to select the effort. It replaces the
+   The **Effort dial** is another way to select the effort. It replaces the
    budget. Each notch adds one kind of effort, in the order in which the kinds
    usually give the most value for their cost:
    - **0**: the least expensive run.
@@ -517,10 +506,10 @@ Do these steps:
    from different companies. Below the dial, the page shows what each notch adds to
    the cost.
 
-   Two settings in **Advanced** change how the assistant writes:
+   These settings in **Advanced** change how the assistant writes:
    - **Expected answers**: the cases that you give contain their results. With
      **hidden from the drafter**, the model that writes the program sees the facts
-     of each case, but not its result. A different request changes the results
+     of each case, but not its result. A separate request changes the results
      into tests, and no repair can change these tests. With **hidden from the
      drafter and the repairs**, a repair sees the answer of the program and why the
      program did not give the expected answer, but not the expected answer. The
@@ -549,7 +538,7 @@ Do these steps:
 ### How the assistant writes the program
 
 Click **Generate Logical English**. For **Logical English** with no existing code,
-the assistant does these steps:
+the assistant follows these steps:
 
 1. The model writes the rules as a Prolog program. Each rule cites the clause of
    the document that it encodes, with a quotation. Each case that you gave becomes
@@ -558,8 +547,8 @@ the assistant does these steps:
    the quotations, the missing cases, and the parts that Logical English cannot
    state. The model then repairs the program. The repairs continue until all the
    tests pass and no problem remains, or until the budget ends.
-3. The model reads the program again with the document. A test case is only an
-   example. Thus the model looks for rules that decide only the cases that it saw,
+3. The model reads the program again with the document. Because a test case is only
+   an example, the model looks for rules that decide only the cases that it saw,
    for example a list of the causes of the cases where the document gives a
    condition. It writes these rules again from the condition of the document. The
    assistant keeps the new rules only if all the tests still pass. (This step is
@@ -570,7 +559,7 @@ the assistant does these steps:
    sentence. A predicate is one statement of the Prolog program, for example
    `household_size(Household, Number)`.
 6. The assistant writes the Logical English from the Prolog program and the
-   templates. A model does not do this step. Thus each rule of the Logical English
+   templates. No model takes part in this step, so each rule of the Logical English
    is the same rule as in Prolog, and the tests have the same results.
 7. The assistant checks the Logical English. The model can then change the
    templates, or repair a rule in Prolog. The assistant keeps a change only if
@@ -589,10 +578,9 @@ The program contains these items in addition to its rules:
   contain a quotation, the assistant sends the quotation back for repair, with the
   passage that is most similar to it.
 - **Sections** (only when the assistant writes the Logical English directly). The
-  rules are in groups, in sections. If the wording has that shape,
-  there are three sections. The *applicability* section tells if the contract
-  applies. The *question* section tells if the claim is covered. The *remedy* section
-  tells what is paid. When a claim fails, the report gives the section where it
+  rules are in groups, in sections. If the wording has that shape, there are three
+  sections: *applicability* says whether the contract applies, *question* whether
+  the claim is covered, and *remedy* what is paid. When a claim fails, the report gives the section where it
   stopped.
 - **A view** (only when the assistant writes the Logical English directly). A view
   is a screen for the person who decides cases. The executive view
@@ -608,9 +596,8 @@ The program contains these items in addition to its rules:
   changes that can change the amount, and the other claims with their results.
 
 When the assistant writes the Logical English directly (for existing code, and for
-LPS), it does not use Prolog. It then writes more than one draft. It
-examines each draft and repairs it with the cases. It keeps the best of all the
-drafts. To compare the drafts, the assistant uses these preferences:
+LPS), it does not use Prolog. Instead it writes several drafts, examines each one
+and repairs it with the cases, and keeps the best of them. To compare the drafts, the assistant uses these preferences:
 
 1. A program that has tests.
 2. Of these programs, a program with fewer errors.
@@ -666,18 +653,17 @@ The run screen shows these items:
 - the time since the start,
 - a **Cancel** button.
 
-The work continues inside the server, not inside the page. Thus you can close the tab.
-The address of the page contains the identifying name of the run, after the `#`. You
-can open that address again to join the run again. You can also give the address to a
-different person. If you do not have such an address, the setup screen shows **Your
-recent runs** from this browser. When the server starts again, it does not keep its
-runs. But you can recover a finished result from the files that the run left on the
-server.
+The work continues inside the server, not inside the page, so you can close the tab.
+The address of the page contains the run's identifying name, after the `#`: open that
+address again to rejoin the run, or give it to someone else. If you do not have such
+an address, the setup screen shows **Your recent runs** from this browser. A restart
+of the server loses its runs, but you can recover a finished result from the files
+that the run left on the server.
 
 ### Getting the results by email
 
 A run can take one hour or more. The server can send you an email when the run
-ends. Do these steps before you start the run:
+ends. To ask for it:
 
 1. Find the field **Send the results by email**, above the **Generate Logical
    English** button.
@@ -702,6 +688,8 @@ note under the field says so.
 
 ### The result
 
+The result screen gives:
+
 - the Logical English that the assistant wrote, with **Copy**, **Download .le** and
   **Open in editor**. For a scenario or a query, **Open in editor** opens the new
   block at the end of the program that it is for, exactly as the assistant examined
@@ -718,7 +706,7 @@ note under the field says so.
   The assistant makes the ledger from the program itself: it divides the document
   into its clauses, with the numbers that the document uses (for example
   `III.B.8`), and it examines which rules cite each clause. Each line of the ledger
-  gives the words of the clause. Thus **View Original Text** in the editor shows the
+  gives the words of the clause, so **View Original Text** in the editor shows the
   passage of a rule. The ledger also gives a figure: the percentage of the clauses
   with rules that the program encodes. After this ledger, the ledger of a model
   that compared the document with the program is given as *the critic's reading*;

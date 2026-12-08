@@ -2,8 +2,8 @@
 
 *Kind: policy · Audience: everyone who uses the hosted sites · Status: current (2026-10-21: keys for the tools of the assistants)*
 
-This notice tells you which personal data the two hosted sites keep, and why. It
-also tells you how to have that data corrected or removed. Personal data is any
+This notice says which personal data the two hosted sites keep, and why. It
+also says how to have that data corrected or removed. Personal data is any
 information about a person who can be identified, for example an email address.
 
 The two sites are:
@@ -46,7 +46,7 @@ or GitHub tells us the address only after it makes sure that the address is
 really yours. We do not ask for your name, your photograph, your contacts or any
 other information.
 
-After you sign in, your browser keeps a small file with the name `lc_session`. This
+After you sign in, your browser keeps a small file called `lc_session`. This
 type of file is a cookie. The cookie contains your email address and the method
 that you used to sign in. With the cookie, the two sites know who you are. The
 cookie expires after 14 days, or when you sign out.
@@ -133,14 +133,14 @@ The sites use only the cookies that are necessary for what you asked for:
 - on the Logical English site, `le_ui_lang`. This cookie keeps the language that
   you selected for the menus.
 
-The sites do not use these cookies for advertising or for tracking. Thus the sites
-do not ask for your consent before they set these cookies.
+The sites do not use these cookies for advertising or for tracking. For this reason,
+the sites do not ask for your consent before they set these cookies.
 
 ## Other companies that handle data for us
 
 - **Fly.io** runs the two servers, in London (United Kingdom). The European Union
   recognises that the United Kingdom gives adequate protection to personal data.
-- **Google** and **GitHub**, only when you select to sign in with them.
+- **Google** and **GitHub**, only when you choose to sign in with them.
 - **Sentry** and **Cloudflare**, for error reports and visit counts.
 - The company of the language model that you select, when you use an assistant.
 
