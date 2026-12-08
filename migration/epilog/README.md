@@ -1,19 +1,22 @@
-# Epilog → Logical English (Phase 2d)
+# Epilog → Logical English
 
 *Copyright Miguel Calejo · Apache License 2.0 · published "as is": the tests pass on the versions named below, and there is no promise to follow later versions of the other system. The translators' overview is [`../README.md`](../README.md).*
 
-The translator of the design notes roadmap.md §5.7 / §8 Phase 2d: Epilog
-programs (the Stanford language based on Michael Genesereth's Dynamic Logic
-Programming; the language of the Epilog site, http://epilog.stanford.edu, and
-of its interpreter EpilogJS) as Logical English. It is deterministic: the same
-Epilog text always gives the same twin, and no twin is edited by hand.
+The Epilog translator reads programs of Epilog, the language of Stanford's
+Epilog site (http://epilog.stanford.edu) and of its interpreter EpilogJS, and
+writes them as Logical English. It is deterministic: the same Epilog text
+always gives the same twin, and no twin is edited by hand. The user's guide,
+for Epilog programmers, is
+[`docs/user/integrations/epilog.md`](../../docs/user/integrations/epilog.md).
+
+## What it reads and writes
 
 Epilog separates **data** (facts), **view definitions** (`h :- b1 & ~b2`,
 stratified, negation as failure) and **operation definitions**
 (`a :: cond ==> e1 & ~e2`: when the action happens and the condition holds
 in the current state, delete `e2` and add `e1`). Views are LE's timeless
 rules; operations are what LE for LPS has causal laws for. So a program is
-translated two ways:
+translated in one of two ways, and nothing is translated back:
 
 | Epilog program | Twin | Test |
 |---|---|---|
@@ -24,66 +27,33 @@ translated two ways:
 The expected answers and final states are always EpilogJS's — the source's
 own interpreter — never the LE program's.
 
-**The twins are public** (the Epilog site's texts were cleared for
-publication in October 2026; see Licence findings): the rulesets' twins are
-in LE2's `examples/migration/epilog/`, the games' and programs' in LPS2's
-(`le2_paths.pl`, `epilog_twin:twin_dir/4`). The README of LE2's
-`examples/migration/epilog/` is the catalogue: every program of the site,
-its outcome, and how to check a new Epilog program.
+The expected answers and final states are always EpilogJS's (the source's
+own interpreter), never the LE program's.
 
-## How the reader was built
+File ▸ Open (`epilog_import.pl`) reads one file: `.epilog`, `.epi` and `.hrf`
+go to this translator directly; a `.txt` file only when `detect_epilog/1`
+accepts it (it has `:-` or `::`, and no line ends with a full stop). A file
+with an operation definition becomes LE for LPS with no scenario; any other
+becomes a ruleset with a query per view and no expected answers (EpilogJS is
+not run on an upload). The facts of an opened ruleset stay in the program and
+are one ledger element, so the kinship sheets opened as one file report 6
+elements, where the published twin (data as the scenario `dataset`) reports 5.
 
-No grammar of Epilog was used: the site publishes none. Its Vocabulary page
-lists the predefined relations and functions, and a few operators (`:-` as
-`rule(…)`, `==>` as `transition(…)`, `:=` as `definition(…)`), and refers to
-the course book (*Introduction to Logic Programming*, Genesereth and
-Chaudhri) for the syntax. The reader was written from three things:
+The twins are written to LE2's `examples/migration/epilog/` (rulesets) and
+LPS2's `examples/migration/epilog/` (games and programs with operations), by
+`le2_paths.pl` and `epilog_twin:twin_dir/4`. The README of LE2's
+`examples/migration/epilog/` is the catalogue: every program of the site, its
+outcome, and how to check a new Epilog program.
 
-1. **The Epilog texts themselves**: the rule sheets, data sheets, worksheet
-   programs and game libraries of the site (113 texts in October 2026).
-2. **EpilogJS's own parser, as the reference.** The first version of the
-   translator did not parse Epilog at all: `epilog_reader.pl` runs
-   EpilogJS's `readdata` (through `tools/epilog_tool.cjs parse`) and turns
-   its JSON into Prolog terms. `epilog_syntax.pl` was then written so that
-   File ▸ Open needs no EpilogJS (whose licence forbids shipping it), and
-   it is held to EpilogJS's reading: the test `reads_as_epilogjs`
-   (test_epilog.pl) parses every text fetched from the site with both, and
-   requires the same sentences with the same variables: 113 of 113 agree. Two of its choices copy what
-   EpilogJS was observed to do: a sentence ends where two terms meet with
-   no operator between them (Epilog writes no full stop), and `a | b` is
-   `or(a, b)`. In October 2026 the Solar System worksheet showed two gaps,
-   now fixed: a decimal such as `1.5` never tokenized (a string where a code
-   list was meant), and EpilogJS reads `.6` as a number.
-3. **Prolog's own reader** does the rest: the tokens of one sentence are
-   joined and read by `term_string/3` with Epilog's operators declared
-   (`:-`, `::`, `==>`, `&`, `~`, `!`, `|`, `:=`).
+## What it needs
 
-So the reader is inductive — written from the texts and checked against
-EpilogJS's parse, not derived from EpilogJS's source code or a grammar. A
-construct that no text of the site uses could be read differently; the
-agreement test is what to extend when a new text is added.
-
-## GDL: the game vocabulary
-
-The games of the Epilog Games page and of the Gamemaster site
-(http://gamemaster.stanford.edu: the same 81 games, with byte-identical
-libraries — checked on three) are written in one game description language:
-Epilog plus the words `role`, `base`, `action`, `init`, `legal`, `goal`,
-`terminal`, with the moves as Epilog operations (`mark(M,N) :: control(R)
-==> cell(M,N,R) & ~cell(M,N,b)`). The translator understands that
-vocabulary (decisions below, "GDL relations"): all 78 non-empty libraries
-of the Games page are read and translated, and 71 of the 75 that EpilogJS
-plays in 120 seconds end in EpilogJS's state. Of the vocabulary, `input`
-and `sees` are used by no game of the site and have no mapping.
-
-The older Game Description Language of general game playing (the
-Stanford GGP of 2005–2008) describes the next state with `next(F) :-
-true(G) & does(R, A)` instead of operations. **That form is not read as a
-game**: with no operation in the file, it is read as a ruleset, and
-`next`, `true`, `does` become plain timeless relations. No program of the
-Epilog or Gamemaster sites uses it. Supporting it would mean a frame
-axiom (every fluent not re-derived by `next` ends), which LE for LPS can
-state, but which the translator does not write today.
+- To open a file (File ▸ Open, in LE2 or the LPS2 IDE): nothing beyond LE2.
+  The text is read by `epilog_syntax.pl`; EpilogJS is not needed.
+- To build the twins (`build.pl`) or validate a new program (`validate.pl`):
+  Node.js and EpilogJS in `.cache/epilog.js` (or `EPILOG_JS`), fetched by
+  `fetch_sources.sh` with the site's texts. EpilogJS is the oracle.
+- To run the tests: LPS2 beside LE2 or named by `LPS2_DIR` (`lps state`),
+  and `.cache/` for the reader's agreement test (skipped without it).
 
 ## Files
 
@@ -101,15 +71,18 @@ state, but which the translator does not write today.
 | `test_epilog.pl` | the tests (below) |
 | `fetch_sources.sh` | fetches EpilogJS and every rule sheet, data sheet, worksheet program and game library the site's pages link to, into `.cache/` (gitignored) |
 
-Run, from an LE2 checkout, with LPS2 beside LE2 or named by `LPS2_DIR`:
+## How to run
+
+From an LE2 checkout, with LPS2 beside LE2 or named by `LPS2_DIR`:
 
     migration/epilog/fetch_sources.sh
-    swipl migration/epilog/build.pl
+    swipl migration/epilog/build.pl                 # every twin (corpus.pl)
+    swipl migration/epilog/build.pl -- tictactoe    # one twin
     swipl -g run_tests -t halt migration/epilog/test_epilog.pl
 
-`build.pl` needs node (EpilogJS is the oracle); the tests need LPS2 (`lps
-state`) and, for the reader's agreement with EpilogJS, `.cache/epilog.js`
-(skipped without it). File ▸ Open needs neither node nor EpilogJS.
+To check a new Epilog program against EpilogJS, see `validate.pl` and the
+section "Checking a new Epilog program" of LE2's
+`examples/migration/epilog/README.md`.
 
 ## Mapping
 
@@ -142,7 +115,7 @@ state`) and, for the reader's agreement with EpilogJS, `.cache/epilog.js`
 | static facts only the game's declarations read (`person(a)` read by `action(left(X)) :- person(X)`, `row(1)` by `init(cell(R,C,b)) :- row(R) & col(C)`, a `legal(a)` that always holds) | not written: LPS states those declarations as templates, the initial state and (for a move always legal) no constraint, so the facts would be data nothing reads; the ledger names them (`facts`, `unread_static/3`) | a relation mentioned by any rule, law, view or residue block keeps its facts |
 | `init(...)` | `initially ...` — EpilogJS's evaluation (build) or Prolog's (File ▸ Open; the program's relations are evaluated under prefixed names, so one named like a Prolog built-in, skirmish's `number/1`, is the program's own) | a state fact holding a functional term is left out, in a residue block `init_terms_1` |
 
-### GDL relations (decisions)
+### The game relations (decisions)
 
 - `role(R)`: no sentence of its own — roles are the values of the `goal` and
   `control` places (a template `*a thing* is a role` would only restate the
@@ -163,7 +136,89 @@ state`) and, for the reader's agreement with EpilogJS, `.cache/epilog.js`
   moves sorted by their text — reproducible, not a strategy; they stop at a
   terminal state or after 12 moves.
 
-## Licence findings
+### The game vocabulary
+
+The games of the Epilog Games page and of the Gamemaster site
+(http://gamemaster.stanford.edu: the same 81 games, with byte-identical
+libraries — checked on three) are written in one game description language:
+Epilog plus the words `role`, `base`, `action`, `init`, `legal`, `goal`,
+`terminal`, with the moves as Epilog operations (`mark(M,N) :: control(R)
+==> cell(M,N,R) & ~cell(M,N,b)`). The translator understands that
+vocabulary (decisions below, "GDL relations"): all 78 non-empty libraries
+of the Games page are read and translated, and 71 of the 75 that EpilogJS
+plays in 120 seconds end in EpilogJS's state. Of the vocabulary, `input`
+and `sees` are used by no game of the site and have no mapping.
+
+The older Game Description Language of general game playing (the
+Stanford GGP of 2005–2008) describes the next state with `next(F) :-
+true(G) & does(R, A)` instead of operations. **That form is not read as a
+game**: with no operation in the file, it is read as a ruleset, and
+`next`, `true`, `does` become plain timeless relations. No program of the
+Epilog or Gamemaster sites uses it. Supporting it would mean a frame
+axiom (every fluent not re-derived by `next` ends), which LE for LPS can
+state, but which the translator does not write today.
+
+## How it is checked
+
+`test_epilog.pl` checks that each ruleset twin passes EpilogJS's answers
+(`runTestsFor`), that each game's and program's twin, run by LPS2
+(`lps state`), ends in the state EpilogJS ended the same play in, that every
+twin loads, that `epilog_syntax.pl` reads every fetched text as EpilogJS's
+parser does, and File ▸ Open on a ruleset and a game.
+
+Last run: 8 December 2026, SWI-Prolog 10.1.12, EpilogJS as fetched on
+31 October 2026, LPS2 of that date: all 15 tests and 267 sub-tests passed
+(6 rulesets, 73 final states: 71 games and 2 programs, 79 twins loaded,
+113 texts read as EpilogJS reads them), in about 15 minutes. The kinship
+twin, rebuilt the same day with `build_theory/3` into a scratch folder, was
+identical to the published one (the ledger differs only in its date).
+
+Every program of the site was translated and checked (October 2026); the
+catalogue, with each outcome and why, is the README of LE2's
+`examples/migration/epilog/`. In short:
+
+- **Examples page** (23 items): 6 rulesets have twins (base, blocks,
+  graphs, kinship, mapcoloring, metalevel: 21 of 21 checkable queries give
+  EpilogJS's answers; 1 more, mapcoloring's `base`, is pending on a residue
+  block) and 2 programs with operations (triples, grapheditor); the
+  Examples page's buttonsandlights and tictactoe are the games of the same
+  names. No twin: boolean, satisfiability, zebra, schedule, gameoflife
+  (functional terms), lists, sets, nlp (list patterns, infinite queries),
+  cryptarithmetic (EpilogJS gives no answer in time), portico (partly
+  translated: 24 sentences residue), solar (arithmetic relations not
+  translated), programsheets and pelicanhunters (no Epilog text on the
+  page).
+- **Games page** (81 games): 71 twins. No twin: badqueens,
+  badsendmoremoney, badtictactoe (EpilogJS does not finish in 120 s),
+  skirmish, skirmish1 (functional terms in the state), reversum, ttcc4
+  (final states differ, not yet explained); twoplustwo, badtwoplustwo,
+  sendmoremoney have empty libraries.
+
+## What is not translated
+
+- Functional terms (`and(p,q)`, `h(english,dog,...)`): no LE form; the
+  sentences are residue blocks, counted in the ledger and the File ▸ Open note.
+- List patterns and recursive list definitions: core residue blocks, counted.
+- `:=` function definitions, and the sentences whose expressions call them
+  (or an Epilog function LE's arithmetic lacks): residue blocks.
+- Operations called more than five levels deep: a residue block per move.
+- `symless`, `symleq`: dropped (approximated), in rulesets and games.
+- The wording is naive (from relation names: `*a thing* is the gp of *a
+  second thing*`); a pass of the LE Assistant over the wording is the next
+  step.
+- `mutex/N`: a defect found on 8 December 2026. `pairs_distinct/2`
+  (epilog_twin.pl) builds the inequalities with `findall/3`, which copies
+  them, so the twin compares fresh variables (`a third thing is not equal to
+  a fourth thing`) and the condition constrains nothing. No published twin
+  is affected: `mutex` occurs only in the cryptarithmetic ruleset and the
+  badsendmoremoney game (no twins), and in sophia and badsophia inside
+  sentences that are residue for another reason (`rem`, `quo`).
+  The fix is to build the pairs without copying (a recursive pairing).
+- `input` and `sees` (game vocabulary) have no mapping; no game of the site
+  uses them.
+- `setofall/3`: a residue block `aggregate_K`.
+
+## Licences
 
 - **The site's texts** (rule sheets, data sheets, worksheet programs, game
   libraries): public. Stanford confirmed in October 2026 that everything on
@@ -184,27 +239,44 @@ state`) and, for the reader's agreement with EpilogJS, `.cache/epilog.js`
   Licensing first.
 - EpilogJS's recorded runs (`<name>.epilog.json`) are our outputs.
 
-## Results
+## History
 
-Every program of the site was translated and checked (October 2026); the
-catalogue, with each outcome and why, is the README of LE2's
-`examples/migration/epilog/`. In short:
+Built in September and October 2026 as Phase 2d of the migration roadmap
+(design notes, `roadmap.md` §5.7 and §8).
 
-- **Examples page** (23 items): 6 rulesets have twins (base, blocks,
-  graphs, kinship, mapcoloring, metalevel: 21 of 21 queries give EpilogJS's
-  answers) and 2 programs with operations (triples, grapheditor); the
-  Examples page's buttonsandlights and tictactoe are the games of the same
-  names. No twin: boolean, satisfiability, zebra, schedule, gameoflife
-  (functional terms), lists, sets, nlp (list patterns, infinite queries),
-  cryptarithmetic (EpilogJS gives no answer in time), portico (partly
-  translated: 24 sentences residue), solar (arithmetic relations not
-  translated), programsheets and pelicanhunters (no Epilog text on the
-  page).
-- **Games page** (81 games): 71 twins. No twin: badqueens,
-  badsendmoremoney, badtictactoe (EpilogJS does not finish in 120 s),
-  skirmish, skirmish1 (functional terms in the state), reversum, ttcc4
-  (final states differ, not yet explained); twoplustwo, badtwoplustwo,
-  sendmoremoney have empty libraries.
+### How the reader was built
+
+No grammar of Epilog was used: the site publishes none. Its Vocabulary page
+lists the predefined relations and functions, and a few operators (`:-` as
+`rule(…)`, `==>` as `transition(…)`, `:=` as `definition(…)`), and refers to
+the course book (*Introduction to Logic Programming*, Genesereth and
+Chaudhri) for the syntax. The reader was written from three things:
+
+1. **The Epilog texts themselves**: the rule sheets, data sheets, worksheet
+   programs and game libraries of the site (113 texts in October 2026).
+2. **EpilogJS's own parser, as the reference.** The first version of the
+   translator did not parse Epilog at all: `epilog_reader.pl` runs
+   EpilogJS's `readdata` (through `tools/epilog_tool.cjs parse`) and turns
+   its JSON into Prolog terms. `epilog_syntax.pl` was then written so that
+   File ▸ Open needs no EpilogJS (whose licence forbids shipping it), and
+   it is held to EpilogJS's reading: the test `reads_as_epilogjs`
+   (test_epilog.pl) parses every text fetched from the site with both, and
+   requires the same sentences with the same variables: 113 of 113 agree. Two of its choices copy what
+   EpilogJS was observed to do: a sentence ends where two terms meet with
+   no operator between them (Epilog writes no full stop), and `a | b` is
+   `or(a, b)`. In October 2026 the Solar System worksheet showed two gaps,
+   now fixed: a decimal such as `1.5` never tokenized (a string where a code
+   list was meant), and EpilogJS reads `.6` as a number.
+3. **Prolog's own reader** does the rest: the tokens of one sentence are
+   joined and read by `term_string/3` with Epilog's operators declared
+   (`:-`, `::`, `==>`, `&`, `~`, `!`, `|`, `:=`).
+
+So the reader is inductive — written from the texts and checked against
+EpilogJS's parse, not derived from EpilogJS's source code or a grammar. A
+construct that no text of the site uses could be read differently; the
+agreement test is what to extend when a new text is added.
+
+### Since September
 
 Compared with September (3 rulesets, 10 games; 70 of 74 games agreeing on
 the whole page): badconnectfour now plays within the time limit and agrees;
@@ -212,19 +284,9 @@ a dotted relation name (triples' `student.major`) is renamed in games
 (`student_major`), because LE worded the dot apart in laws but not in the
 template.
 
-## Residue and limits
+### Findings in LE2's core
 
-- Functional terms (`and(p,q)`, `h(english,dog,...)`): no LE form; the
-  sentences are residue blocks, counted in the ledger and the File ▸ Open note.
-- List patterns and recursive list definitions: core residue blocks, counted.
-- `:=` function definitions, and the sentences whose expressions call them
-  (or an Epilog function LE's arithmetic lacks): residue blocks.
-- Operations called more than five levels deep: a residue block per move.
-- `symless`, `symleq`: dropped (approximated), in rulesets and games.
-- The wording is naive (from relation names: `*a thing* is the gp of *a
-  second thing*`); the assistant's wording pass (§5.7) is the next step.
-
-## Core findings (LE2)
+These were found while building the translator; each is worked around here.
 
 1. `le_writer:typed_by_annotation/5` takes `arg/3` of every literal of a
    clause: a clause with a proposition (`open :- cell(M,N,b)`, `terminal`)

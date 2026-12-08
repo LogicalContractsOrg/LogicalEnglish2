@@ -1,337 +1,523 @@
 # Epilog and Logical English
 
-*Kind: integration guide · Audience: users · Status: current (2026-10-31)*
+*Kind: migration guide · Audience: Epilog programmers (Stanford's Logic Programming course, Sierra, the Gamemaster games) · Status: current (checked 2026-12-08)*
 
-Epilog is a logic programming language from Stanford University. The Epilog web
-site says that Epilog is based on Dynamic Logic Programming. The online Stanford
-course on Logic Programming teaches Epilog. EpilogJS is the software from Stanford
-that runs Epilog programs, in a web browser or in Node.js. An Epilog program keeps
-three things separate:
-
-- The *data* are the facts.
-- The *view definitions* are rules, for example
-  `gp(X,Z) :- parent(X,Y) & parent(Y,Z)`.
-- The *operation definitions* tell what an action changes, for example
-  `mark(M,N) :: control(R) ==> cell(M,N,R) & ~cell(M,N,b)`. The meaning is: when
-  the action occurs, change the data in this way.
-
-The translation goes in one direction only, into Logical English. A ruleset is a file
-of rules with no actions. A ruleset becomes a usual Logical English program. Some
-programs have operations, for example the games on the Epilog Games page. Such a
-program becomes a program in Logical English for LPS (Logic Production System). LPS
-runs a program forward through time. To open the Epilog file, select **File ▸
-Open…** or **File ▸ Import from Another System…**. Nothing writes an Epilog file back
-out.
-
-The translator is open source. The translator is in the folder `migration/epilog/` of
-Logical English 2. Thus each installation of Logical English has the translator. On
-the hosted service, sign in to use the translator. The translator is free for each
-visitor who signed in. To run a translated game, you also need an LPS2 server next to
-the editor.
+This guide is for people who write Epilog, the language of Stanford's Epilog
+site and of its *Introduction to Logic Programming*, and who want to see their
+rulesets and games in Logical English (LE). We assume that you know datasets,
+view definitions, operation definitions and the game vocabulary of the Games
+page, and we explain only the Logical English side. The translator reads one
+Epilog file. A ruleset becomes a *twin* (see
+[the ideas you will meet](index.md#the-ideas-you-will-meet)) in which each
+view definition is a rule and each view has a query. A file with operation
+definitions, a game in particular, becomes a program in *LE for LPS*, the form
+of Logical English that runs over time, in which each operation rule is a
+causal law. The translation goes one way only: nothing writes Epilog back.
+Functional terms, function definitions and list patterns are not translated;
+[What is not translated](#what-is-not-translated) says what you get instead.
 
 ## Contents
 
 - [At a glance](#at-a-glance)
-- [How to use it](#how-to-use-it)
-  - [Opening a ruleset](#opening-a-ruleset)
-  - [Opening a game](#opening-a-game)
-  - [The example twins](#the-example-twins)
+- [A small example](#a-small-example)
+- [Try it](#try-it)
 - [How Epilog maps to Logical English](#how-epilog-maps-to-logical-english)
   - [Rulesets](#rulesets)
-  - [Games and other programs with operations](#games-and-other-programs-with-operations)
-- [Traps](#traps)
+  - [The wording](#the-wording)
+  - [Operation definitions and games](#operation-definitions-and-games)
+- [Differences in meaning](#differences-in-meaning)
+- [What is not translated](#what-is-not-translated)
+- [How the translation was checked](#how-the-translation-was-checked)
+- [The published twins](#the-published-twins)
 - [See also](#see-also)
 
 ## At a glance
 
-| Direction | Where (menu item) | Files | What you get | Checked against |
-|---|---|---|---|---|
-| Epilog ruleset → Logical English | **File ▸ Open…**, **File ▸ Import from Another System…** | `.epilog`, `.epi`, `.txt` (rules, and facts if you want) | the views as rules, a query for each view, a ledger | the answers of EpilogJS to the query of each view (example twins) |
-| Epilog game or program with operations → Logical English for LPS | the same | `.hrf` (a game library of the Games page), `.epilog`, `.epi`, `.txt` | actions, causal laws, intensional fluents, the initial state, legality as constraints, a ledger | the final state of EpilogJS after a recorded play (example twins) |
-| Logical English → Epilog | none | — | — | — |
+| | |
+|---|---|
+| Reads | One Epilog file: `.epilog`, `.epi`, `.hrf` (a game library of the Games page), or a `.txt` file that reads as Epilog. Rules and data must be in the same file |
+| Writes | For a ruleset, a Logical English program with a rule for each view definition and a query for each view. For a file with operation definitions, a program in LE for LPS. With either, a ledger and a copy of the file in `sources/` |
+| Needs | Nothing outside Logical English to open a file: the translator has its own reader of Epilog and does not run EpilogJS. A game twin runs in LPS2 (**Run in LPS** in the editor, or the LPS2 IDE) |
+| Checked against | EpilogJS, Stanford's interpreter, in the version that the Epilog site served on 31 October 2026: the answers to each view's open query for the rulesets, and the final state after a recorded play for the games |
+| Result | In 6 rulesets, 21 of the 22 view queries give EpilogJS's answers and 1 is pending. Of the 75 games that EpilogJS plays within 120 seconds, 71 end in EpilogJS's state, and so do the 2 programs with operations. Rechecked on 8 December 2026; details in [How the translation was checked](#how-the-translation-was-checked) |
+| Twins | The rulesets in `examples/migration/epilog/`; the games and the programs with operations in LPS2's `examples/migration/epilog/` |
+| Licence of the twins | See [The published twins](#the-published-twins) |
 
-## How to use it
+## A small example
 
-### Opening a ruleset
+The kinship ruleset of the Examples page defines grandparents, ancestors and
+childless persons. Its rule sheet:
 
-Do these steps:
+<!-- from: examples/migration/epilog/kinship/sources/kinship.rules -->
+```
+gp(X,Z) :- parent(X,Y) & parent(Y,Z)
 
-1. Save the rules as a text file with a name that ends in `.epilog` (or `.epi`, or
-   `.txt`). A rule sheet that you copy directly from the Epilog site is correct as
-   it is.
-2. If you also want the data, put the facts from the data sheet in the same file.
-   The editor reads only one file.
-3. Select **File ▸ Open…** (or **File ▸ Import from Another System…**).
-4. Select the file. The program opens in a new tab.
-5. Read the note below the menu bar. The note gives the name of the translator and
-   the counts from the ledger.
-6. Close the note with its `×`.
+anc(X,Z) :- parent(X,Z)
+anc(X,Z) :- parent(X,Y)& anc(Y,Z)
 
-The ledger is the record of how the translator translated each part of the file. An
-example of the note is *kinship: an Epilog ruleset, as Logical English (6 elements
-encoded, 0 approximated, 0 residue), with a query per view.*
+person(X) :- parent(X,Y)
+person(Y) :- parent(X,Y)
 
-The program has one query for each view
-(`query gp is: which thing is the gp of which second thing.`). Select a query and run
-it. The facts in the file are facts of the program.
-
-**File ▸ Show the Original…** shows the Epilog file. The editor keeps the Epilog file
-in the `sources/` folder of the program. The editor writes the ledger,
-`<name>.ledger.md`, next to the program.
-
-A file that you open in this way has no expected answers. The reason is that nothing
-in the editor runs EpilogJS. If you know the correct answers, write them into a
-scenario with `expects answers`. (A scenario is a set of facts about one case.) Then
-select **Misc ▸ Run the Program's Tests…**.
-
-### Opening a game
-
-Do these steps:
-
-1. Save the library of the game as a `.hrf` file. The library is the text of a game
-   on the Epilog Games page.
-2. Select **File ▸ Open…**, and open that file.
-
-The new program declares `the target language is: lps.`. The editor does not show
-the query buttons now. It shows **Run in LPS** and **Legal View**.
-
-The note tells how many parts of the game the translator encoded, approximated and
-kept as residue. The note also tells that the program has no scenario at this time.
-Add a scenario: a sequence of moves, with one move for each step of time:
-
-```le
-   scenario play is:
-       the move mark with 1 and 1 is made from 1 to 2.
-       the move mark with 3 and 3 is made from 2 to 3.
+isparent(X) :- parent(X,Y)
+childless(X) :- person(X) & ~isparent(X)
 ```
 
-The words of a move are the words of its action declaration
-(`the move mark with *an index* and *a second index* is made`).
+and its data sheet:
 
-**Run in LPS** runs the program with the LPS2 engine, in a new window. The timeline
-in that window shows the moves. It also shows each fluent as time passes. A fluent is
-a fact that changes over time. LPS refuses a move that is not legal. The timeline
-marks that move *refused by a constraint*.
+<!-- from: examples/migration/epilog/kinship/sources/kinship.data -->
+```
+parent(art,bob)
+parent(art,bea)
+parent(bob,cal)
+parent(bob,cam)
+parent(bea,cat)
+parent(bea,coe)
+```
 
-A program that opens without a play says `the maximum time is 20.` For a longer play,
-make that number larger.
+The translator wrote the following twin (its first 15 lines, a comment that
+names the source and a disclaimer, are omitted here):
 
-The LPS2 IDE is the integrated development environment, or editor, for LPS. Its
-**Open…** item reads the same `.epilog`, `.epi` and `.hrf` files. The LPS2 IDE
-finds the translator in the Logical English installation next to that editor.
+<!-- from: examples/migration/epilog/kinship/kinship.le lines 16-81 -->
+```le
+the target language is: prolog.
 
-### The example twins
+the templates are:
+    *a thing* is the gp of *a second thing*.
+    *a thing* is the anc of *a second thing*.
+    *a thing* is a person.
+    *a thing* is isparent.
+    *a thing* is childless.
+    *a thing* is the parent of *a second thing*.
 
-The translator read every program of the Epilog site. The translations are the
-*twins*. Each twin was checked against EpilogJS. A twin is published only when it
-gives the same results as EpilogJS. Thus some programs of the site have no twin.
-Stanford University did not make or examine this translator. The Epilog programs and their twins are
-public. To open a twin, select **File ▸ Open example from server…**.
+the knowledge base kinship includes:
 
-- The rulesets are in `migration/epilog/` (6 twins: `base`, `blocks`, `graphs`,
-  `kinship`, `mapcoloring`, `metalevel`). In each of these twins, the data sheet
-  became the scenario `dataset`. The query of each view expects the answers that
-  EpilogJS gives on the same rules and the same data. **Misc ▸ Run the Program's
-  Tests…** shows that all the answers pass.
-- The games, and two programs with operations (`triples`, `grapheditor`), need
-  LPS. Their twins are among the examples of LPS2, in its `migration/epilog/`
-  folder: 71 games of the Games page, for example
-  [tic-tac-toe](https://lps2.logicalcontracts.com/ide?example=migration/epilog/tictactoe/tictactoe.le).
-  The scenario `play` contains a play that EpilogJS made. The comment immediately
-  before the scenario gives the final state of EpilogJS. When you run the twin in
-  LPS, it finishes in the same state.
+the text of the ruleset is at "sources/kinship.rules".
 
-[The README of the Epilog examples](/?dir=migration/epilog) lists
-every program of the Epilog site: which programs have a twin, which programs need
-LPS, which programs are different from EpilogJS, and why. It also tells how to
-check a new Epilog program against EpilogJS.
+a thing is the gp of a second thing if
+    the thing is the parent of a third thing
+    and the third thing is the parent of the second thing.
 
-On a twin, **File ▸ Show the Original…** shows a list with the rule sheet and the
-data sheet (`.rules`, `.data`). For a game, the list has the game library (`.hrf`)
-and the record of the play by EpilogJS (`<name>.epilog.json`). The record contains
-the state and the legal moves after each move.
+a thing is the anc of a second thing if
+    the thing is the parent of the second thing.
+
+a thing is the anc of a second thing if
+    the thing is the parent of a third thing
+    and the third thing is the anc of the second thing.
+
+a thing is a person if
+    the thing is the parent of a second thing.
+
+a thing is a person if
+    a second thing is the parent of the thing.
+
+a thing is isparent if
+    the thing is the parent of a second thing.
+
+a thing is childless if
+    the thing is a person
+    and it is not the case that the thing is isparent.
+
+scenario dataset is, as stated in the dataset:
+    art is the parent of bob.
+    art is the parent of bea.
+    bob is the parent of cal.
+    bob is the parent of cam.
+    bea is the parent of cat.
+    bea is the parent of coe.
+    anc expects answers ["art is the anc of bea", "art is the anc of bob", "art is the anc of cal", "art is the anc of cam", "art is the anc of cat", "art is the anc of coe", "bea is the anc of cat", "bea is the anc of coe", "bob is the anc of cal", "bob is the anc of cam"].
+    childless expects answers ["cal is childless", "cam is childless", "cat is childless", "coe is childless"].
+    gp expects answers ["art is the gp of cal", "art is the gp of cam", "art is the gp of cat", "art is the gp of coe"].
+    isparent expects answers ["art is isparent", "bea is isparent", "bob is isparent"].
+    person expects answers ["art is a person", "bea is a person", "bob is a person", "cal is a person", "cam is a person", "cat is a person", "coe is a person"].
+
+query anc is:
+    which thing is the anc of which second thing.
+
+query childless is:
+    which thing is childless.
+
+query gp is:
+    which thing is the gp of which second thing.
+
+query isparent is:
+    which thing is isparent.
+
+query person is:
+    which thing is a person.
+```
+
+The query `childless` in the scenario `dataset` gives four answers: cal, cam,
+cat and coe are childless. The editor shows the explanation of each answer as
+a tree that opens one level at a time. Written out, the explanation of the
+first answer reads:
+
+```
+cal is childless, because
+    cal is a person, because
+        bob is the parent of cal, as stated in the dataset
+    and it is not the case that cal is isparent, because
+        cal is isparent fails, because
+            cal is the parent of a second thing fails
+```
+
+The translator made the following of each part of the two sheets:
+
+1. Each relation became a *template*, the sentence pattern that names a
+   relation and the kinds of its arguments (see the
+   [glossary](../reference/glossary.md)). The words come from the relation's
+   name, which is why `isparent(X)` reads "cal is isparent"; see
+   [The wording](#the-wording).
+2. Each view definition became a rule with the same body, in the same order.
+   The negation `~isparent(X)` became `it is not the case that`, which is
+   negation as failure, as in Epilog.
+3. The data sheet became the *scenario* `dataset`, a named set of facts that
+   a query can be run against. Each view has a query, and the scenario
+   expects for each query the answers that EpilogJS gave to the view's open
+   query on the same two sheets.
+4. The line `the text of the ruleset is at …` names the rule sheet, so that
+   **File ▸ Show the Original…** can show it beside the twin.
+
+The ledger, `kinship.ledger.md`, lists the five views as *encoded* and reports
+that the twin reproduces EpilogJS's answers to all five queries.
+
+## Try it
+
+On the hosted service the translators are available to every signed-in
+visitor (see [the sign-in](index.md#the-ideas-you-will-meet)). To open an
+Epilog ruleset of your own:
+
+1. Put the rules, and the facts if you want them, in one file whose name
+   ends in `.epilog` (or `.epi`). A rule sheet copied from the Epilog site
+   can be used unchanged.
+2. Select **File ▸ Open…** (or **File ▸ Import from Another System…**), and
+   choose the file.
+3. Read the note that opens with the twin. For the kinship rule sheet and
+   data sheet in one file it reads "kinship: an Epilog ruleset, as Logical
+   English (6 elements encoded, 0 approximated, 0 residue), with a query per
+   view. The wording is naive (named after the relations): improve it with
+   the assistant."
+4. Choose a query and click **Query**.
+5. Click an answer to open its explanation.
+6. Select **File ▸ Show the Original…** to see the Epilog file beside the
+   twin.
+
+A file that you open in this way differs from the published twin in two
+respects. The facts stay facts of the program, not a scenario, and the ledger
+counts them as one element, which is why the note above counts six elements
+where the published ledger counts five. The queries have no expected
+answers, because nothing in the editor runs EpilogJS. Compare a few answers
+with Epilog's, write them into a scenario with `expects answers`, and then
+select **Misc ▸ Run the Program's Tests…**.
+
+To open a game, follow the same steps with its `.hrf` library. The twin
+declares `the target language is: lps.` and has no play yet, so the note asks
+you to add a scenario of moves, one move from each time to the next. For
+tic-tac-toe, the first two moves of EpilogJS's recorded play are:
+
+```le
+scenario play is:
+    the move mark with 1 and 1 is made from 1 to 2.
+    the move mark with 3 and 3 is made from 2 to 3.
+```
+
+Then click **Run in LPS** (also under **Misc**). The play runs in a new
+window, whose timeline shows each move and each *fluent*, a fact that holds
+over a period of time, as it changes. A move that is not legal is marked
+*refused by a constraint*. A game opened from a file stops at time 20
+(`the maximum time is 20.`); raise that number for a longer play. The LPS2
+IDE opens the same files with its own **Open…**, through the same translator.
+
+To try the example above instead, open
+[the kinship twin](https://le2.logicalcontracts.com/editor/index.html?example=migration/epilog/kinship/kinship&scenario=dataset&query=childless),
+which arrives with the scenario and the query of the example selected, and
+follow steps 4 to 6. On your own machine, from a checkout of this
+repository, the scenario's expectations are checked by
+
+```
+swipl -g "use_module(le_kbs), runTestsFor('examples/migration/epilog/kinship/kinship.le', R), print_test_result(R), halt."
+```
+
+The guide to [the editor](../guide/editor.md) says more about the query panel
+and the explanations.
 
 ## How Epilog maps to Logical English
 
 ### Rulesets
 
-| Epilog | Logical English |
-|---|---|
-| a fact `parent(art,bob)` | a fact, `art is the parent of bob.` (in a twin, in the scenario `dataset`) |
-| a view definition `h :- b1 & b2` | a rule, `… if … and …` |
-| `~p(X)` | `it is not the case that …` |
-| `b1 \| b2` | `either … or …` |
-| a relation name | a template with words from the name: `*a thing* is the gp of *a second thing*` |
-| a relation with one argument that gives the type of a slot (`node(X)`) | the name of the slot: `*a node* is the p of *a second node*` |
-| `same`, `distinct`, `leq`, `less` | `=`, `\=`, `=<`, `<` |
-| `evaluate(plus(X,times(Y,2)),Z)` | `Z = X + Y * 2` (`plus`, `times`, `minus`, `quotient`) |
-| `mutex(X1,…,Xn)` | each pair of values is different |
-| `countofall(X, p(X) & q(X), N)` | an aggregate: the number of each X such that … |
-| `max(A,B)`, `min(A,B)` in an evaluation | two rules, one for `A >= B` and one for `A < B` |
-| `symless`, `symleq` | removed; the ledger marks the view *approximated* |
-| a sentence with a functional term, a function definition `f(X) := …`, or a list pattern | a residue block (refer to [Traps](#traps)) |
-| each view | a query `which thing is …` |
+The table follows the vocabulary of the Epilog site.
 
-(A template is the pattern of a sentence, with slots for the values.) This is part of
-the kinship twin:
+| Epilog | Logical English | Note |
+|---|---|---|
+| a factoid `parent(art,bob)` | a fact, `art is the parent of bob.` | In a published twin, in the scenario `dataset` |
+| a view definition `h :- b1 & b2` | a rule `… if … and …` | Several definitions of one view are several rules |
+| `~p(X)` | `it is not the case that …` | See [Differences in meaning](#differences-in-meaning) |
+| `b1 \| b2` | `… or …` | |
+| `same`, `distinct`, `leq`, `less` | `=`, `is not equal to`, `=<`, `<` | |
+| `evaluate(plus(X,times(Y,2)),Z)` | `Z = X + Y * 2` | `plus`, `times`, `minus`, `quotient`; more than two arguments are folded |
+| `max(A,B)`, `min(A,B)` inside `evaluate` | two rules, one for `A >= B` and one for `A < B` | Logical English arithmetic has no maximum or minimum |
+| `countofall(X, p(X) & q(X), N)` | an aggregate: the number of each X such that … | |
+| `mutex(X1,…,Xn)` | each pair of the values is different | See the defect under [What is not translated](#what-is-not-translated) |
+| `symless(X,Y)`, `symleq(X,Y)` | dropped | See [Differences in meaning](#differences-in-meaning) |
+| a functional term, `f(X) := …`, a list pattern `X!L` | a residue block | See [What is not translated](#what-is-not-translated) |
+| a view | a query, `which thing is …` | |
 
+### The wording
+
+The translator words each template from the relation's name and the order of
+its arguments, not from English: `gp(X,Y)` becomes `*a thing* is the gp of
+*a second thing*`, a one-argument relation `isparent(X)` becomes `*a thing* is
+isparent`. Where a
+one-argument relation types an argument, as `node(X)` does in the graphs
+ruleset, the argument is named after it: `*a node* is the p of *a second
+node*`. Because the first argument always comes first, a sentence can read
+backwards. The mapcoloring data sheet's `color(r1,red)` becomes:
+
+<!-- from: examples/migration/epilog/mapcoloring/mapcoloring.le lines 73-73 -->
 ```le
-a thing is childless if
-    the thing is a person
-    and it is not the case that the thing is isparent.
-
-query childless is:
-    which thing is childless.
+    r1 is the color of red.
 ```
 
-The `~` of Epilog and the `it is not the case that` of Logical English have the same
-meaning. The condition is true when the rules and the data cannot prove the fact.
-Both languages need rules in layers, where each layer only negates a lower layer.
-Thus a view and the rule that it becomes give the same answers on the same data.
+The meaning is unaffected, but you will want better words before you show
+the program to anyone. Rename the templates by hand, or ask the LE Assistant
+(see [the assistants](../guide/assistants.md)) to propose names.
 
-### Games and other programs with operations
+A constant that is also an English article, such as the column `a` of a
+board or a person `a` in Bridge Crossing, is written as the text `"a"` in a
+game twin, so that Logical English does not read it as the article. Write it
+the same way in a scenario of your own: `the move right with "a" is made from
+1 to 2.`
 
-The editor reads a file as a game when the file contains one or more operation
-definitions (`… :: … ==> …`). The editor reads a file with no operation definition as
-a ruleset.
+### Operation definitions and games
 
-The games of the Epilog site and of the Gamemaster site
-(http://gamemaster.stanford.edu, the same 81 games) use one game description
-language: Epilog with the words `role`, `base`, `action`, `init`, `legal`, `goal`
-and `terminal`, and operations for the moves. The translator reads this language.
-The older Game Description Language of general game playing describes the next
-state with `next`, `true` and `does` instead of operations. The translator does not
-read that form as a game (see [Traps](#traps)).
+A file is read as a program with operations when it contains at least one
+operation definition (`… :: … ==> …`); otherwise it is read as a ruleset. The
+games of the Games page, which are the 81 games of the Gamemaster site
+(http://gamemaster.stanford.edu), add to Epilog the relations `role`, `base`,
+`action`, `init`, `legal`, `goal` and `terminal`, and define the moves as
+operations. The translator reads that vocabulary. It does not read the older
+Game Description Language of General Game Playing, which defines the next
+state with `next`, `true` and `does` (see [What is not translated](#what-is-not-translated)).
 
-| Epilog | Logical English for LPS |
-|---|---|
-| a relation that `init` sets or an operation changes (`cell`, `control`) | a fluent |
-| a move: an operation that no other operation calls, or that `action(…)` declares | an action, in the words of a move: `the move mark with *an index* and *a second index* is made; known as mark.` |
-| `init(…)` | `initially …`, after calculation: `initially 1 cell 1 with b and … and x is a control.` |
-| `a :: cond ==> e & ~f` | a causal law, one for each operation rule: `when … is made and cond then e and it is not the case that f.` |
-| an operation that a move calls (`tick(X)`) | put inside the move: its conditions and effects become part of the law of the move |
-| a view over the state (`line`, `open`, `goal`, `terminal`) | an intensional fluent, `… at a time if … at the time` |
-| a view over relations that do not change (`index`, `succ`) | a template with no time, with its facts and rules |
-| `legal(mark(M,N)) :- …` | an intensional fluent for each move, `the move mark with *an index* and *a second index* is legal`, and a constraint that refuses a move that is not legal |
-| `goal(R, N)` | `the goal of *a role* is *a number*` |
-| `terminal` | `the game is terminal` |
-| `max(A,B)`, `min(A,B)` in the arithmetic of an operation or a view | two cases, one for `A >= B` and one for `A < B` |
-| `role(R)`, `base(…)`, `action(…)` | no separate sentence: they give the types of the slots of the fluents and moves |
+| Epilog | Logical English for LPS | Note |
+|---|---|---|
+| a base relation that `init` sets or an operation changes (`cell`, `control`) | a fluent | A name used with two arities becomes two templates, known in LPS as `step_1` and `step_2` |
+| a move: an operation that no other operation calls, or that `action` declares | an action, worded as a move: `the move mark with *an index* and *a second index* is made` | |
+| an operation rule `a :: c ==> e & ~f` | a causal law: `when the move a … is made and c then e and it is not the case that f.` | One law for each operation rule |
+| an operation that a move calls (`tick(X)`) | inlined: its conditions and effects join the law of the move | Down to five levels of calls |
+| a view over the state (`line`, `open`) | an *intensional fluent*, one that rules derive from other fluents at each time | |
+| a view over relations that never change (`index`, `succ`) | a template without time, with its facts and rules | |
+| `init(…)` | `initially …`, with the `init` rules evaluated | |
+| `legal(mark(M,N)) :- …` | an intensional fluent `the move mark with … is legal`, and a constraint that refuses a move that is not legal | |
+| `goal(R,N)`, `terminal` | the intensional fluents `the goal of *a role* is *a number*` and `the game is terminal` | |
+| `role(R)`, `base(…)`, `action(…)` | no sentence of their own: they give the kinds of the arguments of the fluents and moves | `action(mark(M,N)) :- index(M) & index(N)` makes mark's arguments indexes |
 
-An intensional fluent is a fluent that rules calculate from other fluents. A causal
-law tells how an event changes the fluents. This part of the tic-tac-toe twin shows
-the three operation rules of `mark` and the constraint that keeps a move legal:
+In tic-tac-toe, the move `mark` is defined by three operation rules
+(`examples/migration/epilog/tictactoe/sources/tictactoe.hrf` in LPS2, lines
+40-42):
+
+```
+mark(M,N) :: control(R)  ==> cell(M,N,R) & ~cell(M,N,b)
+mark(M,N) :: control(x) ==> ~control(x) & control(o)
+mark(M,N) :: control(o) ==> ~control(o) & control(x)
+```
+
+and the translator wrote three causal laws and, from `legal(mark(M,N)) :-
+cell(M,N,b)`, a constraint (`tictactoe.le` in the same folder, lines
+117-134):
 
 ```le
+when the move mark with an index and a second index is made
+    and a role is a control
+then the index cell the second index with the role
+    and it is not the case that the index cell the second index with b.
+
 when the move mark with an index and a second index is made
     and x is a control
 then o is a control
     and it is not the case that x is a control.
+
+when the move mark with an index and a second index is made
+    and o is a control
+then x is a control
+    and it is not the case that o is a control.
 
 it must not be true that
     the move mark with an index and a second index is made
     and it is not the case that the move mark with the index and the second index is legal.
 ```
 
-A causal law reads its conditions in the state before the move. Epilog reads them in
-the same way. Epilog deletes before it adds. Thus, when one operation deletes and
-adds the same fluent, the fluent is still true after the move. LPS gives the same
-result.
+A causal law, like an operation rule, evaluates its conditions in the state
+before the move. Epilog applies the deletions before the additions, so a
+fluent that one action both deletes and adds is still true afterwards, and
+LPS gives the same result.
 
-A game manager refuses a move that is not legal. The translated program also does
-this: the constraint stops the move fully. Legality is not a goal of the program.
-Also, the program does not select the moves. Each move comes from the scenario.
+## Differences in meaning
 
-The Games page has 81 games, and 78 of them have a library. EpilogJS plays 75 of
-these games within 120 seconds. Of these 75 games, 71 finish under LPS2 in the same
-state as in EpilogJS after the same play.
+Negation is the same on both sides. Both read `~` and `it is not the case
+that` as negation as failure under the closed-world assumption, and both
+expect the program to be stratified, so a view and the rule it became give
+the same answers on the same data.
 
-## Traps
+`symless` and `symleq` have no counterpart, because Logical English has no
+order on symbols. The translator drops the condition, so the view lists the
+pairs that the order excluded as well: each pair in both orders, and, after
+`symless`, a value paired with itself where the other conditions allow it.
+The ledger marks each view that used them *approximated*. In the published
+twins this happens in four games, bridgecrossing, family, jealousy and
+missionaries, and in each of them the views concerned are the legality of the
+two moves (`legal(left(X,Y))` and `legal(right(X,Y))`). Their twins can
+therefore accept moves that Epilog refuses: a pair of persons in the other
+order and, where `symless` was dropped, a person paired with themself if
+nothing else excludes it. The recorded plays
+contain only EpilogJS's legal moves, so all four twins still end in
+EpilogJS's state.
 
-- **The words are simple.** The translator makes each template from the name of the
-  relation, not from English. Thus `isparent(X)` becomes `*a thing* is isparent`,
-  and `cell(M,N,Z)` becomes `*an index* cell *a second index* with *a thing*`. The
-  words follow the order of the arguments. Thus a sentence can come out backwards:
-  `value(p,true)` becomes `p is the value of true`. Change the names of the
-  templates before you show the program to other persons. You can do this yourself
-  or with help from the assistants.
-- **A file that you open has no expected answers.** Only the example twins were
-  compared with EpilogJS. After you open your own ruleset, compare some of its
-  answers with the answers of Epilog. Do this before you trust the program.
-- **One file only.** You cannot open rules in one file and data in a different file
-  together. Put the facts in the file that contains the rules. Sometimes a file
-  contains only facts, with no `:-` and no `::`. The editor does not recognise such a
-  file as Epilog. The file opens as a program, and its text is inside a `TODO`
-  comment.
-- **A line that ends with a full stop** makes the file look like Prolog. The Epilog
-  translator then does not translate the file. Epilog itself writes no full stops.
-- **A game opens without a play.** You must write the scenario yourself.
-  `the maximum time is 20.` sets the maximum length of the play.
-- **The final state is not a checked expectation.** In a game twin, the final state
-  is a comment. Compare that comment with the last state of the run yourself.
-  **Misc ▸ Run the Program's Tests…** does not compare them for you.
-- **A value made of parts stays as residue.** A slot in a Logical English sentence
-  contains a plain constant. It cannot contain a value made of other values, for
-  example `and(p,q)`, `not(X)` or `location(cell(a,1), piece(white,rook,1))`. The
-  translator writes each sentence that contains such a value as a
-  `% RESIDUE functional_term_… BEGIN … END` block. The block keeps the Epilog
-  sentence inside it. The ledger and the note count the sentence as *residue*.
-  Sometimes only such sentences state a relation. That relation keeps its template
-  and its query, but the query finds nothing until a person translates the block.
-  The rulesets with the names boolean, satisfiability, schedule and zebra become
-  mostly residue. Games that keep such values in their state, for example skirmish,
-  also become mostly residue.
-- **Functions.** A function definition (`f(X) := …`) becomes a residue block. Each
-  sentence where `evaluate(…)` calls that function also becomes a residue block. This
-  is also true when `evaluate(…)` calls an Epilog function that is not `plus`,
-  `times`, `minus`, `quotient`, `max` or `min`.
-- **Lists.** A clause that takes a list apart (`mem(X,X!Y)`) becomes a residue block
-  that contains the Epilog clause. The ledger counts it. Some relations have no end,
-  for example the lists or the sets. An open query over such a relation has no finite
-  answer.
-- **`symless` and `symleq` are removed**, in rulesets and also in games. Epilog uses
-  them to give a pair only one time. The translated program gives the pair in the
-  two orders. The ledger marks each view that used them *approximated*.
-- **Symbols that are also Logical English words.** In a game, a constant such as `a`
-  becomes the text `"a"`. Examples of such a constant are a column of a board, or one
-  of the persons in Bridge crossing. Thus Logical English does not read the constant
-  as the article *a*. Write such a constant in the same way in your own scenario:
-  `the move right with "a" is made from 1 to 2.`
-- **One name with two numbers of arguments.** Sometimes a relation has one argument
-  in one place and two arguments in a different place. Such a relation becomes two
-  separate templates. LPS knows them as `left_1` and `left_2`.
-- **An operation that calls a different operation** gets the conditions and effects
-  of the called operation inside it. This occurs to a maximum depth of five.
-  Sometimes the chain of operations in a move is deeper than five, or an operation
-  calls itself. Then the effects below that depth get no law. The program then
-  contains a residue block with the names of the applicable operations. The ledger
-  marks the move *approximated*.
-- **The older Game Description Language.** A game that uses `next(…)`,
-  `true(…)` and `does(…)` and has no operations opens as a ruleset: `next`, `true`
-  and `does` become usual relations, with no time. Write the moves as operations
-  (`a :: cond ==> e & ~f`), as the games of the Epilog site do.
-- **Rules with no variables**
-  (`reflexive if it is not the case that nonreflexive.`) are correct for Epilog. But
-  the verifier gives a warning about each of them.
-- **Differences found on the Games page.** Two games, reversum and ttcc4, finish in
-  a state that is different from the final state of EpilogJS. At this time, nobody
-  knows the reason. Games with a state that contains values made of other values,
-  for example skirmish, are fully out of range.
+A game twin enforces legality but does not pursue it. As a game manager
+would, the constraint refuses a move that is not legal, and the program does
+not choose moves: every move comes from the scenario. The final state that
+EpilogJS reached on the recorded play is a comment just before the scenario
+`play`, not an expectation, so **Misc ▸ Run the Program's Tests…** does not
+compare it; compare it with the last state on the timeline yourself.
+
+A view with no variables, such as `reflexive :- ~nonreflexive` in the graphs
+ruleset, is correct in both languages, but the Logical English verifier warns
+about each such rule ("Rule without variables"). The warning can be ignored.
+
+## What is not translated
+
+Where the translator cannot write a sentence in Logical English, it keeps the
+Epilog sentence in the twin as a *residue block* (see
+[the ideas you will meet](index.md#the-ideas-you-will-meet)), marked
+`% RESIDUE <id> BEGIN … END`, and the ledger and the note count it as
+*residue*. You can translate a residue block by hand, or with the Contract
+Assistant's residue mode (see [the assistants](../guide/assistants.md#the-contract-assistant)).
+
+| Epilog | Residue block | Why |
+|---|---|---|
+| a sentence with a functional term in an argument (`and(p,q)`, `goodmove(move(U,V,X,Y))`, `init(location(cell(a,1), piece(white,rook,1)))`) | `functional_term_K` | An argument of a Logical English sentence holds a constant, not a term. The game relations `init`, `base`, `action` and `legal` are the exception: their argument is a sentence, which the translator unwraps |
+| a function definition `f(X) := …` | `function_definition_K` | Logical English has no user-defined functions in expressions |
+| a sentence whose `evaluate` calls any other function (one defined with `:=`, or `rem`, `floor`, …) | `function_call_K` | Only `plus`, `times`, `minus`, `quotient`, `max` and `min` are translated |
+| a clause that takes a list apart (`mem(X,X!Y)`) | `list_pattern_K` | |
+| `setofall(X, φ, L)` | `aggregate_K` | Not translated: Logical English's `the list of each … such that` keeps duplicates and the order of finding, where `setofall` gives a set |
+| a move whose chain of calls is deeper than five operations, or calls itself | `deep_operations_K`, with the operations below that depth | The ledger marks the move *approximated* |
+| a state fact of `init` that holds a functional term | `init_terms_1` | |
+
+A relation that only residue sentences define keeps its template and its
+query, but the query finds nothing until the block is translated. If
+EpilogJS's answers to that query are known, they stay in the scenario as a
+comment, as a *pending* answer that counts neither as an agreement nor as a
+difference. The only one in the published rulesets is in mapcoloring, whose
+`base(color(R,H)) :- region(R) & hue(H)` has a functional term in its head.
+
+The older Game Description Language (`next(F) :- true(G) & does(R,A)`) is
+not read as a game. Such a file has no operation definitions, so it opens as
+a ruleset in which `next`, `true` and `does` are ordinary relations without
+time. No program of the Epilog or Gamemaster sites uses that form. Rewrite the
+moves as operation definitions to translate the game. The relations `input`
+and `sees`, which no game of the site uses, have no mapping.
+
+A `.txt` file is recognised as Epilog only if it has a rule (`:-`) or an
+operation (`::`) and no line ends with a full stop, which would make it
+Prolog. A file that holds only facts must therefore be named `.epilog` or
+`.epi`. In a `.epilog` file a full stop is a syntax error, as it is for
+EpilogJS.
+
+`mutex` has a defect, found on 8 December 2026: the translator writes the
+inequalities between new variables instead of the arguments of `mutex`, so
+the condition does not constrain the rule. No published twin is affected,
+because on the Epilog site `mutex` occurs only in the cryptarithmetic
+ruleset and the badsendmoremoney game, which have no twin, and in sophia and
+badsophia, inside a sentence that is residue for another reason. Until it is
+fixed,
+replace `mutex(X,Y,Z)` with `distinct(X,Y) & distinct(X,Z) & distinct(Y,Z)`.
+
+## How the translation was checked
+
+The oracle is EpilogJS, the version that the Epilog site served on
+31 October 2026, run under Node.js. The twins were built on 31 October 2026
+and checked again on 8 December 2026 with SWI-Prolog 10.1.12 and the LPS2
+engine of that date: the kinship twin was rebuilt and came out identical to
+the published one, and every test of the translator
+(`migration/epilog/test_epilog.pl`) passed, with the results below.
+
+For a ruleset, the unit is a view's query. EpilogJS answers the view's open
+query on the rule sheet and the data sheet, and the scenario `dataset`
+expects that whole set of answers; a query agrees when the twin gives exactly
+the same set. The kinship query `anc`, for example, is one expectation of ten
+answers.
+
+| Ruleset (Examples page) | View queries agreeing | Pending |
+|---|---|---|
+| base (a data sheet without rules: one query for its relation) | 1 of 1 | 0 |
+| blocks | 6 of 6 | 0 |
+| graphs | 6 of 6 | 0 |
+| kinship | 5 of 5 | 0 |
+| mapcoloring (our colouring; the site leaves it to the visitor) | 2 of 2 | 1 |
+| metalevel (our data sheet; the site gives none) | 1 of 1 | 0 |
+| **all six** | **21 of 21** | **1** |
+
+For a game, the unit is a play. EpilogJS plays up to 12 moves, chosen by a
+fixed rule from its legal moves (reproducible, not a strategy), and records
+the state after each move. LPS2 runs the same moves on the twin, and the twin
+agrees when its final state is EpilogJS's final state. The two programs with
+operations and no game rules (triples and grapheditor) were checked in the
+same way, with operations that we chose applied to their data sheets.
+
+| Games page | Games |
+|---|---|
+| listed | 81 |
+| with an empty library (twoplustwo, badtwoplustwo, sendmoremoney) | 3 |
+| translated | 78 |
+| not played by EpilogJS within 120 seconds (badqueens, badsendmoremoney, badtictactoe, slow by design) | 3 |
+| played by EpilogJS | 75 |
+| final state agrees | 71 |
+| final state differs: functional terms in the state (skirmish, skirmish1) | 2 |
+| final state differs, cause not found (reversum: some colours reversed; ttcc4: some pieces missing) | 2 |
+
+The translator's own reader of Epilog is held to EpilogJS's parser: each of
+the 113 texts fetched from the site (rule sheets, data sheets, worksheet
+programs and game libraries) is parsed by both, and all 113 give the same
+sentences with the same variables.
+
+The Examples page has 23 items. Besides the six rulesets and two programs
+above, buttonsandlights and tictactoe are the games of the same names, and
+the others have no twin, for the reasons that the catalogue in
+[`examples/migration/epilog/README.md`](../../../examples/migration/epilog/README.md)
+gives one by one: mostly functional terms (boolean, satisfiability, zebra),
+list patterns with infinite open queries (lists, sets, nlp), or no Epilog
+text on the page.
+
+## The published twins
+
+`examples/migration/epilog/` holds the six ruleset twins. LPS2's
+`examples/migration/epilog/` holds the 71 game twins and the two programs
+with operations, each with its library (`.hrf`) and EpilogJS's recorded play
+(`<name>.epilog.json`) in `sources/`. LPS2 runs these twins, and its
+[gallery](https://lps2.logicalcontracts.com/docs/user/integrations/gallery)
+reports their results with a link to
+[tic-tac-toe](https://lps2.logicalcontracts.com/ide?example=migration/epilog/tictactoe/tictactoe.le),
+whose timeline fills the board move by move.
+
+The files in `sources/` are copies of the texts of the Epilog site, made in
+October 2026 and unchanged, except the data sheets of mapcoloring, metalevel
+and grapheditor, which are ours and say so in their first lines. The Epilog
+texts are the work of the site's authors at Stanford University. They state no
+licence; Stanford confirmed in October 2026 that everything on the site
+except EpilogJS is public, and the texts and their twins are published on
+that basis, each twin with the repository's disclaimer. EpilogJS itself may
+be used only by nonprofit research institutions for non-profit purposes and
+may not be redistributed, so it is not in either repository: the translator
+does not need it, and it is fetched only to rebuild or check twins. Stanford
+University did not make or review the translator.
+
+The translator, how to rebuild the twins and how to check a new Epilog
+program against EpilogJS are in
+[`migration/epilog/README.md`](../../../migration/epilog/README.md) and in the
+catalogue's section "Checking a new Epilog program".
 
 ## See also
 
-- In this documentation:
-  - [Other systems: importing and exporting](index.md): [opening the file of a different system](index.md#opening-another-systems-file), [what could not be translated](index.md#what-could-not-be-translated), [Show the Original](index.md#show-the-original), [the migration twins](index.md#the-migration-twins-among-the-examples)
-  - [Logical English for LPS](../reference/lps-target.md)
-  - [The editor: advanced features](../guide/editor.md#advanced-features) (Run in LPS, Legal View)
-  - [The Contract Assistant](../guide/assistants.md#the-contract-assistant). Its migration residue mode translates residue blocks
-  - [Logical operators](../reference/language.md#4-logical-operators) and [aggregates](../reference/language.md#5-aggregates) in the language reference
-- In LPS2:
-  - [Logical English for LPS, the surface language](https://lps2.logicalcontracts.com/docs/user/reference/le-for-lps): [intensional fluents](https://lps2.logicalcontracts.com/docs/user/reference/le-for-lps#36-intensional-fluents-and-composite-events), [`initially`](https://lps2.logicalcontracts.com/docs/user/reference/le-for-lps#32-initially)
-  - [The LPS2 IDE](https://lps2.logicalcontracts.com/docs/user/guide/ide): the timeline, and how to run a program
-  - [LPS glossary](https://lps2.logicalcontracts.com/docs/user/reference/glossary)
-- The documentation of Epilog itself:
-  - [Epilog](http://epilog.stanford.edu/homepage/index.php), the site of the language
-  - [Examples](http://epilog.stanford.edu/homepage/examples.php) and [Games](http://epilog.stanford.edu/homepage/games.php)
-  - [Vocabulary](http://epilog.stanford.edu/homepage/vocabulary.php): the predefined relations and functions
-  - [Sierra](http://epilog.stanford.edu/homepage/sierra.php), the Epilog IDE, and [EpilogJS](http://epilog.stanford.edu/homepage/epilogjs.php)
+- Epilog: [the Epilog site](http://epilog.stanford.edu/homepage/index.php), its [Examples](http://epilog.stanford.edu/homepage/examples.php) and [Games](http://epilog.stanford.edu/homepage/games.php) pages, the [Vocabulary](http://epilog.stanford.edu/homepage/vocabulary.php) of predefined relations and functions, and the course [Introduction to Logic Programming](http://logicprogramming.stanford.edu)
+- [Other systems: importing and exporting](index.md), and [the gallery](gallery.md) of all the translators
+- [Logical English for LPS](../reference/lps-target.md), and in LPS2 [the surface language](https://lps2.logicalcontracts.com/docs/user/reference/le-for-lps) and [the IDE](https://lps2.logicalcontracts.com/docs/user/guide/ide)
+- [The language reference](../reference/language.md), for templates, rules, negation and aggregates
