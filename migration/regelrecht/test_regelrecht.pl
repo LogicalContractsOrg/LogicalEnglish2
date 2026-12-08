@@ -73,4 +73,12 @@ test(export_check_passes_the_twin) :-
     le_kbs:load_text(Text, _, KB),
     check_regelrecht(KB, [], []).
 
+test(rulespec_twin_runs_on_the_engine, [condition(have_engine)]) :-
+    le2_paths:le2_dir(D), atom_concat(D, '/examples/migration/rulespec/snap/us_statutes_7_2014_a.le', F),
+    tmp_file(rr, Base),
+    export_file(F, le_program, Base),
+    atom_concat(Base, '.yaml', Y), atom_concat(Base, '.feature', Fe),
+    check_feature(Y, Fe, Rs),
+    summary(Rs, counts(12, 0, 0, 0)).
+
 :- end_tests(regelrecht).

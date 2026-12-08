@@ -15,7 +15,7 @@ and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
 | 0. By hand, both ways, on one law | **Done.** BW 5:42 (boundary planting) with the Amsterdam ordinance that fills its open term: the LE twin passes its 21 scenarios; the twin written back by hand as RegelRecht YAML passes 21 of 21 on RegelRecht's engine; the original law passes 21 of 21 too. |
 | 1. Oracle and readers | **Done, first cut.** The engine builds without root (`fetch_oracle.sh`). `rr_reader.pl` reads all 110 law files of the pinned corpus. `rr_gherkin.pl` reads all 117 `.feature` files (253 scenarios). `gate.pl` runs 74 features: 92 expectations the same, 9 different, 135 engine errors, 682 not run (they need data tables). |
 | 2. Twins written by a program | **Not started.** The only twin is the hand-written one of step 0. |
-| 3. LE → RegelRecht (`rr_export.pl`) | **First cut.** It exports the step-0 twin, and the result passes 21 of 21 on the engine. Its refusals are now strict: a program is written only when every template is `the W of *a thing* is *a value*`, each scenario is about one thing, and some scenario has answers to test. Measured with `batch_export.pl`: `examples/regulatory` 0 of 199 (169 have no scenario of their own, 30 have other template shapes); the RuleSpec twins 0 of 41 (they use subject-less values `the W is *an amount*`, sentences `*a person* is …`, and relations). So no program that never came from RegelRecht exports yet: see Next, item 2. |
+| 3. LE → RegelRecht (`rr_export.pl`) | **Works on two families of programs.** The step-0 twin: 21 of 21 on the engine. The RuleSpec twins (Axiom's US rules, never RegelRecht): **17 of 41 export, and on RegelRecht's engine 118 of their 120 expected values are the same, 0 different**. The 2 errors are scenarios that ask for a constant directly, which a RegelRecht output cannot answer. The 24 refused: 14 use relations between two things (`*a person* is a member of *a household*` with counts and sums over them), and the rest use negations or disjunctions that give a value. `examples/regulatory`: 0 of 199 (no scenarios of their own, or other shapes). Shapes written: `the W of *a s* is *a v*`, `the W is *a v*` (as a parameter, or as a definition when stated as a fact), one-thing sentences (as booleans), `otherwise`, `or`, `not`, comparisons, arithmetic, minimum and maximum, the calculation date. |
 | 4. Logisch Nederlands (Dutch LE) | **Not started.** |
 | 5. File ▸ Open and Export, user guide, reviews, video | **Export registered**: `le_importers.pl` has `exporter(regelrecht, …)` and `export_check(regelrecht, …)`, so File ▸ Export offers RegelRecht and refuses with the reasons (`le_import`'s tests pass). Not done: File ▸ Open (needs step 2), the user guide and its `nav.json` entry, the gallery row, the reviews, the video. |
 
@@ -82,18 +82,18 @@ and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
    errors and the 9 differences of `gate.pl`. Some come from
    `Given law … is loaded` laws that the CLI resolves only through
    `extra_laws`, and some from open terms.
-2. **Widen the exporter, then measure it.** The refusals are tight now
-   (above). To reach programs that never came from RegelRecht, write: a value
-   with no subject (`the W is *an amount*`) as a `definition` when facts give
-   it and as a parameter otherwise; a sentence `*a thing* is W` as a boolean
-   output; a relation (`*a person* is a dependent of *a tax unit*`) with its
-   aggregates (`the count of each …`) as `FOREACH` over an array parameter.
-   These three cover most of the RuleSpec twins (0 of 41 now). Then run
-   `batch_export.pl` on `examples/migration/rulespec` and on the hand-written
-   folders. Do not run it on `examples/moreExamples`: `moreExamples/lpsPlus`
-   links over a thousand generated programs. Each exported law must pass the
-   engine's type checker and its scenarios. The plan asks for at least
-   three such programs.
+2. **Relations, then measure again.** 14 of the 24 refused RuleSpec twins
+   use a relation between two things (`*a person* is a member of *a
+   household*`) with `the count of each …` or `the sum of each …`. Write the
+   relation as an array parameter (`type: array`, one record per member)
+   and the aggregate as `FOREACH` with `combine: ADD`. Write the scenario's
+   facts as a table. Check how `evaluate` takes an array parameter in
+   `packages/engine/src/bin/evaluate.rs` and the corpus's own `FOREACH`
+   uses. Then re-run
+   `swipl -g "consult(batch_export), batch('examples/migration/rulespec'), halt."`
+   (17 of 41 now, 118 same, 0 different) and the plan's other candidates
+   (FEMA, an OpenFisca-France allowance, a LOMO program). These need
+   scenarios about one thing, or relations.
 3. **The exporter's structure.** It writes one article now. It should write
    one article per LE `section`, the article's `text` from the quoted
    source, and `legal_basis` from the trailers (`as stated in … at …`). It

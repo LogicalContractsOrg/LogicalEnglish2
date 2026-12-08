@@ -27,7 +27,17 @@
       - each scenario -> a Gherkin scenario: its facts the parameters, each
         expected answer a `When I evaluate` and a `Then output`.
 
-    Refused (rr_refusal/1): templates of more than one subject or two places,
+    Since the evening of 8 December also: a value with no subject (`the W is
+    *a v*`) -> a parameter, or a `definitions` entry when the program states
+    it as a fact; a sentence about one thing (`*a s* is W`, `the W of *a s*
+    applies`) -> a boolean output (default false) or a boolean parameter
+    (the scenarios give false when they do not state it); `or` -> OR; a
+    negated test -> NOT; `the minimum/maximum of A and B is C` -> MIN/MAX;
+    an intermediate `X = E`; the calculation date -> a date parameter and
+    the scenario's `Given the calculation date`.
+
+    Refused: templates of more than one subject or two places (relations,
+    still to do: FOREACH over an array parameter),
     a rule whose conditions read another subject, aggregates, lists,
     anything the translation below does not know.
 
@@ -57,23 +67,35 @@ export_file(LeFile, LawId, OutBase) :-
 export_regelrecht(KB, LawId, Yaml, Feature) :-
     le_writer:kb_to_ir(KB, program(_, Items)),
     findall(F-T, member(template(F, T, _), Items), Templates),
+    retractall(kind_(_, _)),
+    forall(( member(F-_, Templates), template_kind(F, Templates, K) ), assertz(kind_(F, K))),
     findall(H-B, member(rule(H, B, _), Items), Rules),
     findall(F, ( member(H-_, Rules), functor(H, F, _) ), Fs0), list_to_set(Fs0, Outputs),
-    findall(F, ( member(F-_, Templates), \+ memberchk(F, Outputs) ), Inputs),
+    findall(N-V, ( member(fact(G, _), Items), G =.. [F, V0], memberchk(F-_, Templates),
+                   \+ memberchk(F, Fs0), \+ ( member(F2-_, Templates), F2 == F, sentence_t(F2, Templates) ),
+                   rr_name(F, N), value_term(V0, [], lit(V)) ), Defs),
+    findall(F, ( member(F-_, Templates), \+ memberchk(F, Fs0),
+                 \+ ( rr_name(F, N), memberchk(N-_, Defs) ) ), Inputs),
     findall(Sc, member(Sc, Items), Scs0), include([X]>>(X = scenario(_, _, _)), Scs0, Scenarios),
     refusals(Templates, Rules, Scenarios, Problems),
     (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
     maplist(param_entry(Rules, Scenarios, Templates), Inputs, Params),
+    retractall(output_(_)), forall(member(F, Outputs), assertz(output_(F))),
+    retractall(def_(_)), forall(member(N-_, Defs), assertz(def_(N))),
     maplist(output_action(Rules), Outputs, Actions),
-    with_output_to(string(Yaml), write_law(LawId, Params, Outputs, Actions)),
-    with_output_to(string(Feature), write_feature(LawId, Templates, Scenarios)).
+    with_output_to(string(Yaml), write_law(LawId, Defs, Params, Outputs, Actions)),
+    findall(Q-G, member(query(Q, G), Items), Queries),
+    with_output_to(string(Feature), write_feature(LawId, Templates, Scenarios, Queries)).
+
+:- thread_local kind_/2, output_/1, def_/1.
+kind(F, K) :- kind_(F, K), !.
 
 refusals(Templates, Rules, Problems) :-
     refusals(Templates, Rules, [], Problems).
 
 refusals(Templates, Rules, Scenarios, Problems) :-
-    findall(problem(F, "a template that is not `the W of *a thing* is *a value*`"),
-            ( member(F-_, Templates), \+ value_template(F, Templates) ), P1),
+    findall(problem(F, "a template that is not `the W of *a thing* is *a value*`, `the W is *a value*` or `*a thing* is W`"),
+            ( member(F-_, Templates), \+ value_template(F, Templates), \+ ignored_template(F) ), P1),
     findall(problem(F, Why),
             ( member(H-B, Rules), functor(H, F, _),
               catch(( rule_case(H, B, _), fail ), error(rr_unsupported(Why), _), true ) ),
@@ -82,15 +104,33 @@ refusals(Templates, Rules, Scenarios, Problems) :-
             ( Scenarios \== none, \+ ( member(scenario(_, Ss, _), Scenarios), member(expects(_, [_|_], _), Ss) ) ), P3),
     findall(problem(Name, "a scenario about more than one thing"),
             ( member(scenario(Name, Ss, _), Scenarios),
-              findall(X, ( member(fact(G), Ss), G =.. [_, X|_] ), Xs0), sort(Xs0, Xs), Xs = [_, _|_] ), P4),
+              findall(X, ( scenario_fact(Ss, G), G =.. [F, X, _], F \== is_a ), Xs0), sort(Xs0, Xs), Xs = [_, _|_] ), P4),
     findall(problem(F, "a rule about a particular thing"),
-            ( member(H-_, Rules), H =.. [F, S|_], nonvar(S) ), P5),
+            ( member(H-_, Rules), H =.. [F, S, _], nonvar(S) ), P5),
     append([P1, P2, P3, P4, P5], Problems).
 
-value_template(F, Templates) :-
+%   template_kind(+F, +Templates, -Kind): value2 `the W of *a s* is *a v*`,
+%   value1 `the W is *a v*` (no subject), sentence `*a s* is W` (one place).
+template_kind(F, Templates, value2) :- value_template2(F, Templates), !.
+template_kind(F, Templates, value1) :-
+    member(F-T, Templates), sub_string(T, 0, _, _, "the "),
+    split_string(T, "*", "", Parts), length(Parts, 3),
+    sub_string(T, _, _, 0, "*"), sub_string(T, _, _, _, " is *"), !.
+template_kind(F, Templates, sentence) :-           % one thing, and words after it
+    member(F-T, Templates),
+    split_string(T, "*", "", Parts), length(Parts, 3),
+    \+ sub_string(T, _, _, 0, "*"), !.
+
+value_template(F, Templates) :- template_kind(F, Templates, _).
+
+value_template2(F, Templates) :-
     two_place(F, Templates),
     member(F-T, Templates), sub_string(T, 0, _, _, "the "),
     sub_string(T, _, _, 0, "*"), sub_string(T, _, _, _, " of *"), sub_string(T, _, _, _, "* is *").
+
+ignored_template(le_text_at).
+
+scenario_fact(Ss, G) :- member(Fa, Ss), ( Fa = fact(G) ; Fa = fact(G, _) ), G \= is_a(_, _).
 
 two_place(F, _) :- atom(F), current_op(_, _, F), !, fail.
 two_place(F, Templates) :- member(F-T, Templates), split_string(T, "*", "", Parts), length(Parts, 5).
@@ -98,7 +138,10 @@ two_place(F, Templates) :- member(F-T, Templates), split_string(T, "*", "", Part
 %   rr_name(+Functor, -Name): the_minimum_distance_in_centimetres_of_is -> minimum_distance_in_centimetres
 rr_name(F, N) :-
     atom_string(F, S0),
-    ( string_concat("the_", S1, S0) -> true ; S1 = S0 ),
+    (   string_concat("the_", S1, S0) -> true
+    ;   string_concat("is_", S1, S0) -> true
+    ;   S1 = S0
+    ),
     (   string_concat(S2, "_of_is", S1) -> true
     ;   string_concat(S2, "_is", S1) -> true
     ;   S2 = S1
@@ -149,10 +192,11 @@ export_regelrecht(KB, _Options, Result) :-
 
 param_entry(Rules, Scenarios, Templates, F, param(N, Type)) :-
     rr_name(F, N),
-    findall(V, ( ( member(_-B, Rules), sub_term(G, B) ; member(scenario(_, Ss, _), Scenarios), member(fact(G), Ss) ),
-                 nonvar(G), G =.. [F, _, V], nonvar(V) ), Vs),
+    findall(V, ( ( member(_-B, Rules), sub_term(G, B) ; member(scenario(_, Ss, _), Scenarios), scenario_fact(Ss, G) ),
+                 nonvar(G), ( G =.. [F, _, V] ; kind(F, value1), G =.. [F, V] ), nonvar(V) ), Vs),
     member(F-T, Templates),
-    (   sub_string(T, _, _, _, "*a date*") -> Type = date
+    (   kind(F, sentence) -> Type = boolean
+    ;   sub_string(T, _, _, _, "*a date*") -> Type = date
     ;   Vs \== [], forall(member(V, Vs), memberchk(V, [yes, no, unknown])) -> Type = boolean
     ;   Vs \== [], forall(member(V, Vs), number(V)) -> Type = number
     ;   ( sub_string(T, _, _, _, "*a number*") ; sub_string(T, _, _, _, "*an amount*") ) -> Type = number
@@ -165,7 +209,8 @@ output_action(Rules, F, action(N, if(Cases, Default))) :-
     rr_name(F, N),
     findall(Cs, ( member(H-B, Rules), functor(H, F, _), rule_case(H, B, Cs) ), Css),
     append(Css, Cases0),
-    path_tidy(Cases0, [], Cases, Default).
+    path_tidy(Cases0, [], Cases, Default0),
+    (   kind(F, sentence), Default0 == lit(null) -> Default = lit(false) ; Default = Default0 ).
 
 %   path_tidy(+Cases, +Absent, -Cases1, -Default): RegelRecht's type checker
 %   follows the IF's path. A case that tests `$x == null` alone tells the
@@ -191,7 +236,10 @@ present_test(Absent, op('NOT', [cmp('EQUALS', ref(X), lit(null))])) :- memberchk
 
 %   rule_case(+Head, +Body, -Cases): the IF cases of one rule.
 rule_case(H, B, Cases) :-
-    H =.. [_, Subj, Val],
+    (   H =.. [_, Subj, Val] -> true
+    ;   H =.. [F, X], kind(F, sentence) -> Subj = X, Val = '$sentence'
+    ;   H =.. [_, Val], Subj = '$none'
+    ),
     strip(B, B1),
     alternatives(B1, Alts),
     maplist(alt_case(Subj, Val), Alts, Cases).
@@ -209,8 +257,12 @@ alternatives(A, [A]).
 alt_case(Subj, Val, Body, When-Then) :-
     conjuncts(Body, Cs),
     foldl(cond(Subj, Val), Cs, s([], [], none), s(Conds0, _, Then0)),
-    reverse(Conds0, Conds),
-    (   Then0 == none -> value_term(Val, [], Then) ; Then = Then0 ),
+    reverse(Conds0, Conds1),
+    list_to_set(Conds1, Conds),                % a value read twice is tested once (N1)
+    (   Then0 \== none -> Then = Then0
+    ;   Val == '$sentence' -> Then = lit(true)
+    ;   value_term(Val, [], Then)
+    ),
     (   Then == unbound -> throw(error(rr_unsupported("the value of the rule is not given by its conditions"), _)) ; true ),
     (   Conds == [] -> When = lit(true)
     ;   Conds = [C] -> When = C
@@ -222,12 +274,40 @@ conjuncts(A, [A]).
 
 % cond(+Subj, +Val, +Goal, +S0, -S): S = s(Conds, Bindings(Var-Expr), Then)
 cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
-    (   G = not(N), N =.. [F, S, X], S == Subj, var(X), \+ bound(X, Bs)
+    (   G = is_a(_, _)                                   % a type: no condition
+    ->  Cs1 = Cs, Bs1 = Bs, T1 = T
+    ;   G = not(N), N =.. [F, _], kind(F, sentence)
+    ->  rr_name(F, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(false))|Cs], Bs1 = Bs, T1 = T
+    ;   G = not(N), N =.. [F, X], kind(F, value1), var(X), \+ bound(X, Bs)
     ->  rr_name(F, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(null))|Cs], Bs1 = Bs, T1 = T
+    ;   G =.. [F, _], kind(F, sentence)
+    ->  rr_name(F, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(true))|Cs], Bs1 = Bs, T1 = T
+    ;   G =.. [F, X], kind(F, value1)
+    ->  rr_name(F, Nm),
+        (   var(X), bound(X, Bs) -> expr(X, Bs, EX), Cs1 = [cmp('EQUALS', ref(Nm), EX)|Cs], Bs1 = Bs
+        ;   var(X), def_(Nm) -> Cs1 = Cs, Bs1 = [X-ref(Nm)|Bs]          % a definition is never absent
+        ;   var(X) -> Cs1 = [op('NOT', [cmp('EQUALS', ref(Nm), lit(null))])|Cs], Bs1 = [X-ref(Nm)|Bs]
+        ;   value_term(X, Bs, EX), Cs1 = [cmp('EQUALS', ref(Nm), EX)|Cs], Bs1 = Bs
+        ),
+        (   X == Val -> T1 = ref(Nm) ; T1 = T )
+    ;   G = not(N), N =.. [F, S, X], S == Subj, var(X), \+ bound(X, Bs)
+    ->  rr_name(F, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(null))|Cs], Bs1 = Bs, T1 = T
+    ;   G = not(N), term_variables(N, Vs), forall(member(V, Vs), bound(V, Bs))
+    ->  branch_cond(Subj, Val, Bs, N, W), Cs1 = [op('NOT', [W])|Cs], Bs1 = Bs, T1 = T
     ;   G = not(_)
     ->  throw(error(rr_unsupported("a negation other than the absence of a value"), _))
     ;   G =.. [Op, X, E], memberchk(Op-_, [le_is-x, le_assign-x]), X == Val
     ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = Bs, T1 = Ex
+    ;   G = or(_, _)                                       % a disjunction of tests
+    ->  disjuncts(G, Ds),
+        maplist(branch_cond(Subj, Val, Bs), Ds, Ws),
+        Cs1 = [op('OR', Ws)|Cs], Bs1 = Bs, T1 = T
+    ;   ( G = le_minimum(A, B, X), Op = 'MIN' ; G = le_maximum(A, B, X), Op = 'MAX' ), var(X)   % the minimum of A and B is X
+    ->  expr(A, Bs, EA), expr(B, Bs, EB),
+        (   X == Val -> Bs1 = Bs, T1 = op(Op, [EA, EB]) ; Bs1 = [X-op(Op, [EA, EB])|Bs], T1 = T ),
+        Cs1 = Cs
+    ;   G = le_assign(X, E), var(X), \+ bound(X, Bs)          % an intermediate value
+    ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = [X-Ex|Bs], T1 = T
     ;   G =.. [Op, A, B], cmp_op(Op, ROp)
     ->  expr(A, Bs, EA), expr(B, Bs, EB), Cs1 = [cmp(ROp, EA, EB)|Cs], Bs1 = Bs, T1 = T
     ;   G =.. [Op, A, B], memberchk(Op, [le_after, is_after]), true
@@ -236,6 +316,7 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     ;   G =.. [F, S, X], S == Subj
     ->  rr_name(F, Nm),
         (   var(X), bound(X, Bs) -> expr(X, Bs, EX), Cs1 = [cmp('EQUALS', ref(Nm), EX)|Cs], Bs1 = Bs
+        ;   var(X), def_(Nm) -> Cs1 = Cs, Bs1 = [X-ref(Nm)|Bs]          % a definition is never absent
         ;   var(X) -> Cs1 = [op('NOT', [cmp('EQUALS', ref(Nm), lit(null))])|Cs], Bs1 = [X-ref(Nm)|Bs]
         ;   value_term(X, Bs, EX), Cs1 = [cmp('EQUALS', ref(Nm), EX)|Cs], Bs1 = Bs
         ),
@@ -245,6 +326,18 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     ).
 
 bound(X, Bs) :- member(Y-_, Bs), Y == X, !.
+
+disjuncts(or(A, B), Ds) :- !, disjuncts(A, DA), disjuncts(B, DB), append(DA, DB, Ds).
+disjuncts(A, [A]).
+
+%   A branch of a disjunction: its tests only. A branch that gives the rule
+%   its value, or a value that a later condition uses, is not a test: refused.
+branch_cond(Subj, Val, Bs, D, W) :-
+    conjuncts(D, Cs),
+    foldl(cond(Subj, Val), Cs, s([], Bs, none), s(Ws0, _, Then)),
+    (   Then \== none -> throw(error(rr_unsupported("a disjunction that gives the rule its value"), _)) ; true ),
+    reverse(Ws0, Ws1), list_to_set(Ws1, Ws),
+    (   Ws = [W] -> true ; Ws == [] -> W = lit(true) ; W = op('AND', Ws) ).
 
 cmp_op(le_gt, 'GREATER_THAN'). cmp_op(le_lt, 'LESS_THAN').
 cmp_op(le_ge, 'GREATER_THAN_OR_EQUAL'). cmp_op(le_le, 'LESS_THAN_OR_EQUAL').
@@ -269,11 +362,18 @@ value_term(X, _, _) :- format(string(M), "a value the writer does not know: ~q",
 
 % ---------------------------------------------------------------- YAML
 
-write_law(LawId, Params, Outputs, Actions) :-
+sentence_t(F, Templates) :- template_kind(F, Templates, sentence).
+
+write_law(LawId, Defs, Params, Outputs, Actions) :-
     format("---~n# Written by Logical English (migration/regelrecht/rr_export.pl).~n"),
     format("$schema: https://raw.githubusercontent.com/MinBZK/regelrecht/refs/tags/schema-v0.5.7/schema/v0.5.7/schema.json~n"),
-    format("$id: ~w~nregulatory_layer: WET~npublication_date: '2024-01-01'~nvalid_from: '2024-01-01'~n~narticles:~n", [LawId]),
-    format("  - number: '1'~n    text: |~n      (The program's text goes here: see README, State.)~n    machine_readable:~n      execution:~n"),
+    format("$id: ~w~nregulatory_layer: WET~npublication_date: '1900-01-01'~nvalid_from: '1900-01-01'~n~narticles:~n", [LawId]),
+    format("  - number: '1'~n    text: |~n      (The program's text goes here: see README, State.)~n    machine_readable:~n"),
+    (   Defs == [] -> true
+    ;   format("      definitions:~n"),
+        forall(member(N-V, Defs), ( format("        ~w:~n          value: ", [N]), scalar(V), nl ))
+    ),
+    format("      execution:~n"),
     format("        parameters:~n"),
     forall(member(param(N, T), Params),
            format("          - name: ~w~n            type: ~w~n            nullable: true~n            required: false~n", [N, T])),
@@ -336,16 +436,56 @@ ind(I0) :- I is I0, forall(between(1, I, _), put_char(' ')).
 
 % ---------------------------------------------------------------- Gherkin
 
-write_feature(LawId, _Templates, Scenarios) :-
+write_feature(LawId, Templates, Scenarios, Queries) :-
     format("Feature: ~w, written by Logical English~n~n", [LawId]),
-    format("  Background:~n    Given the calculation date is \"2024-06-01\"~n~n"),
+    findall(F, ( member(F-_, Templates), kind(F, sentence) ), Sentences),
     forall(member(scenario(Name, Ss, _), Scenarios),
-           ( format("  Scenario: ~w~n    Given the following parameters:~n", [Name]),
-             forall(( member(fact(G), Ss), G =.. [F, _, V] ),
+           ( (   scenario_fact(Ss, the_calculation_date_is(date(Y, M, D)))
+             ->  format(string(Date), "~d-~|~`0t~d~2+-~|~`0t~d~2+", [Y, M, D])
+             ;   Date = "2024-06-01"
+             ),
+             format("  Scenario: ~w~n    Given the calculation date is \"~w\"~n    Given the following parameters:~n", [Name, Date]),
+             forall(( scenario_fact(Ss, G), G =.. [F, V], kind(F, value1) ),
                     ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
-             forall(( member(expects(_, Answers, _), Ss), member(A, Answers) ),
-                    feature_expect(LawId, A)),
+             forall(( scenario_fact(Ss, G), G =.. [F, _, V], kind(F, value2) ),
+                    ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
+             forall(member(F, Sentences),
+                    ( rr_name(F, N),
+                      ( scenario_fact(Ss, G), functor(G, F, 1) -> X = true ; X = false ),
+                      ( \+ rule_concludes(F) -> format("      | ~w | ~w |~n", [N, X]) ; true ) )),
+             forall(member(expects(Q, Answers, _), Ss),
+                    feature_expects(LawId, Q, Answers, Queries)),
              nl )).
+
+rule_concludes(F) :- kind_(F, _), clause(output_(F), true).
+
+feature_expects(LawId, Q, [], Queries) :-
+    member(Q-G, Queries), functor(G, F, 1), kind(F, sentence), !,
+    rr_name(F, N),
+    format("    When I evaluate \"~w\" of \"~w\"~n    Then output \"~w\" is false~n", [N, LawId, N]).
+feature_expects(LawId, Q, Answers, Queries) :-
+    forall(member(A, Answers), feature_expect(LawId, Q, A, Queries)).
+
+% "the minimum distance in centimetres of p is 100" -> output minimum_distance_in_centimetres, 100
+feature_expect(LawId, _, A, _) :-
+    split_string(A, " ", "", Ws),
+    append(Pre, ["of", _, "is", V], Ws), Pre = ["the"|NWs], !,
+    atomic_list_concat(NWs, '_', N),
+    expect_line(LawId, N, V).
+feature_expect(LawId, Q, A, Queries) :-
+    member(Q-G, Queries), functor(G, F, Ar), rr_name(F, N), !,
+    (   Ar == 1, kind(F, sentence) -> expect_line(LawId, N, "yes")
+    ;   split_string(A, " ", "", Ws), last(Ws, V), expect_line(LawId, N, V)
+    ).
+feature_expect(_, _, A, _) :- format("    # not written: ~w~n", [A]).
+
+expect_line(LawId, N, V) :-
+    format("    When I evaluate \"~w\" of \"~w\"~n", [N, LawId]),
+    (   V == "yes" -> format("    Then output \"~w\" is true~n", [N])
+    ;   V == "no" -> format("    Then output \"~w\" is false~n", [N])
+    ;   V == "unknown" -> format("    Then output \"~w\" is unknown~n", [N])
+    ;   format("    Then output \"~w\" equals ~w~n", [N, V])
+    ).
 
 plain(X) :- ( X == null -> write(null) ; write(X) ).
 
