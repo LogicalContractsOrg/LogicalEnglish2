@@ -25,7 +25,7 @@ expression language:
     np.round(x, n), round_(x, n), np.ceil, np.floor, abs
     &, |, ~, comparisons, enum members          and, or, not, comparisons, 'NAME'
     adds / subtracts                            a + b - c
-    defined_for = "v"                           if v: <formula> else: 0
+    defined_for = "v"                           if v: <formula> else: <default_value>
 
 Anything else — another period (`period.last_year`, `options=[ADD]`), loops,
 `if` statements, comprehensions, calls to helpers — makes the formula
@@ -189,20 +189,22 @@ HELPER_WORDS = {
            'table': '{g}: the table of the package by code, read by {v} ({n} rows, preloaded from its assets)',
            'turned': "{l}: the package's input {n} (default yes) turned around, so that a scenario that "
                      "does not state it means what the package's default means",
-           'not': 'is_not'},
-    'fr': {'counts_for': 'compte_pour', 'member_part_of': 'contribution_du_membre_a', 'step': 'etape',
+           'not': 'is_not',
+           'cmp': {'<': 'below', '<=': 'at_most', '>': 'above', '>=': 'at_least', '==': 'equal_to', '!=': 'not_equal_to'}},
+    'fr': {'counts_for': 'compte_pour', 'member_part_of': 'contribution_du_membre_pour', 'step': 'etape',
            'any': 'a_des_membres_qui_comptent_pour', 'all': 'a_seulement_des_membres_qui_comptent_pour',
            'sum': 'nombre_de_membres_qui_comptent_pour', 'total': 'total_des_membres_pour',
            'max': 'maximum_des_membres_pour', 'min': 'minimum_des_membres_pour',
            'nb_persons': 'nombre_de_membres_pour',
            'step_src': '{v} : la valeur de {name} à cette étape de la formule',
            'each_member': 'chaque membre : {t}', 'members_of': 'les membres du groupe {g} : {t}',
-           'default': " — la valeur par défaut du modèle, quand le cas n'en donne pas",
+           'default': " — la valeur par défaut du paquet, quand le cas n'en donne pas",
            'role': "une personne qui a le rôle {k} dans le groupe {g} (les listes {pl}: des tests)",
-           'table': '{g} : la table du modèle par code, lue par {v} ({n} lignes, chargées depuis ses fichiers)',
-           'turned': "{l} : l'entrée {n} du modèle (oui par défaut) retournée, pour qu'un scénario qui ne la "
-                     "donne pas veuille dire ce que veut dire la valeur par défaut du modèle",
-           'not': 'non'}}
+           'table': '{g} : la table du paquet par code, lue par {v} ({n} lignes, chargées depuis ses fichiers)',
+           'turned': "{l} : l'entrée {n} du paquet (oui par défaut) retournée, pour qu'un scénario qui ne la "
+                     "donne pas veuille dire ce que veut dire la valeur par défaut du paquet",
+           'not': 'non',
+           'cmp': {'<': 'moins_de', '<=': 'au_plus', '>': 'plus_de', '>=': 'au_moins', '==': 'vaut', '!=': 'ne_vaut_pas'}}}
 WORDS = HELPER_WORDS['en']
 
 
@@ -218,7 +220,7 @@ def helper_words(dialect):
     """The helper names' words for a package's twin: French for openfisca-france;
     and which engine this is, for the engines' own differences."""
     global WORDS, DIALECT
-    WORDS = HELPER_WORDS['fr' if dialect == 'france' else 'en']
+    WORDS = HELPER_WORDS['fr' if dialect in ('france', 'static_fr') else 'en']
     DIALECT = dialect
 ROLES = {}        # the inputs that say a person has a role in a group: name -> (group, role, plural)
 
@@ -798,7 +800,7 @@ class Translator:
                 if isinstance(right, tuple) and right[0] in ('members', 'mexpr', 'mbool', 'mpred'):
                     return ('mbool', f'({left[1]} {op} {self.mtext(right)})')
                 right = self.expr(n.comparators[0])
-                word = {'<': 'below', '<=': 'at_most', '>': 'above', '>=': 'at_least', '==': 'equal_to', '!=': 'not_equal_to'}[op]
+                word = WORDS['cmp'][op]
                 hname = re.sub(r'[^a-z0-9_]', '_', f'{left[1]}_{word}_{right}'.lower()).strip('_')
                 self.helpers[hname] = {'name': hname, 'kind': 'derived', 'entity': camel(person_key(self.system)), 'dtype': 'Judgment',
                                        'source': WORDS['each_member'].format(t=f'{left[1]} {op} {right}'),
@@ -3555,10 +3557,26 @@ class Translator:
         return text, src
 
 
+def dtype_of(var):
+    """The twin's type of a variable's values: a sentence for a Boolean, a
+    code for a text or an enumeration, a number for an integer (a count, an
+    age), a date for a date, an amount otherwise."""
+    vt = var.value_type
+    if vt is bool:
+        return 'Judgment'
+    if vt is str or vt.__name__ in ('Enum', 'EnumType'):
+        return 'Text'
+    if vt is int:
+        return 'Integer'
+    if vt is datetime.date:
+        return 'Date'
+    return 'Money'
+
+
 def variable_rule(system, params, name, out_vars, within=(), known_periods=()):
     v = system.variables[name]
     rule = {'name': name, 'kind': 'derived', 'entity': camel(v.entity.key),
-            'dtype': 'Judgment' if v.value_type is bool else 'Text' if v.value_type is str or v.value_type.__name__ in ('Enum', 'EnumType') else 'Money',
+            'dtype': dtype_of(v),
             'period': {'month': 'Month', 'year': 'Year'}.get(str(v.definition_period), str(v.definition_period))}
     ref = v.reference
     if isinstance(ref, (list, tuple)):
@@ -3673,7 +3691,17 @@ def variable_rule(system, params, name, out_vars, within=(), known_periods=()):
         else:
             return None, info, set(), set(), [], set(), set(), set(), set()          # an input
         if df:
-            zero = 'false' if v.value_type is bool else '0'
+            #  outside `defined_for` PolicyEngine gives the variable's
+            #  default_value, which is not always 0
+            dv = getattr(v, 'default_value', None)
+            if v.value_type is bool:
+                zero = 'true' if dv is True else 'false'
+            elif isinstance(dv, (int, float)):
+                zero = repr(dv)
+            elif getattr(dv, 'name', None):
+                zero = f"'{dv.name}'"
+            else:
+                zero = '0'
             for ver in versions:
                 ver['formula'] = f'if {df}:\n    {ver["formula"]}\nelse:\n    {zero}'
             reads.add(df)
@@ -3832,9 +3860,7 @@ def extract_pass(system, dialect, programme, roots, within, window, known_period
         period_rules.append({
             'name': n, 'kind': 'input', 'by_period': True,
             'entity': camel(var.entity.key) if var is not None else person,
-            'dtype': ('Judgment' if var.value_type is bool else
-                      'Text' if var.value_type is str or var.value_type.__name__ in ('Enum', 'EnumType')
-                      else 'Money') if var is not None else 'Money',
+            'dtype': dtype_of(var) if var is not None else 'Money',
             'source': ((var.label or n) + (f' ({ref})' if ref else '')) if var is not None else n})
     #  An input the programme reads whose value the package gives a default:
     #  the default is written once, as the variable's own rule, and a case
@@ -3859,7 +3885,7 @@ def extract_pass(system, dialect, programme, roots, within, window, known_period
         default_rules.append({
             'name': n, 'kind': 'derived', 'overridable': True,
             'entity': camel(var.entity.key),
-            'dtype': 'Text' if (var.value_type is str or var.value_type.__name__ in ('Enum', 'EnumType')) else 'Money',
+            'dtype': dtype_of(var) if var.value_type is not bool else 'Money',
             'period': {'month': 'Month', 'year': 'Year'}.get(str(var.definition_period), str(var.definition_period)),
             'source': (var.label or n) + (f' ({dref})' if dref else '')
                       + WORDS['default'],
@@ -4933,8 +4959,11 @@ def write_programme(system, dialect, out, prog):
                   f, indent=1, default=str)
     nres = sum(1 for i in infos.values() if i.get('residue'))
     ninp = sum(1 for i in infos.values() if i.get('input'))
-    print(f'{programme}: {len(infos)} variables ({len(infos) - nres - ninp} translated, {nres} residue, {ninp} inputs), '
-          f'{len([r for r in module["rules"] if r["kind"] == "parameter"])} parameters, {len(cases)} test cases '
+    def n(k, word):
+        return f'{k} {word}' + ('' if k == 1 else 's')
+    npar = len([r for r in module["rules"] if r["kind"] == "parameter"])
+    print(f'{programme}: {n(len(infos), "variable")} ({len(infos) - nres - ninp} translated, {nres} residue, {n(ninp, "input")}), '
+          f'{n(npar, "parameter")}, {n(len(cases), "test case")} '
           f'({sum(1 for c in cases if c["translatable"])} in the variable\'s own period)', flush=True)
 
 

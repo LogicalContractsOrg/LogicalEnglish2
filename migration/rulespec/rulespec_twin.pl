@@ -448,8 +448,9 @@ accented(W, W).
 %   with the spelling the labels use most often for it. A word is accented
 %   only when the accented spelling is the commonest one — openfisca-france
 %   writes *impôt* 385 times and *impot* less, so the twin says *impôt*;
-%   where the plain spelling wins, or the word is shorter than four letters
-%   (*a* and *à*, *ou* and *où*), the name's own spelling stands.
+%   where the plain spelling wins, or the word is a short one that an accent
+%   makes another word (*a* and *à*, *ou* and *où*), the name's own spelling
+%   stands.
 accents(Lang, Modules) :-
     retractall(fr_accent(_, _)),
     (   Lang == fr
@@ -464,8 +465,11 @@ accents(Lang, Modules) :-
 %   The commonest spelling of one word; an accent is kept only if that
 %   spelling has one, and the word is long enough for an accent to be about
 %   a word rather than about a preposition.
+%   A short word is accented too (*âge*, *été*), except the few that are
+%   another word with an accent (*a*/*à*, *ou*/*où*, *la*/*là*, *du*/*dû*,
+%   *des*/*dès*, *sur*/*sûr*): there the name's own spelling stands.
 accent_entry(P, Spellings) :-
-    (   atom_length(P, L), L >= 4,
+    (   ( atom_length(P, L), L >= 4 ; \+ memberchk(P, [a, ou, la, du, des, sur, mur]) ),
         sort(0, @>=, Spellings, [_-Best|_]), Best \== P
     ->  assertz(fr_accent(P, Best))
     ;   true
@@ -483,8 +487,13 @@ accent_label(Modules, L) :-
 %   A label's words: runs of letters, lower case. Everything else (a digit,
 %   a hyphen, the punctuation of a citation, a URL's slashes) separates them,
 %   as `_` separates the words of a name.
+%   (A token with an underscore is a name the label quotes, such as a
+%   helper's description `(if is_parent_in_famille: ...)`, not French: its
+%   unaccented words would outvote the label's own spelling.)
 accent_label_word(L, W) :-
-    atom_chars(L, Cs), accent_label_words(Cs, [], Ws), member(W, Ws).
+    atom_string(L, S), split_string(S, " \t\n", "", Tokens),
+    member(T, Tokens), \+ sub_string(T, _, _, _, "_"),
+    string_chars(T, Cs), accent_label_words(Cs, [], Ws), member(W, Ws).
 
 accent_label_words([], Acc, Ws) :- ( Acc == [] -> Ws = [] ; accent_word_of(Acc, W), Ws = [W] ).
 accent_label_words([C|Cs], Acc, Ws) :-
@@ -518,6 +527,9 @@ accent_of('œ', oe). accent_of('æ', ae).
 %   not an article: `subsection_a_rate` is `subsection_a rate`.
 letters([W0, W, a|Ws], [WA|Out]) :- atom_number(W, _), \+ atom_number(W0, _), !,     % section_501_a
     atomic_list_concat([W0, W, a], '_', WA), letters(Ws, Out).
+%   In a French twin a lone `a` after a word is the preposition *à*
+%   (`personne_a_charge`, *personne à charge*), not a subsection's letter.
+letters([W, a|Ws], [W, 'à'|Out]) :- nb_current(rs_lang, fr), \+ atom_number(W, _), !, letters(Ws, Out).
 letters([W, a|Ws], [WA|Out]) :- W \== is, W \== has, \+ atom_number(W, _), !, atom_concat(W, '_a', WA), letters(Ws, Out).
 letters([W|Ws], [W|Out]) :- !, letters(Ws, Out).
 letters([], []).

@@ -3,20 +3,18 @@
 *Kind: migration guide · Audience: developers of OpenFisca and PolicyEngine country packages · Status: current (checked 2026-12-08)*
 
 This guide is for developers who write tax and benefit rules as OpenFisca
-variables: `Variable` classes with an entity and a `definition_period`,
-formulas by date, parameters in YAML with dated values, and YAML tests run
-by `openfisca test`. The same holds for PolicyEngine's packages, whose
-engine, PolicyEngine Core, is a fork of OpenFisca-Core. The translator
-reads a package, or part of one, without installing it, and writes a
-Logical English (LE) program, its *twin* (see [the ideas you will
-meet](index.md#the-ideas-you-will-meet)): each variable becomes a rule that
+or PolicyEngine variables and test them with YAML tests. The translator
+reads a country package, or part of one, from its files, and writes a
+Logical English (LE) program, its *twin*: each variable becomes a rule that
 cites its `label` and `reference`, each parameter becomes rules dated by the
 calculation date, and each YAML test becomes a *scenario*, the facts of one
-case with the values the test expects. An exporter writes an LE program back
-as one Python module that OpenFisca-Core runs. The parts of a formula that
-the translator cannot read are listed under [What is not
-translated](#what-is-not-translated). OpenFisca-France has a guide of its
-own, in French: [OpenFisca-France et Français Logique](openfisca-france.md).
+case with the values the test expects. The words *twin*, *ledger*, *residue
+block* and *pending answer* are defined in [the ideas you will
+meet](index.md#the-ideas-you-will-meet). An exporter writes an LE program
+back as one Python module for OpenFisca-Core. What the translator cannot
+read is listed under [What is not translated](#what-is-not-translated).
+OpenFisca-France has a guide of its own, in French: [OpenFisca-France et
+Français Logique](openfisca-france.md).
 
 ## Contents
 
@@ -40,9 +38,9 @@ own, in French: [OpenFisca-France et Français Logique](openfisca-france.md).
 | Back to OpenFisca | **File ▸ Export to Another System… ▸ OpenFisca**: one Python module for OpenFisca-Core, with the scenarios as YAML tests |
 | Needs | Python 3 with PyYAML on the server. Neither OpenFisca nor the package is installed to open a file, and no Python of the upload is run |
 | Checked against | the package's own engine on its own tests: OpenFisca-Core and PolicyEngine Core, October 2026 |
-| Result | 719 of 774 expected answers agree in six programs from the country template, PolicyEngine US and PolicyEngine UK; 2,639 of 2,655 in six programs of OpenFisca-France; the small example, 2 of 2. See [How the translation was checked](#how-the-translation-was-checked) |
-| Twins | the small example only, in `examples/migration/openfisca/` |
-| Licence of the twins | the small example: Apache-2.0. The twins of real packages are not published (see [The published twins](#the-published-twins)) |
+| Result | 719 of the 774 expected answers checked agree, in six programs from the country template, PolicyEngine US and PolicyEngine UK; 2,639 of 2,655 in six programs of OpenFisca-France. Many test cases are not checked: see [How the translation was checked](#how-the-translation-was-checked) |
+| Twins | two small examples of our own, in `examples/migration/openfisca/` |
+| Licence of the twins | the small examples: Apache-2.0. The twins of real packages are not published (see [The published twins](#the-published-twins)) |
 
 ## A small example
 
@@ -110,10 +108,8 @@ Two YAML tests tax the same salary before and after that date:
     flat_tax: 500
 ```
 
-With OpenFisca-Core 46.1.1 and openfisca-country-template 8.2.3, both tests
-pass (`check_with_openfisca.py` in the example's folder runs them). Opened in
-Logical English, the folder becomes the following twin, here without its
-first eleven lines (a header comment and a disclaimer):
+Opened in Logical English, the folder becomes the following twin, here
+without its first eleven lines (a header comment and a disclaimer):
 
 <!-- from: examples/migration/openfisca/miniature/flat_tax.le lines 12-76 -->
 ```le
@@ -192,24 +188,22 @@ What the translator made of each part:
    place: `the flat tax of *a person* is *an amount*`. `; scenario element`
    marks a value that only a scenario states, and `; memorable` asks
    Logical English to keep each answer once it is worked out.
-2. `salary` is an input, so the test gives it. The twin reads the value the
-   test gives (`the salary given of …`) and otherwise the variable's
-   `default_value`, 0, as OpenFisca does.
+2. `salary` is an input. The twin reads the value the test gives (`the
+   salary given of …`) and otherwise the variable's `default_value`, 0.
 3. The parameter became one rule per dated value. Each tests `the
    calculation date`, which every scenario states: the first day of the
    test's `period`, the instant at which `parameters(period)` reads.
 4. The formula became one rule. `person("salary", period)` is the condition
-   `the salary of the person is an amount M`, and the product is ordinary
-   arithmetic. Each rule cites the variable's `label`; the text of the
-   citation is in `sources/of/flat_tax.yaml`, the translator's reading of
-   the package.
+   `the salary of the person is an amount M`. Each rule cites the variable's
+   `label`; the text of the citation is in `sources/of/flat_tax.yaml`, the
+   translator's reading of the package.
 5. The two `it must not be true that` sentences are *integrity constraints*:
    the twin keeps the parameter values of the years its tests ask about, and
-   refuses a case dated outside them rather than answer from values it does
-   not have.
-6. Each YAML test became a scenario named after the test's `name`. The
-   output became the answer that the query `q_flat_tax` must give, and
-   `person_1` stands for the test's one person.
+   refuses a case dated outside them (see [Differences in
+   meaning](#differences-in-meaning)).
+6. Each YAML test became a scenario named after the test's `name`, and its
+   `output` the answer that the query `q_flat_tax` must give. `person_1`
+   stands for the test's one person.
 
 The query `q_flat_tax` on the scenario `The_flat_tax_in_2026_at_25_percent`
 answers *the flat tax of person_1 is 500*. Its explanation, which the
@@ -235,18 +229,20 @@ To open the example, go to
 or select **File ▸ Open example from server…** and choose
 `migration/openfisca/miniature/flat_tax`, and then start at step 4. A
 published twin opens without a translator. To translate files of your own,
-you need the translator: on the hosted service the translators are available
-to every signed-in visitor (see [the sign-in](index.md#the-ideas-you-will-meet)).
+you need the translator, which on the hosted service is available to every
+signed-in visitor.
 
 1. Put your variable files, the `parameters/` folder and the YAML tests in
    one zip file. A single `.py` file also works, without parameters or
-   tests. To translate OpenFisca-France files, include its `entities.py`.
+   tests. The reader does not follow imports, so a file that starts with
+   `from openfisca_france.model.base import *` is read like any other; to
+   translate OpenFisca-France files, include its `entities.py`.
 2. Select **File ▸ Open…** (or **File ▸ Import from Another System…**) and
    choose the file.
 3. Read the note that opens with the twin. For the example it begins
-   "flat_tax: 2 variables (1 translated, 0 residue, 1 inputs), 1
-   parameters, 2 test cases" and ends with the test cases that pass, fail or
-   give errors.
+   "flat_tax: 2 variables (1 translated, 0 residue, 1 input), 1 parameter,
+   2 test cases" and ends with the test cases that pass, fail or give
+   errors.
 4. In the **Scenario** and **Query** lists above the program, choose a
    scenario and a query, and click **Query** (see [Running
    queries](../guide/editor.md#running-queries)).
@@ -258,85 +254,118 @@ to every signed-in visitor (see [the sign-in](index.md#the-ideas-you-will-meet))
 The translator starts from the variables that no other variable of the
 upload reads, and follows the variables their formulas read. A variable that
 the upload reads but does not define becomes an input that each scenario
-states. On your own installation, the example's scenarios run from the root
-of the LE2 repository with:
+states.
+
+On your own installation, the example's scenarios run from the root of the
+LE2 repository with:
 
 ```sh
 swipl -g "use_module(le_kbs), runTestsFor('examples/migration/openfisca/miniature/flat_tax.le', R), print_test_result(R), halt."
 ```
 
-The command that translates the example again is in its
+and its YAML tests run on OpenFisca with:
+
+```sh
+pip install openfisca-core openfisca-country-template
+cd examples/migration/openfisca/miniature
+python3 check_with_openfisca.py sources
+```
+
+The example is not an installable country package, so the script builds the
+country template's tax and benefit system, replaces the template's own
+`salary` with the example's, adds the rate, and calls OpenFisca's
+`run_tests`, the function behind `openfisca test`. On 8 December 2026 it
+passed both tests with OpenFisca-Core 46.1.1 and openfisca-country-template
+8.2.3. The command that translates the example again is in its
 [README](../../../examples/migration/openfisca/miniature/README.md).
 
 ## How OpenFisca maps to Logical English
 
-The table follows the parts of a country package. The last column gives
-the limits and the special cases.
+The table follows the parts of a country package. *PolicyEngine* marks what
+PolicyEngine Core has and OpenFisca-Core does not. The last column says
+whether the ledger counts the construct as encoded (its meaning unchanged),
+approximated (changed in a documented way) or left as residue.
 
-| OpenFisca | Logical English | Note |
+| OpenFisca | Logical English | Ledger |
 |---|---|---|
-| `Person` and a group entity (`Household`, `TaxUnit`, `Famille`…) | the first place of each template: `*a person*`, `*a tax unit*`; a scenario states `person_1 is a person` and `person_1 is a member of tax_unit_1` | |
-| a role (`parents`, `enfants`, `ADULT`) | a fact of the scenario: `person_1 is adult in household` | a subrole (`demandeur`, `conjoint`) is the place in the test's list |
-| `value_type` float or int | `*an amount*` or `*a number*` | |
-| `value_type = bool` | a sentence: `*a spm unit* is snap eligible` | |
-| `value_type = Enum` | a code, written as text | |
-| `default_value` | the value where no rule and no test gives one | a Boolean input whose default is `True` is turned around: see [Differences in meaning](#differences-in-meaning) |
-| `label`, `reference` | the rule's citation: `rule flat_tax with provenance "…"` | |
-| `formula`, `formula_2016_12_01`, `end` | one rule per dated formula, each for its dates; after `end`, the default | |
-| `adds`, `subtracts`, `add(unit, period, [...])` | a sum | |
-| `defined_for = "v"` | the formula's rule, with `v` as a condition; 0 otherwise | |
-| `person("x", period)`, `unit("x", period)` | a condition on the variable of the same entity | |
-| `unit.sum(unit.members("x", period))`, `.any`, `.all`, `.max`, `.min`, `nb_persons()` | an aggregate over `*a person* is a member of *a unit*` | with `role=`, over the members that hold the role |
-| arithmetic on the members' values (`any(ages < 8)`) | a helper rule per person (`member part of …`, `counts for …`), then summed or counted | |
-| `where`, `select`, `max_`, `min_`, `clip`, `round_`, `np.floor`, `np.ceil`, `&`, `\|`, `~`, `np.isin` | `otherwise`, the maximum and the minimum, rounding, `and`, `or`, `it is not the case that`, a list of values | |
-| `parameters(period).a.b` with dated `values` | one rule per value, tested on `the calculation date` | |
-| a parameter indexed by a key (`[state]`, `[size]`) | one fact per row, with its dates | |
-| a scale (`brackets` and `calc`) | the brackets written out: each rate times the part of the base in its bracket | |
-| `period.last_year`, `period.n_2`, `period.last_month`, `period.last_3_months` | a template with a place for the period, and facts relating the periods: `2022-09 is 2 years before 2024-09` | only for a variable read at another period |
-| a YAML test: `period`, `input`, `output` | a scenario: the calculation date, the facts, the expected answers | a test with `reforms`, `parameters` or `extensions` is not read |
+| `Person` and a group entity (`Household`, `TaxUnit`, `Famille`…) | the first place of each template: `*a person*`, `*a tax unit*`; a scenario states `person_1 is a person` and `person_1 is a member of tax_unit_1` | encoded |
+| a role (`parents`, `ADULT`) | a fact of the scenario: `person_1 is adult in household`. In OpenFisca a person belongs to exactly one group of each entity, so the role is the one the person holds in that group | encoded |
+| a subrole (`demandeur`, `conjoint`) | the person's place in the role's list in the test | encoded |
+| `value_type` `float` | `*an amount*` | encoded |
+| `value_type` `int` | `*a number*` | encoded |
+| `value_type` `bool` | a sentence: `*a spm unit* is snap eligible` | encoded |
+| `value_type` `str`, an `Enum` | a code, written as text; an `Enum`'s `possible_values` by their names | encoded |
+| `value_type` `date` | `*a date*` | encoded |
+| `default_value` | the value where no rule and no test gives one; an `Enum`'s default by its name | encoded; a Boolean whose default is `True` is turned around (see [Differences in meaning](#differences-in-meaning)) |
+| `definition_period` `MONTH`, `YEAR` | the scenario is about one period, the test's | encoded |
+| `definition_period` `ETERNITY` | a template without a period, read at every period | encoded |
+| `set_input_divide_by_period`, `set_input_dispatch_by_period` | a yearly value that a test gives for a monthly variable: a twelfth of it, or the same value, each month | encoded |
+| `label`, `reference` | the rule's citation: `rule flat_tax with provenance "…"` | encoded |
+| `formula`, `formula_2016_12_01`, `end` | one rule per dated formula, each for its dates; after `end`, the default | encoded; if one dated formula is residue, the whole variable is |
+| `person("x", period)`, `unit("x", period)` | a condition on the variable of the same entity | encoded |
+| `person.household("x", period)` (a person reads its group) | the value of the group the person is a member of | encoded |
+| `spm_unit.household("x", period)` (a group reads another group) | the largest value among the groups of its members | approximated: it assumes that the members are in one group |
+| `famille.demandeur("x", period)` (a group reads the holder of a role) | the value of the member who holds the role | encoded |
+| `unit.sum(unit.members("x", period))`, `.any`, `.all`, `.max`, `.min`, `nb_persons()`, with or without `role=` | an aggregate over `*a person* is a member of *a unit*`, over the members that hold the role if one is given | encoded |
+| arithmetic on the members' values (`any(ages < 8)`) | a helper rule per person (`member part of …`, `counts for …`), then summed or counted | encoded |
+| `where`, `select`, `max_`, `min_`, `clip`, `round_`, `np.floor`, `np.ceil`, `&`, `\|`, `~`, `np.isin` | `otherwise`, the maximum and the minimum, rounding, `and`, `or`, `it is not the case that`, a list of values | encoded |
+| `parameters(period).a.b` with dated `values` | one rule per value, tested on `the calculation date` | encoded |
+| a parameter indexed by a key (`[state]`, `[size]`) | one fact per row, with its dates | encoded |
+| a marginal-rate scale (`rate` and `threshold` brackets) and its `calc` | the brackets written out: each rate times the part of the base in its bracket | encoded |
+| a single-amount scale (`amount` and `threshold` brackets) | the amount of the highest threshold reached | encoded |
+| a scale of average rates | not translated | residue |
+| `period.last_year`, `period.n_2`, `period.last_month`, `period.last_3_months` | a template with a place for the period, and facts relating the periods (below) | encoded |
+| `options=[ADD]`, `options=[DIVIDE]` | the sum of the months, or a twelfth of the year | encoded |
+| `adds`, `subtracts` (PolicyEngine) | a sum and a difference, over the members where the variable is a person's | encoded |
+| `defined_for = "v"` (PolicyEngine) | the formula's rule with `v` as a condition, and the `default_value` otherwise | encoded |
+| a YAML test: `period`, `input`, `output` | a scenario: the calculation date, the facts, the expected answers | encoded |
+| a test with `reforms`, `parameters`, `extensions` or `axes`, or whose `output` is a list (one value per member or per group) | not read: the case is left out | |
+| `calculate_output` | not read: the twin computes the variable for the test's period | |
 
 ### Periods
 
 A variable that every formula reads at the formula's own period has no place
-for a period: the scenario is about one period, the test's, and states it as
-`the calculation date`. A variable that some formula reads at another period
-gets a place for it, and the scenario states the relations between the
-periods it names, for example that `2023-09` is two years before
-`2025-09`. The French guide has an example, with a monthly allowance that
-reads the yearly income of year N-2.
+for a period. A variable that some formula reads at another period gets a
+place for it, and the scenario names each period it uses and states how
+they relate. The twin names a period by its text: `2024`, `2024-03`, and
+`2023-12_3m` for the three months from December 2023 (OpenFisca's
+`month:2023-12:3`). OpenFisca's `period.n_2` of a month is the whole year
+N-2; the twin names it by the same month two years back (`2023-09` for
+`2025-09`), and a yearly value that a test gives for 2023 is also stated at
+`2023-09`. The [French guide](openfisca-france.md#un-petit-exemple) has an
+example.
 
-A test that asks a monthly variable for a year is kept, with a note, and its
+A test that asks a monthly variable for a year is kept with a note, and its
 expected answers are pending: OpenFisca sums the twelve months, and the twin
-has one period per scenario. (The twins of installed packages, below, were
-built with the engine at hand, which checks that the twelve months are equal
-and then writes the case as one month at a twelfth of the yearly figures.)
+has one period per scenario.
 
 ## Differences in meaning
 
-- In LE a sentence that a scenario does not
-  state is false. An input whose `default_value` is `True` (take-up,
-  filing) is therefore written as the opposite sentence, for example *a spm
-  unit declines snap if eligible* for `takes_up_snap_if_eligible`, so that a
-  scenario that says nothing means what the package's default means. The
-  twin of an OpenFisca-France upload uses the negative words of French in
-  the same way.
-- OpenFisca applies a parameter's last value to
-  every later date. The twin keeps the values of the years that its tests ask
-  about, and refuses a case dated outside them with an integrity constraint.
-- OpenFisca computes in NumPy, in 32-bit floating point unless
-  the package asks for more; LE computes in 64-bit floating point. NumPy's
-  `round_` rounds a half to the even neighbour, and LE rounds it away from
-  zero, so the two differ on an amount that ends in exactly half a cent.
-- A scenario compares an expected answer exactly, to
-  about twelve significant digits. When you open a package, a test's
-  `absolute_error_margin` or `relative_error_margin` is not applied, so an
-  expected value that OpenFisca accepts within its margin can fail in the
-  twin.
-- PolicyEngine Core carries an input forward to later periods and
-  OpenFisca-Core does not. The twins of the installed PolicyEngine packages
-  follow PolicyEngine's rule; an upload, whose engine the translator does
-  not know, follows OpenFisca's: a value given for another period than the
-  test's own is not carried forward.
+- In LE a sentence that a scenario does not state is false. An input whose
+  `default_value` is `True` (take-up, filing) is therefore written as the
+  opposite sentence, for example *a spm unit declines snap if eligible* for
+  `takes_up_snap_if_eligible`, so that a scenario that says nothing means
+  what the package's default means.
+- OpenFisca applies a parameter's last value to every later date. The twin
+  keeps the values of the years that its tests ask about, and refuses a case
+  dated outside them. Inside those years, a case dated before a parameter's
+  first value gets no answer, where OpenFisca raises `ParameterNotFound`.
+- OpenFisca stores a `float` variable as a 32-bit float; LE computes in
+  64-bit floating point. The twins of real packages were checked against the
+  engine set to 64 bits (see [How the translation was
+  checked](#how-the-translation-was-checked)). NumPy's `round_` rounds a
+  half to the even neighbour, and LE rounds it away from zero.
+- A scenario accepts an answer whose relative difference from the expected
+  value is below 10<sup>-12</sup> (or, for a value below 1, whose absolute
+  difference is). A test's `absolute_error_margin` and
+  `relative_error_margin` are not applied, so an expected value that
+  OpenFisca accepts within its margin can fail in the twin of an upload.
+- PolicyEngine US and PolicyEngine UK set
+  `auto_carry_over_input_variables`, so that PolicyEngine Core carries an
+  input given for an earlier period forward to a later one; OpenFisca-Core
+  does not. The twins of the installed PolicyEngine packages follow
+  PolicyEngine; an upload, whose engine the translator does not know,
+  follows OpenFisca.
 
 ## What is not translated
 
@@ -347,31 +376,33 @@ A formula that uses one of the following is not translated:
   more than a few levels deep;
 - parameters read at a date that the formula computes, and an instant used as
   a value;
+- a parameter that the package does not have;
 - a value read for a period that the twin cannot name, or read through a
   group at another period in some shapes;
-- a random draw of the simulation, and a table of texts kept as a parameter.
+- a scale of average rates, a random draw of the simulation, and a table of
+  texts kept as a parameter.
 
 In its place the twin has a residue block, marked `% RESIDUE <id> BEGIN` …
 `% RESIDUE <id> END`, which holds the Python, the reason, and the sentence
 that a translation must conclude. Each expected answer that needs the block
 is pending: the scenario keeps it as a comment that names the block, and the
-ledger counts it apart. Translate the block by hand, or with the Contract
-Assistant, and the pending answers are checked again. The translator
-translates loops over a list written in the formula or kept as a parameter,
-dictionaries written in the formula, the package's helper functions and the
-functions a formula defines inside itself: each is written out where it is
-used.
+ledger counts it apart. A test case all of whose expected answers are
+pending is left out of the twin altogether. Translate the block by hand, or
+with the Contract Assistant, and the pending answers are checked again. The
+translator does translate loops over a list written in the formula or kept
+as a parameter, dictionaries written in the formula, the package's helper
+functions and the functions a formula defines inside itself: each is written
+out where it is used.
 
 ## Back to OpenFisca
 
 **File ▸ Export to Another System… ▸ OpenFisca** writes the program in the
-front tab of the editor as one Python module for OpenFisca-Core: the
-entities (a person, and each group, with a `member` role), a `Variable` per
-template, the parameters as a `ParameterNode`, a function `system()` that
-builds the tax and benefit system, and the scenarios as YAML tests in a
-string, `TESTS`. The export of the twin above, from the parameters to the
-last variable (the module also has an import block and four small helper
-functions):
+editor as one Python module for OpenFisca-Core: the entities (a person, and
+each group, with a `member` role), a `Variable` per template, the parameters
+as a `ParameterNode`, a function `system()` that builds the tax and benefit
+system, and the scenarios as YAML tests in a string, `TESTS`. The export of
+the twin above, from the parameters to the last variable (the module also
+has an import block and four small helper functions):
 
 ```python
 PARAMETERS = ParameterNode('', data={
@@ -386,11 +417,8 @@ class salary(Variable):
     entity = Person
     definition_period = MONTH
     label = 'salary'
-    reference = "Salary — the package's default, where the case states no value"
-
-    def formula(person, period, parameters):
-        P = parameters(period)
-        return 0
+    documentation = "Salary — the package's default, where the case states no value"
+    default_value = 0
 
 # Logical English line 49
 class flat_tax(Variable):
@@ -398,18 +426,19 @@ class flat_tax(Variable):
     entity = Person
     definition_period = MONTH
     label = 'flat_tax'
-    reference = "Flat tax on the salary"
+    documentation = "Flat tax on the salary"
 
     def formula(person, period, parameters):
         P = parameters(period)
         return (person('salary', period) * P.taxes_flat_tax_rate)
 ```
 
-Each class cites the line of the LE rule it comes from. The variable names
-and labels are the twin's, so a round trip does not give back the original
-labels. OpenFisca-Core 46.1.1 runs both tests of this module and they pass
-(8 December 2026). The formulas are written in OpenFisca's vector style
-(`where`, `select`, `max_`, `min_`, `np.floor`, `unit.sum(unit.members(…))`).
+Each class cites the line of the LE rule it comes from. The rule's citation
+becomes the variable's `documentation`, or its `reference` when it is a
+link. An input with a constant default, such as `salary`, gets
+`default_value` and no formula. The names and labels are the twin's, so a
+round trip does not give back the original labels. OpenFisca-Core 46.1.1
+runs both tests of this module and they pass (8 December 2026).
 
 The export writes nothing, and lists the problems with their places, when a
 rule reads a value of another entity outside an aggregate over its members
@@ -421,55 +450,53 @@ reads a variable at another period is therefore refused.
 
 ## How the translation was checked
 
-The twins of real packages were built from the installed packages, on 5 to
-13 October 2026. The translator then reads each parameter with the engine's
-own values (PolicyEngine's uprating included), and runs each test on the
-package's engine: OpenFisca-Core 45.0.5 for the country template 8.1.0,
-PolicyEngine Core 3.32.17 for `policyengine-us` and `policyengine-uk`,
-and OpenFisca-Core 44.7.1 for OpenFisca-France 176.1.2, set to double
-precision. Where the engine computes a variable that the twin does not
-translate, its value is stated in the scenario. The expected answers are the
-tests' own. The engine is called by the translator's own program
-(`of_oracle.py`), not by OpenFisca's test runner: it builds each case with
-`SimulationBuilder`, one case per period, and a test that it does not
-reproduce is left out. Such a test is not a failure of the package: most of
-SNAP's, for example, give a parameter among their inputs, which
-PolicyEngine's test runner applies as a reform and this program does not.
+The twins of real packages were built from the installed packages, from 5 to
+13 October 2026: OpenFisca-Core 45.0.5 with the country template 8.1.0,
+PolicyEngine Core 3.32.17 with `policyengine-us` and `policyengine-uk`, and
+OpenFisca-Core 44.7.1 with OpenFisca-France 176.1.2. Each parameter then has
+the engine's own values, PolicyEngine's uprating included. Before a test
+became a scenario, the translator's own program (`of_oracle.py`) ran it on
+the engine, with the engine set to 64-bit floats: it builds each case with
+`SimulationBuilder`, one case per period, and compares the engine's values
+with the test's. Where the engine computes a variable that the twin does not
+translate, the engine's value is stated in the scenario.
 
-The unit is the *expected answer*: one output of one test case. The figures
-are those of each twin's ledger (13 October 2026):
+The unit is the *expected answer*: one output of one test case. A test case
+of the package can be lost at three points, and the table counts each:
 
-| Twin | Package | Expected answers agreeing | Pending |
-|---|---|---|---|
-| country template | openfisca-country-template | 32 of 32 | 0 |
-| Child Benefit | policyengine-uk | 4 of 4 | 0 |
-| Universal Credit | policyengine-uk | 219 of 222 | 48 |
-| SNAP | policyengine-us | 362 of 409 | 56 |
-| Child Tax Credit (CTC) | policyengine-us | 56 of 57 | 0 |
-| Earned Income Tax Credit (EITC) | policyengine-us | 46 of 50 | 0 |
-| six programs of OpenFisca-France | openfisca-france | 2,639 of 2,655 | 58 |
+| Twin | Test cases in the package | Reproduced by the engine | Scenarios in the twin | Expected answers agreeing | Pending |
+|---|---|---|---|---|---|
+| country template | 35 | 32 | 32 | 32 of 32 | 0 |
+| Child Benefit (`policyengine-uk`) | 4 | 4 | 4 | 4 of 4 | 0 |
+| Universal Credit (`policyengine-uk`) | 196 | 179 | 167 | 219 of 222 | 48 |
+| SNAP (`policyengine-us`) | 1,103 | 962 | 390 | 362 of 409 | 56 |
+| Child Tax Credit (`policyengine-us`) | 48 | 47 | 47 | 56 of 57 | 0 |
+| Earned Income Tax Credit (`policyengine-us`) | 46 | 42 | 42 | 46 of 50 | 0 |
+| six programs of OpenFisca-France | see the [French guide](openfisca-france.md#ce-qui-a-été-vérifié) | | | 2,639 of 2,655 | 58 |
+
+(A test that asks about several periods counts once per period.)
+
+1. *Not reproduced by the engine.* Most such cases expect a figure within a
+   margin, and the engine's figure is not a whole number of cents: the twin
+   would have to match it exactly, so the case is left out with its reason.
+   The others are cases the oracle cannot build: 63 of SNAP's 69 give a
+   parameter among their inputs, which PolicyEngine's test runner applies as
+   a reform and the oracle does not. A case left out here is not a test that
+   the package fails.
+2. *Not a scenario.* A case all of whose expected answers depend on a residue
+   block, or that gives a value which the program computes for a variable
+   that a test may not override, is left out of the twin. Most of SNAP's 572
+   cases lost here are of this kind.
+3. *Pending.* In the scenarios kept, the expected answers that depend on a
+   residue block are kept as comments and counted neither as agreements nor
+   as differences.
 
 The 55 English-language answers that differ are listed in each twin's
-ledger. The pending answers depend on residue blocks, and are counted neither
-as agreements nor as differences. The OpenFisca-France figures, which
-include a cross-check whose expected answers are the engine's rather than
-tests', are detailed in [the French
-guide](openfisca-france.md#ce-que-les-jumeaux-vérifient). Some test cases
-are not scenarios at all: a test that gives a value the program computes,
-and a test whose expected value is within a margin that is not a whole number
-of cents, are left out with their reasons.
-
-The way back was checked by exporting the twins and running their scenarios
-on OpenFisca-Core 45.0.5 (`runs/roundtrip.txt` in the translator's folder, 8
-October 2026): all 191 test cases of five twins passed (the country template
-26, the EITC 28, the CTC 32, Child Benefit 2, Universal Credit 103). SNAP was
-refused, because one of its rules about a SNAP unit reads a value of a
-person outside an aggregate.
-
-The small example was checked on 8 December 2026: the package's two tests
-pass on OpenFisca-Core 46.1.1 with openfisca-country-template 8.2.3, the
-twin gives both expected answers, and its export passes both tests on the
-same engine.
+ledger. The way back was checked by exporting the twins and running their
+scenarios on OpenFisca-Core 45.0.5 (8 October 2026): all 191 test cases of
+five twins passed (the country template 26, the EITC 28, the CTC 32, Child
+Benefit 2, Universal Credit 103). SNAP was refused, because one of its rules
+about a SNAP unit reads a value of a person outside an aggregate.
 
 The translator's README describes the scripts, the environments and the
 record of the work: [`migration/openfisca/README.md`](../../../migration/openfisca/README.md).
@@ -478,7 +505,7 @@ record of the work: [`migration/openfisca/README.md`](../../../migration/openfis
 
 `examples/migration/openfisca/` holds two small examples of our own, under
 Apache-2.0: `miniature/`, the flat tax above, and `miniature_fr/`, the
-French allowance of [the French guide](openfisca-france.md). Each has its
+French example of [the French guide](openfisca-france.md). Each has its
 sources, its ledger and a script that runs its tests on OpenFisca.
 
 The country packages of OpenFisca and PolicyEngine are under the GNU Affero
@@ -506,5 +533,5 @@ licence see ([Signing in, and what a licence adds](../guide/accounts.md)).
   gallery](gallery.md)
 - A video of the translator: [watch](https://www.youtube.com/watch?v=WgYGTqR1GJE)
 
-OpenFisca and PolicyEngine are the names of their projects, which did not
-take part in this work.
+The OpenFisca and PolicyEngine projects did not take part in this work and
+do not endorse it.

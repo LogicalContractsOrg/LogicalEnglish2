@@ -1,32 +1,32 @@
 {
-  "counts": {"approximated":0,"encoded":12,"residue":0},
+  "counts": {"approximated":0,"encoded":13,"residue":0},
   "entries": [
     {
-      "element":"of:aide_rentree#member_of_famille",
-      "in_program":"rs_member_of_famille",
+      "element":"of:prime_rentree#member_of_foyer_fiscal",
+      "in_program":"rs_member_of_foyer_fiscal",
       "kind":"data_relation",
       "mapping":"data relation -> a two-place sentence the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"of:aide_rentree#is_enfant_in_famille",
-      "in_program":"rs_is_enfant_in_famille",
+      "element":"of:prime_rentree#is_declarant_in_foyer_fiscal",
+      "in_program":"rs_is_declarant_in_foyer_fiscal",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"of:aide_rentree#is_parent_in_famille",
-      "in_program":"rs_is_parent_in_famille",
+      "element":"of:prime_rentree#is_personne_a_charge_in_foyer_fiscal",
+      "in_program":"rs_is_personne_a_charge_in_foyer_fiscal",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"of:aide_rentree#revenu_activite",
+      "element":"of:prime_rentree#revenu_activite",
       "in_program":"rs_revenu_activite",
       "kind":"input",
       "mapping":"input of each period -> a sentence with a place for the period, which the scenario states for every period the calculation reads",
@@ -34,7 +34,7 @@
       "verdict":"encoded"
     },
     {
-      "element":"of:aide_rentree#age",
+      "element":"of:prime_rentree#age",
       "in_program":"rs_age",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
@@ -42,56 +42,64 @@
       "verdict":"encoded"
     },
     {
-      "element":"of:aide_rentree#prestations_aide_rentree_plafond_ressources",
-      "in_program":"rs_prestations_aide_rentree_plafond_ressources",
-      "kind":"parameter",
-      "mapping":"parameter -> a fact, cited, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"of:aide_rentree#prestations_aide_rentree_montant_par_enfant",
-      "in_program":"rs_prestations_aide_rentree_montant_par_enfant",
+      "element":"of:prime_rentree#montant_prime_rentree",
+      "in_program":"rs_montant_prime_rentree",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited, 2 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"of:aide_rentree#age_below_18",
-      "in_program":"rs_age_below_18",
+      "element":"of:prime_rentree#plafond_prime_rentree",
+      "in_program":"rs_plafond_prime_rentree",
+      "kind":"parameter",
+      "mapping":"parameter -> a fact, cited, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:prime_rentree#age_moins_de_18",
+      "in_program":"rs_age_moins_de_18",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"of:aide_rentree#aide_rentree",
-      "in_program":"rs_aide_rentree",
+      "element":"of:prime_rentree#contribution_du_membre_pour_prime_rentree",
+      "in_program":"rs_contribution_du_membre_pour_prime_rentree",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"of:aide_rentree#counts_for_aide_rentree_3",
-      "in_program":"rs_counts_for_aide_rentree_3",
-      "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"of:aide_rentree#member_part_of_aide_rentree",
-      "in_program":"rs_member_part_of_aide_rentree",
+      "element":"of:prime_rentree#contribution_du_membre_pour_prime_rentree_2",
+      "in_program":"rs_contribution_du_membre_pour_prime_rentree_2",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"of:aide_rentree#member_part_of_aide_rentree_2",
-      "in_program":"rs_member_part_of_aide_rentree_2",
+      "element":"of:prime_rentree#contribution_du_membre_pour_prime_rentree_3",
+      "in_program":"rs_contribution_du_membre_pour_prime_rentree_3",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:prime_rentree#contribution_du_membre_pour_prime_rentree_4",
+      "in_program":"rs_contribution_du_membre_pour_prime_rentree_4",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"of:prime_rentree#prime_rentree",
+      "in_program":"rs_prime_rentree",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -105,28 +113,28 @@
     "tests": [
       {
 	"detail":"",
-	"query":"q_aide_rentree",
+	"query":"q_prime_rentree",
 	"result":"pass",
-	"scenario":"Un_parent_seul_avec_un_enfant_en_septembre_2024"
+	"scenario":"Un_parent_seul_avec_un_enfant_à_charge_en_septembre_2024"
       },
       {
 	"detail":"",
-	"query":"q_aide_rentree",
+	"query":"q_prime_rentree",
 	"result":"pass",
-	"scenario":"Un_couple_avec_deux_enfants_dont_un_de_19_ans_en_septembre_2025"
+	"scenario":"Un_couple_avec_deux_enfants_à_charge_dont_un_de_19_ans_en_septembre_2025"
       },
       {
 	"detail":"",
-	"query":"q_aide_rentree",
+	"query":"q_prime_rentree",
 	"result":"pass",
 	"scenario":"Le_même_couple_au_dessus_du_plafond_en_septembre_2025"
       }
     ]
   },
   "meta": {
-    "artifacts": ["sources/of/aide_rentree.yaml" ],
+    "artifacts": ["sources/of/prime_rentree.yaml" ],
     "date":"2026-12-08",
-    "program":"of_aide_rentree",
+    "program":"of_prime_rentree",
     "source":"openfisca-france code (an upload)",
     "translator":"LE2 migration/openfisca"
   },

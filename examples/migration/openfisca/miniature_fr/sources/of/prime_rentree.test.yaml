@@ -1,0 +1,97 @@
+- name: Un_parent_seul_avec_un_enfant_à_charge_en_septembre_2024
+  period: 2024-09
+  input:
+    of:prime_rentree#relation.member_of_foyer_fiscal:
+    - id: 1
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: true
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: false
+      of:prime_rentree#input.age: 35
+      of:prime_rentree#at_period.revenu_activite:
+        '2022': 21000
+        2022-09: 21000
+    - id: 2
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: false
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: true
+      of:prime_rentree#input.age: 9
+    of:prime_rentree#input.calculation_period: 2024-09
+    of:prime_rentree#period_rel.years_before:
+    - - 2022-09
+      - 2
+      - 2024-09
+    of:prime_rentree#period_rel.first_day:
+    - - '2022-09-01'
+      - 2022-09
+  output:
+    of:prime_rentree#prime_rentree: 400
+- name: Un_couple_avec_deux_enfants_à_charge_dont_un_de_19_ans_en_septembre_2025
+  period: 2025-09
+  input:
+    of:prime_rentree#relation.member_of_foyer_fiscal:
+    - id: 1
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: true
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: false
+      of:prime_rentree#input.age: 41
+      of:prime_rentree#at_period.revenu_activite:
+        '2023': 18000
+        2023-09: 18000
+    - id: 2
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: true
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: false
+      of:prime_rentree#input.age: 39
+      of:prime_rentree#at_period.revenu_activite:
+        '2023': 9000
+        2023-09: 9000
+    - id: 3
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: false
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: true
+      of:prime_rentree#input.age: 12
+    - id: 4
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: false
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: true
+      of:prime_rentree#input.age: 19
+    of:prime_rentree#input.calculation_period: 2025-09
+    of:prime_rentree#period_rel.years_before:
+    - - 2023-09
+      - 2
+      - 2025-09
+    of:prime_rentree#period_rel.first_day:
+    - - '2023-09-01'
+      - 2023-09
+  output:
+    of:prime_rentree#prime_rentree: 410
+- name: Le_même_couple_au_dessus_du_plafond_en_septembre_2025
+  period: 2025-09
+  input:
+    of:prime_rentree#relation.member_of_foyer_fiscal:
+    - id: 1
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: true
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: false
+      of:prime_rentree#input.age: 41
+      of:prime_rentree#at_period.revenu_activite:
+        '2023': 24000
+        2023-09: 24000
+    - id: 2
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: true
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: false
+      of:prime_rentree#input.age: 39
+      of:prime_rentree#at_period.revenu_activite:
+        '2023': 9000
+        2023-09: 9000
+    - id: 3
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: false
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: true
+      of:prime_rentree#input.age: 12
+    - id: 4
+      of:prime_rentree#input.is_declarant_in_foyer_fiscal: false
+      of:prime_rentree#input.is_personne_a_charge_in_foyer_fiscal: true
+      of:prime_rentree#input.age: 19
+    of:prime_rentree#input.calculation_period: 2025-09
+    of:prime_rentree#period_rel.years_before:
+    - - 2023-09
+      - 2
+      - 2025-09
+    of:prime_rentree#period_rel.first_day:
+    - - '2023-09-01'
+      - 2023-09
+  output:
+    of:prime_rentree#prime_rentree: 0

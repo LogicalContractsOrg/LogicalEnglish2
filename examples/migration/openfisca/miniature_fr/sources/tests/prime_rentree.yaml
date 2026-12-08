@@ -1,5 +1,5 @@
 # Écrit par Logical Contracts pour illustrer le format d'OpenFisca-France. Apache-2.0.
-- name: Un parent seul avec un enfant, en septembre 2024
+- name: Un parent seul avec un enfant à charge, en septembre 2024
   period: 2024-09
   input:
     individus:
@@ -9,14 +9,14 @@
           2022: 21000
       enfant1:
         age: 9
-    familles:
-      famille_1:
-        parents: [parent1]
-        enfants: [enfant1]
+    foyers_fiscaux:
+      foyer_fiscal_1:
+        declarants: [parent1]
+        personnes_a_charge: [enfant1]
   output:
-    aide_rentree: 400
+    prime_rentree: 400
 
-- name: Un couple avec deux enfants, dont un de 19 ans, en septembre 2025
+- name: Un couple avec deux enfants à charge, dont un de 19 ans, en septembre 2025
   period: 2025-09
   input:
     individus:
@@ -32,12 +32,12 @@
         age: 12
       enfant2:
         age: 19
-    familles:
-      famille_1:
-        parents: [parent1, parent2]
-        enfants: [enfant1, enfant2]
+    foyers_fiscaux:
+      foyer_fiscal_1:
+        declarants: [parent1, parent2]
+        personnes_a_charge: [enfant1, enfant2]
   output:
-    aide_rentree: 410
+    prime_rentree: 410
 
 - name: Le même couple au-dessus du plafond, en septembre 2025
   period: 2025-09
@@ -55,9 +55,9 @@
         age: 12
       enfant2:
         age: 19
-    familles:
-      famille_1:
-        parents: [parent1, parent2]
-        enfants: [enfant1, enfant2]
+    foyers_fiscaux:
+      foyer_fiscal_1:
+        declarants: [parent1, parent2]
+        personnes_a_charge: [enfant1, enfant2]
   output:
-    aide_rentree: 0
+    prime_rentree: 0

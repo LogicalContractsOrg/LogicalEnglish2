@@ -187,7 +187,17 @@ members or roles).
   `miniature_fr/`, 8 December 2026): their tests pass on openfisca-core
   46.1.1 (and, for `miniature_fr`, 44.7.1), and the twins give every
   expected answer in LE2's example suite (the 2 and the 3 expected answers
-  of their tests).
+  of their tests). Each folder's README gives the command.
+- Where a package's test case is lost, per twin (the oracle's runs in
+  `.cache/out/of/*.run.json`, the ledgers, the scenarios of each twin): the
+  user guides have the table. In short, a case is lost when the oracle does
+  not reproduce it (mostly a figure within a margin that is not a whole
+  number of cents; for SNAP, 63 tests that give a parameter as an input,
+  which PolicyEngine's runner applies as a reform), or when every expected
+  answer it has is pending (it is dropped from the twin: 129 of the RSA's
+  157 reproduced cases, because `rsa_socle` is residue as a whole although
+  only its formula before June 2009, which reads the parameter
+  `rmi.rmi_m.rmi` that the package no longer has, is untranslatable).
 
 ## What is not translated
 
@@ -1834,3 +1844,36 @@ Found while writing the user guides' examples:
 `testing/run_tests.sh migration openfisca rulespec`, before and after: the
 OpenFisca tests pass; the RuleSpec suite fails `medicaid_household_twin`
 (one failing scenario of the published Medicaid twin) both times.
+
+### 8 December 2026, second round: after the practitioner's review of the guides
+
+- **Types.** An `int` variable is `*a number*` (it was `*an amount*`), and
+  a `date` one `*a date*` (`dtype_of/1` in `of_extract.py`).
+- **French helper words.** The French words of the helper rules
+  (`compte pour`, `contribution du membre pour`, and new French words for
+  the comparisons, `moins de`, `au plus`, …) were chosen only for
+  `dialect == 'france'`; an upload of openfisca-france (`static_fr`) got
+  the English ones (`counts for`, `member part of`, `below`). The French
+  descriptions also called the package *le modèle*, which in Français
+  Logique is a template: now *le paquet*.
+- **Accents** (`rulespec_twin.pl`). A short word now takes the labels'
+  accent (*âge*), except the few that an accent makes another word (*a*,
+  *ou*, *la*, *du*, *des*, *sur*, *mur*); and a label's token with an
+  underscore (a helper's description quotes the formula) no longer counts
+  as a spelling. In a French twin a lone `a` after a word is *à*
+  (`personne_a_charge`, *personne à charge*; it was glued, `personne_a`).
+- **`defined_for`.** Outside it, the variable's `default_value`, as
+  PolicyEngine gives, not 0.
+- **The export** (`of_export.pl`). A citation in words is the variable's
+  `documentation`; `reference` only for a link. A variable whose one
+  formula is a constant from the beginning of time is an input with that
+  `default_value`, not a formula that a test overrides.
+- **The note** says "1 input", "1 parameter".
+- `miniature_fr` is now the *prime de rentrée* of a tax household (the
+  family example showed *un famille* and *la nombre*, which come from LE2's
+  shared writer, `le_writer.pl`, and were left alone).
+
+None of the private twins was rebuilt with these changes.
+`testing/run_tests.sh migration openfisca rulespec` after them: both suites
+pass (OpenFisca 5 of 5, RuleSpec 20 of 20; `medicaid_household_twin`, which
+failed in the first round's runs before and after, passed this time).

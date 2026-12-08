@@ -179,9 +179,26 @@ derived_text_(N, Attrs, Vs) :-
     ),
     ( provenance_text(N, PT) -> format("~n# ~s", [PT]) ; true ),
     format("~nclass ~w(Variable):~n    value_type = ~w~n    entity = ~w~n    definition_period = MONTH~n    label = '~w'~n", [N, T, E, N]),
-    (   T == str -> format("    default_value = ''~n") ; true ),
-    (   memberchk(source-S, Attrs), S \== none -> format("    reference = ~q~n", [S]) ; true ),
+    %  OpenFisca's `reference` is a link (or a list of links) to the law;
+    %  a citation in words is the variable's description, its `documentation`.
+    (   memberchk(source-S, Attrs), S \== none
+    ->  (   ( sub_atom(S, 0, _, _, 'http://') ; sub_atom(S, 0, _, _, 'https://') )
+        ->  format("    reference = ~q~n", [S])
+        ;   format("    documentation = ~q~n", [S])
+        )
+    ;   true
+    ),
     findall(From, member(version(From, _, _), Vs), Fs0), sort(Fs0, Fs),
+    (   Fs == ['1900-01-01'], findall(F, member(version(_, none, F), Vs), [num(C)]), T \== bool
+    ->  %  one constant from the beginning of time: an input with that
+        %  default, which a case may set (the twin's `… given …, otherwise
+        %  0`), not a formula that a case overrides
+        format("    default_value = ~w~n", [C])
+    ;   (   T == str -> format("    default_value = ''~n") ; true ),
+        export_formulas(N, E, T, Fs, Vs)
+    ).
+
+export_formulas(N, E, T, Fs, Vs) :-
     forall(member(From, Fs),
            ( findall(F, ( member(version(From, To, F0), Vs), until(To, T, F0, F) ), [F1|More]),
              (   More == [] -> F = F1

@@ -30,9 +30,20 @@ and nothing left as residue. The twin gives the 2 expected values of the 2 tests
 run with `runTestsFor` on 8 December 2026). The twin answers only for dates when the rate is
 known (2025 and 2026): for another date it refuses the case.
 
-OpenFisca's own engine checked the tests: `python3 check_with_openfisca.py sources` passed
-2 of 2 with OpenFisca-Core 46.1.1 and openfisca-country-template 8.2.3 (8 December 2026).
-The model uses the country template's `Person`, so the check needs that package.
+OpenFisca's own engine checked the tests on 8 December 2026: 2 of 2 with OpenFisca-Core 46.1.1
+and openfisca-country-template 8.2.3. To run them:
+
+```sh
+pip install openfisca-core openfisca-country-template
+cd examples/migration/openfisca/miniature
+python3 check_with_openfisca.py sources
+```
+
+The model uses the country template's `Person`, so the check needs that package. The template
+has a `salary` variable of its own, which the script replaces with the miniature's. The
+miniature is not an installable package, so the script calls OpenFisca's `run_tests` (the
+function behind `openfisca test`) on the template's tax and benefit system with the miniature's
+variables and rate added.
 
 ## How to write the twin again
 

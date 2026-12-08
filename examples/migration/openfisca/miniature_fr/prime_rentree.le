@@ -1,0 +1,211 @@
+% prime_rentree — du code openfisca-france ouvert en Logical English.
+% Traduit par LE2 migration/openfisca, depuis les fichiers seuls : le moteur du paquet n'a pas été exécuté.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    la période de calcul est *une période*; élément de scénario.
+    *une période* est *un nombre* années avant *une période*; élément de scénario.
+    la date de calcul est *une date*; élément de scénario.
+    *un individu* est membre d'*un foyer fiscal*; élément de scénario.
+    *un individu* est declarant dans le foyer fiscal; élément de scénario.
+    *un individu* est personne à charge dans le foyer fiscal; élément de scénario.
+    le revenu activité d'*un individu* pour *une période* est *un montant*; élément de scénario.
+    l'âge d'*un individu* est *un nombre*; mémorisable.
+    le montant prime rentrée est *un nombre*.
+    le plafond prime rentrée est *un nombre*.
+    *un individu* remplit la condition âge moins de 18; mémorisable.
+    la contribution du membre pour prime rentrée d'*un individu* est *un montant*; mémorisable.
+    la contribution du membre pour prime rentrée 2 d'*un individu* est *un montant*; mémorisable.
+    la contribution du membre pour prime rentrée 3 d'*un individu* est *un montant*; mémorisable.
+    la contribution du membre pour prime rentrée 4 d'*un individu* est *un montant*; mémorisable.
+    la prime rentrée d'*un foyer fiscal* est *un montant*; mémorisable.
+    l'âge donné d'*un individu* est *un nombre*; élément de scénario.
+
+la base de connaissances of_prime_rentree comprend:
+
+
+% prime_rentree (an upload of openfisca-france) — of:prime_rentree
+le texte de "une personne qui a le rôle declarant dans le groupe foyer_fiscal (les listes declarants: des tests)" est à "sources/of/prime_rentree.yaml".
+
+le texte de "une personne qui a le rôle personne_a_charge dans le groupe foyer_fiscal (les listes personnes_a_charge: des tests)" est à "sources/of/prime_rentree.yaml".
+
+le texte de "Revenus d'activité de l'année" est à "sources/of/prime_rentree.yaml".
+
+le texte de "Âge de l'individu — la valeur par défaut du paquet, quand le cas n'en donne pas" est à "sources/of/prime_rentree.yaml".
+
+le texte de "Montant de la prime de rentrée par enfant à charge de moins de 18 ans" est à "sources/of/prime_rentree.yaml".
+
+le texte de "Plafond des ressources de l'année N-2 pour la prime de rentrée" est à "sources/of/prime_rentree.yaml".
+
+le texte de "chaque membre : age < 18" est à "sources/of/prime_rentree.yaml".
+
+le texte de "chaque membre : at_period(revenu_activite, years_before(period, 2))" est à "sources/of/prime_rentree.yaml".
+
+le texte de "chaque membre : (if is_declarant_in_foyer_fiscal: contribution_du_membre_pour_prime_rentree else: 0)" est à "sources/of/prime_rentree.yaml".
+
+le texte de "chaque membre : (if age_moins_de_18: montant_prime_rentree else: 0)" est à "sources/of/prime_rentree.yaml".
+
+le texte de "chaque membre : (if is_personne_a_charge_in_foyer_fiscal: contribution_du_membre_pour_prime_rentree_3 else: 0)" est à "sources/of/prime_rentree.yaml".
+
+le texte de "Prime de rentrée : un montant par personne à charge de moins de 18 ans, sous plafond de ressources" est à "sources/of/prime_rentree.yaml".
+
+règle age avec pour source "Âge de l'individu — la valeur par défaut du paquet, quand le cas n'en donne pas":
+l'âge d'un individu est un nombre N si
+    l'âge donné de l'individu est N
+    sinon l'individu est un individu
+    et N = 0.
+
+règle montant_prime_rentree avec pour source "Montant de la prime de rentrée par enfant à charge de moins de 18 ans":
+le montant prime rentrée est 400 si
+    la date de calcul est une date D
+    et 2024-08-01 <= D
+    et D <= 2025-07-31.
+
+règle montant_prime_rentree avec pour source "Montant de la prime de rentrée par enfant à charge de moins de 18 ans":
+le montant prime rentrée est 410 si
+    la date de calcul est une date D
+    et 2025-08-01 <= D.
+
+règle plafond_prime_rentree avec pour source "Plafond des ressources de l'année N-2 pour la prime de rentrée":
+le plafond prime rentrée est 30000 si
+    la date de calcul est une date D
+    et 2024-08-01 <= D.
+
+règle age_moins_de_18 avec pour source "chaque membre : age < 18":
+un individu remplit la condition âge moins de 18 si
+    l'âge de l'individu est un nombre N
+    et N < 18.
+
+règle contribution_du_membre_pour_prime_rentree avec pour source "chaque membre : at_period(revenu_activite, years_before(period, 2))":
+la contribution du membre pour prime rentrée d'un individu est un montant si
+    la période de calcul est une période
+    et une deuxième période est 2 années avant la période
+    et le revenu activité de l'individu pour la deuxième période est le montant.
+
+règle contribution_du_membre_pour_prime_rentree_2 avec pour source "chaque membre : (if is_declarant_in_foyer_fiscal: contribution_du_membre_pour_prime_rentree else: 0)":
+la contribution du membre pour prime rentrée 2 d'un individu est un montant M si
+    l'individu est declarant dans le foyer fiscal
+    et la contribution du membre pour prime rentrée de l'individu est M
+    sinon l'individu est un individu
+    et M = 0.
+
+règle contribution_du_membre_pour_prime_rentree_3 avec pour source "chaque membre : (if age_moins_de_18: montant_prime_rentree else: 0)":
+la contribution du membre pour prime rentrée 3 d'un individu est un montant M si
+    l'individu remplit la condition âge moins de 18
+    et le montant prime rentrée est M
+    sinon l'individu est un individu
+    et M = 0.
+
+règle contribution_du_membre_pour_prime_rentree_4 avec pour source "chaque membre : (if is_personne_a_charge_in_foyer_fiscal: contribution_du_membre_pour_prime_rentree_3 else: 0)":
+la contribution du membre pour prime rentrée 4 d'un individu est un montant M si
+    l'individu est personne à charge dans le foyer fiscal
+    et la contribution du membre pour prime rentrée 3 de l'individu est M
+    sinon l'individu est un individu
+    et M = 0.
+
+règle prime_rentree avec pour source "Prime de rentrée : un montant par personne à charge de moins de 18 ans, sous plafond de ressources":
+la prime rentrée d'un foyer fiscal est un montant M si
+    le foyer fiscal est un foyer_fiscal
+    et un nombre K est la somme de chaque N tel que
+        un individu est membre du foyer fiscal
+        et la contribution du membre pour prime rentrée 2 de l'individu est un montant N
+    et le plafond prime rentrée est un nombre P
+    et K <= P
+    et M est la somme de chaque Q tel que
+        un deuxième individu est membre du foyer fiscal
+        et la contribution du membre pour prime rentrée 4 du deuxième individu est un montant Q
+    sinon le foyer fiscal est un foyer_fiscal
+    et M = 0.
+
+% Le jumeau ne garde que les valeurs des paramètres du 2024-01-01 au 2025-12-31 : un cas daté d'un autre jour est refusé.
+il ne doit pas être vrai que
+    la date de calcul est une date D
+    et D < 2024-01-01.
+
+il ne doit pas être vrai que
+    la date de calcul est une date D
+    et 2025-12-31 < D.
+
+scénario Un_parent_seul_avec_un_enfant_à_charge_en_septembre_2024 est, comme indiqué dans "sources/of/prime_rentree.test.yaml" à cas 1:
+    foyer_fiscal_1 est un foyer_fiscal.
+    la date de calcul est 2024-09-01.
+    la période de calcul est 2024-09.
+    2022-09 est 2 années avant 2024-09.
+    individu_1 est un individu.
+    individu_1 est membre de foyer_fiscal_1.
+    le revenu activité d'individu_1 pour "2022" est 21000.
+    le revenu activité d'individu_1 pour 2022-09 est 21000.
+    l'âge donné d'individu_1 est 35.
+    individu_1 est declarant dans le foyer fiscal.
+    individu_2 est un individu.
+    individu_2 est membre de foyer_fiscal_1.
+    l'âge donné d'individu_2 est 9.
+    individu_2 est personne à charge dans le foyer fiscal.
+    q_prime_rentree attend les réponses ["la prime rentrée de foyer_fiscal_1 est 400"].
+
+scénario Un_couple_avec_deux_enfants_à_charge_dont_un_de_19_ans_en_septembre_2025 est, comme indiqué dans "sources/of/prime_rentree.test.yaml" à cas 2:
+    foyer_fiscal_1 est un foyer_fiscal.
+    la date de calcul est 2025-09-01.
+    la période de calcul est 2025-09.
+    2023-09 est 2 années avant 2025-09.
+    individu_1 est un individu.
+    individu_1 est membre de foyer_fiscal_1.
+    le revenu activité d'individu_1 pour "2023" est 18000.
+    le revenu activité d'individu_1 pour 2023-09 est 18000.
+    l'âge donné d'individu_1 est 41.
+    individu_1 est declarant dans le foyer fiscal.
+    individu_2 est un individu.
+    individu_2 est membre de foyer_fiscal_1.
+    le revenu activité d'individu_2 pour "2023" est 9000.
+    le revenu activité d'individu_2 pour 2023-09 est 9000.
+    l'âge donné d'individu_2 est 39.
+    individu_2 est declarant dans le foyer fiscal.
+    individu_3 est un individu.
+    individu_3 est membre de foyer_fiscal_1.
+    l'âge donné d'individu_3 est 12.
+    individu_3 est personne à charge dans le foyer fiscal.
+    individu_4 est un individu.
+    individu_4 est membre de foyer_fiscal_1.
+    l'âge donné d'individu_4 est 19.
+    individu_4 est personne à charge dans le foyer fiscal.
+    q_prime_rentree attend les réponses ["la prime rentrée de foyer_fiscal_1 est 410"].
+
+scénario Le_même_couple_au_dessus_du_plafond_en_septembre_2025 est, comme indiqué dans "sources/of/prime_rentree.test.yaml" à cas 3:
+    foyer_fiscal_1 est un foyer_fiscal.
+    la date de calcul est 2025-09-01.
+    la période de calcul est 2025-09.
+    2023-09 est 2 années avant 2025-09.
+    individu_1 est un individu.
+    individu_1 est membre de foyer_fiscal_1.
+    le revenu activité d'individu_1 pour "2023" est 24000.
+    le revenu activité d'individu_1 pour 2023-09 est 24000.
+    l'âge donné d'individu_1 est 41.
+    individu_1 est declarant dans le foyer fiscal.
+    individu_2 est un individu.
+    individu_2 est membre de foyer_fiscal_1.
+    le revenu activité d'individu_2 pour "2023" est 9000.
+    le revenu activité d'individu_2 pour 2023-09 est 9000.
+    l'âge donné d'individu_2 est 39.
+    individu_2 est declarant dans le foyer fiscal.
+    individu_3 est un individu.
+    individu_3 est membre de foyer_fiscal_1.
+    l'âge donné d'individu_3 est 12.
+    individu_3 est personne à charge dans le foyer fiscal.
+    individu_4 est un individu.
+    individu_4 est membre de foyer_fiscal_1.
+    l'âge donné d'individu_4 est 19.
+    individu_4 est personne à charge dans le foyer fiscal.
+    q_prime_rentree attend les réponses ["la prime rentrée de foyer_fiscal_1 est 0"].
+
+requête q_prime_rentree est:
+    la prime rentrée de quel foyer fiscal est quel montant.
+

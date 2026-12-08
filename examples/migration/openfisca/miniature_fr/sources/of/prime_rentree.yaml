@@ -1,0 +1,114 @@
+format: rulespec/v1
+module:
+  title: prime_rentree (an upload of openfisca-france)
+  summary: Variables of an upload of openfisca-france read by prime_rentree, written for the twin builder.
+  covers:
+  - '2024-01-01'
+  - '2025-12-31'
+rules:
+- name: member_of_foyer_fiscal
+  kind: data_relation
+  data_relation:
+    arity: 2
+    arguments:
+    - Individu
+    - FoyerFiscal
+- name: is_declarant_in_foyer_fiscal
+  kind: input
+  entity: Individu
+  dtype: Judgment
+  source: 'une personne qui a le rôle declarant dans le groupe foyer_fiscal (les listes declarants: des tests)'
+- name: is_personne_a_charge_in_foyer_fiscal
+  kind: input
+  entity: Individu
+  dtype: Judgment
+  source: 'une personne qui a le rôle personne_a_charge dans le groupe foyer_fiscal (les listes personnes_a_charge: des tests)'
+- name: revenu_activite
+  kind: input
+  by_period: true
+  entity: Individu
+  dtype: Money
+  source: Revenus d'activité de l'année
+- name: age
+  kind: derived
+  overridable: true
+  entity: Individu
+  dtype: Integer
+  period: Month
+  source: Âge de l'individu — la valeur par défaut du paquet, quand le cas n'en donne pas
+  versions:
+  - effective_from: '1900-01-01'
+    formula: '0'
+  memorable: true
+- name: montant_prime_rentree
+  kind: parameter
+  dtype: Decimal
+  source: Montant de la prime de rentrée par enfant à charge de moins de 18 ans
+  versions:
+  - effective_from: '2024-08-01'
+    formula: '400'
+    effective_to: '2025-07-31'
+  - effective_from: '2025-08-01'
+    formula: '410'
+- name: plafond_prime_rentree
+  kind: parameter
+  dtype: Decimal
+  source: Plafond des ressources de l'année N-2 pour la prime de rentrée
+  versions:
+  - effective_from: '2024-08-01'
+    formula: '30000'
+- name: age_moins_de_18
+  kind: derived
+  entity: Individu
+  dtype: Judgment
+  source: 'chaque membre : age < 18'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: age < 18
+  memorable: true
+- name: contribution_du_membre_pour_prime_rentree
+  kind: derived
+  entity: Individu
+  dtype: Money
+  source: 'chaque membre : at_period(revenu_activite, years_before(period, 2))'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: at_period(revenu_activite, years_before(period, 2))
+  memorable: true
+- name: contribution_du_membre_pour_prime_rentree_2
+  kind: derived
+  entity: Individu
+  dtype: Money
+  source: 'chaque membre : (if is_declarant_in_foyer_fiscal: contribution_du_membre_pour_prime_rentree else: 0)'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: '(if is_declarant_in_foyer_fiscal: contribution_du_membre_pour_prime_rentree else: 0)'
+  memorable: true
+- name: contribution_du_membre_pour_prime_rentree_3
+  kind: derived
+  entity: Individu
+  dtype: Money
+  source: 'chaque membre : (if age_moins_de_18: montant_prime_rentree else: 0)'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: '(if age_moins_de_18: montant_prime_rentree else: 0)'
+  memorable: true
+- name: contribution_du_membre_pour_prime_rentree_4
+  kind: derived
+  entity: Individu
+  dtype: Money
+  source: 'chaque membre : (if is_personne_a_charge_in_foyer_fiscal: contribution_du_membre_pour_prime_rentree_3 else: 0)'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: '(if is_personne_a_charge_in_foyer_fiscal: contribution_du_membre_pour_prime_rentree_3 else: 0)'
+  memorable: true
+- name: prime_rentree
+  kind: derived
+  entity: FoyerFiscal
+  dtype: Money
+  period: Month
+  source: 'Prime de rentrée : un montant par personne à charge de moins de 18 ans, sous plafond de ressources'
+  versions:
+  - effective_from: '1900-01-01'
+    formula: '(if (sum(member_of_foyer_fiscal.contribution_du_membre_pour_prime_rentree_2) <= plafond_prime_rentree): sum(member_of_foyer_fiscal.contribution_du_membre_pour_prime_rentree_4) else: 0)'
+  memorable: true
