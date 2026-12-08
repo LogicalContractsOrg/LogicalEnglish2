@@ -1,0 +1,56 @@
+% Bonus asilo nido, molto semplificato: soglie e importi introdotti dalla legge di bilancio 2020.
+% Programma del tutorial docs/user/tutorials/intro-it.md (Italiano Logico).
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+*un genitore* riceve *un importo* euro di bonus asilo nido per *un figlio*.
+*un genitore* ha a carico *un figlio*,
+*un figlio* frequenta l'asilo nido,
+*un genitore* dichiara un ISEE di *un importo*.
+
+la base di conoscenza bonus_asilo_nido include:
+
+un genitore riceve 3000 euro di bonus asilo nido per un figlio
+se il genitore ha a carico il figlio
+    e il figlio frequenta l'asilo nido
+    e il genitore dichiara un ISEE di un importo
+    e l'importo è inferiore o uguale a 25000.
+
+un genitore riceve 2500 euro di bonus asilo nido per un figlio
+se il genitore ha a carico il figlio
+    e il figlio frequenta l'asilo nido
+    e il genitore dichiara un ISEE di un importo
+    e l'importo è superiore a 25000
+    e l'importo è inferiore o uguale a 40000.
+
+un genitore riceve 1500 euro di bonus asilo nido per un figlio
+se il genitore ha a carico il figlio
+    e il figlio frequenta l'asilo nido
+    e il genitore dichiara un ISEE di un importo
+    e l'importo è superiore a 40000.
+
+interrogazione uno è:
+    quale genitore riceve quale importo euro di bonus asilo nido per quale figlio.
+
+scenario maria è:
+    Maria ha a carico Luca.
+    Luca frequenta l'asilo nido.
+    Maria dichiara un ISEE di 18.500,50.
+    uno attende risposte ["Maria riceve 3000 euro di bonus asilo nido per Luca"].
+
+scenario paolo è:
+    Paolo ha a carico Sara.
+    Sara frequenta l'asilo nido.
+    Paolo dichiara un ISEE di 32000.
+    uno attende risposte ["Paolo riceve 2500 euro di bonus asilo nido per Sara"].
+
+scenario chiara è:
+    Chiara ha a carico Nicola.
+    Nicola frequenta l'asilo nido.
+    Chiara dichiara un ISEE di 45000.
+    uno attende risposte ["Chiara riceve 1500 euro di bonus asilo nido per Nicola"].
+
+scenario senza_asilo è:
+    Chiara ha a carico Nicola.
+    Chiara dichiara un ISEE di 45000.
+    uno attende risposte [].
