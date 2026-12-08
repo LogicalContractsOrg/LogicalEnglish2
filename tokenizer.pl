@@ -53,7 +53,11 @@ tokenize(String, DecSep, ThouSep, Tokens) :-
 %   ("à le", "de le", "à les"), so that a template and a sentence match
 %   whichever way each is written.
 tokenize(String, DecSep, ThouSep, Lang, Tokens) :-
-    tokenize_codes(String, DecSep, ThouSep, Tokens0),
+    tokenize_codes(String, DecSep, ThouSep, TokensH),
+    (   Lang \== none
+    ->  join_hyphen_keywords(TokensH, Lang, Tokens0)
+    ;   Tokens0 = TokensH
+    ),
     (   Lang \== none,
         catch(le_i18n:language_param(Lang, elisions, Elisions), _, fail),
         catch(le_i18n:language_param(Lang, contractions, Contractions), _, fail),
@@ -80,6 +84,26 @@ tokenize(String, DecSep, ThouSep, Lang, Tokens) :-
         catch(le_i18n:language_param(Lang, sentence_capitals, true), _, fail)
     ->  sentence_capitals(Tokens3, Lang, start, Tokens)
     ;   Tokens = Tokens3
+    ).
+
+%!  join_hyphen_keywords(+Tokens0, +Lang, -Tokens) is det.
+%
+%   A keyword word written with a hyphen (Portuguese "torna-se",
+%   "verifica-se", French "peut-il", German "Prolog-Ereignisse") is read as
+%   three tokens: a word, the hyphen and a word. Where the three stand
+%   together with no space and make a word of one of Lang's keywords, they
+%   are that one word, so that the keyword is matched. Elsewhere a hyphen
+%   stays apart ("x-1", "ICD-10").
+join_hyphen_keywords([], _, []).
+join_hyphen_keywords([T|Ts], Lang, Out) :-
+    (   T = word(A, loc(S, E1)),
+        Ts = [punctuation(-, loc(E1, E2)), word(B, loc(E2, E))|Rest],
+        atomic_list_concat([A, '-', B], J),
+        downcase_atom(J, Jl),
+        catch(le_i18n:keyword_hyphen_word(Lang, Jl), _, fail)
+    ->  join_hyphen_keywords([word(J, loc(S, E))|Rest], Lang, Out)
+    ;   Out = [T|Out1],
+        join_hyphen_keywords(Ts, Lang, Out1)
     ).
 
 %!  dotted_dates(+Tokens0, -Tokens) is det.
@@ -266,13 +290,30 @@ elide_word(word(W, loc(S, E)), Ts, Els, Cons0, Out) :-
     ;   append(PCs, [39|RCs], Cs), PCs \== [],
         atom_codes(P0, PCs), downcase_atom(P0, P), memberchk(P-Full0, Els)
     ->  same_case(P0, Full0, Full), length(PCs, PL), M is S + PL + 1,
+        %  The full form may be a contraction (Italian "dell'anno": dell'
+        %  is dello, which is "di lo").
+        full_form_tokens(Full, S, M, Cons, FullTs),
         (   RCs == []
-        ->  Out = [word(Full, loc(S, M))|Out1]
-        ;   atom_codes(R, RCs), Out = [word(Full, loc(S, M)), word(R, loc(M, E))|Out1]
-        ),
-        elide(Ts, Els, Cons0, Out1)
+        ->  append(FullTs, Out1, Out),
+            elide(Ts, Els, Cons0, Out1)
+        ;   %  The word left after the elision may be a contraction itself
+            %  ("jusqu'au" is "jusque à le"): it is read as any other word.
+            atom_codes(R, RCs), append(FullTs, Out1, Out),
+            elide_word(word(R, loc(M, E)), Ts, Els, Cons0, Out1)
+        )
     ;   Out = [word(W, loc(S, E))|Out1],
         elide(Ts, Els, Cons0, Out1)
+    ).
+
+%   The tokens of the full form of an elision, which share its place in the
+%   text: the full form, or its words when it is a contraction.
+full_form_tokens(Full, S, E, Cons, Ts) :-
+    downcase_atom(Full, Fl),
+    (   memberchk(Fl-[F0|Rest], Cons)
+    ->  same_case(Full, F0, F), M is min(E, S + 1),
+        findall(word(X, loc(M, E)), member(X, Rest), RTs),
+        Ts = [word(F, loc(S, M))|RTs]
+    ;   Ts = [word(Full, loc(S, E))]
     ).
 
 number_or_date_token(number(_, _)).

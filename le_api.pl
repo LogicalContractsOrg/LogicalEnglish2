@@ -1906,24 +1906,33 @@ important_reason_failed(JSONWhy, Larger, Reason, Path) :-
 % list; subsequent conditions have their own (redundant) negation phrase stripped.
 % A trailing "…" marks that more failures were truncated.
 larger_reason_text(Nodes, Reason) :-
-    length(Nodes, Total),
-    ( Total > 3 -> length(Take, 3), append(Take, _, Nodes) ; Take = Nodes ),
-    Take = [First|Rest],
-    important_node_text(First, FirstText),
+    %  the same condition, failed in several places, is named once
+    maplist(important_node_text, Nodes, Texts0),
+    dedup_texts(Texts0, Texts),
+    length(Texts, Total),
+    ( Total > 3 -> length(Take, 3), append(Take, _, Texts) ; Take = Texts ),
+    Take = [FirstText|Rest],
     foldl(append_nor_phrase, Rest, FirstText, Joined),
     ( Total > 3 -> string_concat(Joined, ", …", Reason) ; Reason = Joined ).
 
-% append_nor_phrase(+Node, +Acc, -Out): Acc followed by ", nor that <positive
-% form>", where the positive form is the node's reason with the leading negation
-% phrase stripped (the shared "it is not the case that" already opens the list).
+%   Texts without repetitions, in their first order.
+dedup_texts([], []).
+dedup_texts([T|Ts], [T|Out]) :-
+    exclude(==(T), Ts, Ts1),
+    dedup_texts(Ts1, Out).
+
+% append_nor_phrase(+Text, +Acc, -Out): Acc followed by ", nor that <positive
+% form>" (messages.csv, `nor_that`, in the program's language), where the
+% positive form is the reason with the leading negation phrase stripped (the
+% shared "it is not the case that" already opens the list).
 % A reason that is not a negation (a failed "it is not the case that X" reads as X)
 % cannot join that list without being negated by it: it follows after "; " as it is.
-append_nor_phrase(Node, Acc, Out) :-
-    important_node_text(Node, T),
+append_nor_phrase(T, Acc, Out) :-
     strip_naf_prefix(T, S),
     strip_naf_prefix(Acc, AccS),
     (   S \== T, AccS \== Acc
-    ->  format(string(Out), "~w, nor that ~w", [Acc, S])
+    ->  le_i18n:le_msg(nor_that, [before-Acc, condition-S], Out0),
+        atom_string(Out0, Out)
     ;   format(string(Out), "~w; ~w", [Acc, T])
     ).
 

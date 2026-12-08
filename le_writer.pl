@@ -379,12 +379,18 @@ elide_text(Lang, Text0, Text) :-
     (   catch(le_i18n:language_param(Lang, elisions, Els), _, fail),
         catch(le_i18n:language_param(Lang, contractions, Cons), _, fail),
         ( Els \== [] ; Cons \== [] )
-    ->  true,
+    ->  %  A contraction with an indefinite article is read, not written:
+        %  Portuguese "num" (em um) is the usage of Portugal only.
+        exclude(indefinite_contraction(Lang), Cons, Cons1),
         split_string(Text0, "\"", "", Parts0),
-        elide_parts(Parts0, outside, Els, Cons, Parts),
+        elide_parts(Parts0, outside, Els, Cons1, Parts),
         atomic_list_concat(Parts, '"', A), atom_string(A, Text)
     ;   Text = Text0
     ).
+
+indefinite_contraction(Lang, _-[_, B]) :-
+    le_i18n:class_member(Lang, article, B),
+    \+ le_i18n:class_member(Lang, definite_article, B).
 
 elide_parts([], _, _, _, []).
 elide_parts([P0|Ps0], Where, Els, Cons, [P|Ps]) :-
@@ -414,18 +420,22 @@ elide_list([W1, W2|Ws0], Els, Cons, [CS, W2|Ws]) :-   % an 2021-10-09 → am 202
     once(le_i18n:value_contraction(Lang, Short, A)), !,
     cased(W1, Short, CS),
     elide_list(Ws0, Els, Cons, Ws).
-elide_list([W1, W2|Ws0], Els, Cons, [CS|Ws]) :-       % à le marché → au marché, si il → s'il
+elide_list([W1, W2|Ws0], Els, Cons, Ws) :-            % à le marché → au marché, si il → s'il
     \+ variable_word(W1), \+ variable_word(W2), \+ capital_word(W2),
     lower_atom(W1, A), lower_atom(W2, B),
     member(C-[A, B], Cons),
     (   Els == [] -> true                               % Portuguese: "de o" is always "do"
+    ;   contracts_first(Els, Cons) -> true              % Italian: "a gli amici" is "agli amici"
     ;   vowel_start(W2) -> true                         % (s'il: the second word is the vowel)
     ;   sub_atom(B, _, 1, 0, s) -> true                 % (aux: before any word)
     ;   Ws0 = [W3|_], consonant_start(W3)               % (au, du: before a consonant, not h)
     ),
     !,
     cased(W1, C, CS),
-    elide_list(Ws0, Els, Cons, Ws).
+    (   contracts_first(Els, Cons)                      % then elides: "dello anno" → "dell'anno"
+    ->  elide_list([CS|Ws0], Els, Cons, Ws)
+    ;   Ws = [CS|Ws1], elide_list(Ws0, Els, Cons, Ws1)
+    ).
 elide_list([W1, W2|Ws0], Els, Cons, Ws) :-             % de une → d'une, la autre → l'autre
     \+ variable_word(W1),
     lower_atom(W1, A), elidable(A, Els, Short), vowel_start(W2), !,
@@ -436,6 +446,13 @@ elide_list([W|Ws0], Els, Cons, [W|Ws]) :- !, elide_list(Ws0, Els, Cons, Ws).
 elide_list([], _, _, []).
 
 lower_atom(W, A) :- string_lower(W, L), atom_string(A, L).
+
+%   A language whose contractions are themselves elided (Italian: dell' is
+%   dello, which is "di lo") writes a contraction before any word, and then
+%   elides it before a vowel ("di lo anno" → "dello anno" → "dell'anno").
+%   French elides the second word instead ("à le autre" → "à l'autre").
+contracts_first(Els, Cons) :-
+    member(_-Full, Els), memberchk(Full-_, Cons), !.
 
 %   A variable the writer named (NE, LE, DE): capitals only, two letters or
 %   more. Elided as a word, `et NE est` became `et N'est`, and the rule read

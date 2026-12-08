@@ -715,6 +715,26 @@ missing_template(KB, issue(missing_template, Description, Fix, Start, End)) :-
     ;   tokens_to_template_hypothesis(Tokens, Hypothesis)
     ),
     format(atom(Fix), "~w.", [Hypothesis]).
+%   A fact of a scenario that matched only the built-in "is" of two values
+%   ("Dora è nata all'Aquila." with a template `è nata in *un luogo*`: the
+%   person "is" the value "nata a lo Aquila"). A built-in is never read from
+%   the facts, so the fact was lost with no message.
+missing_template(KB, issue(missing_template, Description, Fix, Start, End)) :-
+    current_predicate(KB:scenario/2),
+    KB:scenario(_, Terms),
+    member(fact_with_source(le_is(A, B), Start, End), Terms),
+    atomic(A), atomic(B), \+ number(B),
+    le_kbs:copula_render_word(Cop),
+    atomic_list_concat([A, Cop, B], ' ', Text),
+    split_string(Text, " ", " ", Ws0), exclude(==(""), Ws0, Ws1),
+    maplist([S, word(W, loc(0, 0))]>>atom_string(W, S), Ws1, Tokens),
+    le_grammar:reconstruct_name(Tokens, Name),
+    le_i18n:le_msg(missing_template_desc, [name-Name], Description),
+    (   program_argument_types(KB, Types), Types \== []
+    ->  typed_template_hypothesis(Tokens, Types, Hypothesis)
+    ;   tokens_to_template_hypothesis(Tokens, Hypothesis)
+    ),
+    format(atom(Fix), "~w.", [Hypothesis]).
 
 %!  typed_template_hypothesis(+Tokens, +Types, -Hypothesis) is det.
 %

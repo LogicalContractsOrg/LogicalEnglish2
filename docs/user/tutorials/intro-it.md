@@ -192,8 +192,8 @@ questo programma i fatti stanno negli scenari:
 
 `John`, `Alice` e `il Regno Unito` sono **costanti**, cioè nomi di cose
 precise. Le date si scrivono sempre con l'anno davanti: `2021-10-09` è il 9
-ottobre 2021. Nota `in il Regno Unito`, scritto senza la preposizione
-articolata `nel`: il perché è nella sezione 9.
+ottobre 2021. Il programma scrive `in il Regno Unito` invece di `nel Regno
+Unito`: le due forme sono la stessa frase, come spiega la sezione 9.
 
 ### Le regole
 
@@ -286,7 +286,7 @@ spiegazione è un albero, con la risposta in cima e sotto le quattro condizioni
 della regola che si sono verificate:
 
 - *John acquisisce la cittadinanza britannica in 2021-10-09*
-  - *John nasce in il Regno Unito in 2021-10-09*
+  - *John nasce nel Regno Unito in 2021-10-09*
   - *2021-10-09 è posteriore alla data di riferimento*
   - *Alice è la madre di John*
   - *Alice è cittadina britannica in 2021-10-09*
@@ -312,7 +312,7 @@ stabilirlo, e John acquisisce la cittadinanza perché il padre è residente nel
 Regno Unito:
 
 - *John acquisisce la cittadinanza britannica in 2021-10-09*
-  - *John nasce in il Regno Unito in 2021-10-09*
+  - *John nasce nel Regno Unito in 2021-10-09*
   - *2021-10-09 è posteriore alla data di riferimento*
   - *Harry è il padre di John*
     - *Harry dice che Harry è il padre di John*
@@ -537,33 +537,30 @@ batteria di prove del sistema.
 L'Italiano Logico legge l'italiano con alcuni limiti che conviene conoscere
 dall'inizio.
 
-**Le elisioni.** Il sistema scioglie gli apostrofi più comuni prima di leggere
-una frase: `l'` diventa `lo`, `un'` diventa `una`, `d'` diventa `di`, e
-`dell'`, `all'`, `dall'`, `nell'`, `sull'` diventano `dello`, `allo`,
-`dallo`, `nello`, `sullo`; `quest'`, `quell'` e `c'` diventano `questa`,
-`quello` e `ci`. Le due forme sono quindi la stessa frase: si può scrivere
-`l'importo` o `lo importo`, `un'altra persona` o `una altra persona`, e un
-modello con `all'asilo nido` accetta anche un fatto scritto
-`allo asilo nido`. Risposte e spiegazioni mostrano di nuovo la forma con
-l'apostrofo.
+**Le elisioni e le preposizioni articolate.** Il sistema scioglie gli
+apostrofi e le preposizioni articolate prima di leggere una frase. `l'`
+diventa `lo`, `un'` diventa `una`, `d'` diventa `di`; `quest'`, `quell'` e
+`c'` diventano `questa`, `quello` e `ci`. `nel` diventa `in il`, `della`
+diventa `di la`, `agli` diventa `a gli`, e così le altre forme di `a`, `da`,
+`di`, `in` e `su` con `il`, `lo`, `la`, `i`, `gli` e `le`. Con l'apostrofo
+le due cose si sommano: `dell'anno` diventa `di lo anno` e `all'Aquila`
+diventa `a lo Aquila`.
 
-**Le preposizioni articolate.** `nel`, `del`, `al`, `dal`, `sul` e le altre
-non vengono sciolte: per il sistema `nel` è una parola a sé, non `in il`. Va
-bene finché la preposizione articolata sta tra le parole fisse di un modello,
-come in `*una persona* è residente nel Regno Unito in *una data*`. Diventa un
-problema quando la preposizione sta in un modello e l'articolo appartiene al
-nome che riempie lo spazio. Il modello `*una persona* nasce in *un luogo* in
-*una data*` ha la preposizione `in` prima dello spazio del luogo, e la
-costante è `il Regno Unito`; perciò un fatto deve dire
-`Marco nasce in il Regno Unito in 2023-05-02`. Il fatto
-`Marco nasce nel Regno Unito in 2023-05-02` non corrisponde al modello: il
-sistema lo segnala con un messaggio che comincia con `Manca un modello per`,
-e lo scenario resta senza quel fatto. Lo stesso accade con `all'` davanti a
-un nome proprio (`nasce all'Aquila`), e in quel caso il sistema non sempre lo
-segnala: un test con la risposta attesa è il modo più sicuro per accorgersene.
-Per evitare il problema, scegli parole fisse che non chiedano un articolo
-davanti allo spazio (`nasce a *un luogo*` con la costante `Londra`), oppure
-accetta la forma sciolta `in il`.
+Le due forme sono quindi la stessa frase. Si può scrivere `l'importo` o
+`lo importo`, `nel Regno Unito` o `in il Regno Unito`. Un modello che dice
+`*una persona* nasce in *un luogo* in *una data*` accetta il fatto
+`Marco nasce nel Regno Unito in 2023-05-02`, e la costante è
+`il Regno Unito`. Una regola può scrivere `nel Regno Unito` e uno scenario
+`in il Regno Unito`, o il contrario. Risposte e spiegazioni mostrano di nuovo
+la forma breve: *John nasce nel Regno Unito in 2021-10-09*.
+
+La preposizione resta però quella scritta. `Dora è nata all'Aquila` è
+`Dora è nata a lo Aquila`, e non corrisponde al modello
+`*una persona* è nata in *un luogo*`, che chiede `in`. Il sistema segnala un
+fatto così con un messaggio che comincia con `Manca un modello per`, e lo
+scenario resta senza quel fatto. Per evitarlo, scrivi un modello per ogni
+preposizione che userai, oppure scegli parole fisse che non chiedano un
+articolo davanti allo spazio (`nasce a *un luogo*` con la costante `Londra`).
 
 **Le date.** Le date si scrivono sempre con l'anno davanti, `2026-12-08`.
 `in 2021-10-09` non è un italiano elegante; un modello può dire

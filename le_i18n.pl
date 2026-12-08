@@ -632,6 +632,24 @@ keyword_first_word(Lang, Word) :-
     ),
     memberchk(Word, Words).
 
+%!  keyword_hyphen_word(+Lang, +Word) is semidet.
+%
+%   Word (in small letters) is a word with a hyphen in a keyword of Lang:
+%   Portuguese "torna-se", "verifica-se". The tokenizer reads such a word as
+%   one word, not as a word, a hyphen and a word (tokenizer.pl,
+%   join_hyphen_keywords/3).
+:- dynamic kw_hyphen_word_cache/2.
+keyword_hyphen_word(Lang, Word) :-
+    (   kw_hyphen_word_cache(Lang, Words)
+    ->  true
+    ;   findall(Wl, ( kw_syn(Lang, Category, _, Ws), Category \== notice,
+                      member(W, Ws), atom(W), sub_atom(W, _, _, _, '-'),
+                      downcase_atom(W, Wl) ), Ws0),
+        sort(Ws0, Words),
+        assertz(kw_hyphen_word_cache(Lang, Words))
+    ),
+    memberchk(Word, Words).
+
 %!  value_contraction(+Lang, ?Short, ?First) is nondet.
 %
 %   In a language that writes a short form before a number or a date
@@ -764,8 +782,10 @@ expand_word(Els, Cons, W, Out0, Out) :-
     ->  append(Full, Out, Out0)
     ;   sub_atom(W, B, 1, After, '\''), B > 0, sub_atom(W, 0, B, _, P0),
         downcase_atom(P0, P), memberchk(P-Full, Els)
-    ->  (   After =:= 0 -> Out0 = [Full|Out]
-        ;   sub_atom(W, _, After, 0, R), Out0 = [Full, R|Out]
+    ->  (   memberchk(Full-FullWs, Cons) -> true ; FullWs = [Full] ),   % dell' = dello = di lo
+        (   After =:= 0 -> append(FullWs, Out, Out0)
+        ;   sub_atom(W, _, After, 0, R), append(FullWs, Out1, Out0),
+            expand_word(Els, Cons, R, Out1, Out)                         % jusqu'au = jusque à le
         )
     ;   Out0 = [W|Out]
     ).

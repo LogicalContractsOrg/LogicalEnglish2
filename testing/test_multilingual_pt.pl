@@ -4,6 +4,8 @@
 :- use_module('../le_kbs').
 :- use_module('../le_i18n').
 :- use_module('../tokenizer').
+:- use_module('../le_lps').
+:- use_module('../le_api').
 
 :- begin_tests(multilingual_pt).
 
@@ -130,3 +132,74 @@ test(language_flag_reset_after_suite) :-
     le_i18n:set_le_language(default).
 
 :- end_tests(multilingual_es_fr_it).
+
+% --- Five gaps found while writing the LPS examples in pt/es/fr/it (2026-12-08) --
+:- begin_tests(multilingual_gaps).
+
+words_of(Lang, S, Ws) :-
+    tokenizer:tokenize(S, ',', '.', Lang, Ts),
+    findall(W, member(word(W, _), Ts), Ws).
+
+%   A keyword word with a hyphen is one word ("torna-se"); a hyphen elsewhere
+%   stays apart.
+test(pt_hyphen_keyword) :-
+    words_of(pt, "um número torna-se número + quantia", Ws),
+    Ws == [um, número, 'torna-se', número, quantia],
+    tokenizer:tokenize("x-1 ICD-10", ',', '.', pt, Ts),
+    memberchk(punctuation(-, _), Ts).
+
+test(de_hyphen_keyword) :-
+    words_of(de, "die Prolog-Ereignisse sind", Ws),
+    Ws == [die, 'Prolog-Ereignisse', sind].
+
+%   Portugal's "num" is "em um"; "até ao segundo momento" names a time.
+test(pt_num_and_ate_ao, [nondet]) :-
+    words_of(pt, "num primeiro momento", Ws),
+    Ws == [em, um, primeiro, momento],
+    tokenizer:tokenize("ao segundo momento", ',', '.', pt, Ts0),
+    exclude([T]>>(T = indent(_, _)), Ts0, Ts),
+    le_i18n:with_le_language(pt, le_lps:time_term(Ts, [], VM, T)),
+    VM = [Name-V], Name == 'segundo momento', V == T.
+
+test(es_primer_tercer) :-
+    le_i18n:with_le_language(es, (
+        le_i18n:class_member(qualifier, primer),
+        le_i18n:class_member(qualifier, tercer) )).
+
+%   The word left after an elision may be a contraction: jusqu'au.
+test(fr_jusquau) :-
+    words_of(fr, "jusqu'au moment", Ws),
+    Ws == [jusque, à, le, moment].
+
+%   Italian contractions, also after an elision; written back short.
+test(it_contractions) :-
+    words_of(it, "nel Regno Unito dell'anno agli amici", Ws),
+    Ws == [in, il, 'Regno', 'Unito', di, lo, anno, a, gli, amici],
+    le_writer:elide_text(it, "in il Regno Unito di lo anno a gli amici di la casa", T),
+    T == "nel Regno Unito dell'anno agli amici della casa".
+
+test(fr_writer_unchanged) :-
+    le_writer:elide_text(fr, "à le autre à le marché si il", T),
+    T == "à l'autre au marché s'il".
+
+%   A scenario fact that matches no template, only the built-in "è", is
+%   reported.
+test(it_unmatched_fact_reported, [nondet]) :-
+    le_kbs:load_text("il linguaggio obiettivo è: prolog.\n\ni modelli sono:\n*una persona* è nata in *un luogo*.\n\nla base di conoscenza k include:\n\nuna persona è nata in Italia se la persona è nata in Roma.\n\nscenario uno è:\n    Dora è nata all'Aquila.\n    Eva è nata nel Lazio.\n", M),
+    once(M:le_issue(_, missing_template, D, _, _, _)),
+    sub_atom(D, _, _, _, 'Dora'),
+    M:scenario(uno, Terms),
+    memberchk(fact_with_source(è_nata_in('Eva', 'il Lazio'), _, _), Terms).
+
+%   "nor that" and the name of a number in the program's language.
+test(it_nor_that_and_type_name) :-
+    le_i18n:with_le_language(it, (
+        le_api:append_nor_phrase("non è il caso che b", "non è il caso che a", O),
+        le_writer:writer_word(type_number, N) )),
+    O == "non è il caso che a, né che b",
+    N == numero.
+
+test(reset_language) :-
+    le_i18n:set_le_language(default).
+
+:- end_tests(multilingual_gaps).

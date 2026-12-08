@@ -543,6 +543,14 @@ time_term(Tokens, VMIn, VMOut, Var) :-
 	time_noun(Head),
 	le_grammar:extract_var_name(Words, Name),
 	le_grammar:unify_with_vmap(Name, Var, VMIn, VMOut, true).
+%   A time after the first word of a contraction (languages.csv,
+%   `contractions`): Portuguese "até ao segundo momento" is read "até a o
+%   segundo momento", and the time is "o segundo momento". The two words of
+%   a contraction stand with no space between them, which no two words
+%   written apart do.
+time_term([word(_, loc(_, M)), word(W, loc(M, E))|Rest], VMIn, VMOut, Var) :-
+	Rest \== [],
+	time_term([word(W, loc(M, E))|Rest], VMIn, VMOut, Var).
 
 word_of(word(W, _), W).
 

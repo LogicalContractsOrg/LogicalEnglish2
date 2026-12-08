@@ -3053,7 +3053,12 @@ fill_variable_name(NTs, V, Name) :-
     (   atom(Type)
     ->  % in the program's language: "a date", "une date"; the system
         % templates' type `any` is "a thing", "une chose"
-        ( Type == any, le_writer:writer_word(type_thing, Noun) -> true ; Noun = Type ),
+        %  (and number, date, list: i18n/writer_words.csv, `type_<name>`)
+        (   Type == any, le_writer:writer_word(type_thing, Noun) -> true
+        ;   memberchk(Type, [number, date, list]), atom_concat(type_, Type, Key),
+            le_writer:writer_word(Key, Noun) -> true
+        ;   Noun = Type
+        ),
         le_writer:article_for(Noun, Noun, Art),
         format(atom(Name), "~w ~w", [Art, Noun])
     ;   Name = 'a variable'
@@ -3793,9 +3798,11 @@ unelide_word(Els, Cons, W, Out0, Out) :-
     ->  maplist([X, Y]>>atom_string(X, Y), Ws, Ss), append(Ss, Out, Out0)
     ;   sub_atom(A, B, 1, After, '\''), B > 0,
         sub_atom(A, 0, B, _, P0), downcase_atom(P0, P), memberchk(P-Full, Els)
-    ->  atom_string(Full, FS),
-        (   After =:= 0 -> Out0 = [FS|Out]
-        ;   sub_atom(A, _, After, 0, R), atom_string(R, RS), Out0 = [FS, RS|Out]
+    ->  (   memberchk(Full-FullWs, Cons) -> true ; FullWs = [Full] ),   % dell' = dello = di lo
+        maplist([X, Y]>>atom_string(X, Y), FullWs, FSs),
+        (   After =:= 0 -> append(FSs, Out, Out0)
+        ;   sub_atom(A, _, After, 0, R), atom_string(R, RS), append(FSs, Out1, Out0),
+            unelide_word(Els, Cons, RS, Out1, Out)                       % jusqu'au = jusque à le
         )
     ;   Out0 = [W|Out]
     ).
