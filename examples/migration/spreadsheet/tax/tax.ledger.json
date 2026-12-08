@@ -1,0 +1,102 @@
+{
+  "counts": {"approximated":2,"encoded":5,"residue":0},
+  "entries": [
+    {
+      "element":"Calc!B1",
+      "in_program":"the income is *a number*",
+      "kind":"input",
+      "mapping":"a cell the user fills in",
+      "note":"unlocked on a protected sheet",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Calc!B4",
+      "in_program":"the answer to is taxpayer resident is *a text*",
+      "kind":"input",
+      "mapping":"a cell the user fills in",
+      "note":"has a list of allowed values",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Brackets A2 to B4",
+      "in_program":"rate",
+      "kind":"table",
+      "mapping":"3 rows, with first match",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Calc!B2",
+      "in_program":"the rate is *a number*",
+      "kind":"formula",
+      "mapping":"=VLOOKUP(B1,Brackets!A2:B4,2,TRUE)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Calc!B3",
+      "in_program":"the tax is *a number*",
+      "kind":"formula",
+      "mapping":"=IF(B1<12000,0,ROUND(B1*B2,2))",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Calc!B5",
+      "in_program":"the tax due is *a value*",
+      "kind":"formula",
+      "mapping":"=IF(B4=\"y\",B3,\"not resident\")",
+      "note":"text compared as LE compares it: exactly (Excel ignores the case of letters)",
+      "verdict":"approximated"
+    },
+    {
+      "element":"Calc!B6",
+      "in_program":"the surcharge is *a number*",
+      "kind":"formula",
+      "mapping":"=IF(OR(B1>100000,B4=\"n\"),250,0)+0",
+      "note":"the text IF(OR(B1>100000,B4=\"n\"),\"$250.00\",0)+0 in the file is read as the number it stands for (Excel reads it so in arithmetic)",
+      "verdict":"approximated"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":24,
+    "tests": [
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_1"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_1"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_10"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_10"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_11"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_11"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_12"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_12"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_2"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_2"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_3"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_3"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_4"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_4"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_5"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_5"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_6"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_6"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_7"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_7"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_8"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_8"},
+      {"detail":"","query":"q_tax_due","result":"pass","scenario":"case_9"},
+      {"detail":"","query":"q_surcharge","result":"pass","scenario":"case_9"}
+    ]
+  },
+  "meta": {
+    "artifacts": ["tax.xlsx" ],
+    "date":"2026-12-08",
+    "licence":"as the workbook's publisher states",
+    "program":"tax",
+    "source":"Spreadsheet (Excel)",
+    "translator":"LE2 migration/spreadsheet"
+  },
+  "pending_expectations":0,
+  "source_tests":13
+}

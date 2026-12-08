@@ -1,0 +1,39 @@
+% The test workbook sources/tax.xlsx asked as a service, without translating
+% it: the draft at the end of tax.le, copied out of its comment, with the
+% templates reworded. Running it needs Node and the sheet engine's packages
+% (npm ci in services/sheet); without them the workbook's answers are unknown.
+
+the target language is: prolog.
+
+the knowledge base tax service includes these services:
+    workbook at sheet:sources/tax.xlsx as a calculator.
+
+the templates are:
+    the tax due on an income of *a number* when the answer to resident is *a text* is *a value*; via service workbook.
+    the income of *a person* is *a number*.
+    the answer of *a person* to resident is *a text*.
+    the tax due of *a person* is *a value*.
+
+the cells of service workbook are:
+    the sheet is "Calc".
+    the tax due on an income of "B1" when the answer to resident is "B4" is "B5".
+
+the knowledge base tax service includes:
+
+the tax due of a person is a value
+    if the income of the person is a number
+    and the answer of the person to resident is a text
+    and the tax due on an income of the number when the answer to resident is the text is the value.
+
+scenario ann is:
+    the income of Ann is 42001.
+    the answer of Ann to resident is "y".
+    q expects answers ["the tax due of Ann is 8400.2"].
+
+scenario bob is:
+    the income of Bob is 19876.
+    the answer of Bob to resident is "n".
+    q expects answers ["the tax due of Bob is not resident"].
+
+query q is:
+    the tax due of which person is which value.

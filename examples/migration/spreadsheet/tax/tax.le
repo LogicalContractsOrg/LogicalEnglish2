@@ -1,0 +1,171 @@
+% The workbook tax.xlsx (sheets: Calc, Brackets) as Logical English: 2 inputs, 2 outputs.
+% Each formula is a rule; each output has a query; the scenarios expect the values the workbook itself computes (as saved by Excel, and cases computed by the sheet engine).
+% Translated by LE2 migration/spreadsheet (the design notes Excel.md §7.2).
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the income is *a number*; scenario element.
+    the answer to is taxpayer resident is *a text*; scenario element.
+    the rate is *a number*; memorable.
+    the tax is *a number*; memorable.
+    the tax due is *a value*; memorable.
+    the surcharge is *a number*; memorable.
+    the rate for *a key* is *a value* under table rate.
+
+the table rate is, with first match, with provenance "tax.xlsx" at Brackets A2 to B4:
+    row | key                  | value
+    r1  | >= 0 and < 12000     | 0
+    r2  | >= 12000 and < 50000 | 0.2
+    r3  | >= 50000             | 0.4
+
+the knowledge base tax includes:
+
+% Calc!B2: =VLOOKUP(B1,Brackets!A2:B4,2,TRUE)
+the rate is a number if
+    the income is a second number
+    and the rate for the second number is the number under table rate.
+
+% Calc!B3: =IF(B1<12000,0,ROUND(B1*B2,2))
+the tax is a number N if
+    the income is a number M
+    and M < 12000
+        and N is equal to 0
+        otherwise the income is a number K
+        and the rate is a number P
+        and N = round(K * P * 100 * (1 + 0.000000000001)) / 100.
+
+% Calc!B5: =IF(B4="y",B3,"not resident")
+the tax due is a value if
+    the answer to is taxpayer resident is a text
+    and "y" is equal to the text
+        and the tax is the value
+        otherwise the value is equal to "not resident".
+
+% Calc!B6: =IF(OR(B1>100000,B4="n"),250,0)+0 (in the file: =IF(OR(B1>100000,B4="n"),"$250.00",0)+0)
+the surcharge is a number N if
+    the income is a number M
+    and the answer to is taxpayer resident is a text
+    and a thing T is equal to 250
+        and it is not the case that
+            it is not the case that M > 100000
+            and it is not the case that "n" is equal to the text
+        otherwise a thing T is equal to 0
+    and N = T + 0.
+
+scenario as_saved is, as stated in "tax.xlsx" at the values saved in the file:
+    the income is 42000.
+    the answer to is taxpayer resident is "y".
+
+scenario case_1 is, as stated in "tax.xlsx" at a case the sheet computed case_1:
+    the income is 19876.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_10 is, as stated in "tax.xlsx" at a case the sheet computed case_10:
+    the income is 49999.
+    the answer to is taxpayer resident is "y".
+    q_tax_due expects answers ["the tax due is 9999.8"].
+    q_surcharge expects answers ["the surcharge is 0"].
+
+scenario case_11 is, as stated in "tax.xlsx" at a case the sheet computed case_11:
+    the income is 7395.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_12 is, as stated in "tax.xlsx" at a case the sheet computed case_12:
+    the income is 7342.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_2 is, as stated in "tax.xlsx" at a case the sheet computed case_2:
+    the income is 100001.
+    the answer to is taxpayer resident is "y".
+    q_tax_due expects answers ["the tax due is 40000.4"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_3 is, as stated in "tax.xlsx" at a case the sheet computed case_3:
+    the income is 12001.
+    the answer to is taxpayer resident is "y".
+    q_tax_due expects answers ["the tax due is 2400.2"].
+    q_surcharge expects answers ["the surcharge is 0"].
+
+scenario case_4 is, as stated in "tax.xlsx" at a case the sheet computed case_4:
+    the income is 12001.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_5 is, as stated in "tax.xlsx" at a case the sheet computed case_5:
+    the income is 41999.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_6 is, as stated in "tax.xlsx" at a case the sheet computed case_6:
+    the income is 42001.
+    the answer to is taxpayer resident is "y".
+    q_tax_due expects answers ["the tax due is 8400.2"].
+    q_surcharge expects answers ["the surcharge is 0"].
+
+scenario case_7 is, as stated in "tax.xlsx" at a case the sheet computed case_7:
+    the income is 21652.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_8 is, as stated in "tax.xlsx" at a case the sheet computed case_8:
+    the income is 49587.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+scenario case_9 is, as stated in "tax.xlsx" at a case the sheet computed case_9:
+    the income is 9956.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
+
+query q_tax_due is:
+    the tax due is which value.
+
+query q_surcharge is:
+    the surcharge is which number.
+
+
+% ASKING THE WORKBOOK ITSELF. Instead of this translation, a program can ask
+% the workbook (sources/tax.xlsx) for its answers: declare it as a service,
+% give a template to each answer it needs, and say which cells answer the
+% template (Logical English 2, docs/user/integrations/spreadsheets.md). A
+% draft, to copy out of the comment, keeping the answers needed and rewording
+% them:
+%
+%   the knowledge base tax service includes these services:
+%       workbook at sheet:sources/tax.xlsx as a calculator.
+%
+%   the templates are:
+%       the tax due for income *a number* and taxpayer resident *a text* is *a number*; via service workbook.
+%       the surcharge for income *a number* and taxpayer resident *a text* is *a number*; via service workbook.
+%
+%   the cells of service workbook are:
+%       the sheet is "Calc".
+%       the tax due for income "B1" and taxpayer resident "B4" is "B5".
+%       the surcharge for income "B1" and taxpayer resident "B4" is "B6".
+%
+%   The cells the import read as inputs:
+%       "B1" income
+%       "B4" taxpayer resident
+%   and as answers:
+%       "B5" tax due
+%       "B6" surcharge

@@ -11,7 +11,8 @@ the spreadsheet engine (`services/sheet`: Formualizer, an open-source engine,
 not Microsoft Excel). The ledger beside each twin lists every formula, table
 and input, translated directly, approximated, or left as residue.
 
-Only workbooks in the public domain are published here. The pilots made
+Only workbooks that may be published are here: one in the public domain, and
+the translator's own test workbook. The pilots made
 from workbooks that state no licence for reuse are not published: the
 translator writes their twins into a private place (`migration/README.md`).
 
@@ -28,6 +29,13 @@ translator writes their twins into a private place (`migration/README.md`).
   "Pt 3 MLR and Rebate Calculation"), and the cells they read. The
   translator option `outputs([...])` makes it. It loads in about a second;
   the twin of the whole workbook, above, takes minutes to load.
+- [A small tax calculator](tax/tax.le) — the twin of the translator's test
+  workbook (`migration/spreadsheet/testdata/tax.xlsx`): an income band
+  looked up in a table, a tax, a tax due and a surcharge; 24 of 24 values
+  reproduced. [`tax_service.le`](tax/tax_service.le) asks the same workbook
+  for the tax due instead of translating it. Both are the example of
+  `docs/user/integrations/spreadsheets.md`; the workbook is ours, under the
+  Apache License 2.0.
 
 ## Where the workbook comes from
 

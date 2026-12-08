@@ -1,61 +1,88 @@
 # Spreadsheets and Logical English
 
-*Kind: integration guide · Audience: users · Status: current (2026-10-13)*
+*Kind: migration guide · Audience: analysts who build and maintain Excel workbooks · Status: current (checked 2026-12-08)*
 
-Many rules are in spreadsheets. For example, a tax office publishes a calculator, a
-legal aid group publishes a benefit worksheet, and a court publishes a child support
-form. Each of these spreadsheets is a Microsoft Excel workbook. A workbook is a file of cells.
-In some cells, a person types a number. Other cells contain a **formula**. A formula
-is a small calculation that finds a value from other cells, for example
-`=IF(B27<=B31,"PASSED","FAILED")`.
-
-Logical English (LE) can use such a workbook in two ways:
-
-- **Open the workbook.** **File ▸ Open…** (or **File ▸ Import from Another
-  System…**) accepts an Excel workbook (a file that ends in `.xlsx` or `.xlsm`). LE
-  then writes the workbook as an LE program. Each formula becomes a rule. Each table
-  where the formulas look up values becomes a decision table. Each cell where a
-  person types a value becomes a fact that a scenario states. (A scenario is a set
-  of facts about one case.) LE calls the result the *twin* of the workbook. The twin
-  has scenarios, and the expected answers of these scenarios come from the workbook.
-  These answers are the values that the workbook itself calculates.
-- **Ask the workbook.** A program can keep the workbook as it is and ask the workbook
-  for an answer. The program asks the workbook as it asks any outside service. The
-  workbook stays the authority, and LE gives the workbook the credit for each answer.
-
-The translator that opens workbooks is open source. The translator is in the folder
-`migration/spreadsheet/` of Logical English 2. Thus each installation of Logical
-English has the translator. On the hosted service, sign in to use the translator. The
-translator is free for each visitor who signed in. The function that asks a workbook
-is a part of LE itself.
+This guide is for you if you build or maintain workbooks in Microsoft Excel
+and want the rules that a workbook calculates as a Logical English (LE)
+program, which explains each of its answers in sentences. When you open an
+`.xlsx` or `.xlsm` workbook in the LE editor, the spreadsheet translator
+writes its *twin*: each formula becomes a rule, with the formula above it as
+a comment, each lookup range becomes a decision table, each input cell
+becomes a fact that a scenario states, and the values that the workbook
+calculates become the expected answers of those scenarios. If the workbook
+must stay the authority, a program can instead keep it as it is and ask it
+for an answer, as a service. There is no way back from LE to a workbook. The
+words *twin*, *ledger*, *residue block* and *pending answer* are defined in
+[the ideas you will meet](index.md#the-ideas-you-will-meet); what the
+translator leaves out is in [What is not translated](#what-is-not-translated).
 
 ## Contents
 
+- [At a glance](#at-a-glance)
 - [A small example](#a-small-example)
-- [How to open a workbook](#how-to-open-a-workbook)
-- [What the twin holds](#what-the-twin-holds)
-- [Where the expected answers come from](#where-the-expected-answers-come-from)
-- [Where Excel and Logical English differ](#where-excel-and-logical-english-differ)
-- [Large workbooks](#large-workbooks)
+- [Try it](#try-it)
+- [How a workbook maps to Logical English](#how-a-workbook-maps-to-logical-english)
+- [Differences in meaning](#differences-in-meaning)
+- [What is not translated](#what-is-not-translated)
 - [Asking a workbook instead](#asking-a-workbook-instead)
-- [What is not supported yet](#what-is-not-supported-yet)
+- [How the translation was checked](#how-the-translation-was-checked)
+- [The published twins](#the-published-twins)
 - [See also](#see-also)
+
+## At a glance
+
+| | |
+|---|---|
+| Reads | an Excel workbook, `.xlsx` or `.xlsm`. An `.xls` or `.ods` file is refused: save it as `.xlsx` first |
+| Writes | one LE program, with the workbook unchanged in `sources/` and a ledger of every input, constant, lookup range and formula. At the end of the program, a comment holds a draft of the program that would ask the workbook instead |
+| Back to Excel | none |
+| Asking the workbook | a rule can ask a workbook in the program's folder for an answer: see [Asking a workbook instead](#asking-a-workbook-instead) |
+| Needs | no Excel. The server needs Node.js 18 or later with the sheet engine's two packages, Formualizer 0.11.1 (an open-source engine for Excel formulas, not a Microsoft product) and fflate 0.8.2 |
+| Checked against | the values that Excel saved in each workbook, and new cases that Formualizer calculated from the workbook |
+| Result | the published twin of the 2025 Medical Loss Ratio calculator: 854 values agree with the workbook's, 49 more are pending (ledger of 13 October 2026; the same 854 again in the run of the example suite of 7 December 2026). Seven workbooks in all: 2,588 values agree, 484 are pending. See [How the translation was checked](#how-the-translation-was-checked) |
+| Twins | `examples/migration/spreadsheet/` |
+| Licence of the twins | the Medical Loss Ratio calculator is a work of the United States Government, in the public domain; the small test workbook below is ours, under the Apache License 2.0 |
 
 ## A small example
 
-A tax calculator has three important cells. B1 contains the income, which a person
-types. B2 finds the rate in a table of income bands on a different sheet:
-`=VLOOKUP(B1,Brackets!A2:B4,2,TRUE)`. B3 calculates the tax:
-`=IF(B1<12000,0,ROUND(B1*B2,2))`. The labels "Income", "Rate" and "Tax" are in column
-A, next to the cells.
+The test workbook `tax.xlsx` (written by
+`migration/spreadsheet/testdata/make_fixtures.py`) has two sheets. On the
+sheet **Calc**, which is protected, B1 is the only unlocked cell and B4 has a
+data validation list of `y` and `n`:
 
-When you open the workbook in LE, the workbook becomes this program:
+| | A | B |
+|---|---|---|
+| **1** | Income | 42000 |
+| **2** | Rate | `=VLOOKUP(B1,Brackets!A2:B4,2,TRUE)` |
+| **3** | Tax | `=IF(B1<12000,0,ROUND(B1*B2,2))` |
+| **4** | Is the taxpayer resident? | y |
+| **5** | Tax due | `=IF(B4="y",B3,"not resident")` |
+| **6** | Surcharge | `=IF(OR(B1>100000,B4="n"),"$250.00",0)+0` |
 
+The sheet **Brackets** holds the income bands that B2 looks up:
+
+| | A | B |
+|---|---|---|
+| **1** | Income from | Rate |
+| **2** | 0 | 0 |
+| **3** | 12000 | 0.2 |
+| **4** | 50000 | 0.4 |
+
+**File ▸ Open...** writes the twin below. Its first twelve lines (a header
+comment and a disclaimer) are omitted. First come the templates, the table
+and one rule for each formula:
+
+<!-- from: examples/migration/spreadsheet/tax/tax.le lines 13-62 -->
 ```le
+the target language is: prolog.
+
 the templates are:
     the income is *a number*; scenario element.
+    the answer to is taxpayer resident is *a text*; scenario element.
     the rate is *a number*; memorable.
     the tax is *a number*; memorable.
+    the tax due is *a value*; memorable.
+    the surcharge is *a number*; memorable.
     the rate for *a key* is *a value* under table rate.
 
 the table rate is, with first match, with provenance "tax.xlsx" at Brackets A2 to B4:
@@ -79,297 +106,538 @@ the tax is a number N if
         otherwise the income is a number K
         and the rate is a number P
         and N = round(K * P * 100 * (1 + 0.000000000001)) / 100.
+
+% Calc!B5: =IF(B4="y",B3,"not resident")
+the tax due is a value if
+    the answer to is taxpayer resident is a text
+    and "y" is equal to the text
+        and the tax is the value
+        otherwise the value is equal to "not resident".
+
+% Calc!B6: =IF(OR(B1>100000,B4="n"),250,0)+0 (in the file: =IF(OR(B1>100000,B4="n"),"$250.00",0)+0)
+the surcharge is a number N if
+    the income is a number M
+    and the answer to is taxpayer resident is a text
+    and a thing T is equal to 250
+        and it is not the case that
+            it is not the case that M > 100000
+            and it is not the case that "n" is equal to the text
+        otherwise a thing T is equal to 0
+    and N = T + 0.
 ```
 
-A template is the pattern of a sentence, with slots for the values. Two templates are
-about the rate, and they are not the same. `the rate is *a number*` is cell B2. Cell
-B2 is the rate of this case, and the rule for the tax reads this rate.
-`the rate for *a key* is *a value* under table rate` is the table of bands. The table
-gives the rate for each income. The rule for B2 asks the table for the rate of the
-income of the case.
+What the translator made of each part:
 
-Each rule keeps its formula above it as a comment. Thus a reader can compare the
-rule with the formula. The words of each template come from the label next to the
-cell. A table gets the name of the column that it returns. The addition `memorable`
-tells LE to calculate a value only one time in each question. This is true for any
-number of rules that read the value.
+1. B1 and B4 are the inputs: B1 because it is unlocked on a protected sheet,
+   B4 because it has a list of allowed values. Each became a template marked
+   `scenario element`, so its value comes only from a scenario. (A *template*
+   is the pattern of an LE sentence, with a place for each value.) The words
+   of a template come from the label to the left of the cell; a label that
+   asks a question, *Is the taxpayer resident?*, becomes "the answer to is
+   taxpayer resident", without its article and its question mark.
+2. The range `Brackets!A2:B4`, which an approximate-match `VLOOKUP` reads,
+   became the decision table `rate`, named after the column it returns:
+   one band per row, from the row's key up to the next row's key, `with
+   first match`. The table cites the range it
+   came from, and the rule for B2 asks the table for the band of the income.
+3. Each formula became a rule, with its cell and its formula in a comment
+   above it. The `IF` of B3 became an `otherwise` cascade: the first branch
+   if `M < 12000` holds, otherwise the second. `ROUND(B1*B2,2)` became
+   `round(K * P * 100 * (1 + 0.000000000001)) / 100`: the factor nudges the
+   number by one part in a million million, far below the 15 digits a cell
+   shows, so that LE rounds half away from zero on the decimal that Excel
+   shows (2.675 to two decimals is 2.68, as in Excel, although the binary
+   number is a little less than 2.675).
+4. B6 gives the text `"$250.00"` and adds 0 to it. Excel reads that text
+   as 250 in arithmetic, so the twin uses the number 250, and the
+   ledger marks the formula *approximated*. B5 is marked approximated too,
+   because the twin compares `"y"` exactly, where Excel ignores the case of
+   letters. The `OR` became "it is not the case that neither holds", which
+   gives one answer however many of its conditions hold.
+5. Every formula's template is `memorable`: a cell that several formulas
+   read is worked out once in each query.
+6. B5 can give a number or a text, so its template has `*a value*`, not
+   `*a number*`.
 
-## How to open a workbook
+Then come the scenarios and the queries:
 
-Do these steps:
+<!-- from: examples/migration/spreadsheet/tax/tax.le lines 64-144 -->
+```le
+scenario as_saved is, as stated in "tax.xlsx" at the values saved in the file:
+    the income is 42000.
+    the answer to is taxpayer resident is "y".
 
-1. Select **File ▸ Open…**.
-2. Select the workbook.
-3. LE writes the twin and opens it. The notes tell you how many formulas LE
-   translated. The notes also tell you how many of the answers of the workbook the
-   twin gives again.
-4. Select **File ▸ Show the Original…** to see the workbook. LE keeps the workbook
-   next to the twin, in a folder with the name `sources`.
+scenario case_1 is, as stated in "tax.xlsx" at a case the sheet computed case_1:
+    the income is 19876.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
 
-LE refuses a workbook in the older Excel format (`.xls`) or in the OpenDocument
-format (`.ods`). LE gives the reason: save the workbook as `.xlsx` first.
+scenario case_10 is, as stated in "tax.xlsx" at a case the sheet computed case_10:
+    the income is 49999.
+    the answer to is taxpayer resident is "y".
+    q_tax_due expects answers ["the tax due is 9999.8"].
+    q_surcharge expects answers ["the surcharge is 0"].
 
-## What the twin holds
+scenario case_11 is, as stated in "tax.xlsx" at a case the sheet computed case_11:
+    the income is 7395.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
 
-| In the workbook | In the twin |
-|---|---|
-| A cell where a person types a value: an unlocked cell on a protected sheet, a cell with a list of permitted values, or an empty cell that a formula uses | A template with the mark scenario element: each scenario states the value |
-| A different number or text that a formula uses (for example a rate or a limit) | A fact of the program. The fact tells the cell that it came from |
-| A range where `LOOKUP`, `VLOOKUP`, `HLOOKUP` or `INDEX` and `MATCH` look up values | A decision table. Sometimes the formula searches a range of numbers for the largest number that is not more than the number that the formula looks up. That range becomes a table of bands, for example `>= 12000 and < 50000` |
-| A formula | A rule. An `IF` becomes an `otherwise` cascade: the first branch, or if not, the next branch |
-| A formula that no other formula uses | An *output*: a query, and an expected answer in each scenario |
-| A column of copies of one formula, for example one row for each employee | One rule for all the rows. The row is the first slot of the template, for example `the withholding of *a row* is *an amount*`. A scenario gives the names of the rows that it fills, for example `row_7` |
-| A formula that the translator cannot read | A block with the mark `RESIDUE`. The block keeps the formula. The Contract Assistant can translate such blocks |
+scenario case_12 is, as stated in "tax.xlsx" at a case the sheet computed case_12:
+    the income is 7342.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
 
-A cell with the format of a date becomes a date in the twin (`2026-03-15`). Date
-calculations use the sentences of LE. For example, `EDATE(B4,2)` means two months
-after a date. It becomes `… is 2 months after …`.
+scenario case_2 is, as stated in "tax.xlsx" at a case the sheet computed case_2:
+    the income is 100001.
+    the answer to is taxpayer resident is "y".
+    q_tax_due expects answers ["the tax due is 40000.4"].
+    q_surcharge expects answers ["the surcharge is 250"].
 
-LE writes the program in the language of the labels of the workbook. For example, a
-Portuguese calculator becomes a program in Portuguese LE. Each import also writes a
-**ledger**. The ledger is a list of all the formulas, tables, inputs and constants.
-The ledger gives each item one of three marks: translated directly, translated with a
-small difference (*approximated*), or kept as residue.
+scenario case_3 is, as stated in "tax.xlsx" at a case the sheet computed case_3:
+    the income is 12001.
+    the answer to is taxpayer resident is "y".
+    q_tax_due expects answers ["the tax due is 2400.2"].
+    q_surcharge expects answers ["the surcharge is 0"].
 
-## Where the expected answers come from
+scenario case_4 is, as stated in "tax.xlsx" at a case the sheet computed case_4:
+    the income is 12001.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
 
-Each expected answer in the twin is a value that the workbook itself calculated.
-There are three sources:
+scenario case_5 is, as stated in "tax.xlsx" at a case the sheet computed case_5:
+    the income is 41999.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
 
-- **The values that the file contains.** The scenario `as_saved` states the inputs
-  as the file contains them. The scenario expects the values that Excel saved for the
-  outputs.
-- **Cases that the workbook calculated.** Twelve more scenarios each select new
-  inputs. Some values are just below a limit that the formulas test, some are on the
-  limit, and some are just above the limit. Other values are random. A spreadsheet
-  engine inside LE calculates the workbook for each case. The outputs become the
-  expected answers.
-- **Examples that the publisher filled in.** Some authorities publish their template
-  with worked examples. A worked example is the same workbook, filled in for a
-  typical case. Each example can become a separate scenario. The values that the
-  example contains become the expected answers.
+scenario case_6 is, as stated in "tax.xlsx" at a case the sheet computed case_6:
+    the income is 42001.
+    the answer to is taxpayer resident is "y".
+    q_tax_due expects answers ["the tax due is 8400.2"].
+    q_surcharge expects answers ["the surcharge is 0"].
 
-The spreadsheet engine inside LE is Formualizer, an open-source program. Formualizer
-is not Microsoft Excel. Formualizer calculates most formulas as Excel does, but not
-all formulas. Thus only the scenario `as_saved` contains answers that Excel itself
-calculated. The person who runs the translator can select a different number of
-cases. The published example has six cases.
+scenario case_7 is, as stated in "tax.xlsx" at a case the sheet computed case_7:
+    the income is 21652.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
 
-The cases that LE makes stay realistic. A percentage is between 0 and 100%. A count
-is a small number. A date is within approximately one year of the date in the file.
+scenario case_8 is, as stated in "tax.xlsx" at a case the sheet computed case_8:
+    the income is 49587.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
 
-Sometimes the workbook shows an error and not a value, for example `#N/A`. Then there
-is no correct value, thus the scenario expects nothing. A comment in the scenario
-tells you this.
+scenario case_9 is, as stated in "tax.xlsx" at a case the sheet computed case_9:
+    the income is 9956.
+    the answer to is taxpayer resident is "n".
+    q_tax_due expects answers ["the tax due is not resident"].
+    q_surcharge expects answers ["the surcharge is 250"].
 
-## Where Excel and Logical English differ
+query q_tax_due is:
+    the tax due is which value.
 
-The twin keeps the meaning of Excel where the two languages are different. The ledger
-gives each place where the twin could not keep the meaning exactly.
+query q_surcharge is:
+    the surcharge is which number.
+```
 
-- Where Excel shows an error, the twin gives no answer.
-- In calculations, Excel reads TRUE as 1, FALSE as 0, and an empty cell as 0. The
-  twin does the same.
-- When Excel compares numbers and texts, it puts all numbers before all texts. The
-  twin does the same.
-- Excel compares texts and ignores capital letters. The twin compares texts exactly:
-  *approximated*.
-- Sometimes the branch that an `IF` selects shows an error. Then Excel shows the
-  error. The twin continues to the next branch: *approximated*.
+B5 and B6 are the *outputs*, the cells that no other formula reads, and each
+has a query. The scenario `as_saved` holds the inputs as the file holds them;
+for a workbook saved by Excel it also expects the value that Excel saved in
+each output, but this test workbook was written by a script, not by Excel,
+so it has no saved values and its `as_saved` expects nothing. The twelve
+`case_` scenarios are inputs that the translator chose around the thresholds
+of the formulas and the table (12,000, 50,000 and 100,000) and at random, for
+which Formualizer calculated the workbook. The scenarios are listed in the
+order of their names.
 
-## Large workbooks
+The query `q_tax_due` on scenario `case_6` answers *the tax due is 8400.2*.
+Its explanation, in outline (the editor shows the same steps as a tree):
 
-A workbook can have thousands of formulas. For such a workbook, you can tell the
-translator which cells contain the answers. The translator then translates only the
-parts that these cells need. Some workbooks do not mark the cells that a person
-fills in. In such a workbook, the translator takes the empty cells that formulas read
-as inputs. Sometimes the number of these inputs is not realistic. The import then
-tells you, so that you can give the names of the inputs. These two choices are
-options of the translator. Each person who runs the translator can use them. (Refer
-to the [README file of the translator](../../../migration/spreadsheet/README.md).)
+```
+the tax due is 8400.2
+    the answer to is taxpayer resident is y, as stated in "tax.xlsx" at a case the sheet computed case_6
+    y is equal to y
+    the tax is 8400.2
+        the income is 42001, as stated in "tax.xlsx" at a case the sheet computed case_6
+        it is not the case that 42001 is less than 12000
+        the rate is 0.2
+            the income is 42001, as stated in "tax.xlsx" at a case the sheet computed case_6
+            the rate for 42001 is 0.2 under table rate          ("tax.xlsx" at Brackets A2 to B4)
+                row r2 of table rate
+        8400.2 = round(42001*0.2*100*(1+1.0e-12))/100
+```
+
+The last lines of the twin are a comment: the draft of a program that asks
+the workbook instead, which [Asking a workbook
+instead](#asking-a-workbook-instead) explains.
+
+<!-- from: examples/migration/spreadsheet/tax/tax.le lines 147-171 -->
+```le
+% ASKING THE WORKBOOK ITSELF. Instead of this translation, a program can ask
+% the workbook (sources/tax.xlsx) for its answers: declare it as a service,
+% give a template to each answer it needs, and say which cells answer the
+% template (Logical English 2, docs/user/integrations/spreadsheets.md). A
+% draft, to copy out of the comment, keeping the answers needed and rewording
+% them:
+%
+%   the knowledge base tax service includes these services:
+%       workbook at sheet:sources/tax.xlsx as a calculator.
+%
+%   the templates are:
+%       the tax due for income *a number* and taxpayer resident *a text* is *a number*; via service workbook.
+%       the surcharge for income *a number* and taxpayer resident *a text* is *a number*; via service workbook.
+%
+%   the cells of service workbook are:
+%       the sheet is "Calc".
+%       the tax due for income "B1" and taxpayer resident "B4" is "B5".
+%       the surcharge for income "B1" and taxpayer resident "B4" is "B6".
+%
+%   The cells the import read as inputs:
+%       "B1" income
+%       "B4" taxpayer resident
+%   and as answers:
+%       "B5" tax due
+%       "B6" surcharge
+```
+
+## Try it
+
+On the hosted service the translators are available to every signed-in
+visitor (see [the sign-in](index.md#the-ideas-you-will-meet)). The editor is
+at `https://le2.logicalcontracts.com/editor/index.html`.
+
+To run the example above:
+
+1. Open
+   [`https://le2.logicalcontracts.com/editor/index.html?example=migration/spreadsheet/tax/tax`](https://le2.logicalcontracts.com/editor/index.html?example=migration/spreadsheet/tax/tax),
+   or select **File ▸ Open example from server...** in the editor and choose
+   `migration/spreadsheet/tax/tax`.
+2. In the **Query** tab, select the scenario `case_6` and the query
+   `q_tax_due` (see [Running queries](../guide/editor.md#running-queries)).
+3. Click **Query**. The answer is *the tax due is 8400.2*.
+4. Click the answer to see its explanation.
+5. Select **File ▸ Show the Original…** to see the workbook's cells next
+   to the twin, and **File ▸ Show the Ledger…** to see what each cell
+   became.
+
+To translate a workbook of your own:
+
+1. Select **File ▸ Open...** (or **File ▸ Import from Another System…**).
+2. Select the `.xlsx` or `.xlsm` file.
+3. Read the note that the editor shows with the program. For `tax.xlsx` it
+   reads "tax: 5 ledger elements encoded, 2 approximated, 0 residue; 0
+   writer errors; 13 scenarios from the sheet's own values, their
+   expectations: 24 pass, 0 fail, 0 errors."
+4. Query and explain as above.
+
+On your own installation, the scenarios of a twin run from the command line,
+in the root of the repository:
+
+```sh
+swipl -g "use_module(le_kbs), runTestsFor('examples/migration/spreadsheet/tax/tax.le', R), print_test_result(R), halt."
+```
+
+A large model, with thousands of formulas, translates better when you name
+the cells that hold its answers: the translator then translates only the
+formulas that those cells need. If the workbook does not mark its input
+cells, you can name them too. Both are options of the translator, which you
+give when you run it on your own installation; the editor uses the defaults.
+The [translator's README](../../../migration/spreadsheet/README.md) has the
+commands. When the editor's note says that the workbook has more than 500
+cells taken as inputs, these options are the remedy.
+
+## How a workbook maps to Logical English
+
+| In the workbook | In the twin | Note |
+|---|---|---|
+| an input cell: unlocked on a protected sheet, with a data validation list, or empty and read by a formula | a template marked `scenario element`, whose value each scenario states | its words come from the cell's label |
+| a constant cell that a formula reads (a rate, a limit) | a fact, citing its cell: `as stated in "file.xlsx" at Sheet B54` | |
+| a defined name (named range) used in a formula | the cell or range it names | a name with no label beside its cell gives the template its words |
+| a range read by `VLOOKUP`, `HLOOKUP`, `LOOKUP`, or `INDEX` with `MATCH` | a decision table ([language reference §17.3](../reference/language.md#173-decision-tables)) | an approximate match is a table of bands, `>= k and < next`, with first match; an exact match is a table of keys |
+| a lookup whose column is calculated, such as `VLOOKUP(x, table, MIN(n+2, 8))` | a table with two keys: the row's band and the column's number | |
+| a formula | a rule, with its cell and formula in a comment above it | its template is `memorable` |
+| `IF`, `IFERROR`, `CHOOSE` | an `otherwise` cascade ([§17.2](../reference/language.md#172-otherwise-cascades)) | `IFERROR` takes its second branch when the first has no answer |
+| `AND`, `OR`, `NOT`, `ISERROR`, `ISNA`, `ISERR`, `ISNUMBER`, `ISTEXT`, `ISBLANK` | conditions | `OR` gives one answer however many of its conditions hold |
+| arithmetic, `ABS`, `INT`, `TRUNC`, `MOD`, `SQRT`, `SIGN`, `POWER` with a whole exponent from 1 to 4, `VALUE`, `N` | arithmetic | TRUE counts as 1, FALSE as 0, an empty input as 0 |
+| `ROUND`, `ROUNDUP`, `ROUNDDOWN` | arithmetic that rounds as Excel does | `ROUND` rounds half away from zero |
+| `SUM`, `AVERAGE`, `MIN`, `MAX` | a sum, an average, `the minimum of … and … is …` | |
+| `SUMIF`, `SUMIFS`, `COUNTIF`, `COUNTIFS` over at most 400 cells | a sum of one term per cell: the cell's value, or 1, where every criterion holds | a comparison criterion holds only for a number, as in Excel |
+| a cell formatted as a date | an LE date, `2026-03-15`, not Excel's serial number | |
+| `EDATE`, a date plus a number of days, `YEAR`, `MONTH`, `DAY` | `… is 2 months after …`, `… days after …`, the parts of the date | dates compare by time |
+| a column of copies of one formula, one row per person or item | one rule for all the rows, whose template has the row as its first place (`the withholding of *a row* is *an amount*`); a scenario names the rows it fills (`row_7`) | a `SUM` over such a column is an aggregate |
+| an output: a formula that no other formula reads | a query, and an expected answer in each scenario | at most 200 outputs (an option of the translator) |
+| a formula, or a part of one, that the translator does not read | a residue block, with the formula | see [What is not translated](#what-is-not-translated) |
+
+The twin is written in the language of the workbook's labels: English,
+Portuguese, Spanish, French or Italian. A Portuguese calculator becomes a
+program in Portuguese LE.
+
+## Differences in meaning
+
+The ledger marks each formula whose meaning changes *approximated*, with
+the reason in its note.
+
+- **Errors.** Where Excel shows an error value (`#N/A`, `#VALUE!`,
+  `#DIV/0!`), the twin gives no answer. An error in the condition of an `IF`
+  is an error of the `IF`, as in Excel. `IFERROR`, `ISERROR` and `ISNA` test,
+  in the twin, that a value has no answer; the ledger marks every formula
+  that uses them approximated.
+- **An error inside the branch that an `IF` takes.** Excel shows the error;
+  the twin's cascade goes on to the next branch and answers with it.
+- **Text comparison.** Excel ignores the case of letters when it compares
+  texts (`"Y"="y"` is TRUE); the twin compares them exactly. Every formula
+  that compares with a text is marked approximated. An approximate match on
+  text keys is read as an exact match.
+- **Empty cells.** In arithmetic and in a reference (`=C13`), an empty input
+  is 0, as in Excel. Excel's test for an empty cell, `C13=""`, is read as
+  `C13=0`, so an entered 0 also counts as empty.
+- **Text that reads as a number.** Excel reads `"$35.00"` as 35 in
+  arithmetic, and the twin uses the number; Formualizer does not, so the
+  workbook that it calculates is given the number too.
+- **Order of values.** When a formula compares a number with a text, the
+  twin follows Excel: every number comes before every text.
+- **The engine.** Formualizer, the engine that calculates the generated
+  cases and answers a workbook asked as a service, is not Excel. On the
+  Medical Loss Ratio calculator it recalculates all 583 formula cells to the
+  values that Excel saved, but on some other workbooks it recalculates fewer.
+  Before you rely on a workbook as an authority, compare a few of its
+  answers with Excel's.
+
+## What is not translated
+
+A formula that uses one of the following becomes a residue block, which
+keeps the formula and the reason (`% RESIDUE r1 BEGIN` … `% RESIDUE r1 END`),
+and the ledger counts it as *residue*:
+
+- the functions that the table above does not list, among them `OFFSET`,
+  `INDIRECT`, `XLOOKUP`, `IFS`, `SUMPRODUCT`, `TODAY`, `EOMONTH`, and text
+  functions such as `CONCATENATE` and `TEXT`; text joined with `&`;
+- a range used as one value, which includes array formulas;
+- a `SUM`, `SUMIF` or `COUNTIF` over more than 400 cells, and a `MATCH`
+  whose match type is not 0 or 1;
+- a reference to a deleted cell (`#REF!`), and a reference from one row of a
+  copied column to another row;
+- a power whose exponent is not a small whole number, and a number minus a
+  date.
+
+An expected answer whose output depends on a residue block is kept in its
+scenario as a comment, with the residue blocks it depends on, and counts neither as
+an agreement nor as a difference. In the Medical Loss Ratio twin:
+
+<!-- from: examples/migration/spreadsheet/cms_mlr/cms_mlr.le lines 13708-13709 -->
+```le
+    % pending — waits for residue r1, r8:
+    % q_total_amount_of_rebates expects answers ["the total amount of rebates is 0"].
+```
+
+You can translate a residue block by hand, or with the *Migration residue*
+mode of the Contract Assistant ([the
+assistants](../guide/assistants.md#the-contract-assistant)), and then put
+the pending answers back.
+
+Macros (VBA) are not translated. When the Python tool `olevba` is installed
+on the server, the translator keeps the text of the macros beside the
+workbook, as `sources/<name>.vba.txt`. A workbook whose rules are in macros
+gives a twin with little in it, and an output that only a macro calculates
+is not tested.
+
+<a id="what-is-not-supported-yet"></a>
 
 ## Asking a workbook instead
 
-Sometimes the workbook must stay the authority. An example is the calculator of a
-court, or a workbook that is too large to examine. Then a program can keep the
-workbook as it is. The program asks the workbook for an answer each time a rule needs
-one. LE calls an outside source of answers a **service** (§17.6 of the
-[language reference](../reference/language.md#176-services-and-semantic-predicates-over-text)).
-You write all the necessary data in the program itself, in Logical English. You need
-no other file, only the workbook. There are five steps. The example is the child
-support calculation of Oklahoma. The inputs are the number of children and the gross
-monthly income of each parent. The workbook calculates the base monthly obligation of
-each parent.
+Sometimes the workbook must stay the authority: a court's calculator, or a
+workbook too large to review. A program can then keep the workbook as it is
+and ask it for an answer each time a rule needs one. LE calls such a source
+of answers a *service* ([language reference
+§17.6](../reference/language.md#176-services-and-semantic-predicates-over-text)).
+The program says, in Logical English, which cells each question fills and
+which cell holds the answer, so no other file is needed.
 
-### Step 1. Put the workbook in the program's folder
+The program below asks `tax.xlsx` for the tax due. It is the draft at the
+end of the twin above, with the templates reworded and a rule and two
+scenarios added. The draft types every answer as `*a number*`; B5 can also
+give a text, so here its answer is `*a value*`:
 
-The workbook must be in the folder of the program on the LE server, or in a folder
-below it. Here, the program is `ok_child_support_service.le` and the workbook is
-`sources/ok_child_support.xlsm`. The workbook cannot be in a different place. LE
-refuses a workbook outside the folder of the program. Sometimes you type a program
-into the editor, and the program has no folder. Such a program cannot ask a workbook.
-
-### Step 2. Declare the service
-
+<!-- from: examples/migration/spreadsheet/tax/tax_service.le lines 6-39 -->
 ```le
-the knowledge base ok child support service includes these services:
-    oklahoma at sheet:sources/ok_child_support.xlsm as a calculator.
-```
+the target language is: prolog.
 
-The line means: *the service with the name `oklahoma` is at the address
-`sheet:sources/ok_child_support.xlsm`, and it is a calculator.* These are the parts
-of the line:
+the knowledge base tax service includes these services:
+    workbook at sheet:sources/tax.xlsx as a calculator.
 
-| Piece | Meaning |
-|---|---|
-| `oklahoma` | the name of the service. The name is one word. The other parts of the program use this name for the service |
-| `at` | the address comes next |
-| `sheet:` | the kind of address: a workbook (the addresses of other services start with `https://` or `llm:`) |
-| `sources/ok_child_support.xlsm` | the workbook, relative to the folder of the program |
-| `as a calculator` | the kind of service, in one or two words. Only the kind `semantic matcher` has a meaning for LE. Any other kind is a description for the reader |
-
-When a program declares more than one service, commas separate the services. The
-last service ends with a full stop.
-
-### Step 3. Write a template for each answer
-
-A **template** is the pattern of a sentence. It has a slot for each value. A slot
-has a form such as `*a number*` or `*an amount*`. A template that the workbook
-answers ends with `; via service` and the name of the service:
-
-```le
 the templates are:
-    the father's base obligation for *a number* children with incomes *an amount* and *an amount* is *an amount*; via service oklahoma.
-    the mother's base obligation for *a number* children with incomes *an amount* and *an amount* is *an amount*; via service oklahoma.
+    the tax due on an income of *a number* when the answer to resident is *a text* is *a value*; via service workbook.
+    the income of *a person* is *a number*.
+    the answer of *a person* to resident is *a text*.
+    the tax due of *a person* is *a value*.
+
+the cells of service workbook are:
+    the sheet is "Calc".
+    the tax due on an income of "B1" when the answer to resident is "B4" is "B5".
+
+the knowledge base tax service includes:
+
+the tax due of a person is a value
+    if the income of the person is a number
+    and the answer of the person to resident is a text
+    and the tax due on an income of the number when the answer to resident is the text is the value.
+
+scenario ann is:
+    the income of Ann is 42001.
+    the answer of Ann to resident is "y".
+    q expects answers ["the tax due of Ann is 8400.2"].
+
+scenario bob is:
+    the income of Bob is 19876.
+    the answer of Bob to resident is "n".
+    q expects answers ["the tax due of Bob is not resident"].
+
+query q is:
+    the tax due of which person is which value.
 ```
 
-Each slot before the last slot is a question that the program gives to the workbook.
-The last slot is the answer that the workbook gives back. One workbook can answer
-more than one template, as in this example.
+To write such a program:
 
-### Step 4. Say which cells answer each template
+1. Put the workbook in the program's folder, or in a folder inside it, and
+   give its path after `sheet:`. LE refuses a workbook outside that folder,
+   so a program typed into the editor without a folder cannot ask one.
+2. Declare the service under `the knowledge base <name> includes these
+   services:`. `workbook` is the service's name, and `as a calculator` its
+   kind, a description for the reader.
+3. End each template that the workbook answers with `; via service` and the
+   service's name. The last place is the answer; every other place is a value
+   that the question writes into the workbook.
+4. Under `the cells of service <name> are:`, write each such template again
+   with a cell reference, in double quotes, in each place. `the sheet is
+   "Calc".` names the sheet of the references that do not name their own;
+   without it they are on the first sheet. Write a cell of another sheet as
+   in a formula, `"'Rates 2026'!B4"`. `the cell "B30" is "monthly".` writes
+   the same value into a cell for every question. Every other cell keeps the
+   value saved in the workbook.
+5. Use the template in a rule like any other. The rule must know every
+   value of the question before it asks, because a workbook only calculates
+   forward; if one is unknown, the query stops with an error.
 
-A workbook does not tell which of its cells are questions and which cells are
-answers. The program tells this, in a separate section:
+The query `q` on scenario `ann` answers *the tax due of Ann is 8400.2*, and
+the explanation credits the workbook:
 
-```le
-the cells of service oklahoma are:
-    the sheet is "Child Support Comp Entry".
-    the father's base obligation for "B4" children with incomes "C5" and "D5" is "C17".
-    the mother's base obligation for "B4" children with incomes "C5" and "D5" is "D17".
+```
+the tax due of Ann is 8400.2
+    the income of Ann is 42001
+    the answer of Ann to resident is y
+    the tax due on an income of 42001 when the answer to resident is y is 8400.2, according to service workbook, because "tax.xlsx computed B5 from B1 = 42001, B4 = y"
 ```
 
-Each sentence after the first sentence is a template of step 3 again. But each slot
-contains a **cell reference** and not a value. For example, `"B4"` is the cell in
-column B, row 4. The sentence means: *to answer this template, write the number of
-children into B4, the income of the father into C5 and the income of the mother into
-D5. Then calculate the workbook, and read the answer in C17.*
+The verifier checks the section of cells when the program loads, and
+reports a sentence that matches no template of the service, a place that is
+not a cell reference, a template of the service with no sentence, and a
+workbook that is not at its address (the full list is in §17.6).
 
-- **`the sheet is "..."`** gives the name of the sheet (the tab of the workbook)
-  where the cells are. If this sentence is not there, the cells are on the first
-  sheet of the workbook. A cell on a different sheet gives the name of its sheet
-  itself, as in Excel. Write the name of the sheet in single quotes, then an
-  exclamation mark, then the cell. An example is `"'Rates 2026'!B4"`.
-- **`the cell "..." is ...`** gives a cell the same value for each question. For
-  example, `the cell "B30" is "monthly".` writes the text `monthly` into B30 each
-  time. `the cell "B31" is 12.` writes the number 12.
-- Each cell that the section does not name keeps the value that the workbook saved.
-- Write the cell references in double quotes. Without the quotes, LE reads `B4` as a
-  separate name.
+In a session, LE asks the workbook once for each distinct question and keeps
+the answer; a changed workbook, or a changed section of cells, makes a new
+question. A date that the program gives is written into its cell as a date,
+as Excel reads a date typed into a cell. If the workbook cannot be
+calculated (it is missing, it has no such sheet, or the answer cell shows an
+error such as `#VALUE!`), the answer is unknown, and the query still answers,
+on that condition. The same happens on a server without Node.js and the
+sheet engine, and in the copy of the editor that runs fully in the browser,
+without a server.
 
-The verifier examines the section immediately when you load the program. The
-verifier gives a report at the applicable line for each of these problems:
+A second example, `examples/regulatory/medicare/vitamin_d_bmi.le`, asks a
+small workbook for the body mass index code of a patient.
 
-- A sentence that is not an instance of a template that the service answers.
-- A slot that contains something that is not a cell reference.
-- A template that the service answers, but no sentence tells which cells answer it.
-- A workbook that is not at the address.
+## How the translation was checked
 
-You can open the workbook with **File ▸ Open…**. LE then writes a draft of steps 2
-to 4 at the end of the twin, as a
-comment. The draft has the service line, a template for each answer that the
-translator found, and the section of cells. After the draft, there is a list of all
-the input cells and answer cells, each with its label. Copy the lines out of the
-comment. Keep the answers that you need. Give each template clearer words.
+Each twin's scenarios hold values that the workbook itself calculates, from
+three sources:
 
-### Step 5. Use the template in a rule
+- the scenario `as_saved`: the inputs as the file holds them, and the values
+  that Excel saved for the outputs. These are the only expected answers that
+  Excel itself calculated;
+- generated cases, twelve unless the translator is told otherwise: inputs
+  chosen from a fixed seed, around the thresholds that the formulas and
+  tables test and at random, for which Formualizer 0.11.1 calculated the
+  workbook. A percentage stays between 0 and 100%, a count among small
+  whole numbers, and a date within about a year of the date in the file;
+- worked examples that the publisher filled in, when there are any: each
+  becomes a scenario, and its saved values are the expected answers.
 
-A rule uses the template as it uses any other template. The rule must know all the
-values of a question when it asks the question. If a value of a question is not yet
-known, the query stops with an error. The reason is that a workbook cannot calculate
-backwards:
+Where the workbook shows an error value, there is no correct value, so the
+scenario expects nothing and says so in a comment.
 
-```le
-the base monthly obligation of the father in a case is an amount
-    if the number of children of the case is a number
-    and the gross monthly income of the father in the case is a first amount
-    and the gross monthly income of the mother in the case is a second amount
-    and the father's base obligation for the number children with incomes the first amount and the second amount is the amount.
-```
+The unit is one *value*: the value of one output cell in one scenario. The
+ledger calls it a "source test expectation", and the example suite counts
+one test per value. The seven workbooks below were translated with the
+ledgers of 13 October 2026. Only the first twin is published, so only its
+ledger is public; the other workbooks' publishers give no licence to
+publish a changed copy, and their twins and ledgers are kept privately.
 
-For two children and incomes of 5,000 and 3,000, the answer is 814.38. The workbook
-calculated this answer. The explanation gives the workbook the credit: *according to
-service oklahoma, because ok_child_support.xlsm computed C17 from B4 = 2,
-C5 = 5000, D5 = 3000*.
+| Workbook | Publisher | Values that agree | Pending |
+|---|---|--:|--:|
+| Medical Loss Ratio calculator 2025 (`cms_mlr`) | United States Centers for Medicare & Medicaid Services | 854 | 49 |
+| Massachusetts calculator of the Supplemental Nutrition Assistance Program (SNAP), October 2026 | Massachusetts Law Reform Institute | 322 | 12 |
+| Oklahoma child support computation | Oklahoma Department of Human Services | 1,054 | 419 |
+| Kentucky withholding 2026 | Kentucky Department of Revenue | 12 | 0 |
+| Portugal's simplified income tax simulator | Ordem dos Contabilistas Certificados | 60 | 4 |
+| Santa Catarina's adjusted value-added margin (*MVA ajustada*), for a Brazilian state tax | Secretaria da Fazenda, Santa Catarina | 49 | 0 |
+| Liquidity Coverage Ratio tool | European Banking Authority | 237 | 0 |
+| **Seven workbooks** | | **2,588** | **484** |
 
-### What else to know
+Every value that was checked agrees; no value differs. The pending values
+depend on residue blocks, except four in the Portuguese simulator, which are
+cases where the sheet shows an error inside the branch that an `IF` takes
+(see [Differences in meaning](#differences-in-meaning)). The Oklahoma twin
+has the most: 419 values depend on ten residue blocks, so a large part of
+that workbook is not checked yet.
 
-- In a session, LE asks the workbook one time for each different question. LE keeps
-  the answer (§17.6). A changed workbook is a new workbook for LE. Thus LE does not
-  use again an answer that it kept from the old workbook. A change to the section of
-  cells also makes a new question.
-- When the program gives a date, LE writes the date into its cell as a date. Excel
-  reads a date that a person types into a cell in the same way. A formula such as
-  `TODAY()` reads the day when the workbook is calculated. A formula such as `RAND()`
-  gives the same value each time.
-- Sometimes LE cannot calculate the workbook. For example, there is no workbook at
-  the address, the workbook does not have the sheet, or the answer cell shows an
-  error such as `#VALUE!`. Then the answer to the question is **unknown**, and the
-  query continues to answer on that condition. The log of the server gives the
-  reason.
-- LE calculates the workbook with its own spreadsheet engine (Formualizer), and not
-  with Microsoft Excel. For some formulas, the engine can give a value that is
-  different from the value in Excel. Before you use a workbook as an authority,
-  compare some answers with the answers that Excel shows.
-- To ask a workbook, you need a server that has the spreadsheet engine (Node and the
-  packages of `services/sheet`). Some editions of LE run fully in the browser. In
-  these editions, the answer to the question is unknown.
+The Medical Loss Ratio twin has seven scenarios (`as_saved` and six
+generated cases) and 129 outputs. In each scenario, 122 values are checked
+and 7 are pending: the total amount of rebates of each column, which depends
+on the credibility factors that use `OFFSET` (14 of the twin's 17 residue
+blocks). Of its 2,195 ledger elements, 2,015 are encoded, 163 approximated
+(97 for comparisons with a text, 66 for `IFERROR` and its kind) and 17
+residue. The run of the example suite of 7 December 2026 gave the same
+854 values again. The small `tax` twin of this guide gives its 24 values
+(12 generated cases, 2 outputs).
 
-There are two full examples. `examples/regulatory/medicare/vitamin_d_bmi.le` asks a
-small workbook for the body mass index code of a patient. The Oklahoma example is
-among the private examples, because its workbook states no licence.
+The translator's README describes the scripts and how to rebuild the twins:
+[`migration/spreadsheet/README.md`](../../../migration/spreadsheet/README.md).
 
-## What is not supported yet
+## The published twins
 
-- Workbooks in the `.xls` and `.ods` formats: save them as `.xlsx`.
-- Macros: LE does not read macros. Macros are the programs that some workbooks run
-  when you click a button. A workbook with its rules in macros becomes a twin with
-  little content.
-- Each function that the translator does not read becomes a residue block. Examples
-  are text functions such as `CONCATENATE` and `TEXT`, and also `TODAY`, `EOMONTH`,
-  `INDIRECT`, `OFFSET`, `XLOOKUP`, `IFS`, `SUMPRODUCT` and array formulas. (LE reads
-  these functions: `IF`, `AND`, `OR`, `CHOOSE`, `LOOKUP`, `VLOOKUP`, `HLOOKUP`,
-  `INDEX` with `MATCH`, `SUM`, `SUMIF`, `COUNTIF` and their plural forms over a
-  maximum of 400 cells, `MIN`, `MAX`, `ROUND` and the related functions, `EDATE`,
-  `YEAR`, `MONTH`, `DAY` and date calculations.)
-- A very large model, for example the template of the European Union for the carbon
-  border adjustment, with tens of thousands of formulas: give the cells that contain
-  the answers (refer to [Large workbooks](#large-workbooks)). The twin then contains
-  only the parts that these cells need.
-- Some regulators publish rules as sentences in cells. A separate plan is about such
-  rules.
-- LE cannot write an LE program back as a workbook.
-- To ask a workbook, you need a server that has the spreadsheet engine. Some
-  editions of LE run fully in the browser. In these editions, the answer to the
-  question is unknown.
+`examples/migration/spreadsheet/` holds:
+
+- `cms_mlr/`: the twin of the "MLR 2025 Calculator and Formula Tool" of the
+  Centers for Medicare & Medicaid Services (CMS), which calculates the
+  medical loss ratio of a health insurer, its credibility adjustment and the
+  rebates owed below the 80% and 85% thresholds. The workbook
+  (`sources/cms_mlr_2025.xlsm`) is copied unchanged; it is a work of the
+  United States Government, with no copyright protection in the United
+  States (17 U.S.C. § 105). The twin has about 24,600 lines and takes minutes
+  to load.
+- `cms_mlr_preliminary/`: the twin of two answer cells of the same
+  calculator, the preliminary medical loss ratio of individual coverage, and
+  of the cells they need: 6 values agree. It loads in about a second.
+- `tax/`: the example of this guide, `tax.le`, and the service program
+  `tax_service.le` (Apache License 2.0).
+
+CMS did not take part in the translation and does not endorse it: the twin
+is not an official statement of the Medical Loss Ratio rules. The folder's
+README gives the details.
 
 ## See also
 
-- [Language reference](../reference/language.md), §17.3 (decision tables),
-  §17.2 (`otherwise` cascades) and §17.6 (services).
-- `examples/regulatory/medicare/vitamin_d_bmi.le`: a rule that asks a workbook for
-  the body mass index code of a patient.
+- [Other systems: importing and exporting](index.md), and [the gallery](gallery.md)
+- [The editor](../guide/editor.md) and [the Logical English reference](../reference/language.md): §2.5 (memorable templates), §17.2 (`otherwise` cascades), §17.3 (decision tables), §17.6 (services)
+- Excel's own overview of formulas: https://support.microsoft.com/en-us/office/overview-of-formulas-in-excel-ecfdc708-9162-49e8-b993-c311f47ca173
+- Formualizer: https://github.com/PSU3D0/formualizer
 
-*Microsoft and Excel are trademarks of the Microsoft group of companies. Logical
-English is not a product of Microsoft, and Microsoft does not endorse Logical
-English.*
+*Microsoft and Excel are trademarks of the Microsoft group of companies.
+Logical English is not a product of Microsoft, and Microsoft does not
+endorse it.*
