@@ -508,7 +508,7 @@ from memory.
 | The words of the problems, in all languages | `i18n/messages.csv` — `scasp_*`, `non_stratified_desc` |
 | Tests | `testing/test_scasp.pl`, `editor/tests/scasp-engine.spec.ts` |
 
-## 14. Reading s(CASP) back (September 2026)
+## 14. Reading s(CASP) back
 
 `le_writer:prolog_file_to_ir/3` reads an s(CASP) program back into Logical English,
 the same translation in reverse. Each part of the s(CASP) program gives something

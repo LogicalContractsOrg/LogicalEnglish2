@@ -154,7 +154,12 @@ fixes below), and 84 of 88 on 16 September (`docs/user/reference/scasp.md`
 totals differ. The corpus is now 1,663 programs (`corpus/1`, 8 December 2026);
 a run over it takes about three hours on one core, at about eight programs a
 minute, and a partial run that day gave 190 the same, 29 different and 155
-skipped among the first 374.
+skipped among the first 374. A run over the 335 core example programs only
+(the `lpsPlus/` tree left out), file by file, on 8 December 2026 with s(CASP)
+2.0.2: 199 refused by the target, 136 written as s(CASP), of which 119 came back
+the same, 15 different (not yet analysed) and 2 stopped with an error in the
+check (`regulatory/customs/apparel_cbp.le`, `heldout_cbp_2.le`). `corpus/1`
+should leave the `lpsPlus/` tree out, as the core suite does.
 
 **The engine a twin declares.** The core reader writes `the target language
 is: scasp.` when the source has abducibles, classical negation or denials.

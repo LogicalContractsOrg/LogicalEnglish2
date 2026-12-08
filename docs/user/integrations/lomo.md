@@ -1,174 +1,423 @@
 # LOMO and Logical English
 
-*Kind: integration guide · Audience: users · Status: current (2026-11-26)*
+*Kind: migration guide · Audience: LOMO annotators and publishers of legal metadata (RDF, OWL, SKOS, SHACL, SPARQL) · Status: current (checked 2026-12-08)*
 
-> **About the language of this document.** This document obeys the rules of
-> ASD-STE100 Simplified Technical English: short sentences, numbered steps for
-> procedures, the active voice, and one word for one meaning. The names of the
-> user interface, of Logical English ideas and of LOMO terms are not STE words.
+This guide is for annotators and developers who write or publish descriptions
+in LOMO, the Legal Obligation Metadata Ontology of the European institutions,
+and who want to query those descriptions, or decide cases with them, in
+Logical English (LE). The translator reads a LOMO 1.1.0 description in Turtle
+and writes a *register*: a Logical English program with one fact for each
+triple, whose library applies the hierarchy of the rule classes and the
+inverse properties, and works out who is bound and by when. Because LOMO has
+no conditions, a register is a skeleton: the conditions of each rule are
+written in Logical English beside it, citing the same ELI (European
+Legislation Identifier). The way back writes a register, or any program whose
+rules cite their provisions, as a description checked against LOMO's SHACL
+shapes. Where a register reads a description differently from the ontology is
+under [Differences in meaning](#differences-in-meaning), and the words *twin*,
+*ledger* and *written back* are defined in
+[the ideas you will meet](index.md#the-ideas-you-will-meet).
 
-LOMO, the Legal Obligation Metadata Ontology, is a vocabulary of the European
-institutions. It *describes* the rules of a legal text. A LOMO **description**
-tells, for each rule:
-
-- the kind of rule (an obligation or a permission, a definition, a scope rule),
-- the provision that makes the rule, by its ELI (the European Legislation
-  Identifier: the web address of an act, an article, a paragraph or a point),
-- the exact words of the provision,
-- the **modality** of the rule: obligation, permission, prohibition or right,
-- the **action** that the rule asks for, the **agents** of the action and
-  their **roles** (the **addresser** does the action, the **addressee**
-  receives it, the **beneficiary** gets the benefit),
-- the result of the action (a report, a data set), and its times (a
-  **deadline**, a period of validity, a **trigger**).
-
-A description is written in RDF, the data format of the web, usually as a
-Turtle file (`.ttl`). Version 1.1.0 of LOMO is of 21 October 2026. The
-licence of LOMO and of its data is Creative Commons Attribution 4.0.
-
-The official addresses of LOMO:
-
-- The dataset at the Publications Office of the European Union (EU
-  Vocabularies):
-  <https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/lomo>
-- The identifier of the ontology: <http://data.europa.eu/leg/lomo>
-- The specification: <https://drpm.pages.code.europa.eu/lomo/latest/>
-- The repository, with the data: <https://code.europa.eu/drpm/lomo>
-
-A LOMO description has no conditions, no values and no cases. It does not
-say *when* a rule applies. The makers of LOMO say so in their open requests
-166 and 173: conditions and the resolution of conflicts between rules belong
-in "an external reasoning layer". Logical English (LE) can be that layer.
-
-LOMO is a work of the European institutions. The makers of LOMO did not
-make the LOMO translator of Logical English, and they did not examine it.
+LOMO is a work of the European institutions (CC BY 4.0). Its authors did not
+write or review this translator.
 
 ## Contents
 
-- [What Logical English does with a description](#what-logical-english-does-with-a-description)
-- [How to open a description](#how-to-open-a-description)
-- [The register](#the-register)
-- [Questions about a description](#questions-about-a-description)
-- [A case: who must do what, by when](#a-case-who-must-do-what-by-when)
-- [The conditions of a rule](#the-conditions-of-a-rule)
-- [Derogations](#derogations)
-- [Dates and lengths of time](#dates-and-lengths-of-time)
-- [Duties through time, in LPS](#duties-through-time-in-lps)
-- [The text of a provision](#the-text-of-a-provision)
-- [The way back: from Logical English to LOMO](#the-way-back-from-logical-english-to-lomo)
-- [How the translator was checked](#how-the-translator-was-checked)
-- [What is not supported yet](#what-is-not-supported-yet)
+- [At a glance](#at-a-glance)
+- [A small example](#a-small-example)
+- [Try it](#try-it)
+- [How LOMO maps to Logical English](#how-lomo-maps-to-logical-english)
+- [Differences in meaning](#differences-in-meaning)
+- [What is not translated](#what-is-not-translated)
+- [Back to LOMO](#back-to-lomo)
+- [How the translation was checked](#how-the-translation-was-checked)
+- [The published twins](#the-published-twins)
 - [See also](#see-also)
 
-## What Logical English does with a description
+## At a glance
 
-Logical English does four things with a LOMO description:
+| | |
+|---|---|
+| Reads | A Turtle file (`.ttl`) whose statements use the LOMO namespace `http://data.europa.eu/leg/lomo#`, version 1.1.0 of 21 October 2026, with the deontic modality, temporal function, result category and digital dimension vocabularies and the Publications Office's role authority table. The 23 properties and 4 classes of earlier versions that the published data still uses are read too |
+| Writes | The register (`<name>.le`), its ledger, a copy of the Turtle file in `sources/`, and the libraries it includes (`lomo.le`, `temporal.le`, `deontic.le`). The other way: one Turtle file |
+| Needs | Nothing outside Logical English: the translator reads Turtle with SWI-Prolog's own parser, and checks SHACL itself. It also runs in the WebAssembly build of LE2, which needs no server |
+| Checked against | rdflib (Python) running LOMO's seven SPARQL queries; pySHACL running LOMO's shapes; rdflib's graph isomorphism for the way back |
+| Result | On 8 December 2026, 1,978 rows of the seven queries, the same on the RDF and on the registers, in 132 of 132 files; the same 166 SHACL validation results as pySHACL in 135 of 135 files. Details in [How the translation was checked](#how-the-translation-was-checked) |
+| Twins | `examples/migration/lomo/`: 132 registers (all the data of the LOMO repository, the 65 examples of the specification, four descriptions of our own) and three programs that write conditions |
+| Licence of the twins | CC BY 4.0 for the 128 registers made from LOMO's data and specification, as changed copies (`examples/migration/lomo/NOTICE.txt`); Apache-2.0 for the four descriptions of our own, their registers and the conditions programs |
 
-1. It **holds** the description, without loss: each statement becomes one fact.
-2. It **answers the questions** of LOMO's requirements document, for example
-   "Which obligations does this act impose, and on which addressees?".
-3. It **runs the part that has values**: who must do which action, by which
-   date, and who is late, when you give the events of a case.
-4. It **is the place for the conditions**. You write the conditions of a rule
-   in Logical English, beside the description, with the same rule and the same
-   provision.
+## A small example
 
-Logical English also writes a program back as a LOMO description.
+Article 6(1) of the General Data Protection Regulation (GDPR) is the example
+of LOMO's [issue 166](https://code.europa.eu/drpm/lomo/-/issues/166), which
+asks for conditions of applicability: "Processing shall be lawful only if and
+to the extent that at least one of the following applies". This description
+of the article, written for the tests of the translator, has one
+`SubstantiveRule` with the modality `dm:Permission`, one `Action` and two
+`AgentRole`s:
 
-## How to open a description
+<!-- from: examples/migration/lomo/cases/sources/gdpr_article_6.ttl -->
+```turtle
+# GDPR Article 6(1), the example of LOMO's open request 166 ("conditions of
+# applicability"): "Processing shall be lawful only if and to the extent
+# that at least one of the following applies". The description says who
+# may process; its conditions are written in Logical English beside it, in
+# gdpr_article_6_conditions.le.
+@prefix ex: <http://example.org/cases/gdpr6#> .
+@prefix lomo: <http://data.europa.eu/leg/lomo#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dm: <http://data.europa.eu/leg/deontic-modality/> .
+@prefix role: <http://publications.europa.eu/resource/authority/role/> .
 
-Do these steps:
-
-1. Select **File ▸ Open…**.
-2. Select a `.ttl` file that uses the words of LOMO.
-3. Click **Open**.
-
-The editor shows the **register** of the description (refer to the next
-section). The file is kept in the folder `sources/` beside the register. To
-see it, select **File ▸ Show the Original…**.
-
-The translator also works in the copy of LE2 that runs fully in your browser,
-without a server. In that copy, LOMO is the only translator.
-
-The editor also has the registers of the public data of LOMO:
-
-1. Select **File ▸ Open example from server…**.
-2. Open the folder `migration/lomo/`.
-3. Select a register, for example `other/financial_reporting_dir_2013_34_lomo_manual`.
-
-## The register
-
-A **register** is a Logical English program that has one fact for each
-statement of a description. The library `lomo.le` gives the words of the
-facts. This is a part of the register of Directive 2013/34/EU (financial
-statements):
-
-```le
-norm publication obligation is identified by "http://example.org/accounting-graph#Norm_PublicationObligation".
-norm publication obligation is a substantive rule.
-norm publication obligation has the modality obligation.
-norm publication obligation is established in "http://data.europa.eu/eli/dir/2013/34/art_30/par_1/oj".
-norm publication obligation produces step publish full report.
-step publish full report has the agent role agent role micro undertaking publisher.
-agent role micro undertaking publisher is for the agent actor micro undertaking.
-agent role micro undertaking publisher has the role addresser.
-step publish full report has the time specification step publish full report time.
-step publish full report time has the function deadline.
-step publish full report time has the duration "P12M".
-step publish full report time is timed after step publish full report time after.
-step publish full report time after has the temporal label "balance sheet date".
+ex:Norm_GDPR_6_1 a lomo:SubstantiveRule ;
+    rdfs:label "GDPR Article 6(1): lawfulness of processing"@en ;
+    lomo:hasDeonticModality dm:Permission ;
+    lomo:establishedIn <http://data.europa.eu/eli/reg/2016/679/art_6/par_1/oj> ;
+    lomo:legalText "Processing shall be lawful only if and to the extent that at least one of the following applies: (a) the data subject has given consent to the processing of his or her personal data for one or more specific purposes; (b) processing is necessary for the performance of a contract to which the data subject is party or in order to take steps at the request of the data subject prior to entering into a contract; (c) processing is necessary for compliance with a legal obligation to which the controller is subject; (d) processing is necessary in order to protect the vital interests of the data subject or of another natural person; (e) processing is necessary for the performance of a task carried out in the public interest or in the exercise of official authority vested in the controller; (f) processing is necessary for the purposes of the legitimate interests pursued by the controller or by a third party, except where such interests are overridden by the interests or fundamental rights and freedoms of the data subject which require protection of personal data, in particular where the data subject is a child."@en ;
+    lomo:produces ex:ProcessPersonalData .
+ex:ProcessPersonalData a lomo:Action ;
+    rdfs:label "process personal data"@en ;
+    lomo:hasAgentRole ex:Role_Controller, ex:Role_DataSubject .
+ex:Role_Controller a lomo:AgentRole ; lomo:forAgent ex:Controllers ; lomo:withRole role:ADDRESSER .
+ex:Role_DataSubject a lomo:AgentRole ; lomo:forAgent ex:DataSubjects ; lomo:withRole role:BENEF .
+ex:Controllers a lomo:AgentType ; rdfs:label "Controllers"@en .
+ex:DataSubjects a lomo:AgentType ; rdfs:label "Data subjects"@en .
 ```
 
-- Each thing of the description has a **name**: words from the end of its web
-  address. The fact `... is identified by "..."` keeps the full address.
-- A term of LOMO's word lists is a word: `obligation`, `deadline`,
-  `addresser`, `data`.
-- A property that the library does not know has the general form
-  `... has for "eli-lo:unit" the value "EUR"`. Thus no statement is lost.
-- The fact `the bearer role is addresser.` tells which role bears a duty. Some
-  descriptions write the bearer as the addressee. Then select that option when
-  you translate (refer to [What is not supported yet](#what-is-not-supported-yet)).
+Opened in Logical English, the description becomes this register (the
+licence and disclaimer header and the list of queries are omitted):
 
-The register also has a **ledger**: a list of each thing of the description,
-the words of older versions of LOMO that it uses, and the statements that
-break the validity rules of LOMO. To see the ledger, select **File ▸ Show the
-Ledger…**.
+<!-- from: examples/migration/lomo/cases/gdpr_article_6.le lines 21-99 -->
+```le
+the target language is: prolog.
 
-## Questions about a description
+the knowledge base gdpr_article_6 includes these resources:
+    lomo.
 
-Each register has the questions of LOMO's requirements document as queries.
-Do these steps:
+the knowledge base gdpr_article_6 includes:
 
-1. Open a register.
-2. Select a query in the list next to **Query**, for example `obligations`.
-3. Click **Query**.
+the text of the source description is at "sources/gdpr_article_6.ttl".
+
+the text of "http://data.europa.eu/eli/reg/2016/679/art_6/par_1/oj" is at "sources/eli/reg_2016_679_art_6_par_1_oj.txt".
+
+% Who bears a duty: the agent of this role of the action (lomo.le).
+the bearer role is addresser.
+
+
+norm gdpr 6 1 is identified by "http://example.org/cases/gdpr6#Norm_GDPR_6_1".
+
+norm gdpr 6 1 is a substantive rule.
+
+norm gdpr 6 1 has the label "GDPR Article 6(1): lawfulness of processing".
+
+norm gdpr 6 1 has the modality permission.
+
+norm gdpr 6 1 is established in "http://data.europa.eu/eli/reg/2016/679/art_6/par_1/oj".
+
+norm gdpr 6 1 has the legal text "Processing shall be lawful only if and to the extent that at least one of the following applies: (a) the data subject has given consent to the processing of his or her personal data for one or more specific purposes; (b) processing is necessary for the performance of a contract to which the data subject is party or in order to take steps at the request of the data subject prior to entering into a contract; (c) processing is necessary for compliance with a legal obligation to which the controller is subject; (d) processing is necessary in order to protect the vital interests of the data subject or of another natural person; (e) processing is necessary for the performance of a task carried out in the public interest or in the exercise of official authority vested in the controller; (f) processing is necessary for the purposes of the legitimate interests pursued by the controller or by a third party, except where such interests are overridden by the interests or fundamental rights and freedoms of the data subject which require protection of personal data, in particular where the data subject is a child.".
+
+norm gdpr 6 1 produces process personal data.
+
+
+process personal data is identified by "http://example.org/cases/gdpr6#ProcessPersonalData".
+
+process personal data is an action.
+
+process personal data has the label "process personal data".
+
+process personal data has the agent role role controller.
+
+process personal data has the agent role role data subject.
+
+
+role controller is identified by "http://example.org/cases/gdpr6#Role_Controller".
+
+role controller is an agent role.
+
+role controller is for the agent controllers.
+
+role controller has the role addresser.
+
+
+role data subject is identified by "http://example.org/cases/gdpr6#Role_DataSubject".
+
+role data subject is an agent role.
+
+role data subject is for the agent data subjects.
+
+role data subject has the role beneficiary.
+
+
+controllers is identified by "http://example.org/cases/gdpr6#Controllers".
+
+controllers is an agent type.
+
+controllers has the label "Controllers".
+
+
+data subjects is identified by "http://example.org/cases/gdpr6#DataSubjects".
+
+data subjects is an agent type.
+
+data subjects has the label "Data subjects".
+
+
+% The questions of LOMO's requirements document (its competency questions),
+% as far as a description can answer them.
+scenario description is, as stated in the source description:
+    modalities expects answers ["norm gdpr 6 1 has the modality permission"].
+    actions_of_rules expects answers ["norm gdpr 6 1 produces process personal data"].
+    actions_of_agents expects answers ["controllers acts as addresser in process personal data", "data subjects acts as beneficiary in process personal data"].
+```
+
+What the translator made of each part:
+
+- Each subject became a *name* made of words from the end of its IRI
+  (`ex:Norm_GDPR_6_1` is `norm gdpr 6 1`), and the fact `... is identified
+  by "<IRI>"` keeps the IRI itself.
+- Each triple became one fact: `a lomo:SubstantiveRule` is `is a
+  substantive rule`, `lomo:produces` is `produces`, `rdfs:label` is `has the
+  label`. A concept of a controlled vocabulary became a word: `dm:Permission`
+  is `permission`, `role:ADDRESSER` is `addresser`, `role:BENEF` is
+  `beneficiary`.
+- `the text of "<ELI>" is at "sources/eli/..."` points at the text of
+  Article 6(1), taken from the Publications Office; **File ▸ Show the
+  Original…** opens it beside the Turtle file.
+- `the bearer role is addresser.` says which agent role bears the action of a
+  rule (see [Who is bound](#who-is-bound)).
+- The scenario `description` holds the answers that rdflib gives, on the
+  Turtle file, to three questions: which rule has which modality, which rule
+  produces which action, which agent acts in which role. The register gives
+  the same answers.
+- The ledger has one row for each of the six subjects, all *encoded*.
+
+The register says who may process personal data, but not when processing is
+lawful. The six points of Article 6(1) are written in a second program,
+`gdpr_article_6_conditions.le`, which includes the register, states that the
+rule now has written conditions, and gives them, each rule citing the ELI of
+its point and quoting its words:
+
+<!-- from: examples/migration/lomo/cases/gdpr_article_6_conditions.le lines 15-54 -->
+```le
+the target language is: prolog.
+
+the templates are:
+    *a party* has the consent of the data subject; undefined.
+    *a party* processes the data for a contract with the data subject; undefined.
+    *a party* processes the data to comply with a legal obligation; undefined.
+    *a party* processes the data to protect a vital interest; undefined.
+    *a party* processes the data for a task in the public interest; undefined.
+    *a party* processes the data for a legitimate interest; undefined.
+    the interests of the data subject override the interest of *a party*; undefined.
+    the processing of *a party* is lawful; opposite: the processing of *a party* is not lawful.
+
+the knowledge base gdpr_article_6_conditions includes these resources:
+    gdpr_article_6.
+
+the knowledge base gdpr_article_6_conditions includes:
+
+norm gdpr 6 1 has written conditions.
+
+rule art_6_1_conditions with provenance "http://data.europa.eu/eli/reg/2016/679/art_6/par_1/oj":
+the conditions of norm gdpr 6 1 hold for a party if
+    the party counts as controllers
+    and the processing of the party is lawful.
+
+rule art_6_1 with provenance "http://data.europa.eu/eli/reg/2016/679/art_6/par_1/oj",
+        confer "Processing shall be lawful only if and to the extent that at least one of the following applies":
+the processing of a party is lawful only if
+    the party has the consent of the data subject
+    or the party processes the data for a contract with the data subject
+    or the party processes the data to comply with a legal obligation
+    or the party processes the data to protect a vital interest
+    or the party processes the data for a task in the public interest
+    or the party processes the data for a legitimate interest
+        and it is not the case that
+            the interests of the data subject override the interest of the party.
+
+rule art_6_1_a with provenance "http://data.europa.eu/eli/reg/2016/679/art_6/par_1/pnt_a/oj",
+        confer "the data subject has given consent to the processing of his or her personal data for one or more specific purposes":
+the processing of a party is lawful if
+    the party has the consent of the data subject.
+```
+
+The rules for points (b) to (f) follow the same pattern as point (a). The
+`only if` rule concludes the opposite, `the processing of a party is not
+lawful`, for a party that none of the six points covers; the program's
+scenario `no_basis` checks this for a controller with no basis and for one
+whose legitimate interest is overridden.
+
+In the scenario `six_controllers`, where `shop` is a controller with the
+consent of the data subject and five other controllers each have one of the
+other bases, the query `permitted` (`which party is permitted that which
+sentence`) gives six answers. The first is "shop is permitted that shop
+performs process personal data". Its explanation, which the editor shows as a
+tree that opens one level at a time, reads as follows when written out:
+
+```
+shop is permitted that shop performs process personal data, because
+    norm gdpr 6 1 has the modality permission
+    and norm gdpr 6 1 applies to shop, because
+        norm gdpr 6 1 reaches shop, because
+            norm gdpr 6 1 produces process personal data
+            and the bearer role is addresser
+            and controllers acts as addresser in process personal data, because
+                process personal data has the agent role role controller
+                and role controller is for the agent controllers
+                and role controller has the role addresser
+            and shop counts as controllers, because
+                shop is of the type controllers
+            and the conditions of norm gdpr 6 1 hold for shop        (rule art_6_1_conditions), because
+                shop counts as controllers
+                and the processing of shop is lawful                  (rule art_6_1_a), because
+                    shop has the consent of the data subject
+        and it is not the case that norm gdpr 6 1 is set aside for shop by a second rule
+            (because no rule is a derogation from norm gdpr 6 1)
+    and norm gdpr 6 1 produces process personal data
+```
+
+The lines down to `shop is of the type controllers` come from the register,
+its library and the scenario; the lines under `the conditions of norm gdpr 6
+1 hold for shop` come from the conditions program, and the editor shows the
+ELI and the quotation of each of its rules beside them. Asked of the register
+alone, with the same controller, the same query gives the same answer, but
+the conditions are then those of the library, and the explanation says so:
+
+```
+            and the conditions of norm gdpr 6 1 hold for shop, because
+                norm gdpr 6 1 is a legal rule
+                and shop counts as controllers
+                and it is not the case that norm gdpr 6 1 has written conditions
+```
+
+An answer that rests on the description alone therefore always shows the
+line `it is not the case that ... has written conditions`.
+
+## Try it
+
+On the hosted service the translators are available to every signed-in
+visitor (see [the sign-in](index.md#the-ideas-you-will-meet)). To open a
+description of your own:
+
+1. Select **File ▸ Open...** (or **File ▸ Import from Another System…**).
+2. Select a `.ttl` file that uses the LOMO namespace.
+3. Read the note that opens with the register. It counts the described
+   things and the ledger's verdicts.
+4. Select a query, for example `obligations` or `places`, and click
+   **Query**.
+5. Select **File ▸ Show the Original…** to see the Turtle file beside the
+   register, and **File ▸ Show the Ledger…** to see the ledger.
+
+The queries of a register are the competency questions of LOMO's
+requirements document that its description can answer (see
+[The questions as queries](#the-questions-as-queries)). To add a case, write
+a scenario that names parties, their types and the dates of events, as the
+example does; to write the conditions of a rule, start a program that
+includes the register, as `gdpr_article_6_conditions.le` does. The guide
+[`migration/lomo/CONDITIONS_GUIDE.md`](../../../migration/lomo/CONDITIONS_GUIDE.md)
+gives the method in full, from reading the provisions to the tests.
+
+To try the example above instead, open
+[the conditions of Article 6(1)](https://le2.logicalcontracts.com/editor/index.html?example=migration/lomo/cases/gdpr_article_6_conditions),
+select the scenario `six_controllers` and the query `permitted`, and click
+**Query**. The registers of LOMO's own data are among the examples too
+(**File ▸ Open example from server...**, folder `migration/lomo/`): Directive
+2013/34/EU on financial statements, for example, is
+`other/financial_reporting_dir_2013_34_lomo_manual`. On your own computer,
+from the root of LE2:
+
+```
+swipl -g "use_module(le_kbs), runTestsFor('examples/migration/lomo/cases/gdpr_article_6_conditions.le', R), print_test_result(R), halt."
+./myswipl.sh -q migration/lomo/build.pl -- my_description.ttl
+```
+
+The first command runs the example's scenarios; the second translates a
+description of your own into `examples/migration/lomo/files/`.
+
+## How LOMO maps to Logical English
+
+The register has one fact for each triple; the library `lomo.le`, which every
+register includes, declares the sentences and says what they mean together.
+The table follows the classes of the ontology.
+
+| LOMO | Logical English | Note |
+|---|---|---|
+| a subject with an IRI | a name: the shortest ending of the IRI that no other subject of the file has, in words (`…#Norm_PublicationObligation` is `norm publication obligation`), and `… is identified by "<IRI>"` | An ELI is named whole (`eli dir 2013 34 oj`) |
+| a blank node | a name made of its subject and the property (`step publish full report time`) | Or of its `temporalLabel`, when that label has at most five words |
+| `rdf:type` of a class of LOMO | `<name> is a substantive rule`, `… is an action`, `… is an agent role` | One sentence per class |
+| `LegalRule` and its subclasses | the hierarchy, as rules of the library: a `SubstantiveRule` is also a `PrescriptiveRule` and a `LegalRule` | See [Differences in meaning](#differences-in-meaning) |
+| `establishedIn` | `… is established in "<ELI>"` | The library reads the act and the article out of the ELI: queries `rules_of_act`, `places` |
+| `legalText`, `rdfs:label` | `… has the legal text "…"`, `… has the label "…"` | The text exactly as written; `@en` is the default language tag |
+| `hasDeonticModality` | `… has the modality obligation` (`permission`, `prohibition`, `right`) | |
+| `produces`, `hasAgentRole`, `forAgent`, `withRole` | `… produces <action>`, `<action> has the agent role <role>`, `<role> is for the agent <agent>`, `<role> has the role addresser` (`addressee`, `beneficiary`) | Together: `<agent> acts as addresser in <action>` |
+| `derogatesFrom` and `isDerogatedBy`, `specifies` and `isSpecifiedBy`, `hasNext` and `hasPrevious`, `defines` and `isDefinedBy` | one sentence for each property, and one sentence of the library that holds whichever direction the description gives (`… is a derogation from …`) | |
+| `atTime`, `TemporalSpecification` | `… has the time specification …`, with `has the function deadline`, `has the duration "P12M"`, `has the frequency "P1Y"`, `has the temporal label "…"` | See [Time](#time) |
+| `after`, `before`, `starts`, `finishes`, `overlaps`, `in` and the other temporal relations | `… is timed after …`, `… starts …`, `… is timed within …` | Query `broken_links`: a relation that the dates of the description contradict |
+| `Definition`, `hasDefiniendum`, `hasDefiniens` | `… is a definition`, `… has the definiendum "…"` | A definition stays text: see [Who is bound](#who-is-bound) |
+| a concept of a controlled vocabulary (deontic modality, temporal function, result category, digital dimension, the role authority table) | a word: `obligation`, `deadline`, `data`, `addresser` | The library gives their labels |
+| a property the table does not know | `… has for "eli-lo:unit" the value "EUR"` (or `the resource …`) | So no triple is dropped |
+| a literal with a datatype other than the property's | stated once: `the values of "eli-lo:upper_value_limit" have the datatype "xsd:decimal"` | So that the way back restores it |
+| a class or property of an earlier version of LOMO | its sentence, when the table has one, or the general form | The ledger lists them |
+
+### The questions as queries
+
+The translator writes as queries the competency questions of LOMO's
+requirements document, grouped as the document groups them (legal rules and
+legal sources, prescriptive rules, constitutive rules, actions, agents and
+roles, temporal specifications), and adds questions about cases. A register
+gets a query only when its description has the triples the question needs:
+`kinds`, `texts`, `applies` and `rules_without_conditions` are in all 132
+published registers, `places` in 83, `deadlines` in 59, `obligations` in 23,
+`frequencies` in 11, `sequence` in 7 and `derogations` in 2.
 
 | Query | The question |
 |---|---|
-| `rules_of_act`, `places` | Which rules does an act establish? In which article and paragraph? |
-| `kinds` | Which things does the description name, and of which kind? |
-| `obligations`, `permissions`, `prohibitions`, `rights` | Which rule obliges (permits, forbids) which agent, in which role? |
-| `addressers`, `addressees`, `beneficiaries` | Who does, receives, gets the benefit of an action? |
-| `deadlines`, `triggers`, `frequencies` | What are the times of an action? |
-| `sequence` | Which action comes before which action? |
+| `rules_of_act`, `places` | Which rules does an act establish, in which article and paragraph? |
+| `kinds` | Which things does the description name, and of which class? |
+| `obligations`, `permissions`, `prohibitions`, `rights` | Which rule has this modality, for which agent, in which role? |
+| `addressers`, `addressees`, `beneficiaries` | Which agent acts in this role in which action? |
+| `deadlines`, `triggers`, `frequencies` | What are the temporal specifications of an action? |
+| `sequence` | Which action comes before which (`hasNext`)? |
 | `derogations`, `specifications` | Which rule derogates from, or specifies, which rule? |
-| `digital_dimensions`, `datasets`, `standards` | The digital parts of the rules |
-| `texts` | Every text of the description, for a search |
-| `rules_without_conditions` | Which rules have no conditions written for them? |
+| `texts` | Every literal of the description, for a search |
+| `rules_without_conditions` | Which rules have no conditions written for them yet? |
+| `applies`, `must_perform`, `met_in_time`, `due_in_2027` | Questions about a case: see below |
 
-The answers come from the facts and from the library. For example, a
-substantive rule is also a prescriptive rule and a legal rule. A link that
-the description gives in one direction (`derogates from`) is also true in the
-other direction (`is derogated by`).
+### Who is bound
 
-## A case: who must do what, by when
+A case is a scenario that names parties and their types:
+`acme is of the type controllers.` A rule *reaches* a party when the party
+counts as the agent of the rule's bearer role in an action that the rule
+produces, and the conditions of the rule hold for that party. A rule
+*applies to* a party when it reaches the party and no rule that derogates
+from it reaches the same party. The bearer role is the addresser, as the
+ontology defines the roles: the fact `the bearer role is addresser.` in each
+register says so.
 
-A **scenario** of a register gives the facts of a case: the parties, their
-types, and the dates of events. This scenario is from the register of the
-door's own example `cases/probe`:
+The data that the LOMO project generated from the Legislative Financial and
+Digital Statements (LFDS) of Commission proposals often puts the bearer of a
+duty in the addressee role. To read such a description that way, change that
+one fact of its register to `the bearer role is addressee.`; the answers
+about who is bound, and the calendar, then follow the addressee.
 
+A `Definition` that `defines` an agent type gives the sentence
+`<party> meets the definition <definition>`, which a scenario states (a person
+decides it) or a program writes as a rule, as
+`other/directive_2013_34_conditions.le` does for micro-undertakings.
+
+The specification's three examples of `derogatesFrom` are the register
+`spec/derogatesfrom`; its scenarios add the actions and cases that the
+examples leave out, and show who is bound in each case.
+
+### Time
+
+The library `temporal.le` calculates with the ISO 8601 durations of
+`lomo:duration` and `lomo:frequency`. A deadline with a `temporalLabel`
+counts from the event of that name in the case:
+
+<!-- from: examples/migration/lomo/cases/probe.le lines 232-240 -->
 ```le
-scenario case_one is:
+scenario case_one is, as stated in the source description:
     acme is of the type controllers.
     acme is of the type undertakings.
     tiny is of the type undertakings.
@@ -179,268 +428,226 @@ scenario case_one is:
     "balance sheet date" happens to tiny on 2025-12-31.
 ```
 
-With this scenario, the queries give these answers:
+In this case, from the register `cases/probe`, GDPR Article 33(1) gives a
+deadline of `PT72H` after the awareness of a breach, and Article 30(1) of
+Directive 2013/34/EU a deadline of `P12M` after the balance sheet date, from
+which Article 36 exempts micro-undertakings. The register's queries answer:
 
-- `must_perform`: acme must perform notify the breach by 2026-03-04 under
-  norm gdpr 33. (The description gives 72 hours after the event: 3 days.)
-- `must_perform`: acme must perform publish the statements by 2026-12-31
-  under norm accounts 30.
-- `late_on_1_april_2026`: acme is late with notify the breach.
-- `set_aside`: norm accounts 30 is set aside for tiny by norm micro 36.
+- `must_perform`: "acme must perform notify the breach by 2026-03-04 under
+  norm gdpr 33" and "acme must perform publish the statements by 2026-12-31
+  under norm accounts 30";
+- `late_on_1_april_2026`: "acme is late with notify the breach under norm
+  gdpr 33 on 2026-04-01";
+- `set_aside`: "norm accounts 30 is set aside for tiny by norm micro 36".
 
-A rule **applies to** a party when the party is of the type of the agent that
-bears the action of the rule, when the conditions of the rule hold for the
-party, and when no derogation sets the rule aside. The explanation of each
-answer shows these steps.
+A case that gives the moment of an event, as `"awareness of a personal data
+breach" happens to acme at "2026-03-01T14:30".`, gets deadlines exact to the
+minute (`must_perform_by_the_moment`, `met_in_time`). A case that gives only
+a date gets a deadline in hours counted in whole days, rounded up, as above:
+the query `hours_as_days` lists each duration read that way. A `frequency`
+gives one date for each period (`due_in_2027`), and a repeating duty has one
+occurrence for each period, whose state on a given day is met, breached or
+owed (`acme breached the occurrence 2 of submit the report under norm annual
+report as of 2027-06-30`, in the register `cases/annual_report`). A date
+without a year, such as a `temporalLabel` "30 September", has its own
+sentence: `the day "30 September" in the year 2027 is 2027-09-30`.
 
-## The conditions of a rule
+### The text of a provision
 
-LOMO has no place for the conditions of a rule. Thus, in a register, the
-conditions of each rule count as holding until somebody writes them. Each
-answer that depends on a rule shows the condition
-`it is not the case that norm gdpr 33 has written conditions`. Thus an answer
-never hides that only the description was used.
+For the published registers of `examples/`, `other/` and `cases/`, the
+translator took the text of each provision from its ELI: it fetched the act
+from Cellar, the Publications Office's repository, by its CELEX number, and
+cut out the article, paragraph or point that the ELI names. The text is kept
+in `sources/eli/`, the register points at it
+(`the text of "<ELI>" is at "sources/eli/…"`), and the editor compares each
+quotation of a rule (`confer "…"`) with it. This works for regulations,
+directives and decisions; the ELI of a Commission proposal does not lead to
+a text, so the LFDS registers have none. **File ▸ Open...** does not fetch
+the texts.
 
-To write the conditions of a rule, write a program that includes the
-register. Do these steps:
+## Differences in meaning
 
-1. Make a new program in the folder of the register.
-2. Include the register: `the knowledge base x includes these resources: probe.`
-3. Write the fact `norm gdpr 33 has written conditions.`
-4. Write the rule `the conditions of norm gdpr 33 hold for a controller if ...`.
+A register gives the answers that LOMO's own SPARQL queries give, but it
+reads a description in four ways that the ontology does not state.
 
-The folder `migration/lomo/cases/` has three such programs:
+The register reads the description as complete. RDF is open-world, while a
+register answers by negation as failure: a triple that is not in the file is
+false. `rules_without_conditions` lists every rule that no program has given
+conditions to, and a rule that no triple says is derogated from is not set
+aside. The one query of LOMO's seven that uses `FILTER NOT EXISTS`
+(`lomo-requirements.rq`) reads the data in the same way.
 
-| Program | What it writes |
-|---|---|
-| `gdpr_article_6_conditions` | Article 6(1) of the data protection regulation (GDPR): "Processing shall be lawful only if ... at least one of the following applies", with its six points. This is the example of LOMO's request 166 |
-| `gdpr_article_33_conditions` | Article 33(1): the exception "unless the personal data breach is unlikely to result in a risk", and the second duty, to give the reasons for a late notification |
-| `other/directive_2013_34_conditions` | Directive 2013/34/EU: the sizes of undertakings (Article 3), the publication (Article 30), the exemption of micro-undertakings (Article 36(1)(d)) and its limits (Articles 36(7) and 40) |
+The conditions of a rule hold until a program writes them. LOMO 1.1.0 has no
+class or property for conditions (`LegalCondition` was removed in version
+0.6.10), so a register treats every rule as applicable to every
+party of the bearer's type, and shows `it is not the case that … has written
+conditions` in each answer that depends on it, as in the example above.
 
-An agent (a coding assistant) wrote these three programs from the text of
-the provisions. The guide `migration/lomo/CONDITIONS_GUIDE.md` tells an agent
-how to do this for another description.
+`derogatesFrom` sets a rule aside. LOMO's
+[issue 173](https://code.europa.eu/drpm/lomo/-/issues/173) says that
+`derogatesFrom` and `specifies` are links between rules that "do not by
+themselves implement defeasible override", and that any such logic "belongs
+in an external reasoning layer". The library is such a layer: a rule that
+derogates from another sets it aside for every party that the derogating
+rule reaches. A derogation from a derogating rule is not examined, because
+no description in LOMO's data has one. `specifies` has no effect on who is
+bound.
 
-Each rule of these programs cites its provision: `rule art_3_1 with
-provenance "http://data.europa.eu/eli/dir/2013/34/art_3/par_1/oj", confer
-"..."`. The editor compares the quotation with the text of the provision
-(refer to [The text of a provision](#the-text-of-a-provision)).
+Only the hierarchy of LOMO's rule classes is applied. No other RDFS or OWL
+entailment is computed: a class is not inferred from the domain or range of
+a property.
 
-## Derogations
+Two smaller readings follow from the data. The bearer of a duty is the
+addresser, unless the register's fact is changed (see
+[Who is bound](#who-is-bound)), and a duration in hours after a date with no
+time of day is rounded up to whole days (see [Time](#time)).
 
-A rule **derogates from** a second rule when it gives a different answer for
-some cases, and wins. In a register, a derogating rule sets the second rule
-aside for each party that the derogating rule **reaches**. A rule reaches a
-party when the party bears the action of the rule and the conditions of the
-rule hold.
+## What is not translated
 
-> **Note:** a derogation from a derogating rule is not examined. No
-> description of LOMO has such a chain.
+No triple is left out. A property that the translator's table does not know
+is kept in the general form `… has for "<property>" the value …`, so the
+ledgers of the 132 published registers have no *residue*. Four of their
+6,546 rows are *approximated*: three `frequency` values of the
+settlement description ("Ad-hoc" twice, and a sentence) and the `P24H` of
+the specification's example of `TemporalSpecification`. None is a duration
+in the form of ISO 8601, so each is kept as text and no date is calculated
+from it.
 
-The specification of LOMO has three examples of derogation. Their register
-is `spec/derogatesfrom`. Its scenarios add the actions and the cases that the
-examples leave out, and the answers show who is bound in each case.
+What the register cannot do is decide what LOMO does not say. The conditions
+of a rule, a definition's meaning when the definition is only text, and what
+follows a breach (LOMO does not describe sanctions) are written in Logical
+English, in a program that includes the register, so that the register
+stays as the translator wrote it.
 
-## Dates and lengths of time
+## Back to LOMO
 
-LOMO writes a length of time in the ISO 8601 form: `P12M` is 12 months,
-`P20D` is 20 days, `P1W` is one week, `PT72H` is 72 hours. The library
-`temporal.le` calculates with these lengths:
+**File ▸ Export to Another System…**, then **LOMO**, writes a program as one
+Turtle file. The exporter reads a program in one of two ways:
 
-```le
-the due date is the period "P12M" after the balance sheet date
-```
+- A register, or a program that includes one: each fact in the sentences of
+  `lomo.le` becomes its triple again, a name becomes its IRI or its blank
+  node, and a word becomes its concept. The facts that the program adds,
+  such as the exemption of Article 36 in `directive_2013_34_conditions.le`,
+  become triples too.
+- Any other program: each rule with a label and a provision (`rule r with
+  provenance "<ELI>", confer "<words>":`) becomes a rule established in
+  that ELI, with the words as its `legalText`: a `PrescriptiveRule` with its
+  modality, one `Action` and the party as addresser when the rule concludes
+  an obligation, a permission or a prohibition, and a `ConstitutiveRule`
+  otherwise. When a rule's
+  conditions require that another labelled rule's conclusion is not the
+  case, the other rule is described as derogating from it. The conditions
+  are not written in LOMO: the description refers to the program with
+  `rdfs:seeAlso`.
 
-- A **moment** is a date with a time of day, written as a text the ISO way:
-  `"2026-03-01T14:30"`. When a case gives the moment of an event, a deadline
-  in hours is exact to the minute:
+The first reading is used whenever the program has facts in the sentences of
+`lomo.le`. Exporting `gdpr_article_6_conditions.le` therefore gives back the
+20 triples of the description of Article 6(1), the same graph as the source
+by rdflib's isomorphism, and not descriptions of its six points.
 
-  ```le
-  "awareness of a personal data breach" happens to acme at "2026-03-01T14:30".
-  acme performs notify the breach at "2026-03-04T10:00".
-  ```
+The exporter checks the file against LOMO's SHACL shapes with its own SHACL
+check, which runs inside Logical English, so nothing is sent to an outside
+service; each validation result is reported with the file. The exporter
+refuses a program that has neither facts of `lomo.le` nor a labelled rule
+with a provision, and a program in which a labelled rule cites a document
+that has no web address, because LOMO names every rule by the ELI of its
+provision. The refusal names the rules to change.
 
-  Then acme must notify the breach by the moment `2026-03-04T14:30`, and the
-  query `met_in_time` says that acme met the duty. A party that notifies at
-  16:00 on 4 March is late.
-- When a case gives only the date of an event, the time of day is not known.
-  Then a length of time in hours counts in whole days, rounded up: `PT72H`
-  after a date is 3 days after it. The query `hours_as_days` shows each
-  length of time that was rounded. Give the moment of the event to get the
-  exact deadline.
-- A **rhythm** (a frequency, `P1Y`) gives a date for each period. The query
-  `due_in_2027` shows the dates in 2027.
-- A **repeating duty** of a party has one occurrence for each period. The
-  sentences `the occurrence 2 of submit the report under norm annual report
-  for acme is due on 2027-01-15 as of 2027-06-30`, `acme met the occurrence 1
-  ... as of ...`, `acme breached the occurrence 2 ... as of ...` and `acme
-  owes the occurrence 3 ... as of ...` tell the state of each occurrence on a
-  given day. A party meets an occurrence when it does the action after the
-  previous occurrence was due, and not after this one is due. Refer to the
-  register `cases/annual_report`.
-- A date without a year ("30 September") has its own template:
-  `the day "30 September" in the year 2027 is 2027-09-30`.
+## How the translation was checked
 
-The library also has the relations between times: *later than*, *during*,
-*overlaps with*. The query `broken_links` shows a link that the dates of the
-description contradict. For example, an appeal period that the description
-puts after a notification, but with a date before it.
+A description has no cases and no engine that runs it, so the translation
+was checked against LOMO's own tools, run by the reference implementations
+in Python: LOMO's seven SPARQL queries (`queries/*.rq` of the LOMO
+repository) by rdflib, LOMO's SHACL shapes (`shapes/lomo-shapes.ttl`) by
+pySHACL, and graph isomorphism by rdflib. The files are the 63 data files of
+the LOMO repository at release 1.1.0, the 65 Turtle examples of the
+specification (each with the prefixes it uses), the four descriptions of our
+own in `cases/`, and, for SHACL, three descriptions broken on purpose.
 
-## Duties through time, in LPS
+| Check | Files | Result | Date |
+|---|---|---|---|
+| The seven SPARQL queries on the RDF (rdflib) and as queries of the register | 132 | the same rows in every file: 1,978 rows (`lomo-requirements` 803, `lomo-data-flows` 372, `lomo-data` 302, `lomo-assessment` 201, `lomo-assessment-table` 131, `lomo-dps` 90, `lomo-digital-solutions` 79) | 8 December 2026 |
+| LOMO's SHACL shapes, the translator's own check against pySHACL | 135 | the same validation results, file by file: 166 results. The 63 data files conform; 34 of the 65 specification examples do not, being abbreviated (no label, provision, action or agent role) | 8 December 2026 |
+| The way back: each register written as Turtle, compared with its source by rdflib's graph isomorphism, blank nodes included | 132 | the same graph in every file: 30,126 triples | 8 December 2026 |
+| The way back for other programs: LE2's examples that cite provisions, and the LegalRuleML twins | 99 programs | 93 exported as conforming descriptions (10,894 triples); 6 refused, each because a rule cites a document that has no web address | 26 November 2026 |
+| The scenarios of the registers, in the example suite | the 88 registers that have one (the other 44, all specification examples, lack the triples that the three questions need) | all 246 expected answers reproduced | 7 December 2026 |
 
-LPS2 (Logic Production Systems 2) runs programs that act over time. The
-library `lomo_calendar.le` of LPS2 runs the duties of a case step by step: a
-duty starts when its trigger happens, ends when the party does the action in
-time, and is breached when its due time passes. A repeating duty starts its
-next occurrence when the due time of the current occurrence passes.
+The expected answers of the scenarios have three origins. The scenario
+`description` of each register holds rdflib's answers to three questions
+(modalities, actions of rules, agents in their roles). The scenario
+`calendar` of the 11 data files whose deadlines have a value holds the due
+dates of 2027 that a calendar written in Python, without Logical English,
+gives (`oracle/sparql_judge.py`). The scenarios of the specification's time
+and derogation examples and of the four descriptions of our own were
+written with their answers worked out by hand before the run. The three
+conditions programs pass their own 14 expected answers (GDPR Article 6(1):
+6, Article 33(1): 3, Directive 2013/34/EU: 5), and each of their quotations
+agrees with the text of its provision (8 December 2026).
 
-The LOMO translator writes the program of a case from a register and its
-scenario. LE for LPS counts. It does not calculate with dates. Thus each
-date of the case becomes a number of days, and each moment a number of
-minutes. The first lines of the program tell what the run must show at the
-end. Refer to the examples in the folder `examples/migration/lomo/` of LPS2.
+The small example was checked on 8 December 2026: the translator, run again
+on `gdpr_article_6.ttl`, writes the published register (the line that points
+at the text of the provision apart, which only the build of the published
+registers adds), its scenario `description` passes, and the conditions
+program passes its six expected answers.
 
-### When to use Logical English, and when to use LPS
+### What the checks found in LOMO's material
 
-Most of the work with a LOMO description is in Logical English. Use Logical
-English to:
-
-- hold the description and ask its questions,
-- write the conditions of the rules,
-- decide a case on a given day: who must do what, by when, who is late, which
-  occurrence of a repeating duty is met, breached or owed.
-
-Logical English answers a question about one moment in time ("as of
-30 June 2027"). It has the full calendar: dates, moments, lengths of time
-and rhythms.
-
-Use LPS when the order of events in time is the subject:
-
-- **A process that runs.** The events of a case come one after the other, and
-  you want to see the state after each event: which duties are open, met or
-  breached. A run of LPS shows this step by step.
-- **Monitoring.** A system receives the events of a case as they occur, and
-  must say at each event which duties are open and which are breached.
-- **What follows a breach.** LOMO does not describe sanctions. In LPS, you
-  add a law: when a duty is breached, a new duty starts (a penalty, a
-  report).
-- **Duties that start other duties.** In LPS, the end of one duty can start
-  the next one (`hasNext` in LOMO), or the next occurrence of a repeating
-  duty.
-
-Do these steps to run a case in LPS:
-
-1. Write the case as a scenario of the register, in Logical English.
-2. Check the answers of the case in Logical English (for example
-   `must_perform` and `late_on_...`).
-3. Make the LPS program of the case with the translator
-   (`migration/lomo/lomo_lps.pl`, `lps_case/5`).
-4. Open the program in the LPS2 editor and click **Run**.
-
-The run must end with the duties that Logical English gives for the last
-day of the case. The translator checks this for each of its example cases
-(`lps_gate/1`).
-
-## The text of a provision
-
-The translator gets the text of a provision from its ELI. It asks the
-repository of the Publications Office of the European Union (Cellar) for the
-act. Then it takes the article, the paragraph or the point that the ELI names.
-The text goes in `sources/eli/` beside the register, and the program gets a
-line such as:
-
-```le
-the text of "http://data.europa.eu/eli/dir/2013/34/art_36/par_1/pnt_d/oj" is at "sources/eli/dir_2013_34_art_36_par_1_pnt_d_oj.txt".
-```
-
-Thus **File ▸ Show the Original…** shows the provision, and the editor
-compares each `confer "..."` quotation with the text.
-
-> **Note:** this works for regulations, directives and decisions. A
-> proposal of the Commission has a different kind of ELI, and the translator
-> does not get its text.
-
-## The way back: from Logical English to LOMO
-
-**File ▸ Export to Another System… ▸ LOMO** writes a Turtle file. Do these
-steps:
-
-1. Open a program.
-2. Select **File ▸ Export to Another System…**.
-3. Select **LOMO**.
-4. Click **Export**.
-
-The export reads the program in one of two ways:
-
-- **A register, or a program that includes one.** Each fact in the words of
-  `lomo.le` becomes its statement again. The facts that a program adds (for
-  example, the exemption of Article 36 in `directive_2013_34_conditions`)
-  become statements too.
-- **Any other program.** Each rule with a label and the address of its
-  provision (`rule r with provenance "<address>"`) becomes a legal rule of the
-  description. A rule that concludes an obligation, a permission or a
-  prohibition becomes a prescriptive rule, with its action and its addresser.
-  The conditions are not written in LOMO: the description refers to the
-  program.
-
-The export checks the file against the validity rules of LOMO before it gives
-the file to you. The check runs on your computer. Nothing goes to a service of
-the Commission. A rule that has no address of its provision cannot go into a
-description: the export refuses the program, and it tells you which rules to
-change.
-
-## How the translator was checked
-
-| Check | Result (26 November 2026) |
-|---|---|
-| The seven search queries of the LOMO repository, on the RDF data (with rdflib) and on the register | the same rows: 131 of 131 files (the 63 data files, the 65 examples of the specification, 3 cases of ours): the same 1,977 rows |
-| The validity rules of LOMO: our check and pySHACL (the reference engine for SHACL in Python) | the same results, file by file and result by result: 134 of 134 files (the same 131 and 3 files broken on purpose): the same 166 results |
-| Each register's own scenario: answers of rdflib for three questions | 131 of 131 registers pass their scenarios |
-| The calendar of the 11 data files with a deadline that has a value, against a calendar written in Python with no Logical English | the same due dates |
-| The time examples of the specification, with agent-written dates, worked out before the run | all pass |
-| The three derogation examples of the specification, GDPR Articles 6 and 33, Directive 2013/34/EU | all pass; each quotation agrees with the text of the provision |
-| The cases in LPS2 (dates, moments, a repeating duty), against the timeless reading for the last day | 5 of 5 |
-| The way back: each register to Turtle and again | 131 of 131 give the same graph again (30,105 statements; rdflib compares the graphs, blank nodes included) |
-| The way back: LE2's examples that cite provisions, and the LegalRuleML twins | 99 programs cite their provisions: 93 become valid descriptions (10,894 statements); the other 6 are refused, and the export tells why (a rule cites a document that has no web address) |
-
-The checks found these points in the material of LOMO:
-
-- Directive 2013/34/EU has no Article 1a. The example of `derogatesFrom` in
-  the specification cites it. The exemption of micro-undertakings is
-  Article 36.
-- The example of `TemporalSpecification` writes 24 hours as `P24H`. ISO 8601
-  writes `PT24H`.
+- Directive 2013/34/EU has no Article 1a. The specification's example of
+  `derogatesFrom` cites it; the exemption of micro-undertakings is
+  Article 36(1)(d).
+- The specification's example of `TemporalSpecification` writes 24 hours as
+  `P24H`; ISO 8601 writes `PT24H`.
 - The description of Directive 2013/34/EU in the LOMO repository gives the
-  limits of 2013 for micro-undertakings (EUR 350 000 and 700 000). Delegated
-  Directive (EU) 2023/2775 changed them to EUR 450 000 and 900 000.
-- One data file (settlement) gives the frequency of an action as the text
-  `"Ad-hoc"` (two times, and one longer text). LOMO asks for a length of time
-  (`xsd:duration`), and a program cannot calculate with such a text. The
-  ledger of the register lists them.
+  thresholds of 2013 for micro-undertakings (EUR 350 000 and 700 000), which
+  Delegated Directive (EU) 2023/2775 raised to EUR 450 000 and 900 000.
+- The settlement description gives three `frequency` values that are not
+  durations ("Ad-hoc" twice, and a sentence), where LOMO's range is
+  `xsd:duration`.
 
-## What is not supported yet
+The translator's files, how to run the checks and the record of its
+development are in [`migration/lomo/README.md`](../../../migration/lomo/README.md).
 
-- **Hours without a time of day.** When a case gives only the date of an
-  event, a deadline in hours counts in whole days, rounded up. Give the moment
-  of the event to get the exact deadline.
-- **The bearer of a duty.** The translator reads the addresser as the party
-  that bears a duty, as the ontology defines the roles. The data that the LOMO project generated from the
-  digital statements often writes the bearer as the addressee. The option
-  `bearer(addressee)` of the translator reads them so (it is not in the menu
-  yet).
-- **The start of a repeating duty in LPS.** In LPS, the first occurrence is
-  open from the start of the run, not from the event that starts the rhythm.
-- **A chain of derogations.** It is not examined (refer to [Derogations](#derogations)).
-- **Definitions** are text in LOMO. A definition that gives the meaning of an
-  agent type (`defines`) makes the sentence `a party meets the definition ...`.
-  A person decides it, or a program writes it as a rule, as
-  `directive_2013_34_conditions` does for micro-undertakings.
+## The published twins
+
+`examples/migration/lomo/` holds 132 registers, each with its ledger and its
+Turtle file in `sources/`:
+
+| Folder | Registers | Source |
+|---|---|---|
+| `examples/` | 10 | `data/examples/batch_1/` of the LOMO repository: example descriptions, one provision each |
+| `other/` | 7 | `data/other/`: pilot descriptions of whole acts (financial reporting, settlement finality, vehicle registration, anti-dumping duties, the Cybersecurity Act 2 proposal, environmental assessments) |
+| `lfds/` | 46 | `data/lfds/ttl/`: generated from the Legislative Financial and Digital Statements of Commission proposals of 2025 and 2026 |
+| `spec/` | 65 | the Turtle examples of the specification page |
+| `cases/` | 4 | descriptions of our own, for the tests: GDPR Article 6(1), the probe (GDPR Article 33 and Directive 2013/34/EU Articles 30 and 36), an annual report, time links that their dates contradict |
+
+Three programs write the conditions of rules beside the registers:
+`cases/gdpr_article_6_conditions.le`, `cases/gdpr_article_33_conditions.le`
+(the exception "unless the personal data breach is unlikely to result in a
+risk", and the duty to give reasons for a late notification) and
+`other/directive_2013_34_conditions.le` (the size criteria of Article 3,
+Article 30, the exemption of Article 36(1)(d) and its limits in Articles
+36(7) and 40). A coding assistant wrote them from the texts of the
+provisions, following `CONDITIONS_GUIDE.md`.
+
+The registers of `examples/`, `other/`, `lfds/` and `spec/` are changed
+copies of LOMO's data, under CC BY 4.0, (c) European Union, as
+`examples/migration/lomo/NOTICE.txt` states. The descriptions of `cases/`,
+their registers, the conditions programs and the library are under
+Apache-2.0.
+
+LPS2 has the same duties through time: the translator also writes a case of
+a register as a program in Logical English for LPS, in which a duty opens
+when its trigger happens, closes when the action is done in time, and is
+breached when its due time passes; five such programs, with their README,
+are in
+[LPS2's `examples/migration/lomo/`](https://lps2.logicalcontracts.com/ide?example=migration/lomo/probe_to_1_april_2026.le).
 
 ## See also
 
-- [The Migration Gallery](gallery.md): the other systems that Logical English reads.
-- [LegalRuleML and Logical English](legalruleml.md): the deontic library that
-  the register uses.
-- The specification of LOMO: <https://drpm.pages.code.europa.eu/lomo/latest/>.
-- The LOMO repository: <https://code.europa.eu/drpm/lomo>.
-- For developers: `migration/lomo/README.md` of Logical English 2.
+- LOMO: the specification, <https://drpm.pages.code.europa.eu/lomo/latest/>; the
+  repository, with the data, queries and shapes,
+  <https://code.europa.eu/drpm/lomo>; the dataset at EU Vocabularies,
+  <https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/lomo>
+- [Other systems: importing and exporting](index.md), and [the gallery](gallery.md) of all the translators
+- [LegalRuleML and Logical English](legalruleml.md), whose deontic library `deontic.le` the registers include
+- [The language reference](../reference/language.md), for templates, scenarios and `only if`

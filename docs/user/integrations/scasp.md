@@ -495,9 +495,10 @@ program, and refuses the same programs; **Misc ▸ Always show engine choice**
 and **Misc ▸ Show engine choice only for non-Prolog** decide when the picker
 is shown ([s(CASP) reference §1](../reference/scasp.md#1-choosing-the-engine)).
 Read back with this translator, the program that **See s(CASP)** writes gave
-the same s(CASP) program again for 84 of the 88 example programs it could
-state when that was last checked in full, on 16 September 2026
-([s(CASP) reference §14](../reference/scasp.md#14-reading-scasp-back-september-2026)).
+the same s(CASP) program again for 119 of the 136 core example programs it
+could state, on 8 December 2026 with s(CASP) 2.0.2; 15 came back different
+(not yet analysed) and 2 stopped the check with an error
+([s(CASP) reference §14](../reference/scasp.md#14-reading-scasp-back)).
 
 **See PROLOG** shows the Prolog clause that Logical English compiles the rule
 at the cursor into. The clause carries the positions of its words in the
