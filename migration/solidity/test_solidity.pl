@@ -464,6 +464,18 @@ test(import_loop_is_translated, [condition(solc_installed), nondet]) :-
     le_lps_legal:legal_view_text(T, [], VT, _),
     assertion(sub_string(VT, _, _, _, "nothing in the program governs call_award_first")).
 
+%   msg.value and block.timestamp have no counterpart in the twin's state:
+%   the paths that read them are residue, not laws holding an
+%   unsupported_value(...) term (as they were until 8 December 2026).
+test(import_call_globals_are_residue, [condition(solc_installed), nondet]) :-
+    Src = "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\ncontract Globals {\n    uint256 public paid;\n    uint256 public stamp;\n    function pay() external payable { paid += msg.value; }\n    function mark() external { stamp = block.timestamp; }\n    function add(uint256 n) external { paid += n; }\n}\n",
+    import_into(Src, 'Globals.sol', LEFile, _),
+    read_file_to_string(LEFile, T, []),
+    assertion(\+ sub_string(T, _, _, _, "unsupported_value")),
+    assertion(sub_string(T, _, _, _, "RESIDUE Globals_pay BEGIN")),
+    assertion(sub_string(T, _, _, _, "RESIDUE Globals_mark BEGIN")),
+    test_solidity:laws_of_file(LEFile, Laws), assertion(Laws \== []).
+
 %   Sources that do not compile: the program is a TODO with the compiler's
 %   reason and the source, verbatim.
 test(import_broken_is_todo, [nondet]) :-

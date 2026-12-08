@@ -59,8 +59,9 @@ skipped and said so, never counted as a pass.
 | `replay_fetch.js`, `sol_replay.pl` | the replay validation |
 | `contracts/` | the reference contracts (OpenZeppelin compositions, the FiatToken subset, the vault, the airdrop) |
 | `e13/` | the atomicity experiments (see History) |
-| `test_solidity.pl` | 48 plunit tests: front end, twins (final state and call by call), round trip, replay (with its negative control), atomicity experiments, legal views against their twins, the vault oracle, the importer |
+| `test_solidity.pl` | 49 plunit tests: front end, twins (final state and call by call), round trip, replay (with its negative control), atomicity experiments, legal views against their twins, the vault oracle, the importer (including `msg.value` and `block.timestamp` as residue) |
 | LPS2's `src/syntax/lps_solidity.pl`, `lps_solidity_cost.pl`, `solidity_evm.cjs`, `tools/solidity_test.pl` | the way back, its cost measurement, its in-process EVM runner, and its gate |
+| LPS2's `examples/migration/solidity/vault/evm/` | `vault_on_evm.cjs` and `FixedFeed.sol`: `Vault.sol` itself run on an in-process EVM with the calls of the two vault scenarios |
 
 Twins, ledgers and replay data are in LPS2's `examples/migration/solidity/`.
 
@@ -118,7 +119,10 @@ negation, `msg.sender == address(0)`) are pruned.
 | `emit Event(…)` | the call itself records it (ledger: approximated; the logs are what the replay reads) |
 | `view` / `pure` functions | the fluent answers them (ledger) |
 | constructor | `initially …` from the instance's arguments (`constructor_args` in the catalogue; named constants in `sol_import.pl`), state variables' initialisers included |
-| external calls, assembly, `delegatecall`, anything else not read | a **residue** block with the function's source; the function's other paths are still translated |
+| external calls, assembly, `delegatecall`, `msg.value`, `block.*`, `address(this).balance`, enum values, anything else not read | a **residue** block with the function's source; the function's other paths are still translated |
+| `assert(c)` | a constraint headed `% reverts: revert` (not `Panic 0x01`) |
+| `receive()`, `fallback()` | nothing, and no ledger row (a gap: see below) |
+| `uintN` (N < 256), `intN` | read as `uint256` (`elementary_kind/2`): a gap, see below |
 | `type(uint256).max`, a `constant` state variable | a named constant (`the constants are:` / `the unlimited allowance is 1157…`), read by its name (`sol_names:constant_name/3`) |
 | `for (uint i = 0; i < xs.length; i++)` over an array parameter | summarised by pattern: a `+=`/`-=` keyed by the element → one law per key in the list, by the count of its occurrences; a sum into a local → `a total is the sum of each an element such that …`; a `require` in the loop → a constraint that some element fails it; `xs.length` → a count. An order-dependent loop (a branch or `break` in it), two arrays indexed by `i`, or a storage array: residue |
 | a contract that inherits a reference model | written as what it adds: `the knowledge base my token extends erc20, pausable.`, the bases' twins copied beside it; if the contract takes away a base's law, written whole, and the ledger says why |
@@ -153,14 +157,19 @@ constructor's arguments, or the state read from the chain.
 Results of 8 December 2026 (SWI-Prolog 10.1.12, solc 0.8.26, `@ethereumjs/vm`
 10.1.3, Node 22):
 
-- `test_solidity.pl`: 48 tests, all passed.
-- LPS2's gate (`tools/solidity_test.pl`): 39 checks passed, 0 failed, 0
+- `test_solidity.pl`: 49 tests, all passed.
+- LPS2's gate (`tools/solidity_test.pl`): 40 checks passed, 0 failed, 0
   skipped. It writes five twins back as contracts (`erc20`, `ownable`,
   `pausable`, `mytoken`, `fiat_token`; `airdrop` and `vault` are refused by the
   export), compiles each with no warning, and replays each scenario on an
   in-process EVM until its state is LPS2's: 170 values agree. It also checks
-  the refusals, the cost report, the stated budgets and the overflow notes.
-- `Vault.sol` itself, run by hand on the same EVM with a settable price feed:
+  the refusals, the cost report (since 8 December 2026 each call is priced as
+  a transaction of its own: `solidity_evm.cjs` clears the journal and the
+  original-storage cache before each call, warms what EIP-2929/3651 warm, and
+  caps the refund as EIP-3529 does; the check `cost_cold_slots` guards it), the
+  stated budgets and the overflow notes.
+- `Vault.sol` itself, run on the same EVM with a settable price feed
+  (`vault/evm/vault_on_evm.cjs` in LPS2):
   the twin's scenario, and the scenario of `vault_oracle.le`, end in the same
   state call by call as LPS2's runs (the user guide prints both).
 
@@ -168,9 +177,9 @@ Results of 8 December 2026 (SWI-Prolog 10.1.12, solc 0.8.26, `@ethereumjs/vm`
 scenarios (25 values over the seven twins) and the calls marked as reverting
 were worked out by hand from the Solidity sources and written into the
 catalogue in `sol_migrate.pl`. The reference contracts themselves were not run
-on an EVM to obtain them. The header that `sol_migrate.pl` writes into each twin
-("what the EVM gives for the same calls") means the result of the Solidity
-semantics, as worked out. The checks made by a machine are the replay against
+on an EVM to obtain them. Since 8 December 2026 the header that `sol_migrate.pl` writes says so ("what
+Solidity's semantics give for the same calls (worked out by hand)"); twins
+written before say "what the EVM gives". The checks made by a machine are the replay against
 the chain, the gate of the way back, and the vault run above.
 
 ### Validation by replay
@@ -213,6 +222,16 @@ lookup). `initially` takes no provenance trailer, hence the comment.
   not translated), assembly, try/catch, external calls (all residue). The gas
   bound of a loop is not modelled; the overflow of checked arithmetic is (the
   `Panic 0x11` constraints).
+- Integer types: every `uintN` and `intN` is read as `uint256`, so the
+  overflow bound of a narrower type is wrong (2^256 − 1), a signed
+  subtraction with a negative result is refused as an underflow, `%` is
+  written as `mod` (sign of the divisor, where Solidity's `%` takes the sign
+  of the dividend; LE has no `rem`), and `type(int256).min / -1` is not
+  modelled. Making these types residue needs more than `elementary_kind/2`:
+  tried on 8 December 2026, it wrote `unsupported_value(...)` terms into laws.
+- `receive()` and `fallback()` are skipped without a ledger row.
+- `assert` is a constraint like `require`, headed `revert` rather than
+  `Panic 0x01`.
 - Solidity 0.4–0.7 sources (USDT, the real FiatTokenV2_2) are not compiled by
   solc 0.8; the FiatToken model is a transcription, bound to USDC by the
   Sourcify match of the logic it keeps.
@@ -382,7 +401,10 @@ residue (`vault/vault.le`). Filled by a convention, with no new syntax:
   is the same template with `; via service feed` and a declared service (LE2's
   language reference, `; via service`): attributed, cached, materialisable.
 
-On 8 December 2026 the comment at the top of `contracts/Vault.sol` was corrected:
+**8 December 2026.** `msg.value` and `block.timestamp`, until then written
+into laws as `unsupported_value(msg_value)` / `unsupported_value(now)` and
+counted as encoded, make their path residue. The comment at the top of
+`contracts/Vault.sol` was corrected:
 it cited a folder `…/solidity/oracle/` that never existed, and called `borrow` a
 withdrawal. The published `vault.le` and its ledger were updated for the shifted
 source offsets of `borrow`.

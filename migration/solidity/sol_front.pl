@@ -880,8 +880,10 @@ resolved_value(V, _, _, _, V).
 member_value(E, Ctx, S, R) :-
     M = E.memberName, X = E.expression,
     (   X.nodeType == 'Identifier', X.name == msg, M == sender -> R = v(caller, S)
-    ;   X.nodeType == 'Identifier', X.name == msg, M == value -> R = v(msg_value, S)
-    ;   X.nodeType == 'Identifier', X.name == block, M == timestamp -> R = v(now, S)
+    %   msg.value, block.timestamp and the other globals of the call or the
+    %   block have no counterpart in the twin's state: the path is residue
+    %   (until 8 December 2026 they were written as unsupported_value(...)
+    %   terms inside laws, and counted as encoded)
     ;   X.nodeType == 'FunctionCall', X.expression.get(name) == type, M == max
     ->  X.arguments = [TA|_], type_bits(TA, Bits), V is 2^Bits - 1,
         ( nb_current(sol_fn, Fn) -> true ; Fn = none ),
