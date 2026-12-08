@@ -1,31 +1,64 @@
-# Catala → Logical English, and back (Phase 3c)
+# Catala → Logical English, and back
 
 *Copyright Miguel Calejo · Apache License 2.0 · published "as is": the tests pass on the versions named below, and there is no promise to follow later versions of the other system. The translators' overview is [`../README.md`](../README.md).*
 
-The translator of the design notes `roadmap.md` §5.4 and §8, Phase 3c, for
-**Catala** (Inria's language for laws, in English and in French). A Catala
-program is literate: law text and code side by side, the code made of
-*scopes* (one calculation each: its inputs, its outputs, their definitions,
-exceptions between definitions) and *test scopes* that assert what the law
-should produce. Decision 3 of the October plan: Catala is read directly (its
-surface language, not its Python output), and the French programs come out
-in Français Logique, which this phase polished first (below).
+The user guide is [`docs/user/integrations/catala.md`](../../docs/user/integrations/catala.md);
+this file is for developers of the translator.
 
-The examples are Apache-2.0: the twins are published in LE2's
+## What it reads and writes
+
+It reads Catala programs (Inria's language for laws) in the English
+(`.catala_en`) and French (`.catala_fr`) dialects, directly from their
+surface syntax, not from Catala's Python output: a single file, or a zip of
+a module's files with its test files. The Polish dialect is not read. All 83
+English and French files of `catala-examples` read.
+
+It writes a Logical English twin: each scope variable a rule, exceptions as
+ordered `otherwise` cascades, sub-scopes copied under their instance name,
+test scopes (`#[test]`) as scenarios. A French program is written in
+Français Logique. Beside the twin: its ledger (`<name>.ledger.md`, `.json`),
+the Catala files under `sources/`, and under `sources/cat/` the intermediate
+form the lowering made (RuleSpec-shaped YAML, `format: rulespec/v1`) and the
+test cases, which the scenarios cite.
+
+The way back (`catala_export.pl`) writes a Logical English program as one
+Catala module in the English dialect: one scope `Program`, each scenario a
+test scope.
+
+The twins of `catala-examples` are published in LE2's
 `examples/migration/catala/`, with attribution (see [Sources and
 licences](#sources-and-licences)).
 
-**As published (24 November 2026).** Twelve twins are in
-`examples/migration/catala/`, built on 9 to 11 October. Their ledgers and
-LE2's `testSuiteCoreStatus.txt` give **129 of 129 answers in 9 programmes,
-15 more waiting**: the six whole twins named below, and `apl_foyer` 14 of
-14 (4 waiting), `al_locatif` 5 of 5, `apl_accession` 8 of 8 (8 waiting).
-`eligibilite_apl`, `eligibilite_al` and `calculette_globale` answer nothing
-yet (3 answers waiting; the calculator's two tests are not scenarios yet).
-The dated sections below are the record of each day, and their figures are
-that day's.
+## What it needs
 
-**Where it stands (9 October 2026)** — see [Results](#results) and the work left, done on [7 October](#the-work-left-7-october-2026), [8 October](#the-work-left-8-october-2026) and [9 October](#the-work-left-9-october-2026). **Six whole twins**, no residue, every answer agreeing with Catala's interpreter: section 132 (8), the SMIC (29), the BMAF (6), section 121 for one and two persons (6), family-benefit eligibility (4), and the rental calculation of the CNAF's housing allowance (`aides_logement`, scope `CalculAidePersonnaliséeLogementLocatif`, 49 of 49 answers of its 9 tests). **Two more programmes that do not answer yet**: the housing allowance's two eligibility scopes (`eligibilite_apl`, `eligibilite_al`), read and lowered but waiting on a list's cardinality, a list mapped or filtered, and a rule body core LE cannot open a group with. The gate: 46 of 46.
+- To open a file (File ▸ Open, `catala_import.pl`): nothing outside LE2.
+  Catala is not run on an upload; the expected answers are the test scopes'
+  assertions.
+- To build the published twins, run the gate or check the way back: the
+  Catala toolchain and the examples, which `fetch_sources.sh` downloads into
+  `.cache/` (ignored by git), without root:
+  - `catala-examples` at the commit `corpus.pl` pins
+    (`e67e42414c8bcd2dca450a6a21c94db593fc909b`, 30 June 2026);
+  - the Catala team's nightly build of 22 August 2026, a pre-release,
+    `1.2.0+git20260822r08832f46b` (the newest built package when the twins
+    were built; 1.3.0, of 1 October 2026, publishes no build), unpacked in
+    `.cache/deb`;
+  - OCaml 5.3.0 exactly, with zarith and findlib, and ninja, from Debian's
+    pool, unpacked in `~/ocamlroot` (Catala compiles a module's external
+    functions to OCaml, and its package is built for 5.3.0; Ubuntu 26.04 moved
+    to 5.4 on 9 October 2026, which does not read Catala's compiled objects);
+  - a C compiler: the machine's gcc, or zig (`~/.local/zig`, the zig of
+    `../rulespec/fetch_oracle.sh`) through two wrappers;
+  - each module of the programmes built and tested once (`clerk test`), so
+    the interpreter finds its compiled objects.
+
+  The interpreter must run with `catala-examples` as its working directory
+  (it looks for the standard library in `_build/libcatala`) and with the
+  variables of `~/ocamlroot/env.sh`.
+- The gate on the housing allowance (`CATALA_GATE_ALL=1`) needs about 4 GB and
+  minutes per variable.
+
+## The files
 
 | File | What it does |
 |---|---|
@@ -45,11 +78,42 @@ migration/catala/fetch_sources.sh
 ./myswipl.sh -q migration/catala/catala_gate.pl
 ./myswipl.sh -q migration/catala/catala_build.pl            # every programme
 ./myswipl.sh -q migration/catala/catala_build.pl -- smic    # one
-./myswipl.sh -q migration/catala/catala_roundtrip.pl
+./myswipl.sh -q migration/catala/catala_roundtrip.pl        # rewrites runs/roundtrip.txt
 ./myswipl.sh -q -g run_tests -t halt migration/catala/test_catala.pl
 ```
 
+`catala_roundtrip.pl -- <twin.le> ...` checks only the twins named, but it
+still rewrites `runs/roundtrip.txt` with those lines alone.
+
+To open one file as File ▸ Open does, and to run a test scope on Catala's
+interpreter:
+
+```sh
+cd migration/catala
+swipl -q -g "use_module('../le2_paths'), use_module(le2(le_kbs)), use_module(catala_import), \
+  import_catala('my.catala_en', '/tmp/out', R), print(R), nl, halt."
+cd .cache/catala-examples
+../deb/usr/bin/catala interpret /abs/path/my.catala_en --scope=MyTest
+```
+
+### The small example of the guide
+
+`examples/migration/catala/monthly_base/` was made on 8 December 2026 this way:
+`sources/monthly_base.catala_en` is our own miniature of `Bmaf.catala_fr`
+(two dated definitions and one test scope, in English Catala); its test scope
+holds on the interpreter; it was translated with `import_catala/3` (the
+File ▸ Open path), and the twin, ledger and `sources/` were copied from the
+output folder (not the `.cat/` scratch folder the importer leaves there);
+`exported/Cat_monthly_base.catala_en` is what `export_catala/3` writes for
+the twin with the option `text(Doc)` (as the editor calls it), and its test
+scope holds on the interpreter. One hand correction: the three header
+lines of the ledger (source, translator, licence) were set to Catala's,
+because of the first known issue below.
+
 ## The mapping
+
+The user guide has the mapping in Catala's terms. The full table, with the
+intermediate form:
 
 | Catala | Lowered as (RuleSpec shape) | In Logical English |
 |---|---|---|
@@ -87,7 +151,12 @@ horaire est *un montant*`), with Français Logique's keywords; the article's
 gender is the writer's guess (writer_words.csv), and the head of a French
 noun phrase is its first word.
 
-## Français Logique, polished first (decision 3)
+The twin builder writes French templates for a French programme (`le brut
+horaire est *un montant*`), with Français Logique's keywords; the article's
+gender is the writer's guess (writer_words.csv), and the head of a French
+noun phrase is its first word.
+
+### Français Logique, made ready first
 
 Before the French twins: LE2's French was a machine-made draft. This phase
 made it a working language (LE2, `i18n/`, status `pilot`):
@@ -108,24 +177,43 @@ made it a working language (LE2, `i18n/`, status `pilot`):
   réponses", "au motif que"; 27 messages; the feminine endings), the French
   example rewritten in idiomatic French.
 
-## Results
+## How it is checked, and the result
 
-The gate: the reader's exception tree equals the compiler's for **46 of 46**
-variables of the programmes' scopes (`runs/gate.txt`; 35 on 7 October). The
-housing allowance's files are left out of the gate unless
-`CATALA_GATE_ALL=1`: Catala's `exceptions` command takes some 4 GB and
-minutes for each of its variables; that twin is checked by its 49
-answers. All 83 English and
-French files of `catala-examples` read (the 9 Polish ones are out of scope).
+The gate: the reader's exception tree equals the compiler's
+(`catala exceptions --output-format=json`) for **46 of 46** variables of the
+programmes' scopes (`runs/gate.txt`, last run 10 October 2026). The housing
+allowance's files are left out of the gate unless `CATALA_GATE_ALL=1`;
+that twin is checked by its answers.
 
-| Twin | Dialect | Ledger: encoded / approx. / residue | Expectations | Written back, on Catala's interpreter |
+The answers. Each test scope of a programme is run by Catala's interpreter
+when the twin is built (9 to 11 October 2026 for the published twins, the
+build named above), and the twin's scenarios expect what held there. LE2's
+example suite runs the twins (`testSuiteCoreStatus.txt`, run of 7 December
+2026): **129 expected answers, all agreeing, in 9 programmes; 15 more
+pending** (kept as comments in the scenarios because they depend on residue
+blocks: `apl_foyer` 4, `apl_accession` 8, `eligibilite_apl` 1,
+`eligibilite_al` 2). `eligibilite_apl`, `eligibilite_al` and
+`calculette_globale` check no answer yet (the calculator's two tests are not
+scenarios yet).
+
+| Twin | Dialect | Ledger: encoded / approx. / residue | Expected answers | Written back, on Catala's interpreter |
 |---|---|---|---|---|
 | `section_132` (26 U.S.C. 132(c)) | English | 7 / 2 / 0 | 8 of 8 (3 test scopes) | 3 of 3 tests |
 | `smic` (salaire minimum, 2019–2024) | French | 2 / 1 / 0 | 29 of 29 (generated cases; 1 left out, a conflict in Catala) | 29 of 29 |
 | `bmaf` (base mensuelle des allocations familiales) | French | 1 / 1 / 0 | 6 of 6 (generated cases) | 6 of 6 |
-| `section_121` (26 U.S.C. 121) | English | 85 / 0 / 0 | 6 of 6 (one person and two persons) | refused, with its reason: a sum over a list of periods has no Catala form in the exporter |
+| `section_121` (26 U.S.C. 121) | English | 85 / 0 / 0 | 6 of 6 (one person and two persons) | refused: a sum over a list of periods has no Catala form in the exporter |
 | `prestations_familiales` (eligibility) | French | 11 / 2 / 0 | 4 of 4 (one case per child the test asserts about) | 4 of 4 tests (a definition that depends on a child) |
-| `apl_locatif` (the CNAF's housing allowance, rental calculation) | French | 37 / 13 / 0 | 49 of 49 (its 9 test scopes) | refused, with its reasons: two cascades inside cascades the exporter does not read |
+| `apl_locatif` (housing allowance, rental calculation) | French | 37 / 13 / 0 | 49 of 49 (its 9 test scopes) | refused: two cascades inside cascades the exporter does not read |
+| `apl_foyer` (residence) | French | 41 / 1 / 3 | 14 of 14, 4 pending | not tried (residue) |
+| `al_locatif` (allocation de logement, rented home) | French | 59 / 13 / 0 | 5 of 5 | refused (checked 8 December 2026): a cascade inside a cascade (`montant_forfaitaire_charges_d823_16`) |
+| `apl_accession` (purchase of a home) | French | 45 / 5 / 3 | 8 of 8, 8 pending | not tried (residue) |
+| `eligibilite_apl`, `eligibilite_al` | French | 234 / 9 / 6, 241 / 14 / 5 | none checked; 1 and 2 pending | not tried (residue) |
+| `calculette_globale` | French | 826 / 23 / 15 | its tests are not scenarios yet | not tried (residue) |
+| `monthly_base` (the guide's miniature) | English | 1 / 1 / 0 | 1 of 1 | 1 of 1 (8 December 2026) |
+
+The way back: `runs/roundtrip.txt` (the last full run, before `apl_foyer`,
+`al_locatif` and `apl_accession` were built) records 42 of 42 test scopes
+passing for the four programmes that export.
 
 The *approximated* rows are the conflict notes. The ledgers count each
 element once, so the encoded counts are lower than a first build's.
@@ -143,15 +231,90 @@ Catala's reason. A twin takes the first part of its cascade that applies
 where Catala stops with a conflict: each variable where that can happen
 carries a note in the ledger (found by the review, below).
 
-What this says. The reader is exact (the gate), and the scopes made of
-conditions, amounts, dates and enumerations translate whole, in both
-dialects, both ways. Since 7 October the family benefits' eligibility is
-whole too (definitions of a child, durations, a call of another scope), and
-section 121's single-person scope (lists of periods, a sum over them). What
-stays residue is in [the work left](#the-work-left-7-october-2026);
-`allocations_familiales` and `aides_logement` are not written as twins yet.
+## What is not translated
 
-## The work left, 7 October 2026
+- Folds over a list, and lists built inside a definition (residue, with the
+  Catala text).
+- Lists of an enumeration whose cases carry structures (`PersonneÀCharge`),
+  which blocks the housing allowance's two eligibility scopes; and a function
+  of a structure called on a field path rather than on the element.
+- A rule too large to read: the ceiling on a monthly payment of
+  `apl_accession` is one rule of 912 variables; it wants a step of its own.
+- The law's own assertions are written as integrity constraints only on
+  request (`constraints(true)`); Catala's conflicts are not constraints at all
+  (item 8 of 9 October, below).
+- The residue blocks of the published twins, 32 in all, give these reasons:
+  a function call 16, a list transformed 6, a list filtered 4, a list 2, a
+  test over the elements of a list 2, the field of a structure 2. The
+  reasons are written in English even in a French twin.
+- The way back refuses aggregates over a relation, dated values, rounding up
+  or down, absolute values, and a cascade inside a cascade whose last branch
+  has conditions.
+
+## Known issues
+
+- **The File ▸ Open path writes a wrong ledger header.** `catala_import.pl`
+  does not replace the metadata that `rulespec_twin` sets, so an uploaded
+  Catala file's ledger says `Source: Axiom RuleSpec`, `Translator: LE2
+  migration/rulespec` and `Source licence: CC-BY-4.0 (rulespec-us, Axiom
+  Foundation)`. `catala_build.pl` replaces them (lines 102-105); the importer
+  should do the same.
+- **On the File ▸ Open path the citations point to the intermediate YAML**
+  (`the text of "…" is at "sources/cat/<name>.yaml"`), not to the Catala
+  file as in the built twins; and the importer leaves its scratch folder
+  `.cat/` in the output folder.
+- **The exporter does not recognise a residue block.** A value that a
+  residue block should conclude becomes an input of the exported scope, and
+  the test scopes give it `0.0`. Only `catala_roundtrip.pl` leaves such twins
+  out (it looks for `% RESIDUE`).
+- `bmaf.le` declares the same query six times and `section_132.le` each of
+  its queries two or three times; `bmaf.le` uses the headings of all five
+  instructions, joined with semicolons, as one document name.
+- The French twins write the article that the writer guesses
+  (`la équivalence`); LE2's answer comparison reads every article of a
+  language as one word, so this is not a difference in the tests.
+
+## Sources and licences
+
+- **The examples.** `catala-examples` (https://github.com/CatalaLang/catala-examples)
+  is under the Apache License 2.0 (its `LICENSE.txt`; its package file names
+  the authors: Denis Merigoux, Nicolas Chataing, Emile Rolley, Louis Gesbert,
+  Aymeric Fromherz, Alain Delaët-Tixeuil, Raphaël Monat). Each twin's
+  `sources/` folder holds the Catala files the twin was read from, copied
+  byte for byte from the commit `corpus.pl` pins
+  (`e67e42414c8bcd2dca450a6a21c94db593fc909b`, 30 June 2026). It is a
+  selection: the files `corpus.pl` lists for the programme, not the whole
+  example (for the housing allowance, the master file
+  `Aides_logement.catala_fr` and the other test files are not copied). The
+  files under `sources/cat/` are not Catala's: they are what the lowering
+  made of the Catala files, and the test cases.
+- **The miniature** `examples/migration/catala/monthly_base/sources/monthly_base.catala_en`
+  is ours, cut from `Bmaf.catala_fr` of the same commit and rewritten in
+  English Catala; it is under the Apache License 2.0 like its source.
+- **The law texts** inside the Catala files are the public texts of French
+  law (each article's heading carries its Légifrance identifier) and of the
+  United States Code.
+- **The reader** (`catala_reader.pl`) is written in Prolog after the lexers
+  and the grammar of the Catala compiler (`compiler/surface/lexer_en.cppo.ml`,
+  `lexer_fr.cppo.ml`, `parser.mly`, at release 1.2.0; copyright Inria and
+  contributors, Apache License 2.0): the keywords of the two dialects and
+  the precedences are theirs. No file of the compiler is copied.
+- **The toolchain** (the Catala package, OCaml, the cache of the examples)
+  is downloaded by `fetch_sources.sh` into `.cache/`, which git ignores.
+  Nothing of it is in this repository.
+- Catala is developed by Inria. This translator is not part of the Catala
+  project.
+
+## History
+
+The translator was built in Phase 3c of the migration roadmap (the design
+notes `roadmap.md` §5.4 and §8). Decision 3 of the October plan: Catala is
+read directly (its surface language, not its Python output), and the French
+programmes come out in Français Logique, which this phase made ready first
+(above). It moved to LE2's `migration/` on 24 November 2026. The record of
+each day follows; its figures are that day's.
+
+### 7 October 2026
 
 Of the roadmap's list (the design notes `roadmap.md` §8, *Phase 3c — work left*):
 
@@ -182,7 +345,7 @@ Of the roadmap's list (the design notes `roadmap.md` §8, *Phase 3c — work lef
   `context` variable a caller replaces (item 6), and `aides_logement`,
   which uses all of these; the way back for a definition with a parameter.
 
-## The work left, 8 October 2026
+### 8 October 2026
 
 The *Left* item of 7 October, with what the last Catala video lists as
 still to do (values over time, enumerations carrying a value, lists inside a
@@ -230,7 +393,7 @@ structure, the housing allowance, the way back of the rules about a child):
   the law's own assertions as integrity constraints (item 7); conflicts as
   constraints (item 8).
 
-## The work left, 9 October 2026
+### 9 October 2026
 
 The *Left* of 8 October, with items 7 and 8 of the roadmap's list.
 
@@ -319,7 +482,7 @@ The *Left* of 8 October, with items 7 and 8 of the roadmap's list.
 - **Left.** The three reasons above; folds; lists built in a definition; the
   way back for sums over lists and for nested cascades; item 8's form.
 
-## The work left, 10 October 2026
+### 10 October 2026
 
 The *Left* of 9 October, and the one thing that was holding three scopes of
 the housing allowance back at once.
@@ -408,6 +571,8 @@ the housing allowance back at once.
   for the two eligibility scopes; folds; lists built in a definition; the way
   back for sums over lists and for nested cascades; item 8's form.
 
+### The review
+
 The translator was reviewed (the review is not published).
 The follow-up of the review made amounts round to the cent and `round of` to the unit as
 Catala does, kept two scopes of one programme apart, read assertions on
@@ -419,30 +584,7 @@ replaces (the twin gives both values), the law's own assertions (Logical
 English's integrity constraints are built, not wired), a twin that refuses
 to answer where Catala finds a conflict.
 
-## Sources and licences
-
-- **The examples.** `catala-examples` (https://github.com/CatalaLang/catala-examples)
-  is under the Apache License 2.0 (its `LICENSE.txt`; its package file names
-  the authors: Denis Merigoux, Nicolas Chataing, Emile Rolley, Louis Gesbert,
-  Aymeric Fromherz, Alain Delaët-Tixeuil, Raphaël Monat). Each twin's
-  `sources/` folder holds the Catala files the twin was read from, copied
-  byte for byte from the commit `corpus.pl` pins
-  (`e67e42414c8bcd2dca450a6a21c94db593fc909b`, 30 June 2026). It is a
-  selection: the files `corpus.pl` lists for the programme, not the whole
-  example (for the housing allowance, the master file
-  `Aides_logement.catala_fr` and the other test files are not copied). The
-  files under `sources/cat/` are not Catala's: they are what the lowering
-  made of the Catala files, and the test cases.
-- **The law texts** inside the Catala files are the public texts of French
-  law (each article's heading carries its Légifrance identifier) and of the
-  United States Code.
-- **The reader** (`catala_reader.pl`) is written in Prolog after the lexers
-  and the grammar of the Catala compiler (`compiler/surface/lexer_en.cppo.ml`,
-  `lexer_fr.cppo.ml`, `parser.mly`, at release 1.2.0; copyright Inria and
-  contributors, Apache License 2.0): the keywords of the two dialects and
-  the precedences are theirs. No file of the compiler is copied.
-- **The toolchain** (the Catala package, OCaml, the cache of the examples)
-  is downloaded by `fetch_sources.sh` into `.cache/`, which git ignores.
-  Nothing of it is in this repository.
-- Catala is developed by Inria. This translator is not part of the Catala
-  project.
+As of 8 December 2026, two of these hold only for the built twins: the
+refusal of a twin with residue is in `catala_roundtrip.pl`, not in the
+exporter, and the citations of a file opened with File ▸ Open point to
+`sources/cat/` (see [Known issues](#known-issues)).

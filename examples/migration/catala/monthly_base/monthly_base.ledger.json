@@ -1,0 +1,37 @@
+{
+  "counts": {"approximated":1,"encoded":1,"residue":0},
+  "entries": [
+    {
+      "element":"cat:monthly_base#amount",
+      "in_program":"rs_amount",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
+      "verdict":"approximated"
+    },
+    {
+      "element":"cat:monthly_base#current_date",
+      "in_program":"rs_current_date",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":1,
+    "tests": [ {"detail":"","query":"q_amount","result":"pass","scenario":"TestMonthlyBase"} ]
+  },
+  "meta": {
+    "artifacts": ["sources/cat/monthly_base.yaml" ],
+    "date":"2026-12-08",
+    "licence":"Apache-2.0 (catala-examples, Inria and contributors)",
+    "program":"cat_monthly_base",
+    "source":"Catala (a miniature cut from catala-examples)",
+    "translator":"LE2 migration/catala"
+  },
+  "pending_expectations":0,
+  "source_tests":1
+}

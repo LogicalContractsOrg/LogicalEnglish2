@@ -1,0 +1,29 @@
+> Module Cat_monthly_base
+
+# Written from a Logical English program
+
+Written by Logical English's translator (LE2 migration/catala).
+
+```catala
+declaration scope Program:
+  input current_date content date
+  output amount content decimal
+
+scope Program:
+  # Logical English line 25
+  definition amount equals
+    (if ((current_date >= |2019-04-01|) and (current_date < |2020-04-01|)) then 413.16 else (if (current_date >= |2020-04-01|) then 414.4 else impossible))
+```
+
+
+## Test 1: TestMonthlyBase
+
+```catala
+#[test]
+declaration scope Test1:
+  output program scope Program
+
+scope Test1:
+  definition program.current_date equals |2020-06-15|
+  assertion program.amount = 414.4
+```

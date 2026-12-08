@@ -1,0 +1,21 @@
+format: rulespec/v1
+module:
+  title: monthly_base
+rules:
+- approximated: where two of its definitions at one level both apply, Catala stops
+    with a conflict; the twin takes the first
+  catala_file: 1
+  catala_scope: MonthlyBase
+  dtype: Money
+  kind: derived
+  name: amount
+  source: Instruction DSS/SD2B/2019/65 of 25 March 2019; Instruction DSS/SD2B/2020/33
+    of 18 February 2020
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (((current_date >= date("2019-04-01")) and (current_date < date("2020-04-01")))):
+      413.16 elif ((current_date >= date("2020-04-01"))): 414.4)'
+- catala_scope: MonthlyBase
+  dtype: Date
+  kind: input
+  name: current_date

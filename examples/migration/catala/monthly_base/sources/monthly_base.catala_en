@@ -1,0 +1,48 @@
+# Monthly base of the family allowances
+
+A miniature cut from `base_mensuelle_allocations_familiales/Bmaf.catala_fr`
+of catala-examples (Apache-2.0, commit e67e424) and rewritten in English
+Catala: two of its five dated definitions (the second without its end
+date), and one test of our own.
+
+```catala-metadata
+declaration scope MonthlyBase:
+  input current_date content date
+  output amount content money
+```
+
+## Instruction DSS/SD2B/2019/65 of 25 March 2019
+
+The monthly base used to compute the family allowances is raised from
+€411.92 to €413.16 on 1 April 2019.
+
+```catala
+scope MonthlyBase:
+  definition amount
+  under condition
+    current_date >= |2019-04-01| and current_date < |2020-04-01|
+  consequence equals $413.16
+```
+
+## Instruction DSS/SD2B/2020/33 of 18 February 2020
+
+The monthly base is raised from €413.16 to €414.40 on 1 April 2020.
+
+```catala
+scope MonthlyBase:
+  definition amount
+  under condition current_date >= |2020-04-01|
+  consequence equals $414.40
+```
+
+## Test
+
+```catala
+#[test]
+declaration scope TestMonthlyBase:
+  monthly_base scope MonthlyBase
+
+scope TestMonthlyBase:
+  definition monthly_base.current_date equals |2020-06-15|
+  assertion monthly_base.amount = $414.40
+```
