@@ -36,3 +36,5 @@ wrong: check a twin against its source before relying on it. A twin is not
 legal, tax, insurance, financial or other professional advice. Its authors
 accept no liability for any loss or damage arising from its use. Every twin
 repeats this notice in its opening comment.
+
+`written_in_le/hash_or_key.le` is the exception: written by hand, not by `build.pl`, as the small program of the guide's section on writing a policy in Logical English and exporting it.

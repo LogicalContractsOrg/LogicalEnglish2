@@ -1,83 +1,77 @@
 # Bitcoin Miniscript and Logical English
 
-*Kind: integration guide · Audience: users · Status: current (2026-09-16)*
+*Kind: migration guide · Audience: Bitcoin developers and wallet engineers who write Miniscript · Status: current (checked 2026-12-08)*
 
-Miniscript is a structured way to write Bitcoin Script. BIP 379 specifies
-Miniscript. BIP 379 is one of the Bitcoin Improvement Proposals. Wallets such
-as Bitcoin Core and Liana use Miniscript. A *spending policy* tells who can
-spend a coin, and when. You can write a policy in three forms:
-
-- in the policy language (`and(pk(key_user),or(pk(key_service),older(12960)))`);
-- in Miniscript (`and_v(v:pk(…),or_d(…))`);
-- in an output descriptor (`wsh(…)`).
-
-The translation operates in the two directions. **File ▸ Open…** (or **File ▸
-Import from Another System…**) changes a file of policies into a Logical
-English (LE) program. The program has these parts:
-
-- one rule for each spending path, with a citation;
-- the analysis of the policy, as scenarios;
-- flip queries for lost keys;
-- a *custody explainer* view.
-
-**File ▸ Export to Another System…** writes a program that uses the same
-vocabulary back as a policy. You get the Miniscript that the compiler of sipa
-makes from the policy. *sipa* is the name that Pieter Wuille, an author of
-Miniscript, uses on the Internet. The compiler of sipa is the policy compiler
-that the Miniscript page shows. You also get the descriptor, when the program
-states the keys. You also get a link that opens the policy in the Minsc
-playground.
-
-The two translators are open source. The translators are in the folder
-`migration/miniscript/` of Logical English 2. Thus each installation of Logical
-English has the translators. On the hosted service, sign in to use the
-translators. The translators are free for each visitor who signed in. Every
-installation also has the example twins.
+This guide is for developers who write spending policies in the Miniscript
+policy language, in Miniscript or as output descriptors, and who want to
+state, test and explain those policies in Logical English (LE). It assumes
+BIP 379, the policy compiler, Bitcoin Script and the timelock BIPs, and
+explains only the Logical English side. The importer reads a file of
+policies, Miniscript expressions or descriptors and writes, for each policy,
+a *twin*: one cited rule per spending path, the policy's satisfaction
+analysis as scenarios, a key-loss analysis and a ledger. The exporter does
+the reverse for any program in the same vocabulary, and writes the policy,
+the Miniscript that the reference policy compiler makes of it, the
+descriptor when the program states the keys, and a link to the Minsc
+playground. Script-level properties (witness size, fees, malleability, the
+choice of fragments), Simplicity and Script that is not Miniscript are out
+of scope; see [What is not translated](#what-is-not-translated). The words
+*twin*, *ledger* and *residue block* are defined in
+[the ideas you will meet](index.md#the-ideas-you-will-meet).
 
 ## Contents
 
 - [At a glance](#at-a-glance)
-- [How to use it](#how-to-use-it)
-  - [Opening a policy file](#opening-a-policy-file)
-  - [Reading the program](#reading-the-program)
-  - [The custody explainer and the flips](#the-custody-explainer-and-the-flips)
-  - [The example twins and their chain runs](#the-example-twins-and-their-chain-runs)
-  - [Exporting a program as a policy](#exporting-a-program-as-a-policy)
-  - [Writing a policy in Logical English](#writing-a-policy-in-logical-english)
+- [A small example](#a-small-example)
+- [Try it](#try-it)
 - [How Miniscript maps to Logical English](#how-miniscript-maps-to-logical-english)
-- [Traps](#traps)
+- [Differences in meaning](#differences-in-meaning)
+- [What is not translated](#what-is-not-translated)
+- [Back to Miniscript](#back-to-miniscript)
+- [How the translation was checked](#how-the-translation-was-checked)
+- [The published twins](#the-published-twins)
 - [See also](#see-also)
 
 ## At a glance
 
-| Direction | Where (menu item) | Files | What you get | Checked against |
-|---|---|---|---|---|
-| Miniscript → Logical English | **File ▸ Open…**, **File ▸ Import from Another System…** | `.miniscript`, `.ms`, `.policy`, `.desc`, `.txt`: policies, Miniscript expressions or descriptors, one on each line | one rule for each spending path, each with a citation of its line; the satisfaction analysis as scenarios; key-loss flips; a custody explainer view; a ledger | an independent evaluator of the policy (the semantics of BIP 379), and for the twins, a recorded run of each spending attempt on the Tape test network |
-| Logical English → Miniscript | **File ▸ Export to Another System…** | writes `<program>.policy` | the policy, the Miniscript of sipa, the descriptor when the program states the keys, a **Try it in Minsc** button | the round trip: each twin exports to the policy of its source, and the exported file opens back into the same policy |
+| | |
+|---|---|
+| Reads | `.miniscript`, `.ms`, `.policy`, `.desc` and `.txt` files with one policy, Miniscript expression or descriptor per line: `wsh(…)`, `sh(…)`, `tr(K,{…})`, key origins, `/<0;1>/*` paths and checksums included |
+| Writes | one LE program per policy, its ledger, and the uploaded file in `sources/` |
+| Back to Miniscript | **File ▸ Export to Another System… ▸ Bitcoin Miniscript policy (with its Miniscript and a Minsc link)**: a `.policy` file with the policy, the P2WSH Miniscript, the descriptor when the program states every key, and a Minsc link |
+| Needs | Nothing outside Logical English 2 to read a policy. The compilation to Miniscript and the Minsc link need Node.js and the packages of `migration/miniscript/chain/` (`@bitcoinerlab/miniscript-policies`, the reference C++ compiler built to WebAssembly); without them the export writes the policy alone |
+| Checked against | an evaluator of the policy written from BIP 379's semantics; for eleven twins, a recorded run of every spending attempt on the Tape test chain (14 September 2026) |
+| Result | 361 of 361 expectations in 12 twins: 271 against the evaluator, 90 against the chain, which accepted 16 transactions and refused 74. Details in [How the translation was checked](#how-the-translation-was-checked) |
+| Twins | `examples/migration/miniscript/`: twelve policies from the Miniscript page, Bitcoin Core and Liana |
+| Licence of the twins | Apache-2.0; the copied Bitcoin Core files are MIT, the Liana files BSD-3-Clause |
 
-**File ▸ Open…** and **Misc ▸ Export to another system…** in the LPS2 IDE use
-the same translators. The LPS2 IDE finds the translators in the adjacent
-Logical English installation.
+The LPS2 IDE offers the same importer under **File ▸ Open…** and the same
+exporter under **Misc ▸ Export to another system…**.
 
-## How to use it
+## A small example
 
-### Opening a policy file
+The Miniscript page's two-factor example is a user and a co-signing
+service, with the user alone after about 90 days. This is the whole file
+that the published twin was built from, in the form that **File ▸ Open…**
+reads. Lines that start with `#` are comments, and the one immediately
+above a policy is its title. A `name = role` line names a key or a hash for
+every policy of the file. The comment block at the top is what the
+exporter writes: the policy compiler's Miniscript and a Minsc link.
 
-Do these steps:
-
-1. Write the policies in a text file, one policy on each line.
-2. Select **File ▸ Open…**.
-3. Select the file.
-4. Read the note below the menu bar.
-5. Select **Misc ▸ Run the Program's Tests…** to run the scenarios.
-6. Select **File ▸ Show the Original…** to see the file that you uploaded.
-
-In the text file of step 1, a line that starts with `#` is a comment. The
-comment immediately above a policy becomes the title of that policy. A line of
-the form `name = role` gives a role to a key or a hash. That line applies to
-all the policies in the file. This is a file that File ▸ Open reads:
-
+<!-- from: examples/migration/miniscript/cosigning_service/sources/cosigning_service.policy -->
 ```
+# The spending policy of the Logical English twin cosigning_service.
+#
+# source: the Miniscript page
+#         https://bitcoin.sipa.be/miniscript/
+#
+# sipa's compiler (P2WSH) makes it the Miniscript:
+#     and_v(v:pk(key_user),or_d(pk(key_service),older(12960)))
+# try it in Minsc (policy -> Miniscript -> Script -> address, in the browser):
+#     https://min.sc/#c=//%20A%20user%20and%20a%20co-signing%20service,%20the%20user%20alone%20after%2090%20days%0A//%20The%20Logical%20English%20twin's%20policy%20(the%20Miniscript%20translator%20of%20Logical%20English).%0A$user%20=%20034717e21c064758996df901f1d7a39c9e348a42972c9fc948fc84403d7710d1cb;%20%20%20//%20the%20user%20(a%20test%20key:%20the%20source%20names%20no%20key)%0A$cosigning_service%20=%20020191eb77be97634004cb0fa44285d455ae325456cbe3288406b2576c316e5f53;%20%20%20//%20the%20cosigning%20service%20(a%20test%20key:%20the%20source%20names%20no%20key)%0A%0Aand(pk($user),or(pk($cosigning_service),older(12960)))%0A
+#
+# File > Open in the Logical English editor translates this file into the twin.
+
 key_user = the user
 key_service = the cosigning service
 
@@ -85,46 +79,68 @@ key_service = the cosigning service
 and(pk(key_user),or(99@pk(key_service),older(12960)))
 ```
 
-A policy can be a descriptor with real keys and a checksum
-(`wsh(…)#checksum`, `tr(…)`, key origins such as `[a5c6b76e/48'/1'/0'/2']tpub…/<0;1>/*`).
+The twin opens with a comment that shows the source four ways: as written,
+laid out with each key and hash replaced by its role, the legend, and the
+lifted policy in words, with each delay in blocks and in approximate time.
 
-After step 3, the program opens in a new tab. The note of step 4 gives, for
-each policy, the ledger counts and the result of the tests of the policy. An
-example is *wallet: 5 ledger elements encoded, 1 approximated, 0 residue;
-0 writer errors; the policy's own analysis: 12 tests pass, 0 fail, 0 errors.*
-The note starts with a **WARNING** when the consensus rules of the Bitcoin
-network read the policy differently from how it is written (refer to
-[Traps](#traps)).
-
-The program that opens holds the first policy of the file. Each other policy
-becomes a separate program, adjacent to the first (`<name>_2`, `<name>_3`, …).
-The note gives the names of these other programs. A comment at the top of the
-first program also gives their names.
-
-The editor does not discard a line that is not a policy (for example, a word
-alone). That line becomes a `% TODO` residue block in the first program. The
-block also holds the complaint from the part of the editor that reads
-policies. The editor does not use a file as Miniscript if the file has no
-policy.
-
-The editor keeps the uploaded file in the `sources/` folder of the program. The
-editor writes the ledger, `<name>.ledger.md`, adjacent to the program.
-
-### Reading the program
-
-The comment at the top of the program shows the source in four ways. Thus you
-do not have to decode a descriptor yourself. The four ways are:
-
-- as it is written;
-- as an indented tree, with keys and hashes by role (`pk(<the user>)`);
-- the legend, which tells which key or hash has each role;
-- what the policy says, in words, with delays in blocks and in approximate
-  time (`the coin at least 12960 blocks old (about 90 days; older(12960))`).
-
-After the comment come the rules, one rule for each spending path. Each rule
-has a label and cites its source:
-
+<!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 10-30 -->
 ```le
+% The source, as written:
+%     and(pk(key_user),or(99@pk(key_service),older(12960)))
+%
+% The source, laid out (keys and hashes by their role, <like this>):
+%     and(
+%       pk(<the user>),
+%       or(99@pk(<the cosigning service>),older(12960)))
+%
+% The legend (role <- key or hash as written in the source):
+%     the user              <- key_user
+%     the cosigning service <- key_service
+%
+% What it says (the spending policy, by BIP 379's semantics):
+%     all of these:
+%       a signature by the user
+%       any one of these:
+%         a signature by the cosigning service
+%         the coin at least 12960 blocks old (about 90 days; older(12960))
+%
+% The weights (like 99@) guide sipa's compiler towards the likelier paths;
+% they do not change who can spend, and the twin leaves them out.
+```
+
+The rest of the twin follows in five parts. Lines 1-9 (the title and the
+source) and 31-41 (a pointer to the Minsc link, and the legal disclaimer)
+are left out.
+First, the templates, the documents the rules cite, and the rules.
+A *template* is a sentence pattern with places for values (`*a key*`).
+`; scenario element` marks a template whose sentences come only from a
+case, so the witness and the block heights are the inputs of the program.
+
+<!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 43-79 -->
+```le
+the target language is: prolog.
+
+the knowledge base cosigning_service includes these resources:
+    temporal.
+
+the templates are:
+    the coin can be spent.
+    the coin was confirmed in block *a height*; scenario element.
+    the spending transaction is in block *a height*; scenario element.
+    the coin has been confirmed for *a number* blocks.
+    the witness contains a signature by *a key*; scenario element.
+
+the knowledge base cosigning_service includes:
+
+the Miniscript page is published at "https://bitcoin.sipa.be/miniscript/".
+the text of the Miniscript page is at "sources/sipa_miniscript.txt".
+
+the policy in Minsc is published at "https://min.sc/#c=//%20A%20user%20and%20a%20co-signing%20service,%20the%20user%20alone%20after%2090%20days%0A//%20The%20Logical%20English%20twin's%20policy%20(the%20Miniscript%20translator%20of%20Logical%20English).%0A$user%20=%20034717e21c064758996df901f1d7a39c9e348a42972c9fc948fc84403d7710d1cb;%20%20%20//%20the%20user%20(a%20test%20key:%20the%20source%20names%20no%20key)%0A$cosigning_service%20=%20020191eb77be97634004cb0fa44285d455ae325456cbe3288406b2576c316e5f53;%20%20%20//%20the%20cosigning%20service%20(a%20test%20key:%20the%20source%20names%20no%20key)%0A%0Aand(pk($user),or(pk($cosigning_service),older(12960)))%0A".
+
+the Tape run of 2026-09-14 is published at "https://tape.rewindbitcoin.com/explorer/address/bcrt1qxdrkevkr3cgmghvwqsmhyv90ftm7gnr28tc3qq4pj3zg7upmemrqlxts62".
+the text of the Tape run of 2026-09-14 is at "sources/cosigning_service.chain.json".
+
+% The spending paths of the policy.
 rule user_and_service with provenance the Miniscript page,
         confer "A user and a 2FA service need to sign off, but after 90 days the user alone is enough":
 the coin can be spent if
@@ -132,87 +148,122 @@ the coin can be spent if
     and the witness contains a signature by the cosigning service
         or the coin has been confirmed for a number N blocks
             and N >= 12960.
+
+% The age of the coin, which the relative timelocks (older) measure.
+rule coin_age_in_blocks:
+the coin has been confirmed for a number N blocks if
+    the coin was confirmed in block a height H
+    and the spending transaction is in block a height M
+    and N = M - H.
 ```
 
-The scenarios are the *satisfaction analysis* of the policy. Each spending path
-gets a scenario that meets exactly the requirements of that path. The name of
-the scenario comes from the rule that it satisfies. For example, the scenario
-for the rule `revocation` is `revocation`. When an `or` or a `thresh` in the
-rule `family` lets you meet that rule in more than one way, the scenarios are
-`family_1`, `family_2`.
+Second, the satisfaction analysis. Each minimal satisfying set of the policy
+is a scenario that meets exactly its requirements, named after the rule it
+satisfies (`user_and_service_1`, `user_and_service_2`, because the rule's
+`or` can be met in two ways). Each set also gives its near misses, with one
+requirement removed (`…_without_1`): a signature left out, or the spend one
+block before the relative timelock expires. A last scenario has an empty
+witness. Every expected answer comes from the evaluator, not from the
+program.
 
-Each path also gets its *near misses*. A near miss has one requirement less
-(`revocation_without_1`). For example, a signature or a preimage is missing,
-a delay is one block too short, or a lock time is one too low. One more scenario
-has an empty witness (`no_witness`). Each expected answer comes from the policy.
-A separate program that follows BIP 379 calculates these answers. They never
-come from the Logical English program. The queries are `spendable`
-(`the coin can be spent`), `flip_spend` and `flip_block`.
+<!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 81-127 -->
+```le
+scenario user_and_service_1 is, as stated in the satisfaction analysis of the policy:
+    % spending path user_and_service_1 — the path needs: a coin 12960 blocks old, a signature by the user
+    the witness contains a signature by the user.
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 862960.
+    spendable expects answers ["the coin can be spent"].
 
-### The custody explainer and the flips
+scenario user_and_service_1_without_1 is, as stated in the satisfaction analysis of the policy:
+    % spending path user_and_service_1 without requirement 1 — the path needs: a coin 12960 blocks old, a signature by the user
+    the witness contains a signature by the user.
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 862959.
+    spendable expects answers [].
 
-Each program ends with a view, `custody explainer`. Do these steps:
+scenario user_and_service_1_without_2 is, as stated in the satisfaction analysis of the policy:
+    % spending path user_and_service_1 without requirement 2 — the path needs: a coin 12960 blocks old, a signature by the user
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 862960.
+    spendable expects answers [].
 
-1. Select **Misc ▸ Open Executive View**.
-2. Select the view in the **Views:** strip.
+scenario user_and_service_2 is, as stated in the satisfaction analysis of the policy:
+    % spending path user_and_service_2 — the path needs: a signature by the cosigning service, a signature by the user
+    the witness contains a signature by the cosigning service.
+    the witness contains a signature by the user.
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 850000.
+    spendable expects answers ["the coin can be spent"].
 
-The view shows the facts of the case. These facts are the witness (the
-signatures and the preimages) and the timelocks (the block of the coin, and
-the block of the spending transaction). Then the view tells if a person can
-spend the coin, with the reasons and the citations. The view has a flip
-button, **What would let this coin be spent?**. This button keeps the block
-heights as they are. Thus the answer comes back in keys and preimages.
+scenario user_and_service_2_without_1 is, as stated in the satisfaction analysis of the policy:
+    % spending path user_and_service_2 without requirement 1 — the path needs: a signature by the cosigning service, a signature by the user
+    the witness contains a signature by the user.
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 850000.
+    spendable expects answers [].
 
-The flip scenarios hold the key-loss analysis
-([flip queries](../reference/language.md#177-flip-queries-which-minimal-change-flips-the-outcome)):
+scenario user_and_service_2_without_2 is, as stated in the satisfaction analysis of the policy:
+    % spending path user_and_service_2 without requirement 2 — the path needs: a signature by the cosigning service, a signature by the user
+    the witness contains a signature by the cosigning service.
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 850000.
+    spendable expects answers [].
 
-- `flip_now` and `flip_after_delays` start with no signatures. They ask which
-  smallest sets of signatures and preimages let a person spend the coin, now
-  and after all the delays;
-- `lost_the_<role>` gives all items except the signature of that key, after
-  the delays. The answer tells if a person can still spend the coin. If a
-  person can spend it, the answer also tells which smallest removals then stop
-  the spending. These removals give the keys and the timelock facts that become
-  necessary after the loss of the key.
+scenario no_witness is, as stated in the satisfaction analysis of the policy:
+    % an empty witness
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 850000.
+    spendable expects answers [].
+```
 
-For example, in `cosigning_service` the key of the user is necessary. If the
-cosigning service is lost, the user alone can spend the coin, after the delay.
+Third, the key-loss analysis, written with *flip queries*: a flip query
+asks for the smallest changes to a scenario that would change its answer
+([language reference §17.7](../reference/language.md#177-flip-queries-which-minimal-change-flips-the-outcome)).
+`flip_now` and `flip_after_delays` start with nothing signed and ask for the
+minimal sets of signatures and preimages that spend the coin, before any
+timelock expires and after every one has. `lost_the_<role>` gives
+everything except that key's signature, after the delays. If the coin can
+still be spent, `flip_block` lists the smallest removals that would then
+stop the spend, which are the keys and timelock facts that become
+indispensable once that key is lost.
 
-### The example twins and their chain runs
+<!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 129-154 -->
+```le
+scenario flip_now is, as stated in the flip analysis of the policy:
+    % nothing signed, no delay passed
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 850000.
+    flip_spend expects changes [["add: the witness contains a signature by the cosigning service", "add: the witness contains a signature by the user"]].
 
-LE translated twelve published policies. The results have the name *twins*.
-They are in the examples, in `migration/miniscript/`. To open them, select
-**File ▸ Open example from server…**:
+scenario flip_after_delays is, as stated in the flip analysis of the policy:
+    % nothing signed, every delay passed
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 862960.
+    flip_spend expects changes [["add: the witness contains a signature by the user"]].
 
-| Twin | Source |
-|---|---|
-| `core_2of3_multisig` | the descriptor documentation of Bitcoin Core: a 2-of-3 multisig |
-| `liana_recovery`, `liana_inheritance` | the recovery descriptor of Liana, and the inheritance wallet that its README describes in words (the authors of the twin wrote the policy from those words; Liana did not publish that policy) |
-| `cosigning_service`, `decaying_multisig` | the Miniscript page of sipa: a 2FA service; a 3-of-3 that becomes 2-of-3 after 90 days |
-| `bolt3_to_local`, `bolt3_offered_htlc`, `bolt3_received_htlc` | the page of sipa: the Lightning outputs of BOLT #3, with hash locks |
-| `halving_decay`, `hash_threshold`, `liquid_federation`, `revault_unvault` | the test policies of Bitcoin Core: a decaying 4-of-4, a threshold of hashes, a federation with a time-based lock, a variant of the unvault output of Revault with `after` in the place of `older` |
+scenario lost_the_user is, as stated in the flip analysis of the policy:
+    % the key of the user lost, everything else given
+    the witness contains a signature by the cosigning service.
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 862960.
+    spendable expects answers [].
 
-On a twin, **File ▸ Show the Original…** gives a list of the sources of the
-translation:
+scenario lost_the_cosigning_service is, as stated in the flip analysis of the policy:
+    % the key of the cosigning service lost, everything else given
+    the witness contains a signature by the user.
+    the coin was confirmed in block 850000.
+    the spending transaction is in block 862960.
+    spendable expects answers ["the coin can be spent"].
+    flip_block expects changes [["remove: the coin was confirmed in block 850000"], ["remove: the spending transaction is in block 862960"], ["remove: the witness contains a signature by the user"]].
+```
 
-- the cited excerpt as plain text;
-- the full files that the excerpt comes from (`originals/`), when the licence of
-  the files lets us copy them;
-- `<id>.policy`, which is the policy in the form that File ▸ Open reads, with
-  the compilation of sipa and the Minsc link;
-- `<id>.chain.json`.
+Fourth, the recorded run on the Tape test chain: each attempt of the
+analysis, broadcast as a real transaction, with the node's verdict as the
+expected answer. An accepted spend cites its transaction; a refusal cites
+the attempt and gives the node's reject reason in a comment.
 
-LE also *ran* all the twins except `hash_threshold`. LE made each spending
-attempt of the satisfaction analysis of a twin into a real transaction. This
-includes each path, each near miss, and the empty witness. LE sent each
-transaction to a network.
-
-The network was **Tape**, the test chain of RewindBitcoin. RewindBitcoin
-operates Tape on one node, and each person can use Tape. Tape has no real
-money. Tape uses the addresses of *regtest*, the test mode of Bitcoin Core, and
-its node gives the refusal messages of Bitcoin Core. The decisions of the node
-are in the twins, as the scenarios with names that start with `chain_…`:
-
+<!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 156-182 -->
 ```le
 scenario chain_user_and_service_1 is, as stated in the Tape run of 2026-09-14 at the refusal of attempt path_1:
     % the chain refused the spend: non-BIP68-final
@@ -220,89 +271,274 @@ scenario chain_user_and_service_1 is, as stated in the Tape run of 2026-09-14 at
     the coin was confirmed in block 122322.
     the spending transaction is in block 122322.
     spendable expects answers [].
+
+scenario chain_user_and_service_1_without_1 is, as stated in the Tape run of 2026-09-14 at the refusal of attempt path_1_without_1:
+    % the chain refused the spend: non-BIP68-final
+    the coin was confirmed in block 122322.
+    the spending transaction is in block 122322.
+    spendable expects answers [].
+
+scenario chain_user_and_service_2 is, as stated in the Tape run of 2026-09-14 at transaction 8e0328ac9360be92f3eee9f19c788fad8a1bad579949bf9d7bf037a2f72b66f5:
+    % the chain accepted the spend: transaction 8e0328ac9360be92f3eee9f19c788fad8a1bad579949bf9d7bf037a2f72b66f5
+    the witness contains a signature by the cosigning service.
+    the witness contains a signature by the user.
+    the coin was confirmed in block 122322.
+    the spending transaction is in block 122322.
+    spendable expects answers ["the coin can be spent"].
+
+scenario chain_user_and_service_2_without_2 is, as stated in the Tape run of 2026-09-14 at the refusal of attempt path_2_without_2:
+    % the chain refused the spend: mempool-script-verify-flag-failed (Script failed an OP_CHECKSIGVERIFY operation)
+    the witness contains a signature by the cosigning service.
+    the coin was confirmed in block 122322.
+    the spending transaction is in block 122322.
+    spendable expects answers [].
 ```
 
-An accepted spend cites its transaction. The document `the Tape run of …` has a
-link to the address on the explorer of Tape. In the run of 14 September 2026,
-LE did 90 attempts on eleven twins. The result was 16 accepted spends and 74
-refusals.
+Fifth, the three queries and a *view*, a section that says how a screen
+shows the program to the people who use it
+([language reference §17.10](../reference/language.md#1710-views-how-a-screen-shows-a-program)).
+The view `custody explainer` shows the witness and the timelock facts of a
+case, whether the coin can be spent, with reasons and citations, and a flip
+button that keeps the block heights, so that its answers are in keys and
+preimages only.
 
-*Accepted* means that the node took the transaction for its next block. The run
-did not wait for that block. Thus the block numbers in a `chain_…` scenario are
-the number of that next block. The 16 accepted spends used paths that have no
-lock. These were the causes of the refusals:
-
-- missing signatures;
-- incorrect preimages;
-- coins that were too young for `older` (BIP 68);
-- lock times that were not past yet (BIP 65 and BIP 113).
-
-Each decision of the network agrees with its twin. LE also ran the same
-attempts on a private test node. On that node, the coins are below sufficient
-blocks to satisfy the long relative locks. Thus that node also accepts the
-`older` paths. That second run is only a check. The twins do not record it.
-
-The signatures in these runs use *test keys*. LE calculates the test keys from
-the role names. No person has the private keys of the sources. The structure of
-the policy comes from the source. The editor sends nothing to a network. The
-chain runs are recorded material. The editor does not do them for you.
-
-### Exporting a program as a policy
-
-Do these steps:
-
-1. Open a twin, or a different program in the same vocabulary (refer to the
-   section below).
-2. Select **File ▸ Export to Another System…**.
-3. Select *Bitcoin Miniscript policy (with its Miniscript and a Minsc link)*.
-4. Click **Copy** or **Save…** to keep the `.policy` text.
-5. Click **Try it in Minsc** to open the policy in the Minsc playground.
-
-The menu of step 2 also gives LegalRuleML. LegalRuleML refuses a program that
-has a threshold (refer to [LegalRuleML](legalruleml.md#traps)).
-
-After step 3, the window shows the `.policy` text, with **Copy**, **Save…**
-and **Try it in Minsc**. The text has:
-
-- the Miniscript that the compiler of sipa makes from the policy (P2WSH);
-- the descriptor, `wsh(…)`, when the program states all the keys;
-- the Minsc link;
-- the legend lines and the policy.
-
-The notes count the keys, the hashes and the spending paths. The Minsc
-playground compiles the policy to Miniscript, Script and a testnet address in
-the browser.
-
-The exported file opens again with **File ▸ Open…**. Each twin comes back with
-the same policy. That is, the same paths, the same keys and hashes by role, the
-same locks and the same hash functions.
-
-Possibly a rule that concludes `the coin can be spent` has a condition outside
-that vocabulary. Then the exporter refuses and writes nothing
-([refusals](index.md#when-an-export-is-refused)). The window gives each of
-these conditions with its line:
-*a condition Miniscript has no form for (a policy says only: signatures, hash
-preimages, relative and absolute time locks, and thresholds of them)*. The
-exporter also refuses an integrity constraint (`it must not be true that …`).
-Rules that the policy does not read cause no problem. An example is the rule for
-the age of the coin.
-
-### Writing a policy in Logical English
-
-The program does not have to come from a policy. You can export each program
-that uses the templates of the twins. Thus you can write a spending policy in
-Logical English first. You can test it and explain it in Logical English. Then
-you can change it into a policy. This is the smallest such program:
-
+<!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 184-208 -->
 ```le
+query spendable is:
+    the coin can be spent.
+
+query flip_spend is:
+    which minimal change to the scenario makes it the case that
+        the coin can be spent.
+
+query flip_block is:
+    which minimal change to the scenario makes it the case that
+        it is not the case that the coin can be spent.
+
+the view custody explainer is:
+    the title is "Who can spend this coin: A user and a co-signing service, the user alone after 90 days".
+    the case is a scenario, with the documents it is stated in.
+    the facts about "the witness" are
+        the witness contains a signature by a key.
+    the facts about "the timelocks" are
+        the coin was confirmed in block a height,
+        the spending transaction is in block a height.
+    the result is whether the coin can be spent.
+    the result shows its reasons.
+    the result shows its citations.
+    the result can be flipped, as "What would let this coin be spent?".
+    the flip keeps the coin was confirmed in block a height,
+        the spending transaction is in block a height.
+```
+
+Run the query `spendable` on the scenario `user_and_service_1`, and the
+answer is *the coin can be spent*, from the rule `user_and_service`. Its
+explanation, here in outline (the editor shows the same steps as a tree),
+reaches the relative timelock through the coin's age:
+
+```
+the coin can be spent
+    the witness contains a signature by the user, as stated in the satisfaction analysis of the policy
+    the coin has been confirmed for 12960 blocks
+        the coin was confirmed in block 850000, as stated in the satisfaction analysis of the policy
+        the spending transaction is in block 862960, as stated in the satisfaction analysis of the policy
+        12960 = 862960-850000
+    12960 is greater than or equal to 12960
+```
+
+On `lost_the_user` the query has no answer, and the explanation of why not
+stops at the first condition of the rule, *the witness contains a signature
+by the user*: no spending path avoids the user's key. On
+`lost_the_cosigning_service` the coin can still be spent, and the three
+one-fact removals of `flip_block` say that the user's signature and the
+coin's age are then both indispensable.
+
+What the translator made of each part:
+
+- The keys became roles from the legend (`the user`); a key without a role
+  would be `key A`, `key B`, … The policy's one spending path at top level
+  became one labelled rule, which cites the Miniscript page and quotes its
+  description of the example.
+- `older(12960)` became a condition on the coin's age, which the rule
+  `coin_age_in_blocks` computes from two block heights that a case states.
+  The weight `99@` is gone from the rules; the header and the ledger say so.
+- The ledger has six rows: five *encoded* (the two keys, the spending path,
+  the timelock, the weight) and one *approximated*, *the Script encoding*,
+  for everything below the policy level.
+
+## Try it
+
+On the hosted service the translators are available to every signed-in
+visitor (see [the sign-in](index.md#the-ideas-you-will-meet)). To open a
+file of your own:
+
+1. Select **File ▸ Open…** (or **File ▸ Import from Another System…**).
+2. Choose a file of policies, one per line, in the form shown above.
+3. Read the note below the menu bar. For the file above it reads
+   "cosigning_service: 5 ledger elements encoded, 1 approximated, 0 residue;
+   0 writer errors; the policy's own analysis: 16 tests pass, 0 fail,
+   0 errors." The note starts with a WARNING when consensus reads a lock
+   differently from how it is written (see
+   [Differences in meaning](#differences-in-meaning)).
+4. Select **Misc ▸ Run the Program's Tests…** to run every scenario.
+5. Select **Misc ▸ Open Executive View**, the page that runs a program for
+   its users without showing its text, and choose `custody explainer` in
+   the **Views:** strip.
+6. Select **File ▸ Show the Original…** to see the uploaded file, or
+   **File ▸ Show the Ledger…** to see the ledger.
+
+The first policy of the file is the program that opens; each further policy
+is a program of its own beside it (`<name>_2`, `<name>_3`, …), and the note
+names them. A program opened this way names its rules `path_1`, `path_2`,
+… and cites the line of the file; the published twins have rule names and
+citations chosen when they were built. To try the example instead, open
+[`cosigning_service`](https://le2.logicalcontracts.com/editor/index.html?example=migration/miniscript/cosigning_service/cosigning_service)
+from the examples, choose the scenario `user_and_service_1` and the query
+`spendable`, and click **Query** (the scenario and query lists are described
+in [the editor guide](../guide/editor.md)). In a checkout of LE2, the same
+tests run from the repository root with:
+
+```sh
+swipl -g "use_module(le_kbs), runTestsFor('examples/migration/miniscript/cosigning_service/cosigning_service.le', R), print_test_result(R), halt."
+```
+
+## How Miniscript maps to Logical English
+
+The mapping follows BIP 379's semantics column: two expressions with the
+same policy give the same program. *Role* is the name the legend gives a
+key or hash.
+
+| Policy or Miniscript | Logical English | Note |
+|---|---|---|
+| `pk(K)`, `pkh(K)`, `pk_k`, `pk_h`, `c:` | `the witness contains a signature by <role>` | a scenario element |
+| `sha256(H)`, `hash256`, `ripemd160`, `hash160` | `the witness reveals the preimage of <role>`, and a fact `the hash function of <role> is hash160` for any function but SHA-256 | a hash with a real value also gets `the hash value of <role> is "…"` |
+| `older(n)`, blocks | `the coin has been confirmed for a number N blocks and N >= n`, the age from `the coin was confirmed in block H` and `the spending transaction is in block M` | |
+| `older(n)` with the BIP 68 type flag | the same in seconds, `N >= 512 × (n & 0xffff)`, from `… at the time T` | |
+| `after(t)` | `the spending transaction has the lock time a number N`, `the lock time N is a block height` (or `is a time`), `N >= t`, and the lock time past: `the spending transaction is in block a height H and N < H` | see [Timelocks](#timelocks) |
+| `and`, `and_v`, `and_b`, `and_n` | `and` | |
+| `or`, `or_b`, `or_c`, `or_d`, `or_i` | `or`; at top level, one labelled rule per branch | |
+| `andor(X,Y,Z)` | `(X and Y) or Z` | |
+| `thresh(k, …)` over keys, `multi`, `multi_a`, `sortedmulti` | a count over the keys, `and N >= k` | see [Thresholds](#thresholds) |
+| `thresh(k, …)` over other conditions | the same count over named conditions, each with a rule of its own | |
+| `tr(K, {…})` | `K`'s signature, or any leaf | |
+| a real key (`[fingerprint/path]xpub…/<0;1>/*`, a hex key) | `the public key of <role> is "…"` | read back by the exporter for the descriptor |
+| wrappers `a s c d v j n t l u`, `wsh`, `sh`, weights `9@` | nothing in the rules | each is a ledger row; none changes who can spend |
+| witness size, fees, malleability, the choice of fragments | nothing | one *approximated* ledger row, *the Script encoding* |
+
+### Timelocks
+
+An `after()` path states both halves of what consensus requires: the
+transaction's `nLockTime` is at least `t`, and it is already final, that
+is, below the height (or, for a time lock, the median time past) of the
+block that includes it. This rule of the Revault unvault twin is
+`after(424242)` with six signatures:
+
+<!-- from: examples/migration/miniscript/revault_unvault/revault_unvault.le lines 123-137 -->
+```le
+rule managers with provenance the Bitcoin Core wallet Miniscript tests,
+        confer "A Revault Unvault policy with the older() replaced by an after()":
+the coin can be spent if
+    the witness contains a signature by manager 1
+    and the witness contains a signature by manager 2
+    and the witness contains a signature by cosigning server 1
+    and the witness contains a signature by cosigning server 2
+    and the witness contains a signature by cosigning server 3
+    and the witness contains a signature by cosigning server 4
+    and the spending transaction has the lock time a number N
+    and the lock time N is a block height
+    and N >= 424242
+    and the spending transaction is in block a height H
+    and N < H.
+```
+
+A lock time of the other kind (a time where the path needs a height) never
+meets the condition. The satisfaction analysis puts the coin at block
+850000 and each spend just after its delays; the heights are examples, and
+the chain scenarios use the heights of the Tape run.
+
+### Thresholds
+
+`multi(2,A,B,C)` in a descriptor of Bitcoin Core's documentation becomes a
+count of the signatures from a list of keys. A threshold whose members are
+not all keys counts *named conditions* (`the signature of key 1`, `the
+delay of 12960 blocks`, …), each defined by a rule of its own.
+
+<!-- from: examples/migration/miniscript/core_2of3_multisig/core_2of3_multisig.le lines 68-74 -->
+```le
+rule two_of_three with provenance the Bitcoin Core descriptor documentation,
+        confer "describes a P2WSH *2-of-3* multisig output with keys in the specified order":
+the coin can be spent if
+    a number N is the count of each K such that
+        a key K is in [cosigner A, cosigner B, cosigner C]
+        and the witness contains a signature by K
+    and N >= 2.
+```
+
+## Differences in meaning
+
+- The twin is the policy, not the Script. Two Miniscripts with the same
+  semantics give the same twin, and nothing in it depends on witness size,
+  fees, malleability, resource limits or the preimage length that the hash
+  fragments require.
+- `after(t)` is stricter in the twin than in BIP 379's semantics column,
+  which reads it as "`nLockTime` ≥ t": the twin also requires the lock time
+  to be past, as consensus does (BIP 65 with BIP 113). The first Tape run
+  found this: 15 spends that met an `after()` path by BIP 379's reading
+  were refused as `non-final`.
+- The twin states the lock that consensus enforces. BIP 68 reads only the
+  low 16 bits of a relative lock and the type flag, so `older(65664)` is
+  128 blocks on chain, and the twin says `N >= 128`. The importer reports
+  such a lock in a WARNING (in the note, the program's header comment and
+  the ledger); the exporter writes the policy back as written.
+- Time-based locks compare the times that a scenario states. Consensus
+  compares median time past (BIP 113); state that value.
+- A path that mixes lock kinds (a height and a time `after`, or a block and
+  a time `older`) can never be satisfied. The importer warns about it
+  (BIP 379's timelock mixing), but it does not otherwise check Miniscript's
+  type system.
+
+## What is not translated
+
+The importer does not read Simplicity, or Script that is not Miniscript:
+decompile such a script to Miniscript first. A line of the file that is not
+a policy, a Miniscript expression or a descriptor (a bare word, for
+example) becomes a residue block in the first program, with the parser's
+error message, and the ledger counts it as residue. A file in which no line
+is a policy is not read as Miniscript. Because other importers also read
+`.txt`, give your file the extension `.policy` to be sure it is read as
+Miniscript.
+
+The analysis has bounds. A policy with more than 12 minimal satisfying sets
+gets scenarios for 12 of them: the first, the last, and others evenly
+between (`halving_decay` has 35 and gets 13). Key-loss scenarios are written
+for policies of at most six keys. A flip query looks at most three changes
+deep, and an expected change set that would need more is `[]`. A flip of
+`flip_block` can propose to remove a block fact
+(`remove: the coin was confirmed in block 850000`); this is true, but no key
+holder can bring it about, which is why the view's flip keeps the heights.
+
+## Back to Miniscript
+
+The exporter reads the rules that conclude `the coin can be spent` by their
+templates, so a program need not be a twin: you can write a spending
+policy in Logical English, test and explain it there, and export it. This
+program has two paths, Alice with the preimage of a secret, or Bob alone,
+and two scenarios that test it:
+
+<!-- from: examples/migration/miniscript/written_in_le/hash_or_key.le -->
+```le
+% A spending policy written in Logical English, to be exported as a Bitcoin
+% Miniscript policy (File > Export to Another System...): Alice with the
+% preimage of a secret, or Bob alone. See docs/user/integrations/miniscript.md.
+
 the target language is: prolog.
 
 the templates are:
     the coin can be spent.
-    the witness contains a signature by *a key*.
-    the witness reveals the preimage of *a hash*.
+    the witness contains a signature by *a key*; scenario element.
+    the witness reveals the preimage of *a hash*; scenario element.
 
-the knowledge base mine includes:
+the knowledge base hash_or_key includes:
 
 the coin can be spent if
     the witness contains a signature by alice
@@ -310,130 +546,159 @@ the coin can be spent if
 
 the coin can be spent if
     the witness contains a signature by bob.
+
+scenario alice_with_the_secret is:
+    the witness contains a signature by alice.
+    the witness reveals the preimage of the secret.
+    spendable expects answers ["the coin can be spent"].
+
+scenario alice_alone is:
+    the witness contains a signature by alice.
+    spendable expects answers [].
+
+query spendable is:
+    the coin can be spent.
 ```
 
-The program exports as `or(and(pk(alice),sha256(secret)),pk(bob))`. The
-compiler of sipa changes this into `andor(pk(alice),sha256(secret),pk(bob))`.
-The templates must have exactly the wording of the table below. To use real
-keys and to get a descriptor, state the keys:
-`the public key of the primary key is "[a5c6b76e/…]tpub…/<0;1>/*".`
-For a hash that is not SHA-256, state its function:
-`the hash function of the payment hash is hash160.`
+It exports as `or(and(pk(alice),sha256(secret)),pk(bob))`, which the policy
+compiler makes `andor(pk(alice),sha256(secret),pk(bob))`. A hash with no
+`the hash function of … is …` fact is written `sha256`. To get a
+descriptor, state every key, as the Liana twin does:
+`the public key of the primary key is "[a5c6b76e/48'/1'/0'/2']tpub…/<0;1>/*".`
 
-## How Miniscript maps to Logical English
+Never send funds to an address made from test keys. When the program
+states no keys, the Minsc link uses *test keys* whose comment says *a test
+key: the source names no key*; each private key is the SHA-256 of a fixed
+text and the role's name, so anyone can compute it, and the preimages of
+test hashes likewise. The exporter writes a descriptor only when the
+program states every key.
 
-| Miniscript or policy | Logical English |
+To export the program in the front tab:
+
+1. Select **File ▸ Export to Another System…**.
+2. Choose *Bitcoin Miniscript policy (with its Miniscript and a Minsc link)*.
+3. Click **Copy** or **Save…** to keep the `.policy` text.
+4. Click **Try it in Minsc** to compile the policy to Miniscript, Script and
+   a testnet address in the browser.
+
+The `.policy` text has the policy compiler's P2WSH Miniscript, the
+descriptor `wsh(…)` when every key is stated, the Minsc link, the legend
+and the policy, with a comment that names the lines of the rules it was
+read from. **File ▸ Open…** reads the file back into the same policy.
+
+The export is refused, and nothing is written, when a rule that concludes
+`the coin can be spent` has a condition outside the vocabulary of the
+mapping table; each such condition is listed with its line (see
+[When an export is refused](index.md#when-an-export-is-refused)). An
+integrity constraint (`it must not be true that …`) is refused too, because
+a policy cannot state one. Rules that the policy does not read, such as
+`coin_age_in_blocks`, are no problem. The wording must match the templates
+above: `the transaction is signed by alice` is not a signature to the
+exporter. When the policy compiler cannot produce sane Miniscript, the
+export writes the policy alone, with the compiler's reason; `hash_threshold`
+is such a policy, since two preimages spend it with no signature, and Minsc
+answers *"Top Level script is not safe on some spendpath"*.
+
+The same menu also offers LegalRuleML for these programs; its exporter
+refuses the twins that count signatures, because LegalRuleML has no
+aggregates (see [LegalRuleML](legalruleml.md)).
+
+## How the translation was checked
+
+Two oracles fix the expected answers. The first is an evaluator of the
+lifted policy, written from BIP 379's semantics (with the finality
+condition of [Timelocks](#timelocks)); it computes every expectation of the
+satisfaction and key-loss analyses, so none comes from the LE program. The
+translator's own tests also compare each twin with the evaluator on every
+combination of signatures and preimages, before and after the delays.
+
+The second is a chain. On 14 September 2026 every spending attempt of the
+satisfaction analysis of eleven twins (each path, each near miss and the
+empty witness) was built into a transaction and broadcast to Tape,
+RewindBitcoin's public single-node test chain, which uses regtest addresses
+and answers with Bitcoin Core's reject reasons. Transactions were signed
+with test keys derived from the role names, since nobody holds the sources'
+keys; the structure of each policy is the source's. *Accepted* means that
+the node took the transaction into its mempool: the run did not wait for a
+block, so each coin was unconfirmed when spent, and the heights in a
+`chain_…` scenario are both the chain's next block. Tape accepted only
+paths without a lock, and checked every `older()` and `after()` path by its
+refusal. On a private regtest node, where each coin
+was first given enough confirmations for every relative timelock (up to
+20,000 blocks), the `older()` paths were accepted as well; that run is a
+check and is not recorded in the twins. The chain scenarios are named after
+the rules, but their citations keep the run's own attempt ids
+(`path_1`, `path_2_without_2`), which number the paths in the order the
+analysis found them. The editor itself never sends anything to a network.
+
+An expectation is one `expects` line of a scenario: an expected answer of
+`spendable`, or an expected set of changes of a flip query. In the run of
+LE2's example suite of 7 December 2026, all 361 expectations of the twelve
+twins passed:
+
+| Twin | Spending paths | Expectations from the evaluator | Chain attempts (accepted / refused) |
+|---|---|---|---|
+| `core_2of3_multisig` | 3 | 18 | 7 (3 / 4) |
+| `liana_recovery` | 2 | 12 | 3 (1 / 2) |
+| `liana_inheritance` | 5 | 30 | 9 (1 / 8) |
+| `cosigning_service` | 2 | 12 | 4 (1 / 3) |
+| `decaying_multisig` | 4 | 25 | 8 (1 / 7) |
+| `halving_decay` | 35, 13 analysed | 76 | 16 (1 / 15) |
+| `bolt3_to_local` | 2 | 12 | 3 (1 / 2) |
+| `bolt3_offered_htlc` | 3 | 17 | 7 (3 / 4) |
+| `bolt3_received_htlc` | 3 | 18 | 7 (2 / 5) |
+| `hash_threshold` | 3 | 14 | none |
+| `liquid_federation` | 4 | 21 | 13 (1 / 12) |
+| `revault_unvault` | 2 | 16 | 13 (1 / 12) |
+| **total** | | **271** | **90 (16 / 74)** |
+
+The refusals were for a missing signature (`Script failed an
+OP_CHECKSIGVERIFY operation`), a wrong preimage (`OP_EQUALVERIFY`), a coin
+too young for `older()` (`non-BIP68-final`) or a lock time not yet past
+(`non-final`). Every verdict of the node agrees with its twin.
+`hash_threshold` has no run: its Miniscript is not sane, and the wallet
+libraries refuse to build a transaction for it.
+
+The way back was checked on all twelve twins: exporting each twin gives the
+source's policy (the same paths, keys and hashes by role, locks and hash
+functions), and each `sources/<id>.policy` opened again through
+**File ▸ Open…** gives a program with the same policy. These checks, and
+the comparison with the evaluator, are among the 22 tests of the
+translator, which all passed on 8 December 2026. The translator's
+README describes the scripts, the chain tools and how to run them:
+[`migration/miniscript/README.md`](../../../migration/miniscript/README.md).
+
+## The published twins
+
+`examples/migration/miniscript/` holds twelve twins, each with its ledger
+and a `sources/` folder: the cited excerpt, the files it comes from where
+their licence allows a copy (`originals/`), `<id>.policy` (the policy as
+**File ▸ Open…** reads it, with the compiled Miniscript and the Minsc link)
+and `<id>.chain.json` (the recorded Tape run).
+
+| Twin | Source |
 |---|---|
-| `pk(K)`, `pkh(K)`, `pk_k`, `pk_h`, `c:` | `the witness contains a signature by <role>`: the role from the legend; if there is no role, `key A`, `key B`, … |
-| `sha256(H)`, `hash256`, `ripemd160`, `hash160` | `the witness reveals the preimage of <role>`, with `the hash function of <role> is hash160` (and so on) as a fact |
-| `older(n)`, in blocks | `the coin has been confirmed for a number N blocks and N >= n`; LE calculates the age from `the coin was confirmed in block …` and `the spending transaction is in block …` |
-| `older(n)` with the time flag of BIP 68 | the same, in seconds (512 × the low 16 bits) |
-| `after(t)` | `the spending transaction has the lock time a number N and the lock time N is a block height` (or `is a time`) `and N >= t`, and the lock time is past: `the spending transaction is in block a height H and N < H` |
-| `and`, `and_v`, `and_b`, `and_n` | `and` |
-| `or`, `or_b`, `or_c`, `or_d`, `or_i` | `or`; a top-level `or` is one rule for each spending path, with a label |
-| `andor(X, Y, Z)` | (X and Y) or Z |
-| `thresh(k, keys)`, `multi`, `multi_a`, `sortedmulti` | a count: `a number N is the count of each K such that a key K is in [cosigner A, cosigner B, cosigner C] and the witness contains a signature by K` and `N >= 2` |
-| `thresh(k, conditions)` | the same count over named conditions (`the condition … is met`), each with a separate rule |
-| `tr(K, {leaves})` | the signature of K, or any leaf |
-| a real key in a descriptor | `the public key of <role> is "…"` |
-| wrappers (`a s c d v j n t l u`), `wsh`, `sh`, weights such as `99@` | nothing in the rules: they do not change who can spend (BIP 379); the ledger records them |
-| witness sizes, fees, malleability, the selection of fragments | not in the program: one *approximated* ledger entry, *the Script encoding* |
+| `core_2of3_multisig` | Bitcoin Core's descriptor documentation: a 2-of-3 multisig |
+| `liana_recovery` | Liana's recovery guide: a real descriptor, primary key or recovery key after a delay |
+| `liana_inheritance` | Liana's README, which describes an inheritance wallet in words; the policy and the conversion of one year and fifteen months to blocks (at 144 a day) are ours, and the ledger marks them approximated |
+| `cosigning_service`, `decaying_multisig` | the Miniscript page: a two-factor service; a 3-of-3 that becomes a 2-of-3 after 90 days |
+| `bolt3_to_local`, `bolt3_offered_htlc`, `bolt3_received_htlc` | the Miniscript page: the Lightning outputs of BOLT #3 |
+| `halving_decay`, `hash_threshold`, `liquid_federation`, `revault_unvault` | Bitcoin Core's tests: a 4-of-4 that decays at each halving, a threshold of hashes, a federation with a time-based `older`, and Revault's unvault output with `after` in place of `older` |
 
-These templates are `scenario element`s:
-
-- `the witness contains a signature by *a key*`;
-- `the coin was confirmed in block *a height*`;
-- `the spending transaction is in block *a height*`;
-- `the spending transaction has the lock time *a number*`.
-
-A scenario element is a fact that a case states. A flip can add or remove
-these facts.
-
-## Traps
-
-- **The program is the policy, not the Script.** Witness sizes, fees,
-  malleability and the selection between equivalent fragments are not a part
-  of the program. Two Miniscripts with the same policy give the same program.
-- **Weights disappear.** `99@` and `9@` guide the compiler of sipa to the more
-  probable path. The weights do not change who can spend. The comment at the
-  top of the program tells that the program does not include them.
-- **`older(n)` reads only 16 bits.** BIP 68 ignores the higher bits of the
-  number. Thus, for the network, `older(65664)` means 128 blocks. File ▸ Open
-  tells you this in a WARNING. The WARNING is in the note, in the comment at
-  the top of the program, and in the ledger. The program states what the
-  network reads (`N >= 128`). The export gives the policy back as it is
-  written. The longest relative lock is 65535 blocks, approximately 455 days.
-  Thus you cannot write "one year and three months" in blocks.
-- **Mixed lock types.** Some spending paths need two absolute locks (`after`),
-  one by block height and one by time. Other paths need two relative locks
-  (`older`), one by blocks and one by time. No transaction can meet such a
-  path. File ▸ Open gives a
-  warning about such a path (BIP 379 calls it timelock mixing). Apart from
-  that warning, the editor does not examine the type system of Miniscript. The
-  type system is the rules that tell which fragments can go together.
-- **`after(t)` needs a lock time that is past.** BIP 379 reads `after(t)` as
-  "the lock time is at least t". The network also refuses a transaction if its
-  lock time is not below the height or median time of its block. The programs
-  state the two requirements. LE found the second requirement when the Tape run
-  refused spends that the first programs permitted.
-- **The block heights in the analysis are only examples.** The scenarios put
-  the coin at block 850000, and the spend immediately after the delays. The
-  chain scenarios use the heights of the Tape run.
-- **Chain runs recorded before 16 September 2026 give numbers to their
-  attempts.** The scenario names follow the rules (`chain_revocation`). But the
-  citation keeps the attempt id of the run (`at the refusal of attempt path_1`).
-  That id gives numbers to the paths of the analysis, in the sequence in which
-  the analysis found them.
-- **The flip queries of the program can propose to remove block facts.** The
-  answers to `flip_block` include
-  `remove: the coin was confirmed in block 850000`. This is true, but a key
-  holder cannot cause it. The flip of the view keeps the timelock facts. Use the
-  view for questions about keys.
-- **Limits.** When a policy has more than 12 spending paths, LE uses only some
-  of them: the first, the last, and some between them. LE writes key-loss
-  scenarios for policies with a maximum of six keys. A flip examines a maximum
-  of three changes.
-- **Minsc links use test keys when the source gives no key.** A link or a
-  descriptor that LE makes from role names holds keys that LE calculates from
-  these names. The comment in the link says
-  *a test key: the source names no key*. Never send funds to an address that
-  comes from such keys. The export writes a descriptor only when the program
-  states all the keys with `the public key of …`.
-- **A hash function that the program does not state is SHA-256.** An exported
-  program with `the witness reveals the preimage of …` and no
-  `the hash function of … is …` fact writes `sha256`.
-- **Possibly the compiler of sipa refuses.** Sometimes the compiler cannot
-  change the policy into safe Miniscript. Then the export writes only the
-  policy, without Miniscript and without a descriptor. A note tells the reason.
-  `hash_threshold` is such a policy: two preimages spend the coin with no
-  signature. Minsc answers *"Top Level script is not safe on some spendpath"*.
-  Wallet software does not make transactions for that policy. Thus
-  `hash_threshold` has no chain run.
-- **The wording must match.** The exporter reads rules by their templates.
-  Possibly a program says `the transaction is signed by alice`, and not
-  `the witness contains a signature by alice`. Then the editor does not give the
-  Miniscript export for that program, or the export refuses at that condition.
-- **More than one translator uses `.txt`.** More than one translator reads
-  `.txt` files. The editor uses a `.txt` file as Miniscript only when a minimum
-  of one line reads as a policy. To be sure, give the file the extension
-  `.policy`.
-- **Expected warnings.** A path that needs one signature has no variables. On
-  such rules, the `rule_without_variables` warning of the verifier is expected.
-- **Not covered:** Simplicity, and Script that is not Miniscript. Change such
-  Script back into Miniscript first.
+The twins are under the Apache License 2.0. The copied Bitcoin Core files
+keep their MIT licence and the Liana files their BSD-3-Clause licence. The
+Miniscript page states no licence, so it is not copied: only its example
+policies are quoted, with attribution. The program of
+[Back to Miniscript](#back-to-miniscript) is
+`examples/migration/miniscript/written_in_le/hash_or_key.le`.
 
 ## See also
 
-- In this documentation:
-  - [Other systems: importing and exporting](index.md): open files, [what LE could not translate](index.md#what-could-not-be-translated), [Show the Original](index.md#show-the-original), [refused exports](index.md#when-an-export-is-refused), [the twins](index.md#the-migration-twins-among-the-examples);
-  - [LegalRuleML](legalruleml.md), the other exporter that the editor gives for these programs;
-  - [flip queries](../reference/language.md#177-flip-queries-which-minimal-change-flips-the-outcome), [views](../reference/language.md#1710-views-how-a-screen-shows-a-program), [aggregates](../reference/language.md#5-aggregates), [integrity constraints](../reference/language.md#33-integrity-constraints-it-must-not-be-true-that-), [rule labels and provenance](../reference/language.md#155-rule-labels-and-provenance);
-  - [the executive view](../guide/executive-view.md#views), [LE Views](../tutorials/views.md), [Querying a program](../tutorials/querying-a-program.md#5-flip-what-would-change-the-answer);
-  - [the Contract Assistant](../guide/assistants.md#the-contract-assistant). Its residue mode translates TODO blocks.
-- In the LPS2 IDE: [the IDE guide](https://lps2.logicalcontracts.com/docs/user/guide/ide), [integrations](https://lps2.logicalcontracts.com/docs/user/integrations/index).
-- The documentation of Miniscript:
-  - [Miniscript](https://bitcoin.sipa.be/miniscript/), by Pieter Wuille, Andrew Poelstra and Sanket Kanjalkar, with the policy compiler;
-  - [BIP 379: Miniscript](https://github.com/bitcoin/bips/blob/master/bip-0379.md);
-  - [the descriptors of Bitcoin Core](https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md);
-  - [Minsc](https://min.sc/), the playground;
-  - [the Tape network](https://tape.rewindbitcoin.com/).
+- [Other systems: importing and exporting](index.md), and [the gallery](gallery.md)
+- [Flip queries](../reference/language.md#177-flip-queries-which-minimal-change-flips-the-outcome), [views](../reference/language.md#1710-views-how-a-screen-shows-a-program), [aggregates](../reference/language.md#5-aggregates), [rule labels and provenance](../reference/language.md#155-rule-labels-and-provenance)
+- [The executive view](../guide/executive-view.md#views), and [Querying a program](../tutorials/querying-a-program.md#5-flip-what-would-change-the-answer)
+- Miniscript, by Pieter Wuille, Andrew Poelstra and Sanket Kanjalkar, with the policy compiler: https://bitcoin.sipa.be/miniscript/
+- BIP 379, Miniscript: https://github.com/bitcoin/bips/blob/master/bip-0379.md
+- Bitcoin Core's descriptors: https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md
+- Minsc: https://min.sc/
+- The Tape network: https://tape.rewindbitcoin.com/

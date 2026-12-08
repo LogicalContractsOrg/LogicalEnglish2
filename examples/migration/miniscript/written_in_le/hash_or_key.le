@@ -1,0 +1,31 @@
+% A spending policy written in Logical English, to be exported as a Bitcoin
+% Miniscript policy (File > Export to Another System...): Alice with the
+% preimage of a secret, or Bob alone. See docs/user/integrations/miniscript.md.
+
+the target language is: prolog.
+
+the templates are:
+    the coin can be spent.
+    the witness contains a signature by *a key*; scenario element.
+    the witness reveals the preimage of *a hash*; scenario element.
+
+the knowledge base hash_or_key includes:
+
+the coin can be spent if
+    the witness contains a signature by alice
+    and the witness reveals the preimage of the secret.
+
+the coin can be spent if
+    the witness contains a signature by bob.
+
+scenario alice_with_the_secret is:
+    the witness contains a signature by alice.
+    the witness reveals the preimage of the secret.
+    spendable expects answers ["the coin can be spent"].
+
+scenario alice_alone is:
+    the witness contains a signature by alice.
+    spendable expects answers [].
+
+query spendable is:
+    the coin can be spent.
