@@ -70,7 +70,10 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     findall(F-T, member(template(F, T, _), Items), Templates),
     retractall(kind_(_, _)),
     forall(( member(F-_, Templates), template_kind(F, Templates, K) ), assertz(kind_(F, K))),
-    findall(H-B, member(rule(H, B, _), Items), Rules),
+    retractall(table_fact_(_)), retractall(table_rule_(_, _)),
+    forall(( member(fact(G, _), Items), functor(G, F, _), kind_(F, table) ), assertz(table_fact_(G))),
+    forall(( member(rule(H, B, _), Items), functor(H, F, _), kind_(F, table) ), assertz(table_rule_(H, B))),
+    findall(H-B, ( member(rule(H, B, _), Items), \+ ( functor(H, F, _), template_kind(F, Templates, table) ) ), Rules),
     findall(Sc, ( member(Sc, Items), Sc = scenario(_, _, _) ), Scenarios),
     findall(F, ( member(H-_, Rules), functor(H, F, _) ), Fs0), list_to_set(Fs0, Outputs),
     findall(N-V, ( member(fact(G, _), Items), G =.. [F, V0], memberchk(F-_, Templates),
@@ -80,7 +83,8 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
                  K \== relation, member_attribute(F, Rules, Scenarios, Templates) ), Attrs0),
     list_to_set(Attrs0, Attrs),
     findall(F, ( member(F-_, Templates), \+ memberchk(F, Fs0), \+ memberchk(F, Attrs),
-                 \+ ( rr_name(F, N), memberchk(N-_, Defs) ) ), Inputs),
+                 \+ ( rr_name(F, N), memberchk(N-_, Defs) ),
+                 \+ template_kind(F, Templates, table) ), Inputs),
     retractall(attr_(_)), forall(member(F, Attrs), assertz(attr_(F))),
     refusals(Templates, Rules, Scenarios, Problems),
     (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
@@ -92,7 +96,7 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     findall(Q-G, member(query(Q, G), Items), Queries),
     with_output_to(string(Feature), write_feature(LawId, Templates, Scenarios, Queries)).
 
-:- thread_local kind_/2, output_/1, def_/1, attr_/1.
+:- thread_local kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2.
 
 %   A template about the members of a relation: used on the aggregated thing
 %   of a count or sum, or stated in a scenario about a member.
@@ -130,19 +134,25 @@ refusals(Templates, Rules, Scenarios, Problems) :-
 
 %   template_kind(+F, +Templates, -Kind): value2 `the W of *a s* is *a v*`,
 %   value1 `the W is *a v*` (no subject), sentence `*a s* is W` (one place).
-template_kind(F, Templates, value2) :- value_template2(F, Templates), !.
-template_kind(F, Templates, value1) :-
+template_kind_(F, Templates, value2) :- value_template2(F, Templates), !.
+template_kind_(F, Templates, value1) :-
     member(F-T, Templates), sub_string(T, 0, _, _, "the "),
     split_string(T, "*", "", Parts), length(Parts, 3),
     sub_string(T, _, _, 0, "*"), sub_string(T, _, _, _, " is *"), !.
-template_kind(F, Templates, sentence) :-           % one thing, and words after it
+template_kind_(F, Templates, sentence) :-           % one thing, and words after it
     member(F-T, Templates),
     split_string(T, "*", "", Parts), length(Parts, 3),
     \+ sub_string(T, _, _, 0, "*"), !.
 
-template_kind(F, Templates, relation) :-             % *a thing* ... *a second thing*
+template_kind_(F, Templates, relation) :-             % *a thing* ... *a second thing*
     member(F-T, Templates), sub_string(T, 0, _, _, "*"),
     split_string(T, "*", "", Parts), length(Parts, 5), !.
+
+template_kind_(F, Templates, table) :-                % any other shape of two places or more:
+    member(F-T, Templates),                            % read through its facts or rules,
+    split_string(T, "*", "", Parts), length(Parts, L), L >= 5, !.   % never an input or output
+
+template_kind(F, Templates, K) :- template_kind_(F, Templates, K0), !, K = K0.
 
 value_template(F, Templates) :- template_kind(F, Templates, _).
 
@@ -268,7 +278,8 @@ rule_case(H, B, Cases) :-
     ;   H =.. [F, X], kind(F, sentence) -> Subj = X, Val = '$sentence'
     ;   H =.. [_, Val], Subj = '$none'
     ),
-    strip(B, B1),
+    strip(B, B0),
+    unfold(B0, 4, B1),
     alternatives(B1, Alts0),
     foldl(expand_ors, Alts0, [], RAlts), reverse(RAlts, Alts),
     maplist(alt_case(Subj, Val), Alts, Cases).
@@ -279,7 +290,7 @@ rule_case(H, B, Cases) :-
 expand_ors(Alt, Acc0, Acc) :-
     conjuncts(Alt, Cs),
     foldl(branch_count, Cs, 1, N),       % counted first: the expansion is a product
-    (   N > 1, N =< 16
+    (   N > 1, N =< 64
     ->  dnf(Cs, Ds),                     % no findall: the variables must stay shared
         conj_all(Ds, Acc0, Acc)
     ;   Acc = [Alt|Acc0]
@@ -313,6 +324,53 @@ strip(X, Y) :- var(X), !, Y = X.
 strip(le_at(X, _, _), Y) :- !, strip(X, Y).
 strip(X, Y) :- compound(X), \+ var(X), !, X =.. [F|As], maplist(strip, As, Bs), Y =.. [F|Bs].
 strip(X, X).
+
+%   unfold(+Body, +Depth, -Body1): a read of a table becomes an `or` over its
+%   rows (each a conjunction of `X = c`: a test when X is known, the value
+%   otherwise) or over the bodies of the rules that conclude it (a renamed
+%   copy, its head unified with the read).
+unfold(G, _, G) :- var(G), !.
+unfold(and(A, B), D, and(A1, B1)) :- !, unfold(A, D, A1), unfold(B, D, B1).
+unfold(or(A, B), D, or(A1, B1)) :- !, unfold(A, D, A1), unfold(B, D, B1).
+unfold(not(A), D, not(A1)) :- !, unfold(A, D, A1).
+unfold(G, D, G1) :-
+    D > 0, compound(G), functor(G, F, N), kind_(F, table), !,
+    D1 is D - 1,
+    G =.. [F|Args],
+    findall(Row, ( table_fact_(Fact), functor(Fact, F, N), Fact =.. [F|Cs], Row = Cs ), Rows),
+    findall(H-B, ( table_rule_(H, B), functor(H, F, N) ), Rules0),
+    row_alternatives(Rows, Args, RowAlts),
+    rule_alternatives(Rules0, G, D1, RuleAlts),
+    append(RowAlts, RuleAlts, Alts),
+    (   Alts == [] -> throw(error(rr_unsupported("a table with no rows"), _))
+    ;   list_or(Alts, G1)
+    ).
+unfold(G, _, G).
+
+row_alternatives([], _, []).
+row_alternatives([Cs|Rows], Args, Alts) :-
+    (   row_conds(Args, Cs, Conds) -> list_conj(Conds, C), Alts = [C|Alts1] ; Alts = Alts1 ),
+    row_alternatives(Rows, Args, Alts1).
+
+row_conds([], [], []).
+row_conds([A|As], [C|Cs], Conds) :-
+    (   var(A) -> Conds = [le_assign(A, C)|Conds1]
+    ;   A == C -> Conds = Conds1
+    ;   ground(A), ground(C), A \== C -> fail
+    ;   Conds = [le_eq(A, C)|Conds1]
+    ),
+    row_conds(As, Cs, Conds1).
+
+rule_alternatives([], _, _, []).
+rule_alternatives([H0-B0|Rs], G, D, [B2|Alts]) :-
+    copy_term(H0-B0, H-B),
+    strip(B, B1),
+    H = G,
+    unfold(B1, D, B2),
+    rule_alternatives(Rs, G, D, Alts).
+
+list_or([A], A) :- !.
+list_or([A|As], or(A, R)) :- list_or(As, R).
 
 % An otherwise cascade: or(A, and(not(_), Rest)) -> A, then Rest's alternatives.
 alternatives(or(A, and(not(_), R)), [A|As]) :- !, alternatives(R, As).

@@ -20,7 +20,7 @@ batch(Dir0) :-
 one(Tmp, F, t(E0,R0,S0,D0,X0), t(E,R,S,D,X)) :-
     file_base_name(F, B), file_name_extension(Base, _, B),
     atomic_list_concat([Tmp, '/', Base], Out),
-    (   catch(call_with_time_limit(20, export_file(F, le_program, Out)), Err, true) -> true ; Err = failed ),
+    (   catch(call_with_time_limit(60, export_file(F, le_program, Out)), Err, true) -> true ; Err = failed ),
     (   var(Err)
     ->  atom_concat(Out, '.yaml', Y), atom_concat(Out, '.feature', Fe),
         catch(( check_feature(Y, Fe, Rs), summary(Rs, counts(S1, D1, X1, _)) ), _, (S1 = 0, D1 = 0, X1 = 1)),
