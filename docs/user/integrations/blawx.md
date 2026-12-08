@@ -1,242 +1,240 @@
 # Blawx and Logical English
 
-*Kind: integration guide · Audience: users · Status: current (2026-10-14)*
+*Kind: migration guide · Audience: authors of Blawx encodings · Status: current (checked 2026-12-08)*
 
-Blawx is a tool that runs in a web browser. You use Blawx to write law as rules that
-a computer can follow. Jason Morris of Lexpedite wrote Blawx. An author pastes the
-legislation into Blawx, in a simple marked-up text that gives numbers to the
-sections. Then the author encodes each section: the author moves blocks together on
-the screen. The blocks are categories, attributes, relationships, rules, exceptions
-("section 4 overrides section 3"), and tests. Blawx changes these blocks into
-s(CASP), and uses s(CASP) to answer the tests. (s(CASP) is a reasoning language that
-is related to Prolog.)
+This guide is for people who encode legislation in Blawx and want to see what
+their encodings become in Logical English (LE). You know Blawx's blocks,
+attributed rules, `overrules` and applicability, its tests, and the s(CASP)
+code that Blawx generates for each section; this guide explains the Logical
+English side. The translator reads a project of Blawx 1 and writes a *twin*
+(see [the ideas you will meet](index.md#the-ideas-you-will-meet)): each rule
+of the encoding becomes a rule in the words of your own sentence forms that
+cites its section, the text of the Act stays beside the program, and each
+test becomes a *scenario* that expects the answer Blawx itself gives. The
+translation goes one way only: nothing writes a Blawx project back. Events
+and Blawx's list aggregates are not translated
+([What is not translated](#what-is-not-translated)).
 
-**Which versions.** The translator reads projects of **Blawx version 1**. Blawx
-version 1 is the open-source release (MIT licence) that its user installs and runs.
-Its last version is 1.6.22-alpha, of October 2023. Blawx 2 and 3 are the hosted
-versions at app.blawx.dev. In October 2026, these versions kept each project inside
-the service. The authors of the translator found no file to export. Thus at this
-time there is nothing that **File ▸ Open…** can read. Projects of these versions are
-not supported. The translator was not tested with these versions.
-
-The translation goes in one direction only, into Logical English. **File ▸ Open…**
-(or **File ▸ Import from Another System…**) reads a Blawx project. The project can be
-a `.blawx` file that you exported from Blawx. It can also be the YAML file of one of
-the example projects of Blawx. YAML is a plain-text format for structured data. You
-can upload each of these files alone or inside a zip file. The result is a Logical
-English program in the words of the Act itself. Each rule cites the section that it
-came from. The text of the Act stays next to the program. The tests of the project
-become scenarios. (A scenario is a set of facts about one case.) The scenarios expect
-the answers that Blawx itself gives. Nothing writes a Blawx project back out.
-
-The translator is open source. The translator is in the folder `migration/blawx/` of
-Logical English 2. Thus each installation of Logical English has the translator. On
-the hosted service, sign in to use the translator. The translator is free for each
-visitor who signed in. The translations of the example projects of Blawx, the
-*twins*, also come with each installation.
-
-## Contents
-
-- [At a glance](#at-a-glance)
-- [How to use it](#how-to-use-it)
-  - [Opening a Blawx project](#opening-a-blawx-project)
-  - [The sections, cited](#the-sections-cited)
-  - [The tests, as scenarios](#the-tests-as-scenarios)
-  - [The Act's view](#the-acts-view)
-  - [The example twins](#the-example-twins)
-- [How Blawx maps to Logical English](#how-blawx-maps-to-logical-english)
-  - [Exceptions: Blawx's defeasibility](#exceptions-blawxs-defeasibility)
-- [Traps](#traps)
-- [See also](#see-also)
+**Which versions.** The translator reads projects of Blawx 1, the open-source
+(MIT) release that you install and run yourself; its last version is
+1.6.22-alpha, of October 2023. It does not read Blawx 2 or 3, the hosted
+versions at app.blawx.dev. As of October 2026 those keep each project inside
+the service, and we found no way to export one, so there is no file to open.
 
 ## At a glance
 
-| Direction | Where (menu item) | Files | What you get | Checked against |
-|---|---|---|---|---|
-| Blawx version 1 → Logical English | **File ▸ Open…**, **File ▸ Import from Another System…** | `.blawx`, `.yaml`, `.yml`, or a `.zip` that contains one of them | the rules of the Act in the words of the sentence forms of Blawx, each with a citation of its section; facts with a citation of their section; constraints; the tests of the project and the cases that the translator writes from each rule, as scenarios; a view; a ledger; the text of the Act in `sources/` | the answers of the reasoner of Blawx version 1: the preamble of Blawx and the s(CASP) text of the project, which the s(CASP) library of SWI-Prolog runs for each test and each generated case |
-| Logical English → Blawx | none | — | — | — |
-
-## How to use it
-
-### Opening a Blawx project
-
-Do these steps:
-
-1. In Blawx, export the project as a `.blawx` file. The YAML files of the example
-   projects of Blawx are also correct as they are. A `.zip` that contains one of
-   these two kinds of file is also correct.
-2. Select **File ▸ Open…**.
-3. Select the file. The editor reads a file as Blawx when the file contains a
-   `blawx.ruledoc`. A `blawx.ruledoc` is the rule document of Blawx.
-
-The program opens in a new tab. A note gives the counts from the ledger. The ledger
-is the record of how the translator translated each part of the project. The note
-also gives the comparison with Blawx, for example *rps: 17 ledger elements encoded,
-3 approximated, 0 residue; 0 writer errors; Blawx's tests and the generated cases:
-11 pass, 0 fail, 0 errors.*
-
-The header of the program gives the name of the project and the number of sections
-in the project. **Misc ▸ Run the Program's Tests…** runs the scenarios.
-
-**File ▸ Show the Original…** shows a list with the project file and the text of the
-Act, `sources/<name>.md`. The ledger, `<name>.ledger.md`, has one row for each part
-of the encoding. The parts are each category, rule and test, the clock, and the
-lines that Blawx adds to each project. Each row gives one of three results for its
-part:
-
-- *encoded*: translated, and the meaning did not change.
-- *approximated*: translated, with a note about the change.
-- *residue*: not translated.
-
-The answers that the scenarios expect come from the reasoner of Blawx. The server
-does not start Blawx itself. A script of the translator, `oracle.py`, makes an
-s(CASP) program in the same way as Blawx version 1 does for a test. The program has
-three parts: the preamble of Blawx, the s(CASP) text that the project file keeps for
-each section, and the test. Then the s(CASP) library of SWI-Prolog answers the query
-of the test. To do this, the server needs three things:
-
-- The preamble of Blawx. The preamble is the block of rules that Blawx puts before
-  each project. The preamble is not part of Logical English. The script
-  `migration/blawx/fetch_sources.sh` downloads Blawx v1.6.22-alpha, which contains
-  the preamble.
-- Python with the PyYAML package.
-- The s(CASP) library of SWI-Prolog. This library can be a later version than the
-  version in an installation of Blawx.
-
-If the reasoner cannot run, the scenarios have no expected answers. A second note
-tells which of the three things is missing.
-
-### The sections, cited
-
-The program cites two documents, the Act and the project:
-
-```le
-the text of the Rock Paper Scissors Act is at "sources/rps.md".
-
-the text of the Blawx project is at "sources/rps.yaml".
-```
-
-Each rule has the name of its section and cites that section. Each fact that a
-section encodes also cites the section:
-
-```le
-rock beats scissors, as stated in the Rock Paper Scissors Act at section 3 a.
-
-rule section_4 with provenance the Rock Paper Scissors Act at section 4:
-the winner of a game is a player if
-    the game is a game
-    and the player is a player
-    ...
-    and the sign beats the second sign.
-```
-
-Right-click a citation in the editor. The menu shows **View Original Text**. This
-item opens the text of the Act. In an explanation, and in the executive view, a step
-that cites a section shows a § badge. The badge opens the passage. Thus, when you
-read a rule in Logical English, the words of the Act that the rule encodes are always
-one click away.
-
-### The tests, as scenarios
-
-Each Blawx test becomes a scenario with the same name. The scenario contains the
-facts and the comments of the test. The query of the scenario expects the answer
-that Blawx gave:
-
-```le
-scenario pingu_on_plane_can_fly is, as stated in the Blawx project at test pingu_on_plane_can_fly:
-    % Pingu can fly, because section 2 applies, because
-    % section 3 would defeat it, but section 4 defeats
-    % section 3. Also, section 4 applies on its own.
-    pingu is on a plane.
-    pingu_on_plane_can_fly expects answers ["pingu can fly"].
-```
-
-Most of the example tests state no facts. The reason is that these tests are only
-starting points for a person who works in the scenario editor of Blawx. Thus the
-translator writes its own cases from the rules. Blawx answers these cases in the same
-way (`case_1`, `case_4_without_fact_1`, and other cases). For each rule, there is
-one case that satisfies all the conditions of the rule. In that case, the
-individuals have the names of their types (`penguin_a`). The numbers are exactly at
-the limit of the comparisons that the rule makes.
-
-Next to that case are the near misses. Each near miss does not include one fact, or
-misses one comparison by one. A rule that has exceptions also gets one case for each
-exception, with that exception added. There are a maximum of 10 cases for a rule and
-90 cases for a project. Each of these scenarios cites
-`the case analysis of the encoding at section …`.
-
-Sometimes the translator can see that a test does not do what its name or its
-comment says. Then the scenario tells this in a `NOTE`. The scenario still expects
-the answer that Blawx gives (refer to [Traps](#traps)).
-
-### The Act's view
-
-Each program ends with a view with the name `the act`. A view is a screen that shows
-the program in a form for its users. Do these steps:
-
-1. Select **Misc ▸ Open Executive View**.
-2. Select the view in the **Views:** strip.
-
-The view shows the facts of the case and the answer to the question that most of the
-sections conclude. For the Bird Act, this question is *which thing can fly*. The view
-also shows the reasons for the answer, the sections that it cites, and a flip. A flip
-shows what must change for the answer to change. When the answer is no, *Why not*
-gives the list of the conditions that the case did not satisfy. Each condition has
-the section that it comes from.
-
-### The example twins
-
-The translator translated all fifteen example projects of Blawx (Blawx
-v1.6.22-alpha, MIT licence). The translations, the twins, are among the examples
-under `migration/blawx/`. To open a twin, select **File ▸ Open example from
-server…**:
-
-| Twin | Project |
+| | |
 |---|---|
-| `bird` | the New Bird Act: sections that defeat each other |
-| `rps` | the Rock Paper Scissors Act |
-| `r34` | Rule 34 of the Legal Profession Professional Conduct Rules: 42 rules, 17 defeats |
-| `oasa` | the Old Age Security Act |
-| `beard_tax`, `covid_test`, `mortality`, `net30`, `siblings`, `wills`, `wills_tutorial` | smaller examples: categories, dates, relationships |
-| `logical_constraints`, `numerical_constraints` | the constraints of Blawx |
-| `life_act`, `list_demo` | events and lists, kept as residue |
+| Reads | A project exported from Blawx 1 as a `.blawx` file, or the YAML file of one of Blawx's example projects, alone or in a `.zip` |
+| Writes | A Logical English program, its ledger, a view of the Act, and in `sources/` the project file and the text of the Act, which the rules cite. No way back to Blawx |
+| Needs | Nothing to translate. To compute the expected answers, the server needs Blawx 1.6.22-alpha's reasoner files, Python 3 with PyYAML, and the s(CASP) pack of SWI-Prolog; the hosted service has them |
+| Checked against | Blawx's reasoner: the s(CASP) program that Blawx 1.6.22-alpha assembles for a test (its preamble, the project's stored s(CASP) code, the test), run with the s(CASP) pack of SWI-Prolog, version 1.1.4, in September 2026 |
+| Result | All 163 expected answers of 15 projects agree with Blawx; 21 more are pending. Details in [How the translation was checked](#how-the-translation-was-checked) |
+| Twins | `examples/migration/blawx/`: the 15 example projects of Blawx 1.6.22-alpha |
+| Licence of the twins | MIT, the licence of Blawx's example projects (`sources/BLAWX_LICENSE` in each folder) |
 
-Each expected answer that runs passes: 163 expected answers on 15 September 2026.
-Twenty-one more expected answers are comments and do not run. Each of these comments
-gives its reason.
+## A small example
+
+The smallest example project of Blawx is the Mortality Act, whose text is
+one section:
+
+<!-- from: examples/migration/blawx/mortality/sources/mortality.md -->
+```
+Mortality Act
+
+1. Humans are mortal.
+```
+
+Its encoding declares two categories, `human` and `mortal`, and one
+attributed rule for section 1; its one test, `Socrates`, states that
+socrates is a human and asks who is mortal. These are the lines that matter
+of the s(CASP) code that Blawx stored for section 1 and for the test, taken
+from the `scasp_encoding` fields of `sources/mortality.yaml` (the other 16
+`#pred` lines, the `blawx_category` facts and the block XML are left out):
+
+```prolog
+#pred human(X) :: '@(X) is a human'.
+#pred mortal(X) :: '@(X) is a mortal'.
+
+according_to(sec_1_section,mortal,A) :- human(A).
+
+% BLAWX CHECK DUPLICATES
+holds(sec_1_section,mortal,A) :- according_to(sec_1_section,mortal,A).
+
+% BLAWX CHECK DUPLICATES
+  mortal(A) :- holds(sec_1_section,mortal,A).
+
+human(socrates).
+
+?- mortal(Anything).
+```
+
+Blawx answers the test with `Anything = socrates`. This is the twin, after
+its opening comment and the disclaimer (header omitted):
+
+<!-- from: examples/migration/blawx/mortality/mortality.le lines 19-59 -->
+```le
+the target language is: prolog.
+
+the templates are:
+    *a thing* is a mortal.
+    *a thing* is a human; scenario element.
+
+the knowledge base mortality includes:
+
+the text of the Mortality Act is at "sources/mortality.md".
+
+the text of the Blawx project is at "sources/mortality.yaml".
+
+% The Act, section by section.
+rule section_1 with provenance the Mortality Act at section 1:
+a thing is a mortal if
+    the thing is a human.
+
+scenario socrates is, as stated in the Blawx project at test Socrates:
+    socrates is a human.
+    socrates expects answers ["socrates is a mortal"].
+
+scenario case_1 is, as stated in the case analysis of the encoding at section 1:
+    % a case of the rule of section 1 (blawx_cases.pl), answered by Blawx
+    thing_a is a human.
+    which_is_a_mortal expects answers ["thing_a is a mortal"].
+
+query socrates is:
+    which thing is a mortal.
+
+query which_is_a_mortal is:
+    which thing is a mortal.
+
+the view the act is:
+    the title is "Mortality Act, as Blawx encodes it".
+    the case is a scenario, with the documents it is stated in.
+    the facts about "the case" are
+        a thing is a human.
+    the result is the answer to query which_is_a_mortal.
+    the result shows its reasons.
+    the result shows its citations.
+    the result can be flipped.
+```
+
+In the scenario `socrates`, the query `socrates` gives one answer,
+"socrates is a mortal". Its explanation, copied as text from the editor,
+reads:
+
+```
+socrates is a mortal
+  socrates is a human, as stated in the Blawx project at test Socrates
+```
+
+The editor also marks the first line with the rule `section_1` and its
+citation.
+
+What the translator made of each part:
+
+1. The two `#pred` sentences became *templates*, the sentence patterns that
+   name a relation and the types of its arguments (see the
+   [glossary](../reference/glossary.md)). Nothing concludes `human`, so it
+   is marked `scenario element`: a fact that each scenario states.
+2. The three clauses of section 1, `according_to`, `holds` and the plain
+   conclusion, became one rule, named after the section and citing it with
+   `with provenance`. The editor shows the citation beside the rule and in
+   the explanation, and opens the text of section 1 from it.
+3. The test became the scenario `socrates`, and Blawx's answer its expected
+   answer. The translator also wrote `case_1`, a case that meets every
+   condition of the rule, and had Blawx answer it too
+   ([Cases written from the rules](#cases-written-from-the-rules)).
+4. The view `the act` presents the program to its users in the executive
+   view, the editor's screen that runs a program without showing its text
+   ([the executive view](../guide/executive-view.md#views)): the facts of the
+   case, the answer, its reasons and citations, and a flip, which shows what
+   must change for the answer to change.
+
+## Try it
+
+On the hosted service the translators are available to every signed-in
+visitor (see [the sign-in](index.md#the-ideas-you-will-meet)). To open a
+project of your own:
+
+1. In Blawx, export the project as a `.blawx` file, or take the YAML file of
+   one of Blawx's example projects.
+2. In Logical English, select **File ▸ Open…** (or **File ▸ Import from
+   Another System…**) and choose the file, or a `.zip` that contains it.
+3. Read the note that opens with the twin. It gives the ledger's counts and
+   how many of Blawx's answers the twin reproduces.
+4. Choose a scenario and a query, and click **Query**.
+5. Click an answer to open its explanation.
+6. Right-click a citation and select **View Original Text** to see the
+   section, or select **File ▸ Show the Original…** to see the project file
+   and the text of the Act.
+7. Select **Misc ▸ Open Executive View** and choose `the act` among the
+   **Views:** to use the program as its users would.
+
+The editor reads a file as Blawx when it contains a `blawx.ruledoc`. To open
+the example above instead, follow
+[`https://le2.logicalcontracts.com/editor/index.html?example=migration/blawx/mortality/mortality`](https://le2.logicalcontracts.com/editor/index.html?example=migration/blawx/mortality/mortality)
+and start at step 4; the other twins are under **File ▸ Open example from
+server...**, in `migration/blawx/`. In a local checkout of LE2, this command
+runs the twin's scenarios:
+
+```sh
+swipl -g "use_module(le_kbs), runTestsFor('examples/migration/blawx/mortality/mortality.le', R), print_test_result(R), halt."
+```
 
 ## How Blawx maps to Logical English
 
-| Blawx generates | Logical English |
-|---|---|
-| a category, `#pred C(X) :: '@(X) is a C'` | `*a thing* is a C` |
-| an attribute or relationship with its `#pred` sentence | a template in the words of the sentence, with typed slots in the order of the sentence; the possessive form of Blawx, `@(X) 's facial hair is …`, becomes `the facial hair of *a person* is …` |
-| `according_to(Section, P, …) :- Body` | a rule that concludes P, with a label and a citation: `rule section_4 with provenance the … Act at section 4:` |
-| `holds`, the connections of `according_to`, and their `% BLAWX CHECK DUPLICATES` copies | nothing: they become part of the rules |
-| a rule that other sections defeat | the rule with a guard: `and it is not the case that the thing cannot fly under section_3` |
-| a conclusion that a different rule reads for each section | a separate template, `*a thing* can fly under *a provision*`, and a rule that connects it to the plain conclusion |
-| `-P(…)`, classical negation | the opposite form of P: `; opposite: *a thing* cannot fly` |
-| facts in a section | facts that cite the section |
-| `#abducible` in a section | `; assumable` |
-| `false :- Body` | an integrity constraint, `it must not be true that …` |
-| comparisons of numbers, dates, durations | comparisons |
-| `date_add` | an assignment (`M = T - N`) |
-| `date(T)`, `datetime(T)`, `duration(T)` | the number T: seconds since 1970, as Blawx keeps them |
-| `blawx_today`, `blawx_now` | a fact about the day when the translator made the twin (*approximated*) |
-| `blawx_as_of`, `blawx_during`, `blawx_not_interrupted` standard text | not included, but counted in the ledger |
-| events: `blawx_becomes`, `blawx_initially`, `blawx_ultimately` | a residue block for each section |
-| `findall` over the lists of Blawx | residue |
-| the facts of a test and `?- query.` | a scenario and a query, which expect the answer of Blawx |
+The table follows what Blawx generates for a project, in s(CASP).
 
-### Exceptions: Blawx's defeasibility
+| Blawx | Logical English | Note |
+|---|---|---|
+| a category, `#pred C(X) :: '@(X) is a C'` | the template `*a thing* is a C` | When a category types an attribute, its name types the place: `*a test* is a test` |
+| an attribute or a relationship, with its `#pred` sentence | a template in the words of the sentence, its places typed and in the order of the sentence | Blawx's possessive `@(X) 's facial hair is …` becomes `the facial hair of *a person* is …` |
+| an attributed rule, `according_to(S, P, …) :- Body` | a rule that concludes P, named after section S and citing it: `rule section_4 with provenance the Rock Paper Scissors Act at section 4:` | |
+| `holds` and the plain conclusion, and their `% BLAWX CHECK DUPLICATES` copies | nothing: they are folded into the rule | |
+| `overrules`: `blawx_defeated(S, P, …) :- holds(S2, P2, …)` | a condition of S's rule: `it is not the case that <P2> under section_S2` | See [Overrules](#overrules) |
+| logical negation, `-P(…)` | the opposite form of P's template: `; opposite: *a thing* cannot fly` | |
+| default negation, `not P(…)` | `it is not the case that` | |
+| applicability, `blawx_applies(S, X)` | `section_5 applies to *a thing*`, with its opposite `does not apply` | |
+| facts in a section | facts that cite the section: `rock beats scissors, as stated in the Rock Paper Scissors Act at section 3 a.` | |
+| `#abducible P(…)` in a section | `; unknown` on P's template: a sentence the reasoner may assume | |
+| a constraint, `false :- Body` | an integrity constraint, `it must not be true that …` | A case whose facts break it answers nothing, as in Blawx |
+| comparisons of numbers, dates and durations | comparisons | |
+| `date_add` | an assignment (`M = T - N`), in the direction its bound values allow | |
+| a date, a datetime, a duration | a number of seconds since 1970, as Blawx stores it | See [Differences in meaning](#differences-in-meaning) |
+| `blawx_today`, `blawx_now` | a fact of the day the twin was written | Marked *approximated* in the ledger |
+| `blawx_as_of`, `blawx_during`, `blawx_not_interrupted` for each predicate | nothing | No project reads them; the ledger counts them |
+| a test: its facts and its `?-` query | a scenario and a query, which expect Blawx's answer | |
 
-In Blawx, one section can override a different section. (This property is
-defeasibility.) The translator writes an override as plain Logical English rules.
-The rule that can be defeated gets one more condition. The condition says that the
-rules that can defeat it are not true. Each defeating rule concludes under its own
-section. Thus the program can tell which section a conclusion comes from. This is the
-New Bird Act:
+### Overrules
 
+In Blawx's example projects, a section that overrules another always
+concludes the opposite (`flies` against `-flies`, `may_accept` against
+`must_not_accept`), never another value of the same attribute. So the
+translator writes `overrules` as plain rules: the overruled rule gets one
+condition for each section that can defeat it, and each defeating section
+concludes "under" its own section, so that the program can say which section
+a conclusion comes from. The New Bird Act reads "2. Birds fly. 3. Despite 2,
+penguins do not fly, subject to 4. 4. Penguins on planes can fly. 5. Despite
+3, cartoon penguins with jetpacks can fly". Blawx stored this s(CASP) code
+for sections 2 and 3 (from the `scasp_encoding` fields of
+`examples/migration/blawx/bird/sources/bird.yaml`, without the `#pred`
+lines):
+
+```prolog
+according_to(sec_2_section,flies,A) :- bird(A).
+holds(sec_2_section,flies,A) :- according_to(sec_2_section,flies,A), not blawx_defeated(sec_2_section,flies,A).
+flies(A) :- holds(sec_2_section,flies,A).
+
+blawx_defeated(sec_2_section,flies,A) :- holds(sec_3_section,-flies,A).
+blawx_defeated(sec_3_section,-flies,A) :- holds(sec_4_section,flies,A).
+according_to(sec_3_section,-flies,A) :- penguin(A).
+holds(sec_3_section,-flies,A) :- according_to(sec_3_section,-flies,A), not blawx_defeated(sec_3_section,-flies,A).
+-flies(A) :- holds(sec_3_section,-flies,A).
+```
+
+and section 5 adds `blawx_defeated(sec_3_section,-flies,A) :-
+holds(sec_5_section,flies,A).` The twin writes the same as:
+
+<!-- from: examples/migration/blawx/bird/bird.le lines 43-57 -->
 ```le
 rule section_2 with provenance the New Bird Act at section 2:
 a thing can fly if
@@ -255,91 +253,182 @@ a thing cannot fly if
     the thing cannot fly under section_3.
 ```
 
-In the examples of Blawx, the overriding sections always conclude different things,
-`can fly` against `cannot fly`. They never give two different values for one
-conclusion. No defeat ever comes back in a circle. Thus you can put the rules in
-layers, where each layer only negates a lower layer. Thus the twins give the same
-answers as Blawx under the usual Prolog engine of Logical English. They do not need
-s(CASP). A project where the defeats come back in a circle needs
-`the target language is: scasp.` ([s(CASP)](scasp.md)).
+`the thing cannot fly under section_3` is Blawx's
+`holds(sec_3_section,-flies,A)`: it already includes section 3's own
+defeats. Because no defeat in these projects comes back to the section it
+started from, the negations are stratified, and Logical English's default
+Prolog engine gives the same answers as Blawx's s(CASP) reasoner. A project
+with a cycle of defeats would need `the target language is: scasp.` (see
+[s(CASP), Prolog and Logical English](scasp.md)).
 
-## Traps
+### Cases written from the rules
 
-- **The expected answers are the answers of Blawx, also where the encoding and the
-  Act are different.** A twin follows the encoding, not the meaning of the Act. In
-  the New Bird Act, section 5 says "…, except for pingu". But the s(CASP) text of the
-  example never connects that exception to the rule.
-  Thus Blawx answers that pingu with a jetpack can fly. But the name of the test is
-  `pingu_with_jetpack_cant_fly`. The twin expects the answer of Blawx, and tells this
-  in a `NOTE`. The twin has the fact
-  `section_5 does not apply to pingu under section_5_pingu`, but no rule reads this
-  fact. The verifier gives a warning about it.
-- **Without the reasoner of Blawx, there are no expected answers.** Sometimes you
-  open a project on a server that cannot run the reasoner. Then the scenarios have
-  their facts, but no `expects answers` lines. The generated cases also expect
-  nothing. All the counts are then zero. The second note gives the reason: the
-  preamble is not on the server, or PyYAML is missing, or s(CASP) is missing.
-- **Abductive tests and answers that are not values wait, and do not run.** A test
-  can let s(CASP) assume its own facts (`#abducible`). Such a test gets these
-  assumptions back from Blawx. But a Logical English scenario states a fact or does
-  not state it. Some answers come back as a variable or a constraint, and not as a
-  value. LE keeps these expected answers, and the expected answers of abductive
-  tests, as `% pending —` comments. Each comment gives its reason.
-- **Dates are counts of seconds.** Blawx keeps a date as the number of seconds since
-  1970. The twins keep the dates in that form (`bob was born on 946710000`). Such a
-  date is an instant in time, not a day. For the date rules of Blawx, a date in a
-  different form (`datetime(2000,1,5,0,0,0)`) is not a number. Such a date fails in
-  Blawx and also in the twin.
-- **Today does not change.** `blawx_today` becomes a fact that states the day when
-  the translator made the twin. But Blawx answers with the day when you run it.
-  Change that fact before you run a test that depends on the date.
-- **Events and lists stay as residue.** The event calculus of Blawx (the Life Act)
-  and its aggregates over lists (the Lists Demonstration) stay word for word inside
-  `% RESIDUE` blocks. A value that events change belongs in a program in Logical
-  English for LPS, or in the periods of the temporal library.
-- **The translator reads the s(CASP) text that the project file keeps.** The
-  translator does not make that text again from the blocks. Thus that text can be
-  older than the installed version of Blawx. The change log of Blawx tells that,
-  after some releases, it can be necessary to open each section and save it again
-  (v1.6.12-alpha).
-- **Rules that the reasoner of Blawx never applies.** Two kinds of rule stay as
-  residue. The first kind calls predicates that Blawx v1.6.22 never defines (the
-  `datetime_add` and `not_after` of the OAS Act). The second kind is clauses in the
-  example file that s(CASP) cannot read (paragraphs 4 and 5 of Rule 34). Each block tells that the rule never applies in Blawx either. The answers
-  stay the answers that the Act gives without these rules, exactly as in Blawx.
-- **LE does not include a rule that defines a thing from itself.** Section 9(a) of
-  Rule 34 defines `business` with `business`. The definition adds nothing. In
-  s(CASP), it makes the predicate fully empty. The twin does not include that
-  definition, and the ledger tells this.
-- **Constants that end in `_<digits>`.** s(CASP) reads `bob_1` back as `bob`. Thus
-  `bob_1` and `bob_2` are the same individual. For this reason, the generated cases
-  use `person_a` and `person_b`. Use names of that form in your own scenarios when
-  you want to compare answers with Blawx.
-- **Constraints can make a case that has no answer.** The Logical Constraints example
-  gives Bob two ages at the same time, and a constraint prohibits exactly that. As in
-  Blawx, the case gives no answer. The explanation of the empty answer is the
-  constraint itself.
-- **The words follow the sentence forms of Blawx.** These forms are the words that
-  the author wrote in the blocks. Sometimes these words are not elegant. For example,
-  the category guards of Rule 34 are on separate lines, and the words *the EA* from
-  its template come into the sentences. Constants that are names of sections keep
-  their underscores (`section_3`, `s3_1_a`). If not, Logical English breaks the name
-  at the bracket.
-- **Not read:** the data of the scenario editor of Blawx, its interview, and the
-  Akoma Ntoso documents that it writes. The program cites the Act as marked-up text,
-  and the citations point to the sections.
-- **No way back.** Nothing writes Blawx blocks. **See s(CASP)** writes the program
-  as s(CASP), the language that Blawx itself generates. But an s(CASP) program is
-  not a Blawx project.
+Most of the tests in Blawx's example projects state no facts: they are
+starting points for the scenario editor, and check little more than that
+nothing follows from nothing. So the translator also writes cases from the
+rules, and Blawx's reasoner answers them in the same way as a test. For each
+rule there is a case that meets all its conditions (`case_1`), with
+individuals named after their types (`thing_a`, `penguin_a`) and numbers at
+the boundary of each comparison; then the near misses, each without one fact
+or missing one comparison by one (`case_4_without_fact_1`); and for a rule
+that others overrule, one case with each defeating section's case added. A
+rule gets at most 10 cases and a project at most 90. These scenarios cite
+`the case analysis of the encoding at section …`.
+
+## Differences in meaning
+
+A twin follows the encoding, not the Act, and its expected answers are
+Blawx's own, also where the encoding and the Act part ways. In the New Bird
+Act, section 5 says "…, except for pingu"; Blawx encodes the span as
+`holds(sec_5__span_pingu_section,-blawx_applies,sec_5_section,pingu)`, but
+nothing derives `-blawx_applies` from it, so section 5 applies to pingu and
+Blawx answers that pingu with a jetpack can fly. The test
+`pingu_with_jetpack_cant_fly` expects the opposite in its comment. The twin
+expects Blawx's answer and says so in a `NOTE` in the scenario; its fact
+`section_5 does not apply to pingu under section_5_pingu` is one that no rule
+reads, which the verifier reports.
+
+The other differences are these:
+
+- **Opposite forms.** Under the Prolog engine, an opposite form is a separate
+  predicate, and nothing stops a program from proving both a sentence and its
+  opposite. In s(CASP), `P` and `-P` together are inconsistent. In the example
+  projects the defeats keep the two apart, so no answer differs.
+- **Dates.** Blawx stores a date as the number of seconds since 1970, and the
+  twins keep that number (`bob was born on 946710000`). Such a date is an
+  instant, 07:00 UTC for a midnight in Mountain time, not a day. A date that
+  Blawx stores in another form (`datetime(2000,1,5,0,0,0)` in the Covid Test
+  project) is not a number to Blawx's date predicates, so the rule fails on
+  it, in Blawx and in the twin.
+- **Today.** `blawx_today` becomes a fact stating the day the twin was
+  written, whereas Blawx uses the day it runs. Change that fact before you
+  run a test that depends on the date.
+- **A rule that defines a category from itself.** Section 34(9)(a) of Rule 34
+  has `according_to(…, business, B) :- business(B), B \= practicing_as_a_lawyer`.
+  With it, the s(CASP) pack proves nothing to be a business, not even
+  `widget_sales`, which the Act states as one; without it, the stated
+  businesses are businesses. The rule adds nothing to any stable model, so the
+  twin leaves it out, the cases are answered by Blawx's program without it,
+  and the ledger says both.
+- **Constants that end in `_<digits>`.** The s(CASP) pack reads `bob_1` back
+  as `bob`, so for Blawx `bob_1` and `bob_2` are the same individual. The
+  generated cases use `person_a` and `person_b` instead; do the same in your
+  own scenarios when you compare answers with Blawx.
+- **Your own words.** The templates are your `#pred` sentences as Blawx
+  wrote them from the blocks, so they read as well as those do (the category
+  guards of Rule 34 sit on separate lines, and *the EA* comes into its
+  sentences). Section constants keep their underscores (`section_3`,
+  `s3_1_a`), because Logical English would split a name at a bracket.
+
+The translator reads the s(CASP) code that the project file stores for each
+section; it does not compile the blocks again. Blawx's changelog says, at
+1.6.12-alpha, that a section may have to be opened and saved again after the
+code generator changes, so the stored code can be older than the release.
+
+## What is not translated
+
+Where the translator cannot state a section, it keeps its s(CASP) code word
+for word in a residue block (see
+[the ideas you will meet](index.md#the-ideas-you-will-meet)) with the
+reason:
+
+- **Events**, `blawx_becomes`, `blawx_initially`, `blawx_ultimately` and the
+  rules that use them (the Life Act): one block for each section. A value
+  that events change belongs in a Logical English for LPS program, in LPS2,
+  or in the periods of the temporal library.
+- **List aggregates**, `findall` over Blawx's list predicates (the Lists
+  Demonstration).
+- **Rules that never apply in Blawx either.** The rules of section
+  3(1)(b)(i), (b)(ii) and (c)(ii) of the Old Age Security Act call
+  `datetime_add/3` and `not_after/2`, which Blawx 1.6.22-alpha's reasoner does
+  not define; the stored code of paragraphs (4) and (5) of Rule 34 does not
+  parse, and s(CASP) skips it. Each block says so, and the expected answers
+  are those of the Act without these rules, as in Blawx.
+
+An expected answer is *pending* when the twin cannot check it: it stays in
+the scenario as a comment with its reason, and counts neither as an
+agreement nor as a difference. In the published twins 21 are pending. In 19
+of them Blawx's answer depends on assuming facts the case does not state:
+three tests let s(CASP) assume `#abducible` facts (in the Rock Paper Scissors,
+Siblings and Numerical Constraints projects), and in 16 cases of Rule 34
+Blawx's answer needs an assumption the case does not state, which Logical
+English would report as an unknown. One answer is symbolic, a variable or a
+constraint rather than a value (Old Age Security Act), and one depends on the
+residue block of the Lists Demonstration. Without Blawx's reasoner on the
+server, a scenario gets its facts but no expected answer, and a second note
+says which of the three things in [At a glance](#at-a-glance) is missing.
+
+The translator does not read the scenario editor's data, the interview, or
+the Akoma Ntoso documents that Blawx writes; the program cites the Act from
+its marked-up text, by section.
+
+## How the translation was checked
+
+Blawx's server is not started. The translator's script `oracle.py` assembles
+the s(CASP) program as Blawx 1.6.22-alpha does for a test (Blawx's preamble,
+the stored code of every section, and the test or the generated case) and
+asks its query of the s(CASP) pack of SWI-Prolog. The answers were computed
+in September 2026 with version 1.1.4 of the pack and are kept with the
+translator; the ledgers are dated 15 and 23 September 2026. The example suite
+of LE2 runs every twin against those answers; the figures below are from its
+run of 7 December 2026 (`testSuiteCoreStatus.txt`).
+
+The fifteen projects have 41 tests, and the translator wrote 167 cases from
+their rules: 208 scenarios. They carry 184 expected answers, of which 163 are
+checked and 21 pending. The other 24 scenarios carry none, because Blawx's
+reasoner gave no answer to compare: ten tests of the Old Age Security Act
+query `according_to/2`, which Blawx does not define, and end in an error;
+the Life Act's two tests query `blawx_during`, which the twin does not have;
+one test (Wills Tutorial) asks nothing; and eleven of Rule 34's cases ran
+out of time in Blawx's reasoner.
+
+| Project | Blawx tests | Generated cases | Expected answers, all agreeing | Pending | Ledger: encoded / approximated / residue |
+|---|---|---|---|---|---|
+| Beard Tax (`beard_tax`) | 1 | 12 | 13 | 0 | 17 / 0 / 0 |
+| New Bird Act (`bird`) | 4 | 13 | 17 | 0 | 25 / 0 / 0 |
+| Covid Test (`covid_test`) | 3 | 0 | 3 | 0 | 18 / 0 / 0 |
+| Life Act (`life_act`) | 2 | 0 | 0 | 0 | 5 / 0 / 5 |
+| Lists Demonstration (`list_demo`) | 1 | 0 | 0 | 1 | 6 / 0 / 1 |
+| Logical Constraints (`logical_constraints`) | 1 | 0 | 1 | 0 | 9 / 0 / 0 |
+| Mortality Act (`mortality`) | 1 | 1 | 2 | 0 | 7 / 0 / 0 |
+| Net 30 (`net30`) | 1 | 0 | 1 | 0 | 7 / 0 / 0 |
+| Numerical Constraints (`numerical_constraints`) | 1 | 11 | 11 | 1 | 11 / 1 / 0 |
+| Old Age Security Act (`oasa`) | 16 | 15 | 20 | 1 | 58 / 11 / 5 |
+| Rule 34, Legal Profession (`r34`) | 1 | 90 | 64 | 16 | 142 / 1 / 2 |
+| Rock Paper Scissors Act (`rps`) | 3 | 9 | 11 | 1 | 19 / 1 / 0 |
+| Siblings (`siblings`) | 4 | 7 | 10 | 1 | 13 / 1 / 0 |
+| Wills (`wills`) | 1 | 9 | 10 | 0 | 10 / 0 / 0 |
+| Wills Tutorial (`wills_tutorial`) | 1 | 0 | 0 | 0 | 3 / 0 / 0 |
+| **Total** | 41 | 167 | 163 | 21 | |
+
+The Covid Test and Net 30 rules compute with `date_add`, which the case
+writer does not solve, so their only expected answers are the projects' own
+tests. The one test of Logical Constraints is an inconsistent case by design
+(sections 2 and 4 give Bob two ages, section 3 forbids it): Blawx answers
+nothing, and so does the twin, whose explanation of the empty answer is the
+constraint.
+
+On 8 December 2026 we wrote the Mortality Act's twin again with the
+translator, and it is the published twin; `oracle.py`, run that day with
+version 2.0.2 of the s(CASP) pack, gives the same answer to its test.
+
+## The published twins
+
+`examples/migration/blawx/` holds the twins of the fifteen example projects
+of Blawx 1.6.22-alpha (commit `3de892f6`, 18 October 2023, by Lexpedite Legal
+Technologies). Each folder has the twin, its ledger (`<name>.ledger.md`), and
+in `sources/` the project file unchanged, the text of the Act that the
+translator took out of it, and Blawx's MIT licence (`BLAWX_LICENSE`), which
+covers the project and the twin made from it. `MAKING_OF.md` there says how
+each file was made. The translator, how to rebuild the twins and the record
+of its development are in
+[`migration/blawx/README.md`](../../../migration/blawx/README.md).
 
 ## See also
 
-- In this documentation:
-  - [Other systems: importing and exporting](index.md): [opening a file](index.md#opening-another-systems-file), [what could not be translated](index.md#what-could-not-be-translated), [Show the Original](index.md#show-the-original), [the twins](index.md#the-migration-twins-among-the-examples);
-  - [s(CASP), Prolog and Logical English](scasp.md), the language that Blawx generates; [LegalRuleML](legalruleml.md), where the translator writes defeasibility in the same way;
-  - the language reference: [rule labels and provenance](../reference/language.md#155-rule-labels-and-provenance), [provenance trailers](../reference/language.md#171-provenance-trailers-and-judged-templates), [integrity constraints](../reference/language.md#33-integrity-constraints-it-must-not-be-true-that-), [views](../reference/language.md#1710-views-how-a-screen-shows-a-program), [testing and expectations](../reference/language.md#12-testing-and-expectations);
-  - [the executive view](../guide/executive-view.md#views) and [why not](../guide/executive-view.md#when-there-is-no-answer-why-not); [LE Views](../tutorials/views.md);
-  - [the Contract Assistant](../guide/assistants.md#the-contract-assistant). Its residue mode translates residue blocks;
-  - [s(CASP) on Logical English](../reference/scasp.md).
-- In the LPS2 IDE: [integrations](https://lps2.logicalcontracts.com/docs/user/integrations/index).
-- The documentation of Blawx itself: [Blawx on GitHub](https://github.com/Lexpedite/blawx) (source, README and the example projects).
+- Blawx: [Blawx on GitHub](https://github.com/Lexpedite/blawx), with its README and example projects
+- [Other systems: importing and exporting](index.md), and [the gallery](gallery.md) of all the translators
+- [s(CASP), Prolog and Logical English](scasp.md), for s(CASP) programs that Blawx did not write
+- [LegalRuleML](legalruleml.md), whose translator writes overriding rules in the same way
+- [The executive view](../guide/executive-view.md#views) and [why not](../guide/executive-view.md#when-there-is-no-answer-why-not), for the view `the act`
+- [The language reference](../reference/language.md): [rule labels and provenance](../reference/language.md#155-rule-labels-and-provenance), [integrity constraints](../reference/language.md#33-integrity-constraints-it-must-not-be-true-that-), [views](../reference/language.md#1710-views-how-a-screen-shows-a-program)
