@@ -8,6 +8,9 @@
 #   le    Logical English example tests (the examples/ trees).
 #   e2e   Playwright browser tests in editor/tests  — needs Node deps + browsers,
 #         and starts its own Prolog server (see editor/playwright.config.ts).
+#   docs  The checks of the user documents (testing/check_docs.py): the
+#         writing rule of docs/README.md, links, anchors, menu names, copied
+#         examples, header dates. It only warns: it never fails the run.
 #   migration  The tests of the translators of other rule systems
 #         (migration/*/test_*.pl), each file in a process of its own. Run only
 #         when asked for by name: several need a download, another system's
@@ -35,8 +38,10 @@
 #   testing/run_tests.sh le --with-extensions   # LE examples incl. extension-dependent trees
 #   testing/run_tests.sh le --core          # LE core only (the default, stated explicitly)
 #   testing/run_tests.sh e2e                # run only the Playwright suite
+#   testing/run_tests.sh docs               # only the documents' checks (warnings)
 #   testing/run_tests.sh unit le            # run a subset (space-separated)
 #   testing/run_tests.sh --no-e2e           # run everything except e2e
+#   testing/run_tests.sh --no-docs          # run everything except the docs checks
 #   testing/run_tests.sh migration          # the translators' tests (not part of "all")
 #   testing/run_tests.sh migration dmn l4   # the tests of the named translators only
 #
@@ -59,9 +64,9 @@ cd "$TESTING_DIR/.."
 SWIPL="${SWIPL:-./myswipl.sh}"
 
 # --- argument parsing --------------------------------------------------------
-run_unit=0 run_le=0 run_e2e=0 run_migration=0
+run_unit=0 run_le=0 run_e2e=0 run_docs=0 run_migration=0
 migration_only=()
-no_e2e=0
+no_e2e=0 no_docs=0
 explicit=0
 # LE example suite: core (this repo alone) or all (core + extension-dependent trees).
 le_suite=core
@@ -70,10 +75,12 @@ for arg in "$@"; do
     unit) run_unit=1; explicit=1 ;;
     le)   run_le=1;   explicit=1 ;;
     e2e)  run_e2e=1;  explicit=1 ;;
+    docs) run_docs=1; explicit=1 ;;
     migration) run_migration=1; explicit=1 ;;
     --with-extensions) le_suite=all ;;
     --core) le_suite=core ;;
     --no-e2e) no_e2e=1 ;;
+    --no-docs) no_docs=1 ;;
     -h|--help)
       awk 'NR==1{next} /^#/{sub(/^# ?/,""); print; next} {exit}' "$0"
       exit 0 ;;
@@ -82,9 +89,10 @@ for arg in "$@"; do
   esac
 done
 if [ "$explicit" -eq 0 ]; then
-  run_unit=1; run_le=1; run_e2e=1
+  run_unit=1; run_le=1; run_e2e=1; run_docs=1
 fi
 [ "$no_e2e" -eq 1 ] && run_e2e=0
+[ "$no_docs" -eq 1 ] && run_docs=0
 
 # --- helpers -----------------------------------------------------------------
 declare -a RESULTS
@@ -98,7 +106,8 @@ record() { # name status   (status: PASS/FAIL/SKIP)
 
 hr() { printf '%s\n' "------------------------------------------------------------"; }
 
-if ! command -v "$SWIPL" >/dev/null 2>&1; then
+# Only the Prolog suites need swipl (the docs checks are Python, e2e starts its own).
+if [ $((run_unit + run_le + run_migration + run_e2e)) -gt 0 ] && ! command -v "$SWIPL" >/dev/null 2>&1; then
   echo "ERROR: swipl not found (set SWIPL=/path/to/swipl)." >&2
   exit 2
 fi
@@ -198,6 +207,21 @@ if [ "$run_migration" -eq 1 ]; then
         record "migration ($door)" FAIL
       fi
     done
+  fi
+fi
+
+# --- docs: the user documents' checks (warnings only) ------------------------
+if [ "$run_docs" -eq 1 ]; then
+  hr; echo "[docs] User documents (testing/check_docs.py; warns, never fails)"; hr
+  if command -v python3 >/dev/null 2>&1; then
+    docs_out="$(python3 testing/check_docs.py --quiet 2>&1)"
+    printf '%s\n' "$docs_out" | tail -n 1
+    echo "(python3 testing/check_docs.py --quiet for the details)"
+    docs_n="$(printf '%s\n' "$docs_out" | tail -n 1 | sed -n 's/.* \([0-9][0-9]*\) warnings.*/\1/p')"
+    record "docs (${docs_n:-?} warnings)" PASS
+  else
+    echo "python3 not found."
+    record "docs" SKIP
   fi
 fi
 

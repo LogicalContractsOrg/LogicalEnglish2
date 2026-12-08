@@ -70,6 +70,10 @@ you can call it from anywhere. Use it as the default check:
   run: several need a download, another system's engine or LPS2 beside this checkout,
   and skip what they cannot check. Run it after a change to a translator, or to
   `le_writer.pl`, `le_migration.pl` or `le_import.pl`.
+- `testing/run_tests.sh docs` — the checks of the user documents (`testing/check_docs.py`:
+  the writing rule, links, anchors, menu names, copied examples, header dates). Part of the
+  default run; it prints a count of warnings and never fails the run (`--no-docs` leaves it out).
+  For the details: `python3 testing/check_docs.py --quiet [files or folders]`.
 - Set `SWIPL=...` to choose the interpreter; set `CI=1` to make a missing e2e setup
   a failure instead of a skip.
 
