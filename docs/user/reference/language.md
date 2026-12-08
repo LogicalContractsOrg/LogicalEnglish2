@@ -1020,7 +1020,7 @@ When the system compares a sentence with a template, it ignores some filler word
 - `do`, `does`, `did`, `been`
 
 ## 10. Comments
-- **Line Comments:** `%` or `#`
+- **Line Comments:** `%` or `#`. Before the first sentence of the program (the one that names the target language) only `%` is a comment: a `#` line there is reported as an unknown section.
 - **Block Comments:** `/* ... */`
 
 **Notices.** A comment that starts with one of the words `Copyright`, `©`, `(c)`,
