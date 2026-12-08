@@ -20,6 +20,7 @@ interpreter gives.
 4. Open [its ledger](section_132/section_132.ledger.md) to see what was translated from what.
 
 ## More
+- `monthly_base/`: a 47-line English Catala miniature cut from `bmaf`, with its twin and the Catala file the way back writes for it; the complete example of the [Catala guide](../../../docs/user/integrations/catala.md).
 - `section_132/`, `section_121/`: United States tax code. `smic/`: the minimum wage. `bmaf/`: the monthly base of family allowances. `prestations_familiales/`: eligibility for family benefits. `apl_locatif/`, `apl_foyer/`, `apl_accession/`, `al_locatif/`: four calculations of the housing allowance.
 - `eligibilite_apl/`, `eligibilite_al/` and `calculette_globale/` (the eligibility for the housing allowance and its whole calculator) do not answer yet: parts of them are still **residue**, Catala text kept in the program for a person to translate. Each ledger says which parts.
 - Each twin's migration ledger (`<name>.ledger.md`) says what was translated from what, and which rules are approximations.
