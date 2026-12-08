@@ -116,7 +116,7 @@ mv_value(Type, _, unsupported(Type)).
 
 check(E, check(Num, Type, Msg, Cond)) :-
     ( attr(E, 'ERRORNUMBER', Num) -> true ; Num = none ),
-    ( attr(E, 'TYPE', Type) -> true ; Type = 'ErrorOnTrue' ),
+    ( attr(E, 'TYPE', Type) -> true ; Type = 'ErrorOnFalse' ),   % the guide's default
     ( attr(E, 'MESSAGE', Msg) -> true ; Msg = '' ),
     text(E, T), parse_oipa_expr(T, Cond).
 

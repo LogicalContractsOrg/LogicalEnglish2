@@ -99,11 +99,16 @@ In short:
 - RATE is a decision table loaded from a CSV beside the twin (the plan's
   rates of that description), `with unique match`, its DEFAULT the cascade's
   last line. The rate's `<EffectiveDate>` parameter is not read.
-- FUNCTION: DurationOf, DaysDiffOf, MonthsAdd from `lib/temporal`;
+- FUNCTION (names and definitions from the 9.7 guide's function table,
+  https://docs.oracle.com/cd/E39062_01/xml_guide/math_elements/FUNCTION.html;
+  DaysDiffOf is value2 minus value1): DurationOf, DaysDiffOf, MonthsAdd from `lib/temporal`;
   TruncateNumber, MinOf, MaxOf, AbsOf as arithmetic; ANBAgeOf is the age six
   calendar months later, marked approximated.
 - ValidateExpressions → `*an activity* fails the check *a code*` (message as
-  comment, `$$$X$$$` placeholders as `[the x]`, ErrorOnFalse negated);
+  comment, `$$$X$$$` placeholders as `[the x]`, ErrorOnFalse negated, and an
+  Expression without TYPE read as ErrorOnFalse, the guide's default;
+  `WARNING`, `OVERRIDABLE` and `WORKFLOWTASK` are not read, so a warning is
+  translated as an error);
   SpawnActivities → `*an activity* spawns *a transaction*`;
   CopyToPolicyFields → `the <field> of the policy after *an activity* is
   ...`. When the transaction has checks, the last two require that the
@@ -146,8 +151,9 @@ file to point to.
 
 ## What is not translated
 
-SQL, MULTIFIELD, OBJECT, COLLECTION and the other MathVariable types not
-listed above, a FIELD set inside a MathIF, the functions not listed above,
+SQL, MULTIFIELD, OBJECT, COLLECTION, SEGMENTFIELD and the other MathVariable
+types not listed above, a FIELD of an entity other than Activity, Policy and
+Plan (`Valuation:`), a FIELD set inside a MathIF, the functions not listed above,
 and a reference to a variable the transaction does not set: each is a
 `% RESIDUE` block with the MathVariable's XML (every assignment of it),
 concluding its template, and a ledger row *residue*. A `MathLoop` (or any
@@ -191,7 +197,12 @@ The twins are published under the same licence.
   rebuilt to declare their values under `the functions are:`, so that rules
   use them inside arithmetic.)
 - **8 December 2026** — README reorganised; `examples/migration/oipa/oipa_payout/`
-  added as the published example of a single-file import.
+  added as the published example of a single-file import. After a
+  practitioner's review of the guide: an `Expression` without `TYPE` is read
+  as ErrorOnFalse (the guide's default; it was ErrorOnTrue), and a FIELD of
+  an entity other than Activity, Policy and Plan is residue with its own
+  reason (it was reported as "set inside a MathIF"). Neither changes a
+  published twin. The corpus comments no longer say "InsurLE2 Phase 2b".
 
 ## Not done
 

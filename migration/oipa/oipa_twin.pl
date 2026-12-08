@@ -418,6 +418,7 @@ residue_item(N, F, All, Why, Item) :-
 
 why_words(unsupported_type(T), W) :- !, format(atom(W), 'a MathVariable of TYPE ~w, which the translator does not read', [T]).
 why_words(field_under_mathif, 'a FIELD MathVariable set inside a MathIF') :- !.
+why_words(field_scope(S), W) :- !, format(atom(W), 'a FIELD of ~w, which the translator does not read (it reads Activity, Policy and Plan)', [S]).
 why_words(function(F), W) :- !, format(atom(W), 'the function ~w, which the translator does not know', [F]).
 why_words(expression(E), W) :- !, format(atom(W), 'an expression the translator does not read: ~q', [E]).
 why_words(unset(R), W) :- !, format(atom(W), 'it reads ~w, which the transaction does not set', [R]).
@@ -485,7 +486,10 @@ value_lines(A, V, _, DT, Attrs, expr(E), [G]) :- !,
     finish(DT, Attrs, X, V, Assign),
     list_conj(Pre, Assign, G).
 value_lines(A, V, _, _, _, value(X), [G]) :- !, value_of(X, C), ( number(C) -> G = (V is C) ; G = (V = C) ), ignore(A = A).
-value_lines(_, _, _, _, _, field(_, _), _) :- !, throw(oipa_residue(field_under_mathif)).
+value_lines(_, _, _, _, _, field(S, _), _) :- !,
+    (   memberchk(S, ['Activity', 'Policy', 'Plan']) -> throw(oipa_residue(field_under_mathif))
+    ;   throw(oipa_residue(field_scope(S)))
+    ).
 value_lines(A, V, _, _, _, iif(C, First, Second), [G1, G2]) :- !,
     cond_goal(A, C, CG),
     iif_line(A, V, First, [CG], G1), iif_line(A, V, Second, [], G2).
