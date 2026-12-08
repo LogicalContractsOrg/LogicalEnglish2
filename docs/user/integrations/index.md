@@ -1,49 +1,26 @@
 # Other systems: importing and exporting
 
-*Kind: integration guide · Audience: users · Status: current (2026-10-26)*
+*Kind: guide · Audience: experts in another rule system, and users who open its files · Status: current (checked 2026-12-08)*
 
-The editor opens the files of other rule systems and contract systems as Logical
-English (LE). The editor also writes some Logical English programs in the format of a
-different system. Both translations obey fixed rules. Thus the same file always
-gives the same result, and the translations do not use a language model. Each
-translation also tells what it could not translate.
+The editor of Logical English 2 (LE2) opens the files of other rule systems and
+contract systems as Logical English (LE), and writes some Logical English
+programs back in the format of another system. Both directions are done by
+*translators*: programs that follow fixed mapping rules, so that the same file
+always gives the same result, and that use no language model. A translator
+reports whatever it could not translate, and leaves it in the program where a
+person can see it.
 
-This page is the map. It tells which systems the editor reads and writes, and in
-which direction. It also tells how import and export operate in general. Each system
-has its own document, with a link below.
-
-The translators are open source: each person can read, use and change their code.
-The translators are in the folder `migration/` of the Logical English 2 (LE2)
-software, with one folder for each system. The translators have the same licence as
-the other parts of LE2, the Apache License 2.0. Thus each installation of LE2 has
-the translators, and you do not install a different product.
-
-Some translators also use an outside tool, for example Node.js, Python or Java. The
-`README.md` file in the folder of each translator tells you which tool is necessary.
-The [overview of the translators](../../../migration/README.md) has a list of the
-folders.
-
-The translators are published "as is". No person promises that a translator will
-follow the new versions of the system that it reads or writes.
-
-On the hosted service (`le2.logicalcontracts.com`), the translators are free for
-each visitor who signed in. The limits on use of the hosted service apply. If you
-did not sign in, the hosted service asks you to sign in
-([Signing in, and what a licence adds](../guide/accounts.md)). A server with no
-sign-in, for example LE2 on your own computer, gives the translators to each
-visitor.
-
-One copy of LE2 has only one translator: the copy that runs fully in the
-browser, without a server. That translator is LOMO
-([LOMO and Logical English](lomo.md)): it needs no other tool. In that copy:
-
-- **File ▸ Import from Another System…** offers only LOMO.
-- **File ▸ Open…** shows `.le` files and LOMO descriptions (`.ttl`).
-- **File ▸ Export to Another System…** offers only LOMO. For a program that LOMO
-  cannot describe, it tells you that no exporter can write the program.
+This page is the map of the translators: which systems the editor reads and
+writes, what you get when you open another system's file, and what happens when
+an export is refused. It also defines, in [The ideas you will meet](#the-ideas-you-will-meet),
+the words that every guide to a system uses. Each system has its own guide,
+linked from [the table](#the-systems). The results of the checks, system by
+system, are in [the Migration Gallery](gallery.md).
 
 ## Contents
 
+- [What a twin looks like](#what-a-twin-looks-like)
+- [The ideas you will meet](#the-ideas-you-will-meet)
 - [The map](#the-map)
 - [The systems](#the-systems)
 - [Opening another system's file](#opening-another-systems-file)
@@ -56,18 +33,179 @@ browser, without a server. That translator is LOMO
 - [Adapters: keep the callers](#adapters-keep-the-callers)
 - [See also](#see-also)
 
+## What a twin looks like
+
+The Epilog site of Stanford University has a small ruleset about family
+relations. Its rules file, `kinship.rules`, defines grandparents, ancestors and
+a few other relations over the facts of a separate data file, which say who is
+the parent of whom:
+
+<!-- from: examples/migration/epilog/kinship/sources/kinship.rules -->
+```
+gp(X,Z) :- parent(X,Y) & parent(Y,Z)
+
+anc(X,Z) :- parent(X,Z)
+anc(X,Z) :- parent(X,Y)& anc(Y,Z)
+
+person(X) :- parent(X,Y)
+person(Y) :- parent(X,Y)
+
+isparent(X) :- parent(X,Y)
+childless(X) :- person(X) & ~isparent(X)
+```
+
+The Epilog translator wrote the twin `kinship.le`. Its first three rules are
+these:
+
+<!-- from: examples/migration/epilog/kinship/kinship.le lines 30-39 -->
+```le
+a thing is the gp of a second thing if
+    the thing is the parent of a third thing
+    and the third thing is the parent of the second thing.
+
+a thing is the anc of a second thing if
+    the thing is the parent of the second thing.
+
+a thing is the anc of a second thing if
+    the thing is the parent of a third thing
+    and the third thing is the anc of the second thing.
+```
+
+Each Epilog view became a rule, and each predicate became a *template* (a
+sentence pattern such as `*a thing* is the parent of *a second thing*`). The six
+facts of the data file became a *scenario* called `dataset`, and the answers
+that EpilogJS, the Epilog engine, gives for each view became the scenario's
+expected answers, for example
+`gp expects answers ["art is the gp of cal", "art is the gp of cam", "art is the gp of cat", "art is the gp of coe"].`
+Beside the twin are its ledger, `kinship.ledger.md`, which lists the five views
+as *encoded* and reports that the twin reproduces EpilogJS's answers to all five
+queries, and the folder `sources/`, which holds the two Epilog files unchanged.
+To open it, see [the twin of `kinship`](/editor/index.html?example=migration/epilog/kinship/kinship).
+
+## The ideas you will meet
+
+The guides to the systems use the words below without defining them again. The
+terms of Logical English itself (template, scenario, query, explanation) are in
+the [glossary](../reference/glossary.md).
+
+**Translator, importer, exporter.** A translator reads the files of one other
+system and writes Logical English (an *importer*), or reads a Logical English
+program and writes the other system's format (an *exporter*). Each translator is
+a folder of `migration/` in LE2; the list is in
+[the overview of the translators](../../../migration/README.md).
+
+**Twin.** The Logical English program that an importer writes from a program of
+another system. A twin says what its source says, in Logical English sentences,
+and carries the source's own tests as scenarios with expected answers, so that
+running the twin's tests checks the translation against the other system. The
+example above is a twin. Most twins are written in timeless Logical English and
+run in this editor; the twins of contracts, games and other programs that act
+over time are written in *Logical English for LPS* and run in LPS2 (see
+[the map](#the-map)).
+
+**Ledger.** The record of a translation, kept beside the twin as
+`<name>.ledger.md`, with a copy for programs to read, `<name>.ledger.json`.
+It has one row for each element of the source (a rule, a table, a test): the
+element, its kind, its *verdict* (below), the mapping that translated it, where
+it is in the twin, and a note. Above the rows, a summary gives the count of each
+verdict and the result of the source's tests, in the form "Fidelity: **5 of 5**
+source test expectation(s) reproduced". To read the ledger of the program in the
+front tab, select **File ▸ Show the Ledger…**; after an import, the note below
+the menu bar also has a link, **Open the ledger**. The window that shows the
+ledger has a button **Save the Ledger**.
+
+**Encoded, approximated, residue.** The three verdicts of the ledger. An element
+is *encoded* when a documented mapping rule translated it with its meaning
+unchanged. It is *approximated* when the mapping changes its meaning in a
+documented way, and the note of its row says how. In the Catala twins, for
+example, the note reads "where two of its definitions at one level both apply,
+Catala stops with a conflict; the twin takes the first". It is *residue* when no
+mapping rule could translate it: the element is then copied into the twin as a
+residue block. Some translators use two more verdicts: *skipped*, for an
+element that is not a rule (the note says why), and *not addressed*, for a rule
+that nothing in the twin encodes.
+
+**Residue block.** The place in a twin where an untranslated element of the
+source is kept, word for word, as comments. The translators write it between a
+`% RESIDUE <id> BEGIN` line and a `% RESIDUE <id> END` line, with a `% TODO`
+line that says what is left to do, the reason the element was not translated,
+and the source text after `|` marks. This block is from the Epilog map-colouring
+twin, whose source uses a term inside another term, which a place of a Logical
+English template cannot hold:
+
+<!-- from: examples/migration/epilog/mapcoloring/mapcoloring.le lines 44-49 -->
+```le
+% RESIDUE functional_term_1 BEGIN: a sentence with the functional term color(R,H)
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% a Logical English place holds a constant, not a term (such as not(X), and(P,Q) or cell(a,1)): restate the term as a relation, or write it in an included Prolog resource
+%   epilog:
+%   | base(color(R,H)) :- region(R) & hue(H)
+% RESIDUE functional_term_1 END
+```
+
+You can translate a residue block by hand, or let the residue mode of the
+Contract Assistant do it (see [What could not be translated](#what-could-not-be-translated)).
+
+**Pending expected answer.** An expected result of a source test that the twin
+does not check yet. The translator keeps it in its scenario as a comment, after a
+line `% pending — <reason>:`, and the ledger counts it on a separate line
+("**49 further expectation(s) are pending** … and are not counted above"). A
+pending answer counts neither as an agreement nor as a difference. Most are
+pending because the query depends on a residue block, and they become ordinary
+expectations again when that block is translated. This pair is from the twin of
+a Medical Loss Ratio workbook:
+
+<!-- from: examples/migration/spreadsheet/cms_mlr/cms_mlr.le lines 13708-13709 -->
+```le
+    % pending — waits for residue r1, r8:
+    % q_total_amount_of_rebates expects answers ["the total amount of rebates is 0"].
+```
+
+A few are pending for another reason, which the comment states: the other
+system's own engine does not reproduce that test case
+(`% pending — the engine does not reproduce this case of the test file (fail):`
+in two RuleSpec twins), or its answer is of a kind that a Logical English answer
+cannot be, such as an assumption or a symbolic constraint (in Blawx and s(CASP)
+twins). The count is of expected results, so a guide says how many are pending
+and why, next to the number that agrees.
+
+**Oracle.** In testing, the program whose answers are taken as correct. For a
+twin, the oracle is the other system's own engine (the Catala interpreter,
+EpilogJS, a Drools session, the Axiom engine) run on the source and its tests.
+Where that engine cannot be run, a guide names what was used instead, and says
+so in its results.
+
+**Written back, the way back.** A program is *written back* when an exporter
+turns it into the other system's format, usually so that it can be run on the
+other system's engine as a check. The way back is that direction as a whole:
+LE to the other system. An exporter first checks that it can say everything in
+the program faithfully; if it cannot, it *refuses* and lists the reasons, and
+writes nothing (see [When an export is refused](#when-an-export-is-refused)).
+
+**Adapter.** A part of the LE server that answers the applications that used to
+call the other system, in that system's own format and at its own addresses, from
+the twin. An adapter exists for Oracle Intelligent Advisor and for the DMN engines
+Kogito, KIE Server, Camunda 7 and Camunda 8; see [Adapters](adapters.md).
+
+**The sign-in.** The translators are open source, under the Apache License 2.0
+of the rest of LE2, and part of every installation of Logical English 2: you do
+not install a separate product, although some translators need an outside tool
+(Node.js, Python or Java), as the README of each translator says. On the hosted
+service (`le2.logicalcontracts.com`) they are available to every signed-in
+visitor, with no licence; the sign-in is there so that the service's usage
+limits can be counted per account ([Signing in, and what a licence
+adds](../guide/accounts.md)). An installation without accounts, such as LE2 on
+your own computer, offers them to every visitor. The translators and the twins
+are published "as is": nobody undertakes to keep a translator in step with new
+versions of the system it reads or writes.
+
 ## The map
 
-Each system below has a translator. An arrow that points into Logical English is an
-importer. An importer reads the files of that system. A double arrow tells that the
-way back also exists. Thus the editor can also write a program in the format of that
-system.
-
-**LE for LPS** is Logical English with `the target language is: lps.`. LE for LPS
-programs run in time, in the LPS2 IDE. The LPS2 IDE is the editor of the sister
-system, LPS (Logic Production System). The documents of the systems that are next to
-LE for LPS in the diagram are in LPS2. Click a system in the diagram to open its
-document.
+An arrow into Logical English is an importer; a double arrow means that an
+exporter also exists. **LE for LPS** is Logical English with
+`the target language is: lps.`: programs that act over time, run in LPS2, the
+editor of the sister system LPS (Logic Production Systems). The systems drawn
+next to LE for LPS have their guides in LPS2. Click a system to open its guide.
 
 ```mermaid
 flowchart LR
@@ -82,7 +220,6 @@ flowchart LR
     EP["Epilog"]
     L4["L4"]
     XL["Excel workbooks"]
-    DMN["DMN · FEEL · STTR"]
   end
 
   subgraph core["Logical English"]
@@ -99,12 +236,16 @@ flowchart LR
     SC["s(CASP) · Prolog · LE1"]
     LR["LegalRuleML"]
     MS["Bitcoin Miniscript"]
+    DMN["DMN · FEEL · STTR"]
+    RM["RUML"]
+    LO["LOMO"]
   end
 
   subgraph lpsside["On the LPS2 side"]
     DR["Drools DRL"]
     SOL["Solidity / EVM"]
     DA["Daml / Canton"]
+    PO["Ponens"]
   end
 
   SO --> LE
@@ -116,7 +257,6 @@ flowchart LR
   L4 -- "rules" --> LE
   L4 -- "contracts" --> LPS
   XL -- "formulas as rules" --> LE
-  LE <--> DMN
   LE -. "asks, as a service" .-> XL
   DR -- "decision services" --> LE
   DR -- "stateful rules" --> LPS
@@ -128,9 +268,13 @@ flowchart LR
   LE <--> SC
   LE <--> LR
   LE <--> MS
+  LE <--> DMN
+  LE <--> RM
+  LE <--> LO
   LPS <--> SOL
   LPS -- "as norms" --> LR
   LPS <--> DA
+  LPS <--> PO
 
   click SO "socotra" "Socotra and Logical English"
   click OP "oipa" "OIPA and Logical English"
@@ -141,6 +285,8 @@ flowchart LR
   click RS "rulespec" "Axiom RuleSpec and Logical English"
   click XL "spreadsheets" "Spreadsheets and Logical English"
   click DMN "dmn" "DMN and Logical English"
+  click RM "ruml" "RUML and Logical English"
+  click LO "lomo" "LOMO and Logical English"
   click OF "openfisca" "OpenFisca, PolicyEngine and Logical English"
   click CA "catala" "Catala and Logical English"
   click RU "rune" "Rune and Logical English"
@@ -152,296 +298,244 @@ flowchart LR
   click DR "https://lps2.logicalcontracts.com/docs/user/integrations/drools" "Drools and LPS (LPS2 documentation)"
   click SOL "https://lps2.logicalcontracts.com/docs/user/integrations/solidity" "Solidity and LPS (LPS2 documentation)"
   click DA "https://lps2.logicalcontracts.com/docs/user/integrations/daml" "Daml and LPS (LPS2 documentation)"
+  click PO "https://lps2.logicalcontracts.com/docs/user/integrations/ponens" "Ponens and LPS (LPS2 documentation)"
 ```
 
-
-The LPS2 editor has its own map. That map shows the systems that only LPS2 reads
-(PDDL, Inform 7):
-[other systems in LPS2](https://lps2.logicalcontracts.com/docs/user/integrations/index).
+LPS2 also reads two systems without Logical English, PDDL and Inform 7; they are
+on its own map, [other systems in LPS2](https://lps2.logicalcontracts.com/docs/user/integrations/index).
 
 ## The systems
 
-| System | Ways | Document |
+| System | Directions | Guide |
 |---|---|---|
-| Axiom RuleSpec module (United States statutes, regulations and policies as YAML) | import, export | [Axiom RuleSpec](rulespec.md) |
-| Excel workbook (.xlsx, .xlsm): formulas, lookup tables, the answers of the workbook | import; asked as a service | [Spreadsheets](spreadsheets.md) |
-| DMN decision model (OMG DMN 1.1 to 1.6, FEEL; the Dutch STTR files), with a TCK test file next to it | import, export (DMN 1.6, the scenarios as TCK test cases); an adapter answers the callers of Kogito, KIE Server and Camunda | [DMN](dmn.md) |
-| OpenFisca or PolicyEngine model (Python variables, YAML parameters and tests) | import, export | [OpenFisca and PolicyEngine](openfisca.md) |
-| Catala program (English or French), with its test scopes | import, export | [Catala](catala.md) |
-| Rune file: the Digital Regulatory Reporting of ISDA, the Common Domain Model, or a model of your own | import, export (run on the engine of DRR) | [Rune](rune.md) |
+| Axiom RuleSpec module (United States statutes, regulations and policies, in YAML) | import, export | [Axiom RuleSpec](rulespec.md) |
 | Bitcoin Miniscript policy or descriptor | import, export | [Bitcoin Miniscript](miniscript.md) |
-| LegalRuleML (OASIS) | import, export | [LegalRuleML](legalruleml.md) |
-| LOMO description (Turtle: the Legal Obligation Metadata Ontology of the European institutions) | import, export | [LOMO](lomo.md) |
-| s(CASP), Prolog, the s(CASP) translations of LE1 | import; See s(CASP), the s(CASP) engine, the Prolog equivalent | [s(CASP), Prolog and LE1](scasp.md) |
 | Blawx project (version 1) | import | [Blawx](blawx.md) |
-| Oracle Intelligent Advisor project or rulebase | import; an adapter answers the callers of OIA | [Oracle Intelligent Advisor](oia.md) |
+| Catala program (English or French), with its test scopes | import, export | [Catala](catala.md) |
+| Daml (Canton) | import, export, as LE for LPS | [Daml, in the LPS2 documentation](https://lps2.logicalcontracts.com/docs/user/integrations/daml) |
+| DMN decision model (OMG DMN 1.1 to 1.6, FEEL; the Dutch STTR files), with a TCK test file next to it | import; export as DMN 1.6, with the scenarios as TCK test cases; an adapter answers the callers of Kogito, KIE Server and Camunda | [DMN](dmn.md) |
+| Drools rule base (DRL) | import, as LE for LPS, or as a decision service in LE when the rules only insert facts | [Drools, in the LPS2 documentation](https://lps2.logicalcontracts.com/docs/user/integrations/drools) |
+| Epilog program | import: rulesets as LE, games as LE for LPS | [Epilog](epilog.md) |
+| Excel workbook (`.xlsx`, `.xlsm`): formulas, lookup tables, the values the workbook saved | import; a program can also ask a workbook as a service | [Spreadsheets](spreadsheets.md) |
+| L4 file | import: rules as LE, contracts as LE for LPS | [L4](l4.md) |
+| LegalRuleML document (OASIS) | import, export | [LegalRuleML](legalruleml.md) |
+| LOMO description (Turtle: the Legal Obligation Metadata Ontology of the European institutions) | import, export | [LOMO](lomo.md) |
+| Oracle Insurance Policy Administration (OIPA) transaction | import | [OIPA](oipa.md) |
+| Oracle Intelligent Advisor project or rulebase | import; an adapter answers the callers of Oracle Intelligent Advisor | [Oracle Intelligent Advisor](oia.md) |
+| OpenFisca or PolicyEngine model (Python variables, YAML parameters and tests) | import, export | [OpenFisca and PolicyEngine](openfisca.md) |
+| Ponens policies | import, export, as LE for LPS | [Ponens, in the LPS2 documentation](https://lps2.logicalcontracts.com/docs/user/integrations/ponens) |
+| RUML rulemap (the Rulemapping Logic Format 1.0) | import, export; LE can also answer a case in RUML's result format | [RUML](ruml.md) |
+| Rune file: ISDA's Digital Regulatory Reporting, the Common Domain Model, or a model of your own | import; export, run on DRR's own engine | [Rune](rune.md) |
+| s(CASP) or Prolog program, and the s(CASP) translations of LE1 | import; the other way, **See s(CASP)** in the editor and the s(CASP) engine | [s(CASP), Prolog and LE1](scasp.md) |
 | Socotra product configuration | import | [Socotra](socotra.md) |
-| Oracle Insurance Policy Administration transaction | import | [OIPA](oipa.md) |
-| Epilog program | import (rulesets as LE, games as LE for LPS) | [Epilog](epilog.md) |
-| L4 file | import (rules as LE, contracts as LE for LPS) | [L4](l4.md) |
-| Drools rule base (DRL) | import (LE for LPS, and a decision service in LE) | [Drools, in the LPS2 documentation](https://lps2.logicalcontracts.com/docs/user/integrations/drools) |
-| Solidity contract | import (LE for LPS); Deploy as Solidity in LPS2 | [Solidity, in the LPS2 documentation](https://lps2.logicalcontracts.com/docs/user/integrations/solidity) |
-| Daml (Canton) | import, export (LE for LPS) | [Daml, in the LPS2 documentation](https://lps2.logicalcontracts.com/docs/user/integrations/daml) |
+| Solidity contract | import, as LE for LPS; LPS2 writes a contract back with **Deploy as Solidity…** | [Solidity, in the LPS2 documentation](https://lps2.logicalcontracts.com/docs/user/integrations/solidity) |
 
 ## Opening another system's file
 
-**File ▸ Open…** opens a Logical English file (`.le`). It also opens a file of each
+**File ▸ Open...** opens a Logical English file (`.le`), and also a file of every
 system for which the server has a translator. **File ▸ Import from Another System…**
-does the same, but it shows only the files of the other systems. Put the mouse
-pointer on that menu item. A small label (a tooltip) shows the list of the systems
-that this server can translate from.
+does the same but offers only the files of other systems; its tooltip lists the
+systems that this server can translate from. Several systems share the
+extensions `zip`, `xml`, `json` and `txt`, so the translators that accept the
+extension look at the content, and the one that recognises the file translates
+it. A zipped project is unpacked first; an archive that holds a single folder
+is read as that folder.
 
-The editor sends the file to the server. The server translates the file and opens the
-result in a new tab. A note below the menu bar tells these items:
+The server translates the file and opens the result in a new tab. A note below
+the menu bar names the translator, says how many parts of the file it could not
+translate, and gives the counts of the ledger, with a link, **Open the ledger**.
+Click the `×` of the note to close it.
 
-- the translator that did the work,
-- how many parts of the file the translator could not translate,
-- all other information that the translator gives.
+A program in Logical English for LPS (`the target language is: lps.`) acts over
+time: it does not answer queries here, and the editor offers **Run in LPS** and
+**Legal View** instead. Running it needs the LPS2 server (see
+[the editor guide](../guide/editor.md#advanced-features)).
 
-For a migration, the note gives the counts of the ledger of the translator. The
-ledger is a record of the source (refer to the next section). To close the note,
-click its `×`.
-
-Some translators can read files with the same extension at the end of their names
-(`zip`, `xml`, `json`, `txt`). Each of those translators examines the file. The
-translator that recognises the file translates it. The server unpacks a zipped
-project. If an archive contains only one folder, the server reads it as that folder.
-
-Programs in **Logical English for LPS** (`the target language is: lps.`) run in time.
-They do not answer queries. For such a program, the editor shows **Run in LPS** and
-**Legal View**. To run the program, you need the LPS2 server. Refer to
-[the editor guide](../guide/editor.md#advanced-features).
+The copy of LE2 that runs entirely in the browser, without a server (the
+WebAssembly build), carries one translator only, LOMO
+([LOMO and Logical English](lomo.md)), because LOMO needs no outside tool. In
+that copy **File ▸ Import from Another System…** and **File ▸ Export to Another System…**
+offer only LOMO, and **File ▸ Open...** shows `.le` files and LOMO descriptions
+(`.ttl`).
 
 ### What you get
 
-The translation is a usual Logical English program. You can query the program, edit
-it, and save it with **File ▸ Save As…**. The source file can have its own tests.
-Then the translator writes these tests as scenarios, each with an `expects answers`
-line. **Misc ▸ Run the Program's Tests…** then shows which of those tests the program
-passes.
+The result is an ordinary Logical English program, and you can query it, edit it
+and save it with **File ▸ Save As...**. If the source file has its own tests, the
+translator writes them as scenarios with expected answers, and
+**Misc ▸ Run the Program's Tests…** shows which of them the program passes. The
+program starts with a comment that summarises the ledger: the count of each
+verdict, how many of the source's expected answers the program reproduces, and
+the name of the ledger file. The full ledger is not put in the program, because
+it can be longer than the program; it stays beside it on the server, and you can
+save it from its window.
 
-A migration also writes a *ledger* next to the program (`<name>.ledger.md`). The
-ledger is a table with one row for each element of the source. Each row tells whether
-the element was *encoded*, *approximated* or left as *residue*. For an approximated
-element, a note tells how its meaning changed. The ledger also tells how many of the
-tests of the source the program passes.
-
-To read the ledger, do one of these steps:
-
-1. In the note below the menu bar, click **Open the ledger**.
-2. Or, while the program is open, click **File ▸ Show the Ledger…**.
-
-The ledger opens in a window. To keep a copy of the ledger on your computer, click
-**Save the Ledger**. The published twins (refer to the gallery) also have a ledger.
-**File ▸ Show the Ledger…** opens it.
-
-The program also starts with a short summary of the ledger, as a comment. The summary
-gives the number of elements in each of the three groups, the number of expected
-answers of the source tests that the program gives, and the name of the ledger file.
-The summary stays in the program when you save it. The full ledger does not stay in
-the program, because it can be longer than the program.
-
-The server keeps the file that you uploaded, and its translation, for one day, in a
-separate folder. The server also keeps in that folder the files that the program
-includes and the documents that the program cites. Thus the citations and **Show the
-Original** continue to operate while you work on the program. To keep the program for
-a longer time, save it.
-
-The program also contains the file that you uploaded **inside itself**, as one long
-comment at the end. The comment contains the text of the file, line by line, below a
-line that gives the name of the file. A comment is text that the system does not read
-as rules. Thus the comment does not change what the program does.
-
-The comment keeps the translation and its source file together. The server forgets
-the folder after one day. A program that you save to your own computer takes nothing
-with it other than its own text. A file that is not text (a PDF, an archive, a
-spreadsheet) cannot go in a comment. Then the comment gives the name of the file
-instead of its text. The same is true for a file that is too long.
+The server keeps the uploaded file, its translation, and the files that the
+program includes or cites, for one day, so that citations and **Show the
+Original…** work while you work on the program. The uploaded file is also kept
+inside the program, as one long comment at the end, under a line that names the
+file, so that a program you save to your own computer still carries its source.
+A file that is not text (a PDF, an archive, a spreadsheet), or a file that is too
+long, is named in that comment instead.
 
 ### What could not be translated
 
-A translator never stops on the full file because of one part that it cannot read.
-The translator writes such a part into the program as a comment. The first line of
-the comment starts with `% TODO`, and the part of the file follows word for word. A
-migration marks the part as a *residue block*:
+A translator never abandons a whole file because of one part that it cannot
+read: it writes that part into the program as a residue block (see
+[The ideas you will meet](#the-ideas-you-will-meet)), and the expected answers that
+depend on it become pending. You can translate a residue block by hand. The
+*Migration residue* mode of the Contract Assistant can also do it: it translates
+only the residue blocks, and then runs the program's tests on the result
+([the assistants](../guide/assistants.md#the-contract-assistant)).
 
-```le
-% RESIDUE r3 BEGIN: the collision rating plugin
-%   source: plugins/rating.js lines 40-61
-%   ...
-% RESIDUE r3 END
-```
-
-You can translate a residue block by hand. The *Migration residue* mode of the
-Contract Assistant can also do the work. In this mode, the assistant translates only
-the residue blocks. Then it runs the tests of the program on the result
-([assistants](../guide/assistants.md#the-contract-assistant)).
-
-A file that no translator recognises still opens. Then the editor shows a program
-that contains the text of the file inside a TODO comment. The program also gives the
-reason why no translator translated the file. The editor refuses an archive that no
-translator recognises.
+A file that no translator recognises still opens: the editor shows a program
+that holds the file's text inside a `% TODO` comment, with the reason why no
+translator took it. An archive that no translator recognises is refused.
 
 ## Show the Original
 
-**File ▸ Show the Original…** shows the source files of a program in the source
-viewer. By convention, the source files are in a `sources/` folder next to the
-program. File ▸ Open puts an uploaded file there. The migration twins among the
-examples also keep their originals there.
+**File ▸ Show the Original…** shows the files that a program was translated from,
+in the source viewer. They are in a `sources/` folder beside the program: an
+import puts the uploaded file there, and the published twins keep their originals
+there. If there is one file it opens at once; if there are several, the editor
+first lists them. Files that are not text (PDF, images, archives) are not listed,
+because the viewer shows only text.
 
-- When there is only one file, the file opens immediately.
-- When there are some files, the editor first shows a list, and you select one file.
-- A program with no `sources/` folder tells you that it keeps no original.
-
-The list does not show files that are not text (PDF, images, archives), because the
-viewer shows only text. The copy inside the program (refer to the section above) is
-the copy that the system keeps. Go to the end of a program that you opened from the
-file of a different system. The file is there.
+**View Original Text**, in the File menu and in the menu that opens when you
+right-click a line, goes to the passage of the original that the sentence at the
+cursor was translated from. It follows the links that the translators write into
+the program: the label of the sentence (`rule ps2_tblock1:` finds the source
+element with the key `ps2-tblock1`), the ledger's rows for that sentence, and
+whatever the sentence cites. Where the source both defines and mentions an
+element, the definition is shown. On a citation, the command opens the cited
+passage. If nothing is found, the originals open with a note that says so.
 
 A program can also cite one of those files as the text of a document
-(`the text of the policy file is at "sources/…"`). In the explanation of an answer,
-the § badge next to a cited step opens the passage in that text.
-
-**View Original Text** goes to the passage of the original from which the translator
-made the sentence at the cursor. This command is in the File menu, and in the menu
-that opens when you right-click a line. On a citation, the command opens the cited
-passage. In other places, the command looks in the originals for the rule, fact,
-table, template, scenario or query at the cursor. The search follows the links that
-the translators write into the program:
-
-- The label of the sentence. For example, `rule ps2_tblock1:` finds the element of
-  the source with the key `ps2-tblock1`. The comparison of names ignores capital
-  letters, `_` and `-`.
-- The entries of the migration ledger about that sentence. (The `in_program` of
-  each such entry is the label of the sentence or its template.) Each entry names a
-  source element, for example `anc/2`. The search finds this element where the
-  source defines `anc`.
-- All that the sentence cites: the document, the anchor in the published address of
-  the document, and the identifiers that give the location of the passage
-  (`at MathVariable PremiumTaxMV`).
-
-The source can define an element and also mention it in other places. Then the
-definition wins (`key="…"`, `id="…"`, `"name": "…"`, a clause head at the start of a
-line, `def …`). The highlighted passage is the element around the definition, or the
-block that starts on the line of the definition. For a clause head, the clauses with
-the same head that follow are also highlighted. When the search finds no passage, the
-originals open with a note that tells this. A program that has no originals and no
-cited text tells you that it keeps no original text.
+(`the text of the policy file is at "sources/…"`); in the explanation of an
+answer, the § badge next to a cited step then opens the passage.
 
 ## Exporting to another system
 
 **File ▸ Export to Another System…** writes the program of the front tab in the
-format of a different system. The menu shows only the exporters that apply to that
-program. When one exporter applies, the export starts immediately. When more than one
-exporter applies, the editor asks which exporter to use. The result opens in a
-window. The window contains these items:
+format of another system. The menu offers only the exporters that apply to that
+program: if one applies, the export starts at once, and if several apply, the
+editor asks which. The result opens in a window with the exporter's notes (what
+the export did not keep, such as comments or layout, although the meaning is
+kept), **Copy** and **Save…** buttons, a button for each public playground that
+can open the result, and the exported text.
 
-- the notes of the export. The notes tell what the export did not keep, although the
-  program kept all of its meaning (comments, queries and expected answers, layout);
-- **Copy** and **Save…**;
-- a button for each public playground that can open the result, when the exporter
-  has one;
-- the exported text.
+The exporters are these:
 
-The exporters are Bitcoin Miniscript (for spending-policy programs), LegalRuleML (for
-usual rule programs), DMN (for programs about one case, or about one kind of thing,
-with values, conditions and decision tables), Axiom RuleSpec, OpenFisca, Catala, Rune
-and Daml (for LE for LPS programs). For example, the editor
-shows both Miniscript and LegalRuleML for `migration/miniscript/core_2of3_multisig`.
-The LPS2 editor has the same exporters in **Misc ▸ Export to another system…**. It
-also has one more exporter of its own, **Misc ▸ Deploy as Solidity…**.
+| Exporter | Writes | Applies to |
+|---|---|---|
+| Axiom RuleSpec | a RuleSpec module (YAML), with the scenarios as its test cases | rule programs |
+| Bitcoin Miniscript | a Miniscript policy, with its Miniscript and a Minsc link | spending-policy programs |
+| Catala | one Catala scope (English dialect), with the scenarios as test scopes | rule programs |
+| Daml | one Daml contract, each action a choice, with its scenario as a Daml Script | LE for LPS programs |
+| DMN | a DMN 1.6 model with FEEL expressions and decision tables, with the scenarios as TCK test cases | rule programs about one case or one kind of thing |
+| LegalRuleML | a LegalRuleML document: rules, obligations and their sources | rule programs |
+| LOMO | a LOMO description in Turtle: a register written back, or the rules that cite provisions, described in LOMO's terms | registers, and programs that cite provisions |
+| OpenFisca | an OpenFisca tax and benefit system (Python), with the scenarios as its tests | rule programs |
+| Ponens | Ponens policies, one for each law that records a breach | LE for LPS programs |
+| RUML | a RUML rulemap: the first query as a tree, its conditions in JSONata, its text in comments | rule programs |
+| Rune | the rules changed in a twin of a DRR report, for DRR's own engine | twins of DRR reports |
+
+For example, the editor offers both Miniscript and LegalRuleML for
+`migration/miniscript/core_2of3_multisig`. The LPS2 editor has the same exporters
+in **Misc ▸ Export to another system…**, and one more of its own,
+**Misc ▸ Deploy as Solidity…**. The s(CASP) program of a Logical English program
+is shown by **See s(CASP)** (see [s(CASP)](../reference/scasp.md)).
 
 ### When an export is refused
 
-An exporter first checks whether it can write the program *faithfully*. The program
-can use something that the other system cannot express. Then the exporter
-**refuses** and writes nothing. A translation that has a different meaning, without
-a warning, is worse than no translation.
+An exporter first checks whether it can write the program faithfully. If the
+program uses something that the other system cannot express, the exporter
+refuses and writes nothing, rather than write a program with another meaning. A
+window titled *Not translated to …* says how many problems the exporter found and
+lists them; for a problem at a place in the program, it gives the line (a link to
+it), the words at that line, and what the other system lacks.
 
-A window with the title *Not translated to …* tells how many problems the exporter
-found, and lists each problem. When a problem has a location in the program, the list
-gives these items:
+Two examples show refusals:
 
-- the line, as a link that takes you to that line,
-- the words of the program at that line,
-- what the other system does not have.
+- `regulatory/eu261_integration` to LegalRuleML. The program has a decision
+  table, which LegalRuleML cannot state, and one rule cites a source
+  (`according to`) inside `it is not the case that`. The window gives the line of
+  the table and, for the second problem, points at the `according to` itself:
+  `it is not the case that` alone exports without a problem.
+- `migration/miniscript/core_2of3_multisig` to LegalRuleML. The spending rule
+  counts signatures (`a number N is the count of each K such that …`), and
+  LegalRuleML has no aggregates. The Miniscript exporter writes the same program.
 
-You can see two refusals with the examples:
-
-- `regulatory/eu261_integration` to LegalRuleML. The program has a decision table,
-  which LegalRuleML cannot state. Also, one rule cites a source (`according to`)
-  inside `it is not the case that`. The window gives the line of the table. For the
-  second problem, the window points at the `according to` itself, and reports the use
-  of `according to`. The export of `it is not the case that` alone has no problem.
-  Thus the problem is in what is inside it.
-- `migration/miniscript/core_2of3_multisig` to LegalRuleML. The spending rule of the
-  program counts signatures
-  (`a number N is the count of each K such that …`), and
-  LegalRuleML has no aggregates. The Miniscript exporter writes that same program.
-
-An integrity constraint (`it must not be true that …`) is a problem for each system
-that has no constraints of its own.
-
-The editor refuses in the same way in all places where it translates a program into
-a different language. **See s(CASP)** is in the menu that opens when you right-click
-in the editor. **See s(CASP)** and the s(CASP) engine show the same list when the
-program uses something that s(CASP) cannot state (refer to
-[s(CASP)](../reference/scasp.md)).
+An integrity constraint (`it must not be true that …`) is a problem for every
+system that has no constraints of its own. The editor refuses in the same way
+wherever it translates a program into another language: **See s(CASP)** and the
+s(CASP) engine show the same list when a program uses something that s(CASP)
+cannot state.
 
 ## The migration twins among the examples
 
-The translators were run on published programs of their source systems. The results
-are called *twins*, and the twins are among the examples. To open a twin, select
-**File ▸ Open example from server…**, or use the landing page. Each twin has its
-ledger, the tests of its source written as scenarios, and its `sources/` folder.
+The translators were run on published programs of their source systems, and the
+twins whose sources allow it are among the examples. To open one, select
+**File ▸ Open example from server...**, or use the landing page. Each has its
+ledger, the tests of its source as scenarios, and its `sources/` folder. The
+folders of `examples/migration/` in LE2 are these:
 
-- `migration/blawx/…`: Blawx encodings;
-- `migration/epilog/…`: the rulesets of the Epilog site, with the answers of
-  EpilogJS (the full list of Epilog programs is in the README of that folder);
-- `migration/l4/…`: the examples and courses of L4, their rules, and the history
-  views of their contracts;
-- `migration/legalruleml/…`: the examples of the LegalRuleML specification;
-- `migration/rulespec/…`: United States benefit rules and tax rules from the RuleSpec
-  corpus of Axiom (SNAP food assistance, the Child Tax Credit, the Earned Income Tax
-  Credit, Supplemental Security Income);
-- `migration/miniscript/…`: Bitcoin spending policies. Each policy has a custody
-  view, flip queries for lost keys, and scenarios from a recorded run on the Tape
-  test chain;
-- `migration/scasp/…`: s(CASP) programs, including the programs of LE1.
+- `blawx/`: 15 Blawx projects, Acts encoded in Blawx version 1;
+- `catala/`: Catala programs of United States tax law and of French law
+  (Français Logique), the French housing allowance among them;
+- `dmn/`: the DMN Technology Compatibility Kit (TCK) at compliance level 2, the
+  Benefit Decision Toolkit of Code for Philly, and example models of Dutch
+  government rules (RONL, under the EUPL-1.2);
+- `epilog/`: the rulesets of the Epilog site (the README of that folder lists
+  them);
+- `l4/`: the examples and courses of L4, their rules;
+- `legalruleml/`: the examples of the LegalRuleML specification;
+- `lomo/`: LOMO descriptions of EU legislation, as registers;
+- `miniscript/`: Bitcoin spending policies, each with a custody view, flip
+  queries for lost keys, and scenarios from recorded spending attempts on a test
+  chain;
+- `oipa/`: OIPA transactions on example plans that we wrote;
+- `rulespec/`: United States benefit and tax rules from the RuleSpec programs of
+  Axiom (SNAP food assistance, the Child Tax Credit, the Earned Income Tax
+  Credit, Supplemental Security Income, Medicaid);
+- `ruml/`: the examples of the RUML specification and the fixtures of its tests;
+- `scasp/`: s(CASP) programs, including LE1's own;
+- `spreadsheet/`: the 2025 Medical Loss Ratio calculator of the United States
+  Centers for Medicare & Medicaid Services.
 
-The twins written in Logical English for LPS (Daml, Drools, Solidity, the contracts
-of L4, the Epilog games) are among the examples of LPS2.
+The twins written in Logical English for LPS (Daml, Drools, Ponens, Solidity,
+the contracts of L4, the Epilog games) are among the examples of LPS2.
 
-Some twins are not published, because the licence of their sources does not let us
-publish them here. These are the twins of the public projects of Oracle Intelligent
-Advisor that state no licence, of the product library of Socotra, of the Digital
-Regulatory Reporting (DRR) rules of ISDA, of the Dutch *bruidsschat* DMN files, and
-of the spreadsheets whose publishers state no licence. The models of OpenFisca and
-PolicyEngine have the licence AGPL-3.0. That licence applies also to a twin. Thus
-these twins cannot be part of the examples, which have the Apache License 2.0. The
-translators of these systems are open source, as the other translators are.
-
-When you make these twins on your own installation, the translator writes the twins
-to a private folder. The private folder is the folder that the setting
-`LE_PRIVATE_TWINS_DIR` names, or the folder `build/private/` in LE2. The twins of
-Oracle Intelligent Advisor and Socotra are also on the installations that have the
-private examples (in `lpsPlus/migration/`). Only users with access to the private
-examples can open them.
+Some twins are not published, because the licence of their source does not
+allow a changed copy to be published under this repository's Apache License
+2.0: the public Oracle Intelligent Advisor projects that state no licence,
+Socotra's product library, ISDA's Digital Regulatory Reporting (DRR) rules, the
+Dutch *bruidsschat* decision tables, the spreadsheets whose publishers state no
+licence, and the models of OpenFisca and PolicyEngine, whose AGPL-3.0 licence
+would apply to their twins. The translators of these systems are open source
+like the others. When you run one on your own installation, it writes its twins
+to a private folder: the one that the setting `LE_PRIVATE_TWINS_DIR` names, or
+`build/private/` in LE2. The twins made by the authors are in the private
+repository lpsPlus, in `examples/migration/`; an installation that has lpsPlus
+shows them only to visitors who hold the LE Contract Assistant licence, which includes the private examples
+([Signing in, and what a licence adds](../guide/accounts.md)).
 
 ## Adapters: keep the callers
 
-A translated program can also answer the applications that called the other
-system, in the format of that system. This part of the server is an
-**adapter**. Two adapters exist: one for Oracle Intelligent Advisor, one for
-the DMN engines Kogito, KIE Server, Camunda 7 and Camunda 8. Refer to
-[Adapters](adapters.md).
+A twin can also answer the applications that called the other system, in that
+system's format. The part of the server that does this is an adapter: there is
+one for Oracle Intelligent Advisor, and one for the DMN engines Kogito, KIE
+Server, Camunda 7 and Camunda 8. See [Adapters](adapters.md).
 
 ## See also
 
-- [The editor guide](../guide/editor.md), [the language reference](../reference/language.md).
+- [The Migration Gallery](gallery.md): the result of each translator, with a twin
+  to open and a video.
+- [The glossary](../reference/glossary.md), [the editor guide](../guide/editor.md),
+  [the language reference](../reference/language.md).
 - [Logical English for LPS](../reference/lps-target.md), and in LPS2:
   [the LE for LPS reference](https://lps2.logicalcontracts.com/docs/user/reference/le-for-lps)
   and [other systems in LPS2](https://lps2.logicalcontracts.com/docs/user/integrations/index).
-- How the translators work, the ledger and the residue, for developers:
-  [migration](../../dev/migration.md). The code of the translators:
+- For developers: how the translators work, the ledger and the residue,
+  [migration](../../dev/migration.md); the code of the translators,
   [the folder `migration/`](../../../migration/README.md).
