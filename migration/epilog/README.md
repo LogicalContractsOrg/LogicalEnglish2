@@ -95,7 +95,7 @@ section "Checking a new Epilog program" of LE2's
 | `evaluate(plus(X,times(Y,2)),Z)` | `Z = X + Y * 2` (`plus`, `times`, `minus`, `quotient`, n-ary folded) | |
 | `max(A,B)`, `min(A,B)` in an expression | two cases (two rules in a ruleset, two laws or fluent rules in a game): `A >= B` with `A`, `A < B` with `B` | LE has no max in expressions |
 | `mutex(X1,...,Xn)` | pairwise `is different from` | |
-| `countofall(X, p(X) & q(X), N)` | `N is the number of each X such that ...` (aggregate) | |
+| `countofall(X, p(X) & q(X), N)`, and `evaluate(countofall(X, φ), N)` | `N is the count of each X such that ...` (aggregate) | the function form is rewritten as the relation (`aggregate_functions/2`) when it is the whole expression; inside a larger expression it is a `function_call` residue |
 | `symless(X,Y)`, `symleq(X,Y)` | — (dropped, in rulesets and games alike; **approximated** in the ledger, one entry per view) | a symbol order LE does not have: a `legal` view lists a pair in both orders |
 | lists `X!L`, `nil`, `[a,b]` | LE lists; a clause that takes a list apart (`X!L` in a head) is a **residue** block `list_pattern_K` (the core reader's rule), with the Epilog sentence, one ledger entry per block | |
 | a functional term as an argument (`negation(not(X))`, `goodmove(move(U,V,X,Y))`, `init(location(cell(a,1), ...))`) | **residue** block `functional_term_K` with the Epilog sentence, one ledger entry each; a relation stated only by such sentences keeps its template and query | an LE place holds a constant, not a term; the GDL wrappers (`init`, `base`, `action`, `legal`, `next`, `true`, `does`, `input`) hold a literal, not a term |
@@ -167,7 +167,9 @@ twin loads, that `epilog_syntax.pl` reads every fetched text as EpilogJS's
 parser does, and File ▸ Open on a ruleset and a game.
 
 Last run: 8 December 2026, SWI-Prolog 10.1.12, EpilogJS as fetched on
-31 October 2026, LPS2 of that date: all 15 tests and 267 sub-tests passed
+31 October 2026, LPS2 of that date: all 15 tests and 267 sub-tests passed,
+and again after the `mutex` and aggregate-function fix, all 16 tests
+(with `mutex_and_aggregate_functions`) and 267 sub-tests
 (6 rulesets, 73 final states: 71 games and 2 programs, 79 twins loaded,
 113 texts read as EpilogJS reads them), in about 15 minutes. The kinship
 twin, rebuilt the same day with `build_theory/3` into a scratch folder, was
@@ -206,17 +208,10 @@ catalogue, with each outcome and why, is the README of LE2's
 - The wording is naive (from relation names: `*a thing* is the gp of *a
   second thing*`); a pass of the LE Assistant over the wording is the next
   step.
-- `mutex/N`: a defect found on 8 December 2026. `pairs_distinct/2`
-  (epilog_twin.pl) builds the inequalities with `findall/3`, which copies
-  them, so the twin compares fresh variables (`a third thing is not equal to
-  a fourth thing`) and the condition constrains nothing. No published twin
-  is affected: `mutex` occurs only in the cryptarithmetic ruleset and the
-  badsendmoremoney game (no twins), and in sophia and badsophia inside
-  sentences that are residue for another reason (`rem`, `quo`).
-  The fix is to build the pairs without copying (a recursive pairing).
 - `input` and `sees` (game vocabulary) have no mapping; no game of the site
   uses them.
-- `setofall/3`: a residue block `aggregate_K`.
+- `setofall`, as a relation or as a function inside `evaluate`: a residue
+  block `aggregate_K`.
 
 ## Licences
 
@@ -283,6 +278,26 @@ the whole page): badconnectfour now plays within the time limit and agrees;
 a dotted relation name (triples' `student.major`) is renamed in games
 (`student_major`), because LE worded the dot apart in laws but not in the
 template.
+
+### 8 December 2026
+
+- `mutex/N` compared fresh variables: `pairs_distinct/2` built the
+  inequalities with `findall/3`, which copies them, so the twin read
+  `a third thing is not equal to a fourth thing` and the condition
+  constrained nothing. The pairs are now built by recursion. No published
+  twin changed (`mutex` occurs only in the cryptarithmetic ruleset and the
+  badsendmoremoney game, which have no twins, and in sophia and badsophia
+  inside sentences that are residue for another reason).
+- Epilog's aggregate functions (`evaluate(countofall(X, φ), N)`,
+  `evaluate(setofall(X, φ), L)`), which EpilogJS reads as it reads the
+  relations, were `function_call` residue; they are now rewritten as the
+  relations before translation. Only the gameoflife worksheet, which has no
+  twin, uses that form. A residue block around such a sentence shows the
+  relation form (`countofall(X,φ,N)`), not the text as written.
+- Test `mutex_and_aggregate_functions` added. Rebuilt into a scratch folder,
+  the six ruleset twins and the games sophia, badsophia, tictactoe, hexie,
+  family, bridgecrossing and cryptarithmetic were identical to the
+  published ones.
 
 ### Findings in LE2's core
 

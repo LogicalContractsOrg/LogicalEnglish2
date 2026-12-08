@@ -86,9 +86,38 @@ body_alternative([L|Ls], Bs) :-
     ;   Bs = [L|Bs1], body_alternative(Ls, Bs1)
     ).
 
+%   mutex(X1,...,Xn): X1 \= X2, X1 \= X3, ..., built without findall/3,
+%   which would copy the goals and so compare fresh variables.
 pairs_distinct(Xs, G) :-
-    findall(X \= Y, ( append(_, [X|Rest], Xs), member(Y, Rest) ), Ds),
+    distinct_pairs(Xs, Ds),
     list_conj(Ds, G).
+
+distinct_pairs([], []).
+distinct_pairs([X|Rest], Ds) :-
+    distinct_from(Rest, X, Ds, Ds1),
+    distinct_pairs(Rest, Ds1).
+
+distinct_from([], _, Ds, Ds).
+distinct_from([Y|Ys], X, [X \= Y|Ds], Ds0) :-
+    distinct_from(Ys, X, Ds, Ds0).
+
+%   Epilog's aggregates are relations (`countofall(X, p(X), N)`) and also
+%   functions (`evaluate(countofall(X, p(X)), N)`), which EpilogJS reads
+%   alike: the function form, when it is the whole expression, is read as
+%   the relation.
+aggregate_functions(S0-Bs, S-Bs) :-
+    agg_rw(S0, S).
+
+agg_rw(T, T) :- var(T), !.
+agg_rw(evaluate(A, V), R) :-
+    compound(A), A =.. [F, X, G], memberchk(F, [countofall, setofall]), !,
+    agg_rw(G, G1),
+    R =.. [F, X, G1, V].
+agg_rw(T, T) :- \+ compound(T), !.
+agg_rw(T, R) :-
+    T =.. [F|As],
+    maplist(agg_rw, As, Rs),
+    R =.. [F|Rs].
 
 %   Epilog's arithmetic functions (plus, times, minus, quotient, max, min)
 %   as an expression.
@@ -398,7 +427,7 @@ theory_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     option(rules(RF0), Options),
     (   RF0 == none
     ->  RS = [], tmp_empty(RF)
-    ;   RF = RF0, epilog_file_sentences(RF, RS)
+    ;   RF = RF0, epilog_file_sentences(RF, RS0), maplist(aggregate_functions, RS0, RS)
     ),
     (   option(data(DF), Options), exists_file(DF), size_file(DF, Sz), Sz > 0
     ->  epilog_file_sentences(DF, DS0)
@@ -594,7 +623,8 @@ game_run(Lib, Options, Run) :-
 game_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, [])) :-
     option(library(Lib), Options),
     epilog_file_sentences(Lib, SsAll0),
-    maplist(undot_sentence, SsAll0, SsAll),
+    maplist(undot_sentence, SsAll0, SsAll1),
+    maplist(aggregate_functions, SsAll1, SsAll),
     %  what LE cannot say (functional terms, functions): residue blocks
     residue_items(true, SsAll, Ss00, Res0),
     maplist(gdl_rename, Ss00, Ss0),

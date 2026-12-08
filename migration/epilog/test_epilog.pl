@@ -173,6 +173,18 @@ test(function_definitions_are_residue, [setup(tmp_dir(D)), cleanup(delete_direct
     assertion(sub_string(Note, _, _, _, "2 residue")),
     le_kbs:load_text(Text, D, _).
 
+%   mutex compares its own arguments (findall/3 once copied them, so the
+%   inequalities were over fresh variables); countofall as a function inside
+%   evaluate is the same aggregate as the relation.
+test(mutex_and_aggregate_functions, [setup(tmp_dir(D)), cleanup(delete_directory_and_contents(D))]) :-
+    open_epilog(epilog, "p(1)\np(2)\nq(1)\nm(X,Y,Z) :- p(X) & p(Y) & p(Z) & mutex(X,Y,Z)\nc(N) :- evaluate(countofall(X, p(X) & q(X)), N)\nd(N) :- countofall(X, p(X), N)\n", D, Text, Note),
+    assertion(sub_string(Text, _, _, _, "and the thing is not equal to the second thing\n    and the thing is not equal to the third thing\n    and the second thing is not equal to the third thing.")),
+    assertion(\+ sub_string(Text, _, _, _, "a fourth thing")),
+    assertion(sub_string(Text, _, _, _, "T is the count of each N such that\n        a thing N is a p\n        and N is a q.")),
+    assertion(\+ sub_string(Text, _, _, _, "% RESIDUE")),
+    assertion(sub_string(Note, _, _, _, "0 residue")),
+    le_kbs:load_text(Text, D, _).
+
 %   The reader's list-pattern residue blocks are counted and show the Epilog.
 test(list_patterns_counted, [setup(tmp_dir(D)), cleanup(delete_directory_and_contents(D))]) :-
     open_epilog(epilog, "mem(X,X!Y)\nmem(X,Y!Z) :- mem(X,Z)\nappend(nil,Y,Y)\nappend(X!Y,Z,X!W) :- append(Y,Z,W)\n", D, Text, Note),
