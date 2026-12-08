@@ -1,0 +1,54 @@
+% The Logical English twin of an L4 program, written by the L4 translator
+% from refund.l4 (kept in sources/; L4 is Apache-2.0, Singapore Management University).
+% Every expected answer in the scenarios is L4's own evaluator's on the source.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the functions are:
+    the age of the buyer of *a purchase* is *a number*.
+    the days since purchase of *a purchase* is *a number*.
+    the amount of *a refund* is *a number*.
+
+the templates are:
+    *an action* is a refund.
+    *a purchase* gives a right to a refund.
+
+the knowledge base refund includes:
+
+the text of the source program is at "sources/refund.l4".
+
+section refunds is:
+
+a purchase gives a right to a refund if
+    the days since purchase of the purchase is a number N
+    and N <= 30
+    or the age of the buyer of the purchase is a number M
+        and M >= 65.
+
+% The contracts of this file (refund process) are a twin of their own, in LE for LPS,
+% written beside this program (refund_contracts.le): open the L4 file in the LPS2 IDE to run them,
+% each #TRACE a scenario.
+scenario line_27 is, as stated in the source program at line 27:
+    the age of the buyer of purchase_1 is 40.
+    the days since purchase of purchase_1 is 10.
+    line_27 expects answers ["purchase_1 gives a right to a refund"].
+
+scenario line_28 is, as stated in the source program at line 28:
+    the age of the buyer of purchase_2 is 40.
+    the days since purchase of purchase_2 is 45.
+    line_28 expects answers [].
+
+query line_27 is:
+    purchase_1 gives a right to a refund.
+
+query line_28 is:
+    purchase_2 gives a right to a refund.
+

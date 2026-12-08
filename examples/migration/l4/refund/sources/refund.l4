@@ -1,0 +1,34 @@
+§ `Refunds`
+
+DECLARE Purchase HAS
+    `buyer's age`         IS A NUMBER
+    `days since purchase` IS A NUMBER
+
+GIVEN p IS A Purchase
+GIVETH A BOOLEAN
+DECIDE p `gives a right to a refund` IF
+        p's `days since purchase` <= 30
+    OR  p's `buyer's age` >= 65
+
+DECLARE Party IS ONE OF Buyer, Seller
+DECLARE Action IS ONE OF `return the goods`, `refund` HAS amount IS A NUMBER
+
+GIVETH A DEONTIC Party Action
+`refund process` MEANS
+    PARTY Buyer
+    MAY `return the goods`
+    WITHIN 30
+    HENCE
+        PARTY Seller
+        MUST refund 100
+        WITHIN 14
+        LEST BREACH BY Seller BECAUSE "did not refund"
+
+#EVAL (Purchase WITH `buyer's age` IS 40, `days since purchase` IS 10) `gives a right to a refund`
+#EVAL (Purchase WITH `buyer's age` IS 40, `days since purchase` IS 45) `gives a right to a refund`
+#TRACE `refund process` AT 0 WITH
+    PARTY Buyer DOES `return the goods` AT 5
+    PARTY Seller DOES refund 100 AT 12
+#TRACE `refund process` AT 0 WITH
+    PARTY Buyer DOES `return the goods` AT 5
+    PARTY Seller DOES refund 100 AT 25

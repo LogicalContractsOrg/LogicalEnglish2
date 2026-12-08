@@ -1,72 +1,94 @@
 # L4 → Logical English
 
+*Kind: developer document · Audience: developers of the L4 translator · Status: current (checked 2026-12-08)*
+
 *Copyright Miguel Calejo · Apache License 2.0 · published "as is": the tests pass on the versions named below, and there is no promise to follow later versions of the other system. The translators' overview is [`../README.md`](../README.md).*
 
-The translator of the design notes `l4.md` (the author's working papers, not published) for
-L4, the language for laws and contracts of Singapore Management University's
-Centre for Computational Law, now developed by Legalese
-(`smucclaw/l4-ide`, copyright Singapore Management University, Apache
-License 2.0; the last commit of that repository is of 21 April 2026, and
-Legalese continues L4 in `legalese/l4-ide`, under the same licence). L4's
-rules become Logical English (LE), and
-its contracts become LE for LPS (Logic Production Systems, LE's companion
-language for rules about time and change), run by LPS2.
+The translator for L4, the language for laws and contracts of Singapore
+Management University's Centre for Computational Law, now developed by
+Legalese (`smucclaw/l4-ide`, Copyright Singapore Management University,
+Apache License 2.0; the last commit of that repository is of 21 April 2026,
+and Legalese continues L4 in `legalese/l4-ide` under the same licence). The
+user guides are LE2's [`docs/user/integrations/l4.md`](../../docs/user/integrations/l4.md)
+(the rules and the history view) and LPS2's `docs/user/integrations/l4.md`
+(the contracts).
 
-**Where it stands (29 September 2026): steps 0 to 4 of the plan are
-done.** Step 0 wrote L4's promissory note both ways by hand and decided
-that contracts go into LE for LPS by default
-([`step0/README.md`](step0/README.md)). Step 1 is the reader and the oracle
-below. Step 2, the rules half (`l4_twin.pl`, `build.pl`), is described in
-[The rules half](#the-rules-half) below; step 3, the contracts half, in
-`l4_contracts.pl`, `l4_history.pl` and `l4_contracts_build.pl`. Step 4 is
-File ▸ Open (`l4_import.pl`, below), the users' documentation (LE2's and
-LPS2's `docs/user/integrations/l4.md`) and a role-play review, written
-from the point of view of an L4 developer (it is not published, and it is
-not a review by the makers of L4).
+## What it reads and writes
 
-**Files that come from L4.** Five files here are copied or adapted from
-`smucclaw/l4-ide` at commit `5e082cf` (Copyright 2025 Singapore Management
-University, Apache License 2.0, the licence of this repository's
-`LICENSE`): `step0/promissory_note_traces.l4` (after its three-line
-heading, its lines 4 to 328 are L4's `jl4/examples/legal/promissory-note.l4`,
-unchanged; the rest was written here), `spike/rules.l4`, `spike/sale.l4`
-and `spike/l4run.mjs` ([`spike/NOTICE.txt`](spike/NOTICE.txt) says where
-each comes from and what was changed), and the function `load` of
-`l4_oracle.mjs` (its heading says so). `l4_lex.pl` and `l4_reader.pl` are
-new Prolog code that follows the order of L4's `Lexer.hs` and `Parser.hs`.
-The L4 files under `sources/` in the published twins are unchanged copies,
-each with L4's `LICENSE`.
+It reads an `.l4` file, in the L4 of commit `5e082cf` of `smucclaw/l4-ide`,
+and writes:
+
+- the **rules** (`DECIDE`, `MEANS`, `DECLARE`, `ASSUME`) as timeless Logical
+  English (LE), with each `#EVAL`/`#ASSERT` a scenario, a ledger, and the
+  source under `sources/` (`l4_twin.pl`);
+- the **contracts** (`GIVETH A DEONTIC …`, `#TRACE`) as LE for LPS, run by
+  LPS2, with each `#TRACE` a scenario (`l4_contracts.pl`);
+- for each published file with contracts, a **history view**: a timeless LE
+  program that reads the contracts over a finished history of events
+  (`l4_history.pl`).
+
+There is no way back: nothing writes L4 from LE, apart from `l4_print.pl`,
+which writes the reader's model back as L4 for the reader's own check.
+
+## What it needs
+
+- SWI-Prolog and LE2. LPS2 beside LE2 (`/lps2` or `$LPS2_DIR`) to run the
+  contracts twins.
+- For the expected answers: Node.js 20 or later and L4's evaluator, compiled
+  to WebAssembly by its authors (release `vscode-wasm-build-117`), which
+  `fetch_oracle.sh` puts in `oracle/`. Without it, File ▸ Open still writes
+  the twins, with scenarios and no expected answers.
+- For the corpus: `fetch_sources.sh` clones `smucclaw/l4-ide` at commit
+  `5e082cf` into `.cache/l4-ide` (the libraries `prelude` and `daydate` that
+  a contract imports are read from there too).
+
+## The files
 
 | File | What it does |
 |---|---|
 | `l4_lex.pl` | the lexer: L4 text → tokens with their lines and columns, following L4's own lexer (`jl4-core/src/L4/Lexer.hs`) token for token; comments dropped, annotations kept, the ditto mark `^` replaced by the token above it |
 | `l4_reader.pl` | the reader: tokens → the model below, following L4's own parser (`jl4-core/src/L4/Parser.hs`) construct by construct, including its use of columns; what it cannot read is kept as an `unparsed` item, never dropped |
 | `l4_print.pl` | the model written back as L4, for the gate's round trip |
-| `l4_oracle.mjs`, `fetch_oracle.sh` | the oracle: L4's own evaluator, compiled to WebAssembly by its authors (release `vscode-wasm-build-117`, fetched into `oracle/`), run by Node.js: every directive's result, the type at a position (`hover`), and the cache of runs |
-| `corpus.pl`, `fetch_sources.sh` | the corpus: 87 files of `smucclaw/l4-ide` at commit `5e082cf` (21 April 2026, the commit that release `vscode-wasm-build-117` was built from), fetched into `.cache/l4-ide` |
-| `runs/` | the evaluator's results for each corpus file (`<Id>.json`) and the gate's last results (`gate.txt`) |
-| `gate.pl` | the gate of step 1 (below) |
-| `test_l4.pl` | plunit: the lexer, the reader, the corpus, the gate's last run, the two step 0 twins |
-| `l4_twin.pl` | step 2, the rules half: the model → a migration (`le_migration.pl`) in timeless LE — templates, rules, records as individuals, the tests as scenarios, the ledger; the variants of a program whose facts are ASSUMEd |
+| `l4_oracle.mjs`, `fetch_oracle.sh` | the oracle: L4's evaluator in WebAssembly, run by Node.js: every directive's result, the type at a position (`hover`), and the cache of runs |
+| `corpus.pl`, `fetch_sources.sh` | the corpus: 87 files of `smucclaw/l4-ide` at commit `5e082cf` (21 April 2026, the commit that release `vscode-wasm-build-117` was built from), fetched into `.cache/l4-ide`; `unpublished/1` names the files whose twins are built but not published |
+| `runs/` | the evaluator's results for each corpus file (`<Id>.json`), the variants' results (`variants/`), the contracts' cached values and probes and the contracts gate's results (`contracts/`), and the reader gate's results (`gate.txt`) |
+| `gate.pl` | the reader gate (below) |
+| `test_l4.pl` | plunit: the lexer, the reader, the corpus, the reader gate's last run, the two twins of `step0/` |
+| `l4_twin.pl` | the rules: the model → a migration (`le_migration.pl`) in timeless LE: templates, rules, records as individuals, the tests as scenarios, the ledger; the variants of a program whose facts are `ASSUME`d |
 | `build.pl` | the rules twins into LE2 `examples/migration/l4/<name>/` (`le2_paths:twins_dir/2`), with the source under `sources/` and its licence; runs the variants through the evaluator into `runs/variants/` when their cache is stale |
-| `l4_import.pl` | File ▸ Open of an `.l4` file (through `../le_importers.pl`): the rules twin in the LE editor, the contracts twin in the LPS2 IDE (which passes `target(lps)`), the other written beside it; the file under `sources/`; L4's evaluator's results as the expectations when it is installed |
+| `l4_contracts.pl` | the contracts: the model → LE for LPS, one fluent per obligation, permission or prohibition, one scenario per `#TRACE` |
+| `l4_history.pl` | the history view of a file's contracts, from the same translation |
+| `l4_contracts_build.pl` | the contracts twins into LPS2 `examples/migration/l4/<name>/`, the history views into LE2, and the contracts gate (below) |
+| `test_l4_contracts.pl` | plunit: a small contract compiled, run by LPS2 when it is there, and its history view run by LE2; the contracts gate's last run |
+| `l4_import.pl` | File ▸ Open of an `.l4` file (through `../le_importers.pl`): the rules twin in the LE editor, the contracts twin in the LPS2 IDE (which passes `target(lps)`), the other written beside it; the file under `sources/`; the evaluator's results as the expectations when it is installed |
 | `test_l4_import.pl` | plunit: File ▸ Open through LE2's upload door, as each editor asks |
-| `step0/` | step 0: the promissory note by hand in both readings, and the decision |
-| `lib_draft/` | a first cut of `lib/deontic_history.le` (not moved to LE2; see its README) |
-| `spike/` | the experiments the plan was written from |
+| `step0/` | the promissory note written by hand in both readings, from which the choice of LE for LPS for contracts was made ([`step0/README.md`](step0/README.md)) |
+| `lib_draft/` | a draft library, `deontic_history.le`, for the history views; not moved to LE2's `lib/` (see its README) |
+| `spike/` | the first experiments ([`spike/NOTICE.txt`](spike/NOTICE.txt)) |
 
 ## How to run
 
-From the LE2 checkout (`/work`); Node.js 20 or later for the oracle:
+From the LE2 checkout (`/work`):
 
 ```sh
 migration/l4/fetch_sources.sh          # the corpus, into .cache/
 migration/l4/fetch_oracle.sh           # L4's evaluator, into oracle/
 ./myswipl.sh -q -g run_tests -t halt migration/l4/test_l4.pl
+./myswipl.sh -q -g run_tests -t halt migration/l4/test_l4_contracts.pl
 ./myswipl.sh -q -g run_tests -t halt migration/l4/test_l4_import.pl   # File ▸ Open
 
-# the gate (about 3 minutes: every file is run by L4's evaluator again)
+# the reader gate (about 3 minutes: every file is run by L4's evaluator again)
 ./myswipl.sh -q -g "consult('migration/l4/gate.pl'), gate:main" -t halt
+
+# the rules twins, all or by id
+./myswipl.sh -q migration/l4/build.pl
+./myswipl.sh -q migration/l4/build.pl -- legal_promissory_note
+
+# the contracts twins (into LPS2), the history views, and the contracts gate
+./myswipl.sh -q -g "consult('migration/l4/l4_contracts_build.pl')" -g "l4cb:main" -t halt
+
+# one file, as File ▸ Open does it (add [target(lps)] as a third argument for LPS2's choice)
+./myswipl.sh -q -g "use_module('migration/l4/l4_import'), import_l4('FILE.l4', 'OUTDIR', R), print(R)" -t halt
 
 # the oracle by hand
 node migration/l4/l4_oracle.mjs eval FILE.l4
@@ -76,40 +98,6 @@ node migration/l4/l4_oracle.mjs cache --force ID=FILE.l4   # into runs/ID.json
 # reading a file
 ./myswipl.sh -q -g "use_module('migration/l4/l4_reader'), l4_read_file('FILE.l4', M), print(M)" -t halt
 ```
-
-## The gate of step 1
-
-L4's evaluator accepts 82 of the 87 corpus files. The other five are
-experiments in syntax the language has left behind (four Jersey charities
-files, the Personal Data Protection Act), or a file that imports another
-file of the corpus, which the WebAssembly evaluator cannot be given. For the
-82 (`runs/gate.txt`):
-
-| Check | Result |
-|---|---|
-| read with nothing left unread, and every directive the evaluator ran (`#EVAL`, `#TRACE`, `#ASSERT`, …) found on the same line | **82 of 82 files** |
-| the type recorded for each declared name (the parameters after `GIVEN`, the fields after `HAS`) is the type L4's hover reports there, on five files | **155 of 155 names** |
-| the file written back from the model (`l4_print.pl`: every name in backquotes, brackets wherever the model has structure) gives the same results under L4's evaluator | **82 of 82 files**, 654 results |
-
-The round trip is the strong check: an operator grouped differently, an
-argument given to the wrong function, a branch attached to the wrong
-`CONSIDER` or an obligation's `LEST` given to the wrong obligation changes
-a result. The five refused files are read too; three have parts the reader
-keeps as `unparsed`, where L4 also stops.
-
-Two things found on the way, both in L4's own tools as they were in that
-release (April 2026; a later L4 may differ):
-
-- **L4's parser takes time exponential in the depth of brackets.** It tries
-  a bracketed expression as the start of a field access (`x's f`), and reads
-  it again from the start when that fails. A file written with a bracket
-  around every subexpression did not finish in a minute. The printer
-  therefore writes brackets only where they are needed.
-- **The WebAssembly build of the evaluator runs one file only.** It has an
-  empty store of project files, so an `IMPORT` of another file of the
-  program fails there (L4's other tools do read a program in several
-  files). Only the libraries it ships (`prelude`, `daydate`, `math`, …) can
-  be imported.
 
 ## The model
 
@@ -197,21 +185,9 @@ A pattern (after `WHEN`, and the action after `MUST`) is `plit(Literal)`,
 `FULFILLED`, `TRUE`, `FALSE`, `NOTHING`, `JUST` and the constructors of a
 choice are names (`app('FULFILLED', [])`): the model does not interpret them.
 
-## The rules half
+## The mapping
 
-`./myswipl.sh -q migration/l4/build.pl` (from `/work`) writes the
-twins of every rules file of the corpus (`l4_rules_file/1` in
-`l4_twin.pl`), `build.pl -- ID ...` those of the ids given. Each twin is
-`examples/migration/l4/<name>/<name>.le` in LE2, with its ledger
-(`.ledger.md`, `.ledger.json`), the source and its licence under
-`sources/`, and `l4_daydate.le` beside it when it uses dates. Results of
-29 September 2026, after step 4's review: **62 twins, 621 of 621
-expectations pass**; 1,236 source elements encoded, 383 approximated, 159
-residue (the ledgers say which and why). The six twins added by the review
-are the rules of the files that also have contracts; their contracts are
-residue here, and twins of their own in LPS2 (step 3).
-
-**The mapping** (the design notes l4.md §3, as built):
+The user guides give the mapping from the L4 side. As built in `l4_twin.pl`:
 
 - A record type is a type of individuals; each field is a function
   template, `the age of *an applicant* is *a number*` (the part after a
@@ -246,11 +222,6 @@ residue here, and twins of their own in LPS2 (step 3).
 - Dates are LE dates; `Date d m y`, `Day`, `DATE_YEAR` and the other
   daydate functions are `lib/l4_daydate.le`'s templates (LE2), whose
   Prolog half counts days as L4 does (1 January 2025 is day 739616).
-- What has no LE form — a function passed as a value, a record built
-  inside a rule, text functions (`CONCAT`, `TOSTRING`), `TRUNC` with a
-  precision, a list built with `FOLLOWED BY`, JSON and web builtins — is a
-  residue block with the source lines, never dropped; the tests that need
-  it are pending.
 
 **The tests.** Every `#EVAL`/`#ASSERT` is a scenario citing its line. A
 yes-or-no definition with constant inputs is queried by its own sentence
@@ -266,13 +237,147 @@ rests on (up to eight; else all true, all false and each one flipped).
 keyed by a hash of the variants' text. A decision that calls itself has no
 variants: with one individual per type it would not end.
 
-**The hook for step 3.** `twin_migration/3` calls
-`l4_contracts:contract_items(ctx(Model, Options, Symbols), Items, Tests,
-Ledger)` when it exists, `Symbols` the rules' templates; step 3 took
-another route (its own documents, `l4_contracts.pl`), so the rules twins
-record each `DEONTIC` definition as residue for step 3.
+**The contracts.** Each obligation, permission or prohibition is a fluent
+that holds while it is open; L4's events are LE for LPS events with the day
+as their last place, one per cycle; a law of the event that meets an
+obligation stops its fluent and starts what `HENCE` gives; a law of the
+first event after the deadline does the same for `LEST`, as L4's evaluator
+notices a missed deadline only at the next event. The rules twin records
+each `DEONTIC` definition as residue, with a comment that points to the
+contracts twin.
 
-**Found on the way, in LE2:** `le_writer.pl` wrote a variable first met
-inside a `prolog` goal as `the <name>`, which LE reads as one already met,
-so a goal taking a list apart bound nothing; such a variable is now written
-as an id (`prolog (the list=[T|L])`).
+**The history view.** For each obligation, `l4_history.pl` writes a rule for
+the day it starts and its deadline, one for the event that meets it, one for
+the day it is missed (the first event after the deadline), and one that says
+it is still open. Each `#TRACE` is a scenario expecting what the LE for LPS
+twin's run ended with. The four rules are written out for each obligation,
+in its own words, rather than taken from a shared library (`lib_draft/`):
+the library needs one sentence, `the obligation that *a sentence* starts on
+*a date*`, for every type of obligation, and since one obligation starts when
+another is missed, that sentence depends on its own negation. LE runs such
+an unstratified program, but cannot compute it one type at a time: on the
+twelve payments of the promissory note the written-out rules take about 9
+seconds, and the library did not finish in 60.
+
+## How it is checked
+
+**The reader gate** (`gate.pl`, `runs/gate.txt`, 29 September 2026). L4's
+evaluator accepts 82 of the 87 corpus files. The other five are experiments
+in syntax the language has left behind (Jersey charities files, the Personal
+Data Protection Act), or a file that imports another file of the corpus,
+which the WebAssembly evaluator cannot be given. For the 82:
+
+| Check | Result |
+|---|---|
+| read with nothing left unread, and every directive the evaluator ran (`#EVAL`, `#TRACE`, `#ASSERT`, …) found on the same line | **82 of 82 files** |
+| the type recorded for each declared name (the parameters after `GIVEN`, the fields after `HAS`) is the type L4's hover reports there, on five files | **155 of 155 names** |
+| the file written back from the model (`l4_print.pl`: every name in backquotes, brackets wherever the model has structure) gives the same results under L4's evaluator | **82 of 82 files**, 654 results |
+
+The round trip is the strong check: an operator grouped differently, an
+argument given to the wrong function, a branch attached to the wrong
+`CONSIDER` or an obligation's `LEST` given to the wrong obligation changes
+a result. The five refused files are read too; three have parts the reader
+keeps as `unparsed`, where L4 also stops.
+
+**The rules twins** (`build.pl`; ledgers of 26 October 2026, all
+expectations passing again in LE2's example suite of 7 December 2026): **62
+twins, 621 of 621 expectations pass** (283 from the files' own
+`#EVAL`/`#ASSERT`, 338 from variants), in 45 twins that have expectations;
+47 more are pending in 8 twins, each waiting for a residue block. Source
+elements: 1,236 encoded, 383 approximated, 159 residue (67 definitions, 49
+tests whose expression or answer has no LE form, and 43 contracts, which the
+contracts twins translate).
+
+**The contracts** (`l4_contracts_build.pl`, `runs/contracts/gate.txt`, 24
+November 2026). Each scenario is run by LPS2 and its final state compared
+with L4's result for the trace: fulfilled, the breach (who, why, which
+deadline), or the obligations still open; an open obligation's deadline is
+checked by asking L4 again, with the clock read on the twin's deadline (the
+obligation must still be open) and just after it (it must not). **95 traces
+in 16 files: 87 agree with L4, 0 differ, 8 not translated.** The history
+views: **235 expectations pass, 0 fail** (again in LE2's example suite of 7
+December 2026).
+
+## What is not translated
+
+- In the rules: a function passed as a value, a record built inside a rule,
+  text functions (`CONCAT`, `TOSTRING`, `AS STRING`), conversions
+  (`TONUMBER`, `TODATE`), `sqrt`, `TRUNC` with a precision, a list built with
+  `FOLLOWED BY`, JSON and web builtins (`FETCH`, `POST`, `ENV`). Each is a
+  residue block with the source lines, never dropped; the tests that need it
+  are pending.
+- In the contracts, 8 traces (`refused/2` of `contract_twin/3`, each kept as
+  an empty scenario with its reason):
+  - 4, in `ceo_performance_award` (lines 702, 736, 739) and
+    `ny_environmental_7_3` (line 119): "a function applied to fewer or more
+    inputs than it takes". The function is one that L4's `daydate` library
+    defines several times with different numbers of inputs (`Date` with one
+    input or three; `March` as the number 3 or as a function of a day and a
+    year). `index_item/1` keeps one definition per name, the last one read,
+    so a call with the other number of inputs is refused.
+  - 3, in `ceo_performance_award` (lines 705, 710, 714): a field of a value
+    that is known only while the contract runs
+    (`field_of_unknown('Six Month Avg Market Cap')`).
+  - 1, in `ceo_performance_award` (line 731): a list taken apart with
+    `FOLLOWED BY` in an action's pattern.
+- `RAND` and `ROR` are translated, but not one inside the other.
+- A program in several files (the WebAssembly evaluator takes one file).
+- L4 syntax later than commit `5e082cf`.
+
+## Licences
+
+The translator is Apache-2.0 (this repository's `LICENSE`). Five files here
+are copied or adapted from `smucclaw/l4-ide` at commit `5e082cf` (Copyright
+2025 Singapore Management University, Apache License 2.0):
+`step0/promissory_note_traces.l4` (after its three-line heading, its lines 4
+to 328 are L4's `jl4/examples/legal/promissory-note.l4`, unchanged; the rest
+was written here), `spike/rules.l4`, `spike/sale.l4` and `spike/l4run.mjs`
+([`spike/NOTICE.txt`](spike/NOTICE.txt) says where each comes from and what
+was changed), and the function `load` of `l4_oracle.mjs` (its heading says
+so). `l4_lex.pl` and `l4_reader.pl` are new Prolog code that follows the
+order of L4's `Lexer.hs` and `Parser.hs`. The L4 files under `sources/` in
+the published twins are unchanged copies, each with L4's `LICENSE` and a
+`NOTICE.txt`; the exception is `examples/migration/l4/refund/`, whose
+`refund.l4` was written for the user guide. L4's evaluator in `oracle/` is
+fetched, not committed.
+
+## History
+
+- **Step 0** (September 2026) wrote L4's promissory note both ways by hand
+  and decided that contracts go into LE for LPS by default
+  ([`step0/README.md`](step0/README.md)).
+- **Step 1** built the reader and the oracle, and the reader gate above.
+  Two things were found on the way, both in L4's own tools as they were in
+  that release (April 2026; a later L4 may differ): L4's parser takes time
+  exponential in the depth of brackets (it tries a bracketed expression as
+  the start of a field access, `x's f`, and reads it again from the start
+  when that fails; a file with a bracket around every subexpression did not
+  finish in a minute, so the printer writes brackets only where they are
+  needed); and the WebAssembly build of the evaluator runs one file only
+  (its store of project files is empty, so an `IMPORT` of another file of the
+  program fails there, while the libraries it ships can be imported).
+- **Step 2**, the rules (`l4_twin.pl`, `build.pl`). The first route for
+  contracts was a hook, `l4_contracts:contract_items(ctx(Model, Options,
+  Symbols), Items, Tests, Ledger)`, called by `twin_migration/3` when it
+  exists; step 3 took another route (its own documents, `l4_contracts.pl`),
+  so the rules twins record each `DEONTIC` definition as residue.
+- **Step 3**, the contracts (`l4_contracts.pl`, `l4_history.pl`,
+  `l4_contracts_build.pl`); the draft library of `lib_draft/` was not moved
+  to LE2.
+- **Step 4** (29 September 2026): File ▸ Open (`l4_import.pl`), the users'
+  documentation, and a role-play review written from the point of view of an
+  L4 developer (not published, and not a review by the makers of L4). The six
+  rules twins added by the review are the rules of the files that also have
+  contracts. 62 twins, 621 of 621 expectations.
+- **Found on the way, in LE2:** `le_writer.pl` wrote a variable first met
+  inside a `prolog` goal as `the <name>`, which LE reads as one already met,
+  so a goal taking a list apart bound nothing; such a variable is now written
+  as an id (`prolog (the list=[T|L])`).
+- 1 October 2026: the New York environmental regulation's contracts twin
+  was withdrawn from LPS2's examples (`unpublished/1` in `corpus.pl`).
+- 24 November 2026: the translator moved, open source, from the private
+  lpsPlus repository to LE2's `migration/l4/`.
+- 8 December 2026: `examples/migration/l4/refund/`, the example of the user
+  guide, written with `import_l4/3`. Its ledger's "Source" and "Source
+  licence" lines were corrected by hand, because the translator writes
+  `smucclaw/l4-ide` and Singapore Management University for every source.
