@@ -1,0 +1,16 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Belastingdienst Vermogensgegevens
+rules:
+- dtype: Decimal
+  kind: input
+  name: vermogensgegevens_vermogen
+- dtype: Decimal
+  kind: derived
+  name: belastingdienst_vermogen_vermogen
+  source: belastingdienst_vermogen, article 47
+  versions:
+  - effective_from: 2020-01-01
+    formula: vermogensgegevens_vermogen

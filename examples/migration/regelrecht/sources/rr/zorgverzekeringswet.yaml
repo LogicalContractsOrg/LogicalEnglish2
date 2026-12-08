@@ -1,0 +1,27 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: zorgverzekeringswet
+rules:
+- dtype: Text
+  kind: input
+  name: polis_status
+- dtype: Judgment
+  kind: input
+  name: verdragsinschrijving
+- dtype: Judgment
+  kind: derived
+  name: is_verzekerd
+  source: zorgverzekeringswet, article 2
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((polis_status == "ACTIEF" or polis_status == "GESCHORST_MET_TERUGWERKENDE_KRACHT")
+      or (verdragsinschrijving == true))
+- dtype: Text
+  kind: derived
+  name: zorgverzekeringswet_wet_naam
+  source: zorgverzekeringswet, article 128
+  versions:
+  - effective_from: 1900-01-01
+    formula: '"Zorgverzekeringswet"'

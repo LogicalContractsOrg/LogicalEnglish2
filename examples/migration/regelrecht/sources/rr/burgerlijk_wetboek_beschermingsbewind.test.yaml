@@ -1,0 +1,62 @@
+- input: {}
+  name: Bewindvoerder heeft actief volledig bewind voor rechthebbende
+  output:
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties: true
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Bewindvoerder met meerdere rechthebbenden
+  output:
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties: true
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Persoon is geen bewindvoerder - geen registraties
+  output:
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden: false
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Bewind met toekomstige einddatum is nog actief
+  output:
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties: true
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Gedeeltelijk bewind - beperkt tot specifieke goederen
+  output:
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties: true
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Combinatie van actief en beeindigd bewind
+  output:
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties: true
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Bewindvoerder krijgt volledige rechten voor financiele zaken (Art. 1:441 BW)
+  output:
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties: true
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Bewind ingegaan voor peildatum is actief
+  output:
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties: true
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Bewind met einddatum na peildatum is nog actief
+  output:
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties: true
+    rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01

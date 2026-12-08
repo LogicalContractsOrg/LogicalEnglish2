@@ -1,0 +1,221 @@
+% participatiewet_aio — a twin of the RegelRecht law participatiewet/aio (valid from 2026-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_participatiewet_aio includes these resources:
+    "algemene_ouderdomswet_2024-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the verzekerde jaren is *a number*; scenario element.
+    the wet inkomstenbelasting partner inkomen is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the woonperiodes is *a number*; scenario element.
+    the participatiewet aio maanden per jaar is *a number*.
+    the norm alleenstaand is *a number*.
+    the participatiewet aio norm gehuwden is *a number*.
+    the participatiewet aio vermogensgrens alleenstaand is *a number*.
+    the vermogensgrens gehuwden is *a number*.
+    the rule participatiewet aio voldoet aan voorwaarden holds.
+    the rule participatiewet aio is gerechtigd holds.
+    the sociaal minimum is *a number*.
+    the totaal inkomen is *a number*.
+    the aio aanvulling is *a number*.
+    the referentiedatum is *a date*.
+
+the knowledge base rr_participatiewet_aio includes:
+
+
+% AIO-aanvulling — rr:participatiewet/aio
+the text of "participatiewet/aio, article 47a" is at "sources/rr/participatiewet/aio.yaml".
+
+the text of "participatiewet/aio, what it passes to a law it reads" is at "sources/rr/participatiewet/aio.yaml".
+
+rule participatiewet_aio_maanden_per_jaar with provenance "participatiewet/aio, article 47a":
+the participatiewet aio maanden per jaar is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 12.
+
+rule norm_alleenstaand with provenance "participatiewet/aio, article 47a":
+the norm alleenstaand is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 121306.
+
+rule participatiewet_aio_norm_gehuwden with provenance "participatiewet/aio, article 47a":
+the participatiewet aio norm gehuwden is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 164254.
+
+rule participatiewet_aio_vermogensgrens_alleenstaand with provenance "participatiewet/aio, article 47a":
+the participatiewet aio vermogensgrens alleenstaand is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 800000.
+
+rule vermogensgrens_gehuwden with provenance "participatiewet/aio, article 47a":
+the vermogensgrens gehuwden is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 1600000.
+
+rule participatiewet_aio_voldoet_aan_voorwaarden_1 with provenance "participatiewet/aio, article 47a":
+the rule participatiewet aio voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
+    and N >= M
+    and it is not the case that the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting vermogen is a number K
+    and the participatiewet aio vermogensgrens alleenstaand is a number P
+    and K < P.
+
+rule participatiewet_aio_voldoet_aan_voorwaarden_2 with provenance "participatiewet/aio, article 47a":
+the rule participatiewet aio voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
+    and N >= M
+    and the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting vermogen is a number K
+    and the vermogensgrens gehuwden is a number P
+    and K < P.
+
+rule participatiewet_aio_is_gerechtigd with provenance "participatiewet/aio, article 47a":
+the rule participatiewet aio is gerechtigd holds if
+    the calculation date is a date D
+    and 2026-01-01 <= D.
+
+rule sociaal_minimum with provenance "participatiewet/aio, article 47a":
+the sociaal minimum is a number if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the rule wet brp heeft partner holds
+        and the participatiewet aio norm gehuwden is the number
+        otherwise the norm alleenstaand is the number.
+
+rule totaal_inkomen with provenance "participatiewet/aio, article 47a":
+the totaal inkomen is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the pensioenbedrag is a number M
+    and the wet inkomstenbelasting inkomen is a number K
+    and the participatiewet aio maanden per jaar is a number P
+    and N = M + K / P.
+
+rule aio_aanvulling with provenance "participatiewet/aio, article 47a":
+the aio aanvulling is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the sociaal minimum is a number M
+    and the totaal inkomen is a number K
+    and a number P = M - K
+    and the maximum of P and 0 is N.
+
+rule referentiedatum with provenance "participatiewet/aio, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the calculation date is the date.
+
+scenario Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig is, as stated in "sources/rr/participatiewet/aio.test.yaml" at case 1:
+    the calculation date is 2026-03-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1958-02-15.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    the woonperiodes is 50.
+    q_participatiewet_aio_is_gerechtigd expects answers ["the rule participatiewet aio is gerechtigd holds"].
+    q_participatiewet_aio_voldoet_aan_voorwaarden expects answers ["the rule participatiewet aio voldoet aan voorwaarden holds"].
+    q_sociaal_minimum expects answers ["the sociaal minimum is 121306"].
+
+query q_participatiewet_aio_is_gerechtigd is:
+    the rule participatiewet aio is gerechtigd holds.
+
+query q_participatiewet_aio_voldoet_aan_voorwaarden is:
+    the rule participatiewet aio voldoet aan voorwaarden holds.
+
+query q_sociaal_minimum is:
+    the sociaal minimum is which number.
+

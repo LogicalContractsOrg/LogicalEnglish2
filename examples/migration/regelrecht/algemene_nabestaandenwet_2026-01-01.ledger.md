@@ -1,0 +1,100 @@
+# Migration ledger: rr_algemene_nabestaandenwet
+
+Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/algemene_nabestaandenwet.yaml
+Translator: LE2 migration/regelrecht
+Date: 2026-12-08
+Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
+
+## Summary
+
+| Verdict | Source elements |
+|---|---|
+| encoded | 58 |
+| approximated | 0 |
+| residue | 1 |
+| **total** | 59 |
+
+Fidelity: **5 of 5** source test expectation(s) reproduced (100%).
+
+**10 further expectation(s) are pending** (waits for residue r1): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+
+A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
+
+## Source elements
+
+| Source element | Kind | Verdict | Mapping | In the program | Note |
+|---|---|---|---|---|---|
+| rr:algemene_nabestaandenwet#adres | input | encoded | input -> a fact the scenario states | rs_adres |  |
+| rr:algemene_nabestaandenwet#adres_huisnummer | input | encoded | input -> a fact the scenario states | rs_adres_huisnummer |  |
+| rr:algemene_nabestaandenwet#adres_postcode | input | encoded | input -> a fact the scenario states | rs_adres_postcode |  |
+| rr:algemene_nabestaandenwet#adres_straat | input | encoded | input -> a fact the scenario states | rs_adres_straat |  |
+| rr:algemene_nabestaandenwet#adres_type | input | encoded | input -> a fact the scenario states | rs_adres_type |  |
+| rr:algemene_nabestaandenwet#adres_woonplaats | input | encoded | input -> a fact the scenario states | rs_adres_woonplaats |  |
+| rr:algemene_nabestaandenwet#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
+| rr:algemene_nabestaandenwet#ao_percentage | input | encoded | input -> a fact the scenario states | rs_ao_percentage |  |
+| rr:algemene_nabestaandenwet#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
+| rr:algemene_nabestaandenwet#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
+| rr:algemene_nabestaandenwet#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
+| rr:algemene_nabestaandenwet#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
+| rr:algemene_nabestaandenwet#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
+| rr:algemene_nabestaandenwet#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
+| rr:algemene_nabestaandenwet#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
+| rr:algemene_nabestaandenwet#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
+| rr:algemene_nabestaandenwet#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
+| rr:algemene_nabestaandenwet#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
+| rr:algemene_nabestaandenwet#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
+| rr:algemene_nabestaandenwet#overlijdensdatum_partner | input | encoded | input -> a fact the scenario states | rs_overlijdensdatum_partner |  |
+| rr:algemene_nabestaandenwet#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
+| rr:algemene_nabestaandenwet#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
+| rr:algemene_nabestaandenwet#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
+| rr:algemene_nabestaandenwet#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
+| rr:algemene_nabestaandenwet#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
+| rr:algemene_nabestaandenwet#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
+| rr:algemene_nabestaandenwet#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
+| rr:algemene_nabestaandenwet#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
+| rr:algemene_nabestaandenwet#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_partner_resultaat_overige_werkzaamheden |  |
+| rr:algemene_nabestaandenwet#partner_schulden | input | encoded | input -> a fact the scenario states | rs_partner_schulden |  |
+| rr:algemene_nabestaandenwet#partner_spaargeld | input | encoded | input -> a fact the scenario states | rs_partner_spaargeld |  |
+| rr:algemene_nabestaandenwet#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_partner_uitkeringen_en_pensioenen |  |
+| rr:algemene_nabestaandenwet#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_partner_vervreemdingsvoordelen |  |
+| rr:algemene_nabestaandenwet#partner_verzekerd | input | encoded | input -> a fact the scenario states | rs_partner_verzekerd |  |
+| rr:algemene_nabestaandenwet#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
+| rr:algemene_nabestaandenwet#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
+| rr:algemene_nabestaandenwet#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
+| rr:algemene_nabestaandenwet#reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_reguliere_voordelen |  |
+| rr:algemene_nabestaandenwet#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_resultaat_overige_werkzaamheden |  |
+| rr:algemene_nabestaandenwet#schulden | input | encoded | input -> a fact the scenario states | rs_schulden |  |
+| rr:algemene_nabestaandenwet#spaargeld | input | encoded | input -> a fact the scenario states | rs_spaargeld |  |
+| rr:algemene_nabestaandenwet#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_uitkeringen_en_pensioenen |  |
+| rr:algemene_nabestaandenwet#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_vervreemdingsvoordelen |  |
+| rr:algemene_nabestaandenwet#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
+| rr:algemene_nabestaandenwet#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
+| rr:algemene_nabestaandenwet#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
+| rr:algemene_nabestaandenwet#wet_inkomstenbelasting_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen |  |
+| rr:algemene_nabestaandenwet#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
+| rr:algemene_nabestaandenwet#ao_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_ao_drempel |  |
+| rr:algemene_nabestaandenwet#bruto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bruto_uitkering |  |
+| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_maanden_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_nabestaandenwet_maanden_per_jaar |  |
+| rr:algemene_nabestaandenwet#vrijlating_maandelijks | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vrijlating_maandelijks |  |
+| rr:algemene_nabestaandenwet#heeft_kind_onder_18 | derived | residue | residue block r1 with the rule's YAML | rs_heeft_kind_onder_18 |  |
+| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_algemene_nabestaandenwet_voldoet_aan_voorwaarden |  |
+| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_algemene_nabestaandenwet_is_gerechtigd |  |
+| rr:algemene_nabestaandenwet#bruto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bruto_uitkering |  |
+| rr:algemene_nabestaandenwet#inkomenskorting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomenskorting |  |
+| rr:algemene_nabestaandenwet#netto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_netto_uitkering |  |
+| rr:algemene_nabestaandenwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
+
+## Residue
+
+- **rr:algemene_nabestaandenwet#heeft_kind_onder_18** (derived) — residue block r1 with the rule's YAML; in the program: rs_heeft_kind_onder_18. 
+
+## Source tests
+
+| Source test | Query | Result | Detail |
+|---|---|---|---|
+| Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_inkomenskorting | pass |  |
+| Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_netto_uitkering | pass |  |
+| Nabestaande_met_arbeidsongeschiktheid_45__of_meer | q_netto_uitkering | pass |  |
+| Nabestaande_met_inkomen_boven_vrijlating | q_inkomenskorting | pass |  |
+| Nabestaande_met_inkomen_boven_vrijlating | q_netto_uitkering | pass |  |
+

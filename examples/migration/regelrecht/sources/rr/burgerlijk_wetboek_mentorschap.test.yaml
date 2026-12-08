@@ -1,0 +1,28 @@
+- input: {}
+  name: Mentor heeft actief mentorschap
+  output:
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_heeft_delegaties: true
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Mentor met meerdere betrokkenen
+  output:
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_heeft_delegaties: true
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Mentor met mix van actief en beeindigd mentorschap
+  output:
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_heeft_delegaties: true
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Mentorschap met einddatum in de toekomst is nog actief
+  output:
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_heeft_delegaties: true
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01

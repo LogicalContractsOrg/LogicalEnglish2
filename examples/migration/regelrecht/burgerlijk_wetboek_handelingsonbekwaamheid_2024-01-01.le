@@ -1,0 +1,263 @@
+% burgerlijk_wetboek_handelingsonbekwaamheid — a twin of the RegelRecht law burgerlijk_wetboek_handelingsonbekwaamheid (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the burgerlijk wetboek handelingsonbekwaamheid actieve curatele is *a number*.
+    the case is onder curatele.
+    the case is handelingsonbekwaam.
+    the curator bsn is *a text*.
+    the burgerlijk wetboek handelingsonbekwaamheid base permissions is *a number*.
+    the rule burgerlijk wetboek handelingsonbekwaamheid heeft delegaties holds.
+    the burgerlijk wetboek handelingsonbekwaamheid subject ids is *a number*.
+    the burgerlijk wetboek handelingsonbekwaamheid subject names is *a number*.
+    the burgerlijk wetboek handelingsonbekwaamheid subject types is *a number*.
+    the burgerlijk wetboek handelingsonbekwaamheid delegation types is *a number*.
+    the burgerlijk wetboek handelingsonbekwaamheid permissions is *a number*.
+    the burgerlijk wetboek handelingsonbekwaamheid valid from dates is *a number*.
+    the burgerlijk wetboek handelingsonbekwaamheid valid until dates is *a number*.
+
+the knowledge base rr_burgerlijk_wetboek_handelingsonbekwaamheid includes:
+
+
+% Bepalen handelingsonbekwaamheid volwassenen — rr:burgerlijk_wetboek_handelingsonbekwaamheid
+the text of "burgerlijk_wetboek_handelingsonbekwaamheid, article 381" is at "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.yaml".
+
+% RESIDUE r1 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_actieve_curatele
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek handelingsonbekwaamheid actieve curatele is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_handelingsonbekwaamheid_actieve_curatele
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the case is onder curatele.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: is_onder_curatele
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r2 END
+
+rule is_handelingsonbekwaam with provenance "burgerlijk_wetboek_handelingsonbekwaamheid, article 381":
+the case is handelingsonbekwaam if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is onder curatele.
+
+% RESIDUE r3 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#curator_bsn
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the curator bsn is *a text*.
+%   RuleSpec:
+%   | dtype: Text
+%   | kind: derived
+%   | name: curator_bsn
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r3 END
+
+% RESIDUE r4 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_base_permissions
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek handelingsonbekwaamheid base permissions is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_handelingsonbekwaamheid_base_permissions
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_expression_untranslated(0)
+%   | 
+% RESIDUE r4 END
+
+rule burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties with provenance "burgerlijk_wetboek_handelingsonbekwaamheid, article 381":
+the rule burgerlijk wetboek handelingsonbekwaamheid heeft delegaties holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D.
+
+% RESIDUE r5 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_subject_ids
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek handelingsonbekwaamheid subject ids is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_handelingsonbekwaamheid_subject_ids
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r5 END
+
+% RESIDUE r6 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_subject_names
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek handelingsonbekwaamheid subject names is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_handelingsonbekwaamheid_subject_names
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r6 END
+
+% RESIDUE r7 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_subject_types
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek handelingsonbekwaamheid subject types is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_handelingsonbekwaamheid_subject_types
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r7 END
+
+% RESIDUE r8 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_delegation_types
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek handelingsonbekwaamheid delegation types is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_handelingsonbekwaamheid_delegation_types
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r8 END
+
+% RESIDUE r9 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_permissions
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek handelingsonbekwaamheid permissions is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_handelingsonbekwaamheid_permissions
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r9 END
+
+% RESIDUE r10 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_valid_from_dates
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek handelingsonbekwaamheid valid from dates is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_handelingsonbekwaamheid_valid_from_dates
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r10 END
+
+% RESIDUE r11 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_valid_until_dates
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek handelingsonbekwaamheid valid until dates is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_handelingsonbekwaamheid_valid_until_dates
+%   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r11 END
+
+scenario Persoon_onder_curatele_is_handelingsonbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r2:
+    % q_is_handelingsonbekwaam expects answers ["the case is handelingsonbekwaam"].
+    % pending — waits for residue r2:
+    % q_is_onder_curatele expects answers ["the case is onder curatele"].
+
+scenario Persoon_zonder_curatele_is_handelingsbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r2:
+    % q_is_handelingsonbekwaam expects answers [].
+    % pending — waits for residue r2:
+    % q_is_onder_curatele expects answers [].
+
+scenario Beeindigde_curatele___persoon_is_weer_handelingsbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r2:
+    % q_is_handelingsonbekwaam expects answers [].
+    % pending — waits for residue r2:
+    % q_is_onder_curatele expects answers [].
+
+scenario Curatele_met_einddatum_in_verleden___persoon_is_weer_handelingsbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r2:
+    % q_is_handelingsonbekwaam expects answers [].
+    % pending — waits for residue r2:
+    % q_is_onder_curatele expects answers [].
+
+scenario Curatele_met_toekomstige_einddatum___nog_handelingsonbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 5:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r2:
+    % q_is_handelingsonbekwaam expects answers ["the case is handelingsonbekwaam"].
+    % pending — waits for residue r2:
+    % q_is_onder_curatele expects answers ["the case is onder curatele"].
+
+scenario Handelingsonbekwame_heeft_SELF_delegatie_met_alleen_leesrecht is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 6:
+    the calculation date is 2025-03-01.
+    q_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties expects answers ["the rule burgerlijk wetboek handelingsonbekwaamheid heeft delegaties holds"].
+
+scenario Handelingsbekwame_heeft_SELF_delegatie_met_volledige_rechten is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 7:
+    the calculation date is 2025-03-01.
+    q_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties expects answers ["the rule burgerlijk wetboek handelingsonbekwaamheid heeft delegaties holds"].
+
+query q_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties is:
+    the rule burgerlijk wetboek handelingsonbekwaamheid heeft delegaties holds.
+
+query q_is_handelingsonbekwaam is:
+    the case is handelingsonbekwaam.
+
+query q_is_onder_curatele is:
+    the case is onder curatele.
+

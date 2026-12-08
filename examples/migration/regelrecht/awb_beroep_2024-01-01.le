@@ -1,0 +1,159 @@
+% awb_beroep — a twin of the RegelRecht law awb/beroep (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the jurisdictie rechtbank is *a text*; scenario element.
+    the wet beroepstermijn weken is *a text*; scenario element.
+    the wet competent court is *a text*; scenario element.
+    the wet decision type is *a text*; scenario element.
+    the wet legal character is *a text*; scenario element.
+    the wet name is *a text*; scenario element.
+    the wet voorbereidingsprocedure is *a text*; scenario element.
+    the default court is *a text*.
+    the default court type is *a text*.
+    the default termijn beroep weken is *a number*.
+    the type rechter is *a text*.
+    the bevoegde rechtbank is *a text*.
+    the rule beroep mogelijk holds.
+    the awb beroep reden niet mogelijk is *a text*.
+    the beroepstermijn is *a number*.
+    the rule direct beroep holds.
+    the reden direct beroep is *a text*.
+
+the knowledge base rr_awb_beroep includes:
+
+
+% Algemene wet bestuursrecht - Beroepmogelijkheid en Termijnen — rr:awb/beroep
+the text of "awb/beroep, article 8:1" is at "sources/rr/awb/beroep.yaml".
+
+rule default_court with provenance "awb/beroep, article 8:1":
+the default court is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "RECHTBANK_DEN_HAAG".
+
+rule default_court_type with provenance "awb/beroep, article 8:1":
+the default court type is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "RECHTBANK".
+
+rule default_termijn_beroep_weken with provenance "awb/beroep, article 8:1":
+the default termijn beroep weken is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 6.
+
+rule type_rechter with provenance "awb/beroep, article 8:1":
+the type rechter is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the wet name is a second text
+        and the second text is equal to "wet_studiefinanciering"
+        and the text is equal to "CENTRALE_RAAD_VAN_BEROEP"
+        otherwise the wet name is a third text
+        and the third text is equal to "wet_inkomstenbelasting"
+        and the text is equal to "GERECHTSHOF"
+        otherwise the wet name is a fourth text
+        and the fourth text is equal to "vreemdelingenwet"
+        and the default court type is the text
+        otherwise the wet name is a fifth text
+        and the fifth text is equal to "wet_marktordening_gezondheidszorg"
+        and the text is equal to "COLLEGE_VAN_BEROEP_BEDRIJFSLEVEN"
+        otherwise the default court type is the text.
+
+rule bevoegde_rechtbank with provenance "awb/beroep, article 8:1":
+the bevoegde rechtbank is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type rechter is a second text
+        and the second text is equal to "RECHTBANK"
+        and the adres is a third text
+        and the jurisdictie rechtbank is the text
+        otherwise the type rechter is a second text
+        and the second text is equal to "RECHTBANK"
+        and the default court is the text
+        otherwise the wet competent court is the text.
+
+% RESIDUE r1 BEGIN: rr:awb/beroep#beroep_mogelijk
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the rule beroep mogelijk holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: beroep_mogelijk
+%   | source: awb/beroep, article 8:1
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:awb/beroep#awb_beroep_reden_niet_mogelijk
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the awb beroep reden niet mogelijk is *a text*.
+%   RuleSpec:
+%   | dtype: Text
+%   | kind: derived
+%   | name: awb_beroep_reden_niet_mogelijk
+%   | source: awb/beroep, article 8:1
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r2 END
+
+rule beroepstermijn with provenance "awb/beroep, article 8:1":
+the beroepstermijn is a number if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the wet beroepstermijn weken is a text
+        and the wet beroepstermijn weken is the number
+        otherwise the default termijn beroep weken is the number.
+
+rule direct_beroep with provenance "awb/beroep, article 8:1":
+the rule direct beroep holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the wet voorbereidingsprocedure is a text
+    and the text is equal to "UITGEBREID".
+
+rule reden_direct_beroep with provenance "awb/beroep, article 8:1":
+the reden direct beroep is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the wet voorbereidingsprocedure is a second text
+    and the second text is equal to "UITGEBREID"
+    and the text is equal to "besluit is voorbereid met uitgebreide procedure".
+
+scenario Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar is, as stated in "sources/rr/awb/beroep.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the jurisdictie rechtbank is "RECHTBANK_DEN_HAAG".
+    the wet decision type is "TOEKENNING".
+    the wet legal character is "BESCHIKKING".
+    the wet name is "participatiewet".
+    the wet voorbereidingsprocedure is "REGULIER".
+    % pending — waits for residue r1:
+    % q_beroep_mogelijk expects answers ["the rule beroep mogelijk holds"].
+    q_beroepstermijn expects answers ["the beroepstermijn is 6"].
+
+query q_beroep_mogelijk is:
+    the rule beroep mogelijk holds.
+
+query q_beroepstermijn is:
+    the beroepstermijn is which number.
+

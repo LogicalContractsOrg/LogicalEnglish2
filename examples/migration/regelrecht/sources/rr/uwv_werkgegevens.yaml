@@ -1,0 +1,56 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: UWV Werkgegevens
+rules:
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_arbeidsverleden_jaren
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_gemiddeld_uren_per_week
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_gewerkte_weken_36
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_huidige_uren_per_week
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_jaarloon
+- dtype: Decimal
+  kind: derived
+  name: gemiddeld_uren_per_week
+  source: uwv_werkgegevens, article 54
+  versions:
+  - effective_from: 2020-01-01
+    formula: werkgegevens_gemiddeld_uren_per_week
+- dtype: Decimal
+  kind: derived
+  name: huidige_uren_per_week
+  source: uwv_werkgegevens, article 54
+  versions:
+  - effective_from: 2020-01-01
+    formula: werkgegevens_huidige_uren_per_week
+- dtype: Decimal
+  kind: derived
+  name: gewerkte_weken_36
+  source: uwv_werkgegevens, article 54
+  versions:
+  - effective_from: 2020-01-01
+    formula: werkgegevens_gewerkte_weken_36
+- dtype: Decimal
+  kind: derived
+  name: arbeidsverleden_jaren
+  source: uwv_werkgegevens, article 54
+  versions:
+  - effective_from: 2020-01-01
+    formula: werkgegevens_arbeidsverleden_jaren
+- dtype: Decimal
+  kind: derived
+  name: jaarloon
+  source: uwv_werkgegevens, article 54
+  versions:
+  - effective_from: 2020-01-01
+    formula: werkgegevens_jaarloon

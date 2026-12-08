@@ -1,0 +1,83 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Verordening Precariobelasting Rotterdam 2024
+rules:
+- dtype: Judgment
+  kind: input
+  name: heeft_actieve_vergunning
+- dtype: Judgment
+  kind: input
+  name: heeft_terras
+- dtype: Judgment
+  kind: input
+  name: is_openbare_weg
+- dtype: Decimal
+  kind: input
+  name: organisatie_gegevens_aantal_werknemers
+- dtype: Date
+  kind: input
+  name: organisatie_gegevens_datum_aanvang
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_rechtsvorm
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_status
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_vestigingsadres
+- dtype: Decimal
+  kind: input
+  name: vergunde_oppervlakte
+- dtype: Decimal
+  kind: derived
+  name: precario_tarief_per_m2
+  source: verordening_precariobelasting, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 3610
+- dtype: Decimal
+  kind: derived
+  name: vrijstellingsdrempel_m2
+  source: verordening_precariobelasting, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 50
+- dtype: Judgment
+  kind: derived
+  name: verordening_precariobelasting_voldoet_aan_voorwaarden
+  source: verordening_precariobelasting, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((heeft_terras == true) and (is_openbare_weg == true) and (heeft_actieve_vergunning
+      == true))
+- dtype: Judgment
+  kind: derived
+  name: is_belastingplichtig
+  source: verordening_precariobelasting, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: verordening_precariobelasting_voldoet_aan_voorwaarden
+- dtype: Decimal
+  kind: derived
+  name: tarief_per_m2
+  source: verordening_precariobelasting, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: precario_tarief_per_m2
+- dtype: Decimal
+  kind: derived
+  name: heffingsmaatstaf_m2
+  source: verordening_precariobelasting, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: max((vergunde_oppervlakte - vrijstellingsdrempel_m2), 0)
+- dtype: Decimal
+  kind: derived
+  name: belasting_per_jaar
+  source: verordening_precariobelasting, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: (heffingsmaatstaf_m2 * precario_tarief_per_m2)

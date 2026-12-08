@@ -1,0 +1,616 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Inkomstenbelasting
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Decimal
+  kind: input
+  name: algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Text
+  kind: input
+  name: bsn
+- dtype: Decimal
+  kind: input
+  name: buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Judgment
+  kind: input
+  name: heeft_kinderen_onder_12
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Decimal
+  kind: input
+  name: levensverwachting_65
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_beleggingen
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Decimal
+  kind: input
+  name: partner_buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: partner_eigen_woning
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Decimal
+  kind: input
+  name: partner_loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: partner_onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: partner_resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: partner_schulden
+- dtype: Decimal
+  kind: input
+  name: partner_spaargeld
+- dtype: Decimal
+  kind: input
+  name: partner_uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: partner_vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: partner_winst_uit_onderneming
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: persoonsgebonden_aftrek
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: verwachting_65
+- dtype: Judgment
+  kind: input
+  name: wet_brp_heeft_partner
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Decimal
+  kind: derived
+  name: algemene_heffingskorting_afbouw
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.06578
+- dtype: Decimal
+  kind: derived
+  name: algemene_heffingskorting_afbouw_aow
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.03427
+- dtype: Decimal
+  kind: derived
+  name: algemene_heffingskorting_afbouw_start
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 2466800
+- dtype: Decimal
+  kind: derived
+  name: algemene_heffingskorting_max
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 310400
+- dtype: Decimal
+  kind: derived
+  name: algemene_heffingskorting_max_aow
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 165800
+- dtype: Decimal
+  kind: derived
+  name: algemene_heffingskorting_nulpunt
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 7243000
+- dtype: Decimal
+  kind: derived
+  name: arbeidskorting_afbouw
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.0651
+- dtype: Decimal
+  kind: derived
+  name: arbeidskorting_afbouw_aow
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.034
+- dtype: Decimal
+  kind: derived
+  name: arbeidskorting_afbouw_start
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 4081200
+- dtype: Decimal
+  kind: derived
+  name: arbeidskorting_max
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 446400
+- dtype: Decimal
+  kind: derived
+  name: arbeidskorting_max_aow
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 238500
+- dtype: Decimal
+  kind: derived
+  name: arbeidskorting_nulpunt
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 11932700
+- dtype: Decimal
+  kind: derived
+  name: box1_schijf1_grens
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 7457300
+- dtype: Decimal
+  kind: derived
+  name: box1_tarief1
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.3693
+- dtype: Decimal
+  kind: derived
+  name: box1_tarief1_aow
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.1975
+- dtype: Decimal
+  kind: derived
+  name: box1_tarief2
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.4953
+- dtype: Decimal
+  kind: derived
+  name: box1_tarief2_aow
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.4953
+- dtype: Decimal
+  kind: derived
+  name: box2_schijf1_grens
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 6700000
+- dtype: Decimal
+  kind: derived
+  name: box2_tarief1
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.245
+- dtype: Decimal
+  kind: derived
+  name: box2_tarief2
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.33
+- dtype: Decimal
+  kind: derived
+  name: box3_belastingtarief
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.34
+- dtype: Decimal
+  kind: derived
+  name: box3_forfaitair_rendement
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.06
+- dtype: Decimal
+  kind: derived
+  name: box3_heffingsvrije_voet_alleenstaand
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 5772900
+- dtype: Decimal
+  kind: derived
+  name: box3_heffingsvrije_voet_partners
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 11545800
+- dtype: Decimal
+  kind: derived
+  name: box3_rendement
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.0674
+- dtype: Decimal
+  kind: derived
+  name: inkomensafhankelijke_combinatiekorting_basis
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 88800
+- dtype: Decimal
+  kind: derived
+  name: inkomensafhankelijke_combinatiekorting_max
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 265000
+- dtype: Decimal
+  kind: derived
+  name: inkomensafhankelijke_combinatiekorting_min_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 550300
+- dtype: Decimal
+  kind: derived
+  name: inkomensafhankelijke_combinatiekorting_percentage
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: !!str 0.11213
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_box1_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: (loon_uit_dienstbetrekking + winst_uit_onderneming + uitkeringen_en_pensioenen
+      + resultaat_overige_werkzaamheden + eigen_woning)
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_box2_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: (reguliere_voordelen + vervreemdingsvoordelen)
+- dtype: Decimal
+  kind: derived
+  name: box3_bezittingen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: 'max(((spaargeld + beleggingen + onroerend_goed) - schulden - (if (wet_brp_heeft_partner
+      == true): box3_heffingsvrije_voet_partners else: box3_heffingsvrije_voet_alleenstaand)),
+      0)'
+- dtype: Decimal
+  kind: derived
+  name: box3_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: (box3_bezittingen * box3_forfaitair_rendement)
+- dtype: Decimal
+  kind: derived
+  name: belastbaar_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: (wet_inkomstenbelasting_box1_inkomen + wet_inkomstenbelasting_box2_inkomen
+      + box3_inkomen + (0 - persoonsgebonden_aftrek))
+- dtype: Decimal
+  kind: derived
+  name: box1_inkomen_na_aftrek
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: max((wet_inkomstenbelasting_box1_inkomen - persoonsgebonden_aftrek),
+      0)
+- dtype: Decimal
+  kind: derived
+  name: resterende_aftrek_na_box1
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: max((persoonsgebonden_aftrek - wet_inkomstenbelasting_box1_inkomen),
+      0)
+- dtype: Decimal
+  kind: derived
+  name: box3_inkomen_na_aftrek
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: max((box3_inkomen - resterende_aftrek_na_box1), 0)
+- dtype: Decimal
+  kind: derived
+  name: resterende_aftrek_na_box3
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: max((resterende_aftrek_na_box1 - box3_inkomen), 0)
+- dtype: Decimal
+  kind: derived
+  name: box2_inkomen_na_aftrek
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: max((wet_inkomstenbelasting_box2_inkomen - resterende_aftrek_na_box3),
+      0)
+- dtype: Decimal
+  kind: derived
+  name: is_aow_leeftijd
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: (wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
+- dtype: Decimal
+  kind: derived
+  name: box1_belasting
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(if (is_aow_leeftijd == true): (if (box1_inkomen_na_aftrek <= box1_schijf1_grens):
+      (box1_inkomen_na_aftrek * box1_tarief1_aow) else: ((box1_schijf1_grens * box1_tarief1_aow)
+      + ((box1_inkomen_na_aftrek - box1_schijf1_grens) * box1_tarief2_aow))) else:
+      (if (box1_inkomen_na_aftrek <= box1_schijf1_grens): (box1_inkomen_na_aftrek
+      * box1_tarief1) else: ((box1_schijf1_grens * box1_tarief1) + ((box1_inkomen_na_aftrek
+      - box1_schijf1_grens) * box1_tarief2))))'
+- dtype: Decimal
+  kind: derived
+  name: box2_belasting
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(if (box2_inkomen_na_aftrek <= box2_schijf1_grens): (box2_inkomen_na_aftrek
+      * box2_tarief1) else: ((box2_schijf1_grens * box2_tarief1) + ((box2_inkomen_na_aftrek
+      - box2_schijf1_grens) * box2_tarief2)))'
+- dtype: Decimal
+  kind: derived
+  name: box3_belasting
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: (box3_inkomen_na_aftrek * box3_belastingtarief)
+- dtype: Decimal
+  kind: derived
+  name: algemene_heffingskorting
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(if (is_aow_leeftijd == true): max((algemene_heffingskorting_max_aow
+      - (if (wet_inkomstenbelasting_box1_inkomen > algemene_heffingskorting_afbouw_start):
+      (min((wet_inkomstenbelasting_box1_inkomen - algemene_heffingskorting_afbouw_start),
+      (algemene_heffingskorting_nulpunt - algemene_heffingskorting_afbouw_start))
+      * algemene_heffingskorting_afbouw_aow) else: 0)), 0) else: max((algemene_heffingskorting_max
+      - (if (wet_inkomstenbelasting_box1_inkomen > algemene_heffingskorting_afbouw_start):
+      (min((wet_inkomstenbelasting_box1_inkomen - algemene_heffingskorting_afbouw_start),
+      (algemene_heffingskorting_nulpunt - algemene_heffingskorting_afbouw_start))
+      * algemene_heffingskorting_afbouw) else: 0)), 0))'
+- dtype: Decimal
+  kind: derived
+  name: arbeidskorting
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(if (is_aow_leeftijd == true): max((arbeidskorting_max_aow - (if (loon_uit_dienstbetrekking
+      > arbeidskorting_afbouw_start): (min((loon_uit_dienstbetrekking - arbeidskorting_afbouw_start),
+      (arbeidskorting_nulpunt - arbeidskorting_afbouw_start)) * arbeidskorting_afbouw_aow)
+      else: 0)), 0) else: max((arbeidskorting_max - (if (loon_uit_dienstbetrekking
+      > arbeidskorting_afbouw_start): (min((loon_uit_dienstbetrekking - arbeidskorting_afbouw_start),
+      (arbeidskorting_nulpunt - arbeidskorting_afbouw_start)) * arbeidskorting_afbouw)
+      else: 0)), 0))'
+- dtype: Decimal
+  kind: derived
+  name: inkomensafhankelijke_combinatiekorting
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(if ((heeft_kinderen_onder_12 == true) and (loon_uit_dienstbetrekking
+      > inkomensafhankelijke_combinatiekorting_min_inkomen)): min((inkomensafhankelijke_combinatiekorting_basis
+      + ((loon_uit_dienstbetrekking - inkomensafhankelijke_combinatiekorting_min_inkomen)
+      * inkomensafhankelijke_combinatiekorting_percentage)), inkomensafhankelijke_combinatiekorting_max)
+      else: 0)'
+- dtype: Decimal
+  kind: derived
+  name: totale_heffingskortingen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: round((algemene_heffingskorting + arbeidskorting + inkomensafhankelijke_combinatiekorting))
+- dtype: Decimal
+  kind: derived
+  name: totale_belastingschuld
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: round(max(((box1_belasting + box2_belasting + box3_belasting) - totale_heffingskortingen),
+      0))
+- dtype: Decimal
+  kind: derived
+  name: buitenlands_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: buitenlands_inkomen
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: (wet_inkomstenbelasting_box1_inkomen + wet_inkomstenbelasting_box2_inkomen
+      + box3_inkomen + buitenlands_inkomen)
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_vermogen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: ((spaargeld + beleggingen + onroerend_goed) - schulden)
+- dtype: Decimal
+  kind: derived
+  name: partner_box1_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(if (not absent(partner_bsn)): ((if absent(partner_loon_uit_dienstbetrekking):
+      0 else: partner_loon_uit_dienstbetrekking) + (if absent(partner_uitkeringen_en_pensioenen):
+      0 else: partner_uitkeringen_en_pensioenen) + (if absent(partner_winst_uit_onderneming):
+      0 else: partner_winst_uit_onderneming) + (if absent(partner_resultaat_overige_werkzaamheden):
+      0 else: partner_resultaat_overige_werkzaamheden) + (if absent(partner_eigen_woning):
+      0 else: partner_eigen_woning)) else: 0)'
+- dtype: Decimal
+  kind: derived
+  name: partner_box2_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(if (not absent(partner_bsn)): ((if absent(partner_reguliere_voordelen):
+      0 else: partner_reguliere_voordelen) + (if absent(partner_vervreemdingsvoordelen):
+      0 else: partner_vervreemdingsvoordelen)) else: 0)'
+- dtype: Decimal
+  kind: derived
+  name: partner_box3_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(if (not absent(partner_bsn)): (((if absent(partner_spaargeld): 0 else:
+      partner_spaargeld) + (if absent(partner_beleggingen): 0 else: partner_beleggingen)
+      + (if absent(partner_onroerend_goed): 0 else: partner_onroerend_goed) + (if
+      absent(partner_schulden): 0 else: (0 - partner_schulden))) * box3_rendement)
+      else: 0)'
+- dtype: Decimal
+  kind: derived
+  name: partner_buitenlands_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: partner_buitenlands_inkomen
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_partner_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(partner_box1_inkomen + partner_box2_inkomen + partner_box3_inkomen
+      + (if (not absent(partner_buitenlands_inkomen)): partner_buitenlands_inkomen
+      else: 0))'
+- dtype: Decimal
+  kind: derived
+  name: gezamenlijk_vermogen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: '(if (not absent(partner_bsn)): (wet_inkomstenbelasting_vermogen + (((if
+      absent(partner_spaargeld): 0 else: partner_spaargeld) + (if absent(partner_beleggingen):
+      0 else: partner_beleggingen) + (if absent(partner_onroerend_goed): 0 else: partner_onroerend_goed))
+      - (if absent(partner_schulden): 0 else: partner_schulden))) else: wet_inkomstenbelasting_vermogen)'
+- dtype: Decimal
+  kind: derived
+  name: bezittingen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: (spaargeld + beleggingen + onroerend_goed)
+- dtype: Decimal
+  kind: derived
+  name: bedrijfsinkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: (winst_uit_onderneming / 12)
+- dtype: Decimal
+  kind: derived
+  name: maandelijks_inkomen
+  source: wet_inkomstenbelasting, article 2.1
+  versions:
+  - effective_from: 2001-01-01
+    formula: ((wet_inkomstenbelasting_box1_inkomen + wet_inkomstenbelasting_box2_inkomen
+      + box3_inkomen) / 12)
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: wet_inkomstenbelasting, what it passes to a law it reads
+  versions:
+  - effective_from: 2001-01-01
+    formula: period_start

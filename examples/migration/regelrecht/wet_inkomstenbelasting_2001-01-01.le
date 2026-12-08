@@ -1,0 +1,899 @@
+% wet_inkomstenbelasting — a twin of the RegelRecht law wet_inkomstenbelasting (valid from 2001-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_wet_inkomstenbelasting includes these resources:
+    "algemene_ouderdomswet_leeftijdsbepaling_2024-01-01",
+    "wet_brp_2020-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the algemene heffingskorting afbouw is *a number*.
+    the algemene heffingskorting afbouw aow is *a number*.
+    the algemene heffingskorting afbouw start is *a number*.
+    the algemene heffingskorting max is *a number*.
+    the algemene heffingskorting max aow is *a number*.
+    the algemene heffingskorting nulpunt is *a number*.
+    the arbeidskorting afbouw is *a number*.
+    the arbeidskorting afbouw aow is *a number*.
+    the arbeidskorting afbouw start is *a number*.
+    the arbeidskorting max is *a number*.
+    the arbeidskorting max aow is *a number*.
+    the arbeidskorting nulpunt is *a number*.
+    the box1 schijf1 grens is *a number*.
+    the box1 tarief1 is *a number*.
+    the box1 tarief1 aow is *a number*.
+    the box1 tarief2 is *a number*.
+    the box1 tarief2 aow is *a number*.
+    the box2 schijf1 grens is *a number*.
+    the box2 tarief1 is *a number*.
+    the box2 tarief2 is *a number*.
+    the box3 belastingtarief is *a number*.
+    the box3 forfaitair rendement is *a number*.
+    the box3 heffingsvrije voet alleenstaand is *a number*.
+    the box3 heffingsvrije voet partners is *a number*.
+    the box3 rendement is *a number*.
+    the inkomensafhankelijke combinatiekorting basis is *a number*.
+    the inkomensafhankelijke combinatiekorting max is *a number*.
+    the inkomensafhankelijke combinatiekorting min inkomen is *a number*.
+    the inkomensafhankelijke combinatiekorting percentage is *a number*.
+    the wet inkomstenbelasting box1 inkomen is *a number*.
+    the wet inkomstenbelasting box2 inkomen is *a number*.
+    the box3 bezittingen is *a number*.
+    the box3 inkomen is *a number*.
+    the belastbaar inkomen is *a number*.
+    the box1 inkomen na aftrek is *a number*.
+    the resterende aftrek na box1 is *a number*.
+    the box3 inkomen na aftrek is *a number*.
+    the resterende aftrek na box3 is *a number*.
+    the box2 inkomen na aftrek is *a number*.
+    the is aow leeftijd is *a number*.
+    the box1 belasting is *a number*.
+    the box2 belasting is *a number*.
+    the box3 belasting is *a number*.
+    the algemene heffingskorting is *a number*.
+    the arbeidskorting is *a number*.
+    the inkomensafhankelijke combinatiekorting is *a number*.
+    the totale heffingskortingen is *a number*.
+    the totale belastingschuld is *a number*.
+    the wet inkomstenbelasting inkomen is *a number*.
+    the wet inkomstenbelasting vermogen is *a number*.
+    the partner box1 inkomen is *a number*.
+    the partner box2 inkomen is *a number*.
+    the partner box3 inkomen is *a number*.
+    the wet inkomstenbelasting partner inkomen is *a number*.
+    the gezamenlijk vermogen is *a number*.
+    the bezittingen is *a number*.
+    the bedrijfsinkomen is *a number*.
+    the maandelijks inkomen is *a number*.
+    the referentiedatum is *a date*.
+
+the knowledge base rr_wet_inkomstenbelasting includes:
+
+
+% Inkomstenbelasting — rr:wet_inkomstenbelasting
+the text of "wet_inkomstenbelasting, article 2.1" is at "sources/rr/wet_inkomstenbelasting.yaml".
+
+the text of "wet_inkomstenbelasting, what it passes to a law it reads" is at "sources/rr/wet_inkomstenbelasting.yaml".
+
+rule algemene_heffingskorting_afbouw with provenance "wet_inkomstenbelasting, article 2.1":
+the algemene heffingskorting afbouw is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.06578.
+
+rule algemene_heffingskorting_afbouw_aow with provenance "wet_inkomstenbelasting, article 2.1":
+the algemene heffingskorting afbouw aow is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.03427.
+
+rule algemene_heffingskorting_afbouw_start with provenance "wet_inkomstenbelasting, article 2.1":
+the algemene heffingskorting afbouw start is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 2466800.
+
+rule algemene_heffingskorting_max with provenance "wet_inkomstenbelasting, article 2.1":
+the algemene heffingskorting max is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 310400.
+
+rule algemene_heffingskorting_max_aow with provenance "wet_inkomstenbelasting, article 2.1":
+the algemene heffingskorting max aow is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 165800.
+
+rule algemene_heffingskorting_nulpunt with provenance "wet_inkomstenbelasting, article 2.1":
+the algemene heffingskorting nulpunt is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 7243000.
+
+rule arbeidskorting_afbouw with provenance "wet_inkomstenbelasting, article 2.1":
+the arbeidskorting afbouw is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.0651.
+
+rule arbeidskorting_afbouw_aow with provenance "wet_inkomstenbelasting, article 2.1":
+the arbeidskorting afbouw aow is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.034.
+
+rule arbeidskorting_afbouw_start with provenance "wet_inkomstenbelasting, article 2.1":
+the arbeidskorting afbouw start is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 4081200.
+
+rule arbeidskorting_max with provenance "wet_inkomstenbelasting, article 2.1":
+the arbeidskorting max is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 446400.
+
+rule arbeidskorting_max_aow with provenance "wet_inkomstenbelasting, article 2.1":
+the arbeidskorting max aow is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 238500.
+
+rule arbeidskorting_nulpunt with provenance "wet_inkomstenbelasting, article 2.1":
+the arbeidskorting nulpunt is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 11932700.
+
+rule box1_schijf1_grens with provenance "wet_inkomstenbelasting, article 2.1":
+the box1 schijf1 grens is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 7457300.
+
+rule box1_tarief1 with provenance "wet_inkomstenbelasting, article 2.1":
+the box1 tarief1 is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.3693.
+
+rule box1_tarief1_aow with provenance "wet_inkomstenbelasting, article 2.1":
+the box1 tarief1 aow is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.1975.
+
+rule box1_tarief2 with provenance "wet_inkomstenbelasting, article 2.1":
+the box1 tarief2 is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.4953.
+
+rule box1_tarief2_aow with provenance "wet_inkomstenbelasting, article 2.1":
+the box1 tarief2 aow is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.4953.
+
+rule box2_schijf1_grens with provenance "wet_inkomstenbelasting, article 2.1":
+the box2 schijf1 grens is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 6700000.
+
+rule box2_tarief1 with provenance "wet_inkomstenbelasting, article 2.1":
+the box2 tarief1 is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.245.
+
+rule box2_tarief2 with provenance "wet_inkomstenbelasting, article 2.1":
+the box2 tarief2 is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.33.
+
+rule box3_belastingtarief with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 belastingtarief is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.34.
+
+rule box3_forfaitair_rendement with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 forfaitair rendement is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.06.
+
+rule box3_heffingsvrije_voet_alleenstaand with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 heffingsvrije voet alleenstaand is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 5772900.
+
+rule box3_heffingsvrije_voet_partners with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 heffingsvrije voet partners is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 11545800.
+
+rule box3_rendement with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 rendement is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.0674.
+
+rule inkomensafhankelijke_combinatiekorting_basis with provenance "wet_inkomstenbelasting, article 2.1":
+the inkomensafhankelijke combinatiekorting basis is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 88800.
+
+rule inkomensafhankelijke_combinatiekorting_max with provenance "wet_inkomstenbelasting, article 2.1":
+the inkomensafhankelijke combinatiekorting max is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 265000.
+
+rule inkomensafhankelijke_combinatiekorting_min_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the inkomensafhankelijke combinatiekorting min inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 550300.
+
+rule inkomensafhankelijke_combinatiekorting_percentage with provenance "wet_inkomstenbelasting, article 2.1":
+the inkomensafhankelijke combinatiekorting percentage is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.11213.
+
+rule wet_inkomstenbelasting_box1_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting box1 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the loon uit dienstbetrekking is a number M
+    and the winst uit onderneming is a number K
+    and the uitkeringen en pensioenen is a number P
+    and the resultaat overige werkzaamheden is a number Q
+    and the eigen woning is a number R
+    and N = M + K + P + Q + R.
+
+rule wet_inkomstenbelasting_box2_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting box2 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the reguliere voordelen is a number M
+    and the vervreemdingsvoordelen is a number K
+    and N = M + K.
+
+rule box3_bezittingen with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 bezittingen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the spaargeld is a number M
+    and the beleggingen is a number K
+    and the onroerend goed is a number P
+    and the schulden is a number Q
+    and the rule wet brp heeft partner holds
+        and the box3 heffingsvrije voet partners is a number R
+        otherwise the box3 heffingsvrije voet alleenstaand is a number R
+    and a number S = M + K + P - Q - R
+    and the maximum of S and 0 is N.
+
+rule box3_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the box3 bezittingen is a number M
+    and the box3 forfaitair rendement is a number K
+    and N = M * K.
+
+rule belastbaar_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the belastbaar inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the wet inkomstenbelasting box1 inkomen is a number M
+    and the wet inkomstenbelasting box2 inkomen is a number K
+    and the box3 inkomen is a number P
+    and the persoonsgebonden aftrek is a number Q
+    and N = M + K + P + (0 - Q).
+
+rule box1_inkomen_na_aftrek with provenance "wet_inkomstenbelasting, article 2.1":
+the box1 inkomen na aftrek is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the wet inkomstenbelasting box1 inkomen is a number M
+    and the persoonsgebonden aftrek is a number K
+    and a number P = M - K
+    and the maximum of P and 0 is N.
+
+rule resterende_aftrek_na_box1 with provenance "wet_inkomstenbelasting, article 2.1":
+the resterende aftrek na box1 is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the persoonsgebonden aftrek is a number M
+    and the wet inkomstenbelasting box1 inkomen is a number K
+    and a number P = M - K
+    and the maximum of P and 0 is N.
+
+rule box3_inkomen_na_aftrek with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 inkomen na aftrek is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the box3 inkomen is a number M
+    and the resterende aftrek na box1 is a number K
+    and a number P = M - K
+    and the maximum of P and 0 is N.
+
+rule resterende_aftrek_na_box3 with provenance "wet_inkomstenbelasting, article 2.1":
+the resterende aftrek na box3 is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the resterende aftrek na box1 is a number M
+    and the box3 inkomen is a number K
+    and a number P = M - K
+    and the maximum of P and 0 is N.
+
+rule box2_inkomen_na_aftrek with provenance "wet_inkomstenbelasting, article 2.1":
+the box2 inkomen na aftrek is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the wet inkomstenbelasting box2 inkomen is a number M
+    and the resterende aftrek na box3 is a number K
+    and a number P = M - K
+    and the maximum of P and 0 is N.
+
+rule is_aow_leeftijd with provenance "wet_inkomstenbelasting, article 2.1":
+the is aow leeftijd is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the wet brp leeftijd is a number M
+        and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number K
+        and M >= K
+        and N = 1
+        otherwise N = 0.
+
+rule box1_belasting with provenance "wet_inkomstenbelasting, article 2.1":
+the box1 belasting is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the is aow leeftijd is a number M
+        and it is not the case that M = 0
+        and the box1 inkomen na aftrek is a number K
+        and the box1 schijf1 grens is a number P
+        and K <= P
+        and the box1 inkomen na aftrek is a number Q
+        and the box1 tarief1 aow is a number R
+        and N = Q * R
+        otherwise the is aow leeftijd is a number M
+        and it is not the case that M = 0
+        and the box1 schijf1 grens is a number S
+        and the box1 tarief1 aow is a number T
+        and the box1 inkomen na aftrek is a number U
+        and the box1 tarief2 aow is a number V
+        and N = S * T + (U - S) * V
+        otherwise the box1 inkomen na aftrek is a number W
+        and the box1 schijf1 grens is a number X
+        and W <= X
+        and the box1 inkomen na aftrek is a number Y
+        and the box1 tarief1 is a number Z
+        and N = Y * Z
+        otherwise the box1 schijf1 grens is a number B
+        and the box1 tarief1 is a number C
+        and the box1 inkomen na aftrek is a number E
+        and the box1 tarief2 is a number F
+        and N = B * C + (E - B) * F.
+
+rule box2_belasting with provenance "wet_inkomstenbelasting, article 2.1":
+the box2 belasting is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the box2 inkomen na aftrek is a number M
+        and the box2 schijf1 grens is a number K
+        and M <= K
+        and the box2 inkomen na aftrek is a number P
+        and the box2 tarief1 is a number Q
+        and N = P * Q
+        otherwise the box2 schijf1 grens is a number R
+        and the box2 tarief1 is a number S
+        and the box2 inkomen na aftrek is a number T
+        and the box2 tarief2 is a number U
+        and N = R * S + (T - R) * U.
+
+rule box3_belasting with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 belasting is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the box3 inkomen na aftrek is a number M
+    and the box3 belastingtarief is a number K
+    and N = M * K.
+
+rule algemene_heffingskorting with provenance "wet_inkomstenbelasting, article 2.1":
+the algemene heffingskorting is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the is aow leeftijd is a number M
+        and it is not the case that M = 0
+        and the algemene heffingskorting max aow is a number K
+        and the wet inkomstenbelasting box1 inkomen is a number P
+            and the algemene heffingskorting afbouw start is a number Q
+            and P > Q
+            and the wet inkomstenbelasting box1 inkomen is a number R
+            and the algemene heffingskorting afbouw start is a number S
+            and the algemene heffingskorting nulpunt is a number T
+            and the algemene heffingskorting afbouw aow is a number U
+            and a number V = R - S
+            and a number W = T - S
+            and the minimum of V and W is a number X
+            and a thing Y = X * U
+            otherwise a thing Y = 0
+        and a number Z = K - Y
+        and the maximum of Z and 0 is N
+        otherwise the algemene heffingskorting max is a number B
+        and the wet inkomstenbelasting box1 inkomen is a number C
+            and the algemene heffingskorting afbouw start is a number E
+            and C > E
+            and the wet inkomstenbelasting box1 inkomen is a number F
+            and the algemene heffingskorting afbouw start is a number G
+            and the algemene heffingskorting nulpunt is a number H
+            and the algemene heffingskorting afbouw is a number J
+            and a number L = F - G
+            and a number NN = H - G
+            and the minimum of L and NN is a number NM
+            and a thing NK = NM * J
+            otherwise a thing NK = 0
+        and a number NP = B - NK
+        and the maximum of NP and 0 is N.
+
+rule arbeidskorting with provenance "wet_inkomstenbelasting, article 2.1":
+the arbeidskorting is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the is aow leeftijd is a number M
+        and it is not the case that M = 0
+        and the arbeidskorting max aow is a number K
+        and the loon uit dienstbetrekking is a number P
+            and the arbeidskorting afbouw start is a number Q
+            and P > Q
+            and the loon uit dienstbetrekking is a number R
+            and the arbeidskorting afbouw start is a number S
+            and the arbeidskorting nulpunt is a number T
+            and the arbeidskorting afbouw aow is a number U
+            and a number V = R - S
+            and a number W = T - S
+            and the minimum of V and W is a number X
+            and a thing Y = X * U
+            otherwise a thing Y = 0
+        and a number Z = K - Y
+        and the maximum of Z and 0 is N
+        otherwise the arbeidskorting max is a number B
+        and the loon uit dienstbetrekking is a number C
+            and the arbeidskorting afbouw start is a number E
+            and C > E
+            and the loon uit dienstbetrekking is a number F
+            and the arbeidskorting afbouw start is a number G
+            and the arbeidskorting nulpunt is a number H
+            and the arbeidskorting afbouw is a number J
+            and a number L = F - G
+            and a number NN = H - G
+            and the minimum of L and NN is a number NM
+            and a thing NK = NM * J
+            otherwise a thing NK = 0
+        and a number NP = B - NK
+        and the maximum of NP and 0 is N.
+
+rule inkomensafhankelijke_combinatiekorting with provenance "wet_inkomstenbelasting, article 2.1":
+the inkomensafhankelijke combinatiekorting is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the rule heeft kinderen onder 12 holds
+        and the loon uit dienstbetrekking is a number M
+        and the inkomensafhankelijke combinatiekorting min inkomen is a number K
+        and M > K
+        and the inkomensafhankelijke combinatiekorting basis is a number P
+        and the loon uit dienstbetrekking is a number Q
+        and the inkomensafhankelijke combinatiekorting min inkomen is a number R
+        and the inkomensafhankelijke combinatiekorting percentage is a number S
+        and the inkomensafhankelijke combinatiekorting max is a number T
+        and a number U = P + (Q - R) * S
+        and the minimum of U and T is N
+        otherwise N = 0.
+
+rule totale_heffingskortingen with provenance "wet_inkomstenbelasting, article 2.1":
+the totale heffingskortingen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the algemene heffingskorting is a number M
+    and the arbeidskorting is a number K
+    and the inkomensafhankelijke combinatiekorting is a number P
+    and N = round(M + K + P).
+
+rule totale_belastingschuld with provenance "wet_inkomstenbelasting, article 2.1":
+the totale belastingschuld is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the box1 belasting is a number M
+    and the box2 belasting is a number K
+    and the box3 belasting is a number P
+    and the totale heffingskortingen is a number Q
+    and a number R = M + K + P - Q
+    and the maximum of R and 0 is a number S
+    and N = round(S).
+
+rule wet_inkomstenbelasting_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the wet inkomstenbelasting box1 inkomen is a number M
+    and the wet inkomstenbelasting box2 inkomen is a number K
+    and the box3 inkomen is a number P
+    and the buitenlands inkomen is a number Q
+    and N = M + K + P + Q.
+
+rule wet_inkomstenbelasting_vermogen with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting vermogen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the spaargeld is a number M
+    and the beleggingen is a number K
+    and the onroerend goed is a number P
+    and the schulden is a number Q
+    and N = M + K + P - Q.
+
+rule partner_box1_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the partner box1 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the partner bsn is a text
+        and a number M = 0
+            and it is not the case that the partner loon uit dienstbetrekking is a second number
+            otherwise the partner loon uit dienstbetrekking is a number M
+        and a number K = 0
+            and it is not the case that the partner uitkeringen en pensioenen is a fourth number
+            otherwise the partner uitkeringen en pensioenen is a number K
+        and a number P = 0
+            and it is not the case that the partner winst uit onderneming is a sixth number
+            otherwise the partner winst uit onderneming is a number P
+        and a number R = 0
+            and it is not the case that the partner resultaat overige werkzaamheden is a number Q
+            otherwise the partner resultaat overige werkzaamheden is a number R
+        and a number T = 0
+            and it is not the case that the partner eigen woning is a number S
+            otherwise the partner eigen woning is a number T
+        and N = M + K + P + R + T
+        otherwise N = 0.
+
+rule partner_box2_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the partner box2 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the partner bsn is a text
+        and a number M = 0
+            and it is not the case that the partner reguliere voordelen is a second number
+            otherwise the partner reguliere voordelen is a number M
+        and a number K = 0
+            and it is not the case that the partner vervreemdingsvoordelen is a fourth number
+            otherwise the partner vervreemdingsvoordelen is a number K
+        and N = M + K
+        otherwise N = 0.
+
+rule partner_box3_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the partner box3 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the partner bsn is a text
+        and a number M = 0
+            and it is not the case that the partner spaargeld is a second number
+            otherwise the partner spaargeld is a number M
+        and a number K = 0
+            and it is not the case that the partner beleggingen is a fourth number
+            otherwise the partner beleggingen is a number K
+        and a number P = 0
+            and it is not the case that the partner onroerend goed is a sixth number
+            otherwise the partner onroerend goed is a number P
+        and a thing T = 0
+            and it is not the case that the partner schulden is a number Q
+            otherwise the partner schulden is a number R
+            and a thing T = 0 - R
+        and the box3 rendement is a number S
+        and N = (M + K + P + T) * S
+        otherwise N = 0.
+
+rule wet_inkomstenbelasting_partner_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting partner inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the partner box1 inkomen is a number M
+    and the partner box2 inkomen is a number K
+    and the partner box3 inkomen is a number P
+    and the partner buitenlands inkomen is a fifth number
+        and the partner buitenlands inkomen is a number Q
+        otherwise a number Q = 0
+    and N = M + K + P + Q.
+
+rule gezamenlijk_vermogen with provenance "wet_inkomstenbelasting, article 2.1":
+the gezamenlijk vermogen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the partner bsn is a text
+        and the wet inkomstenbelasting vermogen is a number M
+        and a number K = 0
+            and it is not the case that the partner spaargeld is a third number
+            otherwise the partner spaargeld is a number K
+        and a number P = 0
+            and it is not the case that the partner beleggingen is a fifth number
+            otherwise the partner beleggingen is a number P
+        and a number R = 0
+            and it is not the case that the partner onroerend goed is a number Q
+            otherwise the partner onroerend goed is a number R
+        and a number T = 0
+            and it is not the case that the partner schulden is a number S
+            otherwise the partner schulden is a number T
+        and N = M + (K + P + R - T)
+        otherwise the wet inkomstenbelasting vermogen is N.
+
+rule bezittingen with provenance "wet_inkomstenbelasting, article 2.1":
+the bezittingen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the spaargeld is a number M
+    and the beleggingen is a number K
+    and the onroerend goed is a number P
+    and N = M + K + P.
+
+rule bedrijfsinkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the bedrijfsinkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the winst uit onderneming is a number M
+    and N = M / 12.
+
+rule maandelijks_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the maandelijks inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the wet inkomstenbelasting box1 inkomen is a number M
+    and the wet inkomstenbelasting box2 inkomen is a number K
+    and the box3 inkomen is a number P
+    and N = (M + K + P) / 12.
+
+rule referentiedatum with provenance "wet_inkomstenbelasting, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the calculation date is the date.
+
+scenario Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen is, as stated in "sources/rr/wet_inkomstenbelasting.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    the beleggingen is 5000000.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is -120000.
+    the geboortedatum is 1985-05-15.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 4800000.
+    the nationaliteit is "NEDERLANDS".
+    the onroerend goed is 15000000.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 350000.
+    the reguliere voordelen is 300000.
+    the resultaat overige werkzaamheden is 500000.
+    the schulden is 4000000.
+    the spaargeld is 10000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 200000.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 1200000.
+    q_belastbaar_inkomen expects answers ["the belastbaar inkomen is 7743626"].
+    q_box3_inkomen expects answers ["the box3 inkomen is 1213626"].
+    q_totale_belastingschuld expects answers ["the totale belastingschuld is 2309416"].
+    q_wet_inkomstenbelasting_box1_inkomen expects answers ["the wet inkomstenbelasting box1 inkomen is 6380000"].
+    q_wet_inkomstenbelasting_box2_inkomen expects answers ["the wet inkomstenbelasting box2 inkomen is 500000"].
+
+scenario Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW is, as stated in "sources/rr/wet_inkomstenbelasting.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+    the beleggingen is 2000000.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is -50000.
+    the geboortedatum is 1955-05-15.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "NEDERLANDS".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 8000000.
+    the uitkeringen en pensioenen is 2300000.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_box3_inkomen expects answers ["the box3 inkomen is 253626"].
+    q_totale_belastingschuld expects answers ["the totale belastingschuld is 126308"].
+    q_wet_inkomstenbelasting_box1_inkomen expects answers ["the wet inkomstenbelasting box1 inkomen is 2250000"].
+    q_wet_inkomstenbelasting_box2_inkomen expects answers ["the wet inkomstenbelasting box2 inkomen is 0"].
+
+scenario Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen is, as stated in "sources/rr/wet_inkomstenbelasting.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is -90000.
+    the geboortedatum is 1998-05-15.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 3000000.
+    the nationaliteit is "NEDERLANDS".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 2000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_box3_inkomen expects answers ["the box3 inkomen is 0"].
+    q_totale_belastingschuld expects answers ["the totale belastingschuld is 347017"].
+    q_totale_heffingskortingen expects answers ["the totale heffingskortingen is 727646"].
+    q_wet_inkomstenbelasting_box1_inkomen expects answers ["the wet inkomstenbelasting box1 inkomen is 2910000"].
+    q_wet_inkomstenbelasting_box2_inkomen expects answers ["the wet inkomstenbelasting box2 inkomen is 0"].
+
+scenario Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet is, as stated in "sources/rr/wet_inkomstenbelasting.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1985-05-15.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 3000000.
+    the nationaliteit is "NEDERLANDS".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is 999993654.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is 1986-05-15.
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 20000000.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "HUWELIJK".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_box3_inkomen expects answers ["the box3 inkomen is 0"].
+    q_partner_box3_inkomen expects answers ["the partner box3 inkomen is 1348000"].
+    q_wet_inkomstenbelasting_partner_inkomen expects answers ["the wet inkomstenbelasting partner inkomen is 1348000"].
+
+query q_belastbaar_inkomen is:
+    the belastbaar inkomen is which number.
+
+query q_box3_inkomen is:
+    the box3 inkomen is which number.
+
+query q_partner_box3_inkomen is:
+    the partner box3 inkomen is which number.
+
+query q_totale_belastingschuld is:
+    the totale belastingschuld is which number.
+
+query q_totale_heffingskortingen is:
+    the totale heffingskortingen is which number.
+
+query q_wet_inkomstenbelasting_box1_inkomen is:
+    the wet inkomstenbelasting box1 inkomen is which number.
+
+query q_wet_inkomstenbelasting_box2_inkomen is:
+    the wet inkomstenbelasting box2 inkomen is which number.
+
+query q_wet_inkomstenbelasting_partner_inkomen is:
+    the wet inkomstenbelasting partner inkomen is which number.
+

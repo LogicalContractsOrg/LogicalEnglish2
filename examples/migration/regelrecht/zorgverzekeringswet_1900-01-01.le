@@ -1,0 +1,45 @@
+% zorgverzekeringswet — a twin of the RegelRecht law zorgverzekeringswet (valid from 1900-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the polis status is *a text*; scenario element.
+    the rule verdragsinschrijving holds; scenario element.
+    the case is verzekerd.
+    the zorgverzekeringswet wet naam is *a text*.
+
+the knowledge base rr_zorgverzekeringswet includes:
+
+
+% zorgverzekeringswet — rr:zorgverzekeringswet
+the text of "zorgverzekeringswet, article 2" is at "sources/rr/zorgverzekeringswet.yaml".
+
+the text of "zorgverzekeringswet, article 128" is at "sources/rr/zorgverzekeringswet.yaml".
+
+rule is_verzekerd_1 with provenance "zorgverzekeringswet, article 2":
+the case is verzekerd if
+    the polis status is a text
+    and the text is equal to "ACTIEF".
+
+rule is_verzekerd_2 with provenance "zorgverzekeringswet, article 2":
+the case is verzekerd if
+    the polis status is a text
+    and the text is equal to "GESCHORST_MET_TERUGWERKENDE_KRACHT".
+
+rule is_verzekerd_3 with provenance "zorgverzekeringswet, article 2":
+the case is verzekerd if
+    the rule verdragsinschrijving holds.
+
+rule zorgverzekeringswet_wet_naam with provenance "zorgverzekeringswet, article 128":
+the zorgverzekeringswet wet naam is a text if
+    the text is equal to "Zorgverzekeringswet".
+

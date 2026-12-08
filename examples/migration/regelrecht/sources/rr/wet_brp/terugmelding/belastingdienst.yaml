@@ -1,0 +1,56 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: BRP Terugmeldplicht Belastingdienst
+rules:
+- dtype: Text
+  kind: input
+  name: adres_huisnummer
+- dtype: Text
+  kind: input
+  name: adres_postcode
+- dtype: Text
+  kind: input
+  name: belasting_adres
+- dtype: Text
+  kind: input
+  name: belasting_adres_huisnummer
+- dtype: Text
+  kind: input
+  name: belasting_adres_postcode
+- dtype: Judgment
+  kind: input
+  name: langdurig_afwezig
+- dtype: Text
+  kind: derived
+  name: wet_brp_terugmelding_belastingdienst_twijfel_adres_afwijking
+  source: wet_brp/terugmelding/belastingdienst, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '"Adres bij Belastingdienst wijkt af van BRP"'
+- dtype: Text
+  kind: derived
+  name: twijfel_langdurig_afwezig
+  source: wet_brp/terugmelding/belastingdienst, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '"Persoon langdurig in buitenland, mogelijk geen ingezetene"'
+- dtype: Judgment
+  kind: derived
+  name: wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres
+  source: wet_brp/terugmelding/belastingdienst, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: (((not absent(belasting_adres)) and ((not (adres_postcode == belasting_adres_postcode))
+      or (not (adres_huisnummer == belasting_adres_huisnummer)))) or (langdurig_afwezig
+      == true))
+- dtype: Text
+  kind: derived
+  name: wet_brp_terugmelding_belastingdienst_twijfel_reden
+  source: wet_brp/terugmelding/belastingdienst, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '(if ((not absent(belasting_adres)) and ((not (adres_postcode == belasting_adres_postcode))
+      or (not (adres_huisnummer == belasting_adres_huisnummer)))): wet_brp_terugmelding_belastingdienst_twijfel_adres_afwijking
+      elif (langdurig_afwezig == true): twijfel_langdurig_afwezig)'

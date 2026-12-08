@@ -1,0 +1,187 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: wet_open_overheid
+rules:
+- dtype: Judgment
+  kind: input
+  name: bedrijfsgegevens_ernstig_geschaad
+- dtype: Judgment
+  kind: input
+  name: belang_openbaarheid_weegt_zwaarder
+- dtype: Judgment
+  kind: input
+  name: betreft_emissies
+- dtype: Judgment
+  kind: input
+  name: betrokkene_heeft_toestemming
+- dtype: Judgment
+  kind: input
+  name: bevat_bijzondere_persoonsgegevens
+- dtype: Judgment
+  kind: input
+  name: bevat_identificatienummers
+- dtype: Judgment
+  kind: input
+  name: bevat_vertrouwelijke_bedrijfsgegevens
+- dtype: Judgment
+  kind: input
+  name: heeft_derde_belanghebbende
+- dtype: Date
+  kind: input
+  name: informatie_datum
+- dtype: Judgment
+  kind: input
+  name: is_milieu_informatie
+- dtype: Judgment
+  kind: input
+  name: is_verdaagd
+- dtype: Judgment
+  kind: input
+  name: milieu_belang_openbaarheid_weegt_op
+- dtype: Judgment
+  kind: input
+  name: onevenredige_benadeling_ander_belang
+- dtype: Decimal
+  kind: input
+  name: opschorting_dagen
+- dtype: Date
+  kind: input
+  name: peildatum
+- dtype: Judgment
+  kind: input
+  name: persoonsgegevens_kennelijk_openbaar_gemaakt
+- dtype: Judgment
+  kind: input
+  name: raakt_beveiliging_personen
+- dtype: Judgment
+  kind: input
+  name: raakt_concurrentiegevoelige_gegevens
+- dtype: Judgment
+  kind: input
+  name: raakt_economische_belangen
+- dtype: Judgment
+  kind: input
+  name: raakt_eenheid_kroon
+- dtype: Judgment
+  kind: input
+  name: raakt_goed_functioneren_staat
+- dtype: Judgment
+  kind: input
+  name: raakt_inspectie_toezicht
+- dtype: Judgment
+  kind: input
+  name: raakt_internationale_betrekkingen
+- dtype: Judgment
+  kind: input
+  name: raakt_milieubescherming
+- dtype: Judgment
+  kind: input
+  name: raakt_opsporing_vervolging
+- dtype: Judgment
+  kind: input
+  name: raakt_persoonlijke_levenssfeer
+- dtype: Judgment
+  kind: input
+  name: raakt_veiligheid_staat
+- dtype: Judgment
+  kind: input
+  name: verstrekking_geen_inbreuk_levenssfeer
+- dtype: Date
+  kind: input
+  name: verzoek_ontvangst_datum
+- dtype: Decimal
+  kind: derived
+  name: wet_open_overheid_wet_naam
+  source: wet_open_overheid, article 2.1
+  versions:
+  - effective_from: 2025-02-12
+    formula: '"Wet open overheid"'
+- dtype: Decimal
+  kind: derived
+  name: wet_open_overheid_bevoegd_gezag
+  source: wet_open_overheid, article 2.1
+  versions:
+  - effective_from: 2025-02-12
+    formula: '"Minister van Binnenlandse Zaken en Koninkrijksrelaties"'
+- dtype: Decimal
+  kind: derived
+  name: beslistermijn_weken
+  source: wet_open_overheid, article 4.4
+  versions:
+  - effective_from: 2025-02-12
+    formula: '(if (is_verdaagd == true): 6 else: 4)'
+- dtype: Date
+  kind: derived
+  name: wet_open_overheid_uiterste_beslisdatum
+  source: wet_open_overheid, article 4.4
+  versions:
+  - effective_from: 2025-02-12
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Date
+  kind: derived
+  name: uiterste_openbaarmaking_datum
+  source: wet_open_overheid, article 4.4
+  versions:
+  - effective_from: 2025-02-12
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: heeft_absolute_weigeringsgrond
+  source: wet_open_overheid, article 5.1
+  versions:
+  - effective_from: 2025-02-12
+    formula: '(if (is_milieu_informatie and betreft_emissies): false else: (raakt_eenheid_kroon
+      or raakt_veiligheid_staat or (if is_milieu_informatie: (bevat_vertrouwelijke_bedrijfsgegevens
+      and bedrijfsgegevens_ernstig_geschaad and (not milieu_belang_openbaarheid_weegt_op))
+      else: bevat_vertrouwelijke_bedrijfsgegevens) or (bevat_bijzondere_persoonsgegevens
+      and (not ((betrokkene_heeft_toestemming == true) or (persoonsgegevens_kennelijk_openbaar_gemaakt
+      == true)))) or (bevat_identificatienummers and (not (verstrekking_geen_inbreuk_levenssfeer
+      == true)))))'
+- dtype: Judgment
+  kind: derived
+  name: heeft_relatieve_weigeringsgrond
+  source: wet_open_overheid, article 5.1
+  versions:
+  - effective_from: 2025-02-12
+    formula: '(if (is_milieu_informatie and betreft_emissies): false else: ((not belang_openbaarheid_weegt_zwaarder)
+      and (raakt_internationale_betrekkingen or raakt_economische_belangen or raakt_opsporing_vervolging
+      or raakt_inspectie_toezicht or raakt_persoonlijke_levenssfeer or raakt_concurrentiegevoelige_gegevens
+      or raakt_milieubescherming or raakt_beveiliging_personen or raakt_goed_functioneren_staat)))'
+- dtype: Judgment
+  kind: derived
+  name: heeft_lid5_weigeringsgrond
+  source: wet_open_overheid, article 5.1
+  versions:
+  - effective_from: 2025-02-12
+    formula: ((not is_milieu_informatie) and onevenredige_benadeling_ander_belang)
+- dtype: Judgment
+  kind: derived
+  name: openbaarmaking_toegestaan
+  source: wet_open_overheid, article 5.1
+  versions:
+  - effective_from: 2025-02-12
+    formula: ((not heeft_absolute_weigeringsgrond) and (not heeft_relatieve_weigeringsgrond)
+      and (not heeft_lid5_weigeringsgrond))
+- dtype: Decimal
+  kind: derived
+  name: informatie_leeftijd_jaren
+  source: wet_open_overheid, article 5.3
+  versions:
+  - effective_from: 2025-02-12
+    formula: whole_years(informatie_datum, peildatum)
+- dtype: Judgment
+  kind: derived
+  name: verzwaarde_motiveringsplicht
+  source: wet_open_overheid, article 5.3
+  versions:
+  - effective_from: 2025-02-12
+    formula: (informatie_leeftijd_jaren > 5)
+- dtype: Judgment
+  kind: derived
+  name: dwangsom_van_toepassing
+  source: wet_open_overheid, article 8.2
+  versions:
+  - effective_from: 2025-02-12
+    formula: !!str false

@@ -1,0 +1,154 @@
+% besluit_basisveiligheidsnormen_stralingsbescherming — a twin of the RegelRecht law besluit_basisveiligheidsnormen_stralingsbescherming (valid from 2018-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the dosis buiten locatie is *a number*; scenario element.
+    the verwachte dosis huid is *a number*; scenario element.
+    the verwachte dosis jaar is *a number*; scenario element.
+    the dosis limiet bevolking algemeen is *a number*.
+    the dosis limiet bevolking buiten locatie is *a number*.
+    the dosis limiet huid is *a number*.
+    the rule besluit basisveiligheidsnormen stralingsbescherming voldoet aan voorwaarden holds.
+    the verwachte dosis bevolking is *a number*.
+    the overschreden limieten is *a number*.
+    the rule dosislimiet overschreden holds.
+    the rule vergunning toegestaan straling holds.
+
+the knowledge base rr_besluit_basisveiligheidsnormen_stralingsbescherming includes:
+
+
+% Besluit basisveiligheidsnormen stralingsbescherming — rr:besluit_basisveiligheidsnormen_stralingsbescherming
+the text of "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7" is at "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.yaml".
+
+rule dosis_limiet_bevolking_algemeen with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
+the dosis limiet bevolking algemeen is a number N if
+    the calculation date is a date D
+    and 2018-01-01 <= D
+    and N = 1.0.
+
+rule dosis_limiet_bevolking_buiten_locatie with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
+the dosis limiet bevolking buiten locatie is a number N if
+    the calculation date is a date D
+    and 2018-01-01 <= D
+    and N = 0.1.
+
+rule dosis_limiet_huid with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
+the dosis limiet huid is a number N if
+    the calculation date is a date D
+    and 2018-01-01 <= D
+    and N = 50.0.
+
+rule besluit_basisveiligheidsnormen_stralingsbescherming_voldoet_aan_voorwaarden with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
+the rule besluit basisveiligheidsnormen stralingsbescherming voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2018-01-01 <= D
+    and the verwachte dosis jaar is a number N
+    and N >= 0.
+
+rule verwachte_dosis_bevolking with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
+the verwachte dosis bevolking is a number if
+    the calculation date is a date D
+    and 2018-01-01 <= D
+    and the verwachte dosis jaar is the number.
+
+% RESIDUE r1 BEGIN: rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the overschreden limieten is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: overschreden_limieten
+%   | source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+%   | versions:
+%   | - effective_from: 2018-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_list_untranslated,[num(0)]).
+% Conclude: the rule dosislimiet overschreden holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: dosislimiet_overschreden
+%   | source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+%   | versions:
+%   | - effective_from: 2018-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r2 END
+
+rule vergunning_toegestaan_straling with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
+the rule vergunning toegestaan straling holds if
+    the calculation date is a date D
+    and 2018-01-01 <= D
+    and it is not the case that the rule dosislimiet overschreden holds.
+
+scenario Effectieve_dosis_overschrijdt_algemene_limiet___1_mSv_jaar_ is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 1:
+    the calculation date is 2024-07-01.
+    the dosis buiten locatie is 0.08.
+    the verwachte dosis huid is 30.
+    the verwachte dosis jaar is 1.5.
+    % pending — waits for residue r2:
+    % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan_straling expects answers [].
+
+scenario Dosis_buiten_locatie_overschrijdt_limiet___0_1_mSv_jaar_ is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 2:
+    the calculation date is 2024-07-01.
+    the dosis buiten locatie is 0.15.
+    the verwachte dosis huid is 40.
+    the verwachte dosis jaar is 0.8.
+    % pending — waits for residue r2:
+    % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan_straling expects answers [].
+
+scenario Huiddosis_overschrijdt_limiet___50_mSv_jaar_ is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 3:
+    the calculation date is 2024-07-01.
+    the dosis buiten locatie is 0.05.
+    the verwachte dosis huid is 55.
+    the verwachte dosis jaar is 0.7.
+    % pending — waits for residue r2:
+    % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan_straling expects answers [].
+
+scenario Meerdere_dosislimieten_overschreden is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 4:
+    the calculation date is 2024-07-01.
+    the dosis buiten locatie is 0.3.
+    the verwachte dosis huid is 60.
+    the verwachte dosis jaar is 2.5.
+    % pending — waits for residue r2:
+    % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan_straling expects answers [].
+
+scenario Hoge_algemene_dosis_met_alleen_algemene_waarde_opgegeven is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 5:
+    the calculation date is 2024-07-01.
+    the verwachte dosis jaar is 1.2.
+    % pending — waits for residue r2:
+    % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan_straling expects answers [].
+
+query q_dosislimiet_overschreden is:
+    the rule dosislimiet overschreden holds.
+
+query q_vergunning_toegestaan_straling is:
+    the rule vergunning toegestaan straling holds.
+

@@ -1,0 +1,215 @@
+% algemene_ouderdomswet — a twin of the RegelRecht law algemene_ouderdomswet (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_algemene_ouderdomswet includes these resources:
+    "algemene_ouderdomswet_leeftijdsbepaling_2024-01-01",
+    "wet_brp_2020-01-01",
+    "wet_inkomstenbelasting_2001-01-01",
+    "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the woonperiodes is *a number*; scenario element.
+    the basisbedrag alleenstaand is *a number*.
+    the basisbedrag gedeeld is *a number*.
+    the inkomensgrens partner is *a number*.
+    the jaren voor volledig pensioen is *a number*.
+    the kortingsdeler is *a number*.
+    the partner toeslag maximum is *a number*.
+    the rule algemene ouderdomswet voldoet aan voorwaarden holds.
+    the rule algemene ouderdomswet is gerechtigd holds.
+    the algemene ouderdomswet basisbedrag is *a number*.
+    the opbouwpercentage is *a number*.
+    the pensioenbedrag is *a number*.
+    the referentiedatum is *a date*.
+    the bsn is *a text*.
+    the geboortedatum is *a date*.
+
+the knowledge base rr_algemene_ouderdomswet includes:
+
+
+% AOW-uitkering — rr:algemene_ouderdomswet
+the text of "algemene_ouderdomswet, article 7" is at "sources/rr/algemene_ouderdomswet.yaml".
+
+the text of "algemene_ouderdomswet, what it passes to a law it reads" is at "sources/rr/algemene_ouderdomswet.yaml".
+
+rule basisbedrag_alleenstaand with provenance "algemene_ouderdomswet, article 7":
+the basisbedrag alleenstaand is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 138000.
+
+rule basisbedrag_gedeeld with provenance "algemene_ouderdomswet, article 7":
+the basisbedrag gedeeld is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 95200.
+
+rule inkomensgrens_partner with provenance "algemene_ouderdomswet, article 7":
+the inkomensgrens partner is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 280000.
+
+rule jaren_voor_volledig_pensioen with provenance "algemene_ouderdomswet, article 7":
+the jaren voor volledig pensioen is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 50.
+
+rule kortingsdeler with provenance "algemene_ouderdomswet, article 7":
+the kortingsdeler is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 50.
+
+rule partner_toeslag_maximum with provenance "algemene_ouderdomswet, article 7":
+the partner toeslag maximum is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 25800.
+
+rule algemene_ouderdomswet_voldoet_aan_voorwaarden with provenance "algemene_ouderdomswet, article 7":
+the rule algemene ouderdomswet voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
+    and N >= M
+    and the woonperiodes is a number K
+    and the verzekerde jaren is a number P
+    and K + P > 0.
+
+rule algemene_ouderdomswet_is_gerechtigd with provenance "algemene_ouderdomswet, article 7":
+the rule algemene ouderdomswet is gerechtigd holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule algemene ouderdomswet voldoet aan voorwaarden holds.
+
+rule algemene_ouderdomswet_basisbedrag with provenance "algemene_ouderdomswet, article 7":
+the algemene ouderdomswet basisbedrag is a number if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule wet brp heeft partner holds
+        and the basisbedrag gedeeld is the number
+        otherwise the basisbedrag alleenstaand is the number.
+
+rule opbouwpercentage with provenance "algemene_ouderdomswet, article 7":
+the opbouwpercentage is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the woonperiodes is a number M
+    and the verzekerde jaren is a number K
+    and the jaren voor volledig pensioen is a number P
+    and a number Q = M + K
+    and the minimum of Q and P is a number R
+    and N = R / P.
+
+rule pensioenbedrag with provenance "algemene_ouderdomswet, article 7":
+the pensioenbedrag is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the algemene ouderdomswet basisbedrag is a number M
+    and the opbouwpercentage is a number K
+    and the rule wet brp heeft partner holds
+        and the wet brp leeftijd is a number P
+            and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number Q
+            and P < Q
+            and the wet inkomstenbelasting partner inkomen is a number R
+            and the inkomensgrens partner is a number S
+            and R < S
+            and the partner toeslag maximum is a number T
+            and the basisbedrag gedeeld is a number U
+            and the inkomensgrens partner is a number V
+            and the wet inkomstenbelasting partner inkomen is a number W
+            and the kortingsdeler is a number X
+            and a number Y = T / U
+            and a number Z = (V - W) / X
+            and the minimum of Y and Z is a number B
+            otherwise a number B = 0
+        and a thing C = 1 + B
+        otherwise a thing C = 1
+    and N = round(M * K * C).
+
+rule referentiedatum with provenance "algemene_ouderdomswet, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the calculation date is the date.
+
+rule bsn with provenance "algemene_ouderdomswet, what it passes to a law it reads":
+the bsn is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the partner bsn is the text.
+
+rule geboortedatum with provenance "algemene_ouderdomswet, what it passes to a law it reads":
+the geboortedatum is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the partner geboortedatum is the date.
+
+scenario Persoon_met_gemengde_verzekeringsjaren_ontvangt_gedeeltelijk_pensioen is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+
+scenario Persoon_met_volledige_opbouw_ontvangt_volledig_pensioen is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+
+scenario Persoon_met_partner_ontvangt_lager_basisbedrag is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+
+scenario Te_jonge_persoon_is_nog_niet_AOW_gerechtigd is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+
+scenario Partner_onder_AOW_leeftijd_geeft_recht_op_toeslag is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 5:
+    the calculation date is 2025-03-01.
+

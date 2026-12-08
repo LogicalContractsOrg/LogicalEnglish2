@@ -1,0 +1,284 @@
+% wgbo_vertegenwoordiger — a twin of the RegelRecht law wgbo_vertegenwoordiger (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds.
+    the wgbo vertegenwoordigingen is *a number*.
+    the rule wgbo vertegenwoordiger heeft delegaties holds.
+    the wgbo vertegenwoordiger subject ids is *a number*.
+    the wgbo vertegenwoordiger subject names is *a number*.
+    the wgbo vertegenwoordiger subject types is *a number*.
+    the wgbo vertegenwoordiger delegation types is *a number*.
+    the wgbo vertegenwoordiger permissions is *a number*.
+    the wgbo vertegenwoordiger valid from dates is *a number*.
+    the wgbo vertegenwoordiger valid until dates is *a number*.
+
+the knowledge base rr_wgbo_vertegenwoordiger includes:
+
+
+% Bepalen WGBO-vertegenwoordiger voor wilsonbekwame patienten — rr:wgbo_vertegenwoordiger
+the text of "wgbo_vertegenwoordiger, article 465" is at "sources/rr/wgbo_vertegenwoordiger.yaml".
+
+% RESIDUE r1 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: wgbo_vertegenwoordiger_voldoet_aan_voorwaarden
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordigingen
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the wgbo vertegenwoordigingen is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: wgbo_vertegenwoordigingen
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r2 END
+
+% RESIDUE r3 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the rule wgbo vertegenwoordiger heeft delegaties holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: wgbo_vertegenwoordiger_heeft_delegaties
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r3 END
+
+% RESIDUE r4 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_ids
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the wgbo vertegenwoordiger subject ids is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: wgbo_vertegenwoordiger_subject_ids
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r4 END
+
+% RESIDUE r5 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_names
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the wgbo vertegenwoordiger subject names is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: wgbo_vertegenwoordiger_subject_names
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r5 END
+
+% RESIDUE r6 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_types
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the wgbo vertegenwoordiger subject types is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: wgbo_vertegenwoordiger_subject_types
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r6 END
+
+% RESIDUE r7 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_delegation_types
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the wgbo vertegenwoordiger delegation types is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: wgbo_vertegenwoordiger_delegation_types
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r7 END
+
+% RESIDUE r8 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_permissions
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the wgbo vertegenwoordiger permissions is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: wgbo_vertegenwoordiger_permissions
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r8 END
+
+% RESIDUE r9 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_from_dates
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the wgbo vertegenwoordiger valid from dates is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: wgbo_vertegenwoordiger_valid_from_dates
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r9 END
+
+% RESIDUE r10 BEGIN: rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_until_dates
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the wgbo vertegenwoordiger valid until dates is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: wgbo_vertegenwoordiger_valid_until_dates
+%   | source: wgbo_vertegenwoordiger, article 465
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r10 END
+
+scenario Echtgenoot_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Geregistreerd_partner_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Ouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_meerderjarig_kind is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Kind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_ouder is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Broer_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_zus is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 5:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Zus_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_broer is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 6:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Levensgezel_is_WGBO_vertegenwoordiger__gelijk_aan_partner_in_hierarchie_ is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 7:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Persoon_zonder_familierelatie_met_wilsonbekwame_heeft_geen_WGBO_vertegenwoordiging is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 8:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers [].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers [].
+
+scenario Persoon_is_vertegenwoordiger_voor_meerdere_wilsonbekwame_familieleden is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 9:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario WGBO_vertegenwoordiger_krijgt_volledige_medische_beslissingsrechten is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 10:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Persoon_met_zowel_wilsbekwame_als_wilsonbekwame_familieleden is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 11:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Schriftelijk_gemachtigde_is_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_ is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 12:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Grootouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_kleinkind__art__7_465_lid_3_BW_ is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 13:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+scenario Kleinkind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_grootouder__art__7_465_lid_3_BW_ is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 14:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers ["the rule wgbo vertegenwoordiger heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
+
+query q_wgbo_vertegenwoordiger_heeft_delegaties is:
+    the rule wgbo vertegenwoordiger heeft delegaties holds.
+
+query q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden is:
+    the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds.
+

@@ -1,0 +1,226 @@
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 999200001
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1988-04-12
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 2500000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 1
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 5
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 5000000
+  name: Alleenstaande ouder met 1 kind krijgt basisbedrag + ALO-kop
+  output:
+    rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag: 338900
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 999200002
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1985-09-22
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 3500000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 2
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 7
+    - 10
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_bsn: 999200003
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: HUWELIJK
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 8000000
+  name: Paar met 2 kinderen krijgt aangepast bedrag zonder ALO-kop
+  output:
+    rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag: 0
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 392541
+    rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 999200004
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1982-11-30
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 12000000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 1
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 8
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 5000000
+  name: Alleenstaande met inkomen boven grens krijgt geen kindgebonden budget
+  output:
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 0
+    rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 999200005
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1990-01-15
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 2200000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 1
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 10
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 3000000
+  name: Alleenstaande met kind krijgt basisbedrag
+  output:
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 999200006
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1987-06-20
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 2400000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 1
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 8
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 4000000
+  name: Alleenstaande met kind en hoger inkomen
+  output:
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 999200007
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1995-03-08
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 2000000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 0
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden: []
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: false
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 2000000
+  name: Geen kinderbijslag betekent geen kindgebonden budget
+  output:
+    rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: false
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 200000008
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1983-12-05
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 2500000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 1
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 6
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 15000000
+  name: Vermogen boven grens betekent geen kindgebonden budget
+  output:
+    rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: false
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 200000009
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1991-08-18
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 1500000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 1
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 4
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 1000000
+  name: Alleenstaande met laag inkomen krijgt maximaal kindgebonden budget
+  output:
+    rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag: 338900
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 200000010
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1991-08-18
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 2500000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 1
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 6
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_woonlanden: present
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 1000000
+  name: Onbekend woonland telt niet als woonland buiten Nederland
+  output:
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#woonlandfactor: 100
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 200000011
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1991-08-18
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 2500000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 1
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 6
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_woonlanden: present
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 1000000
+  name: Kind woont in Nederland telt volledig mee voor de woonlandfactor
+  output:
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#woonlandfactor: 100
+  period:
+    start: 2025-02-01
+- input:
+    rr:wet_op_het_kindgebonden_budget#input.bsn: 200000012
+    rr:wet_op_het_kindgebonden_budget#input.geboortedatum: 1991-08-18
+    rr:wet_op_het_kindgebonden_budget#input.inkomensgegevens_toetsingsinkomen: 2500000
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data: present
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_aantal_kinderen: 1
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_kinderen_leeftijden:
+    - 6
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_data_ontvangt_kinderbijslag: true
+    rr:wet_op_het_kindgebonden_budget#input.kinderen_woonlanden: present
+    rr:wet_op_het_kindgebonden_budget#input.land_verblijf:
+    rr:wet_op_het_kindgebonden_budget#input.nationaliteit:
+    rr:wet_op_het_kindgebonden_budget#input.partner_geboortedatum:
+    rr:wet_op_het_kindgebonden_budget#input.partnerschap_type: GEEN
+    rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 1000000
+  name: Kind woont buiten Nederland zonder ministeriële regeling houdt de woonlandfactor
+    op 100
+  output:
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#woonlandfactor: 100
+  period:
+    start: 2025-02-01

@@ -1,0 +1,333 @@
+% werkloosheidswet — a twin of the RegelRecht law werkloosheidswet (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_werkloosheidswet includes these resources:
+    "algemene_ouderdomswet_gegevens_2020-01-01",
+    "penitentiaire_beginselenwet_2022-01-01",
+    "uwv_werkgegevens_2020-01-01",
+    "vreemdelingenwet_2024-01-01",
+    "wet_brp_2020-01-01",
+    "wet_werk_en_inkomen_naar_arbeidsvermogen_2025-01-01",
+    "ziektewet_2025-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
+    the eu inschrijving type is *a text*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the inrichting type is *a text*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the pensioengegevens pensioenleeftijd is *a number*; scenario element.
+    the status is *a text*; scenario element.
+    the vergunning gegevens einddatum is *a text*; scenario element.
+    the vergunning gegevens ingangsdatum is *a text*; scenario element.
+    the vergunning gegevens status is *a text*; scenario element.
+    the vergunning gegevens type is *a text*; scenario element.
+    the werkgegevens arbeidsverleden jaren is *a number*; scenario element.
+    the werkgegevens gemiddeld uren per week is *a number*; scenario element.
+    the werkgegevens gewerkte weken 36 is *a number*; scenario element.
+    the werkgegevens huidige uren per week is *a number*; scenario element.
+    the werkgegevens jaarloon is *a number*; scenario element.
+    the wia uitkering status status is *a text*; scenario element.
+    the zw uitkering heeft ziektewet uitkering is *a text*; scenario element.
+    the maximum dagloon is *a number*.
+    the maximum duur maanden is *a number*.
+    the minimum duur maanden is *a number*.
+    the minimum gewerkte weken is *a number*.
+    the werkloosheidswet minimum leeftijd is *a number*.
+    the minimum urenvermindering is *a number*.
+    the percentage eerste 2 maanden is *a number*.
+    the werkdagen per jaar is *a number*.
+    the werkdagen per maand is *a number*.
+    the rule werkloosheidswet voldoet aan voorwaarden holds.
+    the rule heeft recht op ww holds.
+    the ww dagloon is *a number*.
+    the ww uitkering per maand is *a number*.
+    the ww duur maanden is *a number*.
+    the referentiedatum is *a date*.
+
+the knowledge base rr_werkloosheidswet includes:
+
+
+% Werkloosheidsuitkering — rr:werkloosheidswet
+the text of "werkloosheidswet, article 16" is at "sources/rr/werkloosheidswet.yaml".
+
+the text of "werkloosheidswet, what it passes to a law it reads" is at "sources/rr/werkloosheidswet.yaml".
+
+rule maximum_dagloon with provenance "werkloosheidswet, article 16":
+the maximum dagloon is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 29067.
+
+rule maximum_duur_maanden with provenance "werkloosheidswet, article 16":
+the maximum duur maanden is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 24.
+
+rule minimum_duur_maanden with provenance "werkloosheidswet, article 16":
+the minimum duur maanden is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 3.
+
+rule minimum_gewerkte_weken with provenance "werkloosheidswet, article 16":
+the minimum gewerkte weken is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 26.
+
+rule werkloosheidswet_minimum_leeftijd with provenance "werkloosheidswet, article 16":
+the werkloosheidswet minimum leeftijd is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 18.
+
+rule minimum_urenvermindering with provenance "werkloosheidswet, article 16":
+the minimum urenvermindering is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 5.
+
+rule percentage_eerste_2_maanden with provenance "werkloosheidswet, article 16":
+the percentage eerste 2 maanden is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.75.
+
+rule werkdagen_per_jaar with provenance "werkloosheidswet, article 16":
+the werkdagen per jaar is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 261.
+
+rule werkdagen_per_maand with provenance "werkloosheidswet, article 16":
+the werkdagen per maand is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 21.75.
+
+rule werkloosheidswet_voldoet_aan_voorwaarden_1 with provenance "werkloosheidswet, article 16":
+the rule werkloosheidswet voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the werkloosheidswet minimum leeftijd is a number M
+    and N >= M
+    and the wet brp leeftijd is a number K
+    and the algemene ouderdomswet gegevens pensioenleeftijd is a number P
+    and K < P
+    and the gemiddeld uren per week is a number Q
+    and the huidige uren per week is a number R
+    and the minimum urenvermindering is a number S
+    and Q - R >= S
+    and the gewerkte weken 36 is a number T
+    and the minimum gewerkte weken is a number U
+    and T >= U
+    and the rule heeft nederlandse nationaliteit holds
+    and the rule woont in nederland holds
+    and it is not the case that the rule heeft ziektewet uitkering holds
+    and it is not the case that the rule heeft wia uitkering holds
+    and it is not the case that the case is gedetineerd.
+
+rule werkloosheidswet_voldoet_aan_voorwaarden_2 with provenance "werkloosheidswet, article 16":
+the rule werkloosheidswet voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the werkloosheidswet minimum leeftijd is a number M
+    and N >= M
+    and the wet brp leeftijd is a number K
+    and the algemene ouderdomswet gegevens pensioenleeftijd is a number P
+    and K < P
+    and the gemiddeld uren per week is a number Q
+    and the huidige uren per week is a number R
+    and the minimum urenvermindering is a number S
+    and Q - R >= S
+    and the gewerkte weken 36 is a number T
+    and the minimum gewerkte weken is a number U
+    and T >= U
+    and the verblijfsvergunning type is a text
+    and the text is in ["PERMANENT", "EU", "FAMILY_REUNIFICATION", "WORK_PERMIT"]
+    and the rule woont in nederland holds
+    and it is not the case that the rule heeft ziektewet uitkering holds
+    and it is not the case that the rule heeft wia uitkering holds
+    and it is not the case that the case is gedetineerd.
+
+rule heeft_recht_op_ww with provenance "werkloosheidswet, article 16":
+the rule heeft recht op ww holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rule werkloosheidswet voldoet aan voorwaarden holds.
+
+rule ww_dagloon with provenance "werkloosheidswet, article 16":
+the ww dagloon is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the jaarloon is a number M
+    and the werkdagen per jaar is a number K
+    and the maximum dagloon is a number P
+    and a number Q = M / K
+    and the minimum of Q and P is N.
+
+rule ww_uitkering_per_maand with provenance "werkloosheidswet, article 16":
+the ww uitkering per maand is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the ww dagloon is a number M
+    and the percentage eerste 2 maanden is a number K
+    and the werkdagen per maand is a number P
+    and N = round(M * K * P).
+
+rule ww_duur_maanden with provenance "werkloosheidswet, article 16":
+the ww duur maanden is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the arbeidsverleden jaren is a number M
+        and M <= 10
+        and the arbeidsverleden jaren is a number K
+        otherwise the arbeidsverleden jaren is a number P
+        and a number K = 10 + (P - 10) * 0.5
+    and the minimum duur maanden is a number Q
+    and the maximum duur maanden is a number R
+    and the maximum of K and Q is a number S
+    and the minimum of S and R is a number T
+    and N = floor(T).
+
+rule referentiedatum with provenance "werkloosheidswet, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the calculation date is the date.
+
+scenario Werknemer_met_voldoende_arbeidsverleden_krijgt_WW is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 1:
+    the calculation date is 2025-02-01.
+    the bsn is 999100001.
+    the geboortedatum is 1985-05-15.
+    the land verblijf is "NEDERLAND".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the pensioengegevens pensioenleeftijd is 67.
+    the werkgegevens arbeidsverleden jaren is 10.
+    the werkgegevens gemiddeld uren per week is 40.
+    the werkgegevens gewerkte weken 36 is 30.
+    the werkgegevens huidige uren per week is 0.
+    the werkgegevens jaarloon is 4200000.
+    the zw uitkering heeft ziektewet uitkering is 0.
+    q_heeft_recht_op_ww expects answers ["the rule heeft recht op ww holds"].
+    q_ww_duur_maanden expects answers ["the ww duur maanden is 10"].
+    q_ww_uitkering_per_maand expects answers ["the ww uitkering per maand is 262500"].
+
+scenario Werknemer_met_te_weinig_arbeidsverleden_krijgt_geen_WW is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 2:
+    the calculation date is 2025-02-01.
+    the bsn is 999100002.
+    the geboortedatum is 1998-03-20.
+    the land verblijf is "NEDERLAND".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the pensioengegevens pensioenleeftijd is 67.
+    the werkgegevens arbeidsverleden jaren is 1.
+    the werkgegevens gemiddeld uren per week is 32.
+    the werkgegevens gewerkte weken 36 is 20.
+    the werkgegevens huidige uren per week is 0.
+    the werkgegevens jaarloon is 2800000.
+    the zw uitkering heeft ziektewet uitkering is 0.
+    q_heeft_recht_op_ww expects answers [].
+
+scenario Werknemer_boven_AOW_leeftijd_krijgt_geen_WW is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 3:
+    the calculation date is 2025-02-01.
+    the bsn is 999100003.
+    the geboortedatum is 1955-08-10.
+    the land verblijf is "NEDERLAND".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the pensioengegevens pensioenleeftijd is 67.
+    the werkgegevens arbeidsverleden jaren is 40.
+    the werkgegevens gemiddeld uren per week is 40.
+    the werkgegevens gewerkte weken 36 is 35.
+    the werkgegevens huidige uren per week is 0.
+    the werkgegevens jaarloon is 5000000.
+    the zw uitkering heeft ziektewet uitkering is 0.
+    q_heeft_recht_op_ww expects answers [].
+
+scenario Werknemer_met_ziektewet_krijgt_geen_WW is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 4:
+    the calculation date is 2025-02-01.
+    the bsn is 999100004.
+    the geboortedatum is 1990-11-25.
+    the land verblijf is "NEDERLAND".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the pensioengegevens pensioenleeftijd is 67.
+    the werkgegevens arbeidsverleden jaren is 8.
+    the werkgegevens gemiddeld uren per week is 36.
+    the werkgegevens gewerkte weken 36 is 32.
+    the werkgegevens huidige uren per week is 0.
+    the werkgegevens jaarloon is 3800000.
+    the zw uitkering heeft ziektewet uitkering is 1.
+    q_heeft_recht_op_ww expects answers [].
+
+scenario Maximale_WW_uitkering_bij_hoog_inkomen is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 5:
+    the calculation date is 2025-02-01.
+    the bsn is 100000005.
+    the geboortedatum is 1980-02-14.
+    the land verblijf is "NEDERLAND".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the pensioengegevens pensioenleeftijd is 67.
+    the werkgegevens arbeidsverleden jaren is 15.
+    the werkgegevens gemiddeld uren per week is 40.
+    the werkgegevens gewerkte weken 36 is 36.
+    the werkgegevens huidige uren per week is 0.
+    the werkgegevens jaarloon is 10000000.
+    the zw uitkering heeft ziektewet uitkering is 0.
+    q_heeft_recht_op_ww expects answers ["the rule heeft recht op ww holds"].
+    q_ww_duur_maanden expects answers ["the ww duur maanden is 12"].
+    q_ww_uitkering_per_maand expects answers ["the ww uitkering per maand is 474155"].
+
+scenario Deeltijd_werkloosheid__minimaal_5_uur_minder_ is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 6:
+    the calculation date is 2025-02-01.
+    the bsn is 100000006.
+    the geboortedatum is 1992-07-08.
+    the land verblijf is "NEDERLAND".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the pensioengegevens pensioenleeftijd is 67.
+    the werkgegevens arbeidsverleden jaren is 6.
+    the werkgegevens gemiddeld uren per week is 32.
+    the werkgegevens gewerkte weken 36 is 28.
+    the werkgegevens huidige uren per week is 26.
+    the werkgegevens jaarloon is 3400000.
+    the zw uitkering heeft ziektewet uitkering is 0.
+    q_heeft_recht_op_ww expects answers ["the rule heeft recht op ww holds"].
+    q_ww_duur_maanden expects answers ["the ww duur maanden is 6"].
+
+query q_heeft_recht_op_ww is:
+    the rule heeft recht op ww holds.
+
+query q_ww_duur_maanden is:
+    the ww duur maanden is which number.
+
+query q_ww_uitkering_per_maand is:
+    the ww uitkering per maand is which number.
+

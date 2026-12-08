@@ -1,0 +1,37 @@
+- input:
+    rr:zorgverzekeringswet/bijdrage#input.beleggingen: 0
+    rr:zorgverzekeringswet/bijdrage#input.bsn: 999200005
+    rr:zorgverzekeringswet/bijdrage#input.buitenlands_inkomen: 0
+    rr:zorgverzekeringswet/bijdrage#input.eigen_woning: 0
+    rr:zorgverzekeringswet/bijdrage#input.geboortedatum: 1990-06-15
+    rr:zorgverzekeringswet/bijdrage#input.land_verblijf:
+    rr:zorgverzekeringswet/bijdrage#input.loon_uit_dienstbetrekking: 0
+    rr:zorgverzekeringswet/bijdrage#input.nationaliteit:
+    rr:zorgverzekeringswet/bijdrage#input.onroerend_goed: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_beleggingen: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_buitenlands_inkomen: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_eigen_woning: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_geboortedatum:
+    rr:zorgverzekeringswet/bijdrage#input.partner_loon_uit_dienstbetrekking: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_onroerend_goed: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_reguliere_voordelen: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_resultaat_overige_werkzaamheden: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_schulden: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_spaargeld: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_uitkeringen_en_pensioenen: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_vervreemdingsvoordelen: 0
+    rr:zorgverzekeringswet/bijdrage#input.partner_winst_uit_onderneming: 0
+    rr:zorgverzekeringswet/bijdrage#input.persoonsgebonden_aftrek: 0
+    rr:zorgverzekeringswet/bijdrage#input.reguliere_voordelen: 0
+    rr:zorgverzekeringswet/bijdrage#input.resultaat_overige_werkzaamheden: 0
+    rr:zorgverzekeringswet/bijdrage#input.schulden: 0
+    rr:zorgverzekeringswet/bijdrage#input.spaargeld: 0
+    rr:zorgverzekeringswet/bijdrage#input.uitkeringen_en_pensioenen: 0
+    rr:zorgverzekeringswet/bijdrage#input.vervreemdingsvoordelen: 0
+    rr:zorgverzekeringswet/bijdrage#input.verwachting_65: 20.5
+    rr:zorgverzekeringswet/bijdrage#input.winst_uit_onderneming: 0
+  name: Persoon zonder inkomen is toch bijdrageplichtig (art. 41 onvoorwaardelijk)
+  output:
+    rr:zorgverzekeringswet/bijdrage#zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden: true
+  period:
+    start: 2026-07-01

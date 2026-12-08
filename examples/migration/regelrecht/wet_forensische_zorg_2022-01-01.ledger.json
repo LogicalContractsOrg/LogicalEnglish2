@@ -1,0 +1,40 @@
+{
+  "counts": {"approximated":0,"encoded":3,"residue":0},
+  "entries": [
+    {
+      "element":"rr:wet_forensische_zorg#juridische_titel",
+      "in_program":"rs_juridische_titel",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_forensische_zorg#zorgtype",
+      "in_program":"rs_zorgtype",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_forensische_zorg#is_forensisch",
+      "in_program":"rs_is_forensisch",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity":null,
+  "meta": {
+    "artifacts": ["sources/rr/wet_forensische_zorg.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_wet_forensische_zorg",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":0,
+  "source_tests":0
+}

@@ -1,0 +1,34 @@
+- input: {}
+  name: Curator heeft actief faillissement natuurlijk persoon
+  output:
+    rr:faillissementswet_curator#faillissementswet_curator_heeft_delegaties: true
+    rr:faillissementswet_curator#faillissementswet_curator_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Curator heeft actief faillissement rechtspersoon
+  output:
+    rr:faillissementswet_curator#faillissementswet_curator_heeft_delegaties: true
+    rr:faillissementswet_curator#faillissementswet_curator_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Curator beheert meerdere failliete boedels
+  output:
+    rr:faillissementswet_curator#faillissementswet_curator_heeft_delegaties: true
+    rr:faillissementswet_curator#faillissementswet_curator_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Curator met mix van actieve en opgeheven faillissementen
+  output:
+    rr:faillissementswet_curator#faillissementswet_curator_heeft_delegaties: true
+    rr:faillissementswet_curator#faillissementswet_curator_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Curator krijgt juiste rechten voor boedelbeheer
+  output:
+    rr:faillissementswet_curator#faillissementswet_curator_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01

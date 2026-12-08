@@ -1,0 +1,16 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Ziektewet uitkering status
+rules:
+- dtype: Text
+  kind: input
+  name: zw_uitkering_heeft_ziektewet_uitkering
+- dtype: Judgment
+  kind: derived
+  name: heeft_ziektewet_uitkering
+  source: ziektewet, article 29
+  versions:
+  - effective_from: 2025-01-01
+    formula: zw_uitkering_heeft_ziektewet_uitkering

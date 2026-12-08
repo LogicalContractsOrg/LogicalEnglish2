@@ -1,0 +1,274 @@
+% pensioenwet — a twin of the RegelRecht law pensioenwet (valid from 2026-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_pensioenwet includes these resources:
+    "wet_brp_2020-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
+    the franchise is *a number*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the pensioen leeftijd fonds is *a number*; scenario element.
+    the pensioengevend loon is *a number*; scenario element.
+    the pensioenjaren is *a number*; scenario element.
+    the pensioenkapitaal is *a number*; scenario element.
+    the type regeling is *a text*; scenario element.
+    the pensioenwet maanden per jaar is *a number*.
+    the omrekenfactor kapitaal is *a number*.
+    the opbouw eindloon is *a number*.
+    the opbouw middelloon is *a number*.
+    the rule pensioenwet voldoet aan voorwaarden holds.
+    the case is gepensioneerd.
+    the pensioenwet pensioenleeftijd is *a number*.
+    the pensioen uitkering bruto is *a number*.
+    the pensioen uitkering maandelijks is *a number*.
+    the referentiedatum is *a date*.
+
+the knowledge base rr_pensioenwet includes:
+
+
+% Pensioenuitkering — rr:pensioenwet
+the text of "pensioenwet, article 1" is at "sources/rr/pensioenwet.yaml".
+
+the text of "pensioenwet, what it passes to a law it reads" is at "sources/rr/pensioenwet.yaml".
+
+rule pensioenwet_maanden_per_jaar with provenance "pensioenwet, article 1":
+the pensioenwet maanden per jaar is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 12.
+
+rule omrekenfactor_kapitaal with provenance "pensioenwet, article 1":
+the omrekenfactor kapitaal is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 0.05.
+
+rule opbouw_eindloon with provenance "pensioenwet, article 1":
+the opbouw eindloon is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 0.0167.
+
+rule opbouw_middelloon with provenance "pensioenwet, article 1":
+the opbouw middelloon is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 0.0175.
+
+rule pensioenwet_voldoet_aan_voorwaarden with provenance "pensioenwet, article 1":
+the rule pensioenwet voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the type regeling is a text
+    and the pensioen leeftijd fonds is a number
+    and the wet brp leeftijd is a number N
+    and the pensioen leeftijd fonds is a number M
+    and N >= M
+    and a number K = 0
+        and it is not the case that the pensioenkapitaal is a fourth number
+        otherwise the pensioenkapitaal is a number K
+    and K > 0.
+
+rule is_gepensioneerd with provenance "pensioenwet, article 1":
+the case is gepensioneerd if
+    the calculation date is a date D
+    and 2026-01-01 <= D.
+
+rule pensioenwet_pensioenleeftijd with provenance "pensioenwet, article 1":
+the pensioenwet pensioenleeftijd is a number if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the pensioen leeftijd fonds is the number.
+
+rule pensioen_uitkering_bruto with provenance "pensioenwet, article 1":
+the pensioen uitkering bruto is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 0
+        and it is not the case that the type regeling is a text
+        otherwise the type regeling is a second text
+        and the second text is equal to "beschikbare_premie"
+        and a number M = 0
+            and it is not the case that the pensioenkapitaal is a second number
+            otherwise the pensioenkapitaal is a number M
+        and the omrekenfactor kapitaal is a number K
+        and N = M * K
+        otherwise the type regeling is a third text
+        and the third text is equal to "middelloon"
+        and the opbouw middelloon is a number P
+        and a number Q = 0
+            and it is not the case that the pensioenjaren is a sixth number
+            otherwise the pensioenjaren is a number Q
+        and a number S = 0
+            and it is not the case that the pensioengevend loon is a number R
+            otherwise the pensioengevend loon is a number S
+        and a number U = 0
+            and it is not the case that the franchise is a number T
+            otherwise the franchise is a number U
+        and N = P * Q * (S - U)
+        otherwise the type regeling is a fourth text
+        and the fourth text is equal to "eindloon"
+        and the opbouw eindloon is a number V
+        and a number X = 0
+            and it is not the case that the pensioenjaren is a number W
+            otherwise the pensioenjaren is a number X
+        and a number Z = 0
+            and it is not the case that the pensioengevend loon is a number Y
+            otherwise the pensioengevend loon is a number Z
+        and a number C = 0
+            and it is not the case that the franchise is a number B
+            otherwise the franchise is a number C
+        and N = V * X * (Z - C)
+        otherwise a number F = 0
+            and it is not the case that the pensioenkapitaal is a number E
+            otherwise the pensioenkapitaal is a number F
+        and the omrekenfactor kapitaal is a number G
+        and N = F * G.
+
+rule pensioen_uitkering_maandelijks with provenance "pensioenwet, article 1":
+the pensioen uitkering maandelijks is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the pensioen uitkering bruto is a number M
+    and the pensioenwet maanden per jaar is a number K
+    and N = round(M / K).
+
+rule referentiedatum with provenance "pensioenwet, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the calculation date is the date.
+
+scenario Gepensioneerde_met_beschikbare_premieregeling is, as stated in "sources/rr/pensioenwet.test.yaml" at case 1:
+    the calculation date is 2026-07-01.
+    the bsn is 999100001.
+    the franchise is 1750000.
+    the geboortedatum is 1959-03-15.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the partner geboortedatum is "".
+    the pensioen leeftijd fonds is 67.
+    the pensioengevend loon is 6000000.
+    the pensioenjaren is 40.
+    the pensioenkapitaal is 30000000.
+    the type regeling is "beschikbare_premie".
+    q_is_gepensioneerd expects answers ["the case is gepensioneerd"].
+    q_pensioen_uitkering_maandelijks expects answers ["the pensioen uitkering maandelijks is 125000"].
+    q_pensioenwet_voldoet_aan_voorwaarden expects answers ["the rule pensioenwet voldoet aan voorwaarden holds"].
+
+scenario Gepensioneerde_met_middelloonregeling is, as stated in "sources/rr/pensioenwet.test.yaml" at case 2:
+    the calculation date is 2026-07-01.
+    the bsn is 999100002.
+    the franchise is 1750000.
+    the geboortedatum is 1958-06-20.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the partner geboortedatum is "".
+    the pensioen leeftijd fonds is 67.
+    the pensioengevend loon is 5500000.
+    the pensioenjaren is 35.
+    the pensioenkapitaal is 25000000.
+    the type regeling is "middelloon".
+    q_is_gepensioneerd expects answers ["the case is gepensioneerd"].
+    q_pensioen_uitkering_maandelijks expects answers ["the pensioen uitkering maandelijks is 191406"].
+    q_pensioenwet_voldoet_aan_voorwaarden expects answers ["the rule pensioenwet voldoet aan voorwaarden holds"].
+
+scenario Gepensioneerde_met_eindloonregeling is, as stated in "sources/rr/pensioenwet.test.yaml" at case 3:
+    the calculation date is 2026-07-01.
+    the bsn is 999100003.
+    the franchise is 1750000.
+    the geboortedatum is 1957-01-10.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the partner geboortedatum is "".
+    the pensioen leeftijd fonds is 67.
+    the pensioengevend loon is 7000000.
+    the pensioenjaren is 40.
+    the pensioenkapitaal is 40000000.
+    the type regeling is "eindloon".
+    q_is_gepensioneerd expects answers ["the case is gepensioneerd"].
+    q_pensioen_uitkering_maandelijks expects answers ["the pensioen uitkering maandelijks is 292250"].
+    q_pensioenwet_voldoet_aan_voorwaarden expects answers ["the rule pensioenwet voldoet aan voorwaarden holds"].
+
+scenario Persoon_nog_niet_pensioengerechtigd is, as stated in "sources/rr/pensioenwet.test.yaml" at case 4:
+    the calculation date is 2026-07-01.
+    the bsn is 999100004.
+    the franchise is 1750000.
+    the geboortedatum is 1970-08-25.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the partner geboortedatum is "".
+    the pensioen leeftijd fonds is 67.
+    the pensioengevend loon is 5000000.
+    the pensioenjaren is 20.
+    the pensioenkapitaal is 15000000.
+    the type regeling is "beschikbare_premie".
+    q_pensioenwet_voldoet_aan_voorwaarden expects answers [].
+
+scenario Persoon_zonder_pensioenkapitaal is, as stated in "sources/rr/pensioenwet.test.yaml" at case 5:
+    the calculation date is 2026-07-01.
+    the bsn is 100000005.
+    the franchise is 0.
+    the geboortedatum is 1958-12-01.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the partner geboortedatum is "".
+    the pensioen leeftijd fonds is 67.
+    the pensioengevend loon is 0.
+    the pensioenjaren is 0.
+    the pensioenkapitaal is 0.
+    the type regeling is "beschikbare_premie".
+    q_pensioenwet_voldoet_aan_voorwaarden expects answers [].
+
+scenario Vervroegd_pensioen_bij_lagere_pensioenleeftijd is, as stated in "sources/rr/pensioenwet.test.yaml" at case 6:
+    the calculation date is 2026-07-01.
+    the bsn is 100000006.
+    the franchise is 1750000.
+    the geboortedatum is 1961-04-15.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the partner geboortedatum is "".
+    the pensioen leeftijd fonds is 65.
+    the pensioengevend loon is 5000000.
+    the pensioenjaren is 30.
+    the pensioenkapitaal is 20000000.
+    the type regeling is "beschikbare_premie".
+    q_pensioen_uitkering_maandelijks expects answers ["the pensioen uitkering maandelijks is 83333"].
+    q_pensioenwet_pensioenleeftijd expects answers ["the pensioenwet pensioenleeftijd is 65"].
+    q_pensioenwet_voldoet_aan_voorwaarden expects answers ["the rule pensioenwet voldoet aan voorwaarden holds"].
+
+query q_is_gepensioneerd is:
+    the case is gepensioneerd.
+
+query q_pensioen_uitkering_maandelijks is:
+    the pensioen uitkering maandelijks is which number.
+
+query q_pensioenwet_pensioenleeftijd is:
+    the pensioenwet pensioenleeftijd is which number.
+
+query q_pensioenwet_voldoet_aan_voorwaarden is:
+    the rule pensioenwet voldoet aan voorwaarden holds.
+

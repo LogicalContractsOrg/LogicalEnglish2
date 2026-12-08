@@ -1,0 +1,43 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen BAG gegevens
+rules:
+- dtype: Text
+  kind: input
+  name: verblijfsobject_gebruiksdoel
+- dtype: Decimal
+  kind: input
+  name: verblijfsobject_oppervlakte
+- dtype: Text
+  kind: input
+  name: verblijfsobject_status
+- dtype: Text
+  kind: derived
+  name: gebruiksdoel
+  source: wet_bag, article 1
+  versions:
+  - effective_from: 2018-07-28
+    formula: verblijfsobject_gebruiksdoel
+- dtype: Decimal
+  kind: derived
+  name: oppervlakte
+  source: wet_bag, article 1
+  versions:
+  - effective_from: 2018-07-28
+    formula: verblijfsobject_oppervlakte
+- dtype: Text
+  kind: derived
+  name: wet_bag_status
+  source: wet_bag, article 1
+  versions:
+  - effective_from: 2018-07-28
+    formula: verblijfsobject_status
+- dtype: Judgment
+  kind: derived
+  name: is_woonfunctie
+  source: wet_bag, article 1
+  versions:
+  - effective_from: 2018-07-28
+    formula: (verblijfsobject_gebruiksdoel == "woonfunctie")

@@ -1,0 +1,24 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen forensische zorg status
+rules:
+- dtype: Text
+  kind: input
+  name: juridische_titel
+- dtype: Text
+  kind: input
+  name: zorgtype
+- dtype: Judgment
+  kind: derived
+  name: is_forensisch
+  source: wet_forensische_zorg, article 1.1
+  versions:
+  - effective_from: 2022-01-01
+    formula: ((zorgtype == "GGZ" or zorgtype == "VERSLAVINGSZORG" or zorgtype == "VG_ZORG")
+      and (juridische_titel == "VOORWAARDELIJKE_VEROORDELING" or juridische_titel
+      == "TBS" or juridische_titel == "PIJ_MAATREGEL" or juridische_titel == "ISD_MAATREGEL"
+      or juridische_titel == "VOORWAARDELIJKE_INVRIJHEIDSTELLING" or juridische_titel
+      == "OVERPLAATSING" or juridische_titel == "ZORGMACHTIGING" or juridische_titel
+      == "VOORLOPIGE_HECHTENIS"))

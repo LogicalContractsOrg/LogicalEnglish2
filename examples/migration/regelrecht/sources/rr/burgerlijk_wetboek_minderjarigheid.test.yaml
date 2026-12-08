@@ -1,0 +1,57 @@
+- input:
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_geboortedatum: 2011-06-15
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_heeft_handlichting: false
+  name: Minderjarige (14 jaar) heeft alleen leesrecht
+  output:
+    rr:burgerlijk_wetboek_minderjarigheid#burgerlijk_wetboek_minderjarigheid_leeftijd: 13
+    rr:burgerlijk_wetboek_minderjarigheid#is_minderjarig: true
+  period:
+    start: 2025-03-01
+- input:
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_geboortedatum: 2006-01-01
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_heeft_handlichting: false
+  name: Meerderjarige (19 jaar) heeft volledige rechten
+  output:
+    rr:burgerlijk_wetboek_minderjarigheid#burgerlijk_wetboek_minderjarigheid_leeftijd: 19
+    rr:burgerlijk_wetboek_minderjarigheid#is_minderjarig: false
+  period:
+    start: 2025-03-01
+- input:
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_geboortedatum: 2008-03-20
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_handlichting_gebieden:
+    - BEROEP_BEDRIJF
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_heeft_handlichting: true
+  name: Minderjarige (17 jaar) met handlichting heeft volledige rechten
+  output:
+    rr:burgerlijk_wetboek_minderjarigheid#burgerlijk_wetboek_minderjarigheid_leeftijd: 16
+    rr:burgerlijk_wetboek_minderjarigheid#heeft_handlichting: true
+    rr:burgerlijk_wetboek_minderjarigheid#is_minderjarig: true
+  period:
+    start: 2025-03-01
+- input:
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_geboortedatum: 2007-03-01
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_heeft_handlichting: false
+  name: Net 18 geworden - meerderjarig
+  output:
+    rr:burgerlijk_wetboek_minderjarigheid#burgerlijk_wetboek_minderjarigheid_leeftijd: 18
+    rr:burgerlijk_wetboek_minderjarigheid#is_minderjarig: false
+  period:
+    start: 2025-03-01
+- input:
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_geboortedatum: 2007-03-02
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_heeft_handlichting: false
+  name: Bijna 18 - nog minderjarig
+  output:
+    rr:burgerlijk_wetboek_minderjarigheid#burgerlijk_wetboek_minderjarigheid_leeftijd: 17
+    rr:burgerlijk_wetboek_minderjarigheid#is_minderjarig: true
+  period:
+    start: 2025-03-01
+- input:
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_geboortedatum: 2020-01-01
+    rr:burgerlijk_wetboek_minderjarigheid#input.persoonsgegevens_heeft_handlichting: false
+  name: Kind van 5 jaar heeft alleen leesrecht
+  output:
+    rr:burgerlijk_wetboek_minderjarigheid#burgerlijk_wetboek_minderjarigheid_leeftijd: 5
+    rr:burgerlijk_wetboek_minderjarigheid#is_minderjarig: true
+  period:
+    start: 2025-03-01

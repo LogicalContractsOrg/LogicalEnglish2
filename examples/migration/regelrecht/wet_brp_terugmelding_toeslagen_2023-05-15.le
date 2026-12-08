@@ -1,0 +1,104 @@
+% wet_brp_terugmelding_toeslagen — a twin of the RegelRecht law wet_brp/terugmelding/toeslagen (valid from 2023-05-15; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres huisnummer is *a text*; scenario element.
+    the adres postcode is *a text*; scenario element.
+    the toeslag adres is *a text*; scenario element.
+    the toeslag adres huisnummer is *a text*; scenario element.
+    the toeslag adres postcode is *a text*; scenario element.
+    the toeslagen onderzoek is *a text*; scenario element.
+    the toeslagen onderzoek adres geverifieerd is *a text*; scenario element.
+    the wet brp terugmelding toeslagen twijfel adres afwijking is *a text*.
+    the twijfel onderzoek is *a text*.
+    the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds.
+    the wet brp terugmelding toeslagen twijfel reden is *a text*.
+
+the knowledge base rr_wet_brp_terugmelding_toeslagen includes:
+
+
+% BRP Terugmeldplicht Dienst Toeslagen — rr:wet_brp/terugmelding/toeslagen
+the text of "wet_brp/terugmelding/toeslagen, article 2.34" is at "sources/rr/wet_brp/terugmelding/toeslagen.yaml".
+
+rule wet_brp_terugmelding_toeslagen_twijfel_adres_afwijking with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the wet brp terugmelding toeslagen twijfel adres afwijking is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the text is equal to "Adres bij Dienst Toeslagen wijkt af van BRP".
+
+rule twijfel_onderzoek with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the twijfel onderzoek is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the text is equal to "Adresonderzoek Toeslagen bevestigt adres niet".
+
+rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_1 with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and it is not the case that the toeslag adres is a text.
+
+rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_2 with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the toeslag adres is a text
+    and it is not the case that
+        the adres postcode is a text T
+        and the toeslag adres postcode is a text N
+        and T = N.
+
+rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_3 with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the toeslag adres is a text
+    and it is not the case that
+        the adres huisnummer is a text T
+        and the toeslag adres huisnummer is a text N
+        and T = N.
+
+rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_4 with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the toeslagen onderzoek is a text
+    and it is not the case that
+        the toeslagen onderzoek adres geverifieerd is a text T
+        and it is not the case that T = 0.
+
+rule wet_brp_terugmelding_toeslagen_twijfel_reden with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the wet brp terugmelding toeslagen twijfel reden is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the wet brp terugmelding toeslagen twijfel adres afwijking is the text
+        and it is not the case that the toeslag adres is a second text
+        otherwise the toeslag adres is a third text
+        and it is not the case that
+            the adres postcode is a text T
+            and the toeslag adres postcode is a text N
+            and T = N
+        and the wet brp terugmelding toeslagen twijfel adres afwijking is the text
+        otherwise the toeslag adres is a third text
+        and it is not the case that
+            the adres huisnummer is a text M
+            and the toeslag adres huisnummer is a text K
+            and M = K
+        and the wet brp terugmelding toeslagen twijfel adres afwijking is the text
+        otherwise the toeslagen onderzoek is a text P
+        and it is not the case that
+            the toeslagen onderzoek adres geverifieerd is a text Q
+            and it is not the case that Q = 0
+        and the twijfel onderzoek is the text.
+

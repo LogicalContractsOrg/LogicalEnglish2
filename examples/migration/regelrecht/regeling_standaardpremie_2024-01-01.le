@@ -1,0 +1,54 @@
+% regeling_standaardpremie — a twin of the RegelRecht law regeling_standaardpremie (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the regeling standaardpremie standaardpremie is *a number*.
+    the regeling standaardpremie berekeningsjaar is *a number*.
+    the datum inwerkingtreding is *a text*.
+    the regeling standaardpremie wet naam is *a text*.
+
+the knowledge base rr_regeling_standaardpremie includes:
+
+
+% regeling_standaardpremie — rr:regeling_standaardpremie
+the text of "regeling_standaardpremie, article 1" is at "sources/rr/regeling_standaardpremie.yaml".
+
+the text of "regeling_standaardpremie, article 3" is at "sources/rr/regeling_standaardpremie.yaml".
+
+the text of "regeling_standaardpremie, article 4" is at "sources/rr/regeling_standaardpremie.yaml".
+
+rule regeling_standaardpremie_standaardpremie with provenance "regeling_standaardpremie, article 1":
+the regeling standaardpremie standaardpremie is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 198700.
+
+rule regeling_standaardpremie_berekeningsjaar with provenance "regeling_standaardpremie, article 1":
+the regeling standaardpremie berekeningsjaar is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 2024.
+
+rule datum_inwerkingtreding with provenance "regeling_standaardpremie, article 3":
+the datum inwerkingtreding is a text T if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and T = 2024-01-01.
+
+rule regeling_standaardpremie_wet_naam with provenance "regeling_standaardpremie, article 4":
+the regeling standaardpremie wet naam is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2024".
+

@@ -1,0 +1,290 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Zorgtoeslag
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Decimal
+  kind: input
+  name: algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Decimal
+  kind: input
+  name: buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Decimal
+  kind: input
+  name: gezamenlijk_vermogen
+- dtype: Judgment
+  kind: input
+  name: heeft_kinderen_onder_12
+- dtype: Text
+  kind: input
+  name: inrichting_type
+- dtype: Judgment
+  kind: input
+  name: is_gedetineerd
+- dtype: Judgment
+  kind: input
+  name: is_verzekerde
+- dtype: Text
+  kind: input
+  name: land_van_verblijf
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Decimal
+  kind: input
+  name: levensverwachting_65
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_beleggingen
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Decimal
+  kind: input
+  name: partner_buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: partner_eigen_woning
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Decimal
+  kind: input
+  name: partner_loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: partner_onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: partner_resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: partner_schulden
+- dtype: Decimal
+  kind: input
+  name: partner_spaargeld
+- dtype: Decimal
+  kind: input
+  name: partner_uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: partner_vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: partner_winst_uit_onderneming
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: persoonsgebonden_aftrek
+- dtype: Text
+  kind: input
+  name: polis_status
+- dtype: Text
+  kind: input
+  name: registratie
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Text
+  kind: input
+  name: status
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: verwachting_65
+- dtype: Judgment
+  kind: input
+  name: wet_brp_heeft_partner
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_inkomen
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_partner_inkomen
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_vermogen
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Decimal
+  kind: input
+  name: zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
+- dtype: Decimal
+  kind: derived
+  name: afbouwpercentage_boven_drempel
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.137
+- dtype: Decimal
+  kind: derived
+  name: afbouwpercentage_minimum
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.137
+- dtype: Decimal
+  kind: derived
+  name: zorgtoeslagwet_drempelinkomen_alleenstaande
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 3971900
+- dtype: Decimal
+  kind: derived
+  name: drempelinkomen_toeslagpartner
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 5020600
+- dtype: Decimal
+  kind: derived
+  name: zorgtoeslagwet_minimum_leeftijd
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 18
+- dtype: Decimal
+  kind: derived
+  name: percentage_drempelinkomen_alleenstaand
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.01896
+- dtype: Decimal
+  kind: derived
+  name: percentage_drempelinkomen_met_partner
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.04273
+- dtype: Decimal
+  kind: derived
+  name: zorgtoeslagwet_vermogensgrens_alleenstaande
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 14189600
+- dtype: Decimal
+  kind: derived
+  name: vermogensgrens_toeslagpartner
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 17942900
+- dtype: Judgment
+  kind: derived
+  name: zorgtoeslagwet_voldoet_aan_voorwaarden
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: regelrecht_date_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: is_verzekerde_zorgtoeslag
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: is_verzekerde
+- dtype: Decimal
+  kind: derived
+  name: hoogte_toeslag
+  source: zorgtoeslagwet, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if (zorgtoeslagwet_voldoet_aan_voorwaarden == true): round((if (wet_brp_heeft_partner
+      == true): (if ((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
+      > drempelinkomen_toeslagpartner): 0 else: (if (is_verzekerde == false): (0.5
+      * ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
+      * 2) - ((percentage_drempelinkomen_met_partner * min((wet_inkomstenbelasting_inkomen
+      + wet_inkomstenbelasting_partner_inkomen), drempelinkomen_toeslagpartner)) +
+      (if ((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
+      > drempelinkomen_toeslagpartner): (((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
+      - drempelinkomen_toeslagpartner) * afbouwpercentage_boven_drempel) else: 0))))
+      else: ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
+      * 2) - ((percentage_drempelinkomen_met_partner * min((wet_inkomstenbelasting_inkomen
+      + wet_inkomstenbelasting_partner_inkomen), drempelinkomen_toeslagpartner)) +
+      (if ((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
+      > drempelinkomen_toeslagpartner): (((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
+      - drempelinkomen_toeslagpartner) * afbouwpercentage_boven_drempel) else: 0)))))
+      else: (if (wet_inkomstenbelasting_inkomen > zorgtoeslagwet_drempelinkomen_alleenstaande):
+      0 else: (zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
+      - ((percentage_drempelinkomen_alleenstaand * min(wet_inkomstenbelasting_inkomen,
+      zorgtoeslagwet_drempelinkomen_alleenstaande)) + (if (wet_inkomstenbelasting_inkomen
+      > zorgtoeslagwet_drempelinkomen_alleenstaande): ((wet_inkomstenbelasting_inkomen
+      - zorgtoeslagwet_drempelinkomen_alleenstaande) * afbouwpercentage_minimum) else:
+      0)))))))'
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: zorgtoeslagwet, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: period_start
+- dtype: Text
+  kind: derived
+  name: bsn
+  source: zorgtoeslagwet, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: partner_bsn

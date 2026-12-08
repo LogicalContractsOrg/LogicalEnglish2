@@ -1,0 +1,60 @@
+% algemene_kinderbijslagwet — a twin of the RegelRecht law algemene_kinderbijslagwet (valid from 2020-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the kinderen data is *a text*; scenario element.
+    the kinderen data aantal kinderen is *a number*; scenario element.
+    the kinderen data kinderen leeftijden is *a text*; scenario element.
+    the kinderen data ontvangt kinderbijslag is *a text*; scenario element.
+    the rule ontvangt kinderbijslag holds.
+    the aantal kinderen is *a number*.
+    the kinderen leeftijden is *a number*.
+
+the knowledge base rr_algemene_kinderbijslagwet includes:
+
+
+% Kinderbijslag gegevens — rr:algemene_kinderbijslagwet
+the text of "algemene_kinderbijslagwet, article 6" is at "sources/rr/algemene_kinderbijslagwet.yaml".
+
+rule ontvangt_kinderbijslag with provenance "algemene_kinderbijslagwet, article 6":
+the rule ontvangt kinderbijslag holds if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the kinderen data is a text
+    and the kinderen data ontvangt kinderbijslag is a text T
+    and it is not the case that T = 0.
+
+rule aantal_kinderen with provenance "algemene_kinderbijslagwet, article 6":
+the aantal kinderen is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the kinderen data is a text
+        and the kinderen data aantal kinderen is N
+        otherwise N = 0.
+
+% RESIDUE r1 BEGIN: rr:algemene_kinderbijslagwet#kinderen_leeftijden
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the kinderen leeftijden is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: kinderen_leeftijden
+%   | source: algemene_kinderbijslagwet, article 6
+%   | versions:
+%   | - effective_from: 2020-01-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r1 END
+

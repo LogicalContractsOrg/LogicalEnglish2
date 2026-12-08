@@ -1,0 +1,37 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Werkgeversbijdrage Zorgverzekeringswet 2024
+rules:
+- dtype: Decimal
+  kind: input
+  name: bruto_loon
+- dtype: Decimal
+  kind: derived
+  name: zvw_werkgeversbijdrage_maximum_bijdrage_inkomen
+  source: zvw/werkgeversbijdrage, article 42
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 7162800
+- dtype: Decimal
+  kind: derived
+  name: zvw_percentage
+  source: zvw/werkgeversbijdrage, article 42
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 6.57
+- dtype: Decimal
+  kind: derived
+  name: zvw_werkgeversbijdrage_bijdrage_inkomen
+  source: zvw/werkgeversbijdrage, article 42
+  versions:
+  - effective_from: 2024-01-01
+    formula: min((bruto_loon * 100), zvw_werkgeversbijdrage_maximum_bijdrage_inkomen)
+- dtype: Decimal
+  kind: derived
+  name: zvw_werkgeversbijdrage
+  source: zvw/werkgeversbijdrage, article 42
+  versions:
+  - effective_from: 2024-01-01
+    formula: round((zvw_werkgeversbijdrage_bijdrage_inkomen * (zvw_percentage / 100)))

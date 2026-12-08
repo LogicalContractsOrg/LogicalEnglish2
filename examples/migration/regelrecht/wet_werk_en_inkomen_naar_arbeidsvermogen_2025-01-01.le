@@ -1,0 +1,31 @@
+% wet_werk_en_inkomen_naar_arbeidsvermogen — a twin of the RegelRecht law wet_werk_en_inkomen_naar_arbeidsvermogen (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the wia uitkering status status is *a text*; scenario element.
+    the rule heeft wia uitkering holds.
+
+the knowledge base rr_wet_werk_en_inkomen_naar_arbeidsvermogen includes:
+
+
+% WIA uitkering status — rr:wet_werk_en_inkomen_naar_arbeidsvermogen
+the text of "wet_werk_en_inkomen_naar_arbeidsvermogen, article 54" is at "sources/rr/wet_werk_en_inkomen_naar_arbeidsvermogen.yaml".
+
+rule heeft_wia_uitkering with provenance "wet_werk_en_inkomen_naar_arbeidsvermogen, article 54":
+the rule heeft wia uitkering holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wia uitkering status status is a text
+    and the text is equal to "ACTIEF".
+

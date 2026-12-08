@@ -1,0 +1,16 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen levensverwachting 2025
+rules:
+- dtype: Decimal
+  kind: input
+  name: verwachting_65
+- dtype: Decimal
+  kind: derived
+  name: levensverwachting_65
+  source: wet_op_het_centraal_bureau_voor_de_statistiek, article 3
+  versions:
+  - effective_from: 2024-01-01
+    formula: verwachting_65

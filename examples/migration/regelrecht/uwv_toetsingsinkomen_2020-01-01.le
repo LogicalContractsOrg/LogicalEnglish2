@@ -1,0 +1,30 @@
+% uwv_toetsingsinkomen — a twin of the RegelRecht law uwv_toetsingsinkomen (valid from 2020-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the inkomensgegevens toetsingsinkomen is *a number*; scenario element.
+    the uwv toetsingsinkomen toetsingsinkomen is *a number*.
+
+the knowledge base rr_uwv_toetsingsinkomen includes:
+
+
+% UWV Toetsingsinkomen — rr:uwv_toetsingsinkomen
+the text of "uwv_toetsingsinkomen, article 54" is at "sources/rr/uwv_toetsingsinkomen.yaml".
+
+rule uwv_toetsingsinkomen_toetsingsinkomen with provenance "uwv_toetsingsinkomen, article 54":
+the uwv toetsingsinkomen toetsingsinkomen is a number if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the inkomensgegevens toetsingsinkomen is the number.
+

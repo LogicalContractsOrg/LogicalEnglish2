@@ -1,0 +1,94 @@
+# Migration ledger: rr_participatiewet_aio
+
+Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/participatiewet/aio.yaml
+Translator: LE2 migration/regelrecht
+Date: 2026-12-08
+Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
+
+## Summary
+
+| Verdict | Source elements |
+|---|---|
+| encoded | 61 |
+| approximated | 0 |
+| residue | 0 |
+| **total** | 61 |
+
+Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
+
+A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
+
+## Source elements
+
+| Source element | Kind | Verdict | Mapping | In the program | Note |
+|---|---|---|---|---|---|
+| rr:participatiewet/aio#adres | input | encoded | input -> a fact the scenario states | rs_adres |  |
+| rr:participatiewet/aio#adres_huisnummer | input | encoded | input -> a fact the scenario states | rs_adres_huisnummer |  |
+| rr:participatiewet/aio#adres_postcode | input | encoded | input -> a fact the scenario states | rs_adres_postcode |  |
+| rr:participatiewet/aio#adres_straat | input | encoded | input -> a fact the scenario states | rs_adres_straat |  |
+| rr:participatiewet/aio#adres_type | input | encoded | input -> a fact the scenario states | rs_adres_type |  |
+| rr:participatiewet/aio#adres_woonplaats | input | encoded | input -> a fact the scenario states | rs_adres_woonplaats |  |
+| rr:participatiewet/aio#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
+| rr:participatiewet/aio#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
+| rr:participatiewet/aio#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
+| rr:participatiewet/aio#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
+| rr:participatiewet/aio#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
+| rr:participatiewet/aio#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
+| rr:participatiewet/aio#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
+| rr:participatiewet/aio#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
+| rr:participatiewet/aio#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
+| rr:participatiewet/aio#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
+| rr:participatiewet/aio#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
+| rr:participatiewet/aio#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
+| rr:participatiewet/aio#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
+| rr:participatiewet/aio#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
+| rr:participatiewet/aio#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
+| rr:participatiewet/aio#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
+| rr:participatiewet/aio#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
+| rr:participatiewet/aio#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
+| rr:participatiewet/aio#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
+| rr:participatiewet/aio#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
+| rr:participatiewet/aio#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_partner_resultaat_overige_werkzaamheden |  |
+| rr:participatiewet/aio#partner_schulden | input | encoded | input -> a fact the scenario states | rs_partner_schulden |  |
+| rr:participatiewet/aio#partner_spaargeld | input | encoded | input -> a fact the scenario states | rs_partner_spaargeld |  |
+| rr:participatiewet/aio#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_partner_uitkeringen_en_pensioenen |  |
+| rr:participatiewet/aio#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_partner_vervreemdingsvoordelen |  |
+| rr:participatiewet/aio#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
+| rr:participatiewet/aio#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
+| rr:participatiewet/aio#pensioenbedrag | input | encoded | input -> a fact the scenario states | rs_pensioenbedrag |  |
+| rr:participatiewet/aio#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
+| rr:participatiewet/aio#reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_reguliere_voordelen |  |
+| rr:participatiewet/aio#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_resultaat_overige_werkzaamheden |  |
+| rr:participatiewet/aio#schulden | input | encoded | input -> a fact the scenario states | rs_schulden |  |
+| rr:participatiewet/aio#spaargeld | input | encoded | input -> a fact the scenario states | rs_spaargeld |  |
+| rr:participatiewet/aio#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_uitkeringen_en_pensioenen |  |
+| rr:participatiewet/aio#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_vervreemdingsvoordelen |  |
+| rr:participatiewet/aio#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
+| rr:participatiewet/aio#verzekerde_jaren | input | encoded | input -> a fact the scenario states | rs_verzekerde_jaren |  |
+| rr:participatiewet/aio#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
+| rr:participatiewet/aio#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
+| rr:participatiewet/aio#wet_inkomstenbelasting_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen |  |
+| rr:participatiewet/aio#wet_inkomstenbelasting_partner_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_partner_inkomen |  |
+| rr:participatiewet/aio#wet_inkomstenbelasting_vermogen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_vermogen |  |
+| rr:participatiewet/aio#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
+| rr:participatiewet/aio#woonperiodes | input | encoded | input -> a fact the scenario states | rs_woonperiodes |  |
+| rr:participatiewet/aio#participatiewet_aio_maanden_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_maanden_per_jaar |  |
+| rr:participatiewet/aio#norm_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_norm_alleenstaand |  |
+| rr:participatiewet/aio#participatiewet_aio_norm_gehuwden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_norm_gehuwden |  |
+| rr:participatiewet/aio#participatiewet_aio_vermogensgrens_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_vermogensgrens_alleenstaand |  |
+| rr:participatiewet/aio#vermogensgrens_gehuwden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vermogensgrens_gehuwden |  |
+| rr:participatiewet/aio#participatiewet_aio_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_voldoet_aan_voorwaarden |  |
+| rr:participatiewet/aio#participatiewet_aio_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_is_gerechtigd |  |
+| rr:participatiewet/aio#sociaal_minimum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_sociaal_minimum |  |
+| rr:participatiewet/aio#totaal_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_totaal_inkomen |  |
+| rr:participatiewet/aio#aio_aanvulling | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_aio_aanvulling |  |
+| rr:participatiewet/aio#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
+
+## Source tests
+
+| Source test | Query | Result | Detail |
+|---|---|---|---|
+| Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig | q_participatiewet_aio_is_gerechtigd | pass |  |
+| Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig | q_participatiewet_aio_voldoet_aan_voorwaarden | pass |  |
+| Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig | q_sociaal_minimum | pass |  |
+

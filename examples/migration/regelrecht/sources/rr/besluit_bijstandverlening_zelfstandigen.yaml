@@ -1,0 +1,424 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bijstand voor Zelfstandigen (Bbz 2004)
+rules:
+- dtype: Decimal
+  kind: input
+  name: aantal_studerend_gezin
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Decimal
+  kind: input
+  name: algemene_ouderdomswet_gegevens_pensioenleeftijd
+- dtype: Decimal
+  kind: input
+  name: algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd
+- dtype: Decimal
+  kind: input
+  name: arbeidsverleden_jaren
+- dtype: Text
+  kind: input
+  name: bbz_aanvraag
+- dtype: Text
+  kind: input
+  name: bbz_aanvraag_bedrijf_levensvatbaar
+- dtype: Text
+  kind: input
+  name: bbz_aanvraag_beeindigingsdatum
+- dtype: Decimal
+  kind: input
+  name: bbz_aanvraag_jaren_ondernemerschap
+- dtype: Text
+  kind: input
+  name: bbz_aanvraag_type_zelfstandige
+- dtype: Decimal
+  kind: input
+  name: bedrijfsinkomen
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Decimal
+  kind: input
+  name: bezittingen
+- dtype: Decimal
+  kind: input
+  name: buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Text
+  kind: input
+  name: eu_inschrijving_type
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Decimal
+  kind: input
+  name: gemiddeld_uren_per_week
+- dtype: Decimal
+  kind: input
+  name: gewerkte_weken_36
+- dtype: Judgment
+  kind: input
+  name: heeft_kinderen_onder_12
+- dtype: Judgment
+  kind: input
+  name: heeft_nederlandse_nationaliteit
+- dtype: Judgment
+  kind: input
+  name: heeft_recht_op_ww
+- dtype: Judgment
+  kind: input
+  name: heeft_wia_uitkering
+- dtype: Judgment
+  kind: input
+  name: heeft_ziektewet_uitkering
+- dtype: Decimal
+  kind: input
+  name: huidige_uren_per_week
+- dtype: Decimal
+  kind: input
+  name: huishoudgrootte
+- dtype: Text
+  kind: input
+  name: inrichting_type
+- dtype: Judgment
+  kind: input
+  name: is_actieve_ondernemer
+- dtype: Judgment
+  kind: input
+  name: is_gedetineerd
+- dtype: Judgment
+  kind: input
+  name: is_student
+- dtype: Decimal
+  kind: input
+  name: jaarloon
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Decimal
+  kind: input
+  name: levensverwachting_65
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: maandelijks_inkomen
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Text
+  kind: input
+  name: onderwijstype
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Judgment
+  kind: input
+  name: ontvangt_studiefinanciering
+- dtype: Decimal
+  kind: input
+  name: participatiewet_bijstand_basisbedrag
+- dtype: Decimal
+  kind: input
+  name: partner_aantal_studerend_gezin
+- dtype: Decimal
+  kind: input
+  name: partner_beleggingen
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Decimal
+  kind: input
+  name: partner_buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: partner_eigen_woning
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Decimal
+  kind: input
+  name: partner_loon_uit_dienstbetrekking
+- dtype: Text
+  kind: input
+  name: partner_onderwijstype
+- dtype: Decimal
+  kind: input
+  name: partner_onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: partner_resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: partner_schulden
+- dtype: Decimal
+  kind: input
+  name: partner_spaargeld
+- dtype: Decimal
+  kind: input
+  name: partner_uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: partner_vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: partner_winst_uit_onderneming
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: pensioengegevens_pensioenleeftijd
+- dtype: Decimal
+  kind: input
+  name: persoonsgebonden_aftrek
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Text
+  kind: input
+  name: status
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Text
+  kind: input
+  name: verblijfsadres
+- dtype: Text
+  kind: input
+  name: verblijfsvergunning_type
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_einddatum
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_ingangsdatum
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_status
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_type
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: verwachting_65
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_arbeidsverleden_jaren
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_gemiddeld_uren_per_week
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_gewerkte_weken_36
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_huidige_uren_per_week
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_jaarloon
+- dtype: Judgment
+  kind: input
+  name: wet_brp_heeft_partner
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_inkomen
+- dtype: Text
+  kind: input
+  name: wia_uitkering_status_status
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Text
+  kind: input
+  name: woonsituatie
+- dtype: Judgment
+  kind: input
+  name: woont_in_nederland
+- dtype: Text
+  kind: input
+  name: zw_uitkering_heeft_ziektewet_uitkering
+- dtype: Decimal
+  kind: derived
+  name: bedrijfskapitaal_beginnend
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 4665600
+- dtype: Decimal
+  kind: derived
+  name: bedrijfskapitaal_gevestigd
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 25342000
+- dtype: Decimal
+  kind: derived
+  name: bedrijfskapitaal_ouder
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 1267100
+- dtype: Text
+  kind: derived
+  name: geboren_voor_datum
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: date("1960-01-01")
+- dtype: Decimal
+  kind: derived
+  name: max_duur_beeindigend
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 12
+- dtype: Decimal
+  kind: derived
+  name: max_duur_beginnend
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 36
+- dtype: Decimal
+  kind: derived
+  name: max_duur_gevestigd
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 12
+- dtype: Decimal
+  kind: derived
+  name: max_duur_ouder
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0
+- dtype: Text
+  kind: derived
+  name: type_lening_rente
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: '"LENING_RENTE"'
+- dtype: Text
+  kind: derived
+  name: type_om_niet
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: '"OM_NIET"'
+- dtype: Judgment
+  kind: derived
+  name: besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: ((not absent(bbz_aanvraag)) and (is_actieve_ondernemer == true) and (((bbz_aanvraag_type_zelfstandige
+      == "GEVESTIGD") and (bbz_aanvraag_bedrijf_levensvatbaar == true)) or ((bbz_aanvraag_type_zelfstandige
+      == "BEGINNEND") and ((heeft_recht_op_ww == true) or (heeft_recht_op_ww == true))
+      and (bbz_aanvraag_bedrijf_levensvatbaar == true)) or ((bbz_aanvraag_type_zelfstandige
+      == "OUDER") and (geboortedatum < geboren_voor_datum) and (bbz_aanvraag_bedrijf_levensvatbaar
+      == false) and (bbz_aanvraag_jaren_ondernemerschap >= 10)) or ((bbz_aanvraag_type_zelfstandige
+      == "BEEINDIGEND") and (not absent(bbz_aanvraag_beeindigingsdatum)))))
+- dtype: Judgment
+  kind: derived
+  name: besluit_bijstandverlening_zelfstandigen_is_gerechtigd
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str true
+- dtype: Text
+  kind: derived
+  name: categorie_zelfstandige
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: bbz_aanvraag_type_zelfstandige
+- dtype: Decimal
+  kind: derived
+  name: algemene_bijstand_bedrag
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: participatiewet_bijstand_basisbedrag
+- dtype: Decimal
+  kind: derived
+  name: max_duur_maanden
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if (bbz_aanvraag_type_zelfstandige == "GEVESTIGD"): max_duur_gevestigd
+      elif (bbz_aanvraag_type_zelfstandige == "BEGINNEND"): max_duur_beginnend elif
+      (bbz_aanvraag_type_zelfstandige == "OUDER"): max_duur_ouder else: max_duur_beeindigend)'
+- dtype: Decimal
+  kind: derived
+  name: bedrijfskapitaal_max
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if (bbz_aanvraag_type_zelfstandige == "GEVESTIGD"): bedrijfskapitaal_gevestigd
+      elif (bbz_aanvraag_type_zelfstandige == "BEGINNEND"): bedrijfskapitaal_beginnend
+      elif (bbz_aanvraag_type_zelfstandige == "OUDER"): bedrijfskapitaal_ouder else:
+      0)'
+- dtype: Text
+  kind: derived
+  name: bedrijfskapitaal_type
+  source: besluit_bijstandverlening_zelfstandigen, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if (bbz_aanvraag_type_zelfstandige == "OUDER"): type_om_niet elif (bbz_aanvraag_type_zelfstandige
+      == "BEEINDIGEND"): "GEEN" else: type_lening_rente)'
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: besluit_bijstandverlening_zelfstandigen, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: period_start
+- dtype: Text
+  kind: derived
+  name: bsn
+  source: besluit_bijstandverlening_zelfstandigen, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: partner_bsn

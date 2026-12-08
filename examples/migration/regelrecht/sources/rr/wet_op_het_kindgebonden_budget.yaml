@@ -1,0 +1,231 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Kindgebonden Budget
+rules:
+- dtype: Decimal
+  kind: input
+  name: aantal_kinderen
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Decimal
+  kind: input
+  name: belastingdienst_vermogen_vermogen
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Decimal
+  kind: input
+  name: inkomensgegevens_toetsingsinkomen
+- dtype: Text
+  kind: input
+  name: kinderen_data
+- dtype: Decimal
+  kind: input
+  name: kinderen_data_aantal_kinderen
+- dtype: Text
+  kind: input
+  name: kinderen_data_kinderen_leeftijden
+- dtype: Text
+  kind: input
+  name: kinderen_data_ontvangt_kinderbijslag
+- dtype: Text
+  kind: input
+  name: kinderen_woonlanden
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Judgment
+  kind: input
+  name: ontvangt_kinderbijslag
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: uwv_toetsingsinkomen_toetsingsinkomen
+- dtype: Decimal
+  kind: input
+  name: vermogensgegevens_vermogen
+- dtype: Judgment
+  kind: input
+  name: wet_brp_heeft_partner
+- dtype: Decimal
+  kind: derived
+  name: afbouwpercentage
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.071
+- dtype: Decimal
+  kind: derived
+  name: alo_kop
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 338900
+- dtype: Decimal
+  kind: derived
+  name: basisbedrag_per_kind
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 251100
+- dtype: Decimal
+  kind: derived
+  name: drempelinkomen_alleenstaand
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 2840600
+- dtype: Decimal
+  kind: derived
+  name: drempelinkomen_partner
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 4041600
+- dtype: Decimal
+  kind: derived
+  name: extra_12_15_jaar
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 70300
+- dtype: Decimal
+  kind: derived
+  name: extra_16_17_jaar
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 93600
+- dtype: Decimal
+  kind: derived
+  name: extra_drempel_partner
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 913900
+- dtype: Decimal
+  kind: derived
+  name: wet_op_het_kindgebonden_budget_vermogensgrens_alleenstaand
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 14189600
+- dtype: Decimal
+  kind: derived
+  name: wet_op_het_kindgebonden_budget_vermogensgrens_partner
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 17942900
+- dtype: Judgment
+  kind: derived
+  name: wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: '((ontvangt_kinderbijslag == true) and (aantal_kinderen > 0) and (if
+      (wet_brp_heeft_partner == true): ((belastingdienst_vermogen_vermogen + (if absent(belastingdienst_vermogen_vermogen):
+      0 else: belastingdienst_vermogen_vermogen)) < wet_op_het_kindgebonden_budget_vermogensgrens_partner)
+      else: (belastingdienst_vermogen_vermogen < wet_op_het_kindgebonden_budget_vermogensgrens_alleenstaand)))'
+- dtype: Decimal
+  kind: derived
+  name: leeftijdstoeslagen
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: woonlandfactor
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: alo_kop_bedrag
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if (wet_brp_heeft_partner == false): alo_kop else: 0)'
+- dtype: Decimal
+  kind: derived
+  name: wet_op_het_kindgebonden_budget_heeft_partner
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: wet_brp_heeft_partner
+- dtype: Decimal
+  kind: derived
+  name: kindgebonden_budget_jaar
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: 'round((if (wet_brp_heeft_partner == true): max(((((aantal_kinderen *
+      basisbedrag_per_kind) + leeftijdstoeslagen) * (woonlandfactor / 100)) - (if
+      ((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(uwv_toetsingsinkomen_toetsingsinkomen):
+      0 else: uwv_toetsingsinkomen_toetsingsinkomen)) > (drempelinkomen_partner +
+      extra_drempel_partner)): (((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(uwv_toetsingsinkomen_toetsingsinkomen):
+      0 else: uwv_toetsingsinkomen_toetsingsinkomen)) - (drempelinkomen_partner +
+      extra_drempel_partner)) * afbouwpercentage) else: 0)), 0) else: max(((((aantal_kinderen
+      * basisbedrag_per_kind) + leeftijdstoeslagen + alo_kop_bedrag) * (woonlandfactor
+      / 100)) - (if (uwv_toetsingsinkomen_toetsingsinkomen > drempelinkomen_alleenstaand):
+      ((uwv_toetsingsinkomen_toetsingsinkomen - drempelinkomen_alleenstaand) * afbouwpercentage)
+      else: 0)), 0)))'
+- dtype: Decimal
+  kind: derived
+  name: woonlandpercentage
+  source: wet_op_het_kindgebonden_budget, article 2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 100
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: wet_op_het_kindgebonden_budget, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: period_start
+- dtype: Text
+  kind: derived
+  name: bsn
+  source: wet_op_het_kindgebonden_budget, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: partner_bsn
+- dtype: Text
+  kind: derived
+  name: bsn
+  source: wet_op_het_kindgebonden_budget, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: partner_bsn

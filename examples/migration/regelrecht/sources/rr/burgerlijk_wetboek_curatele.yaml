@@ -1,0 +1,76 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen curatele en vertegenwoordigingsbevoegdheid curator
+rules:
+- dtype: Judgment
+  kind: derived
+  name: burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_curatele_actieve_curatele
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: burgerlijk_wetboek_curatele_heeft_delegaties
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_curatele_subject_ids
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_curatele_subject_names
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_curatele_subject_types
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_curatele_delegation_types
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_curatele_permissions
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_curatele_valid_from_dates
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_curatele_valid_until_dates
+  source: burgerlijk_wetboek_curatele, article 378
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)

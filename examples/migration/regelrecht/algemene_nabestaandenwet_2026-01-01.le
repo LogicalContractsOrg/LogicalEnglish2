@@ -1,0 +1,445 @@
+% algemene_nabestaandenwet — a twin of the RegelRecht law algemene_nabestaandenwet (valid from 2026-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_algemene_nabestaandenwet includes these resources:
+    "algemene_ouderdomswet_leeftijdsbepaling_2024-01-01",
+    "wet_brp_2020-01-01",
+    "wet_inkomstenbelasting_2001-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the ao percentage is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the overlijdensdatum partner is *a date*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the rule partner verzekerd holds; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the rule wet brp heeft partner holds; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the ao drempel is *a number*.
+    the bruto uitkering is *a number*.
+    the algemene nabestaandenwet maanden per jaar is *a number*.
+    the vrijlating maandelijks is *a number*.
+    the rule heeft kind onder 18 holds.
+    the rule algemene nabestaandenwet voldoet aan voorwaarden holds.
+    the rule algemene nabestaandenwet is gerechtigd holds.
+    the inkomenskorting is *a number*.
+    the netto uitkering is *a number*.
+    the referentiedatum is *a date*.
+
+the knowledge base rr_algemene_nabestaandenwet includes:
+
+
+% Anw-uitkering — rr:algemene_nabestaandenwet
+the text of "algemene_nabestaandenwet, article 14" is at "sources/rr/algemene_nabestaandenwet.yaml".
+
+the text of "algemene_nabestaandenwet, what it passes to a law it reads" is at "sources/rr/algemene_nabestaandenwet.yaml".
+
+rule ao_drempel with provenance "algemene_nabestaandenwet, article 14":
+the ao drempel is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 45.
+
+rule bruto_uitkering with provenance "algemene_nabestaandenwet, article 14":
+the bruto uitkering is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 146500.
+
+rule algemene_nabestaandenwet_maanden_per_jaar with provenance "algemene_nabestaandenwet, article 14":
+the algemene nabestaandenwet maanden per jaar is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 12.
+
+rule vrijlating_maandelijks with provenance "algemene_nabestaandenwet, article 14":
+the vrijlating maandelijks is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and N = 77000.
+
+% RESIDUE r1 BEGIN: rr:algemene_nabestaandenwet#heeft_kind_onder_18
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the rule heeft kind onder 18 holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: heeft_kind_onder_18
+%   | source: algemene_nabestaandenwet, article 14
+%   | versions:
+%   | - effective_from: 2026-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+rule algemene_nabestaandenwet_voldoet_aan_voorwaarden_1 with provenance "algemene_nabestaandenwet, article 14":
+the rule algemene nabestaandenwet voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the rule partner verzekerd holds
+    and the overlijdensdatum partner is a second date
+    and the wet brp leeftijd is a number N
+    and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
+    and N < M
+    and the rule heeft kind onder 18 holds.
+
+rule algemene_nabestaandenwet_voldoet_aan_voorwaarden_2 with provenance "algemene_nabestaandenwet, article 14":
+the rule algemene nabestaandenwet voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the rule partner verzekerd holds
+    and the overlijdensdatum partner is a second date
+    and the wet brp leeftijd is a number N
+    and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
+    and N < M
+    and the ao percentage is a number K
+    and the ao drempel is a number P
+    and K >= P.
+
+rule algemene_nabestaandenwet_is_gerechtigd with provenance "algemene_nabestaandenwet, article 14":
+the rule algemene nabestaandenwet is gerechtigd holds if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the rule algemene nabestaandenwet voldoet aan voorwaarden holds.
+
+rule bruto_uitkering with provenance "algemene_nabestaandenwet, article 14":
+the bruto uitkering is a number if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the bruto uitkering is the number.
+
+rule inkomenskorting with provenance "algemene_nabestaandenwet, article 14":
+the inkomenskorting is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the wet inkomstenbelasting inkomen is a number M
+    and the algemene nabestaandenwet maanden per jaar is a number K
+    and the vrijlating maandelijks is a number P
+    and a number Q = M / K - P
+    and the maximum of Q and 0 is N.
+
+rule netto_uitkering with provenance "algemene_nabestaandenwet, article 14":
+the netto uitkering is a number N if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the bruto uitkering is a number M
+    and the inkomenskorting is a number K
+    and a number P = M - K
+    and the maximum of P and 0 is N.
+
+rule referentiedatum with provenance "algemene_nabestaandenwet, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2026-01-01 <= D
+    and the calculation date is the date.
+
+scenario Nabestaande_met_kind_onder_18_jaar_zonder_inkomen is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 1:
+    the calculation date is 2026-07-01.
+    the ao percentage is 0.
+    the beleggingen is 0.
+    the bsn is 999300001.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1985-06-15.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the overlijdensdatum partner is 2026-01-15.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the rule partner verzekerd holds.
+    the partner winst uit onderneming is 0.
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_algemene_nabestaandenwet_is_gerechtigd expects answers ["the rule algemene nabestaandenwet is gerechtigd holds"].
+    % pending — waits for residue r1:
+    % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers ["the rule algemene nabestaandenwet voldoet aan voorwaarden holds"].
+    % pending — waits for residue r1:
+    % q_heeft_kind_onder_18 expects answers ["the rule heeft kind onder 18 holds"].
+    q_inkomenskorting expects answers ["the inkomenskorting is 0"].
+    q_netto_uitkering expects answers ["the netto uitkering is 146500"].
+
+scenario Nabestaande_met_arbeidsongeschiktheid_45__of_meer is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 2:
+    the calculation date is 2026-07-01.
+    the ao percentage is 50.
+    the beleggingen is 0.
+    the bsn is 300000002.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1975-09-20.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the overlijdensdatum partner is 2026-02-01.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the rule partner verzekerd holds.
+    the partner winst uit onderneming is 0.
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_algemene_nabestaandenwet_is_gerechtigd expects answers ["the rule algemene nabestaandenwet is gerechtigd holds"].
+    % pending — waits for residue r1:
+    % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers ["the rule algemene nabestaandenwet voldoet aan voorwaarden holds"].
+    q_netto_uitkering expects answers ["the netto uitkering is 146500"].
+
+scenario Nabestaande_met_inkomen_boven_vrijlating is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 3:
+    the calculation date is 2026-07-01.
+    the ao percentage is 0.
+    the beleggingen is 0.
+    the bsn is 300000003.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1980-01-10.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 2400000.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the overlijdensdatum partner is 2026-03-01.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the rule partner verzekerd holds.
+    the partner winst uit onderneming is 0.
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_algemene_nabestaandenwet_is_gerechtigd expects answers ["the rule algemene nabestaandenwet is gerechtigd holds"].
+    % pending — waits for residue r1:
+    % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers ["the rule algemene nabestaandenwet voldoet aan voorwaarden holds"].
+    q_inkomenskorting expects answers ["the inkomenskorting is 123000"].
+    q_netto_uitkering expects answers ["the netto uitkering is 23500"].
+
+scenario Nabestaande_zonder_kinderen_en_zonder_arbeidsongeschiktheid is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 4:
+    the calculation date is 2026-07-01.
+    the ao percentage is 30.
+    the beleggingen is 0.
+    the bsn is 300000004.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1970-04-25.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 3000000.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the overlijdensdatum partner is 2026-04-01.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the rule partner verzekerd holds.
+    the partner winst uit onderneming is 0.
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers [].
+
+scenario Nabestaande_van_niet_verzekerde_partner is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 5:
+    the calculation date is 2026-07-01.
+    the ao percentage is 0.
+    the beleggingen is 0.
+    the bsn is 300000005.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1982-11-30.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the overlijdensdatum partner is 2026-05-01.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers [].
+
+scenario Nabestaande_die_AOW_leeftijd_heeft_bereikt is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 6:
+    the calculation date is 2026-07-01.
+    the ao percentage is 0.
+    the beleggingen is 0.
+    the bsn is 300000006.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1958-01-15.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the overlijdensdatum partner is 2026-06-01.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the rule partner verzekerd holds.
+    the partner winst uit onderneming is 0.
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers [].
+
+query q_algemene_nabestaandenwet_is_gerechtigd is:
+    the rule algemene nabestaandenwet is gerechtigd holds.
+
+query q_algemene_nabestaandenwet_voldoet_aan_voorwaarden is:
+    the rule algemene nabestaandenwet voldoet aan voorwaarden holds.
+
+query q_heeft_kind_onder_18 is:
+    the rule heeft kind onder 18 holds.
+
+query q_inkomenskorting is:
+    the inkomenskorting is which number.
+
+query q_netto_uitkering is:
+    the netto uitkering is which number.
+

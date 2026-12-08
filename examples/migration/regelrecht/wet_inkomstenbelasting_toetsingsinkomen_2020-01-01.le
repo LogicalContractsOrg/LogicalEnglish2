@@ -1,0 +1,93 @@
+% wet_inkomstenbelasting_toetsingsinkomen — a twin of the RegelRecht law wet_inkomstenbelasting/toetsingsinkomen (valid from 2020-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_wet_inkomstenbelasting_toetsingsinkomen includes these resources:
+    "wet_inkomstenbelasting_2001-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the rule wet brp heeft partner holds; scenario element.
+    the wet brp leeftijd is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the wet inkomstenbelasting toetsingsinkomen inkomen is *a number*.
+    the wet inkomstenbelasting toetsingsinkomen partner inkomen is *a number*.
+
+the knowledge base rr_wet_inkomstenbelasting_toetsingsinkomen includes:
+
+
+% Bepalen toetsingsinkomen — rr:wet_inkomstenbelasting/toetsingsinkomen
+the text of "wet_inkomstenbelasting/toetsingsinkomen, article 2.11" is at "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.yaml".
+
+rule wet_inkomstenbelasting_toetsingsinkomen_inkomen with provenance "wet_inkomstenbelasting/toetsingsinkomen, article 2.11":
+the wet inkomstenbelasting toetsingsinkomen inkomen is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the wet inkomstenbelasting box1 inkomen is a number M
+    and the wet inkomstenbelasting box2 inkomen is a number K
+    and the box3 inkomen is a number P
+    and the buitenlands inkomen is a number Q
+    and N = M + K + P + Q.
+
+rule wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen with provenance "wet_inkomstenbelasting/toetsingsinkomen, article 2.11":
+the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the partner box1 inkomen is a number M
+    and the partner box2 inkomen is a number K
+    and the partner box3 inkomen is a number P
+    and the partner buitenlands inkomen is a fifth number
+        and the partner buitenlands inkomen is a number Q
+        otherwise a number Q = 0
+    and N = M + K + P + Q.
+

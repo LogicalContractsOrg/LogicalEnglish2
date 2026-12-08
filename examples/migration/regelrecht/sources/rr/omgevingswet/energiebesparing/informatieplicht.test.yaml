@@ -1,0 +1,36 @@
+- input:
+    rr:omgevingswet/energiebesparing/informatieplicht#input.elektriciteit_kwh: 62000
+    rr:omgevingswet/energiebesparing/informatieplicht#input.gasverbruik_m3: 8000
+    rr:omgevingswet/energiebesparing/informatieplicht#input.organisatie_gegevens_aantal_werknemers: 50
+    rr:omgevingswet/energiebesparing/informatieplicht#input.organisatie_gegevens_rechtsvorm: BV
+    rr:omgevingswet/energiebesparing/informatieplicht#input.organisatie_gegevens_status: Actief
+    rr:omgevingswet/energiebesparing/informatieplicht#input.organisatie_gegevens_vestigingsadres: Nieuwe
+      Binnenweg 225A, 3021GC Rotterdam
+    rr:omgevingswet/energiebesparing/informatieplicht#input.verblijfsobject_gebruiksdoel: bijeenkomstfunctie
+    rr:omgevingswet/energiebesparing/informatieplicht#input.verblijfsobject_oppervlakte: 85
+    rr:omgevingswet/energiebesparing/informatieplicht#input.verblijfsobject_status: Actief
+  name: Grootverbruiker zonder woonfunctie boven de elektriciteitsdrempel heeft energiebesparings-
+    en informatieplicht
+  output:
+    rr:omgevingswet/energiebesparing/informatieplicht#heeft_energiebesparingsplicht: true
+    rr:omgevingswet/energiebesparing/informatieplicht#heeft_informatieplicht: true
+    rr:omgevingswet/energiebesparing/informatieplicht#heeft_onderzoeksplicht: false
+    rr:omgevingswet/energiebesparing/informatieplicht#omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2024-01-01
+- input:
+    rr:omgevingswet/energiebesparing/informatieplicht#input.elektriciteit_kwh: 62000
+    rr:omgevingswet/energiebesparing/informatieplicht#input.gasverbruik_m3: 8000
+    rr:omgevingswet/energiebesparing/informatieplicht#input.organisatie_gegevens_aantal_werknemers: 10
+    rr:omgevingswet/energiebesparing/informatieplicht#input.organisatie_gegevens_rechtsvorm: BV
+    rr:omgevingswet/energiebesparing/informatieplicht#input.organisatie_gegevens_status: Actief
+    rr:omgevingswet/energiebesparing/informatieplicht#input.organisatie_gegevens_vestigingsadres: Dorpsstraat
+      1, 1234AB Voorbeeldstad
+    rr:omgevingswet/energiebesparing/informatieplicht#input.verblijfsobject_gebruiksdoel: woonfunctie
+    rr:omgevingswet/energiebesparing/informatieplicht#input.verblijfsobject_oppervlakte: 120
+    rr:omgevingswet/energiebesparing/informatieplicht#input.verblijfsobject_status: Actief
+  name: Woonfunctie op het BAG-adres is uitgezonderd van de energiebesparingsplicht
+  output:
+    rr:omgevingswet/energiebesparing/informatieplicht#omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden: false
+  period:
+    start: 2024-01-01

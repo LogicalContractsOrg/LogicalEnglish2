@@ -1,0 +1,112 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Kiesrecht Tweede Kamer
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Text
+  kind: input
+  name: bsn
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Judgment
+  kind: input
+  name: heeft_nederlandse_nationaliteit
+- dtype: Judgment
+  kind: input
+  name: heeft_stemrecht_uitsluiting
+- dtype: Decimal
+  kind: input
+  name: ingezetenschapsduur_jaren
+- dtype: Text
+  kind: input
+  name: inrichting_type
+- dtype: Text
+  kind: input
+  name: land_van_verblijf
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Text
+  kind: input
+  name: status
+- dtype: Date
+  kind: input
+  name: verkiezingsdatum
+- dtype: Judgment
+  kind: input
+  name: werkzaam_in_nederlandse_openbare_dienst
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Decimal
+  kind: derived
+  name: kieswet_minimum_leeftijd
+  source: kieswet, article B1
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 18
+- dtype: Judgment
+  kind: derived
+  name: kieswet_voldoet_aan_voorwaarden
+  source: kieswet, article B1
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((heeft_nederlandse_nationaliteit == true) and (wet_brp_leeftijd >= kieswet_minimum_leeftijd)
+      and (heeft_stemrecht_uitsluiting == false))
+- dtype: Judgment
+  kind: derived
+  name: uitzondering_caribisch_nederland_van_toepassing
+  source: kieswet, article B1
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((land_van_verblijf == "ARUBA" or land_van_verblijf == "CURACAO" or land_van_verblijf
+      == "SINT_MAARTEN") and (not (((ingezetenschapsduur_jaren >= 10)) or (werkzaam_in_nederlandse_openbare_dienst
+      == true))))
+- dtype: Judgment
+  kind: derived
+  name: heeft_stemrecht
+  source: kieswet, article B1
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((heeft_nederlandse_nationaliteit == true) and (wet_brp_leeftijd >= kieswet_minimum_leeftijd)
+      and (heeft_stemrecht_uitsluiting == false) and (uitzondering_caribisch_nederland_van_toepassing
+      == false))
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: kieswet, what it passes to a law it reads
+  versions:
+  - effective_from: 2024-01-01
+    formula: verkiezingsdatum

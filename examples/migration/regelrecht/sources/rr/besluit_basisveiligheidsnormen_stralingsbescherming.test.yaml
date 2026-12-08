@@ -1,0 +1,48 @@
+- input:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.dosis_buiten_locatie: 0.08
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_huid: 30
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 1.5
+  name: Effectieve dosis overschrijdt algemene limiet (>1 mSv/jaar)
+  output:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: true
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.dosis_buiten_locatie: 0.15
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_huid: 40
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 0.8
+  name: Dosis buiten locatie overschrijdt limiet (>0.1 mSv/jaar)
+  output:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: true
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.dosis_buiten_locatie: 0.05
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_huid: 55
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 0.7
+  name: Huiddosis overschrijdt limiet (>50 mSv/jaar)
+  output:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: true
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.dosis_buiten_locatie: 0.3
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_huid: 60
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 2.5
+  name: Meerdere dosislimieten overschreden
+  output:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: true
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 1.2
+  name: Hoge algemene dosis met alleen algemene waarde opgegeven
+  output:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: true
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: false
+  period:
+    start: 2024-07-01

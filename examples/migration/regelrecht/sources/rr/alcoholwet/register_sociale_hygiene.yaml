@@ -1,0 +1,46 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Landelijk Register Sociale Hygiëne
+rules:
+- dtype: Text
+  kind: input
+  name: registratie_is_geregistreerd
+- dtype: Text
+  kind: input
+  name: registratie_naam
+- dtype: Date
+  kind: input
+  name: registratie_registratiedatum
+- dtype: Text
+  kind: input
+  name: registratie_registratienummer
+- dtype: Judgment
+  kind: derived
+  name: alcoholwet_register_sociale_hygiene_is_geregistreerd
+  source: alcoholwet/register_sociale_hygiene, article 8
+  versions:
+  - effective_from: 2024-01-01
+    formula: registratie_is_geregistreerd
+- dtype: Text
+  kind: derived
+  name: registratienummer
+  source: alcoholwet/register_sociale_hygiene, article 8
+  versions:
+  - effective_from: 2024-01-01
+    formula: registratie_registratienummer
+- dtype: Text
+  kind: derived
+  name: naam
+  source: alcoholwet/register_sociale_hygiene, article 8
+  versions:
+  - effective_from: 2024-01-01
+    formula: registratie_naam
+- dtype: Date
+  kind: derived
+  name: registratiedatum
+  source: alcoholwet/register_sociale_hygiene, article 8
+  versions:
+  - effective_from: 2024-01-01
+    formula: registratie_registratiedatum

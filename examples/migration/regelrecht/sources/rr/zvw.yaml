@@ -1,0 +1,94 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen verzekeringsstatus 2024
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Text
+  kind: input
+  name: bsn
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Text
+  kind: input
+  name: inrichting_type
+- dtype: Judgment
+  kind: input
+  name: is_gedetineerd
+- dtype: Text
+  kind: input
+  name: land_van_verblijf
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Text
+  kind: input
+  name: polis_status
+- dtype: Text
+  kind: input
+  name: registratie
+- dtype: Text
+  kind: input
+  name: status
+- dtype: Judgment
+  kind: derived
+  name: heeft_verzekering
+  source: zvw, article 1
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((polis_status == "ACTIEF" or polis_status == "GESCHORST_MET_TERUGWERKENDE_KRACHT"))
+- dtype: Judgment
+  kind: derived
+  name: heeft_verdragsverzekering
+  source: zvw, article 1
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((land_van_verblijf == "BELGIE" or land_van_verblijf == "DUITSLAND" or
+      land_van_verblijf == "FRANKRIJK" or land_van_verblijf == "VERENIGD_KONINKRIJK"
+      or land_van_verblijf == "ZWITSERLAND") and (registratie == "ACTIEF"))
+- dtype: Judgment
+  kind: derived
+  name: is_verzekerde
+  source: zvw, article 1
+  versions:
+  - effective_from: 2024-01-01
+    formula: (((heeft_verzekering == true) or (heeft_verdragsverzekering == true))
+      and (not (is_gedetineerd == true)))
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: zvw, what it passes to a law it reads
+  versions:
+  - effective_from: 2024-01-01
+    formula: period_start

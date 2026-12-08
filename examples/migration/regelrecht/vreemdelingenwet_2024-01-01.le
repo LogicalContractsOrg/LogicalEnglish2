@@ -1,0 +1,55 @@
+% vreemdelingenwet — a twin of the RegelRecht law vreemdelingenwet (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the eu inschrijving type is *a text*; scenario element.
+    the vergunning gegevens einddatum is *a text*; scenario element.
+    the vergunning gegevens ingangsdatum is *a text*; scenario element.
+    the vergunning gegevens status is *a text*; scenario element.
+    the vergunning gegevens type is *a text*; scenario element.
+    the verblijfsvergunning type is *a text*.
+
+the knowledge base rr_vreemdelingenwet includes:
+
+
+% Bepalen verblijfsstatus — rr:vreemdelingenwet
+the text of "vreemdelingenwet, article 8" is at "sources/rr/vreemdelingenwet.yaml".
+
+rule verblijfsvergunning_type with provenance "vreemdelingenwet, article 8":
+the verblijfsvergunning type is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the vergunning gegevens type is a second text
+        and the second text is in ["ONBEPAALDE_TIJD_REGULIER", "ONBEPAALDE_TIJD_ASIEL", "ONBEPAALDE_TIJD_EU", "DUURZAAM_VERBLIJF_EU"]
+        and the vergunning gegevens status is a third text
+        and the third text is in ["VERLEEND", "VERLENGD", "VAN_RECHTSWEGE"]
+        and the text is equal to "PERMANENT"
+        otherwise the eu inschrijving type is a fourth text
+        and the fourth text is equal to "EU_BURGER"
+        and the text is equal to "EU"
+        otherwise the eu inschrijving type is a fifth text
+        and the fifth text is equal to "FAMILIE_EU_BURGER"
+        and the text is equal to "EU"
+        otherwise the vergunning gegevens status is a sixth text
+        and the sixth text is in ["VERLEEND", "VERLENGD", "VAN_RECHTSWEGE"]
+        and the vergunning gegevens ingangsdatum is a text T
+        and the vergunning gegevens einddatum is a text N
+        and the vergunning gegevens ingangsdatum is a text M
+        and the calculation date is a date K
+        and M <= K
+        and the vergunning gegevens einddatum is a text P
+        and the calculation date is a date Q
+        and P >= Q
+        and the text is equal to "TIJDELIJK".
+

@@ -1,0 +1,20 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen ondernemerschap
+rules:
+- dtype: Judgment
+  kind: derived
+  name: is_actieve_ondernemer
+  source: handelsregisterwet, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: kvk_nummers_actieve_inschrijvingen
+  source: handelsregisterwet, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)

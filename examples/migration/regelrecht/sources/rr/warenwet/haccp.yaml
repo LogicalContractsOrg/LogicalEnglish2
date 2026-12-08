@@ -1,0 +1,95 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: HACCP Voedselveiligheid
+rules:
+- dtype: Judgment
+  kind: input
+  name: bereidt_of_serveert_voedsel
+- dtype: Judgment
+  kind: input
+  name: heeft_haccp_systeem
+- dtype: Judgment
+  kind: input
+  name: is_geregistreerd_nvwa
+- dtype: Text
+  kind: input
+  name: sbi_code
+- dtype: Text
+  kind: input
+  name: type_haccp_systeem
+- dtype: Text
+  kind: derived
+  name: warenwet_haccp_toezichthouder
+  source: warenwet/haccp, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: '"NVWA"'
+- dtype: Judgment
+  kind: derived
+  name: warenwet_haccp_voldoet_aan_voorwaarden
+  source: warenwet/haccp, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((sbi_code == 1011 or sbi_code == 1012 or sbi_code == 1013 or sbi_code
+      == 1020 or sbi_code == 1031 or sbi_code == 1032 or sbi_code == 1039 or sbi_code
+      == 1041 or sbi_code == 1042 or sbi_code == 1051 or sbi_code == 1052 or sbi_code
+      == 1061 or sbi_code == 1062 or sbi_code == 1071 or sbi_code == 1072 or sbi_code
+      == 1073 or sbi_code == 1081 or sbi_code == 1082 or sbi_code == 1083 or sbi_code
+      == 1084 or sbi_code == 1085 or sbi_code == 1086 or sbi_code == 1089 or sbi_code
+      == 1101 or sbi_code == 1102 or sbi_code == 1103 or sbi_code == 1104 or sbi_code
+      == 1105 or sbi_code == 1106 or sbi_code == 1107 or sbi_code == 4711 or sbi_code
+      == 4721 or sbi_code == 4722 or sbi_code == 4723 or sbi_code == 4724 or sbi_code
+      == 4725 or sbi_code == 4726 or sbi_code == 4729 or sbi_code == 5610 or sbi_code
+      == 56101 or sbi_code == 56102 or sbi_code == 5621 or sbi_code == 5629 or sbi_code
+      == 5630) or (bereidt_of_serveert_voedsel == true))
+- dtype: Judgment
+  kind: derived
+  name: is_levensmiddelenbedrijf
+  source: warenwet/haccp, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str true
+- dtype: Judgment
+  kind: derived
+  name: heeft_haccp_verplichting
+  source: warenwet/haccp, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str true
+- dtype: Judgment
+  kind: derived
+  name: warenwet_haccp_is_geregistreerd
+  source: warenwet/haccp, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: is_geregistreerd_nvwa
+- dtype: Judgment
+  kind: derived
+  name: heeft_haccp_systeem
+  source: warenwet/haccp, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: heeft_haccp_systeem
+- dtype: Judgment
+  kind: derived
+  name: voldoet_aan_verplichting
+  source: warenwet/haccp, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((is_geregistreerd_nvwa == true) and (heeft_haccp_systeem == true))
+- dtype: Text
+  kind: derived
+  name: type_haccp_systeem
+  source: warenwet/haccp, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: type_haccp_systeem
+- dtype: Text
+  kind: derived
+  name: warenwet_haccp_toezichthouder
+  source: warenwet/haccp, article 2
+  versions:
+  - effective_from: 2024-01-01
+    formula: warenwet_haccp_toezichthouder

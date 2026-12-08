@@ -1,0 +1,187 @@
+% kieswet — a twin of the RegelRecht law kieswet (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_kieswet includes these resources:
+    "penitentiaire_beginselenwet_2022-01-01",
+    "wet_brp_2020-01-01",
+    "wetboek_van_strafrecht_2023-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the ingezetenschapsduur jaren is *a number*; scenario element.
+    the inrichting type is *a text*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the status is *a text*; scenario element.
+    the verkiezingsdatum is *a date*; scenario element.
+    the rule werkzaam in nederlandse openbare dienst holds; scenario element.
+    the kieswet minimum leeftijd is *a number*.
+    the rule kieswet voldoet aan voorwaarden holds.
+    the rule uitzondering caribisch nederland van toepassing holds.
+    the rule heeft stemrecht holds.
+    the referentiedatum is *a date*.
+
+the knowledge base rr_kieswet includes:
+
+
+% Kiesrecht Tweede Kamer — rr:kieswet
+the text of "kieswet, article B1" is at "sources/rr/kieswet.yaml".
+
+the text of "kieswet, what it passes to a law it reads" is at "sources/rr/kieswet.yaml".
+
+rule kieswet_minimum_leeftijd with provenance "kieswet, article B1":
+the kieswet minimum leeftijd is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 18.
+
+rule kieswet_voldoet_aan_voorwaarden with provenance "kieswet, article B1":
+the rule kieswet voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule heeft nederlandse nationaliteit holds
+    and the wet brp leeftijd is a number N
+    and the kieswet minimum leeftijd is a number M
+    and N >= M
+    and it is not the case that the rule heeft stemrecht uitsluiting holds.
+
+rule uitzondering_caribisch_nederland_van_toepassing with provenance "kieswet, article B1":
+the rule uitzondering caribisch nederland van toepassing holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the land van verblijf is a text
+    and the text is in ["ARUBA", "CURACAO", "SINT_MAARTEN"]
+    and it is not the case that
+        the ingezetenschapsduur jaren is a number N
+        and N >= 10
+    and it is not the case that the rule werkzaam in nederlandse openbare dienst holds.
+
+rule heeft_stemrecht with provenance "kieswet, article B1":
+the rule heeft stemrecht holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule heeft nederlandse nationaliteit holds
+    and the wet brp leeftijd is a number N
+    and the kieswet minimum leeftijd is a number M
+    and N >= M
+    and it is not the case that the rule heeft stemrecht uitsluiting holds
+    and it is not the case that the rule uitzondering caribisch nederland van toepassing holds.
+
+rule referentiedatum with provenance "kieswet, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the verkiezingsdatum is the date.
+
+scenario Persoon_met_Nederlandse_nationaliteit_van_18__mag_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 1:
+    the calculation date is 2025-03-15.
+    the bsn is 999993653.
+    the geboortedatum is 2006-01-01.
+    the land verblijf is "NLD".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the verkiezingsdatum is 2025-10-29.
+    q_kieswet_voldoet_aan_voorwaarden expects answers ["the rule kieswet voldoet aan voorwaarden holds"].
+
+scenario Persoon_zonder_Nederlandse_nationaliteit_mag_niet_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 2:
+    the calculation date is 2025-03-15.
+    the bsn is 999993653.
+    the geboortedatum is 1990-01-01.
+    the land verblijf is "NLD".
+    the nationaliteit is "DUITS".
+    the partner geboortedatum is "".
+    the verkiezingsdatum is 2025-10-29.
+    q_kieswet_voldoet_aan_voorwaarden expects answers [].
+
+scenario Persoon_onder_18_mag_niet_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 3:
+    the calculation date is 2025-03-15.
+    the bsn is 999993653.
+    the geboortedatum is 2008-01-01.
+    the land verblijf is "NLD".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the verkiezingsdatum is 2025-10-29.
+    q_kieswet_voldoet_aan_voorwaarden expects answers [].
+
+scenario Gedetineerde_persoon_mag_wel_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 4:
+    the calculation date is 2025-03-15.
+    the bsn is 999993653.
+    the geboortedatum is 1990-01-01.
+    the land verblijf is "NLD".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the status is "INGESLOTEN".
+    the verkiezingsdatum is 2025-10-29.
+    q_kieswet_voldoet_aan_voorwaarden expects answers ["the rule kieswet voldoet aan voorwaarden holds"].
+
+scenario Persoon_woonachtig_in_Aruba_zonder_tien_jaar_ingezetenschap_of_openbare_dienst_mag_niet_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 5:
+    the calculation date is 2025-03-15.
+    the bsn is 999993653.
+    the geboortedatum is 1990-01-01.
+    the ingezetenschapsduur jaren is 3.
+    the land verblijf is "ARUBA".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the verkiezingsdatum is 2025-10-29.
+    q_heeft_stemrecht expects answers [].
+
+scenario Persoon_woonachtig_in_Curacao_met_tien_jaar_ingezetenschap_mag_wel_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 6:
+    the calculation date is 2025-03-15.
+    the bsn is 999993653.
+    the geboortedatum is 1980-01-01.
+    the ingezetenschapsduur jaren is 12.
+    the land verblijf is "CURACAO".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the verkiezingsdatum is 2025-10-29.
+    q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
+
+scenario Persoon_werkzaam_in_Nederlandse_openbare_dienst_op_Sint_Maarten_mag_wel_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 7:
+    the calculation date is 2025-03-15.
+    the bsn is 999993653.
+    the geboortedatum is 1990-01-01.
+    the ingezetenschapsduur jaren is 2.
+    the land verblijf is "SINT_MAARTEN".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the verkiezingsdatum is 2025-10-29.
+    the rule werkzaam in nederlandse openbare dienst holds.
+    q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
+
+scenario Persoon_woonachtig_in_Nederland_mag_wel_stemmen__ongeacht_ingezetenschapsduur is, as stated in "sources/rr/kieswet.test.yaml" at case 8:
+    the calculation date is 2025-03-15.
+    the bsn is 999993653.
+    the geboortedatum is 1990-01-01.
+    the land verblijf is "NLD".
+    the nationaliteit is "NEDERLANDS".
+    the partner geboortedatum is "".
+    the verkiezingsdatum is 2025-10-29.
+    q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
+
+query q_heeft_stemrecht is:
+    the rule heeft stemrecht holds.
+
+query q_kieswet_voldoet_aan_voorwaarden is:
+    the rule kieswet voldoet aan voorwaarden holds.
+

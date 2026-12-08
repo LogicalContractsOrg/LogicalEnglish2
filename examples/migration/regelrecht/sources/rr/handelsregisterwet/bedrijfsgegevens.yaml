@@ -1,0 +1,56 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bedrijfsgegevens organisatie
+rules:
+- dtype: Decimal
+  kind: input
+  name: organisatie_gegevens_aantal_werknemers
+- dtype: Date
+  kind: input
+  name: organisatie_gegevens_datum_aanvang
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_rechtsvorm
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_status
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_vestigingsadres
+- dtype: Decimal
+  kind: derived
+  name: handelsregisterwet_bedrijfsgegevens_aantal_werknemers
+  source: handelsregisterwet/bedrijfsgegevens, article 14
+  versions:
+  - effective_from: 2024-01-01
+    formula: organisatie_gegevens_aantal_werknemers
+- dtype: Text
+  kind: derived
+  name: handelsregisterwet_bedrijfsgegevens_status
+  source: handelsregisterwet/bedrijfsgegevens, article 14
+  versions:
+  - effective_from: 2024-01-01
+    formula: organisatie_gegevens_status
+- dtype: Text
+  kind: derived
+  name: rechtsvorm
+  source: handelsregisterwet/bedrijfsgegevens, article 14
+  versions:
+  - effective_from: 2024-01-01
+    formula: organisatie_gegevens_rechtsvorm
+- dtype: Date
+  kind: derived
+  name: datum_aanvang
+  source: handelsregisterwet/bedrijfsgegevens, article 14
+  versions:
+  - effective_from: 2024-01-01
+    formula: organisatie_gegevens_datum_aanvang
+- dtype: Text
+  kind: derived
+  name: vestigingsadres
+  source: handelsregisterwet/bedrijfsgegevens, article 14
+  versions:
+  - effective_from: 2024-01-01
+    formula: organisatie_gegevens_vestigingsadres

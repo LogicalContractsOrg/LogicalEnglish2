@@ -1,0 +1,60 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: BRP Terugmeldplicht Dienst Toeslagen
+rules:
+- dtype: Text
+  kind: input
+  name: adres_huisnummer
+- dtype: Text
+  kind: input
+  name: adres_postcode
+- dtype: Text
+  kind: input
+  name: toeslag_adres
+- dtype: Text
+  kind: input
+  name: toeslag_adres_huisnummer
+- dtype: Text
+  kind: input
+  name: toeslag_adres_postcode
+- dtype: Text
+  kind: input
+  name: toeslagen_onderzoek
+- dtype: Text
+  kind: input
+  name: toeslagen_onderzoek_adres_geverifieerd
+- dtype: Text
+  kind: derived
+  name: wet_brp_terugmelding_toeslagen_twijfel_adres_afwijking
+  source: wet_brp/terugmelding/toeslagen, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '"Adres bij Dienst Toeslagen wijkt af van BRP"'
+- dtype: Text
+  kind: derived
+  name: twijfel_onderzoek
+  source: wet_brp/terugmelding/toeslagen, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '"Adresonderzoek Toeslagen bevestigt adres niet"'
+- dtype: Judgment
+  kind: derived
+  name: wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres
+  source: wet_brp/terugmelding/toeslagen, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '((if absent(toeslag_adres): true else: ((not (adres_postcode == toeslag_adres_postcode))
+      or (not (adres_huisnummer == toeslag_adres_huisnummer)))) or (if absent(toeslagen_onderzoek):
+      false else: (toeslagen_onderzoek_adres_geverifieerd == false)))'
+- dtype: Text
+  kind: derived
+  name: wet_brp_terugmelding_toeslagen_twijfel_reden
+  source: wet_brp/terugmelding/toeslagen, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '(if (if absent(toeslag_adres): true else: ((not (adres_postcode == toeslag_adres_postcode))
+      or (not (adres_huisnummer == toeslag_adres_huisnummer)))): wet_brp_terugmelding_toeslagen_twijfel_adres_afwijking
+      elif (if absent(toeslagen_onderzoek): false else: (toeslagen_onderzoek_adres_geverifieerd
+      == false)): twijfel_onderzoek)'

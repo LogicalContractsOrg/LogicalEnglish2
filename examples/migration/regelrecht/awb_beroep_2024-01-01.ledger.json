@@ -1,0 +1,172 @@
+{
+  "counts": {"approximated":0,"encoded":16,"residue":2},
+  "entries": [
+    {
+      "element":"rr:awb/beroep#adres",
+      "in_program":"rs_adres",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#jurisdictie_rechtbank",
+      "in_program":"rs_jurisdictie_rechtbank",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#wet_beroepstermijn_weken",
+      "in_program":"rs_wet_beroepstermijn_weken",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#wet_competent_court",
+      "in_program":"rs_wet_competent_court",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#wet_decision_type",
+      "in_program":"rs_wet_decision_type",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#wet_legal_character",
+      "in_program":"rs_wet_legal_character",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#wet_name",
+      "in_program":"rs_wet_name",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#wet_voorbereidingsprocedure",
+      "in_program":"rs_wet_voorbereidingsprocedure",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#default_court",
+      "in_program":"rs_default_court",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#default_court_type",
+      "in_program":"rs_default_court_type",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#default_termijn_beroep_weken",
+      "in_program":"rs_default_termijn_beroep_weken",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#type_rechter",
+      "in_program":"rs_type_rechter",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#bevoegde_rechtbank",
+      "in_program":"rs_bevoegde_rechtbank",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#beroep_mogelijk",
+      "in_program":"rs_beroep_mogelijk",
+      "kind":"derived",
+      "mapping":"residue block r1 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:awb/beroep#awb_beroep_reden_niet_mogelijk",
+      "in_program":"rs_awb_beroep_reden_niet_mogelijk",
+      "kind":"derived",
+      "mapping":"residue block r2 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:awb/beroep#beroepstermijn",
+      "in_program":"rs_beroepstermijn",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#direct_beroep",
+      "in_program":"rs_direct_beroep",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#reden_direct_beroep",
+      "in_program":"rs_reden_direct_beroep",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":1,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_beroepstermijn",
+	"result":"pass",
+	"scenario":"Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/awb/beroep.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_awb_beroep",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":1,
+  "source_tests":1
+}

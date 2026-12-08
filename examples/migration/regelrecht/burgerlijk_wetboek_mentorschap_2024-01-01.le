@@ -1,0 +1,216 @@
+% burgerlijk_wetboek_mentorschap — a twin of the RegelRecht law burgerlijk_wetboek_mentorschap (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds.
+    the actief mentorschap is *a number*.
+    the rule burgerlijk wetboek mentorschap heeft delegaties holds.
+    the burgerlijk wetboek mentorschap subject ids is *a number*.
+    the burgerlijk wetboek mentorschap subject names is *a number*.
+    the burgerlijk wetboek mentorschap subject types is *a number*.
+    the burgerlijk wetboek mentorschap delegation types is *a number*.
+    the burgerlijk wetboek mentorschap permissions is *a number*.
+    the burgerlijk wetboek mentorschap valid from dates is *a number*.
+    the burgerlijk wetboek mentorschap valid until dates is *a number*.
+
+the knowledge base rr_burgerlijk_wetboek_mentorschap includes:
+
+
+% Bepalen mentorschap en vertegenwoordigingsbevoegdheid mentor — rr:burgerlijk_wetboek_mentorschap
+the text of "burgerlijk_wetboek_mentorschap, article 450" is at "sources/rr/burgerlijk_wetboek_mentorschap.yaml".
+
+% RESIDUE r1 BEGIN: rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:burgerlijk_wetboek_mentorschap#actief_mentorschap
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the actief mentorschap is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: actief_mentorschap
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r2 END
+
+% RESIDUE r3 BEGIN: rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_heeft_delegaties
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the rule burgerlijk wetboek mentorschap heeft delegaties holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: burgerlijk_wetboek_mentorschap_heeft_delegaties
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r3 END
+
+% RESIDUE r4 BEGIN: rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_subject_ids
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek mentorschap subject ids is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_mentorschap_subject_ids
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r4 END
+
+% RESIDUE r5 BEGIN: rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_subject_names
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek mentorschap subject names is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_mentorschap_subject_names
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r5 END
+
+% RESIDUE r6 BEGIN: rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_subject_types
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek mentorschap subject types is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_mentorschap_subject_types
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r6 END
+
+% RESIDUE r7 BEGIN: rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_delegation_types
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek mentorschap delegation types is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_mentorschap_delegation_types
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r7 END
+
+% RESIDUE r8 BEGIN: rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_permissions
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek mentorschap permissions is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_mentorschap_permissions
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r8 END
+
+% RESIDUE r9 BEGIN: rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_valid_from_dates
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek mentorschap valid from dates is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_mentorschap_valid_from_dates
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r9 END
+
+% RESIDUE r10 BEGIN: rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_valid_until_dates
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the burgerlijk wetboek mentorschap valid until dates is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: burgerlijk_wetboek_mentorschap_valid_until_dates
+%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r10 END
+
+scenario Mentor_heeft_actief_mentorschap is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_mentorschap_heeft_delegaties expects answers ["the rule burgerlijk wetboek mentorschap heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
+
+scenario Mentor_met_meerdere_betrokkenen is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_mentorschap_heeft_delegaties expects answers ["the rule burgerlijk wetboek mentorschap heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
+
+scenario Mentor_met_mix_van_actief_en_beeindigd_mentorschap is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_mentorschap_heeft_delegaties expects answers ["the rule burgerlijk wetboek mentorschap heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
+
+scenario Mentorschap_met_einddatum_in_de_toekomst_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_mentorschap_heeft_delegaties expects answers ["the rule burgerlijk wetboek mentorschap heeft delegaties holds"].
+    % pending — waits for residue r1:
+    % q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
+
+query q_burgerlijk_wetboek_mentorschap_heeft_delegaties is:
+    the rule burgerlijk wetboek mentorschap heeft delegaties holds.
+
+query q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden is:
+    the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds.
+

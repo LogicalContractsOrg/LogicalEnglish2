@@ -1,0 +1,124 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Landelijke Aanpak Adreskwaliteit (LAA)
+rules:
+- dtype: Decimal
+  kind: input
+  name: aantal_bewoners
+- dtype: Decimal
+  kind: input
+  name: aantal_onbestelbaar
+- dtype: Text
+  kind: input
+  name: adres_huisnummer
+- dtype: Text
+  kind: input
+  name: adres_postcode
+- dtype: Text
+  kind: input
+  name: belasting_adres
+- dtype: Text
+  kind: input
+  name: belasting_adres_huisnummer
+- dtype: Text
+  kind: input
+  name: belasting_adres_postcode
+- dtype: Judgment
+  kind: input
+  name: is_woonfunctie
+- dtype: Judgment
+  kind: input
+  name: langdurig_afwezig
+- dtype: Judgment
+  kind: input
+  name: onbestelbaar_retour
+- dtype: Text
+  kind: input
+  name: toeslag_adres
+- dtype: Text
+  kind: input
+  name: toeslag_adres_huisnummer
+- dtype: Text
+  kind: input
+  name: toeslag_adres_postcode
+- dtype: Text
+  kind: input
+  name: toeslagen_onderzoek
+- dtype: Text
+  kind: input
+  name: toeslagen_onderzoek_adres_geverifieerd
+- dtype: Text
+  kind: input
+  name: verblijfsobject_gebruiksdoel
+- dtype: Decimal
+  kind: input
+  name: verblijfsobject_oppervlakte
+- dtype: Text
+  kind: input
+  name: verblijfsobject_status
+- dtype: Judgment
+  kind: input
+  name: wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres
+- dtype: Judgment
+  kind: input
+  name: wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres
+- dtype: Judgment
+  kind: input
+  name: wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres
+- dtype: Decimal
+  kind: derived
+  name: hoog_bewoners_drempel
+  source: wet_brp/laa, article 28a
+  versions:
+  - effective_from: 2023-05-15
+    formula: !!str 5
+- dtype: Decimal
+  kind: derived
+  name: onderzoekstermijn_maanden
+  source: wet_brp/laa, article 28a
+  versions:
+  - effective_from: 2023-05-15
+    formula: !!str 6
+- dtype: Decimal
+  kind: derived
+  name: reactietermijn_weken
+  source: wet_brp/laa, article 28a
+  versions:
+  - effective_from: 2023-05-15
+    formula: !!str 4
+- dtype: Judgment
+  kind: derived
+  name: genereer_signaal
+  source: wet_brp/laa, article 28a
+  versions:
+  - effective_from: 2023-05-15
+    formula: ((wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres ==
+      true) or (wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres == true)
+      or (wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres == true) or ((aantal_bewoners
+      > hoog_bewoners_drempel) and (is_woonfunctie == false)))
+- dtype: Text
+  kind: derived
+  name: signaal_type
+  source: wet_brp/laa, article 28a
+  versions:
+  - effective_from: 2023-05-15
+    formula: '(if ((wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres
+      == true) or (wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres == true)
+      or (wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres == true)): "MELDING"
+      else: "PROFIEL")'
+- dtype: Decimal
+  kind: derived
+  name: reactietermijn_weken
+  source: wet_brp/laa, article 28a
+  versions:
+  - effective_from: 2023-05-15
+    formula: reactietermijn_weken
+- dtype: Decimal
+  kind: derived
+  name: onderzoekstermijn_maanden
+  source: wet_brp/laa, article 28a
+  versions:
+  - effective_from: 2023-05-15
+    formula: onderzoekstermijn_maanden

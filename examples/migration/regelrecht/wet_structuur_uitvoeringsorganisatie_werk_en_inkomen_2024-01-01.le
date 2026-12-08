@@ -1,0 +1,68 @@
+% wet_structuur_uitvoeringsorganisatie_werk_en_inkomen — a twin of the RegelRecht law wet_structuur_uitvoeringsorganisatie_werk_en_inkomen (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the dagen per jaar is *a number*.
+    the uren per dag is *a number*.
+    the verzekerde jaren is *a number*.
+    the gewerkte uren is *a number*.
+
+the knowledge base rr_wet_structuur_uitvoeringsorganisatie_werk_en_inkomen includes:
+
+
+% Bepalen verzekerde jaren 2025 — rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen
+the text of "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33" is at "sources/rr/wet_structuur_uitvoeringsorganisatie_werk_en_inkomen.yaml".
+
+rule dagen_per_jaar with provenance "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33":
+the dagen per jaar is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 365.25.
+
+rule uren_per_dag with provenance "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33":
+the uren per dag is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 8.
+
+% RESIDUE r1 BEGIN: rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the verzekerde jaren is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: verzekerde_jaren
+%   | source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#gewerkte_uren
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the gewerkte uren is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: gewerkte_uren
+%   | source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r2 END
+

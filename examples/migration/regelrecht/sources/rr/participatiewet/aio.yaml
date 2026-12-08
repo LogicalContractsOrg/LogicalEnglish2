@@ -1,0 +1,237 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: AIO-aanvulling
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Decimal
+  kind: input
+  name: algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Text
+  kind: input
+  name: bsn
+- dtype: Decimal
+  kind: input
+  name: buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Judgment
+  kind: input
+  name: heeft_kinderen_onder_12
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Decimal
+  kind: input
+  name: levensverwachting_65
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_beleggingen
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Decimal
+  kind: input
+  name: partner_buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: partner_eigen_woning
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Decimal
+  kind: input
+  name: partner_loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: partner_onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: partner_resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: partner_schulden
+- dtype: Decimal
+  kind: input
+  name: partner_spaargeld
+- dtype: Decimal
+  kind: input
+  name: partner_uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: partner_vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: partner_winst_uit_onderneming
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: pensioenbedrag
+- dtype: Decimal
+  kind: input
+  name: persoonsgebonden_aftrek
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: verwachting_65
+- dtype: Decimal
+  kind: input
+  name: verzekerde_jaren
+- dtype: Judgment
+  kind: input
+  name: wet_brp_heeft_partner
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_inkomen
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_partner_inkomen
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_vermogen
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Decimal
+  kind: input
+  name: woonperiodes
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_aio_maanden_per_jaar
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str 12
+- dtype: Decimal
+  kind: derived
+  name: norm_alleenstaand
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str 121306
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_aio_norm_gehuwden
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str 164254
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_aio_vermogensgrens_alleenstaand
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str 800000
+- dtype: Decimal
+  kind: derived
+  name: vermogensgrens_gehuwden
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str 1600000
+- dtype: Judgment
+  kind: derived
+  name: participatiewet_aio_voldoet_aan_voorwaarden
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: ((wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
+      and (((wet_brp_heeft_partner == false) and (wet_inkomstenbelasting_vermogen
+      < participatiewet_aio_vermogensgrens_alleenstaand)) or ((wet_brp_heeft_partner
+      == true) and (wet_inkomstenbelasting_vermogen < vermogensgrens_gehuwden))))
+- dtype: Judgment
+  kind: derived
+  name: participatiewet_aio_is_gerechtigd
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str true
+- dtype: Decimal
+  kind: derived
+  name: sociaal_minimum
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: '(if (wet_brp_heeft_partner == true): participatiewet_aio_norm_gehuwden
+      else: norm_alleenstaand)'
+- dtype: Decimal
+  kind: derived
+  name: totaal_inkomen
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: (pensioenbedrag + (wet_inkomstenbelasting_inkomen / participatiewet_aio_maanden_per_jaar))
+- dtype: Decimal
+  kind: derived
+  name: aio_aanvulling
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: max((sociaal_minimum - totaal_inkomen), 0)
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: participatiewet/aio, what it passes to a law it reads
+  versions:
+  - effective_from: 2026-01-01
+    formula: period_start

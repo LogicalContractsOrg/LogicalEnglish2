@@ -1,0 +1,54 @@
+% handelsregisterwet — a twin of the RegelRecht law handelsregisterwet (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the case is actieve ondernemer.
+    the kvk nummers actieve inschrijvingen is *a number*.
+
+the knowledge base rr_handelsregisterwet includes:
+
+
+% Bepalen ondernemerschap — rr:handelsregisterwet
+the text of "handelsregisterwet, article 2" is at "sources/rr/handelsregisterwet.yaml".
+
+% RESIDUE r1 BEGIN: rr:handelsregisterwet#is_actieve_ondernemer
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the case is actieve ondernemer.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: is_actieve_ondernemer
+%   | source: handelsregisterwet, article 2
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the kvk nummers actieve inschrijvingen is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: kvk_nummers_actieve_inschrijvingen
+%   | source: handelsregisterwet, article 2
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r2 END
+

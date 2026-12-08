@@ -1,0 +1,96 @@
+{
+  "counts": {"approximated":0,"encoded":10,"residue":0},
+  "entries": [
+    {
+      "element":"rr:uwv_werkgegevens#werkgegevens_arbeidsverleden_jaren",
+      "in_program":"rs_werkgegevens_arbeidsverleden_jaren",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:uwv_werkgegevens#werkgegevens_gemiddeld_uren_per_week",
+      "in_program":"rs_werkgegevens_gemiddeld_uren_per_week",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:uwv_werkgegevens#werkgegevens_gewerkte_weken_36",
+      "in_program":"rs_werkgegevens_gewerkte_weken_36",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:uwv_werkgegevens#werkgegevens_huidige_uren_per_week",
+      "in_program":"rs_werkgegevens_huidige_uren_per_week",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:uwv_werkgegevens#werkgegevens_jaarloon",
+      "in_program":"rs_werkgegevens_jaarloon",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:uwv_werkgegevens#gemiddeld_uren_per_week",
+      "in_program":"rs_gemiddeld_uren_per_week",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:uwv_werkgegevens#huidige_uren_per_week",
+      "in_program":"rs_huidige_uren_per_week",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:uwv_werkgegevens#gewerkte_weken_36",
+      "in_program":"rs_gewerkte_weken_36",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:uwv_werkgegevens#arbeidsverleden_jaren",
+      "in_program":"rs_arbeidsverleden_jaren",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:uwv_werkgegevens#jaarloon",
+      "in_program":"rs_jaarloon",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity":null,
+  "meta": {
+    "artifacts": ["sources/rr/uwv_werkgegevens.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_uwv_werkgegevens",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":0,
+  "source_tests":0
+}

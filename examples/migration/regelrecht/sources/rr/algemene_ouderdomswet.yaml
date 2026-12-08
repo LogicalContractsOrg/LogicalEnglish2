@@ -1,0 +1,245 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: AOW-uitkering
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Decimal
+  kind: input
+  name: algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Decimal
+  kind: input
+  name: buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Judgment
+  kind: input
+  name: heeft_kinderen_onder_12
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Decimal
+  kind: input
+  name: levensverwachting_65
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_beleggingen
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Decimal
+  kind: input
+  name: partner_buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: partner_eigen_woning
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Decimal
+  kind: input
+  name: partner_loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: partner_onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: partner_resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: partner_schulden
+- dtype: Decimal
+  kind: input
+  name: partner_spaargeld
+- dtype: Decimal
+  kind: input
+  name: partner_uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: partner_vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: partner_winst_uit_onderneming
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: persoonsgebonden_aftrek
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: verwachting_65
+- dtype: Decimal
+  kind: input
+  name: verzekerde_jaren
+- dtype: Judgment
+  kind: input
+  name: wet_brp_heeft_partner
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_partner_inkomen
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Decimal
+  kind: input
+  name: woonperiodes
+- dtype: Decimal
+  kind: derived
+  name: basisbedrag_alleenstaand
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 138000
+- dtype: Decimal
+  kind: derived
+  name: basisbedrag_gedeeld
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 95200
+- dtype: Decimal
+  kind: derived
+  name: inkomensgrens_partner
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 280000
+- dtype: Decimal
+  kind: derived
+  name: jaren_voor_volledig_pensioen
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 50
+- dtype: Decimal
+  kind: derived
+  name: kortingsdeler
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 50
+- dtype: Decimal
+  kind: derived
+  name: partner_toeslag_maximum
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 25800
+- dtype: Judgment
+  kind: derived
+  name: algemene_ouderdomswet_voldoet_aan_voorwaarden
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
+      and ((woonperiodes + verzekerde_jaren) > 0))
+- dtype: Judgment
+  kind: derived
+  name: algemene_ouderdomswet_is_gerechtigd
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: algemene_ouderdomswet_voldoet_aan_voorwaarden
+- dtype: Decimal
+  kind: derived
+  name: algemene_ouderdomswet_basisbedrag
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (wet_brp_heeft_partner == true): basisbedrag_gedeeld else: basisbedrag_alleenstaand)'
+- dtype: Decimal
+  kind: derived
+  name: opbouwpercentage
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: (min((woonperiodes + verzekerde_jaren), jaren_voor_volledig_pensioen)
+      / jaren_voor_volledig_pensioen)
+- dtype: Decimal
+  kind: derived
+  name: pensioenbedrag
+  source: algemene_ouderdomswet, article 7
+  versions:
+  - effective_from: 2024-01-01
+    formula: 'round((algemene_ouderdomswet_basisbedrag * opbouwpercentage * (if (wet_brp_heeft_partner
+      == true): (1 + (if ((wet_brp_leeftijd < algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
+      and (wet_inkomstenbelasting_partner_inkomen < inkomensgrens_partner)): min((partner_toeslag_maximum
+      / basisbedrag_gedeeld), ((inkomensgrens_partner - wet_inkomstenbelasting_partner_inkomen)
+      / kortingsdeler)) else: 0)) else: 1)))'
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: algemene_ouderdomswet, what it passes to a law it reads
+  versions:
+  - effective_from: 2024-01-01
+    formula: period_start
+- dtype: Text
+  kind: derived
+  name: bsn
+  source: algemene_ouderdomswet, what it passes to a law it reads
+  versions:
+  - effective_from: 2024-01-01
+    formula: partner_bsn
+- dtype: Date
+  kind: derived
+  name: geboortedatum
+  source: algemene_ouderdomswet, what it passes to a law it reads
+  versions:
+  - effective_from: 2024-01-01
+    formula: partner_geboortedatum

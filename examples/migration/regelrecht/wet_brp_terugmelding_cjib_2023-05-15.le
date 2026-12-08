@@ -1,0 +1,64 @@
+% wet_brp_terugmelding_cjib — a twin of the RegelRecht law wet_brp/terugmelding/cjib (valid from 2023-05-15; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the aantal onbestelbaar is *a number*; scenario element.
+    the rule onbestelbaar retour holds; scenario element.
+    the obr drempel herhaald is *a number*.
+    the twijfel obr enkel is *a text*.
+    the twijfel obr herhaald is *a text*.
+    the rule wet brp terugmelding cjib heeft gerede twijfel adres holds.
+    the wet brp terugmelding cjib twijfel reden is *a text*.
+
+the knowledge base rr_wet_brp_terugmelding_cjib includes:
+
+
+% BRP Terugmeldplicht CJIB — rr:wet_brp/terugmelding/cjib
+the text of "wet_brp/terugmelding/cjib, article 2.34" is at "sources/rr/wet_brp/terugmelding/cjib.yaml".
+
+rule obr_drempel_herhaald with provenance "wet_brp/terugmelding/cjib, article 2.34":
+the obr drempel herhaald is a number N if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and N = 2.
+
+rule twijfel_obr_enkel with provenance "wet_brp/terugmelding/cjib, article 2.34":
+the twijfel obr enkel is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the text is equal to "Post eenmalig onbestelbaar retour (OBR)".
+
+rule twijfel_obr_herhaald with provenance "wet_brp/terugmelding/cjib, article 2.34":
+the twijfel obr herhaald is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the text is equal to "Post meerdere keren onbestelbaar retour (OBR)".
+
+rule wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres with provenance "wet_brp/terugmelding/cjib, article 2.34":
+the rule wet brp terugmelding cjib heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the rule onbestelbaar retour holds.
+
+rule wet_brp_terugmelding_cjib_twijfel_reden with provenance "wet_brp/terugmelding/cjib, article 2.34":
+the wet brp terugmelding cjib twijfel reden is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the aantal onbestelbaar is a number N
+        and the obr drempel herhaald is a number M
+        and N >= M
+        and the twijfel obr herhaald is the text
+        otherwise the rule onbestelbaar retour holds
+        and the twijfel obr enkel is the text.
+

@@ -1,0 +1,55 @@
+% alcoholwet_register_sociale_hygiene — a twin of the RegelRecht law alcoholwet/register_sociale_hygiene (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the registratie is geregistreerd is *a text*; scenario element.
+    the registratie naam is *a text*; scenario element.
+    the registratie registratiedatum is *a date*; scenario element.
+    the registratie registratienummer is *a text*; scenario element.
+    the rule alcoholwet register sociale hygiene is geregistreerd holds.
+    the registratienummer is *a text*.
+    the naam is *a text*.
+    the registratiedatum is *a date*.
+
+the knowledge base rr_alcoholwet_register_sociale_hygiene includes:
+
+
+% Landelijk Register Sociale Hygiëne — rr:alcoholwet/register_sociale_hygiene
+the text of "alcoholwet/register_sociale_hygiene, article 8" is at "sources/rr/alcoholwet/register_sociale_hygiene.yaml".
+
+rule alcoholwet_register_sociale_hygiene_is_geregistreerd with provenance "alcoholwet/register_sociale_hygiene, article 8":
+the rule alcoholwet register sociale hygiene is geregistreerd holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the registratie is geregistreerd is a text T
+    and it is not the case that T = 0.
+
+rule registratienummer with provenance "alcoholwet/register_sociale_hygiene, article 8":
+the registratienummer is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the registratie registratienummer is the text.
+
+rule naam with provenance "alcoholwet/register_sociale_hygiene, article 8":
+the naam is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the registratie naam is the text.
+
+rule registratiedatum with provenance "alcoholwet/register_sociale_hygiene, article 8":
+the registratiedatum is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the registratie registratiedatum is the date.
+

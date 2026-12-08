@@ -1,0 +1,263 @@
+% zorgtoeslagwet — a twin of the RegelRecht law zorgtoeslagwet (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_zorgtoeslagwet includes these resources:
+    "wet_brp_2020-01-01",
+    "wet_inkomstenbelasting_2001-01-01",
+    "zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_2025-01-01",
+    "zvw_2024-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the inrichting type is *a text*; scenario element.
+    the case is gedetineerd; scenario element.
+    the land van verblijf is *a text*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the polis status is *a text*; scenario element.
+    the registratie is *a text*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the status is *a text*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the wet brp leeftijd is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the afbouwpercentage boven drempel is *a number*.
+    the afbouwpercentage minimum is *a number*.
+    the zorgtoeslagwet drempelinkomen alleenstaande is *a number*.
+    the drempelinkomen toeslagpartner is *a number*.
+    the zorgtoeslagwet minimum leeftijd is *a number*.
+    the percentage drempelinkomen alleenstaand is *a number*.
+    the percentage drempelinkomen met partner is *a number*.
+    the zorgtoeslagwet vermogensgrens alleenstaande is *a number*.
+    the vermogensgrens toeslagpartner is *a number*.
+    the rule zorgtoeslagwet voldoet aan voorwaarden holds.
+    the case is verzekerde zorgtoeslag.
+    the hoogte toeslag is *a number*.
+    the referentiedatum is *a date*.
+    the bsn is *a text*.
+
+the knowledge base rr_zorgtoeslagwet includes:
+
+
+% Zorgtoeslag — rr:zorgtoeslagwet
+the text of "zorgtoeslagwet, article 2" is at "sources/rr/zorgtoeslagwet.yaml".
+
+the text of "zorgtoeslagwet, what it passes to a law it reads" is at "sources/rr/zorgtoeslagwet.yaml".
+
+rule afbouwpercentage_boven_drempel with provenance "zorgtoeslagwet, article 2":
+the afbouwpercentage boven drempel is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.137.
+
+rule afbouwpercentage_minimum with provenance "zorgtoeslagwet, article 2":
+the afbouwpercentage minimum is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.137.
+
+rule zorgtoeslagwet_drempelinkomen_alleenstaande with provenance "zorgtoeslagwet, article 2":
+the zorgtoeslagwet drempelinkomen alleenstaande is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 3971900.
+
+rule drempelinkomen_toeslagpartner with provenance "zorgtoeslagwet, article 2":
+the drempelinkomen toeslagpartner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 5020600.
+
+rule zorgtoeslagwet_minimum_leeftijd with provenance "zorgtoeslagwet, article 2":
+the zorgtoeslagwet minimum leeftijd is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 18.
+
+rule percentage_drempelinkomen_alleenstaand with provenance "zorgtoeslagwet, article 2":
+the percentage drempelinkomen alleenstaand is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.01896.
+
+rule percentage_drempelinkomen_met_partner with provenance "zorgtoeslagwet, article 2":
+the percentage drempelinkomen met partner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.04273.
+
+rule zorgtoeslagwet_vermogensgrens_alleenstaande with provenance "zorgtoeslagwet, article 2":
+the zorgtoeslagwet vermogensgrens alleenstaande is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 14189600.
+
+rule vermogensgrens_toeslagpartner with provenance "zorgtoeslagwet, article 2":
+the vermogensgrens toeslagpartner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 17942900.
+
+% RESIDUE r1 BEGIN: rr:zorgtoeslagwet#zorgtoeslagwet_voldoet_aan_voorwaarden
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_date_untranslated,[num(0)]).
+% Conclude: the rule zorgtoeslagwet voldoet aan voorwaarden holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: zorgtoeslagwet_voldoet_aan_voorwaarden
+%   | source: zorgtoeslagwet, article 2
+%   | versions:
+%   | - effective_from: 2025-01-01
+%   |   formula: regelrecht_date_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+rule is_verzekerde_zorgtoeslag with provenance "zorgtoeslagwet, article 2":
+the case is verzekerde zorgtoeslag if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the case is verzekerde.
+
+rule hoogte_toeslag with provenance "zorgtoeslagwet, article 2":
+the hoogte toeslag is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rule zorgtoeslagwet voldoet aan voorwaarden holds
+    and the rule wet brp heeft partner holds
+        and the wet inkomstenbelasting inkomen is a number M
+        and the wet inkomstenbelasting partner inkomen is a number K
+        and the drempelinkomen toeslagpartner is a number P
+        and M + K > P
+        and a thing T = 0
+        otherwise the rule wet brp heeft partner holds
+        and it is not the case that the case is verzekerde
+        and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is a number Q
+        and the percentage drempelinkomen met partner is a number R
+        and the wet inkomstenbelasting inkomen is a number S
+        and the wet inkomstenbelasting partner inkomen is a number U
+        and the drempelinkomen toeslagpartner is a number V
+        and a number W = S + U
+        and the minimum of W and V is a number X
+        and a thing T = 0.5 * (Q * 2 - (R * X + 0))
+        otherwise the rule wet brp heeft partner holds
+        and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is a number Y
+        and the percentage drempelinkomen met partner is a number Z
+        and the wet inkomstenbelasting inkomen is a number B
+        and the wet inkomstenbelasting partner inkomen is a number C
+        and the drempelinkomen toeslagpartner is a number E
+        and a number F = B + C
+        and the minimum of F and E is a number G
+        and a thing T = Y * 2 - (Z * G + 0)
+        otherwise the wet inkomstenbelasting inkomen is a number H
+        and the zorgtoeslagwet drempelinkomen alleenstaande is a number J
+        and H > J
+        and a thing T = 0
+        otherwise the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is a number L
+        and the percentage drempelinkomen alleenstaand is a number NN
+        and the wet inkomstenbelasting inkomen is a number NM
+        and the zorgtoeslagwet drempelinkomen alleenstaande is a number NK
+        and the minimum of NM and NK is a number NP
+        and a thing T = L - (NN * NP + 0)
+    and N = round(T).
+
+rule referentiedatum with provenance "zorgtoeslagwet, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the calculation date is the date.
+
+rule bsn with provenance "zorgtoeslagwet, what it passes to a law it reads":
+the bsn is a text if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the partner bsn is the text.
+
+scenario Persoon_onder_18_heeft_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 1:
+    the calculation date is 2024-02-01.
+
+scenario Persoon_boven_18_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 2:
+    the calculation date is 2024-02-01.
+
+scenario Alleenstaande_met_laag_inkomen_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 3:
+    the calculation date is 2024-02-01.
+
+scenario Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 4:
+    the calculation date is 2024-02-01.
+
+scenario Alleenstaande_met_vermogen_boven_de_grens_heeft_geen_aanspraak_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 5:
+    the calculation date is 2024-02-01.
+
+scenario Persoon_onder_18_heeft_geen_recht_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 6:
+    the calculation date is 2025-02-01.
+
+scenario Persoon_boven_18_heeft_recht_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 7:
+    the calculation date is 2025-02-01.
+
+scenario Alleenstaande_met_laag_inkomen_heeft_recht_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 8:
+    the calculation date is 2025-02-01.
+
+scenario Partner_die_geen_verzekerde_is_geeft_de_helft_van_de_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 9:
+    the calculation date is 2025-02-01.
+
+scenario Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 10:
+    the calculation date is 2025-02-01.
+
+scenario Alleenstaande_met_vermogen_boven_de_grens_heeft_geen_aanspraak_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 11:
+    the calculation date is 2025-02-01.
+
+scenario Wie_in_de_maand_van_de_rekendatum_18_wordt__telt_pas_de_maand_erna_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 12:
+    the calculation date is 2025-02-01.
+
+scenario Wie_in_de_maand_voor_de_rekendatum_18_werd__telt_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 13:
+    the calculation date is 2025-02-01.
+
+scenario Over_de_jaargrens__wie_in_december_18_werd__telt_in_januari_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 14:
+    the calculation date is 2025-01-01.
+

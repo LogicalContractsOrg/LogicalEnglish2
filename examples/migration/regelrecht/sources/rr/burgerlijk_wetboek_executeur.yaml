@@ -1,0 +1,76 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen executeurschap en vertegenwoordigingsbevoegdheid executeur
+rules:
+- dtype: Judgment
+  kind: derived
+  name: burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: actief_executeurschap
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: burgerlijk_wetboek_executeur_heeft_delegaties
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_executeur_subject_ids
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_executeur_subject_names
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_executeur_subject_types
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_executeur_delegation_types
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_executeur_permissions
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_executeur_valid_from_dates
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_executeur_valid_until_dates
+  source: burgerlijk_wetboek_executeur, article 144
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)

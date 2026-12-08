@@ -1,0 +1,96 @@
+- input:
+    rr:kernenergiewet#input.aantal_deskundigen: 2
+    rr:kernenergiewet#input.activiteit_type: bezit
+    rr:kernenergiewet#input.dosis_buiten_locatie: 0.05
+    rr:kernenergiewet#input.financiele_zekerheid_bedrag: 100000000
+    rr:kernenergiewet#input.heeft_beveiligingsplan: true
+    rr:kernenergiewet#input.heeft_noodplan: true
+    rr:kernenergiewet#input.is_nieuwe_installatie: false
+    rr:kernenergiewet#input.verwachte_dosis_huid: 10
+    rr:kernenergiewet#input.verwachte_dosis_jaar: 2.5
+  name: Bezit van splijtstoffen met te hoge stralingsdosis
+  output:
+    rr:kernenergiewet#vergunning_toegestaan: false
+    rr:kernenergiewet#vergunning_vereist: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:kernenergiewet#input.aantal_deskundigen: 2
+    rr:kernenergiewet#input.activiteit_type: inrichting_oprichten
+    rr:kernenergiewet#input.dosis_buiten_locatie: 0.05
+    rr:kernenergiewet#input.financiele_zekerheid_bedrag: 50000000
+    rr:kernenergiewet#input.heeft_beveiligingsplan: true
+    rr:kernenergiewet#input.heeft_noodplan: true
+    rr:kernenergiewet#input.is_nieuwe_installatie: true
+    rr:kernenergiewet#input.verwachte_dosis_huid: 10
+    rr:kernenergiewet#input.verwachte_dosis_jaar: 0.5
+  name: Nieuwe kerninstallatie zonder financiële zekerheid
+  output:
+    rr:kernenergiewet#vergunning_toegestaan: false
+    rr:kernenergiewet#vergunning_vereist: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:kernenergiewet#input.aantal_deskundigen: 5
+    rr:kernenergiewet#input.activiteit_type: inrichting_exploiteren
+    rr:kernenergiewet#input.dosis_buiten_locatie: 0.02
+    rr:kernenergiewet#input.financiele_zekerheid_bedrag: 200000000
+    rr:kernenergiewet#input.heeft_beveiligingsplan: false
+    rr:kernenergiewet#input.heeft_noodplan: true
+    rr:kernenergiewet#input.is_nieuwe_installatie: false
+    rr:kernenergiewet#input.verwachte_dosis_huid: 5
+    rr:kernenergiewet#input.verwachte_dosis_jaar: 0.3
+  name: Weigering wegens onvoldoende beveiliging (art. 15b lid 1 onder c)
+  output:
+    rr:kernenergiewet#vergunning_toegestaan: false
+    rr:kernenergiewet#vergunning_vereist: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:kernenergiewet#input.aantal_deskundigen: 5
+    rr:kernenergiewet#input.activiteit_type: inrichting_oprichten
+    rr:kernenergiewet#input.dosis_buiten_locatie: 0.02
+    rr:kernenergiewet#input.financiele_zekerheid_bedrag: 200000000
+    rr:kernenergiewet#input.heeft_beveiligingsplan: true
+    rr:kernenergiewet#input.heeft_noodplan: true
+    rr:kernenergiewet#input.is_nieuwe_installatie: true
+    rr:kernenergiewet#input.technologie_beschrijving: reactor type X
+    rr:kernenergiewet#input.verwachte_dosis_huid: 5
+    rr:kernenergiewet#input.verwachte_dosis_jaar: 0.3
+  name: Verouderde technologie te beoordelen bij oprichting nieuwe installatie (art.
+    15b lid 2)
+  output:
+    rr:kernenergiewet#verouderde_technologie_te_beoordelen: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:kernenergiewet#input.aantal_deskundigen: 5
+    rr:kernenergiewet#input.activiteit_type: inrichting_oprichten
+    rr:kernenergiewet#input.dosis_buiten_locatie: 0.02
+    rr:kernenergiewet#input.financiele_zekerheid_bedrag: 200000000
+    rr:kernenergiewet#input.heeft_beveiligingsplan: true
+    rr:kernenergiewet#input.heeft_noodplan: true
+    rr:kernenergiewet#input.is_nieuwe_installatie: true
+    rr:kernenergiewet#input.verwachte_dosis_huid: 5
+    rr:kernenergiewet#input.verwachte_dosis_jaar: 0.3
+  name: Geen beoordeling verouderde technologie zonder technologiebeschrijving
+  output:
+    rr:kernenergiewet#verouderde_technologie_te_beoordelen: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:kernenergiewet#input.aantal_deskundigen: 1
+    rr:kernenergiewet#input.activiteit_type: invoer
+    rr:kernenergiewet#input.dosis_buiten_locatie: 0.5
+    rr:kernenergiewet#input.financiele_zekerheid_bedrag: 10000000
+    rr:kernenergiewet#input.heeft_beveiligingsplan: true
+    rr:kernenergiewet#input.heeft_noodplan: true
+    rr:kernenergiewet#input.is_nieuwe_installatie: false
+    rr:kernenergiewet#input.verwachte_dosis_huid: 60
+    rr:kernenergiewet#input.verwachte_dosis_jaar: 3
+  name: Meerdere weigeringsgronden tegelijk (hoge dosis en geen financiële zekerheid)
+  output:
+    rr:kernenergiewet#vergunning_toegestaan: false
+    rr:kernenergiewet#vergunning_vereist: true
+  period:
+    start: 2024-07-01

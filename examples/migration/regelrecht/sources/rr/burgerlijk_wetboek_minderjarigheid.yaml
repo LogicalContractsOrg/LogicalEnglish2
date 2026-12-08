@@ -1,0 +1,114 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen handelingsbekwaamheid minderjarigen
+rules:
+- dtype: Decimal
+  kind: input
+  name: persoonsgegevens_geboortedatum
+- dtype: Text
+  kind: input
+  name: persoonsgegevens_handlichting_gebieden
+- dtype: Text
+  kind: input
+  name: persoonsgegevens_heeft_handlichting
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_meerderjarigheid_leeftijd
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 18
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_leeftijd
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: whole_years(persoonsgegevens_geboortedatum, period_start)
+- dtype: Judgment
+  kind: derived
+  name: is_minderjarig
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: (burgerlijk_wetboek_minderjarigheid_leeftijd < burgerlijk_wetboek_minderjarigheid_meerderjarigheid_leeftijd)
+- dtype: Judgment
+  kind: derived
+  name: heeft_handlichting
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (not absent(persoonsgegevens_heeft_handlichting)): persoonsgegevens_heeft_handlichting
+      else: false)'
+- dtype: Decimal
+  kind: derived
+  name: handlichting_gebieden
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_base_permissions
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_heeft_delegaties
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str true
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_subject_ids
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_subject_names
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_subject_types
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_delegation_types
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_permissions
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_valid_from_dates
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_minderjarigheid_valid_until_dates
+  source: burgerlijk_wetboek_minderjarigheid, article 234
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_list_untranslated(0)

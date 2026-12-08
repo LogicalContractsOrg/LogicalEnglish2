@@ -1,0 +1,83 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen vertegenwoordigingsbevoegdheid namens rechtspersonen
+rules:
+- dtype: Judgment
+  kind: derived
+  name: machtigingenwet_voldoet_aan_voorwaarden
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: bevoegde_functionarissen
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: machtigingenwet_heeft_delegaties
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: machtigingenwet_subject_ids
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: machtigingenwet_subject_names
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: machtigingenwet_subject_types
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: machtigingenwet_delegation_types
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: bevoegdheden
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: machtigingenwet_permissions
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: machtigingenwet_valid_from_dates
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: machtigingenwet_valid_until_dates
+  source: machtigingenwet, article 240
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)

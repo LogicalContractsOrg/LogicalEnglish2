@@ -1,0 +1,138 @@
+{
+  "counts": {"approximated":0,"encoded":2,"residue":11},
+  "entries": [
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_actieve_curatele",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_actieve_curatele",
+      "kind":"derived",
+      "mapping":"residue block r1 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele",
+      "in_program":"rs_is_onder_curatele",
+      "kind":"derived",
+      "mapping":"residue block r2 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_handelingsonbekwaam",
+      "in_program":"rs_is_handelingsonbekwaam",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#curator_bsn",
+      "in_program":"rs_curator_bsn",
+      "kind":"derived",
+      "mapping":"residue block r3 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_base_permissions",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_base_permissions",
+      "kind":"derived",
+      "mapping":"residue block r4 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_subject_ids",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_subject_ids",
+      "kind":"derived",
+      "mapping":"residue block r5 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_subject_names",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_subject_names",
+      "kind":"derived",
+      "mapping":"residue block r6 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_subject_types",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_subject_types",
+      "kind":"derived",
+      "mapping":"residue block r7 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_delegation_types",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_delegation_types",
+      "kind":"derived",
+      "mapping":"residue block r8 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_permissions",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_permissions",
+      "kind":"derived",
+      "mapping":"residue block r9 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_valid_from_dates",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_valid_from_dates",
+      "kind":"derived",
+      "mapping":"residue block r10 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_valid_until_dates",
+      "in_program":"rs_burgerlijk_wetboek_handelingsonbekwaamheid_valid_until_dates",
+      "kind":"derived",
+      "mapping":"residue block r11 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":2,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties",
+	"result":"pass",
+	"scenario":"Handelingsonbekwame_heeft_SELF_delegatie_met_alleen_leesrecht"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties",
+	"result":"pass",
+	"scenario":"Handelingsbekwame_heeft_SELF_delegatie_met_volledige_rechten"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_burgerlijk_wetboek_handelingsonbekwaamheid",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":10,
+  "source_tests":7
+}

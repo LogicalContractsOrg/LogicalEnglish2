@@ -1,0 +1,330 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen recht op bijstand landelijk
+rules:
+- dtype: Decimal
+  kind: input
+  name: aantal_studerend_gezin
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Decimal
+  kind: input
+  name: algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd
+- dtype: Decimal
+  kind: input
+  name: bedrijfsinkomen
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Decimal
+  kind: input
+  name: bezittingen
+- dtype: Decimal
+  kind: input
+  name: buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Text
+  kind: input
+  name: eu_inschrijving_type
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Judgment
+  kind: input
+  name: heeft_kinderen_onder_12
+- dtype: Judgment
+  kind: input
+  name: heeft_nederlandse_nationaliteit
+- dtype: Decimal
+  kind: input
+  name: huishoudgrootte
+- dtype: Text
+  kind: input
+  name: inrichting_type
+- dtype: Judgment
+  kind: input
+  name: is_gedetineerd
+- dtype: Judgment
+  kind: input
+  name: is_student
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Decimal
+  kind: input
+  name: levensverwachting_65
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: maandelijks_inkomen
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Text
+  kind: input
+  name: onderwijstype
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Judgment
+  kind: input
+  name: ontvangt_studiefinanciering
+- dtype: Decimal
+  kind: input
+  name: partner_aantal_studerend_gezin
+- dtype: Decimal
+  kind: input
+  name: partner_beleggingen
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Decimal
+  kind: input
+  name: partner_buitenlands_inkomen
+- dtype: Decimal
+  kind: input
+  name: partner_eigen_woning
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Decimal
+  kind: input
+  name: partner_loon_uit_dienstbetrekking
+- dtype: Text
+  kind: input
+  name: partner_onderwijstype
+- dtype: Decimal
+  kind: input
+  name: partner_onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: partner_reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: partner_resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: partner_schulden
+- dtype: Decimal
+  kind: input
+  name: partner_spaargeld
+- dtype: Decimal
+  kind: input
+  name: partner_uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: partner_vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: partner_winst_uit_onderneming
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: persoonsgebonden_aftrek
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Text
+  kind: input
+  name: status
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Text
+  kind: input
+  name: verblijfsadres
+- dtype: Text
+  kind: input
+  name: verblijfsvergunning_type
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_einddatum
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_ingangsdatum
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_status
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_type
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: verwachting_65
+- dtype: Judgment
+  kind: input
+  name: wet_brp_heeft_partner
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_inkomen
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Text
+  kind: input
+  name: woonsituatie
+- dtype: Decimal
+  kind: derived
+  name: basisbedrag_alleenstaand_21_plus
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 108900
+- dtype: Decimal
+  kind: derived
+  name: basisbedrag_partners_21_plus
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 155600
+- dtype: Decimal
+  kind: derived
+  name: kostendelersnorm_factor_1
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 1.0
+- dtype: Decimal
+  kind: derived
+  name: kostendelersnorm_factor_2
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.5
+- dtype: Decimal
+  kind: derived
+  name: kostendelersnorm_factor_3
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.43
+- dtype: Decimal
+  kind: derived
+  name: kostendelersnorm_factor_4
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.4
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_bijstand_minimum_leeftijd
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 18
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_bijstand_vermogensgrens_alleenstaand
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 750000
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_bijstand_vermogensgrens_partner
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 1500000
+- dtype: Judgment
+  kind: derived
+  name: participatiewet_bijstand_voldoet_aan_voorwaarden
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: '((wet_brp_leeftijd >= participatiewet_bijstand_minimum_leeftijd) and
+      (wet_brp_leeftijd < algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
+      and ((heeft_nederlandse_nationaliteit == true) or (verblijfsvergunning_type
+      == "PERMANENT" or verblijfsvergunning_type == "EU" or verblijfsvergunning_type
+      == "FAMILY_REUNIFICATION") or (verblijfsvergunning_type == aanvullend_gelijkgestelde_verblijfsvergunning))
+      and (not absent(verblijfsadres)) and ((is_student == false) or (ontvangt_studiefinanciering
+      == false)) and (is_gedetineerd == false) and (if (wet_brp_heeft_partner == true):
+      ((bezittingen + (if absent(bezittingen): 0 else: bezittingen)) < participatiewet_bijstand_vermogensgrens_partner)
+      else: (bezittingen < participatiewet_bijstand_vermogensgrens_alleenstaand))
+      and (if (wet_brp_heeft_partner == true): ((maandelijks_inkomen + bedrijfsinkomen
+      + (if absent(maandelijks_inkomen): 0 else: maandelijks_inkomen)) < basisbedrag_partners_21_plus)
+      else: ((maandelijks_inkomen + bedrijfsinkomen) < basisbedrag_alleenstaand_21_plus)))'
+- dtype: Judgment
+  kind: derived
+  name: participatiewet_bijstand_is_gerechtigd
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str true
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_bijstand_basisbedrag
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if (wet_brp_heeft_partner == true): basisbedrag_partners_21_plus else:
+      basisbedrag_alleenstaand_21_plus)'
+- dtype: Decimal
+  kind: derived
+  name: kostendelersnorm
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if (huishoudgrootte == 1): kostendelersnorm_factor_1 elif (huishoudgrootte
+      == 2): kostendelersnorm_factor_2 elif (huishoudgrootte == 3): kostendelersnorm_factor_3
+      elif (huishoudgrootte == 4): kostendelersnorm_factor_4)'
+- dtype: Decimal
+  kind: derived
+  name: aanvullend_gelijkgestelde_verblijfsvergunning
+  source: participatiewet/bijstand, article 11
+  versions:
+  - effective_from: 2025-01-01
+    formula: '""'
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: participatiewet/bijstand, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: period_start
+- dtype: Text
+  kind: derived
+  name: bsn
+  source: participatiewet/bijstand, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: partner_bsn

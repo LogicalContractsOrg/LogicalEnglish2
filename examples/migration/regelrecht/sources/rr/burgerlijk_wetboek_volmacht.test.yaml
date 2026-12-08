@@ -1,0 +1,68 @@
+- input: {}
+  name: Gevolmachtigde heeft actieve algemene volmacht
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties: true
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Algemene volmacht geeft volledige rechten (LEZEN, CLAIMS_INDIENEN, BESLUITEN_ONTVANGEN)
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties: true
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Gevolmachtigde heeft actieve bijzondere volmacht
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties: true
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Bijzondere volmacht geeft beperkte rechten (alleen LEZEN)
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Inactieve volmacht geeft geen bevoegdheid
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties: false
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Verlopen volmacht geeft geen bevoegdheid
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties: false
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Volmacht met toekomstige einddatum is nog actief
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties: true
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Gevolmachtigde met meerdere volmachten van verschillende volmachtgevers
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties: true
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Gevolmachtigde met een actieve en een herroepen volmacht
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties: true
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Volmacht geldig vanaf ingangsdatum wordt correct geregistreerd
+  output:
+    rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01

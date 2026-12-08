@@ -1,0 +1,177 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen persoonsgegevens BRP
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Text
+  kind: input
+  name: bsn
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Date
+  kind: input
+  name: referentiedatum
+- dtype: Date
+  kind: derived
+  name: geboortedatum
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: geboortedatum
+- dtype: Date
+  kind: derived
+  name: partner_geboortedatum
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: partner_geboortedatum
+- dtype: Text
+  kind: derived
+  name: partner_bsn
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: '(if (partnerschap_type == "HUWELIJK" or partnerschap_type == "GEREGISTREERD_PARTNERSCHAP"):
+      partner_bsn)'
+- dtype: Decimal
+  kind: derived
+  name: wet_brp_leeftijd
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: whole_years(geboortedatum, referentiedatum)
+- dtype: Decimal
+  kind: derived
+  name: kinderen_bsns
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: wet_brp_heeft_partner
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: (partnerschap_type == "HUWELIJK" or partnerschap_type == "GEREGISTREERD_PARTNERSCHAP")
+- dtype: Text
+  kind: derived
+  name: land_van_verblijf
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: land_verblijf
+- dtype: Judgment
+  kind: derived
+  name: heeft_nederlandse_nationaliteit
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: (nationaliteit == "NEDERLANDS")
+- dtype: Judgment
+  kind: derived
+  name: woont_in_nederland
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: (land_verblijf == "NEDERLAND")
+- dtype: Judgment
+  kind: derived
+  name: heeft_vast_adres
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: '(if (not absent(adres)): (adres_type == "WOONADRES") else: false)'
+- dtype: Text
+  kind: derived
+  name: verblijfsadres
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: '(if (not absent(adres)): (adres_straat + " " + adres_huisnummer + ",
+      " + adres_postcode + " " + adres_woonplaats))'
+- dtype: Text
+  kind: derived
+  name: woonsituatie
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: huishoudgrootte
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Text
+  kind: derived
+  name: postadres
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: '(if ((not absent(adres)) and (adres_type == "BRIEFADRES")): (adres_straat
+      + " " + adres_huisnummer + ", " + adres_postcode + " " + adres_woonplaats))'
+- dtype: Text
+  kind: derived
+  name: woonplaats
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: '(if (not absent(adres)): adres_woonplaats)'
+- dtype: Decimal
+  kind: derived
+  name: huishoudleden
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: kinderen
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: heeft_kinderen_onder_12
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: regelrecht_foreach_untranslated(0)

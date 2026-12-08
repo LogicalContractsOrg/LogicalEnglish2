@@ -1,0 +1,184 @@
+% kernenergiewet — a twin of the RegelRecht law kernenergiewet (valid from 2024-07-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_kernenergiewet includes these resources:
+    "besluit_basisveiligheidsnormen_stralingsbescherming_2018-01-01",
+    "besluit_kerninstallaties_2024-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the aantal deskundigen is *a number*; scenario element.
+    the activiteit type is *a text*; scenario element.
+    the dosis buiten locatie is *a number*; scenario element.
+    the financiele zekerheid bedrag is *a number*; scenario element.
+    the rule heeft beveiligingsplan holds; scenario element.
+    the rule heeft noodplan holds; scenario element.
+    the case is nieuwe installatie; scenario element.
+    the technologie beschrijving is *a text*; scenario element.
+    the verwachte dosis huid is *a number*; scenario element.
+    the verwachte dosis jaar is *a number*; scenario element.
+    the rule kernenergiewet voldoet aan voorwaarden holds.
+    the rule vergunning vereist holds.
+    the weigeringsgronden is *a number*.
+    the rule vergunning toegestaan holds.
+    the rule verouderde technologie te beoordelen holds.
+
+the knowledge base rr_kernenergiewet includes:
+
+
+% Kernenergiewet Vergunningverlening Splijtstoffen — rr:kernenergiewet
+the text of "kernenergiewet, article 15" is at "sources/rr/kernenergiewet.yaml".
+
+rule kernenergiewet_voldoet_aan_voorwaarden with provenance "kernenergiewet, article 15":
+the rule kernenergiewet voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-07-01 <= D
+    and the activiteit type is a text
+    and the text is in ["transport", "bezit", "invoer", "uitvoer", "inrichting_oprichten", "inrichting_exploiteren", "kernvoortstuwing"].
+
+rule vergunning_vereist with provenance "kernenergiewet, article 15":
+the rule vergunning vereist holds if
+    the calculation date is a date D
+    and 2024-07-01 <= D.
+
+% RESIDUE r1 BEGIN: rr:kernenergiewet#weigeringsgronden
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_list_untranslated, which has no counterpart in this translation.
+% Conclude: the weigeringsgronden is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: weigeringsgronden
+%   | source: kernenergiewet, article 15
+%   | versions:
+%   | - effective_from: 2024-07-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:kernenergiewet#vergunning_toegestaan
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_list_untranslated,[num(0)]).
+% Conclude: the rule vergunning toegestaan holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: vergunning_toegestaan
+%   | source: kernenergiewet, article 15
+%   | versions:
+%   | - effective_from: 2024-07-01
+%   |   formula: regelrecht_list_untranslated(0)
+%   | 
+% RESIDUE r2 END
+
+rule verouderde_technologie_te_beoordelen with provenance "kernenergiewet, article 15":
+the rule verouderde technologie te beoordelen holds if
+    the calculation date is a date D
+    and 2024-07-01 <= D
+    and the activiteit type is a text
+    and the text is equal to "inrichting_oprichten"
+    and the case is nieuwe installatie
+    and the technologie beschrijving is a second text.
+
+scenario Bezit_van_splijtstoffen_met_te_hoge_stralingsdosis is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 1:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 2.
+    the activiteit type is "bezit".
+    the dosis buiten locatie is 0.05.
+    the financiele zekerheid bedrag is 100000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    the verwachte dosis huid is 10.
+    the verwachte dosis jaar is 2.5.
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan expects answers [].
+    q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
+
+scenario Nieuwe_kerninstallatie_zonder_financiële_zekerheid is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 2:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 2.
+    the activiteit type is "inrichting_oprichten".
+    the dosis buiten locatie is 0.05.
+    the financiele zekerheid bedrag is 50000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    the case is nieuwe installatie.
+    the verwachte dosis huid is 10.
+    the verwachte dosis jaar is 0.5.
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan expects answers [].
+    q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
+
+scenario Weigering_wegens_onvoldoende_beveiliging__art__15b_lid_1_onder_c_ is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 3:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 5.
+    the activiteit type is "inrichting_exploiteren".
+    the dosis buiten locatie is 0.02.
+    the financiele zekerheid bedrag is 200000000.
+    the rule heeft noodplan holds.
+    the verwachte dosis huid is 5.
+    the verwachte dosis jaar is 0.3.
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan expects answers [].
+    q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
+
+scenario Verouderde_technologie_te_beoordelen_bij_oprichting_nieuwe_installatie__art__15b_lid_2_ is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 4:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 5.
+    the activiteit type is "inrichting_oprichten".
+    the dosis buiten locatie is 0.02.
+    the financiele zekerheid bedrag is 200000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    the case is nieuwe installatie.
+    the technologie beschrijving is "reactor type X".
+    the verwachte dosis huid is 5.
+    the verwachte dosis jaar is 0.3.
+    q_verouderde_technologie_te_beoordelen expects answers ["the rule verouderde technologie te beoordelen holds"].
+
+scenario Geen_beoordeling_verouderde_technologie_zonder_technologiebeschrijving is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 5:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 5.
+    the activiteit type is "inrichting_oprichten".
+    the dosis buiten locatie is 0.02.
+    the financiele zekerheid bedrag is 200000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    the case is nieuwe installatie.
+    the verwachte dosis huid is 5.
+    the verwachte dosis jaar is 0.3.
+    q_verouderde_technologie_te_beoordelen expects answers [].
+
+scenario Meerdere_weigeringsgronden_tegelijk__hoge_dosis_en_geen_financiële_zekerheid_ is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 6:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 1.
+    the activiteit type is "invoer".
+    the dosis buiten locatie is 0.5.
+    the financiele zekerheid bedrag is 10000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    the verwachte dosis huid is 60.
+    the verwachte dosis jaar is 3.
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan expects answers [].
+    q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
+
+query q_vergunning_toegestaan is:
+    the rule vergunning toegestaan holds.
+
+query q_vergunning_vereist is:
+    the rule vergunning vereist holds.
+
+query q_verouderde_technologie_te_beoordelen is:
+    the rule verouderde technologie te beoordelen holds.
+

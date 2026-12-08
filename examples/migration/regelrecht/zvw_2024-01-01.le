@@ -1,0 +1,92 @@
+% zvw — a twin of the RegelRecht law zvw (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_zvw includes these resources:
+    "penitentiaire_beginselenwet_2022-01-01",
+    "wet_brp_2020-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the inrichting type is *a text*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the polis status is *a text*; scenario element.
+    the registratie is *a text*; scenario element.
+    the status is *a text*; scenario element.
+    the rule heeft verzekering holds.
+    the rule heeft verdragsverzekering holds.
+    the case is verzekerde.
+    the referentiedatum is *a date*.
+
+the knowledge base rr_zvw includes:
+
+
+% Bepalen verzekeringsstatus 2024 — rr:zvw
+the text of "zvw, article 1" is at "sources/rr/zvw.yaml".
+
+the text of "zvw, what it passes to a law it reads" is at "sources/rr/zvw.yaml".
+
+rule heeft_verzekering_1 with provenance "zvw, article 1":
+the rule heeft verzekering holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the polis status is a text
+    and the text is equal to "ACTIEF".
+
+rule heeft_verzekering_2 with provenance "zvw, article 1":
+the rule heeft verzekering holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the polis status is a text
+    and the text is equal to "GESCHORST_MET_TERUGWERKENDE_KRACHT".
+
+rule heeft_verdragsverzekering with provenance "zvw, article 1":
+the rule heeft verdragsverzekering holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the land van verblijf is a text
+    and the text is in ["BELGIE", "DUITSLAND", "FRANKRIJK", "VERENIGD_KONINKRIJK", "ZWITSERLAND"]
+    and the registratie is a second text
+    and the second text is equal to "ACTIEF".
+
+rule is_verzekerde_1 with provenance "zvw, article 1":
+the case is verzekerde if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule heeft verzekering holds
+    and it is not the case that the case is gedetineerd.
+
+rule is_verzekerde_2 with provenance "zvw, article 1":
+the case is verzekerde if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule heeft verdragsverzekering holds
+    and it is not the case that the case is gedetineerd.
+
+rule referentiedatum with provenance "zvw, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the calculation date is the date.
+

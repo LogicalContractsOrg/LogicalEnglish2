@@ -1,0 +1,41 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Kinderbijslag gegevens
+rules:
+- dtype: Text
+  kind: input
+  name: kinderen_data
+- dtype: Decimal
+  kind: input
+  name: kinderen_data_aantal_kinderen
+- dtype: Text
+  kind: input
+  name: kinderen_data_kinderen_leeftijden
+- dtype: Text
+  kind: input
+  name: kinderen_data_ontvangt_kinderbijslag
+- dtype: Judgment
+  kind: derived
+  name: ontvangt_kinderbijslag
+  source: algemene_kinderbijslagwet, article 6
+  versions:
+  - effective_from: 2020-01-01
+    formula: '(if (not absent(kinderen_data)): kinderen_data_ontvangt_kinderbijslag
+      else: false)'
+- dtype: Decimal
+  kind: derived
+  name: aantal_kinderen
+  source: algemene_kinderbijslagwet, article 6
+  versions:
+  - effective_from: 2020-01-01
+    formula: '(if (not absent(kinderen_data)): kinderen_data_aantal_kinderen else:
+      0)'
+- dtype: Decimal
+  kind: derived
+  name: kinderen_leeftijden
+  source: algemene_kinderbijslagwet, article 6
+  versions:
+  - effective_from: 2020-01-01
+    formula: regelrecht_list_untranslated(0)

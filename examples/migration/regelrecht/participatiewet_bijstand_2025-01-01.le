@@ -1,0 +1,262 @@
+% participatiewet_bijstand — a twin of the RegelRecht law participatiewet/bijstand (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_participatiewet_bijstand includes these resources:
+    "algemene_ouderdomswet_leeftijdsbepaling_2024-01-01",
+    "penitentiaire_beginselenwet_2022-01-01",
+    "vreemdelingenwet_2024-01-01",
+    "wet_brp_2020-01-01",
+    "wet_inkomstenbelasting_2001-01-01",
+    "wet_studiefinanciering_2024-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the aantal studerend gezin is *a number*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the eu inschrijving type is *a text*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the inrichting type is *a text*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onderwijstype is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner aantal studerend gezin is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onderwijstype is *a text*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the status is *a text*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vergunning gegevens einddatum is *a text*; scenario element.
+    the vergunning gegevens ingangsdatum is *a text*; scenario element.
+    the vergunning gegevens status is *a text*; scenario element.
+    the vergunning gegevens type is *a text*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the wet inkomstenbelasting inkomen is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the woonsituatie is *a text*; scenario element.
+    the basisbedrag alleenstaand 21 plus is *a number*.
+    the basisbedrag partners 21 plus is *a number*.
+    the kostendelersnorm factor 1 is *a number*.
+    the kostendelersnorm factor 2 is *a number*.
+    the kostendelersnorm factor 3 is *a number*.
+    the kostendelersnorm factor 4 is *a number*.
+    the participatiewet bijstand minimum leeftijd is *a number*.
+    the participatiewet bijstand vermogensgrens alleenstaand is *a number*.
+    the participatiewet bijstand vermogensgrens partner is *a number*.
+    the rule participatiewet bijstand voldoet aan voorwaarden holds.
+    the rule participatiewet bijstand is gerechtigd holds.
+    the participatiewet bijstand basisbedrag is *a number*.
+    the kostendelersnorm is *a number*.
+    the aanvullend gelijkgestelde verblijfsvergunning is *a number*.
+    the referentiedatum is *a date*.
+    the bsn is *a text*.
+    condition 1 of the rule participatiewet bijstand voldoet aan voorwaarden holds holds.
+
+the knowledge base rr_participatiewet_bijstand includes:
+
+
+% Bepalen recht op bijstand landelijk — rr:participatiewet/bijstand
+the text of "participatiewet/bijstand, article 11" is at "sources/rr/participatiewet/bijstand.yaml".
+
+the text of "participatiewet/bijstand, what it passes to a law it reads" is at "sources/rr/participatiewet/bijstand.yaml".
+
+rule basisbedrag_alleenstaand_21_plus with provenance "participatiewet/bijstand, article 11":
+the basisbedrag alleenstaand 21 plus is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 108900.
+
+rule basisbedrag_partners_21_plus with provenance "participatiewet/bijstand, article 11":
+the basisbedrag partners 21 plus is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 155600.
+
+rule kostendelersnorm_factor_1 with provenance "participatiewet/bijstand, article 11":
+the kostendelersnorm factor 1 is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 1.0.
+
+rule kostendelersnorm_factor_2 with provenance "participatiewet/bijstand, article 11":
+the kostendelersnorm factor 2 is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.5.
+
+rule kostendelersnorm_factor_3 with provenance "participatiewet/bijstand, article 11":
+the kostendelersnorm factor 3 is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.43.
+
+rule kostendelersnorm_factor_4 with provenance "participatiewet/bijstand, article 11":
+the kostendelersnorm factor 4 is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.4.
+
+rule participatiewet_bijstand_minimum_leeftijd with provenance "participatiewet/bijstand, article 11":
+the participatiewet bijstand minimum leeftijd is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 18.
+
+rule participatiewet_bijstand_vermogensgrens_alleenstaand with provenance "participatiewet/bijstand, article 11":
+the participatiewet bijstand vermogensgrens alleenstaand is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 750000.
+
+rule participatiewet_bijstand_vermogensgrens_partner with provenance "participatiewet/bijstand, article 11":
+the participatiewet bijstand vermogensgrens partner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 1500000.
+
+rule participatiewet_bijstand_voldoet_aan_voorwaarden with provenance "participatiewet/bijstand, article 11":
+the rule participatiewet bijstand voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the participatiewet bijstand minimum leeftijd is a number M
+    and N >= M
+    and the wet brp leeftijd is a number K
+    and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number P
+    and K < P
+    and the rule heeft nederlandse nationaliteit holds
+        or the verblijfsvergunning type is a text
+            and the text is in ["PERMANENT", "EU", "FAMILY_REUNIFICATION"]
+        or the verblijfsvergunning type is a text T
+            and the aanvullend gelijkgestelde verblijfsvergunning is a number Q
+            and T = Q
+    and it is not the case that
+        it is not the case that the verblijfsadres is a third text
+    and condition 1 of the rule participatiewet bijstand voldoet aan voorwaarden holds holds
+    and it is not the case that the case is gedetineerd
+    and the rule wet brp heeft partner holds
+        and the bezittingen is a number R
+        and a number U = 0
+            and it is not the case that the bezittingen is a number S
+            otherwise the bezittingen is a number U
+        and the participatiewet bijstand vermogensgrens partner is a number V
+        and R + U < V
+        or the bezittingen is a number W
+            and it is not the case that the rule wet brp heeft partner holds
+            and the participatiewet bijstand vermogensgrens alleenstaand is a number X
+            and W < X
+    and the rule wet brp heeft partner holds
+        and the maandelijks inkomen is a number Y
+        and the bedrijfsinkomen is a number Z
+        and a number C = 0
+            and it is not the case that the maandelijks inkomen is a number B
+            otherwise the maandelijks inkomen is a number C
+        and the basisbedrag partners 21 plus is a number E
+        and Y + Z + C < E
+        or the maandelijks inkomen is a number F
+            and it is not the case that the rule wet brp heeft partner holds
+            and the bedrijfsinkomen is a number G
+            and the basisbedrag alleenstaand 21 plus is a number H
+            and F + G < H.
+
+condition 1 of the rule participatiewet bijstand voldoet aan voorwaarden holds holds if
+    it is not the case that the case is student
+    or it is not the case that the rule ontvangt studiefinanciering holds.
+
+rule participatiewet_bijstand_is_gerechtigd with provenance "participatiewet/bijstand, article 11":
+the rule participatiewet bijstand is gerechtigd holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D.
+
+rule participatiewet_bijstand_basisbedrag with provenance "participatiewet/bijstand, article 11":
+the participatiewet bijstand basisbedrag is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rule wet brp heeft partner holds
+        and the basisbedrag partners 21 plus is the number
+        otherwise the basisbedrag alleenstaand 21 plus is the number.
+
+rule kostendelersnorm with provenance "participatiewet/bijstand, article 11":
+the kostendelersnorm is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the huishoudgrootte is a number N
+        and N = 1
+        and the kostendelersnorm factor 1 is the number
+        otherwise the huishoudgrootte is a number M
+        and M = 2
+        and the kostendelersnorm factor 2 is the number
+        otherwise the huishoudgrootte is a number K
+        and K = 3
+        and the kostendelersnorm factor 3 is the number
+        otherwise the huishoudgrootte is a number P
+        and P = 4
+        and the kostendelersnorm factor 4 is the number.
+
+rule aanvullend_gelijkgestelde_verblijfsvergunning with provenance "participatiewet/bijstand, article 11":
+the aanvullend gelijkgestelde verblijfsvergunning is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the number is equal to "".
+
+rule referentiedatum with provenance "participatiewet/bijstand, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the calculation date is the date.
+
+rule bsn with provenance "participatiewet/bijstand, what it passes to a law it reads":
+the bsn is a text if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the partner bsn is the text.
+
+scenario Alleenstaande_met_recht_op_bijstand_heeft_kostendelersnorm_1_0 is, as stated in "sources/rr/participatiewet/bijstand.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+
+scenario Huishouden_van_drie_kostendelende_personen_heeft_kostendelersnorm_0_43 is, as stated in "sources/rr/participatiewet/bijstand.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+
+scenario Vreemdeling_zonder_EU___permanente_of_nareis_vergunning_en_zonder_AMvB_gelijkstelling_heeft_geen_recht is, as stated in "sources/rr/participatiewet/bijstand.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+

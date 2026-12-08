@@ -1,0 +1,153 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Pensioenuitkering
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Text
+  kind: input
+  name: bsn
+- dtype: Decimal
+  kind: input
+  name: franchise
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: pensioen_leeftijd_fonds
+- dtype: Decimal
+  kind: input
+  name: pensioengevend_loon
+- dtype: Decimal
+  kind: input
+  name: pensioenjaren
+- dtype: Decimal
+  kind: input
+  name: pensioenkapitaal
+- dtype: Text
+  kind: input
+  name: type_regeling
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Decimal
+  kind: derived
+  name: pensioenwet_maanden_per_jaar
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str 12
+- dtype: Decimal
+  kind: derived
+  name: omrekenfactor_kapitaal
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str 0.05
+- dtype: Decimal
+  kind: derived
+  name: opbouw_eindloon
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str 0.0167
+- dtype: Decimal
+  kind: derived
+  name: opbouw_middelloon
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str 0.0175
+- dtype: Judgment
+  kind: derived
+  name: pensioenwet_voldoet_aan_voorwaarden
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: '(if (absent(type_regeling) or absent(pensioen_leeftijd_fonds)): false
+      else: ((wet_brp_leeftijd >= pensioen_leeftijd_fonds) and ((if absent(pensioenkapitaal):
+      0 else: pensioenkapitaal) > 0)))'
+- dtype: Judgment
+  kind: derived
+  name: is_gepensioneerd
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: !!str true
+- dtype: Decimal
+  kind: derived
+  name: pensioenkapitaal
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: pensioenkapitaal
+- dtype: Decimal
+  kind: derived
+  name: pensioenwet_pensioenleeftijd
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: pensioen_leeftijd_fonds
+- dtype: Decimal
+  kind: derived
+  name: pensioen_uitkering_bruto
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: '(if absent(type_regeling): 0 elif (type_regeling == "beschikbare_premie"):
+      ((if absent(pensioenkapitaal): 0 else: pensioenkapitaal) * omrekenfactor_kapitaal)
+      elif (type_regeling == "middelloon"): (opbouw_middelloon * (if absent(pensioenjaren):
+      0 else: pensioenjaren) * ((if absent(pensioengevend_loon): 0 else: pensioengevend_loon)
+      - (if absent(franchise): 0 else: franchise))) elif (type_regeling == "eindloon"):
+      (opbouw_eindloon * (if absent(pensioenjaren): 0 else: pensioenjaren) * ((if
+      absent(pensioengevend_loon): 0 else: pensioengevend_loon) - (if absent(franchise):
+      0 else: franchise))) else: ((if absent(pensioenkapitaal): 0 else: pensioenkapitaal)
+      * omrekenfactor_kapitaal))'
+- dtype: Decimal
+  kind: derived
+  name: pensioen_uitkering_maandelijks
+  source: pensioenwet, article 1
+  versions:
+  - effective_from: 2026-01-01
+    formula: round((pensioen_uitkering_bruto / pensioenwet_maanden_per_jaar))
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: pensioenwet, what it passes to a law it reads
+  versions:
+  - effective_from: 2026-01-01
+    formula: period_start

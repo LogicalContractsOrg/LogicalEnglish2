@@ -155,11 +155,29 @@ test(a_law_lowered_for_the_twin_builder, [condition(have_corpus)]) :-
 
 test(the_built_twins_pass_their_scenarios) :-
     le2_paths:twins_dir(regelrecht, D),
-    forall(member(T, ['zvw_werkgeversbijdrage/zvw_werkgeversbijdrage_2024-01-01.le',
-                      'besluit_kerninstallaties/besluit_kerninstallaties_2024-01-01.le',
-                      'alcoholwet_vergunning/alcoholwet_vergunning_2024-01-01.le']),
+    forall(member(T, ['zvw_werkgeversbijdrage_2024-01-01.le',
+                      'besluit_kerninstallaties_2024-01-01.le',
+                      'werkloosheidswet_2025-01-01.le']),          % (one that includes seven twins)
            ( atomic_list_concat([D, '/', T], F),
              le_kbs:runTestsFor(F, test_file(_, Results)),
              Results = [_|_], forall(member(X, Results), X = pass(_, _)) )).
+
+%   Each twin that includes others has a lock file: the sha256 of the text
+%   of each twin it includes when it was built. A twin that changed since
+%   (rebuilt, or edited by hand) without the twins that include it is found
+%   here.
+test(the_included_twins_match_their_locks) :-
+    le2_paths:twins_dir(regelrecht, D),
+    directory_files(D, Es),
+    findall(L, ( member(E, Es), sub_atom(E, _, _, 0, '.includes.lock'), atomic_list_concat([D, '/', E], L) ), Locks),
+    Locks = [_|_],
+    forall(( member(L, Locks), read_file_to_string(L, Text, []), split_string(Text, "\n", "", Lines),
+             member(Line, Lines), Line \== "", \+ sub_string(Line, 0, 1, _, "#") ),
+           (   split_string(Line, " ", " ", [H, File]),
+               atomic_list_concat([D, '/', File], F),
+               rr_twin:file_sha256(F, H1), atom_string(H1, H)
+           ->  true
+           ;   format(user_error, "~w: ~w no longer matches~n", [L, Line]), fail
+           )).
 
 :- end_tests(regelrecht).

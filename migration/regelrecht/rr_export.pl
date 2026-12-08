@@ -59,7 +59,7 @@
 %   Writes OutBase.yaml and OutBase.feature.
 export_file(LeFile, LawId, OutBase) :-
     read_file_to_string(LeFile, Text, []),
-    le_kbs:load_text(Text, _, KB),
+    le_kbs:load_text(Text, LeFile, KB),            % (its includes are relative to it)
     export_regelrecht(KB, LawId, Yaml, Feature),
     atom_concat(OutBase, '.yaml', Y), atom_concat(OutBase, '.feature', F),
     setup_call_cleanup(open(Y, write, S1, [encoding(utf8)]), write(S1, Yaml), close(S1)),

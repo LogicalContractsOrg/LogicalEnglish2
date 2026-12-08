@@ -1,0 +1,96 @@
+{
+  "counts": {"approximated":0,"encoded":10,"residue":0},
+  "entries": [
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_aantal_werknemers",
+      "in_program":"rs_organisatie_gegevens_aantal_werknemers",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_datum_aanvang",
+      "in_program":"rs_organisatie_gegevens_datum_aanvang",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_rechtsvorm",
+      "in_program":"rs_organisatie_gegevens_rechtsvorm",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_status",
+      "in_program":"rs_organisatie_gegevens_status",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_vestigingsadres",
+      "in_program":"rs_organisatie_gegevens_vestigingsadres",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#handelsregisterwet_bedrijfsgegevens_aantal_werknemers",
+      "in_program":"rs_handelsregisterwet_bedrijfsgegevens_aantal_werknemers",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#handelsregisterwet_bedrijfsgegevens_status",
+      "in_program":"rs_handelsregisterwet_bedrijfsgegevens_status",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#rechtsvorm",
+      "in_program":"rs_rechtsvorm",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#datum_aanvang",
+      "in_program":"rs_datum_aanvang",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet/bedrijfsgegevens#vestigingsadres",
+      "in_program":"rs_vestigingsadres",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity":null,
+  "meta": {
+    "artifacts": ["sources/rr/handelsregisterwet/bedrijfsgegevens.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_handelsregisterwet_bedrijfsgegevens",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":0,
+  "source_tests":0
+}

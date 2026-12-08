@@ -1,0 +1,38 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: ICT-toetsing Adviesplicht
+rules:
+- dtype: Text
+  kind: input
+  name: organisatie_type
+- dtype: Text
+  kind: input
+  name: project_type
+- dtype: Decimal
+  kind: input
+  name: totale_kosten
+- dtype: Decimal
+  kind: derived
+  name: kosten_drempel
+  source: wet_adviescollege_ict_toetsing, article 1
+  versions:
+  - effective_from: 2024-07-01
+    formula: !!str 500000000
+- dtype: Judgment
+  kind: derived
+  name: adviesplicht
+  source: wet_adviescollege_ict_toetsing, article 1
+  versions:
+  - effective_from: 2024-07-01
+    formula: ((totale_kosten >= kosten_drempel) and (organisatie_type == "MINISTERIE"
+      or organisatie_type == "ZBO" or organisatie_type == "POLITIE" or organisatie_type
+      == "RECHTERLIJKE_MACHT") and (not (project_type == "WAPENSYSTEEM")))
+- dtype: Decimal
+  kind: derived
+  name: project_kosten
+  source: wet_adviescollege_ict_toetsing, article 1
+  versions:
+  - effective_from: 2024-07-01
+    formula: totale_kosten

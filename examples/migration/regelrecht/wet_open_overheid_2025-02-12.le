@@ -1,0 +1,358 @@
+% wet_open_overheid — a twin of the RegelRecht law wet_open_overheid (valid from 2025-02-12; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule bedrijfsgegevens ernstig geschaad holds; scenario element.
+    the rule belang openbaarheid weegt zwaarder holds; scenario element.
+    the rule betreft emissies holds; scenario element.
+    the rule betrokkene heeft toestemming holds; scenario element.
+    the rule bevat bijzondere persoonsgegevens holds; scenario element.
+    the rule bevat identificatienummers holds; scenario element.
+    the rule bevat vertrouwelijke bedrijfsgegevens holds; scenario element.
+    the rule heeft derde belanghebbende holds; scenario element.
+    the informatie datum is *a date*; scenario element.
+    the case is milieu informatie; scenario element.
+    the case is verdaagd; scenario element.
+    the rule milieu belang openbaarheid weegt op holds; scenario element.
+    the rule onevenredige benadeling ander belang holds; scenario element.
+    the opschorting dagen is *a number*; scenario element.
+    the peildatum is *a date*; scenario element.
+    the rule persoonsgegevens kennelijk openbaar gemaakt holds; scenario element.
+    the rule raakt beveiliging personen holds; scenario element.
+    the rule raakt concurrentiegevoelige gegevens holds; scenario element.
+    the rule raakt economische belangen holds; scenario element.
+    the rule raakt eenheid kroon holds; scenario element.
+    the rule raakt goed functioneren staat holds; scenario element.
+    the rule raakt inspectie toezicht holds; scenario element.
+    the rule raakt internationale betrekkingen holds; scenario element.
+    the rule raakt milieubescherming holds; scenario element.
+    the rule raakt opsporing vervolging holds; scenario element.
+    the rule raakt persoonlijke levenssfeer holds; scenario element.
+    the rule raakt veiligheid staat holds; scenario element.
+    the rule verstrekking geen inbreuk levenssfeer holds; scenario element.
+    the verzoek ontvangst datum is *a date*; scenario element.
+    the wet open overheid wet naam is *a number*.
+    the wet open overheid bevoegd gezag is *a number*.
+    the beslistermijn weken is *a number*.
+    the wet open overheid uiterste beslisdatum is *a date*.
+    the uiterste openbaarmaking datum is *a date*.
+    the rule heeft absolute weigeringsgrond holds.
+    the rule heeft relatieve weigeringsgrond holds.
+    the rule heeft lid5 weigeringsgrond holds.
+    the rule openbaarmaking toegestaan holds.
+    the informatie leeftijd jaren is *a number*.
+    the rule verzwaarde motiveringsplicht holds.
+    the rule dwangsom van toepassing holds.
+
+the knowledge base rr_wet_open_overheid includes:
+
+
+% wet_open_overheid — rr:wet_open_overheid
+the text of "wet_open_overheid, article 2.1" is at "sources/rr/wet_open_overheid.yaml".
+
+the text of "wet_open_overheid, article 4.4" is at "sources/rr/wet_open_overheid.yaml".
+
+the text of "wet_open_overheid, article 5.1" is at "sources/rr/wet_open_overheid.yaml".
+
+the text of "wet_open_overheid, article 5.3" is at "sources/rr/wet_open_overheid.yaml".
+
+the text of "wet_open_overheid, article 8.2" is at "sources/rr/wet_open_overheid.yaml".
+
+rule wet_open_overheid_wet_naam with provenance "wet_open_overheid, article 2.1":
+the wet open overheid wet naam is a number if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and the number is equal to "Wet open overheid".
+
+rule wet_open_overheid_bevoegd_gezag with provenance "wet_open_overheid, article 2.1":
+the wet open overheid bevoegd gezag is a number if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and the number is equal to "Minister van Binnenlandse Zaken en Koninkrijksrelaties".
+
+rule beslistermijn_weken with provenance "wet_open_overheid, article 4.4":
+the beslistermijn weken is a number N if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and the case is verdaagd
+        and N = 6
+        otherwise N = 4.
+
+% RESIDUE r1 BEGIN: rr:wet_open_overheid#wet_open_overheid_uiterste_beslisdatum
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
+% Conclude: the wet open overheid uiterste beslisdatum is *a date*.
+%   RuleSpec:
+%   | dtype: Date
+%   | kind: derived
+%   | name: wet_open_overheid_uiterste_beslisdatum
+%   | source: wet_open_overheid, article 4.4
+%   | versions:
+%   | - effective_from: 2025-02-12
+%   |   formula: regelrecht_expression_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:wet_open_overheid#uiterste_openbaarmaking_datum
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
+% Conclude: the uiterste openbaarmaking datum is *a date*.
+%   RuleSpec:
+%   | dtype: Date
+%   | kind: derived
+%   | name: uiterste_openbaarmaking_datum
+%   | source: wet_open_overheid, article 4.4
+%   | versions:
+%   | - effective_from: 2025-02-12
+%   |   formula: regelrecht_expression_untranslated(0)
+%   | 
+% RESIDUE r2 END
+
+rule heeft_absolute_weigeringsgrond_1 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the case is milieu informatie
+    and the rule raakt eenheid kroon holds.
+
+rule heeft_absolute_weigeringsgrond_2 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the case is milieu informatie
+    and the rule raakt veiligheid staat holds.
+
+rule heeft_absolute_weigeringsgrond_3 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the case is milieu informatie
+    and the case is milieu informatie
+    and the rule bevat vertrouwelijke bedrijfsgegevens holds
+    and the rule bedrijfsgegevens ernstig geschaad holds
+    and it is not the case that the rule milieu belang openbaarheid weegt op holds.
+
+rule heeft_absolute_weigeringsgrond_4 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the case is milieu informatie
+    and it is not the case that the case is milieu informatie
+    and the rule bevat vertrouwelijke bedrijfsgegevens holds.
+
+rule heeft_absolute_weigeringsgrond_5 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the case is milieu informatie
+    and the rule bevat bijzondere persoonsgegevens holds
+    and it is not the case that the rule betrokkene heeft toestemming holds
+    and it is not the case that the rule persoonsgegevens kennelijk openbaar gemaakt holds.
+
+rule heeft_absolute_weigeringsgrond_6 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the case is milieu informatie
+    and the rule bevat identificatienummers holds
+    and it is not the case that the rule verstrekking geen inbreuk levenssfeer holds.
+
+rule heeft_absolute_weigeringsgrond_7 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the rule betreft emissies holds
+    and the rule raakt eenheid kroon holds.
+
+rule heeft_absolute_weigeringsgrond_8 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the rule betreft emissies holds
+    and the rule raakt veiligheid staat holds.
+
+rule heeft_absolute_weigeringsgrond_9 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the rule betreft emissies holds
+    and the case is milieu informatie
+    and the rule bevat vertrouwelijke bedrijfsgegevens holds
+    and the rule bedrijfsgegevens ernstig geschaad holds
+    and it is not the case that the rule milieu belang openbaarheid weegt op holds.
+
+rule heeft_absolute_weigeringsgrond_10 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the rule betreft emissies holds
+    and it is not the case that the case is milieu informatie
+    and the rule bevat vertrouwelijke bedrijfsgegevens holds.
+
+rule heeft_absolute_weigeringsgrond_11 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the rule betreft emissies holds
+    and the rule bevat bijzondere persoonsgegevens holds
+    and it is not the case that the rule betrokkene heeft toestemming holds
+    and it is not the case that the rule persoonsgegevens kennelijk openbaar gemaakt holds.
+
+rule heeft_absolute_weigeringsgrond_12 with provenance "wet_open_overheid, article 5.1":
+the rule heeft absolute weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the rule betreft emissies holds
+    and the rule bevat identificatienummers holds
+    and it is not the case that the rule verstrekking geen inbreuk levenssfeer holds.
+
+rule heeft_relatieve_weigeringsgrond with provenance "wet_open_overheid, article 5.1":
+the rule heeft relatieve weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that
+        the case is milieu informatie
+        and the rule betreft emissies holds
+    and it is not the case that the rule belang openbaarheid weegt zwaarder holds
+    and the rule raakt internationale betrekkingen holds
+        or the rule raakt economische belangen holds
+        or the rule raakt opsporing vervolging holds
+        or the rule raakt inspectie toezicht holds
+        or the rule raakt persoonlijke levenssfeer holds
+        or the rule raakt concurrentiegevoelige gegevens holds
+        or the rule raakt milieubescherming holds
+        or the rule raakt beveiliging personen holds
+        or the rule raakt goed functioneren staat holds.
+
+rule heeft_lid5_weigeringsgrond with provenance "wet_open_overheid, article 5.1":
+the rule heeft lid5 weigeringsgrond holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the case is milieu informatie
+    and the rule onevenredige benadeling ander belang holds.
+
+rule openbaarmaking_toegestaan with provenance "wet_open_overheid, article 5.1":
+the rule openbaarmaking toegestaan holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and it is not the case that the rule heeft absolute weigeringsgrond holds
+    and it is not the case that the rule heeft relatieve weigeringsgrond holds
+    and it is not the case that the rule heeft lid5 weigeringsgrond holds.
+
+rule informatie_leeftijd_jaren with provenance "wet_open_overheid, article 5.3":
+the informatie leeftijd jaren is a number N if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and the informatie datum is a second date
+    and the peildatum is a third date
+    and the third date is a number M months after the second date
+    and N = M // 12.
+
+rule verzwaarde_motiveringsplicht with provenance "wet_open_overheid, article 5.3":
+the rule verzwaarde motiveringsplicht holds if
+    the calculation date is a date D
+    and 2025-02-12 <= D
+    and the informatie leeftijd jaren is a number N
+    and N > 5.
+
+scenario Lid_5_blocks_disclosure_for_non_environmental_info_with_disproportionate_harm is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    the rule onevenredige benadeling ander belang holds.
+    q_heeft_lid5_weigeringsgrond expects answers ["the rule heeft lid5 weigeringsgrond holds"].
+    q_openbaarmaking_toegestaan expects answers [].
+
+scenario Lid_5_does_not_apply_to_environmental_information is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+    the case is milieu informatie.
+    the rule onevenredige benadeling ander belang holds.
+    q_heeft_lid5_weigeringsgrond expects answers [].
+    q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
+
+scenario Lid_6_blocks_milieu_informatie_with_confidential_business_data_seriously_harmed is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+    the rule bedrijfsgegevens ernstig geschaad holds.
+    the rule bevat vertrouwelijke bedrijfsgegevens holds.
+    the case is milieu informatie.
+    q_heeft_absolute_weigeringsgrond expects answers ["the rule heeft absolute weigeringsgrond holds"].
+    q_openbaarmaking_toegestaan expects answers [].
+
+scenario Lid_6_allows_milieu_informatie_when_public_interest_outweighs_business_harm is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+    the rule bedrijfsgegevens ernstig geschaad holds.
+    the rule bevat vertrouwelijke bedrijfsgegevens holds.
+    the case is milieu informatie.
+    the rule milieu belang openbaarheid weegt op holds.
+    q_heeft_absolute_weigeringsgrond expects answers [].
+    q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
+
+scenario Milieu_informatie_with_business_data_not_seriously_harmed_is_disclosed is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 5:
+    the calculation date is 2025-03-01.
+    the rule bevat vertrouwelijke bedrijfsgegevens holds.
+    the case is milieu informatie.
+    q_heeft_absolute_weigeringsgrond expects answers [].
+    q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
+
+scenario Lid_7___emissies_override_all_refusal_grounds is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 6:
+    the calculation date is 2025-03-01.
+    the rule bedrijfsgegevens ernstig geschaad holds.
+    the rule betreft emissies holds.
+    the rule bevat vertrouwelijke bedrijfsgegevens holds.
+    the case is milieu informatie.
+    the rule onevenredige benadeling ander belang holds.
+    the rule raakt beveiliging personen holds.
+    the rule raakt concurrentiegevoelige gegevens holds.
+    the rule raakt economische belangen holds.
+    the rule raakt eenheid kroon holds.
+    the rule raakt goed functioneren staat holds.
+    the rule raakt inspectie toezicht holds.
+    the rule raakt internationale betrekkingen holds.
+    the rule raakt milieubescherming holds.
+    the rule raakt opsporing vervolging holds.
+    the rule raakt persoonlijke levenssfeer holds.
+    the rule raakt veiligheid staat holds.
+    q_heeft_absolute_weigeringsgrond expects answers [].
+    q_heeft_relatieve_weigeringsgrond expects answers [].
+    q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
+
+scenario Art_5_3___exactly_5_years_old_does_NOT_trigger_enhanced_motivation is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 7:
+    the calculation date is 2025-03-01.
+    the informatie datum is 2020-03-01.
+    the peildatum is 2025-03-01.
+    q_informatie_leeftijd_jaren expects answers ["the informatie leeftijd jaren is 5"].
+    q_verzwaarde_motiveringsplicht expects answers [].
+
+scenario Art_5_3___over_5_years_old_triggers_enhanced_motivation is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 8:
+    the calculation date is 2025-03-01.
+    the informatie datum is 2019-01-01.
+    the peildatum is 2025-03-01.
+    q_verzwaarde_motiveringsplicht expects answers ["the rule verzwaarde motiveringsplicht holds"].
+
+query q_heeft_absolute_weigeringsgrond is:
+    the rule heeft absolute weigeringsgrond holds.
+
+query q_heeft_lid5_weigeringsgrond is:
+    the rule heeft lid5 weigeringsgrond holds.
+
+query q_heeft_relatieve_weigeringsgrond is:
+    the rule heeft relatieve weigeringsgrond holds.
+
+query q_informatie_leeftijd_jaren is:
+    the informatie leeftijd jaren is which number.
+
+query q_openbaarmaking_toegestaan is:
+    the rule openbaarmaking toegestaan holds.
+
+query q_verzwaarde_motiveringsplicht is:
+    the rule verzwaarde motiveringsplicht holds.
+

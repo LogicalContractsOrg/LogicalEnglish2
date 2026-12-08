@@ -42,6 +42,7 @@
 :- use_module(library(apply)).
 :- use_module(library(filesex)).
 :- use_module(library(readutil)).
+:- use_module(library(sha)).
 :- if(exists_source(library(json))).
 :- use_module(library(json)).
 :- else.
@@ -56,7 +57,8 @@
 :- use_module('../rulespec/rulespec_reader').
 :- use_module('../rulespec/rulespec_twin').
 
-:- thread_local presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
+:- dynamic lib_/2.                     % lib_(File, Info): a cited law, lowered on its own
+:- thread_local dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
 
 %   The state of one lowering, over the law and the laws it cites:
 %     gname_(Law, Name, Global)  a name of Law (a parameter, a data input, a
@@ -71,64 +73,150 @@
 %     data input of Law, declared unless aliased).
 
 %!  lower_law(+LawFile, -Id, -Module, -Tests) is det.
-%   Module: the RuleSpec module dict of the law and every law it cites
-%   (`source: regulation`), at the main law's date; Tests: the test cases
+%   Module: the RuleSpec module dict of the law alone; Tests: the test cases
 %   (dicts) and the count of expectations left out, tests(Cases, LeftOut).
-%   Throws rr_twin_refused(Reason) for a law the lowering cannot write.
-lower_law(LawFile, Id, Module, tests(Cases, LeftOut)) :-
-    read_law(LawFile, law(Meta, _)),
+%   A law it cites (`source: regulation`) is a twin of its own, which the
+%   law's twin includes: it is lowered first, on its own (lib_/2), and the
+%   law reads its names as that lowering made them, so the two twins say the
+%   same templates. Throws rr_twin_refused(Reason) for a law the lowering
+%   cannot write.
+lower_law(LawFile, Id, Module, Tests) :-
+    direct_cited(LawFile, RFs),
+    forall(member(RF, RFs), ensure_lib(RF)),
+    lower_one(LawFile, RFs, Id, Module, Tests).
+
+%   direct_cited(+File, -Files): the laws its inputs read, each the version
+%   in force at the law's own date (or its latest one).
+direct_cited(F, RFs) :-
+    read_law(F, law(Meta, _)),
+    ( get_dict(valid_from, Meta, VF0) -> format(string(VF), "~w", [VF0]) ; VF = "1900-01-01" ),
+    findall(RF, cited_of(F, VF, RF), RFs0),
+    sort(RFs0, RFs).
+
+cited_of(F, VF, RF) :-
+    read_law(F, law(_, Arts)),
+    member(article(_, _, MR), Arts), MR \== none, member(I, MR.inputs), get_dict(source, I, S), is_dict(S),
+    get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0), cited_file(R, VF, RF).
+
+cited_file(R, Date, F) :-
+    (   corpus_law_file(R, Date, F) -> true
+    ;   corpus_law_file(R, "9999-12-31", F) -> true
+    ;   format(string(M), "a cited law that is not in the corpus (~w)", [R]), throw(rr_twin_refused(M))
+    ).
+
+%   ensure_lib(+File): the law of File lowered on its own (once).
+ensure_lib(F) :- lib_(F, _), !.
+ensure_lib(F) :-
+    assertz(lib_(F, pending)),                              % (a law that cites itself: refused below)
+    catch(( lower_law(F, Id, Module, Tests), snapshot(F, Id, Module, Tests, Info) ),
+          rr_twin_refused(Why), Info = refused(Why)),
+    retractall(lib_(F, _)), assertz(lib_(F, Info)),
+    %  its twin, at once (the state of its lowering is the current one)
+    (   Info = lib(_, _, _, _, _, _, _, _, _, tests(Cases, Left))
+    ->  catch(build(F, Id, Module, Cases, Left), E, print_message(error, E))
+    ;   Info = refused(W) -> format("refused ~w: ~w~n", [F, W])
+    ;   true
+    ).
+
+%   What a law's own lowering made: its names and their kinds, types, its
+%   yes-or-no inputs of three values, the fields of records it reads, and
+%   the inputs its module declares (its own and those of the twins it
+%   includes).
+snapshot(F, Id, Module, Tests, lib(LawId, VF, Names, Types, Tris, Fields, Inputs-Deps-Residue, Id, Module, Tests)) :-
+    findall(G-Rs, dep_(G, Rs), Deps), findall(G, residue_out_(G), Residue),
+    atom_concat('rr:', LawId, Id),
+    read_law(F, law(Meta, _)), ( get_dict(valid_from, Meta, VF0) -> format(atom(VF), "~w", [VF0]) ; VF = '1900-01-01' ),
+    findall(N-G-K, ( gname_(LawId, N, G), kind_(G, K) ), Names),
+    findall(G-T, ( member(_-G-_, Names), dtype_(G, T) ), Types0),
+    findall(R, ( member(R, Module.rules), get_dict(kind, R, input) ), InRs),
+    findall(G-T, ( member(R, InRs), get_dict(name, R, G0), atom_string(G, G0), get_dict(dtype, R, T) ), Inputs),
+    append(Types0, Inputs, Types),
+    findall(G, tri_(G), Tris0), findall(pres(G), presence_(G), Pres), append(Tris0, Pres, Tris),
+    findall(G-BF-T, field_input_(G, BF, T), Fields).
+
+lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
+    read_law(LawFile, law(Meta, Arts)),
     get_dict(id, Meta, LawId0), atom_string(LawId, LawId0),
     atom_concat('rr:', LawId, Id),
     ( get_dict(valid_from, Meta, VF0) -> format(string(VF), "~w", [VF0]) ; VF = "1900-01-01" ),
     ( get_dict(name, Meta, Nm0), \+ sub_atom(Nm0, 0, 1, _, '#') -> format(string(Title), "~w", [Nm0]) ; format(string(Title), "~w", [LawId]) ),
     retractall(gname_(_, _, _)), retractall(alias_(_, _, _)), retractall(kind_(_, _)), retractall(dtype_(_, _)),
     retractall(tri_(_)), retractall(list_def_(_, _, _)), retractall(input_of_(_, _)), retractall(module_name_(_)), retractall(overr_(_, _)), retractall(cited_file_(_)), retractall(field_input_(_, _, _)), retractall(presence_(_)),
-    closure([LawId-LawFile], VF, [], Laws),
-    (   member(law(LawId, _, _, AMRs0), Laws), AMRs0 == [] -> throw(rr_twin_refused("no article has machine_readable")) ; true ),
-    forall(( member(law(L, F, _, _), Laws), L \== LawId ), assertz(cited_file_(F))),
-    forall(member(L, Laws), law_names(L)),
-    forall(member(L, Laws), law_aliases(L)),
-    forall(member(L, Laws), law_tri(L)),
-    needed(Laws, LawId, Needed, Read),
-    findall(R, ( member(law(L, _, LVF, AMRs), Laws), law_actions(AMRs, Acts), member(A-Out-E, Acts),
-                 atom_string(OA, Out), gname_(L, OA, G), memberchk(G, Needed),
-                 out_rule(L, A, Out, E, LVF, R) ), Derived),
-    findall(R, ( input_of_(L, N), \+ alias_(L, N, _), gname_(L, N, G), memberchk(G, Read), dtype_(G, T), T \= bad(_),
-                 R0 = _{name: G, kind: input, dtype: T}, R = G-R0 ), IRs0),
+    retractall(bridge_(_, _, _)), retractall(strip_(_)), retractall(include_(_)),
+    retractall(dep_(_, _)), retractall(residue_out_(_)),
+    findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs),
+    (   AMRs == [] -> throw(rr_twin_refused("no article has machine_readable")) ; true ),
+    %  the laws it reads, as their own lowerings named them
+    forall(member(RF, RFs), cited_names(RF, true)),
+    Law = law(LawId, LawFile, VF, AMRs),
+    law_names(Law),
+    law_aliases(Law),
+    law_tri(Law),
+    needed([Law], LawId, Needed, Read0),
+    findall(X, ( bridge_(_, _, X), X \== period_start ), BXs),             % what it passes is read too
+    append(Read0, BXs, Read),
+    findall(R, ( law_actions(AMRs, Acts), member(A-Out-E, Acts),
+                 atom_string(OA, Out), gname_(LawId, OA, G), memberchk(G, Needed),
+                 out_rule(LawId, A, Out, E, VF, R) ), Derived),
+    %  what it passes to a law it reads: a rule of its own (`referentiedatum`
+    %  is the calculation date)
+    findall(_{name: PG, kind: derived, dtype: T, source: Src, versions: [_{effective_from: VF, formula: F}]},
+            ( bridge_(_, PG, X), ( dtype_(PG, T) -> true ; T = "Decimal" ),
+              format(string(Src), "~w, what it passes to a law it reads", [LawId]),
+              atom_string(X, F) ), Bridges),
+    findall(PG, bridge_(_, PG, _), Bridged),
+    findall(R, ( input_of_(LawId, N), \+ alias_(LawId, N, _), gname_(LawId, N, G), memberchk(G, Read), dtype_(G, T), T \= bad(_),
+                 \+ memberchk(G, Bridged), R0 = _{name: G, kind: input, dtype: T}, R = G-R0 ), IRs0),
     findall(G-_{name: G, kind: input, dtype: T}, field_input_(G, _, T), FRs),      % fields of records the rules read
-    append(IRs0, FRs, IRs1),
+    %  the outputs of a law it reads, and the inputs of the twins it includes,
+    %  declared here too (the same templates); the first taken out of the
+    %  twin's text again (strip_/1): the included twin declares them
+    sort(Read, ReadSet),
+    findall(G-_{name: G, kind: input, dtype: T}, ( member(G, ReadSet), kind_(G, cited(K)), K \== input, dtype_(G, T),
+                                                   assertz(strip_(G)) ), CRs),
+    findall(G-_{name: G, kind: input, dtype: T}, ( member(RF, RFs), lib_(RF, lib(_, _, _, _, _, _, Ins-_-_, _, _, _)),
+                                                   member(G-T, Ins), \+ memberchk(G, Bridged) ), LRs),
+    append([IRs0, FRs, CRs, LRs], IRs1),
     sort(1, @<, IRs1, IRs), pairs_values(IRs, Inputs),
-    findall(R, ( member(law(L, _, LVF, AMRs), Laws), member(A-MR, AMRs), member(N0-V0, MR.definitions),
+    findall(R, ( member(A-MR, AMRs), member(N0-V0, MR.definitions),
                  atom_string(N, N0), ( is_dict(V0), get_dict(value, V0, V) -> true ; V = V0 ), \+ is_list(V),
-                 gname_(L, N, G), memberchk(G, Read), formula(lit(V), F), def_dtype(V, T),
-                 rule_dict(G, T, A, L, LVF, F, R) ), Defs),
-    append([Inputs, Defs, Derived], Rules),
+                 gname_(LawId, N, G), memberchk(G, Read), formula(lit(V), F), def_dtype(V, T),
+                 rule_dict(G, T, A, LawId, VF, F, R) ), Defs),
+    append([Inputs, Defs, Derived, Bridges], Rules),
     forall(( member(R, Rules), get_dict(name, R, RN) ), assertz(module_name_(RN))),
     Module = _{format: "rulespec/v1",
-               module: _{title: Title, summary: "A RegelRecht law and the laws it cites, lowered for the twin builder (migration/regelrecht/rr_twin.pl)."},
+               module: _{title: Title, summary: "A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl); the laws it reads are twins of their own, which it includes."},
                rules: Rules},
-    findall(L, member(law(L, _, _, _), Laws), LawIds),
-    law_tests(LawFile, LawId, LawIds, Id, Cases, LeftOut).
+    law_tests(LawFile, LawId, [LawId], Id, Cases, LeftOut).
 
-%   closure(+Queue, +Date, +Seen, -Laws): the law and the laws its inputs
-%   cite, each the version in force at Date (or its latest one).
-closure([], _, Acc, Laws) :- reverse(Acc, Laws).
-closure([L-F|Q], Date, Acc, Laws) :-
-    (   memberchk(law(L, _, _, _), Acc) -> closure(Q, Date, Acc, Laws)
-    ;   read_law(F, law(Meta, Arts)),
-        ( get_dict(valid_from, Meta, VF0) -> format(string(VF), "~w", [VF0]) ; VF = "1900-01-01" ),
-        findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs),
-        findall(R-RF, ( member(_-MR, AMRs), member(I, MR.inputs), get_dict(source, I, S), is_dict(S),
-                        get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0),
-                        cited_file(R, Date, RF) ), Cited),
-        append(Q, Cited, Q1),
-        closure(Q1, Date, [law(L, F, VF, AMRs)|Acc], Laws)
+%   cited_names(+File, +Direct): the names of a cited law's own lowering, and
+%   those of the laws it includes in turn (one program, after the include); a
+%   name two laws define is refused (their rules would meet).
+cited_names(RF, Direct) :-
+    (   lib_(RF, lib(R, VF, Names, Types, Tris, Fields, _-Deps-Residue, _, _, _)) -> true
+    ;   lib_(RF, refused(Why)) -> format(string(M), "a law it reads is refused (~w): ~w", [RF, Why]), throw(rr_twin_refused(M))
+    ;   format(string(M), "a law it reads reads it in turn (~w)", [RF]), throw(rr_twin_refused(M))
+    ),
+    (   cited_file_(RF) -> true
+    ;   assertz(cited_file_(RF)),
+        ( Direct == true -> assertz(include_(RF-R-VF)) ; true ),
+        forall(member(N-G-K, Names), cited_name(R, N, G, K)),
+        forall(member(G-T, Types), ( dtype_(G, _) -> true ; assertz(dtype_(G, T)) )),
+        forall(member(X, Tris), ( X = pres(G) -> ( presence_(G) -> true ; assertz(presence_(G)) )
+                                 ; tri_(X) -> true ; assertz(tri_(X)) )),
+        forall(member(G-BF-T, Fields), ( field_input_(G, _, _) -> true ; assertz(field_input_(G, BF, T)) )),
+        forall(member(G-Rs, Deps), assertz(dep_(G, Rs))),
+        forall(member(G, Residue), assertz(residue_out_(G))),
+        forall(cited_of(RF, VF, RF2), cited_names(RF2, false))
     ).
 
-cited_file(R, Date, F) :-
-    (   corpus_law_file(R, Date, F) -> true
-    ;   corpus_law_file(R, "9999-12-31", F) -> true
-    ;   format(string(M), "a cited law that is not in the corpus (~w)", [R]), throw(rr_twin_refused(M))
+cited_name(R, N, G, K) :-
+    assertz(gname_(R, N, G)),
+    (   kind_(G, K0)
+    ->  (   K0 == cited(input), K == input -> true
+        ;   format(string(M), "~w is a name of two laws it reads (~w)", [G, R]), throw(rr_twin_refused(M))
+        )
+    ;   assertz(kind_(G, cited(K)))
     ).
 
 %   needed(+Laws, +Main, -Outputs, -Read): the outputs to write (every
@@ -192,6 +280,7 @@ input_name(L, P) :-
     (   gname_(L, N, _) -> true
     ;   assertz(gname_(L, N, G)), assertz(input_of_(L, N)),
         (   kind_(G, input) -> true
+        ;   kind_(G, cited(input)) -> retractall(kind_(G, _)), assertz(kind_(G, input))   % one fact of the case
         ;   kind_(G, _) -> format(string(M), "~w is an input of ~w and a value another law computes", [N, L]), throw(rr_twin_refused(M))
         ;   assertz(kind_(G, input)),
             catch(param_dtype(P, T), rr_twin_refused(Why), T = bad(Why)),   % refused only when a rule reads it
@@ -202,6 +291,9 @@ input_name(L, P) :-
 own_name(L, N, K, G) :-
     downcase_atom(N, G0),
     (   gname_(L, N, G) -> true
+    ;   common_name(G0)                     % a name several laws define: always its law's
+    ->  atomic_list_concat(Ps, '/', L), atomic_list_concat(Ps, '_', Slug),
+        format(atom(G), "~w_~w", [Slug, G0]), assertz(gname_(L, N, G)), assertz(kind_(G, K))
     ;   kind_(G0, _)
     ->  atomic_list_concat(Ps, '/', L), atomic_list_concat(Ps, '_', Slug),
         format(atom(G1), "~w_~w", [Slug, G0]),
@@ -209,6 +301,27 @@ own_name(L, N, K, G) :-
         assertz(gname_(L, N, G)), assertz(kind_(G, K))
     ;   G = G0, assertz(gname_(L, N, G)), assertz(kind_(G, K))
     ).
+
+%   common_name(+Name): an output or a definition that more than one law of
+%   the corpus defines (`voldoet_aan_voorwaarden`). Its twin names it with
+%   its law's name in front, in every twin, so that two twins one program
+%   includes never answer for each other, and a twin's names do not depend
+%   on what else is included.
+:- dynamic common_names_/1.
+common_name(N) :-
+    (   common_names_(Ns) -> true
+    ;   law_files(Fs),
+        findall(N0-Id, ( member(F, Fs), catch(read_law(F, law(M, As)), _, fail), get_dict(id, M, Id),
+                         member(article(_, _, MR), As), MR \== none,
+                         ( member(action(O, _, _), MR.actions), atom_string(O1, O) ; member(D-_, MR.definitions), atom_string(O1, D) ),
+                         downcase_atom(O1, N0) ), Ps0),
+        sort(Ps0, Ps), pairs_keys(Ps, Ks0), msort(Ks0, Ks),
+        clumped_pairs(Ks, Cs), findall(K, ( member(K-C, Cs), C > 1 ), Ns0), sort(Ns0, Ns),
+        assertz(common_names_(Ns))
+    ),
+    ord_memberchk(N, Ns).
+
+clumped_pairs(Ks, Cs) :- clumped(Ks, Cs).
 
 %   The inputs of a law read as other names: an output of the law, an
 %   output of a cited law; and the parameters a citing law passes to it.
@@ -245,7 +358,11 @@ pass_parameter(L, R, P0, X0) :-
         ;   gname_(L, X, G) -> true
         ;   G = none
         ),
-        ( G == none -> true ; G == P -> true ; set_alias(R, P, G) )
+        (   G == none -> true
+        ;   gname_(R, P, PG), PG == G -> true
+        ;   gname_(R, P, PG) -> ( bridge_(R, PG, _) -> true ; assertz(bridge_(R, PG, G)) )
+        ;   true
+        )
     ;   true                                    % a constant passed: not read yet
     ).
 
@@ -281,12 +398,23 @@ out_rule(L, A, Out0, E, VF, R) :-
     b_setval(rr_law, L),
     %  a field of a record read as the output's value has the output's type
     ( dtype_(G, OT0), OT0 \= bad(_), OT0 \== "Judgment" -> b_setval(rr_field_type, OT0) ; b_setval(rr_field_type, none) ),
-    (   catch(formula(E, F), rr_twin_unsupported(Why), ( format(string(M), "~w: ~w", [G, Why]), throw(rr_twin_refused(M)) ))
-    ->  true
-    ;   format(string(M), "~w: the expression could not be written", [G]), throw(rr_twin_refused(M))
+    %  an expression the lowering does not write: residue in the twin (a
+    %  function the twin builder does not know, named after what is missing)
+    (   catch(formula(E, F), rr_twin_unsupported(Why), residue_formula(Why, F)) -> true
+    ;   residue_formula("an expression", F)
     ),
+    ( sub_string(F, _, _, _, "_untranslated(") -> assertz(residue_out_(G)) ; true ),
+    findall(RN, ( expr_ref(E, N), resolve(L, N, RN) ), RNs0), sort(RNs0, RNs), assertz(dep_(G, RNs)),
     ( dtype_(G, T) -> true ; T = "Decimal" ),
     rule_dict(G, T, A, L, VF, F, R).
+
+residue_formula(Why0, F) :-
+    format(string(Why), "~w", [Why0]),
+    (   sub_string(Why, B, _, _, "the operation "), B1 is B + 14, sub_string(Why, B1, _, 0, Op0)
+    ->  true ; Op0 = "expression" ),
+    string_lower(Op0, Op1), split_string(Op1, "", " .", [Op2]),
+    atomic_list_concat(Ws, ' ', Op2), atomic_list_concat(Ws, '_', Op),
+    format(string(F), "regelrecht_~w_untranslated(0)", [Op]).
 
 rule_dict(N, T, A, LawId, VF, F, R) :-
     format(string(Src), "~w, article ~w", [LawId, A]),
@@ -321,8 +449,12 @@ f(cmp(Op, S, V), T) :- !,
     (   V = lit(X), number(X) -> FT = "Decimal" ; V = lit(X), format(string(XS), "~w", [X]), date_like(XS) -> FT = "Date" ; FT = none ),
     b_setval(rr_field_type, FT),                    % (the type of a record's field compared with it)
     f(S, TS), b_setval(rr_field_type, none), f(V, TV), format(atom(T), "(~w ~w ~w)", [TS, O, TV]).
-f(op('NOT', [cmp('EQUALS', _, lit(null))]), true) :- !.        % a presence test
-f(op('AND', Es), T) :- !, include([X]>>( X \= op('NOT', [cmp('EQUALS', _, lit(null))]) ), Es, Es1),
+f(op('NOT', [cmp('EQUALS', ref(N), lit(null))]), T) :- !,      % a presence test on its own: it says something
+    f(cmp('NOT_EQUALS', ref(N), lit(null)), T).
+%   In an AND, a presence test of a value another condition reads is
+%   dropped (that condition needs the value); of a value nothing else reads,
+%   it is kept (`the technology is described`).
+f(op('AND', Es), T) :- !, exclude(redundant_presence(Es), Es, Es1),
     ( Es1 == [] -> T = true ; maplist(f, Es1, Ts), atomic_list_concat(Ts, ' and ', J), format(atom(T), "(~w)", [J]) ).
 f(op('OR', Es), T) :- !, maplist(f, Es, Ts), atomic_list_concat(Ts, ' or ', J), format(atom(T), "(~w)", [J]).
 f(op('NOT', [E]), T) :- !, f(E, T0), format(atom(T), "(not ~w)", [T0]).
@@ -356,6 +488,9 @@ f(op(Op, [E]), T) :- memberchk(Op-Fn, ['FLOOR'-floor, 'CEIL'-ceil, 'ABS'-abs]), 
 f(E, _) :-
     ( E = op(Op, _) -> true ; E = other(Op, _) -> true ; functor(E, Op, _) ),
     format(string(M), "the operation ~w", [Op]), throw(rr_twin_unsupported(M)).
+
+redundant_presence(Es, op('NOT', [cmp('EQUALS', ref(N), lit(null))])) :-
+    member(E, Es), E \= op('NOT', [cmp('EQUALS', _, lit(null))]), sub_term(ref(N1), E), N1 == N, !.
 
 eq_text(TS, V, X) :- f(V, TV), format(atom(X), "~w == ~w", [TS, TV]).
 
@@ -480,10 +615,25 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
     (   findall(D, member(date(D), Steps), Dts), last(Dts, Date) -> true ; Date = "2025-01-01" ),  % the scenario's own over the Background's
     Case = _{name: Name, period: _{start: Date}, input: In, output: Out}.
 
+%   taint_set(-Set): the values that are residue, or read one, in this twin
+%   or a twin it
+%   includes. An expectation of a value that reads residue of an included
+%   twin is set aside (the twin builder pends only on its own residue).
+taint_set(Set) :-
+    findall(G, residue_out_(G), S0), sort(S0, S1),
+    findall(G-Rs, dep_(G, Rs), Deps),
+    taint_fix(S1, Deps, Set).
+
+taint_fix(S0, Deps, S) :-
+    findall(G, ( member(G-Rs, Deps), \+ ord_memberchk(G, S0), member(R, Rs), ord_memberchk(R, S0) ), New0),
+    sort(New0, New),
+    (   New == [] -> S = S0 ; ord_union(S0, New, S1), taint_fix(S1, Deps, S) ).
+
 %   An input the module declares: a parameter or data input of some law
 %   that no citing law passes.
 declared_input(P, G) :- input_of_(L, P), \+ alias_(L, P, _), gname_(L, P, G), !.
 declared_input(P, G) :- overr_(L, P), gname_(L, P, G), !.          % the value given in place of its rule
+declared_input(P, G) :- gname_(_, P, G), kind_(G, cited(input)), \+ bridge_(_, G, _), !.   % an input of a twin it includes
 
 json_cell(V) :- ( string(V) ; atom(V) ), ( sub_atom(V, 0, 1, _, '{') ; sub_atom(V, 0, 1, _, '[') ), !.
 
@@ -532,50 +682,129 @@ twin(LawId, VF) :-
 
 %!  twins is det.
 %   Every law of the corpus that has scenarios and that the lowering writes.
+%   A law another law reads gets a twin too, without scenarios of its own
+%   when it has none.
 twins :-
+    retractall(lib_(_, _)),
     law_files(Fs0),
     include([F]>>( file_directory_name(F, D), atom_concat(D, '/scenarios', SD), exists_directory(SD) ), Fs0, Fs),
     forall(member(F, Fs), catch(twin_file(F), E, ( print_message(error, E) ))).
 
 twin_file(F) :-
-    catch(( lower_law(F, Id, Module, tests(Cases0, Left)), R = ok ), rr_twin_refused(Why), R = refused(Why)),
-    (   R = refused(Why)
-    ->  format("refused ~w: ~w~n", [F, Why])
-    ;   Cases0 == []
-    ->  format("refused ~w: no scenario gives parameters only~n", [F])
-    ;   build(F, Id, Module, Cases0, Left)
+    (   lib_(F, _) -> true                       % built already, as a law another reads
+    ;   catch(( lower_law(F, Id, Module, tests(Cases0, Left)), R = ok ), rr_twin_refused(Why), R = refused(Why)),
+        (   R = refused(Why)
+        ->  format("refused ~w: ~w~n", [F, Why])
+        ;   Cases0 == []
+        ->  format("refused ~w: no scenario the lowering takes~n", [F])
+        ;   build(F, Id, Module, Cases0, Left)
+        )
     ).
 
+%   build(+File, +Id, +Module, +Cases, +Left): the twin; then, an expectation
+%   that fails and reads residue of a twin it includes (tainted/1) is set
+%   aside and the twin built again (the twin builder pends an expectation
+%   only on its own residue).
 build(F, Id, Module, Cases, Left) :-
+    build_once(F, Id, Module, Cases, _, Report),
+    (   Report = report(_, _, _, fidelity(_, _, _, Rows)),      % (the build's own test run: one row each)
+        taint_set(Tainted),
+        findall(S-G, ( member(row(S, Q, fail, _), Rows),
+                       atom_concat(q_, G, Q), \+ residue_out_(G), ord_memberchk(G, Tainted) ), Aside),
+        Aside \== []
+    ->  length(Aside, NA),
+        set_aside(Cases, Id, Aside, Cases1),
+        build_once(F, Id, Module, Cases1, _, Report1),
+        report(Report1, Left, NA)
+    ;   report(Report, Left, 0)
+    ).
+
+set_aside(Cases0, Id, Aside, Cases) :-
+    foldl(aside_case(Id, Aside), Cases0, [], RCases), reverse(RCases, Cases).
+
+aside_case(Id, Aside, C0, Acc, Acc1) :-
+    get_dict(name, C0, N0), atom_string(N1, N0), rulespec_twin:case_name(N1, S),
+    get_dict(output, C0, Out0), dict_pairs(Out0, T, Ps0),
+    exclude(aside_key(Id, S, Aside), Ps0, Ps),
+    (   Ps == [] -> Acc1 = Acc
+    ;   dict_pairs(Out, T, Ps), Acc1 = [C0.put(output, Out)|Acc]
+    ).
+
+aside_key(Id, S, Aside, K-_) :- member(S-G, Aside), format(atom(K1), "~w#~w", [Id, G]), K1 == K, !.
+
+report(report(LE, Issues, Counts, Fid), Left, NA) :-
+    include([issue(error, _, _)]>>true, Issues, Errs), length(Errs, NE),
+    ( Fid = fidelity(Pa, Fa, U, _) -> true ; Pa = '-', Fa = '-', U = '-' ),
+    format("~w  ~w  tests ~w pass ~w fail ~w error  ~w writer error(s); ~w expectation(s) of no value left out; ~w set aside (residue of an included twin)~n",
+           [LE, Counts, Pa, Fa, U, NE, Left, NA]),
+    forall(member(E, Errs), ( print(E), nl )).
+
+build_once(F, Id, Module, Cases, LE, report(LE, Issues, Counts, Fid)) :-
     read_law(F, law(Meta, _)),
     atom_concat('rr:', LawId, Id),
     ( get_dict(valid_from, Meta, VF0) -> format(atom(VF), "~w", [VF0]) ; VF = '1900-01-01' ),
     atomic_list_concat(Parts, '/', LawId), atomic_list_concat(Parts, '_', Slug),
-    twins_dir(regelrecht, TD), atomic_list_concat([TD, '/', Slug], Dir),
-    atomic_list_concat([Dir, '/sources/rr'], SrcRR), make_directory_path(SrcRR),
-    atomic_list_concat([SrcRR, '/', Slug, '.yaml'], ModFile),
-    atomic_list_concat([SrcRR, '/', Slug, '.test.yaml'], TestFile),
+    %  all the twins side by side (a twin includes another by its name: LE
+    %  takes a local resource only below the including file's folder)
+    twins_dir(regelrecht, Dir),
+    atomic_list_concat([Dir, '/sources/rr/', LawId, '.yaml'], ModFile),         % where the twin's citations look
+    atomic_list_concat([Dir, '/sources/rr/', LawId, '.test.yaml'], TestFile),
+    file_directory_name(ModFile, SrcRR), make_directory_path(SrcRR),
     write_yaml(ModFile, Module), write_yaml(TestFile, Cases),
-    copy_originals(F, Dir),
-    forall(cited_file_(CF),                             % the laws it cites, beside it
-           ( file_directory_name(CF, CD), corpus_dir(Root), atom_concat(Root, Rel0, CD),
-             atom_concat('/', Rel, Rel0), file_base_name(CF, CB),
-             atomic_list_concat([Dir, '/sources/cited/', Rel], CTD), make_directory_path(CTD),
-             atomic_list_concat([CTD, '/', CB], CTF), copy_file(CF, CTF) )),
+    copy_originals(F, LawId, Dir),
+    %  the twins of the laws it reads: included, by their place beside it
+    findall(Inc, ( include_(_-R-RVF), atomic_list_concat(RPs, '/', R), atomic_list_concat(RPs, '_', RSlug),
+                   format(atom(Inc), "~w_~w", [RSlug, RVF]) ), Incs0),
+    sort(Incs0, Incs),
     findall(_{name: N, status: pass, why: "RegelRecht's BDD runner passes this scenario"},
             ( member(C, Cases), get_dict(name, C, N) ), RCs),
     Run = _{engine: "RegelRecht (BDD runner)", cases: RCs},
     format(atom(Base), "~w_~w", [Slug, VF]),
     format(string(Header), "~w — a twin of the RegelRecht law ~w (valid from ~w; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.~nTranslated by LE2 migration/regelrecht.", [Slug, LawId, VF]),
     with_upload([Id-ModFile], [],
-                module_migration(Id, [oracle_runs(Run), header(Header), language(en), subject(none), judgment_subject('the case')], M0)),
-    relabel(M0, M),
+                ( module_migration(Id, [oracle_runs(Run), header(Header), language(en), subject(none), judgment_subject('the case')], M0),
+                  findall(SF, ( strip_(G), rulespec_twin:functor_of(G, SF) ), SFs) )),
+    relabel(M0, M1),
+    %  a shared library a formula used (lib/temporal): one copy beside the twins
+    (   M1 = migration(_, program(H1, _), _, _), memberchk(includes(Libs), H1)
+    ->  forall(member(Lib, Libs), copy_library(Lib, Dir)) ; true ),
+    with_includes(M1, Incs, SFs, M),
     write_migration(M, Dir, Base, report(LE, Issues, Counts, Fid)),
-    include([issue(error, _, _)]>>true, Issues, Errs), length(Errs, NE),
-    ( Fid = fidelity(Pa, Fa, U, _) -> true ; Pa = '-', Fa = '-', U = '-' ),
-    format("~w  ~w  tests ~w pass ~w fail ~w error  ~w writer error(s); ~w expectation(s) of no value left out~n",
-           [LE, Counts, Pa, Fa, U, NE, Left]),
-    forall(member(E, Errs), ( print(E), nl )).
+    lock_includes(Dir, Base, Incs).
+
+%   with_includes(+M0, +Includes, +Functors, -M): the twins it reads in the
+%   header (`includes these resources:`), and the templates of the values
+%   they compute marked `included` (the included twin declares them).
+with_includes(M, [], _, M) :- !.
+with_includes(migration(Meta, program(H0, Items0), L, T), Incs, SFs, migration(Meta, program(H, Items), L, T)) :-
+    maplist([I, Q]>>format(atom(Q), "\"~w\"", [I]), Incs, QIncs),     % quoted: the parser reads 2020-01-01 as numbers
+    (   selectchk(includes(Libs), H0, H1) -> append(Libs, QIncs, All) ; H1 = H0, All = QIncs ),   % (one list: lib/ too)
+    append(H1, [includes(All)], H),
+    maplist(included_template(SFs), Items0, Items).
+
+%   The template of a value an included twin computes: known to the writer
+%   (its words and its type), not declared again (`included`).
+included_template(SFs, template(F, T, Os0), template(F, T, Os)) :- memberchk(F, SFs), !,
+    exclude(==(undefined), Os0, Os1), Os = [included|Os1].
+included_template(_, It, It).
+
+%   lock_includes(+Dir, +Base, +Includes): <Base>.includes.lock beside the
+%   twin, one line per included twin: the sha256 of its text, and its place.
+%   test_regelrecht.pl checks that each still matches (a twin that changed
+%   under the twins that include it).
+lock_includes(Dir, Base, Incs) :-
+    format(atom(Lock), "~w/~w.includes.lock", [Dir, Base]),
+    (   Incs == [] -> ( exists_file(Lock) -> delete_file(Lock) ; true )
+    ;   setup_call_cleanup(open(Lock, write, S, [encoding(utf8)]),
+            ( format(S, "# The twins this twin includes, and the sha256 of each one's text when it was built~n", []),
+              forall(member(I, Incs),
+                     ( format(atom(F), "~w/~w.le", [Dir, I]), file_sha256(F, H), format(S, "~w  ~w.le~n", [H, I]) )) ),
+            close(S))
+    ).
+
+file_sha256(F, Hex) :-
+    read_file_to_string(F, T, []),
+    sha_hash(T, Hash, [algorithm(sha256), encoding(utf8)]), hash_atom(Hash, Hex).
 
 relabel(migration(Meta0, IR, L, T), migration(Meta, IR, L, T)) :-
     selectchk(source(_), Meta0, Meta1), selectchk(translator(_), Meta1, Meta2),
@@ -586,12 +815,14 @@ relabel(migration(Meta0, IR, L, T), migration(Meta, IR, L, T)) :-
 write_yaml(File, Term) :-
     setup_call_cleanup(open(File, write, S, [encoding(utf8)]), yaml_write(S, Term), close(S)).
 
-%   The law file and its scenarios, under sources/, as the corpus has them.
-copy_originals(F, Dir) :-
-    file_base_name(F, B), atomic_list_concat([Dir, '/sources/', B], T), copy_file(F, T),
+%   The law file and its scenarios, under sources/<law>/, as the corpus has
+%   them.
+copy_originals(F, LawId, Dir) :-
+    atomic_list_concat([Dir, '/sources/', LawId], LDir), make_directory_path(LDir),
+    file_base_name(F, B), atomic_list_concat([LDir, '/', B], T), copy_file(F, T),
     file_directory_name(F, LD), atomic_list_concat([LD, '/scenarios'], SD),
     (   exists_directory(SD)
-    ->  atomic_list_concat([Dir, '/sources/scenarios'], TS), make_directory_path(TS),
+    ->  atomic_list_concat([LDir, '/scenarios'], TS), make_directory_path(TS),
         directory_files(SD, Es),
         forall(( member(E, Es), file_name_extension(_, feature, E) ),
                ( atomic_list_concat([SD, '/', E], From), atomic_list_concat([TS, '/', E], To), copy_file(From, To) ))

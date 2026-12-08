@@ -1,0 +1,171 @@
+% archiefwet_openbaarheid — a twin of the RegelRecht law archiefwet/openbaarheid (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the aanmaakdatum is *a date*; scenario element.
+    the beperking termijn jaren is *a number*; scenario element.
+    the beperking type is *a text*; scenario element.
+    the rule minister of gs besluit anders holds; scenario element.
+    the rule ministerraad besluit staatsbelang holds; scenario element.
+    the overbrengdatum is *a date*; scenario element.
+    the beperking onevenredige gevolgen is *a text*.
+    the beperking privacy is *a text*.
+    the beperking staatsbelang is *a text*.
+    the maximale beperking jaren is *a number*.
+    the case is openbaar.
+    the beperking reden is *a text*.
+    the openbaar vanaf datum is *a date*.
+
+the knowledge base rr_archiefwet_openbaarheid includes:
+
+
+% Archiefwet - Openbaarheid archiefbescheiden — rr:archiefwet/openbaarheid
+the text of "archiefwet/openbaarheid, article 15" is at "sources/rr/archiefwet/openbaarheid.yaml".
+
+rule beperking_onevenredige_gevolgen with provenance "archiefwet/openbaarheid, article 15":
+the beperking onevenredige gevolgen is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "ONEVENREDIGE_GEVOLGEN".
+
+rule beperking_privacy with provenance "archiefwet/openbaarheid, article 15":
+the beperking privacy is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "PRIVACY".
+
+rule beperking_staatsbelang with provenance "archiefwet/openbaarheid, article 15":
+the beperking staatsbelang is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "STAATSBELANG".
+
+rule maximale_beperking_jaren with provenance "archiefwet/openbaarheid, article 15":
+the maximale beperking jaren is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 75.
+
+rule is_openbaar_1 with provenance "archiefwet/openbaarheid, article 15":
+the case is openbaar if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and it is not the case that the beperking type is a text
+    and the overbrengdatum is a second date.
+
+rule is_openbaar_2 with provenance "archiefwet/openbaarheid, article 15":
+the case is openbaar if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the aanmaakdatum is a second date
+    and the calculation date is a third date
+    and the third date is a number N months after the second date
+    and the maximale beperking jaren is a number M
+    and N // 12 >= M
+    and it is not the case that the rule minister of gs besluit anders holds
+    and it is not the case that
+        the beperking type is a text T
+        and the beperking staatsbelang is a text K
+        and T = K.
+
+rule is_openbaar_3 with provenance "archiefwet/openbaarheid, article 15":
+the case is openbaar if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the aanmaakdatum is a second date
+    and the calculation date is a third date
+    and the third date is a number N months after the second date
+    and the maximale beperking jaren is a number M
+    and N // 12 >= M
+    and it is not the case that the rule minister of gs besluit anders holds
+    and the beperking type is a text T
+    and the beperking staatsbelang is a text K
+    and T = K
+    and it is not the case that the rule ministerraad besluit staatsbelang holds.
+
+rule is_openbaar_4 with provenance "archiefwet/openbaarheid, article 15":
+the case is openbaar if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the overbrengdatum is a second date
+    and the overbrengdatum is a third date
+    and the calculation date is a fourth date
+    and the fourth date is a number N months after the third date
+    and the beperking termijn jaren is a number M
+    and N // 12 >= M.
+
+rule beperking_reden with provenance "archiefwet/openbaarheid, article 15":
+the beperking reden is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the beperking type is a text T
+        and it is not the case that the case is openbaar
+        and the beperking privacy is a text N
+        and T = N
+        and the text is equal to "Beperkt vanwege eerbiediging van de persoonlijke levenssfeer"
+        otherwise it is not the case that the case is openbaar
+        and the beperking type is a text M
+        and the beperking staatsbelang is a text K
+        and M = K
+        and the text is equal to "Beperkt vanwege het belang van de Staat of zijn bondgenoten"
+        otherwise it is not the case that the case is openbaar
+        and the beperking type is a text P
+        and the beperking onevenredige gevolgen is a text Q
+        and P = Q
+        and the text is equal to "Beperkt om onevenredige bevoordeling of benadeling te voorkomen"
+        otherwise it is not the case that the case is openbaar
+        and the text is equal to "Beperkt, reden onbekend".
+
+rule openbaar_vanaf_datum with provenance "archiefwet/openbaarheid, article 15":
+the openbaar vanaf datum is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and it is not the case that the case is openbaar
+    and the aanmaakdatum is a third date
+    and the maximale beperking jaren is a number N
+    and the date is N * 12 months after the third date.
+
+scenario Overgebracht_document_zonder_beperking_is_openbaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the aanmaakdatum is 2000-01-01.
+    the overbrengdatum is 2020-01-01.
+    q_is_openbaar expects answers ["the case is openbaar"].
+
+scenario Document_met_privacybeperking_wordt_openbaar_na_75_jaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 2:
+    the calculation date is 2076-01-01.
+    the aanmaakdatum is 2000-01-01.
+    the beperking termijn jaren is 75.
+    the beperking type is "PRIVACY".
+    the overbrengdatum is 2020-01-01.
+    q_is_openbaar expects answers ["the case is openbaar"].
+
+scenario Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_openbaar_na_75_jaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 3:
+    the calculation date is 2076-01-01.
+    the aanmaakdatum is 2000-01-01.
+    the beperking termijn jaren is 75.
+    the beperking type is "STAATSBELANG".
+    the overbrengdatum is 2020-01-01.
+    q_is_openbaar expects answers ["the case is openbaar"].
+
+scenario Document_met_korte_beperking_wordt_openbaar_na_termijn is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 4:
+    the calculation date is 2030-01-01.
+    the aanmaakdatum is 2000-01-01.
+    the beperking termijn jaren is 10.
+    the beperking type is "ONEVENREDIGE_GEVOLGEN".
+    the overbrengdatum is 2020-01-01.
+    q_is_openbaar expects answers ["the case is openbaar"].
+
+query q_is_openbaar is:
+    the case is openbaar.
+

@@ -1,0 +1,34 @@
+% wet_forensische_zorg — a twin of the RegelRecht law wet_forensische_zorg (valid from 2022-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the juridische titel is *a text*; scenario element.
+    the zorgtype is *a text*; scenario element.
+    the case is forensisch.
+
+the knowledge base rr_wet_forensische_zorg includes:
+
+
+% Bepalen forensische zorg status — rr:wet_forensische_zorg
+the text of "wet_forensische_zorg, article 1.1" is at "sources/rr/wet_forensische_zorg.yaml".
+
+rule is_forensisch with provenance "wet_forensische_zorg, article 1.1":
+the case is forensisch if
+    the calculation date is a date D
+    and 2022-01-01 <= D
+    and the zorgtype is a text
+    and the text is in ["GGZ", "VERSLAVINGSZORG", "VG_ZORG"]
+    and the juridische titel is a second text
+    and the second text is in ["VOORWAARDELIJKE_VEROORDELING", "TBS", "PIJ_MAATREGEL", "ISD_MAATREGEL", "VOORWAARDELIJKE_INVRIJHEIDSTELLING", "OVERPLAATSING", "ZORGMACHTIGING", "VOORLOPIGE_HECHTENIS"].
+

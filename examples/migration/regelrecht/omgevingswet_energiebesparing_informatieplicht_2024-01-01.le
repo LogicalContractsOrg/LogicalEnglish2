@@ -1,0 +1,209 @@
+% omgevingswet_energiebesparing_informatieplicht — a twin of the RegelRecht law omgevingswet/energiebesparing/informatieplicht (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_omgevingswet_energiebesparing_informatieplicht includes these resources:
+    "handelsregisterwet_bedrijfsgegevens_2024-01-01",
+    "wet_bag_2018-07-28".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the elektriciteit kwh is *a number*; scenario element.
+    the gasverbruik m3 is *a number*; scenario element.
+    the organisatie gegevens aantal werknemers is *a number*; scenario element.
+    the organisatie gegevens datum aanvang is *a date*; scenario element.
+    the organisatie gegevens rechtsvorm is *a text*; scenario element.
+    the organisatie gegevens status is *a text*; scenario element.
+    the organisatie gegevens vestigingsadres is *a text*; scenario element.
+    the verblijfsobject gebruiksdoel is *a text*; scenario element.
+    the verblijfsobject oppervlakte is *a number*; scenario element.
+    the verblijfsobject status is *a text*; scenario element.
+    the drempel elektriciteit kwh is *a number*.
+    the drempel gas m3 is *a number*.
+    the drempel onderzoek elektriciteit kwh is *a number*.
+    the drempel onderzoek gas m3 is *a number*.
+    the rapportage frequentie jaren is *a number*.
+    the omgevingswet energiebesparing informatieplicht rapportage methode is *a text*.
+    the omgevingswet energiebesparing informatieplicht volgende deadline is *a text*.
+    the rule omgevingswet energiebesparing informatieplicht voldoet aan voorwaarden holds.
+    the rule heeft energiebesparingsplicht holds.
+    the rule heeft informatieplicht holds.
+    the rule heeft onderzoeksplicht holds.
+    the volgende rapportage deadline is *a date*.
+    the omgevingswet energiebesparing informatieplicht bevoegd gezag is *a text*.
+    the adres is *a text*.
+
+the knowledge base rr_omgevingswet_energiebesparing_informatieplicht includes:
+
+
+% Informatieplicht Energiebesparing — rr:omgevingswet/energiebesparing/informatieplicht
+the text of "omgevingswet/energiebesparing/informatieplicht, article 5.15d" is at "sources/rr/omgevingswet/energiebesparing/informatieplicht.yaml".
+
+the text of "omgevingswet/energiebesparing/informatieplicht, what it passes to a law it reads" is at "sources/rr/omgevingswet/energiebesparing/informatieplicht.yaml".
+
+rule drempel_elektriciteit_kwh with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the drempel elektriciteit kwh is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 50000.
+
+rule drempel_gas_m3 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the drempel gas m3 is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 25000.
+
+rule drempel_onderzoek_elektriciteit_kwh with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the drempel onderzoek elektriciteit kwh is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 10000000.
+
+rule drempel_onderzoek_gas_m3 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the drempel onderzoek gas m3 is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 170000.
+
+rule rapportage_frequentie_jaren with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the rapportage frequentie jaren is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 4.
+
+rule omgevingswet_energiebesparing_informatieplicht_rapportage_methode with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the omgevingswet energiebesparing informatieplicht rapportage methode is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "RVO eLoket (mijn.rvo.nl) met eHerkenning niveau 2+".
+
+rule omgevingswet_energiebesparing_informatieplicht_volgende_deadline with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the omgevingswet energiebesparing informatieplicht volgende deadline is a text T if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and T = 2027-12-01.
+
+rule omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden_1 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the rule omgevingswet energiebesparing informatieplicht voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and it is not the case that the case is woonfunctie
+    and the elektriciteit kwh is a number N
+    and the drempel elektriciteit kwh is a number M
+    and N >= M.
+
+rule omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden_2 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the rule omgevingswet energiebesparing informatieplicht voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and it is not the case that the case is woonfunctie
+    and the gasverbruik m3 is a number N
+    and the drempel gas m3 is a number M
+    and N >= M.
+
+rule heeft_energiebesparingsplicht with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the rule heeft energiebesparingsplicht holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D.
+
+rule heeft_informatieplicht with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the rule heeft informatieplicht holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D.
+
+rule heeft_onderzoeksplicht_1 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the rule heeft onderzoeksplicht holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the elektriciteit kwh is a number N
+    and the drempel onderzoek elektriciteit kwh is a number M
+    and N >= M.
+
+rule heeft_onderzoeksplicht_2 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the rule heeft onderzoeksplicht holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the gasverbruik m3 is a number N
+    and the drempel onderzoek gas m3 is a number M
+    and N >= M.
+
+rule rapportage_frequentie_jaren with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the rapportage frequentie jaren is a number if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rapportage frequentie jaren is the number.
+
+rule volgende_rapportage_deadline with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the volgende rapportage deadline is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the omgevingswet energiebesparing informatieplicht volgende deadline is the date.
+
+rule omgevingswet_energiebesparing_informatieplicht_rapportage_methode with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the omgevingswet energiebesparing informatieplicht rapportage methode is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the omgevingswet energiebesparing informatieplicht rapportage methode is the text.
+
+rule omgevingswet_energiebesparing_informatieplicht_bevoegd_gezag with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
+the omgevingswet energiebesparing informatieplicht bevoegd gezag is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "gemeente".
+
+rule adres with provenance "omgevingswet/energiebesparing/informatieplicht, what it passes to a law it reads":
+the adres is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the vestigingsadres is the text.
+
+scenario Grootverbruiker_zonder_woonfunctie_boven_de_elektriciteitsdrempel_heeft_energiebesparings__en_informatieplicht is, as stated in "sources/rr/omgevingswet/energiebesparing/informatieplicht.test.yaml" at case 1:
+    the calculation date is 2024-01-01.
+    the elektriciteit kwh is 62000.
+    the gasverbruik m3 is 8000.
+    the organisatie gegevens aantal werknemers is 50.
+    the organisatie gegevens rechtsvorm is "BV".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Nieuwe Binnenweg 225A, 3021GC Rotterdam".
+    the verblijfsobject gebruiksdoel is "bijeenkomstfunctie".
+    the verblijfsobject oppervlakte is 85.
+    the verblijfsobject status is "Actief".
+    q_heeft_energiebesparingsplicht expects answers ["the rule heeft energiebesparingsplicht holds"].
+    q_heeft_informatieplicht expects answers ["the rule heeft informatieplicht holds"].
+    q_heeft_onderzoeksplicht expects answers [].
+    q_omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden expects answers ["the rule omgevingswet energiebesparing informatieplicht voldoet aan voorwaarden holds"].
+
+scenario Woonfunctie_op_het_BAG_adres_is_uitgezonderd_van_de_energiebesparingsplicht is, as stated in "sources/rr/omgevingswet/energiebesparing/informatieplicht.test.yaml" at case 2:
+    the calculation date is 2024-01-01.
+    the elektriciteit kwh is 62000.
+    the gasverbruik m3 is 8000.
+    the organisatie gegevens aantal werknemers is 10.
+    the organisatie gegevens rechtsvorm is "BV".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Dorpsstraat 1, 1234AB Voorbeeldstad".
+    the verblijfsobject gebruiksdoel is "woonfunctie".
+    the verblijfsobject oppervlakte is 120.
+    the verblijfsobject status is "Actief".
+    q_omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden expects answers [].
+
+query q_heeft_energiebesparingsplicht is:
+    the rule heeft energiebesparingsplicht holds.
+
+query q_heeft_informatieplicht is:
+    the rule heeft informatieplicht holds.
+
+query q_heeft_onderzoeksplicht is:
+    the rule heeft onderzoeksplicht holds.
+
+query q_omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden is:
+    the rule omgevingswet energiebesparing informatieplicht voldoet aan voorwaarden holds.
+

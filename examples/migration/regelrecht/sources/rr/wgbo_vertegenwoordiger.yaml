@@ -1,0 +1,76 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen WGBO-vertegenwoordiger voor wilsonbekwame patienten
+rules:
+- dtype: Judgment
+  kind: derived
+  name: wgbo_vertegenwoordiger_voldoet_aan_voorwaarden
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: wgbo_vertegenwoordigingen
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: wgbo_vertegenwoordiger_heeft_delegaties
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: wgbo_vertegenwoordiger_subject_ids
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: wgbo_vertegenwoordiger_subject_names
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: wgbo_vertegenwoordiger_subject_types
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: wgbo_vertegenwoordiger_delegation_types
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: wgbo_vertegenwoordiger_permissions
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: wgbo_vertegenwoordiger_valid_from_dates
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: wgbo_vertegenwoordiger_valid_until_dates
+  source: wgbo_vertegenwoordiger, article 465
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)

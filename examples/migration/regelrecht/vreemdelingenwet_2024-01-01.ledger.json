@@ -1,0 +1,64 @@
+{
+  "counts": {"approximated":0,"encoded":6,"residue":0},
+  "entries": [
+    {
+      "element":"rr:vreemdelingenwet#eu_inschrijving_type",
+      "in_program":"rs_eu_inschrijving_type",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:vreemdelingenwet#vergunning_gegevens_einddatum",
+      "in_program":"rs_vergunning_gegevens_einddatum",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:vreemdelingenwet#vergunning_gegevens_ingangsdatum",
+      "in_program":"rs_vergunning_gegevens_ingangsdatum",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:vreemdelingenwet#vergunning_gegevens_status",
+      "in_program":"rs_vergunning_gegevens_status",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:vreemdelingenwet#vergunning_gegevens_type",
+      "in_program":"rs_vergunning_gegevens_type",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:vreemdelingenwet#verblijfsvergunning_type",
+      "in_program":"rs_verblijfsvergunning_type",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity":null,
+  "meta": {
+    "artifacts": ["sources/rr/vreemdelingenwet.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_vreemdelingenwet",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":0,
+  "source_tests":0
+}

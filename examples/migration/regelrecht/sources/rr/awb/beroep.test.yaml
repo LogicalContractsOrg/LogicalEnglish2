@@ -1,0 +1,12 @@
+- input:
+    rr:awb/beroep#input.jurisdictie_rechtbank: RECHTBANK_DEN_HAAG
+    rr:awb/beroep#input.wet_decision_type: TOEKENNING
+    rr:awb/beroep#input.wet_legal_character: BESCHIKKING
+    rr:awb/beroep#input.wet_name: participatiewet
+    rr:awb/beroep#input.wet_voorbereidingsprocedure: REGULIER
+  name: Beroep mogelijk na afwijzende beslissing op bezwaar
+  output:
+    rr:awb/beroep#beroep_mogelijk: true
+    rr:awb/beroep#beroepstermijn: 6
+  period:
+    start: 2024-06-01

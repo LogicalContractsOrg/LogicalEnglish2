@@ -1,0 +1,56 @@
+# Migration ledger: rr_awb_beroep
+
+Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/awb/beroep.yaml
+Translator: LE2 migration/regelrecht
+Date: 2026-12-08
+Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
+
+## Summary
+
+| Verdict | Source elements |
+|---|---|
+| encoded | 16 |
+| approximated | 0 |
+| residue | 2 |
+| **total** | 18 |
+
+Fidelity: **1 of 1** source test expectation(s) reproduced (100%).
+
+**1 further expectation(s) are pending** (waits for residue r1): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+
+A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
+
+## Source elements
+
+| Source element | Kind | Verdict | Mapping | In the program | Note |
+|---|---|---|---|---|---|
+| rr:awb/beroep#adres | input | encoded | input -> a fact the scenario states | rs_adres |  |
+| rr:awb/beroep#jurisdictie_rechtbank | input | encoded | input -> a fact the scenario states | rs_jurisdictie_rechtbank |  |
+| rr:awb/beroep#wet_beroepstermijn_weken | input | encoded | input -> a fact the scenario states | rs_wet_beroepstermijn_weken |  |
+| rr:awb/beroep#wet_competent_court | input | encoded | input -> a fact the scenario states | rs_wet_competent_court |  |
+| rr:awb/beroep#wet_decision_type | input | encoded | input -> a fact the scenario states | rs_wet_decision_type |  |
+| rr:awb/beroep#wet_legal_character | input | encoded | input -> a fact the scenario states | rs_wet_legal_character |  |
+| rr:awb/beroep#wet_name | input | encoded | input -> a fact the scenario states | rs_wet_name |  |
+| rr:awb/beroep#wet_voorbereidingsprocedure | input | encoded | input -> a fact the scenario states | rs_wet_voorbereidingsprocedure |  |
+| rr:awb/beroep#default_court | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_default_court |  |
+| rr:awb/beroep#default_court_type | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_default_court_type |  |
+| rr:awb/beroep#default_termijn_beroep_weken | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_default_termijn_beroep_weken |  |
+| rr:awb/beroep#type_rechter | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_rechter |  |
+| rr:awb/beroep#bevoegde_rechtbank | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bevoegde_rechtbank |  |
+| rr:awb/beroep#beroep_mogelijk | derived | residue | residue block r1 with the rule's YAML | rs_beroep_mogelijk |  |
+| rr:awb/beroep#awb_beroep_reden_niet_mogelijk | derived | residue | residue block r2 with the rule's YAML | rs_awb_beroep_reden_niet_mogelijk |  |
+| rr:awb/beroep#beroepstermijn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_beroepstermijn |  |
+| rr:awb/beroep#direct_beroep | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_direct_beroep |  |
+| rr:awb/beroep#reden_direct_beroep | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_reden_direct_beroep |  |
+
+## Residue
+
+- **rr:awb/beroep#beroep_mogelijk** (derived) — residue block r1 with the rule's YAML; in the program: rs_beroep_mogelijk. 
+- **rr:awb/beroep#awb_beroep_reden_niet_mogelijk** (derived) — residue block r2 with the rule's YAML; in the program: rs_awb_beroep_reden_niet_mogelijk. 
+
+## Source tests
+
+| Source test | Query | Result | Detail |
+|---|---|---|---|
+| Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar | q_beroepstermijn | pass |  |
+

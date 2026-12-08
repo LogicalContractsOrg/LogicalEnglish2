@@ -1,0 +1,89 @@
+% wet_brp_terugmelding_belastingdienst — a twin of the RegelRecht law wet_brp/terugmelding/belastingdienst (valid from 2023-05-15; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres huisnummer is *a text*; scenario element.
+    the adres postcode is *a text*; scenario element.
+    the belasting adres is *a text*; scenario element.
+    the belasting adres huisnummer is *a text*; scenario element.
+    the belasting adres postcode is *a text*; scenario element.
+    the rule langdurig afwezig holds; scenario element.
+    the wet brp terugmelding belastingdienst twijfel adres afwijking is *a text*.
+    the twijfel langdurig afwezig is *a text*.
+    the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds.
+    the wet brp terugmelding belastingdienst twijfel reden is *a text*.
+
+the knowledge base rr_wet_brp_terugmelding_belastingdienst includes:
+
+
+% BRP Terugmeldplicht Belastingdienst — rr:wet_brp/terugmelding/belastingdienst
+the text of "wet_brp/terugmelding/belastingdienst, article 2.34" is at "sources/rr/wet_brp/terugmelding/belastingdienst.yaml".
+
+rule wet_brp_terugmelding_belastingdienst_twijfel_adres_afwijking with provenance "wet_brp/terugmelding/belastingdienst, article 2.34":
+the wet brp terugmelding belastingdienst twijfel adres afwijking is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the text is equal to "Adres bij Belastingdienst wijkt af van BRP".
+
+rule twijfel_langdurig_afwezig with provenance "wet_brp/terugmelding/belastingdienst, article 2.34":
+the twijfel langdurig afwezig is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the text is equal to "Persoon langdurig in buitenland, mogelijk geen ingezetene".
+
+rule wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres_1 with provenance "wet_brp/terugmelding/belastingdienst, article 2.34":
+the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the belasting adres is a text
+    and it is not the case that
+        the adres postcode is a text T
+        and the belasting adres postcode is a text N
+        and T = N.
+
+rule wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres_2 with provenance "wet_brp/terugmelding/belastingdienst, article 2.34":
+the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the belasting adres is a text
+    and it is not the case that
+        the adres huisnummer is a text T
+        and the belasting adres huisnummer is a text N
+        and T = N.
+
+rule wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres_3 with provenance "wet_brp/terugmelding/belastingdienst, article 2.34":
+the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the rule langdurig afwezig holds.
+
+rule wet_brp_terugmelding_belastingdienst_twijfel_reden with provenance "wet_brp/terugmelding/belastingdienst, article 2.34":
+the wet brp terugmelding belastingdienst twijfel reden is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the belasting adres is a second text
+        and it is not the case that
+            the adres postcode is a text T
+            and the belasting adres postcode is a text N
+            and T = N
+        and the wet brp terugmelding belastingdienst twijfel adres afwijking is the text
+        otherwise the belasting adres is a second text
+        and it is not the case that
+            the adres huisnummer is a text M
+            and the belasting adres huisnummer is a text K
+            and M = K
+        and the wet brp terugmelding belastingdienst twijfel adres afwijking is the text
+        otherwise the rule langdurig afwezig holds
+        and the twijfel langdurig afwezig is the text.
+

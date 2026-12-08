@@ -1,0 +1,314 @@
+% wet_studiefinanciering — a twin of the RegelRecht law wet_studiefinanciering (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_wet_studiefinanciering includes these resources:
+    "wet_brp_2020-01-01",
+    "wet_inkomstenbelasting_2001-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the aantal studerend gezin is *a number*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onderwijstype is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner aantal studerend gezin is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onderwijstype is *a text*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the rule wet brp heeft partner holds; scenario element.
+    the wet brp leeftijd is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the basisbeurs hbo thuis is *a number*.
+    the basisbeurs hbo uit is *a number*.
+    the basisbeurs mbo thuis is *a number*.
+    the basisbeurs mbo uit is *a number*.
+    the basisbeurs wo thuis is *a number*.
+    the basisbeurs wo uit is *a number*.
+    the inkomen grens geen beurs is *a number*.
+    the inkomensdrempel basis is *a number*.
+    the max aanvullende beurs hbo is *a number*.
+    the max aanvullende beurs mbo is *a number*.
+    the max aanvullende beurs wo is *a number*.
+    the verhoging drempel per kind is *a number*.
+    the studiefinanciering is *a number*.
+    the partner studiefinanciering is *a number*.
+    the case is student.
+    the rule ontvangt studiefinanciering holds.
+    the referentiedatum is *a date*.
+    the bsn is *a text*.
+
+the knowledge base rr_wet_studiefinanciering includes:
+
+
+% Bepalen studiefinanciering 2024 — rr:wet_studiefinanciering
+the text of "wet_studiefinanciering, article 3.1" is at "sources/rr/wet_studiefinanciering.yaml".
+
+the text of "wet_studiefinanciering, what it passes to a law it reads" is at "sources/rr/wet_studiefinanciering.yaml".
+
+rule basisbeurs_hbo_thuis with provenance "wet_studiefinanciering, article 3.1":
+the basisbeurs hbo thuis is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 10300.
+
+rule basisbeurs_hbo_uit with provenance "wet_studiefinanciering, article 3.1":
+the basisbeurs hbo uit is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 28800.
+
+rule basisbeurs_mbo_thuis with provenance "wet_studiefinanciering, article 3.1":
+the basisbeurs mbo thuis is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 10300.
+
+rule basisbeurs_mbo_uit with provenance "wet_studiefinanciering, article 3.1":
+the basisbeurs mbo uit is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 28800.
+
+rule basisbeurs_wo_thuis with provenance "wet_studiefinanciering, article 3.1":
+the basisbeurs wo thuis is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 10300.
+
+rule basisbeurs_wo_uit with provenance "wet_studiefinanciering, article 3.1":
+the basisbeurs wo uit is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 28800.
+
+rule inkomen_grens_geen_beurs with provenance "wet_studiefinanciering, article 3.1":
+the inkomen grens geen beurs is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 7000000.
+
+rule inkomensdrempel_basis with provenance "wet_studiefinanciering, article 3.1":
+the inkomensdrempel basis is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 3400000.
+
+rule max_aanvullende_beurs_hbo with provenance "wet_studiefinanciering, article 3.1":
+the max aanvullende beurs hbo is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 41900.
+
+rule max_aanvullende_beurs_mbo with provenance "wet_studiefinanciering, article 3.1":
+the max aanvullende beurs mbo is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 41900.
+
+rule max_aanvullende_beurs_wo with provenance "wet_studiefinanciering, article 3.1":
+the max aanvullende beurs wo is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 41900.
+
+rule verhoging_drempel_per_kind with provenance "wet_studiefinanciering, article 3.1":
+the verhoging drempel per kind is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 350000.
+
+rule studiefinanciering with provenance "wet_studiefinanciering, article 3.1":
+the studiefinanciering is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the onderwijstype is a text
+        and the onderwijstype is a second text
+            and the second text is equal to "WO"
+            and the woonsituatie is a third text
+            and the third text is equal to "UIT"
+            and the basisbeurs wo uit is a number M
+            otherwise the onderwijstype is a second text
+            and the second text is equal to "WO"
+            and the basisbeurs wo thuis is a number M
+            otherwise the onderwijstype is a fourth text
+            and the fourth text is equal to "HBO"
+            and the woonsituatie is a fifth text
+            and the fifth text is equal to "UIT"
+            and the basisbeurs hbo uit is a number M
+            otherwise the onderwijstype is a fourth text
+            and the fourth text is equal to "HBO"
+            and the basisbeurs hbo thuis is a number M
+            otherwise the onderwijstype is a sixth text
+            and the sixth text is equal to "MBO"
+            and the woonsituatie is a text T
+            and T is equal to "UIT"
+            and the basisbeurs mbo uit is a number M
+            otherwise the onderwijstype is a sixth text
+            and the sixth text is equal to "MBO"
+            and the basisbeurs mbo thuis is a number M
+            otherwise a number M = 0
+        and the wet inkomstenbelasting inkomen is a number K
+            and the inkomen grens geen beurs is a number P
+            and K + K < P
+            and the onderwijstype is a text Q
+                and Q is equal to "WO"
+                and the max aanvullende beurs wo is a number R
+                otherwise the onderwijstype is a text S
+                and S is equal to "HBO"
+                and the max aanvullende beurs hbo is a number R
+                otherwise the onderwijstype is a text U
+                and U is equal to "MBO"
+                and the max aanvullende beurs mbo is a number R
+                otherwise a number R = 0
+            and the wet inkomstenbelasting inkomen is a number V
+            and the inkomensdrempel basis is a number W
+            and the aantal studerend gezin is a number X
+            and the verhoging drempel per kind is a number Y
+            and the inkomen grens geen beurs is a number Z
+            and a thing B = R * (1 - (V + V - W - X * Y) / (Z - W))
+            otherwise a thing B = 0
+        and N = M + B
+        otherwise N = 0.
+
+rule partner_studiefinanciering with provenance "wet_studiefinanciering, article 3.1":
+the partner studiefinanciering is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the partner onderwijstype is a text
+        and the partner onderwijstype is a second text
+            and the second text is equal to "WO"
+            and the woonsituatie is a third text
+            and the third text is equal to "UIT"
+            and the basisbeurs wo uit is a number M
+            otherwise the partner onderwijstype is a second text
+            and the second text is equal to "WO"
+            and the basisbeurs wo thuis is a number M
+            otherwise the partner onderwijstype is a fourth text
+            and the fourth text is equal to "HBO"
+            and the woonsituatie is a fifth text
+            and the fifth text is equal to "UIT"
+            and the basisbeurs hbo uit is a number M
+            otherwise the partner onderwijstype is a fourth text
+            and the fourth text is equal to "HBO"
+            and the basisbeurs hbo thuis is a number M
+            otherwise the partner onderwijstype is a sixth text
+            and the sixth text is equal to "MBO"
+            and the woonsituatie is a text T
+            and T is equal to "UIT"
+            and the basisbeurs mbo uit is a number M
+            otherwise the partner onderwijstype is a sixth text
+            and the sixth text is equal to "MBO"
+            and the basisbeurs mbo thuis is a number M
+            otherwise a number M = 0
+        and the inkomen grens geen beurs is a number Q
+            and a number K = 0
+                and it is not the case that the wet inkomstenbelasting inkomen is a third number
+                otherwise the wet inkomstenbelasting inkomen is a number K
+            and a number P = 0
+                and it is not the case that the wet inkomstenbelasting inkomen is a fifth number
+                otherwise the wet inkomstenbelasting inkomen is a number P
+            and K + P < Q
+            and the partner onderwijstype is a text R
+                and R is equal to "WO"
+                and the max aanvullende beurs wo is a number S
+                otherwise the partner onderwijstype is a text U
+                and U is equal to "HBO"
+                and the max aanvullende beurs hbo is a number S
+                otherwise the partner onderwijstype is a text V
+                and V is equal to "MBO"
+                and the max aanvullende beurs mbo is a number S
+                otherwise a number S = 0
+            and a number X = 0
+                and it is not the case that the wet inkomstenbelasting inkomen is a number W
+                otherwise the wet inkomstenbelasting inkomen is a number X
+            and a number Z = 0
+                and it is not the case that the wet inkomstenbelasting inkomen is a number Y
+                otherwise the wet inkomstenbelasting inkomen is a number Z
+            and the inkomensdrempel basis is a number B
+            and a number E = 0
+                and it is not the case that the partner aantal studerend gezin is a number C
+                otherwise the partner aantal studerend gezin is a number E
+            and the verhoging drempel per kind is a number F
+            and the inkomen grens geen beurs is a number G
+            and a thing H = S * (1 - (X + Z - B - E * F) / (G - B))
+            otherwise a thing H = 0
+        and N = M + H
+        otherwise N = 0.
+
+rule is_student with provenance "wet_studiefinanciering, article 3.1":
+the case is student if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the onderwijstype is a text.
+
+rule ontvangt_studiefinanciering with provenance "wet_studiefinanciering, article 3.1":
+the rule ontvangt studiefinanciering holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the studiefinanciering is a number N
+    and N > 0.
+
+rule referentiedatum with provenance "wet_studiefinanciering, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the calculation date is the date.
+
+rule bsn with provenance "wet_studiefinanciering, what it passes to a law it reads":
+the bsn is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the partner bsn is the text.
+
+rule bsn with provenance "wet_studiefinanciering, what it passes to a law it reads":
+the bsn is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the partner bsn is the text.
+

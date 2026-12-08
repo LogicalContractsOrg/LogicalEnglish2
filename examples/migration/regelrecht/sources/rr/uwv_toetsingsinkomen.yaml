@@ -1,0 +1,16 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: UWV Toetsingsinkomen
+rules:
+- dtype: Decimal
+  kind: input
+  name: inkomensgegevens_toetsingsinkomen
+- dtype: Decimal
+  kind: derived
+  name: uwv_toetsingsinkomen_toetsingsinkomen
+  source: uwv_toetsingsinkomen, article 54
+  versions:
+  - effective_from: 2020-01-01
+    formula: inkomensgegevens_toetsingsinkomen

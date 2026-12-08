@@ -1,0 +1,20 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen detentiestatus
+rules:
+- dtype: Text
+  kind: input
+  name: inrichting_type
+- dtype: Text
+  kind: input
+  name: status
+- dtype: Judgment
+  kind: derived
+  name: is_gedetineerd
+  source: penitentiaire_beginselenwet, article 2
+  versions:
+  - effective_from: 2022-01-01
+    formula: ((inrichting_type == "PENITENTIAIRE_INRICHTING" or inrichting_type ==
+      "HUIS_VAN_BEWARING") and (status == "INGESLOTEN" or status == "TIJDELIJK_AFWEZIG"))

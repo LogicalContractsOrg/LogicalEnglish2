@@ -1,0 +1,246 @@
+{
+  "counts": {"approximated":0,"encoded":16,"residue":0},
+  "entries": [
+    {
+      "element":"rr:verordening_precariobelasting#heeft_actieve_vergunning",
+      "in_program":"rs_heeft_actieve_vergunning",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#heeft_terras",
+      "in_program":"rs_heeft_terras",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#is_openbare_weg",
+      "in_program":"rs_is_openbare_weg",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#organisatie_gegevens_aantal_werknemers",
+      "in_program":"rs_organisatie_gegevens_aantal_werknemers",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#organisatie_gegevens_datum_aanvang",
+      "in_program":"rs_organisatie_gegevens_datum_aanvang",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#organisatie_gegevens_rechtsvorm",
+      "in_program":"rs_organisatie_gegevens_rechtsvorm",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#organisatie_gegevens_status",
+      "in_program":"rs_organisatie_gegevens_status",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#organisatie_gegevens_vestigingsadres",
+      "in_program":"rs_organisatie_gegevens_vestigingsadres",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#vergunde_oppervlakte",
+      "in_program":"rs_vergunde_oppervlakte",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#precario_tarief_per_m2",
+      "in_program":"rs_precario_tarief_per_m2",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#vrijstellingsdrempel_m2",
+      "in_program":"rs_vrijstellingsdrempel_m2",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden",
+      "in_program":"rs_verordening_precariobelasting_voldoet_aan_voorwaarden",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#is_belastingplichtig",
+      "in_program":"rs_is_belastingplichtig",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#tarief_per_m2",
+      "in_program":"rs_tarief_per_m2",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#heffingsmaatstaf_m2",
+      "in_program":"rs_heffingsmaatstaf_m2",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:verordening_precariobelasting#belasting_per_jaar",
+      "in_program":"rs_belasting_per_jaar",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":16,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_belasting_per_jaar",
+	"result":"pass",
+	"scenario":"Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_heffingsmaatstaf_m2",
+	"result":"pass",
+	"scenario":"Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_is_belastingplichtig",
+	"result":"pass",
+	"scenario":"Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_tarief_per_m2",
+	"result":"pass",
+	"scenario":"Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_verordening_precariobelasting_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_belasting_per_jaar",
+	"result":"pass",
+	"scenario":"Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_heffingsmaatstaf_m2",
+	"result":"pass",
+	"scenario":"Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_is_belastingplichtig",
+	"result":"pass",
+	"scenario":"Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_verordening_precariobelasting_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_belasting_per_jaar",
+	"result":"pass",
+	"scenario":"Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_heffingsmaatstaf_m2",
+	"result":"pass",
+	"scenario":"Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_is_belastingplichtig",
+	"result":"pass",
+	"scenario":"Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_verordening_precariobelasting_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_"
+      },
+      {
+	"detail":"",
+	"query":"q_verordening_precariobelasting_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Niet_belastingplichtig___geen_terras"
+      },
+      {
+	"detail":"",
+	"query":"q_verordening_precariobelasting_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Niet_belastingplichtig___geen_actieve_terrasvergunning"
+      },
+      {
+	"detail":"",
+	"query":"q_verordening_precariobelasting_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Niet_belastingplichtig___locatie_niet_op_openbare_weg"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/verordening_precariobelasting.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_verordening_precariobelasting",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":0,
+  "source_tests":6
+}

@@ -1,0 +1,13 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen uitsluiting kiesrecht
+rules:
+- dtype: Judgment
+  kind: derived
+  name: heeft_stemrecht_uitsluiting
+  source: wetboek_van_strafrecht, article 28
+  versions:
+  - effective_from: 2023-01-01
+    formula: regelrecht_foreach_untranslated(0)

@@ -1,0 +1,347 @@
+% besluit_bijstandverlening_zelfstandigen — a twin of the RegelRecht law besluit_bijstandverlening_zelfstandigen (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_besluit_bijstandverlening_zelfstandigen includes these resources:
+    "handelsregisterwet_2024-01-01",
+    "participatiewet_bijstand_2025-01-01",
+    "werkloosheidswet_2025-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the aantal studerend gezin is *a number*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the algemene ouderdomswet gegevens pensioenleeftijd is *a number*; scenario element.
+    the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
+    the arbeidsverleden jaren is *a number*; scenario element.
+    the bbz aanvraag is *a text*; scenario element.
+    the bbz aanvraag bedrijf levensvatbaar is *a text*; scenario element.
+    the bbz aanvraag beeindigingsdatum is *a text*; scenario element.
+    the bbz aanvraag jaren ondernemerschap is *a number*; scenario element.
+    the bbz aanvraag type zelfstandige is *a text*; scenario element.
+    the bedrijfsinkomen is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the bezittingen is *a number*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the eu inschrijving type is *a text*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the gemiddeld uren per week is *a number*; scenario element.
+    the gewerkte weken 36 is *a number*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the rule heeft nederlandse nationaliteit holds; scenario element.
+    the rule heeft wia uitkering holds; scenario element.
+    the rule heeft ziektewet uitkering holds; scenario element.
+    the huidige uren per week is *a number*; scenario element.
+    the huishoudgrootte is *a number*; scenario element.
+    the inrichting type is *a text*; scenario element.
+    the case is gedetineerd; scenario element.
+    the case is student; scenario element.
+    the jaarloon is *a number*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the maandelijks inkomen is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onderwijstype is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the rule ontvangt studiefinanciering holds; scenario element.
+    the partner aantal studerend gezin is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onderwijstype is *a text*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the pensioengegevens pensioenleeftijd is *a number*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the status is *a text*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the verblijfsadres is *a text*; scenario element.
+    the verblijfsvergunning type is *a text*; scenario element.
+    the vergunning gegevens einddatum is *a text*; scenario element.
+    the vergunning gegevens ingangsdatum is *a text*; scenario element.
+    the vergunning gegevens status is *a text*; scenario element.
+    the vergunning gegevens type is *a text*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the werkgegevens arbeidsverleden jaren is *a number*; scenario element.
+    the werkgegevens gemiddeld uren per week is *a number*; scenario element.
+    the werkgegevens gewerkte weken 36 is *a number*; scenario element.
+    the werkgegevens huidige uren per week is *a number*; scenario element.
+    the werkgegevens jaarloon is *a number*; scenario element.
+    the rule wet brp heeft partner holds; scenario element.
+    the wet brp leeftijd is *a number*; scenario element.
+    the wet inkomstenbelasting inkomen is *a number*; scenario element.
+    the wia uitkering status status is *a text*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the woonsituatie is *a text*; scenario element.
+    the rule woont in nederland holds; scenario element.
+    the zw uitkering heeft ziektewet uitkering is *a text*; scenario element.
+    the bedrijfskapitaal beginnend is *a number*.
+    the bedrijfskapitaal gevestigd is *a number*.
+    the bedrijfskapitaal ouder is *a number*.
+    the geboren voor datum is *a text*.
+    the max duur beeindigend is *a number*.
+    the max duur beginnend is *a number*.
+    the max duur gevestigd is *a number*.
+    the max duur ouder is *a number*.
+    the type lening rente is *a text*.
+    the type om niet is *a text*.
+    the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds.
+    the rule besluit bijstandverlening zelfstandigen is gerechtigd holds.
+    the categorie zelfstandige is *a text*.
+    the algemene bijstand bedrag is *a number*.
+    the max duur maanden is *a number*.
+    the bedrijfskapitaal max is *a number*.
+    the bedrijfskapitaal type is *a text*.
+    the referentiedatum is *a date*.
+    the bsn is *a text*.
+
+the knowledge base rr_besluit_bijstandverlening_zelfstandigen includes:
+
+
+% Bijstand voor Zelfstandigen (Bbz 2004) — rr:besluit_bijstandverlening_zelfstandigen
+the text of "besluit_bijstandverlening_zelfstandigen, article 2" is at "sources/rr/besluit_bijstandverlening_zelfstandigen.yaml".
+
+the text of "besluit_bijstandverlening_zelfstandigen, what it passes to a law it reads" is at "sources/rr/besluit_bijstandverlening_zelfstandigen.yaml".
+
+rule bedrijfskapitaal_beginnend with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the bedrijfskapitaal beginnend is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 4665600.
+
+rule bedrijfskapitaal_gevestigd with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the bedrijfskapitaal gevestigd is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 25342000.
+
+rule bedrijfskapitaal_ouder with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the bedrijfskapitaal ouder is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 1267100.
+
+rule geboren_voor_datum with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the geboren voor datum is a text T if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and T = 1960-01-01.
+
+rule max_duur_beeindigend with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the max duur beeindigend is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 12.
+
+rule max_duur_beginnend with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the max duur beginnend is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 36.
+
+rule max_duur_gevestigd with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the max duur gevestigd is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 12.
+
+rule max_duur_ouder with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the max duur ouder is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.
+
+rule type_lening_rente with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the type lening rente is a text if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the text is equal to "LENING_RENTE".
+
+rule type_om_niet with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the type om niet is a text if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the text is equal to "OM_NIET".
+
+rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_1 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the bbz aanvraag is a text
+    and the case is actieve ondernemer
+    and the bbz aanvraag type zelfstandige is a second text
+    and the second text is equal to "GEVESTIGD"
+    and the bbz aanvraag bedrijf levensvatbaar is a text T
+    and it is not the case that T = 0.
+
+rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_2 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the bbz aanvraag is a text
+    and the case is actieve ondernemer
+    and the bbz aanvraag type zelfstandige is a second text
+    and the second text is equal to "BEGINNEND"
+    and the rule heeft recht op ww holds
+    and the bbz aanvraag bedrijf levensvatbaar is a text T
+    and it is not the case that T = 0.
+
+rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_3 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the bbz aanvraag is a text
+    and the case is actieve ondernemer
+    and the bbz aanvraag type zelfstandige is a second text
+    and the second text is equal to "BEGINNEND"
+    and the rule heeft recht op ww holds
+    and the bbz aanvraag bedrijf levensvatbaar is a text T
+    and it is not the case that T = 0.
+
+rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_4 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the bbz aanvraag is a text
+    and the case is actieve ondernemer
+    and the bbz aanvraag type zelfstandige is a second text
+    and the second text is equal to "OUDER"
+    and the geboortedatum is a date N
+    and the geboren voor datum is a text T
+    and N < T
+    and it is not the case that
+        the bbz aanvraag bedrijf levensvatbaar is a text M
+        and it is not the case that M = 0
+    and the bbz aanvraag jaren ondernemerschap is a number K
+    and K >= 10.
+
+rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_5 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the bbz aanvraag is a text
+    and the case is actieve ondernemer
+    and the bbz aanvraag type zelfstandige is a second text
+    and the second text is equal to "BEEINDIGEND"
+    and the bbz aanvraag beeindigingsdatum is a third text.
+
+rule besluit_bijstandverlening_zelfstandigen_is_gerechtigd with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the rule besluit bijstandverlening zelfstandigen is gerechtigd holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D.
+
+rule categorie_zelfstandige with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the categorie zelfstandige is a text if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the bbz aanvraag type zelfstandige is the text.
+
+rule algemene_bijstand_bedrag with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the algemene bijstand bedrag is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the participatiewet bijstand basisbedrag is the number.
+
+rule max_duur_maanden with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the max duur maanden is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the bbz aanvraag type zelfstandige is a text
+        and the text is equal to "GEVESTIGD"
+        and the max duur gevestigd is the number
+        otherwise the bbz aanvraag type zelfstandige is a second text
+        and the second text is equal to "BEGINNEND"
+        and the max duur beginnend is the number
+        otherwise the bbz aanvraag type zelfstandige is a third text
+        and the third text is equal to "OUDER"
+        and the max duur ouder is the number
+        otherwise the max duur beeindigend is the number.
+
+rule bedrijfskapitaal_max with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the bedrijfskapitaal max is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the bbz aanvraag type zelfstandige is a text
+        and the text is equal to "GEVESTIGD"
+        and the bedrijfskapitaal gevestigd is N
+        otherwise the bbz aanvraag type zelfstandige is a second text
+        and the second text is equal to "BEGINNEND"
+        and the bedrijfskapitaal beginnend is N
+        otherwise the bbz aanvraag type zelfstandige is a third text
+        and the third text is equal to "OUDER"
+        and the bedrijfskapitaal ouder is N
+        otherwise N = 0.
+
+rule bedrijfskapitaal_type with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+the bedrijfskapitaal type is a text if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the bbz aanvraag type zelfstandige is a second text
+        and the second text is equal to "OUDER"
+        and the type om niet is the text
+        otherwise the bbz aanvraag type zelfstandige is a third text
+        and the third text is equal to "BEEINDIGEND"
+        and the text is equal to "GEEN"
+        otherwise the type lening rente is the text.
+
+rule referentiedatum with provenance "besluit_bijstandverlening_zelfstandigen, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the calculation date is the date.
+
+rule bsn with provenance "besluit_bijstandverlening_zelfstandigen, what it passes to a law it reads":
+the bsn is a text if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the partner bsn is the text.
+
+scenario Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+
+scenario Gevestigde_zelfstandige_met_niet_levensvatbaar_bedrijf_krijgt_geen_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+
+scenario Beginnende_zelfstandige_zonder_WW_uitkering_krijgt_geen_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+
+scenario Oudere_zelfstandige_geboren_na_1960_komt_niet_in_aanmerking_als_oudere is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+
+scenario Oudere_zelfstandige_met_minder_dan_10_jaar_ondernemerschap_komt_niet_in_aanmerking is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 5:
+    the calculation date is 2025-03-01.
+
+scenario Persoon_zonder_actieve_onderneming_krijgt_geen_Bbz is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 6:
+    the calculation date is 2025-03-01.
+

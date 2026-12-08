@@ -1,0 +1,76 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen beschermingsbewind en vertegenwoordigingsbevoegdheid bewindvoerder
+rules:
+- dtype: Judgment
+  kind: derived
+  name: burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: actief_bewind
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: burgerlijk_wetboek_beschermingsbewind_heeft_delegaties
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_beschermingsbewind_subject_ids
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_beschermingsbewind_subject_names
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_beschermingsbewind_subject_types
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_beschermingsbewind_delegation_types
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_beschermingsbewind_permissions
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_beschermingsbewind_valid_from_dates
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_beschermingsbewind_valid_until_dates
+  source: burgerlijk_wetboek_beschermingsbewind, article 431
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)

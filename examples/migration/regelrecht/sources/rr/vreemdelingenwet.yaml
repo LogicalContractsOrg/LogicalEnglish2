@@ -1,0 +1,37 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen verblijfsstatus
+rules:
+- dtype: Text
+  kind: input
+  name: eu_inschrijving_type
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_einddatum
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_ingangsdatum
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_status
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_type
+- dtype: Text
+  kind: derived
+  name: verblijfsvergunning_type
+  source: vreemdelingenwet, article 8
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if ((vergunning_gegevens_type == "ONBEPAALDE_TIJD_REGULIER" or vergunning_gegevens_type
+      == "ONBEPAALDE_TIJD_ASIEL" or vergunning_gegevens_type == "ONBEPAALDE_TIJD_EU"
+      or vergunning_gegevens_type == "DUURZAAM_VERBLIJF_EU") and (vergunning_gegevens_status
+      == "VERLEEND" or vergunning_gegevens_status == "VERLENGD" or vergunning_gegevens_status
+      == "VAN_RECHTSWEGE")): "PERMANENT" elif (eu_inschrijving_type == "EU_BURGER"
+      or eu_inschrijving_type == "FAMILIE_EU_BURGER"): "EU" elif ((vergunning_gegevens_status
+      == "VERLEEND" or vergunning_gegevens_status == "VERLENGD" or vergunning_gegevens_status
+      == "VAN_RECHTSWEGE") and (not absent(vergunning_gegevens_ingangsdatum)) and
+      (not absent(vergunning_gegevens_einddatum))): (if ((vergunning_gegevens_ingangsdatum
+      <= period_start) and (vergunning_gegevens_einddatum >= period_start)): "TIJDELIJK"))'

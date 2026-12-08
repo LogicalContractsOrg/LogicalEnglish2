@@ -1,0 +1,86 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Kernenergiewet Vergunningverlening Splijtstoffen
+rules:
+- dtype: Decimal
+  kind: input
+  name: aantal_deskundigen
+- dtype: Text
+  kind: input
+  name: activiteit_type
+- dtype: Judgment
+  kind: input
+  name: beveiligingsplan_voldoet
+- dtype: Decimal
+  kind: input
+  name: dosis_buiten_locatie
+- dtype: Judgment
+  kind: input
+  name: dosislimiet_overschreden
+- dtype: Decimal
+  kind: input
+  name: financiele_zekerheid_bedrag
+- dtype: Judgment
+  kind: input
+  name: financiele_zekerheid_gesteld
+- dtype: Judgment
+  kind: input
+  name: heeft_beveiligingsplan
+- dtype: Judgment
+  kind: input
+  name: heeft_noodplan
+- dtype: Judgment
+  kind: input
+  name: is_nieuwe_installatie
+- dtype: Judgment
+  kind: input
+  name: noodplan_voldoet
+- dtype: Text
+  kind: input
+  name: technologie_beschrijving
+- dtype: Decimal
+  kind: input
+  name: verwachte_dosis_huid
+- dtype: Decimal
+  kind: input
+  name: verwachte_dosis_jaar
+- dtype: Judgment
+  kind: derived
+  name: kernenergiewet_voldoet_aan_voorwaarden
+  source: kernenergiewet, article 15
+  versions:
+  - effective_from: 2024-07-01
+    formula: (activiteit_type == "transport" or activiteit_type == "bezit" or activiteit_type
+      == "invoer" or activiteit_type == "uitvoer" or activiteit_type == "inrichting_oprichten"
+      or activiteit_type == "inrichting_exploiteren" or activiteit_type == "kernvoortstuwing")
+- dtype: Judgment
+  kind: derived
+  name: vergunning_vereist
+  source: kernenergiewet, article 15
+  versions:
+  - effective_from: 2024-07-01
+    formula: !!str true
+- dtype: Decimal
+  kind: derived
+  name: weigeringsgronden
+  source: kernenergiewet, article 15
+  versions:
+  - effective_from: 2024-07-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: vergunning_toegestaan
+  source: kernenergiewet, article 15
+  versions:
+  - effective_from: 2024-07-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: verouderde_technologie_te_beoordelen
+  source: kernenergiewet, article 15
+  versions:
+  - effective_from: 2024-07-01
+    formula: ((activiteit_type == "inrichting_oprichten") and (is_nieuwe_installatie
+      == true) and (not absent(technologie_beschrijving)))

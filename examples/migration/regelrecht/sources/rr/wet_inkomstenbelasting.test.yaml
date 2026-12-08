@@ -1,0 +1,167 @@
+- input:
+    rr:wet_inkomstenbelasting#input.beleggingen: 5000000
+    rr:wet_inkomstenbelasting#input.bsn: 999993653
+    rr:wet_inkomstenbelasting#input.buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting#input.eigen_woning: -120000
+    rr:wet_inkomstenbelasting#input.geboortedatum: 1985-05-15
+    rr:wet_inkomstenbelasting#input.land_verblijf: NEDERLAND
+    rr:wet_inkomstenbelasting#input.loon_uit_dienstbetrekking: 4800000
+    rr:wet_inkomstenbelasting#input.nationaliteit: NEDERLANDS
+    rr:wet_inkomstenbelasting#input.onroerend_goed: 15000000
+    rr:wet_inkomstenbelasting#input.partner_beleggingen: 0
+    rr:wet_inkomstenbelasting#input.partner_buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting#input.partner_eigen_woning: 0
+    rr:wet_inkomstenbelasting#input.partner_geboortedatum:
+    rr:wet_inkomstenbelasting#input.partner_loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting#input.partner_onroerend_goed: 0
+    rr:wet_inkomstenbelasting#input.partner_reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting#input.partner_resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting#input.partner_schulden: 0
+    rr:wet_inkomstenbelasting#input.partner_spaargeld: 0
+    rr:wet_inkomstenbelasting#input.partner_uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting#input.partner_vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting#input.partner_winst_uit_onderneming: 0
+    rr:wet_inkomstenbelasting#input.partnerschap_type: GEEN
+    rr:wet_inkomstenbelasting#input.persoonsgebonden_aftrek: 350000
+    rr:wet_inkomstenbelasting#input.reguliere_voordelen: 300000
+    rr:wet_inkomstenbelasting#input.resultaat_overige_werkzaamheden: 500000
+    rr:wet_inkomstenbelasting#input.schulden: 4000000
+    rr:wet_inkomstenbelasting#input.spaargeld: 10000000
+    rr:wet_inkomstenbelasting#input.uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting#input.vervreemdingsvoordelen: 200000
+    rr:wet_inkomstenbelasting#input.verwachting_65: 20.5
+    rr:wet_inkomstenbelasting#input.winst_uit_onderneming: 1200000
+  name: Berekening inkomstenbelasting voor alleenstaande met inkomen uit verschillende
+    boxen
+  output:
+    rr:wet_inkomstenbelasting#belastbaar_inkomen: 7743626
+    rr:wet_inkomstenbelasting#box3_inkomen: 1213626
+    rr:wet_inkomstenbelasting#totale_belastingschuld: 2309416
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen: 6380000
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen: 500000
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_inkomstenbelasting#input.beleggingen: 2000000
+    rr:wet_inkomstenbelasting#input.bsn: 999993653
+    rr:wet_inkomstenbelasting#input.buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting#input.eigen_woning: -50000
+    rr:wet_inkomstenbelasting#input.geboortedatum: 1955-05-15
+    rr:wet_inkomstenbelasting#input.land_verblijf: NEDERLAND
+    rr:wet_inkomstenbelasting#input.loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting#input.nationaliteit: NEDERLANDS
+    rr:wet_inkomstenbelasting#input.onroerend_goed: 0
+    rr:wet_inkomstenbelasting#input.partner_beleggingen: 0
+    rr:wet_inkomstenbelasting#input.partner_buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting#input.partner_eigen_woning: 0
+    rr:wet_inkomstenbelasting#input.partner_geboortedatum:
+    rr:wet_inkomstenbelasting#input.partner_loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting#input.partner_onroerend_goed: 0
+    rr:wet_inkomstenbelasting#input.partner_reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting#input.partner_resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting#input.partner_schulden: 0
+    rr:wet_inkomstenbelasting#input.partner_spaargeld: 0
+    rr:wet_inkomstenbelasting#input.partner_uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting#input.partner_vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting#input.partner_winst_uit_onderneming: 0
+    rr:wet_inkomstenbelasting#input.partnerschap_type: GEEN
+    rr:wet_inkomstenbelasting#input.persoonsgebonden_aftrek: 0
+    rr:wet_inkomstenbelasting#input.reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting#input.resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting#input.schulden: 0
+    rr:wet_inkomstenbelasting#input.spaargeld: 8000000
+    rr:wet_inkomstenbelasting#input.uitkeringen_en_pensioenen: 2300000
+    rr:wet_inkomstenbelasting#input.vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting#input.verwachting_65: 20.5
+    rr:wet_inkomstenbelasting#input.winst_uit_onderneming: 0
+  name: Berekening inkomstenbelasting voor gepensioneerde met AOW
+  output:
+    rr:wet_inkomstenbelasting#box3_inkomen: 253626
+    rr:wet_inkomstenbelasting#totale_belastingschuld: 126308
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen: 2250000
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen: 0
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_inkomstenbelasting#input.beleggingen: 0
+    rr:wet_inkomstenbelasting#input.bsn: 999993653
+    rr:wet_inkomstenbelasting#input.buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting#input.eigen_woning: -90000
+    rr:wet_inkomstenbelasting#input.geboortedatum: 1998-05-15
+    rr:wet_inkomstenbelasting#input.land_verblijf: NEDERLAND
+    rr:wet_inkomstenbelasting#input.loon_uit_dienstbetrekking: 3000000
+    rr:wet_inkomstenbelasting#input.nationaliteit: NEDERLANDS
+    rr:wet_inkomstenbelasting#input.onroerend_goed: 0
+    rr:wet_inkomstenbelasting#input.partner_beleggingen: 0
+    rr:wet_inkomstenbelasting#input.partner_buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting#input.partner_eigen_woning: 0
+    rr:wet_inkomstenbelasting#input.partner_geboortedatum:
+    rr:wet_inkomstenbelasting#input.partner_loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting#input.partner_onroerend_goed: 0
+    rr:wet_inkomstenbelasting#input.partner_reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting#input.partner_resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting#input.partner_schulden: 0
+    rr:wet_inkomstenbelasting#input.partner_spaargeld: 0
+    rr:wet_inkomstenbelasting#input.partner_uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting#input.partner_vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting#input.partner_winst_uit_onderneming: 0
+    rr:wet_inkomstenbelasting#input.partnerschap_type: GEEN
+    rr:wet_inkomstenbelasting#input.persoonsgebonden_aftrek: 0
+    rr:wet_inkomstenbelasting#input.reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting#input.resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting#input.schulden: 0
+    rr:wet_inkomstenbelasting#input.spaargeld: 2000000
+    rr:wet_inkomstenbelasting#input.uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting#input.vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting#input.verwachting_65: 20.5
+    rr:wet_inkomstenbelasting#input.winst_uit_onderneming: 0
+  name: Berekening inkomstenbelasting voor werkende ouder met heffingskortingen
+  output:
+    rr:wet_inkomstenbelasting#box3_inkomen: 0
+    rr:wet_inkomstenbelasting#totale_belastingschuld: 347017
+    rr:wet_inkomstenbelasting#totale_heffingskortingen: 727646
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen: 2910000
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen: 0
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_inkomstenbelasting#input.beleggingen: 0
+    rr:wet_inkomstenbelasting#input.bsn: 999993653
+    rr:wet_inkomstenbelasting#input.buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting#input.eigen_woning: 0
+    rr:wet_inkomstenbelasting#input.geboortedatum: 1985-05-15
+    rr:wet_inkomstenbelasting#input.land_verblijf: NEDERLAND
+    rr:wet_inkomstenbelasting#input.loon_uit_dienstbetrekking: 3000000
+    rr:wet_inkomstenbelasting#input.nationaliteit: NEDERLANDS
+    rr:wet_inkomstenbelasting#input.onroerend_goed: 0
+    rr:wet_inkomstenbelasting#input.partner_beleggingen: 0
+    rr:wet_inkomstenbelasting#input.partner_bsn: 999993654
+    rr:wet_inkomstenbelasting#input.partner_buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting#input.partner_eigen_woning: 0
+    rr:wet_inkomstenbelasting#input.partner_geboortedatum: 1986-05-15
+    rr:wet_inkomstenbelasting#input.partner_loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting#input.partner_onroerend_goed: 0
+    rr:wet_inkomstenbelasting#input.partner_reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting#input.partner_resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting#input.partner_schulden: 0
+    rr:wet_inkomstenbelasting#input.partner_spaargeld: 20000000
+    rr:wet_inkomstenbelasting#input.partner_uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting#input.partner_vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting#input.partner_winst_uit_onderneming: 0
+    rr:wet_inkomstenbelasting#input.partnerschap_type: HUWELIJK
+    rr:wet_inkomstenbelasting#input.persoonsgebonden_aftrek: 0
+    rr:wet_inkomstenbelasting#input.reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting#input.resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting#input.schulden: 0
+    rr:wet_inkomstenbelasting#input.spaargeld: 0
+    rr:wet_inkomstenbelasting#input.uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting#input.vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting#input.verwachting_65: 20.5
+    rr:wet_inkomstenbelasting#input.winst_uit_onderneming: 0
+  name: Berekening box 3 partnerinkomen zonder dubbele heffingsvrije voet
+  output:
+    rr:wet_inkomstenbelasting#box3_inkomen: 0
+    rr:wet_inkomstenbelasting#partner_box3_inkomen: 1348000
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_partner_inkomen: 1348000
+  period:
+    start: 2025-03-01

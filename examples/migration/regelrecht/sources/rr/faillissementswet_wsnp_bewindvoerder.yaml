@@ -1,0 +1,76 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen WSNP-bewindvoerder en vertegenwoordigingsbevoegdheid schuldsanering
+rules:
+- dtype: Decimal
+  kind: derived
+  name: actieve_wsnp
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: faillissementswet_wsnp_bewindvoerder_heeft_delegaties
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_wsnp_bewindvoerder_subject_ids
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_wsnp_bewindvoerder_subject_names
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_wsnp_bewindvoerder_subject_types
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_wsnp_bewindvoerder_delegation_types
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_wsnp_bewindvoerder_permissions
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_wsnp_bewindvoerder_valid_from_dates
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_wsnp_bewindvoerder_valid_until_dates
+  source: faillissementswet_wsnp_bewindvoerder, article 316
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)

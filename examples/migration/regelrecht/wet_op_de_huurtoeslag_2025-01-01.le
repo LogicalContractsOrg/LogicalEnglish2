@@ -1,0 +1,553 @@
+% wet_op_de_huurtoeslag — a twin of the RegelRecht law wet_op_de_huurtoeslag (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_wet_op_de_huurtoeslag includes these resources:
+    "wet_brp_2020-01-01",
+    "wet_inkomstenbelasting_2001-01-01",
+    "wet_inkomstenbelasting_toetsingsinkomen_2020-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the box3 inkomen is *a number*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the huurprijs is *a number*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner box1 inkomen is *a number*; scenario element.
+    the partner box2 inkomen is *a number*; scenario element.
+    the partner box3 inkomen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the subsidiabele servicekosten is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the wet inkomstenbelasting box1 inkomen is *a number*; scenario element.
+    the wet inkomstenbelasting box2 inkomen is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the aftoppingsgrens 1 2 is *a number*.
+    the aftoppingsgrens 3 plus is *a number*.
+    the inkomensgrens alleenstaande is *a number*.
+    the inkomensgrens partners is *a number*.
+    the kwaliteitskortingsgrens is *a number*.
+    the maximale huurgrens is *a number*.
+    the maximale servicekosten is *a number*.
+    the minimum inkomensijkpunt alleenstaande is *a number*.
+    the minimum inkomensijkpunt partners is *a number*.
+    the wet op de huurtoeslag minimum leeftijd is *a number*.
+    the normhuur bij minimum inkomen is *a number*.
+    the normhuur bij referentie inkomen is *a number*.
+    the referentie inkomensijkpunt alleenstaande is *a number*.
+    the referentie inkomensijkpunt partners is *a number*.
+    the subsidiepercentage boven aftop is *a number*.
+    the subsidiepercentage onder kwaliteitskortingsgrens is *a number*.
+    the subsidiepercentage tussen kwaliteit aftop is *a number*.
+    the wet op de huurtoeslag vermogensgrens alleenstaande is *a number*.
+    the vermogensgrens partners is *a number*.
+    the rule wet op de huurtoeslag voldoet aan voorwaarden holds.
+    the rule wet op de huurtoeslag is gerechtigd holds.
+    the basishuur is *a number*.
+    the subsidiebedrag is *a number*.
+    the referentiedatum is *a date*.
+    the bsn is *a text*.
+
+the knowledge base rr_wet_op_de_huurtoeslag includes:
+
+
+% Huurtoeslag — rr:wet_op_de_huurtoeslag
+the text of "wet_op_de_huurtoeslag, article 1" is at "sources/rr/wet_op_de_huurtoeslag.yaml".
+
+the text of "wet_op_de_huurtoeslag, what it passes to a law it reads" is at "sources/rr/wet_op_de_huurtoeslag.yaml".
+
+rule aftoppingsgrens_1_2 with provenance "wet_op_de_huurtoeslag, article 1":
+the aftoppingsgrens 1 2 is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 68296.
+
+rule aftoppingsgrens_3_plus with provenance "wet_op_de_huurtoeslag, article 1":
+the aftoppingsgrens 3 plus is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 73193.
+
+rule inkomensgrens_alleenstaande with provenance "wet_op_de_huurtoeslag, article 1":
+the inkomensgrens alleenstaande is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 4400000.
+
+rule inkomensgrens_partners with provenance "wet_op_de_huurtoeslag, article 1":
+the inkomensgrens partners is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 5400000.
+
+rule kwaliteitskortingsgrens with provenance "wet_op_de_huurtoeslag, article 1":
+the kwaliteitskortingsgrens is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 47720.
+
+rule maximale_huurgrens with provenance "wet_op_de_huurtoeslag, article 1":
+the maximale huurgrens is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 90007.
+
+rule maximale_servicekosten with provenance "wet_op_de_huurtoeslag, article 1":
+the maximale servicekosten is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 4800.
+
+rule minimum_inkomensijkpunt_alleenstaande with provenance "wet_op_de_huurtoeslag, article 1":
+the minimum inkomensijkpunt alleenstaande is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 1800000.
+
+rule minimum_inkomensijkpunt_partners with provenance "wet_op_de_huurtoeslag, article 1":
+the minimum inkomensijkpunt partners is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 2400000.
+
+rule wet_op_de_huurtoeslag_minimum_leeftijd with provenance "wet_op_de_huurtoeslag, article 1":
+the wet op de huurtoeslag minimum leeftijd is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 18.
+
+rule normhuur_bij_minimum_inkomen with provenance "wet_op_de_huurtoeslag, article 1":
+the normhuur bij minimum inkomen is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 23801.
+
+rule normhuur_bij_referentie_inkomen with provenance "wet_op_de_huurtoeslag, article 1":
+the normhuur bij referentie inkomen is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 48378.
+
+rule referentie_inkomensijkpunt_alleenstaande with provenance "wet_op_de_huurtoeslag, article 1":
+the referentie inkomensijkpunt alleenstaande is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 3262500.
+
+rule referentie_inkomensijkpunt_partners with provenance "wet_op_de_huurtoeslag, article 1":
+the referentie inkomensijkpunt partners is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 4247500.
+
+rule subsidiepercentage_boven_aftop with provenance "wet_op_de_huurtoeslag, article 1":
+the subsidiepercentage boven aftop is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.4.
+
+rule subsidiepercentage_onder_kwaliteitskortingsgrens with provenance "wet_op_de_huurtoeslag, article 1":
+the subsidiepercentage onder kwaliteitskortingsgrens is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 1.0.
+
+rule subsidiepercentage_tussen_kwaliteit_aftop with provenance "wet_op_de_huurtoeslag, article 1":
+the subsidiepercentage tussen kwaliteit aftop is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.65.
+
+rule wet_op_de_huurtoeslag_vermogensgrens_alleenstaande with provenance "wet_op_de_huurtoeslag, article 1":
+the wet op de huurtoeslag vermogensgrens alleenstaande is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 3695200.
+
+rule vermogensgrens_partners with provenance "wet_op_de_huurtoeslag, article 1":
+the vermogensgrens partners is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 7390400.
+
+rule wet_op_de_huurtoeslag_voldoet_aan_voorwaarden_1 with provenance "wet_op_de_huurtoeslag, article 1":
+the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the wet op de huurtoeslag minimum leeftijd is a number M
+    and N >= M
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the rule wet brp heeft partner holds
+        and the inkomensgrens partners is a number Q
+        otherwise the inkomensgrens alleenstaande is a number Q
+    and K + P < Q
+    and the rule wet brp heeft partner holds
+    and the verblijfsadres is a text T
+    and T = T
+    and the rule wet brp heeft partner holds
+    and the gezamenlijk vermogen is a number R
+    and the vermogensgrens partners is a number S
+    and R < S
+    and the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number U
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number V
+    and the inkomensgrens partners is a number W
+    and U + V < W
+    and the huurprijs is a number X
+    and the subsidiabele servicekosten is a number Y
+    and the maximale servicekosten is a number Z
+    and the maximale huurgrens is a number B
+    and the minimum of Y and Z is a number C
+    and X + C < B.
+
+rule wet_op_de_huurtoeslag_voldoet_aan_voorwaarden_2 with provenance "wet_op_de_huurtoeslag, article 1":
+the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the wet op de huurtoeslag minimum leeftijd is a number M
+    and N >= M
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the rule wet brp heeft partner holds
+        and the inkomensgrens partners is a number Q
+        otherwise the inkomensgrens alleenstaande is a number Q
+    and K + P < Q
+    and the rule wet brp heeft partner holds
+    and the verblijfsadres is a text T
+    and T = T
+    and the rule wet brp heeft partner holds
+    and the gezamenlijk vermogen is a number R
+    and the vermogensgrens partners is a number S
+    and R < S
+    and it is not the case that the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number U
+    and the inkomensgrens alleenstaande is a number V
+    and U < V
+    and the huurprijs is a number W
+    and the subsidiabele servicekosten is a number X
+    and the maximale servicekosten is a number Y
+    and the maximale huurgrens is a number Z
+    and the minimum of X and Y is a number B
+    and W + B < Z.
+
+rule wet_op_de_huurtoeslag_voldoet_aan_voorwaarden_3 with provenance "wet_op_de_huurtoeslag, article 1":
+the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the wet op de huurtoeslag minimum leeftijd is a number M
+    and N >= M
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the rule wet brp heeft partner holds
+        and the inkomensgrens partners is a number Q
+        otherwise the inkomensgrens alleenstaande is a number Q
+    and K + P < Q
+    and the rule wet brp heeft partner holds
+    and the verblijfsadres is a text T
+    and T = T
+    and it is not the case that the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting vermogen is a number R
+    and the wet op de huurtoeslag vermogensgrens alleenstaande is a number S
+    and R < S
+    and the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number U
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number V
+    and the inkomensgrens partners is a number W
+    and U + V < W
+    and the huurprijs is a number X
+    and the subsidiabele servicekosten is a number Y
+    and the maximale servicekosten is a number Z
+    and the maximale huurgrens is a number B
+    and the minimum of Y and Z is a number C
+    and X + C < B.
+
+rule wet_op_de_huurtoeslag_voldoet_aan_voorwaarden_4 with provenance "wet_op_de_huurtoeslag, article 1":
+the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the wet op de huurtoeslag minimum leeftijd is a number M
+    and N >= M
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the rule wet brp heeft partner holds
+        and the inkomensgrens partners is a number Q
+        otherwise the inkomensgrens alleenstaande is a number Q
+    and K + P < Q
+    and the rule wet brp heeft partner holds
+    and the verblijfsadres is a text T
+    and T = T
+    and it is not the case that the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting vermogen is a number R
+    and the wet op de huurtoeslag vermogensgrens alleenstaande is a number S
+    and R < S
+    and it is not the case that the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number U
+    and the inkomensgrens alleenstaande is a number V
+    and U < V
+    and the huurprijs is a number W
+    and the subsidiabele servicekosten is a number X
+    and the maximale servicekosten is a number Y
+    and the maximale huurgrens is a number Z
+    and the minimum of X and Y is a number B
+    and W + B < Z.
+
+rule wet_op_de_huurtoeslag_voldoet_aan_voorwaarden_5 with provenance "wet_op_de_huurtoeslag, article 1":
+the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the wet op de huurtoeslag minimum leeftijd is a number M
+    and N >= M
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the rule wet brp heeft partner holds
+        and the inkomensgrens partners is a number Q
+        otherwise the inkomensgrens alleenstaande is a number Q
+    and K + P < Q
+    and it is not the case that the rule wet brp heeft partner holds
+    and the rule wet brp heeft partner holds
+    and the gezamenlijk vermogen is a number R
+    and the vermogensgrens partners is a number S
+    and R < S
+    and the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number T
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number U
+    and the inkomensgrens partners is a number V
+    and T + U < V
+    and the huurprijs is a number W
+    and the subsidiabele servicekosten is a number X
+    and the maximale servicekosten is a number Y
+    and the maximale huurgrens is a number Z
+    and the minimum of X and Y is a number B
+    and W + B < Z.
+
+rule wet_op_de_huurtoeslag_voldoet_aan_voorwaarden_6 with provenance "wet_op_de_huurtoeslag, article 1":
+the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the wet op de huurtoeslag minimum leeftijd is a number M
+    and N >= M
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the rule wet brp heeft partner holds
+        and the inkomensgrens partners is a number Q
+        otherwise the inkomensgrens alleenstaande is a number Q
+    and K + P < Q
+    and it is not the case that the rule wet brp heeft partner holds
+    and the rule wet brp heeft partner holds
+    and the gezamenlijk vermogen is a number R
+    and the vermogensgrens partners is a number S
+    and R < S
+    and it is not the case that the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number T
+    and the inkomensgrens alleenstaande is a number U
+    and T < U
+    and the huurprijs is a number V
+    and the subsidiabele servicekosten is a number W
+    and the maximale servicekosten is a number X
+    and the maximale huurgrens is a number Y
+    and the minimum of W and X is a number Z
+    and V + Z < Y.
+
+rule wet_op_de_huurtoeslag_voldoet_aan_voorwaarden_7 with provenance "wet_op_de_huurtoeslag, article 1":
+the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the wet op de huurtoeslag minimum leeftijd is a number M
+    and N >= M
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the rule wet brp heeft partner holds
+        and the inkomensgrens partners is a number Q
+        otherwise the inkomensgrens alleenstaande is a number Q
+    and K + P < Q
+    and it is not the case that the rule wet brp heeft partner holds
+    and it is not the case that the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting vermogen is a number R
+    and the wet op de huurtoeslag vermogensgrens alleenstaande is a number S
+    and R < S
+    and the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number T
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number U
+    and the inkomensgrens partners is a number V
+    and T + U < V
+    and the huurprijs is a number W
+    and the subsidiabele servicekosten is a number X
+    and the maximale servicekosten is a number Y
+    and the maximale huurgrens is a number Z
+    and the minimum of X and Y is a number B
+    and W + B < Z.
+
+rule wet_op_de_huurtoeslag_voldoet_aan_voorwaarden_8 with provenance "wet_op_de_huurtoeslag, article 1":
+the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet brp leeftijd is a number N
+    and the wet op de huurtoeslag minimum leeftijd is a number M
+    and N >= M
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the rule wet brp heeft partner holds
+        and the inkomensgrens partners is a number Q
+        otherwise the inkomensgrens alleenstaande is a number Q
+    and K + P < Q
+    and it is not the case that the rule wet brp heeft partner holds
+    and it is not the case that the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting vermogen is a number R
+    and the wet op de huurtoeslag vermogensgrens alleenstaande is a number S
+    and R < S
+    and it is not the case that the rule wet brp heeft partner holds
+    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number T
+    and the inkomensgrens alleenstaande is a number U
+    and T < U
+    and the huurprijs is a number V
+    and the subsidiabele servicekosten is a number W
+    and the maximale servicekosten is a number X
+    and the maximale huurgrens is a number Y
+    and the minimum of W and X is a number Z
+    and V + Z < Y.
+
+rule wet_op_de_huurtoeslag_is_gerechtigd with provenance "wet_op_de_huurtoeslag, article 1":
+the rule wet op de huurtoeslag is gerechtigd holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D.
+
+rule basishuur with provenance "wet_op_de_huurtoeslag, article 1":
+the basishuur is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the normhuur bij minimum inkomen is N
+        and the rule wet brp heeft partner holds
+            and the wet inkomstenbelasting toetsingsinkomen inkomen is a number M
+            and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number K
+            and a number P = M + K
+            otherwise the wet inkomstenbelasting toetsingsinkomen inkomen is a number P
+        and the rule wet brp heeft partner holds
+            and the minimum inkomensijkpunt partners is a number Q
+            otherwise the minimum inkomensijkpunt alleenstaande is a number Q
+        and P <= Q
+        otherwise the normhuur bij minimum inkomen is a number R
+        and the rule wet brp heeft partner holds
+            and the wet inkomstenbelasting toetsingsinkomen inkomen is a number S
+            and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number T
+            and a number U = S + T
+            otherwise the wet inkomstenbelasting toetsingsinkomen inkomen is a number U
+        and the rule wet brp heeft partner holds
+            and the minimum inkomensijkpunt partners is a number V
+            otherwise the minimum inkomensijkpunt alleenstaande is a number V
+        and the rule wet brp heeft partner holds
+            and the referentie inkomensijkpunt partners is a number W
+            otherwise the referentie inkomensijkpunt alleenstaande is a number W
+        and the rule wet brp heeft partner holds
+            and the minimum inkomensijkpunt partners is a number X
+            otherwise the minimum inkomensijkpunt alleenstaande is a number X
+        and the normhuur bij referentie inkomen is a number Y
+        and N = ceiling(R + (U - V) / (W - X) * (Y - R)).
+
+rule subsidiebedrag with provenance "wet_op_de_huurtoeslag, article 1":
+the subsidiebedrag is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the huurprijs is a number M
+    and the subsidiabele servicekosten is a number K
+    and the basishuur is a number P
+    and the kwaliteitskortingsgrens is a number Q
+    and the subsidiepercentage onder kwaliteitskortingsgrens is a number R
+    and the huishoudgrootte is a number S
+        and S <= 2
+        and the aftoppingsgrens 1 2 is a number T
+        otherwise the aftoppingsgrens 3 plus is a number T
+    and the subsidiepercentage tussen kwaliteit aftop is a number U
+    and the huishoudgrootte is a number V
+        and V <= 2
+        and the aftoppingsgrens 1 2 is a number W
+        otherwise the aftoppingsgrens 3 plus is a number W
+    and the subsidiepercentage boven aftop is a number X
+    and a number Y = M + K - P
+    and the maximum of 0 and Y is a number Z
+    and a number B = Q - P
+    and the minimum of Z and B is a number C
+    and a number E = M + K - Q
+    and a number F = T - Q
+    and the minimum of E and F is a number G
+    and the maximum of 0 and G is a number H
+    and a number J = M + K - W
+    and the maximum of 0 and J is a number L
+    and N = C * R + H * U + L * X.
+
+rule referentiedatum with provenance "wet_op_de_huurtoeslag, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the calculation date is the date.
+
+rule bsn with provenance "wet_op_de_huurtoeslag, what it passes to a law it reads":
+the bsn is a text if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the partner bsn is the text.
+
+scenario Persoon_onder_18_heeft_geen_recht_op_huurtoeslag is, as stated in "sources/rr/wet_op_de_huurtoeslag.test.yaml" at case 1:
+    the calculation date is 2025-02-01.
+
+scenario Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s is, as stated in "sources/rr/wet_op_de_huurtoeslag.test.yaml" at case 2:
+    the calculation date is 2025-02-01.
+
+scenario Alleenstaande_met_laag_inkomen_en_hogere_huur is, as stated in "sources/rr/wet_op_de_huurtoeslag.test.yaml" at case 3:
+    the calculation date is 2025-02-01.
+
+scenario Te_hoog_inkomen_voor_huurtoeslag is, as stated in "sources/rr/wet_op_de_huurtoeslag.test.yaml" at case 4:
+    the calculation date is 2025-02-01.
+

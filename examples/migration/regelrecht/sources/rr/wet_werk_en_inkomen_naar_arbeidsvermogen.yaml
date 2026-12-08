@@ -1,0 +1,16 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: WIA uitkering status
+rules:
+- dtype: Text
+  kind: input
+  name: wia_uitkering_status_status
+- dtype: Judgment
+  kind: derived
+  name: heeft_wia_uitkering
+  source: wet_werk_en_inkomen_naar_arbeidsvermogen, article 54
+  versions:
+  - effective_from: 2025-01-01
+    formula: (wia_uitkering_status_status == "ACTIEF")

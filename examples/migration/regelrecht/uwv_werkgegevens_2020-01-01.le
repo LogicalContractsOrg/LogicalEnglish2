@@ -1,0 +1,62 @@
+% uwv_werkgegevens — a twin of the RegelRecht law uwv_werkgegevens (valid from 2020-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the werkgegevens arbeidsverleden jaren is *a number*; scenario element.
+    the werkgegevens gemiddeld uren per week is *a number*; scenario element.
+    the werkgegevens gewerkte weken 36 is *a number*; scenario element.
+    the werkgegevens huidige uren per week is *a number*; scenario element.
+    the werkgegevens jaarloon is *a number*; scenario element.
+    the gemiddeld uren per week is *a number*.
+    the huidige uren per week is *a number*.
+    the gewerkte weken 36 is *a number*.
+    the arbeidsverleden jaren is *a number*.
+    the jaarloon is *a number*.
+
+the knowledge base rr_uwv_werkgegevens includes:
+
+
+% UWV Werkgegevens — rr:uwv_werkgegevens
+the text of "uwv_werkgegevens, article 54" is at "sources/rr/uwv_werkgegevens.yaml".
+
+rule gemiddeld_uren_per_week with provenance "uwv_werkgegevens, article 54":
+the gemiddeld uren per week is a number if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the werkgegevens gemiddeld uren per week is the number.
+
+rule huidige_uren_per_week with provenance "uwv_werkgegevens, article 54":
+the huidige uren per week is a number if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the werkgegevens huidige uren per week is the number.
+
+rule gewerkte_weken_36 with provenance "uwv_werkgegevens, article 54":
+the gewerkte weken 36 is a number if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the werkgegevens gewerkte weken 36 is the number.
+
+rule arbeidsverleden_jaren with provenance "uwv_werkgegevens, article 54":
+the arbeidsverleden jaren is a number if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the werkgegevens arbeidsverleden jaren is the number.
+
+rule jaarloon with provenance "uwv_werkgegevens, article 54":
+the jaarloon is a number if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the werkgegevens jaarloon is the number.
+

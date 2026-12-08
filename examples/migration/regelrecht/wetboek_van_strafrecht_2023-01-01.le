@@ -1,0 +1,38 @@
+% wetboek_van_strafrecht — a twin of the RegelRecht law wetboek_van_strafrecht (valid from 2023-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule heeft stemrecht uitsluiting holds.
+
+the knowledge base rr_wetboek_van_strafrecht includes:
+
+
+% Bepalen uitsluiting kiesrecht — rr:wetboek_van_strafrecht
+the text of "wetboek_van_strafrecht, article 28" is at "sources/rr/wetboek_van_strafrecht.yaml".
+
+% RESIDUE r1 BEGIN: rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the rule heeft stemrecht uitsluiting holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: heeft_stemrecht_uitsluiting
+%   | source: wetboek_van_strafrecht, article 28
+%   | versions:
+%   | - effective_from: 2023-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+

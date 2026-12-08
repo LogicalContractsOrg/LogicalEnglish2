@@ -1,0 +1,76 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Bepalen faillissementscurator en vertegenwoordigingsbevoegdheid curator boedel
+rules:
+- dtype: Decimal
+  kind: derived
+  name: actieve_faillissementen
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: faillissementswet_curator_voldoet_aan_voorwaarden
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: faillissementswet_curator_heeft_delegaties
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_curator_subject_ids
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_curator_subject_names
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_curator_subject_types
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_curator_delegation_types
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_curator_permissions
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_curator_valid_from_dates
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: faillissementswet_curator_valid_until_dates
+  source: faillissementswet_curator, article 68
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)

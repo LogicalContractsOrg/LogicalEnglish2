@@ -1,0 +1,25 @@
+- input:
+    rr:omgevingswet/werkgebonden_personenmobiliteit#input.aantal_werknemers: 100
+    rr:omgevingswet/werkgebonden_personenmobiliteit#input.verstrekt_mobiliteitsvergoeding: true
+  name: Organisatie met 100 werknemers is verplicht te rapporteren
+  output:
+    rr:omgevingswet/werkgebonden_personenmobiliteit#omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden: true
+    rr:omgevingswet/werkgebonden_personenmobiliteit#rapportageverplichting: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:omgevingswet/werkgebonden_personenmobiliteit#input.aantal_werknemers: 99
+    rr:omgevingswet/werkgebonden_personenmobiliteit#input.verstrekt_mobiliteitsvergoeding: true
+  name: Organisatie met 99 werknemers is niet verplicht te rapporteren
+  output:
+    rr:omgevingswet/werkgebonden_personenmobiliteit#omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:omgevingswet/werkgebonden_personenmobiliteit#input.aantal_werknemers: 150
+    rr:omgevingswet/werkgebonden_personenmobiliteit#input.verstrekt_mobiliteitsvergoeding: false
+  name: Organisatie zonder mobiliteitsvergoeding hoeft niet te rapporteren
+  output:
+    rr:omgevingswet/werkgebonden_personenmobiliteit#omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden: false
+  period:
+    start: 2024-07-01

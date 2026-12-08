@@ -1,0 +1,99 @@
+- input: {}
+  name: Echtgenoot is WGBO vertegenwoordiger voor wilsonbekwame partner
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Geregistreerd partner is WGBO vertegenwoordiger voor wilsonbekwame partner
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Ouder is WGBO vertegenwoordiger voor wilsonbekwaam meerderjarig kind
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Kind is WGBO vertegenwoordiger voor wilsonbekwame ouder
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Broer is WGBO vertegenwoordiger voor wilsonbekwame zus
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Zus is WGBO vertegenwoordiger voor wilsonbekwame broer
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Levensgezel is WGBO vertegenwoordiger (gelijk aan partner in hierarchie)
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Persoon zonder familierelatie met wilsonbekwame heeft geen WGBO vertegenwoordiging
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: false
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: false
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Persoon is vertegenwoordiger voor meerdere wilsonbekwame familieleden
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: WGBO vertegenwoordiger krijgt volledige medische beslissingsrechten
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Persoon met zowel wilsbekwame als wilsonbekwame familieleden
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Schriftelijk gemachtigde is WGBO vertegenwoordiger (art. 7:465 lid 3 BW)
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Grootouder is WGBO vertegenwoordiger voor wilsonbekwaam kleinkind (art. 7:465
+    lid 3 BW)
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Kleinkind is WGBO vertegenwoordiger voor wilsonbekwame grootouder (art. 7:465
+    lid 3 BW)
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01

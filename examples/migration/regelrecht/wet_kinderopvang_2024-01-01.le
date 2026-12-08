@@ -1,0 +1,285 @@
+% wet_kinderopvang — a twin of the RegelRecht law wet_kinderopvang (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_wet_kinderopvang includes these resources:
+    "wet_brp_2020-01-01",
+    "wet_inkomstenbelasting_2001-01-01",
+    "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the aanvraag soort opvang is *a text*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the rule binnen aanloopperiode holds; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the rule heeft kinderen onder 12 holds; scenario element.
+    the case is geregistreerd; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the levensverwachting 65 is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the persoonsgebonden aftrek is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verwachte partner uren is *a number*; scenario element.
+    the verwachting 65 is *a number*; scenario element.
+    the rule wet brp heeft partner holds; scenario element.
+    the wet brp leeftijd is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the inkomensdrempel 1 is *a number*.
+    the inkomensdrempel 2 is *a number*.
+    the max hours per year is *a number*.
+    the max uurtarief bso is *a number*.
+    the max uurtarief dagopvang is *a number*.
+    the min hours partner is *a number*.
+    the min hours per week is *a number*.
+    the percentage 1 is *a number*.
+    the percentage 2 is *a number*.
+    the percentage 3 is *a number*.
+    the rule wet kinderopvang voldoet aan voorwaarden holds.
+    the rule wet kinderopvang is gerechtigd holds.
+    the jaarbedrag is *a number*.
+    the referentiedatum is *a date*.
+    the bsn is *a text*.
+
+the knowledge base rr_wet_kinderopvang includes:
+
+
+% Bepalen kinderopvangtoeslag — rr:wet_kinderopvang
+the text of "wet_kinderopvang, article 1.5" is at "sources/rr/wet_kinderopvang.yaml".
+
+the text of "wet_kinderopvang, what it passes to a law it reads" is at "sources/rr/wet_kinderopvang.yaml".
+
+rule inkomensdrempel_1 with provenance "wet_kinderopvang, article 1.5":
+the inkomensdrempel 1 is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 3500000.
+
+rule inkomensdrempel_2 with provenance "wet_kinderopvang, article 1.5":
+the inkomensdrempel 2 is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 7000000.
+
+rule max_hours_per_year with provenance "wet_kinderopvang, article 1.5":
+the max hours per year is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 2760.
+
+rule max_uurtarief_bso with provenance "wet_kinderopvang, article 1.5":
+the max uurtarief bso is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 766.
+
+rule max_uurtarief_dagopvang with provenance "wet_kinderopvang, article 1.5":
+the max uurtarief dagopvang is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 902.
+
+rule min_hours_partner with provenance "wet_kinderopvang, article 1.5":
+the min hours partner is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 1040.
+
+rule min_hours_per_week with provenance "wet_kinderopvang, article 1.5":
+the min hours per week is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 20.
+
+rule percentage_1 with provenance "wet_kinderopvang, article 1.5":
+the percentage 1 is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 0.96.
+
+rule percentage_2 with provenance "wet_kinderopvang, article 1.5":
+the percentage 2 is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 0.8.
+
+rule percentage_3 with provenance "wet_kinderopvang, article 1.5":
+the percentage 3 is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 0.33.
+
+rule wet_kinderopvang_voldoet_aan_voorwaarden_1 with provenance "wet_kinderopvang, article 1.5":
+the rule wet kinderopvang voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is geregistreerd
+    and it is not the case that
+        the aanvraag soort opvang is a text
+        and the text is equal to "OUDERPARTICIPATIECRECHE"
+    and it is not the case that the partner bsn is a second text
+    and the gewerkte uren is a number N
+    and N > 0.
+
+rule wet_kinderopvang_voldoet_aan_voorwaarden_2 with provenance "wet_kinderopvang, article 1.5":
+the rule wet kinderopvang voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is geregistreerd
+    and it is not the case that
+        the aanvraag soort opvang is a text
+        and the text is equal to "OUDERPARTICIPATIECRECHE"
+    and the gewerkte uren is a number N
+    and the min hours partner is a number M
+    and N >= M
+    and the gewerkte uren is a number K
+    and K > 0.
+
+rule wet_kinderopvang_voldoet_aan_voorwaarden_3 with provenance "wet_kinderopvang, article 1.5":
+the rule wet kinderopvang voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is geregistreerd
+    and it is not the case that
+        the aanvraag soort opvang is a text
+        and the text is equal to "OUDERPARTICIPATIECRECHE"
+    and the verwachte partner uren is a number N
+    and the min hours per week is a number M
+    and N >= M
+    and the gewerkte uren is a number K
+    and K > 0.
+
+rule wet_kinderopvang_voldoet_aan_voorwaarden_4 with provenance "wet_kinderopvang, article 1.5":
+the rule wet kinderopvang voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is geregistreerd
+    and it is not the case that the rule binnen aanloopperiode holds
+    and it is not the case that the partner bsn is a text
+    and the gewerkte uren is a number N
+    and N > 0.
+
+rule wet_kinderopvang_voldoet_aan_voorwaarden_5 with provenance "wet_kinderopvang, article 1.5":
+the rule wet kinderopvang voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is geregistreerd
+    and it is not the case that the rule binnen aanloopperiode holds
+    and the gewerkte uren is a number N
+    and the min hours partner is a number M
+    and N >= M
+    and the gewerkte uren is a number K
+    and K > 0.
+
+rule wet_kinderopvang_voldoet_aan_voorwaarden_6 with provenance "wet_kinderopvang, article 1.5":
+the rule wet kinderopvang voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is geregistreerd
+    and it is not the case that the rule binnen aanloopperiode holds
+    and the verwachte partner uren is a number N
+    and the min hours per week is a number M
+    and N >= M
+    and the gewerkte uren is a number K
+    and K > 0.
+
+rule wet_kinderopvang_is_gerechtigd with provenance "wet_kinderopvang, article 1.5":
+the rule wet kinderopvang is gerechtigd holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule wet kinderopvang voldoet aan voorwaarden holds.
+
+% RESIDUE r1 BEGIN: rr:wet_kinderopvang#jaarbedrag
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the jaarbedrag is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: jaarbedrag
+%   | source: wet_kinderopvang, article 1.5
+%   | versions:
+%   | - effective_from: 2024-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+rule referentiedatum with provenance "wet_kinderopvang, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the calculation date is the date.
+
+rule bsn with provenance "wet_kinderopvang, what it passes to a law it reads":
+the bsn is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the partner bsn is the text.
+
+rule bsn with provenance "wet_kinderopvang, what it passes to a law it reads":
+the bsn is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the partner bsn is the text.
+
+scenario Alleenstaande_ouder_met_jonge_kinderen_heeft_recht_op_kinderopvangtoeslag is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 1:
+    the calculation date is 2025-01-15.
+
+scenario Tweeverdieners_met_hoger_inkomen_ontvangen_lagere_toeslag is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 2:
+    the calculation date is 2025-01-15.
+
+scenario Ouder_met_BSO_en_overschrijding_van_het_maximale_uurtarief is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 3:
+    the calculation date is 2025-01-15.
+
+scenario Partner_werkt_minder_dan_vereiste_uren__geen_recht_op_toeslag is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 4:
+    the calculation date is 2025-01-15.
+
+scenario Gezin_met_meerdere_soorten_opvang is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 5:
+    the calculation date is 2025-01-15.
+
+scenario Opvang_niet_geregistreerd_in_het_LRK_geeft_geen_aanspraak is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 6:
+    the calculation date is 2025-01-15.
+
+scenario Ouderparticipatiecrèche_in_de_aanloopperiode_geeft_geen_aanspraak is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 7:
+    the calculation date is 2025-01-15.
+

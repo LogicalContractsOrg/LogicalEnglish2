@@ -1,0 +1,62 @@
+% handelsregisterwet_bedrijfsgegevens — a twin of the RegelRecht law handelsregisterwet/bedrijfsgegevens (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the organisatie gegevens aantal werknemers is *a number*; scenario element.
+    the organisatie gegevens datum aanvang is *a date*; scenario element.
+    the organisatie gegevens rechtsvorm is *a text*; scenario element.
+    the organisatie gegevens status is *a text*; scenario element.
+    the organisatie gegevens vestigingsadres is *a text*; scenario element.
+    the handelsregisterwet bedrijfsgegevens aantal werknemers is *a number*.
+    the handelsregisterwet bedrijfsgegevens status is *a text*.
+    the rechtsvorm is *a text*.
+    the datum aanvang is *a date*.
+    the vestigingsadres is *a text*.
+
+the knowledge base rr_handelsregisterwet_bedrijfsgegevens includes:
+
+
+% Bedrijfsgegevens organisatie — rr:handelsregisterwet/bedrijfsgegevens
+the text of "handelsregisterwet/bedrijfsgegevens, article 14" is at "sources/rr/handelsregisterwet/bedrijfsgegevens.yaml".
+
+rule handelsregisterwet_bedrijfsgegevens_aantal_werknemers with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
+the handelsregisterwet bedrijfsgegevens aantal werknemers is a number if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the organisatie gegevens aantal werknemers is the number.
+
+rule handelsregisterwet_bedrijfsgegevens_status with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
+the handelsregisterwet bedrijfsgegevens status is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the organisatie gegevens status is the text.
+
+rule rechtsvorm with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
+the rechtsvorm is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the organisatie gegevens rechtsvorm is the text.
+
+rule datum_aanvang with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
+the datum aanvang is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the organisatie gegevens datum aanvang is the date.
+
+rule vestigingsadres with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
+the vestigingsadres is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the organisatie gegevens vestigingsadres is the text.
+

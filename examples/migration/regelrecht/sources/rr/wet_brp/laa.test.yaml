@@ -1,0 +1,50 @@
+- input:
+    rr:wet_brp/laa#input.aantal_bewoners: 3
+    rr:wet_brp/laa#input.aantal_onbestelbaar: 0
+    rr:wet_brp/laa#input.adres_huisnummer: !!str 15
+    rr:wet_brp/laa#input.adres_postcode: 7890IJ
+    rr:wet_brp/laa#input.belasting_adres: present
+    rr:wet_brp/laa#input.belasting_adres_huisnummer: !!str 15
+    rr:wet_brp/laa#input.belasting_adres_postcode: 7890IJ
+    rr:wet_brp/laa#input.toeslag_adres: present
+    rr:wet_brp/laa#input.toeslag_adres_huisnummer: !!str 15
+    rr:wet_brp/laa#input.toeslag_adres_postcode: 7890IJ
+  name: Normaal adres zonder meldingen of profielen - geen signaal
+  output:
+    rr:wet_brp/laa#genereer_signaal: false
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_brp/laa#input.aantal_bewoners: 8
+    rr:wet_brp/laa#input.aantal_onbestelbaar: 0
+    rr:wet_brp/laa#input.adres_huisnummer: !!str 200
+    rr:wet_brp/laa#input.adres_postcode: 2345KL
+    rr:wet_brp/laa#input.belasting_adres: present
+    rr:wet_brp/laa#input.belasting_adres_huisnummer: !!str 200
+    rr:wet_brp/laa#input.belasting_adres_postcode: 2345KL
+    rr:wet_brp/laa#input.toeslag_adres: present
+    rr:wet_brp/laa#input.toeslag_adres_huisnummer: !!str 200
+    rr:wet_brp/laa#input.toeslag_adres_postcode: 2345KL
+    rr:wet_brp/laa#input.verblijfsobject_gebruiksdoel: woonfunctie
+    rr:wet_brp/laa#input.verblijfsobject_oppervlakte: 0
+  name: Hoog aantal bewoners maar met woonfunctie - geen signaal
+  output:
+    rr:wet_brp/laa#genereer_signaal: false
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_brp/laa#input.aantal_bewoners: 2
+    rr:wet_brp/laa#input.aantal_onbestelbaar: 0
+    rr:wet_brp/laa#input.adres_huisnummer: !!str 50
+    rr:wet_brp/laa#input.adres_postcode: 6789MN
+    rr:wet_brp/laa#input.belasting_adres: present
+    rr:wet_brp/laa#input.belasting_adres_huisnummer: !!str 50
+    rr:wet_brp/laa#input.belasting_adres_postcode: 6789MN
+    rr:wet_brp/laa#input.toeslag_adres: present
+    rr:wet_brp/laa#input.toeslag_adres_huisnummer: !!str 50
+    rr:wet_brp/laa#input.toeslag_adres_postcode: 6789MN
+  name: Adres zonder woonfunctie maar met laag aantal bewoners - geen signaal
+  output:
+    rr:wet_brp/laa#genereer_signaal: false
+  period:
+    start: 2025-03-01

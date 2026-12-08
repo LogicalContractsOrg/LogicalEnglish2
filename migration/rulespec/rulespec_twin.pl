@@ -43,7 +43,14 @@
 
 :- module(rulespec_twin, [module_migration/3, module_twin_name/2, judgment_text/3, words_of/2]).
 
-:- dynamic overridable/1.
+:- dynamic overridable/1, rs_lib_used/1.
+
+%   The templates of a shared library (lib/) a formula uses: declared by the
+%   library, which the twin includes (le_migration:copy_library/2 puts it
+%   beside the twin).
+lib_template(temporal, template(rs_lib_year_of, "the year of *a date* is *a number*", [included])).
+
+use_rs_lib(L) :- ( rs_lib_used(L) -> true ; assertz(rs_lib_used(L)) ).
 
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -74,7 +81,7 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     retractall(sym(_, _, _)), retractall(uses(_, _, _)), retractall(doc_written(_)), retractall(residue_rule(_, _)), retractall(rel_swapped(_)), retractall(cross_entity(_, _, _)),
     retractall(by_period(_)), retractall(period_rel_used(_)), retractall(person_ent(_)),
     retractall(derived_rel(_, _)), retractall(rel_alias(_, _)), retractall(entity_alias(_, _)), retractall(rel_declared(_)),
-    retractall(declared_boolean(_)),
+    retractall(declared_boolean(_)), retractall(rs_lib_used(_)),
     nb_setval(rs_residues, 0),
     nb_setval(rs_period_kind, calc), b_setval(rs_period_var, _),
     option(language(Lang), Options, en), nb_setval(rs_lang, Lang),
@@ -95,7 +102,7 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     ;   format(string(C1), "~w~nRuleSpec module ~w (Axiom Foundation, rulespec-us, CC-BY-4.0), with the ~w module(s) it imports.~nTranslated by LE2 migration/rulespec.",
                [Title, Id, Nm1])
     ),
-    ( Lang == en -> Header = [kb(KB), comment(C1)] ; Header = [kb(KB), comment(C1), language(Lang)] ),
+    ( Lang == en -> Header00 = [kb(KB), comment(C1)] ; Header00 = [kb(KB), comment(C1), language(Lang)] ),
     %  the rules first: they say which period relations the formulas ask for,
     %  and the templates must declare those (Phase 3b′, item 1)
     maplist(module_items(Options), Modules, MItemss), append(MItemss, MItems),
@@ -103,7 +110,12 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     tests(Id, Options, Tests),
     queries(QItems),
     coverage_constraints(Root, CItems),
-    append([TItems, MItems, CItems, QItems], Items),
+    %  the shared libraries a formula used (lib/temporal's year of a date):
+    %  their templates, which the library declares, and the include
+    findall(T, ( rs_lib_used(L), lib_template(L, T) ), LItems),
+    append([TItems, LItems, MItems, CItems, QItems], Items),
+    findall(L, rs_lib_used(L), Libs0), sort(Libs0, Libs),
+    ( Libs == [] -> Header = Header00 ; append(Header00, [includes(Libs)], Header) ),
     ledger(Modules, Ledger),
     get_time(T), format_time(atom(Date), '%F', T),
     findall(F, ( member(module(MI, _), Modules), source_file_rel(MI, F) ), Arts),
@@ -1694,6 +1706,10 @@ scalar(call(sum_over_months, [id(V), PE]), Ctx, X, G0, G) :- !,
 scalar(call(months_between, [A, B]), Ctx, M, G0, G) :- !,
     scalar(A, Ctx, DA, G0, G1), scalar(B, Ctx, DB, G1, [le_is_months_after(DB, M, DA)|G]).
 scalar(call(floor, [A]), Ctx, floor(XA), G0, G) :- !, scalar(A, Ctx, XA, G0, G).
+%   The year of a date (lib/temporal: `the year of *a date* is *a number*`).
+scalar(call(year_of, [A]), Ctx, Y, G0, G) :- !,
+    use_rs_lib(temporal),
+    scalar(A, Ctx, DA, G0, G1), G1 = [rs_lib_year_of(DA, Y)|G].
 scalar(call(abs, [A]), Ctx, abs(XA), G0, G) :- !, scalar(A, Ctx, XA, G0, G).
 scalar(call(round, [A]), Ctx, round(XA), G0, G) :- !, scalar(A, Ctx, XA, G0, G).
 scalar(call(round, [A, num(0)]), Ctx, round(XA), G0, G) :- !, scalar(A, Ctx, XA, G0, G).

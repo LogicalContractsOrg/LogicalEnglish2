@@ -1,0 +1,48 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: BRP Terugmeldplicht CJIB
+rules:
+- dtype: Decimal
+  kind: input
+  name: aantal_onbestelbaar
+- dtype: Judgment
+  kind: input
+  name: onbestelbaar_retour
+- dtype: Decimal
+  kind: derived
+  name: obr_drempel_herhaald
+  source: wet_brp/terugmelding/cjib, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: !!str 2
+- dtype: Text
+  kind: derived
+  name: twijfel_obr_enkel
+  source: wet_brp/terugmelding/cjib, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '"Post eenmalig onbestelbaar retour (OBR)"'
+- dtype: Text
+  kind: derived
+  name: twijfel_obr_herhaald
+  source: wet_brp/terugmelding/cjib, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '"Post meerdere keren onbestelbaar retour (OBR)"'
+- dtype: Judgment
+  kind: derived
+  name: wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres
+  source: wet_brp/terugmelding/cjib, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: (onbestelbaar_retour == true)
+- dtype: Text
+  kind: derived
+  name: wet_brp_terugmelding_cjib_twijfel_reden
+  source: wet_brp/terugmelding/cjib, article 2.34
+  versions:
+  - effective_from: 2023-05-15
+    formula: '(if (aantal_onbestelbaar >= obr_drempel_herhaald): twijfel_obr_herhaald
+      elif (onbestelbaar_retour == true): twijfel_obr_enkel)'

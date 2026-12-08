@@ -1,0 +1,116 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Algemene Ouderdomswet Gegevens
+rules:
+- dtype: Decimal
+  kind: input
+  name: pensioengegevens_pensioenleeftijd
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2013
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 65
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2014
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 65
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2015
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 65
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2016
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 65
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2017
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 65
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2018
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 66
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2019
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 66
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2020
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 66
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2021
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 66
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2022
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 66
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2023
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 66
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_2024
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 67
+- dtype: Decimal
+  kind: derived
+  name: pensioenleeftijd_voor_2013
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 65
+- dtype: Decimal
+  kind: derived
+  name: algemene_ouderdomswet_gegevens_pensioenleeftijd
+  source: algemene_ouderdomswet_gegevens, article 7a
+  versions:
+  - effective_from: 2020-01-01
+    formula: '(if (year_of(period_start) < 2013): pensioenleeftijd_voor_2013 elif
+      (year_of(period_start) == 2013): pensioenleeftijd_2013 elif (year_of(period_start)
+      == 2014): pensioenleeftijd_2014 elif (year_of(period_start) == 2015): pensioenleeftijd_2015
+      elif (year_of(period_start) == 2016): pensioenleeftijd_2016 elif (year_of(period_start)
+      == 2017): pensioenleeftijd_2017 elif (year_of(period_start) == 2018): pensioenleeftijd_2018
+      elif (year_of(period_start) == 2019): pensioenleeftijd_2019 elif (year_of(period_start)
+      == 2020): pensioenleeftijd_2020 elif (year_of(period_start) == 2021): pensioenleeftijd_2021
+      elif (year_of(period_start) == 2022): pensioenleeftijd_2022 elif (year_of(period_start)
+      == 2023): pensioenleeftijd_2023 elif (year_of(period_start) == 2024): pensioenleeftijd_2024
+      else: pensioengegevens_pensioenleeftijd)'

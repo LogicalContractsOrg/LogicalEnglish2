@@ -1,0 +1,30 @@
+% belastingdienst_vermogen — a twin of the RegelRecht law belastingdienst_vermogen (valid from 2020-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the vermogensgegevens vermogen is *a number*; scenario element.
+    the belastingdienst vermogen vermogen is *a number*.
+
+the knowledge base rr_belastingdienst_vermogen includes:
+
+
+% Belastingdienst Vermogensgegevens — rr:belastingdienst_vermogen
+the text of "belastingdienst_vermogen, article 47" is at "sources/rr/belastingdienst_vermogen.yaml".
+
+rule belastingdienst_vermogen_vermogen with provenance "belastingdienst_vermogen, article 47":
+the belastingdienst vermogen vermogen is a number if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the vermogensgegevens vermogen is the number.
+

@@ -1,0 +1,210 @@
+{
+  "counts": {"approximated":0,"encoded":17,"residue":2},
+  "entries": [
+    {
+      "element":"rr:kernenergiewet#aantal_deskundigen",
+      "in_program":"rs_aantal_deskundigen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#activiteit_type",
+      "in_program":"rs_activiteit_type",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#beveiligingsplan_voldoet",
+      "in_program":"rs_beveiligingsplan_voldoet",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#dosis_buiten_locatie",
+      "in_program":"rs_dosis_buiten_locatie",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#dosislimiet_overschreden",
+      "in_program":"rs_dosislimiet_overschreden",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#financiele_zekerheid_bedrag",
+      "in_program":"rs_financiele_zekerheid_bedrag",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#financiele_zekerheid_gesteld",
+      "in_program":"rs_financiele_zekerheid_gesteld",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#heeft_beveiligingsplan",
+      "in_program":"rs_heeft_beveiligingsplan",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#heeft_noodplan",
+      "in_program":"rs_heeft_noodplan",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#is_nieuwe_installatie",
+      "in_program":"rs_is_nieuwe_installatie",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#noodplan_voldoet",
+      "in_program":"rs_noodplan_voldoet",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#technologie_beschrijving",
+      "in_program":"rs_technologie_beschrijving",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#verwachte_dosis_huid",
+      "in_program":"rs_verwachte_dosis_huid",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#verwachte_dosis_jaar",
+      "in_program":"rs_verwachte_dosis_jaar",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#kernenergiewet_voldoet_aan_voorwaarden",
+      "in_program":"rs_kernenergiewet_voldoet_aan_voorwaarden",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#vergunning_vereist",
+      "in_program":"rs_vergunning_vereist",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kernenergiewet#weigeringsgronden",
+      "in_program":"rs_weigeringsgronden",
+      "kind":"derived",
+      "mapping":"residue block r1 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:kernenergiewet#vergunning_toegestaan",
+      "in_program":"rs_vergunning_toegestaan",
+      "kind":"derived",
+      "mapping":"residue block r2 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:kernenergiewet#verouderde_technologie_te_beoordelen",
+      "in_program":"rs_verouderde_technologie_te_beoordelen",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":6,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_vergunning_vereist",
+	"result":"pass",
+	"scenario":"Bezit_van_splijtstoffen_met_te_hoge_stralingsdosis"
+      },
+      {
+	"detail":"",
+	"query":"q_vergunning_vereist",
+	"result":"pass",
+	"scenario":"Nieuwe_kerninstallatie_zonder_financiële_zekerheid"
+      },
+      {
+	"detail":"",
+	"query":"q_vergunning_vereist",
+	"result":"pass",
+	"scenario":"Weigering_wegens_onvoldoende_beveiliging__art__15b_lid_1_onder_c_"
+      },
+      {
+	"detail":"",
+	"query":"q_verouderde_technologie_te_beoordelen",
+	"result":"pass",
+	"scenario":"Verouderde_technologie_te_beoordelen_bij_oprichting_nieuwe_installatie__art__15b_lid_2_"
+      },
+      {
+	"detail":"",
+	"query":"q_verouderde_technologie_te_beoordelen",
+	"result":"pass",
+	"scenario":"Geen_beoordeling_verouderde_technologie_zonder_technologiebeschrijving"
+      },
+      {
+	"detail":"",
+	"query":"q_vergunning_vereist",
+	"result":"pass",
+	"scenario":"Meerdere_weigeringsgronden_tegelijk__hoge_dosis_en_geen_financiële_zekerheid_"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/kernenergiewet.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_kernenergiewet",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":4,
+  "source_tests":6
+}

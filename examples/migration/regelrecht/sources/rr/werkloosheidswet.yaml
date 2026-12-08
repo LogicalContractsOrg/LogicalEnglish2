@@ -1,0 +1,242 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Werkloosheidsuitkering
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Decimal
+  kind: input
+  name: adres_huisnummer
+- dtype: Decimal
+  kind: input
+  name: adres_postcode
+- dtype: Decimal
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Decimal
+  kind: input
+  name: adres_woonplaats
+- dtype: Decimal
+  kind: input
+  name: algemene_ouderdomswet_gegevens_pensioenleeftijd
+- dtype: Decimal
+  kind: input
+  name: arbeidsverleden_jaren
+- dtype: Text
+  kind: input
+  name: bsn
+- dtype: Text
+  kind: input
+  name: eu_inschrijving_type
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Decimal
+  kind: input
+  name: gemiddeld_uren_per_week
+- dtype: Decimal
+  kind: input
+  name: gewerkte_weken_36
+- dtype: Judgment
+  kind: input
+  name: heeft_nederlandse_nationaliteit
+- dtype: Judgment
+  kind: input
+  name: heeft_wia_uitkering
+- dtype: Judgment
+  kind: input
+  name: heeft_ziektewet_uitkering
+- dtype: Decimal
+  kind: input
+  name: huidige_uren_per_week
+- dtype: Text
+  kind: input
+  name: inrichting_type
+- dtype: Judgment
+  kind: input
+  name: is_gedetineerd
+- dtype: Decimal
+  kind: input
+  name: jaarloon
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: pensioengegevens_pensioenleeftijd
+- dtype: Text
+  kind: input
+  name: status
+- dtype: Text
+  kind: input
+  name: verblijfsvergunning_type
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_einddatum
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_ingangsdatum
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_status
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_type
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_arbeidsverleden_jaren
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_gemiddeld_uren_per_week
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_gewerkte_weken_36
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_huidige_uren_per_week
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_jaarloon
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Text
+  kind: input
+  name: wia_uitkering_status_status
+- dtype: Judgment
+  kind: input
+  name: woont_in_nederland
+- dtype: Text
+  kind: input
+  name: zw_uitkering_heeft_ziektewet_uitkering
+- dtype: Decimal
+  kind: derived
+  name: maximum_dagloon
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 29067
+- dtype: Decimal
+  kind: derived
+  name: maximum_duur_maanden
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 24
+- dtype: Decimal
+  kind: derived
+  name: minimum_duur_maanden
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 3
+- dtype: Decimal
+  kind: derived
+  name: minimum_gewerkte_weken
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 26
+- dtype: Decimal
+  kind: derived
+  name: werkloosheidswet_minimum_leeftijd
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 18
+- dtype: Decimal
+  kind: derived
+  name: minimum_urenvermindering
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 5
+- dtype: Decimal
+  kind: derived
+  name: percentage_eerste_2_maanden
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.75
+- dtype: Decimal
+  kind: derived
+  name: werkdagen_per_jaar
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 261
+- dtype: Decimal
+  kind: derived
+  name: werkdagen_per_maand
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 21.75
+- dtype: Judgment
+  kind: derived
+  name: werkloosheidswet_voldoet_aan_voorwaarden
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: ((wet_brp_leeftijd >= werkloosheidswet_minimum_leeftijd) and (wet_brp_leeftijd
+      < algemene_ouderdomswet_gegevens_pensioenleeftijd) and ((gemiddeld_uren_per_week
+      - huidige_uren_per_week) >= minimum_urenvermindering) and (gewerkte_weken_36
+      >= minimum_gewerkte_weken) and ((heeft_nederlandse_nationaliteit == true) or
+      (verblijfsvergunning_type == "PERMANENT" or verblijfsvergunning_type == "EU"
+      or verblijfsvergunning_type == "FAMILY_REUNIFICATION" or verblijfsvergunning_type
+      == "WORK_PERMIT")) and (woont_in_nederland == true) and (heeft_ziektewet_uitkering
+      == false) and (heeft_wia_uitkering == false) and (is_gedetineerd == false))
+- dtype: Judgment
+  kind: derived
+  name: heeft_recht_op_ww
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: werkloosheidswet_voldoet_aan_voorwaarden
+- dtype: Decimal
+  kind: derived
+  name: ww_dagloon
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: min((jaarloon / werkdagen_per_jaar), maximum_dagloon)
+- dtype: Decimal
+  kind: derived
+  name: ww_uitkering_per_maand
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: round(((ww_dagloon * percentage_eerste_2_maanden) * werkdagen_per_maand))
+- dtype: Decimal
+  kind: derived
+  name: ww_duur_maanden
+  source: werkloosheidswet, article 16
+  versions:
+  - effective_from: 2025-01-01
+    formula: 'floor(min(max((if (arbeidsverleden_jaren <= 10): arbeidsverleden_jaren
+      else: (10 + ((arbeidsverleden_jaren - 10) * 0.5))), minimum_duur_maanden), maximum_duur_maanden))'
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: werkloosheidswet, what it passes to a law it reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: period_start

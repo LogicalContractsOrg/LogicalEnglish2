@@ -1,0 +1,54 @@
+- input: {}
+  name: Ouder met ouderlijk gezag heeft delegatie
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Persoon zonder gezagsrelaties heeft geen delegaties
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: false
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Ouder met meerdere kinderen heeft meerdere delegaties
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Voogd heeft delegatie
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Gezamenlijk gezag - ouder heeft delegatie
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Inactief gezag wordt niet meegenomen
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: false
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Beeindigd gezag wordt niet meegenomen
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: false
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Mix van minderjarige en meerderjarige kinderen
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Kind met handlichting - ouder heeft beperkte rechten
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: true
+  period:
+    start: 2025-03-01

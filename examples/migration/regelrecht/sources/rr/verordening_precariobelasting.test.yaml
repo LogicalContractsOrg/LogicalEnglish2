@@ -1,0 +1,100 @@
+- input:
+    rr:verordening_precariobelasting#input.heeft_actieve_vergunning: true
+    rr:verordening_precariobelasting#input.heeft_terras: true
+    rr:verordening_precariobelasting#input.is_openbare_weg: true
+    rr:verordening_precariobelasting#input.organisatie_gegevens_aantal_werknemers: 0
+    rr:verordening_precariobelasting#input.organisatie_gegevens_rechtsvorm: VOF
+    rr:verordening_precariobelasting#input.organisatie_gegevens_status: Actief
+    rr:verordening_precariobelasting#input.organisatie_gegevens_vestigingsadres: Witte
+      de Withstraat 1
+    rr:verordening_precariobelasting#input.vergunde_oppervlakte: 80
+  name: Belastingplichtig - terras 80 m² (boven vrijstellingsdrempel)
+  output:
+    rr:verordening_precariobelasting#belasting_per_jaar: 108300
+    rr:verordening_precariobelasting#heffingsmaatstaf_m2: 30
+    rr:verordening_precariobelasting#is_belastingplichtig: true
+    rr:verordening_precariobelasting#tarief_per_m2: 3610
+    rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:verordening_precariobelasting#input.heeft_actieve_vergunning: true
+    rr:verordening_precariobelasting#input.heeft_terras: true
+    rr:verordening_precariobelasting#input.is_openbare_weg: true
+    rr:verordening_precariobelasting#input.organisatie_gegevens_aantal_werknemers: 0
+    rr:verordening_precariobelasting#input.organisatie_gegevens_rechtsvorm: VOF
+    rr:verordening_precariobelasting#input.organisatie_gegevens_status: Actief
+    rr:verordening_precariobelasting#input.organisatie_gegevens_vestigingsadres: Witte
+      de Withstraat 1
+    rr:verordening_precariobelasting#input.vergunde_oppervlakte: 50
+  name: Belastingplichtig - terras precies 50 m² (op vrijstellingsdrempel)
+  output:
+    rr:verordening_precariobelasting#belasting_per_jaar: 0
+    rr:verordening_precariobelasting#heffingsmaatstaf_m2: 0
+    rr:verordening_precariobelasting#is_belastingplichtig: true
+    rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:verordening_precariobelasting#input.heeft_actieve_vergunning: true
+    rr:verordening_precariobelasting#input.heeft_terras: true
+    rr:verordening_precariobelasting#input.is_openbare_weg: true
+    rr:verordening_precariobelasting#input.organisatie_gegevens_aantal_werknemers: 0
+    rr:verordening_precariobelasting#input.organisatie_gegevens_rechtsvorm: VOF
+    rr:verordening_precariobelasting#input.organisatie_gegevens_status: Actief
+    rr:verordening_precariobelasting#input.organisatie_gegevens_vestigingsadres: Witte
+      de Withstraat 1
+    rr:verordening_precariobelasting#input.vergunde_oppervlakte: 20
+  name: Belastingplichtig - klein terras 20 m² (onder vrijstellingsdrempel)
+  output:
+    rr:verordening_precariobelasting#belasting_per_jaar: 0
+    rr:verordening_precariobelasting#heffingsmaatstaf_m2: 0
+    rr:verordening_precariobelasting#is_belastingplichtig: true
+    rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:verordening_precariobelasting#input.heeft_actieve_vergunning: true
+    rr:verordening_precariobelasting#input.heeft_terras: false
+    rr:verordening_precariobelasting#input.is_openbare_weg: true
+    rr:verordening_precariobelasting#input.organisatie_gegevens_aantal_werknemers: 0
+    rr:verordening_precariobelasting#input.organisatie_gegevens_rechtsvorm: VOF
+    rr:verordening_precariobelasting#input.organisatie_gegevens_status: Actief
+    rr:verordening_precariobelasting#input.organisatie_gegevens_vestigingsadres: Witte
+      de Withstraat 1
+    rr:verordening_precariobelasting#input.vergunde_oppervlakte: 10
+  name: Niet belastingplichtig - geen terras
+  output:
+    rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:verordening_precariobelasting#input.heeft_actieve_vergunning: false
+    rr:verordening_precariobelasting#input.heeft_terras: true
+    rr:verordening_precariobelasting#input.is_openbare_weg: true
+    rr:verordening_precariobelasting#input.organisatie_gegevens_aantal_werknemers: 0
+    rr:verordening_precariobelasting#input.organisatie_gegevens_rechtsvorm: VOF
+    rr:verordening_precariobelasting#input.organisatie_gegevens_status: Actief
+    rr:verordening_precariobelasting#input.organisatie_gegevens_vestigingsadres: Witte
+      de Withstraat 1
+    rr:verordening_precariobelasting#input.vergunde_oppervlakte: 10
+  name: Niet belastingplichtig - geen actieve terrasvergunning
+  output:
+    rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:verordening_precariobelasting#input.heeft_actieve_vergunning: true
+    rr:verordening_precariobelasting#input.heeft_terras: true
+    rr:verordening_precariobelasting#input.is_openbare_weg: false
+    rr:verordening_precariobelasting#input.organisatie_gegevens_aantal_werknemers: 0
+    rr:verordening_precariobelasting#input.organisatie_gegevens_rechtsvorm: VOF
+    rr:verordening_precariobelasting#input.organisatie_gegevens_status: Actief
+    rr:verordening_precariobelasting#input.organisatie_gegevens_vestigingsadres: Witte
+      de Withstraat 1
+    rr:verordening_precariobelasting#input.vergunde_oppervlakte: 10
+  name: Niet belastingplichtig - locatie niet op openbare weg
+  output:
+    rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden: false
+  period:
+    start: 2024-06-01

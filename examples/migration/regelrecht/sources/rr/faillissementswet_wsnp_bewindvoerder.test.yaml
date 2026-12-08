@@ -1,0 +1,47 @@
+- input: {}
+  name: WSNP bewindvoerder heeft actieve schuldsanering
+  output:
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Bewindvoerder heeft meerdere actieve WSNP-zaken
+  output:
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Mix van actieve en voltooide WSNP-zaken - alleen actieve tellen mee
+  output:
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: WSNP met einddatum in de toekomst is nog actief
+  output:
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: WSNP bewindvoerder heeft correcte rechten voor boedelbeheer
+  output:
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: WSNP standaardduur van 18 maanden
+  output:
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input: {}
+  name: Sanietnamen bevatten WSNP Boedel prefix
+  output:
+    rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01

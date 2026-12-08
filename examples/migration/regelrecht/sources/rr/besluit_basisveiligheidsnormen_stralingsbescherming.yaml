@@ -1,0 +1,71 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Besluit basisveiligheidsnormen stralingsbescherming
+rules:
+- dtype: Decimal
+  kind: input
+  name: dosis_buiten_locatie
+- dtype: Decimal
+  kind: input
+  name: verwachte_dosis_huid
+- dtype: Decimal
+  kind: input
+  name: verwachte_dosis_jaar
+- dtype: Decimal
+  kind: derived
+  name: dosis_limiet_bevolking_algemeen
+  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  versions:
+  - effective_from: 2018-01-01
+    formula: !!str 1.0
+- dtype: Decimal
+  kind: derived
+  name: dosis_limiet_bevolking_buiten_locatie
+  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  versions:
+  - effective_from: 2018-01-01
+    formula: !!str 0.1
+- dtype: Decimal
+  kind: derived
+  name: dosis_limiet_huid
+  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  versions:
+  - effective_from: 2018-01-01
+    formula: !!str 50.0
+- dtype: Judgment
+  kind: derived
+  name: besluit_basisveiligheidsnormen_stralingsbescherming_voldoet_aan_voorwaarden
+  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  versions:
+  - effective_from: 2018-01-01
+    formula: (verwachte_dosis_jaar >= 0)
+- dtype: Decimal
+  kind: derived
+  name: verwachte_dosis_bevolking
+  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  versions:
+  - effective_from: 2018-01-01
+    formula: verwachte_dosis_jaar
+- dtype: Decimal
+  kind: derived
+  name: overschreden_limieten
+  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  versions:
+  - effective_from: 2018-01-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: dosislimiet_overschreden
+  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  versions:
+  - effective_from: 2018-01-01
+    formula: regelrecht_list_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: vergunning_toegestaan_straling
+  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  versions:
+  - effective_from: 2018-01-01
+    formula: '(if (dosislimiet_overschreden == false): true else: false)'

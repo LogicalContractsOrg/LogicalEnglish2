@@ -1,0 +1,223 @@
+% wet_brp — a twin of the RegelRecht law wet_brp (valid from 2020-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a number*; scenario element.
+    the adres postcode is *a number*; scenario element.
+    the adres straat is *a number*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the referentiedatum is *a date*; scenario element.
+    the wet brp leeftijd is *a number*.
+    the kinderen bsns is *a number*.
+    the rule wet brp heeft partner holds.
+    the land van verblijf is *a text*.
+    the rule heeft nederlandse nationaliteit holds.
+    the rule woont in nederland holds.
+    the rule heeft vast adres holds.
+    the verblijfsadres is *a text*.
+    the woonsituatie is *a text*.
+    the huishoudgrootte is *a number*.
+    the postadres is *a text*.
+    the woonplaats is *a text*.
+    the huishoudleden is *a number*.
+    the kinderen is *a number*.
+    the rule heeft kinderen onder 12 holds.
+
+the knowledge base rr_wet_brp includes:
+
+
+% Bepalen persoonsgegevens BRP — rr:wet_brp
+the text of "wet_brp, article 1.1" is at "sources/rr/wet_brp.yaml".
+
+rule wet_brp_leeftijd with provenance "wet_brp, article 1.1":
+the wet brp leeftijd is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the geboortedatum is a second date
+    and the referentiedatum is a third date
+    and the third date is a number M months after the second date
+    and N = M // 12.
+
+% RESIDUE r1 BEGIN: rr:wet_brp#kinderen_bsns
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the kinderen bsns is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: kinderen_bsns
+%   | source: wet_brp, article 1.1
+%   | versions:
+%   | - effective_from: 2020-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+rule wet_brp_heeft_partner_1 with provenance "wet_brp, article 1.1":
+the rule wet brp heeft partner holds if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the partnerschap type is a text
+    and the text is equal to "HUWELIJK".
+
+rule wet_brp_heeft_partner_2 with provenance "wet_brp, article 1.1":
+the rule wet brp heeft partner holds if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the partnerschap type is a text
+    and the text is equal to "GEREGISTREERD_PARTNERSCHAP".
+
+rule land_van_verblijf with provenance "wet_brp, article 1.1":
+the land van verblijf is a text if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the land verblijf is the text.
+
+rule heeft_nederlandse_nationaliteit with provenance "wet_brp, article 1.1":
+the rule heeft nederlandse nationaliteit holds if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the nationaliteit is a text
+    and the text is equal to "NEDERLANDS".
+
+rule woont_in_nederland with provenance "wet_brp, article 1.1":
+the rule woont in nederland holds if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the land verblijf is a text
+    and the text is equal to "NEDERLAND".
+
+rule heeft_vast_adres with provenance "wet_brp, article 1.1":
+the rule heeft vast adres holds if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the adres is a text
+    and the adres type is a second text
+    and the second text is equal to "WOONADRES".
+
+rule verblijfsadres with provenance "wet_brp, article 1.1":
+the verblijfsadres is a text T if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the adres is a second text
+    and the adres straat is a number N
+    and the adres huisnummer is a number M
+    and the adres postcode is a number K
+    and the adres woonplaats is a number P
+    and T = N + " " + M + ", " + K + " " + P.
+
+% RESIDUE r2 BEGIN: rr:wet_brp#woonsituatie
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
+% Conclude: the woonsituatie is *a text*.
+%   RuleSpec:
+%   | dtype: Text
+%   | kind: derived
+%   | name: woonsituatie
+%   | source: wet_brp, article 1.1
+%   | versions:
+%   | - effective_from: 2020-01-01
+%   |   formula: regelrecht_expression_untranslated(0)
+%   | 
+% RESIDUE r2 END
+
+% RESIDUE r3 BEGIN: rr:wet_brp#huishoudgrootte
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the huishoudgrootte is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: huishoudgrootte
+%   | source: wet_brp, article 1.1
+%   | versions:
+%   | - effective_from: 2020-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r3 END
+
+rule postadres with provenance "wet_brp, article 1.1":
+the postadres is a text T if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the adres is a second text
+    and the adres type is a third text
+    and the third text is equal to "BRIEFADRES"
+    and the adres straat is a number N
+    and the adres huisnummer is a number M
+    and the adres postcode is a number K
+    and the adres woonplaats is a number P
+    and T = N + " " + M + ", " + K + " " + P.
+
+rule woonplaats with provenance "wet_brp, article 1.1":
+the woonplaats is a text if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the adres is a second text
+    and the adres woonplaats is the text.
+
+% RESIDUE r4 BEGIN: rr:wet_brp#huishoudleden
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the huishoudleden is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: huishoudleden
+%   | source: wet_brp, article 1.1
+%   | versions:
+%   | - effective_from: 2020-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r4 END
+
+% RESIDUE r5 BEGIN: rr:wet_brp#kinderen
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Conclude: the kinderen is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: kinderen
+%   | source: wet_brp, article 1.1
+%   | versions:
+%   | - effective_from: 2020-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r5 END
+
+% RESIDUE r6 BEGIN: rr:wet_brp#heeft_kinderen_onder_12
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Conclude: the rule heeft kinderen onder 12 holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: heeft_kinderen_onder_12
+%   | source: wet_brp, article 1.1
+%   | versions:
+%   | - effective_from: 2020-01-01
+%   |   formula: regelrecht_foreach_untranslated(0)
+%   | 
+% RESIDUE r6 END
+

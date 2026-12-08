@@ -1,0 +1,106 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Algemene wet bestuursrecht - Beroepmogelijkheid en Termijnen
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Text
+  kind: input
+  name: jurisdictie_rechtbank
+- dtype: Text
+  kind: input
+  name: wet_beroepstermijn_weken
+- dtype: Text
+  kind: input
+  name: wet_competent_court
+- dtype: Text
+  kind: input
+  name: wet_decision_type
+- dtype: Text
+  kind: input
+  name: wet_legal_character
+- dtype: Text
+  kind: input
+  name: wet_name
+- dtype: Text
+  kind: input
+  name: wet_voorbereidingsprocedure
+- dtype: Text
+  kind: derived
+  name: default_court
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: '"RECHTBANK_DEN_HAAG"'
+- dtype: Text
+  kind: derived
+  name: default_court_type
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: '"RECHTBANK"'
+- dtype: Decimal
+  kind: derived
+  name: default_termijn_beroep_weken
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 6
+- dtype: Text
+  kind: derived
+  name: type_rechter
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (wet_name == "wet_studiefinanciering"): "CENTRALE_RAAD_VAN_BEROEP"
+      elif (wet_name == "wet_inkomstenbelasting"): "GERECHTSHOF" elif (wet_name ==
+      "vreemdelingenwet"): default_court_type elif (wet_name == "wet_marktordening_gezondheidszorg"):
+      "COLLEGE_VAN_BEROEP_BEDRIJFSLEVEN" else: default_court_type)'
+- dtype: Text
+  kind: derived
+  name: bevoegde_rechtbank
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (type_rechter == "RECHTBANK"): (if (not absent(adres)): jurisdictie_rechtbank
+      else: default_court) else: wet_competent_court)'
+- dtype: Judgment
+  kind: derived
+  name: beroep_mogelijk
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Text
+  kind: derived
+  name: awb_beroep_reden_niet_mogelijk
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: regelrecht_foreach_untranslated(0)
+- dtype: Decimal
+  kind: derived
+  name: beroepstermijn
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (not absent(wet_beroepstermijn_weken)): wet_beroepstermijn_weken
+      else: default_termijn_beroep_weken)'
+- dtype: Judgment
+  kind: derived
+  name: direct_beroep
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: (wet_voorbereidingsprocedure == "UITGEBREID")
+- dtype: Text
+  kind: derived
+  name: reden_direct_beroep
+  source: awb/beroep, article 8:1
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (wet_voorbereidingsprocedure == "UITGEBREID"): "besluit is voorbereid
+      met uitgebreide procedure")'

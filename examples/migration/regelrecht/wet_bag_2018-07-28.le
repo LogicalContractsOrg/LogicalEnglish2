@@ -1,0 +1,54 @@
+% wet_bag — a twin of the RegelRecht law wet_bag (valid from 2018-07-28; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the verblijfsobject gebruiksdoel is *a text*; scenario element.
+    the verblijfsobject oppervlakte is *a number*; scenario element.
+    the verblijfsobject status is *a text*; scenario element.
+    the gebruiksdoel is *a text*.
+    the oppervlakte is *a number*.
+    the wet bag status is *a text*.
+    the case is woonfunctie.
+
+the knowledge base rr_wet_bag includes:
+
+
+% Bepalen BAG gegevens — rr:wet_bag
+the text of "wet_bag, article 1" is at "sources/rr/wet_bag.yaml".
+
+rule gebruiksdoel with provenance "wet_bag, article 1":
+the gebruiksdoel is a text if
+    the calculation date is a date D
+    and 2018-07-28 <= D
+    and the verblijfsobject gebruiksdoel is the text.
+
+rule oppervlakte with provenance "wet_bag, article 1":
+the oppervlakte is a number if
+    the calculation date is a date D
+    and 2018-07-28 <= D
+    and the verblijfsobject oppervlakte is the number.
+
+rule wet_bag_status with provenance "wet_bag, article 1":
+the wet bag status is a text if
+    the calculation date is a date D
+    and 2018-07-28 <= D
+    and the verblijfsobject status is the text.
+
+rule is_woonfunctie with provenance "wet_bag, article 1":
+the case is woonfunctie if
+    the calculation date is a date D
+    and 2018-07-28 <= D
+    and the verblijfsobject gebruiksdoel is a text
+    and the text is equal to "woonfunctie".
+
