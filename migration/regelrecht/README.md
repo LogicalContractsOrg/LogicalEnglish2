@@ -15,7 +15,7 @@ and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
 | 0. By hand, both ways, on one law | **Done.** BW 5:42 (boundary planting) with the Amsterdam ordinance that fills its open term: the LE twin passes its 21 scenarios; the twin written back by hand as RegelRecht YAML passes 21 of 21 on RegelRecht's engine; the original law passes 21 of 21 too. |
 | 1. Oracle and readers | **Done, first cut.** The engine builds without root (`fetch_oracle.sh`). `rr_reader.pl` reads all 110 law files of the pinned corpus. `rr_gherkin.pl` reads all 117 `.feature` files (253 scenarios). `gate.pl` runs 74 features: 92 expectations the same, 9 different, 135 engine errors, 682 not run (they need data tables). |
 | 2. Twins written by a program | **Not started.** The only twin is the hand-written one of step 0. |
-| 3. LE → RegelRecht (`rr_export.pl`) | **Works on two families of programs.** The step-0 twin: 21 of 21 on the engine. The RuleSpec twins (Axiom's US rules, never RegelRecht): **27 of 41 export, and on RegelRecht's engine 189 of their 205 expected values are the same, 0 different**. The 16 errors: 13 in `ctc/us_statutes_26_24_h` (a sentence about a second thing, the taxpayer, is an input the `.feature` does not pass: "Variable not found"), 2 scenarios that ask for a constant directly, 1 in the miniature (its `.feature` gives `earned_income` twice). The 14 refused: 10 use template shapes not written yet (the SNAP COLA tables `… for *a household size* …` and other templates of three places, a relation that a rule concludes), 1 a disjunction that gives the value beyond 16 cases, and 3 take longer than the batch's 20 seconds (`ssi/…1382_e_1`, `snap/…2015_f`, `eitc/…32_c_2`: to look at). Shapes written: `the W of *a s* is *a v*`, `the W is *a v*` (a parameter, or a definition when the program states it as a fact), one-thing sentences (booleans), an `or` that gives the value (one `IF` case per branch, up to 16), a negated guard of an `otherwise` nested in a condition (`NOT` of its tests; its own variables, the rule's value among them, are local to it), `X = E` on a known `X` (a test), **relations as `FOREACH`** (`*a person* is a member of *a household*`: an array parameter, one record per member with the member's facts as fields; `the count of each …` and `the sum of each …` → `FOREACH` with `as: item`, a `filter` from the conditions about the member and `combine: ADD`), `otherwise`, `or`, `not`, comparisons, arithmetic, `floor`/`ceiling`, minimum and maximum, the calculation date. In the scenarios an array parameter is a JSON cell (`| a_member_of | [{"…": true}] |`): `rr_oracle` reads it, but RegelRecht's own BDD grammar may want a data table instead (to check). `examples/regulatory`: 0 of 199. |
+| 3. LE → RegelRecht (`rr_export.pl`) | **Works on two families of programs.** The step-0 twin: 21 of 21 on the engine. **The 41 RuleSpec twins (Axiom's US rules: SNAP, SSI, CTC, EITC, Medicaid; never RegelRecht): 41 of 41 export, and on RegelRecht's engine all 793 of their expected values are the same, 0 different, 0 errors** (`batch_export.pl`, 8 December 2026, evening). What is written: values of a thing (`the W of *a s* is *a v*`) and with no subject (a parameter, a definition when the program states it, an output when a query asks for it); one-place sentences of any shape (booleans); relations (an array parameter of records, either orientation) and `count`/`sum` over them (`FOREACH` with `filter` and `combine: ADD`), derived relations (their base relation, filtered) and what rules derive about a member (inlined inside the `FOREACH` as conditions or as a nested `IF`); tables of any other shape (keyed or dated facts, or rules with a key: unfolded into `IF` cases, up to 64 rows, never recursive); `otherwise` (also nested, its guards as `NOT`), `or` (one case per branch, recursively, up to 64), `not`, comparisons, arithmetic, `A - B = 0`, `floor`/`ceiling`, minimum and maximum, the calculation date. A scenario about several things takes the thing with most facts as its subject. The YAML is written at one space a level, with simple comparisons in flow style, to stay under the engine's 1 MB limit (Medicaid: 794 KB). Refused: a query about a template read as a table (`the W for *a thing* is *a value*`, e.g. `examples/regulatory/otherwise_table.le`). In the scenarios an array parameter is a JSON cell (`rr_oracle` reads it; RegelRecht's own BDD runner may want a data table: to check). |
 | 4. Logisch Nederlands (Dutch LE) | **Not started.** |
 | 5. File ▸ Open and Export, user guide, reviews, video | **Export registered**: `le_importers.pl` has `exporter(regelrecht, …)` and `export_check(regelrecht, …)`, so File ▸ Export offers RegelRecht and refuses with the reasons (`le_import`'s tests pass). Not done: File ▸ Open (needs step 2), the user guide and its `nav.json` entry, the gallery row, the reviews, the video. |
 
@@ -82,18 +82,19 @@ and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
    errors and the 9 differences of `gate.pl`. Some come from
    `Given law … is loaded` laws that the CLI resolves only through
    `extra_laws`, and some from open terms.
-2. **The 14 refused RuleSpec twins and the 16 errors, then other programs.**
-   Run `swipl -g "consult(batch_export), batch('examples/migration/rulespec'), halt."`
-   (27 of 41 now, 189 the same, 0 different, 16 errors). In order:
-   - the SNAP COLA tables (6 twins): a value by household size, `the W for
-     *a number* is *an amount*`, which becomes a RegelRecht `definitions`
-     table or an `IF` on the size;
-   - the 3 time-outs: profile `export_file/3` on each;
-   - a sentence about a second thing: pass it in the `.feature` (CTC 13 errors);
-   - the miniature's duplicate `earned_income`;
-   - then whether RegelRecht's BDD runner takes an array parameter as a JSON
-     cell, and the plan's other candidates (FEMA, an OpenFisca-France
-     allowance, a LOMO program).
+2. **Other programs, and the remaining shapes.** The RuleSpec family is done
+   (41 of 41, 793 of 793). Next:
+   - `the W for *a thing* is *a value*` (a value template with `for`, not
+     `of`): read it as a value of the thing when rules conclude it with a free
+     thing, as a table otherwise;
+   - the plan's other candidates (FEMA, an OpenFisca-France allowance, a LOMO
+     program) and the other twin folders (`batch_export.pl` on
+     `examples/migration/catala`, `…/openfisca` if present);
+   - check that RegelRecht's own BDD runner takes an array parameter as a JSON
+     cell, or write it as a `Given the following "…" data` table;
+   - size: the Medicaid law is 794 KB of the 1 MB the engine accepts; a
+     larger program would need its derived member facts written once (an
+     output per member is not possible in RegelRecht) or split into laws.
 3. **The exporter's structure.** It writes one article now. It should write
    one article per LE `section`, the article's `text` from the quoted
    source, and `legal_basis` from the trailers (`as stated in … at …`). It

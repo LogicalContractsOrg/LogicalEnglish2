@@ -80,6 +80,7 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     forall(( member(rule(H, B, _), Items), functor(H, F, _), kind_(F, table) ), assertz(table_rule_(H, B))),
     findall(H-B, ( member(rule(H, B, _), Items), \+ ( functor(H, F, _), template_kind(F, Templates, table) ) ), Rules),
     findall(Sc, ( member(Sc, Items), Sc = scenario(_, _, _) ), Scenarios),
+    retractall(rr_query_(_)), forall(member(query(_, QG0), Items), assertz(rr_query_(QG0))),
     findall(F, ( member(H-_, Rules), functor(H, F, _) ), Fs0), list_to_set(Fs0, Outputs0),
     %  what rules conclude about a member (read inside a FOREACH) is inlined there, not an output
     findall(F, ( member(F, Outputs0), ( template_kind(F, Templates, relation) ; member_read(F, Rules) ) ), MemberOuts),
@@ -127,7 +128,7 @@ step(Name, G) :-
     ;   call(G)
     ).
 
-:- thread_local kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2, rel_orient_/2.
+:- thread_local rr_query_/1, kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2, rel_orient_/2.
 
 %   A template about the members of a relation: used on the aggregated thing
 %   of a count or sum, or stated in a scenario about a member.
@@ -178,9 +179,12 @@ refusals(Templates, Rules, Scenarios, Problems) :-
     findall(problem(scenarios, "no scenario whose answers can become RegelRecht tests"),
             ( Scenarios \== none, \+ ( member(scenario(_, Ss, _), Scenarios), member(expects(_, [_|_], _), Ss) ) ), P3),
     P4 = [],                       % several things: the scenario's subject is the one with most facts (main_subject/3)
+    findall(problem(F, "a query about a template that is read as a table (`the W for *a thing* is *a value*`): not an output yet"),
+            ( rr_query_(G), compound(G), functor(G, F, _), template_kind(F, Templates, table) ), P6s),
+    sort(P6s, P6),
     findall(problem(F, "a rule about a particular thing"),
             ( member(H-_, Rules), H =.. [F, S, _], nonvar(S) ), P5),
-    append([P1, P2, P3, P4, P5], Problems).
+    append([P1, P2, P3, P4, P5, P6], Problems).
 
 %   template_kind(+F, +Templates, -Kind): value2 `the W of *a s* is *a v*`,
 %   value1 `the W is *a v*` (no subject), sentence `*a s* is W` (one place).
@@ -351,7 +355,12 @@ tidy_value(P, foreach(C, F, B), foreach(C, F1, B1)) :- !,
     tidy_value(P, B, B1).
 tidy_value(P, op(Op, Es), op(Op, Es1)) :- \+ memberchk(Op, ['AND', 'OR', 'NOT']), !,
     maplist(tidy_value(P), Es, Es1).
+tidy_value(P, if(Cs, D), if(Cs1, D1)) :- !,
+    maplist(tidy_case(P), Cs, Cs1), tidy_value(P, D, D1).
 tidy_value(_, E, E).
+
+tidy_case(P, W-T, W1-T1) :-
+    present_tidy(W, P, W2, P1), ( W2 == lit(true) -> W1 = lit(true) ; W1 = W2 ), tidy_value(P1, T, T1).
 
 tidy_conj(C, Acc-P, [C1|Acc]-P1) :- present_tidy(C, P, C1, P1).
 tidy_inner(P, C, C1) :- present_tidy(C, P, C1, _).
@@ -581,7 +590,11 @@ foreach_expr(Subj, V, Goal, Agg, Bs, foreach(ref(Coll), Filter, Body)) :-
     ),
     (   Agg == count, M == V -> Body = lit(1), Rest1 = Rest
     ;   Agg == sum, select(VG, Rest, Rest1), VG =.. [VF, M2, X], M2 == M, X == V
-    ->  rr_name(VF, VN), atom_concat('item.', VN, IR), Body = ref(IR)
+    ->  (   rule_(VH, _), functor(VH, VF, 2)           % a value that rules derive about the member
+        ->  derived_item_value(VF, Body0),             % a member without it adds nothing to the sum
+            ( Body0 = if(Cs0, lit(null)) -> Body = if(Cs0, lit(0)) ; Body = Body0 )
+        ;   rr_name(VF, VN), atom_concat('item.', VN, IR), Body = ref(IR)
+        )
     ;   throw(error(rr_unsupported("an aggregate whose value is not a value of the member"), _))
     ),
     partition(mentions(M), Rest1, MemberGoals, Others),
@@ -630,6 +643,14 @@ derived_relation(F, M, S, Base, Conds) :-
 derived_relation(_, _, _, _, _) :-
     throw(error(rr_unsupported("a relation concluded by more than one rule"), _)).
 
+%   derived_item_value(+F, -Expr): the rules of the value F about one member,
+%   as an IF expression on `$item`.
+derived_item_value(F, E) :-
+    findall(Cs, ( rule_(H0, B0), functor(H0, F, 2), copy_term(H0-B0, H-B), rule_case(H, B, Cs) ), Css),
+    append(Css, Cases0),
+    path_tidy(Cases0, [], Cases, Default),
+    itemize(if(Cases, Default), E).
+
 derived_item_cond(F, W) :-
     findall(Cs, ( rule_(H0, B0), functor(H0, F, 1), copy_term(H0-B0, H-B), rule_case(H, B, Cs) ), Css),
     append(Css, Cases),
@@ -641,6 +662,9 @@ itemize(cmp('EQUALS', ref(N), lit(B)), W) :-          % a derived sentence insid
     kind_(F, sentence), rr_name(F, N), rule_(H0, _), functor(H0, F, 1), !,
     derived_item_cond(F, W0),
     ( B == false -> W = op('NOT', [W0]) ; W = W0 ).
+itemize(ref(N), E) :-                                   % a derived value inside: inlined too
+    kind_(F, value2), rr_name(F, N), rule_(H0, _), functor(H0, F, 2), !,
+    derived_item_value(F, E).
 itemize(ref(N), ref(R)) :- !,
     (   kind_(F, K), memberchk(K, [value2, sentence]), rr_name(F, N) -> atom_concat('item.', N, R) ; R = N ).
 itemize(T, T) :- \+ compound(T), !.
@@ -726,6 +750,7 @@ write_value(ref(N), _) :- !, format(" $~w~n", [N]).
 write_value(E, I0) :- I is I0, nl, write_expr(E, I).
 
 write_expr(lit(true), I) :- !, ind(I), format("operation: EQUALS~n"), ind(I), format("subject: 1~n"), ind(I), format("value: 1~n").
+write_expr(E, I) :- flow(E, Text), !, ind(I), format("~s~n", [Text]).   % one line: RegelRecht's 1 MB limit
 write_expr(cmp(Op, S, V), I) :- !,
     ind(I), format("operation: ~w~n", [Op]),
     ind(I), format("subject:"), write_value(S, I + 2),
@@ -740,6 +765,7 @@ write_expr(op(Op, Es), I) :- !,
     ind(I), format("operation: ~w~n", [Op]), ind(I), format("values:~n"),
     I2 is I + 2, I4 is I + 4,
     forall(member(E, Es), ( ind(I2), format("-"), write_value(E, I4) )).
+write_expr(if(Cs, D), I) :- !, write_if(Cs, D, I).
 write_expr(round(Op, E), I) :- !,
     ind(I), format("operation: ~w~n", [Op]),
     ind(I), format("precision: 0~n"),
@@ -763,6 +789,17 @@ write_expr(lit(V), I) :- !, ind(I), scalar(V), nl.
 write_expr(E, _) :-                       % never write_value again: that loops
     format(string(M), "a value the writer cannot write: ~q", [E]),
     throw(error(rr_unsupported(M), _)).
+
+%   flow(+Expr, -Text): a comparison of simple values (or its NOT) in YAML flow style.
+flow(cmp(Op, S, V), T) :-
+    flow_value(S, TS), flow_value(V, TV), !,
+    format(string(T), "{operation: ~w, subject: ~s, value: ~s}", [Op, TS, TV]).
+flow(op('NOT', [E]), T) :-
+    flow(E, TE), !,
+    format(string(T), "{operation: NOT, value: ~s}", [TE]).
+
+flow_value(ref(N), T) :- !, format(string(T), "$~w", [N]).
+flow_value(lit(V), T) :- with_output_to(string(T), scalar(V)).
 
 scalar(null) :- !, format("null").
 scalar(true) :- !, format("true").
