@@ -137,7 +137,8 @@ export_ponens(KB, Options, Result) :-
     ->  Result = refused(Problems)
     ;   with_output_to(string(Text), json_write_dict(current_output, Policies, [width(100)])),
         length(Policies, N),
-        format(string(Note), "~w policies, ready for: ponens trace check TRACE.json --policy-file policies.json", [N]),
+        ( N =:= 1 -> W = policy ; W = policies ),
+        format(string(Note), "~w ~w, ready for: ponens trace check TRACE.json --policy-file policies.json", [N, W]),
         Result = exported('policies.json', Text, [Note], [])
     ).
 

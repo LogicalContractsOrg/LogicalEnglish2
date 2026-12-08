@@ -223,8 +223,15 @@ twin_text(Pack, Policies, Traces, twin(Text, Ledger)) :-
     header(Pack, Policies, NT, Header),
     recording_laws(Laws0),
     atomic_list_concat([PolicyText, ScenText], '\n', Used),
-    used_laws(Laws0, Used, Laws),
-    atomic_list_concat([Laws, Used], '\n', Used2),
+    (   Traces == []
+    ->  %  no scenario: keep what a scenario written by hand will need, the
+        %  recording laws of the fluents the policies read, and the event
+        %  `the session ends`
+        fluent_laws(Laws0, PolicyText, Laws),
+        atomic_list_concat([Laws, Used, 'the session ends.'], '\n', Used2)
+    ;   used_laws(Laws0, Used, Laws),
+        atomic_list_concat([Laws, Used], '\n', Used2)
+    ),
     declarations(Used2, Decls),
     pack_kb_name(Pack, KB),
     readable_ids(Laws, Laws1),
@@ -292,6 +299,8 @@ word_char(C) :- char_type(C, alnum) ; C == '_'.
 pack_kb_name(Pack, KB) :-
     atomic_list_concat(Ws, '-', Pack), atomic_list_concat(Ws, ' ', KB).
 
+%   With no trace, room for a scenario of 48 steps written by hand.
+max_time([], 100) :- !.
 max_time(Traces, T) :-
     findall(N, ( member(trace(_, _, R, _), Traces), length(R.actions, N) ), Ns),
     ( Ns == [] -> M = 0 ; max_list(Ns, M) ),
@@ -457,6 +466,28 @@ used_laws(All, Used, Laws) :-
 law_used(_, B) :- sub_atom(B, 0, _, _, '%'), !.
 law_used(Used, B) :-
     law_probe(B, P), sub_atom(Used, _, _, _, P).
+
+%   With no scenario: the recording laws whose fluent the policies read.
+fluent_laws(All, PolicyText, Laws) :-
+    atomic_list_concat(Blocks, '\n\n', All),
+    include(fluent_used(PolicyText), Blocks, Kept),
+    atomic_list_concat(Kept, '\n\n', Laws0),
+    atom_concat(Laws0, '\n', Laws).
+
+fluent_used(_, B) :- sub_atom(B, 0, _, _, '%'), !.
+fluent_used(Text, B) :-
+    sub_atom(B, T, _, 0, Then), sub_atom(B, T, 5, _, 'then '), !,
+    fluent_probe(Then, P), sub_atom(Text, _, _, _, P).
+
+fluent_probe(Then, P) :-
+    member(P0-P, [ 'artifact the artifact was a the kind'-' artifact at ', 'was a the kind'-' was a ',
+                   'the trace has shown'-'the trace has shown', 'has shown the sign'-' has shown "',
+                   'is in the chain of'-' is in the chain of ', 'shares a target with'-' shares a target with ',
+                   'has ended'-' has ended', 'had the value as'-' had ',
+                   'was made by step'-' was made by step', 'used artifact'-' used artifact ',
+                   'derived from'-' derived from ', 'was a verification goal for'-' was a verification goal for',
+                   'was edited'-' was edited', 'was declared as modified'-' was declared as modified' ]),
+    sub_atom(Then, _, _, _, P0), !.
 
 law_probe(B, P) :-
     member(P0-P, [ 'artifact an artifact is a a kind'-' artifact from ', 'is a a kind'-' is a ', 'shows a sign'-' shows "', 'in its chain'-' in its chain',

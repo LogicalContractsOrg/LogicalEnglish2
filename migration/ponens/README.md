@@ -151,19 +151,29 @@ published one.
 
 Known defects (8 December 2026):
 
+- With **Write anyway, with residues**, LE2's generic partial export leaves
+  out every law that uses the same breach template as a refused law, so the
+  file is usually empty; and it announces comments that a JSON file cannot
+  hold.
+- A document with no scenario gets an unused-template warning for
+  `the session ends`, which it declares for a scenario written by hand.
+
+Fixed on 8 December 2026 (tests `no_trace_twin_is_ready_for_a_scenario` and
+`unreadable_law_is_not_dropped`):
+
 - A document with no scenario (a policy opened without a trace, or a trace
-  that could not be read) lacks the law `when step S1 ends then step S1 has
-  ended.`, the event `the session ends`, and a usable maximum time (it gets 4):
-  `used_laws/3` keeps a recording law only when a scenario uses its event. A
-  scenario typed by hand then gives a breach of every `P(…)` policy.
-- The writer leaves out, without a problem, a law with a condition it does not
-  recognise (a comparison such as `S1 > 2`, a named condition that no rule
-  defines): `policy/5` fails inside `terms_policies/3`'s `findall`. Only a
-  policy with more than one law is refused.
-- With **Write anyway, with residues**, the refused laws are announced as
-  comments at the end of the file, but JSON has no comments and the file is
-  only the list of the other policies.
-- The export's note says "1 policies".
+  that could not be read) lacked the law `when step S1 ends then step S1 has
+  ended.`, the event `the session ends` and a usable maximum time, because
+  `used_laws/3` keeps a recording law only when a scenario uses its event; a
+  scenario typed by hand then broke every `P(…)` policy. With no trace,
+  `twin_text/4` now keeps the recording laws whose fluent the policies read
+  (`fluent_laws/3`), declares `the session ends`, and sets the maximum time to
+  100. Twins with traces are unchanged.
+- The writer dropped, without a problem, a law with a condition it does not
+  recognise (`policy/5` failed inside `terms_policies/3`'s `findall`). Such a
+  law is now a policy with an empty formula, which the export refuses at the
+  law's line.
+- The export's note said "1 policies".
 
 ## Licences
 
@@ -195,4 +205,8 @@ keeps the same `LICENSE` in its `sources/`.
 - 5 December 2026: the rules name their steps `S1`, `S2`, `S3` (and `K`, `F`,
   `X`…) rather than with phrases; twins republished and the gate run again,
   with the same result.
-- 8 December 2026: the miniature of the user guide; this README reorganised.
+- 8 December 2026: the miniature of the user guide; this README reorganised;
+  a document with no scenario made runnable, and the export's silent drop
+  turned into a refusal (12 tests pass; `ponens_defaults` and the miniature
+  rebuild byte-identical, and all 14 published twins write back the same
+  formulas as the gate's last run).

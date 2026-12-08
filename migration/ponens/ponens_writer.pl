@@ -70,7 +70,14 @@ terms_policies(Terms, Text, Policies) :-
     comments(Text, Meta),
     findall(Id-Law, law(Terms, Id, Law), Laws0),
     group_laws(Laws0, Groups),
-    findall(P, ( member(Id-Ls, Groups), policy(Terms, Meta, Id, Ls, P) ), Policies).
+    %   a law whose conditions cannot be read as a formula is a policy with
+    %   no formula, which the export refuses at the law's lines
+    findall(P, ( member(Id-Ls, Groups),
+                 (   policy(Terms, Meta, Id, Ls, P) -> true
+                 ;   P = _{policy_id: Id, name: Id, severity: error, scope: "trace",
+                           kind: "trace_invariant", formula: '', description: ''}
+                 ) ),
+            Policies).
 
 %   The program in LPS's internal form, as terms.
 lps_terms(File, Terms) :-

@@ -75,6 +75,16 @@ test(oracle_field_is_part_of_the_formula) :-
     effective_formula(P, F),
     F == '(G(Formalize → F(Verify))) ∧ G(Verify → (produced_by(codelogician) ∨ oracle_type(codelogician)))'.
 
+%   A twin with no trace is ready for a scenario written by hand: the law
+%   that records the end of a step, the event `the session ends`, room in
+%   time (8 December 2026: all three were left out).
+test(no_trace_twin_is_ready_for_a_scenario, [nondet]) :-
+    policy("approval_before_deploy", "G(Deploy → P UserApproval)", P),
+    twin_text(t, [P], [], twin(Text, _)),
+    sub_atom(Text, _, _, _, 'when step S1 ends\nthen step S1 has ended.'),
+    sub_atom(Text, _, _, _, 'the session ends; known as session_ends.'),
+    sub_atom(Text, _, _, _, 'the maximum time is 100.').
+
 :- end_tests(ponens_twin).
 
 :- begin_tests(ponens_way_back).
@@ -109,5 +119,19 @@ le2 :-
     (   current_predicate(le_lps:le_lps_file/4) -> true
     ;   use_module(le2(le_kbs)), use_module(le2(le_lps))
     ).
+
+%   A law the writer cannot read as a formula is a policy with no formula
+%   (which the export refuses at its line), not a policy left out.
+test(unreadable_law_is_not_dropped, [setup(le2)]) :-
+    policy("approval_before_deploy", "G(Deploy → P UserApproval)", P),
+    twin_text(t, [P], [], twin(Text0, _)),
+    atom_concat(Text0, '\nwhen step S1 ends\n    and step S1 was a Deploy\n    and S1 > 2\nthen the policy late_deploy is broken at step S1.\n', Text),
+    tmp_file_stream(text, File, S), close(S),
+    atom_concat(File, '.le', LE),
+    setup_call_cleanup(open(LE, write, O, [encoding(utf8)]), write(O, Text), close(O)),
+    twin_policies(LE, Back),
+    delete_file(LE),
+    member(B, Back), atom_string(B.policy_id, "late_deploy"), !,
+    B.formula == ''.
 
 :- end_tests(ponens_way_back).
