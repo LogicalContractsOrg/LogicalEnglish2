@@ -22,14 +22,14 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:alcoholwet/vergunning#leeftijd_leidinggevende | input | encoded | input -> a fact the scenario states | rs_leeftijd_leidinggevende |  |
+| rr:alcoholwet/vergunning#heeft_bemoeienis_bedrijfsvoering | input | encoded | input -> a fact the scenario states | rs_heeft_bemoeienis_bedrijfsvoering |  |
+| rr:alcoholwet/vergunning#is_ingeschreven_svh_register | input | encoded | input -> a fact the scenario states | rs_is_ingeschreven_svh_register |  |
 | rr:alcoholwet/vergunning#is_onder_curatele | input | encoded | input -> a fact the scenario states | rs_is_onder_curatele |  |
 | rr:alcoholwet/vergunning#is_van_slecht_levensgedrag | input | encoded | input -> a fact the scenario states | rs_is_van_slecht_levensgedrag |  |
-| rr:alcoholwet/vergunning#is_ingeschreven_svh_register | input | encoded | input -> a fact the scenario states | rs_is_ingeschreven_svh_register |  |
-| rr:alcoholwet/vergunning#heeft_bemoeienis_bedrijfsvoering | input | encoded | input -> a fact the scenario states | rs_heeft_bemoeienis_bedrijfsvoering |  |
+| rr:alcoholwet/vergunning#leeftijd_leidinggevende | input | encoded | input -> a fact the scenario states | rs_leeftijd_leidinggevende |  |
 | rr:alcoholwet/vergunning#schriftelijke_verklaring_bevestigd | input | encoded | input -> a fact the scenario states | rs_schriftelijke_verklaring_bevestigd |  |
-| rr:alcoholwet/vergunning#vloeroppervlakte | input | encoded | input -> a fact the scenario states | rs_vloeroppervlakte |  |
 | rr:alcoholwet/vergunning#type_bedrijf | input | encoded | input -> a fact the scenario states | rs_type_bedrijf |  |
+| rr:alcoholwet/vergunning#vloeroppervlakte | input | encoded | input -> a fact the scenario states | rs_vloeroppervlakte |  |
 | rr:alcoholwet/vergunning#minimale_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimale_leeftijd |  |
 | rr:alcoholwet/vergunning#minimale_vloeroppervlakte_horeca | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimale_vloeroppervlakte_horeca |  |
 | rr:alcoholwet/vergunning#minimale_vloeroppervlakte_slijterij | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimale_vloeroppervlakte_slijterij |  |

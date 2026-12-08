@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 6 |
+| encoded | 5 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 6 |
+| **total** | 5 |
 
 Fidelity: **20 of 20** source test expectation(s) reproduced (100%).
 
@@ -22,7 +22,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:zvw/werkgeversbijdrage#loonheffingennummer | input | encoded | input -> a fact the scenario states | rs_loonheffingennummer |  |
 | rr:zvw/werkgeversbijdrage#bruto_loon | input | encoded | input -> a fact the scenario states | rs_bruto_loon |  |
 | rr:zvw/werkgeversbijdrage#maximum_bijdrage_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_maximum_bijdrage_inkomen |  |
 | rr:zvw/werkgeversbijdrage#zvw_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_percentage |  |

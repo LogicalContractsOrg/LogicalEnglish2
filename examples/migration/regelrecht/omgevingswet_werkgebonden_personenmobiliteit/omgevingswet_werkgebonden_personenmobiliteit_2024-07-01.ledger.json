@@ -1,0 +1,94 @@
+{
+  "counts": {"approximated":0,"encoded":6,"residue":0},
+  "entries": [
+    {
+      "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#aantal_werknemers",
+      "in_program":"rs_aantal_werknemers",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#verstrekt_mobiliteitsvergoeding",
+      "in_program":"rs_verstrekt_mobiliteitsvergoeding",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#werknemers_drempel",
+      "in_program":"rs_werknemers_drempel",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#voldoet_aan_voorwaarden",
+      "in_program":"rs_voldoet_aan_voorwaarden",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#rapportageverplichting",
+      "in_program":"rs_rapportageverplichting",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#aantal_werknemers",
+      "in_program":"rs_aantal_werknemers",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":4,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_rapportageverplichting",
+	"result":"pass",
+	"scenario":"Organisatie_met_100_werknemers_is_verplicht_te_rapporteren"
+      },
+      {
+	"detail":"",
+	"query":"q_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Organisatie_met_100_werknemers_is_verplicht_te_rapporteren"
+      },
+      {
+	"detail":"",
+	"query":"q_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Organisatie_met_99_werknemers_is_niet_verplicht_te_rapporteren"
+      },
+      {
+	"detail":"",
+	"query":"q_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Organisatie_zonder_mobiliteitsvergoeding_hoeft_niet_te_rapporteren"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/omgevingswet/werkgebonden_personenmobiliteit.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_omgevingswet_werkgebonden_personenmobiliteit",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":0,
+  "source_tests":3
+}

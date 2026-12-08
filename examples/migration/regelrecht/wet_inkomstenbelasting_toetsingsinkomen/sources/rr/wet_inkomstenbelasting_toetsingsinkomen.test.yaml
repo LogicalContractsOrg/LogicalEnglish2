@@ -1,0 +1,133 @@
+- input:
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.beleggingen: 5000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.eigen_woning: -120000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.loon_uit_dienstbetrekking: 4800000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.onroerend_goed: 15000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_beleggingen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_eigen_woning: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_onroerend_goed: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_schulden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_spaargeld: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_winst_uit_onderneming: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partnerschap_type: GEEN
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.reguliere_voordelen: 300000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.resultaat_overige_werkzaamheden: 500000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.schulden: 4000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.spaargeld: 10000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.vervreemdingsvoordelen: 200000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.winst_uit_onderneming: 1200000
+  name: Berekening inkomstenbelasting voor alleenstaande met inkomen uit verschillende
+    boxen
+  output:
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box1_inkomen: 6380000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box2_inkomen: 500000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box3_inkomen: 1213626
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.beleggingen: 2000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.eigen_woning: -50000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.onroerend_goed: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_beleggingen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_eigen_woning: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_onroerend_goed: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_schulden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_spaargeld: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_winst_uit_onderneming: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partnerschap_type: GEEN
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.schulden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.spaargeld: 8000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.uitkeringen_en_pensioenen: 2300000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.winst_uit_onderneming: 0
+  name: Berekening inkomstenbelasting voor gepensioneerde met AOW
+  output:
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box1_inkomen: 2250000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box2_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box3_inkomen: 253626
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.beleggingen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.eigen_woning: -90000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.loon_uit_dienstbetrekking: 3000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.onroerend_goed: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_beleggingen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_eigen_woning: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_onroerend_goed: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_schulden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_spaargeld: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_winst_uit_onderneming: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partnerschap_type: GEEN
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.schulden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.spaargeld: 2000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.winst_uit_onderneming: 0
+  name: Berekening inkomstenbelasting voor werkende ouder met heffingskortingen
+  output:
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box1_inkomen: 2910000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box2_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box3_inkomen: 0
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.beleggingen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.eigen_woning: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.loon_uit_dienstbetrekking: 3000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.onroerend_goed: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_beleggingen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_bsn: 999993654
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_buitenlands_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_eigen_woning: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_loon_uit_dienstbetrekking: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_onroerend_goed: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_schulden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_spaargeld: 20000000
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partner_winst_uit_onderneming: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.partnerschap_type: HUWELIJK
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.reguliere_voordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.resultaat_overige_werkzaamheden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.schulden: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.spaargeld: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.uitkeringen_en_pensioenen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.vervreemdingsvoordelen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#input.winst_uit_onderneming: 0
+  name: Berekening box 3 partnerinkomen zonder dubbele heffingsvrije voet
+  output:
+    rr:wet_inkomstenbelasting/toetsingsinkomen#box3_inkomen: 0
+    rr:wet_inkomstenbelasting/toetsingsinkomen#partner_box3_inkomen: 1348000
+  period:
+    start: 2025-03-01

@@ -1,0 +1,159 @@
+% algemene_ouderdomswet_gegevens — a twin of the RegelRecht law algemene_ouderdomswet_gegevens (valid from 2020-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the pensioengegevens pensioenleeftijd is *a number*; scenario element.
+    the pensioenleeftijd 2013 is *a number*.
+    the pensioenleeftijd 2014 is *a number*.
+    the pensioenleeftijd 2015 is *a number*.
+    the pensioenleeftijd 2016 is *a number*.
+    the pensioenleeftijd 2017 is *a number*.
+    the pensioenleeftijd 2018 is *a number*.
+    the pensioenleeftijd 2019 is *a number*.
+    the pensioenleeftijd 2020 is *a number*.
+    the pensioenleeftijd 2021 is *a number*.
+    the pensioenleeftijd 2022 is *a number*.
+    the pensioenleeftijd 2023 is *a number*.
+    the pensioenleeftijd 2024 is *a number*.
+    the pensioenleeftijd voor 2013 is *a number*.
+    the pensioenleeftijd is *a number*.
+
+the knowledge base rr_algemene_ouderdomswet_gegevens includes:
+
+
+% Algemene Ouderdomswet Gegevens — rr:algemene_ouderdomswet_gegevens
+the text of "algemene_ouderdomswet_gegevens, article 7a" is at "sources/rr/algemene_ouderdomswet_gegevens.yaml".
+
+rule pensioenleeftijd_2013 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2013 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 65.
+
+rule pensioenleeftijd_2014 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2014 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 65.
+
+rule pensioenleeftijd_2015 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2015 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 65.
+
+rule pensioenleeftijd_2016 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2016 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 65.
+
+rule pensioenleeftijd_2017 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2017 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 65.
+
+rule pensioenleeftijd_2018 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2018 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 66.
+
+rule pensioenleeftijd_2019 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2019 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 66.
+
+rule pensioenleeftijd_2020 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2020 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 66.
+
+rule pensioenleeftijd_2021 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2021 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 66.
+
+rule pensioenleeftijd_2022 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2022 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 66.
+
+rule pensioenleeftijd_2023 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2023 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 66.
+
+rule pensioenleeftijd_2024 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd 2024 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 67.
+
+rule pensioenleeftijd_voor_2013 with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the pensioenleeftijd voor 2013 is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and N = 65.
+
+% RESIDUE r1 BEGIN: rr:algemene_ouderdomswet_gegevens#pensioenleeftijd
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function year_of, which has no counterpart in this translation.
+% Conclude: the pensioenleeftijd is *a number*.
+%   RuleSpec:
+%   | dtype: Decimal
+%   | kind: derived
+%   | name: pensioenleeftijd
+%   | source: algemene_ouderdomswet_gegevens, article 7a
+%   | versions:
+%   | - effective_from: 2020-01-01
+%   |   formula: '(if (year_of(period_start) < 2013): pensioenleeftijd_voor_2013 elif (year_of(period_start)
+%   |     == 2013): pensioenleeftijd_2013 elif (year_of(period_start) == 2014): pensioenleeftijd_2014
+%   |     elif (year_of(period_start) == 2015): pensioenleeftijd_2015 elif (year_of(period_start)
+%   |     == 2016): pensioenleeftijd_2016 elif (year_of(period_start) == 2017): pensioenleeftijd_2017
+%   |     elif (year_of(period_start) == 2018): pensioenleeftijd_2018 elif (year_of(period_start)
+%   |     == 2019): pensioenleeftijd_2019 elif (year_of(period_start) == 2020): pensioenleeftijd_2020
+%   |     elif (year_of(period_start) == 2021): pensioenleeftijd_2021 elif (year_of(period_start)
+%   |     == 2022): pensioenleeftijd_2022 elif (year_of(period_start) == 2023): pensioenleeftijd_2023
+%   |     elif (year_of(period_start) == 2024): pensioenleeftijd_2024 else: pensioengegevens_pensioenleeftijd)'
+%   | 
+% RESIDUE r1 END
+
+scenario Pensioengerechtigde_leeftijd_in_2020_volgt_uit_de_tabel_van_lid_1_onder_h_i is, as stated in "sources/rr/algemene_ouderdomswet_gegevens.test.yaml" at case 1:
+    the calculation date is 2020-06-01.
+    the pensioengegevens pensioenleeftijd is 66.
+    % pending — waits for residue r1:
+    % q_pensioenleeftijd expects answers ["the pensioenleeftijd is 66"].
+
+scenario Pensioengerechtigde_leeftijd_in_2024_volgt_uit_de_tabel_van_lid_1_onder_m is, as stated in "sources/rr/algemene_ouderdomswet_gegevens.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    the pensioengegevens pensioenleeftijd is 67.
+    % pending — waits for residue r1:
+    % q_pensioenleeftijd expects answers ["the pensioenleeftijd is 67"].
+
+scenario Pensioengerechtigde_leeftijd_in_2025_volgt_uit_het_register__lid_1_onder_n__untranslatable_ is, as stated in "sources/rr/algemene_ouderdomswet_gegevens.test.yaml" at case 3:
+    the calculation date is 2025-06-01.
+    the pensioengegevens pensioenleeftijd is 67.
+    % pending — waits for residue r1:
+    % q_pensioenleeftijd expects answers ["the pensioenleeftijd is 67"].
+
+query q_pensioenleeftijd is:
+    the pensioenleeftijd is which number.
+

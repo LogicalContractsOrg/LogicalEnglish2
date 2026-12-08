@@ -1,32 +1,32 @@
 format: rulespec/v1
 module:
-  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl).
+  summary: A RegelRecht law and the laws it cites, lowered for the twin builder (migration/regelrecht/rr_twin.pl).
   title: Alcoholwet vergunningseisen nationaal
 rules:
-- dtype: Decimal
+- dtype: Judgment
   kind: input
-  name: leeftijd_leidinggevende
+  name: heeft_bemoeienis_bedrijfsvoering
+- dtype: Judgment
+  kind: input
+  name: is_ingeschreven_svh_register
 - dtype: Judgment
   kind: input
   name: is_onder_curatele
 - dtype: Judgment
   kind: input
   name: is_van_slecht_levensgedrag
-- dtype: Judgment
+- dtype: Decimal
   kind: input
-  name: is_ingeschreven_svh_register
-- dtype: Judgment
-  kind: input
-  name: heeft_bemoeienis_bedrijfsvoering
+  name: leeftijd_leidinggevende
 - dtype: Judgment
   kind: input
   name: schriftelijke_verklaring_bevestigd
-- dtype: Decimal
-  kind: input
-  name: vloeroppervlakte
 - dtype: Text
   kind: input
   name: type_bedrijf
+- dtype: Decimal
+  kind: input
+  name: vloeroppervlakte
 - dtype: Decimal
   kind: derived
   name: minimale_leeftijd

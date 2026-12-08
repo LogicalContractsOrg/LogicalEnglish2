@@ -1,6 +1,5 @@
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 40000
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Werknemer met modaal inkomen - volledige berekening
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 4000000
@@ -9,7 +8,6 @@
     start: 2024-06-01
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 24000
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Werknemer met laag inkomen (minimumloon)
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 2400000
@@ -18,7 +16,6 @@
     start: 2024-06-01
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 100000
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Werknemer met hoog inkomen - aftopping op maximum bijdrage-inkomen
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 7162800
@@ -27,7 +24,6 @@
     start: 2024-06-01
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 71628
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Werknemer met inkomen precies op maximum
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 7162800
@@ -36,7 +32,6 @@
     start: 2024-06-01
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 71627
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Werknemer met inkomen net onder maximum
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 7162700
@@ -45,7 +40,6 @@
     start: 2024-06-01
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 200000
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Werknemer met zeer hoog inkomen - maximale werkgeversbijdrage
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 7162800
@@ -54,7 +48,6 @@
     start: 2024-06-01
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 0
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Werknemer met nul inkomen
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 0
@@ -63,7 +56,6 @@
     start: 2024-06-01
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 20000
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Werknemer parttime - proportioneel inkomen
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 2000000
@@ -72,7 +64,6 @@
     start: 2024-06-01
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 56000
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Directeur-grootaandeelhouder (DGA) met gebruikelijk loon
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 5600000
@@ -81,7 +72,6 @@
     start: 2024-06-01
 - input:
     rr:zvw/werkgeversbijdrage#input.bruto_loon: 45123.45
-    rr:zvw/werkgeversbijdrage#input.loonheffingennummer: 123456789L01
   name: Berekening met decimalen in bruto loon
   output:
     rr:zvw/werkgeversbijdrage#bijdrage_inkomen: 4512345

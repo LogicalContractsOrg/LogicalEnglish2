@@ -1,0 +1,82 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law and the laws it cites, lowered for the twin builder (migration/regelrecht/rr_twin.pl).
+  title: Archiefwet - Openbaarheid archiefbescheiden
+rules:
+- dtype: Date
+  kind: input
+  name: aanmaakdatum
+- dtype: Decimal
+  kind: input
+  name: beperking_termijn_jaren
+- dtype: Text
+  kind: input
+  name: beperking_type
+- dtype: Judgment
+  kind: input
+  name: minister_of_gs_besluit_anders
+- dtype: Judgment
+  kind: input
+  name: ministerraad_besluit_staatsbelang
+- dtype: Date
+  kind: input
+  name: overbrengdatum
+- dtype: Text
+  kind: derived
+  name: beperking_onevenredige_gevolgen
+  source: archiefwet/openbaarheid, article 15
+  versions:
+  - effective_from: 2024-01-01
+    formula: '"ONEVENREDIGE_GEVOLGEN"'
+- dtype: Text
+  kind: derived
+  name: beperking_privacy
+  source: archiefwet/openbaarheid, article 15
+  versions:
+  - effective_from: 2024-01-01
+    formula: '"PRIVACY"'
+- dtype: Text
+  kind: derived
+  name: beperking_staatsbelang
+  source: archiefwet/openbaarheid, article 15
+  versions:
+  - effective_from: 2024-01-01
+    formula: '"STAATSBELANG"'
+- dtype: Decimal
+  kind: derived
+  name: maximale_beperking_jaren
+  source: archiefwet/openbaarheid, article 15
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 75
+- dtype: Judgment
+  kind: derived
+  name: is_openbaar
+  source: archiefwet/openbaarheid, article 15
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((absent(beperking_type)) or ((whole_years(aanmaakdatum, period_start)
+      >= maximale_beperking_jaren) and (not (minister_of_gs_besluit_anders == true))
+      and ((not (beperking_type == beperking_staatsbelang)) or ((beperking_type ==
+      beperking_staatsbelang) and (ministerraad_besluit_staatsbelang == false))))
+      or ((whole_years(overbrengdatum, period_start) >= beperking_termijn_jaren)))
+- dtype: Text
+  kind: derived
+  name: beperking_reden
+  source: archiefwet/openbaarheid, article 15
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (is_openbaar == false): (if (beperking_type == beperking_privacy):
+      "Beperkt vanwege eerbiediging van de persoonlijke levenssfeer" elif (beperking_type
+      == beperking_staatsbelang): "Beperkt vanwege het belang van de Staat of zijn
+      bondgenoten" elif (beperking_type == beperking_onevenredige_gevolgen): "Beperkt
+      om onevenredige bevoordeling of benadeling te voorkomen" else: "Beperkt, reden
+      onbekend"))'
+- dtype: Date
+  kind: derived
+  name: openbaar_vanaf_datum
+  source: archiefwet/openbaarheid, article 15
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (is_openbaar == false): add_months(aanmaakdatum, (maximale_beperking_jaren
+      * 12)))'

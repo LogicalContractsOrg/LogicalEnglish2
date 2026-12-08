@@ -2,8 +2,16 @@
   "counts": {"approximated":0,"encoded":22,"residue":0},
   "entries": [
     {
-      "element":"rr:alcoholwet/vergunning#leeftijd_leidinggevende",
-      "in_program":"rs_leeftijd_leidinggevende",
+      "element":"rr:alcoholwet/vergunning#heeft_bemoeienis_bedrijfsvoering",
+      "in_program":"rs_heeft_bemoeienis_bedrijfsvoering",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:alcoholwet/vergunning#is_ingeschreven_svh_register",
+      "in_program":"rs_is_ingeschreven_svh_register",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -26,16 +34,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:alcoholwet/vergunning#is_ingeschreven_svh_register",
-      "in_program":"rs_is_ingeschreven_svh_register",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:alcoholwet/vergunning#heeft_bemoeienis_bedrijfsvoering",
-      "in_program":"rs_heeft_bemoeienis_bedrijfsvoering",
+      "element":"rr:alcoholwet/vergunning#leeftijd_leidinggevende",
+      "in_program":"rs_leeftijd_leidinggevende",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -50,16 +50,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:alcoholwet/vergunning#vloeroppervlakte",
-      "in_program":"rs_vloeroppervlakte",
+      "element":"rr:alcoholwet/vergunning#type_bedrijf",
+      "in_program":"rs_type_bedrijf",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:alcoholwet/vergunning#type_bedrijf",
-      "in_program":"rs_type_bedrijf",
+      "element":"rr:alcoholwet/vergunning#vloeroppervlakte",
+      "in_program":"rs_vloeroppervlakte",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",

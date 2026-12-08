@@ -1,0 +1,101 @@
+- input:
+    rr:werkloosheidswet#input.geboortedatum: 1985-05-15
+    rr:werkloosheidswet#input.land_verblijf: NEDERLAND
+    rr:werkloosheidswet#input.nationaliteit: NEDERLANDS
+    rr:werkloosheidswet#input.pensioengegevens_pensioenleeftijd: 67
+    rr:werkloosheidswet#input.werkgegevens_arbeidsverleden_jaren: 10
+    rr:werkloosheidswet#input.werkgegevens_gemiddeld_uren_per_week: 40
+    rr:werkloosheidswet#input.werkgegevens_gewerkte_weken_36: 30
+    rr:werkloosheidswet#input.werkgegevens_huidige_uren_per_week: 0
+    rr:werkloosheidswet#input.werkgegevens_jaarloon: 4200000
+    rr:werkloosheidswet#input.zw_uitkering_heeft_ziektewet_uitkering: false
+  name: Werknemer met voldoende arbeidsverleden krijgt WW
+  output:
+    rr:werkloosheidswet#heeft_recht_op_ww: true
+    rr:werkloosheidswet#ww_duur_maanden: 10
+    rr:werkloosheidswet#ww_uitkering_per_maand: 262500
+  period:
+    start: 2025-02-01
+- input:
+    rr:werkloosheidswet#input.geboortedatum: 1998-03-20
+    rr:werkloosheidswet#input.land_verblijf: NEDERLAND
+    rr:werkloosheidswet#input.nationaliteit: NEDERLANDS
+    rr:werkloosheidswet#input.pensioengegevens_pensioenleeftijd: 67
+    rr:werkloosheidswet#input.werkgegevens_arbeidsverleden_jaren: 1
+    rr:werkloosheidswet#input.werkgegevens_gemiddeld_uren_per_week: 32
+    rr:werkloosheidswet#input.werkgegevens_gewerkte_weken_36: 20
+    rr:werkloosheidswet#input.werkgegevens_huidige_uren_per_week: 0
+    rr:werkloosheidswet#input.werkgegevens_jaarloon: 2800000
+    rr:werkloosheidswet#input.zw_uitkering_heeft_ziektewet_uitkering: false
+  name: Werknemer met te weinig arbeidsverleden krijgt geen WW
+  output:
+    rr:werkloosheidswet#heeft_recht_op_ww: false
+  period:
+    start: 2025-02-01
+- input:
+    rr:werkloosheidswet#input.geboortedatum: 1955-08-10
+    rr:werkloosheidswet#input.land_verblijf: NEDERLAND
+    rr:werkloosheidswet#input.nationaliteit: NEDERLANDS
+    rr:werkloosheidswet#input.pensioengegevens_pensioenleeftijd: 67
+    rr:werkloosheidswet#input.werkgegevens_arbeidsverleden_jaren: 40
+    rr:werkloosheidswet#input.werkgegevens_gemiddeld_uren_per_week: 40
+    rr:werkloosheidswet#input.werkgegevens_gewerkte_weken_36: 35
+    rr:werkloosheidswet#input.werkgegevens_huidige_uren_per_week: 0
+    rr:werkloosheidswet#input.werkgegevens_jaarloon: 5000000
+    rr:werkloosheidswet#input.zw_uitkering_heeft_ziektewet_uitkering: false
+  name: Werknemer boven AOW-leeftijd krijgt geen WW
+  output:
+    rr:werkloosheidswet#heeft_recht_op_ww: false
+  period:
+    start: 2025-02-01
+- input:
+    rr:werkloosheidswet#input.geboortedatum: 1990-11-25
+    rr:werkloosheidswet#input.land_verblijf: NEDERLAND
+    rr:werkloosheidswet#input.nationaliteit: NEDERLANDS
+    rr:werkloosheidswet#input.pensioengegevens_pensioenleeftijd: 67
+    rr:werkloosheidswet#input.werkgegevens_arbeidsverleden_jaren: 8
+    rr:werkloosheidswet#input.werkgegevens_gemiddeld_uren_per_week: 36
+    rr:werkloosheidswet#input.werkgegevens_gewerkte_weken_36: 32
+    rr:werkloosheidswet#input.werkgegevens_huidige_uren_per_week: 0
+    rr:werkloosheidswet#input.werkgegevens_jaarloon: 3800000
+    rr:werkloosheidswet#input.zw_uitkering_heeft_ziektewet_uitkering: true
+  name: Werknemer met ziektewet krijgt geen WW
+  output:
+    rr:werkloosheidswet#heeft_recht_op_ww: false
+  period:
+    start: 2025-02-01
+- input:
+    rr:werkloosheidswet#input.geboortedatum: 1980-02-14
+    rr:werkloosheidswet#input.land_verblijf: NEDERLAND
+    rr:werkloosheidswet#input.nationaliteit: NEDERLANDS
+    rr:werkloosheidswet#input.pensioengegevens_pensioenleeftijd: 67
+    rr:werkloosheidswet#input.werkgegevens_arbeidsverleden_jaren: 15
+    rr:werkloosheidswet#input.werkgegevens_gemiddeld_uren_per_week: 40
+    rr:werkloosheidswet#input.werkgegevens_gewerkte_weken_36: 36
+    rr:werkloosheidswet#input.werkgegevens_huidige_uren_per_week: 0
+    rr:werkloosheidswet#input.werkgegevens_jaarloon: 10000000
+    rr:werkloosheidswet#input.zw_uitkering_heeft_ziektewet_uitkering: false
+  name: Maximale WW-uitkering bij hoog inkomen
+  output:
+    rr:werkloosheidswet#heeft_recht_op_ww: true
+    rr:werkloosheidswet#ww_duur_maanden: 12
+    rr:werkloosheidswet#ww_uitkering_per_maand: 474155
+  period:
+    start: 2025-02-01
+- input:
+    rr:werkloosheidswet#input.geboortedatum: 1992-07-08
+    rr:werkloosheidswet#input.land_verblijf: NEDERLAND
+    rr:werkloosheidswet#input.nationaliteit: NEDERLANDS
+    rr:werkloosheidswet#input.pensioengegevens_pensioenleeftijd: 67
+    rr:werkloosheidswet#input.werkgegevens_arbeidsverleden_jaren: 6
+    rr:werkloosheidswet#input.werkgegevens_gemiddeld_uren_per_week: 32
+    rr:werkloosheidswet#input.werkgegevens_gewerkte_weken_36: 28
+    rr:werkloosheidswet#input.werkgegevens_huidige_uren_per_week: 26
+    rr:werkloosheidswet#input.werkgegevens_jaarloon: 3400000
+    rr:werkloosheidswet#input.zw_uitkering_heeft_ziektewet_uitkering: false
+  name: Deeltijd werkloosheid (minimaal 5 uur minder)
+  output:
+    rr:werkloosheidswet#heeft_recht_op_ww: true
+    rr:werkloosheidswet#ww_duur_maanden: 6
+  period:
+    start: 2025-02-01

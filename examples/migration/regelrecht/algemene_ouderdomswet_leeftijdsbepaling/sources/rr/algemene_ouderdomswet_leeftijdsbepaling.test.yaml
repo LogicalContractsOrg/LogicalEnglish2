@@ -1,0 +1,25 @@
+- input:
+    rr:algemene_ouderdomswet/leeftijdsbepaling#input.geboortedatum: 1960-05-01
+    rr:algemene_ouderdomswet/leeftijdsbepaling#input.verwachting_65: 20.5
+  name: Geboren in 1960 valt onder lid 1 onder n (67 jaar), niet onder de formule
+    van lid 2
+  output:
+    rr:algemene_ouderdomswet/leeftijdsbepaling#pensioenleeftijd: 67
+  period:
+    start: 2026-01-01
+- input:
+    rr:algemene_ouderdomswet/leeftijdsbepaling#input.geboortedatum: 1965-06-15
+    rr:algemene_ouderdomswet/leeftijdsbepaling#input.verwachting_65: 21.0
+  name: Formule lid 2 geeft geen verhoging als V kleiner is dan 0,25
+  output:
+    rr:algemene_ouderdomswet/leeftijdsbepaling#pensioenleeftijd: 67
+  period:
+    start: 2026-01-01
+- input:
+    rr:algemene_ouderdomswet/leeftijdsbepaling#input.geboortedatum: 1965-06-15
+    rr:algemene_ouderdomswet/leeftijdsbepaling#input.verwachting_65: 21.02
+  name: Formule lid 2 geeft een verhoging van drie maanden als V minstens 0,25 is
+  output:
+    rr:algemene_ouderdomswet/leeftijdsbepaling#pensioenleeftijd: 67.25
+  period:
+    start: 2026-01-01

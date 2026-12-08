@@ -1,0 +1,138 @@
+{
+  "counts": {"approximated":0,"encoded":10,"residue":0},
+  "entries": [
+    {
+      "element":"rr:archiefwet/overbrenging#aanmaakdatum",
+      "in_program":"rs_aanmaakdatum",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/overbrenging#machtiging_datum",
+      "in_program":"rs_machtiging_datum",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/overbrenging#opschortingsmachtiging",
+      "in_program":"rs_opschortingsmachtiging",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/overbrenging#veelvuldig_gebruik",
+      "in_program":"rs_veelvuldig_gebruik",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/overbrenging#voor_vernietiging",
+      "in_program":"rs_voor_vernietiging",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/overbrenging#maximale_termijn_machtiging_jaren",
+      "in_program":"rs_maximale_termijn_machtiging_jaren",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/overbrenging#minimale_leeftijd_jaren",
+      "in_program":"rs_minimale_leeftijd_jaren",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/overbrenging#uiterste_leeftijd_jaren",
+      "in_program":"rs_uiterste_leeftijd_jaren",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/overbrenging#moet_overgebracht_worden",
+      "in_program":"rs_moet_overgebracht_worden",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/overbrenging#uiterste_overbrengdatum",
+      "in_program":"rs_uiterste_overbrengdatum",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":6,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_moet_overgebracht_worden",
+	"result":"pass",
+	"scenario":"Document_van_19_jaar_oud_hoeft_nog_niet_overgebracht_te_worden"
+      },
+      {
+	"detail":"",
+	"query":"q_moet_overgebracht_worden",
+	"result":"pass",
+	"scenario":"Document_voor_vernietiging_wordt_niet_overgebracht"
+      },
+      {
+	"detail":"",
+	"query":"q_moet_overgebracht_worden",
+	"result":"pass",
+	"scenario":"Overbrenging_kan_opgeschort_worden_bij_veelvuldig_gebruik_met_machtiging_binnen_de_termijn"
+      },
+      {
+	"detail":"",
+	"query":"q_moet_overgebracht_worden",
+	"result":"pass",
+	"scenario":"Overbrenging_kan_niet_opgeschort_worden_zonder_machtiging"
+      },
+      {
+	"detail":"",
+	"query":"q_moet_overgebracht_worden",
+	"result":"pass",
+	"scenario":"Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_ouder_is_dan_tien_jaar"
+      },
+      {
+	"detail":"",
+	"query":"q_moet_overgebracht_worden",
+	"result":"pass",
+	"scenario":"Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_geen_verleningsdatum_heeft"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/archiefwet/overbrenging.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_archiefwet_overbrenging",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":0,
+  "source_tests":6
+}

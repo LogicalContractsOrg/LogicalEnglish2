@@ -1,0 +1,143 @@
+% archiefwet_overbrenging — a twin of the RegelRecht law archiefwet/overbrenging (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the aanmaakdatum is *a date*; scenario element.
+    the machtiging datum is *a date*; scenario element.
+    the rule opschortingsmachtiging holds; scenario element.
+    the rule veelvuldig gebruik holds; scenario element.
+    the rule voor vernietiging holds; scenario element.
+    the maximale termijn machtiging jaren is *a number*.
+    the minimale leeftijd jaren is *a number*.
+    the uiterste leeftijd jaren is *a number*.
+    the rule moet overgebracht worden holds.
+    the uiterste overbrengdatum is *a date*.
+
+the knowledge base rr_archiefwet_overbrenging includes:
+
+
+% Archiefwet - Overbrenging archiefbescheiden — rr:archiefwet/overbrenging
+the text of "archiefwet/overbrenging, article 12" is at "sources/rr/archiefwet/overbrenging.yaml".
+
+rule maximale_termijn_machtiging_jaren with provenance "archiefwet/overbrenging, article 12":
+the maximale termijn machtiging jaren is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 10.
+
+rule minimale_leeftijd_jaren with provenance "archiefwet/overbrenging, article 12":
+the minimale leeftijd jaren is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 20.
+
+rule uiterste_leeftijd_jaren with provenance "archiefwet/overbrenging, article 12":
+the uiterste leeftijd jaren is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 30.
+
+rule moet_overgebracht_worden_1 with provenance "archiefwet/overbrenging, article 12":
+the rule moet overgebracht worden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and it is not the case that the rule voor vernietiging holds
+    and the aanmaakdatum is a second date
+    and the calculation date is a third date
+    and the third date is a number N months after the second date
+    and the minimale leeftijd jaren is a number M
+    and N // 12 >= M
+    and it is not the case that the rule opschortingsmachtiging holds.
+
+rule moet_overgebracht_worden_2 with provenance "archiefwet/overbrenging, article 12":
+the rule moet overgebracht worden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and it is not the case that the rule voor vernietiging holds
+    and the aanmaakdatum is a second date
+    and the calculation date is a third date
+    and the third date is a number N months after the second date
+    and the minimale leeftijd jaren is a number M
+    and N // 12 >= M
+    and it is not the case that
+        the machtiging datum is a fourth date
+        and the calculation date is a fifth date
+        and the fifth date is a number K months after the fourth date
+        and the maximale termijn machtiging jaren is a number P
+        and K // 12 < P.
+
+rule moet_overgebracht_worden_3 with provenance "archiefwet/overbrenging, article 12":
+the rule moet overgebracht worden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and it is not the case that the rule voor vernietiging holds
+    and the aanmaakdatum is a second date
+    and the calculation date is a third date
+    and the third date is a number N months after the second date
+    and the minimale leeftijd jaren is a number M
+    and N // 12 >= M
+    and it is not the case that the rule veelvuldig gebruik holds.
+
+rule uiterste_overbrengdatum with provenance "archiefwet/overbrenging, article 12":
+the uiterste overbrengdatum is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule moet overgebracht worden holds
+    and the aanmaakdatum is a third date
+    and the uiterste leeftijd jaren is a number N
+    and the date is N * 12 months after the third date.
+
+scenario Document_van_19_jaar_oud_hoeft_nog_niet_overgebracht_te_worden is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the aanmaakdatum is 2005-01-01.
+    q_moet_overgebracht_worden expects answers [].
+
+scenario Document_voor_vernietiging_wordt_niet_overgebracht is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    the aanmaakdatum is 2000-01-01.
+    the rule voor vernietiging holds.
+    q_moet_overgebracht_worden expects answers [].
+
+scenario Overbrenging_kan_opgeschort_worden_bij_veelvuldig_gebruik_met_machtiging_binnen_de_termijn is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 3:
+    the calculation date is 2024-06-01.
+    the aanmaakdatum is 2000-01-01.
+    the machtiging datum is 2020-01-01.
+    the rule opschortingsmachtiging holds.
+    the rule veelvuldig gebruik holds.
+    q_moet_overgebracht_worden expects answers [].
+
+scenario Overbrenging_kan_niet_opgeschort_worden_zonder_machtiging is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 4:
+    the calculation date is 2024-06-01.
+    the aanmaakdatum is 2000-01-01.
+    the rule veelvuldig gebruik holds.
+    q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
+
+scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_ouder_is_dan_tien_jaar is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 5:
+    the calculation date is 2024-06-01.
+    the aanmaakdatum is 2000-01-01.
+    the machtiging datum is 2013-01-01.
+    the rule opschortingsmachtiging holds.
+    the rule veelvuldig gebruik holds.
+    q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
+
+scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_geen_verleningsdatum_heeft is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 6:
+    the calculation date is 2024-06-01.
+    the aanmaakdatum is 2000-01-01.
+    the rule opschortingsmachtiging holds.
+    the rule veelvuldig gebruik holds.
+    q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
+
+query q_moet_overgebracht_worden is:
+    the rule moet overgebracht worden holds.
+

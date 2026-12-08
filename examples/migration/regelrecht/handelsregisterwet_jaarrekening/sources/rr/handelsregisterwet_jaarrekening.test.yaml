@@ -1,0 +1,9 @@
+- input:
+    rr:handelsregisterwet/jaarrekening#input.laatste_boekjaar_einde: 2023-12-31
+    rr:handelsregisterwet/jaarrekening#input.rechtsvorm: Eenmanszaak
+  name: Eenmanszaak heeft geen deponeringsplicht
+  output:
+    rr:handelsregisterwet/jaarrekening#heeft_deponeringsplicht: false
+    rr:handelsregisterwet/jaarrekening#voldoet_aan_voorwaarden: false
+  period:
+    start: 2024-06-01

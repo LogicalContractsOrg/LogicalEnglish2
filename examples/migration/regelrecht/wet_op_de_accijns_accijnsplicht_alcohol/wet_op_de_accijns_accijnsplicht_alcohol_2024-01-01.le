@@ -1,0 +1,665 @@
+% wet_op_de_accijns_accijnsplicht_alcohol — a twin of the RegelRecht law wet_op_de_accijns/accijnsplicht_alcohol (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the activiteit is *a text*; scenario element.
+    the alcoholpercentage is *a number*; scenario element.
+    the rule heeft agp vergunning register holds; scenario element.
+    the hoeveelheid hectoliter is *a number*; scenario element.
+    the case is kleine brouwerij; scenario element.
+    the type product is *a text*; scenario element.
+    the grens bier alcohol is *a number*.
+    the grens overig alcohol is *a number*.
+    the type bier is *a text*.
+    the type overige alcohol is *a text*.
+    the type tussenproduct mousserend is *a text*.
+    the type tussenproduct niet mousserend is *a text*.
+    the type wijn mousserend is *a text*.
+    the type wijn niet mousserend is *a text*.
+    the activiteit opslag is *a text*.
+    the activiteit productie is *a text*.
+    the tarief bier klein per hl per procent is *a number*.
+    the tarief bier minimum per hl is *a number*.
+    the tarief bier per hl per procent is *a number*.
+    the grens wijn alcohol is *a number*.
+    the tarief wijn hoog per hl is *a number*.
+    the tarief wijn laag per hl is *a number*.
+    the grens tussen alcohol is *a number*.
+    the tarief tussen hoog per hl is *a number*.
+    the tarief tussen laag per hl is *a number*.
+    the tarief overige per hl per procent is *a number*.
+    the rule voldoet aan voorwaarden holds.
+    the case is accijnsgoed.
+    the accijnscategorie is *a text*.
+    the tarief per hectoliter is *a number*.
+    the verschuldigde accijns is *a number*.
+    the rule agp vergunning vereist holds.
+    the rule voldoet aan vergunningsplicht holds.
+    the tarief bier is *a number*.
+    the tarief wijn is *a number*.
+    the tarief tussenproduct is *a number*.
+    the tarief overige alcohol is *a number*.
+    the rule heeft agp vergunning holds.
+
+the knowledge base rr_wet_op_de_accijns_accijnsplicht_alcohol includes:
+
+
+% Accijnsplicht en tarief alcoholhoudende dranken — rr:wet_op_de_accijns/accijnsplicht_alcohol
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 1" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 5" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 7" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 10" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 11d" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 13" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 39" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+
+rule grens_bier_alcohol with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the grens bier alcohol is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 0.5.
+
+rule grens_overig_alcohol with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the grens overig alcohol is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 1.2.
+
+rule type_bier with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the type bier is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "bier".
+
+rule type_overige_alcohol with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the type overige alcohol is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "overige_alcohol".
+
+rule type_tussenproduct_mousserend with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the type tussenproduct mousserend is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "tussenproduct_mousserend".
+
+rule type_tussenproduct_niet_mousserend with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the type tussenproduct niet mousserend is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "tussenproduct_niet_mousserend".
+
+rule type_wijn_mousserend with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the type wijn mousserend is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "wijn_mousserend".
+
+rule type_wijn_niet_mousserend with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the type wijn niet mousserend is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "wijn_niet_mousserend".
+
+rule activiteit_opslag with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+the activiteit opslag is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "opslag".
+
+rule activiteit_productie with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+the activiteit productie is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "productie".
+
+rule tarief_bier_klein_per_hl_per_procent with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 7":
+the tarief bier klein per hl per procent is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 751.
+
+rule tarief_bier_minimum_per_hl with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 7":
+the tarief bier minimum per hl is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 2613.
+
+rule tarief_bier_per_hl_per_procent with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 7":
+the tarief bier per hl per procent is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 812.
+
+rule grens_wijn_alcohol with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 10":
+the grens wijn alcohol is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 8.5.
+
+rule tarief_wijn_hoog_per_hl with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 10":
+the tarief wijn hoog per hl is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 9569.
+
+rule tarief_wijn_laag_per_hl with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 10":
+the tarief wijn laag per hl is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 4795.
+
+rule grens_tussen_alcohol with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 11d":
+the grens tussen alcohol is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 15.
+
+rule tarief_tussen_hoog_per_hl with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 11d":
+the tarief tussen hoog per hl is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 16180.
+
+rule tarief_tussen_laag_per_hl with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 11d":
+the tarief tussen laag per hl is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 11485.
+
+rule tarief_overige_per_hl_per_procent with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 13":
+the tarief overige per hl per procent is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 1827.
+
+rule voldoet_aan_voorwaarden_1 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type bier is a text N
+    and T = N
+    and the type product is a text M
+    and the type bier is a text K
+    and M = K
+    and the alcoholpercentage is a number P
+    and the grens bier alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_2 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type bier is a text N
+    and T = N
+    and it is not the case that
+        the type product is a text M
+        and the type bier is a text K
+        and M = K
+    and the alcoholpercentage is a number P
+    and the grens overig alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_3 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type wijn niet mousserend is a text N
+    and T = N
+    and the type product is a text M
+    and the type bier is a text K
+    and M = K
+    and the alcoholpercentage is a number P
+    and the grens bier alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_4 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type wijn niet mousserend is a text N
+    and T = N
+    and it is not the case that
+        the type product is a text M
+        and the type bier is a text K
+        and M = K
+    and the alcoholpercentage is a number P
+    and the grens overig alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_5 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type wijn mousserend is a text N
+    and T = N
+    and the type product is a text M
+    and the type bier is a text K
+    and M = K
+    and the alcoholpercentage is a number P
+    and the grens bier alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_6 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type wijn mousserend is a text N
+    and T = N
+    and it is not the case that
+        the type product is a text M
+        and the type bier is a text K
+        and M = K
+    and the alcoholpercentage is a number P
+    and the grens overig alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_7 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type tussenproduct niet mousserend is a text N
+    and T = N
+    and the type product is a text M
+    and the type bier is a text K
+    and M = K
+    and the alcoholpercentage is a number P
+    and the grens bier alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_8 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type tussenproduct niet mousserend is a text N
+    and T = N
+    and it is not the case that
+        the type product is a text M
+        and the type bier is a text K
+        and M = K
+    and the alcoholpercentage is a number P
+    and the grens overig alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_9 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type tussenproduct mousserend is a text N
+    and T = N
+    and the type product is a text M
+    and the type bier is a text K
+    and M = K
+    and the alcoholpercentage is a number P
+    and the grens bier alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_10 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type tussenproduct mousserend is a text N
+    and T = N
+    and it is not the case that
+        the type product is a text M
+        and the type bier is a text K
+        and M = K
+    and the alcoholpercentage is a number P
+    and the grens overig alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_11 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type overige alcohol is a text N
+    and T = N
+    and the type product is a text M
+    and the type bier is a text K
+    and M = K
+    and the alcoholpercentage is a number P
+    and the grens bier alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule voldoet_aan_voorwaarden_12 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+    and the type overige alcohol is a text N
+    and T = N
+    and it is not the case that
+        the type product is a text M
+        and the type bier is a text K
+        and M = K
+    and the alcoholpercentage is a number P
+    and the grens overig alcohol is a number Q
+    and P > Q
+    and the hoeveelheid hectoliter is a number R
+    and R > 0.
+
+rule is_accijnsgoed with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the case is accijnsgoed if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule voldoet aan voorwaarden holds.
+
+rule accijnscategorie with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the accijnscategorie is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+        and the type bier is a text N
+        and T = N
+        and the text is equal to "bier"
+        otherwise the type product is a text M
+        and the type wijn niet mousserend is a text K
+        and M = K
+        and the text is equal to "wijn"
+        otherwise the type product is a text P
+        and the type wijn mousserend is a text Q
+        and P = Q
+        and the text is equal to "wijn"
+        otherwise the type product is a text R
+        and the type tussenproduct niet mousserend is a text S
+        and R = S
+        and the text is equal to "tussenproducten"
+        otherwise the type product is a text U
+        and the type tussenproduct mousserend is a text V
+        and U = V
+        and the text is equal to "tussenproducten"
+        otherwise the type product is a text W
+        and the type overige alcohol is a text X
+        and W = X
+        and the text is equal to "overige_alcoholhoudende_producten"
+        otherwise the text is equal to "onbekend".
+
+rule tarief_per_hectoliter with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the tarief per hectoliter is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the type product is a text T
+        and the type bier is a text M
+        and T = M
+        and the tarief bier is N
+        otherwise the type product is a text K
+        and the type wijn niet mousserend is a text P
+        and K = P
+        and the tarief wijn is N
+        otherwise the type product is a text Q
+        and the type wijn mousserend is a text R
+        and Q = R
+        and the tarief wijn is N
+        otherwise the type product is a text S
+        and the type tussenproduct niet mousserend is a text U
+        and S = U
+        and the tarief tussenproduct is N
+        otherwise the type product is a text V
+        and the type tussenproduct mousserend is a text W
+        and V = W
+        and the tarief tussenproduct is N
+        otherwise the type product is a text X
+        and the type overige alcohol is a text Y
+        and X = Y
+        and the tarief overige alcohol is N
+        otherwise N = 0.
+
+rule verschuldigde_accijns with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+the verschuldigde accijns is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is accijnsgoed
+        and the tarief per hectoliter is a number M
+        and the hoeveelheid hectoliter is a number K
+        and a thing T = M * K
+        otherwise a thing T = 0
+    and N = round(T).
+
+rule agp_vergunning_vereist_1 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+the rule agp vergunning vereist holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the activiteit is a text T
+    and the activiteit productie is a text N
+    and T = N.
+
+rule agp_vergunning_vereist_2 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+the rule agp vergunning vereist holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the activiteit is a text T
+    and the activiteit opslag is a text N
+    and T = N.
+
+rule voldoet_aan_vergunningsplicht_1 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+the rule voldoet aan vergunningsplicht holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and it is not the case that
+        the activiteit is a text T
+        and the activiteit productie is a text N
+        and T = N
+    and it is not the case that
+        the activiteit is a text M
+        and the activiteit opslag is a text K
+        and M = K.
+
+rule voldoet_aan_vergunningsplicht_2 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+the rule voldoet aan vergunningsplicht holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule heeft agp vergunning holds.
+
+rule tarief_bier with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 7":
+the tarief bier is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is kleine brouwerij
+        and the tarief bier klein per hl per procent is a number M
+        and the alcoholpercentage is a number K
+        and the tarief bier minimum per hl is a number P
+        and a number Q = M * floor(K)
+        and the maximum of Q and P is a number R
+        otherwise the tarief bier per hl per procent is a number S
+        and the alcoholpercentage is a number T
+        and the tarief bier minimum per hl is a number U
+        and a number V = S * floor(T)
+        and the maximum of V and U is a number R
+    and N = round(R).
+
+rule tarief_wijn with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 10":
+the tarief wijn is a number if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the alcoholpercentage is a number N
+        and the grens wijn alcohol is a number M
+        and N <= M
+        and the tarief wijn laag per hl is the number
+        otherwise the tarief wijn hoog per hl is the number.
+
+rule tarief_tussenproduct with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 11d":
+the tarief tussenproduct is a number if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the alcoholpercentage is a number N
+        and the grens tussen alcohol is a number M
+        and N <= M
+        and the tarief tussen laag per hl is the number
+        otherwise the tarief tussen hoog per hl is the number.
+
+rule tarief_overige_alcohol with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 13":
+the tarief overige alcohol is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the tarief overige per hl per procent is a number M
+    and the alcoholpercentage is a number K
+    and N = round(M * floor(K)).
+
+rule heeft_agp_vergunning with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 39":
+the rule heeft agp vergunning holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule heeft agp vergunning register holds.
+
+scenario Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the activiteit is "handel".
+    the alcoholpercentage is 5.
+    the hoeveelheid hectoliter is 10.
+    the type product is "bier".
+    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 4060"].
+    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 40600"].
+
+scenario Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    the activiteit is "handel".
+    the alcoholpercentage is 5.
+    the hoeveelheid hectoliter is 10.
+    the case is kleine brouwerij.
+    the type product is "bier".
+    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 3755"].
+    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 37550"].
+
+scenario Zwak_bier_valt_terug_op_het_minimumbedrag is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 3:
+    the calculation date is 2024-06-01.
+    the activiteit is "handel".
+    the alcoholpercentage is 0.6.
+    the hoeveelheid hectoliter is 1.
+    the type product is "bier".
+    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 2613"].
+
+scenario Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 4:
+    the calculation date is 2024-06-01.
+    the activiteit is "handel".
+    the alcoholpercentage is 0.6.
+    the hoeveelheid hectoliter is 10.
+    the type product is "bier".
+    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 2613"].
+    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 26130"].
+
+scenario Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 5:
+    the calculation date is 2024-06-01.
+    the activiteit is "handel".
+    the alcoholpercentage is 0.6.
+    the hoeveelheid hectoliter is 10.
+    the case is kleine brouwerij.
+    the type product is "bier".
+    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 2613"].
+    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 26130"].
+
+scenario Alcoholvrij_bier_is_geen_accijnsgoed is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 6:
+    the calculation date is 2024-06-01.
+    the activiteit is "handel".
+    the alcoholpercentage is 0.3.
+    the hoeveelheid hectoliter is 10.
+    the type product is "bier".
+    q_is_accijnsgoed expects answers [].
+    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 0"].
+    q_voldoet_aan_voorwaarden expects answers [].
+
+scenario Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 7:
+    the calculation date is 2024-06-01.
+    the activiteit is "handel".
+    the alcoholpercentage is 8.
+    the hoeveelheid hectoliter is 5.
+    the type product is "wijn_niet_mousserend".
+    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 4795"].
+
+scenario Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 8:
+    the calculation date is 2024-06-01.
+    the activiteit is "handel".
+    the alcoholpercentage is 12.
+    the hoeveelheid hectoliter is 5.
+    the type product is "wijn_mousserend".
+    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 9569"].
+
+scenario Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 9:
+    the calculation date is 2024-06-01.
+    the activiteit is "productie".
+    the alcoholpercentage is 5.
+    the hoeveelheid hectoliter is 10.
+    the type product is "bier".
+    q_agp_vergunning_vereist expects answers ["the rule agp vergunning vereist holds"].
+    q_heeft_agp_vergunning expects answers [].
+    q_voldoet_aan_vergunningsplicht expects answers [].
+
+scenario Handelen_vraagt_geen_AGP_vergunning is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 10:
+    the calculation date is 2024-06-01.
+    the activiteit is "handel".
+    the alcoholpercentage is 5.
+    the hoeveelheid hectoliter is 10.
+    the type product is "bier".
+    q_agp_vergunning_vereist expects answers [].
+    q_voldoet_aan_vergunningsplicht expects answers ["the rule voldoet aan vergunningsplicht holds"].
+
+query q_agp_vergunning_vereist is:
+    the rule agp vergunning vereist holds.
+
+query q_heeft_agp_vergunning is:
+    the rule heeft agp vergunning holds.
+
+query q_is_accijnsgoed is:
+    the case is accijnsgoed.
+
+query q_tarief_per_hectoliter is:
+    the tarief per hectoliter is which number.
+
+query q_verschuldigde_accijns is:
+    the verschuldigde accijns is which number.
+
+query q_voldoet_aan_vergunningsplicht is:
+    the rule voldoet aan vergunningsplicht holds.
+
+query q_voldoet_aan_voorwaarden is:
+    the rule voldoet aan voorwaarden holds.
+

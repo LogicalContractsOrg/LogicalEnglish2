@@ -1,0 +1,233 @@
+% wet_brp_laa — a twin of the RegelRecht law wet_brp/laa (valid from 2023-05-15; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the aantal bewoners is *a number*; scenario element.
+    the adres huisnummer is *a text*; scenario element.
+    the adres postcode is *a text*; scenario element.
+    the belasting adres huisnummer is *a text*; scenario element.
+    the belasting adres postcode is *a text*; scenario element.
+    the rule langdurig afwezig holds; scenario element.
+    the rule onbestelbaar retour holds; scenario element.
+    the toeslag adres is *a text*; scenario element.
+    the toeslag adres huisnummer is *a text*; scenario element.
+    the toeslag adres postcode is *a text*; scenario element.
+    the toeslagen onderzoek is *a text*; scenario element.
+    the toeslagen onderzoek adres geverifieerd is *a text*; scenario element.
+    the verblijfsobject gebruiksdoel is *a text*; scenario element.
+    the hoog bewoners drempel is *a number*.
+    the onderzoekstermijn maanden is *a number*.
+    the reactietermijn weken is *a number*.
+    the rule genereer signaal holds.
+    the signaal type is *a text*.
+    the rule heeft gerede twijfel adres holds.
+    the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds.
+    the rule wet brp terugmelding cjib heeft gerede twijfel adres holds.
+    the case is woonfunctie.
+
+the knowledge base rr_wet_brp_laa includes:
+
+
+% Landelijke Aanpak Adreskwaliteit (LAA) — rr:wet_brp/laa
+the text of "wet_brp/laa, article 28a" is at "sources/rr/wet_brp/laa.yaml".
+
+the text of "wet_brp/terugmelding/belastingdienst, article 2.34" is at "sources/rr/wet_brp/laa.yaml".
+
+the text of "wet_brp/terugmelding/toeslagen, article 2.34" is at "sources/rr/wet_brp/laa.yaml".
+
+the text of "wet_brp/terugmelding/cjib, article 2.34" is at "sources/rr/wet_brp/laa.yaml".
+
+the text of "wet_bag, article 1" is at "sources/rr/wet_brp/laa.yaml".
+
+rule hoog_bewoners_drempel with provenance "wet_brp/laa, article 28a":
+the hoog bewoners drempel is a number N if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and N = 5.
+
+rule onderzoekstermijn_maanden with provenance "wet_brp/laa, article 28a":
+the onderzoekstermijn maanden is a number N if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and N = 6.
+
+rule reactietermijn_weken with provenance "wet_brp/laa, article 28a":
+the reactietermijn weken is a number N if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and N = 4.
+
+rule genereer_signaal_1 with provenance "wet_brp/laa, article 28a":
+the rule genereer signaal holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the rule heeft gerede twijfel adres holds.
+
+rule genereer_signaal_2 with provenance "wet_brp/laa, article 28a":
+the rule genereer signaal holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds.
+
+rule genereer_signaal_3 with provenance "wet_brp/laa, article 28a":
+the rule genereer signaal holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the rule wet brp terugmelding cjib heeft gerede twijfel adres holds.
+
+rule genereer_signaal_4 with provenance "wet_brp/laa, article 28a":
+the rule genereer signaal holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the aantal bewoners is a number N
+    and the hoog bewoners drempel is a number M
+    and N > M
+    and it is not the case that the case is woonfunctie.
+
+rule signaal_type with provenance "wet_brp/laa, article 28a":
+the signaal type is a text if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the rule heeft gerede twijfel adres holds
+        and the text is equal to "MELDING"
+        otherwise the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds
+        and the text is equal to "MELDING"
+        otherwise the rule wet brp terugmelding cjib heeft gerede twijfel adres holds
+        and the text is equal to "MELDING"
+        otherwise the text is equal to "PROFIEL".
+
+rule reactietermijn_weken with provenance "wet_brp/laa, article 28a":
+the reactietermijn weken is a number if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the reactietermijn weken is the number.
+
+rule onderzoekstermijn_maanden with provenance "wet_brp/laa, article 28a":
+the onderzoekstermijn maanden is a number if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the onderzoekstermijn maanden is the number.
+
+rule heeft_gerede_twijfel_adres_1 with provenance "wet_brp/terugmelding/belastingdienst, article 2.34":
+the rule heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and it is not the case that
+        the adres postcode is a text T
+        and the belasting adres postcode is a text N
+        and T = N.
+
+rule heeft_gerede_twijfel_adres_2 with provenance "wet_brp/terugmelding/belastingdienst, article 2.34":
+the rule heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and it is not the case that
+        the adres huisnummer is a text T
+        and the belasting adres huisnummer is a text N
+        and T = N.
+
+rule heeft_gerede_twijfel_adres_3 with provenance "wet_brp/terugmelding/belastingdienst, article 2.34":
+the rule heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the rule langdurig afwezig holds.
+
+rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_1 with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and it is not the case that the toeslag adres is a text.
+
+rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_2 with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the toeslag adres is a text
+    and it is not the case that
+        the adres postcode is a text T
+        and the toeslag adres postcode is a text N
+        and T = N.
+
+rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_3 with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the toeslag adres is a text
+    and it is not the case that
+        the adres huisnummer is a text T
+        and the toeslag adres huisnummer is a text N
+        and T = N.
+
+rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_4 with provenance "wet_brp/terugmelding/toeslagen, article 2.34":
+the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the toeslagen onderzoek is a text
+    and it is not the case that
+        the toeslagen onderzoek adres geverifieerd is a text T
+        and it is not the case that T = 0.
+
+rule wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres with provenance "wet_brp/terugmelding/cjib, article 2.34":
+the rule wet brp terugmelding cjib heeft gerede twijfel adres holds if
+    the calculation date is a date D
+    and 2023-05-15 <= D
+    and the rule onbestelbaar retour holds.
+
+rule is_woonfunctie with provenance "wet_bag, article 1":
+the case is woonfunctie if
+    the calculation date is a date D
+    and 2018-07-28 <= D
+    and the verblijfsobject gebruiksdoel is a text
+    and the text is equal to "woonfunctie".
+
+scenario Normaal_adres_zonder_meldingen_of_profielen___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    the aantal bewoners is 3.
+    the adres huisnummer is "15".
+    the adres postcode is "7890IJ".
+    the belasting adres huisnummer is "15".
+    the belasting adres postcode is "7890IJ".
+    the toeslag adres is "present".
+    the toeslag adres huisnummer is "15".
+    the toeslag adres postcode is "7890IJ".
+    q_genereer_signaal expects answers [].
+
+scenario Hoog_aantal_bewoners_maar_met_woonfunctie___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+    the aantal bewoners is 8.
+    the adres huisnummer is "200".
+    the adres postcode is "2345KL".
+    the belasting adres huisnummer is "200".
+    the belasting adres postcode is "2345KL".
+    the toeslag adres is "present".
+    the toeslag adres huisnummer is "200".
+    the toeslag adres postcode is "2345KL".
+    the verblijfsobject gebruiksdoel is "woonfunctie".
+    q_genereer_signaal expects answers [].
+
+scenario Adres_zonder_woonfunctie_maar_met_laag_aantal_bewoners___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+    the aantal bewoners is 2.
+    the adres huisnummer is "50".
+    the adres postcode is "6789MN".
+    the belasting adres huisnummer is "50".
+    the belasting adres postcode is "6789MN".
+    the toeslag adres is "present".
+    the toeslag adres huisnummer is "50".
+    the toeslag adres postcode is "6789MN".
+    q_genereer_signaal expects answers [].
+
+query q_genereer_signaal is:
+    the rule genereer signaal holds.
+

@@ -1,0 +1,123 @@
+% wet_bibob — a twin of the RegelRecht law wet_bibob (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the advies mate van gevaar is *a text*; scenario element.
+    the rule advies uitgebracht holds; scenario element.
+    the rule financieringsrisico holds; scenario element.
+    the rule relatie tot strafbare feiten holds; scenario element.
+    the rule voorschriften geadviseerd holds; scenario element.
+    the mate ernstig gevaar is *a text*.
+    the mate geen gevaar is *a text*.
+    the mate mindere mate is *a text*.
+    the mate van gevaar is *a text*.
+    the rule weigering mogelijk holds.
+    the rule voorschriften mogelijk holds.
+    the rule verlening geadviseerd holds.
+    the rule relatie strafbare feiten holds.
+
+the knowledge base rr_wet_bibob includes:
+
+
+% Bibob-advies Landelijk Bureau Bibob — rr:wet_bibob
+the text of "wet_bibob, article 9" is at "sources/rr/wet_bibob.yaml".
+
+rule mate_ernstig_gevaar with provenance "wet_bibob, article 9":
+the mate ernstig gevaar is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "ernstig_gevaar".
+
+rule mate_geen_gevaar with provenance "wet_bibob, article 9":
+the mate geen gevaar is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "geen_gevaar".
+
+rule mate_mindere_mate with provenance "wet_bibob, article 9":
+the mate mindere mate is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "mindere_mate".
+
+rule mate_van_gevaar with provenance "wet_bibob, article 9":
+the mate van gevaar is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule advies uitgebracht holds
+    and the advies mate van gevaar is the text.
+
+rule weigering_mogelijk with provenance "wet_bibob, article 9":
+the rule weigering mogelijk holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule advies uitgebracht holds
+    and the advies mate van gevaar is a text T
+    and the mate ernstig gevaar is a text N
+    and T = N.
+
+rule voorschriften_mogelijk_1 with provenance "wet_bibob, article 9":
+the rule voorschriften mogelijk holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule advies uitgebracht holds
+    and the advies mate van gevaar is a text T
+    and the mate mindere mate is a text N
+    and T = N.
+
+rule voorschriften_mogelijk_2 with provenance "wet_bibob, article 9":
+the rule voorschriften mogelijk holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule advies uitgebracht holds
+    and the advies mate van gevaar is a text T
+    and the mate ernstig gevaar is a text N
+    and T = N
+    and the rule voorschriften geadviseerd holds.
+
+rule verlening_geadviseerd_1 with provenance "wet_bibob, article 9":
+the rule verlening geadviseerd holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and it is not the case that the rule advies uitgebracht holds.
+
+rule verlening_geadviseerd_2 with provenance "wet_bibob, article 9":
+the rule verlening geadviseerd holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the advies mate van gevaar is a text T
+    and the mate geen gevaar is a text N
+    and T = N.
+
+rule relatie_strafbare_feiten with provenance "wet_bibob, article 9":
+the rule relatie strafbare feiten holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule relatie tot strafbare feiten holds.
+
+scenario Geen_Bibob_advies_aangevraagd___verlening_niet_belemmerd is, as stated in "sources/rr/wet_bibob.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    q_verlening_geadviseerd expects answers ["the rule verlening geadviseerd holds"].
+    q_voorschriften_mogelijk expects answers [].
+    q_weigering_mogelijk expects answers [].
+
+query q_verlening_geadviseerd is:
+    the rule verlening geadviseerd holds.
+
+query q_voorschriften_mogelijk is:
+    the rule voorschriften mogelijk holds.
+
+query q_weigering_mogelijk is:
+    the rule weigering mogelijk holds.
+

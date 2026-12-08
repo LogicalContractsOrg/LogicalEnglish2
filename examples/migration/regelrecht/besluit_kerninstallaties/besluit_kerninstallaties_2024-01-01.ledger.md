@@ -22,10 +22,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
+| rr:besluit_kerninstallaties#aantal_deskundigen | input | encoded | input -> a fact the scenario states | rs_aantal_deskundigen |  |
+| rr:besluit_kerninstallaties#financiele_zekerheid_bedrag | input | encoded | input -> a fact the scenario states | rs_financiele_zekerheid_bedrag |  |
 | rr:besluit_kerninstallaties#heeft_beveiligingsplan | input | encoded | input -> a fact the scenario states | rs_heeft_beveiligingsplan |  |
 | rr:besluit_kerninstallaties#heeft_noodplan | input | encoded | input -> a fact the scenario states | rs_heeft_noodplan |  |
-| rr:besluit_kerninstallaties#financiele_zekerheid_bedrag | input | encoded | input -> a fact the scenario states | rs_financiele_zekerheid_bedrag |  |
-| rr:besluit_kerninstallaties#aantal_deskundigen | input | encoded | input -> a fact the scenario states | rs_aantal_deskundigen |  |
 | rr:besluit_kerninstallaties#minimaal_financiele_zekerheid | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimaal_financiele_zekerheid |  |
 | rr:besluit_kerninstallaties#minimum_aantal_deskundigen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimum_aantal_deskundigen |  |
 | rr:besluit_kerninstallaties#voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_voorwaarden |  |

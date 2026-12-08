@@ -1,0 +1,354 @@
+% wet_inkomstenbelasting_toetsingsinkomen — a twin of the RegelRecht law wet_inkomstenbelasting/toetsingsinkomen (valid from 2020-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the buitenlands inkomen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner beleggingen is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner buitenlands inkomen is *a number*; scenario element.
+    the partner eigen woning is *a number*; scenario element.
+    the partner loon uit dienstbetrekking is *a number*; scenario element.
+    the partner onroerend goed is *a number*; scenario element.
+    the partner reguliere voordelen is *a number*; scenario element.
+    the partner resultaat overige werkzaamheden is *a number*; scenario element.
+    the partner schulden is *a number*; scenario element.
+    the partner spaargeld is *a number*; scenario element.
+    the partner uitkeringen en pensioenen is *a number*; scenario element.
+    the partner vervreemdingsvoordelen is *a number*; scenario element.
+    the partner winst uit onderneming is *a number*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the box3 forfaitair rendement is *a number*.
+    the box3 heffingsvrije voet alleenstaand is *a number*.
+    the box3 heffingsvrije voet partners is *a number*.
+    the box3 rendement is *a number*.
+    the inkomen is *a number*.
+    the partner inkomen is *a number*.
+    the box1 inkomen is *a number*.
+    the box2 inkomen is *a number*.
+    the box3 bezittingen is *a number*.
+    the box3 inkomen is *a number*.
+    the partner box1 inkomen is *a number*.
+    the partner box2 inkomen is *a number*.
+    the partner box3 inkomen is *a number*.
+    the rule heeft partner holds.
+
+the knowledge base rr_wet_inkomstenbelasting_toetsingsinkomen includes:
+
+
+% Bepalen toetsingsinkomen — rr:wet_inkomstenbelasting/toetsingsinkomen
+the text of "wet_inkomstenbelasting, article 2.1" is at "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.yaml".
+
+the text of "wet_inkomstenbelasting/toetsingsinkomen, article 2.11" is at "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.yaml".
+
+the text of "wet_brp, article 1.1" is at "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.yaml".
+
+rule box3_forfaitair_rendement with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 forfaitair rendement is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.06.
+
+rule box3_heffingsvrije_voet_alleenstaand with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 heffingsvrije voet alleenstaand is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 5772900.
+
+rule box3_heffingsvrije_voet_partners with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 heffingsvrije voet partners is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 11545800.
+
+rule box3_rendement with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 rendement is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and N = 0.0674.
+
+rule inkomen with provenance "wet_inkomstenbelasting/toetsingsinkomen, article 2.11":
+the inkomen is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the box1 inkomen is a number M
+    and the box2 inkomen is a number K
+    and the box3 inkomen is a number P
+    and the buitenlands inkomen is a number Q
+    and N = M + K + P + Q.
+
+rule partner_inkomen with provenance "wet_inkomstenbelasting/toetsingsinkomen, article 2.11":
+the partner inkomen is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the partner box1 inkomen is a number M
+    and the partner box2 inkomen is a number K
+    and the partner box3 inkomen is a number P
+    and the partner buitenlands inkomen is a number Q
+    and N = M + K + P + Q.
+
+rule box1_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the box1 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the loon uit dienstbetrekking is a number M
+    and the winst uit onderneming is a number K
+    and the uitkeringen en pensioenen is a number P
+    and the resultaat overige werkzaamheden is a number Q
+    and the eigen woning is a number R
+    and N = M + K + P + Q + R.
+
+rule box2_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the box2 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the reguliere voordelen is a number M
+    and the vervreemdingsvoordelen is a number K
+    and N = M + K.
+
+rule box3_bezittingen with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 bezittingen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the spaargeld is a number M
+    and the beleggingen is a number K
+    and the onroerend goed is a number P
+    and the schulden is a number Q
+    and the rule heeft partner holds
+        and the box3 heffingsvrije voet partners is a number R
+        otherwise the box3 heffingsvrije voet alleenstaand is a number R
+    and a number S = M + K + P - Q - R
+    and the maximum of S and 0 is N.
+
+rule box3_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and the box3 bezittingen is a number M
+    and the box3 forfaitair rendement is a number K
+    and N = M * K.
+
+rule partner_box1_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the partner box1 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and a number M = 0
+        and it is not the case that the partner loon uit dienstbetrekking is a second number
+        otherwise the partner loon uit dienstbetrekking is a number M
+    and a number K = 0
+        and it is not the case that the partner uitkeringen en pensioenen is a fourth number
+        otherwise the partner uitkeringen en pensioenen is a number K
+    and a number P = 0
+        and it is not the case that the partner winst uit onderneming is a sixth number
+        otherwise the partner winst uit onderneming is a number P
+    and a number R = 0
+        and it is not the case that the partner resultaat overige werkzaamheden is a number Q
+        otherwise the partner resultaat overige werkzaamheden is a number R
+    and a number T = 0
+        and it is not the case that the partner eigen woning is a number S
+        otherwise the partner eigen woning is a number T
+    and N = M + K + P + R + T.
+
+rule partner_box2_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the partner box2 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and a number M = 0
+        and it is not the case that the partner reguliere voordelen is a second number
+        otherwise the partner reguliere voordelen is a number M
+    and a number K = 0
+        and it is not the case that the partner vervreemdingsvoordelen is a fourth number
+        otherwise the partner vervreemdingsvoordelen is a number K
+    and N = M + K.
+
+rule partner_box3_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
+the partner box3 inkomen is a number N if
+    the calculation date is a date D
+    and 2001-01-01 <= D
+    and a number M = 0
+        and it is not the case that the partner spaargeld is a second number
+        otherwise the partner spaargeld is a number M
+    and a number K = 0
+        and it is not the case that the partner beleggingen is a fourth number
+        otherwise the partner beleggingen is a number K
+    and a number P = 0
+        and it is not the case that the partner onroerend goed is a sixth number
+        otherwise the partner onroerend goed is a number P
+    and a thing T = 0
+        and it is not the case that the partner schulden is a number Q
+        otherwise the partner schulden is a number R
+        and a thing T = 0 - R
+    and the box3 rendement is a number S
+    and N = (M + K + P + T) * S.
+
+rule heeft_partner_1 with provenance "wet_brp, article 1.1":
+the rule heeft partner holds if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the partnerschap type is a text
+    and the text is equal to "HUWELIJK".
+
+rule heeft_partner_2 with provenance "wet_brp, article 1.1":
+the rule heeft partner holds if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the partnerschap type is a text
+    and the text is equal to "GEREGISTREERD_PARTNERSCHAP".
+
+scenario Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen is, as stated in "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    the beleggingen is 5000000.
+    the buitenlands inkomen is 0.
+    the eigen woning is -120000.
+    the loon uit dienstbetrekking is 4800000.
+    the onroerend goed is 15000000.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the reguliere voordelen is 300000.
+    the resultaat overige werkzaamheden is 500000.
+    the schulden is 4000000.
+    the spaargeld is 10000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 200000.
+    the winst uit onderneming is 1200000.
+    q_box1_inkomen expects answers ["the box1 inkomen is 6380000"].
+    q_box2_inkomen expects answers ["the box2 inkomen is 500000"].
+    q_box3_inkomen expects answers ["the box3 inkomen is 1213626"].
+
+scenario Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW is, as stated in "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+    the beleggingen is 2000000.
+    the buitenlands inkomen is 0.
+    the eigen woning is -50000.
+    the loon uit dienstbetrekking is 0.
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 8000000.
+    the uitkeringen en pensioenen is 2300000.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_box1_inkomen expects answers ["the box1 inkomen is 2250000"].
+    q_box2_inkomen expects answers ["the box2 inkomen is 0"].
+    q_box3_inkomen expects answers ["the box3 inkomen is 253626"].
+
+scenario Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen is, as stated in "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+    the beleggingen is 0.
+    the buitenlands inkomen is 0.
+    the eigen woning is -90000.
+    the loon uit dienstbetrekking is 3000000.
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 2000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_box1_inkomen expects answers ["the box1 inkomen is 2910000"].
+    q_box2_inkomen expects answers ["the box2 inkomen is 0"].
+    q_box3_inkomen expects answers ["the box3 inkomen is 0"].
+
+scenario Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet is, as stated in "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+    the beleggingen is 0.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 3000000.
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is 999993654.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 20000000.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "HUWELIJK".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_box3_inkomen expects answers ["the box3 inkomen is 0"].
+    q_partner_box3_inkomen expects answers ["the partner box3 inkomen is 1348000"].
+
+query q_box1_inkomen is:
+    the box1 inkomen is which number.
+
+query q_box2_inkomen is:
+    the box2 inkomen is which number.
+
+query q_box3_inkomen is:
+    the box3 inkomen is which number.
+
+query q_partner_box3_inkomen is:
+    the partner box3 inkomen is which number.
+

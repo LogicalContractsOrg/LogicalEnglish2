@@ -1,11 +1,8 @@
 format: rulespec/v1
 module:
-  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl).
+  summary: A RegelRecht law and the laws it cites, lowered for the twin builder (migration/regelrecht/rr_twin.pl).
   title: Werkgeversbijdrage Zorgverzekeringswet 2024
 rules:
-- dtype: Text
-  kind: input
-  name: loonheffingennummer
 - dtype: Decimal
   kind: input
   name: bruto_loon

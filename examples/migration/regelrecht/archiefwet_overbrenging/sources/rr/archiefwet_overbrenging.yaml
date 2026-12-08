@@ -1,0 +1,59 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law and the laws it cites, lowered for the twin builder (migration/regelrecht/rr_twin.pl).
+  title: Archiefwet - Overbrenging archiefbescheiden
+rules:
+- dtype: Date
+  kind: input
+  name: aanmaakdatum
+- dtype: Date
+  kind: input
+  name: machtiging_datum
+- dtype: Judgment
+  kind: input
+  name: opschortingsmachtiging
+- dtype: Judgment
+  kind: input
+  name: veelvuldig_gebruik
+- dtype: Judgment
+  kind: input
+  name: voor_vernietiging
+- dtype: Decimal
+  kind: derived
+  name: maximale_termijn_machtiging_jaren
+  source: archiefwet/overbrenging, article 12
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 10
+- dtype: Decimal
+  kind: derived
+  name: minimale_leeftijd_jaren
+  source: archiefwet/overbrenging, article 12
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 20
+- dtype: Decimal
+  kind: derived
+  name: uiterste_leeftijd_jaren
+  source: archiefwet/overbrenging, article 12
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 30
+- dtype: Judgment
+  kind: derived
+  name: moet_overgebracht_worden
+  source: archiefwet/overbrenging, article 12
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((voor_vernietiging == false) and (whole_years(aanmaakdatum, period_start)
+      >= minimale_leeftijd_jaren) and ((not ((opschortingsmachtiging == true) and
+      (whole_years(machtiging_datum, period_start) < maximale_termijn_machtiging_jaren)))
+      or (not (veelvuldig_gebruik == true))))
+- dtype: Date
+  kind: derived
+  name: uiterste_overbrengdatum
+  source: archiefwet/overbrenging, article 12
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (moet_overgebracht_worden == true): add_months(aanmaakdatum, (uiterste_leeftijd_jaren
+      * 12)))'

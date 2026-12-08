@@ -1,0 +1,166 @@
+{
+  "counts": {"approximated":0,"encoded":6,"residue":0},
+  "entries": [
+    {
+      "element":"rr:wet_adviescollege_ict_toetsing#organisatie_type",
+      "in_program":"rs_organisatie_type",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_adviescollege_ict_toetsing#project_type",
+      "in_program":"rs_project_type",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_adviescollege_ict_toetsing#totale_kosten",
+      "in_program":"rs_totale_kosten",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_adviescollege_ict_toetsing#kosten_drempel",
+      "in_program":"rs_kosten_drempel",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_adviescollege_ict_toetsing#adviesplicht",
+      "in_program":"rs_adviesplicht",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_adviescollege_ict_toetsing#project_kosten",
+      "in_program":"rs_project_kosten",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":16,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_adviesplicht",
+	"result":"pass",
+	"scenario":"ICT_project_ministerie_van__10_miljoen_valt_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_project_kosten",
+	"result":"pass",
+	"scenario":"ICT_project_ministerie_van__10_miljoen_valt_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_adviesplicht",
+	"result":"pass",
+	"scenario":"ICT_project_ZBO_van__6_miljoen_valt_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_project_kosten",
+	"result":"pass",
+	"scenario":"ICT_project_ZBO_van__6_miljoen_valt_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_adviesplicht",
+	"result":"pass",
+	"scenario":"ICT_project_politie_van__5_miljoen_valt_precies_op_drempel"
+      },
+      {
+	"detail":"",
+	"query":"q_project_kosten",
+	"result":"pass",
+	"scenario":"ICT_project_politie_van__5_miljoen_valt_precies_op_drempel"
+      },
+      {
+	"detail":"",
+	"query":"q_adviesplicht",
+	"result":"pass",
+	"scenario":"ICT_project_ministerie_van__4_miljoen_valt_niet_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_project_kosten",
+	"result":"pass",
+	"scenario":"ICT_project_ministerie_van__4_miljoen_valt_niet_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_adviesplicht",
+	"result":"pass",
+	"scenario":"Wapensysteem_defensie_van__20_miljoen_valt_niet_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_project_kosten",
+	"result":"pass",
+	"scenario":"Wapensysteem_defensie_van__20_miljoen_valt_niet_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_adviesplicht",
+	"result":"pass",
+	"scenario":"ICT_project_rechterlijke_macht_van__8_miljoen_valt_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_project_kosten",
+	"result":"pass",
+	"scenario":"ICT_project_rechterlijke_macht_van__8_miljoen_valt_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_adviesplicht",
+	"result":"pass",
+	"scenario":"ICT_project_gemeente_van__10_miljoen_valt_niet_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_project_kosten",
+	"result":"pass",
+	"scenario":"ICT_project_gemeente_van__10_miljoen_valt_niet_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_adviesplicht",
+	"result":"pass",
+	"scenario":"Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_project_kosten",
+	"result":"pass",
+	"scenario":"Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/wet_adviescollege_ict_toetsing.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_wet_adviescollege_ict_toetsing",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":0,
+  "source_tests":8
+}

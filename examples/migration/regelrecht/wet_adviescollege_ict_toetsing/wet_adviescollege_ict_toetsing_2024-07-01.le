@@ -1,0 +1,123 @@
+% wet_adviescollege_ict_toetsing — a twin of the RegelRecht law wet_adviescollege_ict_toetsing (valid from 2024-07-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the organisatie type is *a text*; scenario element.
+    the project type is *a text*; scenario element.
+    the totale kosten is *a number*; scenario element.
+    the kosten drempel is *a number*.
+    the rule adviesplicht holds.
+    the project kosten is *a number*.
+
+the knowledge base rr_wet_adviescollege_ict_toetsing includes:
+
+
+% ICT-toetsing Adviesplicht — rr:wet_adviescollege_ict_toetsing
+the text of "wet_adviescollege_ict_toetsing, article 1" is at "sources/rr/wet_adviescollege_ict_toetsing.yaml".
+
+rule kosten_drempel with provenance "wet_adviescollege_ict_toetsing, article 1":
+the kosten drempel is a number N if
+    the calculation date is a date D
+    and 2024-07-01 <= D
+    and N = 500000000.
+
+rule adviesplicht with provenance "wet_adviescollege_ict_toetsing, article 1":
+the rule adviesplicht holds if
+    the calculation date is a date D
+    and 2024-07-01 <= D
+    and the totale kosten is a number N
+    and the kosten drempel is a number M
+    and N >= M
+    and the organisatie type is a text
+    and the text is in ["MINISTERIE", "ZBO", "POLITIE", "RECHTERLIJKE_MACHT"]
+    and it is not the case that
+        the project type is a second text
+        and the second text is equal to "WAPENSYSTEEM".
+
+rule project_kosten with provenance "wet_adviescollege_ict_toetsing, article 1":
+the project kosten is a number if
+    the calculation date is a date D
+    and 2024-07-01 <= D
+    and the totale kosten is the number.
+
+scenario ICT_project_ministerie_van__10_miljoen_valt_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 1:
+    the calculation date is 2024-10-01.
+    the organisatie type is "MINISTERIE".
+    the project type is "REGULIER".
+    the totale kosten is 1000000000.
+    q_adviesplicht expects answers ["the rule adviesplicht holds"].
+    q_project_kosten expects answers ["the project kosten is 1000000000"].
+
+scenario ICT_project_ZBO_van__6_miljoen_valt_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 2:
+    the calculation date is 2024-10-01.
+    the organisatie type is "ZBO".
+    the project type is "REGULIER".
+    the totale kosten is 600000000.
+    q_adviesplicht expects answers ["the rule adviesplicht holds"].
+    q_project_kosten expects answers ["the project kosten is 600000000"].
+
+scenario ICT_project_politie_van__5_miljoen_valt_precies_op_drempel is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 3:
+    the calculation date is 2024-10-01.
+    the organisatie type is "POLITIE".
+    the project type is "REGULIER".
+    the totale kosten is 500000000.
+    q_adviesplicht expects answers ["the rule adviesplicht holds"].
+    q_project_kosten expects answers ["the project kosten is 500000000"].
+
+scenario ICT_project_ministerie_van__4_miljoen_valt_niet_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 4:
+    the calculation date is 2024-10-01.
+    the organisatie type is "MINISTERIE".
+    the project type is "REGULIER".
+    the totale kosten is 400000000.
+    q_adviesplicht expects answers [].
+    q_project_kosten expects answers ["the project kosten is 400000000"].
+
+scenario Wapensysteem_defensie_van__20_miljoen_valt_niet_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 5:
+    the calculation date is 2024-10-01.
+    the organisatie type is "MINISTERIE".
+    the project type is "WAPENSYSTEEM".
+    the totale kosten is 2000000000.
+    q_adviesplicht expects answers [].
+    q_project_kosten expects answers ["the project kosten is 2000000000"].
+
+scenario ICT_project_rechterlijke_macht_van__8_miljoen_valt_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 6:
+    the calculation date is 2024-10-01.
+    the organisatie type is "RECHTERLIJKE_MACHT".
+    the project type is "REGULIER".
+    the totale kosten is 800000000.
+    q_adviesplicht expects answers ["the rule adviesplicht holds"].
+    q_project_kosten expects answers ["the project kosten is 800000000"].
+
+scenario ICT_project_gemeente_van__10_miljoen_valt_niet_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 7:
+    the calculation date is 2024-10-01.
+    the organisatie type is "GEMEENTE".
+    the project type is "REGULIER".
+    the totale kosten is 1000000000.
+    q_adviesplicht expects answers [].
+    q_project_kosten expects answers ["the project kosten is 1000000000"].
+
+scenario Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 8:
+    the calculation date is 2024-10-01.
+    the organisatie type is "ZBO".
+    the project type is "REGULIER".
+    the totale kosten is 5000000000.
+    q_adviesplicht expects answers ["the rule adviesplicht holds"].
+    q_project_kosten expects answers ["the project kosten is 5000000000"].
+
+query q_adviesplicht is:
+    the rule adviesplicht holds.
+
+query q_project_kosten is:
+    the project kosten is which number.
+

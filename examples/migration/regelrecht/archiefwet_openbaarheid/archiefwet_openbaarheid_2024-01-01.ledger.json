@@ -1,0 +1,150 @@
+{
+  "counts": {"approximated":0,"encoded":13,"residue":0},
+  "entries": [
+    {
+      "element":"rr:archiefwet/openbaarheid#aanmaakdatum",
+      "in_program":"rs_aanmaakdatum",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#beperking_termijn_jaren",
+      "in_program":"rs_beperking_termijn_jaren",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#beperking_type",
+      "in_program":"rs_beperking_type",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#minister_of_gs_besluit_anders",
+      "in_program":"rs_minister_of_gs_besluit_anders",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#ministerraad_besluit_staatsbelang",
+      "in_program":"rs_ministerraad_besluit_staatsbelang",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#overbrengdatum",
+      "in_program":"rs_overbrengdatum",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#beperking_onevenredige_gevolgen",
+      "in_program":"rs_beperking_onevenredige_gevolgen",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#beperking_privacy",
+      "in_program":"rs_beperking_privacy",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#beperking_staatsbelang",
+      "in_program":"rs_beperking_staatsbelang",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#maximale_beperking_jaren",
+      "in_program":"rs_maximale_beperking_jaren",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#is_openbaar",
+      "in_program":"rs_is_openbaar",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#beperking_reden",
+      "in_program":"rs_beperking_reden",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:archiefwet/openbaarheid#openbaar_vanaf_datum",
+      "in_program":"rs_openbaar_vanaf_datum",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":4,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_is_openbaar",
+	"result":"pass",
+	"scenario":"Overgebracht_document_zonder_beperking_is_openbaar"
+      },
+      {
+	"detail":"",
+	"query":"q_is_openbaar",
+	"result":"pass",
+	"scenario":"Document_met_privacybeperking_wordt_openbaar_na_75_jaar"
+      },
+      {
+	"detail":"",
+	"query":"q_is_openbaar",
+	"result":"pass",
+	"scenario":"Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_openbaar_na_75_jaar"
+      },
+      {
+	"detail":"",
+	"query":"q_is_openbaar",
+	"result":"pass",
+	"scenario":"Document_met_korte_beperking_wordt_openbaar_na_termijn"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/archiefwet/openbaarheid.yaml" ],
+    "date":"2026-12-08",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_archiefwet_openbaarheid",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending_expectations":0,
+  "source_tests":4
+}

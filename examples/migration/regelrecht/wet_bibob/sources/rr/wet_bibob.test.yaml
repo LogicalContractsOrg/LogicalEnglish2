@@ -1,0 +1,12 @@
+- input:
+    rr:wet_bibob#input.advies_uitgebracht: false
+    rr:wet_bibob#input.financieringsrisico: false
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: false
+    rr:wet_bibob#input.voorschriften_geadviseerd: false
+  name: Geen Bibob-advies aangevraagd - verlening niet belemmerd
+  output:
+    rr:wet_bibob#verlening_geadviseerd: true
+    rr:wet_bibob#voorschriften_mogelijk: false
+    rr:wet_bibob#weigering_mogelijk: false
+  period:
+    start: 2024-06-01

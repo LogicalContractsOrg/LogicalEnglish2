@@ -1,0 +1,207 @@
+% warenwet_haccp — a twin of the RegelRecht law warenwet/haccp (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule bereidt of serveert voedsel holds; scenario element.
+    the rule heeft haccp systeem holds; scenario element.
+    the case is geregistreerd nvwa; scenario element.
+    the sbi code is *a text*; scenario element.
+    the type haccp systeem is *a text*; scenario element.
+    the toezichthouder is *a text*.
+    the rule voldoet aan voorwaarden holds.
+    the case is levensmiddelenbedrijf.
+    the rule heeft haccp verplichting holds.
+    the case is geregistreerd.
+    the rule voldoet aan verplichting holds.
+
+the knowledge base rr_warenwet_haccp includes:
+
+
+% HACCP Voedselveiligheid — rr:warenwet/haccp
+the text of "warenwet/haccp, article 2" is at "sources/rr/warenwet/haccp.yaml".
+
+rule toezichthouder with provenance "warenwet/haccp, article 2":
+the toezichthouder is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "NVWA".
+
+rule voldoet_aan_voorwaarden with provenance "warenwet/haccp, article 2":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the sbi code is a text T
+        and T = 1011
+        or the sbi code is a text N
+            and N = 1012
+        or the sbi code is a text M
+            and M = 1013
+        or the sbi code is a text K
+            and K = 1020
+        or the sbi code is a text P
+            and P = 1031
+        or the sbi code is a text Q
+            and Q = 1032
+        or the sbi code is a text R
+            and R = 1039
+        or the sbi code is a text S
+            and S = 1041
+        or the sbi code is a text U
+            and U = 1042
+        or the sbi code is a text V
+            and V = 1051
+        or the sbi code is a text W
+            and W = 1052
+        or the sbi code is a text X
+            and X = 1061
+        or the sbi code is a text Y
+            and Y = 1062
+        or the sbi code is a text Z
+            and Z = 1071
+        or the sbi code is a text B
+            and B = 1072
+        or the sbi code is a text C
+            and C = 1073
+        or the sbi code is a text E
+            and E = 1081
+        or the sbi code is a text F
+            and F = 1082
+        or the sbi code is a text G
+            and G = 1083
+        or the sbi code is a text H
+            and H = 1084
+        or the sbi code is a text J
+            and J = 1085
+        or the sbi code is a text L
+            and L = 1086
+        or the sbi code is a text NN
+            and NN = 1089
+        or the sbi code is a text NM
+            and NM = 1101
+        or the sbi code is a text NK
+            and NK = 1102
+        or the sbi code is a text NP
+            and NP = 1103
+        or the sbi code is a text NQ
+            and NQ = 1104
+        or the sbi code is a text NR
+            and NR = 1105
+        or the sbi code is a text NS
+            and NS = 1106
+        or the sbi code is a text NT
+            and NT = 1107
+        or the sbi code is a text NU
+            and NU = 4711
+        or the sbi code is a text NV
+            and NV = 4721
+        or the sbi code is a text NW
+            and NW = 4722
+        or the sbi code is a text NX
+            and NX = 4723
+        or the sbi code is a text NY
+            and NY = 4724
+        or the sbi code is a text NZ
+            and NZ = 4725
+        or the sbi code is a text NB
+            and NB = 4726
+        or the sbi code is a text NC
+            and NC = 4729
+        or the sbi code is a text ND
+            and ND = 5610
+        or the sbi code is a text NE
+            and NE = 56101
+        or the sbi code is a text NF
+            and NF = 56102
+        or the sbi code is a text NG
+            and NG = 5621
+        or the sbi code is a text NH
+            and NH = 5629
+        or the sbi code is a text NJ
+            and NJ = 5630
+        or the rule bereidt of serveert voedsel holds.
+
+rule is_levensmiddelenbedrijf with provenance "warenwet/haccp, article 2":
+the case is levensmiddelenbedrijf if
+    the calculation date is a date D
+    and 2024-01-01 <= D.
+
+rule heeft_haccp_verplichting with provenance "warenwet/haccp, article 2":
+the rule heeft haccp verplichting holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D.
+
+rule is_geregistreerd with provenance "warenwet/haccp, article 2":
+the case is geregistreerd if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is geregistreerd nvwa.
+
+rule voldoet_aan_verplichting with provenance "warenwet/haccp, article 2":
+the rule voldoet aan verplichting holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the case is geregistreerd nvwa
+    and the rule heeft haccp systeem holds.
+
+rule toezichthouder with provenance "warenwet/haccp, article 2":
+the toezichthouder is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the toezichthouder is the text.
+
+scenario Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the rule bereidt of serveert voedsel holds.
+    the case is geregistreerd nvwa.
+    the sbi code is "56101".
+    q_heeft_haccp_verplichting expects answers ["the rule heeft haccp verplichting holds"].
+    q_is_levensmiddelenbedrijf expects answers ["the case is levensmiddelenbedrijf"].
+    q_voldoet_aan_verplichting expects answers [].
+    q_voldoet_aan_voorwaarden expects answers ["the rule voldoet aan voorwaarden holds"].
+
+scenario Bedrijf_met_niet_voedings_SBI_maar_serveert_wel_voedsel___verplichting_geldt is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    the rule bereidt of serveert voedsel holds.
+    the sbi code is "8230".
+    q_heeft_haccp_verplichting expects answers ["the rule heeft haccp verplichting holds"].
+    q_is_geregistreerd expects answers [].
+    q_is_levensmiddelenbedrijf expects answers ["the case is levensmiddelenbedrijf"].
+    q_voldoet_aan_verplichting expects answers [].
+    q_voldoet_aan_voorwaarden expects answers ["the rule voldoet aan voorwaarden holds"].
+
+scenario Kledingwinkel___geen_levensmiddelenbedrijf is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 3:
+    the calculation date is 2024-06-01.
+    the sbi code is "4771".
+    q_voldoet_aan_voorwaarden expects answers [].
+
+scenario IT_bedrijf___geen_levensmiddelenbedrijf is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 4:
+    the calculation date is 2024-06-01.
+    the sbi code is "6201".
+    q_voldoet_aan_voorwaarden expects answers [].
+
+query q_heeft_haccp_verplichting is:
+    the rule heeft haccp verplichting holds.
+
+query q_is_geregistreerd is:
+    the case is geregistreerd.
+
+query q_is_levensmiddelenbedrijf is:
+    the case is levensmiddelenbedrijf.
+
+query q_voldoet_aan_verplichting is:
+    the rule voldoet aan verplichting holds.
+
+query q_voldoet_aan_voorwaarden is:
+    the rule voldoet aan voorwaarden holds.
+

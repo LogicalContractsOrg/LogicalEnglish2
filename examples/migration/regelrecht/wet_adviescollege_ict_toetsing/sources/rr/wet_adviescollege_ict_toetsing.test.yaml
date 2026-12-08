@@ -1,0 +1,80 @@
+- input:
+    rr:wet_adviescollege_ict_toetsing#input.organisatie_type: MINISTERIE
+    rr:wet_adviescollege_ict_toetsing#input.project_type: REGULIER
+    rr:wet_adviescollege_ict_toetsing#input.totale_kosten: 1000000000
+  name: ICT-project ministerie van €10 miljoen valt onder adviesplicht
+  output:
+    rr:wet_adviescollege_ict_toetsing#adviesplicht: true
+    rr:wet_adviescollege_ict_toetsing#project_kosten: 1000000000
+  period:
+    start: 2024-10-01
+- input:
+    rr:wet_adviescollege_ict_toetsing#input.organisatie_type: ZBO
+    rr:wet_adviescollege_ict_toetsing#input.project_type: REGULIER
+    rr:wet_adviescollege_ict_toetsing#input.totale_kosten: 600000000
+  name: ICT-project ZBO van €6 miljoen valt onder adviesplicht
+  output:
+    rr:wet_adviescollege_ict_toetsing#adviesplicht: true
+    rr:wet_adviescollege_ict_toetsing#project_kosten: 600000000
+  period:
+    start: 2024-10-01
+- input:
+    rr:wet_adviescollege_ict_toetsing#input.organisatie_type: POLITIE
+    rr:wet_adviescollege_ict_toetsing#input.project_type: REGULIER
+    rr:wet_adviescollege_ict_toetsing#input.totale_kosten: 500000000
+  name: ICT-project politie van €5 miljoen valt precies op drempel
+  output:
+    rr:wet_adviescollege_ict_toetsing#adviesplicht: true
+    rr:wet_adviescollege_ict_toetsing#project_kosten: 500000000
+  period:
+    start: 2024-10-01
+- input:
+    rr:wet_adviescollege_ict_toetsing#input.organisatie_type: MINISTERIE
+    rr:wet_adviescollege_ict_toetsing#input.project_type: REGULIER
+    rr:wet_adviescollege_ict_toetsing#input.totale_kosten: 400000000
+  name: ICT-project ministerie van €4 miljoen valt niet onder adviesplicht
+  output:
+    rr:wet_adviescollege_ict_toetsing#adviesplicht: false
+    rr:wet_adviescollege_ict_toetsing#project_kosten: 400000000
+  period:
+    start: 2024-10-01
+- input:
+    rr:wet_adviescollege_ict_toetsing#input.organisatie_type: MINISTERIE
+    rr:wet_adviescollege_ict_toetsing#input.project_type: WAPENSYSTEEM
+    rr:wet_adviescollege_ict_toetsing#input.totale_kosten: 2000000000
+  name: Wapensysteem defensie van €20 miljoen valt niet onder adviesplicht
+  output:
+    rr:wet_adviescollege_ict_toetsing#adviesplicht: false
+    rr:wet_adviescollege_ict_toetsing#project_kosten: 2000000000
+  period:
+    start: 2024-10-01
+- input:
+    rr:wet_adviescollege_ict_toetsing#input.organisatie_type: RECHTERLIJKE_MACHT
+    rr:wet_adviescollege_ict_toetsing#input.project_type: REGULIER
+    rr:wet_adviescollege_ict_toetsing#input.totale_kosten: 800000000
+  name: ICT-project rechterlijke macht van €8 miljoen valt onder adviesplicht
+  output:
+    rr:wet_adviescollege_ict_toetsing#adviesplicht: true
+    rr:wet_adviescollege_ict_toetsing#project_kosten: 800000000
+  period:
+    start: 2024-10-01
+- input:
+    rr:wet_adviescollege_ict_toetsing#input.organisatie_type: GEMEENTE
+    rr:wet_adviescollege_ict_toetsing#input.project_type: REGULIER
+    rr:wet_adviescollege_ict_toetsing#input.totale_kosten: 1000000000
+  name: ICT-project gemeente van €10 miljoen valt niet onder adviesplicht
+  output:
+    rr:wet_adviescollege_ict_toetsing#adviesplicht: false
+    rr:wet_adviescollege_ict_toetsing#project_kosten: 1000000000
+  period:
+    start: 2024-10-01
+- input:
+    rr:wet_adviescollege_ict_toetsing#input.organisatie_type: ZBO
+    rr:wet_adviescollege_ict_toetsing#input.project_type: REGULIER
+    rr:wet_adviescollege_ict_toetsing#input.totale_kosten: 5000000000
+  name: Complex ICT-project ZBO met hoge kosten valt onder adviesplicht
+  output:
+    rr:wet_adviescollege_ict_toetsing#adviesplicht: true
+    rr:wet_adviescollege_ict_toetsing#project_kosten: 5000000000
+  period:
+    start: 2024-10-01

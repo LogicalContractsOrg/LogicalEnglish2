@@ -174,12 +174,18 @@ law_index_ready :-
 %   $id and valid_from from the top-level lines of a law's YAML.
 law_header(Yaml, Id, VF) :-
     split_string(Yaml, "\n", "", Lines),
-    (   member(L, Lines), top_value(L, "$id", Id0) -> atom_string(Id, Id0) ; Id = '' ),
-    (   member(L2, Lines), top_value(L2, "valid_from", VF0) -> VF = VF0 ; VF = "0000" ).
+    (   top_value(Lines, "$id", Id0) -> atom_string(Id, Id0) ; Id = '' ),
+    (   top_value(Lines, "valid_from", VF0) -> VF = VF0 ; VF = "0000" ).
 
-top_value(Line, Key, V) :-
-    string_concat(Key, ":", K1), sub_string(Line, 0, Len, _, K1), !,
-    sub_string(Line, Len, _, 0, V0), split_string(V0, "", "\"' \r", [V]).
+%   The value of a top-level key; a folded one (`$id: >-`) is on the next line.
+top_value(Lines, Key, V) :-
+    string_concat(Key, ":", K1),
+    append(_, [Line|Rest], Lines), sub_string(Line, 0, Len, _, K1), !,
+    sub_string(Line, Len, _, 0, V0), split_string(V0, "", "\"' \r", [V1]),
+    (   memberchk(V1, [">-", ">", "|", "|-", ""]), Rest = [Next|_]
+    ->  split_string(Next, "", "\"' \r", [V])
+    ;   V = V1
+    ).
 
 %!  summary(+Results, -Counts) is det.
 summary(Results, counts(Same, Different, Errors, NeedsData)) :-

@@ -1,20 +1,20 @@
 format: rulespec/v1
 module:
-  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl).
+  summary: A RegelRecht law and the laws it cites, lowered for the twin builder (migration/regelrecht/rr_twin.pl).
   title: Besluit kerninstallaties, splijtstoffen en ertsen
 rules:
+- dtype: Decimal
+  kind: input
+  name: aantal_deskundigen
+- dtype: Decimal
+  kind: input
+  name: financiele_zekerheid_bedrag
 - dtype: Judgment
   kind: input
   name: heeft_beveiligingsplan
 - dtype: Judgment
   kind: input
   name: heeft_noodplan
-- dtype: Decimal
-  kind: input
-  name: financiele_zekerheid_bedrag
-- dtype: Decimal
-  kind: input
-  name: aantal_deskundigen
 - dtype: Decimal
   kind: derived
   name: minimaal_financiele_zekerheid

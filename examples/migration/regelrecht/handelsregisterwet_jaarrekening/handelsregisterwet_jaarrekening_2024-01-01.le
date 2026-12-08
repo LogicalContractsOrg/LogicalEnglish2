@@ -1,0 +1,94 @@
+% handelsregisterwet_jaarrekening — a twin of the RegelRecht law handelsregisterwet/jaarrekening (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule afm toezending gedaan holds; scenario element.
+    the laatste boekjaar einde is *a date*; scenario element.
+    the rule ontheffing verleend holds; scenario element.
+    the rechtsvorm is *a text*; scenario element.
+    the deponerings termijn maanden is *a number*.
+    the rapportage methode is *a text*.
+    the rule voldoet aan voorwaarden holds.
+    the rule heeft deponeringsplicht holds.
+    the volgende deadline is *a date*.
+    the reden vrijstelling is *a text*.
+
+the knowledge base rr_handelsregisterwet_jaarrekening includes:
+
+
+% Handelsregisterwet - Jaarrekening Deponeringsplicht — rr:handelsregisterwet/jaarrekening
+the text of "handelsregisterwet/jaarrekening, article 394" is at "sources/rr/handelsregisterwet/jaarrekening.yaml".
+
+rule deponerings_termijn_maanden with provenance "handelsregisterwet/jaarrekening, article 394":
+the deponerings termijn maanden is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and N = 12.
+
+rule rapportage_methode with provenance "handelsregisterwet/jaarrekening, article 394":
+the rapportage methode is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the text is equal to "SBR/XBRL via KVK (kvk.nl/deponeren)".
+
+rule voldoet_aan_voorwaarden with provenance "handelsregisterwet/jaarrekening, article 394":
+the rule voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rechtsvorm is a text
+    and the text is in ["BV", "NV", "COOPERATIE", "ONDERLINGE_WAARBORGMAATSCHAPPIJ", "STICHTING", "VERENIGING"].
+
+rule heeft_deponeringsplicht with provenance "handelsregisterwet/jaarrekening, article 394":
+the rule heeft deponeringsplicht holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule voldoet aan voorwaarden holds.
+
+rule rapportage_methode with provenance "handelsregisterwet/jaarrekening, article 394":
+the rapportage methode is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rapportage methode is the text.
+
+rule volgende_deadline with provenance "handelsregisterwet/jaarrekening, article 394":
+the volgende deadline is a date if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the laatste boekjaar einde is a third date
+    and the deponerings termijn maanden is a number
+    and the date is the number months after the third date.
+
+rule reden_vrijstelling with provenance "handelsregisterwet/jaarrekening, article 394":
+the reden vrijstelling is a text if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the rule ontheffing verleend holds
+        and the text is equal to "Lid 5: ministeriële ontheffing verleend (art. 58/101/210 BW2)"
+        otherwise the rule afm toezending gedaan holds
+        and the text is equal to "Lid 8: toezending aan AFM op grond van art. 5:25o Wft"
+        otherwise the text is equal to "".
+
+scenario Eenmanszaak_heeft_geen_deponeringsplicht is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the laatste boekjaar einde is 2023-12-31.
+    the rechtsvorm is "Eenmanszaak".
+    q_heeft_deponeringsplicht expects answers [].
+    q_voldoet_aan_voorwaarden expects answers [].
+
+query q_heeft_deponeringsplicht is:
+    the rule heeft deponeringsplicht holds.
+
+query q_voldoet_aan_voorwaarden is:
+    the rule voldoet aan voorwaarden holds.
+

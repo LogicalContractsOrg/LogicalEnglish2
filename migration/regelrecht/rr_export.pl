@@ -139,10 +139,24 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     append(AuxActions, Actions0, Actions1),
     findall(F, member(F-_-_, AskedDefs), AskedFs), append(Outputs, AskedFs, Outputs2),
     findall(action(N, if([], lit(V))), member(_-N-V, AskedDefs), ConstActions),
-    append(ConstActions, Actions1, Actions),
+    append(ConstActions, Actions1, Actions2),
+    %  a number compared with a text parameter is that text (a code: 1011)
+    textual(Actions2, Actions),
     with_output_to(string(Yaml), write_law(LawId, Defs, Params, Outputs2, Actions)),
     findall(Q-G, member(query(Q, G), Items), Queries),
     step(feature, with_output_to(string(Feature), write_feature(LawId, Templates, Scenarios, Queries))).
+
+%   textual(+Actions0, -Actions): a number compared with a parameter of
+%   type string is written as a text (`sbi_code == '1011'`): RegelRecht's
+%   type checker refuses to compare a text with a number (T3), and LE reads
+%   a code of digits as a number on both sides.
+textual(T0, T) :- var(T0), !, T = T0.
+textual(cmp(Op, ref(N), lit(V)), cmp(Op, ref(N), lit(A))) :- number(V), ptype_(N, string), !, format(atom(A), "~w", [V]).
+textual(cmp(Op, lit(V), ref(N)), cmp(Op, lit(A), ref(N))) :- number(V), ptype_(N, string), !, format(atom(A), "~w", [V]).
+textual(in(ref(N), L0), in(ref(N), L)) :- ptype_(N, string), !,
+    maplist([V, A]>>( number(V) -> format(atom(A), "~w", [V]) ; A = V ), L0, L).
+textual(T0, T) :- compound(T0), !, T0 =.. [F|As0], maplist(textual, As0, As), T =.. [F|As].
+textual(T, T).
 
 %   step(+Name, :Goal): Goal, timed on standard error when RR_DEBUG is set.
 step(Name, G) :-
@@ -200,7 +214,7 @@ refusals(Templates, Rules, Scenarios, Problems) :-
               catch(( rule_case(H, B, _), fail ), error(rr_unsupported(Why), _), true ) ),
             P2),
     findall(problem(scenarios, "no scenario whose answers can become RegelRecht tests"),
-            ( Scenarios \== none, \+ ( member(scenario(_, Ss, _), Scenarios), member(expects(_, [_|_], _), Ss) ) ), P3),
+            ( Scenarios \== none, \+ ( member(scenario(_, Ss, _), Scenarios), member(expects(Q, As, _), Ss), testable(Q, As) ) ), P3),
     P4 = [],                       % several things: the scenario's subject is the one with most facts (main_subject/3)
     findall(problem(F, "a query about a template that is read as a table (`the W for *a thing* is *a value*`): not an output yet"),
             ( rr_query_(G), compound(G), functor(G, F, _), template_kind(F, Templates, table) ), P6s),
@@ -208,6 +222,14 @@ refusals(Templates, Rules, Scenarios, Problems) :-
     findall(problem(F, "a rule about a particular thing"),
             ( member(H-_, Rules), H =.. [F, S, _], nonvar(S) ), P5),
     append([P1, P2, P3, P4, P5, P6], Problems).
+
+%   testable(+Query, +Answers): an expectation the feature can state: some
+%   answers, or none for a yes-or-no question (`is false`).
+testable(_, [_|_]) :- !.
+testable(Q, []) :- rr_query_(G), ( atom(G) -> F = G ; compound(G), functor(G, F, 1) ),
+    query_named(Q, G), ( kind_(F, sentence) ; kind_(F, prop) ), !.
+
+query_named(_, _).      % (rr_query_/1 keeps the goals, not their names: any yes-or-no query will do)
 
 %   template_kind(+F, +Templates, -Kind): dtable `… under table T` (a
 %   decision table's template, dtable_read/5), value2 `the W of *a s* is *a v*`,
@@ -341,6 +363,7 @@ param_entry(Rules, Scenarios, Templates, F, param(N, Type)) :-
     ;   kind(F, prop) -> Type = boolean
     ;   kind(F, sentence) -> Type = boolean
     ;   sub_string(T, _, _, _, "*a date*") -> Type = date
+    ;   ( sub_string(T, _, _, _, "*a text*") ; sub_string(T, _, _, _, "*un texte*") ) -> Type = string
     ;   member(V, Vs), V = date(_, _, _) -> Type = date
     ;   Vs \== [], forall(member(V, Vs), memberchk(V, [yes, no, unknown])) -> Type = boolean
     ;   Vs \== [], forall(member(V, Vs), number(V)) -> Type = number
@@ -1036,6 +1059,8 @@ compared_with_text(N, Actions) :-
 
 output_type(Cs, T) :-
     (   forall(member(_-Th, Cs), ( Th = lit(V), memberchk(V, [true, false, null]) )) -> T = boolean
+    ;   member(_-lit(V), Cs), atomic(V), \+ number(V), atom_string(V, S), sub_string(S, 4, 1, _, "-"),
+        sub_string(S, 7, 1, _, "-"), string_length(S, 10) -> T = date               % a date
     ;   member(_-lit(V), Cs), ( atom(V) ; string(V) ), \+ memberchk(V, [true, false, null]),
         \+ ( atom_string(V, S), sub_string(S, 4, 1, _, "-") ) -> T = string     % a text, not a date
     ;   member(_-ref(N), Cs), ptype_(N, string) -> T = string
@@ -1170,9 +1195,9 @@ write_scenario(LawId, Templates, Sentences, Queries, Name, Ss, Main, Which) :-
     ),
     format("  Scenario: ~w~n    Given the calculation date is \"~w\"~n    Given the following parameters:~n", [Name, Date]),
     forall(( scenario_fact(Ss, G), G =.. [F, V], kind(F, value1) ),
-           ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
+           ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), cell(N, X), format(" |~n") )),
     forall(( scenario_fact(Ss, G), G =.. [F, X0, V], kind(F, value2), X0 == Main ),
-           ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
+           ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), cell(N, X), format(" |~n") )),
     %  a value that the scenario does not state is null (absent), not "not given" (unknown)
     forall(( ptype_(N, Ty), \+ memberchk(Ty, [boolean, array]),
              member(F-_, Templates), rr_name(F, N), memberchk(K, [value1, value2]), kind(F, K),
@@ -1262,6 +1287,12 @@ expect_line(LawId, N, V0) :-
     ).
 
 plain(X) :- ( X == null -> write(null) ; write(X) ).
+
+%   A number given to a parameter of type string is a text: a quoted cell.
+cell(N, X) :-
+    (   ptype_(N, string), ( number(X) ; atomic(X), atom_number(X, _) ) -> format("\"~w\"", [X])
+    ;   plain(X)
+    ).
 
 % "the minimum distance in centimetres of p is 100" -> output minimum_distance_in_centimetres, 100
 feature_expect(LawId, A) :-

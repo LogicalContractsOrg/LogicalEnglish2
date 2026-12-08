@@ -1,0 +1,40 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law and the laws it cites, lowered for the twin builder (migration/regelrecht/rr_twin.pl).
+  title: WPM Rapportageverplichting
+rules:
+- dtype: Decimal
+  kind: input
+  name: aantal_werknemers
+- dtype: Judgment
+  kind: input
+  name: verstrekt_mobiliteitsvergoeding
+- dtype: Decimal
+  kind: derived
+  name: werknemers_drempel
+  source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
+  versions:
+  - effective_from: 2024-07-01
+    formula: !!str 100
+- dtype: Judgment
+  kind: derived
+  name: voldoet_aan_voorwaarden
+  source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
+  versions:
+  - effective_from: 2024-07-01
+    formula: ((verstrekt_mobiliteitsvergoeding == true) and (aantal_werknemers >=
+      werknemers_drempel))
+- dtype: Judgment
+  kind: derived
+  name: rapportageverplichting
+  source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
+  versions:
+  - effective_from: 2024-07-01
+    formula: voldoet_aan_voorwaarden
+- dtype: Decimal
+  kind: derived
+  name: aantal_werknemers
+  source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
+  versions:
+  - effective_from: 2024-07-01
+    formula: aantal_werknemers
