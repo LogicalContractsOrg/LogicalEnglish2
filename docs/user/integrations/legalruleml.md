@@ -1,110 +1,164 @@
 # LegalRuleML and Logical English
 
-*Kind: integration guide · Audience: users · Status: current (2026-09-16)*
+*Kind: migration guide · Audience: authors and implementers of LegalRuleML · Status: current (checked 2026-12-08)*
 
-LegalRuleML is a published standard to write legal rules. Its text is the
-LegalRuleML Core Specification Version 1.0, an OASIS Standard since 2021.
-OASIS is a standards body. A LegalRuleML document
-is in XML. XML is a way to mark text, so that a program can read it. LegalRuleML
-adds to an older rule language, RuleML, the items that legal rules need. These
-are the items of LegalRuleML:
-
-- *constitutive* statements, which define concepts;
-- *prescriptive* statements, which state the obligations, permissions and
-  prohibitions of a bearer. The bearer is the party who must do a thing, who
-  can do it, or who must not do it;
-- defeasible rules, which a different rule can override;
-- defeaters and overrides;
-- reparations and penalties for violations;
-- links to legal sources;
-- alternative interpretations of one provision.
-
-LegalRuleML is a format to write rules and to exchange them. The standard does
-not include a program that runs a document. The examples of the standard have
-no tests.
-
-Logical English reads LegalRuleML, and also writes it. **File ▸ Open…** (or
-**File ▸ Import from Another System…**) reads a `.lrml` document. It also reads
-an `.xml` document if the outermost element is `lrml:LegalRuleML`. It changes
-the document into a Logical English program. The program uses the deontic
-library. The deontic library is the set of sentences that comes with Logical
-English, for obligations, permissions and prohibitions. **File ▸ Export to
-Another System…** writes a Logical English program back as a LegalRuleML
-document. It uses the shorter of the two layouts of the standard. Possibly the
-program says a thing that LegalRuleML cannot say. Then the editor refuses to
-write the document. It tells you each problem, with its line.
-
-The two translators are open source. The translators are in the folder
-`migration/legalruleml/` of Logical English 2. Thus each installation of
-Logical English has the translators. On the hosted service, sign in to use the
-translators. The translators are free for each visitor who signed in. Every
-installation also has the translations of the examples of the specification.
-These translations have the name *twins*.
-
-## Contents
-
-- [At a glance](#at-a-glance)
-- [How to use it](#how-to-use-it)
-  - [Opening a LegalRuleML document](#opening-a-legalruleml-document)
-  - [The specification's examples](#the-specifications-examples)
-  - [Exporting a program to LegalRuleML](#exporting-a-program-to-legalruleml)
-  - [When the export is refused](#when-the-export-is-refused)
-  - [Programs in Logical English for LPS: norms](#programs-in-logical-english-for-lps-norms)
-- [How LegalRuleML maps to Logical English](#how-legalruleml-maps-to-logical-english)
-  - [Defeasibility](#defeasibility)
-  - [The way back](#the-way-back)
-- [Traps](#traps)
-- [See also](#see-also)
+This guide is for readers of the OASIS LegalRuleML Core Specification 1.0 who
+want to know what a LegalRuleML document becomes in Logical English (LE). It
+assumes the specification, RuleML and defeasible deontic logic, and explains
+only the Logical English side. The translator reads a document in the compact
+or the normalized serialisation and writes a *twin* (see [the ideas you will
+meet](index.md#the-ideas-you-will-meet)): each `lrml:PrescriptiveStatement`
+becomes rules that conclude obligations, permissions and prohibitions,
+defeasibility becomes explicit conditions, and legal sources become the
+provenance of the rules. The way back writes a Logical English program as a
+LegalRuleML document in the compact serialisation. A document has no queries
+or test cases, so a twin has scenarios only where they were written for it;
+[What is not translated](#what-is-not-translated) lists the rest.
 
 ## At a glance
 
-| Direction | Where (menu item) | Files | What you get | Checked against |
-|---|---|---|---|---|
-| LegalRuleML → Logical English | **File ▸ Open…**, **File ▸ Import from Another System…** | `.lrml`, or `.xml` with a `lrml:LegalRuleML` root; compact or normalized serialisation | rules, facts, obligations, permissions and prohibitions (the deontic library, `deontic.le`, adjacent to the program), exceptions as conditions, legal sources as documents, a ledger | for the examples of the specification: the answers of SPINdle (a reasoner for defeasible deontic logic) on scenarios that were written for the twins, in 7 of the 12 twins |
-| Logical English → LegalRuleML | **File ▸ Export to Another System…** | writes `<program>.lrml` | a Statements block of rules (constitutive or prescriptive, each with its Logical English as the paraphrase), the facts, legal sources, the facts of each scenario | the round trip on the English examples of LE2: a program that LE exports and opens again gives the same rules, facts and scenario facts |
+| | |
+|---|---|
+| Reads | `.lrml` files, and `.xml` files whose root element is `lrml:LegalRuleML`; compact or normalized serialisation |
+| Writes | A Logical English program, with the deontic library `deontic.le` beside it, its ledger, and the document in `sources/`. The other way: one LegalRuleML document, compact serialisation |
+| Needs | Nothing outside Logical English to open or export a document. To compute expected answers: Java and SPINdle 2.2.4 (installed on the hosted service) |
+| Checked against | SPINdle 2.2.4, the defeasible logic reasoner that the specification's acknowledgements name as the engine for testing LegalRuleML, on a theory that the translator writes from the document and each scenario's facts |
+| Result | All 68 expected answers in the seven twins of the specification's examples that have scenarios agree with SPINdle (7 December 2026). Programs exported and opened again keep their rules, facts and scenario facts (55 of the 90 English examples of 16 September 2026; the 31 refused and 4 others are explained below). Details in [How the translation was checked](#how-the-translation-was-checked) |
+| Twins | `examples/migration/legalruleml/`: twelve of the specification's fifteen examples, and the small example below |
+| Licence of the twins | The examples keep OASIS's copyright and Notices section; the twins are in this Apache-2.0 repository and carry that notice. The small example is Apache-2.0 |
 
-The LPS2 IDE is the integrated development environment, or editor, for LPS
-(Logic Production System). The LPS2 IDE has the same two menu items, **File ▸
-Open…** and **Misc ▸ Export to another system…**. These items use the same two
-translators. The LPS2 IDE finds the translators in the adjacent Logical
-English installation.
+## A small example
 
-## How to use it
+The specification's examples are too long to print here (the smallest
+document with rules is 101 lines), so this example is a miniature of its
+example ex5: the prohibition of section 29(1) of Australia's National
+Consumer Credit Protection Act 2009, the permission of a licensee that
+overrides it, and the legal source of both, without the penalties. Each
+`ruleml:Rel` carries its wording as its text, and each `ruleml:Var` a type:
 
-### Opening a LegalRuleML document
+<!-- from: examples/migration/legalruleml/miniature/sources/section29.lrml -->
+```xml
+<?xml version="1.0"?>
+<!-- Section 29 of the National Consumer Credit Protection Act 2009 (Cth), in miniature,
+     after the specification's example ex5. Written for the LE2 guide; Apache-2.0. -->
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/"
+    xmlns:ruleml="http://ruleml.org/spec" xmlns="http://example.org/section29#">
+  <lrml:LegalSources>
+    <lrml:LegalSource key="ls1" sameAs="http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"/>
+  </lrml:LegalSources>
+  <lrml:Associations>
+    <lrml:Association key="asc1">
+      <lrml:appliesSource keyref="#ls1"/>
+      <lrml:toTarget keyref="#ps1"/>
+      <lrml:toTarget keyref="#ps2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="s29">
+    <lrml:PrescriptiveStatement key="ps1">
+      <ruleml:Rule closure="universal">
+        <lrml:Paraphrase>A person must not engage in a credit activity.</lrml:Paraphrase>
+        <lrml:hasStrength><lrml:DefeasibleStrength/></lrml:hasStrength>
+        <ruleml:if>
+          <ruleml:Atom>
+            <ruleml:Rel iri=":person">is a person</ruleml:Rel>
+            <ruleml:Var type=":Person">X</ruleml:Var>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Prohibition>
+            <ruleml:Atom>
+              <ruleml:Rel iri=":engageCreditActivity">engages in a credit activity</ruleml:Rel>
+              <ruleml:Var type=":Person">X</ruleml:Var>
+            </ruleml:Atom>
+          </lrml:Prohibition>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:PrescriptiveStatement key="ps2">
+      <ruleml:Rule closure="universal">
+        <lrml:Paraphrase>A person who holds a licence may engage in a credit activity.</lrml:Paraphrase>
+        <lrml:hasStrength><lrml:DefeasibleStrength/></lrml:hasStrength>
+        <ruleml:if>
+          <ruleml:Atom>
+            <ruleml:Rel iri=":hasLicence">holds a credit licence</ruleml:Rel>
+            <ruleml:Var type=":Person">X</ruleml:Var>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission>
+            <ruleml:Atom>
+              <ruleml:Rel iri=":engageCreditActivity">engages in a credit activity</ruleml:Rel>
+              <ruleml:Var type=":Person">X</ruleml:Var>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement>
+      <lrml:Override over="#ps2" under="#ps1"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>
+```
 
-Do these steps:
+The translator wrote the following twin (header comment and disclaimer
+omitted). The two scenarios were written for this example, and the answers
+they expect are SPINdle's, on the theory that the translator wrote from the
+document and each scenario's facts:
 
-1. Select **File ▸ Open…**.
-2. Select the `.lrml` file.
-3. Read the note in the new tab.
-4. Select **File ▸ Show the Original…** to see the LegalRuleML document.
-5. Write a scenario with the facts of a case.
-6. Ask the program a question.
-
-In step 2, the editor reads an `.xml` file as LegalRuleML when the outermost
-element of the file is `lrml:LegalRuleML`. The standard permits two layouts for
-a document. The translator reads the two layouts in the same way.
-
-After step 2, the program opens in a new tab, with the deontic library
-`deontic.le` adjacent to it. The note of step 3 gives the counts from the
-ledger. The ledger is the record of how LE translated each part of the
-document. An example is *ex5_section29new: 13 source elements encoded,
-0 approximated, 4 residue; 0 writer errors; …*.
-
-The editor keeps the LegalRuleML document in the `sources/` folder of the
-program. The ledger, `<name>.ledger.md`, gives a list of all the elements of the
-document. Each element is *encoded* (translated, with the same meaning),
-*approximated* (translated, with a note about the change) or *residue* (not
-translated).
-
-A LegalRuleML document holds no tests. Thus the new program has no scenarios.
-That is the reason for steps 5 and 6. The templates of the deontic library
-answer the usual questions:
-
+<!-- from: examples/migration/legalruleml/miniature/section29.le lines 16-73 -->
 ```le
+the target language is: prolog.
+
+the knowledge base section29 includes these resources:
+    deontic.
+
+the templates are:
+    *a person* engages in a credit activity.
+    *a person* holds a credit licence; scenario element.
+    *a person* is a person; scenario element.
+
+the knowledge base section29 includes:
+
+the text of the source document is at "sources/section29.lrml".
+
+ls1 is published at "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43".
+
+% A person must not engage in a credit activity.
+rule ps1 with provenance ls1:
+a party is forbidden that the party engages in a credit activity if
+    the party is a person
+    and it is not the case that the party holds a credit licence.
+
+% A person who holds a licence may engage in a credit activity.
+rule ps2 with provenance ls1:
+a party is permitted that the party engages in a credit activity if
+    the party holds a credit licence.
+
+scenario unlicensed is:
+    % Alice engages in a credit activity without a licence.
+    alice is a person.
+    alice engages in a credit activity.
+    prohibitions expects answers ["alice is forbidden that alice engages in a credit activity"].
+    permissions expects answers [].
+    violated_prohibitions expects answers ["the prohibition of alice that alice engages in a credit activity is violated"].
+    breaches expects answers ["alice is in breach"].
+
+scenario licensed is:
+    % Bob holds a licence: the permission overrides the prohibition.
+    bob is a person.
+    bob engages in a credit activity.
+    bob holds a credit licence.
+    prohibitions expects answers [].
+    permissions expects answers ["bob is permitted that bob engages in a credit activity"].
+    violated_prohibitions expects answers [].
+    breaches expects answers [].
+
 query prohibitions is:
     which party is forbidden that which sentence.
+
+query permissions is:
+    which party is permitted that which sentence.
 
 query violated_prohibitions is:
     the prohibition of which party that which sentence is violated.
@@ -113,353 +167,467 @@ query breaches is:
     which party is in breach.
 ```
 
-A document that you wrote gets its English wording from its relations. If a
-`ruleml:Rel` element has text, the translator uses that text. If it has no
-text, the translator makes a wording from the name of the relation. For
-example, `engageCreditActivity` becomes `*a thing* engages credit activity`.
-The ledger marks such a wording as *approximated*. Edit these templates, so
-that they tell what the relation really means.
+The query `violated_prohibitions` in the scenario `unlicensed` gives one
+answer, *the prohibition of alice that alice engages in a credit activity is
+violated*. Its explanation, which the editor shows as a tree that opens one
+level at a time, reads as follows in outline:
 
-### The specification's examples
+```
+the prohibition of alice that alice engages in a credit activity is violated   (deontic library)
+    alice is forbidden that alice engages in a credit activity                  (rule ps1, source ls1)
+        alice is a person
+        it is not the case that alice holds a credit licence
+            alice holds a credit licence: not proved
+    alice engages in a credit activity
+```
 
-LE translated all the examples of the LegalRuleML Core Specification. The
-translated programs, the twins, are in the examples, in
-`migration/legalruleml/`. To open a twin, select **File ▸ Open example from
-server…**:
+In the scenario `licensed` the same query has no answer, and `permissions`
+gives *bob is permitted that bob engages in a credit activity*.
 
-| Twin | What it shows |
-|---|---|
-| `ex5_section29new` | section 29 of the National Consumer Credit Protection Act 2009 of Australia, with the penalties of 2009: a prohibition, a permission that overrides it, penalties, a chain of reparations |
-| `ex12_usc_17_504_context` | 17 USC 504 in three historical versions: a prohibition, statutory, increased and reduced damages, overrides |
-| `ex3_deontic` | obligations, permissions, reparations, compliance, overrides between statements |
-| `ex8_defeasible`, `ex8b_defeasible`, `ex8c_defeasible` | defeaters, strict and defeasible strength |
-| `ex9b_alternatives` | alternative interpretations of one provision |
-| `ex1_curies`, `ex2_references`, `ex9_alternatives`, `ex10_mix`, `ex11_maternity_alternatives` | structure only: CURIEs, references, metadata, the alternatives of the Italian maternity benefit |
+Each part of the document has a counterpart in the twin:
 
-The specification has no tests. Thus the scenarios in the twins are not from
-the specification. A coding assistant (Claude Code) wrote the scenarios for the
-twins. The assistant used the plain-English paraphrases in the examples, and
-the law that the examples encode. Seven twins have scenarios. The other five
-twins show structure only.
+- Each `lrml:PrescriptiveStatement` became a rule labelled with its key. The
+  rule concludes a sentence of the deontic library, *a party is forbidden
+  that …* for `lrml:Prohibition` and *a party is permitted that …* for
+  `lrml:Permission`. The library, `deontic.le`, is included as a resource
+  and copied beside the twin.
+- The `lrml:Override` of ps1 by ps2 became the last condition of ps1: the
+  prohibition holds only where ps2's condition does not. The twin has no
+  priority between rules; see [Defeasibility](#defeasibility).
+- Each `ruleml:Rel` became a *template*, a sentence pattern with a place for
+  each argument (see the [glossary](../reference/glossary.md)). The text of
+  the `ruleml:Rel` gave the words, and the `type` of the `ruleml:Var` gave
+  the place, `*a person*`. A relation that the rules read and that nothing
+  concludes is marked `scenario element`: each scenario states it.
+- The `lrml:Association` of `ls1` with both statements became `with
+  provenance ls1` on both rules, and `lrml:LegalSource` became the sentence
+  that says where `ls1` is published. The explanation names the source
+  beside the rule.
+- Each `lrml:Paraphrase` became a comment above its rule.
+- The translator wrote the queries, one for each kind of conclusion of the
+  deontic library that the twin can draw. A document of your own gets them
+  too.
+- The ledger (`section29.ledger.md`) marks all seven elements of the
+  document *encoded*.
 
-The answer that each scenario expects comes from SPINdle. SPINdle is a reasoner
-for defeasible deontic logic, by Ho-Pun Lam and Guido Governatori. That is, it
-reasons about duties that other rules can override. The specification names
-SPINdle as the engine that was used to test LegalRuleML. SPINdle does not read
-LegalRuleML. Thus a second program of the translator writes each example, with
-the facts of the scenario, as a theory in the format of SPINdle. The expected
-answer is the answer of SPINdle on that theory.
+## Try it
 
-**Misc ▸ Run the Program's Tests…** shows that the twins give the same answers.
-If you open one of the documents of the specification with **File ▸ Open…**,
-you get the same wording and the same scenarios as its twin.
+On the hosted service the translators are available to every signed-in
+visitor (see [the sign-in](index.md#the-ideas-you-will-meet)). To open a
+LegalRuleML document of your own:
 
-### Exporting a program to LegalRuleML
+1. Select **File ▸ Open…** (or **File ▸ Import from Another System…**).
+2. Choose the `.lrml` file, or an `.xml` file whose root element is
+   `lrml:LegalRuleML`.
+3. Read the note that opens with the twin. It counts the elements of the
+   ledger by verdict.
+4. Add a scenario with the facts of a case (see
+   [the editor guide](../guide/editor.md)), because a document has none.
+5. Choose the scenario and a query, such as `prohibitions`, and click
+   **Query**.
+6. Click an answer to open its explanation.
+7. Select **File ▸ Show the Original…** to see the document beside the twin,
+   or **File ▸ Show the Ledger…** to see what became of each element.
 
-Do these steps:
+To try the example above instead, open
+[the miniature](https://le2.logicalcontracts.com/editor/index.html?example=migration/legalruleml/miniature/section29&scenario=unlicensed&query=violated_prohibitions)
+and follow steps 5 to 7. To run its scenarios on your own computer, from an
+LE2 checkout:
 
-1. Open the program, for example `citizenship` or one of the LegalRuleML twins.
-2. Select **File ▸ Export to Another System…**.
-3. Read the notes in the window that opens.
-4. Click **Copy** or **Save…** to keep the document.
-5. Open the exported document again with **File ▸ Open…**.
+```sh
+swipl -g "use_module(le_kbs), runTestsFor('examples/migration/legalruleml/miniature/section29.le', R), print_test_result(R), halt."
+```
 
-The menu of step 2 gives LegalRuleML for each program that has a rule or a
-fact. The window of step 3 shows the document. The notes in the window tell
-which parts change their meaning in the export. The first note says: *the
-scenarios' facts are exported (Statements blocks `scenario-<name>`); the queries (flip queries included) and expected answers are not: LegalRuleML has no queries*.
-
-The other notes are about three more items:
-
-- A `; judged` or assumable template. In Logical English, such a template keeps
-  open an instance that the case does not state. A program that reads the
-  LegalRuleML document thinks that the same instance is false.
-- The provenance trailers, which tell the origin of a fact.
-- The sections of the decision skeleton.
-
-None of these three items changes what the rules conclude from the facts that
-the case states. The exporter also writes the same notes into the document, as
-`lrml:Comment` elements.
-
-In step 5, the original wording comes back. The reason is that the exporter
-writes the text of each relation as the Logical English template that it came
-from.
-
-We know no public web site that runs LegalRuleML documents. Thus this window
-has no button to try the document in a different place.
-
-### When the export is refused
-
-When the program says a thing that LegalRuleML cannot say, the editor writes no
-document. A window with the title *Not translated to LegalRuleML …* gives a
-list of the problems. Each problem is adjacent to its line
-([refusals](index.md#when-an-export-is-refused)). The editor refuses these
-items:
-
-| In the program | Message (abridged) |
-|---|---|
-| an aggregate (`the count of each …`, `the sum of each …`) | *a rule for "…" uses count/3, which LegalRuleML cannot state* |
-| a universal (`for all cases in which …`) | *… uses a universal (for all cases in which)* |
-| a decision table | *the decision table …: LegalRuleML has no tables (write its rows as rules to export them)*, at the line of the table |
-| an integrity constraint (`it must not be true that …`) | a problem at the constraint |
-| a template that a service answers (`; via service …`), or a built-in semantic template | *the template "…" is answered by the service … at run time: LegalRuleML has no services*, at the line of the template; *… uses a semantic template answered by a service*, at the condition |
-| a value that has parts (a structured term) | *a structured value (…): LegalRuleML could only name it* |
-| `according to` in a condition (a source-scoped proof), also inside `it is not the case that` | *… uses `according to` (who holds a condition true), which LegalRuleML cannot state*, at the `according to` |
-| a different condition with no LegalRuleML form: `prolog` goals, the date built-ins of LE | *… uses <name>/<arity>, which LegalRuleML cannot state*, at that condition |
-| a fact that it cannot state | *a fact LegalRuleML cannot state: …*, at the fact |
-| in a program for LPS, the default of a fluent (`; 0 by default`) | *a fluent's default value: LegalRuleML has no defaults*, at the template |
-
-You can make two refusals occur yourself:
-
-- `migration/miniscript/core_2of3_multisig`: its spending rule counts
-  signatures. The Miniscript exporter writes the same program.
-- `regulatory/eu261_integration`: its decision table `article_7`. Also, a rule
-  with the condition
-  `it is not the case that the cancellation of the flight is due to extraordinary circumstances according to the carrier`.
-  That condition uses a source-scoped proof. A source-scoped proof is a proof
-  that is true only for the named party. The message gives the
-  `according to`, and points to the line of the `according to`. The message
-  about the table points to the line of the table. LE exports plain negation,
-  as `Naf`. The reported problem is always the innermost part that LegalRuleML
-  cannot state.
-
-### Programs in Logical English for LPS: norms
-
-The translator can also read a program in Logical English for LPS as a set of
-norms. Such a program starts with `the target language is: lps.`. These are
-the changes:
-
-- A reactive rule becomes an obligation of the party who acts.
-- A constraint on an action becomes a prohibition of that action.
-- A causal law becomes a constitutive rule from the event to its effect.
-- The initial state becomes facts.
-
-LegalRuleML can tell when a rule is in force. But LegalRuleML has no events,
-and no state that changes when an event occurs. Thus a note tells that the
-export does not keep the times when each norm is true. The translator refuses the items that
-have no corresponding norm. These items are a composite event, a goal, the
-default value of a fluent, a constraint between two actions or with no action,
-and a consequence that is not an action.
-
-The two editors give LegalRuleML for such a program, if the program has items
-other than declarations to read as norms. In the LPS2 editor, the menu item is
-**Misc ▸ Export to another system…**, adjacent to Daml. The **Legal View** is a
-second way to read an LPS program. The Legal View shows the permissions and
-effects of the program in Logical English
-([the editor guide](../guide/editor.md#advanced-features)).
+If you open one of the specification's examples with **File ▸ Open…**, you
+get its twin, with the same wording and the same scenarios. The LPS2 IDE
+opens the same files with its own **File ▸ Open…**.
 
 ## How LegalRuleML maps to Logical English
 
-| LegalRuleML | Logical English |
-|---|---|
-| `ConstitutiveStatement` | a rule, with the key of the statement as its label: `rule ps1:` |
-| `FactualStatement` | a fact |
-| `PrescriptiveStatement` with `Obligation`, `Permission`, `Prohibition` (a `Right` is a permission) | a rule that concludes the library template `*a party* is obliged / permitted / forbidden that *a sentence*`; the party is the `Bearer`; if there is no bearer, the party is the subject of the sentence |
-| `Naf` | `it is not the case that` |
-| `Neg` of a relation that a rule concludes | a separate relation, with a negative wording (`*a thing* is not a rel3`) |
-| `Neg` of a fact of the case | `it is not the case that` |
-| `SuborderList` | a chain: LE concludes each element when the element before it is violated |
-| `Violation`, `Compliance` of a statement | the library templates `the obligation (prohibition) of … that … is violated`, `… complies with the obligation that …` |
-| `Reparation` with its `PenaltyStatement` | rules that conclude the obligations of the penalty from the violation that it repairs |
-| `Override`, defeasible strength, `Defeater` | conditions on the defeated rule (below) |
-| `LegalSources`, `References` | documents: `ls1 is published at "http://www.comlaw.gov.au/…"` |
-| `Association`, `Context` | the rules of its targets cite the source: `rule ps1 with provenance ls1:` |
-| `Paraphrase` | a comment above the rule |
-| `Authority`, `Jurisdiction` | a comment in the header |
-| `TemporalCharacteristics` (start and end of a status) | `the relevant date is a date D and D is on or after the start and before the end` |
-| `Alternatives` | the rules of each alternative are true when `the interpretation adopted is` that alternative |
+The table follows the elements of the specification.
 
-This is section 29, from the twin `ex5_section29new`. The chain of reparations
-becomes one rule for each step:
+| LegalRuleML | Logical English | Note |
+|---|---|---|
+| `lrml:Statements` | the rules and facts of one program | A block named `scenario-<name>`, as the exporter writes it, becomes a scenario |
+| `lrml:ConstitutiveStatement` | a rule labelled with the statement's key: `rule cs1:` | |
+| `lrml:PrescriptiveStatement` with `lrml:Obligation`, `lrml:Permission`, `lrml:Prohibition` | a rule that concludes *a party is obliged / permitted / forbidden that a sentence* | The party is the `lrml:Bearer`; without a bearer, the first argument of the sentence |
+| `lrml:Right` | *a party is permitted that a sentence* | See [Differences in meaning](#differences-in-meaning) |
+| `lrml:FactualStatement` | a fact | |
+| `lrml:SuborderList` | one rule for each element; an element after the first holds when the one before it is violated | |
+| `lrml:PenaltyStatement`, `lrml:ReparationStatement` with `lrml:Reparation` | rules that conclude the penalty's obligations from a violation of the statement that the reparation names | |
+| `lrml:Violation`, `lrml:Compliance` of a statement, in a condition | *the obligation (prohibition) of a party that a sentence is violated*, *a party complies with the obligation that a sentence* | Templates of the deontic library |
+| `lrml:hasStrength`: `lrml:StrictStrength`, `lrml:DefeasibleStrength`, `lrml:Defeater` | conditions on the rules that a defeasible rule or a defeater attacks | See [Defeasibility](#defeasibility) |
+| `lrml:OverrideStatement`, `lrml:Override` | a condition on the `under` rule: the `over` rule does not apply | |
+| `lrml:LegalSources`, `lrml:LegalSource`, `lrml:References` | a document: `ls1 is published at "http://…"` | |
+| `lrml:Association`, `lrml:Context` with `lrml:appliesSource` | `with provenance ls1` on the rules of its targets | An association with an atom or a deontic formula inside a rule is not kept |
+| `lrml:TemporalCharacteristics` | conditions on *the relevant date*: on or after the start, before the end | A scenario states the relevant date |
+| `lrml:Alternatives` | each alternative's rules have the condition `the interpretation adopted is <alternative>` | A scenario says which interpretation it adopts |
+| `lrml:Paraphrase` | a comment above the rule | |
+| `lrml:Authority`, `lrml:Jurisdiction` | a comment in the header of the twin | |
+| `ruleml:Rel` | a template | See [Names](#names) |
+| `ruleml:Var`, `ruleml:Ind` | a variable (*a person*, *the party*); a name (`alice`) | |
+| `ruleml:And`, `ruleml:Or` | `and`, `or` | |
+| `ruleml:Naf` | `it is not the case that` | |
+| `ruleml:Neg` of a relation that a rule concludes | a relation of its own, with a negative wording: `*a thing* is not a rel3` | |
+| `ruleml:Neg` of a fact of the case | `it is not the case that` | See [Differences in meaning](#differences-in-meaning) |
 
+### Penalties and reparations
+
+In ex5, the penalty `pen2` is a suborder list of three obligations, and a
+reparation applies it to violations of ps1. The twin writes one rule for each
+element, and each element after the first has the violation of the one before
+it as a condition:
+
+<!-- from: examples/migration/legalruleml/ex5_section29new/ex5_section29new.le lines 50-53 -->
 ```le
-rule ps1:
-a party is forbidden that the party engages in a credit activity if
-    the party is a person
-    and it is not the case that the party holds a credit licence.
-
 rule reparation_1_2:
 a party is obliged that the party is imprisoned for 2 years if
     the prohibition of the party that the party engages in a credit activity is violated
     and the obligation of the party that the party pays 200 penalty units is violated.
 ```
 
-Each translated program includes the deontic library, `deontic.le`. The library
-tells when a statement is violated:
-
-- An obligation is violated when its sentence is not the case.
-- A prohibition is violated when its sentence is the case.
-- A party is in breach when one of the obligations or prohibitions of that
-  party is violated.
-
-The same library is in the `lib/` folder of LE2
-([shipped libraries](../reference/language.md#142-shipped-libraries-lib)). Any
-program can include the library.
+The deontic library says when a statement is violated: an obligation when
+its sentence is not the case, a prohibition when its sentence is the case. A
+party is in breach when one of its obligations or prohibitions is violated.
+The library is also in LE2's `lib/` folder, and any program can include it
+([shipped libraries](../reference/language.md#142-shipped-libraries-lib)).
 
 ### Defeasibility
 
-Logical English has no defeasible rules. Thus the translator writes defeat as
-ordinary conditions. Think of a defeasible rule that a different statement
-overrides. Or think of a defeasible rule that a different statement attacks,
-because it concludes the opposite, and no order between the two is set. Such a
-rule is true only when the attacking statement does not apply. Sometimes the
-attacking statement is about specified individuals. Then the translator gives
-the statement a name, and states its conditions one time. This is the twin
-`ex3_deontic`:
+Logical English has no priority between rules, so the translator writes
+defeat as conditions on the rule that is defeated. A defeasible rule that an
+`lrml:Override` puts under another, or that a non-strict rule attacks with a
+conflicting conclusion and no override between the two, gets one condition
+for each attacker: the attacker's conditions do not hold. Conflicting
+conclusions are a prohibition and a permission of the same sentence, an
+obligation and a prohibition of it, or a relation and its `ruleml:Neg`. A
+strict rule is never attacked. A rule whose strength the document does not
+give is defeasible if an `lrml:Override` names it, and strict otherwise.
 
+When the attacker is about named individuals, as in the specification's
+schematic examples, its conditions are written once, as a rule that concludes
+*the statement <key> applies*, and each rule that it defeats has the negation
+of that sentence. From the twin of ex3, where ps2 overrides ps1:
+
+<!-- from: examples/migration/legalruleml/ex3_deontic/ex3_deontic.le lines 54-68 -->
 ```le
 rule ps1:
 y is forbidden that x is not a rel3 if
-    ...
+    the statement ps0 is violated
+    and y is permitted that x is a rel1
+    and y is obliged that x is a rel2
+        or y is permitted that x is a rel2
     and it is not the case that the statement ps2_1 applies
     and it is not the case that the statement ps2_2 applies.
 
 % when ps2_1 applies, the rules it overrides or attacks do not
 the statement ps2_1 applies if
-    ...
+    the statement ps0 is violated
+    and y is permitted that x is a rel1
+    and y is obliged that x is a rel2
+        or y is permitted that x is a rel2.
 ```
 
-A defeater concludes nothing of its own. LE writes a defeater in that same
-shape, `the statement cs2 applies if …`. Each rule that the defeater attacks
-has the negation of that sentence. Nothing attacks strict rules. Possibly the
-document does not tell the strength of a rule. Then the translator makes the
-rule defeasible if an Override gives its name, and strict if not. Some
-attackers are about variables, not named individuals. An example is the tiers
-of damages in 17 USC 504. Such an attacker keeps its conditions inside the
-exception.
+An `lrml:Defeater` concludes nothing of its own, so it is only such a
+sentence, *the statement cs2 applies if …*, negated in each rule that it
+attacks. An attacker about variables, such as the tiers of damages in
+ex12 (17 USC 504), keeps its conditions inside the exception, as in the
+small example.
 
-### The way back
+### Names
 
-In the other direction, the exporter writes each rule as a
-`ConstitutiveStatement`. But a rule that concludes an obligation, a permission
-or a prohibition of the deontic library becomes a `PrescriptiveStatement`. Each
-relation becomes `<ruleml:Rel iri="le:<name>">`, and its text is the Logical
-English template. Conditions become `And`, `Or` and `Naf`.
+The words of a template come, in this order, from a wording recorded with
+the twin by its reviewer (for the specification's examples, whose relation
+names are not English), from the text of the `ruleml:Rel` element, or from
+its IRI. A text with `*` places, such as `*a person* holds a credit licence`,
+is kept as the template; other words follow the first argument, as in the
+small example. A wording made from an IRI, such as
+`engageCreditActivity` → `*a thing* engages credit activity`, is marked
+*approximated* in the ledger, and is worth rewording in the twin. The type of
+a place comes from the `type` of a `ruleml:Var`, from an informative
+variable name, or from the values, and is *a thing* otherwise. A
+`ruleml:Ind` named like a variable, such as `X`, is written in lower case,
+`x`, because Logical English reads a capital letter as a variable.
 
-Possibly a negation brings in its own variable, which no earlier part of the
-rule fixes. Such a negation becomes `Naf` of an `Exists` that declares the
-variable. The reason is that, if not, the variables of a rule apply to the full
-rule. A `Naf(p(X1, X2))` alone reads "for some X2, not p". But
-`it is not the case that` means "for no X2".
+## Differences in meaning
 
-An `otherwise` cascade (`A otherwise B`) goes out in the form that Logical
-English makes from the cascade, `Or(A, And(Naf(A), B))`. Each guard gets the
-same treatment as the negation above. The paraphrase still shows the
-`otherwise`, and the document opens again as the same rule. These are the other
-changes:
+The twin and SPINdle agree on every checked answer, but both follow one
+reading of the document, and some of the choices in that reading are the
+translator's, because the specification does not fix them.
 
-- Comparisons and arithmetic become the built-in operations of RIF, the Rule
-  Interchange Format (`pred:numeric-less-than`, `func:numeric-add`).
-- `is a` becomes `rdf:type`.
-- A list becomes a `Plex`.
-- A sentence that is a value becomes a `Reify`.
-- The label of a rule becomes the key of the statement.
-- The source that the rule cites becomes a `LegalSource` with an
-  `Association`.
-- Each scenario becomes a `Statements` block with the name `scenario-<name>`.
+**The closed world of a case.** A fact that a scenario does not state is
+false, so `ruleml:Neg` of an unstated fact holds, and an obligation is
+violated when its sentence is not stated. The specification's examples
+describe a violation as the opposite of the content, `-A`; a reader that
+takes `ruleml:Neg` as strong negation needs a proof of `-A`, and would find
+no violation where the twin finds one. The theory given to SPINdle makes the
+same closed-world choice as the twin, so the check does not show the
+difference.
 
-Exported rules are strict, with one exception: the named form above,
-`the statement … applies`. The named form goes back out as an `Override`
-between defeasible rules. A defeater goes back as a `Defeater` statement. That
-statement concludes the opposite of what the defeater attacks. Two statements
-that defeat each other go back as a conflict with no Override. Thus a twin that
-LE exports and opens again gives the same program.
+**Defeat by conditions.** An attacked rule holds when its attackers'
+conditions fail. A defeasible logic reasoner asks the same question, whether
+the attacking rule is applicable, so the answers agree; but a cycle of
+defeats (a rule that defeats a rule that defeats it back) is a cycle through
+negation in the twin. The verifier warns about such a program, and its
+answers may depend on the engine (see
+[s(CASP)](../reference/scasp.md#1-choosing-the-engine)). The twin of ex3
+has such a cycle, and its ledger says so.
 
-## Traps
+**An override between rules whose conclusions do not conflict** (in ex12,
+alternative penalties) is read as "the `under` rule does not apply when the
+`over` rule does". The specification defines an override as a priority
+between rules, which has no effect without a conflict; the translator and the
+theory given to SPINdle both take the reading above.
 
-- **A document is not a test suite.** LegalRuleML has no queries and no
-  expected answers. Thus a document that you open has no scenarios. The twins
-  of the specification have scenarios that a coding assistant wrote for them.
-  The expected answers of these scenarios come from SPINdle.
-- **The check with SPINdle is a check of one reading.** The specification does
-  not give one formal meaning to each element. The translator makes some
-  decisions, and the theory for SPINdle has the same decisions. Two examples
-  are the closed world of a case (below), and an Override between two rules
-  that do not conclude opposite things. Thus the check shows that the twin
-  agrees with defeasible logic for that reading. The check does not show that
-  the authors of a document had that reading.
-- **The examples are not the law of today.** The example of section 29 has the
-  penalties of the Act of 2009: a civil penalty of 2,000 penalty units, and a
-  criminal penalty of 200 penalty units, or 2 years of imprisonment, or both.
-  The Act changed after 2009. In the compilation of 12 June 2024, the civil
-  penalty is 5,000 penalty units, and the criminal penalty is 2 years of
-  imprisonment. Also, the Act gives the largest penalty that a court can
-  order. The example states each penalty as an obligation, and thus the twin
-  does the same.
-- **The closed world of a case.** A fact that the scenario does not state is
-  false. Thus `Neg` of a fact that nobody stated is true. LE ran SPINdle with
-  that same interpretation. But a different program that reads LegalRuleML can
-  think that `Neg` is strong negation. Strong negation must have a proof. It is
-  not sufficient that nobody stated the fact.
-- **Defeasibility becomes explicit negation.** The exceptions become
-  `it is not the case that` conditions. With this form, the exceptions give the
-  same answers as SPINdle on all the examples. A cycle of defeats is a rule that
-  defeats a rule that defeats it back. Such a cycle makes the negation
-  non-stratified. That is, you cannot put the rules in layers where each layer
-  negates only a layer below. Then the Prolog engine can go round in circles.
-  The verifier gives a warning about such a program
-  ([s(CASP)](../reference/scasp.md#1-choosing-the-engine)).
-- **Exported rules are strict.** An exception that is a plain
-  `it is not the case that` condition goes out as a `Naf` in a strict rule,
-  not as an Override. Only the named form (`the statement … applies`) goes back
-  as defeasibility.
-- **LE does not export queries and expected answers.** LE exports the facts of
-  the scenarios, as `Statements` blocks. A scenario fact of the form `X is Y`
-  is test data, not a fact of the case. Thus the exporter does not include that
-  fact, and a note tells you this.
-- **LE exports negation, but not `according to`.** Possibly the
-  `it is not the case that` block of a rule holds an `according to`. Then the
-  editor refuses the export at the `according to`.
-- **An `otherwise` cascade that sets an output** (`… and the rate is 20`).
-  The editor refuses it. But the refusal is about the assignment (`le_is/2`),
-  not about the cascade. LE exports an alternative that only tests conditions.
-- **The editor refuses a full decision table.** To export the rows, write them
-  as rules.
-- **The wording of your own documents is simple.** If a relation has no text,
-  the translator makes its wording from the name of the relation. Thus `rel1`
-  gives `*a thing* is a rel1`. LE writes an individual with a name like a
-  variable, `X`, in lower case. If not, Logical English reads `X` as a variable.
-  Thus a one-letter constant such as `C` comes back as `c` when LE exports the
-  document and opens it again.
-- **Numbers inside words.** In `ex12_usc_17_504_context`, the damages read
-  `between $250 and "$10,000"`. LE writes a figure with a thousands separator
-  as quoted text.
-- **Some references in the examples of the specification point to nothing.**
-  The examples show the elements of the standard. They are not full models of
-  the laws. `ex12` gives rule keys that `ex12` never defines. Thus its temporal
-  characteristics and its strengths apply to nothing (*residue* in the ledger).
-  `ex3` violates a statement `ps0` that does not exist (*approximated*).
-  `ex12` spells a relation incorrectly in two of its three versions. The
-  `rule0` of `ex12` is an Infringer with no conditions. It becomes
-  `a person is an infringer.` Thus each person is an infringer, in a correct
-  translation.
-- **Associations inside a rule**, on an atom or on a deontic formula. LE does
-  not keep them. Logical English cites a source one time for each rule. Thus the
-  ledger marks such a rule *approximated*.
-- **Documents that hold only metadata.** Examples are ex4, ex6 and ex7 of the
-  specification, which describe the document and do not state rules. LE reads
-  these documents, but they give no rules.
-- **LE does not check an exported document against the schemas of the
-  standard.** The standard has schemas (RelaxNG and XSD) that tell which
-  documents are valid. The tests of the translator check only that Logical
-  English reads the exported document back as the same program. Before you
-  give an exported document to a different program, check the document with
-  the schemas.
-- **Constants of more than one word that contain `and`.** They come back as
-  pieces of text when LE exports the document and opens it again. The reason
-  is that Logical English reads a quoted constant as text.
+**`lrml:Right`** is read as a permission of the bearer. The specification
+adds that a right implies obligations or prohibitions on other parties; the
+twin does not write them, although the deontic library can (*the right of a
+party that a sentence binds a second party*).
+
+**No time.** The twin reads the document as it applies to one case:
+whether a party is obliged, and whether the obligation is violated, in that
+case. An obligation that is complied with later, or a deadline, is not part
+of this reading. `lrml:TemporalCharacteristics` select the rules in force on
+the relevant date, and nothing more.
+
+## What is not translated
+
+No element of the published twins is left as a *residue block*. The ledgers'
+residue entries, 47 in all, are references that a document makes to keys it
+does not define: an `lrml:Association` or `lrml:Context` whose target is
+missing (39), an `lrml:Override` or `lrml:Reparation` that names a missing
+rule, penalty or statement (5), and three parts that depend on such a
+reference. There is nothing to translate there, and the twin leaves the
+references out. Most of these are in ex10 and ex12, which illustrate
+elements of the standard rather than model a law completely: ex12's contexts
+name rule keys (`rule2`, `rule1-tblock1`) that ex12 does not define, so its
+temporal characteristics and strengths apply to nothing.
+
+Other elements are translated with a change, which the ledger marks
+*approximated* and explains:
+
+- a relation worded from its IRI (25 in the published twins);
+- the `lrml:Association` of an atom or a deontic formula inside a rule,
+  which is not kept, because Logical English cites a source for a whole rule
+  (10);
+- an `lrml:Association` that names a source the document does not list (6);
+- an `lrml:Violation` of a statement that the document does not contain,
+  such as ex3's `ps0`, which becomes a fact for the scenarios to state (3).
+
+Documents that hold only metadata, such as the specification's ex4, ex6 and
+ex7, are read, and give no rules.
+
+A document has no queries and no expected answers. The twin of a document of
+your own therefore has the deontic library's queries and no scenarios,
+unless the document has `scenario-<name>` blocks of facts, as an exported
+program does; those become scenarios without expected answers.
+
+## Back to LegalRuleML
+
+In the LE editor, **File ▸ Export to Another System…** writes the program as
+a LegalRuleML document in the compact serialisation. In the LPS2 IDE the same
+exporter is under **Misc ▸ Export to another system…**. The document opens
+in a window with the exporter's notes, and the **Copy** and **Save…**
+buttons.
+
+Each relation becomes a `ruleml:Rel` whose IRI is `le:` and the relation's
+name, and whose text is the Logical English template, so the wording comes
+back when the document is opened again. A rule becomes an
+`lrml:ConstitutiveStatement`, or an `lrml:PrescriptiveStatement` when it
+concludes an obligation, a permission or a prohibition of the deontic
+library, with its own Logical English as its `lrml:Paraphrase`. This is the
+statement that the exporter writes for rule ps1 of the small example:
+
+<!-- from: examples/migration/legalruleml/miniature/exported/section29.lrml lines 27-60 -->
+```xml
+    <lrml:PrescriptiveStatement key="ps1">
+      <ruleml:Rule key=":rule-ps1" closure="universal">
+	<lrml:Paraphrase>a party is forbidden that the party engages in a credit activity if the party is a person and it is not the case that the party holds a credit licence.</lrml:Paraphrase>
+	<lrml:hasStrength>
+	  <lrml:StrictStrength/>
+	</lrml:hasStrength>
+	<ruleml:if>
+	  <ruleml:And>
+	    <ruleml:Atom>
+	      <ruleml:Rel iri="le:is_a_person">*a person* is a person</ruleml:Rel>
+	      <ruleml:Var>X1</ruleml:Var>
+	    </ruleml:Atom>
+	    <ruleml:Naf>
+	      <ruleml:Atom>
+		<ruleml:Rel iri="le:holds_a_credit_licence">*a person* holds a credit licence</ruleml:Rel>
+		<ruleml:Var>X1</ruleml:Var>
+	      </ruleml:Atom>
+	    </ruleml:Naf>
+	  </ruleml:And>
+	</ruleml:if>
+	<ruleml:then>
+	  <lrml:Prohibition>
+	    <ruleml:slot>
+	      <lrml:Bearer/>
+	      <ruleml:Var>X1</ruleml:Var>
+	    </ruleml:slot>
+	    <ruleml:Atom>
+	      <ruleml:Rel iri="le:engages_in_a_credit_activity">*a person* engages in a credit activity</ruleml:Rel>
+	      <ruleml:Var>X1</ruleml:Var>
+	    </ruleml:Atom>
+	  </lrml:Prohibition>
+	</ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+```
+
+The `lrml:Override` of the original does not come back: in the twin it had
+become a condition, and the exporter writes that condition as a
+`ruleml:Naf` in a strict rule. Exported rules are strict, except where the
+twin has the named form of the previous section, *the statement <key>
+applies*: that form goes back as an `lrml:Override` between defeasible
+rules, a defeater as an `lrml:Defeater` statement that concludes the
+opposite of what it attacks, and two statements that defeat each other as a
+conflict with no override. The rest of the mapping, in this direction:
+
+- `and`, `or` and `it is not the case that` become `ruleml:And`, `ruleml:Or`
+  and `ruleml:Naf`. A negation that introduces its own variable becomes a
+  `ruleml:Naf` of a `ruleml:Exists` that declares it, because the variables
+  of a rule are universal over the whole rule, and a bare `Naf` would mean
+  "for some value, not". An `otherwise` cascade goes out as
+  `Or(A, And(Naf(A), B))`, with the same treatment of its guards.
+- Comparisons and arithmetic become the built-ins of the Rule Interchange
+  Format (RIF), such as `pred:numeric-less-than` and `func:numeric-add`;
+  `is a` becomes `rdf:type`, a list a `ruleml:Plex`, and a sentence used as
+  a value a `ruleml:Reify`.
+- A rule's label becomes the statement's key, and the source it cites an
+  `lrml:LegalSource` with an `lrml:Association`.
+- The facts of each scenario become an `lrml:Statements` block named
+  `scenario-<name>`. Queries and expected answers are not exported, and a
+  note says so, in the window and as an `lrml:Comment`. A scenario fact that
+  LegalRuleML cannot state, such as an `X is Y` assignment of test data, is
+  left out with a note.
+
+Other notes report what changes meaning only for a case that does not state
+something: a `; judged` or assumable template (see
+[the language reference](../reference/language.md#1715-judged-templates-template-judged))
+leaves an unstated instance open in Logical English, while a LegalRuleML
+reader would hold it false. The provenance of individual facts and the
+sections of a decision skeleton are not exported either, with a note.
+
+**Refusals.** If the program uses something that LegalRuleML cannot state,
+the exporter writes nothing, and a window titled *Not translated to
+LegalRuleML …* lists each problem with its line (see
+[When an export is refused](index.md#when-an-export-is-refused)). The button
+**Write anyway, with residues** then writes the parts that can be
+translated, and adds each part that cannot, with its line and reason, at the
+end as a comment.
+
+| In the program | Message (abridged) |
+|---|---|
+| an aggregate (`the sum of each …`, `the count of each …`) | *a rule for "…" uses sum/3, which LegalRuleML cannot state* |
+| a universal (`for all cases in which …`) | *… uses a universal (for all cases in which) …* |
+| a decision table | *the decision table …: LegalRuleML has no tables (write its rows as rules to export them)*, at the line of the table |
+| `according to` in a condition, also inside `it is not the case that` | *… uses `according to` (who holds a condition true), which LegalRuleML cannot state*, at the `according to` |
+| a template answered by a service (`; via service …`), or a semantic template | *the template "…" is answered by the service … at run time: LegalRuleML has no services …* |
+| a value that has parts (a structured term) | *a structured value (…): LegalRuleML could only name it …* |
+| an integrity constraint (`it must not be true that …`) | a problem at the constraint |
+| another condition with no LegalRuleML form: a `prolog` goal, membership of a list, the date built-ins | *… uses le_is_in/2, which LegalRuleML cannot state*, with the internal name of the built-in |
+| a fact that LegalRuleML cannot state | *a fact LegalRuleML cannot state: …* |
+
+`regulatory/eu261_integration` shows two refusals: its decision table
+`article_7`, and a rule with the condition *it is not the case that the
+cancellation of the flight is due to extraordinary circumstances according
+to the carrier*, where the problem is reported at the `according to`.
+
+**Programs in Logical English for LPS.** A program that starts with
+`the target language is: lps.` is exported as norms: a reactive rule becomes
+an obligation of the party who acts, a constraint on an action a
+prohibition of that action, a causal law a constitutive rule from the event
+to its effect, and the initial state facts. LegalRuleML says when a norm is
+in force, but has no events, so a note says that the times at which each
+norm holds are not kept. A composite event, a goal, the default value of a
+fluent, a constraint between two actions or with no action, and a
+consequence that is not an action are refused.
+
+The exporter does not check the document against the standard's RelaxNG or
+XSD schemas; its tests check only that Logical English reads the document
+back as the same program. Validate an exported document with the schemas
+before you give it to another tool.
+
+## How the translation was checked
+
+LegalRuleML has no engine and its examples have no tests, so the scenarios of
+the twins were written for them, from the examples' paraphrases and the law
+they encode, by a coding assistant (Claude, in Claude Code) in September
+2026. The answers they expect are not the twins' own. For each scenario, the
+translator writes the document and the scenario's facts as a theory in the
+format of SPINdle 2.2.4 (Ho-Pun Lam and Guido Governatori), which reads its
+own defeasible logic format, not LegalRuleML. The theory follows the reading
+described under [Differences in meaning](#differences-in-meaning): a
+prohibition of p is an obligation of not p, a permission attacks a
+prohibition of the same act, and an `lrml:Override` is superiority between
+the rules. SPINdle's defeasibly proved conclusions are the expected answers.
+The twins were rebuilt with SPINdle on 7 December 2026, and the example suite
+of LE2 ran them the same day (`testSuiteCoreStatus.txt`):
+
+| Twin | Example of the specification | Scenarios | Expected answers, all agreeing with SPINdle |
+|---|---|---|---|
+| `ex5_section29new` | section 29 of the National Consumer Credit Protection Act 2009 (Australia), as made in 2009: a prohibition, a permission that overrides it, two penalties, a suborder list of three obligations | 4 | 24 |
+| `ex12_usc_17_504_context` | 17 USC 504 in three historical versions: a prohibition, statutory, increased and reduced damages, overrides | 4 | 20 |
+| `ex3_deontic` | obligations, permissions, reparations, compliance, overrides | 1 | 8 |
+| `ex8_defeasible`, `ex8b_defeasible`, `ex8c_defeasible` | defeaters, strict and defeasible strength | 2, 1, 1 | 4, 2, 2 |
+| `ex9b_alternatives` | two alternative readings of one provision | 2 | 8 |
+| `ex1_curies`, `ex2_references`, `ex9_alternatives`, `ex10_mix`, `ex11_maternity_alternatives` | CURIEs, references, alternatives, metadata, the alternatives of the Italian maternity benefit | none: structure only | — |
+
+In all, the twins gave SPINdle's answer for all 68 expected answers of the
+seven twins with scenarios. An expected answer is one query in one scenario,
+and may list several answers or none. No expected answer is pending. The
+small example adds 8 expected answers, which agreed on 8 December 2026.
+
+The check shows that each twin agrees with defeasible deontic logic on the
+reading that the translator chose; it does not show that the authors of a
+document meant that reading. Where the twin is wrong because the reading is,
+SPINdle is wrong with it.
+
+The way back was checked by a round trip over LE2's English example programs
+(`examples/moreExamples` and `examples/regulatory`): each program is exported,
+the document is opened again, and the rules, facts and scenario facts are
+compared, up to the names of variables. On 16 September 2026, of the 90
+programs then in those folders, 55 came back the same and 31 were refused
+by the exporter, for the constructs listed under
+[Back to LegalRuleML](#back-to-legalruleml); 2 were not rule programs, and 2
+differed. In one of those two, a name of several words that contains *and*
+came back as a quoted text; in the other, `is a` facts name labels that
+contain parentheses. On 8 December 2026 the round trip was run again on four
+programs (`citizenship`, `tea_party`, `underground_emergency` and the small
+example), and all four came back the same. The folders now hold about 300
+programs, and the full round trip has not been run on them.
+
+## The published twins
+
+`examples/migration/legalruleml/` holds the twins of twelve of the fifteen
+examples of the LegalRuleML Core Specification Version 1.0 (OASIS Standard,
+30 August 2021); ex4, ex6 and ex7 hold metadata only. Each twin has its
+ledger (`<name>.ledger.md`), the deontic library `deontic.le`, and the
+example in `sources/`, unmodified. The examples are copyright OASIS Open
+2021, under the specification's Notices section, which `NOTICE.txt` in that
+folder holds in full; the twins are derivative works that explain the
+examples, carry that notice, and are not OASIS work products.
+`MAKING_OF.md` says who wrote what. The folder `miniature/` holds the small
+example of this guide, with the document the exporter writes for it in
+`exported/`; it is Apache-2.0, like this repository.
+
+The section 29 example has the penalties of the Act as made in 2009: a civil
+penalty of 2,000 penalty units, and a criminal penalty of 200 penalty units,
+2 years' imprisonment, or both. The Act has changed since; in the
+compilation of 12 June 2024 the civil penalty is 5,000 penalty units and
+the criminal penalty is 2 years' imprisonment. The Act gives the largest
+penalty that a court can order, and the example states each penalty as an
+obligation, so the twin does too.
+
+The translator, how to rebuild the twins and the record of its development
+are in [`migration/legalruleml/README.md`](../../../migration/legalruleml/README.md).
 
 ## See also
 
-- In this documentation:
-  - [Other systems: importing and exporting](index.md): [open a file](index.md#opening-another-systems-file), [Show the Original](index.md#show-the-original), [export](index.md#exporting-to-another-system), [refusals](index.md#when-an-export-is-refused), [the twins](index.md#the-migration-twins-among-the-examples);
-  - [Bitcoin Miniscript](miniscript.md), the other exporter for programs without time; [Blawx](blawx.md), which also writes its defeasibility as conditions;
-  - the language reference: [shipped libraries (deontic.le)](../reference/language.md#142-shipped-libraries-lib), [rule labels and provenance](../reference/language.md#155-rule-labels-and-provenance), [provenance trailers](../reference/language.md#171-provenance-trailers-and-judged-templates), [decision tables](../reference/language.md#173-decision-tables), [`according to`](../reference/language.md#175-source-scoped-proof-according-to-in-a-rule), [integrity constraints](../reference/language.md#33-integrity-constraints-it-must-not-be-true-that-);
-  - [Logical English for LPS](../reference/lps-target.md).
-- In the LPS2 IDE: [the IDE guide](https://lps2.logicalcontracts.com/docs/user/guide/ide), [LE for LPS](https://lps2.logicalcontracts.com/docs/user/reference/le-for-lps), [Daml](https://lps2.logicalcontracts.com/docs/user/integrations/daml).
-- The documentation of LegalRuleML:
-  - [LegalRuleML Core Specification Version 1.0](https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/legalruleml-core-spec-v1.0.html) (OASIS Standard, 30 August 2021), with its examples;
-  - [the OASIS LegalRuleML Technical Committee](https://www.oasis-open.org/committees/legalruleml/).
-- [SPINdle](https://sourceforge.net/projects/spindlereasoner/), version 2.2.4.
-  SPINdle has the GNU Lesser General Public License. Logical English does not
-  include SPINdle. The script that builds the twins downloads SPINdle.
+- LegalRuleML: [LegalRuleML Core Specification Version 1.0](https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/legalruleml-core-spec-v1.0.html), with its examples and schemas; [the OASIS LegalRuleML Technical Committee](https://www.oasis-open.org/committees/legalruleml/)
+- [SPINdle](https://sourceforge.net/projects/spindlereasoner/), version 2.2.4 (GNU Lesser General Public License; not part of Logical English)
+- [Other systems: importing and exporting](index.md), and [the gallery](gallery.md) of all the translators; [Blawx](blawx.md), which also writes defeasibility as conditions; [Bitcoin Miniscript](miniscript.md), the other exporter for programs without time
+- The language reference: [shipped libraries (deontic.le)](../reference/language.md#142-shipped-libraries-lib), [rule labels and provenance](../reference/language.md#155-rule-labels-and-provenance), [decision tables](../reference/language.md#173-decision-tables), [`according to`](../reference/language.md#175-source-scoped-proof-according-to-in-a-rule), [integrity constraints](../reference/language.md#33-integrity-constraints-it-must-not-be-true-that-); [Logical English for LPS](../reference/lps-target.md)
+- In LPS2: [the IDE guide](https://lps2.logicalcontracts.com/docs/user/guide/ide), [LE for LPS](https://lps2.logicalcontracts.com/docs/user/reference/le-for-lps)

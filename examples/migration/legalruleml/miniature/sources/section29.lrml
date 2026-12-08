@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!-- Section 29 of the National Consumer Credit Protection Act 2009 (Cth), in miniature,
+     after the specification's example ex5. Written for the LE2 guide; Apache-2.0. -->
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/"
+    xmlns:ruleml="http://ruleml.org/spec" xmlns="http://example.org/section29#">
+  <lrml:LegalSources>
+    <lrml:LegalSource key="ls1" sameAs="http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"/>
+  </lrml:LegalSources>
+  <lrml:Associations>
+    <lrml:Association key="asc1">
+      <lrml:appliesSource keyref="#ls1"/>
+      <lrml:toTarget keyref="#ps1"/>
+      <lrml:toTarget keyref="#ps2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="s29">
+    <lrml:PrescriptiveStatement key="ps1">
+      <ruleml:Rule closure="universal">
+        <lrml:Paraphrase>A person must not engage in a credit activity.</lrml:Paraphrase>
+        <lrml:hasStrength><lrml:DefeasibleStrength/></lrml:hasStrength>
+        <ruleml:if>
+          <ruleml:Atom>
+            <ruleml:Rel iri=":person">is a person</ruleml:Rel>
+            <ruleml:Var type=":Person">X</ruleml:Var>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Prohibition>
+            <ruleml:Atom>
+              <ruleml:Rel iri=":engageCreditActivity">engages in a credit activity</ruleml:Rel>
+              <ruleml:Var type=":Person">X</ruleml:Var>
+            </ruleml:Atom>
+          </lrml:Prohibition>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:PrescriptiveStatement key="ps2">
+      <ruleml:Rule closure="universal">
+        <lrml:Paraphrase>A person who holds a licence may engage in a credit activity.</lrml:Paraphrase>
+        <lrml:hasStrength><lrml:DefeasibleStrength/></lrml:hasStrength>
+        <ruleml:if>
+          <ruleml:Atom>
+            <ruleml:Rel iri=":hasLicence">holds a credit licence</ruleml:Rel>
+            <ruleml:Var type=":Person">X</ruleml:Var>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission>
+            <ruleml:Atom>
+              <ruleml:Rel iri=":engageCreditActivity">engages in a credit activity</ruleml:Rel>
+              <ruleml:Var type=":Person">X</ruleml:Var>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement>
+      <lrml:Override over="#ps2" under="#ps1"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

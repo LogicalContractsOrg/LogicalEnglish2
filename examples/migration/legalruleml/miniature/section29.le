@@ -1,0 +1,73 @@
+% The Logical English twin of a LegalRuleML document, written by the LegalRuleML translator
+% from section29.lrml (kept in sources/).
+% Obligations, permissions and prohibitions are the deontic library's (deontic.le).
+% Every expected answer in the scenarios is SPINdle's (defeasible deontic logic) on the source.
+% The expected answers required SPINdle (and Java) on the machine that wrote this twin:
+% without it the translator leaves them out, as comments that say so.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base section29 includes these resources:
+    deontic.
+
+the templates are:
+    *a person* engages in a credit activity.
+    *a person* holds a credit licence; scenario element.
+    *a person* is a person; scenario element.
+
+the knowledge base section29 includes:
+
+the text of the source document is at "sources/section29.lrml".
+
+ls1 is published at "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43".
+
+% A person must not engage in a credit activity.
+rule ps1 with provenance ls1:
+a party is forbidden that the party engages in a credit activity if
+    the party is a person
+    and it is not the case that the party holds a credit licence.
+
+% A person who holds a licence may engage in a credit activity.
+rule ps2 with provenance ls1:
+a party is permitted that the party engages in a credit activity if
+    the party holds a credit licence.
+
+scenario unlicensed is:
+    % Alice engages in a credit activity without a licence.
+    alice is a person.
+    alice engages in a credit activity.
+    prohibitions expects answers ["alice is forbidden that alice engages in a credit activity"].
+    permissions expects answers [].
+    violated_prohibitions expects answers ["the prohibition of alice that alice engages in a credit activity is violated"].
+    breaches expects answers ["alice is in breach"].
+
+scenario licensed is:
+    % Bob holds a licence: the permission overrides the prohibition.
+    bob is a person.
+    bob engages in a credit activity.
+    bob holds a credit licence.
+    prohibitions expects answers [].
+    permissions expects answers ["bob is permitted that bob engages in a credit activity"].
+    violated_prohibitions expects answers [].
+    breaches expects answers [].
+
+query prohibitions is:
+    which party is forbidden that which sentence.
+
+query permissions is:
+    which party is permitted that which sentence.
+
+query violated_prohibitions is:
+    the prohibition of which party that which sentence is violated.
+
+query breaches is:
+    which party is in breach.
+

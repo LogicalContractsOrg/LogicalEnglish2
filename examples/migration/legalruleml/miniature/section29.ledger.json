@@ -1,0 +1,85 @@
+{
+  "counts": {"approximated":0,"encoded":7,"residue":0},
+  "entries": [
+    {
+      "element":"Rel engageCreditActivity/1",
+      "in_program":"*a person* engages in a credit activity",
+      "kind":"relation",
+      "mapping":"Rel -> a template (the wording the document gives the relation)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Rel hasLicence/1",
+      "in_program":"*a person* holds a credit licence",
+      "kind":"relation",
+      "mapping":"Rel -> a template (the wording the document gives the relation)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Rel person/1",
+      "in_program":"*a person* is a person",
+      "kind":"relation",
+      "mapping":"Rel -> a template (the wording the document gives the relation)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"prescriptive statement ps1",
+      "in_program":"ps1",
+      "kind":"statement",
+      "mapping":"PrescriptiveStatement -> rules concluding obligations, permissions or prohibitions (deontic.le)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"prescriptive statement ps2",
+      "in_program":"ps2",
+      "kind":"statement",
+      "mapping":"PrescriptiveStatement -> rules concluding obligations, permissions or prohibitions (deontic.le)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Override ps2 over ps1",
+      "in_program":"ps1",
+      "kind":"override",
+      "mapping":"Override -> the under rule holds only when the over rule does not apply (E2)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"source ls1",
+      "in_program":"ls1",
+      "kind":"source",
+      "mapping":"LegalSource -> a document; the rules it is associated with cite it (with provenance)",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":8,
+    "tests": [
+      {"detail":"","query":"prohibitions","result":"pass","scenario":"unlicensed"},
+      {"detail":"","query":"permissions","result":"pass","scenario":"unlicensed"},
+      {"detail":"","query":"violated_prohibitions","result":"pass","scenario":"unlicensed"},
+      {"detail":"","query":"breaches","result":"pass","scenario":"unlicensed"},
+      {"detail":"","query":"prohibitions","result":"pass","scenario":"licensed"},
+      {"detail":"","query":"permissions","result":"pass","scenario":"licensed"},
+      {"detail":"","query":"violated_prohibitions","result":"pass","scenario":"licensed"},
+      {"detail":"","query":"breaches","result":"pass","scenario":"licensed"}
+    ]
+  },
+  "meta": {
+    "artifacts": ["section29.lrml" ],
+    "date":"2026-12-08",
+    "program":"section29",
+    "source":"a LegalRuleML document (OASIS LegalRuleML Core 1.0)",
+    "translator":"LE2 migration/legalruleml (lrml_twin.pl)"
+  },
+  "pending_expectations":0,
+  "source_tests":2
+}

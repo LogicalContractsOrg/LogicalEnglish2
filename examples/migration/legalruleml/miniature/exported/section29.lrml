@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<lrml:LegalRuleML
+    xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/"
+    xmlns:ruleml="http://ruleml.org/spec"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <lrml:Comment>Exported from the Logical English program section29 (target prolog) by the LegalRuleML translator of Logical English. Relation names are LE's; each relation's text is its LE template.</lrml:Comment>
+  <lrml:Comment>the scenarios' facts are exported (Statements blocks `scenario-&lt;name&gt;`); the queries (flip queries included) and expected answers are not: LegalRuleML has no queries</lrml:Comment>
+  <lrml:LegalSources>
+    <lrml:LegalSource
+	key="ls1"
+	sameAs="http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"/>
+  </lrml:LegalSources>
+  <lrml:Associations>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#ls1"/>
+      <lrml:toTarget keyref="#ps1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#ls1"/>
+      <lrml:toTarget keyref="#ps2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="rules">
+    <!-- Logical English line 34 -->
+    <lrml:PrescriptiveStatement key="ps1">
+      <ruleml:Rule key=":rule-ps1" closure="universal">
+	<lrml:Paraphrase>a party is forbidden that the party engages in a credit activity if the party is a person and it is not the case that the party holds a credit licence.</lrml:Paraphrase>
+	<lrml:hasStrength>
+	  <lrml:StrictStrength/>
+	</lrml:hasStrength>
+	<ruleml:if>
+	  <ruleml:And>
+	    <ruleml:Atom>
+	      <ruleml:Rel iri="le:is_a_person">*a person* is a person</ruleml:Rel>
+	      <ruleml:Var>X1</ruleml:Var>
+	    </ruleml:Atom>
+	    <ruleml:Naf>
+	      <ruleml:Atom>
+		<ruleml:Rel iri="le:holds_a_credit_licence">*a person* holds a credit licence</ruleml:Rel>
+		<ruleml:Var>X1</ruleml:Var>
+	      </ruleml:Atom>
+	    </ruleml:Naf>
+	  </ruleml:And>
+	</ruleml:if>
+	<ruleml:then>
+	  <lrml:Prohibition>
+	    <ruleml:slot>
+	      <lrml:Bearer/>
+	      <ruleml:Var>X1</ruleml:Var>
+	    </ruleml:slot>
+	    <ruleml:Atom>
+	      <ruleml:Rel iri="le:engages_in_a_credit_activity">*a person* engages in a credit activity</ruleml:Rel>
+	      <ruleml:Var>X1</ruleml:Var>
+	    </ruleml:Atom>
+	  </lrml:Prohibition>
+	</ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <!-- Logical English line 40 -->
+    <lrml:PrescriptiveStatement key="ps2">
+      <ruleml:Rule key=":rule-ps2" closure="universal">
+	<lrml:Paraphrase>a party is permitted that the party engages in a credit activity if the party holds a credit licence.</lrml:Paraphrase>
+	<lrml:hasStrength>
+	  <lrml:StrictStrength/>
+	</lrml:hasStrength>
+	<ruleml:if>
+	  <ruleml:Atom>
+	    <ruleml:Rel iri="le:holds_a_credit_licence">*a person* holds a credit licence</ruleml:Rel>
+	    <ruleml:Var>X1</ruleml:Var>
+	  </ruleml:Atom>
+	</ruleml:if>
+	<ruleml:then>
+	  <lrml:Permission>
+	    <ruleml:slot>
+	      <lrml:Bearer/>
+	      <ruleml:Var>X1</ruleml:Var>
+	    </ruleml:slot>
+	    <ruleml:Atom>
+	      <ruleml:Rel iri="le:engages_in_a_credit_activity">*a person* engages in a credit activity</ruleml:Rel>
+	      <ruleml:Var>X1</ruleml:Var>
+	    </ruleml:Atom>
+	  </lrml:Permission>
+	</ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Statements key="scenario-unlicensed">
+    <lrml:FactualStatement key="fact1">
+      <ruleml:Atom>
+	<ruleml:Rel iri="le:is_a_person">*a person* is a person</ruleml:Rel>
+	<ruleml:Ind>alice</ruleml:Ind>
+      </ruleml:Atom>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fact2">
+      <ruleml:Atom>
+	<ruleml:Rel iri="le:engages_in_a_credit_activity">*a person* engages in a credit activity</ruleml:Rel>
+	<ruleml:Ind>alice</ruleml:Ind>
+      </ruleml:Atom>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Statements key="scenario-licensed">
+    <lrml:FactualStatement key="fact3">
+      <ruleml:Atom>
+	<ruleml:Rel iri="le:is_a_person">*a person* is a person</ruleml:Rel>
+	<ruleml:Ind>bob</ruleml:Ind>
+      </ruleml:Atom>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fact4">
+      <ruleml:Atom>
+	<ruleml:Rel iri="le:engages_in_a_credit_activity">*a person* engages in a credit activity</ruleml:Rel>
+	<ruleml:Ind>bob</ruleml:Ind>
+      </ruleml:Atom>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fact5">
+      <ruleml:Atom>
+	<ruleml:Rel iri="le:holds_a_credit_licence">*a person* holds a credit licence</ruleml:Rel>
+	<ruleml:Ind>bob</ruleml:Ind>
+      </ruleml:Atom>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>
