@@ -95,7 +95,15 @@ twin_migration(File, Options, migration(Meta, program(Header, Items), Ledger, Te
     findall(Q, member(query(Q, _), Items1), QNames),
     %  the header: what it is and where from
     format(string(C0), "The Logical English twin of an s(CASP) program, written by the s(CASP) translator~nfrom ~w (kept in sources/).~nEvery expected answer in the scenarios is s(CASP)'s own answer on the source.", [Copy]),
-    select(comment(_), Header0, Header1),
+    select(comment(_), Header0, Header1a),
+    %  a program that is not stratified (predicates that depend on one
+    %  another through negation) has its meaning in its stable models:
+    %  s(CASP) is its engine, even without abducibles, classical negation
+    %  or denials, which are what make the reader choose it
+    (   negation_cycles(Program, [_|_])
+    ->  maplist([H0, H1]>>( H0 = target(_) -> H1 = target(scasp) ; H1 = H0 ), Header1a, Header1)
+    ;   Header1 = Header1a
+    ),
     Header = [comment(C0)|Header1],
     atomic_list_concat(['sources/', Copy], CopyRel),
     Doc = 'the source program',

@@ -177,7 +177,7 @@ residue), and the Logical Constraints' one test is the inconsistency itself
 (no answer, in Blawx and in the twin). Every twin loads without errors and
 runs in the core example suite in about three seconds altogether.
 
-**Known defects (found 8 December 2026, not fixed).**
+**Known defects (found 8 December 2026).**
 
 - `r34.le` has two scenarios named `case_20_with_sec_34__subsec_2_section`:
   `blawx_cases.pl` wrote the same case id twice (`runs/r34.cases.json` has it
@@ -187,9 +187,31 @@ runs in the core example suite in about three seconds altogether.
   `case_20_without_fact_2` carries a pending `expects answers []` whose
   reason says that Blawx's answer needs an assumption: the reason should be
   the time limit.
-- The ledger line for the temporal boilerplate appends the count of
-  unparsable clauses to its note ("… reads them0", `boilerplate_ledger/2` in
-  `blawx_twin.pl`, the format string `"… reads them~w"`).
+- The ledger line for the temporal boilerplate appended the count of
+  unparsable clauses to its note ("… reads them0"); `boilerplate_ledger/2`
+  was fixed on 8 December 2026, and the published ledgers keep the old note
+  until the twins are rebuilt.
+
+**Which s(CASP) Blawx runs.** Blawx 1.6.22-alpha's Dockerfile installs the
+pack from the master branch of SWI-Prolog/sCASP when the image is built, so
+a Blawx installation has whatever s(CASP) was current then; nothing is
+pinned. The oracle reassembles Blawx's program and runs it on the pack
+installed here (September 2026: the pack reporting s(CASP) 1.1.4; 8 December
+2026: pack 2.0.2, whose default implementation still reports 1.1.4).
+Besides the version, it differs from Blawx in two ways: the clock is fixed,
+and generated cases add facts.
+
+**Dates.** A date block is converted to seconds in the author's browser at
+local midnight (`new Date(y, m-1, d)` in `scasp_generator.js`); a date the
+reasoner writes uses the server's zone (`TIME_ZONE = 'MST'` in
+`blawx/settings.py`). The example projects' dates are Mountain midnights
+(946710000 = 2000-01-01T07:00Z).
+
+**`#abducible` in a project.** Rule 34 declares two abducibles in its root
+section (`associated_with/2`, `associated_with_a_business/2`): these become
+`; unknown` templates. Rock Paper Scissors, Siblings and Numerical
+Constraints declare abducibles in a test's encoding (the assumptions of the
+test): those tests' expected answers are pending.
 
 ## Findings about the example projects
 
@@ -221,7 +243,10 @@ stored encoding calls.
   program, `library(scasp)` 1.1.4 proves nothing to be a business, not
   `widget_sales`, stated as a fact in the Act's root, so every rule reading
   `business` fails in Blawx; without it, the stated businesses are
-  businesses. The rule adds nothing in the least model or the stable models,
+  businesses. This is the pack's behaviour on Blawx's assembled program, not
+the stable model semantics, under which the stated businesses stay
+businesses; Blawx's interface was not run to confirm it shows the same. The
+rule adds nothing in the least model or the stable models,
   so the twin leaves it out (the ledger says so), and the generated cases are
   answered by Blawx's program without it (`runs/r34.cases.json`'s flag
   `--drop-circular`; the ledger says that too). A small program with the

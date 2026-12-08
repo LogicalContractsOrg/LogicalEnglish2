@@ -83,8 +83,14 @@ expected to have no answer; it is a constraint now. This translator adds:
 ## How it is checked
 
 **The oracle** is s(CASP) itself: the source, with each scenario's facts,
-run by `library(scasp)` in a separate process. The twins were built with
-version 1.1.4 of the pack; their ledgers are dated 23 September 2026. LE2's
+run by `library(scasp)` in a separate process. The twins were built with a
+pack that reports itself as s(CASP) 1.1.4 (`scasp_version/1` in
+`prolog/scasp/options.pl`); their ledgers are dated 23 September 2026. The
+pack installed here on 8 December 2026 is a checkout of 2 December
+(`VERSION` 2.0.2, with the new implementation `sscasp` beside the old); its
+default implementation still reports 1.1.4. On it, `app/scasp.pl -s0
+abdbirds.pl` gives the same three answers as the twin's three worlds under
+LE's s(CASP) engine: a check of today's pack, not of a newer engine. LE2's
 example suite runs every twin; the figures are from its run of 7 December
 2026 (`testSuiteCoreStatus.txt`).
 
@@ -150,6 +156,21 @@ a run over it takes about three hours on one core, at about eight programs a
 minute, and a partial run that day gave 190 the same, 29 different and 155
 skipped among the first 374.
 
+**The engine a twin declares.** The core reader writes `the target language
+is: scasp.` when the source has abducibles, classical negation or denials.
+Since 8 December 2026 `twin_migration/3` also declares `scasp` when
+`negation_cycles/2` finds predicates that depend on one another through
+negation (the program is not stratified), so that the editor answers such a
+twin with s(CASP) by default. The scenarios are still checked by LE's Prolog
+engine. Of the published twins only `family` changed (its `test1`/`test2`/
+`test3` cycle); it was rebuilt, and passes under both engines.
+`test_scasp.pl` passed all 25 tests before and after the change.
+
+**Not reproduced.** `docs/user/reference/scasp.md` says that s(CASP) 1.1.4
+answers unsoundly a constraint with `\=` over open variables together with
+abducibles; this folder has no program that shows it, and the guide no
+longer repeats it.
+
 ## What is not translated
 
 List patterns (`[H|T]`) and the statements of other answer set programming
@@ -189,4 +210,5 @@ twin's `sources/`; the twins are under Apache-2.0 too.
 September 2026: `dynamic` predicates without clauses became scenario
 elements (before, the verifier reported each one undefined); the twins were
 rebuilt. November 2026: the translator was published in `migration/scasp/`;
-`abdbirds` was edited by hand for conditional negation (above).
+`abdbirds` was edited by hand for conditional negation (above). 8 December
+2026: a program that is not stratified declares `scasp`; `family` rebuilt.
