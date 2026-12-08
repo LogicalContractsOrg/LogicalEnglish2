@@ -8,10 +8,11 @@ state, test and explain those policies in Logical English (LE). It assumes
 BIP 379, the policy compiler, Bitcoin Script and the timelock BIPs, and
 explains only the Logical English side. The importer reads a file of
 policies, Miniscript expressions or descriptors and writes, for each policy,
-a *twin*: one cited rule per spending path, the policy's satisfaction
-analysis as scenarios, a key-loss analysis and a ledger. The exporter does
+a *twin*: one cited rule per *spending path* (in this guide, a branch of
+the policy's top-level `or`), one scenario per minimal satisfying set and
+per near miss, a key-loss analysis and a ledger. The exporter does
 the reverse for any program in the same vocabulary, and writes the policy,
-the Miniscript that the reference policy compiler makes of it, the
+the Miniscript that sipa's C++ policy compiler makes of it, the
 descriptor when the program states the keys, and a link to the Minsc
 playground. Script-level properties (witness size, fees, malleability, the
 choice of fragments), Simplicity and Script that is not Miniscript are out
@@ -39,8 +40,8 @@ of scope; see [What is not translated](#what-is-not-translated). The words
 | Reads | `.miniscript`, `.ms`, `.policy`, `.desc` and `.txt` files with one policy, Miniscript expression or descriptor per line: `wsh(…)`, `sh(…)`, `tr(K,{…})`, key origins, `/<0;1>/*` paths and checksums included |
 | Writes | one LE program per policy, its ledger, and the uploaded file in `sources/` |
 | Back to Miniscript | **File ▸ Export to Another System… ▸ Bitcoin Miniscript policy (with its Miniscript and a Minsc link)**: a `.policy` file with the policy, the P2WSH Miniscript, the descriptor when the program states every key, and a Minsc link |
-| Needs | Nothing outside Logical English 2 to read a policy. The compilation to Miniscript and the Minsc link need Node.js and the packages of `migration/miniscript/chain/` (`@bitcoinerlab/miniscript-policies`, the reference C++ compiler built to WebAssembly); without them the export writes the policy alone |
-| Checked against | an evaluator of the policy written from BIP 379's semantics; for eleven twins, a recorded run of every spending attempt on the Tape test chain (14 September 2026) |
+| Needs | Nothing outside Logical English 2 to read a policy. The compilation to Miniscript and the Minsc link need Node.js and the packages of `migration/miniscript/chain/` (`@bitcoinerlab/miniscript-policies`, sipa's C++ policy compiler built to WebAssembly); without them the export writes the policy alone |
+| Checked against | an evaluator of the policy written from BIP 379's semantics, plus transaction finality for `after()`; for eleven twins, a recorded run on the Tape test chain (14 September 2026), in which only lock-free paths could be accepted, so every timelocked path was checked on chain by its refusal alone |
 | Result | 361 of 361 expectations in 12 twins: 271 against the evaluator, 90 against the chain, which accepted 16 transactions and refused 74. Details in [How the translation was checked](#how-the-translation-was-checked) |
 | Twins | `examples/migration/miniscript/`: twelve policies from the Miniscript page, Bitcoin Core and Liana |
 | Licence of the twins | Apache-2.0; the copied Bitcoin Core files are MIT, the Liana files BSD-3-Clause |
@@ -56,7 +57,7 @@ that the published twin was built from, in the form that **File ▸ Open…**
 reads. Lines that start with `#` are comments, and the one immediately
 above a policy is its title. A `name = role` line names a key or a hash for
 every policy of the file. The comment block at the top is what the
-exporter writes: the policy compiler's Miniscript and a Minsc link.
+exporter writes: sipa's compilation and a Minsc link.
 
 <!-- from: examples/migration/miniscript/cosigning_service/sources/cosigning_service.policy -->
 ```
@@ -114,9 +115,10 @@ are left out.
 First, the templates, the documents the rules cite, and the rules.
 A *template* is a sentence pattern with places for values (`*a key*`).
 `; scenario element` marks a template whose sentences come only from a
-case, so the witness and the block heights are the inputs of the program.
+*scenario*, the named set of facts that describes one spending attempt, so
+the witness and the block heights are the inputs of the program.
 
-<!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 43-79 -->
+<!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 43-58 -->
 ```le
 the target language is: prolog.
 
@@ -134,9 +136,13 @@ the knowledge base cosigning_service includes:
 
 the Miniscript page is published at "https://bitcoin.sipa.be/miniscript/".
 the text of the Miniscript page is at "sources/sipa_miniscript.txt".
+```
 
-the policy in Minsc is published at "https://min.sc/#c=//%20A%20user%20and%20a%20co-signing%20service,%20the%20user%20alone%20after%2090%20days%0A//%20The%20Logical%20English%20twin's%20policy%20(the%20Miniscript%20translator%20of%20Logical%20English).%0A$user%20=%20034717e21c064758996df901f1d7a39c9e348a42972c9fc948fc84403d7710d1cb;%20%20%20//%20the%20user%20(a%20test%20key:%20the%20source%20names%20no%20key)%0A$cosigning_service%20=%20020191eb77be97634004cb0fa44285d455ae325456cbe3288406b2576c316e5f53;%20%20%20//%20the%20cosigning%20service%20(a%20test%20key:%20the%20source%20names%20no%20key)%0A%0Aand(pk($user),or(pk($cosigning_service),older(12960)))%0A".
+Line 60 states the Minsc link of the policy file above as `the policy in
+Minsc`.
 
+<!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 62-79 -->
+```le
 the Tape run of 2026-09-14 is published at "https://tape.rewindbitcoin.com/explorer/address/bcrt1qxdrkevkr3cgmghvwqsmhyv90ftm7gnr28tc3qq4pj3zg7upmemrqlxts62".
 the text of the Tape run of 2026-09-14 is at "sources/cosigning_service.chain.json".
 
@@ -157,6 +163,13 @@ the coin has been confirmed for a number N blocks if
     and N = M - H.
 ```
 
+Logical English groups conditions by indentation. The `or` line is
+indented below the line it is an alternative to, so the rule reads
+*signature by the user* and (*signature by the cosigning service* or
+*coin at least 12960 blocks old*), which is
+`and(pk(key_user),or(pk(key_service),older(12960)))`; see
+[the language reference, §4](../reference/language.md#4-logical-operators).
+
 Second, the satisfaction analysis. Each minimal satisfying set of the policy
 is a scenario that meets exactly its requirements, named after the rule it
 satisfies (`user_and_service_1`, `user_and_service_2`, because the rule's
@@ -164,7 +177,8 @@ satisfies (`user_and_service_1`, `user_and_service_2`, because the rule's
 requirement removed (`…_without_1`): a signature left out, or the spend one
 block before the relative timelock expires. A last scenario has an empty
 witness. Every expected answer comes from the evaluator, not from the
-program.
+program. (The comment that opens each scenario says *spending path* for
+the minimal satisfying set; this guide keeps that term for the rule.)
 
 <!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 81-127 -->
 ```le
@@ -258,10 +272,20 @@ scenario lost_the_cosigning_service is, as stated in the flip analysis of the po
     flip_block expects changes [["remove: the coin was confirmed in block 850000"], ["remove: the spending transaction is in block 862960"], ["remove: the witness contains a signature by the user"]].
 ```
 
-Fourth, the recorded run on the Tape test chain: each attempt of the
-analysis, broadcast as a real transaction, with the node's verdict as the
-expected answer. An accepted spend cites its transaction; a refusal cites
-the attempt and gives the node's reject reason in a comment.
+Fourth, the recorded run on the Tape test chain, with the node's verdict
+as the expected answer. The run does not replay the scenarios above. For
+each minimal satisfying set it broadcast the full set of signatures and
+preimages, then the set with each signature or preimage left out in turn,
+and finally an empty witness; the wallet code set `nSequence` and
+`nLockTime` as the set requires, and a set of material already sent was not
+sent again. The numbering therefore differs: `chain_user_and_service_1_without_1`
+leaves out the user's signature, whereas the analysis's
+`user_and_service_1_without_1` leaves out the timelock. Here 4 transactions
+were sent: the user's signature with `nSequence` 12960 and no signature at
+all (both `non-BIP68-final`, since the coin was unconfirmed), both
+signatures (accepted), and the service's signature alone (refused by
+`OP_CHECKSIGVERIFY`). An accepted spend cites its transaction; a refusal
+cites the run's attempt id and gives the reject reason in a comment.
 
 <!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 156-182 -->
 ```le
@@ -348,7 +372,7 @@ the coin can be spent
 
 On `lost_the_user` the query has no answer, and the explanation of why not
 stops at the first condition of the rule, *the witness contains a signature
-by the user*: no spending path avoids the user's key. On
+by the user*: no satisfying set avoids the user's key. On
 `lost_the_cosigning_service` the coin can still be spent, and the three
 one-fact removals of `flip_block` say that the user's signature and the
 coin's age are then both indispensable.
@@ -356,11 +380,12 @@ coin's age are then both indispensable.
 What the translator made of each part:
 
 - The keys became roles from the legend (`the user`); a key without a role
-  would be `key A`, `key B`, … The policy's one spending path at top level
-  became one labelled rule, which cites the Miniscript page and quotes its
-  description of the example.
+  would be `key A`, `key B`, … The policy's top-level `or` has one branch,
+  the whole policy, so there is one spending path and one labelled rule,
+  which cites the Miniscript page and quotes its description of the
+  example. The rule has two minimal satisfying sets, hence two scenarios.
 - `older(12960)` became a condition on the coin's age, which the rule
-  `coin_age_in_blocks` computes from two block heights that a case states.
+  `coin_age_in_blocks` computes from two block heights that a scenario states.
   The weight `99@` is gone from the rules; the header and the ledger say so.
 - The ledger has six rows: five *encoded* (the two keys, the spending path,
   the timelock, the weight) and one *approximated*, *the Script encoding*,
@@ -369,7 +394,7 @@ What the translator made of each part:
 ## Try it
 
 On the hosted service the translators are available to every signed-in
-visitor (see [the sign-in](index.md#the-ideas-you-will-meet)). To open a
+visitor. To open a
 file of your own:
 
 1. Select **File ▸ Open…** (or **File ▸ Import from Another System…**).
@@ -412,26 +437,31 @@ key or hash.
 |---|---|---|
 | `pk(K)`, `pkh(K)`, `pk_k`, `pk_h`, `c:` | `the witness contains a signature by <role>` | a scenario element |
 | `sha256(H)`, `hash256`, `ripemd160`, `hash160` | `the witness reveals the preimage of <role>`, and a fact `the hash function of <role> is hash160` for any function but SHA-256 | a hash with a real value also gets `the hash value of <role> is "…"` |
-| `older(n)`, blocks | `the coin has been confirmed for a number N blocks and N >= n`, the age from `the coin was confirmed in block H` and `the spending transaction is in block M` | |
-| `older(n)` with the BIP 68 type flag | the same in seconds, `N >= 512 × (n & 0xffff)`, from `… at the time T` | |
-| `after(t)` | `the spending transaction has the lock time a number N`, `the lock time N is a block height` (or `is a time`), `N >= t`, and the lock time past: `the spending transaction is in block a height H and N < H` | see [Timelocks](#timelocks) |
+| `older(n)`, blocks | `the coin has been confirmed for a number N blocks and N >= n`, the age from `the coin was confirmed in block H` and `the spending transaction is in block M` | the coin's age only: see [Differences in meaning](#differences-in-meaning) |
+| `older(n)` with the BIP 68 type flag | `the coin has been confirmed for a number N seconds and N >= 512 × (n & 0xffff)`, the age from `the coin was confirmed at the time T` and `the spending transaction is at the time M` | |
+| `after(t)`, `t` < 500,000,000 | `the spending transaction has the lock time a number N`, `the lock time N is a block height`, `N >= t`, and `the spending transaction is in block a height H and N < H` | see [Timelocks](#timelocks) |
+| `after(t)`, `t` ≥ 500,000,000 | the same with `the lock time N is a time` and `the spending transaction is at the time a time M and N < M` | state the median time past as M |
 | `and`, `and_v`, `and_b`, `and_n` | `and` | |
 | `or`, `or_b`, `or_c`, `or_d`, `or_i` | `or`; at top level, one labelled rule per branch | |
 | `andor(X,Y,Z)` | `(X and Y) or Z` | |
-| `thresh(k, …)` over keys, `multi`, `multi_a`, `sortedmulti` | a count over the keys, `and N >= k` | see [Thresholds](#thresholds) |
+| `thresh(k, …)` over keys, `multi` (P2WSH), `multi_a` (tapscript), and the descriptor `sortedmulti` | a count over the keys, `and N >= k` | see [Thresholds](#thresholds) |
 | `thresh(k, …)` over other conditions | the same count over named conditions, each with a rule of its own | |
-| `tr(K, {…})` | `K`'s signature, or any leaf | |
+| the descriptor `tr(K, {…})` | `K`'s signature, or any leaf | the export writes this as `or(pk(K), …)` compiled for P2WSH: the internal key becomes an ordinary branch |
 | a real key (`[fingerprint/path]xpub…/<0;1>/*`, a hex key) | `the public key of <role> is "…"` | read back by the exporter for the descriptor |
 | wrappers `a s c d v j n t l u`, `wsh`, `sh`, weights `9@` | nothing in the rules | each is a ledger row; none changes who can spend |
 | witness size, fees, malleability, the choice of fragments | nothing | one *approximated* ledger row, *the Script encoding* |
 
 ### Timelocks
 
-An `after()` path states both halves of what consensus requires: the
-transaction's `nLockTime` is at least `t`, and it is already final, that
-is, below the height (or, for a time lock, the median time past) of the
-block that includes it. This rule of the Revault unvault twin is
-`after(424242)` with six signatures:
+An `after()` path states the script condition of BIP 379, `nLockTime` ≥ `t`
+of the same kind, and adds the transaction finality rule (`IsFinalTx`, older
+than BIP 65; BIP 113 made the time reference the median time past): the
+lock time is below the height, or the median time past, of the block that
+includes the transaction. `the lock time N is a block height` is not a fact
+that a scenario states: the included `temporal` library derives it from N
+(below 500,000,000), so a lock time of the other kind never meets the
+condition. This rule of the Revault unvault twin is `after(424242)` with six
+signatures:
 
 <!-- from: examples/migration/miniscript/revault_unvault/revault_unvault.le lines 123-137 -->
 ```le
@@ -451,8 +481,7 @@ the coin can be spent if
     and N < H.
 ```
 
-A lock time of the other kind (a time where the path needs a height) never
-meets the condition. The satisfaction analysis puts the coin at block
+The satisfaction analysis puts the coin at block
 850000 and each spend just after its delays; the heights are examples, and
 the chain scenarios use the heights of the Tape run.
 
@@ -480,22 +509,22 @@ the coin can be spent if
   semantics give the same twin, and nothing in it depends on witness size,
   fees, malleability, resource limits or the preimage length that the hash
   fragments require.
-- `after(t)` is stricter in the twin than in BIP 379's semantics column,
-  which reads it as "`nLockTime` ≥ t": the twin also requires the lock time
-  to be past, as consensus does (BIP 65 with BIP 113). The first Tape run
-  found this: 15 spends that met an `after()` path by BIP 379's reading
-  were refused as `non-final`.
-- The twin states the lock that consensus enforces. BIP 68 reads only the
-  low 16 bits of a relative lock and the type flag, so `older(65664)` is
-  128 blocks on chain, and the twin says `N >= 128`. The importer reports
-  such a lock in a WARNING (in the note, the program's header comment and
-  the ledger); the exporter writes the policy back as written.
-- Time-based locks compare the times that a scenario states. Consensus
-  compares median time past (BIP 113); state that value.
-- A path that mixes lock kinds (a height and a time `after`, or a block and
-  a time `older`) can never be satisfied. The importer warns about it
-  (BIP 379's timelock mixing), but it does not otherwise check Miniscript's
-  type system.
+- `after(t)` adds transaction finality to BIP 379's script condition, as
+  described in [Timelocks](#timelocks).
+- The two timelocks are modelled at different levels. `after()` reads the
+  transaction's `nLockTime`. `older()` reads only the coin's age: the twin
+  has no `nSequence`, no transaction version, and no disable flag, so it
+  assumes a spender sets `nSequence` ≥ `n` in a version 2 transaction.
+  Likewise it does not check that `nSequence` is below `0xffffffff`, which
+  `after()` needs.
+- The twin states the lock that consensus enforces: `older(65664)` is 128
+  blocks on chain, and the twin says `N >= 128`. The importer reports such
+  a lock in a WARNING (in the note, the program's header comment and the
+  ledger); the exporter writes the policy back as written.
+- Time locks compare the times that a scenario states; state the median
+  time past.
+- A path that mixes lock kinds is reported by the importer (BIP 379's
+  timelock mixing); Miniscript's type system is not otherwise checked.
 
 ## What is not translated
 
@@ -560,18 +589,18 @@ query spendable is:
     the coin can be spent.
 ```
 
-It exports as `or(and(pk(alice),sha256(secret)),pk(bob))`, which the policy
+It exports as `or(and(pk(alice),sha256(secret)),pk(bob))`, which sipa's
 compiler makes `andor(pk(alice),sha256(secret),pk(bob))`. A hash with no
 `the hash function of … is …` fact is written `sha256`. To get a
 descriptor, state every key, as the Liana twin does:
 `the public key of the primary key is "[a5c6b76e/48'/1'/0'/2']tpub…/<0;1>/*".`
 
-Never send funds to an address made from test keys. When the program
-states no keys, the Minsc link uses *test keys* whose comment says *a test
-key: the source names no key*; each private key is the SHA-256 of a fixed
-text and the role's name, so anyone can compute it, and the preimages of
-test hashes likewise. The exporter writes a descriptor only when the
-program states every key.
+> **Warning.** Never send funds to an address made from test keys. When the
+> program states no keys, the Minsc link uses *test keys*, marked *a test
+> key: the source names no key*. Each private key is
+> `sha256("LE Miniscript test key: <role>")`, so anyone can compute it, and
+> the preimages of test hashes are as public. The exporter writes a
+> descriptor only when the program states every key.
 
 To export the program in the front tab:
 
@@ -581,7 +610,7 @@ To export the program in the front tab:
 4. Click **Try it in Minsc** to compile the policy to Miniscript, Script and
    a testnet address in the browser.
 
-The `.policy` text has the policy compiler's P2WSH Miniscript, the
+The `.policy` text has sipa's P2WSH compilation, the
 descriptor `wsh(…)` when every key is stated, the Minsc link, the legend
 and the policy, with a comment that names the lines of the rules it was
 read from. **File ▸ Open…** reads the file back into the same policy.
@@ -594,7 +623,7 @@ integrity constraint (`it must not be true that …`) is refused too, because
 a policy cannot state one. Rules that the policy does not read, such as
 `coin_age_in_blocks`, are no problem. The wording must match the templates
 above: `the transaction is signed by alice` is not a signature to the
-exporter. When the policy compiler cannot produce sane Miniscript, the
+exporter. When sipa's compiler cannot produce sane Miniscript, the
 export writes the policy alone, with the compiler's reason; `hash_threshold`
 is such a policy, since two preimages spend it with no signature, and Minsc
 answers *"Top Level script is not safe on some spendpath"*.
@@ -612,31 +641,29 @@ satisfaction and key-loss analyses, so none comes from the LE program. The
 translator's own tests also compare each twin with the evaluator on every
 combination of signatures and preimages, before and after the delays.
 
-The second is a chain. On 14 September 2026 every spending attempt of the
-satisfaction analysis of eleven twins (each path, each near miss and the
-empty witness) was built into a transaction and broadcast to Tape,
+The second is a chain. On 14 September 2026, for eleven twins, the
+attempts described in [the example](#a-small-example) (each minimal
+satisfying set, each with one signature or preimage left out, and the
+empty witness, each distinct set of material once) were broadcast to Tape,
 RewindBitcoin's public single-node test chain, which uses regtest addresses
 and answers with Bitcoin Core's reject reasons. Transactions were signed
-with test keys derived from the role names, since nobody holds the sources'
-keys; the structure of each policy is the source's. *Accepted* means that
-the node took the transaction into its mempool: the run did not wait for a
-block, so each coin was unconfirmed when spent, and the heights in a
-`chain_…` scenario are both the chain's next block. Tape accepted only
-paths without a lock, and checked every `older()` and `after()` path by its
-refusal. On a private regtest node, where each coin
-was first given enough confirmations for every relative timelock (up to
-20,000 blocks), the `older()` paths were accepted as well; that run is a
-check and is not recorded in the twins. The chain scenarios are named after
-the rules, but their citations keep the run's own attempt ids
-(`path_1`, `path_2_without_2`), which number the paths in the order the
-analysis found them. The editor itself never sends anything to a network.
+with the test keys of the warning above; the structure of each policy is
+the source's. *Accepted* means that the node took the transaction into its
+mempool. Each coin was still unconfirmed when spent, so the heights in a
+`chain_…` scenario are both the chain's next block, and Tape accepted only
+lock-free paths: no timelocked path was accepted on the recorded chain, and
+the positive expectations of timelocked paths rest on the evaluator alone.
+A private regtest run, in which each coin was first given enough
+confirmations for every relative timelock (up to 20,000 blocks), accepted
+the `older()` paths, but it is not recorded in the twins. The editor itself
+never sends anything to a network.
 
 An expectation is one `expects` line of a scenario: an expected answer of
 `spendable`, or an expected set of changes of a flip query. In the run of
 LE2's example suite of 7 December 2026, all 361 expectations of the twelve
 twins passed:
 
-| Twin | Spending paths | Expectations from the evaluator | Chain attempts (accepted / refused) |
+| Twin | Minimal satisfying sets | Expectations from the evaluator | Chain attempts (accepted / refused) |
 |---|---|---|---|
 | `core_2of3_multisig` | 3 | 18 | 7 (3 / 4) |
 | `liana_recovery` | 2 | 12 | 3 (1 / 2) |
@@ -662,11 +689,12 @@ libraries refuse to build a transaction for it.
 The way back was checked on all twelve twins: exporting each twin gives the
 source's policy (the same paths, keys and hashes by role, locks and hash
 functions), and each `sources/<id>.policy` opened again through
-**File ▸ Open…** gives a program with the same policy. These checks, and
-the comparison with the evaluator, are among the 22 tests of the
-translator, which all passed on 8 December 2026. The translator's
-README describes the scripts, the chain tools and how to run them:
-[`migration/miniscript/README.md`](../../../migration/miniscript/README.md).
+**File ▸ Open…** gives a program with the same policy. These checks and
+the comparison with the evaluator are the translator's own tests, which run
+in a checkout of LE2 with
+`swipl -q -g run_tests -t halt migration/miniscript/test_miniscript.pl`.
+The translator's README describes them, the chain tools and the history of
+the runs: [`migration/miniscript/README.md`](../../../migration/miniscript/README.md).
 
 ## The published twins
 

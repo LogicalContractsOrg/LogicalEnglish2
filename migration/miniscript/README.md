@@ -25,8 +25,8 @@ nothing specific to Miniscript lives in LE2's core.
 
 - SWI-Prolog and an LE2 checkout (this repository), which provides
   `le_kbs`, `le_writer` and `le_migration`.
-- For sipa's policy compiler (`@bitcoinerlab/miniscript-policies`, the
-  reference C++ compiler in WebAssembly), the Minsc links and the chain
+- For sipa's policy compiler (`@bitcoinerlab/miniscript-policies`, sipa's
+  C++ policy compiler in WebAssembly; no compiler is normative), the Minsc links and the chain
   runs: Node.js and `npm install` in `chain/`. Without them the twins still
   build, with no Minsc link and no compiled Miniscript, and the export
   writes the policy alone.
@@ -172,7 +172,12 @@ refused, confirms the twin's answer; it is not a transaction confirmed in a
 block), named after the rule the path satisfies (`chain_revocation`,
 `chain_family_2_without_1`, …). The run of 14 September 2026 numbered its
 attempts `path_<i>` in the analysis's order; `ms_chain:attempt_name/4`
-renames them, and the citation keeps the run's own id. Each scenario has
+renames them, and the citation keeps the run's own id. The `_without_<j>`
+of a chain attempt counts only signatures and preimages, and the
+analysis's counts every requirement including timelocks, so the two
+`…_without_1` scenarios of one set can leave out different things; and
+because material already sent is not sent again, a twin has fewer chain
+scenarios than analysis scenarios (4 against 7 in `cosigning_service`). Each scenario has
 the witness's signatures and preimages, the block of the coin and of the
 spending transaction (the chain's next block), the lock time, and the
 chain's verdict as the expectation, cited as `as stated in the Tape run of
@@ -230,7 +235,7 @@ quotations are found in the cited texts. The only warnings are the
 verifier's `rule_without_variables` on single-signature paths, which are
 propositional by nature.
 
-| Twin | Source | Keys | Paths | Scenarios | Flips | Analysis expectations | Chain verdicts | Ledger (enc/approx/residue) |
+| Twin | Source | Keys | Satisfying sets | Scenarios | Flips | Analysis expectations | Chain verdicts | Ledger (enc/approx/residue) |
 |---|---|---|---|---|---|---|---|---|
 | `core_2of3_multisig` | Bitcoin Core `doc/descriptors.md` | 3 | 3 | 15 | 5 | 18 | 7 | 7/1/0 |
 | `liana_recovery` | Liana `doc/RECOVER.md` (a real descriptor) | 2 | 2 | 10 | 4 | 12 | 3 | 10/1/0 |
@@ -278,6 +283,9 @@ changes nothing.
   OP_CHECKSIGADD` script must first be decompiled to Miniscript).
 - The witness itself: sizes, fees, malleability, fragment choice. Out of
   the twin by design: one approximated ledger entry, *the Script encoding*.
+- Transaction fields other than `nLockTime`: the twin has no `nSequence`,
+  transaction version or disable flag, so `older()` is the coin's age only,
+  and the `nSequence` < `0xffffffff` that `after()` needs is not checked.
 - Miniscript's type system is not re-checked, except for the two consensus
   warnings of `ms_lock_warnings/2`: bits of `older(n)` that BIP 68 ignores,
   and a path that mixes lock kinds.
