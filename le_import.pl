@@ -700,7 +700,7 @@ evaluate_upload(Id0, FileName0, Content, Data, Reply) :-
         catch(( call(Evaluate, InFile, Case, Opts, Reply0) -> Reply = Reply0
               ; Reply = _{error: "The evaluator gave no result."} ),
               E, ( message_to_codes(E, Cs), string_codes(M, Cs), Reply = _{error: M} ))
-    ;   format(string(M), "No evaluator ~w on this server.", [Id]), Reply = _{error: M}
+    ;   format(string(M), "No evaluator ~w on this server for this caller: on the hosted service, sign in first.", [Id]), Reply = _{error: M}
     ).
 
 message_to_codes(error(format(F, A), _), Cs) :- !, format(codes(Cs), F, A).
