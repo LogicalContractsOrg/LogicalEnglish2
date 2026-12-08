@@ -122,7 +122,7 @@ the yearly salary is 120000                     (rule yearly_salary_1, the model
     120000 = 12*10000
 ```
 
-### A decision table
+### A second example: 0004-simpletable-U, hit policy U
 
 The TCK's `0004-simpletable-U` decides a loan approval with a decision table
 of hit policy UNIQUE. As a modeller shows it (the 135 lines of XML are in
