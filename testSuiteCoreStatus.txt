@@ -5,15 +5,15 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-07 14:13:22 UTC
+Generated:  2026-12-08 03:22:51 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 908
-Total tests:     11901
-Passed:          11901
+Files processed: 929
+Total tests:     12003
+Passed:          12003
 Failed:          0
 Errors/Timeouts: 0
 -------------
@@ -325,6 +325,8 @@ Detailed File Summary:
   [PASS] examples/migration/legalruleml/ex9b_alternatives/ex9b_alternatives.le: 8 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/legalruleml/ex11_maternity_alternatives/deontic.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/legalruleml/ex11_maternity_alternatives/ex11_maternity_alternatives.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/legalruleml/miniature/deontic.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/legalruleml/miniature/section29.le: 8 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/legalruleml/ex12_usc_17_504_context/deontic.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/legalruleml/ex12_usc_17_504_context/ex12_usc_17_504_context.le: 20 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/legalruleml/ex8b_defeasible/deontic.le: 0 Pass, 0 Fail, 0 Error
@@ -371,9 +373,12 @@ Detailed File Summary:
   [PASS] examples/migration/rulespec/ctc/us_statutes_26_24.le: 28 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/ctc/us_statutes_26_24_d.le: 32 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/ctc/us_statutes_26_24_h.le: 20 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/rulespec/minimum_allotment/upload_snap_minimum_allotment.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/eitc/us_statutes_26_32.le: 28 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/eitc/us_statutes_26_32_c_2.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/spreadsheet/cms_mlr/cms_mlr.le: 854 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/spreadsheet/tax/tax.le: 24 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/spreadsheet/tax/tax_service.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/spreadsheet/cms_mlr_preliminary/cms_mlr_preliminary.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/record_example/record_example.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/a_an_example/a_an_example.le: 4 Pass, 0 Fail, 0 Error
@@ -448,6 +453,8 @@ Detailed File Summary:
   [NONE] examples/migration/l4/for_all_example/for_all_example.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/yield_example/yield_example.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/must_example/must_example_history.le: 30 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/l4/refund/refund.le: 2 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/l4/refund/refund_history.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/section_example/section_example.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/declare_example/declare_example.le: 3 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/if_example/if_example.le: 15 Pass, 0 Fail, 0 Error
@@ -478,12 +485,15 @@ Detailed File Summary:
   [PASS] examples/migration/oipa/termlife_premium_payment/termlife_premium_payment.le: 12 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/oipa/annuity_full_surrender/annuity_full_surrender.le: 3 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/oipa/annuity_full_surrender/temporal.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/oipa/oipa_payout/oipa_payout.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/oipa/oipa_payout/temporal.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le: 30 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/oipa/annuity_withdrawal/temporal.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/oipa/termlife_issue/temporal.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/oipa/termlife_issue/termlife_issue.le: 40 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/miniscript/bolt3_received_htlc/bolt3_received_htlc.le: 25 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/miniscript/bolt3_received_htlc/temporal.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/miniscript/written_in_le/hash_or_key.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/miniscript/liana_inheritance/liana_inheritance.le: 39 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/miniscript/liana_inheritance/temporal.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/miniscript/bolt3_to_local/bolt3_to_local.le: 15 Pass, 0 Fail, 0 Error
@@ -506,6 +516,11 @@ Detailed File Summary:
   [NONE] examples/migration/miniscript/decaying_multisig/temporal.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/miniscript/hash_threshold/hash_threshold.le: 14 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/miniscript/hash_threshold/temporal.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/rune/miniature/miniregulator_minirules.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/rune/miniature/miniregulator_minirules_cdm.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/rune/miniature/miniregulator_minirules_drr.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/rune/miniature/rune.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/rune/miniature/trades.le: 8 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/ruml/tests/3_6_evaluation_not_xor_three_queried_children/3_6_evaluation_not_xor_three_queried_children.le: 152 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/ruml/tests/3_6_evaluation_not_and_three_queried_children/3_6_evaluation_not_and_three_queried_children.le: 184 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/ruml/tests/3_6_accept_delegated_custom_combiner/3_6_accept_delegated_custom_combiner.le: 30 Pass, 0 Fail, 0 Error
@@ -603,6 +618,7 @@ Detailed File Summary:
   [PASS] examples/migration/scasp/birds/birds.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/scasp/itispermittedthat/itispermittedthat.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/scasp/simplerps/simplerps.le: 1 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/oia/miniature/concession_bus_pass.le: 10 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/lomo/other/antidumping_microdisks_lomo_instances.le: 3 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/lomo/other/csa2_lfds_lomo_instances.le: 3 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/lomo/other/deontic.le: 0 Pass, 0 Fail, 0 Error
@@ -753,6 +769,8 @@ Detailed File Summary:
   [PASS] examples/migration/lomo/lfds/lomo_52026pc0504.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/lomo/lfds/lomo_52026pc0565.le: 2 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/lomo/lfds/temporal.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/openfisca/miniature_fr/prime_rentree.le: 3 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/openfisca/miniature/flat_tax.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/blocks/blocks.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/kinship/kinship.le: 5 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/metalevel/metalevel.le: 1 Pass, 0 Fail, 0 Error
@@ -762,6 +780,7 @@ Detailed File Summary:
   [PASS] examples/migration/catala/apl_accession/apl_accession.le: 8 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/catala/calculette_globale/calculette_globale.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/smic/smic.le: 29 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/catala/monthly_base/monthly_base.le: 1 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/catala/eligibilite_al/eligibilite_al.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/prestations_familiales/prestations_familiales.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/section_121/section_121.le: 6 Pass, 0 Fail, 0 Error
@@ -885,6 +904,7 @@ Detailed File Summary:
   [PASS] examples/migration/dmn/ronl/archives_act_retention/archives_act_retention.le: 45 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/dmn/ronl/replacement_tree_decision/replacement_tree_decision.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/dmn/ronl/capacityclaimrouting/capacityclaimrouting.le: 27 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/socotra/miniature/bicycle.le: 28 Pass, 0 Fail, 0 Error
   [PASS] examples/ontologies/shop_words.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/ontologies/wordnet.le: 4 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/and_or_precedence.le: 2 Pass, 0 Fail, 0 Error
@@ -923,6 +943,7 @@ Detailed File Summary:
   [PASS] examples/es/dragon_feliz.le: 3 Pass, 0 Fail, 0 Error
   [NONE] examples/es/justa.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/fr/citoyennete.le: 2 Pass, 0 Fail, 0 Error
+  [PASS] examples/it/bonus_asilo_nido.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/it/cittadinanza.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/de/gluecklicher_drache.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/de/staatsangehoerigkeit.le: 4 Pass, 0 Fail, 0 Error
