@@ -64,7 +64,19 @@ From the LE2 checkout:
 ```
 
 `build.pl` runs Drools for each case through the oracle and rewrites the twins and
-their `sources/` in LPS2. The reader's own gate, from the LPS2 checkout:
+their `sources/` in LPS2.
+
+The oracle on its own takes a JSON specification (the DRL files, the facts, the
+driver's steps; the format is in the header of `DrlOracle.java`) and prints the
+record of the session. The shipping twin carries one,
+`sources/shipping.spec.json`, with a relative DRL path:
+
+```sh
+cd <LPS2 checkout>/examples/migration/drools/shipping/sources
+<LE2 checkout>/migration/drools/oracle/drl-oracle.sh shipping.spec.json
+```
+
+Its output equals `shipping.drools.json`. The reader's own gate, from the LPS2 checkout:
 
 ```sh
 ./myswipl.sh -q -g "consult('tools/drools_test.pl')" -g "drools_test:main" -t halt
@@ -116,6 +128,12 @@ developer needs in addition:
 | `discount` | LPS2's rule base, as valid DRL (salience) | 2 (approximated) | the same | 2 of 2 expected answers (best for the gold customer, standard otherwise) |
 | `shipping` | LPS2's rule base, as valid DRL (delete) | 2 (encoded) | the same | — |
 
+The oracle's classpath (`oracle/target/lib/`, from `pom.xml`): `drools-*` 10.2.0
+(engine, mvel, compiler, core, kiesession, tms, xml-support, wiring-dynamic and their
+dependencies), `kie-api`, `kie-internal`, `kie-memory-compiler` and
+`kie-util-*` 10.2.0, `mvel2` 2.5.2.Final, `ecj` 3.44.0, `jackson-databind` 2.17.2;
+run on OpenJDK 21.0.13.1.
+
 The twins were first built on 14-16 September 2026. On 8 December 2026 the oracle
 (Drools 10.2.0, OpenJDK 21) was run again on every case: every file it wrote,
 `.drools.json` records included, was identical to the published one except the date
@@ -157,6 +175,17 @@ Known problems, found on 8 December 2026 with a probe rule base and not fixed:
   `there is a person called the name with age an age N and N >= 18`, which LE2 reads as
   an undefined template.
 - `global`, `function` and `query` should at least get a ledger entry.
+- LPS has no refraction and no property reactivity. A rule whose `modify` leaves its
+  own LHS true (`Counter( name == "c" )` with `setN( $c.getN() + 1 )`) fires on every
+  cycle in the twin; Drools 10.2.0 fires it once per activation (probe run on 8
+  December 2026: `n` = 2 with two matching `Fire` facts, against 1 more per cycle in
+  the twin). No guard is added; the user guide states it under "Differences in
+  meaning".
+- `||` inside one constraint is split, like the conditional element `or`, into one
+  rule per side, and the reader's `drools_or` message says "as Drools makes one
+  subrule for each", which is true only of `or`. The effect is the same as Drools'
+  single activation, because two rule instances that make the same change in one
+  cycle make it once (probe run on 8 December 2026).
 
 ## Licences
 
@@ -211,6 +240,8 @@ change.
 **24 November 2026.** Published as open source with the other translators; NOTICE
 files added beside the Drools examples.
 
-**8 December 2026.** Oracle re-run on every case with identical results; the comment
+**8 December 2026.** Oracle re-run on every case with identical results; probes of
+`||`, `exists` and property reactivity against Drools 10.2.0 (see Known problems);
+`shipping.spec.json` added beside the shipping twin's DRL; the comment
 of `corpus/drl/shipping.drl` (and of its copy in LPS2) points to the rule base's
 present path in LPS2, `examples/migration/drools/drl/shipping.drl`.
