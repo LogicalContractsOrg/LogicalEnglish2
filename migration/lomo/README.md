@@ -73,7 +73,17 @@ From the LE2 checkout (one at a time: each loads every register):
     ./myswipl.sh -q -g run_tests -t halt migration/lomo/test_lomo.pl
 
 `gate_main` takes about 20 minutes; `shacl_gate_main` under a minute with
-the judges' cache.
+the judges' cache; `lomo_roundtrip:main` about 10 minutes, or much longer
+when each register's scenarios are run as it loads (start SWI-Prolog with
+`create_prolog_flag(le_verify_tests_seconds, 0, [type(integer)])` to skip
+them). Without `oracle/.venv`, `build.pl` and File ▸ Open still write the
+registers, but without the scenario `description` (`gate_tests/2` catches
+the missing judge).
+
+One description against LOMO's seven queries (a register made by
+`build.pl` or File ▸ Open):
+
+    ./myswipl.sh -q -g "use_module(migration/lomo/lomo_gate), gate_file('my.ttl', 'my.le', file(_, Qs)), forall(member(query(Q, NJ, NO, M, E), Qs), (length(M, LM), length(E, LE), format('~w: rdflib ~w rows, register ~w; ~w missing, ~w extra~n', [Q, NJ, NO, LM, LE])))" -t halt
 
 ## The mapping
 
@@ -135,6 +145,16 @@ On 8 December 2026 (LOMO 1.1.0; rdflib's rows cached on 4 December 2026):
 - The example suite of 7 December 2026: the 88 registers that have a
   scenario reproduce all 246 expected answers; the three conditions programs
   their 14.
+
+The guide's example, on 8 December 2026: the translator, run again on
+`corpus/cases/gdpr_article_6.ttl`, writes the published register except for
+the line that points at the provision's text (only `build.pl` adds it); the
+register passes its scenario, `gdpr_article_6_conditions.le` its six
+expected answers, and the export of that program gives back the source's 20
+triples (rdflib: the same graph). The program prints a
+`negation_only_variable` warning on its `only if` rule: the derived rule
+`the processing of a party is not lawful` names the party only under
+negation, by the nature of `only if`, so it is asked of named parties.
 
 On 26 November 2026: 93 of LE2's 99 programs that cite provisions exported
 as conforming descriptions (10,894 triples), the other 6 refused (a rule
