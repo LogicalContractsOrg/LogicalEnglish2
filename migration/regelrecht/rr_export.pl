@@ -585,6 +585,9 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     ->  expr(X, Bs, EX), expr(E, Bs, EE), Cs1 = [cmp('EQUALS', EX, EE)|Cs], Bs1 = Bs, T1 = T
     ;   G = le_assign(X, E), var(X), \+ bound(X, Bs)          % an intermediate value
     ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = [X-Ex|Bs], T1 = T
+    ;   G = le_is_months_after(L, N, D), var(N), \+ bound(N, Bs), ( nonvar(L) ; bound(L, Bs) )
+    ->  expr(D, Bs, ED), expr(L, Bs, EL),                   % how many months: whole months between
+        Cs1 = Cs, Bs1 = [N-date_diff(ED, EL, months)|Bs], T1 = T
     ;   G = le_is_months_after(L, N, D)                      % L is N months after D
     ->  expr(D, Bs, ED), expr(N, Bs, EN), Ex = date_add(ED, months, EN),
         (   var(L), \+ bound(L, Bs), L \== Val -> Cs1 = Cs, Bs1 = [L-Ex|Bs], T1 = T
@@ -736,6 +739,7 @@ expr(A*B, Bs, op('MULTIPLY', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
 expr(A/B, Bs, op('DIVIDE', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
 expr(floor(A), Bs, round('FLOOR', EA)) :- !, expr(A, Bs, EA).
 expr(round(A), Bs, round('ROUND', EA)) :- !, expr(A, Bs, EA).
+expr(A // B, Bs, round('FLOOR', op('DIVIDE', [EA, EB]))) :- !, expr(A, Bs, EA), expr(B, Bs, EB).   % integer division of non-negative amounts
 expr(truncate(A), Bs, round('FLOOR', EA)) :- !, expr(A, Bs, EA).     % LE truncates only non-negative amounts here
 expr(ceiling(A), Bs, round('CEIL', EA)) :- !, expr(A, Bs, EA).
 expr(X, Bs, E) :- value_term(X, Bs, E).
