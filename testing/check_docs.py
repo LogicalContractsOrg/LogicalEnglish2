@@ -417,7 +417,7 @@ def check_text(raw, path, root, kind, use_git=True):
             para.append(lines[j].strip())
             j += 1
         h = " ".join(para)
-        if not (re.match(r"^\*[^*].*\*$", h) or re.match(r"^_[^_].*_$", h)) or "Kind:" not in h and "Status:" not in h:
+        if not (re.match(r"^\*[^*].*\*$", h) or re.match(r"^_[^_].*_$", h)) or not ("Kind:" in h or "Status:" in h or re.search(r"\w+:.*·.*\w+:", h)):
             w(title + 2, "header", "no header line (italic Kind/Audience/Status line under the title)")
         else:
             header_dates = [date.fromisoformat(d) for d in re.findall(r"\b(\d{4}-\d{2}-\d{2})\b", h)
