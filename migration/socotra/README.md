@@ -135,6 +135,13 @@ of its `set_*` filter; the i-th `add_*` output the i-th `add_*` filter. All
 rules cite their CSV table as a whole. The quotes are a document too (`the
 text of Pet rating quotes is at "quotes.json"`).
 
+A limit: a decision set by a filter (`{{ "reject" | set_underwriting_decision }}`)
+rather than by `assign` is located as a whole, so every rule of its cascade
+cites the span from the first to the last setting (the miniature's two
+decision rules both cite lines 7 to 17), not its own `if`. Locating each
+step would mean numbering filter settings from the end as `widen/6` does for
+`assign` blocks.
+
 ## The mapping
 
 The user guide has the mapping table in the source's order:
@@ -271,3 +278,6 @@ written in Socotra's format, under Apache-2.0 with a disclaimer.
 - 8 December 2026: the miniature published; `copy_sources/3` no longer
   empties a file when the product folder is already in the output's
   `sources/` (it used to copy each file onto itself), with a test.
+- 8 December 2026: after a practitioner's review, the miniature's first
+  underwriting note no longer says "refer" next to a `reject`; the twin was
+  written again, and differs only in that note.

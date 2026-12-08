@@ -8,7 +8,7 @@
 
 {% if exposure_v.bicycle_price > 6000 %}
 	{{ "reject" | set_underwriting_decision }}
-	{{ "The bicycle cost more than 6000: refer it to an underwriter" | add_underwriting_note }}
+	{{ "The bicycle cost more than 6000, the most this product insures" | add_underwriting_note }}
 {% endif %}
 
 {% if exposure_v.bicycle_type == "Cargo" and exposure_v.stored_indoors == "No" %}

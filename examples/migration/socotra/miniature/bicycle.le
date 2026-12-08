@@ -91,7 +91,7 @@ the underwriting decision for a policy is the provisional underwriting decision 
     the policy is a policy.
 
 rule underwriting_note_one_final with provenance "Bicycle/policy/underwriting.guidelines.liquid" at line 11:
-the underwriting notes for a policy include "The bicycle cost more than 6000: refer it to an underwriter" if
+the underwriting notes for a policy include "The bicycle cost more than 6000, the most this product insures" if
     the policy is a policy
     and an exposure is insured under the policy
     and the bicycle price of the exposure > 6000.
@@ -190,7 +190,7 @@ scenario quote_exposure_Bicycle_bicycle_price_12000 is, as stated in Bicycle rat
     the stored indoors of bicycle 1 is "Yes".
     bicycle 1 is covered for theft.
     underwriting_decision expects answers ["the underwriting decision for policy 1 is reject"].
-    underwriting_notes expects answers ["the underwriting notes for policy 1 include The bicycle cost more than 6000: refer it to an underwriter"].
+    underwriting_notes expects answers ["the underwriting notes for policy 1 include The bicycle cost more than 6000, the most this product insures"].
     yearly_commissions expects answers [].
     yearly_premiums expects answers ["the yearly premium for theft on bicycle 1 is 480.0"].
 

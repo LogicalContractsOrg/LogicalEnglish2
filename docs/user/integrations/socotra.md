@@ -3,20 +3,20 @@
 *Kind: migration guide · Audience: Socotra product configurators and developers (classic JSON and Liquid configurations) · Status: current (checked 2026-12-08)*
 
 This guide is for you if you configure Socotra products in the classic
-format: `policy.json`, exposures and perils, Liquid scripts for rating,
-taxes, fees and underwriting, and CSV rate tables. The translator reads such
-a product configuration and writes a Logical English (LE) program, its
-*twin* (see [the ideas you will meet](index.md#the-ideas-you-will-meet)): your
-fields become the facts of a quote, your Liquid scripts become rules that
-cite the file and the passage they come from, and your rate tables become
-decision tables. Because a configuration has no rating tests, the translator
-makes its own quotes, prices them with your Liquid, and keeps them in the
-twin as scenarios. It reads the Liquid premium calculations that Socotra's
-documentation now marks as legacy, not the JavaScript Rating Plugin, and it
-goes in one direction only. What it leaves out is in [What is not
-translated](#what-is-not-translated).
-
-Socotra did not make this translator and did not review it.
+format, with Liquid premium calculations and underwriting guidelines. The
+translator reads such a product configuration and writes a Logical English
+(LE) program, its *twin* (the words *twin*, *ledger*, *residue block* and
+*pending* are defined in [the ideas you will
+meet](index.md#the-ideas-you-will-meet)). Your fields become the facts of a
+quote, your Liquid scripts become rules that cite the passage they come
+from, your rate tables become decision tables, and generated quotes, priced
+by your own Liquid, become the twin's tests. The translator does not read
+configurations of the current Socotra Insurance Suite, the JavaScript Rating
+Plugin that replaced the Liquid premium calculations, or anything outside
+rating, taxes, fees and underwriting, and there is no way back to Socotra.
+On the hosted service a translation has no quotes, because the service lacks
+the Liquid interpreter that prices them (`python-liquid`); you can still
+write quotes yourself, or translate on your own installation.
 
 ## Contents
 
@@ -34,21 +34,20 @@ Socotra did not make this translator and did not review it.
 
 | | |
 |---|---|
-| Reads | a classic product configuration, as a zip file or a folder: the product library's layout (`<Product>/policy/...`) or a configuration's (`products/<name>/policy/...`), found up to three folders down. A lone `policy.json` or `exposure.json` gives its fields only |
-| Writes | one LE program per product: templates for the fields, rules for the scripts, the rate tables, generated quotes as scenarios, a *quote desk* view, a ledger, and the product's files unchanged in `sources/<Product>/` |
+| Reads | a classic product configuration as a zip file: the product library's layout (`<Product>/policy/...`) or a configuration's (`products/<name>/policy/...`). A lone `policy.json` or `exposure.json` gives its fields only |
+| Writes | one LE program per product, with generated quotes as scenarios, a *quote desk* view, a ledger, and your files unchanged in `sources/<Product>/` |
 | Back to Socotra | none |
-| Needs | Python 3 with `python-liquid` 2.x to price the generated quotes. Without it the twin has no scenarios. The hosted service does not have `python-liquid` at present |
-| Checked against | your product's own Liquid, run by `python-liquid` with Socotra's filters imitated. Socotra's platform was not run |
-| Result | the 17 products of Socotra's public product library: 992 of 992 expected values that can run, and 100 more pending behind four residue blocks (ledgers of 26 October 2026). See [How the translation was checked](#how-the-translation-was-checked) |
-| Twins | `examples/migration/socotra/miniature/`, a small product of our own. The twins of the product library are private |
+| Needs | Python 3 with `python-liquid` 2.x to price the generated quotes; not installed on the hosted service |
+| Checked against | your product's own Liquid, run by `python-liquid` with Socotra's filters imitated. Nothing was compared with a Socotra tenant |
+| Result | the 17 products of Socotra's public product library: 992 of 992 expected values that can run, and 100 pending behind four residue blocks. See [How the translation was checked](#how-the-translation-was-checked) |
+| Twins | `examples/migration/socotra/miniature/`, a small product of our own; the product library's twins are private |
 | Licence of the twins | the miniature: Apache-2.0. The product library states no licence, so its twins are not published |
 
 ## A small example
 
-The example is a product that we wrote for this guide, in Socotra's format:
-bicycle theft insurance with one policy field, one exposure with three
-fields, one peril and two scripts. It is not taken from Socotra's products,
-documentation or customers. The policy has one field, the sales channel:
+The example is bicycle theft insurance that we wrote in Socotra's format:
+one policy field, one exposure, one peril (`theft`, with no fields of its
+own) and two scripts.
 
 <!-- from: examples/migration/socotra/miniature/sources/Bicycle/policy/policy.json -->
 ```json
@@ -63,8 +62,6 @@ documentation or customers. The policy has one field, the sales channel:
   ]
 }
 ```
-
-The exposure, a bicycle:
 
 <!-- from: examples/migration/socotra/miniature/sources/Bicycle/policy/exposures/Bicycle/exposure.json -->
 ```json
@@ -93,11 +90,6 @@ The exposure, a bicycle:
 }
 ```
 
-The peril `theft` (`theft.json`) has no fields, an aggregate indemnity of
-8000 and a deductible of 50; no script reads them. Its rating script charges
-5 percent of the bicycle's price, 20 more for an electric bicycle, 20 percent
-less when the bicycle is kept indoors, and pays an agent 10 percent:
-
 <!-- from: examples/migration/socotra/miniature/sources/Bicycle/policy/exposures/Bicycle/perils/theft.premium.liquid -->
 ```liquid
 {% comment %}
@@ -121,9 +113,6 @@ less when the bicycle is kept indoors, and pays an agent 10 percent:
 {{ premium | round: 2 | set_year_premium }}
 ```
 
-The underwriting script accepts by default, and rejects a bicycle that cost
-more than 6000 or a cargo bicycle that is not kept indoors, each with a note:
-
 <!-- from: examples/migration/socotra/miniature/sources/Bicycle/policy/underwriting.guidelines.liquid -->
 ```liquid
 {% comment %}
@@ -136,7 +125,7 @@ more than 6000 or a cargo bicycle that is not kept indoors, each with a note:
 
 {% if exposure_v.bicycle_price > 6000 %}
 	{{ "reject" | set_underwriting_decision }}
-	{{ "The bicycle cost more than 6000: refer it to an underwriter" | add_underwriting_note }}
+	{{ "The bicycle cost more than 6000, the most this product insures" | add_underwriting_note }}
 {% endif %}
 
 {% if exposure_v.bicycle_type == "Cargo" and exposure_v.stored_indoors == "No" %}
@@ -229,7 +218,7 @@ the underwriting decision for a policy is the provisional underwriting decision 
     the policy is a policy.
 
 rule underwriting_note_one_final with provenance "Bicycle/policy/underwriting.guidelines.liquid" at line 11:
-the underwriting notes for a policy include "The bicycle cost more than 6000: refer it to an underwriter" if
+the underwriting notes for a policy include "The bicycle cost more than 6000, the most this product insures" if
     the policy is a policy
     and an exposure is insured under the policy
     and the bicycle price of the exposure > 6000.
@@ -243,37 +232,50 @@ the underwriting notes for a policy include "A cargo bicycle must be kept indoor
     and the stored indoors of the second exposure is "No".
 ```
 
-What the translator made of each part:
+How to read it:
 
-1. Each field is a *template*, a sentence pattern with places, marked
-   `scenario element` because a quote states it and no rule concludes it.
-   Most templates are *functions* (`… is *a number*`), so that a rule can use
-   `the theft premium for the exposure` as a value inside a formula
-   ([language reference §2.4](../reference/language.md#sec-2.4)). The exposure
-   kind `Bicycle` became the type *a bicycle*.
-2. The rating script reassigns `premium` twice, and each reassignment inside
-   an `if` became a quantity of its own, defined by an `otherwise` cascade
-   ([§17.2](../reference/language.md#sec-17.2)). The translator numbers the
-   quantities from the last value back: `the theft premium` is the final
-   value, `the theft premium at step two` the value before the indoor
-   discount.
-3. Each output filter became the conclusion of a rule: `set_year_premium`
-   is `the yearly premium for theft on an exposure`, and
-   `add_year_commission: "Agent"` is a commission to "Agent", under the
-   condition of its `if`. `round: 2` is `round(x * 100) / 100.0`.
-4. In the underwriting script a later `set_underwriting_decision` replaces
-   an earlier one, so the cascade tries the last `if` first: the cargo rule,
-   then the price rule, then `accept`. Notes are added, not replaced, so each
-   `add_underwriting_note` is a rule of its own.
-5. `data.policy.exposures[0]` became "an exposure insured under the policy".
-   The ledger marks this reading *approximated*; see [Differences in
-   meaning](#differences-in-meaning).
-6. Every rule cites its file and its passage: a short passage is quoted
-   after `confer`, a longer one is given by line numbers. The lines
-   `the text of … is at …` point to the copies in `sources/`, which the
-   editor's source viewer opens.
+1. **Templates and types.** Each field is a *template*, a sentence with
+   places, marked `scenario element` because a quote states it and no rule
+   concludes it. The word in a place is its type: *a number* holds a
+   number, *an amount* a sum of money, *a value* text or a number, *a
+   decision* the text that `set_underwriting_decision` receives. The
+   templates under `the functions are:` have one value for given arguments,
+   so a rule can use `the theft premium for the exposure` inside a formula
+   ([language reference §2.4](../reference/language.md#sec-2.4)). The
+   exposure `Bicycle` became the type *a bicycle*.
+2. **Text in quotes.** A rule writes a text value in double quotes
+   (`"reject"`); an answer prints it without them (*the underwriting
+   decision for policy 1 is reject*).
+3. **`otherwise`.** Each `assign` that an `if` can change became a quantity
+   of its own, defined by an `otherwise` cascade. A line that starts with
+   `otherwise` is the alternative that applies when the conditions above it,
+   in the same indented block, fail ([§17.2](../reference/language.md#sec-17.2)).
+   In `theft_premium_2` the cascade covers the type test only: the price
+   condition comes before it, so a bicycle with no price has no premium.
+   The quantities are numbered from the last value back: `the theft premium`
+   is the final `premium`, `the theft premium at step two` the value before
+   the indoor discount.
+4. **Output filters.** `set_year_premium` became the conclusion *the yearly
+   premium for theft on an exposure*, under `the exposure is covered for
+   theft`; `add_year_commission: "Agent"` concludes a commission to "Agent"
+   under the condition of its `if`.
+5. **Underwriting.** A later `set_underwriting_decision` replaces an earlier
+   one, so the cascade tries your last `if` first (cargo), then the one
+   before it (price), then `accept`. Notes add up, so each
+   `add_underwriting_note` is a rule of its own. `the policy is a policy`
+   only names the policy that the rule is about; a quote states it.
+6. **`exposures[0]`.** Your script reads both fields from one exposure,
+   `data.policy.exposures[0]`. The twin has no "first exposure", so each
+   condition reads *an* exposure of the policy, and the second condition
+   names its exposure afresh (*a second exposure*). With one bicycle per
+   policy the two are the same; the ledger marks the reading
+   *approximated*, and [Differences in meaning](#differences-in-meaning)
+   says what happens with two.
+7. **Citations.** A short passage is quoted after `confer`; a longer one is
+   given by line numbers. The two decision rules both cite lines 7 to 17,
+   the whole decision logic, rather than their own `if`.
 
-The quotes are scenarios. This is the quote that changes the base quote's
+Each generated quote is a scenario. This one changes the base quote's
 bicycle type to Electric:
 
 <!-- from: examples/migration/socotra/miniature/bicycle.le lines 152-165 -->
@@ -294,11 +296,10 @@ scenario quote_exposure_Bicycle_bicycle_type_Electric is, as stated in Bicycle r
     yearly_premiums expects answers ["the yearly premium for theft on bicycle 1 is 56.0"].
 ```
 
-The expected answers are what your Liquid computed for this quote in the
-reference run (see [How the translation was checked](#how-the-translation-was-checked)).
-The query `yearly_premiums` on this scenario answers *the yearly premium for
+The expected answers are what your Liquid computed for the same quote. The
+query `yearly_premiums` on this scenario answers *the yearly premium for
 theft on bicycle 1 is 56.0*. Its explanation, in outline (the editor shows
-the same steps as a tree, and each rule's cited passage):
+the same steps as a tree, with each rule's cited passage):
 
 ```
 the yearly premium for theft on bicycle 1 is 56.0          (rule theft_yearly_premium_final)
@@ -313,74 +314,68 @@ the yearly premium for theft on bicycle 1 is 56.0          (rule theft_yearly_pr
     56.0 = round(56.0*100)/100.0
 ```
 
-The twin's seven quotes are a base quote (Direct, a Road bicycle that cost
-1000, kept indoors) and six quotes that each change one field: the channel
-to Agent, the type to Mountain, Electric or Cargo, the price to 12000 (twice
-the threshold 6000 that the script compares it with), and indoors to No.
-Because each quote changes one field, none has a cargo bicycle kept
-outdoors: the second underwriting rule is translated but not tested by the
-generated quotes. A quote with that combination, written by hand on
-8 December 2026, was rejected with the cargo note, and its premium was 50.0,
-by both the twin and the reference run.
+The seven quotes are a base quote (Direct, a Road bicycle that cost 1000,
+kept indoors) and six that each change one field: the channel to Agent, the
+type to Mountain, Electric or Cargo, the price to 12000 (twice the 6000 that
+the script compares it with), and indoors to No. Because each quote changes
+one field, none has a cargo bicycle kept outdoors, and the cargo rule is not
+tested by the generated quotes; [Try it](#try-it) shows how to test it.
 
 ## Try it
 
 On the hosted service the translators are available to every signed-in
-visitor (see [the sign-in](index.md#the-ideas-you-will-meet)). The editor is
-at `https://le2.logicalcontracts.com/editor/index.html`.
+visitor (see [the sign-in](index.md#the-ideas-you-will-meet)).
 
 To run the example:
 
 1. Open
    [`https://le2.logicalcontracts.com/editor/index.html?example=migration/socotra/miniature/bicycle`](https://le2.logicalcontracts.com/editor/index.html?example=migration/socotra/miniature/bicycle),
-   or select **File ▸ Open example from server…** in the editor and choose
+   or select **File ▸ Open example from server…** and choose
    `migration/socotra/miniature/bicycle`.
 2. In the **Query** tab, select the scenario
    `quote_exposure_Bicycle_bicycle_type_Electric` and the query
    `yearly_premiums` (see [Running queries](../guide/editor.md#running-queries)).
 3. Click **Query**. The answer is *the yearly premium for theft on bicycle 1
-   is 56.0*.
-4. Click the answer to see its explanation.
-5. Select **Misc ▸ Run the Program's Tests…** to run the expected answers of
+   is 56.0*. Click the answer to see its explanation.
+4. Select **Misc ▸ Run the Program's Tests…** to run the expected answers of
    all seven quotes.
-6. Select **File ▸ Show the Original…** to see the product's files next to
-   the twin.
 
-To try the cargo rule, copy the base quote in the [Scenario
-Editor](../guide/editor.md#the-scenario-editor), set the bicycle type to
-"Cargo" and indoors to "No", and run `underwriting_decision`.
+To test the cargo rule:
 
-The **quote desk** view shows a quote as an underwriter would read it: the
-policy, the bicycle and the coverage, the yearly premium with its reasons
-and citations, the commissions, and the underwriting decision and notes,
-with a red banner "Declined by underwriting: this policy cannot be bound"
-when the decision is `reject`. To open it, select **Misc ▸ Open Executive
-View**, which runs the program for its users without showing its text (see
-[the executive view](../guide/executive-view.md)).
+1. In the program text, copy the scenario
+   `quote_exposure_Bicycle_bicycle_type_Cargo` and paste the copy after it.
+2. In the copy, change the name to `cargo_outdoors`, change `the stored
+   indoors of bicycle 1 is "Yes"` to `"No"`, and delete the four
+   `expects answers` lines.
+3. Run the query `underwriting_decision` on `cargo_outdoors`. The answer is
+   *the underwriting decision for policy 1 is reject*; `underwriting_notes`
+   gives the cargo note, and `yearly_premiums` gives 50.0, as your Liquid
+   does.
+
+The **quote desk** view shows a quote as an underwriter reads it, with a red
+banner when the decision is `reject`. Select **Misc ▸ Open Executive View**
+to open it (see [the executive view](../guide/executive-view.md)).
 
 To translate one of your own products:
 
 1. Zip the product folder, the one that holds `policy/policy.json`.
 2. Select **File ▸ Open…** (or **File ▸ Import from Another System…**) and
    select the zip.
-3. Read the note that the editor shows below the menu bar. For the example
-   it reads "Bicycle: 16 ledger elements encoded, 1 approximated, no
-   residue; 0 writer errors", then "The quotes' expectations: 28 pass, 0
-   fail, 0 errors". *Writer errors* count the places where the
-   translation could not be written as program text; there should be none.
+3. Read the note below the menu bar. For the example it reads "Bicycle: 16
+   ledger elements encoded, 1 approximated, no residue; 0 writer errors",
+   then "The quotes' expectations: 28 pass, 0 fail, 0 errors". A ledger
+   element is one thing the translator accounted for: a field, a peril, a
+   script, an `if` that sets a variable, an output filter, or a data access
+   such as `exposures[0]`. *Writer errors* count what could not be written
+   as program text; there should be none.
 4. Select **File ▸ Save As…** to keep the program: the server keeps an
    upload and its translation for one day.
 
-If the zip holds several products, the translator translates the first in
-alphabetical order and the note names the others; zip each one on its own.
-A lone `policy.json` or `exposure.json` gives a program that declares its
-fields as the facts of a quote, with no rules, queries or view.
-
-Where `python-liquid` is not installed, as on the hosted service at present,
-the program has no scenarios, and its note and first comment say "Quote
-scenarios skipped" with the reason. Everything else is the same. Write a
-quote in the Scenario Editor, preferably one whose price you know from your
-tenant, and run the queries on it.
+Where `python-liquid` is missing, the note and the program's first comment
+say "Quote scenarios skipped" with the reason, and the rest of the twin is
+the same. Write a quote as a scenario, as in the cargo steps above, and run
+the queries on it. If the zip holds several products, the translator takes
+the first in alphabetical order and names the others in the note.
 
 On your own installation, the expected answers of a twin run from the
 command line in the root of the repository:
@@ -394,194 +389,146 @@ says how to translate a product from the command line.
 
 ## How Socotra maps to Logical English
 
-The translator reads `policy/policy.json`, each `exposures/<exposure>/exposure.json`,
-the perils' JSON, each `<peril>.premium.liquid`, `taxes/`,
-`underwriting.guidelines.liquid`, `policy.calculations.liquid` with
-`fees.json`, and `tables/<table>.csv`. It reads the Liquid statically: it
-follows every branch of a script and writes a rule for each value an output
-filter receives, without running the script on numbers.
+The translator reads the Liquid without running it: it follows every
+branch, and writes a rule for each value that an output filter receives.
 
 | Socotra | Logical English | Note |
 |---|---|---|
-| a policy field | `the channel of *a policy* is *a value*; scenario element.` | a field that no script reads is not declared; the ledger says so |
-| an exposure and its fields | a type named after the exposure, and its templates: `the bicycle price of *a bicycle* is *a number*; scenario element.` | a quote states both `bicycle 1 is a bicycle.` and `bicycle 1 is an exposure.` |
-| a peril and its characteristics | `*an exposure* is covered for *a peril*`, `the deductible for *a peril* on *an exposure* is *an amount*` | |
-| `select` values | texts, or numbers when they read as numbers | see [Differences in meaning](#differences-in-meaning) |
-| `assign` | a quantity, `the theft premium for *a bicycle* is *a number*`; one per step when a variable is reassigned in a branch | *a value* when one of its branches gives it a text |
-| `if` / `elsif` / `else` / `unless`, `case` / `when` | an `otherwise` cascade: the first branch whose conditions hold | |
+| policy field | `the channel of *a policy* is *a value*; scenario element.` | a field that no script reads is not declared; the ledger lists it |
+| exposure and its fields | a type named after the exposure, and its templates: `the bicycle price of *a bicycle* is *a number*` | a quote states both `bicycle 1 is a bicycle.` and `bicycle 1 is an exposure.` |
+| peril and its characteristics | `*an exposure* is covered for *a peril*`, `the deductible for *a peril* on *an exposure* is *an amount*` | |
+| `select` value | a text, or a number when it reads as one | |
+| `assign` changed in a branch | one quantity per step, defined by an `otherwise` cascade | |
+| `if` / `elsif` / `else` / `unless`, `case` / `when` | an `otherwise` cascade | |
 | `plus`, `minus`, `times`, `divided_by` | arithmetic | `divided_by` on two whole numbers is `//` |
-| `round`, `round: 2` | `round(M)`, `round(M * 100) / 100.0` | half away from zero |
-| `set_year_premium`, `set_year_technical_premium`, `set_month_premium`, `add_year_commission`, … | the conclusion `the yearly premium for theft on an exposure is an amount N`, and similar, guarded by `the exposure is covered for theft` | |
-| `taxes/<tax>.premium.liquid` | `the sales tax for *a peril* on *an exposure* is *an amount*` | the peril's premium is read as its yearly premium |
-| `set_underwriting_decision` | `the underwriting decision for *a policy* is *a decision*`, through provisional decisions, last setting first | |
+| `round`, `round: 2` | `round(M)`, `round(M * 100) / 100.0` | |
+| `set_year_premium`, `set_year_technical_premium`, `set_month_premium`, `add_year_commission`, … | `the yearly premium for theft on an exposure is an amount N`, and similar, under `the exposure is covered for theft` | |
+| `taxes/<tax>.premium.liquid` | `the sales tax for *a peril* on *an exposure* is *an amount*` | |
+| `set_underwriting_decision` | `the underwriting decision for *a policy* is *a decision*`, last setting first | the decision is the text your script sets: `accept`, `reject`, `none` |
 | `add_underwriting_note` | `the underwriting notes for *a policy* include *a note*`, one rule per note | |
-| `add_fee` in `policy.calculations.liquid`, `fees.json` | `the transaction fee for *a policy* is *an amount*` and its description | |
-| `gross_premium`, `gross_taxes` | the sum of the perils' yearly premiums, or taxes | the platform computes these; see [Differences in meaning](#differences-in-meaning) |
-| `"table" \| lookup: key` | a decision table loaded from your CSV, read through `the <table> lookup of *a key* is *a value*` | a missing key gives 0, as nil does in Liquid arithmetic |
+| `add_fee` in `policy.calculations.liquid`, with `fees.json` | `the transaction fee for *a policy* is *an amount*` and its description | |
+| `gross_premium`, `gross_taxes` | the sum of the perils' yearly premiums, or taxes | |
+| `"table" \| lookup: key` | an LE decision table with unique match, loaded from your CSV file, read through `the <table> lookup of *a key* is *a value*` | a key with no row gives 0 |
 | `data.policy.exposures[0]` | an exposure of the policy | approximated |
 | `for` over exposures or perils | a condition about some exposure or peril, or a `sum` for an accumulator | |
 | `timestamp_millis_print: "YYYY"` of a date | `the year of *a date* is *a number*` | from `lib/temporal`, copied next to the twin |
-| anything else | a residue block with the Liquid unchanged | see [What is not translated](#what-is-not-translated) |
-| document templates (`schedule.template.liquid`, …) | not read | they lay out documents and decide nothing; the ledger lists them |
+| anything else | a residue block | see [What is not translated](#what-is-not-translated) |
+| document templates (`*.template.liquid`) | not read | listed in the ledger |
 
-### Rate tables
-
-A table that a script looks up becomes an LE decision table with unique
-match ([§17.3](../reference/language.md#sec-17.3)), loaded from the CSV file,
-which the translator copies next to the twin. These lines are from the twin
-of the product library's Pet product, which is private:
-
-```le
-the table pet_base_rates_table is loaded from pet_base_rates_table.csv, with unique match:
-    key | value
-
-rule lookup_pet_base_rates_table with provenance "Pet/policy/tables/pet_base_rates_table.csv":
-the pet base rates table lookup of a key is a value if
-    the pet base rates table entry for the key is the value under table pet_base_rates_table
-    otherwise the value is equal to 0.
-```
-
-### Loops over exposures and perils
-
-A loop that decides something when one item meets a condition becomes a
-condition about some exposure or peril. A loop that adds values becomes an
-aggregate ([§5](../reference/language.md#sec-5)). The gross premium, which
-the platform computes rather than a script, is written the same way:
-
-```le
-rule gross_premium:
-the gross premium of a policy is an amount N if
-    the policy is a policy
-    and N is the sum of each M such that
-        an exposure is insured under the policy
-        and the exposure is covered for a peril
-        and the yearly premium for the peril on the exposure is an amount M.
-```
-
-### Generated quotes
-
-The translator builds a base quote from the first value of each `select`,
-a typical number for each number field (chosen by its name: an age of 40, a
-year of 2015, and so on), and the first key of the table for a field that a
-script looks up. It then adds quotes that each change one field: another
-`select` value, another table key, or a number at twice a threshold that a
-script compares the field with. Only fields that some script reads are
-varied, and at most ten quotes are kept. Each output of your scripts for a
-quote (premiums, technical premiums, commissions, taxes, fees, the
-underwriting decision and notes) becomes an expected answer of that quote's
-scenario.
+The quotes are generated. The base quote takes the first value of each
+`select`, a typical number for each number field (chosen by its name: a
+price of 1000, an age of 40, and so on), and the first key of the table for
+a field that a script looks up. Each further quote changes one field that a
+script reads: another `select` value, another table key, or twice a
+threshold that a script compares the field with. At most ten quotes are
+kept.
 
 ## Differences in meaning
 
-- **A field that a quote does not state.** In Liquid the field is nil, which
-  counts as 0 in arithmetic and makes a comparison false. In the twin there
-  is no fact, so a rule that reads the field does not apply and the query
-  may have no answer. A missing table key is the exception: it gives 0 in
-  both. The ledger marks each lookup *approximated*, and lists every
-  variable that a script reads but no script assigns; the twin copies such
-  a fault of the source as it is.
-- **`exposures[0]`.** Liquid reads the policy's first exposure; the twin
-  reads any exposure of the policy. The two agree when the policy has one
-  exposure of that kind. With several, the twin can also read two different
-  exposures for two conditions on the same `exposures[0]`: in the example,
-  a policy with a cargo bicycle kept indoors and a road bicycle kept
-  outdoors is rejected by the twin and, when the cargo bicycle is first,
-  accepted by the Liquid.
+- **How a quote reaches your Liquid.** The reference run gives each field
+  one plain value: a `select` as text, a number field as a number
+  (`"bicycle_price": 1000`), as Socotra's own `premium_test` request in
+  `socotra/public` does and as the product library's scripts assume when
+  they compare `field_values.sales >= 5000000`. The platform's API holds
+  field values as lists of texts; whether your tenant hands a number field
+  to Liquid as a number or as text was not checked, and a comparison such
+  as `bicycle_price > 6000` depends on it. Each quote has one set of
+  characteristics, so `characteristics[0]` is the only set; after an
+  endorsement a policy has several, and the twin does not model that
+  history.
+- **Yearly figures.** `the yearly premium` is the value your script passes
+  to `set_year_premium`, for a whole year. Neither the reference run nor
+  the twin prorates it over a policy term. Gross premium and taxes are sums
+  over one quote, without endorsements or term changes.
+- **A field the quote does not state.** Your Liquid reads nil; the twin has
+  no fact, so a rule that reads the field does not apply and the query may
+  have no answer (in the example, a bicycle with no price has no premium,
+  where Liquid would charge 16). A table key with no row gives 0 in both.
+  The ledger marks each lookup *approximated*, and lists every variable
+  that a script reads but no script assigns.
+- **`exposures[0]`.** The twin reads any exposure, and two conditions on
+  `exposures[0]` can read two different exposures. A policy with a cargo
+  bicycle kept indoors and a road bicycle kept outdoors is rejected by the
+  twin; your Liquid accepts it when the cargo bicycle is first.
 - **Loops.** A decision made inside a loop is read as "made when some item
-  meets the condition". The twin does not record which item the loop saw
-  last.
-- **Numbers.** The twin computes as the reference run does: whole numbers
-  stay whole, other numbers are binary floating point, and the twin does no
-  rounding of its own, so an expected answer can read `0.8500000000000001`
-  or `686.0`. `round: 2` gives a decimal (`70.0`). The quote desk shows 2
-  decimals.
-- **`divided_by`.** On two whole numbers Liquid drops the remainder, and the
-  twin writes `//`. Where the translator cannot know that both are whole,
-  it writes `/`, and the ledger marks the division *approximated*.
-- **Values.** A `select` value or table key that reads as a number is a
-  number (`0005` is 5), and a value that starts with a comparison sign is
-  written in words (`<50%` is `under 50%`), in the rules, the quotes and the
-  copied table alike, because LE reads a table cell that starts with `<` as
-  a condition. When you write a quote by hand, write such values as the twin
-  does: `the atfault claims past five years of policy 1 is "2"` does not
-  match a rule that compares with the number 2.
-- **Gross premium and taxes.** On the platform these also reflect
-  endorsements and term changes; a single quote has none, so the sums agree
-  for a quote and not beyond it.
+  meets the condition"; which item the loop saw last is not recorded.
+- **Numbers.** The reference run uses the arithmetic of Shopify's Liquid
+  (whole numbers stay whole, other numbers are binary floating point,
+  rounding half away from zero) in place of python-liquid's own decimal
+  arithmetic, and the twin computes the same way, with no rounding of its
+  own: an expected answer can read `0.8500000000000001`. Whether Socotra's
+  engine rounds the same way was not checked. Where the translator cannot
+  know that both sides of a `divided_by` are whole, it writes `/`, and the
+  ledger marks the division *approximated*.
+- **Values.** A value that reads as a number is a number (`0005` is 5), and
+  a value that starts with a comparison sign is written in words (`<50%` is
+  `under 50%`), in the rules, the quotes and the copied table alike, because
+  LE reads a table cell that starts with `<` as a condition. In a quote you
+  write by hand, write such values as the twin does: `"2"` does not match a
+  rule that compares with the number 2.
 
 ## What is not translated
 
-The translator reads the Liquid rating, tax, fee and underwriting scripts,
-the JSON configuration and the rate tables. It does not read plugins (the
-Rating Plugin included), document templates, claims forms or permissions,
-and a configuration holds no claims logic to translate. Inside a script,
-these become a residue block, with the whole script kept as Liquid:
+Besides what the opening lists, these become a residue block, with the
+whole script kept as Liquid comments:
 
 - a filter that is neither Liquid arithmetic nor one of Socotra's output
   filters (for example `get_30_360_day_count`);
 - arithmetic on dates or times;
 - a variable assigned inside a loop and read after it;
-- a loop over a repeatable group of fields;
+- a loop over a repeatable field group;
 - a Liquid tag the translator does not know.
 
 The block says why the script was not translated, what the missing rules
-must conclude, and which fields the script reads. This one is from the
-private twin of the product library's Homeowners product:
-
-```le
-% RESIDUE r1 BEGIN: Homeowners/policy/underwriting.guidelines.liquid
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-%   source: Homeowners/policy/underwriting.guidelines.liquid
-% Not translated: the variable dwelling_c is assigned inside a loop and read after it (Liquid keeps the last item's value).
-% Conclude: the underwriting decision for *a policy* is *a decision*; the underwriting notes for *a policy* include *a note*.
-```
-
-The expected answers that depend on the block are kept as *pending* in their
-scenarios. Translate the block by hand, or with the [Contract
-Assistant](../guide/assistants.md#the-contract-assistant) in residue mode,
-and put the pending answers back.
+must conclude, and which fields the script reads. The expected answers that
+depend on it are pending. Translate the block by hand, or with the
+[Contract Assistant](../guide/assistants.md#the-contract-assistant) in
+residue mode, and restore the pending answers.
 
 ## How the translation was checked
 
-Socotra's product library has no rating tests, and the test harness of
-`socotra/public` prices a peril on a live tenant without expected results,
-so the expected answers come from a *reference run*: the translator's
-`oracle.py` runs your product's own Liquid with `python-liquid`, with
-Socotra's filters (`set_year_premium`, `lookup`, `set_underwriting_decision`
-and the others) imitated, on the generated quotes. Socotra's platform was not
-run, and the reference run was not compared with it.
+A configuration has no rating tests, and the harness of `socotra/public`
+prices a peril on a live tenant without expected results. The expected
+answers therefore come from a *reference run*: the translator's `oracle.py`
+runs your product's own Liquid in `python-liquid`, with Socotra's filters
+(`set_year_premium`, `lookup`, `set_underwriting_decision` and the others)
+imitated, on the generated quotes. The unit is the *expected value*: one
+output of one query on one quote.
 
-The unit is the *expected value*: one output of one query on one quote.
-
-| Products | Engine | Date | Expected values reproduced |
-|---|---|---|---|
-| The miniature (Bicycle), 7 quotes | python-liquid 2.3.7 | 8 December 2026 | 28 of 28 |
-| Socotra's product library, 17 products (commit `df4a7f8`), 140 quotes | python-liquid 2.3.1 | ledgers of 26 October 2026 | 992 of 992 that can run; 100 more pending |
+| Products | Engine | Expected values reproduced |
+|---|---|---|
+| The miniature (Bicycle), 7 quotes | python-liquid 2.3.7, 8 December 2026 | 28 of 28 |
+| Socotra's product library, 17 products, 140 quotes | python-liquid 2.3.1, 26 October 2026 | 992 of 992 that can run; 100 pending |
 
 In the product library, 14 of the 17 products reproduce every quote. The 100
-pending values depend on four residue blocks in three products:
+pending values depend on four residue blocks in three products: Homeowners
+(20, an underwriting script that reads a loop variable after the loop),
+Product Liability (50, a loop over a repeatable field group) and Travel
+Multi Trip (30, date arithmetic and `get_30_360_day_count`, which the
+reference run cannot execute either). The ledgers count 1,265 elements
+encoded, 76 approximated and 4 residue.
 
-| Product | Script | Why it is residue | Pending values |
-|---|---|---|---|
-| Homeowners | `underwriting.guidelines.liquid` | a variable assigned inside the loop over the exposures and read after it | 20 |
-| Product Liability | `Explosion_Mobile.premium.liquid` | a loop over a repeatable field group, and a looked-up text split into an array | 50 (with the taxes, gross premium and fees built on it) |
-| Travel Multi Trip | `benefit.premium.liquid`, `medical.premium.liquid` | coverage timestamps, and the filter `get_30_360_day_count`, which the reference run cannot execute either | 30 |
+No result was compared with a Socotra tenant. To compare one quote:
 
-The ledgers count 1,265 elements encoded, 76 approximated and 4 residue
-across the 17 twins, which have 519 rules and load without errors.
+1. On a test tenant, create a policy with the scenario's field values (the
+   policy fields, one exposure with its fields, the perils it is covered
+   for), with a term of one year.
+2. Price it, and compare each peril's yearly premium and the underwriting
+   result with the scenario's expected answers.
+3. If they differ, run the twin's query on the scenario and read the
+   explanation: each step names the rule and the passage of your Liquid it
+   comes from.
 
 ## The published twins
 
 `examples/migration/socotra/miniature/` holds the Bicycle product: its
-configuration in `sources/Bicycle/`, the twin `bicycle.le`, its ledger
-(`bicycle.ledger.md`, `.ledger.json`) and the reference run (`quotes.json`),
-under the Apache-2.0 licence, with a disclaimer in its README.
+configuration in `sources/Bicycle/`, the twin `bicycle.le`, its ledger and
+the reference run (`quotes.json`), under the Apache-2.0 licence, with a
+disclaimer in its README.
 
 The twins of the 17 products of `socotra/product-library` are not
 published: that repository states no licence, and each twin carries a copy
-of its product's files. `socotra/public`, which is MIT-licensed (Copyright
-(c) 2022 Socotra), has the same Pet rating files in
-`product_examples/pet`.
+of its product's files.
 
 ## See also
 
@@ -592,12 +539,11 @@ of its product's files. `socotra/public`, which is MIT-licensed (Copyright
   [aggregates](../reference/language.md#sec-5),
   [rule labels and provenance](../reference/language.md#sec-15.5),
   [views](../reference/language.md#sec-17.10)
-- [The editor](../guide/editor.md), for the Scenario Editor and explanations
 - Socotra: [documentation](https://docs.socotra.com),
   [Premium Calculations (Legacy)](https://ccdocs.socotra.com/financials/premium-legacy.html),
   [socotra/product-library](https://github.com/socotra/product-library),
   [socotra/public](https://github.com/socotra/public)
 - [Liquid](https://shopify.github.io/liquid/) and [python-liquid](https://jg-rp.github.io/liquid/)
 
-Socotra is a trademark of Socotra, Inc. Socotra did not take part in this
-work.
+Socotra is a trademark of Socotra, Inc. Socotra did not make this translator
+and did not take part in this work.
