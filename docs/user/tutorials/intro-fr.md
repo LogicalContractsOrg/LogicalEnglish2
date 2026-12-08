@@ -510,8 +510,9 @@ Le Français Logique lit beaucoup de phrases françaises, mais pas toutes. Voici
 
 - **L'accord des mots fixes.** Le système compare les mots fixes lettre à lettre.
   Avec le modèle `*une personne* est salariée de *une entreprise*`, le fait `Paul
-  est salarié de la société Dupont` ne correspond à aucun modèle ; Paul n'obtient
-  aucune réponse, et l'éditeur ne signale rien. Choisissez des tournures sans
+  est salarié de la société Dupont` ne correspond à aucun modèle : dans un scénario, l'éditeur le signale comme une
+  erreur, dans une règle par un avertissement ; seule une phrase qui correspond par
+  hasard à un autre modèle passe sans message. Choisissez des tournures sans
   accord (`*une personne* travaille pour *une entreprise*`), ou écrivez chaque fait
   avec exactement la forme du modèle.
 - **`ne … pas` n'est pas une négation.** `la personne n'est pas en période
