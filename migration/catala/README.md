@@ -267,6 +267,25 @@ carries a note in the ledger (found by the review, below).
   residue block should conclude becomes an input of the exported scope, and
   the test scopes give it `0.0`. Only `catala_roundtrip.pl` leaves such twins
   out (it looks for `% RESIDUE`).
+- **`date round up` / `down` is not read into the twin.** The reader parses
+  the declaration (`date_rounding/2`) and the lowering asserts
+  `note(rounding(Scope))` when it inlines such a scope, but nothing reads the
+  note. The twin's `months after` always goes to the last day of the shorter
+  month, which is Catala's `date round down`; without a declaration Catala
+  stops on an ambiguous date ("ambiguous date computation with no rounding
+  mode specified", checked on the pinned build, 8 December 2026). The age
+  checks of `prologue_france/France.catala_fr` declare `date arrondi
+  supérieur`, so for a birth date of 29 February the twin reaches an age one
+  day before Catala. (The 7 October entry below says Catala rounds up; that
+  was the example's declaration, not Catala's default.)
+- **Amounts are rounded in floating point.** The lowering writes
+  `round(x, 2)` where Catala rounds an amount (money times or divided by a
+  decimal; money divided by money is a decimal, not rounded), and LE computes
+  in floats, while Catala computes exactly: `$1.00 * 1.005` is $1.01 in
+  Catala and 1 in LE (checked 8 December 2026).
+- `clerk test` could not be tried on this machine (no `~/ocamlroot`, no
+  ninja); `catala interpret` works when run from `.cache/catala-examples`,
+  whose `_build/libcatala` holds the standard library.
 - `bmaf.le` declares the same query six times and `section_132.le` each of
   its queries two or three times; `bmaf.le` uses the headings of all five
   instructions, joined with semicolons, as one document name.
