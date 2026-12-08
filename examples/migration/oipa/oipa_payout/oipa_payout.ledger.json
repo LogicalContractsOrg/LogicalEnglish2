@@ -1,0 +1,71 @@
+{
+  "counts": {"approximated":0,"encoded":4,"residue":3},
+  "entries": [
+    {
+      "element":"Payout/Transaction.xml MathLoop FundLoop",
+      "in_program":"r2",
+      "kind":"mathloop",
+      "mapping":"MathLoop is not translated: a residue block with its XML (MathVariables set inside: FundTotalMV)",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"Payout/Transaction.xml MathVariable GrossAmountMV",
+      "in_program":"GrossAmountMV",
+      "kind":"mathvariable",
+      "mapping":"FIELD -> the activity field GrossAmount, a fact of the case",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Payout/Transaction.xml MathVariable ChargeMV",
+      "in_program":"ChargeMV",
+      "kind":"mathvariable",
+      "mapping":"reassigned (MathIF) -> an otherwise cascade, the latest assignment first; read between its assignments, so its first value (the assignments made so far) is a rule of its own",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Payout/Transaction.xml MathVariable FirstNetMV",
+      "in_program":"FirstNetMV",
+      "kind":"mathvariable",
+      "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Payout/Transaction.xml MathVariable SecondNetMV",
+      "in_program":"SecondNetMV",
+      "kind":"mathvariable",
+      "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Payout/Transaction.xml MathVariable FundTotalMV",
+      "in_program":"FundTotalMV",
+      "kind":"mathvariable",
+      "mapping":"set inside the MathLoop FundLoop: part of its residue block r2",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"Payout/Transaction.xml MathVariable BalanceMV",
+      "in_program":"BalanceMV",
+      "kind":"mathvariable",
+      "mapping":"not translated (a MathVariable of TYPE SQL, which the translator does not read): residue block r1 with its XML",
+      "note":"",
+      "verdict":"residue"
+    }
+  ],
+  "fidelity":null,
+  "meta": {
+    "artifacts": ["Payout/Transaction.xml" ],
+    "date":"2026-12-08",
+    "program":"oipa_payout",
+    "source":"an OIPA transaction (Rules Palette XML)",
+    "translator":"LE2 migration/oipa (oipa_twin.pl)"
+  },
+  "pending_expectations":0,
+  "source_tests":0
+}

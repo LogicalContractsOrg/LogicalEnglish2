@@ -15,6 +15,7 @@ engine, and nothing here was run on OIPA.
 - [Annuity withdrawal](annuity_withdrawal/annuity_withdrawal.le?scenario=drained_w1&query=net_amount) — free amount, surrender charge, net amount.
 - [Term life issue](termlife_issue/termlife_issue.le?scenario=too_old_i1&query=checks) — issue age, premium rates, the checks at issue.
 - [Grace check](termlife_grace_check/termlife_grace_check.le) — days past due, and lapse.
+- [Payout](oipa_payout/oipa_payout.le) — one `Payout.xml` opened with File ▸ Open: a MathIF reassignment, an SQL MathVariable and a MathLoop left untranslated; no scenarios (the OIPA guide's example of what an import leaves).
 
 ## Try this
 1. Open [the withdrawal that drains the account](annuity_withdrawal/annuity_withdrawal.le?scenario=drained_w1&query=net_amount) and click **Query**: "the net amount of w1 is 8050".

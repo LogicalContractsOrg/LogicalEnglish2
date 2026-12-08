@@ -1,0 +1,99 @@
+% The Logical English twin of the OIPA transaction Payout of the plan oipa, written by the OIPA translator
+% from its XML configuration (kept in sources/).
+% Each rule cites the MathVariable it states; the expected values in the scenarios are
+% computed by an independent interpreter of OIPA math (oipa_eval.py), not by this program.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base oipa_payout includes these resources:
+    temporal.
+
+the functions are:
+    the effective date of *an activity* is *a date*.
+    the gross amount of *an activity* is *an amount*.
+    the charge of *an activity* is *an amount*.
+    the first net of *an activity* is *an amount*.
+    the second net of *an activity* is *an amount*.
+    the fund total of *an activity* is *an amount*.
+    the balance of *an activity* is *an amount*.
+
+the templates are:
+    *an activity* is a payout.
+    the first value of the charge of *an activity* is *an amount*.
+
+the knowledge base oipa_payout includes:
+
+the text of "Payout/Transaction.xml" is at "sources/Payout/Transaction.xml".
+
+% An activity of this program is a payout: the Payout transaction it processes.
+an activity is a payout if
+    the effective date of the activity is a date.
+
+rule charge_first_value with provenance "Payout/Transaction.xml" at MathVariable ChargeMV:
+the first value of the charge of an activity is an amount N if
+    the activity is a payout
+    and N = 100.
+
+rule charge with provenance "Payout/Transaction.xml" at MathVariable ChargeMV:
+the charge of an activity is an amount N if
+    the gross amount of the activity is an amount M
+    and M > 1000
+    and N = 0
+    otherwise the activity is a payout
+    and N = 100.
+
+rule first_net with provenance "Payout/Transaction.xml" at MathVariable FirstNetMV:
+the first net of an activity is an amount N if
+    the first value of the charge of the activity is an amount M
+    and N = the gross amount of the activity - M.
+
+rule second_net with provenance "Payout/Transaction.xml" at MathVariable SecondNetMV:
+the second net of an activity is an amount N if
+    N = the gross amount of the activity - the charge of the activity.
+
+% RESIDUE r1 BEGIN: Payout/Transaction.xml MathVariable BalanceMV
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+%   source: Payout/Transaction.xml
+% Not translated: a MathVariable of TYPE SQL, which the translator does not read.
+% Conclude: the balance of *an activity* is *an amount*.
+%   OIPA XML:
+%   | <MathVariable VARIABLENAME="BalanceMV" TYPE="SQL" DATATYPE="DECIMAL">SELECT Balance FROM AsPolicy</MathVariable>
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: Payout/Transaction.xml MathLoop FundLoop
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+%   source: Payout/Transaction.xml
+% Not translated: a MathLoop, which the translator does not read.
+% Conclude: the fund total of *an activity* is *an amount*.
+%   OIPA XML:
+%   | <MathLoop VARIABLENAME="FundLoop" TYPE="COLLECTION">
+%   |   <MathVariable
+%   |       VARIABLENAME="FundTotalMV"
+%   |       TYPE="EXPRESSION"
+%   |       DATATYPE="DECIMAL">FundTotalMV + 1</MathVariable>
+%   | </MathLoop>
+% RESIDUE r2 END
+
+query first_net is:
+    the first net of which activity is which amount.
+
+query second_net is:
+    the second net of which activity is which amount.
+
+the view payout is:
+    the title is "Payout (oipa)".
+    the case is a scenario.
+    the facts about "the activity" are
+        the effective date of an activity is a date,
+        the gross amount of an activity is an amount.
+    the result is the answer to query first_net.
+    the result shows its citations.
+

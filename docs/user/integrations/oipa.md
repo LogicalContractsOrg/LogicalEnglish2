@@ -1,281 +1,363 @@
 # Oracle Insurance Policy Administration and Logical English
 
-*Kind: integration guide · Audience: users · Status: current (2026-09-16)*
+*Kind: migration guide · Audience: OIPA configurators (Rules Palette, business rules XML) · Status: current (checked 2026-12-08)*
 
-Oracle Insurance Policy Administration (OIPA) is the system of Oracle for the
-administration of life, annuity and health policies. You configure an OIPA product.
-You do not program it. The configuration tool of OIPA is the Rules Palette. In the
-Rules Palette, a *transaction* (a deposit, a withdrawal, an issue) is an XML document.
-XML (eXtensible Markup Language) is a plain-text format for structured documents.
-The Math section of the document calculates values from the fields of the activity,
-from the policy and from the plan. The business rules attached to the document check
-the activity. They also spawn (start) other transactions, and copy values back to the
-policy.
-
-The editor translates the XML of one transaction into Logical English (LE). The
-translation has one rule for each MathVariable, and each rule cites its MathVariable.
-Rate lookups become decision tables. The translation also has a view that calculates
-the price of an activity. A view is a screen that shows the program to its users. The
-translation goes in one direction only, from OIPA into Logical English. There is no
-exporter back to OIPA. To use the translator, select **File ▸ Open…** or **File ▸
-Import from Another System…**.
-
-The translator is open source. The translator is in the folder `migration/oipa/` of
-Logical English 2. Thus each installation of Logical English has the translator. On
-the hosted service, sign in to use the translator. The translator is free for each
-visitor who signed in.
+This guide is for configurators of Oracle Insurance Policy Administration
+(OIPA) who want to read, run and test a transaction's configuration as a
+Logical English (LE) program. You are assumed to know transactions and
+activities, the Math section and its MathVariable types, MathIF, the business
+rules attached to a transaction, and plan, policy and activity fields. The
+translator reads the business rules XML of one transaction and writes a
+*twin* (see [the ideas you will meet](index.md#the-ideas-you-will-meet)): one
+rule per MathVariable, each citing the MathVariable it states, a decision
+table per `RATE`, and rules for the attached validations, spawns and copies to
+policy fields. The translation goes one way only: nothing writes OIPA
+configuration back. MathVariables of type `SQL`, `COLLECTION` and the other
+types listed in [What is not translated](#what-is-not-translated) are kept
+in the twin, untranslated.
 
 ## Contents
 
 - [At a glance](#at-a-glance)
-- [How to use it](#how-to-use-it)
-  - [What to upload](#what-to-upload)
-  - [Importing](#importing)
-  - [The note and the ledger](#the-note-and-the-ledger)
-  - [Running the translation](#running-the-translation)
-  - [Show the Original](#show-the-original)
-  - [Examples to try](#examples-to-try)
+- [A small example](#a-small-example)
+- [Try it](#try-it)
 - [How OIPA maps to Logical English](#how-oipa-maps-to-logical-english)
-  - [The activity, the policy it finds and the plan](#the-activity-the-policy-it-finds-and-the-plan)
-  - [Reassignment and MathIF](#reassignment-and-mathif)
-  - [What is not translated](#what-is-not-translated)
-  - [Rates](#rates)
-  - [Checks, spawns and copies](#checks-spawns-and-copies)
-- [Traps](#traps)
+- [Differences in meaning](#differences-in-meaning)
+- [What is not translated](#what-is-not-translated)
+- [How the translation was checked](#how-the-translation-was-checked)
+- [The published twins](#the-published-twins)
 - [See also](#see-also)
 
 ## At a glance
 
-| Direction | Where (menu item) | Files | What you get | Checked against |
-|---|---|---|---|---|
-| OIPA → Logical English | **File ▸ Open…**, **File ▸ Import from Another System…** | The Rules Palette XML of one transaction (`.xml`, root element `<Transaction>` with a `Math` or `Fields` section). Or a `.zip` of a plan folder or of the folder of a transaction | A program with a template for each field and MathVariable, and a rule for each MathVariable that cites it. Decision tables for rates. Checks, spawns and copies from the attached rules. Queries for the logged values, and a view. A migration ledger. The XML and the CSV files of the plan in `sources/` | For the example twins, a separate program that we wrote from the public XML Configuration Guide of Oracle. That program calculates the math of a transaction, and it runs the policy lives of each plan. It is not the engine of Oracle: the example twins were not run on OIPA. An uploaded transaction has no tests |
+| | |
+|---|---|
+| Reads | The business rules XML of one transaction (`.xml` whose root is `<Transaction>`, with a `Math` or `Fields` section), or a zip of a plan folder or of one transaction's folder, with the attached rules and the plan's rates and plan fields as CSV files (see [What to upload](#what-to-upload)) |
+| Writes | One LE program per transaction, its ledger, and the XML and CSV files unchanged in `sources/` |
+| Back to OIPA | No exporter |
+| Needs | Nothing outside Logical English 2 |
+| Checked against | A reference calculator of transaction math that we wrote from Oracle's public *OIPA XML Configuration Guide* (release 9.7). It is not Oracle's engine: no twin was run on an OIPA installation |
+| Result | The six published twins give all 103 expected results of their 19 scenarios (first built 14 September 2026; rebuilt and run again on 8 December 2026). See [How the translation was checked](#how-the-translation-was-checked) |
+| Twins | `examples/migration/oipa/`: six transactions of two example plans, and one single-file import |
+| Licence of the twins | Apache-2.0. The plans were written for this repository; they are not Oracle configurations |
 
-## How to use it
+## A small example
+
+The GraceCheck transaction of the example term life plan counts the days
+since the policy's paid-to date and spawns a Lapse when they exceed the
+plan's grace period. Its Math section, without the XML declaration and a
+comment:
+
+<!-- from: examples/migration/oipa/termlife_grace_check/sources/GraceCheck/Transaction.xml lines 5-18 -->
+```xml
+<Transaction>
+  <Math>
+    <MathVariables>
+      <MathVariable VARIABLENAME="EffectiveDateMV" TYPE="FIELD" DATATYPE="DATE">Activity:EffectiveDate</MathVariable>
+      <MathVariable VARIABLENAME="PaidToDateMV" TYPE="POLICYFIELD" DATATYPE="DATE">PaidToDate</MathVariable>
+      <MathVariable VARIABLENAME="PolicyStatusMV" TYPE="POLICYFIELD" DATATYPE="TEXT">PolicyStatus</MathVariable>
+      <MathVariable VARIABLENAME="GracePeriodDaysMV" TYPE="PLANFIELD" DATATYPE="INTEGER" DEFAULT="31">GracePeriodDays</MathVariable>
+      <MathVariable VARIABLENAME="DaysPastDueMV" TYPE="FUNCTION" DATATYPE="INTEGER" LOG="Yes">DaysDiffOf(PaidToDateMV,EffectiveDateMV)</MathVariable>
+      <MathVariable VARIABLENAME="YesMV" TYPE="VALUE" DATATYPE="TEXT">Yes</MathVariable>
+      <MathVariable VARIABLENAME="NoMV" TYPE="VALUE" DATATYPE="TEXT">No</MathVariable>
+      <MathVariable VARIABLENAME="InGraceMV" TYPE="IIF" EXPRESSION="DaysPastDueMV &gt; 0 And DaysPastDueMV &lt;= GracePeriodDaysMV" DATATYPE="TEXT" LOG="Yes">YesMV,NoMV</MathVariable>
+    </MathVariables>
+  </Math>
+</Transaction>
+```
+
+The spawn, kept in a file of its own beside the transaction (see
+[What to upload](#what-to-upload) for why it is not in a `<Spawns>` section):
+
+<!-- from: examples/migration/oipa/termlife_grace_check/sources/GraceCheck/SpawnActivities.xml -->
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<SpawnActivities>
+  <Spawn>
+    <Tests>
+      <Test>DaysPastDueMV &gt; GracePeriodDaysMV And PolicyStatusMV = 'Active'</Test>
+    </Tests>
+    <Transaction SPAWNCODE="01">Lapse</Transaction>
+  </Spawn>
+</SpawnActivities>
+```
+
+And the plan fields of the plan, the rows of AsPlanField that the plan needs:
+
+<!-- from: examples/migration/oipa/termlife_grace_check/sources/PlanFields.csv -->
+```
+Name,Value
+PolicyFee,60
+GracePeriodDays,31
+```
+
+The twin, without its 13-line header (a comment and a disclaimer). Its two
+scenarios are two monthly checks of one policy, with the values the reference
+calculator gave for them:
+
+<!-- from: examples/migration/oipa/termlife_grace_check/termlife_grace_check.le lines 14-96 -->
+```le
+the target language is: prolog.
+
+the knowledge base termlife_grace_check includes these resources:
+    temporal.
+
+the functions are:
+    the effective date of *an activity* is *a date*.
+    the paid to date of the policy before *an activity* is *a date*.
+    the policy status of the policy before *an activity* is *a value*.
+    the days past due of *an activity* is *a number*.
+    the in grace of *an activity* is *a value*.
+    the grace period days of the plan is *a number*.
+
+the templates are:
+    *an activity* is a grace check.
+    *an activity* spawns *a transaction*.
+
+the knowledge base termlife_grace_check includes:
+
+the text of "GraceCheck/Transaction.xml" is at "sources/GraceCheck/Transaction.xml".
+
+the grace period days of the plan is 31, as stated in "PlanFields.csv" at GracePeriodDays.
+
+% An activity of this program is a grace check: the GraceCheck transaction it processes.
+an activity is a grace check if
+    the effective date of the activity is a date.
+
+rule days_past_due with provenance "GraceCheck/Transaction.xml" at MathVariable DaysPastDueMV:
+the days past due of an activity is a number if
+    the effective date of the activity is a date
+    and the date is the number days after the paid to date of the policy before the activity.
+
+rule in_grace with provenance "GraceCheck/Transaction.xml" at MathVariable InGraceMV:
+the in grace of an activity is a value if
+    the days past due of the activity is a number N
+    and the grace period days of the plan is a number M
+    and N > 0
+        and N <= M
+    and the value is equal to "Yes"
+    otherwise the activity is a grace check
+    and the value is equal to "No".
+
+rule spawn_1 with provenance "GraceCheck/SpawnActivities.xml" at Spawn 1:
+an activity spawns Lapse if
+    the policy status of the policy before the activity is a value
+    and the days past due of the activity > the grace period days of the plan
+        and the value is equal to Active.
+
+scenario monthly_payer_g1 is:
+    the effective date of g1 is 2024-05-20.
+    the paid to date of the policy before g1 is 2024-06-01.
+    the policy status of the policy before g1 is Active.
+    days_past_due expects answers ["the days past due of g1 is -12"].
+    in_grace expects answers ["the in grace of g1 is No"].
+    spawns expects answers [].
+
+scenario monthly_payer_g2 is:
+    the effective date of g2 is 2024-07-15.
+    the paid to date of the policy before g2 is 2024-06-01.
+    the policy status of the policy before g2 is Active.
+    days_past_due expects answers ["the days past due of g2 is 44"].
+    in_grace expects answers ["the in grace of g2 is No"].
+    spawns expects answers ["g2 spawns Lapse"].
+
+query days_past_due is:
+    the days past due of which activity is which number.
+
+query in_grace is:
+    the in grace of which activity is which value.
+
+query spawns is:
+    which activity spawns which transaction.
+
+the view grace_check is:
+    the title is "GraceCheck (termlife)".
+    the case is a scenario.
+    the facts about "the activity" are
+        the effective date of an activity is a date.
+    the facts about "the policy it finds" are
+        the paid to date of the policy before an activity is a date,
+        the policy status of the policy before an activity is a value.
+    the result is the answer to query days_past_due.
+    the result shows its citations.
+```
+
+What the translator made of each part:
+
+1. Each field became a *function*, a sentence pattern whose last place, after
+   *is*, holds a value (see the [glossary](../reference/glossary.md)). The
+   activity field and the policy fields are facts that a scenario gives: the
+   policy fields as *the policy before* the activity, that is, the policy as
+   the activity finds it. The plan field is a fact of the program, with its
+   value from `PlanFields.csv` and a citation of that file.
+2. Each computed MathVariable became one rule, labelled with the
+   MathVariable's name and citing it (`with provenance … at MathVariable
+   DaysPastDueMV`). `DaysDiffOf` became the date library's `… is … days after
+   …`. The IIF became an `otherwise` cascade: the first value under the
+   condition, otherwise the second. The VALUE variables `YesMV` and `NoMV`
+   were written in place as `"Yes"` and `"No"`.
+3. The spawn became a rule that concludes `an activity spawns Lapse`, with
+   the `<Test>` as its conditions. The `SPAWNCODE` is not kept.
+4. Every MathVariable with `LOG="Yes"` became a query, and the first of them
+   is the result of the *view*: a form in which a user enters the activity's
+   fields and the policy it finds, and sees the days past due with the
+   MathVariables they come from (see [LE Views](../tutorials/views.md)).
+5. `an activity is a grace check` holds for any activity with an effective
+   date. The second line of the cascade reads nothing else from the activity,
+   so that sentence is its condition (see [Differences in
+   meaning](#differences-in-meaning)).
+
+The scenarios came from a *policy life* of the example plan: a list of
+activities in date order, which the reference calculator processes one after
+the other (see [How the translation was checked](#how-the-translation-was-checked)).
+The query `spawns` on scenario `monthly_payer_g2` answers *g2 spawns Lapse*.
+Its explanation, in outline (the editor shows the same steps as a tree):
+
+```
+g2 spawns Lapse                                         (rule spawn_1, "GraceCheck/SpawnActivities.xml" at Spawn 1)
+    the policy status of the policy before g2 is Active
+    the grace period days of the plan is 31, as stated in "PlanFields.csv" at GracePeriodDays
+    the days past due of g2 is 44                       (rule days_past_due, "GraceCheck/Transaction.xml" at MathVariable DaysPastDueMV)
+        the effective date of g2 is 2024-07-15
+        the paid to date of the policy before g2 is 2024-06-01
+        2024-07-15 is 44 days after 2024-06-01
+    44 is greater than 31
+    Active is equal to Active
+```
+
+On scenario `monthly_payer_g1` the activity is dated before the paid-to
+date, so the days past due are -12, the policy is not in grace (the IIF
+requires more than 0 days), and nothing is spawned.
+
+## Try it
+
+On the hosted service the translators are available to every signed-in
+visitor (see [the sign-in](index.md#the-ideas-you-will-meet)).
+
+To run the example above:
+
+1. Open
+   [`https://le2.logicalcontracts.com/editor/index.html?example=migration/oipa/termlife_grace_check/termlife_grace_check`](https://le2.logicalcontracts.com/editor/index.html?example=migration/oipa/termlife_grace_check/termlife_grace_check),
+   or select **File ▸ Open example from server…** in the editor and choose
+   `migration/oipa/termlife_grace_check`.
+2. In the **Query** tab, select the scenario `monthly_payer_g2` and the query
+   `spawns` (see [Running queries](../guide/editor.md#running-queries)).
+3. Click **Query**. The answer is *g2 spawns Lapse*.
+4. Click the answer to see its explanation.
+5. Put the cursor in the rule `days_past_due` and select **View Original
+   Text** in the context menu. The transaction's XML opens at the
+   MathVariable that the rule cites.
+6. Select **Misc ▸ Run the Program's Tests…** to run both scenarios.
+
+On your own installation, the scenarios run from the command line in the
+root of the repository:
+
+```sh
+swipl -g "use_module(le_kbs), runTestsFor('examples/migration/oipa/termlife_grace_check/termlife_grace_check.le', R), print_test_result(R), halt."
+```
 
 ### What to upload
 
-Upload one of these items:
+OIPA keeps a configuration in its database, not in files, so the translator
+reads a layout of files that is our own. You can upload one of these:
 
-- **A zip of a plan folder**, with the layout of the example plans. This layout is
-  our own. OIPA keeps a configuration in its database, not in a folder of files.
-  There is one folder for each transaction. Each folder contains its
-  `Transaction.xml` and its attached rules (`ValidateExpressions.xml`,
-  `SpawnActivities.xml`, `CopyToPolicyFields.xml`). Two files are next to those
-  folders: `Rates.csv`, with the rates of the plan (AsRate in OIPA), and
-  `PlanFields.csv`, with the plan fields (AsPlanField in OIPA). The folder `sources/`
-  of each example twin shows the form of the two files. The
-  translator reads all of these files. It translates the first transaction in
-  alphabetical sequence. The note gives the names of the other transactions. The
-  name of the program comes from the plan and the transaction
-  (`annuity_withdrawal.le`). To translate a different transaction, make a zip of the
-  folder of that transaction together with the two CSV files of the plan.
-- **A zip of the folder of one transaction** (with or without the CSV files of the
-  plan next to it). The name of the folder is the name of the transaction.
-- **The XML of one transaction**, as the Rules Palette shows it: a `<Transaction>`
-  element with its `<Fields>` and its `<Math>`/`<MathVariables>`. The name of the
-  file becomes the name of the transaction. Thus `Withdrawal.xml` gives the
-  transaction `Withdrawal`. A file with the name `Transaction.xml` gets its name from
-  the `NAME` attribute of its root element, if there is one. If there is no such
-  attribute, its name is `Transaction`. When you upload one file, no other files come
-  with it. Thus the translator does not read the attached rules of the transaction
-  and the CSV files of the plan. The note tells you this (refer to
-  [the note](#the-note-and-the-ledger)).
+- **A zip of a plan folder.** The folder has one subfolder per transaction,
+  named after it, with its `Transaction.xml` and the attached rules that it
+  has: `ValidateExpressions.xml`, `SpawnActivities.xml`,
+  `CopyToPolicyFields.xml`. Beside the subfolders are `Rates.csv`, the rows
+  of AsRate that the plan uses, and `PlanFields.csv`, the plan's rows of
+  AsPlanField. The `sources/` folder of each published twin shows the form
+  of every file. The translator translates the first transaction in
+  alphabetical order and names the others in its note; to translate another,
+  zip that transaction's folder with the two CSV files.
+- **A zip of one transaction's folder**, with or without the two CSV files.
+- **The XML of one transaction**, copied from the Rules Palette into a
+  `.xml` file. The file's name becomes the transaction's name
+  (`Withdrawal.xml` gives `Withdrawal`); a file called `Transaction.xml` takes
+  its name from the root element's `NAME` attribute, or is called
+  `Transaction`. An upload of one file brings nothing with it, so the twin
+  has no checks, spawns or copies, each rate table is empty, and each plan
+  field takes its MathVariable's `DEFAULT` or has no value.
 
-An attached rule file alone (`ValidateExpressions.xml`, and the others) has a root
-element that is not `<Transaction>`. Thus the translator does not identify the file
-as OIPA material.
+In the example plans the spawns of a transaction are in
+`SpawnActivities.xml`, as `<Spawn>` elements with `<Tests>`. That file is our
+form, not OIPA's: in OIPA the spawns are the `<Spawns>` section of the
+transaction's XML. The translator does not read that section, and the ledger
+has no row for it. If your transaction spawns others, either move its spawns
+into a `SpawnActivities.xml` of this form or write the spawn rules in the
+twin yourself.
 
-Three translators read `.xml` files: Oracle Intelligent Advisor, LegalRuleML and
-OIPA. Each of the three examines the file. The OIPA translator accepts the file when
-its root element is `<Transaction>`.
+To translate a file:
 
-### Importing
+1. Select **File ▸ Open…** (or **File ▸ Import from Another System…**).
+2. Select the zip or the `.xml` file. The twin opens in a new tab, named
+   `<plan>_<transaction>.le` for a plan folder and `oipa_<transaction>.le`
+   otherwise.
+3. Read the note below the menu bar. It counts the ledger's verdicts and
+   lists the files that were read and those that were not. For the single
+   file of the [published import](#the-published-twins) it begins
+   "oipa_payout: 4 MathVariables and rules encoded, 0 approximated, 3 residue
+   (each a % RESIDUE block with its XML); 0 writer errors."
+4. Select **File ▸ Show the Ledger…** to see what each MathVariable,
+   validation, spawn and copy became.
+5. Select **File ▸ Save As…** to keep the program. The server keeps an
+   upload and its translation for one day.
 
-Do these steps:
-
-1. Select **File ▸ Import from Another System…** (or **File ▸ Open…**).
-2. Select the zip or the `.xml` file of the transaction.
-
-The server translates the file and opens the program in a new tab. For a zipped plan
-folder, the name of the program is `<plan>_<transaction>.le` (`annuity_withdrawal.le`).
-For other uploads, the name is `oipa_<transaction>.le` (`oipa_withdrawal.le`).
-
-A note below the menu bar gives the name of the translator (*Oracle Insurance Policy
-Administration transaction (Rules Palette XML)*) and the counts.
-
-The server keeps the upload and its translation for one day. To keep the program,
-select **File ▸ Save As…**.
-
-### The note and the ledger
-
-This is the note for one `Withdrawal.xml`:
-
-```
-oipa_withdrawal: 16 MathVariables and rules encoded, 0 approximated, no residue; 0 writer errors.
-Read: Transaction.xml. Not found beside the uploaded XML file (an upload of one file has nothing beside it), so not read: ValidateExpressions.xml, SpawnActivities.xml, CopyToPolicyFields.xml, Rates.csv, PlanFields.csv — hence no checks; no spawns; no copies to policy fields; each rate table is empty, so a RATE gives its DEFAULT or no value; each plan field is its MathVariable's DEFAULT or has no value. To have them read, zip the plan's folder (Withdrawal/ with its attached rules, and Rates.csv and PlanFields.csv) and open the zip.
-The XML is kept in sources/Withdrawal/ (the plan's CSV files in sources/), where the rules' citations point; File > Show the Original lists it.
-```
-
-For a zipped plan folder, the second line of the note gives a list of the files that
-the translator read:
-`Read: Transaction.xml, ValidateExpressions.xml, SpawnActivities.xml, CopyToPolicyFields.xml, PlanFields.csv, Rates.csv.`
-It also tells which kinds of attached rules the transaction does not have. A last line
-gives the names of the other transactions of the plan.
-
-The translator writes a ledger, `<name>.ledger.md`, next to the program. The ledger
-has one row for each MathVariable, for each validation, spawn and copy, and for each
-`MathLoop`. Each row gives the mapping that the translator used, for example:
-
-- `FIELD -> the activity field GrossAmount, a fact of the case`;
-- `RATE -> a decision table loaded from the plan's rates, DEFAULT as the last line`.
-
-A row with the mark *approximated* tells how the meaning changed. A row with the mark
-*residue* is an item that the translator could not read. That item stays in the
-program as a `% RESIDUE` block (refer to
-[what is not translated](#what-is-not-translated)).
-
-### Running the translation
-
-An uploaded transaction has no scenarios. A scenario is the set of facts of one case.
-Until you add a scenario, the verifier gives warnings. The warnings tell you that the
-fields of the activity and of the policy (for example `the_gross_amount_of_is/2`) are
-not defined. These warnings are expected, because such fields are the facts of a
-case. Write a scenario that gives the fields of the activity, its effective date and
-the policy that it finds, as the example twins do:
-
-```le
-scenario steady_saver_w1 is:
-    the gross amount of w1 is 10000.
-    the effective date of w1 is 2022-06-01.
-    the account value of the policy before w1 is 168836.850000000005821.
-    the issue date of the policy before w1 is 2020-03-15.
-```
-
-Then run a query. The translator writes one query for each MathVariable with the mark
-`LOG="Yes"`, for example:
-`query net_amount is: the net amount of which activity is which amount.`
-If the transaction has attached rules, the translator also writes the queries `checks`
-and `spawns`. It also writes one `policy_after_…` query for each copied field. The
-explanation of an answer follows the math. The net amount comes from the gross amount
-and the surrender charge. The surrender charge comes from the policy year. The
-explanation continues in this way down to the fields.
-
-The view (`the view withdrawal is: …`) is a test activity. The inputs are the fields
-of the activity and the policy that the activity finds. The result is the first logged
-value. The view shows a list of the checks. Each MathVariable gives one citation. Open
-the view from the editor or from the executive view (refer to
-[views](../guide/executive-view.md#views)).
-
-In the example twins, each scenario has `expects answers` lines. **Misc ▸ Run the
-Program's Tests…** shows that the program gives the same values.
-
-### Show the Original
-
-**File ▸ Show the Original…** shows a list of the files in `sources/` next to the
-program, as the example twins keep them. The XML of the transaction and the attached
-rules that the translator read are in `sources/<Transaction>/`. The `Rates.csv` and
-`PlanFields.csv` of the plan are in `sources/`. The provenance of each rule
-(`with provenance "Withdrawal/Transaction.xml" at MathVariable NetAmountMV`) cites the
-MathVariable that the rule states. The program tells where that file is:
-`the text of "Withdrawal/Transaction.xml" is at "sources/Withdrawal/Transaction.xml"`.
-Thus **View Original Text** on a citation opens the file at that MathVariable.
-
-### Examples to try
-
-The examples include six translated transactions, open to all users. To open them,
-select **File ▸ Open example from server…**. The six come from two plans: a deferred
-annuity and a level term life policy:
-
-- `migration/oipa/annuity_deposit`: premium tax, a bonus that depends on the size (an
-  IIF), the new account value; two checks;
-- `migration/oipa/annuity_withdrawal`: policy year, free amount, a surrender charge
-  rate for each policy year (a RATE), a MathIF, the net amount; two checks; spawns
-  FullSurrender; copies the account value;
-- `migration/oipa/annuity_full_surrender`: the surrender value of the spawned
-  transaction; copies the value and the status;
-- `migration/oipa/termlife_issue`: issue age at the nearest birthday, a premium rate
-  for each age, gender and tobacco value (192 rows), annual and modal premiums; two
-  checks; six copies;
-- `migration/oipa/termlife_premium_payment`: whole modes paid and the new paid-to
-  date; one check;
-- `migration/oipa/termlife_grace_check`: days past due, in grace; spawns Lapse.
-
-There is no public OIPA configuration. Thus we wrote the two plans for this purpose.
-We followed the forms in the public OIPA XML Configuration Guide of Oracle. The two
-plans are not plans of Oracle. Each of the six, as each translated program, is given
-"as is", without warranty of any kind. It is not insurance or financial advice. Its
-first comment tells this in full. Their scenarios are the activities of some policy
-lives, for example:
-
-- a deposit that the program refuses because it is zero;
-- a withdrawal that spawns the full surrender;
-- a lapse that the program spawns 44 days past due;
-- an issue that the program refuses because of the age and the face amount;
-- and more.
-
-A separate program calculated the expected values. We wrote that program from the
-public guide. It calculates the math of a transaction as the guide describes it, and
-it shares no code with the translator. It is not the engine of Oracle, and the twins
-were not checked on an installation of OIPA. The six twins give all 103 of those
-expected values.
+An uploaded transaction has no scenarios, because the upload has no
+activities. Until you add one, the editor warns that the activity and policy
+fields are not defined; they are the facts of a case. Write a scenario that
+gives an effective date, the activity's fields and the policy fields that
+the Math reads, as the example twins do, with `expects answers` lines for the
+values you know from a test environment.
 
 ## How OIPA maps to Logical English
 
-| OIPA | Logical English |
-|---|---|
-| Activity field, `FIELD` `Activity:GrossAmount` | A fact of the case: `the gross amount of *an activity* is *an amount*.` |
-| The transaction | `an activity is a withdrawal if the effective date of the activity is a date.` |
-| Policy field, `POLICYFIELD` `AccountValue` | A fact of the case, the policy as the activity finds it: `the account value of the policy before *an activity* is *an amount*.` |
-| Plan field, `PLANFIELD` | A fact of the program, with a citation: `the minimum balance of the plan is 2000, as stated in "PlanFields.csv" at MinimumBalance.` |
-| `EXPRESSION` MathVariable | A rule. The MathVariables that it reads are its conditions: `rule policy_year with provenance "Withdrawal/Transaction.xml" at MathVariable PolicyYearMV:` / `the policy year of an activity is a number N if the duration of the activity is a number M and N = M + 1.` |
-| `ROUND="2"` | `N = round((M - K) * 100) / 100` |
-| `INTEGER` result of a division | `truncate(…)` |
-| `VALUE` set one time | The constant, written in its position |
-| `IIF`, and a `MathIF` that assigns a variable again | An `otherwise` cascade, with the latest assignment first |
-| A variable that a MathVariable reads between two of its assignments | The value that it had at that point, as a separate rule: `the first value of the charge of *an activity*` |
-| `SQL` and other MathVariable types that the translator does not read, `MathLoop` | A `% RESIDUE` block with the XML, and a ledger row *residue* |
-| `RATE` | A decision table that the program loads from a CSV next to the program, `with unique match`. Its `DEFAULT` is the last line of the cascade |
-| `DurationOf` | `the age on *a date* of someone born on *a date*` (lib/temporal) |
-| `ANBAgeOf` (age at the nearest birthday) | The age six calendar months later (approximated) |
-| `DaysDiffOf`, `MonthsAdd` | `*a date* is *a number* days after *a date*`, `… months after …` (lib/temporal) |
-| `TruncateNumber`, `MinOf`, `MaxOf`, `AbsOf` | `truncate`, `the minimum/maximum of`, `abs` |
-| `ValidateExpressions` `Expression` | `*an activity* fails the check *a code*`, with the message as the comment of the rule |
-| `SpawnActivities` `Spawn` | `*an activity* spawns *a transaction*`, only for an activity that fails no check |
-| `CopyToPolicyFields` `Field` | `the account value of the policy after *an activity* is *a value*`, only for an activity that fails no check |
-| `LOG="Yes"` | A query for that value. The first one is the result of the view |
+The table follows the business rules XML of a transaction: the Math section
+first, then the attached rules. *An activity* is the activity that the
+transaction processes.
 
-### The activity, the policy it finds and the plan
+| OIPA | Logical English | Note |
+|---|---|---|
+| The transaction | `an activity is a withdrawal if the effective date of the activity is a date.` | one transaction per program |
+| `FIELD` `Activity:GrossAmount` | a function, `the gross amount of *an activity* is *an amount*.`, given by a scenario | the `DATATYPE` sets the type: `DATE` a date, `INTEGER` a number, `DECIMAL` and `CURRENCY` an amount (a number when the name ends in Rate, Percent, Factor or Ratio), anything else a value |
+| `POLICYFIELD` `AccountValue` | `the account value of the policy before *an activity* is *an amount*.`, given by a scenario | the policy as the activity finds it |
+| `PLANFIELD` | a fact of the program, `the minimum balance of the plan is 2000, as stated in "PlanFields.csv" at MinimumBalance.` | without `PlanFields.csv`, the `DEFAULT`, cited to the MathVariable |
+| `VALUE` assigned once | the constant, written where it is used | |
+| `EXPRESSION` | a rule; the MathVariables it reads are its values: `N = the duration of the activity + 1` | operators `And Or Not = <> != < > <= >= + - * / ^ %` |
+| `ROUND="2"` | `round(E * 100) / 100` | |
+| `DATATYPE="INTEGER"` on a division | `truncate(…)` | |
+| `FUNCTION` `DurationOf` | `the age on *a date* of someone born on *a date*`: whole years | from the date library, `lib/temporal` |
+| `FUNCTION` `ANBAgeOf` | the age six calendar months later | approximated, see [Differences in meaning](#differences-in-meaning) |
+| `FUNCTION` `DaysDiffOf(A, B)` | `B is N days after A` | N is negative when B is before A |
+| `FUNCTION` `MonthsAdd` | `… months after …`, in calendar months | |
+| `FUNCTION` `TruncateNumber`, `MinOf`, `MaxOf`, `AbsOf` | `truncate`, the minimum, the maximum, `abs` | |
+| `IIF` | an `otherwise` cascade: the first value under the `EXPRESSION`, otherwise the second | |
+| `MathIF` that assigns a MathVariable again | one `otherwise` cascade for that MathVariable, the latest assignment first | see [Reassignment](#reassignment) |
+| `RATE` | a decision table loaded from a CSV file beside the twin, `with unique match`; the `DEFAULT` is the last line of the cascade | see [Rates](#rates) |
+| `LOG="Yes"` | a query for that value; the first is the result of the view | |
+| `SQL`, `MULTIFIELD`, `OBJECT`, `COLLECTION`, a `MathLoop` | a residue block | see [What is not translated](#what-is-not-translated) |
+| `ValidateExpressions` `Expression` | `*an activity* fails the check *a code*`, with the `ERRORNUMBER` as the code and the `MESSAGE` as a comment | `ErrorOnFalse` is negated |
+| `SpawnActivities` `Spawn` | `*an activity* spawns *a transaction*` | only for an activity that fails no check |
+| `CopyToPolicyFields` `Field` | `the account value of the policy after *an activity* is *a value*` | only for an activity that fails no check |
 
-The program is the *timeless* reading of one transaction. You give an activity, and
-the policy as the activity finds it. The program then tells what the math calculates.
-The fields of the activity and the fields of the policy are the facts of a scenario.
-The fields of the plan are facts of the program. Each plan field gets the value of
-the plan from `PlanFields.csv`, if the plan folder has that file. If not, it gets the
-`DEFAULT` of the MathVariable, with a citation of that `DEFAULT`:
+### Reassignment
 
-```le
-the free withdrawal percent of the plan is 10, as stated in "Withdrawal/Transaction.xml" at MathVariable FreePercentMV DEFAULT.
+OIPA evaluates the Math section from top to bottom, and the last assignment
+to a MathVariable is the value it keeps. When a `MathIF` assigns a
+MathVariable again, the translator writes one `otherwise` cascade with the
+latest assignment first. In the example annuity's Withdrawal transaction, the
+surrender charge is set to 0 after the seventh policy year:
+
+<!-- from: examples/migration/oipa/annuity_withdrawal/sources/Withdrawal/Transaction.xml lines 33-37 -->
+```xml
+      <MathVariable VARIABLENAME="SurrenderChargeMV" TYPE="EXPRESSION" DATATYPE="DECIMAL" ROUND="2">ChargeableAmountMV * SurrenderChargeRateMV</MathVariable>
+      <!-- after the surrender charge period, no charge whatever the table says -->
+      <MathIF IF="PolicyYearMV &gt; 7">
+        <MathVariable VARIABLENAME="SurrenderChargeMV" TYPE="VALUE" DATATYPE="DECIMAL">0</MathVariable>
+      </MathIF>
 ```
 
-A program contains one transaction. Thus the program tells one time what its
-activities are. Some rules read nothing from the activity (the fallback of a
-cascade, a copy of a constant). These rules test that one sentence:
-
-```le
-% An activity of this program is a withdrawal: the Withdrawal transaction it processes.
-an activity is a withdrawal if
-    the effective date of the activity is a date.
-```
-
-### Reassignment and MathIF
-
-OIPA calculates the Math section from top to bottom. The last assignment to a
-variable is the value that stays. When a `MathIF` assigns a variable again, the
-translator writes that variable as one `otherwise` cascade, with the latest
-assignment first. In the Withdrawal transaction, the surrender charge is
-`ChargeableAmountMV * SurrenderChargeRateMV`. Then it is 0 under
-`<MathIF IF="PolicyYearMV > 7">`:
-
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 90-97 -->
 ```le
 rule surrender_charge with provenance "Withdrawal/Transaction.xml" at MathVariable SurrenderChargeMV:
 the surrender charge of an activity is an amount N if
@@ -287,44 +369,165 @@ the surrender charge of an activity is an amount N if
     and N = round(K * P * 100) / 100.
 ```
 
-An `IIF` is the same. It gives its first value under its condition. If not, it gives
-its second value.
+A MathVariable that reads another *between* two of its assignments gets the
+value it had at that point. The translator writes that earlier value as a
+rule of its own, and the ledger row of the reassigned MathVariable says so.
+In this single-file import, `FirstNetMV` reads `ChargeMV` before the `MathIF`
+changes it, and `SecondNetMV` reads it after:
 
-Sometimes a MathVariable reads a variable *between* two assignments of that variable.
-The MathVariable then gets the value that the variable had at that point, as OIPA
-calculates it. The translator writes the earlier value as a separate rule. That rule
-contains the cascade of the assignments until that point:
+<!-- from: examples/migration/oipa/oipa_payout/sources/Payout/Transaction.xml lines 12-17 -->
+```xml
+      <MathVariable VARIABLENAME="ChargeMV" TYPE="VALUE" DATATYPE="DECIMAL">100</MathVariable>
+      <MathVariable VARIABLENAME="FirstNetMV" TYPE="EXPRESSION" DATATYPE="DECIMAL" LOG="Yes">GrossAmountMV - ChargeMV</MathVariable>
+      <MathIF IF="GrossAmountMV &gt; 1000">
+        <MathVariable VARIABLENAME="ChargeMV" TYPE="VALUE" DATATYPE="DECIMAL">0</MathVariable>
+      </MathIF>
+      <MathVariable VARIABLENAME="SecondNetMV" TYPE="EXPRESSION" DATATYPE="DECIMAL" LOG="Yes">GrossAmountMV - ChargeMV</MathVariable>
+```
 
+<!-- from: examples/migration/oipa/oipa_payout/oipa_payout.le lines 40-60 -->
 ```le
 rule charge_first_value with provenance "Payout/Transaction.xml" at MathVariable ChargeMV:
 the first value of the charge of an activity is an amount N if
     the activity is a payout
     and N = 100.
 
+rule charge with provenance "Payout/Transaction.xml" at MathVariable ChargeMV:
+the charge of an activity is an amount N if
+    the gross amount of the activity is an amount M
+    and M > 1000
+    and N = 0
+    otherwise the activity is a payout
+    and N = 100.
+
 rule first_net with provenance "Payout/Transaction.xml" at MathVariable FirstNetMV:
 the first net of an activity is an amount N if
-    the gross amount of the activity is an amount M
-    and the first value of the charge of the activity is an amount K
-    and N = M - K.
+    the first value of the charge of the activity is an amount M
+    and N = the gross amount of the activity - M.
+
+rule second_net with provenance "Payout/Transaction.xml" at MathVariable SecondNetMV:
+the second net of an activity is an amount N if
+    N = the gross amount of the activity - the charge of the activity.
 ```
 
-The ledger row of the variable that has more than one assignment tells which of its
-earlier values are rules. The condition of a `MathIF` reads the values that the Math
-section set before the `MathIF`.
+The condition of a `MathIF` reads the values set before the `MathIF`. A
+MathVariable read before any assignment becomes residue.
 
-### What is not translated
+### Rates
 
-If the translator cannot read a MathVariable, the MathVariable becomes a residue
-block. The block contains these items:
+A `RATE` MathVariable becomes a decision table. The translator writes the
+rows of its `RateDescription` from `Rates.csv` into a CSV file beside the
+twin, one column per `RateCriteria` and one for the rate, and the table loads
+that file. The criteria must match exactly, as in OIPA, and codes stay codes
+(`02`, `N`). In the Withdrawal twin:
 
-- the XML of the variable (all the assignments of the variable);
-- the reason why the translator did not translate the variable;
-- the template that the missing rule must conclude.
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 43-44 -->
+```le
+the table surrender_charge is loaded from surrender_charge.csv, with unique match:
+    duration | rate
+```
 
-The translator translates the rules that read such a variable. But these rules have no
-answer until somebody translates the block. The ledger row for the variable says
-*residue*:
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 83-88 -->
+```le
+rule surrender_charge_rate with provenance "Withdrawal/Transaction.xml" at MathVariable SurrenderChargeRateMV:
+the surrender charge rate of an activity is a number N if
+    the policy year of the activity is a second number
+    and the surrender charge rate for duration the second number is N under table surrender_charge
+    otherwise the activity is a withdrawal
+    and N = 0.
+```
 
+The last line of the cascade is the `DEFAULT="0"`. The `<EffectiveDate>`
+parameter of the rate is not read, and `Rates.csv` has no date column: a
+twin uses one set of rates whatever the activity's date.
+
+### Validations, spawns and copies
+
+A validation becomes a rule that concludes `fails the check`, with the
+`ERRORNUMBER` as the code. Its `MESSAGE` becomes the comment above the rule,
+with each `$$$…MV$$$` placeholder replaced by the name of the value. An
+`ErrorOnFalse` expression is negated, so that the rule always says when the
+check fails. From the Withdrawal transaction:
+
+<!-- from: examples/migration/oipa/annuity_withdrawal/sources/Withdrawal/ValidateExpressions.xml lines 4-4 -->
+```xml
+  <Expression TYPE="ErrorOnTrue" MESSAGE="A withdrawal of $$$GrossAmountMV$$$ exceeds the account value of $$$AccountValueMV$$$." ERRORNUMBER="W002">GrossAmountMV &gt; AccountValueMV</Expression>
+```
+
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 112-115 -->
+```le
+% A withdrawal of [the gross amount] exceeds the account value of [the account value].
+rule w002 with provenance "Withdrawal/ValidateExpressions.xml" at Expression W002:
+an activity fails the check "W002" if
+    the gross amount of the activity > the account value of the policy before the activity.
+```
+
+Because OIPA does not process an activity that fails a validation, the
+spawn and copy rules of a transaction with validations end with the
+condition `it is not the case that the activity fails the check a code`. A
+copy states what the policy field becomes after the activity:
+
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 125-128 -->
+```le
+rule copy_account_value with provenance "Withdrawal/CopyToPolicyFields.xml" at Field AccountValue:
+the account value of the policy after an activity is a value if
+    the remaining value of the activity is the value
+    and it is not the case that the activity fails the check a code.
+```
+
+The translator also writes the queries `checks` and `spawns`, and one
+`policy_after_…` query per copied field.
+
+### Names
+
+The words of a template come from the MathVariable's name, without the `MV`
+suffix and split at capitals: `NetAmountMV` is `the net amount of *an
+activity*`, and `InGraceMV` is `the in grace of *an activity*`. An
+explanation shows the words with spaces where a program has underscores. If
+the words matter to the readers of a twin, rename the templates in it.
+
+## Differences in meaning
+
+- **One activity at a time.** A twin computes one activity from the policy
+  it finds. A copy to a policy field states the value after the activity,
+  but it does not change the policy for a later activity, and a spawn does
+  not run the spawned transaction. Each scenario gives the policy as the
+  activity finds it. Suspense, reversals and the activity's own status are
+  not part of the twin either.
+- **A refused activity still has values.** For an activity that fails a
+  validation, the twin answers the Math values all the same; only the spawns
+  and copies are withheld.
+- **The effective date is required.** The lines of a cascade that read
+  nothing else from the activity (an IIF's second value, a `DEFAULT`, a
+  VALUE assigned under no condition) have the condition `the activity is a
+  withdrawal`, which holds when the activity has an effective date. A
+  scenario without an effective date gets none of those values.
+- **ANBAgeOf.** The age at the nearest birthday is written as the age six
+  calendar months later. The two can differ by one day around the half-year,
+  so the ledger marks such a MathVariable *approximated*. The Issue twin is
+  the one published twin that has one.
+- **Binary numbers.** OIPA calculates in decimal; a twin calculates in
+  binary floating point, and rounds where the configuration has `ROUND`.
+  Between two rounding points a value can carry a tiny error, and a value
+  exactly halfway between two cents can round down where decimal arithmetic
+  rounds up. Compare amounts after rounding. None of the 103 expected results
+  is affected.
+- **Rates without dates.** A rate is looked up by its criteria only (see
+  [Rates](#rates)).
+- **Codes are values.** Text criteria and fields (a gender of `02`, a
+  tobacco class of `N`) are compared as written, as OIPA compares them. Write
+  them in a scenario exactly as in the rates file, for instance `the insured
+  gender of the policy before i1 is "02".`
+
+## What is not translated
+
+When the translator cannot read a MathVariable, it keeps the MathVariable's
+XML (every assignment of it) in a residue block, with the reason and the
+template that a translation must conclude, and the ledger row says
+*residue*. The rules that read such a MathVariable are translated, but they
+have no answer until the block is translated. From the single-file import:
+
+<!-- from: examples/migration/oipa/oipa_payout/oipa_payout.le lines 62-69 -->
 ```le
 % RESIDUE r1 BEGIN: Payout/Transaction.xml MathVariable BalanceMV
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -336,142 +539,106 @@ answer until somebody translates the block. The ledger row for the variable says
 % RESIDUE r1 END
 ```
 
-These items become residue in this way:
+These become residue blocks:
 
-- the MathVariable types other than FIELD, POLICYFIELD, PLANFIELD, VALUE,
-  EXPRESSION, FUNCTION, IIF and RATE (`SQL`, `MULTIFIELD`, `OBJECT`, `COLLECTION`,
-  and others);
-- a `FIELD` MathVariable that is set inside a `MathIF`;
-- each function other than DurationOf, ANBAgeOf, DaysDiffOf, MonthsAdd,
-  TruncateNumber, MinOf, MaxOf and AbsOf;
-- a reference to a variable that the transaction does not set, or did not set yet.
+- MathVariables of any type other than `FIELD`, `POLICYFIELD`, `PLANFIELD`,
+  `VALUE`, `EXPRESSION`, `FUNCTION`, `IIF` and `RATE`: `SQL`, `MULTIFIELD`,
+  `OBJECT`, `COLLECTION` and the others;
+- a `FIELD` MathVariable assigned inside a `MathIF`;
+- a call of any function other than DurationOf, ANBAgeOf, DaysDiffOf,
+  MonthsAdd, TruncateNumber, MinOf, MaxOf and AbsOf;
+- a reference to a MathVariable that the transaction does not set, or has
+  not set yet;
+- a `MathLoop`, or any other element of the Math section that the reader does
+  not know: one block with its XML, which must conclude every MathVariable set
+  inside it. The ledger has a row for the loop and one for each of those
+  MathVariables.
 
-A `MathLoop` becomes one residue block that contains the XML of the loop. That block
-must conclude the MathVariables that the loop sets. The ledger then has a row for the
-loop and one row for each of those variables. If a check, a spawn or a copy reads an
-item that the translator cannot translate, the translator does not include it. The
-ledger tells this.
+A validation, spawn or copy that reads something untranslatable is left
+out, and its ledger row says why. The translator reads no section of the
+transaction's XML other than `Fields` and `Math`: the `<Spawns>` section,
+`Assignment` elements and valuation get no ledger row at all.
 
-### Rates
+Translate a residue block by hand, or with the residue mode of the Contract
+Assistant (see [What could not be translated](index.md#what-could-not-be-translated)).
 
-A `RATE` MathVariable looks up a value in the rate table of the plan (AsRate in
-OIPA). The criteria must agree exactly. The translator writes the rates of that
-description into a CSV file next to the program. It also writes a decision table that
-reads the file. The criteria stay as codes (`02`, `N`):
+## How the translation was checked
 
-```le
-the table term_premium is loaded from term_premium.csv, with unique match:
-    issue age | gender | tobacco | rate
-```
+There is no public OIPA installation to check against, so the expected
+results come from a reference calculator of transaction math, written in
+Python from the same public *OIPA XML Configuration Guide* (release 9.7).
+The calculator shares no code with the translator; it works in decimal, rounds half up,
+applies the guide's functions, looks up rates by exact criteria with their
+`DEFAULT`, applies the attached rules, leaves the policy unchanged after a
+refused activity, and runs a spawned transaction at once. It plays each
+plan's policy lives, the activities of a few policies in date order, and
+records every activity's logged values, checks, spawns and copies. Each
+activity becomes a scenario of its transaction's twin. Where the guide
+leaves a point open, such as the sign of `DaysDiffOf` when the second date
+is earlier, the calculator and the twin make the same choice, and that
+choice has not been checked against Oracle's engine.
 
-The last alternative of the rule that reads the table is the `DEFAULT`
-(`otherwise the activity is an issue and N = 0`).
+The unit below is the *expected result*: the list of answers that one query
+must give in one scenario, which may be empty (*nothing is spawned*). Of the
+103, 29 are empty lists.
 
-### Checks, spawns and copies
+| Twin | Transaction | Scenarios | Expected results reproduced | Ledger: encoded, approximated, residue |
+|---|---|---|---|---|
+| `annuity_deposit` | Deposit: premium tax, a bonus by size (an IIF), the new account value; 2 validations | 3 | 12 of 12 | 13, 0, 0 |
+| `annuity_withdrawal` | Withdrawal: policy year, free amount, a surrender charge rate by policy year (a RATE), a MathIF, the net amount; 2 validations; spawns FullSurrender; copies the account value | 6 | 30 of 30 | 20, 0, 0 |
+| `annuity_full_surrender` | FullSurrender, spawned by a withdrawal: the surrender value; copies the value and the status | 1 | 3 of 3 | 12, 0, 0 |
+| `termlife_issue` | Issue: issue age at the nearest birthday, a premium rate by age, gender and tobacco class (192 rows), annual and modal premiums; 2 validations; 6 copies | 4 | 40 of 40 | 20, 1, 0 |
+| `termlife_premium_payment` | PremiumPayment: whole modes paid, the new paid-to date; 1 validation | 3 | 12 of 12 | 12, 0, 0 |
+| `termlife_grace_check` | GraceCheck: days past due, in grace (an IIF); spawns Lapse | 2 | 6 of 6 | 9, 0, 0 |
 
-A validation becomes a rule that concludes `fails the check`. The message of the
-validation is a comment above the rule. In the message, the translator replaces each
-`$$$…MV$$$` placeholder with the name of its value. The translator changes an
-`ErrorOnFalse` expression into its negation:
+The expected results were fixed when the twins were first built, on 14
+September 2026. On 8 December 2026 the translator wrote all six twins again
+from the same configuration with SWI-Prolog 10.1.12: the programs were
+identical to the published ones, and all 103 expected results were
+reproduced. The policy lives include a deposit refused for being zero, a
+withdrawal refused for exceeding the account value, a withdrawal after the
+surrender charge period, one that spawns the full surrender, a payment below
+one modal premium, a lapse spawned 44 days past due, an issue refused for age
+and face amount, and an insured who has just turned 18 at the nearest
+birthday.
 
-```le
-% A withdrawal of [the gross amount] exceeds the account value of [the account value].
-rule w002 with provenance "Withdrawal/ValidateExpressions.xml" at Expression W002:
-an activity fails the check "W002" if
-    the gross amount of the activity is an amount N
-    and the account value of the policy before the activity is an amount M
-    and N > M.
-```
+The translator's README describes the calculator, the build and the tests:
+[`migration/oipa/README.md`](../../../migration/oipa/README.md).
 
-OIPA refuses an activity that fails a check. Thus the spawns and the copies have the
-condition
-`it is not the case that the activity fails the check a code`.
-For a refused activity, the program still answers the values that the math
-calculates.
+## The published twins
 
-## Traps
+`examples/migration/oipa/` holds:
 
-- **An `.xml` upload has no attached rules, rates or plan fields.** The editor
-  receives only one file. Thus the translator does not read
-  `ValidateExpressions.xml`, `SpawnActivities.xml`, `CopyToPolicyFields.xml`,
-  `Rates.csv` and `PlanFields.csv`. The note gives a list of them. This has three
-  results:
-  - The program has no checks, no spawns and no copies.
-  - Each rate table is an empty CSV file, with its heading row and nothing more.
-    Thus a `RATE` always gives its `DEFAULT`. If it has no `DEFAULT`, it gives no
-    answer.
-  - Each plan field uses the `DEFAULT` of its MathVariable, or it has no value.
+- six twins of two example plans, a deferred annuity (`annuity_deposit`,
+  `annuity_withdrawal`, `annuity_full_surrender`) and a level term life
+  policy (`termlife_issue`, `termlife_premium_payment`,
+  `termlife_grace_check`), each with its ledger, its rate tables, the date
+  library and the plan's configuration in `sources/`;
+- `oipa_payout`, the import of one `Payout.xml` with no attached rules and
+  no scenarios, as **File ▸ Open…** writes it; it shows a reassignment and
+  two residue blocks.
 
-  Upload a zip of the plan folder instead.
-- **The translator reads spawns from a separate file only.** The example plans keep
-  the spawns of a transaction in a file `SpawnActivities.xml`. That file is a form of
-  the example plans. It is not a form of OIPA. In the XML Configuration Guide of
-  Oracle, the spawns of a transaction are in the `<Spawns>` section of the XML of the
-  transaction. The translator does not read that section, and the ledger has no row
-  for it. Write the spawns of such a transaction in the program manually.
-- **One transaction for each upload.** For a zipped plan folder, the translator
-  translates its first transaction. The note gives the names of the other
-  transactions.
-- **No scenarios, no tests.** An upload does not contain policy lives. Thus nothing
-  checks the program against OIPA. Test the program with activities whose values you
-  know from a test environment. Write them as scenarios with `expects answers` lines.
-- **The effective date is part of each case.** The fallbacks of the cascades and the
-  copies test `the activity is a withdrawal`. This sentence is true when the activity
-  has an effective date. A scenario that does not state an effective date gets no
-  default values.
-- **Residue has no answers.** `SQL`, the other MathVariable types that the translator
-  does not read, and `MathLoop`s become residue blocks (refer to
-  [what is not translated](#what-is-not-translated)). All the items that read them,
-  down to the logged values, have no answer. They get answers when somebody
-  translates the blocks manually, or with the residue mode of the Contract
-  Assistant.
-- **Not in the translation:** assignments to funds, valuation, suspense, reversals
-  and the lifecycle of the activity. A copy tells what the policy field becomes after
-  the activity. The copy does not change the policy for the next activity. A spawn
-  does not run the transaction that it spawns. Each scenario states the policy that
-  the activity finds.
-- **ANBAgeOf is approximated.** The program writes the age at the nearest birthday
-  as the age six calendar months later. The two values can be different by one day
-  at the half-year. The ledger marks the MathVariable *approximated*.
-- **Numbers are not decimal.** OIPA calculates in decimal. The program calculates in
-  floating point, the approximate fractions that a computer uses. It rounds where
-  OIPA rounds (`ROUND`). Between two rounding points, those approximate fractions can
-  show in a value, for example `168836.850000000005821` in the Withdrawal scenarios.
-  Compare amounts after rounding.
-- **Rounding looks like arithmetic.** `ROUND="2"` is `round(E * 100) / 100`. This is
-  correct, but it is easy to read incorrectly.
-- **Codes are values.** Text fields and criteria (gender `02`, tobacco `N`, billing
-  mode `12`) are of type *a value*. They must agree exactly with the rate CSV. Write
-  them in scenarios as the example twins do
-  (`the insured gender of the policy before i1 is "02".`).
-- **The words come from the names of OIPA.** Templates come from the names of the
-  MathVariables (`NetAmountMV` → `the net amount of *an activity*`). Thus a name such
-  as `SqlMV` becomes `the sql of *an activity*`. If the words are important to the
-  readers of the program, change the names of the templates in the program.
+The two plans and the Payout transaction were written for this repository
+from the forms of Oracle's public guide. They are not Oracle configurations,
+and no Oracle configuration was copied. They and their twins are under the
+Apache License 2.0, like the rest of Logical English 2. Every twin begins
+with a disclaimer: it is provided "as is", and it is not insurance or
+financial advice.
 
 ## See also
 
-- In this documentation:
-  - [Other systems: importing and exporting](index.md), including
-    [opening another system's file](index.md#opening-another-systems-file),
-    [what could not be translated](index.md#what-could-not-be-translated),
-    [Show the Original](index.md#show-the-original) and
-    [the migration twins](index.md#the-migration-twins-among-the-examples)
-  - [Decision tables](../reference/language.md#173-decision-tables),
-    [`otherwise` cascades](../reference/language.md#172-otherwise-cascades),
-    [rule labels and provenance](../reference/language.md#155-rule-labels-and-provenance),
-    [provenance trailers](../reference/language.md#171-provenance-trailers-and-judged-templates),
-    [the `temporal` library](../reference/language.md#142-shipped-libraries-lib),
-    [arithmetic](../reference/language.md#7-arithmetic-and-comparisons),
-    [testing and expectations](../reference/language.md#12-testing-and-expectations)
-  - [LE Views](../tutorials/views.md) and
-    [views in the executive view](../guide/executive-view.md#views)
-- The documentation of Oracle about OIPA configuration:
+- [Other systems: importing and exporting](index.md), and [the gallery](gallery.md)
+- In the Logical English reference: [decision tables](../reference/language.md#173-decision-tables),
+  [`otherwise` cascades](../reference/language.md#172-otherwise-cascades),
+  [rule labels and provenance](../reference/language.md#155-rule-labels-and-provenance),
+  [the `temporal` library](../reference/language.md#142-shipped-libraries-lib),
+  [arithmetic](../reference/language.md#7-arithmetic-and-comparisons),
+  [testing and expectations](../reference/language.md#12-testing-and-expectations)
+- [LE Views](../tutorials/views.md) and [the editor](../guide/editor.md)
+- Oracle's OIPA documentation:
   - [OIPA XML Configuration Guide](https://docs.oracle.com/cd/F25688_01/xml_guide/Content/introduction/index.htm)
   - [MathVariable Element](https://docs.oracle.com/cd/E59346_01/xml_guide/content/math_elements/mathvariable_element.htm)
-    (XML Configuration Guide, release 10.1.2.0)
-  - [Math Pane](https://docs.oracle.com/cd/E40981_01/rules_palette/Content/Transactions/Math_Pane.htm)
-    (Rules Palette 10.0)
+  - [Math Pane](https://docs.oracle.com/cd/E40981_01/rules_palette/Content/Transactions/Math_Pane.htm) (Rules Palette)
 
 *Oracle is a registered trademark of Oracle and/or its affiliates. Logical English is
 not a product of Oracle, and Oracle does not endorse Logical English.*

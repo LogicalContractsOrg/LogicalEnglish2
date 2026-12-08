@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Transaction>
+  <Fields>
+    <Field>
+      <Name>GrossAmount</Name>
+      <DataType>Money</DataType>
+    </Field>
+  </Fields>
+  <Math>
+    <MathVariables>
+      <MathVariable VARIABLENAME="GrossAmountMV" TYPE="FIELD" DATATYPE="DECIMAL">Activity:GrossAmount</MathVariable>
+      <MathVariable VARIABLENAME="ChargeMV" TYPE="VALUE" DATATYPE="DECIMAL">100</MathVariable>
+      <MathVariable VARIABLENAME="FirstNetMV" TYPE="EXPRESSION" DATATYPE="DECIMAL" LOG="Yes">GrossAmountMV - ChargeMV</MathVariable>
+      <MathIF IF="GrossAmountMV &gt; 1000">
+        <MathVariable VARIABLENAME="ChargeMV" TYPE="VALUE" DATATYPE="DECIMAL">0</MathVariable>
+      </MathIF>
+      <MathVariable VARIABLENAME="SecondNetMV" TYPE="EXPRESSION" DATATYPE="DECIMAL" LOG="Yes">GrossAmountMV - ChargeMV</MathVariable>
+      <MathLoop VARIABLENAME="FundLoop" TYPE="COLLECTION">
+        <MathVariable VARIABLENAME="FundTotalMV" TYPE="EXPRESSION" DATATYPE="DECIMAL">FundTotalMV + 1</MathVariable>
+      </MathLoop>
+      <MathVariable VARIABLENAME="BalanceMV" TYPE="SQL" DATATYPE="DECIMAL">SELECT Balance FROM AsPolicy</MathVariable>
+    </MathVariables>
+  </Math>
+</Transaction>
