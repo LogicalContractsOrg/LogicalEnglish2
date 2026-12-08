@@ -159,8 +159,8 @@ twin(airdrop, 'contracts/Airdrop.sol', 'Airdrop',
        expected([ balance(alice, 985), balance(bob, 3), balance(carol, 5), total_supply(993) ]) ]).
 twin(vault, 'contracts/Vault.sol', 'Vault',
      [ kb('vault'),
-       artifact('contracts/Vault.sol: a collateral vault reading a price feed (the E12 worked example)'),
-       related("Related: vault_oracle.le is this twin with the borrow residue below filled in by the E12 convention\n(the price feed as an event and a fluent) — a hand-written extension whose deposit laws are these, checked\nby test_solidity.pl; vault_view.le is its legal-readable view with the price as an assumable question."),
+       artifact('contracts/Vault.sol: a collateral vault reading a price feed (the worked example of the Solidity guide)'),
+       related("Related: vault_oracle.le is this twin with the borrow residue below filled in by hand\n(the price feed as an event and a fluent) — a hand-written extension whose deposit laws are these, checked\nby test_solidity.pl; vault_view.le is its legal-readable view with the price as an assumable question."),
        licence('MIT'),
        scenario([ obs(call_deposit(alice, 100), 1, 2),
                   obs(call_deposit(alice, 50), 2, 3) ]),
@@ -197,7 +197,7 @@ migrate(Name) :-
     M = migration(Meta, program([], []), Ledger, []),
     ledger_markdown(M, Fidelity, MD0),
     atomic_list_concat([Dir, '/', Name, '.ledger.md'], MDF),
-    format(string(Note), "~n## The scenario~n~nThe twin's scenario runs under LPS2 (`lps state ~w.le`); each row of *Source tests* above compares one fluent of the final state with the value the EVM gives for the same calls (the Solidity semantics, worked by hand in sol_migrate.pl's catalogue). Calls the scenario marks `reverts` are refused by the twin's integrity constraints: they leave no trace in the state.~n~nContract: ~w (~w).~n", [Name, Contract, Src]),
+    format(string(Note), "~n## The scenario~n~nThe twin's scenario runs under LPS2 (`lps state ~w.le`); each row of *Source tests* above compares one fluent of the final state with the value Solidity's semantics give for the same calls, worked out by hand in sol_migrate.pl's catalogue. Calls the scenario marks `reverts` are refused by the twin's integrity constraints: they leave no trace in the state.~n~nContract: ~w (~w).~n", [Name, Contract, Src]),
     cost_section(File, CostMD, CostDict),
     atomic_list_concat([MD0, Note, CostMD], MD),
     write_file(MDF, MD),
@@ -472,7 +472,7 @@ expected_state_comment(IR, Exp, comment(Text)) :-
               ) ),
             Lines),
     atomic_list_concat(Lines, '\n', Body),
-    format(string(Text), "The final state of the scenario below: what the EVM gives for the same calls, and what the twin's run~nunder LPS2 reaches (checked by the translator's tests; the calls the scenario marks~nas reverted leave no trace):~n~w~nRun it: Misc > Run in LPS in the Logical English editor, or open it in the LPS2 IDE.~nWho may do what, as queries: the legal view (Misc > Legal View of This LPS Program in the Logical English editor, View > Legal view in the LPS2 IDE).", [Body]).
+    format(string(Text), "The final state of the scenario below: what Solidity's semantics give for the same calls (worked out by hand), and what the twin's run~nunder LPS2 reaches (checked by the translator's tests; the calls the scenario marks~nas reverted leave no trace):~n~w~nRun it: Misc > Run in LPS in the Logical English editor, or open it in the LPS2 IDE.~nWho may do what, as queries: the legal view (Misc > Legal View of This LPS Program in the Logical English editor, View > Legal view in the LPS2 IDE).", [Body]).
 
 %   The contract beside its twin, in sources/: the editors' Show the Original
 %   opens it from there.
