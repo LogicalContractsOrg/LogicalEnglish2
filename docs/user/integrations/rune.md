@@ -8,10 +8,12 @@ Reporting (DRR) rules of the International Swaps and Derivatives Association
 (ISDA). It assumes a working knowledge of Rune (`type`, `enum`, `func`,
 `reporting rule`, `eligibility rule`, `report`) and of DRR's test packs, and
 explains only the Logical English (LE) side. The translator reads `.rosetta`
-files laid over DRR 7.14.0 and the CDM 6.29, and writes the closure of a
-`report` (its reporting rules, eligibility rules and functions) as a
-Logical English program, its *twin* (see
-[the ideas you will meet](index.md#the-ideas-you-will-meet)); each field of
+files together with DRR 7.14.0 and the CDM 6.29, and writes the *closure* of
+a `report` as a Logical English program, its *twin* (see
+[the ideas you will meet](index.md#the-ideas-you-will-meet)). The closure is
+everything the report's fields depend on, transitively: the reporting rules
+they name, its eligibility rules, the rules and functions these call, and
+the attributes and enumerations all of them read (`rune_closure.pl`). Each field of
 the report becomes a rule that cites its `[docReference]`, and each sample of
 the report's test pack becomes a *scenario* with the values of the expected
 report. An exporter writes the reporting rules changed in Logical English
@@ -36,11 +38,11 @@ Java, and a few expression shapes, are not translated:
 
 | | |
 |---|---|
-| Reads | a `.rosetta` file, or a zip of `.rosetta` files, optionally with a test pack in Rune's own format (`pipeline-*.json`, `test-pack-*.json`, the sample inputs and expected reports). The upload is laid over DRR 7.14.0 and the CDM 6.29: a file with the name of a DRR file replaces it, any other file is added |
+| Reads | a `.rosetta` file, or a zip of `.rosetta` files, optionally with a test pack in Rune's own format (`pipeline-*.json`, `test-pack-*.json`, the sample inputs and expected reports). The uploaded files are copied into a folder of DRR 7.14.0's `.rosetta` files (which include the CDM 6.29's): an uploaded file whose *file name* is that of a DRR file replaces it, any other is added, and the translator's own parser reads the whole folder as one model. Rune's validator is not run on an upload |
 | Writes | for the first `report` the upload declares, three LE files (the report's namespace, DRR's other namespaces it uses, the CDM functions they use), one scenario file per group of the test pack, and a ledger. A file without a `report` becomes the twin of its namespaces' functions |
 | Back to Rune | **File ▸ Export to Another System… ▸ Rune**: the changed reporting rules, the report type as a subtype, and the report again; for the twins of DRR's 28 reports only |
 | Needs | Python 3 to read the `.rosetta` files, and DRR 7.14.0 downloaded from ISDA's public Maven repository. To run an export on DRR's engine: Java and DRR's compiled Java |
-| Checked against | the expected reports of DRR's test packs, which DRR's own Java (DRR 7.14.0, CDM 6.29.0, Rune 9.95.0) reproduces exactly; for the CDM's product qualification, the CDM's Java |
+| Checked against | the expected reports of DRR's test packs, which DRR's own Java reproduces exactly (DRR 7.14.0 with the versions its parent POM pins: CDM 6.29.0, Rune 9.95.0, `rosetta-common` 11.133.0); for the CDM's product qualification, the CDM's Java |
 | Result | for DRR's 28 reports, 102,550 of 103,504 expected values agree (99.1%, 18 October 2026). Written back and run on DRR's engine, 2,197 of 2,249 reports are identical to DRR's. See [How the translation was checked](#how-the-translation-was-checked) |
 | Twins | `examples/migration/rune/miniature/`, a small report of an imaginary regulator |
 | Licence of the twins | the miniature: Apache-2.0. The twins of DRR's reports are not published: the ISDA DRR License (September 2023) allows DRR to be used and shared only without modifications, and a twin is a modified copy. The licence of the CDM, the Community Specification License 1.0, allows modified copies |
@@ -49,9 +51,7 @@ Java, and a few expression shapes, are not translated:
 
 Because the twins of DRR cannot be published, the example is a miniature
 written for this guide in the format of Rune. It is not taken from DRR, the
-CDM or Rune's own examples. It declares a `Trade`, a report type with three
-fields, one `func`, one `eligibility rule`, three `reporting rule`s, and the
-`report` that ties them together:
+CDM or Rune's own examples:
 
 <!-- from: examples/migration/rune/miniature/sources/miniature-reporting.rosetta -->
 ```
@@ -105,9 +105,13 @@ reporting rule LargeTrade from Trade: <"Large trade">
     IsLargeTrade(item)
 ```
 
-Its test pack, in the format that Rune's own tools read, has two samples,
-`large-trade` and `small-trade`. The second sample's input and expected
-report are:
+Its test pack is modelled on the format of DRR's test packs (Rune's
+`PipelineModel` and `TestPackModel`), without the `assertions` block of
+DRR's samples (counts of paths and validation failures), which the
+translator does not read. It has two samples, `large-trade` and
+`small-trade`, and their expected reports were written by hand from the
+rules: Rune's engine was not run on the miniature. The second sample's input
+and expected report are:
 
 <!-- from: examples/migration/rune/miniature/sources/input/trades/small-trade.json -->
 ```json
@@ -263,42 +267,60 @@ the MiniRegulator MiniRules field largeTrade of instruction is false, because
     and false is not equal to
 ```
 
-The last line is the check that the value is not the empty text `""`, which
-the explanation prints as nothing.
+The last line is the field rule's condition `the value is not equal to ""`,
+which leaves an empty text out of the report; the explanation prints the
+empty text as nothing.
 
-Each part of the Rune model has a counterpart in the twin:
+The twin reads as follows, part by part.
 
-- Each attribute that a rule reads became a *template*, a sentence pattern
-  with places for its arguments (see the [glossary](../reference/glossary.md)),
-  such as `the notional of *a trade* is *a notional*`; `; one value` records
-  the cardinality `(1..1)`. `currency` is read by no rule, so it has no
-  template, and the scenarios do not state it.
-- The input of the report is always the individual `instruction`, the name
-  that DRR's twins give to a `TransactionReportInstruction`. Each attribute
-  of the sample input is a fact about it.
-- `func IsLargeTrade`, whose output is a `boolean`, became a sentence that
-  holds or not: `a trade is large trade`. A `boolean` value is the text
-  `"true"` or `"false"`, so `filter cleared = False` became
-  `the cleared of the trade is "false"`.
-- `reporting rule LargeTrade` must give `true` or `false`, so the translator
-  wrote it as two alternatives, each a rule of its own ("meets condition 1",
-  "meets condition 2"). The first contains a double negation because the
-  translator writes each alternative of an `or` that starts with a negation
-  as a separate rule (see [Core Logical English only](#core-logical-english-only)).
-  The editor's verifier warns about these two rules: a negation calls a
-  `memorable` sentence, and a place is named only under a negation. Both
-  warnings concern efficiency and form; the rules are always called with the
-  trade given, and the answers are correct.
-- Each field of the report type became a rule
-  `the MiniRegulator MiniRules field <attribute> of a trade is a value`,
-  named by the attribute, which reads the rule of its `[ruleReference]`.
-  The condition `the value is not equal to ""` leaves out an empty text, as
-  DRR's report leaves out an empty field.
-- The `eligibility rule` became the query `eligible`, which each scenario
-  expects to hold; the field rules do not test it, as `when IsReportable`
-  is the report's condition, not the rules'.
-- The ledger (`miniregulator_minirules.ledger.md`) marks all five
-  definitions *encoded*.
+The attributes that a rule reads became *templates*, sentence patterns with
+places for their arguments (see the [glossary](../reference/glossary.md)):
+`the notional of *a trade* is *a notional*`, where `; one value` records the
+cardinality `(1..1)`. No rule reads `currency`, so it has no template and the
+scenarios do not state it. The input of a report, whatever its type, is the
+individual `instruction`: here a `Trade`, in DRR's trade reports a
+`TransactionReportInstruction`. A `boolean` is the text `"true"` or
+`"false"`, so `filter cleared = False` became
+`the cleared of the trade is "false"`.
+
+`func IsLargeTrade`, whose output is a `boolean`, became a sentence that
+holds or not, `a trade is large trade`. The rules and functions are marked
+`memorable`, so that each answer is worked out once per query (see
+[memorable templates](../reference/language.md#25-memorable-templates--memorable)).
+
+`reporting rule LargeTrade` gives a `boolean` *value*, so the translator has
+to turn the sentence into `"true"` or `"false"`. It writes every call of a
+boolean `func` used as a value in one form, whatever its arguments: the value
+is `"true"` if the call holds, and `"false"` if it does not. Because a call
+can hold in several ways (a path with several values, several rules), the
+first alternative tests the call under a double negation, `it is not the
+case that it is not the case that`, which holds once at most; otherwise the
+rule would give `"true"` once for each way. Both alternatives then begin
+with a negation, which core Logical English cannot write inside an `or`, so
+each became a rule of its own (see
+[Core Logical English only](#core-logical-english-only)). The places of such
+a rule are named by their position, *a value*, *a second value*, whatever
+they hold: here the first holds the trade and the second the field's value.
+The editor's checker warns twice about these rules. The first warning says
+that a negation calls a `memorable` sentence, which wastes the cache. The
+second says that the first place is named only under a negation, so the rule
+would not name a trade if it were asked for one; the reporting rule always
+gives the trade, and the answers are correct.
+
+Each field of the report type became a rule
+`the MiniRegulator MiniRules field <attribute> of a trade is a value`, which
+reads the rule of the attribute's `[ruleReference]`. The `eligibility rule`
+became the sentence `a trade is reportable` and the query `eligible`. The
+field rules do not test eligibility: they give a value for an ineligible
+trade too. A sample of a cleared trade (`"cleared" : true`) would have no
+answer to `eligible`, and its fields would still be computed. The test pack
+format has no place to say that a sample is not reportable, and every
+sample of DRR's test packs is reportable, so the translator expects
+`eligible` to hold in every scenario; the miniature therefore has no
+ineligible sample.
+
+The ledger (`miniregulator_minirules.ledger.md`) marks all five definitions
+*encoded*.
 
 ## Try it
 
@@ -316,6 +338,7 @@ miniature:
    largeTrade of instruction is false*.
 4. Click the answer to see its explanation.
 5. Select **Misc ▸ Run the Program's Tests…** to check both scenarios.
+   The expected values are those of the hand-written expected reports.
 
 To translate another model:
 
@@ -334,15 +357,16 @@ a minute for the miniature to several minutes for a DRR trade report. A trade
 report's twin also takes minutes to load the first time it is queried; later
 queries take seconds.
 
-On a local installation, after `migration/rune/fetch_sources.sh`, the
-scenarios run from the root of the repository with:
+On a local installation the miniature's scenarios run from the root of the
+repository, with nothing downloaded:
 
 ```sh
 swipl -g "use_module(le_kbs), runTestsFor('examples/migration/rune/miniature/trades.le', R), print_test_result(R), halt."
 ```
 
-The command that writes the miniature's twin again is in its
-[README](../../../examples/migration/rune/miniature/README.md).
+Writing the twin again needs DRR 7.14.0, which
+`migration/rune/fetch_sources.sh` downloads; the command is in the
+miniature's [README](../../../examples/migration/rune/miniature/README.md).
 
 ## How Rune maps to Logical English
 
@@ -354,15 +378,15 @@ The table follows the order of a Rune model.
 | an attribute of a `type`, `trade -> product` | a template, `the product of *a trade* is *a product*`; a path is a chain of such sentences | One template per attribute name that the closure reads; an attribute shared by several types has one template, with a general word for its owner |
 | an object in the input JSON | an individual named after its type (`party_7`), with a fact for each attribute; the report's input is `instruction` | DRR's copies of one keyed object (a party with its `key`) are one individual |
 | an `enum` value | its text in DRR's JSON, in quotes: `"LEI"`, `"NonFinancial"` | |
-| a `choice` | the options of the choice, each an attribute | A type that extends a choice has the choice's options |
+| a `choice` | the options of the choice, each an attribute | A `type` may extend a `choice`, and then has its options: in the CDM 6.29, `type BasketConstituent extends Observable`, where `Observable` is a `choice` (`observable-asset-type.rosetta`) |
 | `func` | a rule with one place for each input and one for the output; a `func` whose output is a `boolean`, a sentence (`*an economic terms* qualifies as asset class credit`) | An input `(1..1)` is a value; `(0..1)` and `(0..*)` are a list |
 | `alias` in a `func` | a rule of its own on the function's inputs | |
-| a `func` with `[codeImplementation]` | a rule of the library `rune.le` (dates, rounding, `StringContains`), or a residue block | See [What is not translated](#what-is-not-translated) |
+| a `func` with `[codeImplementation]` | a rule of the library `rune.le` (dates, rounding, `StringContains`), or a [residue block](index.md#the-ideas-you-will-meet), the Rune text kept as a comment with the reason | See [What is not translated](#what-is-not-translated) |
 | `reporting rule R from T` | a rule that concludes `the <r> of *a t* is *a value*`, marked `memorable` so that each value is worked out once per query | |
 | `eligibility rule` | a sentence about the input, `*a trade* is reportable`, and a query that each scenario expects to hold | |
-| `report ... with type`, `[ruleReference]` | one rule per field, `the <body> <corpus> field <field> of an instruction is a value`, with a query per field | The rule follows Rune's `RuleReferenceService`: an outer `[ruleReference for x -> y R]` wins over the attribute's own |
+| `report ... with type`, `[ruleReference]` | one rule per field, `the <body> <corpus> field <field> of an instruction is a value`, with a query per field | The rule follows Rune's `RuleReferenceService`: an outer `[ruleReference for x -> y R]` wins over the attribute's own. A field with `[ruleReference empty]` gets no rule and is not reported |
 | `[docReference]` of a regulator's corpus | the field rule's citation: `rule <label> with provenance "<document, place>", confer "<provision>":` | See [Citations](#citations) |
-| `[docReference ISDA ...]` (the industry's reading) | a comment above the rule, `Industry reading, <source, date>: "<provision>"` | LE keeps one document per rule |
+| `[docReference ISDA ...]` | a comment above the rule, `Industry reading, <source, date>: "<provision>"` | Any `[docReference]` whose body name begins with `ISDA` is taken as the industry's reading; the first other one is the citation. LE keeps one document per rule |
 | `filter`, `extract`, `then` | conditions on each element, with the implicit `item` bound; the result, `the list of each V such that ...` | |
 | `only-element`, `first`, `last`, `distinct`, `count`, `sum`, `max`, `sort` | the list, then an operation of the library: `the only element of *a list* is *a value*` | |
 | `exists`, `is absent` | a value exists; `it is not the case that` a value exists | |
@@ -416,11 +440,13 @@ core Logical English, and the exporter reads these rules back in place.
 
 ## Differences in meaning
 
-The twins follow Rune's runtime (`ExpressionOperatorsNullSafe` of Rune 9.95.0)
-on empty values: `a = b` is false when one side is empty, `a <> b` is true
-when either side is empty, and an `if` whose test is empty takes its `then`
-branch, because the runtime takes a test as true when all of its values are
-true. A function is still called when an input of cardinality `(0..1)` is
+The twins follow Rune's runtime (Rune 9.95.0, `rune-runtime`) on empty
+values. `a = b` is false when one side is empty and the other is not
+(`ExpressionEqualityUtilNullSafe.areEqual`), and `a <> b` is true when either
+side is empty (`notEqual`). An `if` whose test is empty takes its `then`
+branch: `ExpressionOperatorsNullSafe.doIf` and `resultDoIf` take the test
+as `test.getMulti().stream().allMatch(Boolean::booleanValue)`, which is true
+for an empty list. A function is still called when an input of cardinality `(0..1)` is
 empty; the input is then `nothing`. A field of one value takes the rule's
 value only when the rule gives exactly one value, as DRR's generated Java
 does, and an empty text is not reported.
@@ -436,17 +462,11 @@ The other differences:
   number, so a number of more than fifteen significant digits is rounded.
   The default notional 99999999999999999999.99999 of the reports of the
   Canadian Securities Administrators (CSA) becomes 1.0e20.
-- **Reference data.** DRR's Java fetches the ISO 10383 market identifier
-  codes (MICs) from iso20022.org while it runs. The twins hold, as facts, the
-  records of the 22 venues that the test packs name, out of 2,883; another
-  venue has no record.
+- **Reference data.** The twins hold 22 of the 2,883 ISO 10383 market
+  identifier code (MIC) records, those of the venues the test packs name;
+  another venue has no record.
 - **The clock.** The library uses DRR's testing clock (the reporting
   timestamp of the test packs, 29 April 2024), as DRR's test harness does.
-
-Each report reads one instruction at a time, and DRR reports each event in
-the life of a trade separately, so the twins are Logical English programs
-and not programs of Logical English for LPS, which would be needed for
-values that change over time.
 
 ## What is not translated
 
@@ -478,32 +498,25 @@ its input. The reporting timeline of a `report` (`in T+1`) is not used.
 
 ## Back to Rune
 
-**File ▸ Export to Another System… ▸ Rune** writes back a twin of one of
-DRR's 28 reports after its rules have been changed in Logical English. The
-twin records a fingerprint of each rule as it was written, so the exporter
-knows which rules changed. It writes, in a namespace of its own
-(`drr.lpsplus.<twin>`):
+### What the export writes
 
-- each changed reporting rule of the report's namespace, as Rune again,
-  under its name followed by `LE`, with a comment that gives the lines of the
-  Logical English rules it came from;
+**File ▸ Export to Another System… ▸ Rune** writes back a twin of one of
+DRR's 28 reports after its rules have been changed in Logical English. When
+the twin is written, the translator stores a *fingerprint* of each rule (a
+digest of its clauses) beside it; the exporter compares the program with
+these fingerprints to find the rules that changed. It writes, in a namespace
+of its own (`drr.lpsplus.<twin>`):
+
+- each changed reporting rule of the report's namespace, under its name
+  followed by `LE`, with a comment that gives the lines of the Logical
+  English rules it came from;
 - the report type as a subtype, `<Type>LE extends <Type>`, that overrides
   each attribute holding a field whose rule changed, with every
   `[ruleReference]` under that attribute;
 - the `report` again, with that type.
 
-Every rule that was not changed stays DRR's own. When the server has Java
-and DRR's compiled model, the exporter then runs the result on DRR's engine:
-Rune's validator reads the file, Rune's generator writes its Java, and DRR's
-Java computes the report of each instruction of the test pack. The notes say
-how many reports are identical to DRR's expected ones and which fields
-differ. The first export of a session takes a few minutes while the engine
-starts, and each later one about a minute. Otherwise the notes give the
-command that runs it, and a link to the Community edition of Rosetta
-(REGnosys, [ui.rosetta-technology.io](https://ui.rosetta-technology.io)),
-where the file can be pasted into a model.
-
-The exporter refuses, with the reason and the line, and writes nothing:
+Every rule that was not changed stays DRR's own. The exporter refuses, with
+the reason and the line, and writes nothing:
 
 - a change to a rule of a lower file (DRR's other namespaces, or the CDM);
 - a change to a field's own rule (change the reporting rule it reads
@@ -512,29 +525,36 @@ The exporter refuses, with the reason and the line, and writes nothing:
   uses a value that no earlier condition gives.
 
 Of the 1,280 reporting rules in the main files of the 28 twins, 143 are in
-the third case. **Write anyway, with residues** exports the other changes,
-and the rules it had to leave out stay DRR's own. A number of more than fifteen significant digits is written back
-rounded (see [Differences in meaning](#differences-in-meaning)). A model of
-one's own, such as the miniature, is not exported yet.
+the third case. After a refusal, the button **Write anyway, with residues**
+writes the changes that can be written, and the rules it leaves out stay
+DRR's own (see [When an export is refused](index.md#when-an-export-is-refused)).
+A number of more than fifteen significant digits is written back rounded
+(see [Differences in meaning](#differences-in-meaning)). A model of one's
+own, such as the miniature, is not exported yet.
+
+### Running the export on DRR's engine
+
+When the server has Java and DRR's compiled model, the exporter runs the
+file it wrote through Rune's validator and generator and DRR's Java, on
+every instruction of the report's test pack. The notes say how many reports
+are identical to DRR's expected ones, and which fields differ. The first
+export of a session takes a few minutes while the engine starts, and each
+later one about a minute. On a server without them, the notes give the
+command that runs the file, and a link to the Community edition of Rosetta
+(REGnosys, [ui.rosetta-technology.io](https://ui.rosetta-technology.io)),
+where the file can be pasted into a model.
 
 <a id="how-well-it-works"></a>
 
 ## How the translation was checked
 
-The oracle is DRR's own Java: DRR 7.14.0 with the CDM 6.29.0 and Rune
-9.95.0, from ISDA's public Maven repository, run as DRR's test harness runs
-it (references resolved, DRR's testing clock). On the 195 instructions of
-the CFTC Part 45 test pack it gives the expected report of the test pack for
-all 195, 11,652 of 11,652 field values. The twins are therefore compared with
-the expected reports of the test packs.
-
-The unit of the forward check is the *expected value*: each field value of
-an instruction's expected report (a list's repeated values counted once),
-plus one expectation per instruction that the report's eligibility rule
-holds. A value is *missing* when the twin does not give it, and *extra*
-when the twin gives a value that the expected report does not have. The
-figures are from the run of 18 October 2026, after DRR's two `pre-enrich`
-samples of each trade report were added to the scenarios:
+The oracle is DRR's own Java, run as DRR's test harness runs it (references
+resolved, DRR's testing clock); on the CFTC Part 45 test pack it reproduces
+the expected reports exactly (195 of 195 instructions). The twins are
+compared with the expected reports of the test packs. The unit is the
+*expected value*: each field value of an expected report (a list's repeated
+values counted once), plus one expectation per instruction that the
+eligibility rule holds. The run of 18 October 2026:
 
 | Report | Regulator | Instructions | Expected values that agree |
 |---|---|---|---|
@@ -553,40 +573,26 @@ samples of each trade report were added to the scenarios:
 | 16 margin and valuation reports | the eight regulators above other than the SEC, one of each kind | 28 | 625 of 625 (100%) |
 | **All 28 reports** | nine regulators in eight jurisdictions | **2,273** | **102,550 of 103,504 (99.1%)** |
 
-In all, 954 expected values are missing and 605 values are extra. The ESMA
-count includes three trades of DRR's test pack with one fact changed, whose
-expected reports were computed by DRR's Java. The differences are the values
-that depend on a residue block, the differences in meaning above, and a few
-expression shapes read differently (a change in notional after a partial
-termination, a fixing date, the action type of three event chains in CFTC
-Part 45).
-
-The way back was measured on 8 October 2026, before the `pre-enrich`
-samples were added, so on 2,249 instructions: the 2,221 of the twelve trade
-reports and the 28 of the margin and valuation reports. Every reporting rule
-of the main file of each twin was written back, changed or not: 1,137 of
-the 1,280 rules (89%); the other 143 are those of
-[Back to Rune](#back-to-rune). The result, run on DRR's engine, gave 2,249
-reports, one per instruction, and 2,197 of them (97.7%) are identical to
-DRR's expected report. Twenty-four of the 28 reports are identical for every
-instruction. The 52 reports that differ are 25 in each CSA report (24 in a
-notional quantity whose limit, 99999999999999999999.99999, is written back
-as 1.0e+20, and one in a leg 2 quantity), and 2 in each of the HKMA and MAS
-trade reports (the field `cleared` of two withdrawal events, where the twins
-themselves differ from DRR).
-
-Three further checks:
-
-- The parser of Rune expressions, written after Rune's grammar
-  (`Rosetta.xtext` of Rune 9.95.0), prints all 10,479 expressions of DRR and
-  of the CDM it carries back to their own tokens (7 October 2026).
-- The twin of the CDM's `cdm.product.qualification` (172 definitions, 1
-  approximated) gives the same answer as the CDM's Java for all 22,000
-  questions asked: its 100 qualification functions on each of the 220
-  products of DRR's test pack (8 October 2026).
-- The miniature passes its 8 expected answers (3 fields and eligibility for
-  each of its 2 samples) on 8 December 2026. Its expected reports were
-  written by hand from the rules: Rune's engine was not run on it.
+Of the other 954 expected values the twins give none (*missing*), and they
+give 605 values that the expected reports do not have (*extra*); the causes
+are the residue blocks, the differences in meaning above, and a few
+expression shapes read differently. The ESMA count includes three trades of
+the test pack with one fact changed, whose expected reports DRR's Java
+computed. The way back was measured on 8 October 2026, on the 2,249
+instructions of the test packs before DRR's `pre-enrich` samples were added:
+1,137 of the 1,280 reporting rules of the twins' main files were written
+back, and DRR's engine then gave reports identical to DRR's for 2,197 of
+the 2,249 instructions, and for every instruction in 24 of the 28 reports.
+The other 52 are 24 reports in each CSA report (a notional quantity whose
+limit, 99999999999999999999.99999, is written back as 1.0e+20) and 2 in each
+of the HKMA and MAS trade reports (the field `cleared` of two withdrawal
+events, where the twins themselves differ from DRR). Also checked: the
+parser prints all 10,479 expressions of DRR and the CDM back to their own
+tokens (7 October 2026); the twin of the CDM's `cdm.product.qualification`
+agrees with the CDM's Java on all 22,000 questions (its 100 functions on
+each of 220 products, 8 October 2026); and the miniature passes its 8
+expected answers (8 December 2026). The per-report details are in the
+translator's [README](../../../migration/rune/README.md#how-it-is-checked).
 
 ## The published twins
 

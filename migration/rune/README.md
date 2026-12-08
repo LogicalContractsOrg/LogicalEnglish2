@@ -220,11 +220,14 @@ each twin's main file written back by `measure_back.pl` and run on DRR's
 engine. 1,137 of 1,280 rules written back (the other 143 stop on a
 condition `le_to_rune.pl` does not read yet, mostly a value that no earlier
 condition gives); 2,197 of 2,249 reports exactly DRR's own, and 24 of the 28
-twins on every instruction. CSA Trade and CSA PPD differ in 25 reports each
-(24 in a quantity whose limit, 99999999999999999999.99999, comes back as
-1.0e+20; one in a leg 2 quantity), HKMA and MAS Trade in 2 each (the field
-cleared of two withdrawal events, where the twins differ from DRR too).
-Earlier notes said "22 of the 28"; `runs/back.txt` gives 24.
+twins on every instruction. CSA Trade and CSA PPD differ in 24 reports each
+(193 of 217 identical): 25 field values each, 24 in `leg1.totalNotionalQuantity`
+(the limit 99999999999999999999.99999 comes back as 1.0e+20) and one in
+`leg2.totalNotionalQuantity` of a report that also differs in leg 1. HKMA
+and MAS Trade differ in 2 reports each (the field cleared of two withdrawal
+events, where the twins differ from DRR too). 24 + 24 + 2 + 2 = 52 =
+2,249 - 2,197. Earlier notes said "22 of the 28" and "25 reports each";
+`runs/back.txt` gives 24 and 24.
 
 **The gate** (`runs/gate.txt`, 7 October 2026): 10,479 of 10,479
 expressions of DRR (and of the CDM it carries) print back to their own
@@ -247,6 +250,22 @@ reports were written by hand, and Rune's engine was not run on it.
   scenarios are not marked pending for them.
 - `condition` and `post-condition` blocks are read (`rune_reader.pl`) but
   not translated.
+- Every sample of a test pack is expected to be reportable (`build.pl`,
+  `scenario/4`: `expects(eligible, ...)` for each): Rune's test-pack format
+  has no way to say that a sample is not, and DRR's samples all are. A
+  sample of one's own that fails the eligibility rule gets a failing
+  `eligible` expectation; the field rules do not test eligibility and still
+  give its fields (checked on a scratch copy of the miniature with a cleared
+  trade, 8 December 2026).
+- A boolean `func` used as a value is written as `(not not Call and V =
+  "true") or (not Call and V = "false")` (`cs_/4`, `call(func, ...)`): the
+  double negation makes a call that holds in several ways give one answer.
+  Both alternatives open with a negation, so `lift_clauses/3` makes each a
+  "meets condition N" rule, whose places are named by position (*a value*,
+  *a second value*). A simpler form (an `otherwise` cascade) was considered
+  and not made: `le_to_rune.pl` and the fingerprints of the private twins
+  read the present form, and the 28 twins could not be rebuilt and measured
+  again here.
 - The way back reads the shapes `rune_twin.pl` writes, and rules written in
   the same words; 143 of the 1,280 rules of the 28 main files use a shape it
   cannot read yet. It writes back reporting rules of the report's own

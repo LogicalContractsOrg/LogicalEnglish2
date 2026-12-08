@@ -17,7 +17,7 @@ documentation.
 | File | What it is |
 |---|---|
 | `sources/miniature-reporting.rosetta` | the model: a trade, a report with three fields, one function (is the trade large?), one eligibility rule (a trade that is not cleared is reported) and three reporting rules |
-| `sources/config/pipeline-report-mini-trade.json`, `test-pack-report-mini-trade-trades.json` | the test pack, in the format of Rune's own tools: which function makes the report, and two samples |
+| `sources/config/pipeline-report-mini-trade.json`, `test-pack-report-mini-trade-trades.json` | the test pack, modelled on the format of DRR's test packs (Rune's `PipelineModel` and `TestPackModel`): which function makes the report, and two samples. DRR's samples also carry an `assertions` block (counts of paths and validation failures), which the translator does not read; it is left out here |
 | `sources/input/trades/*.json`, `sources/output/mini-trade-report/trades/*.json` | the two trades, and the report expected for each |
 | `miniregulator_minirules.le` | the twin: the report's rules and fields |
 | `trades.le` | the scenarios: one for each sample of the test pack, with the values of its expected report |
@@ -36,6 +36,12 @@ expected values of the 2 samples, eligibility included (8 of 8, `runTestsFor` on
 Rune's own engine was not run on this model: Rune runs a model as Java that its generator
 writes, and the translator's harness for that is built for DRR's reports. The expected
 reports were written by hand from the rules.
+
+Running the scenarios needs nothing downloaded:
+
+```sh
+swipl -g "use_module(le_kbs), runTestsFor('examples/migration/rune/miniature/trades.le', R), print_test_result(R), halt."
+```
 
 ## How to write the twin again
 
