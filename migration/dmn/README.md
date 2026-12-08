@@ -122,7 +122,10 @@ is the reference. The detail the guide leaves out:
 | STTR's questions (`vraagTekst`) | a view, `the facts are asked one at a time.`, with `the question for … is "…".` per question |
 | a decision's description, a rule's annotations, STTR's `conclusieToelichting` | a comment on the rule (a native table: before the table, row by row) |
 | each rule | labelled, and citing the model and its decision (`rule X with provenance the model at decision Y, rule 3:`) |
-| a model of Camunda Modeler (`exporter` attribute) | an input entry that is a boolean expression is the test itself, as Camunda's engine reads it (`camunda_reading/1`); Drools and the standard compare the input with the expression's value |
+| a table not kept as a table (`row_rules/7`) | U, C, R and O: a rule per row, so overlapping U rows give two answers instead of an error |
+| hit policy U, two rows matching (native table) | LE2's tables raise `le_table_error(unique_violation(Table, Rows))`; DMN gives an error and null |
+| C+ (SUM) with no row matching | 0 (LE's sum of nothing); Drools 10.2.0 gives null. C# gives 0 in both (probe model, 8 December 2026) |
+| a model of Camunda Modeler (`exporter` attribute) | an input entry that is a boolean expression is the test itself, as Camunda's engine reads it (`camunda_reading/1`); Drools 10.2.0 compares the input with the expression's value, also in a DMN 1.3 model (probe, 8 December 2026). The twin of a non-Camunda model writes such an entry as a comparison of the input with `true`/`false`, which reproduces Drools but reads oddly |
 
 The DMN translator declares no `concludes` for its residue blocks, so
 `le_migration.pl` marks no expectation pending: an expectation that depends
