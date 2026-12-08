@@ -3,7 +3,7 @@
 *Kind: reference · Audience: users · Status: current (2026-09-20)*
 
 A Logical English (LE) document that declares `the target language is: lps.` is a
-program for **LPS** (Logic Production Systems). Besides the timeless rules that every
+program for **LPS** (Logic Production System). Besides the timeless rules that every
 Logical English program has, an LPS program says what happens over time:
 
 - **Events and actions** are the things that occur.

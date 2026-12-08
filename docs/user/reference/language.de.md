@@ -160,7 +160,7 @@ einer Zeile darf großgeschrieben sein (`Die Vorlagen sind:`), siehe §18.8.
   `der Freibetrag ist 12.570.` (§2.3).
 - **Funktionen:** `die Funktionen sind:`. Vorlagen der Form `… ist *ein Wert*`, deren
   Wert ohne die letzte Leerstelle geschrieben werden kann (§2.4).
-- **Basen (LPS-Ziel):** LPS (Logic Production Systems) ist das Schwestersystem für
+- **Basen (LPS-Ziel):** LPS (Logic Production System) ist das Schwestersystem für
   Regeln über Zeit und Veränderung. `die Wissensbasis <Name> erweitert <Basis>, <Basis>.`
   übernimmt die Vorlagen, Gesetze und Integritätsbedingungen der Basen, aber nicht deren
   Instanz (`le_lps_surface.md` §1.1).

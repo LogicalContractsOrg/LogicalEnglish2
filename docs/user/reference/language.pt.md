@@ -129,7 +129,7 @@ as frases que se lhe seguem, e termina com dois pontos `:`.
   `a taxa é 5.` (§2.3).
 - **Funções:** `as funções são:`. Dá modelos da forma `... é *um valor*`, cujo valor
   se pode escrever sem o último lugar (§2.4).
-- **Bases (alvo lps):** o LPS (*Logic Production Systems*) é o sistema irmão para
+- **Bases (alvo lps):** o LPS (*Logic Production System*) é o sistema irmão para
   regras sobre o tempo e a mudança. `a base de conhecimento <nome> estende <base>, <base>.`
   traz os modelos, as leis e as restrições das bases, sem a sua instância
   (`le_lps_surface.md` §1.1).

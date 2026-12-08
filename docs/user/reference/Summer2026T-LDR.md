@@ -2,7 +2,7 @@
 
 *Kind: reference · Audience: users who knew Logical English before July 2026 · Status: a record of 1 July – 12 October 2026*
 
-*This document has one table for each language. Each row gives a construct (a new part of the language), what it says, what caused the addition, and an example. Each link opens the example in the public editor: le2.logicalcontracts.com for Logical English (LE), lps2.logicalcontracts.com for LPS (Logic Production Systems) and LE for LPS. For the full rules see [language.md](language.md) (LE), [lps-target.md](lps-target.md), and the LPS2 documents `le-for-lps.md` and `lps.md`; the section number is in brackets.*
+*This document has one table for each language. Each row gives a construct (a new part of the language), what it says, what caused the addition, and an example. Each link opens the example in the public editor: le2.logicalcontracts.com for Logical English (LE), lps2.logicalcontracts.com for LPS (Logic Production System) and LE for LPS. For the full rules see [language.md](language.md) (LE), [lps-target.md](lps-target.md), and the LPS2 documents `le-for-lps.md` and `lps.md`; the section number is in brackets.*
 
 ## Logical English
 

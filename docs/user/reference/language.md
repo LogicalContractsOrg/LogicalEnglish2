@@ -84,7 +84,7 @@ A program is written in sections. Each section header says how the system reads 
 - **Templates:** `the predicates are:` or `the templates are:`. This section gives the sentence patterns of the program.
 - **Constants:** `the constants are:`. This section gives named values, one on each line: `the fee is 5.` (§2.3).
 - **Functions:** `the functions are:`. This section gives templates of the form `... is *a value*`. You can write the value of such a template without its last place (§2.4).
-- **Bases (LPS target):** LPS (Logic Production Systems) is the companion system for rules about time and change. `the knowledge base <name> extends <base>, <base>.` brings in the templates, laws and constraints of the bases, but not their instance (`le_lps_surface.md` §1.1).
+- **Bases (LPS target):** LPS (Logic Production System) is the companion system for rules about time and change. `the knowledge base <name> extends <base>, <base>.` brings in the templates, laws and constraints of the bases, but not their instance (`le_lps_surface.md` §1.1).
 - **Dynamics:** `the fluents are:` or `the events are:`. These sections are for reasoning about time. In the LPS target, a sentence needs times only where it relates two moments. For example, `if there is a fire in a room and it is not the case that an alarm is on then an alarm goes on.` tests its conditions at one time and starts its action at that time. The sentence `when an alarm goes on then an alarm is on.` also needs no times (`le_lps_surface.md` §3.1).
 - **Meta:** `the target language is: prolog.` This line is necessary before the system can make Prolog.
 
@@ -362,7 +362,7 @@ See `examples/moreExamples/domains/other/sequencer.le`.
 #### 2.1.11 `; <value> by default`
 **Form.** `<template>; <value> by default`, after a template of a **fluent**, in a
 program for the **LPS target**. A fluent is a fact that can change with time. LPS
-(Logic Production Systems) is the companion system for rules about time and change.
+(Logic Production System) is the companion system for rules about time and change.
 
 **Meaning.** `<value>` is the value of the last place of the template when no fact
 gives a value. Examples: `the balance of *an account* is *an amount*; 0 by default`,

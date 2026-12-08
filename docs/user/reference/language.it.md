@@ -132,7 +132,7 @@ legge le frasi che seguono, e termina con i due punti `:`.
   `la tassa fissa è 5.` (§2.3).
 - **Funzioni:** `le funzioni sono:`. Modelli della forma `... è *un valore*`, il cui
   valore si può scrivere senza l'ultimo spazio (§2.4).
-- **Basi (destinazione LPS):** LPS (Logic Production Systems) è il sistema compagno per
+- **Basi (destinazione LPS):** LPS (Logic Production System) è il sistema compagno per
   le regole sul tempo e sul cambiamento.
   `la base di conoscenza <nome> estende <base>, <base>.` porta nel programma i modelli,
   le leggi e i vincoli delle basi, ma non la loro istanza (`le_lps_surface.md` §1.1).

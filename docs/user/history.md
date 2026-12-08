@@ -1,28 +1,28 @@
-# A short history of Logical English and Logic Production Systems
+# A short history of Logical English and Logic Production System
 
 *Kind: history · Audience: everyone · Status: a record, last entry December 2026*
 
 *Logical English* is a way to write rules in English that a computer can run, and
-it gives the reasons for each answer. *Logic Production Systems* (LPS) runs programs
+it gives the reasons for each answer. *Logic Production System* (LPS) runs programs
 that act over time, for example contracts and processes. Neither language appeared
 quickly: this page gives some of their history, in order.
 
 ## TLDR;
 
-> Logical English and Logic Production Systems come from forty years of research on
+> Logical English and Logic Production System come from forty years of research on
 > logic programming at Imperial College London. Since 2017, projects on tax rules,
 > derivatives contracts and insurance policies have used them. Their 2026 versions
 > are open source and run in a web browser.
 
 ## Summary
 
-> Logical English and Logic Production Systems come from forty years of research on
+> Logical English and Logic Production System come from forty years of research on
 > logic programming at Imperial College London, led by Robert Kowalski, one of the
 > founders of logic programming. In 1986, his group implemented a large
 > part of the British Nationality Act as a logic program. This was one of the first
 > laws that a computer ever ran.
 >
-> The first prototype of Logic Production Systems was a student project at Imperial
+> The first prototype of Logic Production System was a student project at Imperial
 > College in 2013; the implementation followed in 2015 and 2016, and Logical English
 > in 2020. Since 2017, Logical Contracts has made both languages into
 > working systems. Projects used these systems:
@@ -93,7 +93,7 @@ quickly: this page gives some of their history, in order.
   in *Computational Logic*, volume 9 of the Handbook of the History of Logic,
   Elsevier.
 
-### Logic Production Systems, and the first implementations
+### Logic Production System, and the first implementations
 
 - **2015.** R. Kowalski and F. Sadri, [*Reactive Computing as Model Generation*](http://www.doc.ic.ac.uk/~rak/papers/LPS%20revision.pdf),
   New Generation Computing 33(1). This paper is the first full description of LPS.

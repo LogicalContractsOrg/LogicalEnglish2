@@ -444,7 +444,7 @@ Follow these steps:
      For **Logical English**, the assistant writes the rules first in Prolog.
      Prolog is the programming language that Logical English runs on. See
      [How the assistant writes the program](#how-the-assistant-writes-the-program).
-     LPS (Logic Production Systems) is the language of programs that act over
+     LPS (Logic Production System) is the language of programs that act over
      time: events, actions, and states that start and stop. Select it for a
      contract that must act, for example a loan that charges a fee when a payment
      is late. Each case is then a timeline. The assistant runs each timeline in

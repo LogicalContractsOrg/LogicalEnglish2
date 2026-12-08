@@ -204,7 +204,7 @@ server with no sign-in, every caller gets them.
 | `testReport` | `le` | run the `expects answers` tests of the program |
 | `automaticView` | `sessionModule` | the automatic LE view |
 | `draftView` | `sessionModule` | a first view section, as LE text |
-| `legalView` | `le` | the legal view of a program in LE for LPS (Logic Production Systems) |
+| `legalView` | `le` | the legal view of a program in LE for LPS (Logic Production System) |
 | `readableDocument` | `text` or `source` | the program as a readable document (HTML, PDF, Word or Markdown) |
 | `getScasp` | `sessionModule` | the program as s(CASP) |
 | `getLps` | `le` or `sessionModule` | the program as LPS |

@@ -135,7 +135,7 @@ la même façon.
 | Modèles | `les modèles sont :` ou `les prédicats sont :` | Les formes de phrase du programme (§2). |
 | Constantes | `les constantes sont :` | Des valeurs nommées, une par ligne : `le droit fixe est 5.` (§2.3). |
 | Fonctions | `les fonctions sont :` | Des modèles de la forme `... est *une valeur*`, dont on peut écrire la valeur sans le dernier trou (§2.4). |
-| Bases (cible LPS) | `la base de connaissances <nom> étend <base>, <base>.` | LPS (*Logic Production Systems*) est le système frère, pour les règles sur le temps et le changement. Cette phrase fait entrer les modèles, les lois et les contraintes des bases, sans leur instance (`le_lps_surface.md` §1.1). |
+| Bases (cible LPS) | `la base de connaissances <nom> étend <base>, <base>.` | LPS (*Logic Production System*) est le système frère, pour les règles sur le temps et le changement. Cette phrase fait entrer les modèles, les lois et les contraintes des bases, sans leur instance (`le_lps_surface.md` §1.1). |
 | Dynamique (cible LPS) | `les fluents sont :`, `les événements sont :`, `les actions sont :` | Le raisonnement sur le temps, avec `quand … alors`, `initialement` et `il ne doit pas être vrai que` (`le_lps_surface.md` §3). |
 | Méta | `la langue cible est : prolog.` | La première phrase. Elle fixe aussi la langue du programme. |
 

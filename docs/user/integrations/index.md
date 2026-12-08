@@ -204,7 +204,7 @@ versions of the system it reads or writes.
 An arrow into Logical English is an importer; a double arrow means that an
 exporter also exists. **LE for LPS** is Logical English with
 `the target language is: lps.`: programs that act over time, run in LPS2, the
-editor of the sister system LPS (Logic Production Systems). The systems drawn
+editor of the sister system LPS (Logic Production System). The systems drawn
 next to LE for LPS have their guides in LPS2. Click a system to open its guide.
 
 ```mermaid

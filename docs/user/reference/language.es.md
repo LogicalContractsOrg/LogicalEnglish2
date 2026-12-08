@@ -139,7 +139,7 @@ sistema las frases que lo siguen, y termina con dos puntos `:`.
   `la tasa es 5.` (§2.3).
 - **Funciones:** `las funciones son:`. Da plantillas de la forma `... es *un valor*`,
   cuyo valor puede escribirse sin el último hueco (§2.4).
-- **Bases (destino LPS):** LPS (*Logic Production Systems*) es el sistema hermano para
+- **Bases (destino LPS):** LPS (*Logic Production System*) es el sistema hermano para
   las reglas sobre el tiempo y el cambio.
   `la base de conocimiento <nombre> extiende <base>, <base>.` trae las plantillas, las
   leyes y las restricciones de las bases, sin su instancia (`le_lps_surface.md` §1.1).

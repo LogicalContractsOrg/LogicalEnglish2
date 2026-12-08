@@ -9,7 +9,7 @@ information about a person who can be identified, for example an email address.
 The two sites are:
 
 - `le2.logicalcontracts.com`, the Logical English editor, and
-- `lps2.logicalcontracts.com`, the Logic Production Systems (LPS) editor.
+- `lps2.logicalcontracts.com`, the Logic Production System (LPS) editor.
 
 ## Who is responsible
 
