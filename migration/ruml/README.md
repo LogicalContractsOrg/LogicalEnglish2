@@ -40,6 +40,12 @@ It uses the shared migration machinery of LE2 (`le_writer.pl`,
   are read from there.
 - For the second opinion only: `pnpm` (through `npx`), to build
   `ruml-tooling`.
+- On a server with accounts (lpsPlus beside the checkout, the hosted
+  service), the importer and the evaluator are registered only for a
+  signed-in session (`le_importers.pl`, `adapter/2`, capability
+  `converters`). An anonymous `evaluateForeign` then gets "No evaluator ruml
+  on this server."; start the server with `LPS_PLUS_DIR=none` to try it
+  without accounts.
 
 ## Files
 

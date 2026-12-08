@@ -2,20 +2,14 @@
 
 *Kind: migration guide · Audience: authors of RUML rulemaps and developers of RUML parsers and evaluators · Status: current (checked 2026-12-08)*
 
-This guide is for readers who know RUML 1.0.0, the Rulemapping Logic Format
-published by Law as Code Institut GmbH, Berlin, with its rulemaps, operators,
-capabilities and result format, and who want to read, run or check a rulemap
-in Logical English (LE). The RUML translator reads a rulemap (`.ruml`, with
-its `.ruml-ext` additions, or a `.rumlc` container) and writes an LE program,
-the rulemap's *twin*, in which each node is a sentence about one case, each
-operator is a set of rules, and each data point is a fact that a scenario
-states. The other direction also exists: an exporter writes an LE program as
-a rulemap, and LE can act as a RUML evaluator that writes a `.ruml-result`
-file in either evaluation mode. `ruml:actions`, the JSONata functions for
-texts and dates, and the `decisionMode` values `agreement` and `majority` are
-not translated (see [What is not translated](#what-is-not-translated)). The
-words *twin*, *ledger*, *residue block* and *pending answer* are defined in
-[the ideas you will meet](index.md#the-ideas-you-will-meet).
+This guide is for readers who know RUML 1.0.0, the Rulemapping Logic Format,
+and want to run or check a rulemap in Logical English (LE): the translator
+writes each rulemap as an LE program, its *twin*, writes an LE program back
+as a rulemap, and lets LE act as a RUML evaluator that writes a
+`.ruml-result`. The words *twin*, *ledger*, *residue block* and *pending
+answer* are defined in [the ideas you will meet](index.md#the-ideas-you-will-meet);
+what the translator leaves out is listed in
+[What is not translated](#what-is-not-translated).
 
 ## Contents
 
@@ -41,14 +35,14 @@ words *twin*, *ledger*, *residue block* and *pending answer* are defined in
 | Evaluator | the operation `evaluateForeign` of the LE server: a rulemap and a case in, a `.ruml-result` out, in the `complete` or the `optimized` mode |
 | Needs | Node.js on the server, for the expected answers of the generated cases (without it a twin opens with no scenarios) |
 | Checked against | RUML's 90 validation tests and 103 evaluation tests (release 1.0.0); on generated cases, a reference evaluator written for this translator from the specification, which evaluates expressions with the `jsonata` library 2.2.0 |
-| Result | all 3,508 expected answers of the 80 published twins reproduced; 12 more pending in one twin. Details in [How the translation was checked](#how-the-translation-was-checked) |
+| Result | all 3,508 expected answers of the 80 published twins reproduced; 12 more pending in one twin (see [How the translation was checked](#how-the-translation-was-checked)) |
 | Twins | `examples/migration/ruml/`: `spec/` (52 examples of the specification), `tests/` (28 fixtures of the conformance tests) |
 | Licence of the twins | Apache-2.0, as the originals (Copyright 2026 Rulemapping Group GmbH) |
 
 ## A small example
 
 The example `age-check.ruml` of chapter 5.1 of the specification has one data
-point, `dp_age`, and one node, a leaf with a `ruml:query` capability and a
+point, `dp_age`, and one leaf with a `ruml:query` capability and a
 `ruml:actions` capability. This is the whole file:
 
 <!-- from: examples/migration/ruml/spec/5_1_age_check/sources/age-check.ruml -->
@@ -171,27 +165,15 @@ query not_node_1 is:
     it is not the case that Antragsteller volljährig holds for case 1.
 ```
 
-What the translator made of each part:
-
-1. The data point became a *template*, an LE sentence pattern with typed
-   places, named after the data point's `name` and marked `; scenario
-   element`: only a scenario states its sentences. The type `integer` became
-   `*a number*`.
-2. The leaf became a sentence about a case, whose words are the node's
-   label. Its first rule is the expression `dp_age >= 18`. Its second rule
-   covers the case in which JSONata gives no result because `dp_age` has no
-   value: the leaf then holds only on an assumption, the *unknown* `would
-   hold`, which is how the twin says `undefined` (see [`true`, `false` and
-   `undefined`](#true-false-and-undefined)).
-3. Each node has two queries, `node_1` for the node's sentence and
-   `not_node_1` for its negation. Each generated case is a *scenario*: the
-   facts of one case and the answers the reference evaluator expects. An
-   expected answer `and any unknowns` accepts an answer that rests on an
-   unknown.
-4. `ruml:actions` has no counterpart: the ledger lists the capability as
-   residue, and the rest of the twin is unaffected. The metadata became the
-   comment at the top of the twin, and `the text of the_rulemap` points at
-   the original, which **File ▸ Show the Original…** opens.
+The data point became a *template*, an LE sentence pattern with typed places,
+marked `; scenario element` because only a scenario states its sentences. The
+leaf's second rule covers the case in which `dp_age >= 18` has no result: the
+leaf then holds only on an *unknown*, the assumed sentence `… would hold for
+the case`, which is how the twin writes `undefined`. Each node has two
+queries, `node_1` for its sentence and `not_node_1` for the negation, and the
+pair gives the node's status (see [`true`, `false` and
+`undefined`](#true-false-and-undefined)). `ruml:actions` has no counterpart
+in the twin; the ledger lists it as residue.
 
 Run the query `node_1` on the scenario `generated_2`, in which the age is
 missing, and the answer is *Antragsteller volljährig holds for case 1* with
@@ -204,10 +186,10 @@ Antragsteller volljährig holds for case 1
     Antragsteller volljährig would hold for case 1          (unknown)
 ```
 
-The query `not_node_1` on the same scenario also has an answer resting on the
+The query `not_node_1` on the same scenario also has an answer, resting on the
 same unknown, so the node is `undefined`, as the reference evaluator expects.
-On `generated_1` the answer to `node_1` has no unknown, and its explanation
-cites the case:
+On `generated_1` the answer to `node_1` has no unknown, `not_node_1` has no
+answer, and the explanation cites the case:
 
 ```
 Antragsteller volljährig holds for case 1
@@ -219,10 +201,9 @@ Antragsteller volljährig holds for case 1
 
 To open the example, follow
 [this link](https://le2.logicalcontracts.com/editor/index.html?example=migration/ruml/spec/5_1_age_check/5_1_age_check)
-and go to step 4. Opening a published twin runs no translator, so it needs no
-sign-in. To open a rulemap of your own, you need the translator: on the
-hosted service the translators are available to every signed-in visitor (see
-[the sign-in](index.md#the-ideas-you-will-meet)).
+and go to step 4. Opening a published twin needs no sign-in. To open a
+rulemap of your own on the hosted service, sign in first: the translators are
+available to every signed-in visitor.
 
 1. Select **File ▸ Open…** (or **File ▸ Import from Another System…**).
 2. Choose the `.ruml` file, the `.rumlc` container, or a zip file with the
@@ -232,45 +213,56 @@ hosted service the translators are available to every signed-in visitor (see
    generated cases, answered by an evaluator written from the RUML
    specification: 8 pass, 0 fail, 0 errors."
 4. In the **Scenario** and **Query** pickers above the program, choose a
-   scenario and a query (see [the editor guide](../guide/editor.md)), and
-   click **Query**.
-5. Click an answer to open its explanation.
+   scenario and the query `node_1` (see [the editor guide](../guide/editor.md)),
+   and click **Query**. Then run `not_node_1` on the same scenario.
+5. Read the status from the two answers, as in the table of
+   [`true`, `false` and `undefined`](#true-false-and-undefined). Click an
+   answer to open its explanation.
 6. Select **File ▸ Show the Ledger…** to see what each node, data point and
    capability became, and **File ▸ Show the Original…** to see the rulemap
    and its texts.
 
-To check the example on your own installation, run from the root of the LE2
-checkout:
+To run all the expected answers of the example on your own installation, run
+from the root of the LE2 checkout:
 
 ```sh
 swipl -g "use_module(le_kbs), runTestsFor('examples/migration/ruml/spec/5_1_age_check/5_1_age_check.le', R), print_test_result(R), halt."
 ```
 
-It reports 8 passes, one for each query in each of the four scenarios.
+It reports 8 passes, one for each query in each of the four scenarios. To
+compare a node's status with RUML's own result format, use the evaluator
+([Logical English as a RUML evaluator](#logical-english-as-a-ruml-evaluator)).
 
 ## How RUML maps to Logical English
 
-The table follows the chapters of the specification. Every node is a
-sentence with one place, the case: `<label> holds for *a case*`. The case of
-every scenario is `case 1`.
+The table follows the chapters of the specification. The translator's own
+conventions, where the specification leaves the reading open or LE has no
+direct equivalent, are explained under
+[Differences in meaning](#differences-in-meaning).
 
 | RUML | Logical English | Note |
 |---|---|---|
-| node (3.5) | a template `<label> holds for *a case*`, and a query for the node and one for its negation | the root's queries are `node_1` and `not_node_1` |
+| node (3.5) | a template `<label> holds for *a case*`; queries `node_<key>` and `not_node_<key>` | the case of every scenario is `case 1` |
 | `AND` (3.6.1) | one rule whose conditions are the children's sentences | |
-| `OR`, `XOR` (3.6.2, 3.6.3) | one rule per child | `XOR` evaluates as `OR` in the `complete` mode (3.6.3); neither the specification nor the twin checks that only one child is true |
-| `NOT_AND` | a second sentence, `the conditions of <label> are met for *a case*`, with the rule of `AND`, and the rule `<label> holds for a case if it is not the case that the conditions of <label> are met for the case` | see [the negated operators](#the-negated-operators) |
-| `NOT_OR`, `NOT_XOR` | the same, with the second sentence `one of the conditions of <label> is met for *a case*` and the rules of `OR` | |
-| `DELEGATED` with `ruml:expression` (3.6.4, 4.14) | rules whose conditions are the expression; `$count($children[status = "true"])` counts the sentences `child *a number* of <label> counts for *a case*` | see [DELEGATED](#delegated) |
-| operator `undefined` (3.6.5), a draft | not translated: a residue block | |
-| data point (4.7), of type `number`, `integer`, `currency`, `percentage` or `count` | `the <name> of *a case* is *a number*; scenario element` | `boolean` is `*a truth value*`, `date` `*a date*`, `datetime` `*a date and time*`, `duration` `*a duration*`, any other type `*a text*`; `unit`, `format` and `validation` are kept as a note in the ledger, not enforced |
-| data point read by no expression | no template | the ledger marks it *approximated* |
-| set of data points (4.7) | a relation between the case and each member, `*a case* has <name> *a <set>*`, and a sentence for each field of the member | |
-| computed data point (`binding.type: computed`) | a rule that calculates the value | |
-| `ruml:query` (4.8) | a rule whose conditions are the JSONata expression | and a second rule for no result: see [`true`, `false` and `undefined`](#true-false-and-undefined) |
-| leaf with no `decision` capability | a person's answer, a fact of the case: `the answer to <label> for case 1 is true` (or `false`) | `undefined` until a scenario states the answer |
-| `ruml:ai-query` (4.9) | a *judged* sentence, `<label> is judged to hold for *a case*`, which a person decides | LE asks no AI model; until a scenario states the judgment, the answer rests on it as an unknown |
-| several `decision` capabilities, `decisionMode: fallback` (4.3) | one rule per capability, each applying where the earlier ones give no result | `agreement` and `majority`: see [What is not translated](#what-is-not-translated) |
+| `OR`, `XOR` (3.6.2, 3.6.3) | one rule per child | `XOR` evaluates as `OR` in the `complete` mode |
+| `NOT_AND` | the rule of `AND` for a second sentence, `the conditions of <label> are met for *a case*`, and `<label> holds for a case if it is not the case that the conditions of <label> are met for the case` | see [The negated operators](#the-negated-operators) |
+| `NOT_OR`, `NOT_XOR` | the same, with the rules of `OR` and the second sentence `one of the conditions of <label> is met for *a case*` | |
+| `DELEGATED` with `ruml:expression` (3.6.4, 4.14) | rules whose conditions are the expression, read on the children's sentences | see [DELEGATED](#delegated) |
+| operator `undefined` (3.6.5), in a draft | not translated | |
+| data point (4.7) of type `number`, `integer`, `currency`, `percentage`, `count` | `the <name> of *a case* is *a number*; scenario element` | |
+| … of type `boolean` | `… is *a truth value*` | |
+| … of type `date`, `datetime`, `duration` | `… is *a date*`, `*a date and time*`, `*a duration*` | |
+| … of type `string`, `enum`, `time` and the other specialised types (`email`, `iban`, `location`, …) | `… is *a text*` | an `enum`'s `options` are not checked |
+| … of type `object`, whose `set` names a set type in `sets` (4.7.4) | a relation between the case and each instance, `*a case* has <name> *a <set>*`, and a sentence for each field of the set type | `cardinality` with `max` > 1 gives several instances |
+| binding `input` or `external` (4.7.2) | the data point's sentence, stated by a scenario | |
+| binding `computed` | a rule that calculates the value | |
+| `unit`, `format`, `validation`, `sensitive` | a note in the ledger | not checked |
+| data point that no expression reads | no template | the ledger marks it *approximated* |
+| `ruml:query` (4.8) | a rule whose conditions are the JSONata expression, and a second rule for no result | |
+| leaf with no `decision` capability | the leaf holds if a scenario states `the answer to <label> for case 1 is true` | see [Differences in meaning](#differences-in-meaning) |
+| `ruml:ai-query` (4.9) | a *judged* sentence, `<label> is judged to hold for *a case*` | see [Differences in meaning](#differences-in-meaning) |
+| `decisionMode: fallback` (4.3) | one rule per capability, each applying where the earlier ones are `undefined` | see [Several decision capabilities](#several-decision-capabilities) |
+| `decisionMode` `agreement`, `majority` | not translated | |
 | `ruml:actions` (4.10) | none | the ledger lists it as residue |
 | `ruml:context` (4.11) | none | the ledger lists each context material, *approximated*: listed, not reasoned with |
 | `ruml:text-reference` (4.12) | a document of the twin under `sources/`, as plain text, and a law in Akoma Ntoso also as XML | the text that a node *represents* becomes the provenance of the node's rule |
@@ -279,42 +271,40 @@ every scenario is `case 1`.
 | `ruml:tree-include` (4.16) | a leaf that is `undefined` | the included rulemap is not available, as 4.16 provides |
 | metadata (3.3) | a comment at the top of the twin; the file itself under `sources/` | |
 
-### Labels
-
-A label keeps its words, in its own language and case. Signs that a template
-cannot hold are dropped (brackets, quotation marks, punctuation); `>`, `<`,
-`=` and `%` become words (`more than`, …). A word in capitals is written in
-lower case (`EUR` becomes `eur`), because LE reads a word in capitals as a
-variable. The articles *a* and *an* are dropped, and a word that LE reserves
-(`if`, `unless`, `otherwise`, `expects`) or the word *is* is joined to the
-next word with an underscore. When two nodes have the same label, the second
-sentence ends with `node <key>`.
-
 ### `true`, `false` and `undefined`
 
 LE has no third truth value. The twin represents RUML's three statuses with
-two queries, one for the node's sentence and one for its negation, and with
-*unknowns*: sentences of a template marked `; unknown` that an answer may
-assume, and that it then lists
+the two queries of each node and with *unknowns*, sentences of a template
+marked `; unknown` that an answer may assume, and that it then lists
 ([language reference §2.1.4](../reference/language.md#214--assumable)).
 
-| RUML status | The twin |
-|---|---|
-| `true` | the node's sentence is proved with no unknown; its negation is not |
-| `false` | the node's sentence is not proved; its negation is |
-| `undefined` | the sentence and its negation are both proved, each only with unknowns |
+| RUML status | `node_<key>` | `not_node_<key>` |
+|---|---|---|
+| `true` | an answer | no answer |
+| `false` | no answer | an answer, with no unknown |
+| `undefined` | an answer resting on an unknown | an answer resting on an unknown |
 
-The unknowns of an `undefined` answer name the leaves that lack a value. A
-leaf whose expression can give no result has a second rule for that
-situation, as in the example above; an operator then carries `undefined` up
-the tree as chapter 3.6 prescribes for the `complete` mode.
+The negation query is what separates `true` from `undefined`. A node can be
+`true` and still have, beside its answer with no unknown, a second answer
+that rests on an unknown (an `OR` with one `true` child and one `undefined`
+child, for example). An answer proved with no unknown makes the negation
+fail, so `not_node_<key>` has no answer. This is why the expectation of the
+node's query in a `true` case ends with `and any unknowns`, and the
+expectation of the negation is the empty list.
+
+`it is not the case that S` behaves the same way. If `S` is proved with no
+unknown, the negation fails; if `S` is not proved, the negation holds; if `S`
+is proved only with unknowns, the negation holds too, resting on the same
+unknowns. So `undefined` passes through a negation unchanged, and true and
+false are swapped, as 3.6.1 prescribes for the negated operators.
 
 ### The negated operators
 
 Each negated operator gets a second sentence that collects its children, and
 the node is its negation. The fixture
 `evaluation-not-or-three-queried-children.ruml` of the conformance tests has
-a root with the operator `NOT_OR` over three leaves:
+a root with the operator `NOT_OR` over three leaves, each of which reads
+`$lookup({'yes': true, 'no': false}, dp_answer_<n>)`:
 
 ```jsonc
 "1": {
@@ -340,15 +330,33 @@ root holds for a case if
     it is not the case that one of the conditions of root is met for the case.
 ```
 
+In the test `operator-not-or--complete--no-unknown-no` the answers are `no`,
+`unknown` and `no`, and RUML's expected status of the root is `undefined`.
+The query `node_1` answers *root holds for case 1* with this explanation:
+
+```
+root holds for case 1
+    it is not the case that one of the conditions of root is met for case 1
+        one of the conditions of root is met for case 1
+            Two holds for case 1
+                it is not the case that the Answer 2 of case 1 is yes
+                it is not the case that the Answer 2 of case 1 is no
+                Two would hold for case 1          (unknown)
+```
+
+`not_node_1` answers with the same unknown, so the root is `undefined`. With
+`no`, `no`, `no` the second sentence is not proved, the root is `true`, and
+`not_node_1` has no answer.
+
 ### DELEGATED
 
-A combiner's expression becomes the conditions of the node's rule. Chapter
-3.6.4 requires a combiner to give `undefined`, without running, as soon as a
-child is `undefined`; the twin does so with a third sentence, `<label> is
-decided for *a case*`, which holds where every child has a status from the
-data alone. In the specification's example `haertefall.ruml` (4.14), the node
-*Härtefall liegt vor* has the operator `DELEGATED` and the expression
-`$count($children[status = "true"]) >= 2` over three leaves:
+A combiner's expression becomes the conditions of the node's rule. To give
+`undefined` as soon as a child is `undefined` (3.6.4), the twin adds a third
+sentence, `<label> is decided for *a case*`, which holds where every child
+has a status from the data alone. In the specification's example
+`haertefall.ruml` (4.14), the node *Härtefall liegt vor* has the operator
+`DELEGATED` and the expression `$count($children[status = "true"]) >= 2` over
+three leaves:
 
 <!-- from: examples/migration/ruml/spec/4_14_haertefall/4_14_haertefall.le lines 47-70 -->
 ```le
@@ -378,38 +386,83 @@ Härtefall liegt vor is decided for a case if
     and Alleinlebend is decided for the case.
 ```
 
-The combiner's `description` became the comment before the rule. The leaf
-*Alleinlebend*, whose expression is `dp_alleinlebend = true`, is decided in
-every case, because that comparison is never without a result (see
-[Differences in meaning](#differences-in-meaning)).
+The combiner's `description` became the comment before the rule. The forms
+of `$children` that the published examples use are read as follows:
+
+| In the expression | In the twin | Example (`examples/migration/ruml/spec/`) |
+|---|---|---|
+| `$count($children[status = "true"])` | the count of the sentences `child *a number* of <label> counts for *a case*`, one rule per child: the child holds | `4_14_haertefall` |
+| `$count($children[status = 'false'])` | the same count, one rule per child: `it is not the case that` the child holds | `3_6_at_most_one_missing` |
+| `$count($children)` | the number of children, a constant | `3_6_majority_of_children` |
+| `$children[i].status = 'true'` (or `'false'`) | the sentence of child *i* (or its negation) as a condition | `3_6_subsidiarity` |
+
+### Several decision capabilities
+
+With `decisionMode: fallback`, each capability after the first applies only
+where the earlier ones give `undefined`, and the `would hold` rule comes once,
+after the last. In the specification's example `node-capabilities.ruml`
+(4.3), the leaf *Antragsteller volljährig* has a `ruml:query` (`dp_age >=
+18`) and then a `ruml:ai-query`:
+
+<!-- from: examples/migration/ruml/spec/4_3_node_capabilities/4_3_node_capabilities.le lines 47-53 -->
+```le
+Antragsteller volljährig holds for a case if
+    the Alter of the case is a number N
+    and N >= 18.
+
+Antragsteller volljährig holds for a case if
+    it is not the case that the Alter of the case is a number
+    and Antragsteller volljährig is judged to hold for the case.
+```
+
+The judged sentence takes over exactly where the query has no result. A
+judgment that no scenario states is an unknown of the answer, so the leaf is
+`undefined` until a person decides it.
 
 ## Differences in meaning
 
-- **A missing value under `=`, `!=`, `in`, `and`, `or`.** JSONata gives no
-  result for `<`, `<=`, `>` and `>=` when an operand is missing, but `false`
-  for `=` and `!=`, and `in`, `and` and `or` also give a result. Chapter 4.8
-  makes the expression's result the node's status, so the twin reads
-  `dp_wohnsitz = true` with no `dp_wohnsitz` as `false`, not `undefined`.
-  Chapter 5.0 lists missing data as a typical cause of `undefined`, and
-  another evaluator reads such a node as `undefined`; no conformance test
-  decides the question.
-- **Evaluation mode.** The twin gives the statuses of the `complete` mode.
-  The `optimized` mode, in which `AND` and `XOR` stop at the first child that
-  decides them and mark the rest `ignored`, is available only from the
-  evaluator (see [Logical English as a RUML evaluator](#logical-english-as-a-ruml-evaluator)).
-  The two modes can give different statuses: an `AND` whose first child is
-  `undefined` is `undefined` in the `optimized` mode even when a later child
-  is `false`.
-- **Recursive nodes** (6.4). Every round of a recursion in RUML 1.0 sees the
-  same data, so the twin answers as an evaluator does at its depth limit: an
-  exit that holds decides the node, and otherwise the node is `undefined`.
-  The ledger marks such a node *approximated*.
+- **A missing value under `=`: an open question.** JSONata gives no result
+  for `<`, `<=`, `>` and `>=` when an operand is missing, but `false` for
+  `=` and `!=`; `in`, `and` and `or` also give a result. Chapter 4.8 says
+  that a data point without a value has no entry in the input document and
+  that the expression's result is the node's status, so the twin reads
+  `dp_wohnsitz = true` with no `dp_wohnsitz` as `false`. Chapter 5.0 lists
+  missing data as a typical cause of `undefined`, and 3.6.4 notes that
+  JSONata "would otherwise count such a child as not fulfilled". Another
+  evaluator reads such a node as `undefined` (35 of 562 evaluations differ,
+  see [How the translation was checked](#how-the-translation-was-checked)).
+  No conformance test decides the question, and it has not yet been put to
+  the publisher.
+- **A leaf with no `decision` capability.** The specification gives such a
+  leaf no rule; an evaluator reports it `undefined` (5.0, "capability without
+  result"), and the test runner of Appendix A sets its status from outside.
+  The twin follows Appendix A: the status is a fact of the case, `the answer
+  to <label> for case 1 is true` (or `false`), and the leaf is `undefined`
+  until a scenario states it.
+- **`ruml:ai-query`.** In 4.9 a model decides the leaf from its `prompt`. LE
+  calls no model: the leaf becomes a judged sentence that a person states in
+  a scenario, and until then it is `undefined`. The `model`, `prompt` and
+  `effort` stay in the original.
+- **Labels are rewritten.** A label becomes the words of a template, and
+  some of its text changes: signs that a template cannot hold go (brackets,
+  quotation marks, punctuation); `>`, `<`, `=` and `%` become words (`Income
+  > 30,000 EUR?` becomes `Income more than 30000 eur`); a word in capitals is
+  written in lower case, because LE reads it as a variable; the articles *a*
+  and *an* go; a word that LE reserves, and *is*, is joined to the next word
+  with an underscore. When two nodes have the same label, the second
+  sentence ends with `node <key>`. A data point's `name` is set inside the
+  English frame `the … of *a case* is …`, which gives mixed sentences such
+  as `the Alter des Antragstellers of case 1 is 18`. The ledger keeps each
+  original label.
+- **Evaluation mode.** The twin gives the statuses of the `complete` mode;
+  the `optimized` mode is the evaluator's.
+- **Recursive nodes** (6.4). Every round of a recursion sees the same data
+  in RUML 1.0, so the twin answers as an evaluator does at its depth limit:
+  an exit that holds decides the node, and otherwise the node is
+  `undefined`. The ledger marks such a node *approximated*.
 - **Values of the wrong type.** JSONata gives no result for the text
-  `"60000"` compared with the number `50000`, so RUML's status is
-  `undefined`. A twin's data point has one type, so a scenario cannot state
-  such a value, and this situation is not tested.
-- **Data point constraints.** `validation` bounds, `unit` and `format` are
-  recorded in the ledger and not checked.
+  `"60000"` compared with the number `50000`. A twin's data point has one
+  type, so a scenario cannot state such a value.
 
 <a id="what-is-not-supported-yet"></a>
 
@@ -418,16 +471,15 @@ every case, because that comparison is never without a result (see
 The translator leaves the following, and the ledger gives the reason for
 each:
 
-- `ruml:actions`: listed in the ledger as residue; actions are reactions,
-  not rules, and nothing in the twin replaces them.
+- `ruml:actions`: actions are reactions, not rules, and nothing in the twin
+  replaces them.
 - A JSONata construct other than comparisons, `=`, `!=`, `in`, `and`, `or`,
   `$not`, `$boolean`, `$exists`, `$lookup` of a literal object, the
   conditional `? :`, arithmetic, `$abs`, `$floor`, `$ceil`, `$sqrt`,
   `$round`, `$power`, and `$count`, `$sum`, `$min`, `$max` and `$average`
   over `$children` or a set. The functions for texts and dates (`$substring`,
   `$toMillis` and others), `$now` and `$random` are among those left.
-- `decisionMode` `agreement` and `majority` over several `decision`
-  capabilities.
+- `decisionMode` `agreement` and `majority`.
 - The operator `undefined` of a draft, and a decision capability or a
   combiner that RUML does not define.
 
@@ -435,7 +487,7 @@ A node that uses one of these is kept as a residue block, and the twin's
 rule for the node makes it `undefined`, which is what an evaluator answers
 for what it cannot evaluate. An expected answer that depends on the node
 stays in its scenario as a pending answer. Translate the block by hand, or
-with the Contract Assistant; the rest of the twin stays as it is.
+with the Contract Assistant.
 
 The reader also has limits. **File ▸ Open…** applies the reader's own checks
 of chapter 8 and not the JSON Schemas, so it can open a file that only a
@@ -450,10 +502,9 @@ refused for that reason.
 
 ## Back to RUML
 
-**File ▸ Export to Another System… ▸ RUML** writes the program of the front
-tab (the program in the editor's active tab) as one rulemap. The root is the
-first query of the program whose goal is one sentence about one thing; the
-case is that thing.
+**File ▸ Export to Another System… ▸ RUML** writes the program in the
+editor's active tab as one rulemap. The root is the first query of the
+program whose goal is one sentence about one thing; the case is that thing.
 
 | Logical English | RUML |
 |---|---|
@@ -463,7 +514,7 @@ case is that thing.
 | conditions on values | one `ruml:query` expression in JSONata; next to sentences, a leaf of its own |
 | a value that a scenario states (`the age of *a case* is *a number*`) | a data point |
 | a sentence about the case that scenarios state | a `boolean` data point and a leaf `dp_<name> = true` |
-| a judged or assumable sentence | a leaf with no `decision` capability, which a person decides |
+| a judged or assumable sentence | a leaf with no `decision` capability |
 | a value that rules calculate | a computed data point |
 | a count over `child … counts for` in a twin | `DELEGATED` with `ruml:expression` |
 | a scenario | a `ruml:context` entry of the category `example`, with the values it states (at most 12) |
@@ -500,51 +551,75 @@ program, when the program has a sentence about two or more things
 (`*a person* is a parent of *a person*`), recursive rules, a sum, count or
 minimum over things that rules find (other than a twin's count of children),
 integrity constraints, or is a program of Logical English for LPS, the
-variant for programs that act over time. These are limits of the export, not
-always of RUML.
+variant for programs that act over time.
 
 ## Logical English as a RUML evaluator
 
 The operation `evaluateForeign` of the LE server (see
 [the web API](../api/web-api.md)) reads a rulemap and the values of a case,
-evaluates every node with the twin, and replies with a RUML result file. On
-the hosted service the request carries the `token` of a signed-in session
-([the token](../api/web-api.md#the-token)).
+evaluates every node with the twin, and replies with `result`, a RUML result
+document, and `fileName`. On your own installation, with the server
+started on port 3050 (`swipl -g "use_module(classic_web_api), start_api_server(3050)"`),
+this command evaluates the example for an age of 25, the case of the specification's own
+`age-check.ruml-result`:
 
-```json
-{ "operation": "evaluateForeign", "token": "...",
-  "evaluator": "ruml", "name": "age-check.ruml", "text": "<the rulemap>",
-  "data": {},
-  "options": { "mode": "complete" } }
+```sh
+cd examples/migration/ruml/spec/5_1_age_check/sources
+python3 -c 'import json; print(json.dumps({"operation": "evaluateForeign", "token": "myToken123",
+  "evaluator": "ruml", "name": "age-check.ruml", "text": open("age-check.ruml").read(),
+  "data": {"dp_age": 25}, "options": {"mode": "complete"}}))' |
+curl -s -X POST http://localhost:3050/leapi -H 'Content-Type: application/json' --data-binary @-
 ```
 
-The reply holds `result`, the `.ruml-result` document, and `fileName`. For
-this request, with no age given, the result for node 1 is:
+The `result` of the reply (identifiers and times vary):
 
 ```json
-"1": {
-  "capabilities": [
-    { "id": "ruml:query",
-      "payload": {"expression": "dp_age >= 18", "inputs": {}, "result": "undefined"} }
-  ],
-  "lexId": "1",
-  "reason": {
-    "message": "Antragsteller volljährig has no result: no value for Alter des Antragstellers (dp_age)",
-    "type": "default"
+{
+  "$format": "RUML-Result",
+  "$specVersion": "1.0",
+  "evaluation": {
+    "capabilities": [ {"id": "ruml:datapoints"}, {"id": "ruml:query"}, {"id": "ruml:actions"} ],
+    "id": "6222707c-0fa6-43ee-a831-6fbe9bf135ec",
+    "mode": "complete",
+    "results": {
+      "1": {
+        "capabilities": [
+          { "id": "ruml:query",
+            "payload": {"expression": "dp_age >= 18", "inputs": {"dp_age": 25}, "result": "true"} }
+        ],
+        "evaluatedAt": "2026-12-08T01:46:22+00:00",
+        "lexId": "1",
+        "reason": "true: dp_age >= 18 (dp_age = 25)",
+        "status": "true"
+      }
+    },
+    "startTimestamp": "2026-12-08T01:46:22+00:00",
+    "timestamp": "2026-12-08T01:46:22+00:00",
+    "toolId": "logical-english-ruml",
+    "toolVersion": "1.0.0"
   },
-  "status": "undefined"
+  "rumlReference": {
+    "hash": "sha3-256:f5a173c7033e20714f225dc8ea7fa0bd7d80854df18b4add5dbb59271480592d",
+    "id": "a8990415-0348-4966-b31b-68a20d28ee45"
+  }
 }
 ```
 
-The options are `mode` (`complete`, the default, or `optimized`), `caseId`,
-`maxDepth` (the recursion limit, 500 by default, as in 6.4) and `leaves`, the
-statuses of leaves that no capability decides, by `lexId`:
-`"leaves": {"5": "true", "6": "false"}`. Each node result has a reason: the
-expression and the values it read, the value that is missing, or, for a node
-`ignored` in the `optimized` mode, the node that stopped its parent. The
-reasons are in English. When the rulemap requires a protocol
-(`ruml:protocol`), the result holds it. A leaf that the translator cannot
-translate is `undefined`, with its reason.
+It is valid against `ruml-result.schema.json`, as is the result with no age
+(status `undefined`, reason type `default`, message "Antragsteller
+volljährig has no result: no value for Alter des Antragstellers (dp_age)").
+Compared with the specification's `age-check.ruml-result`, the status, the
+query's payload and the node's `evaluatedAt` are the same in kind; the
+reason is the evaluator's own text, in English, and the result has no
+`ruml:actions` entry, because the evaluator triggers no actions.
+
+The options are `mode` (`complete` or `optimized`), `caseId`, `maxDepth` (500
+by default) and `leaves`, the statuses of leaves that no capability decides,
+by `lexId`: `"leaves": {"5": "true", "6": "false"}`. A node `ignored` in the
+`optimized` mode has as reason the node that stopped its parent. When the
+rulemap requires a protocol (`ruml:protocol`), the result holds it. A server
+with a sign-in, such as the hosted service, evaluates only for a signed-in
+session; to others it replies "No evaluator ruml on this server."
 
 ## How the translation was checked
 
@@ -555,16 +630,15 @@ the translator generates inputs from what the expressions compare (for a
 number compared with N, the values N−1, N and N+1; for a truth value, both;
 each data point missing in turn), and a reference evaluator, written for
 this translator from the specification, gives the expected statuses. It
-evaluates each expression with the `jsonata` library 2.2.0, the version
-that chapter 4.8 names, and itself passes all 103 evaluation tests of RUML
-1.0.0 (55 in the `optimized` mode, 48 in the `complete` mode). Those
-statuses are this reading of the specification, not the publisher's.
+evaluates each expression with the `jsonata` library 2.2.0, the version that
+chapter 4.8 names, and passes all 103 evaluation tests of RUML 1.0.0 (55 in
+the `optimized` mode, 48 in the `complete` mode). Its statuses are this
+reading of the specification, not the publisher's.
 
 Each expected status of a node in a case becomes two expected answers in the
-twin, one for the node's query and one for its negation. The table counts
-expected answers. The twins were built on 24 November 2026, and in the run of
-the example suite of 7 December 2026 (SWI-Prolog 10.1.12) every published
-twin gave every expected answer.
+twin, one for each of the node's two queries; the table counts expected
+answers. In the run of the example suite of 7 December 2026 (SWI-Prolog
+10.1.12) every published twin gave every expected answer.
 
 | Collection | Rulemaps | Expected answers from | Expected answers reproduced |
 |---|---|---|---|
@@ -574,29 +648,17 @@ twin gave every expected answer.
 
 Twelve more expected answers, in the twin of the fixture
 `accept-delegated-nondeterministic-expression.ruml`, are pending: its root
-combiner draws `$random()`, which is not translated, so its answers depend
-on a residue block. They count neither as agreements nor as differences.
+combiner draws `$random()`, which is not translated.
 
-The other checks, all of 24 November 2026:
+| Other check (24 November 2026) | Result |
+|---|---|
+| The reader on RUML's 90 validation tests, by the published JSON Schemas and the reader's checks together | all 90 accepted or rejected as expected |
+| The evaluator on RUML's 103 evaluation tests | all 103 passed; all 103 result files valid against `ruml-result.schema.json` |
+| Back to RUML: the 80 twins exported and evaluated again on their originals' generated cases | all 80 exports valid; 1,575 of 1,575 node statuses the same, in 473 cases |
+| A second evaluator, `ruml-tooling` by TechPrototyper (MIT licence, which its author calls experimental), on the generated cases with data points | agrees on 527 of 562 evaluations; every difference at the root is the missing value under `=` (see [Differences in meaning](#differences-in-meaning)) |
 
-- The reader: of RUML's 90 validation tests, all 90 files were accepted or
-  rejected as each test expects, by the published JSON Schemas and the
-  reader's checks together.
-- The evaluator: all 103 evaluation tests passed through Logical English, and
-  all 103 result files are valid against `ruml-result.schema.json`.
-- Back to RUML: all 80 twins were exported, every file valid against the
-  schema, and evaluated again on the generated cases of their originals. In
-  473 cases, all 1,575 node statuses were the same as the original's. Of
-  LE2's own 288 example programs, 113 were exported and 175 refused with
-  their reasons.
-- A second evaluator, `ruml-tooling` by TechPrototyper (MIT licence, which
-  its author calls experimental), agreed with the reference evaluator on 527
-  of 562 evaluations of the generated cases with data points. Every
-  difference at the root comes from the reading of a missing value under `=`
-  described in [Differences in meaning](#differences-in-meaning).
-
-The translator's README describes the scripts, the reference evaluator and
-how to run them: [`migration/ruml/README.md`](../../../migration/ruml/README.md).
+The translator's README gives the scripts, the reports of each run and how
+to repeat them: [`migration/ruml/README.md`](../../../migration/ruml/README.md).
 
 ## The published twins
 
@@ -623,6 +685,7 @@ the specification is copied.
 - The RUML repository: https://github.com/Law-as-Code-Institute/ruml
 
 RUML is a trademark of Rulemapping Group GmbH, which holds the rights to the
-specification. The translator is an independent work: neither Rulemapping
-Group GmbH nor Law as Code Institut GmbH made or reviewed it, and it does not
-claim conformance in the sense of chapter 1.4 of the specification.
+specification; RUML 1.0.0 was published by Law as Code Institut GmbH,
+Berlin. The translator is an independent work: neither company made or
+reviewed it, and it does not claim conformance in the sense of chapter 1.4
+of the specification.
