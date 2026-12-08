@@ -113,7 +113,7 @@ request without it gets status `403` and `{"error": "Invalid token"}`.
 - If an operation fails unexpectedly, the reply has status `500` with
   `{"error": "Operation failed or internal error"}`. The server writes the cause in
   its log, and sends it to Sentry if error reporting is configured
-  ([docs/dev/telemetry.md](../../dev/telemetry.md)).
+  ([docs/dev/telemetry.md](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/dev/telemetry.md)).
 - If a request names an `operation` that the server does not know, the reply is
   `{"error": "Unknown operation"}`.
 
@@ -781,7 +781,7 @@ nodes and edges, in Cytoscape's element format. A node's `data` contains `id`, `
 (`template`, `rule`, `fact`, `scenario` or `query`), `label` and
 `source: {start, end}`; a template also has `functor` and `arity`, and a fact in a
 scenario `parent`. An edge's `data` contains `id`, `source`, `target` and `type`
-(`uses`, `scopes`, …). See [docs/dev/graph.md](../../dev/graph.md). If the session does not exist, the
+(`uses`, `scopes`, …). See [docs/dev/graph.md](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/dev/graph.md). If the session does not exist, the
 reply is `{ "error": "No KB loaded" }`.
 
 ### `testReport` — Run the program's tests
@@ -1014,7 +1014,7 @@ uses this operation.
 ### `assistant_command` — Start an LE Assistant job
 
 The server starts the LE Assistant on the program
-([docs/dev/assistant.md](../../dev/assistant.md)) as a background job, whose progress
+([docs/dev/assistant.md](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/dev/assistant.md)) as a background job, whose progress
 the client polls with `assistant_status`.
 
 **Request**
@@ -1213,10 +1213,10 @@ the nodes from 1, so `"2.1"` is the first child of the second root.
 | `GET /build_info` | `{ "build_info": "<first line of build_info.txt>" }`, or `"unknown build"` |
 | `GET,POST /login`, `GET /logout` | sign in and sign out. You can sign in with Google or GitHub (the buttons go to `/auth/google` and `/auth/github`), or with the form fields `email`, `password` and `return`. The cookie `lc_session` records who signed in. The LPS server of the same domain uses the same cookie |
 | `GET /whoami` | `{ "loggedIn": true, "email": "…", "provider": "google", "licenses": [{ "id", "title", "expires" }], "capabilities": [ … ] }` or `{ "loggedIn": false, "email": null, "licenses": [], "capabilities": [] }` |
-| `WS /dap` | the WebSocket on which the debugger speaks the Debug Adapter Protocol ([docs/dev/debugger.md](../../dev/debugger.md)) |
+| `WS /dap` | the WebSocket on which the debugger speaks the Debug Adapter Protocol ([docs/dev/debugger.md](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/dev/debugger.md)) |
 | `POST /mcp` | the Model Context Protocol endpoint ([mcp.md](mcp.md)) |
 | `GET /list_examples`, `POST /query`, `POST /verify`, `POST /example_details` | four of the MCP tools as REST endpoints ([mcp.md](mcp.md#rest-endpoints)) |
-| `GET /telemetry.js`, `GET /telemetry_test` | the usage-reporting script, and a page that checks that it works ([docs/dev/telemetry.md](../../dev/telemetry.md)) |
+| `GET /telemetry.js`, `GET /telemetry_test` | the usage-reporting script, and a page that checks that it works ([docs/dev/telemetry.md](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/dev/telemetry.md)) |
 | `POST /test_services/<name>` | stand-ins for external services that always give the same answer, for tests (`le_services.pl`) |
 | `/web_extras/…` | the other web applications: the Contract Assistant, the executive page and the documentation viewer |
 

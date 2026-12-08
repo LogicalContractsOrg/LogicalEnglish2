@@ -641,4 +641,4 @@ full stop. The lines of a list end with commas.
 
 For how the server reads and checks a view, the operations that the parts of the
 screen use, and how the sentences compare with the original proposal, see
-[LE Views: how they work](../../dev/views.md).
+[LE Views: how they work](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/dev/views.md).

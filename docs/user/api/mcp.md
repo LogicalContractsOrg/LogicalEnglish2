@@ -125,7 +125,7 @@ reached through `npx mcp-remote http://127.0.0.1:3050/mcp?job=<job id>`. The `jo
 parameter (or an `X-LE-Job` header) says which job each checked program
 belongs to, so that the assistant can return the last program that passed the check even
 when the agent's edits to the files did not arrive
-([docs/dev/assistant.md](../../dev/assistant.md)).
+([docs/dev/assistant.md](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/dev/assistant.md)).
 
 ### ChatGPT actions
 

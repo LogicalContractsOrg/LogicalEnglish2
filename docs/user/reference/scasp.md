@@ -16,7 +16,7 @@ Logical English 2 can run the **same program** with either of two reasoning engi
 
 This document describes how the s(CASP) support works now and how to use it. For the
 reasons behind the design and the list of work packages, see its companion,
-[`sCASP_plan.md`](../../project/plans/sCASP_plan.md). The engine support is all in
+[`sCASP_plan.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/project/plans/sCASP_plan.md). The engine support is all in
 **`le_scasp.pl`**; the operations that pass a question from the editor to the engine,
 and the answer back, are in `le_api.pl`; the screens are in `editor/`.
 

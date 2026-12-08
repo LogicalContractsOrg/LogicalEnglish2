@@ -339,4 +339,4 @@ December 2026.
 - [Other systems: importing and exporting](index.md)
 - [The web API](../api/web-api.md)
 - For developers: the adapter kit and the mapping file, in
-  [`docs/dev/migration.md`](../../dev/migration.md)
+  [`docs/dev/migration.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/dev/migration.md)
