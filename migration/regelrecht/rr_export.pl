@@ -68,6 +68,7 @@ export_file(LeFile, LawId, OutBase) :-
 export_regelrecht(KB, LawId, Yaml, Feature) :-
     le_writer:kb_to_ir(KB, program(Header, Items)),
     findall(F-T, member(template(F, T, _), Items), Templates),
+    retractall(tmpl_(_, _)), forall(member(F-T, Templates), assertz(tmpl_(F, T))),
     retractall(lang_(_)), ( memberchk(language(L0), Header) -> assertz(lang_(L0)) ; assertz(lang_(en)) ),
     retractall(rr_query_(_)), forall(member(query(_, QG0), Items), assertz(rr_query_(QG0))),
     retractall(prog_states_(_)),
@@ -75,7 +76,7 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     retractall(kind_(_, _)),
     forall(( member(F-_, Templates), template_kind(F, Templates, K) ), assertz(kind_(F, K))),
     retractall(rel_orient_(_, _)),
-    forall(( member(rule(H, B, _), Items), arg(1, H, S), var(S), sub_term(A, B), nonvar(A),
+    forall(( member(rule(H, B, _), Items), compound(H), arg(1, H, S), var(S), sub_term(A, B), nonvar(A),
              aggregate_goal(A, _, Goal, _, _), sub_term(R, Goal), compound(R), R =.. [F, X, _],
              kind_(F, relation), X == S, \+ rel_orient_(F, _) ),
            assertz(rel_orient_(F, first))),
@@ -90,7 +91,7 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     findall(F, ( member(F, Outputs0), ( template_kind(F, Templates, relation) ; member_read(F, Rules) ) ), MemberOuts),
     %  ... unless a rule also reads it about its own subject: then it is an output as well
     findall(F, ( member(F, MemberOuts), \+ template_kind(F, Templates, relation),
-                 member(H-B, Rules), arg(1, H, S), sub_term(G, B), compound(G), functor(G, F, _),
+                 member(H-B, Rules), compound(H), arg(1, H, S), sub_term(G, B), compound(G), functor(G, F, _),
                  arg(1, G, X), X == S ), Both0),
     findall(F, ( member(F, MemberOuts), member(query(_, QG), Items), compound(QG), functor(QG, F, _) ), Asked),
     append(Both0, Asked, Both1), list_to_set(Both1, Both),
@@ -115,6 +116,7 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     step(refusals, refusals(Templates, Rules, Scenarios, Problems)),
     (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
     step(params, maplist(param_entry(Rules, Scenarios, Templates), Inputs, Params)),
+    retractall(ptype_(_, _)), forall(member(param(N, Ty), Params), assertz(ptype_(N, Ty))),
     retractall(output_(_)), forall(member(F, Outputs), assertz(output_(F))),
     retractall(def_(_)), forall(member(N-_, Defs), assertz(def_(N))),
     step(actions, maplist(output_action(Rules), Outputs, Actions1)),
@@ -132,7 +134,7 @@ step(Name, G) :-
     ;   call(G)
     ).
 
-:- thread_local lang_/1, prog_states_/1, rr_query_/1, kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2, rel_orient_/2.
+:- thread_local ptype_/2, tmpl_/2, lang_/1, prog_states_/1, rr_query_/1, kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2, rel_orient_/2.
 
 %   A template about the members of a relation: used on the aggregated thing
 %   of a count or sum, or stated in a scenario about a member.
@@ -148,7 +150,7 @@ member_attribute(F, Rules, Scenarios, Templates) :-
 %   sentences and relations read, through each other: the records' fields.
 member_rule_reads(MOs, Rules, Templates, Concluded, Reads) :-
     mr_closure(MOs, [], Rules, Seen),
-    findall(F, ( member(MO, Seen), member(H-B, Rules), functor(H, MO, _), arg(1, H, Mv),
+    findall(F, ( member(MO, Seen), member(H-B, Rules), functor(H, MO, _), compound(H), arg(1, H, Mv),
                  sub_term(G, B), compound(G), arg(1, G, X), X == Mv,      % about the member only
                  functor(G, F, _), \+ memberchk(F, Concluded), template_kind(F, Templates, K),
                  memberchk(K, [value2, sentence]) ), Reads0),
@@ -201,6 +203,8 @@ template_kind_(F, Templates, value1) :-
     member(F-T, Templates), sub_string(T, 0, _, _, "the "),
     split_string(T, "*", "", Parts), length(Parts, 3),
     sub_string(T, _, _, 0, "*"), sub_string(T, _, _, _, " is *"), !.
+template_kind_(F, Templates, prop) :-                % no place at all: a proposition
+    member(F-T, Templates), \+ sub_string(T, _, _, _, "*"), !.
 template_kind_(F, Templates, value1) :-              % other languages: words, then the value
     \+ lang_(en), member(F-T, Templates), \+ sub_string(T, 0, _, _, "the "),
     split_string(T, "*", "", [First, _, ""]), First \== "", !.
@@ -313,6 +317,7 @@ param_entry(Rules, Scenarios, Templates, F, param(N, Type)) :-
                  nonvar(G), ( G =.. [F, _, V] ; kind(F, value1), G =.. [F, V] ), nonvar(V) ), Vs),
     member(F-T, Templates),
     (   kind(F, relation) -> Type = array
+    ;   kind(F, prop) -> Type = boolean
     ;   kind(F, sentence) -> Type = boolean
     ;   sub_string(T, _, _, _, "*a date*") -> Type = date
     ;   member(V, Vs), V = date(_, _, _) -> Type = date
@@ -330,7 +335,7 @@ output_action(Rules, F, action(N, if(Cases, Default))) :-
     findall(Cs, ( member(H-B, Rules), functor(H, F, _), rule_case(H, B, Cs) ), Css),
     append(Css, Cases0),
     path_tidy(Cases0, [], Cases, Default0),
-    (   kind(F, sentence), Default0 == lit(null) -> Default = lit(false) ; Default = Default0 ).
+    (   ( kind(F, sentence) ; kind(F, prop) ), Default0 == lit(null) -> Default = lit(false) ; Default = Default0 ).
 
 %   path_tidy(+Cases, +Absent, -Cases1, -Default): RegelRecht's type checker
 %   follows the IF's path. A case that tests `$x == null` alone tells the
@@ -390,7 +395,8 @@ tidy_inner(P, C, C1) :- present_tidy(C, P, C1, _).
 
 %   rule_case(+Head, +Body, -Cases): the IF cases of one rule.
 rule_case(H, B, Cases) :-
-    (   H =.. [_, Subj, Val] -> true
+    (   atom(H) -> Subj = '$none', Val = '$sentence'      % a proposition: true when a case holds
+    ;   H =.. [_, Subj, Val] -> true
     ;   H =.. [F, X], kind(F, sentence) -> Subj = X, Val = '$sentence'
     ;   H =.. [_, Val], Subj = '$none'
     ),
@@ -533,6 +539,10 @@ conjuncts(A, [A]).
 cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     (   G = is_a(_, _)                                   % a type: no condition
     ->  Cs1 = Cs, Bs1 = Bs, T1 = T
+    ;   atom(G), kind(G, prop)
+    ->  rr_name(G, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(true))|Cs], Bs1 = Bs, T1 = T
+    ;   G = not(N), atom(N), kind(N, prop)
+    ->  rr_name(N, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(false))|Cs], Bs1 = Bs, T1 = T
     ;   G = not(N), N =.. [F, _], kind(F, sentence)
     ->  rr_name(F, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(false))|Cs], Bs1 = Bs, T1 = T
     ;   G = not(N), N =.. [F, X], kind(F, value1), var(X), \+ bound(X, Bs)
@@ -575,6 +585,12 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     ->  expr(X, Bs, EX), expr(E, Bs, EE), Cs1 = [cmp('EQUALS', EX, EE)|Cs], Bs1 = Bs, T1 = T
     ;   G = le_assign(X, E), var(X), \+ bound(X, Bs)          % an intermediate value
     ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = [X-Ex|Bs], T1 = T
+    ;   G = le_is_months_after(L, N, D)                      % L is N months after D
+    ->  expr(D, Bs, ED), expr(N, Bs, EN), Ex = date_add(ED, months, EN),
+        (   var(L), \+ bound(L, Bs), L \== Val -> Cs1 = Cs, Bs1 = [L-Ex|Bs], T1 = T
+        ;   L == Val -> Cs1 = Cs, Bs1 = Bs, T1 = Ex
+        ;   expr(L, Bs, EL), Cs1 = [cmp('EQUALS', EL, Ex)|Cs], Bs1 = Bs, T1 = T
+        )
     ;   G = le_is_in(A, L), is_list(L)                       % X is in [..]
     ->  expr(A, Bs, EA), maplist([V, lit(V1)]>>( atom_string(V1, V) -> true ; V1 = V ), L, _),
         Cs1 = [in(EA, L)|Cs], Bs1 = Bs, T1 = T
@@ -719,6 +735,8 @@ expr(A-B, Bs, op('SUBTRACT', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
 expr(A*B, Bs, op('MULTIPLY', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
 expr(A/B, Bs, op('DIVIDE', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
 expr(floor(A), Bs, round('FLOOR', EA)) :- !, expr(A, Bs, EA).
+expr(round(A), Bs, round('ROUND', EA)) :- !, expr(A, Bs, EA).
+expr(truncate(A), Bs, round('FLOOR', EA)) :- !, expr(A, Bs, EA).     % LE truncates only non-negative amounts here
 expr(ceiling(A), Bs, round('CEIL', EA)) :- !, expr(A, Bs, EA).
 expr(X, Bs, E) :- value_term(X, Bs, E).
 
@@ -750,7 +768,8 @@ write_law(LawId, Defs, Params, Outputs, Actions) :-
            format("          - name: ~w~n            type: ~w~n            nullable: true~n            required: false~n", [N, T])),
     format("        output:~n"),
     forall(( member(F, Outputs), rr_name(F, N), member(action(N, if(Cs0, D)), Actions) ),
-           ( append(Cs0, [x-D], Cs), output_type(Cs, T),
+           ( append(Cs0, [x-D], Cs),
+             (   tmpl_(F, Tx), sub_string(Tx, _, _, 0, "date*") -> T = date ; output_type(Cs, T) ),
              format("          - name: ~w~n            type: ~w~n            nullable: true~n", [N, T]) )),
     format("        actions:~n"),
     forall(member(action(N, if(Cs, D)), Actions),
@@ -759,6 +778,9 @@ write_law(LawId, Defs, Params, Outputs, Actions) :-
 
 output_type(Cs, T) :-
     (   forall(member(_-Th, Cs), ( Th = lit(V), memberchk(V, [true, false, null]) )) -> T = boolean
+    ;   member(_-lit(V), Cs), ( atom(V) ; string(V) ), \+ memberchk(V, [true, false, null]),
+        \+ ( atom_string(V, S), sub_string(S, 4, 1, _, "-") ) -> T = string     % a text, not a date
+    ;   member(_-ref(N), Cs), ptype_(N, string) -> T = string
     ;   T = number
     ).
 
@@ -792,6 +814,10 @@ write_expr(op(Op, Es), I) :- !,
     I2 is I + 2, I4 is I + 4,
     forall(member(E, Es), ( ind(I2), format("-"), write_value(E, I4) )).
 write_expr(if(Cs, D), I) :- !, write_if(Cs, D, I).
+write_expr(date_add(D, Unit, N), I) :- !,
+    ind(I), format("operation: DATE_ADD~n"),
+    ind(I), format("date:"), write_value(D, I + 2),
+    ind(I), format("~w:", [Unit]), write_value(N, I + 2).
 write_expr(in(E, L), I) :- !,
     ind(I), format("operation: IN~n"),
     ind(I), format("subject:"), write_value(E, I + 2),
@@ -856,6 +882,11 @@ write_feature(LawId, Templates, Scenarios, Queries) :-
              main_subject(Ss, Templates, Main),
              forall(( scenario_fact(Ss, G), G =.. [F, X0, V], kind(F, value2), X0 == Main ),
                     ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
+             %  a value that the scenario does not state is null (absent), not "not given" (unknown)
+             forall(( ptype_(N, Ty), \+ memberchk(Ty, [boolean, array]),
+                      member(F-_, Templates), rr_name(F, N), memberchk(K, [value1, value2]), kind(F, K),
+                      \+ ( scenario_fact(Ss, G), functor(G, F, _), ( K == value1 ; arg(1, G, X1), X1 == Main ) ) ),
+                    format("      | ~w | null |~n", [N])),
              forall(( member(F-_, Templates), kind(F, relation), \+ output_(F) ),
                     ( rr_name(F, N), relation_records(Ss, F, Recs),
                       format("      | ~w | ~w |~n", [N, Recs]) )),
@@ -863,6 +894,9 @@ write_feature(LawId, Templates, Scenarios, Queries) :-
                     ( rr_name(F, N),
                       ( scenario_fact(Ss, G), G =.. [F, Who], Who == Main -> X = true ; X = false ),
                       ( \+ rule_concludes(F) -> format("      | ~w | ~w |~n", [N, X]) ; true ) )),
+             forall(( member(F-_, Templates), kind(F, prop), \+ rule_concludes(F) ),
+                    ( rr_name(F, N), ( scenario_fact(Ss, F) -> X = true ; X = false ),
+                      format("      | ~w | ~w |~n", [N, X]) )),
              forall(member(expects(Q, Answers, _), Ss),
                     feature_expects(LawId, Q, Answers, Queries)),
              nl )).
@@ -898,7 +932,7 @@ main_subject(Ss, Templates, S) :-
 rule_concludes(F) :- kind_(F, _), clause(output_(F), true).
 
 feature_expects(LawId, Q, [], Queries) :-
-    member(Q-G, Queries), functor(G, F, 1), kind(F, sentence), !,
+    member(Q-G, Queries), ( functor(G, F, 1), kind(F, sentence) ; atom(G), F = G, kind(F, prop) ), !,
     rr_name(F, N),
     format("    When I evaluate \"~w\" of \"~w\"~n    Then output \"~w\" is false~n", [N, LawId, N]).
 feature_expects(LawId, Q, Answers, Queries) :-
@@ -913,6 +947,7 @@ feature_expect(LawId, _, A, _) :-
 feature_expect(LawId, Q, A, Queries) :-
     member(Q-G, Queries), functor(G, F, Ar), rr_name(F, N), !,
     (   Ar == 1, kind(F, sentence) -> expect_line(LawId, N, "yes")
+    ;   Ar == 0, kind(F, prop) -> expect_line(LawId, N, "yes")
     ;   split_string(A, " ", "", Ws), last(Ws, V), expect_line(LawId, N, V)
     ).
 feature_expect(_, _, A, _) :- format("    # not written: ~w~n", [A]).
