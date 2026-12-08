@@ -81,20 +81,27 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
                    rr_name(F, N), value_term(V0, [], lit(V)) ), Defs),
     findall(F, ( member(F-_, Templates), template_kind(F, Templates, K), \+ memberchk(F, Fs0),
                  K \== relation, member_attribute(F, Rules, Scenarios, Templates) ), Attrs0),
-    list_to_set(Attrs0, Attrs),
+    list_to_set(Attrs0, Attrs), step(attrs, true),
     findall(F, ( member(F-_, Templates), \+ memberchk(F, Fs0), \+ memberchk(F, Attrs),
                  \+ ( rr_name(F, N), memberchk(N-_, Defs) ),
                  \+ template_kind(F, Templates, table) ), Inputs),
     retractall(attr_(_)), forall(member(F, Attrs), assertz(attr_(F))),
-    refusals(Templates, Rules, Scenarios, Problems),
+    step(refusals, refusals(Templates, Rules, Scenarios, Problems)),
     (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
-    maplist(param_entry(Rules, Scenarios, Templates), Inputs, Params),
+    step(params, maplist(param_entry(Rules, Scenarios, Templates), Inputs, Params)),
     retractall(output_(_)), forall(member(F, Outputs), assertz(output_(F))),
     retractall(def_(_)), forall(member(N-_, Defs), assertz(def_(N))),
-    maplist(output_action(Rules), Outputs, Actions),
+    step(actions, maplist(output_action(Rules), Outputs, Actions)),
     with_output_to(string(Yaml), write_law(LawId, Defs, Params, Outputs, Actions)),
     findall(Q-G, member(query(Q, G), Items), Queries),
-    with_output_to(string(Feature), write_feature(LawId, Templates, Scenarios, Queries)).
+    step(feature, with_output_to(string(Feature), write_feature(LawId, Templates, Scenarios, Queries))).
+
+%   step(+Name, :Goal): Goal, timed on standard error when RR_DEBUG is set.
+step(Name, G) :-
+    (   getenv('RR_DEBUG', _)
+    ->  get_time(A), call(G), get_time(B), D is B - A, format(user_error, "rr_export ~w ~3f s~n", [Name, D])
+    ;   call(G)
+    ).
 
 :- thread_local kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2.
 
@@ -279,7 +286,7 @@ rule_case(H, B, Cases) :-
     ;   H =.. [_, Val], Subj = '$none'
     ),
     strip(B, B0),
-    unfold(B0, 4, B1),
+    unfold(B0, [], B1),
     alternatives(B1, Alts0),
     foldl(expand_ors, Alts0, [], RAlts), reverse(RAlts, Alts),
     maplist(alt_case(Subj, Val), Alts, Cases).
@@ -296,7 +303,13 @@ expand_ors(Alt, Acc0, Acc) :-
     ;   Acc = [Alt|Acc0]
     ).
 
-branch_count(C, N0, N) :- ( C = or(_, _) -> disjuncts(C, Bs), length(Bs, K), N is N0 * K ; N = N0 ).
+branch_count(C, N0, N) :-
+    (   C = or(_, _)
+    ->  disjuncts(C, Bs), foldl(branch_size, Bs, 0, K), N is N0 * K
+    ;   N = N0
+    ).
+
+branch_size(Br, K0, K) :- conjuncts(Br, Cs), foldl(branch_count, Cs, 1, N), K is K0 + N.
 
 conj_all([], Acc, Acc).
 conj_all([D|Ds], Acc0, Acc) :- list_conj(D, C), conj_all(Ds, [C|Acc0], Acc).
@@ -310,8 +323,12 @@ dnf([C|Cs], Ds) :- dnf(Cs, Rest), prefix_all(Rest, [C], Ds).
 
 cross([], _, []).
 cross([Br|Bs], Rest, Ds) :-
-    conjuncts(Br, BCs), prefix_all(Rest, BCs, D1),
+    conjuncts(Br, BCs), dnf(BCs, BDs),              % an `or` inside a branch too
+    prefix_each(BDs, Rest, D1),
     cross(Bs, Rest, D2), append(D1, D2, Ds).
+
+prefix_each([], _, []).
+prefix_each([P|Ps], Rest, Ds) :- prefix_all(Rest, P, D1), prefix_each(Ps, Rest, D2), append(D1, D2, Ds).
 
 prefix_all([], _, []).
 prefix_all([R|Rs], P, [D|Ds]) :- append(P, R, D), prefix_all(Rs, P, Ds).
@@ -330,19 +347,22 @@ strip(X, X).
 %   otherwise) or over the bodies of the rules that conclude it (a renamed
 %   copy, its head unified with the read).
 unfold(G, _, G) :- var(G), !.
-unfold(and(A, B), D, and(A1, B1)) :- !, unfold(A, D, A1), unfold(B, D, B1).
-unfold(or(A, B), D, or(A1, B1)) :- !, unfold(A, D, A1), unfold(B, D, B1).
-unfold(not(A), D, not(A1)) :- !, unfold(A, D, A1).
-unfold(G, D, G1) :-
-    D > 0, compound(G), functor(G, F, N), kind_(F, table), !,
-    D1 is D - 1,
+unfold(and(A, B), St, and(A1, B1)) :- !, unfold(A, St, A1), unfold(B, St, B1).
+unfold(or(A, B), St, or(A1, B1)) :- !, unfold(A, St, A1), unfold(B, St, B1).
+unfold(not(A), St, not(A1)) :- !, unfold(A, St, A1).
+unfold(G, St, G1) :-
+    compound(G), functor(G, F, N), kind_(F, table), !,
+    (   memberchk(F, St) -> throw(error(rr_unsupported("a table read inside its own rules"), _)) ; true ),
+    (   length(St, L), L >= 3 -> throw(error(rr_unsupported("tables read through more than three levels"), _)) ; true ),
     G =.. [F|Args],
     findall(Row, ( table_fact_(Fact), functor(Fact, F, N), Fact =.. [F|Cs], Row = Cs ), Rows),
     findall(H-B, ( table_rule_(H, B), functor(H, F, N) ), Rules0),
     row_alternatives(Rows, Args, RowAlts),
-    rule_alternatives(Rules0, G, D1, RuleAlts),
+    rule_alternatives(Rules0, G, [F|St], RuleAlts),
     append(RowAlts, RuleAlts, Alts),
+    length(Alts, NA),
     (   Alts == [] -> throw(error(rr_unsupported("a table with no rows"), _))
+    ;   NA > 64 -> throw(error(rr_unsupported("a table of more than 64 rows"), _))
     ;   list_or(Alts, G1)
     ).
 unfold(G, _, G).
@@ -387,6 +407,11 @@ alt_case(Subj, Val, Body, When-Then) :-
     ;   value_term(Val, [], Then)
     ),
     (   Then == unbound -> throw(error(rr_unsupported("the value of the rule is not given by its conditions"), _)) ; true ),
+    (   ( sub_term(U, Conds) ; sub_term(U, Then) ), U == unbound
+    ->  format(string(Msg), "a variable that no condition gives a value, in: ~q", [Body]),
+        throw(error(rr_unsupported(Msg), _))
+    ;   true
+    ),
     (   Conds == [] -> When = lit(true)
     ;   Conds = [C] -> When = C
     ;   When = op('AND', Conds)
@@ -600,7 +625,11 @@ write_expr(date_diff(F, T, U), I) :- !,
     ind(I), format("from:"), write_value(F, I + 2),
     ind(I), format("to:"), write_value(T, I + 2),
     ind(I), format("in: ~w~n", [U]).
-write_expr(E, I) :- write_value(E, I).
+write_expr(ref(N), I) :- !, ind(I), format("$~w~n", [N]).
+write_expr(lit(V), I) :- !, ind(I), scalar(V), nl.
+write_expr(E, _) :-                       % never write_value again: that loops
+    format(string(M), "a value the writer cannot write: ~q", [E]),
+    throw(error(rr_unsupported(M), _)).
 
 scalar(null) :- !, format("null").
 scalar(true) :- !, format("true").
