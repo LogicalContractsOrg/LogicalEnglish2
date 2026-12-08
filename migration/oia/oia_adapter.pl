@@ -304,7 +304,16 @@ deployment_roots(Roots) :-
     ->  atomic_list_concat(More, ':', Extra)
     ;   More = []
     ),
-    Roots = [Own|More].
+    public_oia_root(Public),
+    Roots = [Own, Public|More].
+
+%   The published twins of LE2's own (the miniature): examples/migration/oia/
+%   of this checkout.
+:- prolog_load_context(directory, Dir),
+   atomic_list_concat([Dir, '/../../examples/migration/oia'], P0),
+   absolute_file_name(P0, P),
+   assertz(public_oia_root_(P)).
+public_oia_root(P) :- public_oia_root_(P).
 
 %   The deployment a route names, by any of its names, case ignored; a
 %   404 when there is none.
