@@ -64,7 +64,14 @@ The twin of that model is published in
 `examples/migration/dmn/clients/traffic_violation/`. To send the same request
 to the LE server, only the address changes: a Kogito application serves its
 models at its root, and the LE server serves them under `/kogito`. Here the
-server runs on your own computer, at port 3050:
+server runs on your own computer, at port 3050, started from the root of LE2
+with the sign-in switched off (see [Sign-in](#sign-in)):
+
+```sh
+ADAPTERS_OPEN=true swipl -g "use_module(classic_web_api), start_api_server(3050)" -g "thread_get_message(_)"
+```
+
+The request:
 
 ```sh
 curl -X POST -H 'Accept: application/json' -H 'Content-Type: application/json' \
@@ -194,8 +201,11 @@ Each attribute has a **kind**, which says how a value becomes sentences:
 
 The other fields of an attribute are `type` (number, string, boolean, date,
 any); `derived`, true for a value that the twin's rules conclude; `goal`, true
-for a conclusion that no other rule reads; `output`, `"contract"` for a value
-in an OIA decision service's output contract or a DMN decision; `aliases`,
+for a conclusion that no other rule reads; `output`, which says whether a
+caller gets the value back: `"contract"` for a field of the output contract
+of an OIA decision service made in the Hub, and for a DMN decision; `true`
+for any other conclusion of an OIA twin, such as `annual_fee` in the OIA
+guide's example; `false` for an input; `aliases`,
 other names that callers use for the same value; and, for a structure,
 `null_when_empty`. A structure that the twin answers with no component is
 `null`, unless `null_when_empty` is false, in which case it is an object
@@ -249,8 +259,8 @@ curl -X POST -H 'Content-Type: application/json' http://localhost:3050/leapi -d 
   to the twin.
 - `outcomes` is a list of names, or `"all"` (the default: every value that
   the twin's rules conclude), `"goals"` (the conclusions that no other rule
-  reads), or `"contract"` (the outputs of an OIA decision service's contract,
-  or the goals when there is no contract).
+  reads), or `"contract"` (the attributes whose `output` is `"contract"`, or
+  the goals when there are none).
 - `reports` is the list of the outcomes whose reasons you want.
 
 The reply is `{"outputs": {...}, "reports": {...}}`. For this case `outputs`
@@ -276,9 +286,18 @@ administrator of the server creates the API clients.
 
 ## Limits
 
-A twin reads a case as a closed world: an OIA boolean that the case does not
-decide is false, where OIA could say *unknown*, and a DMN decision that the
-twin cannot conclude is `null`, as in DMN.
+A twin reads a case as a closed world. An input that the case does not send
+is false if it is a boolean, and has no value otherwise, and the adapter
+replies with a final answer computed on that basis. It never replies
+*unknown*, and nothing in the reply says that an input the rules read was
+missing. For Oracle Intelligent Advisor this differs from the source: where
+OIA leaves an outcome unknown, so that an interview or a portal knows what to
+ask next, the adapter gives a value (see [the OIA
+guide](oia.md#the-oia-adapter) for an example). A caller that sends partial
+cases must therefore send every input that the rules read: they are the
+attributes whose `derived` is false in the mapping file. A decision that the
+twin cannot conclude at all is `null`, as an uncertain OIA value or a null
+DMN decision would be.
 
 The adapters do not check a value against its type. A text where the mapping
 says number is not refused, and the answer that the twin then gives cannot be

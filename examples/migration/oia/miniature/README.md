@@ -21,6 +21,7 @@ kept private. This small project stands in for them in the documentation.
 | `concession_bus_pass.le` | the twin: the Logical English program that the translator wrote, with the five test cases as scenarios |
 | `concession_bus_pass.ledger.md`, `.ledger.json` | the ledger: what became of each attribute and rule |
 | `sources/concession_bus_pass_rules.txt` | the paragraphs of the rule document, which the rules of the twin quote |
+| `concession_bus_pass.oia_map.json` | the mapping that the OIA adapter reads to answer decision service, Batch Assess and SOAP Assess calls for the deployment `ConcessionBusPass` (see `docs/user/integrations/oia.md`, "The OIA adapter") |
 
 The rule document has two rules: who may have a concession bus pass (a person who lives in
 the city and is 65 or older, or is registered disabled), and the annual fee, as a rule table
@@ -40,9 +41,9 @@ expected values of the test cases were worked out by hand from the rules.
 From the root of the LE2 repository:
 
 ```sh
-./myswipl.sh -q -g "use_module('migration/oia/oia_migrate'), D = 'examples/migration/oia/miniature', atom_concat(D, '/sources', S), atom_concat(S, '/Concession Bus Pass Tests.xlsx', T), oia_migrate:read_model(S, docx, concession_bus_pass, M), oia_migrate:with_line_start(oia_ir:oia_migration(M, [T], [title(\"Concession Bus Pass\"), licence('written by Logical Contracts as an illustration in the file format of Oracle Intelligent Advisor, not taken from Oracle; Apache-2.0 (README.md)'), artifacts(['sources/Rules/Concession Bus Pass Rules.docx, sources/projectDataModel.xml, sources/Concession Bus Pass Tests.xlsx'])], G)), oia_migrate:write_doc_texts(M, D), oia_migrate:with_line_start(le_migration:write_migration(G, D, concession_bus_pass, R)), R = report(_, _, C, fidelity(P, F, E, _)), format('~w; fidelity ~w pass, ~w fail, ~w error~n', [C, P, F, E]), halt."
+./myswipl.sh -q -g "use_module('migration/oia/oia_migrate'), use_module(library(http/json)), D = 'examples/migration/oia/miniature', atom_concat(D, '/sources', S), atom_concat(S, '/Concession Bus Pass Tests.xlsx', T), oia_migrate:read_model(S, docx, concession_bus_pass, M), oia_migrate:with_line_start(oia_ir:oia_migration(M, [T], [title(\"Concession Bus Pass\"), licence('written by Logical Contracts as an illustration in the file format of Oracle Intelligent Advisor, not taken from Oracle; Apache-2.0 (README.md)'), artifacts(['sources/Rules/Concession Bus Pass Rules.docx, sources/projectDataModel.xml, sources/Concession Bus Pass Tests.xlsx'])], G)), oia_ir:oia_adapter_map(M, [title(\"Concession Bus Pass\")], Map), atom_concat(D, '/concession_bus_pass.oia_map.json', MF), setup_call_cleanup(open(MF, write, MS, [encoding(utf8)]), json_write_dict(MS, Map, [width(100)]), close(MS)), oia_migrate:write_doc_texts(M, D), oia_migrate:with_line_start(le_migration:write_migration(G, D, concession_bus_pass, R)), R = report(_, _, C, fidelity(P, F, E, _)), format('~w; fidelity ~w pass, ~w fail, ~w error~n', [C, P, F, E]), halt."
 ```
 
-The Excel file needs python3 with openpyxl. The command gives the twin a title and a licence
+The command also writes the adapter's mapping file; `oia_adapter_map/3` must run after `oia_migration/4`, whose state it reads. The Excel file needs python3 with openpyxl. The command gives the twin a title and a licence
 line of its own. Opening the folder `sources` with File > Open in the editor gives the same
 rules and scenarios, under the name "sources".

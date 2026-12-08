@@ -6,15 +6,16 @@ This guide is for you if you write or maintain Oracle Intelligent Advisor (OIA)
 projects, formerly Oracle Policy Automation, and want to read, run or keep your
 rules in Logical English (LE). You open a project in the LE editor and get a
 Logical English program, its *twin*, that keeps the words of your Word rule
-documents: each rule cites the document and the paragraph it comes from, each
+documents: each rule names its document and quotes the paragraph it comes from, each
 rule table becomes a table or a chain of `otherwise` alternatives, each Excel
 test case becomes a *scenario* with the values that the test expects, and the
 interview becomes a question-by-question screen. The translation goes one way:
 nothing writes an OIA project back. An adapter lets the applications that call
 your Determinations Server call the twin instead. The words *twin*, *ledger*,
 *residue block* and *pending* are defined in [the ideas you will
-meet](index.md#the-ideas-you-will-meet); what the translator leaves out is in
-[What is not translated](#what-is-not-translated).
+meet](index.md#the-ideas-you-will-meet). Read [Differences in
+meaning](#differences-in-meaning) before you rely on a twin, or on the adapter,
+for a case in which some inputs are not given: a twin has no *unknown*.
 
 ## Contents
 
@@ -38,7 +39,7 @@ meet](index.md#the-ideas-you-will-meet); what the translator leaves out is in
 | Back to OIA | none |
 | Adapter | answers decision services, Batch Assess and SOAP Assess calls, and the Hub's sign-in, from the twin ([The OIA adapter](#the-oia-adapter)) |
 | Needs | nothing outside Logical English 2, except Python 3 with the `openpyxl` package on the server to read Excel test files |
-| Checked against | the projects' own Excel test cases where they have them; Oracle's two published Assess exchanges for one project; for the others, cases whose expected values were worked out without the twin (an evaluator of the OIA rules, or a separate model of them). Oracle's engine was not run |
+| Checked against | the projects' own Excel test cases where they have them; Oracle's two published Assess exchanges for one project; for the others, cases whose expected values were worked out without the twin (an evaluator of the OIA rules, or a separate model of them). Oracle's engine was not available to run |
 | Result | 953 of the 954 expected values of 15 projects agree, and the other one is pending (8 December 2026). See [How the translation was checked](#how-the-translation-was-checked) |
 | Twins | the 15 projects' twins are private; `examples/migration/oia/miniature/` is published |
 | Licence of the twins | the miniature: Apache-2.0 |
@@ -78,7 +79,12 @@ entity:
 | the annual pass fee | `annual_fee` | currency |
 
 The Excel test file, `Concession Bus Pass Tests.xlsx`, has five test cases on
-its sheet *Test Cases*. The last two columns are the expected values:
+one sheet, *Test Cases*. As in a test file that Policy Modeling writes, the
+heading cells carry its named styles: `OPM - Input Heading` over the three
+inputs, `OPM - Expected Heading` over the last two columns, the expected
+values. The translator uses those styles to separate the inputs from the expected values. A
+real test file also has a sheet for each entity, which lists its instances;
+the translator does not read those sheets yet.
 
 | Test Case | lives in the city | age | registered disabled | eligible | annual pass fee |
 |---|---|---|---|---|---|
@@ -88,8 +94,8 @@ its sheet *Test Cases*. The last two columns are the expected values:
 | aged_30_in_city | TRUE | 30 | FALSE | FALSE | 60 |
 | disabled_outside_city | FALSE | 40 | TRUE | FALSE | 60 |
 
-Oracle's engine was not available to us, so these expected values were worked
-out by hand from the rules. The twin that the translator writes, without its
+The expected values were worked out by hand from the rules. The twin that
+the translator writes, without its
 first twelve lines (a header comment and a disclaimer):
 
 <!-- from: examples/migration/oia/miniature/concession_bus_pass.le lines 13-89 -->
@@ -186,18 +192,21 @@ What the translator made of each part:
    and either 65 or older or registered disabled" ([language reference
    §4](../reference/language.md#sec-4)). The comparison `>= 65` needs the age
    as a value, which is what `is a number N` gives it.
-3. Each rule has a label and cites its document. The `confer` quotation is
-   checked against the paragraphs of the document in
-   `sources/concession_bus_pass_rules.txt`, and an explanation that uses the
-   rule shows a § badge that opens the paragraph.
+3. Each rule has a label, names its document, and quotes (`confer`) the first
+   line of its paragraph; for the rule table, the quotation is the table's
+   cells joined by `|`. The quotation is checked against the paragraphs of the
+   document in `sources/concession_bus_pass_rules.txt`. In the editor, each
+   step of an explanation that uses the rule has a § mark: click it to see
+   the paragraph.
 4. The rule table became a chain of `otherwise` alternatives, tried from the
    top, because its cells are conditions rather than values
    ([§17.2](../reference/language.md#sec-17.2)). The last row, `otherwise`,
    is the last alternative.
 5. Each Excel test case became a scenario that cites the test file and the
-   test case. An input that is FALSE is not stated: a sentence that no
-   scenario states is false. An expected FALSE becomes `expects answers []`,
-   no answer.
+   test case. An input that is FALSE is not stated, because a sentence that no
+   scenario states is false (an attribute with a negative form gets that form
+   as a fact instead). An expected FALSE becomes `expects answers []`, no
+   answer.
 6. The interview became a *view* that asks for the three inputs one at a
    time, and shows the fee with its reasons ([LE Views](../tutorials/views.md)).
 
@@ -217,14 +226,12 @@ the annual pass fee is 20                                (rule concession_bus_pa
     20 is equal to 20
 ```
 
-The first row of the table does not apply, because the applicant is not
-registered disabled, and the second row does.
+`20 is equal to 20` is the step that gives the fee its value from the row.
 
 ## Try it
 
 On the hosted service the translators are available to every signed-in
-visitor (see [the sign-in](index.md#the-ideas-you-will-meet)). To run the
-example:
+visitor. To run the example:
 
 1. Open
    [`https://le2.logicalcontracts.com/editor/index.html?example=migration/oia/miniature/concession_bus_pass`](https://le2.logicalcontracts.com/editor/index.html?example=migration/oia/miniature/concession_bus_pass),
@@ -258,9 +265,9 @@ To translate one of your own projects:
    attribute, rule and test file became, and **File ▸ Show the Original…**
    lists the files in `sources/`.
 
-The translator reads a built project from its `.xgen` files, which Policy
-Modeling has checked, and a project that was never built from its Word
-documents; both readings give the same rules (see [How the translation was
+The translator reads a built project from its `.xgen` files, and a project
+that was never built from its Word documents; both readings give the same
+rules (see [How the translation was
 checked](#how-the-translation-was-checked)). The program takes its name from
 the `.xprj` file, the folder or the file you opened: `Synthetic
 Rules.docx.xgen` opens as `synthetic_rules.le`. The server keeps your upload
@@ -281,7 +288,7 @@ rule documents, the functions, entities, and the tests.
 
 | OIA | Logical English | Note |
 |---|---|---|
-| a boolean attribute of the global entity | a template with no place: `the applicant lives in the city.` | `; opposite:` with your negative form when a rule concludes the attribute false; `; scenario element` when no rule concludes it |
+| a boolean attribute of the global entity | a template with no place: `the applicant lives in the city.` | when a rule concludes the attribute false, or tests it known, the template also gets its negative form: `the applicant has submitted form one; opposite: the applicant has not submitted form one.` The negative form is the one in your `rulebase.stxt`, or, in an `.xgen` document, one made from Policy Modeling's parse of the sentence. An attribute that no rule concludes is an input of the case, marked `; scenario element` |
 | a value attribute (number, currency, text, date) | a template with a place for the value: `the annual pass fee is *a fee*.` | `the value of …` in front when the text starts with a word that starts an LE section (`the value of the contract price is *a price*`) |
 | a role of the global entity ("the Father", "the claim") | a typed place in the templates that mention it, and a named constant for the one individual of the case | see [Roles of the global entity](#roles-of-the-global-entity) |
 | a conclusion with its conditions | a labelled rule that cites its document and paragraph: `rule … with provenance "Rules.docx", confer "…":` | |
@@ -290,20 +297,21 @@ rule documents, the functions, entities, and the tests.
 | `not` | `it is not the case that …` | approximated |
 | a value conclusion, `the fee = the price * 0.07` | arithmetic on the values: `the price is a price P and F = P * 7 / 100` | decimal constants as fractions |
 | `otherwise <value>` | an `otherwise` alternative | |
-| a rule table whose cells are all attribute = constant | a decision table `with first match`; the `Else` row is an `any` row | see [Rule tables](#rule-tables) |
+| a rule table whose cells are all attribute = constant | an LE decision table, in which the first matching row gives the value (`with first match`); the last row, `otherwise`, is a row whose cells are `any`, which match every value | see [Rule tables](#rule-tables) |
 | a rule table with conditions or expressions in its cells | a chain of `otherwise` alternatives, in the order of the rows | |
 | a citation before a line (`[s 6]`) | a comment above the rule: `% cites: s 6; s 9` | |
-| `AddDays`, `AddMonths`, `AddYears`, `DayDifference`, `YearDifference` | the `temporal` library, copied beside the twin: `a later date L is 3 calendar months after the date` | |
+| `AddDays`, `AddMonths`, `AddYears`, `DayDifference`, `MonthDifference`, `YearDifference` | the `temporal` library, copied beside the twin: `a later date L is 3 calendar months after the date` | |
 | `CurrentDate()` | an input of the case: `the current date is *a date*; scenario element.` | approximated |
-| `+` on text, `Text()`, `Contains`, `StartsWith`, `EndsWith`, `Length` | the `text` library (`the joining of [...] is ...`) and LE's own `starts with` | |
-| `Minimum`, `Maximum`, `Round`, `Trunc`, a power, a modulo | the `maths` and `rounding` libraries, and LE's `the minimum of … and … is …` | |
-| `known(x)`, `unknown(x)`, `X = null`, `is currently known` | for a value, `x is a value` or its negation; for a boolean, the sentence or its opposite, or the negation of both | approximated |
-| `uncertain(x)` | a template, `it is uncertain whether x`, which a test case states as a fact | approximated |
+| `+` on text, `Text`, `Contains`, `StartsWith`, `EndsWith`, `Length` | the `text` library (`the joining of [...] is ...`) and LE's own `starts with` | |
+| `Minimum`, `Maximum`, `Round`, `Trunc` | the `rounding` library, and LE's `the minimum of … and … is …` | |
+| `Xy` (a power), `Remainder` | the `maths` library, and LE's `mod` | read from `.xgen` and `rulebase.xml` only: see [What is not translated](#what-is-not-translated) |
+| `<attribute> is known`, `is currently known`, `it is known whether …`, `is unknown`, `it is certain whether …`, and `= null` as the Hub samples write it; `Known(…)` and `Unknown(…)` in compiled form | for a value, `x is a value` or its negation; for a boolean, the sentence or its negative form, or the negation of both | approximated |
+| `it is uncertain whether …`, `is uncertain`; `Uncertain(…)` in compiled form | a template, `it is uncertain whether x`, which a test case states as a fact | approximated |
 | an `Error("…")` or `Warning("…")` event | a rule `the rulebase raises the error "…" if …` | |
 | an entity that the case lists, and its containment relationship | an instance template named after the relationship: `*a child* is one of the claimant's children` | see [Entities](#entities) |
 | an entity attribute | a template with a place for the instance: `*a child* is a teenager` | |
 | `InstanceCount`, `InstanceSum`, `InstanceCountIf`, `InstanceMinimum`, `InstanceMaximum` | an aggregate: `N is the count of each P such that P is one of the payments and …` | |
-| `Exists`, `ForAll` | a condition on some instance; `for all cases in which … it is the case that …` | |
+| `Exists`, `ForAll` | a condition on some instance; for `ForAll`, LE's universal condition, `for all cases in which <the instance is one of …> it is the case that <condition>` | |
 | a rule table that infers entity instances | a rule whose rows are alternatives, each matching row adding an instance, and a query that lists them | |
 | an Excel test case | a scenario `as stated in "Tests.xlsx" at test case …`, with the inputs as facts and the expected values as `expects answers` | an expected FALSE, `(unknown)` or `(uncertain)` expects no answer |
 | a logged SOAP Assess request with its response | a scenario, in the same way | |
@@ -314,13 +322,14 @@ rule documents, the functions, entities, and the tests.
 ### Words
 
 The translator keeps each sentence as you wrote it, and changes only what
-Logical English cannot read. It removes punctuation; `%` becomes `percent` and
-`/` becomes `or`; and a word that Logical English reserves is replaced, so that
-`if` becomes `in case` (likewise `unless`, `either`, `otherwise`, `only if`,
-`any of` and `all of`). Typing errors stay, and so do the Word headings that
-Policy Modeling compiled as conclusions without conditions: they become facts.
-The translator does not read lines in the `Comment` styles, as Policy Modeling
-does not.
+Logical English cannot read. It removes punctuation, `%` becomes `percent`,
+and a word that Logical English reserves is replaced, so that `if` becomes
+`in case` (likewise `unless`, `either`, `otherwise`, `only if`, `any of` and
+`all of`). `/` becomes `or`, which changes the meaning of a text such as
+"km/h" or "1/2 share": check the templates of such attributes in the ledger.
+Typing errors stay as you wrote them. A line in a conclusion style with no
+conditions under it is a fact in OIA, and stays a fact in the twin, even when
+it reads like a heading (`Property Details` in one of the projects).
 
 ### Roles of the global entity
 
@@ -328,9 +337,10 @@ The rules about one case often name the people and things in it: "the
 Father", "the Child", "the claim". Policy Modeling's parse of each sentence
 gives its subject, and when one phrase is the subject of two or more
 attributes, the translator makes it a *role*: each template that mentions it
-gets a place whose type is the role, and a named constant
-([§2.3](../reference/language.md#sec-2.3)) says which individual of the case
-the role is, so the rules still read as you wrote them:
+gets a place whose type is the role, and a named constant (a name that the
+program defines once, [§2.3](../reference/language.md#sec-2.3)) says which
+individual of the case the role is, so the rules still read as you wrote
+them:
 
 ```le
 the constants are:
@@ -354,7 +364,9 @@ the table notification_type_table is, with first match, with provenance "rulebas
     r1   | 20        | "Y"                | "CHARGE_CLFEE"         | "Alert"
 ```
 
-A rule that reads it says `table notification_type_table for … gives …`
+`with first match` means that the first matching row, from the top, gives
+the value, as in OIA. A rule that reads the table says `table
+notification_type_table for … gives …`
 ([§17.3](../reference/language.md#sec-17.3)). A table with conditions, sums or
 other expressions in its cells becomes a chain of `otherwise` alternatives, as
 in the example.
@@ -386,33 +398,44 @@ Such a scenario says `as stated in the analysis of the rules`.
 
 ## Differences in meaning
 
-OIA reasons with three values; a twin reasons with two. An attribute that
-nobody answered is *unknown* in OIA, and so is a conclusion that cannot be
-decided without it. In the twin an input that the case does not state is
-false, and a conclusion that cannot be proved has no answer. If the example is
-given a case in which the applicant lives in the city, is not registered
-disabled, and has no age, OIA leaves the eligibility unknown and the fee
-unknown, because the second row of the rule table cannot be decided. The twin
-answers that the applicant is not eligible and that the fee is 60.
+A twin has no *unknown* and no *uncertain* value. An input that the case does
+not give is false if it is a boolean, and has no value otherwise; a boolean
+conclusion that the rules cannot prove is false; a value conclusion that the
+rules cannot give has no answer. Where OIA would answer *unknown*, a twin
+therefore answers as if the missing inputs were false or absent, and nothing
+in the answer says that an input was missing.
+
+In the example, take a case in which the applicant lives in the city, is not
+registered disabled, and has no age. In OIA the eligibility is unknown, so the
+second row of the fee table cannot be decided, and the fee is unknown. The
+twin answers that the applicant is not eligible and that the fee is 60. The
+same holds for the adapter (see [The OIA adapter](#the-oia-adapter)): a caller
+that relies on *unknown* to decide what to ask next gets a final answer
+instead.
+
+When no row of a value rule table applies and the table has no `otherwise`
+row, OIA gives the attribute an uncertain value. The twin has no answer for
+it, and the adapter returns `null`. An uncertain input can only be stated by a
+test case, as a fact.
 
 The ledger marks *approximated* each rule whose meaning this can change: rules
-with `not`, not-equals, `known` and `unknown`, `uncertain`, and the current
-date. In the 15 projects of [How the translation was
+with `not`, not-equals, known and unknown tests, uncertain tests, and the
+current date. In the 15 projects of [How the translation was
 checked](#how-the-translation-was-checked), the difference changes one
 expected value. Test case 5 of `Witholding_Amount.xlsx` in the GST at
 Settlement project leaves the "between associates" questions unanswered and
 expects no amount: in the words of the test's own note, it "will not fall
 through rule table to hit general case because of uncertain state". The twin
-goes on to the `Else` row and answers 91000. That expected value is kept in
-its scenario as a comment, marked *pending* with this reason, and counted on
-its own line in the ledger. In a project of your own, such a test case fails,
-and the ledger's list of test results shows the expected and the actual
-value.
+goes on to the `otherwise` row and answers 91000. That expected value is kept
+in its scenario as a comment, marked *pending* with this reason. In a project
+of your own, such a test case fails, and the ledger shows the expected and the
+actual value.
 
-`uncertain(x)` cannot be concluded by a rule in the twin: a test case has to
-state it. And OIA's arithmetic is decimal, while Logical English computes in
-binary floating point; an expected number with decimals is matched by an
-answer that rounds to it at that many decimals, as OIA compares currencies.
+OIA's arithmetic is decimal, while Logical English computes in binary floating
+point and keeps all digits. A test passes when the twin's number, rounded to
+as many decimals as the expected number has, equals it: an expected 2398.20
+passes for 2398.2021006110276 ([§12](../reference/language.md#sec-12)). A
+whole number is compared exactly.
 
 ## What is not translated
 
@@ -421,14 +444,23 @@ block, with the rule's XML, and the ledger counts it as *residue*:
 
 - temporal reasoning beyond the current date: change points, `ValueAt`,
   `WhenLast` and sums over intervals;
-- `If()` used as a value;
-- `Number()`, `Substring`, `ExtractDate` and the other functions that turn
-  text into values;
+- `If` used as a value;
+- `Number`, `Date`, `DateTime`, `Substring`, and the functions that take a
+  part of a date (`ExtractDay`, `ExtractMonth`, `ExtractYear`, `ExtractDate`);
 - an input whose value is a relationship between two entities, other than a
   containment relationship from the case;
 - an entity more than one level below the case;
 - a chain of inferred instances whose identifiers do not count up from the
   first.
+
+In a Word document or a `.ruletxt`, the translator recognises the functions
+of the mapping table except `Xy`, `Remainder`, `Known(…)`, `Unknown(…)` and
+`Uncertain(…)`, which it reads only from the compiled forms: write the
+sentence forms (`is known`, `it is uncertain whether`) instead. A function
+call it does not recognise is not always reported as residue: it can be read
+as words of an attribute (`ExtractYear(the start date)` becomes a template
+`extractYear the start date is *a date*`), or the rule can be missing from the
+twin. Check the ledger for such templates, and for rules that are not there.
 
 A rule document that the translator cannot read does not stop the import: it
 becomes a comment holding the start of its XML, and the note says how many
@@ -446,25 +478,56 @@ None of the 15 projects of the next sections has a residue block.
 
 The adapter lets an application that calls your Determinations Server call the
 Logical English server instead, with the same requests: only the address and
-the API client change. It answers the Hub's sign-in
-(`POST /opa-hub/api/12.2.23/auth`), decision services
-(`/determinations-server/v2/<deployment>`, with `/batch` and `swagger.json`),
-Batch Assess (`/determinations-server/batch/12.2.26/policy-models/<deployment>/assessor`)
-and SOAP Assess (`/determinations-server/assess/soap/generic/12.2/<deployment>`).
-An outcome asked with `"knownOutcomeStyle": "decision-report"` gets the twin's
-explanation, as a tree of sentences rather than in the structure of Oracle's
-decision report.
+the API client change. It answers:
 
-The adapter answers for the twins in its deployment folders: the private
-examples, and the folders that the server's `OIA_ADAPTER_DIRS` setting lists.
-To try it with the example, start a local server (an installation without
-accounts asks for no sign-in) with `OIA_ADAPTER_DIRS` set to
-`examples/migration/oia/miniature`; the deployment is then called
-`ConcessionBusPass`. A decision service call with the inputs of test case
-`aged_70_in_city`, and the reply, as given on 8 December 2026:
+| Call | Address on the LE server | Note |
+|---|---|---|
+| the Hub's sign-in | `POST /opa-hub/api/<version>/auth` | form-encoded `grant_type=client_credentials`, `client_id`, `client_secret`; replies with `access_token`, `token_type` and `expires_in` (3600) |
+| a decision service | `POST /determinations-server/v2/<deployment>`, `…/batch`, `GET …/swagger.json`; also `/determinations-server/project/v2/<project>/<version>` | the paths of Oracle's Decision Service REST API; the project version is not checked |
+| Batch Assess | `POST /determinations-server/batch/<version>/policy-models/<deployment>/assessor` | |
+| SOAP Assess | `POST /determinations-server/assess/soap/generic/12.2/<deployment>` (also `10.4`) | the generic WSDL's `assess-request`, answered with an `assess-response` |
+
+`<version>` in the sign-in and Batch Assess addresses can be any version: the
+adapter does not check it. The outputs of a decision service are its output
+contract when the project comes from the Hub, and otherwise its goals, the
+conclusions that no other rule reads. In Batch Assess, an outcome with any
+`knownOutcomeStyle` other than `value-only` (`decision-report`,
+`base-attributes`) gets the twin's explanation in `@decisionReports`, as a tree
+of sentences rather than in the structure of Oracle's decision report.
+`unknownOutcomeStyle` is ignored, because an outcome is never unknown.
+
+**The hazard for callers.** The adapter answers every outcome as the twin
+does: an input that the case does not send is false, or has no value, and the
+outcome is a final answer, never *unknown*. A caller that sends partial cases
+and relies on *unknown* to know which questions to ask next (an interview, or
+a portal that collects the data in steps) would stop asking and use a wrong
+answer. Such a caller must send every input that the rules read. The inputs
+are the `input` part of the deployment's `swagger.json`, and, in the mapping
+file, the attributes whose `derived` is false.
+
+To try the adapter on your own computer with the example, start the server
+from the root of LE2 with the sign-in switched off:
 
 ```sh
-curl -X POST -H 'Content-Type: application/json' \
+OIA_ADAPTER_OPEN=true swipl -g "use_module(classic_web_api), start_api_server(3050)" -g "thread_get_message(_)"
+```
+
+Then sign in as a client of the Hub would:
+
+```sh
+curl -X POST -d 'grant_type=client_credentials&client_id=my-client&client_secret=my-secret' \
+     http://localhost:3050/opa-hub/api/12.2.17/auth
+```
+
+```json
+{"access_token":"open","expires_in":3600,"token_type":"Bearer"}
+```
+
+With the sign-in switched off, every client gets the token `open`. A decision
+service call with the inputs of test case `aged_70_in_city`:
+
+```sh
+curl -X POST -H 'Authorization: Bearer open' -H 'Content-Type: application/json' \
      -d '{"lives_in_city": true, "age": 70, "registered_disabled": false}' \
      http://localhost:3050/determinations-server/v2/ConcessionBusPass
 ```
@@ -473,21 +536,38 @@ curl -X POST -H 'Content-Type: application/json' \
 {"annual_fee":20}
 ```
 
-Without `"age"`, the reply is `{"annual_fee":60}`, for the reason given in
-[Differences in meaning](#differences-in-meaning). [Adapters](adapters.md)
-describes the mapping file that the translator writes beside each twin
-(`<twin>.oia_map.json`), the sign-in with an API client, and the limits.
+A Batch Assess call with two cases, the second without an age:
+
+```sh
+curl -X POST -H 'Authorization: Bearer open' -H 'Content-Type: application/json' \
+     -d '{"outcomes": ["eligible", "annual_fee"],
+          "cases": [{"@id": 1, "lives_in_city": true, "age": 70, "registered_disabled": false},
+                    {"@id": 2, "lives_in_city": true, "registered_disabled": false}]}' \
+     http://localhost:3050/determinations-server/batch/12.2.30/policy-models/ConcessionBusPass/assessor
+```
+
+```json
+{"cases": [{"@id": 1, "annual_fee": 20, "eligible": true},
+           {"@id": 2, "annual_fee": 60, "eligible": false}],
+ "summary": {"casesIgnored": 0, "casesProcessed": 2, "casesRead": 2,
+             "processorCasesPerSec": 70.0, "processorDurationSec": 0.03}}
+```
+
+The second case is the hazard above: OIA would leave both outcomes unknown.
+The two `processor` figures vary from run to run. The adapter finds the
+example's twin in `examples/migration/oia/`, with the mapping file
+`concession_bus_pass.oia_map.json` that the translator writes beside each
+twin. [Adapters](adapters.md) describes that file, the sign-in on a server
+with accounts, and the limits that all adapters share.
 
 ## How the translation was checked
 
 The unit is the *expected value*: one value of one attribute that a test case
 expects. The 15 projects have 954 of them, and the twins gave 953; the one
 left is the pending value of the GST project described in [Differences in
-meaning](#differences-in-meaning). The expected values were fixed when the
-twins were written, in September and October 2026, and every twin gave them
-again in a run of its scenarios on 8 December 2026. Oracle's engine was not
-run, because it is not available outside Oracle's products. The expected
-values come from four places:
+meaning](#differences-in-meaning). The twins were last run on 8 December 2026.
+Oracle's engine is not available outside Oracle's products, so the expected
+values come from four other places:
 
 | Source of the expected values | Projects | Expected values reproduced |
 |---|---|---|
@@ -495,9 +575,6 @@ values come from four places:
 | The analysis of the rules, with an evaluator of OIA's semantics | Warranty Claims, MOM Paternity Leave, DCTAD | 188 of 188 |
 | Cases worked out from public criteria (the US Internal Revenue Service's 2022 filing thresholds, Federal Student Aid) or by a separate model of the rules written from the source, never from the twin | Loan Advisor, Do I Need to File, Taxpayer Information, Student Benefits, LAA Feedback Form, Check Answers, and three projects that we wrote | 272 of 272 |
 | Oracle's two published Assess exchanges for its Simple Benefits example, and five cases worked out from its rules | Simple Benefits, rebuilt from Oracle's documentation | 18 of 18 |
-
-The gallery's figure of 475 of 476 is the first row alone: the projects with
-test cases of their own.
 
 Four projects have both their Word documents and Policy Modeling's `.xgen`
 files (Warranty Claims, MOM Paternity Leave, GST at Settlement, Check
