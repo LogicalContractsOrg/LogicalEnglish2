@@ -1,6 +1,6 @@
 # The translators of other rule systems
 
-*Kind: developer guide · Audience: developers, and anyone who wants to read or repair a translator · Status: current (24 November 2026)*
+*Kind: developer document · Audience: developers, and anyone who wants to read or repair a translator · Status: current (checked 2026-12-08)*
 
 This folder holds the **translators** of Logical English (LE): the programs
 that read a file of another rule system and write it as Logical English, and
@@ -44,19 +44,26 @@ papers, and they are not published. The text here does not need them.
 | [epilog](epilog/README.md) | Epilog (Stanford) | yes | | `examples/migration/epilog/`; the games in LPS2 |
 | [l4](l4/README.md) | L4 (Legalese, Singapore Management University) | yes | | `examples/migration/l4/`; the contracts in LPS2 |
 | [legalruleml](legalruleml/README.md) | LegalRuleML (OASIS) | yes | yes | `examples/migration/legalruleml/` |
+| [lomo](lomo/README.md) | LOMO (the Legal Obligation Metadata Ontology of the European institutions) | yes | yes | `examples/migration/lomo/` |
 | [miniscript](miniscript/README.md) | Bitcoin Miniscript | yes | yes | `examples/migration/miniscript/` |
-| [oia](oia/README.md) | Oracle Intelligent Advisor; its adapter | yes | | private (see below) |
+| [oia](oia/README.md) | Oracle Intelligent Advisor; its adapter | yes | | private |
 | [oipa](oipa/README.md) | Oracle Insurance Policy Administration | yes | | `examples/migration/oipa/` |
-| [openfisca](openfisca/README.md) | OpenFisca and PolicyEngine | yes | yes | private (see below) |
+| [openfisca](openfisca/README.md) | OpenFisca and PolicyEngine | yes | yes | private |
 | [ponens](ponens/README.md) | Ponens policies | yes | yes | LPS2, `examples/migration/ponens/` |
 | [rulespec](rulespec/README.md) | Axiom RuleSpec | yes | yes | `examples/migration/rulespec/` |
-| [lomo](lomo/README.md) | LOMO (the Legal Obligation Metadata Ontology of the European institutions) | yes | yes | `examples/migration/lomo/` |
 | [ruml](ruml/README.md) | RUML (the Rulemapping Logic Format) | yes | yes | `examples/migration/ruml/` |
-| [rune](rune/README.md) | Rune (ISDA's Digital Regulatory Reporting, the Common Domain Model) | yes | yes | private (see below) |
-| [scasp](scasp/README.md) | s(CASP) and Prolog | yes | | `examples/migration/scasp/` |
-| [socotra](socotra/README.md) | Socotra product configurations | yes | | private (see below) |
-| [solidity](solidity/README.md) | Solidity (the way back, *Deploy as Solidity*, is LPS2's `src/syntax/lps_solidity.pl`) | yes | | LPS2, `examples/migration/solidity/` |
-| [spreadsheet](spreadsheet/README.md) | Spreadsheets (Excel) | yes | | `examples/migration/spreadsheet/` (workbooks in the public domain); the others private (see below) |
+| [rune](rune/README.md) | Rune (ISDA's Digital Regulatory Reporting, the Common Domain Model) | yes | yes | private |
+| [scasp](scasp/README.md) | s(CASP) and Prolog | yes | yes, by LE2 itself (`../le_scasp.pl`, *See s(CASP)*) | `examples/migration/scasp/` |
+| [socotra](socotra/README.md) | Socotra product configurations | yes | | private |
+| [solidity](solidity/README.md) | Solidity | yes | yes, by LPS2 (`src/syntax/lps_solidity.pl`, *Deploy as Solidity*) | LPS2, `examples/migration/solidity/` |
+| [spreadsheet](spreadsheet/README.md) | Spreadsheets (Excel) | yes | | `examples/migration/spreadsheet/` (workbooks in the public domain); the others private |
+
+*Private* means that the twins are not published: see
+[Twins that are not published](#twins-that-are-not-published). Each translator
+has a user guide in `docs/user/integrations/`, in LE2 or, for Daml, Drools,
+Ponens and Solidity, in LPS2; and
+[the gallery](../docs/user/integrations/gallery.md) gives the results of all
+of them in one table.
 
 Three files serve all of them:
 
@@ -124,6 +131,38 @@ testing/run_tests.sh migration        # the tests of every translator
 
 A test that needs a download, an engine or LPS2 that is not there is skipped,
 and the run says so.
+
+## The README of a translator
+
+Each folder's `README.md` has the same sections, in this order, so that a
+reader finds the same thing in the same place in all of them:
+
+1. What the translator reads and what it writes, in a few sentences.
+2. What it needs: the other system's engine, Node.js, Python, Java, LPS2.
+3. The files, in a table: each file and what it does.
+4. How to run it: the build of the twins and the tests, as commands.
+5. The mapping: how each construct of the source becomes Logical English, or
+   a link to the user guide in `docs/user/integrations/` where the guide
+   already gives it.
+6. How it is checked: the oracle (the other system's engine, and its
+   version) and the result, with its date, counted as "N of M expected
+   answers", with the pending answers and their reasons.
+7. What is not translated, and what the reader finds in its place.
+8. Licences: of the sources, of the twins, and of any file copied from the
+   other system.
+9. History, last, and only if it helps a reader: what was changed, and when.
+
+Under the title come the header line that `docs/README.md` asks of every
+document (*Kind · Audience · Status*) and the italic line of copyright and
+licence. The title names the system and the directions, without
+roadmap labels ("Catala and Logical English", not "Catala → LE (Phase
+3c)"). A README
+describes the translator as it is now; the record of how it was built
+belongs in the history section, or in git.
+
+[`docs/dev/migration.md`](../docs/dev/migration.md#2-adding-a-translator)
+says what else a new translator needs: its registry row, its tests, its user
+guide and its rows in the gallery and the index.
 
 ## Files of other authors
 

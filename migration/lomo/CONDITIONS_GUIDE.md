@@ -131,8 +131,10 @@ the conditions of norm publication obligation hold for an undertaking if
 4. Put the program under `agent_written/<set>/` and rebuild, so that
    `build.pl` copies it beside its register with the texts it cites.
 5. Record what the text taught you about the description (a missing
-   article, an outdated value, a wrong role) in the README of the door and in
-   the plan's progress section (`lpsPlus docs/strategy/LOMO.md`).
+   article, an outdated value, a wrong role) in this folder's `README.md`.
+   That is the only record this repository needs. (The author also keeps a
+   plan for this work in the private lpsPlus repository; if you have it,
+   add the same note to its progress section. If you do not, skip it.)
 
 ## What is still worth deciding
 

@@ -536,6 +536,6 @@ Server, Camunda 7 and Camunda 8. See [Adapters](adapters.md).
 - [Logical English for LPS](../reference/lps-target.md), and in LPS2:
   [the LE for LPS reference](https://lps2.logicalcontracts.com/docs/user/reference/le-for-lps)
   and [other systems in LPS2](https://lps2.logicalcontracts.com/docs/user/integrations/index).
-- For developers: how the translators work, the ledger and the residue,
+- For developers: how the translators work, the ledger, and how to add a translator,
   [migration](../../dev/migration.md); the code of the translators,
   [the folder `migration/`](../../../migration/README.md).
