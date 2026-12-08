@@ -378,6 +378,26 @@ fetched, not committed.
 - 24 November 2026: the translator moved, open source, from the private
   lpsPlus repository to LE2's `migration/l4/`.
 - 8 December 2026: `examples/migration/l4/refund/`, the example of the user
-  guide, written with `import_l4/3`. Its ledger's "Source" and "Source
+  guides. The rules twin was written with `import_l4/3`. The contracts twin
+  (LPS2's `examples/migration/l4/refund/refund.le`) and the history view
+  (`refund_history.le` here) were written by calling the steps of
+  `l4cb:build/2`, `check/3` and `history_migration/3` on this one file,
+  because `l4cb:main` rebuilds every contracts twin; its three traces agree
+  with L4 (fulfilled; breached; open with deadline 54, checked by probes,
+  whose cache file was then removed). The ledgers' "Source" and "Source
   licence" lines were corrected by hand, because the translator writes
   `smucclaw/l4-ide` and Singapore Management University for every source.
+
+## Known defects
+
+- `keyword_safe/2` (`l4_twin.pl`) replaces LE's own words inside a name
+  (`or` → `else`, `if` → `whether`, …). This changes the reading of a legal
+  phrase (`is an individual aged 16 or over` → `… aged 16 else over`), and it
+  is not needed when the word is inside the template: LE reads `*a receiver*
+  is an individual aged 16 or over` as one template (checked 8 December
+  2026). A fix changes the words of many published twins in LE2 and LPS2, so
+  it needs a rebuild of all of them and was not made.
+- `index_item/1` (`l4_contracts.pl`) keeps one definition per name, so L4's
+  overloaded library functions (`Date`, `March`) refuse calls with the other
+  number of inputs (4 of the 8 untranslated traces).
+- The ledger names `smucclaw/l4-ide` as the source of every file.

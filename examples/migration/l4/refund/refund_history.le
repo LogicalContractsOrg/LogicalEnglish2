@@ -1,0 +1,203 @@
+% refund.l4: the history view
+%
+% The timeless Logical English twin of the contracts of an L4 file (refund.l4), written
+% by the L4 translator (the design notes l4.md, step 3): the contracts read over a finished
+% history of events. For each obligation the program says when it starts, its deadline
+% and which events meet it, and four rules say how it ends: met, missed, or still
+% open when the history stops. The same obligations, in the same words, as the LE for LPS twin in LPS2's
+% examples/migration/l4/; each scenario expects what that twin's run ended with, which
+% agrees with L4's evaluator.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    something happens on day *a day*.
+    an obligation can start on day *a day*.
+    the obligation that refund process permits *a party* to return the goods by day *a due day* as its first obligation starts on day *a day*; memorable.
+    the obligation that refund process permits *a party* to return the goods by day *a due day* as its first obligation has deadline day *a day*.
+    the obligation that refund process permits *a party* to return the goods by day *a due day* as its first obligation is met on day *a day*.
+    the obligation that refund process permits *a party* to return the goods by day *a due day* as its first obligation ends on day *a day*; memorable.
+    the obligation that refund process permits *a party* to return the goods by day *a due day* as its first obligation is missed on day *a day*.
+    the deadline of the obligation that refund process permits *a party* to return the goods by day *a due day* as its first obligation has passed on day *a day*; memorable.
+    the obligation that refund process permits *a party* to return the goods by day *a due day* as its first obligation is pending since day *a day*.
+    the obligation that refund process permits *a party* to return the goods by day *a due day* as its first obligation is still open.
+    the obligation that refund process obliges *a party* to refund with amount *an amount* by day *a due day* as its second obligation starts on day *a day*; memorable.
+    the obligation that refund process obliges *a party* to refund with amount *an amount* by day *a due day* as its second obligation has deadline day *a day*.
+    the obligation that refund process obliges *a party* to refund with amount *an amount* by day *a due day* as its second obligation is met on day *a day*.
+    the obligation that refund process obliges *a party* to refund with amount *an amount* by day *a due day* as its second obligation ends on day *a day*; memorable.
+    the obligation that refund process obliges *a party* to refund with amount *an amount* by day *a due day* as its second obligation is missed on day *a day*.
+    the deadline of the obligation that refund process obliges *a party* to refund with amount *an amount* by day *a due day* as its second obligation has passed on day *a day*; memorable.
+    the obligation that refund process obliges *a party* to refund with amount *an amount* by day *a due day* as its second obligation is pending since day *a day*.
+    the obligation that refund process obliges *a party* to refund with amount *an amount* by day *a due day* as its second obligation is still open.
+    the contract refund process starts on day *a day*; scenario element.
+    refund process permits *a party* to return the goods by day *a due day* as its first obligation.
+    *a party* does return the goods on day *a day*; scenario element.
+    *a party* does something on day *a day*.
+    the clock reaches day *a day*; scenario element.
+    *a party* does refund with amount *an amount* on day *a day*; scenario element.
+    refund process obliges *a party* to refund with amount *an amount* by day *a due day* as its second obligation.
+    the contract is fulfilled.
+    the contract is breached by *a party* because *a reason*.
+
+the knowledge base refund_history includes:
+
+the text of "the L4 source refund.l4" is at "sources/refund.l4".
+
+something happens on day a day if
+    a party does return the goods on day the day.
+
+something happens on day a day if
+    the clock reaches day the day.
+
+something happens on day a day if
+    a party does refund with amount an amount on day the day.
+
+an obligation can start on day a day if
+    something happens on day the day.
+
+a party does something on day a day if
+    the party does return the goods on day the day.
+
+a party does something on day a day if
+    the party does refund with amount an amount on day the day.
+
+an obligation can start on day a day if
+    the contract refund process starts on day the day.
+
+the obligation that refund process permits buyer to return the goods by day a due day D as its first obligation starts on day a day N if
+    the contract refund process starts on day N
+    and D = N + 30.
+
+the obligation that refund process permits a party to return the goods by day a due day D as its first obligation is met on day a day N if
+    the party does return the goods on day N
+    and the obligation that refund process permits the party to return the goods by day D as its first obligation starts on day a day M
+    and M < N
+    and N <= D.
+
+the obligation that refund process obliges seller to refund with amount 100 by day a due day D as its second obligation starts on day a day N if
+    the obligation that refund process permits a party to return the goods by day a second due day as its first obligation ends on day N
+    and the party does return the goods on day N
+    and D = N + 14.
+
+the obligation that refund process obliges seller to refund with amount 100 by day a due day D as its second obligation starts on day a day N if
+    the obligation that refund process permits a party to return the goods by day a second due day as its first obligation is missed on day N
+    and D = N + 14.
+
+the obligation that refund process permits a party to return the goods by day a due day as its first obligation has deadline day the due day if
+    the obligation that refund process permits the party to return the goods by day the due day as its first obligation starts on day a day.
+
+the obligation that refund process obliges a party to refund with amount an amount by day a due day D as its second obligation is met on day a day N if
+    the party does refund with amount the amount on day N
+    and the obligation that refund process obliges the party to refund with amount the amount by day D as its second obligation starts on day a day M
+    and M < N
+    and N <= D.
+
+the contract is fulfilled if
+    the obligation that refund process obliges a party to refund with amount an amount by day a due day as its second obligation ends on day a day
+    and the party does refund with amount the amount on day the day.
+
+the contract is breached by seller because "did not refund" if
+    the obligation that refund process obliges a party to refund with amount an amount by day a due day as its second obligation is missed on day a day.
+
+the obligation that refund process obliges a party to refund with amount an amount by day a due day as its second obligation has deadline day the due day if
+    the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation starts on day a day.
+
+the deadline of the obligation that refund process permits a party to return the goods by day a due day as its first obligation has passed on day a day D if
+    the obligation that refund process permits the party to return the goods by day the due day as its first obligation starts on day a day N
+    and the obligation that refund process permits the party to return the goods by day the due day as its first obligation has deadline day a day M
+    and something happens on day D
+    and N < D
+    and D > M.
+
+the obligation that refund process permits a party to return the goods by day a due day as its first obligation ends on day a day D if
+    the obligation that refund process permits the party to return the goods by day the due day as its first obligation is met on day D
+    and it is not the case that
+        the obligation that refund process permits the party to return the goods by day the due day as its first obligation is met on day a day N
+        and N < D.
+
+the obligation that refund process permits a party to return the goods by day a due day as its first obligation is missed on day a day D if
+    the deadline of the obligation that refund process permits the party to return the goods by day the due day as its first obligation has passed on day D
+    and it is not the case that the obligation that refund process permits the party to return the goods by day the due day as its first obligation ends on day a second day
+    and it is not the case that
+        the deadline of the obligation that refund process permits the party to return the goods by day the due day as its first obligation has passed on day a day N
+        and N < D.
+
+the obligation that refund process permits a party to return the goods by day a due day as its first obligation is pending since day a day if
+    the obligation that refund process permits the party to return the goods by day the due day as its first obligation starts on day the day
+    and it is not the case that the obligation that refund process permits the party to return the goods by day the due day as its first obligation ends on day a second day
+    and it is not the case that the obligation that refund process permits the party to return the goods by day the due day as its first obligation is missed on day a third day.
+
+the obligation that refund process permits a party to return the goods by day a due day as its first obligation is still open if
+    the obligation that refund process permits the party to return the goods by day the due day as its first obligation is pending since day a day.
+
+the deadline of the obligation that refund process obliges a party to refund with amount an amount by day a due day as its second obligation has passed on day a day D if
+    the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation starts on day a day N
+    and the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation has deadline day a day M
+    and something happens on day D
+    and N < D
+    and D > M.
+
+the obligation that refund process obliges a party to refund with amount an amount by day a due day as its second obligation ends on day a day D if
+    the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation is met on day D
+    and it is not the case that
+        the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation is met on day a day N
+        and N < D.
+
+the obligation that refund process obliges a party to refund with amount an amount by day a due day as its second obligation is missed on day a day D if
+    the deadline of the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation has passed on day D
+    and it is not the case that the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation ends on day a second day
+    and it is not the case that
+        the deadline of the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation has passed on day a day N
+        and N < D.
+
+the obligation that refund process obliges a party to refund with amount an amount by day a due day as its second obligation is pending since day a day if
+    the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation starts on day the day
+    and it is not the case that the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation ends on day a second day
+    and it is not the case that the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation is missed on day a third day.
+
+the obligation that refund process obliges a party to refund with amount an amount by day a due day as its second obligation is still open if
+    the obligation that refund process obliges the party to refund with amount the amount by day the due day as its second obligation is pending since day a day.
+
+scenario trace_29 is:
+    % #TRACE `refund process` (line 29) of the L4 source
+    the contract refund process starts on day 0.
+    buyer does return the goods on day 5.
+    seller does refund with amount 100 on day 12.
+    fulfilled expects answers ["the contract is fulfilled"].
+    q_the_contract_is_breached_by_because expects answers [].
+
+scenario trace_32 is:
+    % #TRACE `refund process` (line 32) of the L4 source
+    the contract refund process starts on day 0.
+    buyer does return the goods on day 5.
+    seller does refund with amount 100 on day 25.
+    fulfilled expects answers [].
+    q_the_contract_is_breached_by_because expects answers ["the contract is breached by seller because did not refund"].
+
+scenario trace_35 is:
+    % #TRACE `refund process` (line 35) of the L4 source
+    the contract refund process starts on day 0.
+    seller does refund with amount 100 on day 40.
+    fulfilled expects answers [].
+    q_the_contract_is_breached_by_because expects answers [].
+
+query fulfilled is:
+    the contract is fulfilled.
+
+query q_the_contract_is_breached_by_because is:
+    the contract is breached by which party because which reason.
+
+query q_open_o_refund_process_1 is:
+    the obligation that refund process permits which party to return the goods by day which due day as its first obligation is still open.
+
+query q_open_o_refund_process_2 is:
+    the obligation that refund process obliges which party to refund with amount which amount by day which due day as its second obligation is still open.
+
