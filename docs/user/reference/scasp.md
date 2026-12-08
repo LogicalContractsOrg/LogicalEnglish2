@@ -61,7 +61,7 @@ and the answer back, are in `le_api.pl`; the screens are in `editor/`.
 - [12. Current status and known limitations](#12-current-status-and-known-limitations)
   - [Forward compatibility (browser)](#forward-compatibility-browser)
 - [13. Code map](#13-code-map)
-- [14. Reading s(CASP) back](#14-reading-scasp-back-september-2026)
+- [14. Reading s(CASP) back](#14-reading-scasp-back)
 
 ---
 
