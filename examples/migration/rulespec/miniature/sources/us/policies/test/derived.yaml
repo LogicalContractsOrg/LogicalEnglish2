@@ -1,0 +1,49 @@
+format: rulespec/v1
+module:
+  summary: A SNAP unit as a derived relation (the example of the engine's docs/rulespec.md, with a filter of two alternatives)
+rules:
+  - name: member_of_household
+    kind: data_relation
+    data_relation:
+      arity: 2
+      arguments: [Person, Household]
+  - name: snap_member_eligible
+    kind: derived
+    entity: Person
+    dtype: Judgment
+    versions:
+      - effective_from: '2020-01-01'
+        formula: has_ssn and not student_ineligible
+  - name: snap_unit
+    kind: derived_relation
+    source: an invented SNAP unit
+    derived_relation:
+      arity: 2
+      source_relation: member_of_household
+      entity: SnapUnit
+      member_relation: members
+      slot_entities: [Person, Household]
+    versions:
+      - effective_from: '2020-01-01'
+        formula: snap_member_eligible or is_elderly
+  - name: snap_unit_size
+    kind: derived
+    entity: SnapUnit
+    dtype: Integer
+    versions:
+      - effective_from: '2020-01-01'
+        formula: len(members)
+  - name: snap_unit_earned_income
+    kind: derived
+    entity: Household
+    dtype: Money
+    versions:
+      - effective_from: '2020-01-01'
+        formula: sum_where(snap_unit, earned_income, is_adult)
+  - name: household_size
+    kind: derived
+    entity: Household
+    dtype: Integer
+    versions:
+      - effective_from: '2020-01-01'
+        formula: len(member_of_household)

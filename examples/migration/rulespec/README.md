@@ -22,6 +22,7 @@ provision's tests as scenarios. Axiom's own engine gives the same answers.
 ## More
 - `snap/`: the Supplemental Nutrition Assistance Program (7 U.S.C. 2012-2017 and the USDA cost-of-living tables); `ctc/`: the Child Tax Credit (26 U.S.C. 24); `eitc/`: the Earned Income Tax Credit (26 U.S.C. 32); `ssi/`: Supplemental Security Income (42 U.S.C. 1382, 1382a, 1382b); `medicaid/`: the household income of MAGI-based Medicaid eligibility (42 CFR 435.603).
 - Each twin's migration ledger (`<name>.ledger.md`) says what was translated from what; each folder's `sources/` holds the RuleSpec originals and their tests.
+- `miniature/`: a small RuleSpec module of our own (Apache-2.0), the translator's test fixture, with its twin; not part of `rulespec-us`.
 - [Axiom RuleSpec and Logical English](/docs/user/integrations/rulespec): how the translation works.
 - Axiom Foundation: https://axiom.org and https://github.com/TheAxiomFoundation/rulespec-us
 - Licence: the RuleSpec programs and their tests are the Axiom Foundation's, under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The copies in `sources/` are unchanged; the twins are translations of them (changed copies) and name the Axiom Foundation in their opening comment. See the `NOTICE.txt` in each `sources/` folder. The Axiom Foundation did not make the twins.

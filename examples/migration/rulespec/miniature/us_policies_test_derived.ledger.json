@@ -1,0 +1,135 @@
+{
+  "counts": {"approximated":0,"encoded":11,"residue":0},
+  "entries": [
+    {
+      "element":"us:policies/test/derived#member_of_household",
+      "in_program":"rs_member_of_household",
+      "kind":"data_relation",
+      "mapping":"data relation -> a two-place sentence the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"us:policies/test/derived#snap_member_eligible",
+      "in_program":"rs_snap_member_eligible",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"us:policies/test/derived#snap_unit",
+      "in_program":"rs_snap_unit",
+      "kind":"derived_relation",
+      "mapping":"derived relation, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"us:policies/test/derived#snap_unit_size",
+      "in_program":"rs_snap_unit_size",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"us:policies/test/derived#snap_unit_earned_income",
+      "in_program":"rs_snap_unit_earned_income",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"us:policies/test/derived#household_size",
+      "in_program":"rs_household_size",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input has_ssn",
+      "in_program":"rs_has_ssn",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input student_ineligible",
+      "in_program":"rs_student_ineligible",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input earned_income",
+      "in_program":"rs_earned_income",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input is_adult",
+      "in_program":"rs_is_adult",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input is_elderly",
+      "in_program":"rs_is_elderly",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":5,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_household_size",
+	"result":"pass",
+	"scenario":"one_member_left_out"
+      },
+      {
+	"detail":"",
+	"query":"q_snap_unit_earned_income",
+	"result":"pass",
+	"scenario":"one_member_left_out"
+      },
+      {
+	"detail":"",
+	"query":"q_household_size",
+	"result":"pass",
+	"scenario":"a_member_eligible_in_two_ways_counts_once"
+      },
+      {
+	"detail":"",
+	"query":"q_snap_unit_earned_income",
+	"result":"pass",
+	"scenario":"a_member_eligible_in_two_ways_counts_once"
+      },
+      {"detail":"","query":"q_snap_unit_size","result":"pass","scenario":"the_unit_size"}
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/us/policies/test/derived.yaml" ],
+    "date":"2026-12-08",
+    "licence":"Apache-2.0 (an invented module of our own, not from rulespec-us)",
+    "program":"us_policies_test_derived",
+    "source":"Axiom RuleSpec",
+    "translator":"LE2 migration/rulespec"
+  },
+  "pending_expectations":0,
+  "source_tests":3
+}

@@ -1,0 +1,55 @@
+- name: one_member_left_out
+  period: 2026-01
+  input:
+    us:policies/test/derived#relation.member_of_household:
+      - us:policies/test/derived#input.has_ssn: true
+        us:policies/test/derived#input.student_ineligible: false
+        us:policies/test/derived#input.is_elderly: false
+        us:policies/test/derived#input.earned_income: 1000
+        us:policies/test/derived#input.is_adult: true
+      - us:policies/test/derived#input.has_ssn: false
+        us:policies/test/derived#input.student_ineligible: false
+        us:policies/test/derived#input.is_elderly: true
+        us:policies/test/derived#input.earned_income: 500
+        us:policies/test/derived#input.is_adult: true
+      - us:policies/test/derived#input.has_ssn: true
+        us:policies/test/derived#input.student_ineligible: true
+        us:policies/test/derived#input.is_elderly: false
+        us:policies/test/derived#input.earned_income: 300
+        us:policies/test/derived#input.is_adult: true
+  output:
+    us:policies/test/derived#snap_unit_earned_income: 1500
+    us:policies/test/derived#household_size: 3
+- name: a_member_eligible_in_two_ways_counts_once
+  period: 2026-01
+  input:
+    us:policies/test/derived#relation.member_of_household:
+      - us:policies/test/derived#input.has_ssn: true
+        us:policies/test/derived#input.student_ineligible: false
+        us:policies/test/derived#input.is_elderly: true
+        us:policies/test/derived#input.earned_income: 700
+        us:policies/test/derived#input.is_adult: true
+      - us:policies/test/derived#input.has_ssn: false
+        us:policies/test/derived#input.student_ineligible: false
+        us:policies/test/derived#input.is_elderly: false
+        us:policies/test/derived#input.earned_income: 200
+        us:policies/test/derived#input.is_adult: false
+  output:
+    us:policies/test/derived#snap_unit_earned_income: 700
+    us:policies/test/derived#household_size: 2
+- name: the_unit_size
+  period: 2026-01
+  input:
+    us:policies/test/derived#relation.member_of_household:
+      - us:policies/test/derived#input.has_ssn: true
+        us:policies/test/derived#input.student_ineligible: false
+        us:policies/test/derived#input.is_elderly: true
+        us:policies/test/derived#input.earned_income: 700
+        us:policies/test/derived#input.is_adult: true
+      - us:policies/test/derived#input.has_ssn: false
+        us:policies/test/derived#input.student_ineligible: false
+        us:policies/test/derived#input.is_elderly: false
+        us:policies/test/derived#input.earned_income: 200
+        us:policies/test/derived#input.is_adult: false
+  output:
+    us:policies/test/derived#snap_unit_size: 1

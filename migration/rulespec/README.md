@@ -63,6 +63,7 @@ From the root of the LE2 checkout:
 migration/rulespec/fetch_sources.sh     # the corpus, normalised
 migration/rulespec/fetch_oracle.sh      # the engine (Rust; see the script)
 python3 migration/rulespec/rulespec_oracle.py --all-under us/statutes/7   # the engine on the tests
+python3 migration/rulespec/rulespec_oracle.py --force us:statutes/7/2014/e/2/B   # one module (RULESPEC_RUNS=dir to write elsewhere)
 ./myswipl.sh -q migration/rulespec/gate.pl < /dev/null
 ./myswipl.sh -q migration/rulespec/build.pl                    # all twins
 ./myswipl.sh -q migration/rulespec/build.pl -- us:statutes/7/2017/a
@@ -90,7 +91,7 @@ the details a maintainer needs.
 
 | RuleSpec | The twin says |
 |---|---|
-| a module and its `imports` | one program: each imported module's rules under a comment naming its provision, imports first; the engine merges them into one namespace too, and so does the twin (a name defined twice keeps the first module's, an approximated ledger row) |
+| a module and its `imports` | one program: each imported module's rules under a comment naming its provision, imports first. The engine compiles the closure into one program too (`src/compile.rs`: a duplicate derived rule is an error, duplicate parameters are merged with a warning when compatible and an error otherwise), but requests address inputs and outputs by qualified id (`module#name`, `module#input.name`). The twin drops the qualifier; a name defined twice keeps the first module's rule, an approximated ledger row (none in the published twins) |
 | `kind: parameter`, a number | one rule per version, guarded by the calculation date and labelled with the rule's name: `rule snap_minimum_allotment_rate with provenance "7 USC 2017(a)", confer "8 percent": the snap minimum allotment rate is 0.08 if the calculation date is a date D and 2008-10-01 <= D.`; a fact when the guard is dropped (see dated `versions`): `the state plan child age threshold is 19, as stated in "42 CFR 435.603(f)(3)(iv)(A)".` The `source` field is the provenance, a quoted part of it a `confer`; the provision is a document whose text is the module's original in `sources/` |
 | an indexed parameter (`indexed_by`, `values`) | one fact per row: `the snap maximum allotment table for 3 is 785` |
 | a parameter whose formula is an expression (`1 / 2`) | a rule (the engine, too, lowers it as a derived value) |
@@ -163,6 +164,10 @@ module as a commented block (one file); `export_files/4` writes the two.
   the engine; 2 (`us_statutes_26_24_d`, `us_statutes_26_32`) are refused,
   because the EITC module they include concludes `eitc_phase_out_start`
   only under conditions; none disagrees.
+- **The miniature** (`examples/migration/rulespec/miniature/`, 8 December
+  2026): the twin of `test_fixtures/`, written by `rulespec_import.pl`, 5
+  of 5 expected answers; its header and ledger name it as our own module
+  (Apache-2.0), not as `rulespec-us`, by hand.
 - **Unit tests** (`test_rulespec.pl`): the grammar, the YAML anchors and
   merges, the import closure, the wording, three twins, a derived relation
   both ways (`test_fixtures/`, a module of the engine's own SNAP-unit
@@ -234,6 +239,16 @@ the engine does not reproduce are pending in the twin.
 - `source_relation`: kept as provenance, not executed.
 
 ## Known issues
+
+- The exporter writes one module, `us:policies/logical-english/<kb name>`,
+  with the imports inlined and every key qualified with that id, so a
+  twin's original `.test.yaml` does not run against it; `roundtrip.pl`
+  runs the test cases the exporter regenerates from the scenarios.
+- A same-kind `source_relation` `sets` record with a `value` (which the
+  engine lowers into a parameter binding) is ignored like every
+  `source_relation`; none occurs in the modules in scope.
+- `period_end` reads `the calculation period ends on`, which the scenarios
+  do not state (no module in scope reads it).
 
 - **Queries declared more than once.** 39 of the 40 published twins
   declare some queries several times, identically: the writer declared a

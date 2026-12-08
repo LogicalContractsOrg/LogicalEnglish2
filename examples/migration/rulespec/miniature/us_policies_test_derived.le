@@ -1,0 +1,143 @@
+% us:policies/test/derived
+% RuleSpec module us:policies/test/derived: an invented module of our own (Apache-2.0), after the SNAP-unit
+% example of the Axiom engine's docs/rulespec.md, with a filter of two alternatives. Not from rulespec-us.
+% Translated by LE2 migration/rulespec.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    *a person* is a member of *a household*; scenario element.
+    *a person* is snap member eligible.
+    the snap unit earned income of *a household* is *an amount*.
+    the household size of *a household* is *a number*.
+    *a person* is related to *a household* by snap unit.
+    the snap unit size of *a household* is *a number*.
+    *a person* has ssn; scenario element.
+    *a person* is student ineligible; scenario element.
+    the earned income of *a person* is *an amount*; scenario element.
+    *a person* is adult; scenario element.
+    *a person* is elderly; scenario element.
+    *a person* is excluded from snap unit.
+
+the knowledge base us_policies_test_derived includes:
+
+
+% us:policies/test/derived
+the text of "an invented SNAP unit" is at "sources/us/policies/test/derived.yaml".
+
+a person is snap member eligible if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the person has ssn
+    and it is not the case that the person is student ineligible.
+
+a person is excluded from snap unit if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the person is a person
+    and it is not the case that the person is snap member eligible
+    and it is not the case that the person is elderly.
+
+rule snap_unit with provenance "an invented SNAP unit":
+a person is related to a household by snap unit if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the person is a member of the household
+    and it is not the case that the person is excluded from snap unit.
+
+the snap unit size of a household is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the household is a household
+    and N is the count of each P such that
+        a person P is related to the household by snap unit.
+
+the snap unit earned income of a household is an amount N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the household is a household
+    and a number K is the sum of each M such that
+        a person is related to the household by snap unit
+        and the earned income of the person is an amount M
+    and a number Q is the sum of each P such that
+        a second person is related to the household by snap unit
+        and the earned income of the second person is an amount P
+        and it is not the case that the second person is adult
+    and N = K - Q.
+
+the household size of a household is a number N if
+    the calculation date is a date D
+    and 2020-01-01 <= D
+    and the household is a household
+    and N is the count of each P such that
+        a person P is a member of the household.
+
+scenario one_member_left_out is, as stated in "sources/us/policies/test/derived.test.yaml" at case 1:
+    household_1 is a household.
+    the calculation date is 2026-01-01.
+    person_1 is a person.
+    person_1 is a member of household_1.
+    the earned income of person_1 is 1000.
+    person_1 has ssn.
+    person_1 is adult.
+    person_2 is a person.
+    person_2 is a member of household_1.
+    the earned income of person_2 is 500.
+    person_2 is adult.
+    person_2 is elderly.
+    person_3 is a person.
+    person_3 is a member of household_1.
+    the earned income of person_3 is 300.
+    person_3 has ssn.
+    person_3 is adult.
+    person_3 is student ineligible.
+    q_household_size expects answers ["the household size of household_1 is 3"].
+    q_snap_unit_earned_income expects answers ["the snap unit earned income of household_1 is 1500"].
+
+scenario a_member_eligible_in_two_ways_counts_once is, as stated in "sources/us/policies/test/derived.test.yaml" at case 2:
+    household_1 is a household.
+    the calculation date is 2026-01-01.
+    person_1 is a person.
+    person_1 is a member of household_1.
+    the earned income of person_1 is 700.
+    person_1 has ssn.
+    person_1 is adult.
+    person_1 is elderly.
+    person_2 is a person.
+    person_2 is a member of household_1.
+    the earned income of person_2 is 200.
+    q_household_size expects answers ["the household size of household_1 is 2"].
+    q_snap_unit_earned_income expects answers ["the snap unit earned income of household_1 is 700"].
+
+scenario the_unit_size is, as stated in "sources/us/policies/test/derived.test.yaml" at case 3:
+    household_1 is a household.
+    the calculation date is 2026-01-01.
+    person_1 is a person.
+    person_1 is a member of household_1.
+    the earned income of person_1 is 700.
+    person_1 has ssn.
+    person_1 is adult.
+    person_1 is elderly.
+    person_2 is a person.
+    person_2 is a member of household_1.
+    the earned income of person_2 is 200.
+    q_snap_unit_size expects answers ["the snap unit size of household_1 is 1"].
+
+query q_household_size is:
+    the household size of which household is which number.
+
+query q_snap_unit_earned_income is:
+    the snap unit earned income of which household is which amount.
+
+query q_snap_unit_size is:
+    the snap unit size of which household is which number.
+
