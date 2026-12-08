@@ -34,7 +34,10 @@ python-liquid with Socotra's filters imitated (`migration/socotra/oracle.py`). T
 the 28 values of the 7 quotes (28 of 28, run with `runTestsFor` on 8 December 2026).
 
 Socotra's own platform was not run. Because the quotes change one field at a time, no quote
-has a cargo bicycle kept outdoors: the second underwriting rule is translated but not tested.
+has a cargo bicycle kept outdoors: the second underwriting rule is translated but not tested by
+the generated quotes, and the translator has no option to add a quote of your choosing. That
+quote was checked by hand on 8 December 2026: the reference run and the twin both reject it
+with the cargo note and price it at 50.0.
 
 ## How to write the twin again
 
@@ -42,9 +45,10 @@ From the root of the LE2 repository, with python3 and python-liquid 2.x (`pip in
 "python-liquid>=2,<3"`):
 
 ```sh
-T=$(mktemp -d) && cp -r examples/migration/socotra/miniature/sources/Bicycle "$T"/ && ./myswipl.sh -q -g "use_module('migration/le2_paths'), use_module('migration/socotra/socotra_import'), import_socotra('$T', 'examples/migration/socotra/miniature', R), print(R), nl, halt."
+./myswipl.sh -q -g "use_module('migration/le2_paths'), use_module('migration/socotra/socotra_import'), import_socotra('examples/migration/socotra/miniature/sources', 'examples/migration/socotra/miniature', R), print(R), nl, halt."
 ```
 
-The product is copied to a temporary folder first because the translator copies the
-product's files into `sources/` beside the twin: run on `sources/` itself, it would copy each
-file onto itself and empty it. The twin's first comment holds the date of the run.
+The translator copies the product's files into `sources/` beside the twin. Run on `sources/`
+itself, it leaves each file as it is (before 8 December 2026 it copied each file onto itself
+and emptied it). The twin's first comment holds the date of the run. Without python-liquid the
+twin is written without its quote scenarios.

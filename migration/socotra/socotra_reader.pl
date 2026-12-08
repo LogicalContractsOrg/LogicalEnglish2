@@ -1995,7 +1995,13 @@ copy_sources(PD, Root, OutDir0) :-
              atom_concat(Root, '/', RS), atom_concat(RS, Rel, F) ),
            ( atomic_list_concat([OutDir, '/', Rel], Dst),
              file_directory_name(Dst, DD), make_directory_path(DD),
-             copy_file(F, Dst) )).
+             %  the product may already sit in OutDir's sources/ (a twin
+             %  written again from its own copy): copy_file/2 onto the
+             %  same file would empty it
+             (   exists_file(Dst), same_file(F, Dst)
+             ->  true
+             ;   copy_file(F, Dst)
+             ) )).
 
 run_oracle(ProductDir, Out) :-
     socotra_home(H), atomic_list_concat([H, '/oracle.py'], Py),

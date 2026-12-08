@@ -301,4 +301,22 @@ test(import_lone_policy_json,
     write_text(O, "{\"items\": [1, 2]}"),
     assertion(\+ socotra_import:detect_socotra(O)).
 
+%   A product already in the output's sources/ (a twin written again from
+%   its own copy) keeps its files: they are not copied onto themselves.
+test(import_from_the_twins_own_sources,
+     [setup(( tmp_file(socotra, T), make_directory(T), getenv('PATH', Path) )),
+      cleanup(( setenv('PATH', Path), delete_directory_and_contents(T) ))]) :-
+    import_module,
+    atomic_list_concat([T, '/sources'], Src),
+    synthetic_product(Src, PD),
+    atomic_list_concat([PD, '/policy/exposures/Phone/perils/theft.premium.liquid'], L),
+    size_file(L, Before),
+    setenv('PATH', '/nonexistent'),
+    socotra_import:import_socotra(Src, T, imported(LE, _)),
+    setenv('PATH', Path),
+    size_file(L, After),
+    assertion(After == Before),
+    read_file_to_string(LE, Text, []),
+    assertion(sub_string(Text, _, _, _, "round(")).
+
 :- end_tests(socotra_import).
