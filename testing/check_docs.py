@@ -580,6 +580,10 @@ def check_link(target, path, root, kind):
             anchor = None
     if not os.path.exists(file):
         return f"link to a missing file: {target}"
+    docs_dir = os.path.join(root, "docs") + os.sep
+    if (path.startswith(docs_dir) and not os.path.abspath(file).startswith(docs_dir)
+            and not re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I)):
+        return f"link leaves docs/ (the hosted viewer serves only docs/; use the GitHub URL): {target}"
     if anchor and file.endswith(".md") and not anchor_ok(anchor, file, tkind):
         return f"no heading for the anchor: {target}"
     return None

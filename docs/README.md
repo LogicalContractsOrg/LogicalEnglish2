@@ -110,7 +110,9 @@ and say afterwards what the reader should notice. An example is taken from a
 file in the repository and runs as printed. When a block is copied from a
 file, put a comment just before it, `<!-- from: path/to/file lines 3-20 -->`
 (path from the repository root; omit `lines` for the whole file), so that
-`testing/check_docs.py` can compare the two.
+`testing/check_docs.py` can compare the two. A link from a user document to a file outside `docs/`
+(a translator's README, an example) is written as its GitHub URL, because the
+hosted viewer serves only `docs/`.
 
 ### Say each thing once
 
