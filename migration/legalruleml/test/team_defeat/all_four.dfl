@@ -1,0 +1,15 @@
+OBL != PER
+PER != OBL
+
+>> p_applied_0__c0
+>> p_in_debt_1__c0
+>> p_hardship_2__c0
+>> p_abroad_3__c0
+
+r0: le_nothing => le_nothing_follows
+r1_r1: p_applied_0__c0 => p_eligible_4__c0
+r2_r2: p_in_debt_1__c0 => -p_eligible_4__c0
+r3_r3: p_hardship_2__c0 => p_eligible_4__c0
+r4_r4: p_abroad_3__c0 => -p_eligible_4__c0
+r1_r1 > r2_r2
+r3_r3 > r4_r4

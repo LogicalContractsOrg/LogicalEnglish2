@@ -386,7 +386,52 @@ test(legal_source_key_keeps_date) :-
     assertion(sub_string(XML, _, _, _, "key=\"the_run_of_2026-09-14\"")),
     assertion(\+ sub_string(XML, _, _, _, "2026-9-14")).
 
+%   The CURIE prefixes are declared (lrml:Prefix and xmlns), the
+%   associations have keys, a fact's formula is inside lrml:hasTemplate and
+%   a scenario's key is an xsd:ID: what the OASIS compact XSD asks of the
+%   guide's miniature (validated with it on 8 December 2026).
+test(schema_shape) :-
+    le2_file('examples/migration/legalruleml/miniature/section29.le', F),
+    read_file_to_string(F, T, []), file_directory_name(F, D),
+    le_kbs:load_text(T, D, KB),
+    export_lrml(KB, [text(T), base(D)], exported(_, XML, _, _)),
+    assertion(sub_string(XML, _, _, _, "xmlns:le=")),
+    assertion(sub_string(XML, _, _, _, "lrml:Prefix")),
+    assertion(sub_string(XML, _, _, _, "key=\"asc1\"")),
+    assertion(sub_string(XML, _, _, _, "lrml:hasTemplate")),
+    T2 = "the target language is: prolog.\n\nthe templates are:\n    *a person* is happy.\n\nthe knowledge base t includes:\n\na person is happy if\n    the person is a person.\n\nscenario in station is:\n    alice is a person.\n",
+    le_kbs:load_text(T2, KB2),
+    export_lrml(KB2, [text(T2)], exported(_, XML2, _, _)),
+    assertion(sub_string(XML2, _, _, _, "scenario-in_station")).
+
 :- end_tests(lrml_export).
+
+%   Team defeat: r1 > r2 and r3 > r4, nothing between r1 and r4 or r3 and
+%   r2. Defeasible logic concludes `eligible` when all four conditions hold;
+%   the twin's exceptions do not, so the ledger marks both Overrides
+%   approximated, and SPINdle's expected answer is the one the twin fails.
+:- begin_tests(lrml_team_defeat).
+
+team_file(F) :- module_property(lrml_twin, file(T)), file_directory_name(T, D),
+    atomic_list_concat([D, '/test/team_defeat/sources/team_defeat.lrml'], F).
+
+test(overrides_approximated, [nondet]) :-
+    team_file(F),
+    twin_migration(F, [name(team_defeat)], migration(_, _, Ledger, _)),
+    forall(member(E, ["Override r1 over r2", "Override r3 over r4"]),
+           assertion(( member(entry(E0, override, approximated, _, _, _), Ledger), atom_string(E0, E) ))).
+
+test(miniature_override_encoded, [nondet]) :-
+    le2_file('examples/migration/legalruleml/miniature/sources/section29.lrml', F),
+    twin_migration(F, [name(section29)], migration(_, _, Ledger, _)),
+    assertion(( member(entry(E0, override, encoded, _, _, _), Ledger), atom_string(E0, "Override ps2 over ps1") )).
+
+test(spindle_concludes_what_the_twin_does_not, [condition(spindle_available)]) :-
+    team_file(F), read_lrml(F, M),
+    spindle_conclusions(M, scenario(all_four, [lit(applied, [ann]), lit(inDebt, [ann]), lit(hardship, [ann]), lit(abroad, [ann])], []), Cs),
+    assertion(memberchk(lit(eligible, [ann]), Cs)).
+
+:- end_tests(lrml_team_defeat).
 
 :- begin_tests(lrml_import).
 

@@ -50,7 +50,8 @@ norms.
 | `lrml_export.pl` | LE → LegalRuleML, with the check that refuses what LegalRuleML cannot state (`check_lrml/3`) |
 | `roundtrip.pl` | LE → LegalRuleML → LE over LE2's English example programs |
 | `lrml_import.pl` | File ▸ Open of a `.lrml` (or an `.xml` whose root is `lrml:LegalRuleML`), in both IDEs |
-| `test_lrml.pl` | plunit: both serialisations read alike, SPINdle's section 29 answers, every twin passing, the round trip on three programs, the LPS export, the refusals, File ▸ Open |
+| `test_lrml.pl` | plunit (30 tests): both serialisations read alike, SPINdle's section 29 answers, every twin passing, the round trip on three programs, the LPS export, the refusals, the schema's shape of an export, team defeat, File ▸ Open |
+| `test/team_defeat/` | the four-rule team-defeat document, its twin (whose scenario fails, as it should: it is not an example) and its SPINdle theory |
 
 ## How to run
 
@@ -82,7 +83,9 @@ directly:
       write_migration(M, D, section29, _)"
 
 Its `exported/section29.lrml` is what **File ▸ Export to Another System…**
-writes for the twin (`lrml_export:export_lrml/3` on the loaded program).
+writes for the twin (`lrml_export:export_lrml/3` on the loaded program),
+and `spindle/<scenario>.dfl` the theory SPINdle runs for each scenario
+(`lrml_spindle:spindle_theory/3`; the guide gives the command).
 
 ## The mapping
 
@@ -104,6 +107,20 @@ What the code does beyond it:
   case that the statement ps2_1 applies`) and its conditions are said once,
   `the statement ps2_1 applies if …`, which its own rule then uses; a
   defeater is such a sentence too.
+- **Team defeat is not written.** The exception of an attacked rule is the
+  attacker's conditions alone, not "the attacker applies and no rule of the
+  attacked side is superior to it". So where a rule S is attacked by S2 and
+  a third rule T (on S's side) overrides S2, defeasible logic lets S
+  conclude and the twin does not. `team_defeat_notes/2` finds that shape and
+  the ledger marks the Override T over S2 *approximated*, naming S. The
+  smallest case is `test/team_defeat/` (four rules; SPINdle proves
+  `eligible`, the twin does not; its `all_four.dfl` is the theory); none of
+  the corpus has the shape. Writing team defeat into the exceptions would
+  change every twin with chained priorities and is not done. Checked to
+  agree with SPINdle 2.2.4: ambiguity blocking (an ambiguous attacker body
+  does not count), a priority chain whose top rule concludes the same
+  sentence, and a superior defeater (SPINdle does not let it rescue another
+  rule, nor does the twin).
 - **`Neg`** of a relation some rule concludes is a relation of its own,
   worded negatively (`it is false that …`, `*a thing* is not a rel3`); `Neg`
   of a fact of the case is `it is not the case that` (the closed world of the
@@ -219,9 +236,21 @@ unstatable test data, the absence of time in an LPS program's reading, a
 `; judged` or assumable template, the facts' provenance trailers, the
 decision skeleton's sections) is a note.
 
-The exported documents are checked by reading them back; they are not
-validated against the standard's RelaxNG or XSD schemas, which this
-repository does not hold.
+The exported documents are checked by reading them back. On 8 December
+2026 the miniature's export was validated against the specification's
+compact XSD (`lrml-compact.xsd`, `ruleml.xsd`, `../datatypes/SimpleWithAttributes.xsd`
+from `https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/xsd-schema/compact/`,
+with W3C's `xml.xsd` saved locally and the unresolvable XMLSchema-datatypes
+import removed; Python's lxml): valid, as are the miniature's source and the
+specification's ex5. This repository does not hold the schemas. Fixed that
+day: the CURIE prefixes `le`, `pred`, `func`, `rdf` declared (`lrml:Prefix`
+and `xmlns`), keys on the Associations, a FactualStatement's formula inside
+`lrml:hasTemplate`, scenario keys made xsd:IDs (`scenario-in_station`).
+Still invalid: `ruleml:Reify` (a sentence as a value, which the compact
+schema has no place for: every export with a deontic sentence in a
+condition, such as ex3, ex5, ex12, citizenship, tea_party), and a deontic
+FactualStatement (ex3's `JaneDoe is obliged that …`), which should be a
+PrescriptiveStatement.
 
 ## What is not translated
 
@@ -314,4 +343,8 @@ has anything besides declarations.
   and opposite conclusions; partial exports (a decision table goes with the
   rule that binds it).
 - 7 December 2026: Java and SPINdle in the Docker image; the twins rebuilt.
-- 8 December 2026: the guide's miniature, and this README reorganised.
+- 8 December 2026: the guide's miniature, with SPINdle's theories in
+  `spindle/`; this README reorganised; after a practitioner's review, team
+  defeat marked in the ledger, and the export's prefixes, association keys,
+  fact templates and scenario keys made to fit the compact XSD
+  (`test_lrml.pl`: 26 of 26 before, 30 of 30 after).

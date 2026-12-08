@@ -4,7 +4,23 @@
     xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/"
     xmlns:ruleml="http://ruleml.org/spec"
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:le="https://le2.logicalcontracts.com/ns/relation#"
+    xmlns:pred="http://www.w3.org/2007/rif-builtin-predicate#"
+    xmlns:func="http://www.w3.org/2007/rif-builtin-function#"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <lrml:Prefix
+      pre="le"
+      refID="https://le2.logicalcontracts.com/ns/relation#"/>
+  <lrml:Prefix
+      pre="pred"
+      refID="http://www.w3.org/2007/rif-builtin-predicate#"/>
+  <lrml:Prefix
+      pre="func"
+      refID="http://www.w3.org/2007/rif-builtin-function#"/>
+  <lrml:Prefix
+      pre="rdf"
+      refID="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
   <lrml:Comment>Exported from the Logical English program section29 (target prolog) by the LegalRuleML translator of Logical English. Relation names are LE's; each relation's text is its LE template.</lrml:Comment>
   <lrml:Comment>the scenarios' facts are exported (Statements blocks `scenario-&lt;name&gt;`); the queries (flip queries included) and expected answers are not: LegalRuleML has no queries</lrml:Comment>
   <lrml:LegalSources>
@@ -13,11 +29,11 @@
 	sameAs="http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"/>
   </lrml:LegalSources>
   <lrml:Associations>
-    <lrml:Association>
+    <lrml:Association key="asc1">
       <lrml:appliesSource keyref="#ls1"/>
       <lrml:toTarget keyref="#ps1"/>
     </lrml:Association>
-    <lrml:Association>
+    <lrml:Association key="asc2">
       <lrml:appliesSource keyref="#ls1"/>
       <lrml:toTarget keyref="#ps2"/>
     </lrml:Association>
@@ -88,36 +104,46 @@
   </lrml:Statements>
   <lrml:Statements key="scenario-unlicensed">
     <lrml:FactualStatement key="fact1">
-      <ruleml:Atom>
-	<ruleml:Rel iri="le:is_a_person">*a person* is a person</ruleml:Rel>
-	<ruleml:Ind>alice</ruleml:Ind>
-      </ruleml:Atom>
+      <lrml:hasTemplate>
+	<ruleml:Atom>
+	  <ruleml:Rel iri="le:is_a_person">*a person* is a person</ruleml:Rel>
+	  <ruleml:Ind>alice</ruleml:Ind>
+	</ruleml:Atom>
+      </lrml:hasTemplate>
     </lrml:FactualStatement>
     <lrml:FactualStatement key="fact2">
-      <ruleml:Atom>
-	<ruleml:Rel iri="le:engages_in_a_credit_activity">*a person* engages in a credit activity</ruleml:Rel>
-	<ruleml:Ind>alice</ruleml:Ind>
-      </ruleml:Atom>
+      <lrml:hasTemplate>
+	<ruleml:Atom>
+	  <ruleml:Rel iri="le:engages_in_a_credit_activity">*a person* engages in a credit activity</ruleml:Rel>
+	  <ruleml:Ind>alice</ruleml:Ind>
+	</ruleml:Atom>
+      </lrml:hasTemplate>
     </lrml:FactualStatement>
   </lrml:Statements>
   <lrml:Statements key="scenario-licensed">
     <lrml:FactualStatement key="fact3">
-      <ruleml:Atom>
-	<ruleml:Rel iri="le:is_a_person">*a person* is a person</ruleml:Rel>
-	<ruleml:Ind>bob</ruleml:Ind>
-      </ruleml:Atom>
+      <lrml:hasTemplate>
+	<ruleml:Atom>
+	  <ruleml:Rel iri="le:is_a_person">*a person* is a person</ruleml:Rel>
+	  <ruleml:Ind>bob</ruleml:Ind>
+	</ruleml:Atom>
+      </lrml:hasTemplate>
     </lrml:FactualStatement>
     <lrml:FactualStatement key="fact4">
-      <ruleml:Atom>
-	<ruleml:Rel iri="le:engages_in_a_credit_activity">*a person* engages in a credit activity</ruleml:Rel>
-	<ruleml:Ind>bob</ruleml:Ind>
-      </ruleml:Atom>
+      <lrml:hasTemplate>
+	<ruleml:Atom>
+	  <ruleml:Rel iri="le:engages_in_a_credit_activity">*a person* engages in a credit activity</ruleml:Rel>
+	  <ruleml:Ind>bob</ruleml:Ind>
+	</ruleml:Atom>
+      </lrml:hasTemplate>
     </lrml:FactualStatement>
     <lrml:FactualStatement key="fact5">
-      <ruleml:Atom>
-	<ruleml:Rel iri="le:holds_a_credit_licence">*a person* holds a credit licence</ruleml:Rel>
-	<ruleml:Ind>bob</ruleml:Ind>
-      </ruleml:Atom>
+      <lrml:hasTemplate>
+	<ruleml:Atom>
+	  <ruleml:Rel iri="le:holds_a_credit_licence">*a person* holds a credit licence</ruleml:Rel>
+	  <ruleml:Ind>bob</ruleml:Ind>
+	</ruleml:Atom>
+      </lrml:hasTemplate>
     </lrml:FactualStatement>
   </lrml:Statements>
 </lrml:LegalRuleML>

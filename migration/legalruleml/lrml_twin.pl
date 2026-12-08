@@ -757,10 +757,24 @@ exceptions(Model, Rules0, Rules) :-
     sort(Ord0, Ord),
     forall(( member(override(O0, U0), Is), ( \+ model_statement(Model, O0, _) ; \+ model_statement(Model, U0, _) ) ),
            note(missing_override(O0, U0))),
+    team_defeat_notes(Ord, Rules0),
     maplist(rule_exceptions(Ord, Rules0), Rules0, Rules1),
     exclude([r(_, defeater, _, _, _, _)]>>true, Rules1, Rules2),
     findall(r(S, defeater, H, B, O, C), member(r(S, defeater, H, B, O, C), Rules0), Defs),
     append(Rules2, Defs, Rules).
+
+%   Where an Override T over S2 is not exact. In defeasible logic an
+%   attacker S2 is beaten by any rule of the other side that is superior to
+%   it (team defeat): T > S2 lets another rule S, which S2 attacks, conclude
+%   too. The twin's exception of S is S2's conditions alone, so S does not
+%   hold where they do. The ledger marks such an Override approximated.
+team_defeat_notes(Ord, Rules) :-
+    forall(( member(T-S2, Ord),
+             memberchk(r(T, KT, _, _, _, _), Rules), KT \== defeater,
+             member(r(S2, K2, H2, _, _, _), Rules),
+             member(r(S, K, H, _, _, _), Rules), S \== T, S \== S2, K \== defeater,
+             attacks(Ord, S, K, H, S2, K2, H2), conflict(H, H2) ),
+           note(team_defeat(T, S2, S))).
 
 rule_exceptions(_, _, R, R) :- R = r(_, defeater, _, _, _, _), !.
 rule_exceptions(Ord, All, r(S, K, H, B, O, App), r(S, K, H, B1, [exceptions(Exs)|O], App)) :-
@@ -954,9 +968,15 @@ ledger(Model, info(Sigs, _, Notes, Entries), Outcomes, Ledger) :-
     list_to_set(L2a, L2),
     findall(entry(E, defeater, encoded, 'a defeater -> an exception (it is not the case that ...) of the rules it attacks', S, none),
             ( member(e(S, defeater, _), Entries), format(string(E), "defeater ~w", [S]) ), L3),
-    findall(entry(E, override, encoded, 'Override -> the under rule holds only when the over rule does not apply (E2)', U, none),
-            ( member(override(O, U), Is), model_statement(Model, O, _), model_statement(Model, U, _),
-              format(string(E), "Override ~w over ~w", [O, U]) ), L4a),
+    findall(entry(E, override, V, M, U, none),
+            ( member(override(O, U), Is), model_statement(Model, O, OS), model_statement(Model, U, US),
+              format(string(E), "Override ~w over ~w", [O, U]),
+              (   findall(S, member(team_defeat(OS, US, S), Notes), Ss0), sort(Ss0, Ss), Ss \== []
+              ->  V = approximated,
+                  atomic_list_concat(Ss, ', ', SA),
+                  format(atom(M), 'Override -> the under rule holds only when the over rule does not apply (E2); not team defeat: in defeasible logic this Override also lets ~w conclude against ~w, which the twin does not', [SA, U])
+              ;   V = encoded, M = 'Override -> the under rule holds only when the over rule does not apply (E2)'
+              ) ), L4a),
     list_to_set(L4a, L4),
     findall(entry(E, reparation, encoded, 'Reparation -> the penalty''s chain of obligations on the violation', RK, none),
             ( member(reparation(RK, P, S), Is), format(string(E), "Reparation ~w (~w for ~w)", [RK, P, S]) ), L5),

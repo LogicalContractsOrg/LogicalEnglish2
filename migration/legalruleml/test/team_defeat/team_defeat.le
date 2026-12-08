@@ -1,0 +1,68 @@
+% The Logical English twin of a LegalRuleML document, written by the LegalRuleML translator
+% from team_defeat.lrml (kept in sources/).
+% Obligations, permissions and prohibitions are the deontic library's (deontic.le).
+% Every expected answer in the scenarios is SPINdle's (defeasible deontic logic) on the source.
+% The expected answers required SPINdle (and Java) on the machine that wrote this twin:
+% without it the translator leaves them out, as comments that say so.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base team_defeat includes these resources:
+    deontic.
+
+the templates are:
+    *a person* lives abroad; scenario element.
+    *a person* has applied; scenario element.
+    *a person* is eligible.
+    *a person* is not eligible.
+    *a person* suffers hardship; scenario element.
+    *a person* is in debt; scenario element.
+
+the knowledge base team_defeat includes:
+
+the text of the source document is at "sources/team_defeat.lrml".
+
+rule r1:
+a person is eligible if
+    the person has applied
+    and it is not the case that the person lives abroad.
+
+rule r2:
+a person is not eligible if
+    the person is in debt
+    and it is not the case that the person has applied
+    and it is not the case that the person suffers hardship.
+
+rule r3:
+a person is eligible if
+    the person suffers hardship
+    and it is not the case that the person is in debt.
+
+rule r4:
+a person is not eligible if
+    the person lives abroad
+    and it is not the case that the person has applied
+    and it is not the case that the person suffers hardship.
+
+scenario all_four is:
+    ann has applied.
+    ann is in debt.
+    ann suffers hardship.
+    ann lives abroad.
+    eligible expects answers ["ann is eligible"].
+    not_eligible expects answers [].
+
+query eligible is:
+    which person is eligible.
+
+query not_eligible is:
+    which person is not eligible.
+

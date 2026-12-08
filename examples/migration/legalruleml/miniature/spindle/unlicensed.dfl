@@ -1,0 +1,9 @@
+OBL != PER
+PER != OBL
+
+>> p_person_0__c0
+>> p_engage_credit_activity_1__c0
+
+r0: le_nothing => le_nothing_follows
+r1_ps1: p_person_0__c0 => [OBL] -o_engage_credit_activity_1__c0_c0
+v1: [OBL] -o_engage_credit_activity_1__c0_c0, p_engage_credit_activity_1__c0 -> v_prohibition_pos_engage_credit_activity_1__c0_c0

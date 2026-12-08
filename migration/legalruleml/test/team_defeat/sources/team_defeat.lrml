@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!-- Team defeat: r1 > r2 and r3 > r4, nothing between r1 and r4 or between r3 and r2.
+     With all four conditions, defeasible logic concludes eligible (each attacker is
+     beaten by some rule for eligible); the twin does not. Apache-2.0. -->
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/"
+    xmlns:ruleml="http://ruleml.org/spec" xmlns="http://example.org/team#">
+  <lrml:Statements key="s">
+    <lrml:ConstitutiveStatement key="r1">
+      <ruleml:Rule closure="universal">
+        <lrml:hasStrength><lrml:DefeasibleStrength/></lrml:hasStrength>
+        <ruleml:if><ruleml:Atom><ruleml:Rel iri=":applied">has applied</ruleml:Rel><ruleml:Var type=":Person">X</ruleml:Var></ruleml:Atom></ruleml:if>
+        <ruleml:then><ruleml:Atom><ruleml:Rel iri=":eligible">is eligible</ruleml:Rel><ruleml:Var type=":Person">X</ruleml:Var></ruleml:Atom></ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+    <lrml:ConstitutiveStatement key="r2">
+      <ruleml:Rule closure="universal">
+        <lrml:hasStrength><lrml:DefeasibleStrength/></lrml:hasStrength>
+        <ruleml:if><ruleml:Atom><ruleml:Rel iri=":inDebt">is in debt</ruleml:Rel><ruleml:Var type=":Person">X</ruleml:Var></ruleml:Atom></ruleml:if>
+        <ruleml:then><ruleml:Neg><ruleml:Atom><ruleml:Rel iri=":eligible">is eligible</ruleml:Rel><ruleml:Var type=":Person">X</ruleml:Var></ruleml:Atom></ruleml:Neg></ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+    <lrml:ConstitutiveStatement key="r3">
+      <ruleml:Rule closure="universal">
+        <lrml:hasStrength><lrml:DefeasibleStrength/></lrml:hasStrength>
+        <ruleml:if><ruleml:Atom><ruleml:Rel iri=":hardship">suffers hardship</ruleml:Rel><ruleml:Var type=":Person">X</ruleml:Var></ruleml:Atom></ruleml:if>
+        <ruleml:then><ruleml:Atom><ruleml:Rel iri=":eligible">is eligible</ruleml:Rel><ruleml:Var type=":Person">X</ruleml:Var></ruleml:Atom></ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+    <lrml:ConstitutiveStatement key="r4">
+      <ruleml:Rule closure="universal">
+        <lrml:hasStrength><lrml:DefeasibleStrength/></lrml:hasStrength>
+        <ruleml:if><ruleml:Atom><ruleml:Rel iri=":abroad">lives abroad</ruleml:Rel><ruleml:Var type=":Person">X</ruleml:Var></ruleml:Atom></ruleml:if>
+        <ruleml:then><ruleml:Neg><ruleml:Atom><ruleml:Rel iri=":eligible">is eligible</ruleml:Rel><ruleml:Var type=":Person">X</ruleml:Var></ruleml:Atom></ruleml:Neg></ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+    <lrml:OverrideStatement><lrml:Override over="#r1" under="#r2"/></lrml:OverrideStatement>
+    <lrml:OverrideStatement><lrml:Override over="#r3" under="#r4"/></lrml:OverrideStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

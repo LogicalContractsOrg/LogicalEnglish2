@@ -1,0 +1,116 @@
+{
+  "counts": {"approximated":2,"encoded":9,"residue":0},
+  "entries": [
+    {
+      "element":"Rel abroad/1",
+      "in_program":"*a person* lives abroad",
+      "kind":"relation",
+      "mapping":"Rel -> a template (the wording the document gives the relation)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Rel applied/1",
+      "in_program":"*a person* has applied",
+      "kind":"relation",
+      "mapping":"Rel -> a template (the wording the document gives the relation)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Rel eligible/1",
+      "in_program":"*a person* is eligible",
+      "kind":"relation",
+      "mapping":"Rel -> a template (the wording the document gives the relation)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Rel hardship/1",
+      "in_program":"*a person* suffers hardship",
+      "kind":"relation",
+      "mapping":"Rel -> a template (the wording the document gives the relation)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Rel inDebt/1",
+      "in_program":"*a person* is in debt",
+      "kind":"relation",
+      "mapping":"Rel -> a template (the wording the document gives the relation)",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"constitutive statement r1",
+      "in_program":"r1",
+      "kind":"statement",
+      "mapping":"ConstitutiveStatement -> an LE rule",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"constitutive statement r2",
+      "in_program":"r2",
+      "kind":"statement",
+      "mapping":"ConstitutiveStatement -> an LE rule",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"constitutive statement r3",
+      "in_program":"r3",
+      "kind":"statement",
+      "mapping":"ConstitutiveStatement -> an LE rule",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"constitutive statement r4",
+      "in_program":"r4",
+      "kind":"statement",
+      "mapping":"ConstitutiveStatement -> an LE rule",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"Override r1 over r2",
+      "in_program":"r2",
+      "kind":"override",
+      "mapping":"Override -> the under rule holds only when the over rule does not apply (E2); not team defeat: in defeasible logic this Override also lets r3 conclude against r2, which the twin does not",
+      "note":"",
+      "verdict":"approximated"
+    },
+    {
+      "element":"Override r3 over r4",
+      "in_program":"r4",
+      "kind":"override",
+      "mapping":"Override -> the under rule holds only when the over rule does not apply (E2); not team defeat: in defeasible logic this Override also lets r1 conclude against r4, which the twin does not",
+      "note":"",
+      "verdict":"approximated"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":1,
+    "passed":1,
+    "tests": [
+      {
+	"detail":"expected [ann is eligible], got []",
+	"query":"eligible",
+	"result":"fail",
+	"scenario":"all_four"
+      },
+      {"detail":"","query":"not_eligible","result":"pass","scenario":"all_four"}
+    ]
+  },
+  "meta": {
+    "artifacts": ["team_defeat.lrml" ],
+    "date":"2026-12-08",
+    "program":"team_defeat",
+    "source":"a LegalRuleML document (OASIS LegalRuleML Core 1.0)",
+    "translator":"LE2 migration/legalruleml (lrml_twin.pl)"
+  },
+  "pending_expectations":0,
+  "source_tests":1
+}

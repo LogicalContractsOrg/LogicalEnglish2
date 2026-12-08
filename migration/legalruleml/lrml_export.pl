@@ -151,12 +151,24 @@ kb_lrml_dom(KB, Options, dom(Name, element('lrml:LegalRuleML', NS, Children), No
     (   Facts == [] -> FactEls = []
     ;   FactEls = [element('lrml:Statements', [key=facts], Facts)]
     ),
-    append([[element('lrml:Comment', [], [C0])], NoteEls, SourceEls, AssocEls,
+    %  the CURIE prefixes of the IRIs written (§5.11: lrml:Prefix; also
+    %  as XML namespaces, for readers that resolve CURIEs by those)
+    findall(element('lrml:Prefix', [pre=P, refID=I], []), curie_prefix(P, I), PrefixEls),
+    append([PrefixEls, [element('lrml:Comment', [], [C0])], NoteEls, SourceEls, AssocEls,
             [element('lrml:Statements', [key=rules], Stmts)], FactEls, ScenEls], Children),
     NS = ['xmlns:lrml'='http://docs.oasis-open.org/legalruleml/ns/v1.0/',
           'xmlns:ruleml'='http://ruleml.org/spec',
           'xmlns:xs'='http://www.w3.org/2001/XMLSchema',
-          'xmlns:xsi'='http://www.w3.org/2001/XMLSchema-instance'].
+          'xmlns:xsi'='http://www.w3.org/2001/XMLSchema-instance'
+         | PrefixNS ],
+    findall(A=I, ( curie_prefix(P, I), atom_concat('xmlns:', P, A) ), PrefixNS).
+
+%   The prefixes of the IRIs the exporter writes: LE's relations (`le:F`),
+%   RIF's built-in predicates and functions, and rdf:type.
+curie_prefix(le, 'https://le2.logicalcontracts.com/ns/relation#').
+curie_prefix(pred, 'http://www.w3.org/2007/rif-builtin-predicate#').
+curie_prefix(func, 'http://www.w3.org/2007/rif-builtin-function#').
+curie_prefix(rdf, 'http://www.w3.org/1999/02/22-rdf-syntax-ns#').
 
 kb_file_name(N0, N) :-
     format(atom(A), '~w', [N0]), atomic_list_concat(Ws, ' ', A), atomic_list_concat(Ws, '_', N).
@@ -570,7 +582,8 @@ deontic_element(Kind, P, S, element(E, [], [element('ruleml:slot', [], [element(
     term_element(P, PE),
     atom_element(S, SE).
 
-fact_statement(H, element('lrml:FactualStatement', [key=K], [El])) :-
+%   (the formula inside lrml:hasTemplate, as the schema asks)
+fact_statement(H, element('lrml:FactualStatement', [key=K], [element('lrml:hasTemplate', [], [El])])) :-
     ( nb_current(lrml_export_f, N0) -> true ; N0 = 0 ), N is N0 + 1, nb_setval(lrml_export_f, N),
     format(atom(K), 'fact~w', [N]),
     b_setval(lrml_export_vars, []),
@@ -739,16 +752,17 @@ sources(Items, _, SourceEls, AssocEls) :-
             ( member(D, Ds), key_of(D, SK), ( memberchk(D-U0, Docs) -> U = U0 ; U = D ) ), LSs),
     (   LSs == [] -> SourceEls = [], AssocEls = []
     ;   SourceEls = [element('lrml:LegalSources', [], LSs)],
-        findall(element('lrml:Association', [], [element('lrml:appliesSource', [keyref=SR], []),
-                                                 element('lrml:toTarget', [keyref=TR], [])]),
-                ( member(K-D, Links), key_of(D, SK), atom_concat('#', SK, SR), atom_concat('#', K, TR) ), As),
+        findall(element('lrml:Association', [key=AK], [element('lrml:appliesSource', [keyref=SR], []),
+                                                       element('lrml:toTarget', [keyref=TR], [])]),
+                ( nth1(I, Links, K-D), key_of(D, SK), atom_concat('#', SK, SR), atom_concat('#', K, TR),
+                  format(atom(AK), 'asc~w', [I]) ), As),
         AssocEls = [element('lrml:Associations', [], As)]
     ).
 
 scenario_blocks(Items, _, Els) :-
     findall(element('lrml:Statements', [key=Key], Fs),
             ( member(scenario(N, Lines, _), Items),
-              format(atom(Key), 'scenario-~w', [N]),
+              key_of(N, NK), format(atom(Key), 'scenario-~w', [NK]),       % an xsd:ID: no spaces
               findall(F, ( member(L, Lines), ( L = fact(H) ; L = fact(H, _) ),
                            (   fact_statement(H, F) -> true
                            ;   format(string(SN), "a fact of scenario ~w LegalRuleML cannot state is not exported (a test's data, not the program): ~q", [N, H]),
