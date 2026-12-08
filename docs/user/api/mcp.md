@@ -3,23 +3,20 @@
 *Kind: reference · Audience: developers · Status: current (2026-10-21: limits and keys)*
 
 The LE (Logical English) server speaks MCP, the
-[Model Context Protocol](https://modelcontextprotocol.io). MCP is a common language
-in which one program asks a different program for information for an LLM (large
-language model). The Prolog file `llm/mcp.pl` contains the part of that conversation
-that the LE server does. A program that drives a large language model can use MCP.
-Examples are Claude Desktop, Claude Code and opencode. Such a program can do these
-jobs:
+[Model Context Protocol](https://modelcontextprotocol.io), through which a program
+that drives a large language model (LLM), such as Claude Desktop, Claude Code or
+opencode, asks another program for information. The server side is in `llm/mcp.pl`.
+Through it, a client can, among other things:
 
 - list the example programs,
 - read the templates and queries of one program,
 - run queries,
 - check programs for mistakes.
 
-The server also gives the same four jobs without the Model Context Protocol, each at
-its own web address. These addresses are for clients that do not speak the protocol.
-A ChatGPT action is one such client. The deep mode of the LE Assistant talks to this
-server itself. For all the other things that the server can do, refer to
-[web-api.md](web-api.md).
+The server also offers these four jobs without MCP, each at its own endpoint, for
+clients that do not speak the protocol, such as a ChatGPT action. The deep mode of
+the LE Assistant talks to this server itself. For everything else the server does,
+see [web-api.md](web-api.md).
 
 ## Table of Contents
 - [Transports](#transports)
@@ -44,47 +41,39 @@ server itself. For all the other things that the server can do, refer to
 
 ## Transports
 
-- **HTTP**: HTTP is the protocol of the web. Send each message over HTTP to
-  `POST /mcp` on the LE server. The server listens on port 3050, if it was not
-  started on a different port. One request contains one message, written in
-  JSON-RPC 2.0. JSON-RPC 2.0 is a simple way to name what you want and to give the
-  arguments for it in JSON. JSON (JavaScript Object Notation) is a text format for
-  data. The server answers each request with one JSON reply. The server never opens
-  its own channel to send messages to the client. Thus the server refuses a
-  `GET /mcp` with status `405`. Start the server as
+- **HTTP**: send each message to `POST /mcp` on the LE server (port 3050 unless it
+  was started on another). One request holds one JSON-RPC 2.0 message, and the
+  server answers it with one JSON reply. The server never opens its own channel to
+  the client, so it refuses `GET /mcp` with status `405`. Start the server as
   [web-api.md](web-api.md#starting-the-server) describes.
-- **STDIO**: run the server as a program that reads JSON-RPC messages, one message
-  on each line, from its standard input. The program writes each reply to its
-  standard output:
+- **STDIO**: run the server as a program that reads JSON-RPC messages from standard
+  input, one per line, and writes each reply to standard output:
 
   ```bash
   swipl -g "use_module(llm/mcp), mcp:handle_mcp_stdio." -t halt llm/mcp.pl
   ```
 
-  Start that program in the top folder of this repository. The top folder is the
-  folder that contains the full project. The server reads the examples and the
-  documentation through paths that start from that folder. From a different folder,
-  the server cannot find the examples or the documentation.
+  Start that program in the top folder of this repository: the server reads the
+  examples and the documentation through paths relative to that folder, and cannot
+  find them from anywhere else.
 
 ## Client setup
 
-For most clients, one line is sufficient. The guide
-[Logical English in your coding assistant](../guide/coding-assistants.md) gives
-that line for Claude Code, Codex, Gemini CLI, Visual Studio Code, Cursor and Claude
-Desktop. The guide also installs the Logical English skill with the line. The skill
-is the set of instructions that tells an assistant how to use these tools. The
-folder `llm/settings/` contains an example settings file for each client below.
+For most clients, one line is enough. The guide
+[Logical English in your coding assistant](../guide/coding-assistants.md) gives that
+line for Claude Code, Codex, Gemini CLI, Visual Studio Code, Cursor and Claude
+Desktop, and with it installs the Logical English skill, the instructions that show
+an assistant how to use these tools. The folder `llm/settings/` has an example
+settings file for each client below.
 
 ### Claude Desktop
 
-Add one of two entries to `claude_desktop_config.json`. The first entry starts your
-own server on the same computer. This server talks through its standard input and
-output. Do these steps:
+Add one of two entries to `claude_desktop_config.json`. The first starts your own
+server on the same computer, talking over stdio. To use it:
 
 1. Correct the path to `swipl` for your computer.
-2. Make sure that the program starts in the top folder of the repository. For
-   example, start the program through a shell that changes to that folder first
-   (with `cd`).
+2. Make sure that the program starts in the top folder of the repository, for
+   example through a shell that changes to that folder first (with `cd`).
 
 ```json
 {
@@ -97,8 +86,8 @@ output. Do these steps:
 }
 ```
 
-The second entry talks to a server that already runs. It uses `mcp-remote`, a small
-relay program that sends the messages over the web
+The second entry talks to a server that is already running, through `mcp-remote`, a
+small relay that forwards the messages over HTTP
 (`llm/settings/claude_desktop_config.json`):
 
 ```json
@@ -117,58 +106,56 @@ the relay to the hosted server, `https://le2.logicalcontracts.com/mcp`.
 
 ### Claude Code
 
-Run one of these two lines in the top folder of the repository. The first line
-starts a server that talks through standard input and output. The second line
-connects to a server that already runs:
+Run one of these two lines in the top folder of the repository. The first starts a
+server over stdio; the second connects to a server that is already running:
 
 ```bash
 claude mcp add logical-english -- swipl -g "use_module(llm/mcp), mcp:handle_mcp_stdio." -t halt llm/mcp.pl
 claude mcp add --transport http logical-english http://localhost:3050/mcp
 ```
 
-Claude Code can speak to a server over HTTP itself. Thus Claude Code needs no relay.
-You add the hosted server in the same way, at `https://le2.logicalcontracts.com/mcp`.
+Claude Code speaks HTTP to a server itself, so it needs no relay. Add the hosted
+server in the same way, at `https://le2.logicalcontracts.com/mcp`.
 
 ### opencode (the LE Assistant)
 
 The deep mode of the LE Assistant runs `opencode` with settings that it writes from
-`llm/settings/opencode_config.json.template`. These settings name one server on the
-same computer. The settings reach that server through
-`npx mcp-remote http://127.0.0.1:3050/mcp?job=<job id>`. The `job` part of that
-address tells the server the job of each checked program. A line `X-LE-Job` in the
-request does the same. Thus the assistant can give back the last program that
-passed the check. It can do this also when the edits of the agent to the files did
-not arrive ([docs/dev/assistant.md](../../dev/assistant.md)).
+`llm/settings/opencode_config.json.template`. These settings name one local server,
+reached through `npx mcp-remote http://127.0.0.1:3050/mcp?job=<job id>`. The `job`
+parameter (or an `X-LE-Job` header) says which job each checked program
+belongs to, so that the assistant can return the last program that passed the check even
+when the agent's edits to the files did not arrive
+([docs/dev/assistant.md](../../dev/assistant.md)).
 
 ### ChatGPT actions
 
-Do these steps:
+To connect a Custom GPT:
 
 1. Make a Custom GPT.
 2. Under Configure, make a new action.
 3. Paste `llm/settings/chatgpt_openapi.yaml` into the Schema field. That file
    describes [the four web addresses listed below](#rest-endpoints).
 4. Set the server URL to an address of the LE server that the outside world can
-   reach. The server URL is the address of the server on the web.
+   reach.
 
-Note: A server that runs on your own computer has no such address until you open a
-tunnel to it. Use a tool such as `ngrok` to open a tunnel.
+A server on your own computer has no such address until you open a tunnel to it,
+with a tool such as `ngrok`.
 
 ### Mike OSS: rule sets that decide legal questions
 
-[Mike OSS](https://mikeoss.com) is an open-source legal assistant. It keeps the
-documents of a matter in a project, and a language model writes its answers. Mike
-can use the tools of an MCP server. With a Logical English server, the work divides
-into two parts:
+[Mike OSS](https://mikeoss.com) is an open-source legal assistant that keeps the
+documents of a matter in a project and has a language model write its answers. It
+can use the tools of an MCP server; with a Logical English server, the work divides
+in two:
 
-- **The language model reads and writes.** It reads the documents of the matter,
-  and it writes what they say as Logical English sentences, the *facts*.
+- **The language model reads and writes.** It reads the documents of the matter
+  and writes what they say as Logical English sentences, the *facts*.
 - **The Logical English rule set decides and explains.** A rule set is a Logical
-  English program that encodes a law or a contract, rule by rule. Each rule cites
-  its article. The server applies the rules to the facts. Each answer comes with its
-  explanation: the rules that the answer uses, and the article of each rule.
+  English program that encodes a law or a contract rule by rule, each rule citing
+  its article. The server applies the rules to the facts, and each answer comes with
+  its explanation: the rules it uses, and the article of each.
 
-The language model does not decide. Thus the same facts always give the same
+Because the language model does not decide, the same facts always give the same
 answer, and a reader can examine each fact and each step of each answer.
 
 An example rule set is `regulatory/eu_ai_act_triage`. It encodes the parts of the
@@ -177,14 +164,14 @@ classification, the role of each operator, the obligations with their dates, and
 whether a person must examine the matter. Open it in the editor at
 <https://le2.logicalcontracts.com/editor/index.html?example=regulatory/eu_ai_act_triage>.
 
-**Connect Mike to Logical English.** Do these steps:
+**Connect Mike to Logical English:**
 
 1. In Mike, open **Settings ▸ Connectors ▸ Custom**.
 2. Type a label, for example `Logical English`.
 3. Type the address of the server: `https://le2.logicalcontracts.com/mcp`. Mike
-   accepts only a public address that starts with `https://`. Thus a server on your
-   own computer is not sufficient, unless you open a tunnel to it.
-4. Click **Connect**. Mike shows the five tools of the server
+   accepts only a public address that starts with `https://`, so a server on your
+   own computer will not do unless you open a tunnel to it.
+4. Click **Connect**. Mike shows the six tools of the server
    ([Tools](#tools)). Make sure that `get_example_details` and `query` are on.
 
 A triage makes approximately twelve tool calls in two minutes, and each `query`
@@ -193,7 +180,7 @@ counts as three calls. That is more than the limit of a client without a key
 ([Keys](#keys)). If you cannot give Mike a header for the key, put the key of an
 event in the address: `https://le2.logicalcontracts.com/mcp?key=lc_...`.
 
-**Use a rule set in a matter.** Do these steps:
+**Use a rule set in a matter:**
 
 1. Make a project in Mike, and add the documents of the matter.
 2. In the chat of the project, select a model, and give the assistant
@@ -215,38 +202,34 @@ event in the address: `https://le2.logicalcontracts.com/mcp?key=lc_...`.
    document changes, or when you answer a gap, run the instructions again: the
    rules stay the same, and only the facts change.
 
-The server loads the rule set by its name. Thus Mike never sends the rules, and it
-cannot change them. The program text of the rule set is long, and
-`get_example_details` sends only its templates and queries. The templates are
-sufficient for the model to write the facts.
+The server loads the rule set by its name, so Mike never sends the rules and cannot
+change them. The rule set's program text is long, and `get_example_details` sends
+only its templates and queries, which are enough for the model to write the facts.
 
-To use a different rule set, give its name instead of
-`regulatory/eu_ai_act_triage`. `list_examples` with a `filter` finds the names
-([Tools](#tools)). Also, a rule set that you wrote yourself works in the same way:
-the facts and the rules go together in one `query` call, with the rules in
-`program_text` and the facts in `facts`. A text has a maximum length for each call
-([The limits](#the-limits)).
+To use another rule set, give its name instead of `regulatory/eu_ai_act_triage`;
+`list_examples` with a `filter` finds the names ([Tools](#tools)). A rule set that
+you wrote yourself works in the same way: the rules and the facts go together in one
+`query` call, the rules in `program_text` and the facts in `facts`, within the
+length limit for a call ([The limits](#the-limits)).
 
 ### Harvey and Legora (untested)
 
 **Warning: nobody has tested the steps in this section.** They come from the public
-documents of Harvey and Legora (November 2026). Each product can change, and the
-form of each product can be different from this description.
+documentation of Harvey and Legora (November 2026), and either product may have
+changed since or may look different from this description.
 
 [Harvey](https://www.harvey.ai) and [Legora](https://legora.com) are commercial
-legal assistants. Each one can use the tools of an MCP server that a customer adds.
-Thus the division of work is the same as with Mike OSS: the language model writes
-the facts, and the Logical English rule set decides and explains.
+legal assistants, each able to use the tools of an MCP server that a customer adds,
+so the division of work is the same as with Mike OSS: the language model writes the
+facts, and the Logical English rule set decides and explains.
 
-**Authentication.** Harvey uses OAuth when a server asks for authentication. OAuth
-is a standard procedure by which a person lets one program use a different program.
-The Logical English server does not use OAuth. Thus add the server with no
-authentication. To get more calls than a client without a key
+**Authentication.** Harvey uses OAuth when a server asks for authentication. The
+Logical English server does not use OAuth, so add it with no authentication. To get more calls than a client without a key
 ([The limits](#the-limits)), put the key of an event in the address:
 `https://le2.logicalcontracts.com/mcp?key=lc_...` ([Keys](#keys)). Make sure that
 the form keeps the part of the address after `?`.
 
-**Connect Harvey to Logical English.** Do these steps:
+**Connect Harvey to Logical English:**
 
 1. Ask an administrator of your Harvey workspace to let users add custom MCP
    servers. Harvey calls this feature "Bring Your Own MCP Server".
@@ -256,43 +239,40 @@ the form keeps the part of the address after `?`.
 3. Select no authentication. If the form does not let you do this, stop: this
    server cannot connect to Harvey yet.
 4. In Harvey Assistant, turn on the connector under **Sources**. Make sure that
-   Harvey shows the five tools of the server ([Tools](#tools)).
+   Harvey shows the six tools of the server ([Tools](#tools)).
 
-**Connect Legora to Logical English.** Do these steps:
+**Connect Legora to Logical English:**
 
 1. Ask your Legora representative to connect a custom MCP server to your
    organisation. Give the address of the server, and say that the server needs no
    authentication.
-2. In the Legora Assistant, make sure that Legora shows the five tools of the
+2. In the Legora Assistant, make sure that Legora shows the six tools of the
    server ([Tools](#tools)).
 
-Legora also has an MCP server of its own, at `https://mcp.legora.com/mcp`. That
-server lets a different client ask Legora a question. It is not related to these
-steps.
+Legora also has an MCP server of its own, at `https://mcp.legora.com/mcp`, through
+which other clients can ask Legora a question; it is unrelated to these steps.
 
 **Use a rule set in a matter.** Use the same instructions as for Mike OSS
-([Mike OSS](#mike-oss-rule-sets-that-decide-legal-questions)). First, do a short
-test: ask the assistant to call `query` with
+([Mike OSS](#mike-oss-rule-sets-that-decide-legal-questions)), after a short test: ask the assistant to call `query` with
 `example_name: "regulatory/eu261_integration"`, `scenario_name: "new_claim"` and
 `query: "claim"`, and to show the explanation. If the answer and its explanation
 are correct, give the instructions of the triage.
 
-These items are not known, and you must examine them in the first test:
+Check these unknowns in the first test:
 
 - the maximum length of a tool result,
 - whether the review tables and the saved workflows of the product can use the
   tools, or only the chat of the assistant,
 - whether the product asks a person before each tool call.
 
-The five tools in these steps only read. They do not change data.
+All six tools only read; none of them changes data.
 
 ## Tools
 
-A call to `tools/list` gives six tools. A call to `tools/call` runs one of the
-six tools. The server sends the result of a tool as one item of content of type
-`text`. The text of this item is the JSON reply of the tool, written out. When that
-reply contains an `error` field, the server sends the error message instead. Then
-the server marks the result `isError: true`.
+`tools/list` gives six tools, and `tools/call` runs one of them. The server sends a
+tool's result as one content item of type `text`, holding the tool's JSON reply as a
+string. When that reply contains an `error` field, the server sends the error message
+instead and marks the result `isError: true`.
 
 | Tool | Arguments | Reply |
 |---|---|---|
@@ -305,151 +285,138 @@ the server marks the result `isError: true`.
 
 **`list_examples`** lists the programs of `examples/moreExamples/`, of the extra
 folders (`regulatory/…`, `migration/…`, …) and of the folders of the other languages
-(`pt/…`). Each program has a summary of one line. The list does not contain the
-folders that only readers with a licence can open, unless the client sends the key
-of a licence holder ([Keys](#keys)). To write a summary, the server loads the program one time. Then the
-server keeps the summary for the next list.
+(`pt/…`), each with a one-line summary. It leaves out the folders that only licence
+holders can open, unless the client sends a licence holder's key ([Keys](#keys)). The
+server loads each program once to write its summary, and keeps the summary for later
+lists.
 
-The full list is long (more than 150,000 characters). An assistant can refuse a
-reply of that size. Give `filter` to get a shorter list: `filter` is one or more
-words, and the list then contains only the examples whose name or summary
-contains every word. For example, `filter: "nationality"`.
+The full list is long (more than 150,000 characters), and an assistant can refuse a
+reply of that size. Give `filter`, one or more words, to get only the examples whose
+name or summary contains every word, for example `filter: "nationality"`.
 
-The server gives 20 seconds to the full list. When that time ends, the comment at the
-top of each program without a summary describes that program instead.
+The server spends at most 20 seconds on the full list; after that, the comment at
+the top of each program without a summary stands in for it.
 
-**`get_example_details`** loads the example that the call names. The names are
-written as [web-api.md](web-api.md#example-names-and-access) explains. Then the tool
-replies with what the server knows about that program: `kb`, `templates`,
+**`get_example_details`** loads the named example (names are written as
+[web-api.md](web-api.md#example-names-and-access) explains) and replies with what the
+server knows about that program: `kb`, `templates`,
 `template_defs`, `queries` (`{name, template, le}`), `scenarios` and `examples`
 (`{name}`), `included_resources`, `views`, and the lists of images.
 
-These fields are the same as the fields that
-[the `load` operation](web-api.md#load--load-a-program-into-a-new-session) of the web
-API sends back, without the session, and with `program_text`. The web API is the
-other way for a program to ask this server for something. `program_text` is the text
-of the program itself. An example in a folder for licence holders only gives the
-answer `{error: "Example '…' requires login"}`, unless the client sends the key of a
-licence holder ([Keys](#keys)).
+These are the fields that
+[the web API's `load` operation](web-api.md#load--load-a-program-into-a-new-session)
+returns, without the session and with `program_text`, the program's own text. An
+example in a folder for licence holders gives
+`{error: "Example '…' requires login"}`, unless the client sends a licence holder's
+key ([Keys](#keys)).
 
-The reply contains `program_text` only when the text has 30,000 characters or
-fewer. A longer text is left out, because many assistants refuse a reply of that
-size, and then they do not get the templates either. In its place, the reply
-contains `program_text_omitted` (the number of characters) and a `note`. The
-templates and the queries are sufficient to query the program. To get the text
-of a long program, give `include_program_text: true`.
+The reply contains `program_text` only when the text has 30,000 characters or fewer,
+because many assistants refuse a longer reply and would then lose the templates too.
+In its place the reply has `program_text_omitted` (the number of characters) and a
+`note`; the templates and queries are enough to query the program. To get the text of
+a long program, give `include_program_text: true`.
 
 A name without its folder, such as `bna`, gives an error that names the full
 name: *Example 'bna' not found; did you mean 'regulatory/bna'?*
 
 **`query`** works in four steps:
 
-1. The tool loads a program into a session that lasts for this one call. The program
-   is the example that `example_name` names, or the text in `program_text`.
-2. The tool sets the scenario `scenario_name`, if the call gives one.
-3. The tool adds the sentences of `facts`. Each sentence is an LE sentence that ends
-   with a full stop. The sentences can be on one line or on separate lines. The
-   tool ignores a heading line, such as `the knowledge base includes:`. The tool
-   reads each sentence against the templates of the program.
-4. The tool runs `query`. `query` is the name of a query in the program, or a
-   question written in LE that agrees with the templates of the program. A
-   question can be two sentences joined by *and*, for example
+1. It loads a program into a session that lasts for this one call: the example that
+   `example_name` names, or the text in `program_text`.
+2. It sets the scenario `scenario_name`, if the call gives one.
+3. It adds the sentences of `facts`: LE sentences ending with a full stop, on one
+   line or on separate lines, each read against the program's templates. A heading
+   line, such as `the knowledge base includes:`, is ignored.
+4. It runs `query`, which is the name of a query in the program or a question
+   written in LE that matches the program's templates. A question can be two
+   sentences joined by *and*, for example
    `the question is asked on 1990-01-01 and which person is a british citizen on 1990-01-01`.
 
-An example for licence holders only gives the answer `error`, as above. A name that
-is not the name of an example gives the answer
-`{error: "Example '…' not found; …"}`. When the name is the folder of an example,
-the message gives the full name of the example. The name of an example in its own
-folder contains the folder and the program, for example
-`migration/blawx/rps/rps`.
+An example for licence holders only gives `error`, as above. An unknown name gives
+`{error: "Example '…' not found; …"}`; when the name is an example's folder, the
+message gives the example's full name, which for an example in its own folder is the
+folder and the program, for example `migration/blawx/rps/rps`.
 
-Each answer comes back as `{answer, explanation}`. The explanation contains the
-nodes that [web-api.md](web-api.md#explanation-tree-nodes) describes. When the query
-has no answer, the reply is `{results: [], explanation}`, with the explanation of the
-failure. If there is no such explanation, the reply is
-`{results: [], error: "No answer and no explanation found"}`. When the server cannot
-read the facts or the query against the templates, the tool replies `error`.
+Each answer comes back as `{answer, explanation}`, the explanation made of the nodes
+that [web-api.md](web-api.md#explanation-tree-nodes) describes. When the query has no
+answer, the reply is `{results: [], explanation}`, explaining the failure, or, if
+there is no such explanation, `{results: [], error: "No answer and no explanation found"}`.
+When the server cannot read the facts or the query against the templates, the tool
+replies `error`.
 
-A fact in `facts` can contain a variable. A variable is a phrase that starts with
-*a* or *an*, as in `claim 1 is for a quad cane`. Then the reply also contains
-`notes`, with one sentence for each such fact. Such a fact is about all things of its
-kind. A caller seldom means this. The answer that follows does not tell why it is
-wrong.
+A fact in `facts` that contains a variable (a phrase starting with *a* or *an*, as in
+`claim 1 is for a quad cane`) adds a sentence to `notes`. Such a fact is about every
+thing of its kind, which a caller seldom means, and the answer that follows would not
+show why it is wrong.
 
-A date in `facts` or in `query` that is written in words, such as `3 March 1986`
-or `the 1st of January 1990`, also gives a sentence in `notes`. Logical English
-reads a date only in the form year-month-day, as in `1986-03-03`. A date in words
-is a name, and no rule can compare it with a date.
+A date written in words in `facts` or `query`, such as `3 March 1986` or
+`the 1st of January 1990`, also adds a sentence to `notes`, because Logical English
+reads a date only as year-month-day (`1986-03-03`): a date in words is a name, and no
+rule can compare it with a date.
 
 A case search is a query `which cases make it the case that …` or
 `is there a case in which …` ([the language reference](../reference/language.md)
-§17.11). **`query`** of a case search, as the name of a query or as text, gives one
-result for each case. Each result also contains `case`:
-`{index, count, conditions, coveredBy, scenario, notes}`. `coveredBy` lists the
-scenarios of the program that meet the case. `scenario` is the text of a scenario
-that meets the case, ready to add to the program. An answer that tells that no case exists contains
-`case: {none: true, complete}`. `complete` tells whether the search covered all the
-cases.
+§17.11). **`query`** of a case search, by name or as text, gives one result for each
+case, each with `case`: `{index, count, conditions, coveredBy, scenario, notes}`.
+`coveredBy` lists the program's scenarios that meet the case; `scenario` is the text
+of a scenario that meets it, ready to add to the program. An answer saying that no
+case exists contains `case: {none: true, complete}`, where `complete` says whether the
+search covered all the cases.
 
-**`search_documentation`** looks for the keywords in this documentation. It replies
-with the sections that contain the keywords, each with its link on the server.
+**`search_documentation`** looks for the keywords in this documentation and replies
+with the sections that contain them, each with its link on the server.
 
 **`verify`** loads `program_text` and replies with two lists and a summary:
 
 - `issues` contains the problems and the possible problems that the verifier found
   in the program. Each issue is `{severity, type, message, fix, start, end}`.
   [The warnings guide](../guide/warnings.md) explains the issues.
-- `test_results` contains the results of the tests written inside the program itself
-  (`expects answers` and `expects changes`). Each result is
-  `{status: "pass"|"fail"|"error", query, scenario}`. A test that fails also contains
-  `expected`, `actual` and the unknowns. A test that stops with an error contains
-  `message`.
+- `test_results` contains the results of the tests written inside the program
+  (`expects answers` and `expects changes`), each
+  `{status: "pass"|"fail"|"error", query, scenario}`; a failing test adds `expected`,
+  `actual` and the unknowns, and a test that stops with an error adds `message`.
 - `summary` gives the numbers to look at first: `lines`, `scenarios`, `queries`,
   `tests`, `tests_passed`, `tests_failed`, and `note`, the same numbers in one
   sentence. `queries_without_answers` names each query that gives no answer in any
-  scenario. Compare `lines` with your file: a model that types the program again
-  for `verify` can check a copy that is different from the file.
+  scenario. Compare `lines` with your file: a model that retypes the program for
+  `verify` may be checking a copy that differs from the file.
 
 `verify` also runs each query in each scenario, for 10 seconds at most. When one
-amount of money gets two different values for the same thing, `issues` contains a
-`several_amounts` warning. An example is a household that has both 0 and 75 as its
-dependent care deduction. Usually two rules both apply, because a condition is
-missing or because one word of a template has a typing error. The check uses only
-the arguments whose type is a word for money, for example `amount`, `price`, `fee`,
-`income` or `tax`. The check ignores a template that an aggregate of the program
-reads (for example `the max of each amount A such that ...`), because there the
-program expects several amounts. The check also ignores a query in a scenario where
-a test of that query passes, because the test gives the answers that you expect.
+amount of money gets two different values for the same thing (for example, a
+household with both 0 and 75 as its dependent care deduction), `issues` contains a
+`several_amounts` warning. Usually two rules both apply, because a condition is
+missing or a template word is mistyped. The check looks only at arguments whose type
+is a word for money, such as `amount`, `price`, `fee`, `income` or `tax`. It ignores
+a template that one of the program's aggregates reads (for example
+`the max of each amount A such that ...`), where several amounts are expected, and a
+query in a scenario where a test of that query passes, since the test states the
+answers you expect.
 
 **`read_facts`** is for a program that names a facts background (the language
-reference, §14.5). Without `facts`, it gives the noted templates of the background:
-the templates in which a model writes what a text says. With `facts` (the facts that
-the model noted, one on each line, each with `confer "<passage>"`), the tool runs the
-background programs and gives `lines`: the facts of the program that follow, each with
-the background program, the rule and the passage that it comes from. Put these lines
-in a scenario. The model must not infer the facts itself: the rules of the background
-do that.
+reference, §14.5). Without `facts`, it gives the background's noted templates, in
+which a model writes what a text says. With `facts` (the facts the model noted, one
+per line, each with `confer "<passage>"`), it runs the background programs and gives
+`lines`: the program's facts that follow, each with the background program, rule and
+passage it comes from. Put these lines in a scenario. The model must not infer those
+facts itself: the background's rules do that.
 
-**A program in a file.** A server that runs on your own computer, over standard
-input and output (stdio), can read the program from a file. Give `program_file`,
-the path of the file, instead of `program_text`. Then `verify` and `query` use the
-file as it is on the disk, and not a copy of its text. The server on the web does
-not read files, and replies with an error.
+**A program in a file.** A server running locally over stdio can read the program
+from a file: give `program_file`, the file's path, instead of `program_text`, and
+`verify` and `query` use the file as it is on disk rather than a copy of its text.
+The hosted server does not read files, and replies with an error.
 
-A server that starts with the flag `mcp:mcp_only_query_verify` lists only two of the
-four tools: `query` and `verify`.
+A server started with the flag `mcp:mcp_only_query_verify` lists only three of the
+six tools: `query`, `verify` and `search_documentation`.
 
 ### The tools of the Contract Assistant
 
-A server with the Contract Assistant installed gives nine more tools. The tools are
-in the list only when the sign-in of the client has the **LE Contract Assistant**
-licence (the capability `contract_assistant`;
-[signing in](../guide/accounts.md)). Each tool is one stage of the
-[Contract Assistant](../guide/assistants.md#the-contract-assistant). Each tool takes
-what it needs (the document, the vocabulary, the program) and gives back its
-result. The client keeps the results and gives them to the next tool. Thus an
-assistant such as Claude Code can do the stages one at a time, read each result,
-and decide the next step.
+A server with the Contract Assistant installed offers nine more tools, listed only
+when the client's sign-in has the **LE Contract Assistant** licence (the capability
+`contract_assistant`; [signing in](../guide/accounts.md)). Each tool is one stage of
+the [Contract Assistant](../guide/assistants.md#the-contract-assistant): it takes
+what it needs (the document, the vocabulary, the program) and returns its result,
+which the client keeps and passes to the next tool. An assistant such as Claude Code
+can so run the stages one at a time, read each result, and choose the next step.
 
 | Tool | Arguments | Reply |
 |---|---|---|
@@ -463,9 +430,9 @@ and decide the next step.
 | `ca_ledger` | `document`, `program`, `profile` | the ledger of the program, clause by clause, and its coverage figure (no model call) |
 | `ca_populate` | `document`, `schema`, `k` | the elements of the schema, with their values as facts that cite the document |
 
-A tool that calls a model can run for some minutes. This is more than the limit of
-60 seconds for a call ([The limits](#the-limits)). Use these tools on a server on
-your own computer, or on a server with a higher limit.
+A tool that calls a model can run for some minutes, more than the 60-second limit for
+a call ([The limits](#the-limits)), so use these tools on a local server or on a
+server with a higher limit.
 
 ## Resources
 
@@ -477,16 +444,16 @@ your own computer, or on a server with a higher limit.
 
 | Prompt | Arguments | What it sets up |
 |---|---|---|
-| `use_logical_english` | `example_name` | work with one program: read its details, write the facts and question of the user again to agree with its templates, call `query`, explain the result |
-| `massage_query` | `user_question`, `templates` | write a question again as one LE query that agrees with the templates |
-| `massage_facts` | `user_facts`, `templates` | write facts again as LE facts that agree with the templates, one fact on each line |
+| `use_logical_english` | `example_name` | work with one program: read its details, rewrite the user's facts and question to match its templates, call `query`, explain the result |
+| `massage_query` | `user_question`, `templates` | rewrite a question as one LE query that matches the templates |
+| `massage_facts` | `user_facts`, `templates` | rewrite facts as LE facts that match the templates, one per line |
 
 ## REST endpoints
 
-You can also use the same four tools on the LE server without JSON-RPC. Each tool
-has its own web address. Send the arguments of the tool as a JSON object in the body
-of the request. The server answers with the JSON reply of the tool. When the tool
-itself fails, that reply contains an `error` field, and the status is still `200`.
+Four of the tools are also available without JSON-RPC, each at its own endpoint.
+Send the tool's arguments as a JSON object in the request body, and the server
+answers with the tool's JSON reply. When the tool itself fails, that reply contains
+an `error` field, and the status is still `200`.
 
 | Endpoint | Tool |
 |---|---|
@@ -500,15 +467,15 @@ curl -s -X POST http://localhost:3050/query -H 'Content-Type: application/json' 
   -d '{"example_name":"citizenship","scenario_name":"alice","query":"one"}'
 ```
 
-These four addresses do not ask for a token. They have the same limits as the MCP
-tools ([Limits and keys](#limits-and-keys)).
+These four endpoints need no token, and have the same limits as the MCP tools
+([Limits and keys](#limits-and-keys)).
 
 ## Limits and keys
 
-The public server, `le2.logicalcontracts.com`, answers every client. It is a small
-server, and the editor uses it too. Thus the server limits the calls of each
-client, so that each client gets a fair share. A server that you start on your own
-computer does not limit the calls that come from the same computer.
+The public server, `le2.logicalcontracts.com`, answers every client. Because it is a
+small server that the editor uses too, it limits each client's calls so that each
+gets a fair share. A server that you start on your own computer does not limit calls
+from that computer.
 
 ### The limits
 
@@ -520,17 +487,17 @@ computer does not limit the calls that come from the same computer.
 | A client with the key of a licence holder | 300 | 50,000 | 1,000,000 characters |
 
 - `query` and `verify` count as three calls. The other tools count as one call.
-- A *session* starts when a client sends `initialize`. The reply gives the session
+- A *session* starts when a client sends `initialize`; the reply gives the session
   identifier in the header `Mcp-Session-Id`, and the client sends it back with each
-  call. Without a key, the limit applies to each session. All the sessions from one
-  internet address have, together, ten times that limit. Many students in a
-  classroom share one address, and each student has a session.
+  call. Without a key, the limit applies to each session, and all the sessions from
+  one IP address together get ten times that limit, because many students in a
+  classroom share one address, each with a session.
 - A text in a call is the value of `program_text`, `facts` or `query`.
 - A tool call can run for a maximum of 60 seconds.
-- A maximum of four tool calls run at the same time. A call waits for its turn for
-  a maximum of five seconds.
-- `query` gives a client on a different computer a maximum of 50 answers. A note
-  tells how many answers there are.
+- At most four tool calls run at the same time, and a call waits at most five
+  seconds for its turn.
+- `query` gives a remote client at most 50 answers, with a note that says how many
+  there are.
 - The assistants of the editors use the same budget when they use a key of the
   server: a request to an assistant counts as 10 calls, a sentence in Write it in
   English as 3, a contract read by the Contract Assistant as 50. A request with the
@@ -540,22 +507,22 @@ computer does not limit the calls that come from the same computer.
 ### When the server refuses a call
 
 - **Over MCP**, the reply to the tool call is a normal result, marked
-  `isError: true`. Its text tells which limit the call reached, how many seconds
-  to wait, and how to get a key. An assistant can read this text and tell you.
-- **At the four web addresses**, the status of the reply is `429` (too many calls)
+  `isError: true`. Its text says which limit the call reached, how many seconds
+  to wait, and how to get a key, which an assistant can read and pass on to you.
+- **At the four REST endpoints**, the status of the reply is `429` (too many calls)
   or `413` (a text that is too long). The header `Retry-After` gives the number of
   seconds to wait, when waiting helps. The status `503` means that the server is
   busy; `504` means that the call ran for too long.
 
 ### Keys
 
-A key gives a larger number of calls. To get a key, write to Logical Contracts.
-There are three types of key:
+A key gives more calls; to get one, write to Logical Contracts. There are three
+types of key:
 
 - **The key of a person** is valid for one year. If the person has a licence, the
   key gives the licence holder's limits.
 - **The key of an event** is for a lecture or a workshop. It is valid only on the
-  days of the event, and it gives all the participants together a total number of
+  days of the event, and gives all the participants together a total number of
   calls.
 - **The key of a licence holder** also opens what the licence pays for, for
   example the private example programs. Without a key, an MCP client never has a
@@ -590,22 +557,19 @@ These environment variables change the limits of a server that you run yourself:
 | `LE_MCP_STATE_DIR` | a folder where the server keeps the totals of the event keys when it starts again | none |
 | `LE_MCP_CONTACT` | an email address that a refused client can write to for a key | none |
 
-The keys of the hosted sites are made by the accounts of Logical Contracts. A
-server without those accounts knows each client only by its address and by
+The keys of the hosted sites come from Logical Contracts' accounts service. A server
+without that service knows each client only by its address and by
 `LE_MCP_EVENT_KEYS`.
 
 ## Protocol details
 
-- The server answers an `initialize` message with these items: the protocol
-  version `2024-11-05`, the three things that it can give (`tools`, `prompts` and
-  `resources`), and its name, `Logical English MCP Server`.
-- The server accepts notifications. A notification is a message without an `id`,
-  because it expects no answer. Over HTTP, the server still replies
-  `{"result": "ok"}` to a notification.
-- The server answers a message that names an unknown method with the JSON-RPC error
-  `-32601`. Over HTTP, the status is `404`. The server answers a message with no
-  `method` with `-32600`, and with the status `400`. The server answers with
-  `-32603` when a tool stops with an error.
-- A large language model sometimes adds incorrect characters to the end of the name
-  of a tool, as in `query<|channel|>…`. The server cuts such a name at the first
-  `<`.
+- The server answers `initialize` with the protocol version `2024-11-05`, its three
+  capabilities (`tools`, `prompts` and `resources`), and its name,
+  `Logical English MCP Server`.
+- The server accepts notifications (messages without an `id`). Over HTTP, it still
+  replies `{"result": "ok"}` to a notification.
+- An unknown method gets the JSON-RPC error `-32601` (HTTP status `404`); a message
+  with no `method` gets `-32600` (status `400`); a tool that stops with an error
+  gets `-32603`.
+- A large language model sometimes appends stray characters to a tool name, as in
+  `query<|channel|>…`; the server cuts such a name at the first `<`.

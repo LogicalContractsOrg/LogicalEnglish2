@@ -1,6 +1,8 @@
 # Summer "2026 LE2 TLDR": what the language gained, 1 July – 12 October 2026
 
-*This document has one table for each language. Each row gives a construct (a new part of the language) and what the construct says. The row also gives the example or source that caused the addition, and an example that shows the construct. Each link opens the example in the public editor. The public editor is le2.logicalcontracts.com for Logical English (LE), and lps2.logicalcontracts.com for LPS (Logic Production Systems) and LE for LPS. Refer to [language.md](language.md) (LE), [lps-target.md](lps-target.md), and the LPS2 documents `le-for-lps.md` and `lps.md` for the full rules. The section number is in brackets.*
+*Kind: reference · Audience: users who knew Logical English before July 2026 · Status: a record of 1 July – 12 October 2026*
+
+*This document has one table for each language. Each row gives a construct (a new part of the language), what it says, what caused the addition, and an example. Each link opens the example in the public editor: le2.logicalcontracts.com for Logical English (LE), lps2.logicalcontracts.com for LPS (Logic Production Systems) and LE for LPS. For the full rules see [language.md](language.md) (LE), [lps-target.md](lps-target.md), and the LPS2 documents `le-for-lps.md` and `lps.md`; the section number is in brackets.*
 
 ## Logical English
 
@@ -15,8 +17,8 @@
 | Provenance trailers: `according to …`, `as stated in … at …`, `confer "…"`, `because "…"`; `rule r with provenance …` | Each fact and each rule can give its source. The system compares the quotations with the document [§17.1] | Regulatory work in which each fact has a source; the tariff notes of the customs prototype | [customs/cbp_39](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/customs/cbp_39) |
 | `; judged` | A question that a person decides. Before the decision, the system shows "judgment needed" [§17.1] | Words with an open meaning: "inherent" in EU261, "proportionate" for the ombudsman | [judged_damage](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/judged_damage) |
 | `otherwise` cascades | An alternative applies only if the alternatives before it fail [§17.2] | Customs rules of interpretation 3(a)/(b)/(c); the "else" rows of Oracle Intelligent Advisor | [otherwise_table](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/otherwise_table) |
-| Decision tables: `the table … is, with first match:`, `under table …`, `loaded from … .csv`, tables in a scenario | A relation written as a grid, with a hit policy. A hit policy says which row applies when more than one row matches. The rows are in the program or in a CSV file [§17.3] | Social Security grids, the Excel rule tables of Oracle Intelligent Advisor, DMN, the CSV tables of Medicare | [loaded_table](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/loaded_table), [scenario_table](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/scenario_table) |
-| Sections `applicability` / `question` / `remedy` | Tells at which stage a query fails [§17.4] | The tests in stages of the Medicare policies, which can stop early | [sections_benefit](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/sections_benefit) |
+| Decision tables: `the table … is, with first match:`, `under table …`, `loaded from … .csv`, tables in a scenario | A relation written as a grid, with a hit policy, which says which row applies when more than one row matches. The rows are in the program or in a CSV file [§17.3] | Social Security grids, the Excel rule tables of Oracle Intelligent Advisor, DMN, the CSV tables of Medicare | [loaded_table](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/loaded_table), [scenario_table](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/scenario_table) |
+| Sections `applicability` / `question` / `remedy` | Shows at which stage a query fails [§17.4] | The tests in stages of the Medicare policies, which can stop early | [sections_benefit](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/sections_benefit) |
 | `… according to <scope>` in a condition; `is admissible under` | Proves a condition only from the evidence of one party [§17.5] | Burden of proof | [scoped_notice](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/scoped_notice) |
 | Services: `includes these services:`, `; via service …`, semantic templates | A web service or a language model answers a question while the program runs. The system keeps the answer and records its source [§17.6] | Questions about free text ("is this description a vehicle?") | [semantic_match](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/semantic_match) |
 | Flip queries: `which minimal change to the scenario makes it the case that …` | The smallest change to the facts that changes an answer to its opposite [§17.7] | The Social Security case that changes on a 50th birthday; later, key loss in Miniscript | [flip_housing](https://le2.logicalcontracts.com/editor/index.html?example=regulatory/flip_housing) |
@@ -35,7 +37,7 @@
 
 ## LE for LPS and LPS
 
-LE for LPS came in this period (25 July, milestone M8). LE for LPS is Logical English that describes change over time. It runs on the LPS engine. Its base came from the LE1 rock-paper-scissors programs of the CLOUT workshop.
+LE for LPS, Logical English that describes change over time and runs on the LPS engine, came in this period (25 July, milestone M8). Its base came from the LE1 rock-paper-scissors programs of the CLOUT workshop.
 
 | Construct | What it says | What caused the addition | Example |
 |---|---|---|---|
