@@ -137,7 +137,11 @@ that submits each observed action with `trySubmit` (a refused one leaves the
 state as it was, as LPS2 refuses it) and returns the final `State`. Beside each
 part written from a sentence, a comment gives the sentence's line
 (`-- Logical English line 74: …`; `lines 84, 88` where one part merges
-several).
+several), and the message of a constraint's `assertMsg` gives its line too
+(`refused by the constraint at line 73 of the program (Give)`; without a line,
+the constraint's position in the LPS reading). A `let` binds only the fields
+of a record that the condition uses, and a condition does not end in
+`&& True`.
 
 A record's fields and a choice's arguments are named by the places of the LE
 templates (`issuer : Party`, `observersPartyList : [Party]`; a choice argument
@@ -264,7 +268,8 @@ ends as Daml does, the exported Daml ends, on Canton, in the state the original
 Daml ends in.
 
 **Not run on Canton since.** The exporter changed on 18 November 2026 (line
-comments, partial exports), and LPS2's `examples/le/` now has 23 programs. On
+comments, partial exports) and on 8 December 2026 (simpler conditions, see
+History), and LPS2's `examples/le/` now has 23 programs. On
 8 December 2026, without a sandbox, the exporter accepts 3 of the 23
 (`token`, `fee_token`, and `life`, which was changed on 1 December 2026 and is
 no longer refused) and refuses 20; both finance examples still export.
@@ -316,6 +321,15 @@ the licence's text (`LICENSE`, the copy the SDK's `dpm new` ships, kept here as
 - **18 November 2026.** Line comments in the exported module; partial exports.
 - **24 November 2026.** Published in LE2's `migration/` (it was developed in a
   private repository); the refusal of event-driven reactive rules reworded.
+- **8 December 2026.** After a Daml developer's review of the user guide, the
+  exported conditions were made readable: `let` bindings the condition does not
+  use are left out (`wrap_let/3`; the yall-free `findall`, because of the
+  `apply_macros` trap under Findings), `&& True` is no longer written
+  (`and_rest/3`), the update reads `this.<field>` throughout instead of mixing
+  it with the bare field, and an `assertMsg` names its constraint's line.
+  `test_daml.pl` passed before and after (10 of 10); the 22 twins, both finance
+  examples and the three accepted `examples/le/` programs still export. Not yet
+  built on Canton.
 
 ### Decisions
 

@@ -568,7 +568,7 @@ choice(Terms, Fls, A0) :-
            ( K0 is K - 1, daml_where(K0),
              copy_term(E-Cs, A1-Cs1), choice_env(A1, Env1, Guard),
              exists(Cs1, Env1, this, Code0), conj([Guard, Code0], Code),
-             format(string(Msg), "refused: the program's constraint ~w on ~w", [K, CN]),
+             constraint_msg(K0, CN, Msg),
              source_comment([K0], "        "),
              format("        assertMsg ~q (not (~w))~n", [Msg, Code]) )),
     %  the update: each fluent's terminations and initiations
@@ -581,7 +581,7 @@ choice(Terms, Fls, A0) :-
     forall(( nth1(K, Terms, d_pre(Cs0)), \+ memberchk(happens(_, _, _), Cs0) ),
            ( K0 is K - 1, daml_where(K0),
              copy_term(Cs0, Cs1), exists(Cs1, [], next, Code),
-             format(string(Msg), "refused: the program's constraint ~w on the state", [K]),
+             constraint_msg(K0, 'the state', Msg),
              source_comment([K0], "        "),
              format("        assertMsg ~q (not (~w))~n", [Msg, Code]) )),
     daml_where(none),
@@ -601,11 +601,11 @@ fluent_update(Terms, A, AF/AN, F0) :-
     ;   findall(P, ( member(K-L, KLaws), daml_where(K), removal(L, Fd, P) ), Ps),
         findall(X, ( member(K-L, KLaws), daml_where(K), addition(L, X) ), Xs),
         daml_where(none),
-        (   Ps == [] -> Kept = Fd
-        ;   atomic_list_concat(Ps, ' || ', PC), format(atom(Kept), 'filter (\\r -> not (~w)) ~w', [PC, Fd])
+        (   Ps == [] -> format(atom(Kept), 'this.~w', [Fd])
+        ;   atomic_list_concat(Ps, ' || ', PC), format(atom(Kept), 'filter (\\r -> not (~w)) this.~w', [PC, Fd])
         ),
         (   Xs == [] -> Added = '[]' ; atomic_list_concat(Xs, ' ++ ', Added) ),
-        (   Ps == [], Xs == [] -> format("        let ~wNew = ~w~n", [Fd, Fd])
+        (   Ps == [], Xs == [] -> format("        let ~wNew = this.~w~n", [Fd, Fd])
         ;   format("        let ~wNew = dedup (~w ++ ~w)~n", [Fd, Kept, Added])
         )
     ).
@@ -681,23 +681,23 @@ exists_([C|Cs], Env, St, Code) :- cond(C, Cs, Env, St, Code).
 
 cond(holds(not(L), _), Cs, Env, St, Code) :- is_list(L), !,
     exists_(L, Env, St, In), exists_(Cs, Env, St, Rest),
-    format(atom(Code), '(not (~w) && ~w)', [In, Rest]).
+    and_rest(Code0, Rest, Code), format(atom(Code0), 'not (~w)', [In]).
 cond(holds(not(F), _), Cs, Env, St, Code) :- !,
     exists_([holds(F, _)], Env, St, In), exists_(Cs, Env, St, Rest),
-    format(atom(Code), '(not (~w) && ~w)', [In, Rest]).
+    format(atom(Code0), 'not (~w)', [In]), and_rest(Code0, Rest, Code).
 cond(C, Cs, Env, St, Code) :- binder(C, Env, St, B), !, bind_exists(B, Cs, St, Code).
 cond(holds(F, _), Cs, Env, St, Code) :- !,
     functor(F, Fn, N), field_name(Fn, Fd),
-    (   N =:= 0 -> exists_(Cs, Env, St, Rest), format(atom(Code), '(~w.~w && ~w)', [St, Fd, Rest])
+    (   N =:= 0 -> exists_(Cs, Env, St, Rest), format(atom(Code0), '~w.~w', [St, Fd]), and_rest(Code0, Rest, Code)
     ;   fresh_r(R), match_record(F, R, Env, Env1, Bind, Eqs),
         exists_(Cs, Env1, St, Rest0), conj([Eqs, Rest0], Body), wrap_let(Bind, Body, In),
         format(atom(Code), 'any (\\~w -> ~w) ~w.~w', [R, In, St, Fd])
     ).
 cond(not(G), Cs, Env, St, Code) :- !, exists_([G], Env, St, In), exists_(Cs, Env, St, Rest),
-    format(atom(Code), '(not (~w) && ~w)', [In, Rest]).
+    format(atom(Code0), 'not (~w)', [In]), and_rest(Code0, Rest, Code).
 cond(C, Cs, Env, St, Code) :-
     comparison(C, Env, CC), !, exists_(Cs, Env, St, Rest),
-    format(atom(Code), '(~w && ~w)', [CC, Rest]).
+    and_rest(CC, Rest, Code).
 cond(C, _, _, _, _) :- format(string(W), "a condition not translated to Daml: ~q", [C]), throw(daml_refuse(W)).
 
 comparison(C, Env, Code) :-
@@ -759,7 +759,7 @@ goals(G, [G]).
 
 bind_exists(let(Nm, V, E1), Cs, St, Code) :- exists_(Cs, E1, St, R), format(atom(Code), '(let ~w = ~w in ~w)', [Nm, V, R]).
 bind_exists(iter(Nm, L, E1), Cs, St, Code) :- exists_(Cs, E1, St, R), format(atom(Code), 'any (\\~w -> ~w) ~w', [Nm, R, L]).
-bind_exists(test(T, E), Cs, St, Code) :- exists_(Cs, E, St, R), format(atom(Code), '(~w && ~w)', [T, R]).
+bind_exists(test(T, E), Cs, St, Code) :- exists_(Cs, E, St, R), and_rest(T, R, Code).
 bind_exists(alts(As), Cs, St, Code) :-
     maplist(alt_exists(Cs, St), As, Ds),
     ( Ds == [] -> Code = 'False' ; atomic_list_concat(Ds, ' || ', D), format(atom(Code), '(~w)', [D]) ).
@@ -828,10 +828,29 @@ match_arg(R, Fn, N, A, I-E0-B0-Q0, I1-E-B-Q) :-
     ;   literal(A, L), E = E0, B = B0, format(atom(Eq), '~w == ~w', [Acc, L]), Q = [Eq|Q0]
     ).
 
-wrap_let([], Body, Body) :- !.
-wrap_let(Bind, Body, Code) :-
-    findall(S, ( member(N-A, Bind), format(atom(S), '~w = ~w', [N, A]) ), Ss), atomic_list_concat(Ss, '; ', L),
-    format(atom(Code), '(let ~w in ~w)', [L, Body]).
+%   (the bindings the body does not use are left out: the names are fresh
+%   v<N>, and no binding refers to another)
+wrap_let(Bind0, Body, Code) :-
+    body_names(Body, Used),
+    findall(N-A, ( member(N-A, Bind0), memberchk(N, Used) ), Bind),
+    (   Bind == [] -> Code = Body
+    ;   findall(S, ( member(N-A, Bind), format(atom(S), '~w = ~w', [N, A]) ), Ss), atomic_list_concat(Ss, '; ', L),
+        format(atom(Code), '(let ~w in ~w)', [L, Body])
+    ).
+
+body_names(Body, Names) :-
+    atom_codes(Body, Cs),
+    phrase(names(Names), Cs).
+
+names([N|Ns]) --> name_chars([C|Cs]), !, { atom_codes(N, [C|Cs]) }, names(Ns).
+names(Ns) --> [_], !, names(Ns).
+names([]) --> [].
+name_chars([C|Cs]) --> [C], { ( code_type(C, csym) ; C == 39 ) }, !, name_chars(Cs).
+name_chars([]) --> [].
+
+%   `(A && B)`, or `(A)` when B is True.
+and_rest(A, 'True', Code) :- !, format(atom(Code), '(~w)', [A]).
+and_rest(A, B, Code) :- format(atom(Code), '(~w && ~w)', [A, B]).
 
 conj(Parts0, C) :- exclude(==('True'), Parts0, Parts), ( Parts == [] -> C = 'True' ; atomic_list_concat(Parts, ' && ', C) ).
 
@@ -1259,6 +1278,14 @@ allowed_function(Terms, AF/AN, Name) :-
 source_setup(Prov, Doc) :-
     ( is_list(Prov) -> nb_setval(daml_prov, Prov) ; nb_setval(daml_prov, []) ),
     ( ( string(Doc) ; atom(Doc) ) -> atom_string(Doc, D), nb_setval(daml_doc, D) ; nb_setval(daml_doc, "") ).
+
+%   The message of the assertMsg of a constraint (term K0 of the LPS
+%   reading): the line of its sentence when the provenance has it.
+constraint_msg(K0, On, Msg) :-
+    (   nb_current(daml_prov, Prov), memberchk(prov(K0, L, _), Prov), integer(L), L > 0
+    ->  format(string(Msg), "refused by the constraint at line ~w of the program (~w)", [L, On])
+    ;   K is K0 + 1, format(string(Msg), "refused: the program's constraint ~w on ~w", [K, On])
+    ).
 
 %   source_comment(+Terms, +Indent): the line of the program each term (by
 %   its index) came from, as a Daml comment line: one line with the start
