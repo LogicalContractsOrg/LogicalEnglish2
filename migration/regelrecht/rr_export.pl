@@ -75,17 +75,29 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     forall(( member(rule(H, B, _), Items), functor(H, F, _), kind_(F, table) ), assertz(table_rule_(H, B))),
     findall(H-B, ( member(rule(H, B, _), Items), \+ ( functor(H, F, _), template_kind(F, Templates, table) ) ), Rules),
     findall(Sc, ( member(Sc, Items), Sc = scenario(_, _, _) ), Scenarios),
-    findall(F, ( member(H-_, Rules), functor(H, F, _) ), Fs0), list_to_set(Fs0, Outputs),
+    findall(F, ( member(H-_, Rules), functor(H, F, _) ), Fs0), list_to_set(Fs0, Outputs0),
+    %  what rules conclude about a member (read inside a FOREACH) is inlined there, not an output
+    findall(F, ( member(F, Outputs0), ( template_kind(F, Templates, relation) ; member_read(F, Rules) ) ), MemberOuts),
+    %  ... unless a rule also reads it about its own subject: then it is an output as well
+    findall(F, ( member(F, MemberOuts), \+ template_kind(F, Templates, relation),
+                 member(H-B, Rules), arg(1, H, S), sub_term(G, B), compound(G), functor(G, F, _),
+                 arg(1, G, X), X == S ), Both0),
+    findall(F, ( member(F, MemberOuts), member(query(_, QG), Items), compound(QG), functor(QG, F, _) ), Asked),
+    append(Both0, Asked, Both1), list_to_set(Both1, Both),
+    subtract(Outputs0, MemberOuts, Outputs1), append(Outputs1, Both, Outputs),
     findall(N-V, ( member(fact(G, _), Items), G =.. [F, V0], memberchk(F-_, Templates),
                    \+ memberchk(F, Fs0), \+ ( member(F2-_, Templates), F2 == F, sentence_t(F2, Templates) ),
                    rr_name(F, N), value_term(V0, [], lit(V)) ), Defs),
     findall(F, ( member(F-_, Templates), template_kind(F, Templates, K), \+ memberchk(F, Fs0),
                  K \== relation, member_attribute(F, Rules, Scenarios, Templates) ), Attrs0),
-    list_to_set(Attrs0, Attrs), step(attrs, true),
+    member_rule_reads(MemberOuts, Rules, Templates, Fs0, Reads),
+    append(Attrs0, Reads, Attrs1),
+    list_to_set(Attrs1, Attrs), step(attrs, true),
     findall(F, ( member(F-_, Templates), \+ memberchk(F, Fs0), \+ memberchk(F, Attrs),
                  \+ ( rr_name(F, N), memberchk(N-_, Defs) ),
                  \+ template_kind(F, Templates, table) ), Inputs),
     retractall(attr_(_)), forall(member(F, Attrs), assertz(attr_(F))),
+    retractall(rule_(_, _)), forall(member(H-B, Rules), assertz(rule_(H, B))),
     step(refusals, refusals(Templates, Rules, Scenarios, Problems)),
     (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
     step(params, maplist(param_entry(Rules, Scenarios, Templates), Inputs, Params)),
@@ -103,7 +115,7 @@ step(Name, G) :-
     ;   call(G)
     ).
 
-:- thread_local kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2.
+:- thread_local kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2.
 
 %   A template about the members of a relation: used on the aggregated thing
 %   of a count or sum, or stated in a scenario about a member.
@@ -113,6 +125,29 @@ member_attribute(F, Rules, Scenarios, Templates) :-
     ;   member(scenario(_, Ss, _), Scenarios), scenario_fact(Ss, G), G =.. [F, M|_],
         member_thing(Ss, Templates, M)
     ), !.
+
+%   member_rule_reads(+MemberOuts, +Rules, +Templates, +Concluded, -Reads): the
+%   given facts (not concluded by rules) that the rules of the members' derived
+%   sentences and relations read, through each other: the records' fields.
+member_rule_reads(MOs, Rules, Templates, Concluded, Reads) :-
+    mr_closure(MOs, [], Rules, Seen),
+    findall(F, ( member(MO, Seen), member(H-B, Rules), functor(H, MO, _), arg(1, H, Mv),
+                 sub_term(G, B), compound(G), arg(1, G, X), X == Mv,      % about the member only
+                 functor(G, F, _), \+ memberchk(F, Concluded), template_kind(F, Templates, K),
+                 memberchk(K, [value2, sentence]) ), Reads0),
+    list_to_set(Reads0, Reads).
+
+mr_closure([], Seen, _, Seen).
+mr_closure([F|Fs], Seen, Rules, Out) :-
+    (   memberchk(F, Seen) -> mr_closure(Fs, Seen, Rules, Out)
+    ;   findall(G1, ( member(H-B, Rules), functor(H, F, _), sub_term(G, B), compound(G), functor(G, G1, _),
+                      member(H2-_, Rules), functor(H2, G1, _) ), More),
+        append(Fs, More, Fs1), mr_closure(Fs1, [F|Seen], Rules, Out)
+    ).
+
+member_read(F, Rules) :-
+    member(_-B, Rules), sub_term(A, B), nonvar(A), aggregate_goal(A, P, Goal, _, _),
+    sub_term(G, Goal), nonvar(G), G =.. [F, Q|_], Q == P, !.
 
 aggregate_goal(count([each, var(_, P)], Goal, [var(_, N)]), P, Goal, N, count).
 aggregate_goal(sum([each, var(_, V)], Goal, [var(_, N)]), V, Goal, N, sum).
@@ -245,7 +280,8 @@ param_entry(Rules, Scenarios, Templates, F, param(N, Type)) :-
     ;   Vs \== [], forall(member(V, Vs), memberchk(V, [yes, no, unknown])) -> Type = boolean
     ;   Vs \== [], forall(member(V, Vs), number(V)) -> Type = number
     ;   ( sub_string(T, _, _, _, "*a number*") ; sub_string(T, _, _, _, "*an amount*") ) -> Type = number
-    ;   Type = string
+    ;   member(V, Vs), ( atom(V) ; string(V) ), \+ memberchk(V, [yes, no, unknown]) -> Type = string
+    ;   Type = number                           % read in comparisons and arithmetic, never a word
     ).
 
 % ---------------------------------------------------------------- actions
@@ -262,8 +298,10 @@ output_action(Rules, F, action(N, if(Cases, Default))) :-
 %   later cases that x is present, and a presence test there is refused as
 %   redundant (N1): drop it. A case left with no condition is the default.
 path_tidy([], _, [], lit(null)).
-path_tidy([W0-T|Cs], Absent, Out, Default) :-
-    drop_known(W0, Absent, W),
+path_tidy([W0-T0|Cs], Absent, Out, Default) :-
+    drop_known(W0, Absent, W1),
+    present_tidy(W1, [], W, Present),
+    tidy_value(Present, T0, T),
     (   W == lit(true)
     ->  Out = [], Default = T
     ;   ( W = cmp('EQUALS', ref(X), lit(null)) -> Absent1 = [X|Absent] ; Absent1 = Absent ),
@@ -278,6 +316,33 @@ drop_known(C, Absent, lit(true)) :- present_test(Absent, C), !.
 drop_known(W, _, W).
 
 present_test(Absent, op('NOT', [cmp('EQUALS', ref(X), lit(null))])) :- memberchk(X, Absent).
+
+%   present_tidy(+When, +Present, -When1, -Present1): inside one condition, a
+%   presence test of a value already tested present on the way in (an
+%   enclosing AND before it) is redundant, and the type checker refuses it (N1).
+present_tidy(op('NOT', [cmp('EQUALS', ref(X), lit(null))]), P, lit(true), P) :- memberchk(X, P), !.
+present_tidy(op('NOT', [cmp('EQUALS', ref(X), lit(null))]) , P, op('NOT', [cmp('EQUALS', ref(X), lit(null))]), [X|P]) :- !.
+present_tidy(op('AND', Cs), P, W, P1) :- !,
+    foldl(tidy_conj, Cs, []-P, RCs-P1), reverse(RCs, Cs1),
+    exclude(==(lit(true)), Cs1, Cs2),
+    (   Cs2 == [] -> W = lit(true) ; Cs2 = [C] -> W = C ; W = op('AND', Cs2) ).
+present_tidy(op(Op, Cs), P, op(Op, Cs1), P) :- memberchk(Op, ['OR', 'NOT']), !,
+    maplist(tidy_inner(P), Cs, Cs1).
+present_tidy(cmp(Op, A, B), P, cmp(Op, A1, B1), P) :- !,
+    tidy_value(P, A, A1), tidy_value(P, B, B1).
+present_tidy(W, P, W, P).
+
+tidy_value(P, foreach(C, F, B), foreach(C, F1, B1)) :- !,
+    (   F == none -> F1 = none
+    ;   present_tidy(F, P, F2, _), ( F2 == lit(true) -> F1 = none ; F1 = F2 )
+    ),
+    tidy_value(P, B, B1).
+tidy_value(P, op(Op, Es), op(Op, Es1)) :- \+ memberchk(Op, ['AND', 'OR', 'NOT']), !,
+    maplist(tidy_value(P), Es, Es1).
+tidy_value(_, E, E).
+
+tidy_conj(C, Acc-P, [C1|Acc]-P1) :- present_tidy(C, P, C1, P1).
+tidy_inner(P, C, C1) :- present_tidy(C, P, C1, _).
 
 %   rule_case(+Head, +Body, -Cases): the IF cases of one rule.
 rule_case(H, B, Cases) :-
@@ -489,18 +554,33 @@ bound(X, Bs) :- member(Y-_, Bs), Y == X, !.
 %   the member are the filter, reading `$item.<field>`.
 foreach_expr(Subj, V, Goal, Agg, Bs, foreach(ref(Coll), Filter, Body)) :-
     conjuncts(Goal, Cs),
-    (   select(R, Cs, Rest), R =.. [F, M, S], kind(F, relation), S == Subj
-    ->  rr_name(F, Coll)
+    (   select(R, Cs, Rest0), R =.. [F, M, S], kind(F, relation), S == Subj
+    ->  true
     ;   throw(error(rr_unsupported("an aggregate that is not over a relation of the rule's subject"), _))
+    ),
+    (   rule_(H0, _), functor(H0, F, 2)                % a derived relation: its base, filtered
+    ->  derived_relation(F, M, Subj, Base, Extra),
+        rr_name(Base, Coll), append(Extra, Rest0, Rest)
+    ;   rr_name(F, Coll), Rest = Rest0
     ),
     (   Agg == count, M == V -> Body = lit(1), Rest1 = Rest
     ;   Agg == sum, select(VG, Rest, Rest1), VG =.. [VF, M2, X], M2 == M, X == V
     ->  rr_name(VF, VN), atom_concat('item.', VN, IR), Body = ref(IR)
     ;   throw(error(rr_unsupported("an aggregate whose value is not a value of the member"), _))
     ),
-    maplist(item_cond(M, Bs), Rest1, Fs),
+    partition(mentions(M), Rest1, MemberGoals, Others),
+    foldl(cond(Subj, '$no_value'), Others, s([], Bs, none), s(OCs0, _, _)),
+    reverse(OCs0, OCs),
+    maplist(item_cond(M, Bs), MemberGoals, Fs0),
+    append(OCs, Fs0, Fs),
     (   Fs == [] -> Filter = none ; Fs = [Fi] -> Filter = Fi ; Filter = op('AND', Fs) ).
 
+item_cond(M, _, G, W) :-                 % a sentence about the member that rules derive
+    G =.. [F, X], X == M, kind(F, sentence), rule_(H0, _), functor(H0, F, 1), !,
+    derived_item_cond(F, W).
+item_cond(M, _, not(G), op('NOT', [W])) :-
+    G =.. [F, X], X == M, kind(F, sentence), rule_(H0, _), functor(H0, F, 1), !,
+    derived_item_cond(F, W).
 item_cond(M, _, G, cmp('EQUALS', ref(R), lit(true))) :-
     G =.. [F, X], X == M, !, item_ref(F, R).
 item_cond(M, _, not(G), cmp('EQUALS', ref(R), lit(false))) :-
@@ -512,6 +592,43 @@ item_cond(_, _, G, _) :-
     throw(error(rr_unsupported(Msg), _)).
 
 item_ref(F, R) :- rr_name(F, N), atom_concat('item.', N, R).
+
+mentions(M, G) :- sub_term(X, G), X == M, !.
+
+%   derived_item_cond(+F, -W): the rules of the sentence F, about one member,
+%   as one condition on `$item`: the OR of the cases that conclude it (the
+%   cases of a sentence conclude true; its default is false), with every
+%   value about the member read as `$item.<field>`.
+%   derived_relation(+F, +M, +S, -Base, -Conds): the one rule of the relation
+%   F reads a given relation Base of the same two things; its other
+%   conditions are about the member.
+derived_relation(F, M, S, Base, Conds) :-
+    findall(H-B, ( rule_(H0, B0), functor(H0, F, 2), copy_term(H0-B0, H-B) ), [H-B]), !,
+    H =.. [F, M, S],
+    strip(B, B1), conjuncts(B1, Cs),
+    (   select(R, Cs, Conds0), R =.. [Base, M1, S1], M1 == M, S1 == S, kind(Base, relation),
+        \+ ( rule_(H2, _), functor(H2, Base, 2) )
+    ->  exclude([C]>>(C = is_a(_, _)), Conds0, Conds)
+    ;   throw(error(rr_unsupported("a derived relation that does not read a given relation"), _))
+    ).
+derived_relation(_, _, _, _, _) :-
+    throw(error(rr_unsupported("a relation concluded by more than one rule"), _)).
+
+derived_item_cond(F, W) :-
+    findall(Cs, ( rule_(H0, B0), functor(H0, F, 1), copy_term(H0-B0, H-B), rule_case(H, B, Cs) ), Css),
+    append(Css, Cases),
+    findall(Wh, member(Wh-lit(true), Cases), Whs),
+    (   Whs = [W0] -> true ; W0 = op('OR', Whs) ),
+    itemize(W0, W).
+
+itemize(cmp('EQUALS', ref(N), lit(B)), W) :-          % a derived sentence inside: inlined too
+    kind_(F, sentence), rr_name(F, N), rule_(H0, _), functor(H0, F, 1), !,
+    derived_item_cond(F, W0),
+    ( B == false -> W = op('NOT', [W0]) ; W = W0 ).
+itemize(ref(N), ref(R)) :- !,
+    (   kind_(F, K), memberchk(K, [value2, sentence]), rr_name(F, N) -> atom_concat('item.', N, R) ; R = N ).
+itemize(T, T) :- \+ compound(T), !.
+itemize(T, T1) :- T =.. [Fn|As], maplist(itemize, As, As1), T1 =.. [Fn|As1].
 
 disjuncts(or(A, B), Ds) :- !, disjuncts(A, DA), disjuncts(B, DB), append(DA, DB, Ds).
 disjuncts(A, [A]).
@@ -643,7 +760,7 @@ ind(I0) :- I is I0, forall(between(1, I, _), put_char(' ')).
 
 write_feature(LawId, Templates, Scenarios, Queries) :-
     format("Feature: ~w, written by Logical English~n~n", [LawId]),
-    findall(F, ( member(F-_, Templates), kind(F, sentence) ), Sentences),
+    findall(F, ( member(F-_, Templates), kind(F, sentence) ), Sentences0), list_to_set(Sentences0, Sentences),
     forall(member(scenario(Name, Ss, _), Scenarios),
            ( (   scenario_fact(Ss, the_calculation_date_is(date(Y, M, D)))
              ->  format(string(Date), "~d-~|~`0t~d~2+-~|~`0t~d~2+", [Y, M, D])
@@ -652,14 +769,14 @@ write_feature(LawId, Templates, Scenarios, Queries) :-
              format("  Scenario: ~w~n    Given the calculation date is \"~w\"~n    Given the following parameters:~n", [Name, Date]),
              forall(( scenario_fact(Ss, G), G =.. [F, V], kind(F, value1) ),
                     ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
-             forall(( scenario_fact(Ss, G), G =.. [F, _, V], kind(F, value2) ),
+             forall(( scenario_fact(Ss, G), G =.. [F, X0, V], kind(F, value2), \+ member_thing(Ss, Templates, X0) ),
                     ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
              forall(( member(F-_, Templates), kind(F, relation), \+ output_(F) ),
                     ( rr_name(F, N), relation_records(Ss, F, Recs),
                       format("      | ~w | ~w |~n", [N, Recs]) )),
-             forall(( member(F, Sentences), \+ attr_(F) ),
+             forall(member(F, Sentences),
                     ( rr_name(F, N),
-                      ( scenario_fact(Ss, G), functor(G, F, 1) -> X = true ; X = false ),
+                      ( scenario_fact(Ss, G), G =.. [F, Who], \+ member_thing(Ss, Templates, Who) -> X = true ; X = false ),
                       ( \+ rule_concludes(F) -> format("      | ~w | ~w |~n", [N, X]) ; true ) )),
              forall(member(expects(Q, Answers, _), Ss),
                     feature_expects(LawId, Q, Answers, Queries)),
@@ -677,6 +794,9 @@ relation_records(Ss, F, Json) :-
                                   ) ), KVs),
                    dict_pairs(Rec, _, KVs) ), Recs),
     with_output_to(string(Json), json_write_dict(current_output, Recs, [width(0)])).
+
+%   subject_reads(+F): a rule outside the members' rules reads F (so the subject has it too).
+subject_reads(F) :- output_(O), rule_(H, B), functor(H, O, _), sub_term(G, B), compound(G), functor(G, F, _), !.
 
 rule_concludes(F) :- kind_(F, _), clause(output_(F), true).
 
