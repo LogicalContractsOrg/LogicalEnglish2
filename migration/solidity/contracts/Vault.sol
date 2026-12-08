@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
-// A small collateral vault that reads a price feed: the E12 worked example.
-// Deposits are translated; the withdrawal, which calls the feed (an external
-// contract), is left as residue — and filled by the E12 convention in
-// lps2/examples/migration/solidity/oracle/.
+// A small collateral vault that reads a price feed.
+// The translator translates deposit. It leaves borrow, which calls the feed
+// (an external contract), as residue; the residue is filled in by hand in
+// lps2/examples/migration/solidity/vault/vault_oracle.le.
 pragma solidity ^0.8.20;
 
 interface IPriceFeed {
