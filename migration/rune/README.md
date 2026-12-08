@@ -2,29 +2,52 @@
 
 *Copyright Miguel Calejo · Apache License 2.0 · published "as is": the tests pass on the versions named below, and there is no promise to follow later versions of the other system. The translators' overview is [`../README.md`](../README.md).*
 
-The translator of the design notes `rune.md` (the author's working papers, not published):
-ISDA's Digital Regulatory Reporting (DRR), written in **Rune** over the
-Common Domain Model (CDM), read into Logical English (LE) as a readable,
-cited view of what DRR computes. Rune (the Rune DSL, earlier the Rosetta
-DSL) is a FINOS project made by REGnosys, under the Apache License 2.0. The
-CDM is a FINOS project, under the Community Specification License 1.0. DRR
-is ISDA's, under the ISDA DRR License (September 2023), which allows its
-use "without modifications": the twins are never published (rune.md §6).
-The translator writes them to the private place (`$LE_PRIVATE_TWINS_DIR`,
-or `build/private/` in this repository; [`../README.md`](../README.md)),
-under `examples/migration/rune/`: a path below that starts with
-`examples/migration/rune/` is in that place. The results of the runs
-(`runs/`) name DRR's rules and fields, and `data/` holds a private
-document: neither is in this repository (`.gitignore`). No file of DRR or
-of the CDM is copied here; `fetch_sources.sh` downloads them. This work is
-not a product of FINOS, ISDA or REGnosys, and they do not endorse it.
+This is the developer's README of the translator between Rune and Logical
+English (LE). The user's guide, with a complete example, the mapping and the
+results, is [`docs/user/integrations/rune.md`](../../docs/user/integrations/rune.md).
+The design notes that the history below cites as `rune.md` are the author's
+working papers, not published.
 
-**Where it stands (7 October 2026)** — steps 0 to 6 of rune.md §8; the
-review of step 5 is a review that is not published.
-Then rune.md §13–14, the same day: the Rune door as a migration like the
-others: all 28 of DRR's reports, in three layers; File ▸ Open and Export in
-the LE editor; the way back for whole reports, run on DRR's engine; the CDM
-on its own; no dependency on cdmLOG (see *§14* below).
+## What it reads and writes
+
+It reads models in **Rune** (the Rune DSL, earlier the Rosetta DSL; a FINOS
+project made by REGnosys, Apache License 2.0): ISDA's Digital Regulatory
+Reporting (DRR) 7.14.0, written over the Common Domain Model (CDM) 6.29, or
+an upload of `.rosetta` files laid over them (a file with the name of a DRR
+file replaces it). For a report it writes a *twin*: three LE files, one per
+layer (the report's own namespace, DRR's other namespaces, the CDM and the
+models DRR builds on), a ledger, and one scenario file per group of the
+report's test pack (DRR's, or the upload's own, read from Rune's
+`pipeline-*.json` and `test-pack-*.json`). For a file without a report it
+writes the twin of its namespaces' rules and functions. The other way, it
+writes the rules changed in a twin of a DRR report back as Rune and runs
+them on DRR's own engine.
+
+In the editor: **File ▸ Open…** of a `.rosetta` file or a zip of them
+(`rune_import.pl`), and **File ▸ Export to Another System… ▸ Rune**
+(`rune_le_export.pl`); both are registered in `../le_importers.pl`.
+
+## What it needs
+
+- SWI-Prolog and LE2 (found through `../le2_paths.pl`).
+- Python 3, standard library only, for `parser/rosetta2json.py`.
+- DRR 7.14.0, downloaded by `fetch_sources.sh` into `.cache/` (ignored by
+  git): from ISDA's public Maven repository the jar
+  `com.regnosys.drr:rosetta-source:7.14.0` (44 MB: 506 Rune files, the
+  compiled Java, the test packs), DRR's Java libraries through Maven
+  (`java/pom.xml`: CDM 6.29.0 as `cdm-java`, Rune 9.95.0, 119 jars), Rune's
+  runtime sources (finos/rune-dsl 9.95.0), and the Rune files read into
+  `.cache/json`.
+- For the oracle, the way back and an export run on DRR's engine: Java and
+  Maven.
+- A Prolog stack larger than LE's default 1 GB for the trade twins: a
+  trade twin with its largest scenario file (FCA UKEMIR Trade's `rates.le`)
+  takes about nine minutes to load. The server that opens them is started
+  with `./myswipl.sh --stack-limit=4g -g "use_module(classic_web_api), start_api_server(3050)"`;
+  LE2 allows a load or an export 900 seconds
+  (`le_api:operation_time_limit/2`).
+
+## The files
 
 | File | What it does |
 |---|---|
@@ -60,7 +83,12 @@ on its own; no dependency on cdmLOG (see *§14* below).
 | `measure_twin.sh`, `measure_back.pl` | §14: the measure of a twin against DRR's test pack (`runs/<twin>.txt`); the reach of the way back for every twin (`runs/back.txt`) |
 | `cdm_build.pl`, `java/.../CdmQualifyOracle.java` | §14: the CDM on its own: the twin of `cdm.product.qualification` checked against the CDM's Java on the products of DRR's test pack (`runs/cdm_product_qualification.txt`) |
 
-## How to run
+`lib/rune.le` and `lib/rune.pl` are the library every twin includes (lists,
+rounding, dates, DRR's clock, the regular expressions of `StringContains`),
+copied beside each twin. The tests of the parser are in
+`parser/test_rosetta2json.py` ([parser/README.md](parser/README.md)).
+
+## How to run it
 
 ```sh
 migration/rune/fetch_sources.sh
@@ -74,13 +102,189 @@ migration/rune/oracle.sh cftc-part45 drr.regulation.cftc.rewrite.trade.reports.C
 python3 migration/rune/summary.py cftc_part45 > migration/rune/runs/cftc_part45.txt
 ```
 
-(`$LE_PRIVATE_TWINS_DIR` is the private place of the twins, above.)
+`$LE_PRIVATE_TWINS_DIR` is the private place of the twins (or
+`build/private/` in this repository; [`../README.md`](../README.md)): the
+translator writes the twins of DRR there, under `examples/migration/rune/`,
+and a path below that starts with `examples/migration/rune/` and names a DRR
+report is in that place. `measure_twin.sh <twin>` measures a whole twin
+(each scenario file by `check.pl`, summed by `summary.py` into
+`runs/<twin>.txt`); `measure_back.pl` measures the way back for every twin
+(`runs/back.txt`; `RUNE_BACK_OUT` writes the lines elsewhere); `check.pl`
+reads `RUNE_STACK_LIMIT` (bytes) for each instruction's Prolog stack.
 
-The first twins needed `le_extensions.pl` (a few nested conditions open with
-a negation, which core LE cannot write). Since §14 the twins are core
-Logical English (*Core LE only*, below).
+The public miniature, `examples/migration/rune/miniature/`, is written
+again, from the root of LE2, with:
 
-## Step 0: the spike
+```sh
+./myswipl.sh -q -g "use_module('migration/le2_paths'), use_module('migration/rune/rune_import'), import_rune('examples/migration/rune/miniature/sources', 'examples/migration/rune/miniature', R), print(R), nl, halt." && rm -f examples/migration/rune/miniature/writer_issues_*.txt
+```
+
+(about 45 seconds; on 8 December 2026 it wrote files identical to the
+published ones).
+
+## The mapping
+
+The construct-by-construct mapping is in the guide,
+[How Rune maps to Logical English](../../docs/user/integrations/rune.md#how-rune-maps-to-logical-english),
+and the semantics of Rune's runtime that the twins follow is the table at the
+top of `rune_twin.pl`. What the code does that the guide does not explain:
+
+**Twins in three layers.** `rune_twin:report_twin_layers/3` puts each
+definition of a report's closure in the layer of its namespace: the
+report's own namespace (`<twin>.le`, what the editor shows when a DRR file
+is opened), DRR's other namespaces (`<twin>_drr.le`), the CDM and the
+models DRR builds on (`<twin>_cdm.le`); an object a rule builds goes with
+the rule. Included files are one knowledge base, so a rule may call a
+predicate of any layer; a template is declared in the lowest layer that
+defines or uses it, and each file's writer is told the templates of the
+layers below (`template(F, T, [included])`).
+
+**Core LE only.** An alternative of an `or` that opens with a negation, a
+list or an aggregate, which core LE cannot write (only le_extensions.pl's
+`either`/`all of` blocks), becomes a rule of its own, "*a value* meets
+condition N of <the definition>", on the variables it shares with the rest
+of its rule (`rune_twin:lift_clauses/3`); the way back reads such a rule in
+place. An alternative sharing more than twenty variables is left as it is.
+The places of such a rule are separated by *beside*, not *with*: the
+words of a place can hold *with* ("the payout leg with auxiliary"), and the
+parser then split the sentence at the wrong one, so that the condition
+never held (FCA UKEMIR Trade lost Settlement Currency 1).
+
+**Lists of names.** A list of twenty constants or more, or any list of
+enumeration values turned into text (DRR's lists of floating rate names,
+`[FloatingRateIndexEnum -> X to-string, ...] any = floatingRate`), is one
+membership, "the value is in [...]", not an `or` of one sentence per name:
+LE's parser holds each level of a nested `or` until the sentence ends, and
+the 250 names of `GetIndexIndicatorFromFloatingRateOTHR` took more than its
+1 GB stack (five trade twins had 7,270 such lines).
+
+**Names.** Rune resolves names per file, and a qualified name may be an
+alias's (`cdeV3.execution.Cleared`), a full name, or a name relative to the
+file's namespace (`party.ReportSubmittingEntity` in
+`drr.regulation.common.trade`) or to an imported one (`payment.PeriodicPayment`
+with `import drr.base.trade.*`). A bare name is, in this order, a variable,
+an attribute of the implicit item, a function or rule (called on the item),
+an enumeration value the context expects (the other side of a comparison,
+the other branch of an `if`), or the value of the one enumeration in scope
+that has it. A name in a report type's annotation is resolved in that type
+and relative to its namespace and imports.
+
+**The fields of a report**, from its type's annotations, follow Rune's own
+`RuleReferenceService`: an outer `[ruleReference for x -> y R]` wins over
+the inner attribute's own, an override inherits, an attribute with many
+values is not searched for nested fields.
+
+**Templates.** LE matches a sentence by its words, and a place can swallow
+words: a template made of the same words as another (an alias and an
+attribute) needs words of its own, and a field's name with "of" in it is
+written in quotes. The twins use named templates only (one per attribute
+name the closure reads, one per rule and function), and no generic
+`the *an attribute* of *an object* is *a value*`.
+
+## How it is checked
+
+The oracle is DRR's own Java, run as DRR's test harness runs it (`java/`,
+`oracle.sh`): references resolved first, and DRR's testing clock. Each twin
+is measured against the expected reports of DRR's test pack, which the
+oracle reproduces exactly (CFTC Part 45: 195 of 195 instructions, 11,652 of
+11,652 field values). The unit is the expected value: each field value of an
+expected report (a list's repeated values counted once), plus one
+expectation per instruction that the report's eligibility rule holds.
+
+Results of 18 October 2026 (`runs/<twin>.txt`, private), after DRR's two
+`pre-enrich` samples of each trade report were added:
+
+| Report | Twin | Instructions | Expected values agree | Missing | Extra |
+|---|---|---|---|---|---|
+| CFTC Part45 | `cftc_part45` | 197 | 11,910 of 11,960 (99.6%) | 50 | 38 |
+| CFTC Part43 | `cftc_part43` | 197 | 8,127 of 8,163 (99.6%) | 36 | 33 |
+| SEC Trade | `sec_trade` | 178 | 8,858 of 8,888 (99.7%) | 30 | 36 |
+| SEC PPD | `sec_ppd` | 178 | 6,838 of 6,855 (99.8%) | 17 | 28 |
+| CSA Trade | `csa_trade` | 219 | 12,084 of 12,163 (99.4%) | 79 | 85 |
+| CSA PPD | `csa_ppd` | 219 | 8,538 of 8,600 (99.3%) | 62 | 71 |
+| ESMA EMIR Trade | `esma_emir_trade` | 189 | 9,601 of 9,675 (99.2%) | 74 | 37 |
+| FCA UKEMIR Trade | `fca_ukemir_trade` | 156 | 8,027 of 8,093 (99.2%) | 66 | 20 |
+| ASIC Trade | `asic_trade` | 178 | 6,148 of 6,193 (99.3%) | 45 | 43 |
+| MAS Trade | `mas_trade` | 178 | 6,654 of 6,707 (99.2%) | 53 | 45 |
+| HKMA Trade | `hkma_trade` | 178 | 8,406 of 8,619 (97.5%) | 213 | 127 |
+| JFSA Trade | `jfsa_trade` | 178 | 6,734 of 6,963 (96.7%) | 229 | 42 |
+| the 16 margin and valuation reports (eight regulators: all but the SEC) | `<regulator>_margin`, `<regulator>_valuation` | 28 | 625 of 625 (100%) | 0 | 0 |
+| **all 28** | | **2,273** | **102,550 of 103,504 (99.1%)** | 954 | 605 |
+
+The ESMA count includes the three flipped trades of step 4 (History).
+
+**The way back** (`runs/back.txt`, 8 October 2026, on the 2,249
+instructions of the test packs before the `pre-enrich` samples: 2,221 of the
+trade reports and 28 of the margin and valuation reports): every rule of
+each twin's main file written back by `measure_back.pl` and run on DRR's
+engine. 1,137 of 1,280 rules written back (the other 143 stop on a
+condition `le_to_rune.pl` does not read yet, mostly a value that no earlier
+condition gives); 2,197 of 2,249 reports exactly DRR's own, and 24 of the 28
+twins on every instruction. CSA Trade and CSA PPD differ in 25 reports each
+(24 in a quantity whose limit, 99999999999999999999.99999, comes back as
+1.0e+20; one in a leg 2 quantity), HKMA and MAS Trade in 2 each (the field
+cleared of two withdrawal events, where the twins differ from DRR too).
+Earlier notes said "22 of the 28"; `runs/back.txt` gives 24.
+
+**The gate** (`runs/gate.txt`, 7 October 2026): 10,479 of 10,479
+expressions of DRR (and of the CDM it carries) print back to their own
+tokens.
+
+**The CDM on its own** (`runs/cdm_product_qualification.txt`, 8 October
+2026): 22,000 of 22,000 answers of the twin of `cdm.product.qualification`
+agree with the CDM's Java (100 functions on each of 220 products).
+
+**The miniature** (`examples/migration/rune/miniature/`): 8 of 8 expected
+answers with `runTestsFor` on `trades.le`, 8 December 2026; its expected
+reports were written by hand, and Rune's engine was not run on it.
+
+## What is not translated
+
+- Functions implemented in Java that compute rather than read
+  (`Create_ContinuousPriceSchedule`, `Create_ContinuousQuantitySchedule`,
+  `BusinessCenterHolidays`, `VectorOperation`, `ToTime`, `ToDateTime`) and a
+  `switch` on types: residue. A field computed from them is missing. DRR's
+  scenarios are not marked pending for them.
+- `condition` and `post-condition` blocks are read (`rune_reader.pl`) but
+  not translated.
+- The way back reads the shapes `rune_twin.pl` writes, and rules written in
+  the same words; 143 of the 1,280 rules of the 28 main files use a shape it
+  cannot read yet. It writes back reporting rules of the report's own
+  namespace only.
+- Export works for the twins of DRR's 28 reports only
+  (`rune_le_export:applies_rune/1`), not for a model of one's own.
+- Logical English holds a number with a fraction as a float, so a number of
+  more than fifteen significant digits is rounded, and written back rounded.
+
+## Licences
+
+Rune is FINOS's, under the Apache License 2.0. The CDM is FINOS's, under the
+Community Specification License 1.0, which allows modified copies. DRR is
+ISDA's, under the ISDA DRR License (September 2023), which allows its use
+"without modifications": the twins of DRR are never published (rune.md §6)
+and are written to the private place. The results of the runs (`runs/`) name
+DRR's rules and fields, and `data/` holds a private document: neither is in
+this repository (`.gitignore`). No file of DRR or of the CDM is copied here;
+`fetch_sources.sh` downloads them. The miniature in
+`examples/migration/rune/miniature/` was written by Logical Contracts in
+Rune's format and is Apache-2.0. This work is not a product of FINOS, ISDA
+or REGnosys, and they do not endorse it.
+
+## History
+
+**Where it stood on 7 October 2026**: steps 0 to 6 of rune.md §8 (the
+review of step 5 is not published); then rune.md §13–14, the same day: the
+Rune door as a migration like the others: all 28 of DRR's reports, in three
+layers; File ▸ Open and Export in the LE editor; the way back for whole
+reports, run on DRR's engine; the CDM on its own; no dependency on cdmLOG.
+On 18 October the test pack was read from Rune's own configuration files
+(adding DRR's `pre-enrich` samples), a rounding defect of the library was
+fixed, and all 28 twins were measured again (the table above). The first
+twins needed `le_extensions.pl` (a few nested conditions open with a
+negation, which core LE cannot write); since §14 the twins are core Logical
+English. On 8 December 2026 the public miniature was added.
+
+### Step 0: the spike
 
 **DRR from Maven.** ISDA's repository serves DRR 7.14.0 as a jar
 (`com.regnosys.drr:rosetta-source:7.14.0`, 44 MB), not as a zip: the Rune
@@ -130,7 +334,7 @@ What the hand twin fixed for the generator (step 2):
   `according to "ISDA Peer Review Group, 9 March 2022"`.
 - **Fields.** A query per field; an expectation per field and instruction.
 
-## Step 1: the reader
+### Step 1: the reader
 
 **The structure** is `parser/rosetta2json.py`, a copy of cdmLOG's converter, extended (its version 0.2.0,
 committed in cdmLOG) with the three declarations DRR needs and the CDM
@@ -152,23 +356,12 @@ arithmetic, `contains`/`default`/`join`, the postfix operations (`->`,
 gate: 10,479 of 10,479 expressions of DRR (and of the CDM it carries)
 print back to their own tokens** (`runs/gate.txt`).
 
-**Names.** Rune resolves names per file, and a qualified name may be an
-alias's (`cdeV3.execution.Cleared`), a full name, or a name relative to the
-file's namespace (`party.ReportSubmittingEntity` in
-`drr.regulation.common.trade`) or to an imported one (`payment.PeriodicPayment`
-with `import drr.base.trade.*`). A bare name is, in this order, a variable,
-an attribute of the implicit item, a function or rule (called on the item),
-an enumeration value the context expects (the other side of a comparison,
-the other branch of an `if`), or the value of the one enumeration in scope
-that has it. In the closure of CFTC Part 45, every rule and function step
+**Names** are resolved as *The mapping* says. In the closure of CFTC Part 45, every rule and function step
 types, and 10 nodes stay unresolved (`buyer`, `seller` and `key`, inside
 `switch` and constructor expressions).
 
-**The fields of a report**, from its type's annotations, follow Rune's own
-`RuleReferenceService`: an outer `[ruleReference for x -> y R]` wins over
-the inner attribute's own, an override inherits, an attribute with many
-values is not searched for nested fields. Checked against DRR's generated
-Java (the report function's `assignOutput`):
+**The fields of a report** (see *The mapping*), checked against DRR's
+generated Java (the report function's `assignOutput`):
 
 | Report | Fields | Same rule as DRR's Java |
 |---|---|---|
@@ -187,14 +380,12 @@ of rune.md §4.2:
 | FCA UK EMIR, trade | 368 | 396 (15) | 545 (359, 183) | 92 |
 | CFTC margin | 38 | 49 (4) | 71 (60, 38) | 12 |
 
-About a thousand templates for a trade report: LE2 handles that, so **the
-twins use named templates only** (one per attribute name the closure
-reads, one per rule and function), and no generic `the *an attribute* of
-*an object* is *a value*`. The functions implemented in Java
+About a thousand templates for a trade report: LE2 handles that, so the
+twins use named templates only (*The mapping*). The functions implemented in Java
 (`[codeImplementation]`: `Now`, `DateDifference`, `RoundToPrecision`,
 `StringContains`, ...) need a library of their own in the twin (step 2).
 
-## Step 2: the twin of CFTC Part 45
+### Step 2: the twin of CFTC Part 45
 
 **What is written.** `build.pl` writes the 377 rules and 341 functions of
 the report's closure as one Logical English program
@@ -261,10 +452,8 @@ mattered most:
   {"value": {...}}`, in novations) is known by its key; a type that
   extends a choice (CDM's `BasketConstituent extends Observable`) has the
   choice's options; the locations an address points at are data.
-- **Templates.** LE matches a sentence by its words, and a place can
-  swallow words: a template made of the same words as another (an alias
-  and an attribute) needs words of its own, and a field's name with "of"
-  in it is written in quotes.
+- **Templates**: words of their own for an alias, quotes for a field name
+  with "of" in it (*The mapping*).
 - **The writer** (LE2's `le_writer.pl`): an `otherwise` chain on the left of
   a connective is written nested; a double negation is never written on
   one line; a list built by an aggregate is a list.
@@ -273,10 +462,9 @@ mattered most:
   verifier), and a whole report from 168 to under 2 seconds an
   instruction (`memorable` templates, and no explanation of failures when
   the checker asks).
-- **Typing.** A name in a report type's annotation is resolved in that type
-  and relative to its namespace and imports.
+- **Typing**: names in a report type's annotations (*The mapping*).
 
-## Step 3: EMIR Refit and UK EMIR
+### Step 3: EMIR Refit and UK EMIR
 
 The same generator, two more reports: `build.pl -- 'ESMA EMIR Trade'` and
 `build.pl -- 'FCA UKEMIR Trade'`. Two things the EU and UK reports needed that
@@ -328,7 +516,7 @@ same, up to rules and functions that are themselves the same:
 - The passages cited differ for every field: the EU's cite ESMA's technical
   standard (RTS), the UK's the FCA's.
 
-## Step 4: the credit support annex, all the way to the margin report
+### Step 4: the credit support annex, all the way to the margin report
 
 rune.md §7 question 5, "where did the collateral numbers come from?". The
 chain runs from an ISDA credit support annex (CSA) read by cdmLOG to DRR's
@@ -381,7 +569,7 @@ counterparties below the clearing threshold (fields 1.7 and 1.13 go to
 false). DRR's Java runs on each; the twin's scenarios of them are the group
 `flips` of the EMIR twin.
 
-## Step 6: the way back
+### Step 6: the way back
 
 An LE reporting rule, written in the words of a twin, becomes Rune, Java made
 by DRR's own tools, and runs with DRR's Java (`back.sh`):
@@ -418,42 +606,12 @@ reporting rule ConfirmedFromLE from drr.regulation.common.TransactionReportInstr
 Rune's validator accepts it, and **on the 154 instructions of the UK test
 pack it gives DRR's own UK Confirmed for 154 of 154**.
 
-## §14: Rune as a migration like the others
+### §14: Rune as a migration like the others (7 to 18 October)
 
-rune.md §14 says what was done and decided; here, how it works.
-
-**Twins in three layers.** `rune_twin:report_twin_layers/3` puts each
-definition of a report's closure in the layer of its namespace: the
-report's own namespace (`<twin>.le`, what the editor shows when a DRR file
-is opened), DRR's other namespaces (`<twin>_drr.le`), the CDM and the
-models DRR builds on (`<twin>_cdm.le`); an object a rule builds goes with
-the rule. Included files are one knowledge base, so a rule may call a
-predicate of any layer; a template is declared in the lowest layer that
-defines or uses it, and each file's writer is told the templates of the
-layers below (`template(F, T, [included])`).
-
-**Core LE only.** An alternative of an `or` that opens with a negation, a
-list or an aggregate, which core LE cannot write (only le_extensions.pl's
-`either`/`all of` blocks), becomes a rule of its own, "*a value* meets
-condition N of <the definition>", on the variables it shares with the rest
-of its rule (`rune_twin:lift_clauses/3`); the way back reads such a rule in
-place. An alternative sharing more than twenty variables is left as it is.
-The places of such a rule are separated by *beside*, not *with*: the
-words of a place can hold *with* ("the payout leg with auxiliary"), and the
-parser then split the sentence at the wrong one, so that the condition
-never held (FCA UKEMIR Trade lost Settlement Currency 1).
-
-**Lists of names.** A list of twenty constants or more, or any list of
-enumeration values turned into text (DRR's lists of floating rate names,
-`[FloatingRateIndexEnum -> X to-string, ...] any = floatingRate`), is one
-membership, "the value is in [...]", not an `or` of one sentence per name:
-LE's parser holds each level of a nested `or` until the sentence ends, and
-the 250 names of `GetIndexIndicatorFromFloatingRateOTHR` took more than its
-1 GB stack (five trade twins had 7,270 such lines).
-
-**The 28 reports.** `rune_paths:report_pack/3`: twelve transaction reports
+**The 28 reports** (`rune_paths:report_pack/3`): twelve transaction reports
 (DRR's FpML record-keeping test pack) and the margin and valuation reports
-of eight regulators (one or two instructions each in DRR's test pack).
+of eight regulators (one or two instructions each in DRR's test pack). The
+measure of 8 October:
 
 | Report | Twin | Instructions | Field values agree | Missing | Extra |
 |---|---|---|---|---|---|
@@ -471,7 +629,16 @@ of eight regulators (one or two instructions each in DRR's test pack).
 | JFSA Trade | `jfsa_trade` | 176 | 6,628 of 6,878 (96.4%) | 250 | 65 |
 | the 16 margin and valuation reports | `<regulator>_margin`, `<regulator>_valuation` | 28 | 625 of 625 (100%) | 0 | 0 |
 
-In all 101,242 of 102,330 field values (98.9%) on 8 October; **on 18 October, 102,550 of 103,504 (99.1%)**, after DRR's two `pre-enrich` samples of each trade report were added and a rounding defect fixed (the design notes `rune.md` §15; `runs/<twin>.txt` are the current figures). Measured with `measure_twin.sh` (each scenario file by `check.pl`, summed by `summary.py` into `runs/<twin>.txt`). The values that differ: fields DRR computes in Java (schedules of prices and quantities, residue blocks), `distinct` of objects (the twin compares their names, DRR their contents: JFSA's technical record identifier, 170 values), and a few shapes read differently.
+
+The total on 8 October was 101,242 of 102,330 field values (98.9%); the
+twelve transaction reports alone 100,617 of 101,705 on 2,221 instructions.
+On 18 October, 102,550 of 103,504 (99.1%), after DRR's two `pre-enrich`
+samples of each trade report were added and a rounding defect fixed (the
+design notes `rune.md` §15; the table in *How it is checked* above). The
+values that differ: fields DRR computes in Java (schedules of prices and
+quantities, residue blocks), `distinct` of objects (the twin compares their
+names, DRR their contents: JFSA's technical record identifier, 170 values),
+and a few shapes read differently.
 
 **File ▸ Open.** `rune_import.pl` is the adapter; the work runs in a child
 Prolog process (`rune_import_run.pl`), so that the server never holds two
@@ -482,13 +649,6 @@ same name replaces DRR's), `rosetta2json.py` reads the whole, and the twin
 is built: of the first report the upload declares (with DRR's test pack as
 scenarios when DRR has one), or, for a file without a report, of its
 namespaces' rules and functions (`rune_twin:namespace_twin/3`).
-
-**A server for the twins.** A trade twin with its largest scenario file
-(FCA UKEMIR Trade's `rates.le`) takes about nine minutes to load and more
-than LE's default 1 GB Prolog stack, near which the load slows to a crawl.
-The server that opens them is started with a larger one,
-`./myswipl.sh --stack-limit=4g -g "use_module(classic_web_api), start_api_server(3050)"`;
-LE2 allows a load or an export 900 seconds (`le_api:operation_time_limit/2`).
 
 **File ▸ Export ▸ Rune.** `rune_le_export.pl`, in the server's own
 process: DRR's model is loaded once (about ten seconds, about 90 MB), the
@@ -528,14 +688,8 @@ value is written `PartyIdentifierTypeEnum -> LEI` (an enumeration that
 extends another has the other's values too), and the twin's text "[FCA]"
 or list ["FCA"] is `[SupervisoryBodyEnum -> FCA]`. Every issue Rune's
 validator raises, and every field that differs on DRR's engine, is
-written to `runs/back.txt` under its twin. `measure_back.pl` writes every rule of
-each twin's main file back and runs the result (`runs/back.txt`, with
-every issue of Rune's validator and every field that differs): 1,137 of
-1,280 rules written back; 2,197 of 2,249 reports exactly DRR's own, 22 of
-the 28 twins on every instruction. CSA Trade and CSA PPD differ in 25
-reports each (the limit 99999999999999999999.99999 comes back as 1.0e+20,
-and one leg 2 quantity), HKMA and MAS Trade in 2 each (cleared, where the
-twins differ from DRR too). `RUNE_BACK_OUT` writes the lines elsewhere;
-`check.pl` reads `RUNE_STACK_LIMIT` (bytes) for the Prolog stack.
+written to `runs/back.txt` under its twin; `measure_back.pl` writes every
+rule of each twin's main file back and runs the result (the figures are in
+*How it is checked*).
 
 **The CDM on its own.** `cdm_build.pl`: the twin of `cdm.product.qualification` (172 definitions, 1 approximated), its scenarios the economic terms of the products of DRR's test pack, checked against the CDM's own Java (`CdmQualifyOracle.java`): 22,000 of 22,000 answers agree (100 functions on each of 220 products; `runs/cdm_product_qualification.txt`). Each scenario names its economic terms (`the economic terms of the instruction is economic_terms_27`) and each query starts from them: a qualification that counts the payouts of its economic terms names them nowhere else, so that the query answered for none in particular, and held when a swaption's underlying swap qualified.
