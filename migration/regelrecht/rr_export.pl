@@ -269,8 +269,45 @@ rule_case(H, B, Cases) :-
     ;   H =.. [_, Val], Subj = '$none'
     ),
     strip(B, B1),
-    alternatives(B1, Alts),
+    alternatives(B1, Alts0),
+    foldl(expand_ors, Alts0, [], RAlts), reverse(RAlts, Alts),
     maplist(alt_case(Subj, Val), Alts, Cases).
+
+%   expand_ors(+Alt, +Acc0, -Acc): an `or` among an alternative's conditions
+%   becomes one alternative per branch (the IF's cases, in order), so that a
+%   branch may give the value. Up to 16 alternatives; beyond, the `or` stays.
+expand_ors(Alt, Acc0, Acc) :-
+    conjuncts(Alt, Cs),
+    foldl(branch_count, Cs, 1, N),       % counted first: the expansion is a product
+    (   N > 1, N =< 16
+    ->  dnf(Cs, Ds),                     % no findall: the variables must stay shared
+        conj_all(Ds, Acc0, Acc)
+    ;   Acc = [Alt|Acc0]
+    ).
+
+branch_count(C, N0, N) :- ( C = or(_, _) -> disjuncts(C, Bs), length(Bs, K), N is N0 * K ; N = N0 ).
+
+conj_all([], Acc, Acc).
+conj_all([D|Ds], Acc0, Acc) :- list_conj(D, C), conj_all(Ds, [C|Acc0], Acc).
+
+dnf([], [[]]).
+dnf([or(A, B)|Cs], Ds) :- !,
+    disjuncts(or(A, B), Bs),
+    dnf(Cs, Rest),
+    cross(Bs, Rest, Ds).
+dnf([C|Cs], Ds) :- dnf(Cs, Rest), prefix_all(Rest, [C], Ds).
+
+cross([], _, []).
+cross([Br|Bs], Rest, Ds) :-
+    conjuncts(Br, BCs), prefix_all(Rest, BCs, D1),
+    cross(Bs, Rest, D2), append(D1, D2, Ds).
+
+prefix_all([], _, []).
+prefix_all([R|Rs], P, [D|Ds]) :- append(P, R, D), prefix_all(Rs, P, Ds).
+
+list_conj([C], C) :- !.
+list_conj([C|Cs], and(C, R)) :- list_conj(Cs, R).
+list_conj([], true).
 
 strip(X, Y) :- var(X), !, Y = X.
 strip(le_at(X, _, _), Y) :- !, strip(X, Y).
@@ -320,10 +357,12 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
         (   X == Val -> T1 = ref(Nm) ; T1 = T )
     ;   G = not(N), N =.. [F, S, X], S == Subj, var(X), \+ bound(X, Bs)
     ->  rr_name(F, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(null))|Cs], Bs1 = Bs, T1 = T
-    ;   G = not(N), term_variables(N, Vs), forall(member(V, Vs), bound(V, Bs))
-    ->  branch_cond(Subj, Val, Bs, N, W), Cs1 = [op('NOT', [W])|Cs], Bs1 = Bs, T1 = T
+    ;   G = not(N),                       % a guard: the rule's value, unbound here, is local too
+        catch(branch_cond(Subj, '$no_value', Bs, N, W), error(rr_unsupported(_), _), fail)
+    ->  Cs1 = [op('NOT', [W])|Cs], Bs1 = Bs, T1 = T          % its own variables are its own
     ;   G = not(_)
-    ->  throw(error(rr_unsupported("a negation other than the absence of a value"), _))
+    ->  format(string(Msg), "a negation other than the absence of a value: ~q", [G]),
+        throw(error(rr_unsupported(Msg), _))
     ;   G =.. [Op, X, E], memberchk(Op-_, [le_is-x, le_assign-x]), X == Val
     ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = Bs, T1 = Ex
     ;   aggregate_goal(G, V, Goal, N, Agg)                 % count / sum over a relation
@@ -338,6 +377,8 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     ->  expr(A, Bs, EA), expr(B, Bs, EB),
         (   X == Val -> Bs1 = Bs, T1 = op(Op, [EA, EB]) ; Bs1 = [X-op(Op, [EA, EB])|Bs], T1 = T ),
         Cs1 = Cs
+    ;   G = le_assign(X, E), var(X), bound(X, Bs)            % `X = E` on a known X: a test
+    ->  expr(X, Bs, EX), expr(E, Bs, EE), Cs1 = [cmp('EQUALS', EX, EE)|Cs], Bs1 = Bs, T1 = T
     ;   G = le_assign(X, E), var(X), \+ bound(X, Bs)          % an intermediate value
     ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = [X-Ex|Bs], T1 = T
     ;   G =.. [Op, A, B], cmp_op(Op, ROp)
