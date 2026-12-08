@@ -1,0 +1,221 @@
+---
+# LE -> RegelRecht, step 0 of Phase 3d: written by hand by an agent from the Logical
+# English twin erfgrens_2024-01-01.le (beside this file), as rr_export.pl is to write it.
+# Output names are the LE templates' words; yes/no/unknown are true/false/null.
+# The article text is RegelRecht's own (EUPL-1.2), quoted verbatim.
+$schema: https://raw.githubusercontent.com/MinBZK/regelrecht/refs/tags/schema-v0.5.7/schema/v0.5.7/schema.json
+$id: le_erfgrens
+uuid: 1e000000-5a42-4e42-8e42-000000005042
+regulatory_layer: WET
+publication_date: '2024-01-01'
+valid_from: '2024-01-01'
+bwb_id: BWBR0005288
+url: https://wetten.overheid.nl/BWBR0005288
+
+articles:
+  - number: '42'
+    text: |
+      1. Het is niet geoorloofd binnen de in lid 2 bepaalde afstand van de grenslijn
+      van eens anders erf bomen, heesters of heggen te hebben, tenzij de eigenaar
+      daartoe toestemming heeft gegeven of dat erf een openbare weg of een openbaar
+      water is.
+
+      2. De in lid 1 bedoelde afstand bedraagt voor bomen twee meter te rekenen
+      vanaf het midden van de voet van de boom en voor heesters en heggen een
+      halve meter, tenzij ingevolge een verordening of een plaatselijke gewoonte
+      een kleinere afstand is toegelaten.
+
+      3. De nabuur kan zich niet verzetten tegen de aanwezigheid van bomen,
+      heesters of heggen die niet hoger reiken dan de scheidsmuur tussen de erven.
+
+      4. Ter zake van een volgens dit artikel ongeoorloofde toestand is slechts
+      vergoeding verschuldigd van de schade, ontstaan na het tijdstip waartegen
+      tot opheffing van die toestand is aangemaand.
+    machine_readable:
+      execution:
+        parameters:
+          - name: municipality
+            type: string
+            required: true
+          - name: type
+            type: string
+            required: true
+          - name: postcode
+            type: number
+            required: false
+          - name: consent
+            type: boolean
+            nullable: true
+            required: false
+          - name: openness
+            type: boolean
+            nullable: true
+            required: false
+          - name: height_above_the_wall
+            type: boolean
+            nullable: true
+            required: false
+          - name: summons_date
+            type: date
+            nullable: true
+            required: false
+          - name: damage_date
+            type: date
+            nullable: true
+            required: false
+        output:
+          - name: municipal_distance
+            type: number
+            nullable: true
+          - name: minimum_distance_in_centimetres
+            type: number
+            nullable: true
+          - name: minimum_distance_in_metres
+            type: number
+            nullable: true
+          - name: permission
+            type: boolean
+            nullable: true
+          - name: objection_right
+            type: boolean
+            nullable: true
+          - name: compensability
+            type: boolean
+            nullable: true
+        actions:
+          # LE: the municipal distance of a planting is 100 if ... (APV Amsterdam)
+          - output: municipal_distance
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: AND
+                    conditions:
+                      - operation: EQUALS
+                        subject: $municipality
+                        value: GM0363
+                      - operation: EQUALS
+                        subject: $type
+                        value: boom
+                      - operation: GREATER_THAN_OR_EQUAL
+                        subject: $postcode
+                        value: 1011
+                      - operation: LESS_THAN_OR_EQUAL
+                        subject: $postcode
+                        value: 1018
+                  then: 100
+                - when:
+                    operation: AND
+                    conditions:
+                      - operation: EQUALS
+                        subject: $municipality
+                        value: GM0363
+                      - operation: EQUALS
+                        subject: $type
+                        value: heg_of_heester
+                  then: 50
+              default: null
+          # LE: three rules for the minimum distance in centimetres
+          - output: minimum_distance_in_centimetres
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: NOT
+                    value:
+                      operation: EQUALS
+                      subject: $municipal_distance
+                      value: null
+                  then: $municipal_distance
+                - when:
+                    operation: EQUALS
+                    subject: $type
+                    value: boom
+                  then: 200
+                - when:
+                    operation: EQUALS
+                    subject: $type
+                    value: heg_of_heester
+                  then: 50
+              default: null
+          # LE: the minimum distance in metres ... if the minimum distance in centimetres
+          # of the planting is a length (absent when the length is absent)
+          - output: minimum_distance_in_metres
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: EQUALS
+                    subject: $minimum_distance_in_centimetres
+                    value: null
+                  then: null
+              default:
+                operation: DIVIDE
+                values:
+                  - $minimum_distance_in_centimetres
+                  - 100
+          # LE: an otherwise cascade of five alternatives
+          - output: permission
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: EQUALS
+                    subject: $consent
+                    value: true
+                  then: true
+                - when:
+                    operation: EQUALS
+                    subject: $openness
+                    value: true
+                  then: true
+                - when:
+                    operation: EQUALS
+                    subject: $consent
+                    value: null
+                  then: null
+                - when:
+                    operation: EQUALS
+                    subject: $openness
+                    value: null
+                  then: null
+              default: false
+          - output: objection_right
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: EQUALS
+                    subject: $height_above_the_wall
+                    value: null
+                  then: null
+                - when:
+                    operation: EQUALS
+                    subject: $height_above_the_wall
+                    value: false
+                  then: false
+              default: true
+          - output: compensability
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: EQUALS
+                    subject: $summons_date
+                    value: null
+                  then: null
+                - when:
+                    operation: EQUALS
+                    subject: $damage_date
+                    value: null
+                  then: null
+                - when:
+                    operation: GREATER_THAN
+                    subject:
+                      operation: DATE_DIFF
+                      from: $summons_date
+                      to: $damage_date
+                      in: days
+                    value: 0
+                  then: true
+              default: false

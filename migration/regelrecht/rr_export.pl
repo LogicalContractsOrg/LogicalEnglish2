@@ -1,0 +1,307 @@
+/** <module> File ▸ Export → RegelRecht (LE -> a RegelRecht law file and its scenarios)
+
+    Phase 3d, step 3 (lpsPlus docs/migration/roadmap.md, §8 Phase 3d, revised
+    8 December 2026). FIRST CUT, written on 8 December 2026 against one
+    program (examples/migration/regelrecht/burgerlijk_wetboek_boek_5/
+    erfgrens_2024-01-01.le, whose hand-written YAML this reproduces); see
+    README.md "State" for what it does not do yet.
+
+    What becomes what:
+      - a template `the W of *a s* is *a v*` that rules conclude -> an output
+        `w` (nullable: an LE value may be absent);
+      - such a template that nothing concludes -> a parameter `w`; its type
+        from the slot's noun (date, number, amount) or from the values the
+        rules and scenarios give (yes/no -> boolean), else string;
+      - the rules of one output, in program order -> one IF, a case per
+        rule, `default: null`; an `otherwise` cascade (lowered by LE to
+        `or(A, and(not(A'), B))`) -> one case per alternative, the guards
+        dropped (IF is first-match);
+      - a condition `the w of s is c` -> EQUALS $w c; `it is not the case
+        that the w of s is X` (X new) -> EQUALS $w null; a value read into a
+        variable -> $w where the variable is used, and NOT (EQUALS $w null)
+        as the case's condition; comparisons (of numbers and of dates: LE reads
+        `is after` as >) -> GREATER_THAN, ...; `X = E`
+        -> the arithmetic of E; `X is after Y` (dates) -> GREATER_THAN of
+        DATE_DIFF in days;
+      - yes / no / unknown -> true / false / null;
+      - each scenario -> a Gherkin scenario: its facts the parameters, each
+        expected answer a `When I evaluate` and a `Then output`.
+
+    Refused (rr_refusal/1): templates of more than one subject or two places,
+    a rule whose conditions read another subject, aggregates, lists,
+    anything the translation below does not know.
+
+    export_regelrecht(+KB, +LawId, -Yaml, -Feature) is det, throws
+    rr_export_refused(Reasons).
+*/
+:- module(rr_export, [export_regelrecht/4, export_file/3]).
+
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(readutil)).
+:- use_module('../le2_paths', []).
+:- use_module(le2(le_writer), []).
+:- use_module(le2(le_kbs), []).
+
+%!  export_file(+LeFile, +LawId, +OutBase) is det.
+%   Writes OutBase.yaml and OutBase.feature.
+export_file(LeFile, LawId, OutBase) :-
+    read_file_to_string(LeFile, Text, []),
+    le_kbs:load_text(Text, _, KB),
+    export_regelrecht(KB, LawId, Yaml, Feature),
+    atom_concat(OutBase, '.yaml', Y), atom_concat(OutBase, '.feature', F),
+    setup_call_cleanup(open(Y, write, S1, [encoding(utf8)]), write(S1, Yaml), close(S1)),
+    setup_call_cleanup(open(F, write, S2, [encoding(utf8)]), write(S2, Feature), close(S2)).
+
+export_regelrecht(KB, LawId, Yaml, Feature) :-
+    le_writer:kb_to_ir(KB, program(_, Items)),
+    findall(F-T, member(template(F, T, _), Items), Templates),
+    findall(H-B, member(rule(H, B, _), Items), Rules),
+    findall(F, ( member(H-_, Rules), functor(H, F, _) ), Fs0), list_to_set(Fs0, Outputs),
+    findall(F, ( member(F-_, Templates), \+ memberchk(F, Outputs) ), Inputs),
+    refusals(Templates, Rules, Problems),
+    (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
+    findall(Sc, member(Sc, Items), Scs0), include([X]>>(X = scenario(_, _, _)), Scs0, Scenarios),
+    maplist(param_entry(Rules, Scenarios, Templates), Inputs, Params),
+    maplist(output_action(Rules), Outputs, Actions),
+    with_output_to(string(Yaml), write_law(LawId, Params, Outputs, Actions)),
+    with_output_to(string(Feature), write_feature(LawId, Templates, Scenarios)).
+
+refusals(Templates, Rules, Problems) :-
+    findall(problem(F, "a template of more than two places"),
+            ( member(F-_, Templates), \+ two_place(F, Templates) ), P1),
+    findall(problem(F, Why),
+            ( member(H-B, Rules), functor(H, F, _),
+              catch(( rule_case(H, B, _), fail ), error(rr_unsupported(Why), _), true ) ),
+            P2),
+    append(P1, P2, Problems).
+
+two_place(F, _) :- atom(F), current_op(_, _, F), !, fail.
+two_place(F, Templates) :- member(F-T, Templates), split_string(T, "*", "", Parts), length(Parts, 5).
+
+%   rr_name(+Functor, -Name): the_minimum_distance_in_centimetres_of_is -> minimum_distance_in_centimetres
+rr_name(F, N) :-
+    atom_string(F, S0),
+    ( string_concat("the_", S1, S0) -> true ; S1 = S0 ),
+    (   string_concat(S2, "_of_is", S1) -> true
+    ;   string_concat(S2, "_is", S1) -> true
+    ;   S2 = S1
+    ),
+    atom_string(N, S2).
+
+% ---------------------------------------------------------------- parameters
+
+param_entry(Rules, Scenarios, Templates, F, param(N, Type)) :-
+    rr_name(F, N),
+    findall(V, ( ( member(_-B, Rules), sub_term(G, B) ; member(scenario(_, Ss, _), Scenarios), member(fact(G), Ss) ),
+                 nonvar(G), G =.. [F, _, V], nonvar(V) ), Vs),
+    member(F-T, Templates),
+    (   sub_string(T, _, _, _, "*a date*") -> Type = date
+    ;   Vs \== [], forall(member(V, Vs), memberchk(V, [yes, no, unknown])) -> Type = boolean
+    ;   Vs \== [], forall(member(V, Vs), number(V)) -> Type = number
+    ;   ( sub_string(T, _, _, _, "*a number*") ; sub_string(T, _, _, _, "*an amount*") ) -> Type = number
+    ;   Type = string
+    ).
+
+% ---------------------------------------------------------------- actions
+
+output_action(Rules, F, action(N, if(Cases, Default))) :-
+    rr_name(F, N),
+    findall(Cs, ( member(H-B, Rules), functor(H, F, _), rule_case(H, B, Cs) ), Css),
+    append(Css, Cases0),
+    path_tidy(Cases0, [], Cases, Default).
+
+%   path_tidy(+Cases, +Absent, -Cases1, -Default): RegelRecht's type checker
+%   follows the IF's path. A case that tests `$x == null` alone tells the
+%   later cases that x is present, and a presence test there is refused as
+%   redundant (N1): drop it. A case left with no condition is the default.
+path_tidy([], _, [], lit(null)).
+path_tidy([W0-T|Cs], Absent, Out, Default) :-
+    drop_known(W0, Absent, W),
+    (   W == lit(true)
+    ->  Out = [], Default = T
+    ;   ( W = cmp('EQUALS', ref(X), lit(null)) -> Absent1 = [X|Absent] ; Absent1 = Absent ),
+        Out = [W-T|Out1],
+        path_tidy(Cs, Absent1, Out1, Default)
+    ).
+
+drop_known(op('AND', Cs0), Absent, W) :- !,
+    exclude(present_test(Absent), Cs0, Cs),
+    (   Cs == [] -> W = lit(true) ; Cs = [C] -> W = C ; W = op('AND', Cs) ).
+drop_known(C, Absent, lit(true)) :- present_test(Absent, C), !.
+drop_known(W, _, W).
+
+present_test(Absent, op('NOT', [cmp('EQUALS', ref(X), lit(null))])) :- memberchk(X, Absent).
+
+%   rule_case(+Head, +Body, -Cases): the IF cases of one rule.
+rule_case(H, B, Cases) :-
+    H =.. [_, Subj, Val],
+    strip(B, B1),
+    alternatives(B1, Alts),
+    maplist(alt_case(Subj, Val), Alts, Cases).
+
+strip(X, Y) :- var(X), !, Y = X.
+strip(le_at(X, _, _), Y) :- !, strip(X, Y).
+strip(X, Y) :- compound(X), \+ var(X), !, X =.. [F|As], maplist(strip, As, Bs), Y =.. [F|Bs].
+strip(X, X).
+
+% An otherwise cascade: or(A, and(not(_), Rest)) -> A, then Rest's alternatives.
+alternatives(or(A, and(not(_), R)), [A|As]) :- !, alternatives(R, As).
+alternatives(and(not(_), R), As) :- R = or(_, _), !, alternatives(R, As).
+alternatives(A, [A]).
+
+alt_case(Subj, Val, Body, When-Then) :-
+    conjuncts(Body, Cs),
+    foldl(cond(Subj, Val), Cs, s([], [], none), s(Conds0, _, Then0)),
+    reverse(Conds0, Conds),
+    (   Then0 == none -> value_term(Val, [], Then) ; Then = Then0 ),
+    (   Then == unbound -> throw(error(rr_unsupported("the value of the rule is not given by its conditions"), _)) ; true ),
+    (   Conds == [] -> When = lit(true)
+    ;   Conds = [C] -> When = C
+    ;   When = op('AND', Conds)
+    ).
+
+conjuncts(and(A, B), Cs) :- !, conjuncts(A, CA), conjuncts(B, CB), append(CA, CB, Cs).
+conjuncts(A, [A]).
+
+% cond(+Subj, +Val, +Goal, +S0, -S): S = s(Conds, Bindings(Var-Expr), Then)
+cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
+    (   G = not(N), N =.. [F, S, X], S == Subj, var(X), \+ bound(X, Bs)
+    ->  rr_name(F, Nm), Cs1 = [cmp('EQUALS', ref(Nm), lit(null))|Cs], Bs1 = Bs, T1 = T
+    ;   G = not(_)
+    ->  throw(error(rr_unsupported("a negation other than the absence of a value"), _))
+    ;   G =.. [Op, X, E], memberchk(Op-_, [le_is-x, le_assign-x]), X == Val
+    ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = Bs, T1 = Ex
+    ;   G =.. [Op, A, B], cmp_op(Op, ROp)
+    ->  expr(A, Bs, EA), expr(B, Bs, EB), Cs1 = [cmp(ROp, EA, EB)|Cs], Bs1 = Bs, T1 = T
+    ;   G =.. [Op, A, B], memberchk(Op, [le_after, is_after]), true
+    ->  expr(A, Bs, EA), expr(B, Bs, EB),
+        Cs1 = [cmp('GREATER_THAN', date_diff(EB, EA, days), lit(0))|Cs], Bs1 = Bs, T1 = T
+    ;   G =.. [F, S, X], S == Subj
+    ->  rr_name(F, Nm),
+        (   var(X), bound(X, Bs) -> expr(X, Bs, EX), Cs1 = [cmp('EQUALS', ref(Nm), EX)|Cs], Bs1 = Bs
+        ;   var(X) -> Cs1 = [op('NOT', [cmp('EQUALS', ref(Nm), lit(null))])|Cs], Bs1 = [X-ref(Nm)|Bs]
+        ;   value_term(X, Bs, EX), Cs1 = [cmp('EQUALS', ref(Nm), EX)|Cs], Bs1 = Bs
+        ),
+        (   X == Val -> T1 = ref(Nm) ; T1 = T )
+    ;   format(string(M), "a condition the writer does not know: ~q", [G]),
+        throw(error(rr_unsupported(M), _))
+    ).
+
+bound(X, Bs) :- member(Y-_, Bs), Y == X, !.
+
+cmp_op(le_gt, 'GREATER_THAN'). cmp_op(le_lt, 'LESS_THAN').
+cmp_op(le_ge, 'GREATER_THAN_OR_EQUAL'). cmp_op(le_le, 'LESS_THAN_OR_EQUAL').
+cmp_op(le_eq, 'EQUALS'). cmp_op(>, 'GREATER_THAN'). cmp_op(<, 'LESS_THAN').
+cmp_op(>=, 'GREATER_THAN_OR_EQUAL'). cmp_op(=<, 'LESS_THAN_OR_EQUAL').
+
+expr(X, Bs, E) :- var(X), !, ( member(Y-E, Bs), Y == X -> true ; E = unbound ).
+expr(A+B, Bs, op('ADD', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
+expr(A-B, Bs, op('SUBTRACT', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
+expr(A*B, Bs, op('MULTIPLY', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
+expr(A/B, Bs, op('DIVIDE', [EA, EB])) :- !, expr(A, Bs, EA), expr(B, Bs, EB).
+expr(X, Bs, E) :- value_term(X, Bs, E).
+
+value_term(X, Bs, E) :- var(X), !, ( member(Y-E, Bs), Y == X -> true ; E = unbound ).
+value_term(yes, _, lit(true)) :- !.
+value_term(no, _, lit(false)) :- !.
+value_term(unknown, _, lit(null)) :- !.
+value_term(date(Y, M, D), _, lit(S)) :- !, format(string(S), "~d-~|~`0t~d~2+-~|~`0t~d~2+", [Y, M, D]).
+value_term(X, _, lit(X)) :- atomic(X), !.
+value_term(X, _, _) :- format(string(M), "a value the writer does not know: ~q", [X]),
+    throw(error(rr_unsupported(M), _)).
+
+% ---------------------------------------------------------------- YAML
+
+write_law(LawId, Params, Outputs, Actions) :-
+    format("---~n# Written by Logical English (migration/regelrecht/rr_export.pl).~n"),
+    format("$schema: https://raw.githubusercontent.com/MinBZK/regelrecht/refs/tags/schema-v0.5.7/schema/v0.5.7/schema.json~n"),
+    format("$id: ~w~nregulatory_layer: WET~npublication_date: '2024-01-01'~nvalid_from: '2024-01-01'~n~narticles:~n", [LawId]),
+    format("  - number: '1'~n    text: |~n      (The program's text goes here: see README, State.)~n    machine_readable:~n      execution:~n"),
+    format("        parameters:~n"),
+    forall(member(param(N, T), Params),
+           format("          - name: ~w~n            type: ~w~n            nullable: true~n            required: false~n", [N, T])),
+    format("        output:~n"),
+    forall(( member(F, Outputs), rr_name(F, N), member(action(N, if(Cs0, D)), Actions) ),
+           ( append(Cs0, [x-D], Cs), output_type(Cs, T),
+             format("          - name: ~w~n            type: ~w~n            nullable: true~n", [N, T]) )),
+    format("        actions:~n"),
+    forall(member(action(N, if(Cs, D)), Actions),
+           ( format("          - output: ~w~n            value:~n", [N]),
+             write_if(Cs, D, 14) )).
+
+output_type(Cs, T) :-
+    (   forall(member(_-Th, Cs), ( Th = lit(V), memberchk(V, [true, false, null]) )) -> T = boolean
+    ;   T = number
+    ).
+
+write_if([], D, I) :- !, write_expr(D, I).
+write_if(Cs, D, I) :-
+    ind(I), format("operation: IF~n"), ind(I), format("cases:~n"),
+    I2 is I + 2, I4 is I + 4, I6 is I + 6,
+    forall(member(W-Th, Cs),
+           ( ind(I2), format("- when:~n"), write_expr(W, I6),
+             ind(I4), format("then:"), write_value(Th, I6) )),
+    ind(I), format("default:"), write_value(D, I + 2).
+
+write_value(lit(V), _) :- !, format(" "), scalar(V), nl.
+write_value(ref(N), _) :- !, format(" $~w~n", [N]).
+write_value(E, I) :- nl, write_expr(E, I).
+
+write_expr(lit(true), I) :- !, ind(I), format("operation: EQUALS~n"), ind(I), format("subject: 1~n"), ind(I), format("value: 1~n").
+write_expr(cmp(Op, S, V), I) :- !,
+    ind(I), format("operation: ~w~n", [Op]),
+    ind(I), format("subject:"), write_value(S, I + 2),
+    ind(I), format("value:"), write_value(V, I + 2).
+write_expr(op('NOT', [E]), I) :- !,
+    ind(I), format("operation: NOT~n"), ind(I), format("value:~n"), I2 is I + 2, write_expr(E, I2).
+write_expr(op('AND', Es), I) :- !,
+    ind(I), format("operation: AND~n"), ind(I), format("conditions:~n"),
+    I2 is I + 2, I4 is I + 4,
+    forall(member(E, Es), ( ind(I2), format("-~n"), write_expr(E, I4) )).
+write_expr(op(Op, Es), I) :- !,
+    ind(I), format("operation: ~w~n", [Op]), ind(I), format("values:~n"),
+    I2 is I + 2, I4 is I + 4,
+    forall(member(E, Es), ( ind(I2), format("-"), write_value(E, I4) )).
+write_expr(date_diff(F, T, U), I) :- !,
+    ind(I), format("operation: DATE_DIFF~n"),
+    ind(I), format("from:"), write_value(F, I + 2),
+    ind(I), format("to:"), write_value(T, I + 2),
+    ind(I), format("in: ~w~n", [U]).
+write_expr(E, I) :- write_value(E, I).
+
+scalar(null) :- !, format("null").
+scalar(true) :- !, format("true").
+scalar(false) :- !, format("false").
+scalar(V) :- number(V), !, format("~w", [V]).
+scalar(V) :- format("'~w'", [V]).
+
+ind(I0) :- I is I0, forall(between(1, I, _), put_char(' ')).
+
+% ---------------------------------------------------------------- Gherkin
+
+write_feature(LawId, _Templates, Scenarios) :-
+    format("Feature: ~w, written by Logical English~n~n", [LawId]),
+    format("  Background:~n    Given the calculation date is \"2024-06-01\"~n~n"),
+    forall(member(scenario(Name, Ss, _), Scenarios),
+           ( format("  Scenario: ~w~n    Given the following parameters:~n", [Name]),
+             forall(( member(fact(G), Ss), G =.. [F, _, V] ),
+                    ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
+             forall(( member(expects(_, Answers, _), Ss), member(A, Answers) ),
+                    feature_expect(LawId, A)),
+             nl )).
+
+plain(X) :- ( X == null -> write(null) ; write(X) ).
+
+% "the minimum distance in centimetres of p is 100" -> output minimum_distance_in_centimetres, 100
+feature_expect(LawId, A) :-
+    split_string(A, " ", "", Ws),
+    append(Pre, ["of", _, "is", V], Ws), Pre = ["the"|NWs], !,
+    atomic_list_concat(NWs, '_', N),
+    format("    When I evaluate \"~w\" of \"~w\"~n", [N, LawId]),
+    (   V == "yes" -> format("    Then output \"~w\" is true~n", [N])
+    ;   V == "no" -> format("    Then output \"~w\" is false~n", [N])
+    ;   V == "unknown" -> format("    Then output \"~w\" is unknown~n", [N])
+    ;   format("    Then output \"~w\" equals ~w~n", [N, V])
+    ).
+feature_expect(_, A) :- format("    # not written: ~w~n", [A]).

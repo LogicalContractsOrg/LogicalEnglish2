@@ -1,0 +1,209 @@
+% Twin of RegelRecht's Burgerlijk Wetboek Boek 5, article 5:42 (version 2024-01-01),
+% with the Amsterdam ordinance (APV erfgrens, 2024-01-01) that fills its open term.
+% Step 0 of Phase 3d: written by hand by an agent, after the law files and the
+% scenarios of NederlandseDigitaleDienst/regelrecht at commit 9a4d7c79
+% (corpus/regulation/nl/wet/burgerlijk_wetboek_boek_5/, EUPL-1.2).
+% Disclaimer: an unofficial translation, provided "as is"; RegelRecht's files are the reference.
+% RegelRecht's true / false / null are written yes / no / unknown; municipality codes in lower case
+% (GM0363 in a rule would be read as a variable).
+the target language is: prolog.
+
+the templates are:
+the municipality of *a planting* is *a code*.
+the type of *a planting* is *a kind*.
+the postcode of *a planting* is *a number*.
+the consent of *a planting* is *a value*.
+the openness of *a planting* is *a value*.
+the height above the wall of *a planting* is *a value*.
+the summons date of *a planting* is *a date*.
+the damage date of *a planting* is *a date*.
+the municipal distance of *a planting* is *a number*.
+the minimum distance in centimetres of *a planting* is *a number*.
+the minimum distance in metres of *a planting* is *a number*.
+the permission of *a planting* is *a value*.
+the objection right of *a planting* is *a value*.
+the compensability of *a planting* is *a value*.
+
+the knowledge base erfgrens includes:
+
+% APV Amsterdam, erfgrens: the open term gemeentelijke_afstand_cm of BW 5:42 paragraph 2.
+the municipal distance of a planting is 100
+    if the municipality of the planting is gm0363
+    and the type of the planting is boom
+    and the postcode of the planting is a postcode
+    and the postcode >= 1011
+    and the postcode =< 1018.
+
+the municipal distance of a planting is 50
+    if the municipality of the planting is gm0363
+    and the type of the planting is heg_of_heester.
+
+% BW 5:42 paragraph 2: two metres for trees, half a metre otherwise, unless an ordinance says less.
+the minimum distance in centimetres of a planting is a number
+    if the municipal distance of the planting is the number.
+
+the minimum distance in centimetres of a planting is 200
+    if the type of the planting is boom
+    and it is not the case that
+        the municipal distance of the planting is a distance.
+
+the minimum distance in centimetres of a planting is 50
+    if the type of the planting is heg_of_heester
+    and it is not the case that
+        the municipal distance of the planting is a distance.
+
+the minimum distance in metres of a planting is a number
+    if the minimum distance in centimetres of the planting is a length
+    and the number = the length / 100.
+
+% BW 5:42 paragraph 1.
+the permission of a planting is a value
+    if the consent of the planting is yes
+        and the value is yes
+    otherwise the openness of the planting is yes
+        and the value is yes
+    otherwise it is not the case that the consent of the planting is a consent
+        and the value is unknown
+    otherwise it is not the case that the openness of the planting is an openness
+        and the value is unknown
+    otherwise the value is no.
+
+% BW 5:42 paragraph 3.
+the objection right of a planting is a value
+    if it is not the case that the height above the wall of the planting is a height
+        and the value is unknown
+    otherwise the height above the wall of the planting is no
+        and the value is no
+    otherwise the value is yes.
+
+% BW 5:42 paragraph 4.
+the compensability of a planting is a value
+    if it is not the case that the summons date of the planting is a date
+        and the value is unknown
+    otherwise it is not the case that the damage date of the planting is a second date
+        and the value is unknown
+    otherwise the summons date of the planting is a first date
+        and the damage date of the planting is a third date
+        and the third date is after the first date
+        and the value is yes
+    otherwise the value is no.
+
+scenario centre_tree is:
+    the municipality of p is gm0363.
+    the type of p is boom.
+    the postcode of p is 1012.
+    cm expects answers ["the minimum distance in centimetres of p is 100"].
+    m expects answers ["the minimum distance in metres of p is 1"].
+
+scenario amsterdam_tree_outside_centre is:
+    the municipality of p is gm0363.
+    the type of p is boom.
+    the postcode of p is 1081.
+    cm expects answers ["the minimum distance in centimetres of p is 200"].
+    m expects answers ["the minimum distance in metres of p is 2"].
+
+scenario amsterdam_hedge is:
+    the municipality of p is gm0363.
+    the type of p is heg_of_heester.
+    cm expects answers ["the minimum distance in centimetres of p is 50"].
+    m expects answers ["the minimum distance in metres of p is 0.5"].
+
+scenario other_tree is:
+    the municipality of p is gm9999.
+    the type of p is boom.
+    cm expects answers ["the minimum distance in centimetres of p is 200"].
+    m expects answers ["the minimum distance in metres of p is 2"].
+
+scenario other_hedge is:
+    the municipality of p is gm9999.
+    the type of p is heg_of_heester.
+    cm expects answers ["the minimum distance in centimetres of p is 50"].
+    m expects answers ["the minimum distance in metres of p is 0.5"].
+
+scenario consent is:
+    the municipality of p is gm9999.
+    the type of p is boom.
+    the consent of p is yes.
+    the openness of p is no.
+    permission expects answers ["the permission of p is yes"].
+
+scenario public_road is:
+    the municipality of p is gm9999.
+    the type of p is boom.
+    the consent of p is no.
+    the openness of p is yes.
+    permission expects answers ["the permission of p is yes"].
+
+scenario neither is:
+    the municipality of p is gm9999.
+    the type of p is boom.
+    the consent of p is no.
+    the openness of p is no.
+    permission expects answers ["the permission of p is no"].
+
+scenario no_data_permission is:
+    the municipality of p is gm9999.
+    the type of p is boom.
+    permission expects answers ["the permission of p is unknown"].
+
+scenario not_higher is:
+    the municipality of p is gm9999.
+    the type of p is heg_of_heester.
+    the height above the wall of p is no.
+    objection expects answers ["the objection right of p is no"].
+
+scenario higher is:
+    the municipality of p is gm9999.
+    the type of p is heg_of_heester.
+    the height above the wall of p is yes.
+    objection expects answers ["the objection right of p is yes"].
+
+scenario no_data_height is:
+    the municipality of p is gm9999.
+    the type of p is heg_of_heester.
+    objection expects answers ["the objection right of p is unknown"].
+
+scenario damage_after_summons is:
+    the municipality of p is gm9999.
+    the type of p is boom.
+    the summons date of p is 2024-01-01.
+    the damage date of p is 2024-03-01.
+    damage expects answers ["the compensability of p is yes"].
+
+scenario damage_before_summons is:
+    the municipality of p is gm9999.
+    the type of p is boom.
+    the summons date of p is 2024-03-01.
+    the damage date of p is 2024-01-01.
+    damage expects answers ["the compensability of p is no"].
+
+% The law file's IF says "false" for a summons date that is null, but RegelRecht's engine
+% answers "unknown" when the date is not given at all (RFC-036: an input not passed is
+% unknown, and every output that reads it is unknown), and so does the .feature file.
+% LE cannot tell a stated null from an absent fact, so the twin follows the engine.
+scenario no_summons is:
+    the municipality of p is gm9999.
+    the type of p is boom.
+    the damage date of p is 2024-03-01.
+    damage expects answers ["the compensability of p is unknown"].
+
+scenario no_damage_date is:
+    the municipality of p is gm9999.
+    the type of p is boom.
+    the summons date of p is 2024-01-01.
+    damage expects answers ["the compensability of p is unknown"].
+
+query cm is:
+    the minimum distance in centimetres of p is which number.
+
+query m is:
+    the minimum distance in metres of p is which number.
+
+query permission is:
+    the permission of p is which value.
+
+query objection is:
+    the objection right of p is which value.
+
+query damage is:
+    the compensability of p is which value.

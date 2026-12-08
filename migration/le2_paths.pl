@@ -117,6 +117,7 @@ twins_home(oia, private).          % the public projects (third parties') state 
 twins_home(oipa, le2).
 twins_home(l4, le2).              % Apache-2.0 (L4 rules, timeless LE)
 twins_home(rulespec, le2).        % CC-BY-4.0 (Axiom RuleSpec), with attribution
+twins_home(regelrecht, le2).      % EUPL-1.2 (RegelRecht), with attribution, as DMN's RONL twins
 twins_home(openfisca, private).     % AGPL-3.0 sources: a twin is a translation of them, so not published here
 twins_home(policyengine, private).  % AGPL-3.0, as OpenFisca's
 twins_home(catala, le2).          % Apache-2.0 (catala-examples), with attribution

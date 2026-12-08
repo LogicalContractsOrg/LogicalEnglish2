@@ -1,0 +1,222 @@
+---
+# Written by Logical English (migration/regelrecht/rr_export.pl).
+$schema: https://raw.githubusercontent.com/MinBZK/regelrecht/refs/tags/schema-v0.5.7/schema/v0.5.7/schema.json
+$id: le_erfgrens
+regulatory_layer: WET
+publication_date: '2024-01-01'
+valid_from: '2024-01-01'
+
+articles:
+  - number: '1'
+    text: |
+      (The program's text goes here: see README, State.)
+    machine_readable:
+      execution:
+        parameters:
+          - name: municipality
+            type: string
+            nullable: true
+            required: false
+          - name: type
+            type: string
+            nullable: true
+            required: false
+          - name: postcode
+            type: number
+            nullable: true
+            required: false
+          - name: consent
+            type: boolean
+            nullable: true
+            required: false
+          - name: openness
+            type: boolean
+            nullable: true
+            required: false
+          - name: height_above_the_wall
+            type: boolean
+            nullable: true
+            required: false
+          - name: summons_date
+            type: date
+            nullable: true
+            required: false
+          - name: damage_date
+            type: date
+            nullable: true
+            required: false
+        output:
+          - name: municipal_distance
+            type: number
+            nullable: true
+          - name: minimum_distance_in_centimetres
+            type: number
+            nullable: true
+          - name: minimum_distance_in_metres
+            type: number
+            nullable: true
+          - name: permission
+            type: boolean
+            nullable: true
+          - name: objection_right
+            type: boolean
+            nullable: true
+          - name: compensability
+            type: boolean
+            nullable: true
+        actions:
+          - output: municipal_distance
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: AND
+                    conditions:
+                      -
+                        operation: EQUALS
+                        subject: $municipality
+                        value: 'gm0363'
+                      -
+                        operation: EQUALS
+                        subject: $type
+                        value: 'boom'
+                      -
+                        operation: NOT
+                        value:
+                          operation: EQUALS
+                          subject: $postcode
+                          value: null
+                      -
+                        operation: GREATER_THAN_OR_EQUAL
+                        subject: $postcode
+                        value: 1011
+                      -
+                        operation: LESS_THAN_OR_EQUAL
+                        subject: $postcode
+                        value: 1018
+                  then: 100
+                - when:
+                    operation: AND
+                    conditions:
+                      -
+                        operation: EQUALS
+                        subject: $municipality
+                        value: 'gm0363'
+                      -
+                        operation: EQUALS
+                        subject: $type
+                        value: 'heg_of_heester'
+                  then: 50
+              default: null
+          - output: minimum_distance_in_centimetres
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: NOT
+                    value:
+                      operation: EQUALS
+                      subject: $municipal_distance
+                      value: null
+                  then: $municipal_distance
+                - when:
+                    operation: AND
+                    conditions:
+                      -
+                        operation: EQUALS
+                        subject: $type
+                        value: 'boom'
+                      -
+                        operation: EQUALS
+                        subject: $municipal_distance
+                        value: null
+                  then: 200
+                - when:
+                    operation: AND
+                    conditions:
+                      -
+                        operation: EQUALS
+                        subject: $type
+                        value: 'heg_of_heester'
+                      -
+                        operation: EQUALS
+                        subject: $municipal_distance
+                        value: null
+                  then: 50
+              default: null
+          - output: minimum_distance_in_metres
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: NOT
+                    value:
+                      operation: EQUALS
+                      subject: $minimum_distance_in_centimetres
+                      value: null
+                  then:
+                    operation: DIVIDE
+                    values:
+                      - $minimum_distance_in_centimetres
+                      - 100
+              default: null
+          - output: permission
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: EQUALS
+                    subject: $consent
+                    value: true
+                  then: true
+                - when:
+                    operation: EQUALS
+                    subject: $openness
+                    value: true
+                  then: true
+                - when:
+                    operation: EQUALS
+                    subject: $consent
+                    value: null
+                  then: null
+                - when:
+                    operation: EQUALS
+                    subject: $openness
+                    value: null
+                  then: null
+              default: false
+          - output: objection_right
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: EQUALS
+                    subject: $height_above_the_wall
+                    value: null
+                  then: null
+                - when:
+                    operation: EQUALS
+                    subject: $height_above_the_wall
+                    value: false
+                  then: false
+              default: true
+          - output: compensability
+            value:
+              operation: IF
+              cases:
+                - when:
+                    operation: EQUALS
+                    subject: $summons_date
+                    value: null
+                  then: null
+                - when:
+                    operation: EQUALS
+                    subject: $damage_date
+                    value: null
+                  then: null
+                - when:
+                    operation: GREATER_THAN
+                    subject: $damage_date
+                    value: $summons_date
+                  then: true
+              default: false
