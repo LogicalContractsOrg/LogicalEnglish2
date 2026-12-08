@@ -172,11 +172,7 @@ refusals(Templates, Rules, Scenarios, Problems) :-
             P2),
     findall(problem(scenarios, "no scenario whose answers can become RegelRecht tests"),
             ( Scenarios \== none, \+ ( member(scenario(_, Ss, _), Scenarios), member(expects(_, [_|_], _), Ss) ) ), P3),
-    findall(problem(Name, "a scenario about more than one thing"),
-            ( member(scenario(Name, Ss, _), Scenarios),
-              findall(X, ( scenario_fact(Ss, G), G =.. [F, X, _], F \== is_a,
-                           \+ template_kind(F, Templates, relation), \+ member_thing(Ss, Templates, X) ), Xs0),
-              sort(Xs0, Xs), Xs = [_, _|_] ), P4),
+    P4 = [],                       % several things: the scenario's subject is the one with most facts (main_subject/3)
     findall(problem(F, "a rule about a particular thing"),
             ( member(H-_, Rules), H =.. [F, S, _], nonvar(S) ), P5),
     append([P1, P2, P3, P4, P5], Problems).
@@ -776,14 +772,15 @@ write_feature(LawId, Templates, Scenarios, Queries) :-
              format("  Scenario: ~w~n    Given the calculation date is \"~w\"~n    Given the following parameters:~n", [Name, Date]),
              forall(( scenario_fact(Ss, G), G =.. [F, V], kind(F, value1) ),
                     ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
-             forall(( scenario_fact(Ss, G), G =.. [F, X0, V], kind(F, value2), \+ member_thing(Ss, Templates, X0) ),
+             main_subject(Ss, Templates, Main),
+             forall(( scenario_fact(Ss, G), G =.. [F, X0, V], kind(F, value2), X0 == Main ),
                     ( rr_name(F, N), value_term(V, [], lit(X)), format("      | ~w | ", [N]), plain(X), format(" |~n") )),
              forall(( member(F-_, Templates), kind(F, relation), \+ output_(F) ),
                     ( rr_name(F, N), relation_records(Ss, F, Recs),
                       format("      | ~w | ~w |~n", [N, Recs]) )),
              forall(member(F, Sentences),
                     ( rr_name(F, N),
-                      ( scenario_fact(Ss, G), G =.. [F, Who], \+ member_thing(Ss, Templates, Who) -> X = true ; X = false ),
+                      ( scenario_fact(Ss, G), G =.. [F, Who], Who == Main -> X = true ; X = false ),
                       ( \+ rule_concludes(F) -> format("      | ~w | ~w |~n", [N, X]) ; true ) )),
              forall(member(expects(Q, Answers, _), Ss),
                     feature_expects(LawId, Q, Answers, Queries)),
@@ -804,6 +801,18 @@ relation_records(Ss, F, Json) :-
 
 %   subject_reads(+F): a rule outside the members' rules reads F (so the subject has it too).
 subject_reads(F) :- output_(O), rule_(H, B), functor(H, O, _), sub_term(G, B), compound(G), functor(G, F, _), !.
+
+%   main_subject(+Facts, +Templates, -S): the thing that is not a member of a
+%   relation with the most facts; facts about any other thing are left out
+%   (a parameter has no subject).
+main_subject(Ss, Templates, S) :-
+    findall(X, ( scenario_fact(Ss, G), G =.. [F, X|_], memberchk(F-_, Templates),
+                 \+ template_kind(F, Templates, relation), \+ template_kind(F, Templates, value1),
+                 \+ member_thing(Ss, Templates, X) ), Xs),
+    (   Xs == [] -> S = '$none'
+    ;   msort(Xs, Sorted), clumped(Sorted, Counts),
+        findall(N-X, member(X-N, Counts), NXs), max_member(_-S, NXs)
+    ).
 
 rule_concludes(F) :- kind_(F, _), clause(output_(F), true).
 
