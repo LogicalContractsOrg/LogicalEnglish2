@@ -2,7 +2,7 @@
 
 *Kind: reference · Audience: users, developers, the assistants (read whole by the LLM features) · Status: current (2026-09-16)*
 
-This document gives a summary of the constructs of Logical English (LE) that the system understands. A construct is one form of sentence or section of the language. `le_grammar.pl` is the part of the software that reads an LE document. It finds what each sentence says. This document lists the constructs that `le_grammar.pl` accepts.
+This document summarises the constructs of Logical English (LE) that the system understands. A construct is one form of sentence or section of the language. The list is that of the constructs which `le_grammar.pl`, the part of the software that reads an LE document, accepts.
 
 ## Table of Contents
 - [Logical English (LE) Syntax Summary](#logical-english-le-syntax-summary)
@@ -68,31 +68,30 @@ This document gives a summary of the constructs of Logical English (LE) that the
     - [17.11 Case searches: every case, and properties](#1711-case-searches-every-case-and-properties)
 
 ## 1. Document Sections
-You write a program in sections. Each section tells the system how to read the sentences that follow it. Each section header ends with a colon `:`.
+A program is written in sections. Each section header says how the system reads the sentences that follow it, and ends with a colon `:`.
 
-- **Included Resources:** `the knowledge base <name> includes these resources:` or `the contract <name> includes these resources:`. This section brings in other LE files, or documents at a web address. (A web address is also known as a URL.) Write this section before the main knowledge base header.
+- **Included Resources:** `the knowledge base <name> includes these resources:` or `the contract <name> includes these resources:`. This section brings in other LE files, or documents at a web address (URL). Write this section before the main knowledge base header.
 - **Facts Background:** `the facts background includes these resources:`. This section names the programs that the system uses only to read facts from a text (§14.5).
 - **Included Scenarios:** `the knowledge base <name> includes these scenarios:`. This section brings in the scenarios and the queries of other LE files, with their rules (§14.3). Write this section before the main knowledge base header.
 - **Knowledge Base:** `the knowledge base <name> includes:` or `the contract <name> states that:`
-- **Scenario:** `scenario <name> is:`. This section states the facts of one case. Usually, it is a case that you use to test the program.
+- **Scenario:** `scenario <name> is:`. This section states the facts of one case, usually a case that tests the program.
   - A scenario can include expectations: `<QueryName> expects answers [<List of Strings>] and unknowns [<List of Strings>].` You can omit the word `answers`. With `and any unknowns`, the test checks only the answers (§12).
 - **Query:** `query <name> is:`. This section says what the program must try to prove. The
   body of a query can be a **full condition, the same as the body of a rule**. It is
   not necessarily one sentence: the body can join conditions with `and`, `or`,
-  negation (`it is not the case that …`) and `for all cases in which …` (refer to §3.2).
+  negation (`it is not the case that …`) and `for all cases in which …` (see §3.2).
 - **Ontology:** `the ontology is:`. This section says which kinds of thing are kinds of other things.
 - **Templates:** `the predicates are:` or `the templates are:`. This section gives the sentence patterns of the program.
 - **Constants:** `the constants are:`. This section gives named values, one on each line: `the fee is 5.` (§2.3).
 - **Functions:** `the functions are:`. This section gives templates of the form `... is *a value*`. You can write the value of such a template without its last place (§2.4).
-- **Bases (LPS target):** LPS is Logic Production System. LPS is the companion system for rules about time and change. `the knowledge base <name> extends <base>, <base>.` brings in the templates, laws and constraints of the bases, but not their instance (`le_lps_surface.md` §1.1).
-- **Dynamics:** `the fluents are:` or `the events are:`. These sections are for reasoning about time. In the LPS target, a sentence needs times only where it relates two moments. An example is `if there is a fire in a room and it is not the case that an alarm is on then an alarm goes on.` This sentence tests its conditions at one time, and it starts its action at that time. The sentence `when an alarm goes on then an alarm is on.` also needs no times (`le_lps_surface.md` §3.1).
+- **Bases (LPS target):** LPS (Logic Production Systems) is the companion system for rules about time and change. `the knowledge base <name> extends <base>, <base>.` brings in the templates, laws and constraints of the bases, but not their instance (`le_lps_surface.md` §1.1).
+- **Dynamics:** `the fluents are:` or `the events are:`. These sections are for reasoning about time. In the LPS target, a sentence needs times only where it relates two moments. For example, `if there is a fire in a room and it is not the case that an alarm is on then an alarm goes on.` tests its conditions at one time and starts its action at that time. The sentence `when an alarm goes on then an alarm is on.` also needs no times (`le_lps_surface.md` §3.1).
 - **Meta:** `the target language is: prolog.` This line is necessary before the system can make Prolog.
 
 ## 2. Templates
-A **template** is a sentence pattern. Each template says how you can write one kind
-of sentence. In logic, a template declares a **predicate**, that is, a named
-relation. The Prolog program that the system makes from Logical English uses that
-predicate.
+A **template** is a sentence pattern: it says how to write one kind of sentence. In
+logic, a template declares a **predicate**, that is, a named relation, which the
+Prolog program that the system makes from Logical English uses.
 
 **Form.** A template is a sequence of words and **places**. A place is a phrase
 between asterisks, such as `*a person*`. Each place stands for one thing.
@@ -106,7 +105,7 @@ between asterisks, such as `*a person*`. Each place stands for one thing.
   `*a person* is a friend of *another person*` has two places, and its predicate has
   two arguments.
 - **The type of a place.** The **head noun** of the phrase between the asterisks is
-  the type of the place (`person`). Refer to §6 for how the system separates names
+  the type of the place (`person`). See §6 for how the system separates names
   and types.
 - **A template with no place** is a fixed sentence, such as `the power is on`. In
   logic, it is a proposition.
@@ -117,11 +116,11 @@ the same words, and something in each place. In each place, the sentence has a
 `a person` or `the person`). When a sentence has a value in a place, this document
 says that the value **fills** the place. When a proof finds the value of a variable,
 logicians say that the proof **binds** the variable, or **instantiates** it.
-- **The scope of a variable.** If you write the same variable two times in one
-  sentence, or in one query, the two refer to the same thing.
+- **The scope of a variable.** If you write the same variable twice in one
+  sentence, or in one query, the two mean the same thing.
   - `which person is the father of which person` matches only when a person is the
     father of himself.
-  - Use `which person is the father of which other person` to refer to two
+  - Use `which person is the father of which other person` for two
     different persons.
 
 ### 2.1 Template additions (after `;`)
@@ -133,7 +132,7 @@ the templates are:
     *a payment* is in respect of *a claim*; synonym *a payment* covers *a claim*.
 ```
 An addition changes how the system reads or solves the sentences of the template.
-This table lists all the additions. Each addition has a subsection below.
+The table lists all the additions; each has a subsection below.
 
 | Addition | Synonyms | In short | Section |
 |---|---|---|---|
@@ -193,7 +192,7 @@ one `; synonym` addition, one after the other.
 **Meaning.** The second template is a **second way to say the same thing**. The two
 templates declare the **same predicate**. You can write a fact, the head of a rule,
 a condition and a query in each form. The places of the two templates correspond
-**by their sequence**: the first place to the first place, and so on. Thus the two
+**by their sequence**: the first place to the first place, and so on, so the two
 forms must have their places in the same sequence.
 
 **Display.** By default, the system shows the first form, that is, the form that you
@@ -248,7 +247,7 @@ assumption:
 For example, a residual heading of a tariff applies if no other heading applies. If
 another heading applies only when the principal use of the good is household use,
 the residual heading applies on condition that the principal use is not household
-use. Thus a query gives one answer for each possible decision (§17.1.5).
+use. A query therefore gives one answer for each possible decision (§17.1.5).
 
 **Checks.** The verifier gives the warning `negated_unknown` for an assumable
 sentence after `it is not the case that`.
@@ -288,7 +287,7 @@ usual: a sentence that no scenario states is false.
 **Meaning.** A person **decides** the sentences of this template. Rules do not
 calculate them. A sentence of such a template is a **judgment**. Lawyers call such
 a matter *open-textured*. In a template with two or more places, the **last place
-holds the decision**, and the other places tell what the decision is about. In
+holds the decision**, and the other places say what the decision is about. In
 logic, a judged template is an assumable template with one integrity constraint: one
 decision for each combination of values in the other places.
 
@@ -302,8 +301,8 @@ causes the warning `judgment_without_provenance`.
 **Form.** `<template>; memorable`. The synonyms are `; memoised`, `; memoized` and
 `; cached`.
 
-**Meaning.** During one query, the system calculates the answers to each different
-question of the template one time only, and uses them again. In logic programming,
+**Meaning.** During one query, the system calculates the answers to each distinct
+question of the template only once, and uses them again. In logic programming,
 this method is tabling, or memoization. §2.5 gives the full description.
 
 #### 2.1.8 `; one value`
@@ -313,11 +312,11 @@ this method is tabling, or memoization. §2.5 gives the full description.
 values in the other places. In logic, this is a functional dependency. Two parts of
 the system read this addition:
 - **The case search** (§17.11) takes two facts of such a template about the same
-  things to be one fact. Thus a case never needs a person with two incomes, or a
+  things to be one fact, so a case never needs a person with two incomes, or a
   report with two reporting parties.
 - **An assumable template** (§2.1.4) with this addition is not assumed with a new
   value when the facts and rules already prove a value for the same things. One
-  answer also never assumes two values for the same things. Thus
+  answer also never assumes two values for the same things. For example,
   `the income of *a person* is *an amount*; one value; assumable.` assumes an income
   only for a person whose income the program cannot prove.
 
@@ -343,7 +342,7 @@ fact with no variables, before its full stop. `<address>` is a full web address 
 double quotes. It starts with `http://` or `https://`.
 
 **Meaning.** The **Bento Box** shows the picture in the location of the sentence. The
-Bento Box is the editor display of an explanation as boxes in boxes (refer to §12 of
+Bento Box is the editor display of an explanation as boxes in boxes (see §12 of
 the [introduction to LE](../tutorials/intro-to-le/intro-to-le.md#12-bento-box-an-explanation-as-boxes-in-boxes)).
 The picture has no effect on the answers.
 - **On a scenario fact:** the picture is for that fact. Example:
@@ -358,7 +357,7 @@ The picture has no effect on the answers.
 web address (`image_bad_url`). In each of these cases, the system ignores the
 picture.
 
-Refer to `examples/moreExamples/domains/other/sequencer.le`.
+See `examples/moreExamples/domains/other/sequencer.le`.
 
 #### 2.1.11 `; <value> by default`
 **Form.** `<template>; <value> by default`, after a template of a **fluent**, in a
@@ -381,7 +380,7 @@ makes for LPS. Without this addition, the system makes the name from the words o
 the template. The LPS documentation describes it (`le-for-lps.md` §2).
 
 ### 2.2 Prepositional templates
-A prepositional template relates two things, and it **starts with one of the two things**. Thus it can extend the condition before it. In a chain of such templates, the author can omit the first argument. The system then adds that argument from the previous condition: it uses the variable whose type agrees.
+A prepositional template relates two things and **starts with one of them**, so it can extend the condition before it. In a chain of such templates, you can omit the first argument: the system adds it from the previous condition, using the variable whose type agrees.
 - **Declaration:**
   ```le
   *a payment* under *a policy*; prepositional.
@@ -416,10 +415,10 @@ is `number`, `text` or `thing`, from the form of the value. The line also states
 the one fact of that template: `the value of <name> is <value>`. For example, the
 first line above declares the template `the value of the tax free allowance is *a number*`
 and states the fact `the value of the tax free allowance is 12570`.
-Thus you can also put the value into a variable:
+You can therefore also put the value into a variable:
 `the value of the tax free allowance is an allowance A`. You can also write the name
 in arithmetic, as in `the tax is (the income - the tax free allowance) * 0.2`
-(§2.4 tells how the system reads the operands).
+(§2.4 says how the system reads the operands).
 
 A variable of a rule is stronger than a constant with the same name. In this
 program, `the rabbit` in the rule is the rabbit that `A rabbit` introduces, not
@@ -438,10 +437,10 @@ variable with that name, for example
 `a creature is happy if the rabbit has baby rabbits.`
 
 The system finds the type of the value from the value as you wrote it: a number, a
-piece of text, or a name. The name itself can contain the word `is`. Then the value
+piece of text, or a name. When the name itself contains the word `is`, the value
 is the part after the last `is`. The verifier reports a constant that nothing uses
-(`unused_constant`). `le_writer.pl` is the part of the software that writes an LE
-program out again. It writes the section again from the item `constant(F, Name, Value)`.
+(`unused_constant`). `le_writer.pl`, the part of the software that writes an LE
+program out again, writes the section from the item `constant(F, Name, Value)`.
 
 A constant is a special case of a **function** (§2.4): its value is written, not
 calculated. When the rules calculate the value, use the functions section.
@@ -455,7 +454,7 @@ the functions are:
     the price of a cup with capacity *a number* ml is *an amount*.
 ```
 When you declare the function, you can write the sentence **without its last
-place** in each location where a value is necessary. Thus these two conditions
+place** in each location where a value is necessary. For example, these two conditions
 
 ```le
     and the price of a cup with capacity the capacity ml is a price
@@ -468,37 +467,36 @@ can become one condition:
     and the price of a cup with capacity the capacity ml > 10
 ```
 
-Nothing else changes. The full sentence continues to operate. An ordinary rule or
+Nothing else changes: the full sentence still works. An ordinary rule or
 fact defines the function (`the price of a cup with capacity a number ml is an amount if the amount is the number / 10.`).
-A function can also be a relation with **several answers**. Then each sentence that
-uses the function also has several answers. When one sentence uses the same function
-two times in the same way, the system asks the question **one time**. Thus the
+A function can also be a relation with **several answers**, and then each sentence
+that uses it also has several answers. When one sentence uses the same function
+twice in the same way, the system asks the question **once**, so the
 repeated phrase does not multiply the answers.
 
-A function with no place of its own is a value with a name. An example is
-`our policy is *a policy*`, used as `our policy`. Before, the `; defines global`
-addition had this purpose. The system does not have that addition now. A value
-that you write is a constant (§2.3). A value that the rules calculate is a
-function. The name of a function is the words of its sentence, not a separate
-invented name. When a program still has `; defines global`, the system tells you so
-at that line (`defines_global_removed`).
+A function with no place of its own is a value with a name, for example
+`our policy is *a policy*`, used as `our policy`. It replaces the `; defines global`
+addition, which the system no longer has. A value that you write is a constant
+(§2.3); a value that the rules calculate is a function. The name of a function is
+the words of its sentence, not a separate invented name. When a program still has
+`; defines global`, the system reports it at that line (`defines_global_removed`).
 
 Important details:
 
 - **Where you can write it.** In each location where a value is necessary: a
-  comparison, an `is`, a place of a different template, or the value of the head of
+  comparison, an `is`, a place of another template, or the value of the head of
   a rule (`the label of thimble is our currency.`). A fact whose value is the value
   of a function is a rule.
 - **Arithmetic.** You can write the function as an operand of arithmetic (an
   operand is a value that `+`, `-`, `*`, `/` or `mod` operates on), as in most
   programming languages: `the total is the price of a cup with capacity 200 ml + 5`.
   You can write a constant (§2.3) in the same way. These rules apply:
-  - The operand is all the words and numbers up to the next operator. Thus the
+  - The operand is all the words and numbers up to the next operator, so the
     function operates first: `the double of the price of the cup + the fee` is the
     double of the price, plus the fee.
   - To give the function a calculated value, put the value in brackets:
     `the double of (the fee + 1) - 1`.
-  - A function can be the value of a place of a different function:
+  - A function can be the value of a place of another function:
     `the double of the price of a cup with capacity 200 ml`.
   - A variable of the rule is stronger than a constant or a function with the same
     name, as in §2.3.
@@ -510,7 +508,7 @@ Important details:
   these forms (`is in`, `is equal to`, `is a`, or a template that starts with the
   place that you fill), put the value into a variable in a separate condition.
 - **The condition goes first.** The system puts the question that asks the function
-  for its value before the condition that uses the value. Thus a comparison can
+  for its value before the condition that uses the value, so that a comparison can
   operate.
 - **The system checks the form.** The verifier reports a line of the section that
   does not have the form `... is *a value*` (`function_not_is_form`). That line
@@ -518,7 +516,7 @@ Important details:
 - **LPS.** The same section, with the same meaning, is available with
   `the target language is: lps.` (`/lps2/examples/le/functions.le`). A fluent, an
   event or an action keeps its own declaration section, because that section gives
-  it its LPS role. Thus you must still write the value of a fluent in full.
+  it its LPS role; you must therefore still write the value of a fluent in full.
 - **The writer** changes a program back into LE text. It writes the section again
   from the item `function(F, Text)`. When the program uses a value after its inputs
   are known, the writer writes the function in the short form. The translators from
@@ -532,31 +530,30 @@ A query on a large program frequently proves the same thing many times. Several
 rules, or several cases of one rule, reach the same condition with the same values.
 After the query, the explanation shows the repetition: it puts the repeated parts
 together. The `; memorable` addition prevents the repeated work itself, for the
-templates that the author selects:
+templates that you select:
 ```le
 the templates are:
     *an ancestor* is an ancestor of *a person*; memorable.
 ```
-- **What the system keeps.** In one query, the program asks a *different* question
-  of the template for the first time. Then it calculates **all** the answers to that
-  question, each with its unknowns and its explanation. A later question can be the
-  same, with only different names for its variables. The system answers such a
-  question from what it kept. An example is `which ancestor is an ancestor of Lettice`
-  again. But `is Owen an ancestor of Lettice` is a different question. The system
-  identifies a question that it answered before by a short code. It calculates this
-  code from the shape of the question.
+- **What the system keeps.** The first time that a query asks a question of the
+  template, the system calculates **all** the answers to that question, each with
+  its unknowns and its explanation. A later question that is the same, with only
+  other names for its variables, is answered from what the system kept: for example
+  `which ancestor is an ancestor of Lettice` again. But `is Owen an ancestor of Lettice`
+  is another question. The system identifies a question that it answered before by
+  a short code, calculated from the shape of the question.
 - **The system uses again only completed questions.** The system keeps a question
-  when it has calculated all the answers. Sometimes the check against endless loops
-  (below) stops the work on a question, because of a question *outside* it. Then the
-  system does not keep the question. Its answers are then correct only in the
-  location where the program asked it. The next time, the system calculates the
-  question again.
+  when it has calculated all the answers. When the check against endless loops
+  (below) stops the work on a question because of a question *outside* it, the
+  system does not keep the question: its answers are correct only in the location
+  where the program asked it, and the next time the system calculates the question
+  again.
 - **Recursion through a value that is not known yet.** (Recursion is a rule that
   uses itself.) Without the marker, the system prevents a rule that uses itself
   without end. It refuses a condition that is the same as a condition that it proves
   at that time, in the form that the condition had when its proof started. An example
   is `the obligation starts on a day`, asked during the proof of
-  `the obligation starts on a day`. Thus a rule such as
+  `the obligation starts on a day`. So a rule such as
   ```le
   the obligation starts on a day if
       the obligation starts on an earlier day
@@ -569,23 +566,23 @@ the templates are:
   The system repeats the work, round after round, until a round finds no new answer.
   The question then has all its answers: each day that follows an earlier day.
   (Logicians call the result the least fixpoint. When the recursion goes through
-  `it is not the case that`, the rounds possibly do not become stable. Then the system
-  stops after 200 rounds, and it does not keep the answers.)
+  `it is not the case that`, the rounds may never become stable; the system then
+  stops after 200 rounds and does not keep the answers.)
 - **Same answers, same explanations.** The recursion above is the only case where
   the marker finds answers that the plain rule cannot find. In all other cases, the
   marker changes when the system does the work, not what the system concludes. A
   question that the system answers from what it kept gives the answers
   of the first time, in the same sequence. Its explanation is the same
-  proof. Thus the editor puts repeated explanations together, as usual.
+  proof, so the editor puts repeated explanations together, as usual.
   When such a question has no answer, the system reads two things from the first
   time: the explanation of the failure, and the alternatives that it tried until
-  none was left. There is one difference. The first time, the system calculates all
-  the answers before it uses the first answer. Thus a query that stops early (with
+  none was left. There is one difference: the first time, the system calculates all
+  the answers before it uses the first one, so a query that stops early (with
   `once`, or with a time limit) does all that work at the start.
 - **Long chains.** A chain of kept questions, each answered from the question before
   it, is not a proof without control. An example is the 360 monthly payments of a
   loan, where each balance comes from the balance of the previous month. The system
-  proves each link of the chain one time. A proof without control stops at a limit
+  proves each link of the chain once. A proof without control stops at a limit
   of 100 conditions inside one another. The system starts this count again inside
   each kept question. The limit for such chains is 5,000 kept questions inside one
   another.
@@ -599,8 +596,8 @@ the templates are:
 - **For each query, not for each session.** The system forgets the kept answers when
   a query starts. The facts of a session change between queries: for example, you
   set a scenario, or a flip query tries changes. An answer that the system calculated
-  with different facts can be incorrect. In one query, some proofs occur inside a
-  different proof: a why-not attempt, a section check, a constraint check of an
+  with other facts can be incorrect. In one query, some proofs occur inside
+  another proof: a why-not attempt, a section check, a constraint check of an
   assumption, a flip. Each such proof keeps its own answers separately. A scoped
   proof (`according to`, §17.5) also keeps its own answers.
 - **When it is useful.** The marker is useful for a template that the program asks
@@ -613,23 +610,23 @@ the templates are:
 - **Warnings.** The verifier reports:
   - `memorable_under_negation`: a memorable question asked under
     `it is not the case that`, under `unless`, or in the guard of `otherwise`. A
-    negation stops at the first answer. But a memorable question calculates all the
-    answers before it gives the first answer. Thus the work has no value, unless the
+    negation stops at the first answer, but a memorable question calculates all the
+    answers before it gives the first one, so the work is wasted unless the
     program also asks the same question outside a negation;
   - `memorable_calls_prolog`: a rule of the memorable relation runs an embedded
-    `prolog` goal (§15.6). A goal can change something that the program does not see.
-    Then the kept answers are out of date, and nothing finds the problem.
+    `prolog` goal (§15.6). A goal can change something that the program does not see,
+    and then the kept answers are out of date without anything noticing.
 - **Only for the Prolog target.** The part that answers queries for the Prolog
   target reads the marker. The s(CASP) and LPS targets ignore it. The writer keeps
   the marker when it writes the program again.
 
-Refer to `examples/moreExamples/language/memoization/` (`lattice_paths.le`,
+See `examples/moreExamples/language/memoization/` (`lattice_paths.le`,
 `family_relatives.le`, `memorable_warnings.le`).
 
 ## 3. Rules and Facts
 - **Fact:** a plain statement that ends with a full stop.
   - `Alice is a person.`
-  - A fact must name its individuals. A phrase with `a`, `an` or `some` in a fact is a variable, and the fact is then true for each value: refer to §6.3.
+  - A fact must name its individuals. A phrase with `a`, `an` or `some` in a fact is a variable, and the fact is then true for each value: see §6.3.
 - **Rule:** a statement with a head and a body. The head is the conclusion. The body gives the conditions.
   - `Head if Body.`
   - `*a person* is eligible if *a person* is a citizen.`
@@ -645,14 +642,14 @@ You can put the rules of a knowledge base into named **sections**, but this is n
 ```le
 section <name> is:
 ```
-Each rule, and each fact, that follows the marker is in the section `<name>`, until the next marker. The system records the section of each rule in `le_source_section/2` (refer to §13). A section does not change how the rules operate when the system answers a query. A section name is only a label.
+Each rule, and each fact, that follows the marker is in the section `<name>`, until the next marker. The system records the section of each rule in `le_source_section/2` (see §13). A section name is only a label: it does not change how the rules operate when the system answers a query.
 
 Conventions:
 - When a knowledge base has no section markers, all its rules are in the default section **`main`**.
 - The names **`applicability`**, **`question`** and **`remedy`** are reserved for the decision skeleton (§17.4). The three names do not change how the system answers a query. But when a query fails, the system reports the failure against these names.
 - The rules before the first section marker are also in **`main`**.
 
-There is a short form for a frequently used section with the name `annexes`:
+There is a short form for a frequently used section called `annexes`:
 ```le
 the annexes to the contract are:
 ```
@@ -676,7 +673,7 @@ the body of a rule**. The body is a full condition, and not necessarily one
 sentence. The body can join conditions with the operators of §4:
 
 - **Conjunction / disjunction** with `and` / `or`. The conditions share their
-  variables. Thus the same name refers to the same individual:
+  variables, so the same name refers to the same individual:
   ```le
   query both is:
       a person is happy
@@ -691,7 +688,7 @@ sentence. The body can join conditions with the operators of §4:
           the person is sad.
   ```
 - **Universals** with `for all cases in which … it is the case that …`. Use the
-  same indented shape as in rules (refer to §4 and `examples/.../subset.le`):
+  same indented shape as in rules (see §4 and `examples/.../subset.le`):
   ```le
   query all_happy is:
       for all cases in which
@@ -706,16 +703,16 @@ from the words of the query, with the values that it found for the variables:
 `"bob is happy and bob is healthy"`.
 
 > The layout rules of the body of a rule also apply here. A negated sentence, and
-> each part of a `for all cases`, must be on a separate indented line. Possibly you
-> write all of `… and it is not the case that the person is sad` on one line. Then
-> the system does **not** separate the negation. Rule bodies have the same limit.
-> Thus put the negated sentence on the next line.
+> each part of a `for all cases`, must be on a separate indented line. If you
+> write all of `… and it is not the case that the person is sad` on one line,
+> the system does **not** separate the negation (rule bodies have the same limit),
+> so put the negated sentence on the next line.
 
 ### 3.3 Integrity constraints: `it must not be true that …`
 An **integrity constraint** says that some conditions must never be true at the same
-time. Another name for an integrity constraint is a *denial*. You write a constraint
-in the knowledge base. It is similar to the body of a rule, but nothing is concluded
-from it. The same sentence is correct in all target languages:
+time; it is also called a *denial*. A constraint is written in the knowledge base.
+It is similar to the body of a rule, but nothing is concluded from it. The same
+sentence is correct in all target languages:
 ```le
 it must not be true that
     a person is resident in a country
@@ -723,43 +720,41 @@ it must not be true that
     and the country is different from the second country.
 ```
 - **Prolog target**: a constraint checks what an answer **assumes**, that is,
-  the templates that have the `; unknown` addition in §2. Reasoning that assumes what
-  it cannot prove has the name abductive logic programming. The system does it as
-  follows. Sometimes the system finds an answer because it assumes something. The
-  system keeps such an answer only when the case agrees with all constraints. For
-  this check, the system takes the assumptions as true, and it assumes nothing else.
-  During the check, the system takes as false each thing that is not stated and not
-  assumed. Thus a constraint can use `it is not the case that`.
-  - Sometimes the negation of an assumable thing breaks a constraint. Then the
+  the templates that have the `; unknown` addition in §2. (Reasoning that assumes what
+  it cannot prove is called abductive logic programming.) When the system finds an
+  answer because it assumes something, it keeps the answer only when the case agrees
+  with all constraints. For this check, the system takes the assumptions as true and
+  assumes nothing else; each thing that is not stated and not assumed is false, so
+  a constraint can use `it is not the case that`.
+  - When the negation of an assumable thing breaks a constraint, the
     system **repairs the answer with more assumptions**. An example is the
     constraint `it must not be true that a person is married to a second person and it is not the case that the second person is married to the person`.
     When the system assumes that dan is married to erin, it then also assumes that
     erin is married to dan. The answer lists the two unknowns.
   - In all other cases, the system **rejects the answer**. With the first
     constraint above, the system cannot assume that alice, who lives in Spain, is
-    resident in France. Thus the system does not give alice as a person who pays tax
+    resident in France, so it does not give alice as a person who pays tax
     in France.
-  - Sometimes the **facts** of a case break a constraint without an assumption, and
-    no assumption can repair the case. Such a case is **inconsistent, and nothing
-    follows from it**. Then no query has an answer. The explanation of the empty
+  - When the **facts** of a case break a constraint without an assumption, and
+    no assumption can repair the case, the case is **inconsistent, and nothing
+    follows from it**: no query has an answer. The explanation of the empty
     answer is the constraint, together with the proof of its conditions ("the case
     breaks a constraint …").
   - Constraints do not change other things: ordinary `if` rules, queries, and the
     definite answers of consistent cases. A program with no constraints operates
     exactly as before constraints existed.
 - **s(CASP) target**: the system writes each constraint as a global
-  constraint, `false :- Conditions.`. Each model must agree with this constraint.
-  Thus each set of assumed sentences (`#abducible`) must also agree with it. A
-  caution: s(CASP) 1.1.4 gives incorrect results for one kind of constraint. That
-  kind of constraint still has open variables, and it uses `is different from`
-  together with assumed sentences. The system operates correctly on a constraint
-  whose values are all fixed.
+  constraint, `false :- Conditions.`. Each model must agree with this constraint,
+  and so must each set of assumed sentences (`#abducible`). A caution: s(CASP) 1.1.4
+  gives incorrect results for a constraint that still has open variables and uses
+  `is different from` together with assumed sentences. The system operates correctly
+  on a constraint whose values are all fixed.
 - **LPS target**: the same sentence is an LPS constraint on actions and states
   (`d_pre/1`, `le_lps_surface.md` §3.7). In LPS, actions and events are the
   abducibles. The reactive engine and the planner never select an action that
   breaks a constraint.
 
-Refer to `examples/moreExamples/language/unknowns/assumption_constraints.le`. Some
+See `examples/moreExamples/language/unknowns/assumption_constraints.le`. Some
 translators bring s(CASP) and Prolog programs into LE (`le_writer:prolog_to_ir/3`).
 These translators read a denial, `:- Body.` or `false :- Body.`, as a constraint of
 this kind.
@@ -769,7 +764,7 @@ this kind.
 - **Or:** `or`; grouped alternatives `either`, `any of`, `all of` ([extensions.md](extensions.md) §15.4)
 - **Which operator applies first:** the system reads the lines at the same
   indentation from the top. Its own connective joins each line to all the lines
-  above it. Thus
+  above it. For example,
   ```le
   a person is eligible
       if the person is a resident
@@ -777,10 +772,10 @@ this kind.
       and the person is an adult.
   ```
   means (resident or citizen) and adult: the `and` line applies to the two
-  alternatives above it. A reader can think that it means resident or (citizen and
-  adult). Thus the verifier gives a warning each time that an `and` line follows an
-  `or` line at the same indentation. Use the indentation to show the meaning that you
-  intend. Then the warning stops:
+  alternatives above it. Because a reader can think that it means resident or
+  (citizen and adult), the verifier gives a warning each time that an `and` line
+  follows an `or` line at the same indentation. To stop the warning, use the
+  indentation to show the meaning that you intend:
   - for resident or (citizen and adult), indent the `and` line below the `or`
     line that it is part of;
   - for (resident or citizen) and adult, indent the `or` line below the line
@@ -788,7 +783,7 @@ this kind.
 
   An `or` line that follows an `and` line causes no warning: `a` / `and b` /
   `or c` means (a and b) or c, as most readers expect.
-- **Otherwise:** a line that starts with `otherwise` starts a new alternative. That alternative applies only when all the earlier alternatives fail (§17.2).
+- **Otherwise:** a line that starts with `otherwise` starts a new alternative, which applies only when all the earlier alternatives fail (§17.2).
 - **According to:** `<condition> according to <source>` proves the condition only from the evidence of that source (§17.5).
 - **Negation:** `it is not the case that` or `not the case that`
   - `it is not the case that *a person* is a citizen`
@@ -812,15 +807,15 @@ An aggregate calculates one value from a full set of answers.
 - **Lists:** `L is the list of each A such that the customer pays A` gives the
   answers themselves, as a list. The values stay in the sequence in which the
   system finds them. This is the sequence of the facts and rules that give them. When
-  the system finds a value two times, the value is in the list two times. The list of
+  the system finds a value twice, the value is in the list twice. The list of
   nothing is the empty list, `[]`. An answer shows a list with commas between its
   values: `[50, 20, 50]`. (In other languages: `a lista de cada`, `la lista de cada`,
-  `la liste de chaque`, `la lista di ogni`, `die Liste von jedem`.) Refer to
+  `la liste de chaque`, `la lista di ogni`, `die Liste von jedem`.) See
   `examples/moreExamples/language/aggregates/lists.le`.
 - **Nothing to aggregate:** when no answer agrees with the goal, the sum and
   the count are 0, and the list is `[]`. The minimum, the maximum and the
-  average of nothing do not exist. Thus the condition fails, and the rule gives
-  no answer. (Before 29 September 2026, these values were 0. Thus "the first
+  average of nothing do not exist, so the condition fails and the rule gives
+  no answer. (Before 29 September 2026 these values were 0, so "the first
   payment after the deadline" was time 0 when there was no such payment.)
 - **Scope:** the conditions of `such that` are the lines that are indented below it.
   A line at the level of the aggregate itself (`and N > 3`) is a condition that
@@ -837,7 +832,7 @@ An aggregate calculates one value from a full set of answers.
   ```
 - **Name the thing first.** Examine
   `the capped amount for a claim component is an amount P if P is the max of each V such that the payable benefit for the claim component is V`.
-  Here, no condition before the aggregate says which claim component. Thus the
+  Here, no condition before the aggregate says which claim component, so the
   aggregate uses the benefits of all components together, and the rule gives one
   answer, for no specific component. Name the component first:
   `if a claim has the claim component and P is the max of each V such that ...`.
@@ -852,7 +847,7 @@ An aggregate calculates one value from a full set of answers.
 - **Variables:**
   - Explicit: `*my variable*`
   - Implicit: `a person`, `some person`, `each person`, `which person`, and also
-    `the person`, but **only as a back-reference**: refer to §6.0.
+    `the person`, but **only as a back-reference**: see §6.0.
   - Special: `who`, `what`, `when`, `where`
 
 ### 6.0 Definite descriptions: back-reference or global constant
@@ -874,7 +869,7 @@ a person falls down the rabbit hole
 ```
 The second rule is about **one** rabbit. A scenario fact
 `the white rabbit is late for the tea party` is about the same individual, because a
-definite phrase in a scenario was always a constant. Refer to
+definite phrase in a scenario was always a constant. See
 `examples/moreExamples/language/templates/white_rabbit.le`.
 
 Important results of this rule:
@@ -882,35 +877,34 @@ Important results of this rule:
   phrase that starts the variable must come first. The system reads the head of a
   rule before its conditions, and it reads the conditions from left to right. LE is
   usually written in this sequence.
-- A back-reference with an incorrect spelling (`the peron`) does not become a
-  variable now. Before, such a variable matched all things without a message. Now
-  the incorrect spelling becomes a constant that no other part of the program uses.
-  Thus the rule never applies.
+- A back-reference with an incorrect spelling (`the peron`) no longer becomes a
+  variable that matches all things without a message. It becomes a constant that no
+  other part of the program uses, so the rule never applies.
 - To use a definite phrase as a variable that nothing starts, name it
   explicitly: `*the white rabbit*` (§6.1).
 
 ### 6.1 Variable names and types
-A variable phrase can have a **name** and a **type**. Thus you can identify several variables of the same type:
-- **Type** = the **head noun** of the phrase. The full phrase is the **name** of the variable. The name tells the system if two phrases are about the same thing. The system also shows the name on the screen.
-- **Leading qualifier:** an ordinal (`first`, `second`, …, `tenth`), or one of `other, another, new, previous, next, current, last, same, original, single, given`, before the noun. A qualifier marks a variable of the same type, but different from the other variables. Thus `a first person` and `a second person` are **two different variables, and the two have the type `person`**. The system accepts a `person` value in each of the two places.
-  - `*a first person* greets *a second person*`: two `person` arguments. Refer to `examples/moreExamples/language/templates/named_vars.le`.
-- **All-caps id convention:** a short name at the end is the name of the variable. The name is one capital letter, or a short word in capital letters. The noun or nouns before the name are the type. `a person X` and `a person Y` are two different variables of type `person`. The same is true for `a number N` and `a date D`.
+A variable phrase can have a **name** and a **type**, so that several variables can share a type and still be distinguished:
+- **Type** = the **head noun** of the phrase. The full phrase is the **name** of the variable. The name decides whether two phrases are about the same thing, and the system shows it on the screen.
+- **Leading qualifier:** an ordinal (`first`, `second`, …, `tenth`), or one of `other, another, new, previous, next, current, last, same, original, single, given`, before the noun. A qualifier marks a variable of the same type but distinct from the other variables, so `a first person` and `a second person` are **two different variables, both of type `person`**, and the system accepts a `person` value in each of the two places.
+  - `*a first person* greets *a second person*`: two `person` arguments. See `examples/moreExamples/language/templates/named_vars.le`.
+- **All-caps id convention:** a short name at the end, one capital letter or a short word in capital letters, is the name of the variable. The noun or nouns before the name are the type. `a person X` and `a person Y` are two different variables of type `person`. The same is true for `a number N` and `a date D`.
 - **Real multi-word types** (with no leading qualifier and no id at the end) stay complete. For example, `a bodily injury` has the type `bodily injury`, and `a repair cost` has the type `repair cost`.
-- **A maximum of five words.** After the article, a maximum of five words is possible. A leading qualifier is not in this count. Thus `a second final contract signatories party list` is a variable (the qualifier `second` and five words of type). The system reads a longer phrase as words, that is, as a constant.
+- **A maximum of five words.** After the article, a variable phrase has at most five words, not counting a leading qualifier: `a second final contract signatories party list` is a variable (the qualifier `second` and five words of type). The system reads a longer phrase as words, that is, as a constant.
 - When the *same* phrase occurs again (`a first person` … `the first person`), it refers to the same individual, as in §2.
 
 ### 6.2 Type checking
-The system uses the **type** of a variable (§6.1) to reject values that are not of that type. The check occurs **late**: it occurs when the argument has a value. The check is also **tolerant**: it rejects a value only when there is a clear conflict. It always accepts a value whose type is unknown. The system looks for `is_a` facts in the **knowledge base**, and also in the scenario facts of the current **session**.
+The system uses the **type** of a variable (§6.1) to reject values that are not of that type. The check is **late**: it occurs when the argument has a value. It is also **tolerant**: it rejects a value only when there is a clear conflict, and it always accepts a value whose type is unknown. The system looks for `is_a` facts in the **knowledge base**, and also in the scenario facts of the current **session**.
 
-- **Instance values.** A value has a known type when an `is_a` fact gives that type. A scenario fact such as `this payment is a payment` is also such a fact. The system accepts such a value in a place of type `T` only when the value *is a* `T`. This can be directly, or through the `is_a` taxonomy, or because the head nouns are the same. Thus the system **rejects** a value that is declared a `payment` in a place for an `amount`. The system accepts a value with **no** known type in all places.
-- **Type values.** A value can itself be a *type*, as in taxonomy reasoning (`*sub* isa *super*`). Such a value must be a sub-type of the type of the place. But this is necessary only when the type of the place is part of the ontology, that is, when something is a `T`, or `T` is a something. Examine a placeholder type such as `super`. Nothing is a `super`, and `super` is not above or below a different type. Such a type has no requirement for the value. Thus the system accepts a real type such as `dragon` in that place.
+- **Instance values.** A value has a known type when an `is_a` fact, such as the scenario fact `this payment is a payment`, gives that type. The system accepts such a value in a place of type `T` only when the value *is a* `T`: directly, through the `is_a` taxonomy, or because the head nouns are the same. For example, the system **rejects** a value that is declared a `payment` in a place for an `amount`. The system accepts a value with **no** known type in all places.
+- **Type values.** A value can itself be a *type*, as in taxonomy reasoning (`*sub* isa *super*`). Such a value must be a sub-type of the type of the place, but only when the type of the place is part of the ontology, that is, when something is a `T`, or `T` is a something. A placeholder type such as `super`, which nothing is and which is not above or below another type, sets no requirement, so the system accepts a real type such as `dragon` in that place.
 - **Universal types.** `any`, and the universal types `thing`, `object`, `entity`, `asset`, `element`, accept all values.
-- **Separate the rules that conclude the same relation.** Sometimes the heads of two rules conclude one relation, but they declare **different argument types**. Then the type keeps the rules separate. For example, examine these two prepositional bridges:
+- **Separate the rules that conclude the same relation.** When the heads of two rules conclude one relation but declare **different argument types**, the type keeps the rules separate. For example, take these two prepositional bridges:
   ```le
   a payment in respect of a claim if the payment is in respect of the claim.
   an amount  in respect of a claim if the amount  is in respect of the claim.
   ```
-  The fact `this payment is in respect of this claim`, together with `this payment is a payment`, matches **only** the first rule. The reason is that the head of the second rule rejects `this payment`, because that head asks for an `amount`. The system checks the head of a rule in this way **only when the templates do not agree** about the type of a place. Here, the first argument is a `payment` in one template and an `amount` in the other template. When the templates agree, the type cannot identify one rule from the other. Thus the system does not check the head. A single `affiliate` template is an example: a `company` can correctly operate as an `affiliate`.
+  The fact `this payment is in respect of this claim`, together with `this payment is a payment`, matches **only** the first rule, because the head of the second rule asks for an `amount` and rejects `this payment`. The system checks the head of a rule in this way **only when the templates do not agree** about the type of a place. Here, the first argument is a `payment` in one template and an `amount` in the other template. When the templates agree, the type cannot distinguish one rule from the other, so the system does not check the head. A single `affiliate` template is an example: a `company` can correctly operate as an `affiliate`.
 
 In an explanation, the system shows a type check as the statement that it checks, for example `this payment is a payment`.
 
@@ -941,7 +935,7 @@ person one likes cats.
 ```
 
 To say that the sentence is true for each individual, write a rule with a
-condition. Then the reader sees that the sentence is general:
+condition, so that the reader sees that the sentence is general:
 
 ```le
 a person likes cats
@@ -952,12 +946,12 @@ The verifier gives a warning for a fact with a variable (`single_variable_fact`)
 in the knowledge base and in a scenario. The verifier also gives a warning for a rule
 when no condition names a variable of its conclusion
 (`unnamed_conclusion_variable`): `a person likes cats if the weather is fine.` has the
-meaning "each person". Refer to [Warnings](../guide/warnings.md).
+meaning "each person". See [Warnings](../guide/warnings.md).
 `any person` is not a variable. The system reads the two words as the name of one
 individual.
 
-Do not use `some` in a fact or in the conclusion of a rule. A different system that
-reads LE can give `some` the meaning "there is one" in these positions. Then the
+Do not use `some` in a fact or in the conclusion of a rule. Another system that
+reads LE can give `some` the meaning "there is one" in these positions, and then the
 same program gives different answers in the two systems. A program that names its
 individuals gives the same answers in the two systems. An example is
 `examples/moreExamples/collections/logical-thinking-talk/leniency.le`. Its scenarios
@@ -969,7 +963,7 @@ same attitude.
 - **Functions:** the arithmetic functions `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`, `sign` and `sqrt` each take one argument in brackets, as in `the result is the multiple * ceiling(the amount / the multiple)`. Prolog calculates them with `is/2` while the query runs.
 - **Constants and functions as operands:** the name of a constant (§2.3) and a function written without its last place (§2.4) can be operands, as in `the total is the price of a cup with capacity 200 ml + the fee`.
 - **Comparison:** `=`, `>`, `<`, `>=`, `<=`, `==`, `!=` (`==` is `is equal to`, `!=` is `is different from`). A formula can be on **each side**: `N mod 3 = 2`, `2 = N mod 3`, `N mod 3 == 2` and `N mod 3 is equal to 2` all calculate `N mod 3` and compare the numbers. When one side has no value yet, `=` gives it the value of the other side, as in `R = N mod 3`. The system compares values that are not formulas (names, pieces of text, dates) exactly as they are written.
-- **Variable names in expressions:** in an arithmetic expression, the system takes a word as a variable only when the word is an **id**. An id is one capital letter, or a short word in capital letters (refer to §6.1), as in `ENT = ETI * ATR - TO`. A descriptive word in lower case or mixed case, such as `amount` or `exposure`, is part of a *type* and not a variable name. Thus, in an expression, such a word does not refer to the same thing as a variable of the head of the rule. Use ids (for example `EXP`, `IAOR`, `A`) for variables in arithmetic.
+- **Variable names in expressions:** in an arithmetic expression, the system takes a word as a variable only when the word is an **id**. An id is one capital letter, or a short word in capital letters (see §6.1), as in `ENT = ETI * ATR - TO`. A descriptive word in lower case or mixed case, such as `amount` or `exposure`, is part of a *type* and not a variable name, so in an expression it is not the same thing as a variable of the head of the rule. Use ids (for example `EXP`, `IAOR`, `A`) for variables in arithmetic.
 - **System Templates:**
   - `*V1* is equal to *V2*`
   - `*V1* is greater than or equal to *V2*` (for numbers)
@@ -982,8 +976,8 @@ same attitude.
   - `*V1* is before *V2*` (for dates)
   - `*V1* is *V2* days after *V3*` (for dates and numbers)
   - `*V1* is *V2* months after *V3*` (calendar months, for dates). When V3 and
-    V2 are known, the system calculates V1. If the later month has the same day of
-    the month, the system keeps that day. Otherwise, it uses the last day of the
+    V2 are known, the system calculates V1. It keeps the day of the month if the
+    later month has that day, and otherwise uses the last day of the
     month (31 August plus 6 months is 28 February). When the two dates are known,
     the system calculates V2 as the number of FULL months between them (28 February
     is 6 months after 28 August, but 27 February is only 5 months after it). Write a
@@ -1000,13 +994,13 @@ same attitude.
 - **There are no `min`/`max` FUNCTIONS.** "The least of the limit and the repair
   cost" is a condition, not an expression. Write
   `and the minimum of L and R is P`. Do not write `and P = min(L, R)`. The system
-  reads the second form without an error message. But the query then fails with the
+  reads the second form without an error message, but the query then fails with the
   message "min(A,B)/0 is not a function". The same is true for `max`.
 
 ### 7.1 Date Handling and Comparisons
 Logical English uses a date as a value of its own kind, the same as a number or a name:
 - **Representation:** the system identifies a date when it reads the document. Internally, it keeps the date as a term of the form `date(Year, Month, Day)`, for example `date(2021, 10, 9)`.
-- **Type System:** `date` is an ordinary type. When a template declares a variable such as `*a date*`, the system itself adds the type `date` to the ontology (??? to be confirmed).
+- **Type System:** `date` is an ordinary type. When a template declares a variable such as `*a date*`, the system itself adds the type `date` to the types of the program, as it does for the type of each place of a template (`le_type/1`, §13).
 - **Comparisons:** built-in templates compare two dates by their sequence in time:
   - `*V1* is after *V2*` (maps to `le_gt`)
   - `*V1* is before *V2*` (maps to `le_lt`)
@@ -1019,7 +1013,7 @@ Logical English uses a date as a value of its own kind, the same as a number or 
 - **Example:** `a student is a person.`
 
 ## 9. Ignorable Words
-When the system compares a sentence with a template, it ignores some filler words. Thus you can write the sentence in a natural way:
+When the system compares a sentence with a template, it ignores some filler words, so that you can write the sentence in a natural way:
 - `a`, `an`, `the`
 - `is`, `are`, `was`, `were`
 - `has`, `have`, `had`
@@ -1033,7 +1027,7 @@ When the system compares a sentence with a template, it ignores some filler word
 `Licence`, `License`, `Licensed under`, `Disclaimer`, `Legal notice` or
 `SPDX-License-Identifier:` is a **notice**. The other languages have their own words
 (category `notice` of `i18n/keywords.csv`). A notice continues to the next empty
-comment line. A notice has no effect on the program. Use a notice to give the
+comment line and has no effect on the program. Use a notice to give the
 copyright, the licence or a disclaimer of the program:
 
 ```le
@@ -1044,8 +1038,8 @@ copyright, the licence or a disclaimer of the program:
 ```
 
 A readable document of the program (File > Save as a Readable Document) leaves out
-the usual comments, because a comment can be a private note of the author. The
-readable document always shows the notices. Refer to
+the usual comments, because a comment can be a private note of the author, but it
+always shows the notices. See
 [Readable documents](../guide/readable-documents.md).
 
 ## 11. Meta-Templates
@@ -1060,20 +1054,20 @@ A scenario can state the answers that a query must give. The test runner then ch
 - **The answers, with all unknowns:** `<QueryName> expects answers ["Answer 1"] and any unknowns.`
   Without an `and unknowns [...]` part, an expectation also says that the
   answers do not depend on unknowns. With `and any unknowns`, the test checks only
-  the answers. An answer that depends on unknowns passes, whichever unknowns they
+  the answers: an answer that depends on unknowns passes, whichever unknowns they
   are. Use this form when you expect a change in what an answer depends on, but no
-  change in the answer. An example is a program whose conditions are not all
+  change in the answer, for example in a program whose conditions are not all
   translated into rules yet.
 - The expectation names the query directly. Do **not** put
   `query` before it. (The system reports a section keyword at the start as a
   misplaced expectation.)
 - **Flip queries** (§17.7) state their expected minimal change sets: `<QueryName> expects changes [["add: <fact>"], ["remove: <fact>", "add: <fact>"]].`
 - **When they run:** the test runner (`runTests`, `runTestsFor/2`) runs all
-  expectations. Verification occurs each time that the editor loads a program.
-  Verification also runs the expectations, in a limited time (the Prolog setting
+  expectations. Verification, which occurs each time that the editor loads a
+  program, also runs the expectations, in a limited time (the Prolog setting
   `le_verify_tests_seconds`, 5 seconds by default). When the time ends, the system
   stops the test that is running. The system reports the tests that did not run,
-  and the test that it stopped, one time, as a `tests_not_run` warning. Thus a
+  and the test that it stopped, once, as a `tests_not_run` warning, so a
   program with many scenarios, or with one slow test, still opens quickly. The test
   runner runs all tests in full.
 - **Numbers with decimals.** When an expected number has decimals, an answer passes
@@ -1099,8 +1093,8 @@ Logical English gives several built-in predicates. These are named relations tha
 - **`le_my_id(ID)`**: gives `ID` the identifier of the rule or fact that the system uses.
 - **`le_type(Type)`**: true when `Type` is a type that the ontology or the templates define.
 - **`is_a(Subtype, Supertype)`**: true when `Subtype` is below `Supertype` in the taxonomy.
-- **`le_source_element(RuleID, Designator, Goal)`**: tells which condition of a numbered rule each designator (such as `1.1.a`) refers to.
-- **`le_source_section(SectionName, RuleID)`**: tells the section of each rule (refer to §3.1). A rule with no section marker above it is in `main`.
+- **`le_source_element(RuleID, Designator, Goal)`**: says which condition of a numbered rule each designator (such as `1.1.a`) refers to.
+- **`le_source_section(SectionName, RuleID)`**: gives the section of each rule (see §3.1). A rule with no section marker above it is in `main`.
 - **`le_source_info(Ref, Start, End, ID)`**: gives the location in the source file (the first and the last character), and the identifier of the rule or fact.
 - **`le_issue(Severity, Type, Description, Fix, Start, End)`**: one problem that the system found when it read or checked the program. The problem is an error or a warning.
 - **`le_dict(dict(FunctorArgs, NamedTypes, WordsAndVars))`**: holds a template in the internal form of the system.
@@ -1111,7 +1105,7 @@ Logical English gives several built-in predicates. These are named relations tha
 - **`ontology(Content)`**: holds the ontology section exactly as you wrote it.
 
 ## 14. Included Resources
-A Logical English program can include other LE programs. To do this, write an `includes these resources:` header.
+A Logical English program can include other LE programs with an `includes these resources:` header.
 - **Syntax:**
   ```le
   the knowledge base myKB includes these resources:
@@ -1119,12 +1113,12 @@ A Logical English program can include other LE programs. To do this, write an `i
   ```
 - **Resources:** a resource is a file path relative to the program (for example `royal_family`), or a web address (`https://le2.logicalcontracts.com/source/royal_family`). It is not necessary to write `.le` at the end.
 - **Behavior:** the system adds the included rules, facts, templates and ontology to the knowledge base that includes them. It uses them when it answers a query. It ignores the scenarios and the queries of an included resource. To get the scenarios and the queries of a file, use `includes these scenarios:` (§14.3).
-- **Transitivity:** an included resource can include other resources. There is a limit on the length of the chain (the Prolog setting `le_include_max_depth`, 5 by default). When a resource is included two times, or when there is a circle of includes, the system finds the problem and skips the resource. The system finds the path of each resource **relative to the file that includes it**. That is, the path is relative to the folder of that file, or to its folder on the web.
-- **Local-path restriction:** a resource can be a file on the same computer. You can include such a file only when it is below the folder of the file that includes it, or when it is a file that all users can read on the server, as `restricted_paths` permits. This restriction does not apply to a resource at an `http(s)` address on a different computer.
-- **Source positions:** each included `.le` resource has its own range of character positions. The system moves the positions of the characters of the resource into that range (a multiple of `le_grammar:resource_offset_unit/1`, one range for each resource, `le_kbs:resource_base/2`). Thus the system never confuses the records for a resource with the document that includes it. Such records are where a rule starts and ends, the identifier of a rule, a condition, a problem, and a note of the origin of a fact. Each reply of the `/leapi` address of the server marks a range in a resource with `resource`, `resourceExample`, `resourceLine`, `resourceStart` and `resourceEnd` (`le_kbs:annotate_resource_ranges/2`). The editor then opens the resource at that line in a new tab. It does not select text in the document on the screen. This occurs for a step of an explanation, for a node of the graph, and for *Show definition*. The editor shows the problems of a resource on the `includes these resources:` section. A printed message gives the file and the line, `(apparel.le, line 53)`.
+- **Transitivity:** an included resource can include other resources. There is a limit on the length of the chain (the Prolog setting `le_include_max_depth`, 5 by default). When a resource is included twice, or when there is a circle of includes, the system finds the problem and skips the resource. The system finds the path of each resource **relative to the file that includes it**. That is, the path is relative to the folder of that file, or to its folder on the web.
+- **Local-path restriction:** a resource can be a file on the same computer. You can include such a file only when it is below the folder of the file that includes it, or when it is a file that all users can read on the server, as `restricted_paths` permits. This restriction does not apply to a resource at an `http(s)` address on another computer.
+- **Source positions:** each included `.le` resource has its own range of character positions. The system moves the positions of the characters of the resource into that range (a multiple of `le_grammar:resource_offset_unit/1`, one range for each resource, `le_kbs:resource_base/2`). So the system never confuses the records for a resource (where a rule starts and ends, the identifier of a rule, a condition, a problem, and a note of the origin of a fact) with those of the document that includes it. Each reply of the `/leapi` address of the server marks a range in a resource with `resource`, `resourceExample`, `resourceLine`, `resourceStart` and `resourceEnd` (`le_kbs:annotate_resource_ranges/2`). For a step of an explanation, a node of the graph and *Show definition*, the editor then opens the resource at that line in a new tab, instead of selecting text in the document on the screen. The editor shows the problems of a resource on the `includes these resources:` section. A printed message gives the file and the line, `(apparel.le, line 53)`.
 
 ### 14.1 Prolog resources (`.pl`)
-A resource whose name ends with `.pl` (a file or a web address) is a **Prolog resource**. Such a resource gives an LE knowledge base a file of Prolog facts and predicates, for example a large lookup table. The LE program uses that file through a *thin layer*. The layer is a small number of templates, and rules whose conditions are `prolog` goals (§15.6). The main program includes the layer, and the layer includes the `.pl` file:
+A resource whose name ends with `.pl` (a file or a web address) is a **Prolog resource**. Such a resource gives an LE knowledge base a file of Prolog facts and predicates, for example a large lookup table. The LE program uses that file through a *thin layer*: a small number of templates, and rules whose conditions are `prolog` goals (§15.6). The main program includes the layer, and the layer includes the `.pl` file:
 ```le
 % layer.le
 the knowledge base layer includes these resources:
@@ -1135,15 +1129,15 @@ the knowledge base layer includes:
     a postcode is in a region if
         prolog postcode_region(the postcode, the region).
 ```
-- **The system only stores the clauses of the file. It never runs the file** (it never uses `consult`). It stores the clauses in a separate module, with a name from the content of the file. A reasoning session then imports that module. During the load, the system obeys only three directives: `dynamic/1`, `discontiguous/1` and `use_module(library(...))`. It removes a `:- module(...)` directive, with a warning, and it loads the clauses that follow. It skips all other directives, with a warning. Thus a `.pl` file from a different location cannot run code only because a program includes it.
-- **Safety while a query runs:** `library(sandbox)` checks each goal of a `prolog` condition before the goal runs. The check lets the predicates of LE itself run, because they only read data and change nothing. An installation that trusts its programs can stop the check. To do this, set the Prolog setting `le_sandbox_prolog` to `false`.
-- **One load:** the system loads a `.pl` file again when the time of the last change of the file is later. It gets a `.pl` file at a web address one time for each run of the server. Thus, when you edit the LE program, the system does not load a large file of facts again.
-- Refer to `examples/moreExamples/language/includes/prolog_resources/` (postcodes: main → thin layer → facts `.pl`).
+- **The system only stores the clauses of the file. It never runs the file** (it never uses `consult`). It stores the clauses in a separate module, with a name from the content of the file. A reasoning session then imports that module. During the load, the system obeys only three directives: `dynamic/1`, `discontiguous/1` and `use_module(library(...))`. It removes a `:- module(...)` directive, with a warning, and it loads the clauses that follow. It skips all other directives, with a warning. So a `.pl` file from another location cannot run code just because a program includes it.
+- **Safety while a query runs:** `library(sandbox)` checks each goal of a `prolog` condition before the goal runs. The check lets the predicates of LE itself run, because they only read data and change nothing. An installation that trusts its programs can stop the check by setting the Prolog setting `le_sandbox_prolog` to `false`.
+- **One load:** the system loads a `.pl` file again when the time of the last change of the file is later. It gets a `.pl` file at a web address once for each run of the server, so when you edit the LE program, the system does not load a large file of facts again.
+- See `examples/moreExamples/language/includes/prolog_resources/` (postcodes: main → thin layer → facts `.pl`).
 
 ### 14.2 Shipped libraries (`lib/`)
 A library is an ordinary LE resource in `lib/`. The system copies a library into the
 folder of the program that includes it (`le_migration:copy_library/2` does the copy
-for the translators). Thus a program and its libraries are in one directory.
+for the translators), so a program and its libraries are in one directory.
 - **`lib/temporal.le`** (+ `temporal.pl`): dates, periods and lock times.
   The library has
   `the age on *a date* of someone born on *a birth date* is *a number*`,
@@ -1155,8 +1149,8 @@ for the translators). Thus a program and its libraries are in one directory.
   leap years, and Bitcoin lock times
   (`the lock time *a number* is a block height` / `is a time`,
   `block *a height* is at least *a number* blocks after block *a first height*`).
-  The predicate of `temporal.pl` with the name of each template answers that
-  template. Thus the library is part of core LE. In a program that includes the
+  Each template is answered by the predicate of `temporal.pl` with its name, so
+  the library is part of core LE. In a program that includes the
   library, the verifier does not report the templates of the library as untested.
   The library also calculates with lengths of time in the ISO 8601 form
   (`"P12M"`, `"P20D"`, `"PT72H"`):
@@ -1174,7 +1168,7 @@ for the translators). Thus a program and its libraries are in one directory.
   `*a duration* counts hours as whole days` says when.
   `the occurrence *a number* of every *a duration* from *a start date* up to *a day* is *a date*`
   gives the occurrences of a rhythm that are due by a day, and the next one.
-  Refer to `testing/fixtures/temporal/uses_temporal.le`.
+  See `testing/fixtures/temporal/uses_temporal.le`.
 - **`lib/text.le`** (+ `text.pl`): pieces of text.
   `the joining of *a list* is *a text*` (the items of the list one after the other,
   a number without a `.0` at the end, a date as 2026-10-15),
@@ -1184,7 +1178,7 @@ for the translators). Thus a program and its libraries are in one directory.
   piece between two separators, without the spaces at its ends: the levels of a
   shop's category "toys & hobbies > remote control toys", split at ">"). The rule systems that the translators read make messages and
   HTML in this way (in Oracle Intelligent Advisor: `"Feedback for " + the parent form`,
-  `Contains(the screen, "&")`). Refer to
+  `Contains(the screen, "&")`). See
   `testing/fixtures/libraries/uses_text_maths_lists.le` (run by
   `testing/test_text_maths_lists_libs.pl`).
 - **`lib/maths.le`** (+ `maths.pl`):
@@ -1202,7 +1196,7 @@ for the translators). Thus a program and its libraries are in one directory.
   `*a number* is odd`, `*a number* is even`, and FEEL's `all()` and `any()` with
   three values (`the conjunction of the list *a list* is *a truth value*`: no value
   when an item is not a truth). Each template that gives one value is a function
-  (§2.4). Refer to `testing/fixtures/feel/uses_feel.le` (run by
+  (§2.4). See `testing/fixtures/feel/uses_feel.le` (run by
   `testing/test_feel_lib.pl`).
 - **`lib/lists.le`** (+ `lists.pl`):
   `*a list* is *an item* followed by *a second list*`. With this template, you can
@@ -1232,11 +1226,11 @@ for the translators). Thus a program and its libraries are in one directory.
   for *a party*`: they hold until a program writes them, and each answer says so),
   derogation, and the duties of a party (`must perform ... by ...`, `met`, `is late
   with`). The library includes `temporal` and `deontic`. The LOMO translator
-  (`migration/lomo/`) writes its registers with this library. Refer to
+  (`migration/lomo/`) writes its registers with this library. See
   [LOMO and Logical English](../integrations/lomo.md).
 
 ### 14.3 Scenarios from other files (`includes these scenarios:`)
-A program can get its scenarios and its queries from a different file. To do this, write an `includes these scenarios:` header.
+A program can get its scenarios and its queries from another file with an `includes these scenarios:` header.
 - **Syntax:**
   ```le
   the knowledge base tax includes these scenarios:
@@ -1244,16 +1238,16 @@ A program can get its scenarios and its queries from a different file. To do thi
   ```
 - **Names of files:** you write the names of the files as for `includes these resources:` (§14). The paths, the limit on the length of the chain, the local-path restriction and the `.le` extension are the same.
 - **Behavior:** the system reads all of each file. It keeps the scenarios and the queries of the file, with their `expects` lines. It also keeps all that `includes these resources:` keeps: the rules, the facts, the templates and the ontology.
-- **A scenario file can include the rules that it tests.** Write `includes these resources:` in the scenario file. Then you can also open the scenario file and run it alone. When the program includes the same rules, the system reads them one time only.
+- **A scenario file can include the rules that it tests.** Write `includes these resources:` in the scenario file; you can then also open the scenario file and run it alone. When the program includes the same rules, the system reads them only once.
 - **The scenarios of a resource are not included.** When the scenario file includes a resource, the system ignores the scenarios and the queries of that resource. When the scenario file has its own `includes these scenarios:` line, the system keeps those scenarios too.
 - **Order:** the scenarios of the program come first, then the included scenarios. A run that does not select a scenario uses the first scenario.
 - **Names must be different.** When two scenarios, or two queries, have the same name, the system shows an error (`included_case_clash`) on the `includes these scenarios:` line. The error gives the two locations, for example `at line 11 and at fee_cases.le, line 8`.
 - **Tests:** the tests of the included scenarios run with the tests of the program. The test suite (`runTests`) runs a scenario file only through the program that includes it. It does not run the scenario file alone, because the file can have no rules of its own. This applies when the program is in the same folder as the scenario file, or in a folder above it.
 - **The editor:** the list of scenarios shows the included scenarios. *Show definition* on a name of a file opens the file. The editor shows the problems of a scenario file on the `includes these scenarios:` line.
-- Refer to `examples/moreExamples/language/includes/scenarios/` (`fee.le` includes the rules of `fee_rules.le` and the scenarios of `fee_cases.le`), and `testing/test_include_scenarios.pl`.
+- See `examples/moreExamples/language/includes/scenarios/` (`fee.le` includes the rules of `fee_rules.le` and the scenarios of `fee_cases.le`), and `testing/test_include_scenarios.pl`.
 
 ### 14.4 Three ways to use the text of a different file
-A document can use the text of a different file in three ways. The table compares them.
+A document can use the text of another file in three ways, which the table compares.
 
 | | `includes these resources:` | `extends` | Companion `.lps` file |
 |---|---|---|---|
@@ -1267,9 +1261,9 @@ A document can use the text of a different file in three ways. The table compare
 `includes these scenarios:` (§14.3) is a fourth way. It gets all that `includes these resources:` gets, and also the scenarios and the queries. For LPS, it also keeps the `initially` sentences of the file, because they describe a case.
 
 ### 14.5 A facts background: `the facts background includes these resources:`
-A text often does not use the words of the rules. A shop listing says "Tee Shirt" and
-"Craft of Weaving: Knit". The rules read "the kind of the garment is T-shirt" and "the
-fabric construction of the garment is knitted". A **facts background** is the knowledge
+A text often does not use the words of the rules: a shop listing says "Tee Shirt" and
+"Craft of Weaving: Knit", while the rules read "the kind of the garment is T-shirt" and
+"the fabric construction of the garment is knitted". A **facts background** is the knowledge
 that connects the two sets of words. The system uses it only when it reads facts from a
 text.
 
@@ -1282,26 +1276,25 @@ the facts background includes these resources:
   the program, or a web address.
 - Each name is an ordinary Logical English program, a **background program**. You can
   open, verify and test a background program alone.
-- A program gets the facts background that it names. It also gets the facts backgrounds
+- A program gets the facts background that it names, and also the facts backgrounds
   that its included programs name.
 
 **What the system does with it.**
 - **The system does not reason with a background program.** A query, a test, a view and
   an export of the program give the same result as without the section.
-- "Write it in English" (refer to the Scenario Editor guide), the editor's assistant and
-  the tools for other assistants use the facts background. They do these steps:
+- "Write it in English" (see the Scenario Editor guide), the editor's assistant and
+  the tools for other assistants use the facts background as follows:
   1. They give the reader (a language model) the scenario templates of the program and
      the **noted templates** of the background.
   2. The reader writes each fact that the text states in a scenario template of the
      program, as without a background. Then the reader also writes what the text says in
      the noted templates, in words close to the words of the text. The reader does not
      guess facts that the text does not state, and does not choose between two values
-     that the text gives. The instruction to the reader has an example. The system takes
-     the example from the background programs: a noted fact, and a fact of the program
-     that the background gives from that noted fact.
-  3. The system runs each background program on these facts. It runs the programs in
-     the sequence of the section. Each program also gets the facts that the programs
-     before it gave.
+     that the text gives. The instruction to the reader has an example, taken from the
+     background programs: a noted fact, and a fact of the program that the background
+     gives from that noted fact.
+  3. The system runs each background program on these facts, in the sequence of the
+     section. Each program also gets the facts that the programs before it gave.
   4. The system returns only facts of the program's scenario templates. It does not
      return the noted facts.
 
@@ -1329,8 +1322,8 @@ the fabric of tee is lightweight, according to garment presumptions,
 **Presumptions.** A rule that is always true is a **bridge** ("PVC is polyvinyl
 chloride"). A rule that is true when the text does not say otherwise is a
 **presumption** ("a T-shirt is of lightweight fabric"). The two kinds use the same
-syntax. Put the presumptions in a background program of their own. Then each fact says
-which kind of rule gave it, and the source-scoped proof of §17.5 gives two readings,
+syntax. Put the presumptions in a background program of their own, so that each fact says
+which kind of rule gave it and the source-scoped proof of §17.5 gives two readings,
 without and with presumptions:
 ```le
 a garment is classified in a heading by a reading
@@ -1348,9 +1341,9 @@ the reasoner.
 - **A fact that the text states is stronger than a fact that a background rule gives.**
   For a template with one value (a template of `the functions are:`, §2.4), the system
   does not return a value that a background rule gives when the text states another
-  value. It shows a note.
+  value; it shows a note instead.
 - **Two background rules that give two values** of a template with one value give
-  **alternatives**. The system does not choose. It keeps each value apart, with the
+  **alternatives**. The system does not choose: it keeps each value apart, with the
   facts that rest on that value (a presumption about a T-shirt goes with the value
   T-shirt). The system also shows a question to the person who reviews the facts.
 - **Two values that the text states** of a template with one value also give
@@ -1377,13 +1370,13 @@ the reasoner.
 | `background_shares_nothing` | The background concludes no template of the program. |
 | `background_without_source` | A background rule has no source (`with provenance`). |
 
-Refer to `examples/moreExamples/language/includes/facts_background/`.
+See `examples/moreExamples/language/includes/facts_background/`.
 
 ### 14.6 Published ontologies (`examples/ontologies/`)
 An **ontology** is a published table of words and of the links between them. The most
 important link is "is a kind of": a loafer is a kind of shoe, and a shoe is a kind of
-footwear. A program can use an ontology for the general meaning of a word. Then the
-program needs its own words only where a text gives a more specific meaning.
+footwear. A program can use an ontology for the general meaning of a word, so that it
+needs its own words only where a text gives a more specific meaning.
 
 **What LE2 has.**
 - **WordNet** (Open English WordNet 2025, https://en-word.net). WordNet is a dictionary
@@ -1409,12 +1402,12 @@ program needs its own words only where a text gives a more specific meaning.
 
 - A name can be singular or plural, in any case ("Slippers" is read as "slipper").
 - WordNet does not have every phrase. When it does not have a phrase, the system reads
-  the longest ending of the phrase that WordNet has, one link further up. Thus "chest
+  the longest ending of the phrase that WordNet has, one link further up: "chest
   bag" is a kind of "bag".
 
 **Where the ontology is kept.**
 1. The repository does not keep the ontology. The first query that needs it downloads
-   the release once (10 megabytes). This takes about 15 seconds.
+   the release once (10 megabytes), which takes about 15 seconds.
 2. The system converts the release to Prolog facts and keeps them in a cache folder:
    `tmp/ontologies/` under the repository, or the folder that the environment variable
    `LE_ONTOLOGY_DIR` names. Later loads take less than one second.
@@ -1428,14 +1421,14 @@ program needs its own words only where a text gives a more specific meaning.
 **Use an ontology for a general meaning, and a text for a specific meaning.** An
 ontology is not the law. In WordNet, the first sense of "pants" is women's underpants
 ("bloomers, pants, drawers, knickers"). The tariff reads "pants" as trousers. Write a rule that uses the ontology only when no
-word of the program knows the name. Then each word of a cited text is used first.
+word of the program knows the name, so that each word of a cited text is used first.
 `examples/regulatory/customs/background/footwear.le` has such a rule
 (`footwear_kind_by_wordnet`). The rule gives a name that no word knows the kind of its
 nearest WordNet ancestor that is a kind of the program, and only through the most
 frequent sense of the name under "footwear" or "container".
 
 The ontology module is `le_ontology.pl`. Its predicates only read the tables, so a
-`prolog` condition can call them (§15.6). Refer to `examples/ontologies/`.
+`prolog` condition can call them (§15.6). See `examples/ontologies/`.
 
 ## 15. LE Extensions
 This section is about features that are not in the core constructs above.
@@ -1445,8 +1438,8 @@ Three of these features are part of core LE, and this document describes them:
 clauses (§15.2), `unless` in the conditions of a rule (§15.3), grouped alternatives
 `either:` / `any of:` / `at least one of:` / `all of:` (§15.4), numbered rule
 bodies (§15.5) and prepositional chaining (§15.7). These constructs need the
-proprietary `le_extensions.pl` module. This module is installed where Logical
-English is available as a hosted service. Without that module, these constructs
+proprietary `le_extensions.pl` module, which is installed where Logical
+English is available as a hosted service; without it, these constructs
 are not available. [LE Extensions](extensions.md) describes them, with the same
 section numbers.
 
@@ -1455,7 +1448,7 @@ section numbers.
 This is the rule read in the opposite direction. The system changes the sentence
 into the rule *"opposite-of-Head if it is not the case that Body"*:
 - When the template of the head declares an `; opposite:` form, the derived rule
-  concludes that form. Thus the program can say directly
+  concludes that form, so the program can say directly
   `we will not pay X` when a condition for the payment fails.
 - When there is no declared opposite, the conclusion is the plain negation of Head.
 ```le
@@ -1469,13 +1462,13 @@ I will marry a woman only if I love the woman.  % necessary condition:
                                                 % it is not the case that I love W
 ```
 An ordinary `if` rule gives a sufficient condition. An `only if` rule operates as a
-constraint, and it makes negative conclusions. Refer to
+constraint and makes negative conclusions. See
 `examples/moreExamples/language/negation/only_if.le`.
 
 ### 15.5 Rule labels and provenance
 A rule can have a label: `rule <name>: Head if ...`. The label becomes the
 identifier of the rule. `le_source_element/3` and `le_source_info/4` show this
-identifier (§13). A label can also tell the origin of the rule. This is core LE,
+identifier (§13). A label can also give the origin of the rule. This is core LE,
 and it needs no extension. The label names a document and, if possible, a location
 in that document:
 ```le
@@ -1517,11 +1510,10 @@ a postcode is in a region if
   languages do not run such a goal. s(CASP) reports it as not supported
   ([scasp.md](scasp.md)).
 - **Kept answers:** the verifier reports a memorable template (§2.5)
-  whose rules use a `prolog` goal (`memorable_calls_prolog`). The reason is that a
-  goal that changes something in a different location can make the kept answers
-  out of date.
+  whose rules use a `prolog` goal (`memorable_calls_prolog`), because a goal that
+  changes something elsewhere can make the kept answers out of date.
 
-Refer to `examples/moreExamples/language/prolog/prolog_call.le`,
+See `examples/moreExamples/language/prolog/prolog_call.le`,
 `language/includes/prolog_resources/` and `language/rules/rule_id_test.le`.
 
 ## 16. Humanizing LE
@@ -1531,10 +1523,10 @@ ordinary text:
 
 - **Use `only if` for necessary conditions.** Policy text says "we will pay
   only if the premium has been paid". Write exactly that. Also declare the
-  natural `; opposite:` form. Then the derived negative conclusion has the words
+  natural `; opposite:` form, so that the derived negative conclusion has the words
   that the author of the text would use (`we will not pay ...`).
 - **Use prepositional additions to make a chain in one sentence.** Declare
-  `; prepositional` for relations that are similar to prepositional phrases. Then a
+  `; prepositional` for relations that are similar to prepositional phrases, so that a
   condition can be
   `we will make a payment under this policy in respect of a claim`, and not three
   unnatural sentences that repeat the subject.
@@ -1551,7 +1543,7 @@ ordinary text:
   clause is a numbered list. Put rules into groups with `section ... is:` / the
   annexes header. Cite the clause in a `%` comment. When a reader can find the
   origin of each rule, the program is easier to read.
-- **Declare `; synonym:` forms**. Then a fact, a line of a scenario and a query can
+- **Declare `; synonym:` forms**, so that a fact, a line of a scenario and a query can
   each use the words that are most natural in their location. An explanation shows
   each sentence in the words that you wrote it in.
 - **Keep the words of templates near to the source text**. Let the ignorable
@@ -1583,7 +1575,7 @@ The two applications are examples, given "as is", and they are not advice. The
 first comment of each program says this in full.
 
 ### 17.1 Provenance trailers and judged templates
-The **provenance** of a fact tells where the fact comes from: who states it, in which
+The **provenance** of a fact says where the fact comes from: who states it, in which
 document, and why. This section gives the constructs that record provenance, and the
 `; judged` addition for the matters that a person decides:
 
@@ -1602,7 +1594,7 @@ document, and why. This section gives the constructs that record provenance, and
 <fact>, <trailer>, <trailer>, … .
 ```
 A **trailer** is one of the four forms of this table. Each trailer comes after a
-comma. The trailers can be in any sequence. A fact of a scenario and a fact of the
+comma, and the trailers can be in any sequence. A fact of a scenario and a fact of the
 knowledge base can have trailers.
 
 | Trailer | Meaning |
@@ -1649,7 +1641,7 @@ each fact of the scenario as follows:
 - A fact with its own `as stated in` has its own document.
 
 **Example.** Usually, a scenario takes all its facts from one document. The header
-names that document one time, and each fact refers only to its own passage:
+names that document once, and each fact refers only to its own passage:
 ```le
 scenario ny_n362700 is, as stated in ruling NY N362700:
     style 1025AD is an upper body garment,
@@ -1680,8 +1672,8 @@ the text of <document> is at "<address>".
 - `the text of … is at` gives the plain text of the document. The address is a file
   in the folder of the program, or a web address. The system looks for the file only
   in the folder of the program, never outside it. At a web address, the system takes
-  the `text` field of a reply in JSON. (JSON is a usual format for data that programs
-  send to other programs.) When the reply is a web page, the system takes the text of
+  the `text` field of a reply in JSON (a usual format for data that programs
+  send to other programs). When the reply is a web page, the system takes the text of
   the page. The system cannot use a PDF file.
 - The two facts do not need their own provenance.
 
@@ -1697,15 +1689,15 @@ the text of ruling NY N362700 is at "sources/cbp/N362700.txt".
   document, when that text is a file in the folder of the program or in a folder
   under it. It ignores differences of white space, of no-break spaces, of letter
   case, and of typographic and plain quotation marks and apostrophes (’ and '). It
-  gives the warning `quote_not_found` when it cannot find the passage. It gives the
+  gives the warning `quote_not_found` when it cannot find the passage, and the
   warning `text_not_read` when it cannot read the file, for example because the
-  address leaves the folder of the program (`../sources/act.txt`). Then it cannot
+  address leaves the folder of the program (`../sources/act.txt`), and then it cannot
   check the quotations of that document. A locator in quotes,
-  such as `at "section 4, paragraph a)"`, is a location, not a quotation. The
+  such as `at "section 4, paragraph a)"`, is a location, not a quotation, and the
   verifier does not look for it.
 - **Explanations show the source.** Each step of an explanation that a cited fact or
   a labelled rule proves has its provenance. The editor marks the step with a **§**
-  badge. A click on the badge opens the source viewer. The source viewer shows the
+  badge; a click on the badge opens the source viewer, which shows the
   text of the document, with the quoted passage highlighted. *Open original* opens
   the published address, at the quotation. The executive view lists the cited steps
   of an answer, each with its citation.
@@ -1735,7 +1727,7 @@ the text of ruling NY N362700 is at "sources/cbp/N362700.txt".
 **Definitions.**
 - A sentence of a judged template is a **judgment**.
 - In a template with two or more places, the **last place holds the decision**. The
-  values in the other places tell what the decision is about: the **subject** of the
+  values in the other places say what the decision is about: the **subject** of the
   decision. Two judgments with the same subject and different decisions are two
   different decisions about the same subject.
 - In a template with one place, the full sentence is the judgment. There is no
@@ -1748,7 +1740,7 @@ the text of ruling NY N362700 is at "sources/cbp/N362700.txt".
    assumable template (§2.1.4). The answer then lists the judgment as one
    of its unknowns. An explanation shows it with the words *(judgment needed)*, for
    example `the burst pipe is accidental (judgment needed)`.
-3. Rule 2 has one exception. When a fact states a decision for a subject, a different
+3. Rule 2 has one exception: when a fact states a decision for a subject, another
    decision for the same subject cannot be an assumption.
 4. An assumed judgment always has the decision that a condition of a rule names.
 5. An answer assumes at most one decision for each subject. An answer that needs
@@ -1762,9 +1754,9 @@ the text of ruling NY N362700 is at "sources/cbp/N362700.txt".
 
 **Checks.**
 - A rule that concludes a judged template is an **error** (`judged_with_rules`).
-  A person decides the matter, thus a rule must not calculate it.
+  A person decides the matter, so a rule must not calculate it.
 - A judgment in a scenario without `according to` or `because` causes the warning
-  `judgment_without_provenance`. A recorded decision must tell who made it, or why.
+  `judgment_without_provenance`. A recorded decision must say who made it, or why.
 
 **Example.** A customs officer decides the principal use of a good. Lawyers call such
 a matter *open-textured*.
@@ -1797,12 +1789,12 @@ The subject of the decision is a good. The decision is a use, such as household 
    explanation of the first answer shows
    `the principal use of the bin is household use (judgment needed)`.
 
-**Put the decision in the last place.** Only the last place is the decision. Thus,
+**Put the decision in the last place.** Only the last place is the decision, so
 the template `*a good* is *a kind*; judged.` is usually not correct. With this
 template, the judgment `the bin is a container` makes the judgment
 `the bin is a plastic article` impossible, because the kind is in the last place.
 A good can be of more than one kind, and a person decides each kind separately.
-Then give the decision a place of its own, after the good and the kind:
+Give the decision a place of its own instead, after the good and the kind:
 ```le
     the classification of *a good* as *a kind* is *a decision*; judged.
 ```
@@ -1820,8 +1812,8 @@ it must not be true that
     and the principal use of the good is a second use
     and the use is different from the second use.
 ```
-For a judged template with one place, there is no difference in the answers. Thus
-`; judged` does not let a program prove more. It tells the reader that a person
+For a judged template with one place, there is no difference in the answers. So
+`; judged` does not let a program prove more: it shows the reader that a person
 decides the matter, and that rules do not calculate it. It also adds the two checks
 above and the words *judgment needed* in an explanation. The views (§17.10) also
 show the judgments apart from the other facts. Without `; judged`, you must write
@@ -1853,13 +1845,13 @@ them in the conditions of the rules that use the template:
 `the fabric construction of style A is knit` causes the warning `unread_value`, with
 the question "Did you mean knitted?".
 
-Refer to `examples/regulatory/judged_damage.le`, and to the customs and Medicare
+See `examples/regulatory/judged_damage.le`, and the customs and Medicare
 programs (`examples/regulatory/customs/`, `examples/regulatory/medicare/`). In these
 programs, each rule, table and fact cites its passage.
 
 ### 17.2 `otherwise` cascades
 A line of conditions that **starts** with `otherwise` starts a new alternative.
-The word `otherwise` binds less strongly than `and` and `or`. Thus all the text
+The word `otherwise` binds less strongly than `and` and `or`, so all the text
 before it, in the same block, is the previous alternative.
 ```le
 the discount rate for a customer is a rate
@@ -1868,40 +1860,40 @@ the discount rate for a customer is a rate
     otherwise the rate is 0.
 ```
 `A otherwise B` means `A`, or else `B`, but only when `A` fails. The system
-changes the pair into `A or (it is not the case that A, and B)`. Thus the failure
-of all earlier alternatives is the guard of each alternative, and exactly one of
+changes the pair into `A or (it is not the case that A, and B)`. The failure
+of all earlier alternatives is therefore the guard of each alternative, and exactly one of
 the alternatives applies. Details:
 - **The guard is the conditions of the earlier alternative.** Some conditions only
-  set a result. An example is `and the rate is 20`, which gives a value to a variable
+  set a result, such as `and the rate is 20`, which gives a value to a variable
   that no other condition of the alternative uses. The system does not put such a
-  condition in the guard. Thus the question "is the discount rate for ann 10?" does
-  not pass the guard only because 10 is not 20. The system decides this from the
+  condition in the guard, so the question "is the discount rate for ann 10?" does
+  not pass the guard just because 10 is not 20. The system decides this from the
   words only. It takes a variable as a result each time that no other condition of
   the alternative uses the variable. This is also true when the rule gave that
-  variable a value *before* the cascade. Thus, when an alternative ends with a test
+  variable a value *before* the cascade. So when an alternative ends with a test
   of such a variable (`… and the code is equal to "X"`), the guard of the next
   alternative does not have that test. Write the test with the constant first
-  (`"X" is equal to the code`). Then the guard keeps the test.
+  (`"X" is equal to the code`), and the guard keeps it.
 - **Decide one case at a time.** The guard operates when the system fails to prove
-  something. Thus its variables must have values before the system reaches the
+  something, so its variables must have values before the system reaches the
   cascade. Find the individual first, for example in the rule that uses this rule:
   `if the customer is a customer and the discount rate for the customer is the rate`.
   Then let the cascade decide.
 - **Layout.** Only a line that *starts* with the keyword is a cascade line.
   `the claim is otherwise covered` is an ordinary sentence. In a nested block (for
   example, below `it is not the case that`), the indentation sets the limits of a
-  cascade, as for all other conditions. Examine a line such as
-  `the customer is a member and the rate is 20`. When the full line matches only a
+  cascade, as for all other conditions. Take a line such as
+  `the customer is a member and the rate is 20`: when the full line matches only a
   general pattern (`... is a ...`, `... is ...`, or a comparison such as `... = ...`),
   and each part matches separately, the system splits the line at its `and`. This is
-  true on each side of the general pattern that included the `and`. Thus a one-line
+  true on each side of the general pattern that included the `and`. So a one-line
   alternative
   (`otherwise the guest has an unbirthday today and the percentage is 10`) has the
   same meaning as the same alternative on two lines.
 - **Explanations** show a guard that failed as a negation that refers to the
   `otherwise` line: `it is not the case that cy is a member`.
 
-Refer to `examples/regulatory/otherwise_table.le`.
+See `examples/regulatory/otherwise_table.le`.
 
 ### 17.3 Decision tables
 A **decision table** writes one relation as a grid. It has a column for each
@@ -1922,21 +1914,20 @@ the table shipping is, with first match:
 
 Read a row as a rule. The row `m` says *the shipping cost for a weight of a
 weight kg is 12 if the weight > 1 and the weight <= 10*. The system also changes the
-row into that rule. Thus a query, an explanation and the verifier all see ordinary
+row into that rule, so a query, an explanation and the verifier all see ordinary
 rules about `the shipping cost …`. The grid adds what rules cannot say in one
 location: the sequence in which the system tries the rows, and what to do when more
 than one row applies (the **hit policy**, below).
 
 **Where you write a table.** You can write a table in each location where you can
-write a rule. It can be a separate section, as above. It can be between the rules of
-a knowledge base. It can also be between the facts of a scenario, with the same
-indentation as the facts. The table
+write a rule: in a separate section, as above, between the rules of a knowledge
+base, or between the facts of a scenario, with the same indentation as the facts. The table
 ends at the first line that is not a row, that is, the first line without a `|`.
 The rules or facts after that line continue as before.
 
 A table in a **scenario** is part of that scenario, exactly as its facts are. The
 table answers only while that scenario is the case. It **replaces** a table with the
-same name in a different location. Thus a case can bring its own rates, its own
+same name elsewhere, so a case can bring its own rates, its own
 price list, its own schedule:
 
 ```le
@@ -1949,15 +1940,15 @@ scenario year 2025 is:
 ```
 
 Only an **indented** table is part of a scenario, with the same indentation as its
-facts. A table at the margin after a scenario is a separate section. It is the
-table for the full program, as before.
+facts. A table at the margin after a scenario is a separate section: the
+table for the full program.
 
-A table of **one column** is the exception. There is no `|`. Thus the system cannot
-identify its rows from ordinary sentences, and the rows continue to the next
+A table of **one column** is the exception. It has no `|`, so the system cannot
+distinguish its rows from ordinary sentences, and the rows continue to the next
 section. Write such a table as a separate section.
 
-**Ask the table.** `under table shipping` is part of the words of the template.
-Thus a rule (or a query) that uses the table also writes these words:
+**Ask the table.** `under table shipping` is part of the words of the template,
+so a rule (or a query) that uses the table also writes these words:
 
 ```le
 the shipping cost for a customer is a cost
@@ -1965,12 +1956,12 @@ the shipping cost for a customer is a cost
     and the shipping cost for a weight of the number kg is the cost under table shipping.
 ```
 
-**The header line.** Write `the table <name> is`, then these parts, in this sequence. Each part is optional:
+**The header line.** Write `the table <name> is`, then these parts, each optional, in this sequence:
 
 | Written | Meaning |
 |---|---|
-| `loaded from <file>.csv` | the rows are in a CSV file, not in the section (*Rows in a file*, below). CSV means comma-separated values. |
-| `, with first match` / `, with unique match` / `, with all matches` | the hit policy. The hit policy says what to do when more than one row applies. When you write no hit policy, the hit policy is `with unique match`. |
+| `loaded from <file>.csv` | the rows are in a CSV (comma-separated values) file, not in the section (*Rows in a file*, below). |
+| `, with first match` / `, with unique match` / `, with all matches` | the hit policy: what to do when more than one row applies. The default is `with unique match`. |
 | `, with provenance <document>` | the document that this table encodes, exactly as for a labelled rule (§17.1). It is also the document of the passages of a `confer` column. |
 
 Then write `:`. The provenance can give the passage that the full table changes into
@@ -1998,19 +1989,19 @@ the arguments of the template.
 | `silk or wool or cotton` | one of those values |
 | `> 1 and <= 10` | a condition: `<`, `<=`, `>`, `>=`, `=`, `!=` (the system also accepts `=<` and `==`), joined by `and` / `or` |
 
-A cell is a condition only when *each* part of it is a condition. Thus a value
+A cell is a condition only when *each* part of it is a condition, so a value
 whose own words include `and` or `or` is still that value
 (`with acute and chronic bronchitis`).
 
 A cell of the **last** column is the answer, not a test. Such a cell holds a
-value, or several values joined by `or`. These values then answer one at a time.
+value, or several values joined by `or`, which answer one at a time.
 The system reports `table_bad_output` for all other contents.
 
-Sometimes the cell of an input in a row is a **condition**. Then that input must
-have a value before the system uses the table. The reason is that the system can
-check a condition against a value, but a condition cannot make a value. When the
-system uses the table while such an input has no value, an error occurs while the
-query runs. The message names that column.
+When the cell of an input in a row is a **condition**, that input must have a
+value before the system uses the table, because the system can check a condition
+against a value, but a condition cannot make a value. When the system uses the
+table while such an input has no value, the query stops with an error that names
+that column.
 
 **Hit policies.** The system tries the rows from the top.
 
@@ -2038,21 +2029,21 @@ The system reads cells as above, with two differences that are important for dat
   contains `or` or `and`. (`Duchenne or Becker muscular dystrophy` is one
   answer, not two.)
 - **Codes keep their shape.** The system puts quotes around a cell of text again
-  when it reads the cell. Thus `012` or `G71.01` stays that code, and does not
+  when it reads the cell, so `012` or `G71.01` stays that code, and does not
   become the number 12.
 
 When the first row of the CSV file only repeats the column headings, the system
 skips that row. The system keeps the rows in memory, and it reads them again when the
 file changes. A table from a file has no citation column. The system reports
 `table_csv_missing` when the file is not there. A table in a scenario can also come
-from a file. Thus a case can bring its own data file.
+from a file, so a case can bring its own data file.
 
 **Citing a passage per row.** In a table that is written in the program, one
-column can cite, row by row, the passage that each row encodes. An example is the
+column can cite, row by row, the passage that each row encodes, for example the
 line of a statute for a band, or the line of a tariff for a subheading. The heading
 of this column is `confer`, for passages of the document that the `with provenance`
-of the table names. Or the heading is `as stated in <document>`, for passages of a
-different document. Each cell is a quoted passage, or empty:
+of the table names, or `as stated in <document>`, for passages of
+another document. Each cell is a quoted passage, or empty:
 
 ```le
 the table woven is, with first match, with provenance HTSUS General Rules of Interpretation,
@@ -2062,7 +2053,7 @@ the table woven is, with first match, with provenance HTSUS General Rules of Int
 ```
 
 The system removes the citation column before it matches the other columns with the
-arguments of the template. Thus the citation column is not an argument. The passage
+arguments of the template, so the citation column is not an argument. The passage
 of each row becomes the provenance of that row, exactly as the passage of a fact does
 (§17.1). The step of the explanation for the row has the provenance, and its
 **§** badge opens the passage. *View Original Text* on the row also finds the
@@ -2072,9 +2063,9 @@ passage. The verifier checks the quotation against the text of the document
 **What the system makes from a table.** It writes one rule for the template,
 `Head :- le_table(Name, Args)`, and one record for each row (`le_table/6`,
 `le_table_row/6`). It records these with the name of the table, or with
-`in_scenario(<scenario>, <name>)` for a table in a scenario. Thus one name can hold
+`in_scenario(<scenario>, <name>)` for a table in a scenario, so one name can hold
 different rows in different scenarios. The system connects the template to a table
-one time, to the table that is written first. The system decides which table answers
+once, to the table that is written first. The system decides which table answers
 while the query runs, from the scenario that the session has loaded. An explanation
 cites the row that answered (`row m of table shipping`). For a table in the program,
 that citation refers to the line of the row.
@@ -2084,13 +2075,13 @@ The system reports these problems when it loads the program:
 `table_arity_mismatch`, `table_row_width` (a row with an incorrect number of
 cells), `table_bad_cell`, `table_bad_output` and `table_csv_missing`.
 
-Refer to `examples/regulatory/otherwise_table.le`, `loaded_table.le`
+See `examples/regulatory/otherwise_table.le`, `loaded_table.le`
 (+ `shipping.csv`) and `scenario_table.le` (a table for each scenario). For a table
-in a worked program, refer to §16 of the [gentle
+in a worked program, see §16 of the [gentle
 introduction](../tutorials/intro-to-le/intro-to-le.md#a-decision-table).
 
 ### 17.4 The decision skeleton: applicability, question, remedy
-This needs no new keyword. The large shape of a decision is: *is the rule
+The decision skeleton needs no new keyword. The large shape of a decision is: *is the rule
 applicable, what is the answer to the question, what follows*. You write this shape
 with the ordinary section markers (§3.1) and three reserved names. Each language
 has its own three names, in `i18n/keywords.csv`:
@@ -2102,7 +2093,7 @@ a person is eligible for help if the person is in scope and the person is on a l
 section remedy is:
 the help for a person is an amount if the person is eligible for help and ...
 ```
-The system answers a query as before. The three names add a way to read a
+The system answers a query as usual. The three names add a way to read a
 query that **fails**:
 - **`the query fails at section *a section*`** (also `the query fails at *a section*`)
   is a built-in template. It is true when the first query of the program, with the
@@ -2122,7 +2113,7 @@ query that **fails**:
   `section checklist: applicability passed, question failed, remedy not reached`.
   This does not change a program that does not use the reserved names.
 
-Refer to `examples/regulatory/sections_benefit.le`.
+See `examples/regulatory/sections_benefit.le`.
 
 ### 17.5 Source-scoped proof: `according to` in a rule
 In the conditions of a rule, or of a query, `according to <scope>` limits the proof
@@ -2143,9 +2134,9 @@ source is **admissible under S**. The source of a fact is the source that its
 its `as stated in` (§17.1). A scenario fact with no provenance is never admissible
 in a scoped proof. The facts of the knowledge base are always admissible, because
 they are rules, not evidence.
-- **Layout.** Write `according to <scope>` on a separate line, indented below one
-  condition. Then it applies to that condition. Write it on a line after several
-  conditions at the same level, and it applies to all of them, for example to the
+- **Layout.** Written on a separate line, indented below one condition,
+  `according to <scope>` applies to that condition. Written on a line after several
+  conditions at the same level, it applies to all of them, for example to the
   conditions of an `it is not the case that` block. You can also write it at the
   end of the line of the condition.
 - **Admissibility** is the built-in template `*a source* is admissible under *a scope*`.
@@ -2162,10 +2153,10 @@ they are rules, not evidence.
   `the notice was delivered to ann, according to ann, is not admissible under the landlord`.
 - The s(CASP) engine does not have this construct.
 
-Refer to `examples/regulatory/scoped_notice.le`.
+See `examples/regulatory/scoped_notice.le`.
 
 ### 17.6 Services and semantic predicates over text
-Rules cannot decide some questions, because their arguments are free text: "is
+Rules cannot decide some questions, because their arguments are unstructured text: "is
 this description a vehicle?". A program can declare **services**, and let these
 services answer such templates:
 ```le
@@ -2187,29 +2178,29 @@ the templates are:
     `GROQ_API_KEY`. The system gives the model the template and the arguments that
     are known.
   - With `stub:matcher` or `stub:judge`, the system asks a substitute service for
-    tests. This service always gives the same answer. The LE server has these
+    tests, which always gives the same answer. The LE server has these
     services at `/test_services/<name>`.
   - With `sheet:<workbook>`, the system asks a spreadsheet in the folder of the
     program (*A spreadsheet as a service*, below).
 - **`; via service <name>`** (a template addition): that service answers the
-  questions about the template. The **last** argument can be unknown. Then the
+  questions about the template. The **last** argument can be unknown, and then the
   service gives its value. All other arguments must have a value when the system
-  reaches the question. Otherwise, the query stops with an error. When all the
+  reaches the question, or the query stops with an error. When all the
   arguments are known, the service answers yes or no.
 - **Built-in semantic templates**. The first service of the program that is declared
   `as a semantic matcher` answers these templates:
   `*a text* is semantically similar to *a second text*`,
   `the best match of *a text* among *a list* is *an item*`,
   `*a text* satisfies the description *a description*`.
-- **Ask one time, keep the answer.** The system sends each different request
-  **one time in each session**. Two requests are different when one of these is
-  different: the service; the template; the inputs, written in one standard form
+- **Ask once, keep the answer.** The system sends each distinct request
+  **once in each session**. Two requests are distinct when one of these differs:
+  the service; the template; the inputs, written in one standard form
   (regular spaces in text, sorted lists); the version of the service (its address,
   or the model); or the version of the request format. When the Prolog setting
   `le_service_cache_dir` names a directory, the system also keeps the answers in
   that directory. It records them with the request itself, not with the program.
   The system uses them again in later sessions and in other programs. It refuses an
-  answer that it kept for a different model or a different version.
+  answer that it kept for another model or another version.
 - **Attribution.** An answer goes into the proof with the service as its source. Its
   explanation is
   `the best match of ... is vehicle, according to service matcher, because "<the service's rationale>"`.
@@ -2224,15 +2215,15 @@ the templates are:
   session used as ordinary scenario facts
   (`the best match of "..." among [...] is vehicle, according to service matcher, as stated in cache at <hash>.`).
   A program that has those facts runs without the service and without the kept
-  answers. Thus you can repeat a run with the same result.
+  answers, so you can repeat a run with the same result.
 - **A spreadsheet as a service.** A workbook (an Excel `.xlsx` or `.xlsm`
   file) in the folder of the program can answer a template without a
-  translation. An example is the calculator of an authority. A section of the
+  translation, for example the calculator of an authority. A section of the
   program, `the cells of service <name> are:`, says which cells answer each
   template. Each sentence of the section is an instance of a template that the
   service answers, with a cell reference in double quotes in each place. The system
-  writes the values that a question gives for the first places into those cells.
-  Then it calculates the workbook. The cell of the last place holds the answer:
+  writes the values that a question gives for the first places into those cells,
+  then calculates the workbook. The cell of the last place holds the answer:
   ```le
   the knowledge base vitamin d bmi includes these services:
       bmi at sheet:sources/bmi/adult_bmi.xlsx as a calculator.
@@ -2246,7 +2237,7 @@ the templates are:
   ```
   The section can have two other sentences:
   - `the sheet is "<name>"` names the sheet of the cells that do not name their own
-    sheet. (Write a cell of a different sheet as in Excel, `"'Rates 2026'!B4"`.)
+    sheet. (Write a cell of another sheet as in Excel, `"'Rates 2026'!B4"`.)
     Without this sentence, the cells are on the first sheet of the workbook.
   - `the cell "<cell>" is <value>.` gives a cell the same text or number for all
     questions.
@@ -2257,7 +2248,7 @@ the templates are:
   source
   (`according to service bmi, because "adult_bmi.xlsx computed B4 from B1 = 118, B2 = 170"`).
   The workbook must be in the folder of the program. A changed workbook is a new
-  version. Thus the system does not use again an answer that it kept from the old
+  version, so the system does not use again an answer that it kept from the old
   version. To ask a spreadsheet, the server must have Node and the packages of the
   sheet engine (`npm ci` in `services/sheet`). When these are not there, and in the
   editions that run in the browser, the question becomes an unknown.
@@ -2273,14 +2264,14 @@ the templates are:
   - an address with a `#` (`sheet_address_port`, the form of an earlier version).
 
   The verifier gives a warning for a workbook that is not at the address
-  (`sheet_no_workbook`). Refer to
+  (`sheet_no_workbook`). See
   `examples/regulatory/medicare/vitamin_d_bmi.le` and
   [Spreadsheets](../integrations/spreadsheets.md#asking-a-workbook-instead).
 - The verifier reports `service_undeclared` as an error in two cases: when
   `; via service X` names a service X that the program does not declare, and when a
   program uses a built-in semantic template but declares no semantic matcher.
 
-Refer to `examples/regulatory/semantic_match.le` (a substitute service, with tests)
+See `examples/regulatory/semantic_match.le` (a substitute service, with tests)
 and `semantic_llm.le` (a classifier that uses a large language model). The second
 program states no expected answers, because its answers depend on the model.
 
@@ -2311,28 +2302,28 @@ what the rules calculate.
   (The sequence is not important, in a set and between sets.)
 - **How the search operates.** The explanation guides the search, and the system
   checks each answer that it proposes. The system examines only changes that come
-  from what an attempt at the goal used. Such a change is a scenario-element sentence
-  that the attempt asked for and did not find as a fact (the system can add it). Or
-  it is a scenario fact that the attempt used (the system can remove it).
-  Sometimes the sentence that the attempt asked for has an open place, and the
-  scenario gives no answer for it. An example is
+  from what an attempt at the goal used. Such a change is either a scenario-element
+  sentence that the attempt asked for and did not find as a fact (the system can add
+  it), or a scenario fact that the attempt used (the system can remove it).
+  When the sentence that the attempt asked for has an open place, and the
+  scenario gives no answer for it (for example
   *for all cases in which bob is a parent of an other dragon* when bob has no
-  children. Then the system puts in the place each individual of the type of the
-  place that the scenario names. (Thus the system examines
-  `add: bob is a parent of alice`.) The system never invents a new individual. It
+  children), the system puts in the place each individual of the type of the
+  place that the scenario names, so it examines
+  `add: bob is a parent of alice`. The system never invents a new individual, and
   never fills a place for a number, a date, a list or text. It ignores a sentence
-  with more than two open places. It does not fill a sentence that the scenario
+  with more than two open places, and does not fill a sentence that the scenario
   answers already (a claim that names its item does not get a second item). It
   never examines all the facts that the program can state. A set of changes grows
-  one change at a time. The system applies each set to a copy of the session, and it
-  solves the goal again. The attempt of each set gives the next changes to examine.
-  Thus a change that opens a new path brings the conditions of that path into the
-  search. Two Prolog settings set the limits of the search:
+  one change at a time: the system applies each set to a copy of the session and
+  solves the goal again, and the attempt of each set gives the next changes to
+  examine. A change that opens a new path therefore brings the conditions of that
+  path into the search. Two Prolog settings set the limits of the search:
   `le_flip_max_changes` (3 by default) and `le_flip_max_evaluations` (400).
 - **Kept facts**: a request can name templates that the flip must not change (the
   `keep` field of `answeringQuery`, a list of template labels, and
-  `the flip keeps …` in a view, §17.10). These are the facts that define the case.
-  Thus no answer proposes to change them to a different item code or a different
+  `the flip keeps …` in a view, §17.10). These are the facts that define the case,
+  so no answer proposes to change them to another item code or another
   beneficiary.
 - **Without a written query**: you can also ask a flip as your own query. The custom
   query field of the editor, and the `customQuery` of `answeringQuery`, accept the
@@ -2340,17 +2331,17 @@ what the rules calculate.
   by `and`, `or` and `it is not the case that`. The **Flip…** button of the editor,
   next to **Query**, writes the sentence for you. The goal is the negation of the
   answer that you selected: it asks what makes that answer not true. When the query
-  has no answer, the goal is the query itself. The author can edit the sentence
+  has no answer, the goal is the query itself. You can edit the sentence
   before it runs. The goal can still have variables
   (`the heading of which good is 3924`).
 
-Refer to `examples/regulatory/flip_housing.le`.
+See `examples/regulatory/flip_housing.le`.
 
 ### 17.8 Factors and precedent: a pattern, not syntax
 To decide an open-textured issue (an issue marked `; judged`) from earlier
 decisions, no special construct is necessary. The method is the *result model* of
 precedential constraint of Horty. `examples/regulatory/precedent.le` is a library
-in plain LE. A program includes this library as a resource. Then the program gives
+in plain LE. A program includes this library as a resource, and gives
 three things:
 - **factors**, as rules that name them: `a damage has factor suddenness if the damage occurred suddenly.`
   The program also gives the direction of each factor: `suddenness favours accidental.` / `wear and tear disfavours accidental.`;
@@ -2374,11 +2365,11 @@ is the analogy itself: the cited decision, and each factor that the two cases sh
 with its source. When no decision is forced, the judged template stays open, and the
 system reports it as a judgment needed. To check that the case base does not
 contradict itself, ask the template `*an issue* has an inconsistent case base` of
-the library as a query. Refer to `examples/regulatory/precedent_pattern.le`.
+the library as a query. See `examples/regulatory/precedent_pattern.le`.
 
 ### 17.9 Facts from a document
 The *Write it in English…* dialog of the Scenario Editor can also get facts from a
-document. Under *From a document*, give the name of the document. This name is the
+document. Under *From a document*, give the name of the document: the
 constant that the new facts will cite. You can also give the address of the text of
 the document: a web address or a file in the folder of the program. *Fetch
 text* loads the text. Paste or fetch the text, then click *Generate*. This function
@@ -2397,25 +2388,25 @@ is not limited to a specific kind of document or program:
   near-synonyms that no rule uses. When the program marks none of its templates,
   the system offers all templates;
 - the system asks the model for little reasoning (`reasoning(minimal)`), and it
-  lets the model give long replies (`max_tokens(16384)`). Thus the system does not
+  lets the model give long replies (`max_tokens(16384)`), so the system does not
   cut a long document in the middle of a fact. In the reply, the system changes a
   `%` outside a quoted passage into the word `percent`, because in LE a `%` starts
   a comment. It moves a full stop before the trailer of a fact to after the trailer;
 - the system writes a `; judged` template when the text reports the decision of
   a person (`according to <who>`, `because "..."`). It also writes a `; judged`
   template when the author of the text states the value in plain words. For
-  example, a shop listing says that a product is a decoration. Then the fact names
+  example, when a shop listing says that a product is a decoration, the fact names
   the author: `the principal use of item 74 is ornament, according to the seller,
   confer "Artificial Decorations"`. A value that the text only suggests is not
-  written. Then the program answers on condition (§2.1.4). The system never writes a
-  template that the rules conclude. The conclusions of the document are what the
-  rules must calculate again. They are not facts to give to the program;
+  written, and the program then answers on condition (§2.1.4). The system never writes a
+  template that the rules conclude: the conclusions of the document are what the
+  rules must calculate again, not facts to give to the program;
 - the system checks each passage against the text. It gives the warning
   `quote_not_in_text` when the model wrote the passage in different words and did
   not copy it. Then the system checks the facts against the program, as it checks
   all *Write it in English* results;
-- when you gave an address, the system also adds the facts that tell where the
-  document is (§17.1, *Documents*). Thus the § badges of the new facts show their
+- when you gave an address, the system also adds the facts that say where the
+  document is (§17.1, *Documents*), so the § badges of the new facts show their
   passages.
 The editor keeps the provenance of each fact with its row. In the software, this
 function is `nl_to_le:english_to_le/8` with the options `document(Name)` and
@@ -2426,7 +2417,7 @@ A **view** says how a screen that runs the program looks to the person who uses
 it. It says which facts a case states, how the screen puts them into groups, which
 query gives the result, and what the screen shows next to the result. A view is a
 section of fixed sentences, in the program or in a resource that the program
-includes. Nothing reasons with those sentences, the same as nothing reasons with
+includes. Nothing reasons with those sentences, just as nothing reasons with
 `scenario facts require provenance.`:
 ```le
 the view claim desk is:
@@ -2451,7 +2442,7 @@ with ready-made parts on the screen. When a program has views, the executive vie
 lists them. The facts, questions and results that a view names are **sentences of
 the templates of the program**. You write them as you write the conditions of a
 rule. The table below gives the sentences that a view can use. They are in the
-category `view` of `i18n/keywords.csv`. Thus you write a view in the language of
+category `view` of `i18n/keywords.csv`, so you write a view in the language of
 the program:
 
 | Sentence | What the screen shows |
@@ -2473,10 +2464,10 @@ the program:
 | `the facts are asked one at a time` | an interview: the questions of the view. The screen asks each question only while the answer can still depend on it. |
 | `the question for <instance> is "<text>"` | the question for a fact (and its words in the reasons and the flip) |
 | `the result can be flipped[, as "<text>"]` | the minimal changes that change the result (§17.7) |
-| `the flip keeps <instance>, <instance>, …` | facts that the flip never adds, removes or changes. These facts define the case (the item and its code, a date of service). Thus no answer proposes a different one. |
+| `the flip keeps <instance>, <instance>, …` | facts that the flip never adds, removes or changes. These facts define the case (the item and its code, a date of service), so no answer proposes another one. |
 | `the section <name> reads "<text>"` | the stage checklist and "fails at" in the words of the view (`the section remedy reads "Conditions of payment"`) |
-| `the answers to "<query body>" are listed as "<title>"` | a table of the answers of a different query, with a column for each `which` |
-| `the result is compared with scenario <name>` | the result of a different scenario, and where it fails |
+| `the answers to "<query body>" are listed as "<title>"` | a table of the answers of another query, with a column for each `which` |
+| `the result is compared with scenario <name>` | the result of another scenario, and where it fails |
 | `the documents of the case are shown beside the facts` | the cited documents. The documents of the case are open, with their passages marked. |
 | `the cases are listed with their results` | all scenarios, each with its result and its expectation, run one after the other ("running case i of N", and a button to stop) |
 | `the case is flagged as "<label>" when "<query body>"` / `… when query <name> has an answer` | a banner above all other parts each time that the query has an answer for the case (a refusal, a referral: a decision that stops the process). Use the second form for a query with text values, because a quoted query body cannot hold text values. |
@@ -2497,7 +2488,7 @@ the program:
   - a fact that the case can state but that the rules also conclude
     (`view_derived_fact`);
   - no result (`view_no_result`);
-  - a sentence written two times (`view_said_twice`);
+  - a sentence written twice (`view_said_twice`);
   - a heading that the query does not ask for (`view_headed_by_unknown`);
   - the stage checklist in a program without the reserved sections
     (`view_stage_without_sections`);
@@ -2507,17 +2498,17 @@ the program:
 - **Why not.** When a result fails, the reasons panel lists the
   **conditions that the case did not satisfy** (`le_why_not.pl`; `answeringQuery`
   with `whyNot: true` replies `unmet`). The system reads them from the explanation of
-  the failure, one rule for each attempt. Sometimes several rules can conclude
-  something. Then the system follows only the attempts that came CLOSEST. These are
-  the attempts in which the most conditions were true before the condition that
-  failed. From those attempts, it takes the attempts that satisfied the largest part
-  of themselves. Thus the system never gives as a reason the first test of a
-  different alternative (for example, the list of codes of a different policy).
+  the failure, one rule for each attempt. When several rules can conclude
+  something, the system follows only the attempts that came CLOSEST: those in which
+  the most conditions were true before the condition that failed. From those
+  attempts, it takes the attempts that satisfied the largest part of themselves.
+  So the system never gives as a reason the first test of
+  another alternative (for example, the list of codes of another policy).
   Each condition at the end of the list is one of two kinds:
   - `not stated`: a fact that the case can state but does not state. The record
     says nothing about it.
   - `not met`: a comparison that is false for the values of the case, a negation
-    whose subject is true, a fact that the case states with a different value, a
+    whose subject is true, a fact that the case states with another value, a
     judgment recorded in the opposite direction, or something that no rule concludes.
 
   The screen shows each condition with the rule that asks for it, the provenance of
@@ -2527,10 +2518,10 @@ the program:
   and `{the missing}` (the facts to ask for). A list placeholder on a separate line
   gives one item on each line. `\n` in a draft starts a new line.
 - **Edit the case.** When you change a fact, the results become out of date, and a
-  **Re-evaluate** button comes on. When you push Enter in a field, the same occurs.
+  **Re-evaluate** button comes on. Pressing Enter in a field does the same.
   An *automatically* box evaluates again after each change. After the new
   evaluation, the editor highlights the answers that changed, and it puts a line
-  through the answers that are not there now. The rules cannot use some values in
+  through the answers that are no longer there. The rules cannot use some values in
   their place: a number in quotation marks where the rules compare it with a
   number, text written as a number, or a value that is nearly the same as a value
   that the rules test for. The editor reports such a value above the result
@@ -2538,7 +2529,7 @@ the program:
   le_verifier:fact_value_warnings/3. The same check on the scenarios of a program
   gives the `mistyped_value` warning). A fact that gives only a type
   (`vehicle 1 is a vehicle`) stays in the case, but the screen shows it on one line,
-  not as a separate row. Each part of the screen tells what it is when you put the
+  not as a separate row. Each part of the screen says what it is when you put the
   mouse pointer on it.
 - **When the editor loads a program**, the reply has each view, ready to use
   (`views`, le_views:program_views/2). The `answeringQuery` operation adds the
@@ -2555,7 +2546,7 @@ the program:
   program can show. The assistant then proposes a request to make that view better.
 
 A tutorial that makes a view step by step: [IntroducingLEViews.md](../tutorials/views.md).
-Refer to the views of `examples/regulatory/eu261_integration.le` (a claims desk),
+See the views of `examples/regulatory/eu261_integration.le` (a claims desk),
 `flip_housing.le` (an interview), `judged_damage.le`, `sections_benefit.le`
 (its view *rent decision*: sections in its own words, why not, a flip that
 keeps a fact, a letter for each outcome),
@@ -2591,11 +2582,11 @@ the cases that a program permits, without a scenario.
   Write G as the situation that must never occur:
   *a person is eligible for rent support and the person is excluded from rent support*.
   Each answer is a case in which the situation occurs. When there is no such case,
-  the one answer says so. It also says if the search examined all cases
-  (*there is no such case: the search covered every case*), or if it stopped at one
+  the one answer says so, and says whether the search examined all cases
+  (*there is no such case: the search covered every case*) or stopped at one
   of its limits. A scenario can expect that answer
-  (`… expects answers ["there is no such case: the search covered every case"]`).
-  Then the property is one of the tests of the program.
+  (`… expects answers ["there is no such case: the search covered every case"]`),
+  which makes the property one of the tests of the program.
 - **In the editor.** **Misc → Find Cases** asks either search about the selected
   query. The editor shows the sentence of the query in a dialog, where you can edit it.
 - **A ready-made scenario.** Each case comes with a scenario that satisfies it.
@@ -2603,7 +2594,7 @@ the cases that a program permits, without a scenario.
   17500 between the limits 15000 and 20000, a date that agrees with the date
   comparisons. In the editor, a case that no scenario covers has the button
   **Add as scenario**. The button adds that scenario to the program, with
-  the name `case_2` (or the next free name). Run the query again, and the
+  the name `case_2` (or the next unused name). Run the query again, and the
   case shows *covered by scenario case_2*.
 - **Which facts a case can state.** A case states facts of the
   scenario-element templates, as a flip does (§17.7). These are the templates with
@@ -2615,15 +2606,15 @@ the cases that a program permits, without a scenario.
   (`it must not be true that …`, §3.3) remove the cases that they prohibit.
 - **How the search operates.** The search is the reasoning of Logical English
   itself, run on an empty scenario. Each time that the reasoning needs a fact of a
-  scenario-element template, it assumes the fact. Sometimes it needs a fact to
-  be absent (`it is not the case that …`). Then it records each way in which the fact
-  can be true. When the case is complete, it makes sure that none of these ways is
+  scenario-element template, it assumes the fact. When it needs a fact to
+  be absent (`it is not the case that …`), it records each way in which the fact
+  can be true, and when the case is complete, it makes sure that none of these ways is
   true. An assumed fact that the case does not state is simply absent. A comparison
   that can make the fact true is replaced by its opposite
   (*the amount is less than or equal to 15000*). A comparison on a number that is not
   known yet becomes a constraint on that number. A constraint solver (the
-  `library(clpq)` of SWI-Prolog) keeps the constraints. It removes the cases whose
-  constraints contradict each other, and it gives each number its limits. The search
+  `library(clpq)` of SWI-Prolog) keeps the constraints, removes the cases whose
+  constraints contradict each other, and gives each number its limits. The search
   solves date comparisons in the same way, in days. Two facts of a template whose
   last place holds a value (*a person has an income of an amount*), or of a
   template with the mark `; one value` (§2.1.8), are read as one fact: a person has one
@@ -2634,7 +2625,7 @@ the cases that a program permits, without a scenario.
   A list of these facts is the facts that the case shows. A total is the sum of the
   values that the case shows, which include the values that are not known yet. The
   search keeps the total as a constraint.
-- **What the search does not do exactly**: each answer tells this in a note.
+- **What the search does not do exactly**: each answer says this in a note.
   It can be a total or count (`is the sum of each …`) or a `for all cases in which`
   on assumed facts (above), a condition that the search could not solve and kept
   without change, or a limit that the search reached. Four Prolog settings set the
@@ -2646,7 +2637,6 @@ the cases that a program permits, without a scenario.
 - **Without a written query**: as with all query bodies, you can also type a case
   search in the custom query field of the editor.
 
-Refer to `examples/regulatory/case_search.le`, and to the query `rn cases` of
+See `examples/regulatory/case_search.le`, and the query `rn cases` of
 `examples/regulatory/medicare/aeds_cases.le` (41 cases of the Medicare coverage
-of external defibrillators. The test claims of the program cover nine of these
-cases).
+of external defibrillators, of which the test claims of the program cover nine).
