@@ -66,8 +66,12 @@ export_file(LeFile, LawId, OutBase) :-
     setup_call_cleanup(open(F, write, S2, [encoding(utf8)]), write(S2, Feature), close(S2)).
 
 export_regelrecht(KB, LawId, Yaml, Feature) :-
-    le_writer:kb_to_ir(KB, program(_, Items)),
+    le_writer:kb_to_ir(KB, program(Header, Items)),
     findall(F-T, member(template(F, T, _), Items), Templates),
+    retractall(lang_(_)), ( memberchk(language(L0), Header) -> assertz(lang_(L0)) ; assertz(lang_(en)) ),
+    retractall(rr_query_(_)), forall(member(query(_, QG0), Items), assertz(rr_query_(QG0))),
+    retractall(prog_states_(_)),
+    forall(( ( member(fact(G, _), Items) ; member(rule(G, _, _), Items) ), functor(G, F, _) ), assertz(prog_states_(F))),
     retractall(kind_(_, _)),
     forall(( member(F-_, Templates), template_kind(F, Templates, K) ), assertz(kind_(F, K))),
     retractall(rel_orient_(_, _)),
@@ -128,7 +132,7 @@ step(Name, G) :-
     ;   call(G)
     ).
 
-:- thread_local rr_query_/1, kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2, rel_orient_/2.
+:- thread_local lang_/1, prog_states_/1, rr_query_/1, kind_/2, output_/1, def_/1, attr_/1, table_fact_/1, table_rule_/2, rule_/2, rel_orient_/2.
 
 %   A template about the members of a relation: used on the aggregated thing
 %   of a count or sum, or stated in a scenario about a member.
@@ -189,10 +193,20 @@ refusals(Templates, Rules, Scenarios, Problems) :-
 %   template_kind(+F, +Templates, -Kind): value2 `the W of *a s* is *a v*`,
 %   value1 `the W is *a v*` (no subject), sentence `*a s* is W` (one place).
 template_kind_(F, Templates, value2) :- value_template2(F, Templates), !.
+template_kind_(F, Templates, value2) :-                % `the W for *a s* is *a v*`, asked about a thing
+    member(F-T, Templates), sub_string(T, 0, _, _, "the "), sub_string(T, _, _, 0, "*"),
+    split_string(T, "*", "", Parts), length(Parts, 5), sub_string(T, _, _, _, "* is *"),
+    rr_query_(Q), sub_term(G, Q), compound(G), functor(G, F, 2), !.
 template_kind_(F, Templates, value1) :-
     member(F-T, Templates), sub_string(T, 0, _, _, "the "),
     split_string(T, "*", "", Parts), length(Parts, 3),
     sub_string(T, _, _, 0, "*"), sub_string(T, _, _, _, " is *"), !.
+template_kind_(F, Templates, value1) :-              % other languages: words, then the value
+    \+ lang_(en), member(F-T, Templates), \+ sub_string(T, 0, _, _, "the "),
+    split_string(T, "*", "", [First, _, ""]), First \== "", !.
+template_kind_(F, Templates, value2) :-              % other languages: words, the thing, words, the value
+    \+ lang_(en), member(F-T, Templates), \+ sub_string(T, 0, _, _, "the "),
+    split_string(T, "*", "", [First, _, _, _, ""]), First \== "", prog_or_query_value(F), !.
 template_kind_(F, Templates, sentence) :-           % one thing, words around it, no value
     member(F-T, Templates),
     split_string(T, "*", "", Parts), length(Parts, 3), !.
@@ -200,6 +214,14 @@ template_kind_(F, Templates, sentence) :-           % one thing, words around it
 template_kind_(F, Templates, relation) :-             % *a thing* ... *a second thing*
     member(F-T, Templates), sub_string(T, 0, _, _, "*"),
     split_string(T, "*", "", Parts), length(Parts, 5), !.
+
+template_kind_(F, Templates, value2) :-                % two places that only the scenarios state:
+    member(F-T, Templates),                            % an input about the thing
+    split_string(T, "*", "", Parts), length(Parts, 5), \+ prog_states_(F), !.
+%   In another language a two-place template ending in its value is a value
+%   of the thing when rules conclude it for any thing or a query asks for it.
+prog_or_query_value(F) :- rr_query_(Q), sub_term(G, Q), compound(G), functor(G, F, 2), !.
+prog_or_query_value(F) :- \+ prog_states_(F), !.
 
 template_kind_(F, Templates, table) :-                % any other shape of two places or more:
     member(F-T, Templates),                            % read through its facts or rules,
@@ -293,6 +315,7 @@ param_entry(Rules, Scenarios, Templates, F, param(N, Type)) :-
     (   kind(F, relation) -> Type = array
     ;   kind(F, sentence) -> Type = boolean
     ;   sub_string(T, _, _, _, "*a date*") -> Type = date
+    ;   member(V, Vs), V = date(_, _, _) -> Type = date
     ;   Vs \== [], forall(member(V, Vs), memberchk(V, [yes, no, unknown])) -> Type = boolean
     ;   Vs \== [], forall(member(V, Vs), number(V)) -> Type = number
     ;   ( sub_string(T, _, _, _, "*a number*") ; sub_string(T, _, _, _, "*an amount*") ) -> Type = number
@@ -552,6 +575,9 @@ cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
     ->  expr(X, Bs, EX), expr(E, Bs, EE), Cs1 = [cmp('EQUALS', EX, EE)|Cs], Bs1 = Bs, T1 = T
     ;   G = le_assign(X, E), var(X), \+ bound(X, Bs)          % an intermediate value
     ->  expr(E, Bs, Ex), Cs1 = Cs, Bs1 = [X-Ex|Bs], T1 = T
+    ;   G = le_is_in(A, L), is_list(L)                       % X is in [..]
+    ->  expr(A, Bs, EA), maplist([V, lit(V1)]>>( atom_string(V1, V) -> true ; V1 = V ), L, _),
+        Cs1 = [in(EA, L)|Cs], Bs1 = Bs, T1 = T
     ;   G =.. [Op, A, B], cmp_op(Op, ROp)
     ->  expr(A, Bs, EA), expr(B, Bs, EB), Cs1 = [cmp(ROp, EA, EB)|Cs], Bs1 = Bs, T1 = T
     ;   G =.. [Op, A, B], memberchk(Op, [le_after, is_after]), true
@@ -684,7 +710,7 @@ branch_cond(Subj, Val, Bs, D, W) :-
 
 cmp_op(le_gt, 'GREATER_THAN'). cmp_op(le_lt, 'LESS_THAN').
 cmp_op(le_ge, 'GREATER_THAN_OR_EQUAL'). cmp_op(le_le, 'LESS_THAN_OR_EQUAL').
-cmp_op(le_eq, 'EQUALS'). cmp_op(>, 'GREATER_THAN'). cmp_op(<, 'LESS_THAN').
+cmp_op(le_eq, 'EQUALS'). cmp_op(le_equal_to, 'EQUALS'). cmp_op(>, 'GREATER_THAN'). cmp_op(<, 'LESS_THAN').
 cmp_op(>=, 'GREATER_THAN_OR_EQUAL'). cmp_op(=<, 'LESS_THAN_OR_EQUAL').
 
 expr(X, Bs, E) :- var(X), !, ( member(Y-E, Bs), Y == X -> true ; E = unbound ).
@@ -766,6 +792,11 @@ write_expr(op(Op, Es), I) :- !,
     I2 is I + 2, I4 is I + 4,
     forall(member(E, Es), ( ind(I2), format("-"), write_value(E, I4) )).
 write_expr(if(Cs, D), I) :- !, write_if(Cs, D, I).
+write_expr(in(E, L), I) :- !,
+    ind(I), format("operation: IN~n"),
+    ind(I), format("subject:"), write_value(E, I + 2),
+    ind(I), format("values:~n"),
+    forall(member(V, L), ( ind(I + 2), format("- "), scalar(V), nl )).
 write_expr(round(Op, E), I) :- !,
     ind(I), format("operation: ~w~n", [Op]),
     ind(I), format("precision: 0~n"),
@@ -886,7 +917,11 @@ feature_expect(LawId, Q, A, Queries) :-
     ).
 feature_expect(_, _, A, _) :- format("    # not written: ~w~n", [A]).
 
-expect_line(LawId, N, V) :-
+expect_line(LawId, N, V0) :-
+    (   split_string(V0, ",", "", [A, B]), number_string(_, A), number_string(_, B)   % a decimal comma
+    ->  atomics_to_string([A, ".", B], V)
+    ;   V = V0
+    ),
     format("    When I evaluate \"~w\" of \"~w\"~n", [N, LawId]),
     (   V == "yes" -> format("    Then output \"~w\" is true~n", [N])
     ;   V == "no" -> format("    Then output \"~w\" is false~n", [N])
