@@ -60,4 +60,17 @@ test(export_runs_on_the_engine, [condition(have_engine)]) :-
     check_feature(Y, Fe, Rs),
     summary(Rs, counts(21, 0, 0, 0)).
 
+test(export_check_refuses_other_shapes) :-
+    le2_paths:le2_dir(D), atom_concat(D, '/examples/regulatory/otherwise_table.le', F),
+    read_file_to_string(F, Text, []),
+    le_kbs:load_text(Text, _, KB),
+    check_regelrecht(KB, [], Problems),
+    Problems = [_|_].
+
+test(export_check_passes_the_twin) :-
+    twin_file(F),
+    read_file_to_string(F, Text, []),
+    le_kbs:load_text(Text, _, KB),
+    check_regelrecht(KB, [], []).
+
 :- end_tests(regelrecht).

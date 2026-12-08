@@ -34,7 +34,8 @@
     export_regelrecht(+KB, +LawId, -Yaml, -Feature) is det, throws
     rr_export_refused(Reasons).
 */
-:- module(rr_export, [export_regelrecht/4, export_file/3]).
+:- module(rr_export, [export_regelrecht/4, export_file/3,
+                      export_regelrecht/3, applies_regelrecht/1, check_regelrecht/3]).
 
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -59,22 +60,37 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
     findall(H-B, member(rule(H, B, _), Items), Rules),
     findall(F, ( member(H-_, Rules), functor(H, F, _) ), Fs0), list_to_set(Fs0, Outputs),
     findall(F, ( member(F-_, Templates), \+ memberchk(F, Outputs) ), Inputs),
-    refusals(Templates, Rules, Problems),
-    (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
     findall(Sc, member(Sc, Items), Scs0), include([X]>>(X = scenario(_, _, _)), Scs0, Scenarios),
+    refusals(Templates, Rules, Scenarios, Problems),
+    (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
     maplist(param_entry(Rules, Scenarios, Templates), Inputs, Params),
     maplist(output_action(Rules), Outputs, Actions),
     with_output_to(string(Yaml), write_law(LawId, Params, Outputs, Actions)),
     with_output_to(string(Feature), write_feature(LawId, Templates, Scenarios)).
 
 refusals(Templates, Rules, Problems) :-
-    findall(problem(F, "a template of more than two places"),
-            ( member(F-_, Templates), \+ two_place(F, Templates) ), P1),
+    refusals(Templates, Rules, [], Problems).
+
+refusals(Templates, Rules, Scenarios, Problems) :-
+    findall(problem(F, "a template that is not `the W of *a thing* is *a value*`"),
+            ( member(F-_, Templates), \+ value_template(F, Templates) ), P1),
     findall(problem(F, Why),
             ( member(H-B, Rules), functor(H, F, _),
               catch(( rule_case(H, B, _), fail ), error(rr_unsupported(Why), _), true ) ),
             P2),
-    append(P1, P2, Problems).
+    findall(problem(scenarios, "no scenario whose answers can become RegelRecht tests"),
+            ( Scenarios \== none, \+ ( member(scenario(_, Ss, _), Scenarios), member(expects(_, [_|_], _), Ss) ) ), P3),
+    findall(problem(Name, "a scenario about more than one thing"),
+            ( member(scenario(Name, Ss, _), Scenarios),
+              findall(X, ( member(fact(G), Ss), G =.. [_, X|_] ), Xs0), sort(Xs0, Xs), Xs = [_, _|_] ), P4),
+    findall(problem(F, "a rule about a particular thing"),
+            ( member(H-_, Rules), H =.. [F, S|_], nonvar(S) ), P5),
+    append([P1, P2, P3, P4, P5], Problems).
+
+value_template(F, Templates) :-
+    two_place(F, Templates),
+    member(F-T, Templates), sub_string(T, 0, _, _, "the "),
+    sub_string(T, _, _, 0, "*"), sub_string(T, _, _, _, " of *"), sub_string(T, _, _, _, "* is *").
 
 two_place(F, _) :- atom(F), current_op(_, _, F), !, fail.
 two_place(F, Templates) :- member(F-T, Templates), split_string(T, "*", "", Parts), length(Parts, 5).
@@ -88,6 +104,46 @@ rr_name(F, N) :-
     ;   S2 = S1
     ),
     atom_string(N, S2).
+
+% ---------------------------------------------------------------- File ▸ Export
+
+%!  applies_regelrecht(+KB) is semidet.
+%   A timeless program with at least one rule (le_importers.pl).
+applies_regelrecht(KB) :-
+    le_writer:kb_to_ir(KB, program(H, Items)),
+    \+ memberchk(target(lps), H),
+    memberchk(rule(_, _, _), Items), !.
+
+%!  check_regelrecht(+KB, +Options, -Problems) is det.
+%   le_import's export check: [] or problem(none, Message) per refusal.
+check_regelrecht(KB, _Options, Problems) :-
+    catch(( export_regelrecht(KB, le_program, _, _), Problems = [] ),
+          E,
+          (   E = error(rr_export_refused(Ps), _)
+          ->  findall(problem(none, M), ( member(problem(W, M0), Ps), format(string(M), "~w: ~w", [W, M0]) ), Problems)
+          ;   message_to_string(E, S), Problems = [problem(none, S)]
+          )).
+
+%!  export_regelrecht(+KB, +Options, -Result) is det.
+%   Result = exported(File, Text, Notes, []): the law file, and the
+%   scenarios as a commented Gherkin block to save beside it.
+export_regelrecht(KB, _Options, Result) :-
+    le_writer:kb_to_ir(KB, program(H, _)),
+    ( memberchk(kb(Name), H) -> true ; Name = program ),
+    catch(( export_regelrecht(KB, Name, Yaml, Feature), R = ok ), error(rr_export_refused(Ps), _), R = refused(Ps)),
+    (   R = refused(Ps)
+    ->  findall(problem(none, M), ( member(problem(W, M0), Ps), format(string(M), "~w: ~w", [W, M0]) ), Problems),
+        Result = refused(Problems)
+    ;   split_string(Feature, "\n", "", FLs),
+        findall(L, ( member(T, FLs), ( T == "" -> L = "#" ; string_concat("# ", T, L) ) ), CLs),
+        atomic_list_concat(CLs, '\n', Commented),
+        format(string(Text), "~s~n# ---------------------------------------------------------------------~n# The scenarios, as RegelRecht scenarios. Save the lines below, without~n# their leading '# ', as scenarios/~w.feature beside the law file.~n# ---------------------------------------------------------------------~n~s~n",
+               [Yaml, Name, Commented]),
+        format(atom(File), '~w.yaml', [Name]),
+        Notes = ["The law file is one RegelRecht YAML file; its scenarios follow it as a commented Gherkin block.",
+                 "Run it with RegelRecht's engine (packages/engine, the evaluate binary or the BDD runner). First cut: one article, no legal_basis yet (migration/regelrecht/README.md)."],
+        Result = exported(File, Text, Notes, [])
+    ).
 
 % ---------------------------------------------------------------- parameters
 

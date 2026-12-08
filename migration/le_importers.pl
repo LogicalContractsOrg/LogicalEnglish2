@@ -203,6 +203,11 @@ le_import:exporter(rune, "Rune (a twin of a DRR report): the rules changed in Lo
                    rune_le_export:export_rune, rune_le_export:applies_rune) :-
     adapter('rune/rune_le_export.pl', File).
 
+le_import:exporter(regelrecht, "RegelRecht law file (YAML, the Dutch government's rules as code), with the scenarios as Gherkin",
+                   yaml, File,
+                   rr_export:export_regelrecht, rr_export:applies_regelrecht) :-
+    adapter('regelrecht/rr_export.pl', File).
+
 le_import:exporter(lomo, "LOMO description (Turtle): a register written back, or the rules that cite their provisions described in LOMO's words",
                    ttl, File,
                    lomo_export:export_lomo, lomo_export:applies_lomo) :-
@@ -220,3 +225,4 @@ le_import:export_check(rune, rune_le_export:check_rune).
 le_import:export_check(dmn, dmn_export:check_dmn).
 le_import:export_check(ruml, ruml_export:check_ruml).
 le_import:export_check(lomo, lomo_export:check_lomo).
+le_import:export_check(regelrecht, rr_export:check_regelrecht).
