@@ -1,37 +1,36 @@
 # Querying a program: answers, explanations and what-ifs
 
-*Kind: tutorial · Audience: users · Status: current (2026-09-16)*
+*Kind: tutorial · Audience: newcomers, often lawyers or policy officers · Status: current (2026-09-16)*
 
 This tutorial is about how to *run* a Logical English (LE) program. It is not about
-how to write a program. We use a program that is already written, and we ask it
-questions. We run the queries of the program and read its explanations. We try
-"what if" variations, and we ask what changes an answer. Then we examine an
-explanation, one reason at a time.
+how to write a program. We take a program that is already written, run its queries
+and read its explanations. We try "what if" variations, ask what changes an answer,
+and then examine an explanation one reason at a time.
 
-The program is `examples/regulatory/eu261_integration.le`. The program decides the
-compensation for a cancelled flight under EU Regulation 261/2004. Its rules tell
-when a passenger has a right to compensation. They also tell the amount, which
-changes with the distance of the flight. The important part is *extraordinary
-circumstances*. A carrier (the airline) pays nothing if the carrier shows that such
-circumstances caused the cancellation. The program decides that question with two
-judgments of the Court of Justice:
+The program is `examples/regulatory/eu261_integration.le`. It decides the
+compensation for a cancelled flight under Regulation 261/2004 of the European Union
+(EU). Its rules say when a passenger has a right to compensation, and how much: the
+amount changes with the distance of the flight. The important part is
+*extraordinary circumstances*: a carrier (the airline) pays nothing if it shows that
+such circumstances caused the cancellation. The program decides that question with
+two judgments of the Court of Justice:
 
 - *Wallentin-Hermann* (C-549/07): technical problems that the carrier finds during
-  maintenance are a usual part of the activity of a carrier. Thus such problems are
-  not extraordinary;
+  maintenance are a usual part of a carrier's activity, so such problems are not
+  extraordinary;
 - *Peskova* (C-315/15): a bird strike is not a usual part of that activity.
 
-Sections 1 to 6 occur in the Logical English editor. Sections 7 and 8 occur in the
-executive view. The executive view is a screen of the program for its users.
+Sections 1 to 6 take place in the Logical English editor. Sections 7 and 8 take
+place in the executive view, a screen that shows the program to its users.
 
-To open the program, do these steps:
+To open the program:
 
 1. Select **File ▸ Open example from server…**.
 2. Below the `regulatory` heading, select `eu261_integration`.
 
 The web address `/editor/index.html?example=regulatory/eu261_integration` also opens
-the program. The text of the program fills the editing area. The **Query** panel is
-along the bottom.
+the program. Its text fills the editing area, and the **Query** panel is along the
+bottom.
 
 ## Contents
 
@@ -47,20 +46,19 @@ along the bottom.
 
 ## 1. Running a query
 
-A run needs two things from the program. The first thing is a **scenario**. A
-scenario is the set of facts of one case. The second thing is a **query**. A query
-is the question. Select the scenario and the query in the Query panel.
+A run needs two things from the program: a **scenario**, which is the set of facts
+of one case, and a **query**, which is the question. Select both in the Query panel.
 
 The program has four scenarios:
 
 | Scenario | The case |
 |---|---|
 | `new_claim` | The flight AZ123 of anna from Vienna (800 km) is cancelled. Alitalia says that a technical problem that it found during maintenance caused the cancellation |
-| `notified` | The same flight, but Alitalia told anna about the cancellation 20 days before |
+| `notified` | The same flight, but Alitalia informed anna of the cancellation 20 days before |
 | `bird_strike` | The same flight, cancelled after a bird strike. Alitalia says that it could not control the bird strike |
 | `outside_the_eu` | A flight from Istanbul |
 
-Each fact of a scenario tells its source, for example:
+Each fact of a scenario names its source, for example:
 
 ```le
 the cancellation of flight AZ123 is caused by the inspection defect,
@@ -74,7 +72,7 @@ query claim is:
     which passenger is entitled to compensation of which amount for which flight.
 ```
 
-To run the query, do these steps:
+To run the query:
 
 1. In the **Scenario** list, select `new_claim`.
 2. In the **Query** list, select `claim`. The list shows the text of the query, and
@@ -87,7 +85,7 @@ The answer appears on the left, below **ANSWERS**. The answer is already selecte
 
 > anna is entitled to compensation of 250 for flight AZ123
 
-The flight is 800 km. The decision table `article_7` of the program gives 250 for
+The flight is 800 km, and the program's decision table `article_7` gives 250 for
 distances up to 1500 km.
 
 ![The answer of claim on new_claim, with its explanation](querying-a-program/02-answer.png)
@@ -97,15 +95,14 @@ and the explanation, drag up the bar above the **Query** tab.)
 
 The web address at the top of the browser now contains the names of the program, the
 scenario, the query and the selected answer. Copy that address and send it to a
-person. That person can then see the same run.
+person, who can then see the same run.
 
 ## 2. Reading the explanation
 
-The **explanation** on the right shows how the program found the answer. The
-explanation is a tree of the sentences of the program. The tree shows each condition
-of the rule that concluded the answer. Below each condition, the tree shows the
-proof of that condition. The top levels are already open. Use the `+` and `-` signs
-to open and close the other levels. A **§** after a fact points to the document that
+The **explanation** on the right shows how the program found the answer. It is a
+tree of the program's sentences: each condition of the rule that concluded the
+answer, and below each condition, its proof. The top levels are already open. Use
+the `+` and `-` signs to open and close the other levels. A **§** after a fact points to the document that
 states the fact.
 
 For `new_claim`, these are the conditions below the answer:
@@ -129,28 +126,28 @@ Look at these points:
 - **A red line inside a negation is what the rule needs.** Open *it is not the case
   that the cancellation of flight AZ123 is due to extraordinary circumstances…*. Below
   that line, *the cancellation … is due to extraordinary circumstances* is red. The
-  program could not prove that line, thus the negation is true. Open more levels to
+  program could not prove that line, so the negation is true. Open more levels to
   see the reason. The inspection defect *counts as inherent in the normal exercise of
-  the activity of Alitalia*. The reason is that the defect is *forced for inherent by
+  the activity of Alitalia* because the defect is *forced for inherent by
   wallentin hermann*. That judgment decided for *inherent* (C-549/07, paragraph 25) on
-  a factor, *maintenance problem*. The inspection defect also has that factor.
+  a factor, *maintenance problem*, which the inspection defect also has.
 
 ![The explanation, opened down to the precedent and the maintenance log](querying-a-program/03-explanation.png)
 
 - **Click a step to see its origin.** The editor goes to the rule or the fact that
-  proved the step, and selects that rule or fact. For example, click *250 is the
-  compensation due for flight AZ123*. The editor selects the rule of the `remedy`
-  section. Some steps have their proof in an included file, for example the library
-  of precedents. Put the mouse pointer on such a step, and the editor shows the name
-  of that file and the line in the file.
+  proved the step, and selects it. For example, click *250 is the compensation due
+  for flight AZ123*, and the editor selects the rule of the `remedy` section. Some
+  steps have their proof in an included file, for example the library of precedents.
+  Put the mouse pointer on such a step, and the editor shows the name of that file
+  and the line in it.
 
 ![Clicking a node selects the rule that proved it](querying-a-program/04-node-source.png)
 
 ### The important reason
 
 When an answer is selected, the **EXPLANATION** title has a line below it. Put the
-mouse pointer on the title. The editor then shows the most important reason of the
-answer. For `new_claim`, that reason is:
+mouse pointer on the title, and the editor shows the answer's most important reason.
+For `new_claim`, that reason is:
 
 > the inspection defect counts as inherent in the normal exercise of the
 > activity of Alitalia
@@ -162,21 +159,21 @@ section 6.
 ![The menu of the EXPLANATION title](querying-a-program/05-important-reason.png)
 
 Right-click inside the tree to see two items. **Copy Explanation** copies the
-explanation as plain text and as HTML. HTML (HyperText Markup Language) is the format
-of a web page. **Copy as Mermaid diagram** copies the explanation in the format of a
-diagram. **Misc ▸ EXPLANATIONS ▸ Preferences…** sets how the editor shows trees. For
-large programs, keep **Hide repeated explanations** on. With this setting, the editor
-shows a sub-explanation in full only one time, also if it occurs many times. The
+explanation as plain text and as HTML (HyperText Markup Language, the format of a
+web page). **Copy as Mermaid diagram** copies it in the format of a diagram.
+**Misc ▸ EXPLANATIONS ▸ Preferences…** sets how the editor shows trees. For large
+programs, keep **Hide repeated explanations** on: the editor then shows a
+sub-explanation in full only once, even if it occurs many times. The
 [editor guide](../guide/editor.md#explanations-and-navigation) describes each
 preference.
 
 ## 3. When there is no answer
 
 Select the scenario `notified` and run `claim` again. The list of answers says **No
-answers (false)**. The explanation now tells why the query failed.
+answers (false)**, and the explanation now shows why the query failed.
 
 The rules of the program are in three sections: *applicability*, *question* and
-*remedy*. Refer to [the language reference](../reference/language.md) §17.4. The
+*remedy* (see [the language reference](../reference/language.md#174-the-decision-skeleton-applicability-question-remedy) §17.4). The
 first step of a failure explanation is a checklist:
 
 > section checklist: applicability passed, question failed, remedy not reached
@@ -186,26 +183,25 @@ Below the step of the rule, the red condition is the condition that stopped the 
 > it is not the case that anna is notified of the cancellation of flight
 > AZ123 with a number days of notice and a number is greater than or equal to 14
 
-That condition failed because the two parts below it are true. Alitalia *did* tell
-anna 20 days before the cancellation (according to Alitalia, as stated in the notice
-email). And 20 is at least 14.
+That condition failed because the two parts below it are true: Alitalia *did*
+inform anna 20 days before the cancellation (according to Alitalia, as stated in the
+notice email), and 20 is at least 14.
 
 ![The failure explanation of claim on notified](querying-a-program/06-why-not.png)
 
 Above the red condition, *anna is booked on flight AZ123, as stated in the booking at
 page 1* is green. A failure explanation shows the conditions that were true before the
-condition that failed. It also shows their citations. Now try the other two
-scenarios:
+condition that failed, with their citations. Now try the other two scenarios:
 
 - `outside_the_eu`: *applicability failed*. The flight is not within scope, because
   the program cannot prove *Istanbul is in the EU*.
 - `bird_strike`: *question failed*. Here *the cancellation … is due to extraordinary
   circumstances according to Alitalia* is true. The collision with the bird has the
-  factor *bird strike*. Thus *peskova* forces the collision against *inherent*.
+  factor *bird strike*, so *peskova* forces the collision against *inherent*.
   Alitalia also states that it could not control the collision (the incident report,
-  page 2). Thus the negation fails.
+  page 2), so the negation fails.
 
-The program also has a query only for the stage:
+The program also has a query just for the stage:
 
 ```le
 query stage is:
@@ -218,18 +214,18 @@ there is no answer, because that claim does not fail.
 
 ## 4. Scenario Variations: what if?
 
-The **Scenario Variations** window takes a scenario and lets you change its facts.
-Then the window runs queries on the changed case. Your program does not change.
+The **Scenario Variations** window takes a scenario, lets you change its facts, and
+runs queries on the changed case. Your program does not change.
 
-Do these steps:
+To open the window:
 
 1. Select `new_claim` and `claim`.
 2. Click **Scenario Variations**.
 
-A window with the title *Scenario variations for eu261* opens. The window shows the
-facts of the scenario as rows. In each row, the words of the template are fixed. A
-template is the sentence pattern that the program declares. The values in the row are
-fields that you can change. Next to each row are its citation (*as stated in the
+A window with the title *Scenario variations for eu261* opens. It shows the facts of
+the scenario as rows. In each row, the words of the template (the sentence pattern
+that the program declares) are fixed, and the values are fields that you can change.
+Next to each row are its citation (*as stated in the
 booking at page 1*), an **Assume** box and a **✕**. The `claim` query is below the
 facts, below **QUERIES**. **Add query** adds more queries. **Query**, at the bottom
 right, runs all the queries in the list on the current facts. After a run, the
@@ -237,7 +233,7 @@ right, runs all the queries in the list on the current facts. After a run, the
 
 ### Change a value
 
-Do these steps:
+To change the distance:
 
 1. In the row *the distance of flight AZ123 is 800 km*, change `800` to `2000`.
 2. Click **Query**.
@@ -252,7 +248,7 @@ The explanation now cites *row b of table article 7*.
 
 ### Remove a fact
 
-Do these steps:
+To remove the distance:
 
 1. Change the distance back to 800.
 2. Delete that row with its **✕**.
@@ -260,8 +256,8 @@ Do these steps:
 
 The result is **No answers (false)**. In the explanation, *an amount is the
 compensation due for flight AZ123* is red. Below that line is *the distance of flight
-AZ123 is a number km*. This is the fact that is now missing. Remove a fact and run the
-query again: this is how you find the facts that an answer depends on.
+AZ123 is a number km*, the fact that is now missing. To find the facts that an answer
+depends on, remove a fact and run the query again.
 
 You can also right-click a step of this explanation to change the case. A green step
 that is a fact of the scenario shows **Patch scenario — delete this fact**. A red step
@@ -273,15 +269,15 @@ fact**. Each of these three items runs the queries again.
 ### Assume a fact
 
 Sometimes nobody has confirmed a fact yet, and you want the answer *if* the fact is
-true. To add the distance row again, do these steps:
+true. To add the distance row again:
 
 1. In **Add fact**, select *the distance of a flight is a number km*.
 2. Click **+ Add**.
 3. Type `flight AZ123` and `800` in the fields.
 4. Select the **Assume** box of the row.
 
-The fields of the row become grey. The fact now shows as *it is unknown whether the
-distance of flight AZ123 is 800 km*. Run the query again:
+The fields of the row become grey, and the fact now shows as *it is unknown whether
+the distance of flight AZ123 is 800 km*. Run the query again:
 
 > anna is entitled to compensation of 250 for flight AZ123
 
@@ -290,13 +286,13 @@ The answer has a **?** mark. Put the mouse pointer on the answer to see:
 > Unknown goal: the distance of flight AZ123 is 800 km
 
 In the explanation, the assumed condition is **amber**. The answer is true *only if*
-the assumption is true. The unknowns in the list of an answer are the items that you
-must still examine.
+the assumption is true, so an answer's unknowns are the items that you must still
+examine.
 
 ![An assumed fact: the answer carries a ? and the condition is amber](querying-a-program/09-variations-assume.png)
 
 The window keeps the changed facts and the list of queries in its own web address.
-Copy that address to share this "what if". Or use **Copy Scenario** to copy the
+Copy that address to share this "what if", or use **Copy Scenario** to copy the
 changed facts as a `scenario … is:` block.
 
 ## 5. Flip: what would change the answer?
@@ -304,7 +300,7 @@ changed facts as a `scenario … is:` block.
 Scenario Variations tries one change at a time. A *flip* asks the program for the
 smallest changes to the case that change the answer.
 
-Do these steps:
+To ask for a flip:
 
 1. Go back to the editor.
 2. With `new_claim` and `claim`, run the query.
@@ -316,14 +312,14 @@ A window with the heading *Flip the outcome* proposes:
 > which minimal change to the scenario makes it the case that … it is not the
 > case that anna is entitled to compensation of 250 for flight AZ123
 
-*it is not the case that* is a selected box. The answer is in a text box that you can
-change. Clear the box to ask what makes a sentence true instead.
+*it is not the case that* is a selected box, and the answer is in a text box that you
+can change. Clear the box to ask what makes a sentence true instead.
 
 ![The Flip dialog](querying-a-program/10-flip-dialog.png)
 
-Click **Flip**. The flip runs as a query that you made. The **Query** list now says
-*Another...*. The text of the flip is in the **Custom Query** box. You can change the
-text there and run the flip again. Each answer is one change:
+Click **Flip**. The flip runs as a query that you made, so the **Query** list now says
+*Another...* and the text of the flip is in the **Custom Query** box, where you can
+change it and run the flip again. Each answer is one change:
 
 - remove: flight AZ123 is cancelled
 - remove: flight AZ123 departs from Vienna
@@ -332,23 +328,22 @@ text there and run the flip again. Each answer is one change:
 - remove: the distance of flight AZ123 is 800 km
 
 Each change has the proof of the changed case. Below *remove: flight AZ123 is
-cancelled*, the right of anna to compensation fails. The failure is at *flight AZ123
-is cancelled*.
+cancelled*, anna's right to compensation fails at *flight AZ123 is cancelled*.
 
 ![The changes that flip the answer, with the proof of the first](querying-a-program/11-flip-answers.png)
 
 Some facts are not in that list. If you remove the statement of the maintenance log,
-or the cause of the cancellation, the answer does not change. The carrier must
-*establish* (show with proof) extraordinary circumstances. Without those facts, the
-carrier shows nothing. The program asks the same question in its own query, `flip`.
-For flip queries, refer to [the language reference](../reference/language.md) §17.7.
+or the cause of the cancellation, the answer does not change, because the carrier
+must *establish* (show with proof) extraordinary circumstances, and without those
+facts it shows nothing. The program asks the same question in its own query, `flip`.
+For flip queries, see [the language reference](../reference/language.md#177-flip-queries-which-minimal-change-flips-the-outcome) §17.7.
 
 ## 6. The Explanation Drill
 
-The Explanation Drill takes you through an explanation as a series of questions. It
-starts with the most important reasons.
+The Explanation Drill takes you through an explanation as a series of questions,
+starting with the most important reasons.
 
-Do these steps:
+To start the drill:
 
 1. Select the answer of `claim` on `new_claim`.
 2. Right-click **EXPLANATION**.
@@ -358,13 +353,13 @@ A window opens with the heading *Understanding why anna is entitled to compensat
 250 for flight AZ123:* and a progress bar. The window shows the most important reason
 and asks **Accept?**:
 
-- **Yes**: you accept that reason. The drill puts the reason aside and asks about the
-  next reason.
-- **Not yet**: you want more data. The drill divides the reason into the reasons below
-  it. Then it asks about the most important of those reasons.
+- **Yes**: you accept that reason. The drill puts it aside and asks about the next
+  reason.
+- **Not yet**: you want more detail. The drill divides the reason into the reasons
+  below it, and asks about the most important of them.
 
 Each question highlights, in the editor, the sentence that it came from. At any time,
-you can change an earlier answer, or delete a question with its **✕**. The drill then
+you can change an earlier answer, or delete a question with its **✕**, and the drill
 calculates its questions again from that point. When nothing remains, the drill says
 *Nothing else to show*.
 
@@ -386,12 +381,12 @@ Alitalia*. Give these answers:
 
 Those four questions are the steps of the tree of section 2, one at a time: the
 factor of the precedent, and the defect that has the same factor. When you accept all
-the reasons below a *Not yet*, the drill counts the reason above them as accepted. The
-drill then goes back up. A **Yes** to the last question shows *the inspection defect is
-forced for inherent by wallentin hermann*. Then the drill shows the other conditions
-of the answer (the extraordinary circumstances, the compensation due, the scope,
-...). When you accept all of them, the progress bar is full. The drill then says
-*Nothing else to show*.
+the reasons below a *Not yet*, the drill counts the reason above them as accepted and
+goes back up. A **Yes** to the last question shows *the inspection defect is forced
+for inherent by wallentin hermann*. Then the drill shows the other conditions of the
+answer (the extraordinary circumstances, the compensation due, the scope, ...). When
+you accept all of them, the progress bar is full and the drill says *Nothing else to
+show*.
 
 ## 7. The same program for its users
 
@@ -401,18 +396,18 @@ A passenger or a person who processes claims does not need the text of the progr
 and the query that you selected in the editor. The web address
 `/executive?program=regulatory/eu261_integration&scenario=new_claim&query=claim`
 opens the same view. The executive view has a **Scenario** list, a **Query** list, a
-**Scenario Variations** button, and the answers below them. There is no Run button.
-The query runs immediately when one of the two selections changes. Click an answer to
-open it. An answer opens on its **Citations**. The citations are the steps of the
-proof that cite a document, for example *the booking · page 1* or *C-549/07 ·
+**Scenario Variations** button, and the answers below them. There is no Run button:
+the query runs as soon as one of the two selections changes. Click an answer to
+open it on its **Citations**, the steps of the proof that cite a document, for
+example *the booking · page 1* or *C-549/07 ·
 paragraph 25*. **Full explanation**, below the citations, is the tree.
 
 ![The executive view, with the answer opened on its citations](querying-a-program/13-executive.png)
 
 With `notified`, the executive view says *No — no answers for this query.* It also
 shows **Why not**: *it is not the case that anna is notified of the cancellation …
-with a number days of notice and a number is greater than or equal to 14*. This
-condition has the mark **not met**. After *given:*, the view shows the facts that the
+with a number days of notice and a number is greater than or equal to 14*, with the
+mark **not met**. After *given:*, the view shows the facts that the
 program compared. With `outside_the_eu`, the view shows *Istanbul is in the EU*, also
 with the mark **not met**.
 
@@ -432,18 +427,17 @@ answers as sentences. A person who decides a claim wants other things:
 - the sources;
 - the changes that change the result.
 
-A **view** is how the author of the program describes such a screen. A view is a
-section of fixed sentences at the end of the program. It starts with
-`the view claim desk is: …` ([the language reference](../reference/language.md)
-§17.10). No reasoning
-uses a view. The answers and the tests of the program are the same with or without the
-view. A view changes only what the person who runs the program sees, and the sequence
-in which that person sees it.
+A **view** is how the author of the program describes such a screen: a section of
+fixed sentences at the end of the program, which starts with
+`the view claim desk is: …` ([the language reference](../reference/language.md#1710-views-how-a-screen-shows-a-program)
+§17.10). No reasoning uses a view, so the program's answers and tests are the same
+with or without it. A view changes only what the person who runs the program sees,
+and the order in which that person sees it.
 
 To try the view, click **Passenger claim desk** in the **Views:** strip. Or open
 `/executive?program=regulatory/eu261_integration&view=claim%20desk`. The two lists
-change to a screen of three columns. Each card on the screen comes from one sentence
-of the view:
+give way to a screen of three columns, in which each card comes from one sentence of
+the view:
 
 - On the left is **the case**: a list of the scenarios, and the facts of the selected
   scenario. The facts are in the groups that the view names (*the booking*, *the
@@ -451,7 +445,7 @@ of the view:
   with its citation. Where the view asks for it, a badge shows who states the fact
   (*Alitalia*). If the case says nothing about a template, the screen shows that
   template as *not stated*.
-- In the middle is the **Result**. Its heading is the amount, *250 euros*. Below it
+- In the middle is the **Result**, headed by the amount, *250 euros*. Below it
   are the **Stage** that the claim reaches (applicability, question and remedy all
   passed), the **Citations**, and **What would change this?**. The **Find the smallest
   changes** button of that card runs a flip.
@@ -463,26 +457,26 @@ of the view:
 ![The Passenger claim desk view, on new_claim](querying-a-program/15-view-claim-desk.png)
 
 Now select `notified` in the list of cases. The web address now ends in
-`&scenario=notified`, thus the link opens the view on this case. The result is *No
+`&scenario=notified`, so the link opens the view on this case. The result is *No
 answer*, *fails at question*. The stage shows that the question failed and that the
 program did not reach the remedy. The **Citations** and **Documents** still show the
 items that the failure depends on: the booking and the notice email. The claim desk
-view does not ask for the reasons of a failure. The sentence
-`the result shows its reasons` adds a *Why not*. Thus the view answers with the stage. **Find the smallest
-changes** tells what gives anna her compensation: *remove: anna is notified of the
-cancellation of flight AZ123 with 20 days of notice*.
+view does not ask for the reasons of a failure (the sentence
+`the result shows its reasons` would add a *Why not*), so it answers with the stage.
+**Find the smallest changes** shows what gives anna her compensation: *remove: anna
+is notified of the cancellation of flight AZ123 with 20 days of notice*.
 
 ![The same view on notified, after Find the smallest changes](querying-a-program/16-view-notified.png)
 
-The changes to the facts stay on the screen as a new case. The program does not
+The changes to the facts stay on the screen as a new case, and the program does not
 change. **Re-evaluate** calculates the result again. Select **automatically** to
 calculate the result again after each change. **Without a view** goes back to the two
 lists.
 
-Other programs in `examples/regulatory` have different kinds of views:
+Other programs in `examples/regulatory` have other kinds of views:
 
 - `sections_benefit` has *rent help*, which asks what is missing, and *rent
-  decision*, which tells why not.
+  decision*, which says why not.
 - `flip_housing` has *benefit check*, an interview that asks one question at a time.
 - `judged_damage` has *claim file*, a result that waits for a judgment.
 
@@ -507,5 +501,5 @@ tutorial.
 | Write a view | Read the [LE Views](views.md) tutorial |
 
 The [editor guide](../guide/editor.md) describes all of these items in full. The
-[Proof Game](../guide/proof-game.md) is a different method: in the game, you make the
-proof of an answer yourself.
+[Proof Game](../guide/proof-game.md) is another way in: you make the proof of an
+answer yourself.

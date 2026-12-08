@@ -1,21 +1,19 @@
 # Introducing LE Views
 
-*Kind: tutorial · Audience: users · Status: current (2026-09-16)*
+*Kind: tutorial · Audience: newcomers, often lawyers or policy officers · Status: current (2026-09-16)*
 
-*This document is a tutorial. You need the Logical English 2 editor and its server.
-To start the server, run `start_api_server`. Then open
-http://localhost:3050/editor/index.html. All the programs in this tutorial are in
-`examples/regulatory/`, in the files of this project. Language reference:
-[le_summary.md](../reference/language.md) §17.10.*
+*You need the Logical English 2 editor and its server. To start the server, run
+`start_api_server`, and then open http://localhost:3050/editor/index.html. All the
+programs in this tutorial are in `examples/regulatory/`, in the files of this
+project. Language reference: [Views](../reference/language.md#1710-views-how-a-screen-shows-a-program) (§17.10).*
 
 A Logical English (LE) program answers questions. The editor shows the program to
-the person who writes it. The editor shows the text, the queries, and the
-explanations as proof trees. Other people use the decisions of the program: a
-caseworker, a claims handler, a customs specialist, a citizen. These people need a
-different thing: a **screen for one kind of decision**. Such a screen asks for the
-facts of a case in the sequence that these people use. The screen shows the result
-in their words. It gives the reasons and the sources, and it tells which facts are
-missing.
+the person who writes it: the text, the queries, and the explanations as proof
+trees. Other people use the program's decisions: a caseworker, a claims handler, a
+customs specialist, a citizen. They need something else: a **screen for one kind of
+decision**, which asks for the facts of a case in the order that these people use,
+and shows the result in their words, with the reasons, the sources and the facts
+that are missing.
 
 A **view** is the description of that screen. The author of the program writes the
 view in Logical English:
@@ -33,9 +31,9 @@ the view rent help is:
     the result asks what is missing.
 ```
 
-A view is approximately twelve fixed sentences at the end of the program. The
-**executive view** shows these sentences on the screen with parts that are correct
-for all programs. These parts are: forms for the facts, a card for the result, the
+A view is about twelve fixed sentences at the end of the program. The
+**executive view** shows these sentences on the screen with parts that are the same
+for all programs: forms for the facts, a card for the result, the
 stage that the result gets to, the citations, the missing facts, an interview, a
 "what if", tables of answers, a comparison, the documents, a list of cases and a
 draft text.
@@ -45,21 +43,21 @@ This design has four properties:
 - **No part of a view is about one specific subject.** The parts that draw the
   screen know about templates, queries, scenarios and documents, and about nothing
   more. The words "applicant", "euros" and "Is your income low?" are part of the
-  view, and thus part of the program. No rent, flight or tariff goes into Logical
+  view, and so part of the program. No rent, flight or tariff goes into Logical
   English itself.
 - **The verifier checks the sentences.** The verifier is the part of the system that
-  checks a program for mistakes. A view names the templates, queries and scenarios
-  of the program. The verifier reports each name that the program does not have, on
-  the line of that name.
+  checks a program for mistakes. A view names templates, queries and scenarios of the
+  program, and the verifier reports each name that the program does not have, on the
+  line of that name.
 - **A view changes nothing more.** No reasoning uses a view. The program gives the
   same answers, and its tests pass, exactly as they do without a view.
 - **You write a view in the language of the program.** The phrases of a view are
   rows of the translation dictionaries, the same as all other keywords.
 
-The tutorial makes a view step by step for a small program. Then it shows the two
-other kinds of screen: an interview and a desk for a professional. It also shows
-what the verifier tells you about an incorrect view. At the end, it gives the
-sentences for reference.
+The tutorial makes a view step by step for a small program. Then it shows what the
+verifier says about an incorrect view, and the two other kinds of screen: an
+interview and a desk for a professional. At the end, it gives the sentences for
+reference.
 
 ## Contents
 
@@ -74,17 +72,17 @@ sentences for reference.
 9. [Views in other languages](#9-views-in-other-languages)
 10. [Where a view is](#10-where-a-view-lives)
 11. [Reference: the sentences](#11-reference-the-sentences)
-12. [How views operate](#how-it-works) (for developers)
+12. [How views work](#how-it-works) (for developers)
 
 ---
 
 ## 1. The program
 
 `examples/regulatory/sections_benefit.le` decides if a person gets help with the
-rent, and how much help. Its rules are in three sections with reserved names:
-**applicability**, **question** and **remedy**. These sections are the decision
-skeleton of [le_summary.md](../reference/language.md) §17.4. Thus a failed
-application can tell how far it went:
+rent, and how much help. Its rules are in three sections with reserved names,
+**applicability**, **question** and **remedy**, which are the decision skeleton of
+[the language reference](../reference/language.md#174-the-decision-skeleton-applicability-question-remedy)
+(§17.4). So a failed application can show how far it went:
 
 ```le
 the templates are:
@@ -112,22 +110,21 @@ the help for a person is an amount
     and the amount is the rent / 2.
 ```
 
-The program has four scenarios: `yes` (ann, who gets 400), `out_of_scope`,
-`not_eligible` and `no_rent`. A scenario is a set of facts that describes one case.
-The program also has two queries: `help` ("the help for which person is which
+The program has four scenarios (a scenario is a set of facts that describes one
+case): `yes` (ann, who gets 400), `out_of_scope`, `not_eligible` and `no_rent`. It
+also has two queries: `help` ("the help for which person is which
 amount") and `stage`.
 
-Three templates have the mark `; undefined`. These three templates are the facts that
-a case states. The rules conclude the other templates. A view uses exactly this
-difference.
+Three templates have the mark `; undefined`: they are the facts that a case states.
+The rules conclude the other templates. A view uses exactly this difference.
 
 ## 2. A first view, drafted for you
 
-Do these steps:
+To get a draft:
 
 1. Select **File → Open example from server…**.
 2. Select `regulatory/sections_benefit`.
-3. Delete the view section at the end of the program. Then you start from nothing.
+3. Delete the view section at the end of the program, so that you start from nothing.
 4. Open the **LE Assistant** tab.
 5. Click **Generate LE view**.
 
@@ -151,49 +148,46 @@ the view sections benefit is:
     the result can be flipped.
 ```
 
-- **The facts** are all the templates that a case can state. These are the templates
-  with the mark `; undefined` or `; judged`, and the templates that no rule
-  concludes. All of these templates are in one group. If the program had judged
-  templates, these templates would get a separate `the judgments are …` sentence.
+- **The facts** are all the templates that a case can state: the templates with the
+  mark `; undefined` or `; judged`, and the templates that no rule concludes. They are
+  all in one group. If the program had judged templates, they would get a separate
+  `the judgments are …` sentence.
 - **The result** is the first query of the program. If a program has no query, the
   result is `the result is whether <its top conclusion>`.
 - **The draft adds what the program can show**, but only where the program can show
-  it. The draft adds the stage because this program has the reserved sections. The
-  draft adds the citations and the documents only if the program cites a source.
-- **The name** is the name of the knowledge base (`sections benefit`). Some knowledge
-  bases have no name, for example a contract. Such a program uses the name of its
-  file.
-- The draft does not include a template that contains a comma or a full stop. The
-  reason is that a view puts commas between its facts, and ends its sentences with a
-  full stop.
+  it: the stage, because this program has the reserved sections, and the citations
+  and the documents only if the program cites a source.
+- **The name** is the name of the knowledge base (`sections benefit`). If the
+  knowledge base has no name, as in a contract, the draft uses the name of the file.
+- The draft does not include a template that contains a comma or a full stop,
+  because a view puts commas between its facts and ends its sentences with a full
+  stop.
 
-The editor adds the draft to the program as one edit. Thus **Ctrl+Z** removes the
-draft. The reply of the assistant contains a link to the view (**Open the view**).
-The link opens the view with the program as the editor has it when you click the
-link. You do not have to save first. The assistant also puts a request in the box
+The editor adds the draft to the program as one edit, so **Ctrl+Z** removes it. The
+assistant's reply contains a link to the view (**Open the view**), which opens the
+view with the program as the editor has it when you click the link: you do not have
+to save first. The assistant also puts a request in the box
 where you type: *Refine the view section…*. You can send this request if a language
 model is available (Misc → API Keys). In this tutorial, you make the view better
 yourself.
 
-**Possibly, you do not have to generate a view.** If a program does not declare a
-view, the executive view gives an **Automatic view**. The automatic view is the same
-draft. The executive view makes the automatic view from the program when you open it.
-Thus the automatic view always agrees with the program. Generate LE view gives you
+**You may not need to generate a view.** If a program does not declare a view, the
+executive view gives an **Automatic view**: the same draft, made from the program when
+you open it, so it always agrees with the program. Generate LE view gives you
 that draft as text, so that you can change it. When the program declares a view, the
 declared views replace the automatic view.
 
 ## 3. Opening the view
 
-The executive view shows a view. The executive view is the companion of the editor
-for the people who run programs, not for the people who write them. You can open a
-view in three ways:
+A view is shown in the executive view, the editor's companion for the people who run
+programs, not for the people who write them. You can open a view in three ways:
 
 - In the editor, select **Misc → Open Executive View**. The program opens in a new
   tab, on the scenario and query that you selected in the editor. The new tab shows
-  the program as it is in the editor, with the changes that you did not save. The
-  reason is that the editor gives its text to the new tab through the storage of the
-  browser. Copy a link from that tab, and open it in a different browser. That
-  browser shows the saved program.
+  the program as it is in the editor, with the changes that you did not save,
+  because the editor gives its text to the new tab through the browser's storage. If
+  you copy a link from that tab and open it in another browser, that browser shows
+  the saved program.
 - On the executive page of the program
   (`/executive?program=regulatory/sections_benefit`), a row of links shows the views
   of the program. For a program without a view, the row shows the automatic view.
@@ -202,9 +196,9 @@ view in three ways:
 
 ![The drafted view, on the scenario no_rent](views/02-draft-view.png)
 
-The picture shows the draft, without changes, on the scenario `no_rent`. In this
-scenario, dee is resident and on a low income, and the scenario gives no rent. Each
-card on the screen comes from one sentence:
+The picture shows the draft, without changes, on the scenario `no_rent`, in which
+dee is resident and on a low income, and no rent is given. Each card on the screen
+comes from one sentence:
 
 | Card | Sentence | What the card shows here |
 |---|---|---|
@@ -216,28 +210,28 @@ card on the screen comes from one sentence:
 | **What is missing** | `the result asks what is missing` | the case fact that the failed proof looked for, as a question, with *Yes, state it* |
 | **What would change this?** | `the result can be flipped` | *Find the smallest changes*: the smallest additions or removals that change the result (a flip query, §17.7) |
 
-Do these steps:
+To state the rent:
 
 1. Click **Yes, state it**.
 2. Type 800 into the new row.
 
-When you click **Yes, state it**, a row for the rent of dee appears. The amount is
-empty. While the amount is empty, the screen does not use the row. The reason is that
-a rent of "an amount" is true of all amounts. When you type 800, the screen calculates
-the answer again. The result becomes **400**, and the stage shows that remedy passed.
-*What is missing* tells you that nothing is missing. The changes stay on the screen,
-as a new case that the screen makes from the scenario. The text of the program does
-not change.
+When you click **Yes, state it**, a row for dee's rent appears, with the amount
+empty. While the amount is empty, the screen does not use the row, because a rent of
+"an amount" is true of all amounts. When you type 800, the screen calculates the
+answer again: the result becomes **400**, the stage shows that remedy passed, and
+*What is missing* says that nothing is missing. The changes stay on the screen, as a
+new case that the screen makes from the scenario. The text of the program does not
+change.
 
-The layout is fixed intentionally:
+The layout is fixed on purpose:
 
 - The facts are on the left.
 - The result and its explanations are in the middle.
 - Tables, the comparison and the documents are on the right.
 - The case list and the draft are below, with the full width.
 - In a column, the cards are in the sequence of the sentences.
-- On a screen with a width of less than 1000 pixels, the columns become one column,
-  as on a phone.
+- On a screen 1000 pixels wide or less, the columns become one column, as on a
+  phone.
 
 ## 4. Refining it
 
@@ -262,25 +256,24 @@ the view rent help is:
 
 1. **A name and a title.** The name (`rent help`) is for links. The title is for the
    screen.
-2. **The title of the group, and the sequence of the facts.** Give each group the name
-   that its readers use. Put its facts in the sequence in which the screen asks for
-   them. A view can have more than one group. The EU 261 desk below has "the
+2. **The title of the group, and the order of the facts.** Give each group the name
+   that its readers use, and put its facts in the order in which the screen asks for
+   them. A view can have more than one group: the EU 261 desk below has "the
    booking", "the cancellation" and "the event".
 3. **`headed by the amount`.** The query asks "the help for which person is which
    amount". With *the amount* as heading, the screen shows the value of
-   `which amount` in large type (400). The full answer is below the value. Add
+   `which amount` in large type (400), with the full answer below it. Add
    `, in euros`, and the unit comes after the number.
-4. **The flip is removed.** A flip is useful to a person who examines the program. A
-   screen for a caseworker does not need a flip.
+4. **The flip is removed.** A flip is useful to a person who examines the program,
+   but a screen for a caseworker does not need one.
 5. **`the cases are listed with their results`.** The screen shows each scenario of the
    program with its result and with the result that the scenario expects (its
-   `expects answers`). A ✓ shows where the two agree. For a small program, the cases
-   run when the screen opens. For a larger program, the screen waits until you click
-   *Run all cases*. Click the name of a case to open that case.
+   `expects answers`), and a ✓ where the two agree. For a small program, the cases
+   run when the screen opens; for a larger program, the screen waits until you click
+   *Run all cases*. Click the name of a case to open it.
 6. **`the draft reads "…"`.** This sentence gives a text that the screen fills in, with a
-   *Copy* button. The text can be the start of a letter or of a decision. The draft
-   can use these placeholders. The screen replaces each placeholder with a value from
-   the screen:
+   *Copy* button, for example the start of a letter or of a decision. The draft can
+   use these placeholders, which the screen replaces with values from the screen:
 
    | Placeholder | Becomes |
    |---|---|
@@ -294,59 +287,58 @@ the view rent help is:
 
 ![Rent help: a failed application, the stage, what is missing, every case](views/03-rent-help.png)
 
-In the scenario `not_eligible`, cy is resident and the rent is 700. The scenario does
-not state the income. The application fails at **question**. The reasons show why:
+In the scenario `not_eligible`, cy is resident and the rent is 700, but the income
+is not stated, so the application fails at **question**. The reasons show why:
 ✓ cy is resident, ✗ cy is on a low income. *What is missing* asks if cy is on a low
 income. The cases table shows that all four scenarios agree with their expected
 results.
 
 ## 5. What only the author knows
 
-Generate LE view does not need a language model. Generate LE view reads the structure
-of the program. Thus it makes the same view each time. The executive view can also
-show that draft when the program does not declare a view (the automatic view,
-section 2). Thus, why write views? The reason is that the structure of the program
-does not tell most of what makes a view useful. The draft knows which templates a
-case states and which queries there are. It also knows if the program cites sources
-or has sections. The draft cannot know these things:
+Generate LE view does not need a language model: it reads the structure of the
+program, so it makes the same view each time. The executive view can also show that
+draft when the program does not declare a view (the automatic view, section 2). So
+why write views? Because the structure of the program does not show most of what
+makes a view useful. The draft knows which templates a case states, which queries
+there are, and whether the program cites sources or has sections. It cannot know
+these things:
 
-- **Groups and sequence.** The draft puts all the facts that a case can state in one
-  group. For a small program, one group is satisfactory. For an insurance policy,
-  one group means approximately sixty facts below "the case". Nobody can work
-  through so many facts. In the EU 261 desk, "The booking", "the cancellation" and
-  "the event" come from the knowledge of the author. The author knows how people read
-  a claim file, and in which sequence.
+- **Groups and order.** The draft puts all the facts that a case can state in one
+  group. For a small program, one group is enough. For an insurance policy, one group
+  means about sixty facts below "the case", and nobody can work through so many. In
+  the EU 261 desk, "The booking", "the cancellation" and "the event" come from the
+  author, who knows how people read a claim file, and in which order.
 - **Which answer is important.** If a program has more than one query, the draft uses
-  the first query as its result. Also, `headed by the amount, in euros` selects the
-  value that the user waits for from the full answer.
+  the first one as its result. And `headed by the amount, in euros` picks, from the
+  full answer, the value that the user waits for.
 - **Words.** Almost all of the housing interview is in the words of the author: "Do
   you work part-time?", "You can get help to pay your rent." Nothing in the rules
-  tells how to ask a citizen a question, or how to tell the citizen the result.
-- **The users.** A desk or an interview. The scenario to compare a case with. The
-  other questions that need a table. The text of the draft letter. The things to
-  remove (the rent-help view for the caseworker removes the flip). All of these are
+  says how to ask a citizen a question, or how to give the citizen the result.
+- **The users.** A desk or an interview, the scenario to compare a case with, the
+  other questions that need a table, the text of the draft letter, the things to
+  remove (the rent-help view for the caseworker removes the flip): all of these are
   decisions about the people who use the screen, not about the rules.
 
-Thus:
+So:
 
-- **Start with the automatic view.** The automatic view changes when the program
-  changes, and you do not have to keep it up to date. Usually the automatic view is
-  sufficient when you try a program, or when you show the program to a person.
+- **Start with the automatic view.** It changes when the program changes, so you do
+  not have to keep it up to date. It is usually enough when you try a program, or
+  when you show the program to someone.
 - **Write a view when the screen has users.** Generate LE view gives you the
   automatic view as text, so that you can edit it. After that, the declared view
   replaces the automatic view.
-- **Keep the view short.** A view tells only what it changes. The facts that no group
-  contains still appear, below *Other facts*. Thus a view can be as small as a title
-  and `the result is the answer to query 3, headed by the amount.`
-- **Let the verifier keep the view correct.** A declared view can become older than
-  the program. The verifier reports each name in the view that the program does not
-  have any more.
+- **Keep the view short.** A view states only what it changes. The facts that no
+  group contains still appear, below *Other facts*, so a view can be as small as a
+  title and `the result is the answer to query help, headed by the amount.`
+- **Let the verifier keep the view correct.** A declared view can fall behind the
+  program, and the verifier reports each name in the view that the program no longer
+  has.
 
 ## 6. When a view is wrong
 
 The verifier reads a view against the full program, including the resources that the
-program includes. The verifier does this in the same way as for all other parts of
-the program. This view has the usual kinds of mistake:
+program includes, in the same way as for all other parts of the program. This view
+has the usual kinds of mistake:
 
 ```le
 the view rent help is:
@@ -364,8 +356,8 @@ the view rent help is:
 
 ![The verifier on a broken view](views/04-verifier.png)
 
-Each message comes with a repair. Where the editor can apply the repair, the editor
-gives it as a *Quick Fix*:
+Each message comes with a repair, which the editor offers as a *Quick Fix* where it
+can apply it:
 
 | Line | Message | Fix |
 |---|---|---|
@@ -388,25 +380,25 @@ These are the checks, from the most serious to the least serious:
   - a judgment whose template is not `; judged`;
   - a fact to state that the rules conclude;
   - a view without a result;
-  - a sentence that occurs two times;
+  - a sentence that occurs twice;
   - a heading that the query does not ask for (`headed by the sum` when the query has
     no `which sum`);
   - a stage in a program without the reserved sections;
   - citations or documents in a program that cites nothing.
 
-The second warning is the most important. If a view lets a user state a conclusion,
-the user can go around the rules. The verifier cannot prevent such a program. But
-the verifier shows the danger.
+The second warning is the most important: if a view lets a user state a conclusion,
+the user can go around the rules. The verifier cannot prevent such a view, but it
+shows the danger.
 
 ## 7. An interview: a citizen's check on a phone
 
 A caseworker edits a case. A citizen answers questions.
 `examples/regulatory/flip_housing.le` contains the housing-benefit rules of Kowalski
 (*Computational Logic and Human Thinking*, §5.7). Help to pay the rent comes with
-housing benefit. Housing benefit is for a person with other benefits, or a person who
-works part-time, or a person who works full-time on a low income. But housing benefit
-is not for a person who is ineligible. A person without a low income is ineligible.
-This is the view of the program:
+housing benefit, which is for a person with other benefits, or a person who works
+part-time, or a person who works full-time on a low income. But it is not for a
+person who is ineligible, and a person without a low income is ineligible. This is
+the view of the program:
 
 ```le
 the view benefit check is:
@@ -424,7 +416,7 @@ the view benefit check is:
     the result can be flipped, as "What would change this?".
 ```
 
-- **`the case is about the applicant`** names the subject. Each *yes* states a fact
+- **`the case is about the applicant`** names the subject: each *yes* states a fact
   about *the applicant* ("the applicant works part-time"). The screen has no list of
   scenarios and no form of facts.
 - **`the facts are asked one at a time`** changes the screen into an interview. The
@@ -434,8 +426,8 @@ the view benefit check is:
   question comes next. If you answer *Yes* to the part-time question, the proof
   continues to the income. The screen counts "Question 2 of at most 4". *Not sure*
   leaves a fact unstated. *Back* cancels the last answer.
-- **`the question for <fact> is "<text>"`** gives the words for each fact. The
-  screen uses these words again in the reasons ("Do you work part-time? — yes") and
+- **`the question for <fact> is "<text>"`** gives the words for each fact, which the
+  screen uses again in the reasons ("Do you work part-time? — yes") and
   in the flip ("Answering yes to “Is your income low?”").
 - **`the result is whether <fact>`** gives a result that is yes or no. You write this
   result in the view, not as a query of the program.
@@ -445,7 +437,7 @@ the view benefit check is:
 ![The interview: a question, then the answer, why, and what would change it](views/05-housing-interview.png)
 
 The screen is one column, for a phone. The right side of the picture shows this
-case: the applicant works part-time, but the income is not low. Thus the answer is
+case: the applicant works part-time, but the income is not low, so the answer is
 no. The reasons show each question with its answer. The only change that changes the
 result is the answer yes to the income question.
 
@@ -455,10 +447,10 @@ A view becomes larger when the program becomes larger.
 `examples/regulatory/eu261_integration.le` decides the compensation for a cancelled
 flight under EU Regulation 261. Each of its facts names its source ("according to
 Alitalia, as stated in the carrier letter at paragraph 2"). Some questions have no
-fixed answer. An example is: was the event *inherent in the normal exercise of the
+fixed answer, for example: was the event *inherent in the normal exercise of the
 activity of the carrier*? The program decides these judgments from the precedents of
-the Court of Justice of the European Union (CJEU). Its amounts come from a decision
-table. This is the view of the program:
+the Court of Justice of the European Union (CJEU), and its amounts come from a
+decision table. This is the view of the program:
 
 ```le
 the view claim desk is:
@@ -497,26 +489,26 @@ the view claim desk is:
 This view adds these sentences:
 
 - **`the judgments are …`** puts the `; judged` facts in a separate group. The
-  passenger and the carrier do not state such facts. A decision gives these facts.
-  Here a precedent gives the decision, as the citations show.
+  passenger and the carrier do not state such facts: a decision gives them, and here
+  a precedent gives the decision, as the citations show.
 - **`every fact shows who states it`** puts the `according to` of each fact on its
   row, as a badge. The facts of the carrier have the badge *Alitalia*.
 - **`the result shows its citations`** shows the steps of the proof that cite a
-  source. Each step comes with its document and the location in that document. A
-  step that uses a precedent comes with the reasoning of the Court ("technical
+  source, each with its document and the place in that document. A step that uses a
+  precedent comes with the Court's reasoning ("technical
   problems which come to light during maintenance cannot constitute, in themselves,
   extraordinary circumstances"). *Copy* copies the citations, so that you can paste
-  them in a different location. The program can tell where the text of a document is
-  (`the text of <document> is at "<url or file>"`). Then a § opens the passage in
-  that document.
+  them elsewhere. If the program says where the text of a document is
+  (`the text of <document> is at "<url or file>"`), a § opens the passage in that
+  document.
 - **`the answers to "<query body>" are listed as "<title>"`** adds a table of the
-  answers to a different question, with one column for each `which`. The program must
-  be able to answer the question as it is. A precedent library can have rules that
-  need the name of a specific situation. Such a library cannot list each "forced"
-  answer. Thus this view asks for the factors and the decided cases instead.
-- **`the result is compared with scenario bird_strike`** shows the same question on a
-  different scenario. Here the result is no compensation, with a failure at
-  *question*. The reason is that a bird strike is an extraordinary circumstance.
+  answers to another question, with one column for each `which`. The program must be
+  able to answer the question as it is. A precedent library can have rules that need
+  the name of a specific situation, and such a library cannot list each "forced"
+  answer, so this view asks for the factors and the decided cases instead.
+- **`the result is compared with scenario bird_strike`** shows the same question on
+  another scenario. Here the result is no compensation, with a failure at
+  *question*, because a bird strike is an extraordinary circumstance.
 - **`the documents of the case are shown beside the facts`** shows the documents that
   the facts of the case and the proof cite, with their passages. If the program gives
   the location of the text of a document, the document opens with those passages
@@ -528,8 +520,8 @@ Two more views in the files of the project show the other sentences:
 
 - **`judged_damage.le`, "claim file"** shows a result that is true only *provided
   that* a judgment has a specific result: "claim one is payable, provided that: the
-  burst pipe is accidental". *What is missing* lets you make that judgment. The cases
-  table shows the result of each claim.
+  burst pipe is accidental". *What is missing* lets you make that judgment, and the
+  cases table shows the result of each claim.
 
   ![The claim file: a result that waits for a judgment](views/07-claim-file.png)
 
@@ -543,15 +535,15 @@ Two more views in the files of the project show the other sentences:
   - the ruling next to it, with the stated facts highlighted;
   - a draft CLASSIFICATION paragraph that the screen fills in from all of this.
 
-  Logical English contains nothing about tariffs. The view is approximately twenty
-  lines at the end of the customs program.
+  Logical English contains nothing about tariffs: the view is about twenty lines at
+  the end of the customs program.
 
   ![The customs classification worksheet](views/08-customs-worksheet.png)
 
 ## 9. Views in other languages
 
-Each phrase of a view is a row of `i18n/keywords.csv` (in the category `view`). Each
-row gives the phrase in English, Portuguese, Spanish, French, Italian and German. Thus a
+Each phrase of a view is a row of `i18n/keywords.csv` (in the category `view`), which
+gives the phrase in English, Portuguese, Spanish, French, Italian and German. So a
 program writes its view in its own language. This is the view of the Portuguese
 citizenship program (`examples/pt/cidadania.le`):
 
@@ -568,9 +560,9 @@ a vista balcão é:
     os casos são listados com os seus resultados.
 ```
 
-The verifier also answers in Portuguese. The view above gets one warning. The reason
-is that the program has a rule for who the father is, from the statement of a
-qualified person: *A vista 'balcão' pede "uma pessoa é o pai de uma pessoa" como
+The verifier also answers in Portuguese. The view above gets one warning, because
+the program has a rule for who the father is, from the statement of a qualified
+person: *A vista 'balcão' pede "uma pessoa é o pai de uma pessoa" como
 facto do caso, mas as regras do programa concluem-no: afirmá-lo contornaria as
 regras.* The screen shows each fact in the words of the view. The labels of the
 parts of the screen (*Result*, *Stage*, *not stated*) use the language that the user
@@ -579,10 +571,10 @@ selected for the interface, the same as the rest of the interface.
 ## 10. Where a view lives
 
 - **At the end of the program**, as in all the examples here. A program can have
-  more than one view, for different users of the same rules. Each view must have a
-  different name. The executive page of the program shows all the views.
-- **In an included resource.** A view is a section, the same as other sections. Thus
-  a `desk.le` file next to a family of programs can serve all of these programs:
+  more than one view, for different users of the same rules, as long as each view has
+  its own name. The executive page of the program shows all the views.
+- **In an included resource.** A view is a section, the same as other sections, so
+  a `desk.le` file next to a family of programs can serve all of them:
 
   ```le
   the target language is: prolog.
@@ -605,9 +597,9 @@ selected for the interface, the same as the rest of the interface.
       desk.
   ```
 
-  The verifier reads the view in `desk.le` against the program that includes it. Thus
-  the verifier uses the templates, queries and scenarios of that program. In this
-  way, one worksheet can serve all the files of rulings for a tariff.
+  The verifier reads the view in `desk.le` against the program that includes it, with
+  that program's templates, queries and scenarios. In this way, one worksheet can
+  serve all the files of rulings for a tariff.
 
 ## 11. Reference: the sentences
 
@@ -633,8 +625,8 @@ selected for the interface, the same as the rest of the interface.
 | `the result can be flipped[, as "<text>"]` | the smallest changes that change the result (§17.7) |
 | `the flip keeps <instance>, …` | the facts that the flip does not change (the facts that define the case) |
 | `the section <name> reads "<text>"` | a section of the stage, in the words of the view |
-| `the answers to "<query body>" are listed as "<title>"` | a table of the answers to a different question, with one column for each `which` |
-| `the result is compared with scenario <name>` | the result of a different scenario, and where it fails |
+| `the answers to "<query body>" are listed as "<title>"` | a table of the answers to another question, with one column for each `which` |
+| `the result is compared with scenario <name>` | the result of another scenario, and where it fails |
 | `the documents of the case are shown beside the facts` | the cited documents, with their passages |
 | `the cases are listed with their results` | each scenario, its result and its expected result, run one after the other ("running case i of N", and a button to stop) |
 | `the draft reads "<text>"` | a text that the screen fills in: `{the result}`, `{the answer}`, `{the facts}`, `{the citations}`, `{the reasons}` (what a failed result did not meet), `{the missing}` (of those, the facts to ask for), `{the case}`; a list placeholder alone on its line gives one item on each line, and `\n` is a new line |
@@ -648,5 +640,5 @@ full stop. The lines of a list end with commas.
 ## How it works
 
 For how the server reads and checks a view, the operations that the parts of the
-screen use, and how the sentences compare with the original proposal, refer to
+screen use, and how the sentences compare with the original proposal, see
 [LE Views: how they work](../../dev/views.md).
