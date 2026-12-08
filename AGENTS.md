@@ -22,20 +22,22 @@ builds the Help menu, the landing page and the viewer), `docs/dev/` is for
 developers, `docs/project/` holds plans, papers and archived documents. A new
 user document goes under `docs/user/` and into `nav.json`.
 
-**How documentation is written.** Documents, and every piece of text the
-software shows a reader (menu tips, explanations of an answer, the
-assistants' replies), are written for a reader with no technical training:
-name the thing rather than writing *it*/*this*/*they*, keep computing jargon
-out or explain it in the same sentence, one idea per sentence, spell out an
-abbreviation at first use. The rule in full, with its examples, is the "How
-documents are written" section of `docs/README.md` (kept identical in LE2 and
-LPS2). The names of Logical English's own ideas — a template, a scenario, a
-fluent — are part of what is being taught: use them, and define each at first
-use.
-User documents are written in ASD-STE100 Simplified Technical English (short
-sentences, numbered steps, active voice, one word for one meaning): the rules
-are the "Simplified Technical English" subsection of `docs/README.md`, and the
-model is `docs/user/tutorials/intro-to-le/intro-to-le.md`.
+**How documentation is written.** Write for the person who will actually
+read the page, which depends on its kind: a tutorial for a newcomer (who may
+be a lawyer), a guide for a user at work, a reference for someone looking one
+thing up, a migration guide for an expert in the other system (do not explain
+their own system to them), text the software shows (menu tips, explanations,
+the assistants' replies) for anyone. Plain, adult prose: keep *if*/*because*/
+*so* in the sentence they belong to; use a pronoun when its noun is clear;
+a number says what it counts, out of what, against what and when; take
+examples from files; say each thing once; numbered steps for procedures. The
+names of Logical English's own ideas (a template, a scenario, a fluent) are
+part of what is being taught: use them, and define each at first use or link
+to the glossary. The rule in full is the "How documents are written" section
+of LE2's `docs/README.md`, the one copy for LE2, LPS2, lpsPlus and InsurLE2;
+the model tutorial is `docs/user/tutorials/intro-to-le/intro-to-le.md` and the
+model migration guide is `docs/user/integrations/dmn.md`.
+`python3 testing/check_docs.py` (LE2) warns about the old habits.
 
 If /lps2 exists, it contains the Logic Production Systems repository, which depends on ours.
 

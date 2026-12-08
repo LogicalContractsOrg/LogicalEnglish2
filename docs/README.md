@@ -23,71 +23,173 @@ result is documented.
 
 ## How documents are written
 
-The readers are lawyers, underwriters, policy officers and other domain
-experts as much as programmers, so every document — and every piece of text
-the software puts in front of a reader, such as a menu tip, an explanation of
-an answer, or an assistant's reply — is written to be understood by someone
-with no technical training.
+This section is the one copy of the writing rule for LE2, LPS2, lpsPlus and
+InsurLE2: the other three repositories point here. It replaced, on 8 December
+2026, a rule that asked every page to be written in ASD-STE100 Simplified
+Technical English for a reader with no technical training. Applied to every
+kind of page, that rule produced text that read as childish and repetitive
+(the diagnosis is lpsPlus's `docs/strategy/DocumentationUpgrade.md`). What
+it got right is kept below.
 
-- **Name the thing instead of pointing at it.** Use a pronoun only when the
-  noun it stands for is the one just before it and no other noun could be
-  meant. Never open a sentence with *it*, *this*, *that*, *these* or *they*
-  standing for the whole sentence before: repeat the noun.
-- **No computing jargon without plain words in the same sentence.** Words such
-  as *parse*, *instantiate*, *serialise*, *hook*, *callback*, *back end*,
-  *repository*, *endpoint* and *payload* are replaced by ordinary English, or
-  explained where they first appear. Name a file, a predicate or a setting
-  only where the reader has to go and look at it.
-- **avoid exaggerated animation of noun phrases** that do not represent animate objects
-- Start sentences with a familiar idea and end sentences with a new idea, when appropriate
-- **One idea per sentence, in the order things happen.** Prefer a subject that
-  acts: *the editor checks the document*, rather than *the document is
-  checked*.
-- **Spell out an abbreviation the first time each document uses it.**
-- **Documents should be self-contained.** Notations and concepts should be clearly explained, or references given to documents explaining them.
-- The names of the ideas these systems teach — a fluent, an event, a template,
-  a scenario, a reactive rule — are part of the language being taught. Use
-  them freely, and define each one at first use or in the glossary.
+### Who reads what
 
-### Simplified Technical English
+Write for the person who will actually read the page. That person is
+different for each kind of document, and the header line of each document
+names the kind.
 
-Write each user document in ASD-STE100 Simplified Technical English (STE).
-STE is a controlled form of English for technical documents (refer to
-<https://en.wikipedia.org/wiki/Simplified_Technical_English>). The model is
-LE2's tutorial `docs/user/tutorials/intro-to-le/intro-to-le.md`. Obey these
-rules, together with the rules above:
+| Kind | Reader | Knows | Does not know | Manner |
+|---|---|---|---|---|
+| Tutorial | A newcomer, who may be a lawyer or a policy officer | Their own field | Logical English, the editor | *We* and *you*; small numbered steps; show what the reader should see after each step; keep explanation to a clause and a link |
+| Guide to a feature | A user at work | The basics of the language | This feature | *You*; say what the feature is for, then the steps, then the limits |
+| Reference | Someone looking one thing up | Enough to search | The detail | Neutral statements; every entry in the same pattern; an example for each construct; no teaching |
+| Migration guide | An expert in the other system, usually a programmer or a modeller | The other system, thoroughly | Logical English or LPS | See "The shape of a migration guide" below |
+| Text that the software shows (menu tips, messages, explanations of an answer, an assistant's reply) | Anyone | What is on the screen | Everything else | One or two plain sentences; no project slang |
+| Developer document, README | A programmer new to this code | Programming | Our history and our private names | Ordinary technical English; no codes that point to unpublished papers |
 
-- **Short sentences.** Write a maximum of 20 words in a procedure, and a
-  maximum of 25 words in a description. Split a long sentence; do not remove
-  its content.
-- **Short paragraphs.** Write a maximum of six sentences in a paragraph. Give
-  each paragraph one topic.
-- **Procedures as numbered steps.** Write "Do these steps:" and then a
-  numbered list. Write one instruction in each step, with the command form of
-  the verb ("Select…", "Click…", "Run…"). Write the result of the steps in a
-  separate sentence after the list.
-- **Active voice and simple tenses.** Use the present, the simple past and the
-  simple future. Do not use an "-ing" form where a simple form is possible.
-- **One word for one meaning.** Use the same word each time. Write "Refer to"
-  for a cross-reference, "Put the mouse pointer on" for a hover, "Select" for a
-  menu item or a list, and "Click" for a button.
-- **Approved words.** When possible, use the words of the STE dictionary: *use*
-  (not *utilise*), *make sure* (not *ensure*), *can* (not *is able to*),
-  *show* (not *display*), *start* (not *launch*), *give* (not *provide*), *do*
-  (not *perform*), *tell* (not *inform*), *thus* (not *therefore*), *about*
-  (not *regarding*), *before* (not *prior to*).
-- **No contractions, idioms, jokes or phrasal verbs** (*find out* → *find*).
-  Keep the articles (*the*, *a*) that English needs.
-- **Notes and warnings** come before the step that they apply to.
-- **Words outside the STE dictionary** are permitted in three groups: the names
-  in the user interface (menus, buttons, windows, settings), always in
-  **bold** and spelled as the software spells them; the names of the ideas of
-  the languages (template, scenario, query, fluent, event, reactive rule);
-  and other technical names (Prolog, s(CASP), JSON). Define each one at first
-  use.
-- **Keep what other files depend on.** Do not change program text (code
-  blocks and inline code), screenshots, link targets, quoted text from other
-  sources, or a heading that other documents link to.
+### Plain, and written for an adult
+
+Plain language is not simplified language. The test for a sentence is
+whether a knowledgeable colleague would say it aloud to this reader. Explain
+what this reader does not know, once, where it first matters. Do not explain
+what this reader knows already: a Daml developer knows what a compiler is,
+and a Catala developer knows what Catala is.
+
+The names of the ideas these systems teach (a template, a scenario, a
+fluent, an event, a reactive rule) are part of what is being taught. Use
+them, and define each at first use or link to the glossary. Other jargon
+(*parse*, *instantiate*, *hook*, *endpoint*, *payload*) is replaced by
+ordinary words, or explained where it first appears, unless the page is for
+programmers who use the word themselves.
+
+### Sentences
+
+Give each sentence one main idea, and keep that idea's condition and reason
+with it: "If the source has its own tests, the translator writes them as
+scenarios" is one idea, not two. Keep the words that carry the reasoning
+(*if*, *because*, *so*, *but*, *which*, *although*). There is no limit on
+words; a sentence past thirty words deserves a second look, and so does a
+paragraph in which every sentence has the same length. Put the familiar idea
+first and the new one last. Prefer a subject that acts: "the editor checks
+the document" rather than "the document is checked".
+
+### Pronouns
+
+Use *it*, *they*, *this* and *that* when the reader cannot mistake what is
+meant. Repeat the noun when another noun has come between, or when the
+pronoun would be far from its noun. Write "this value" or "this rule" where a
+bare "this" would be vague.
+
+### Words
+
+Choose the word a careful writer would choose. Call each thing by one name
+throughout a document, and by the same name across documents (the glossary,
+`user/reference/glossary.md`, is the list). That rule is about the names of
+things; verbs and connectives vary as they do in ordinary writing. Use the
+other system's own words for its things, and ours for ours.
+
+Address the reader as *you*. Write *see* for a cross-reference, and "follow
+these steps" or "To do X:" before a procedure. Spell out an abbreviation the
+first time each document uses it. Do not make software think, feel or want:
+a translator *writes*, *reads*, *reports*; it does not *believe* or
+*decide*. Avoid inflated phrases ("serves as", "plays a crucial role") and
+words that are only there to sound formal (*thus*, *utilise*, *tells* for
+*says*).
+
+### Numbers
+
+A number says what it counts, out of how many, compared with what, and when.
+Write "The twins gave the same answer as the Catala interpreter (the nightly
+build of 22 August 2026) for all 129 expected answers of the nine programs",
+not "129 of 129". If some answers could not be checked, say how many and why
+in the same place.
+
+### Examples
+
+Introduce every block of program text with a sentence that says what it is,
+and say afterwards what the reader should notice. An example is taken from a
+file in the repository and runs as printed. When a block is copied from a
+file, put a comment just before it, `<!-- from: path/to/file lines 3-20 -->`
+(path from the repository root; omit `lines` for the whole file), so that
+`testing/check_docs.py` can compare the two.
+
+### Say each thing once
+
+A limit is stated in one section. A definition is given at first use, or
+linked to the glossary. A paragraph that would be the same in every guide
+belongs on one page that the guides link to.
+
+### Steps
+
+A procedure is a numbered list. Each step is one action and starts with the
+verb (*Select*, *Click*, *Run*). Say where before what. Put a warning before
+the step it applies to, and the result after the list. Names from the screen
+are in bold and spelled as the software spells them. This is the part of
+Simplified Technical English that suits our documents, and it applies to
+procedures only.
+
+### The shape of a migration guide
+
+A migration guide (`user/integrations/<system>.md`) is read by an expert in
+the other system. Its title is "*System* and Logical English" (or "… and
+LPS"). The sections, in this order:
+
+| Section | Content |
+|---|---|
+| Opening | Four to six sentences: who the guide is for and what they are assumed to know; what the translator gives them, in their system's own words; which directions exist; what is not covered, with a link down |
+| At a glance | One table: reads; writes; needs (outside tools); checked against; result, with its date; where the twins are; licence of the twins |
+| A small example | The complete source program, the complete twin, one query with its answer and explanation, and a few lines on what the translator made of each part |
+| Try it | Numbered steps to open a file of the reader's own, or the example. The sign-in in one clause, with a link to the shared page |
+| How *System* maps to Logical English | A table in the order and vocabulary of the source system: construct, Logical English form, note. Then a short subsection, with a source and twin pair, for each mapping that is not obvious |
+| Differences in meaning | Where the twin behaves differently from the source, and why |
+| What is not translated | What the translator leaves, what the reader sees in its place (a residue block, a pending answer), and what to do |
+| Back to *System* | Only where an exporter exists: what is written, what is refused |
+| How the translation was checked | The other system's engine or test suite, its version, the date, a table of results with units, and where the differences are |
+| The published twins | What is in `examples/migration/<system>/`, and under which licence |
+| See also | The other system's own documentation; our reference pages |
+
+Developer detail (scripts, environment variables, the history of the work)
+goes in the translator's README in `migration/<system>/`, which the guide
+links to once. The ideas every guide uses (twin, ledger, the three verdicts,
+residue block, pending answer, written back, the sign-in) are defined once,
+in the section "The ideas you will meet" of `user/integrations/index.md`, and
+the guides link there.
+
+Match the register of the source system's own documentation. For the
+academic systems (Catala, Epilog, s(CASP), PDDL, Inform 7, Blawx) *we* is
+natural in a walk-through, and a sentence of motivation before a mapping is
+expected. For the standards (LegalRuleML, LOMO, RUML, DMN, RuleSpec, Rune and
+the Common Domain Model, Miniscript, Ponens) state the mapping impersonally,
+with exact element names, and do not rank one format against another. For
+the vendor and platform systems (Oracle Intelligent Advisor, OIPA, Socotra,
+spreadsheets, Solidity, Daml, Drools, OpenFisca, L4) write to *you*
+throughout, and show the example as the reader sees it in their own tool.
+
+### Documents in other languages
+
+A document in Portuguese, Spanish, French, Italian or German follows the
+same principles in the idiom of that language, as a careful native writer of
+technical prose would write it. The examples and word lists of this English
+section do not transfer. The names of the language's ideas are those of the
+language's own keywords (`i18n/`), and the terms of the glossary are
+translated once, in the document, and then kept.
+
+### What to look for when revising
+
+Read the page aloud. Then look for: the same noun as the subject of three
+sentences in a row; a run of short sentences that should be one; a
+definition of something this reader knows; the same fact in two sections; a
+number without its unit; a bullet list where a paragraph or a table would say
+it better; a bold label at the start of every bullet; a closing sentence that
+repeats the paragraph; a word that is only there because a list approved it.
+`python3 testing/check_docs.py` reports some of these; it warns, it does not
+rewrite.
+
+### What does not change
+
+Program text, screenshots, link targets, quotations and any heading that
+another document links to stay as they are. The header line of each
+document, in italics under the title, says what kind it is, for whom, and the
+date on which its content was last checked against the software.
 
 ## The documents
 
