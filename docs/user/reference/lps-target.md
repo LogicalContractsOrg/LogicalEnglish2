@@ -30,6 +30,17 @@ the largest number that the target language can count to. You write all four as
 conditions of an ordinary `it must not be true that` sentence; see §3.10 of LPS2's
 `docs/user/reference/le-for-lps.md`.
 
+Five more built-in templates set the planning engine of a document that has a
+goal (`the goal is that …`). You write each as a fact in the knowledge base:
+
+- `the maximum number of planned actions in a cycle is *a number*`
+- `the planning horizon is *a number*`
+- `the planning search is *a search*` (`auto`, `bfs`, `greedy` or `astar`)
+- `the maximum number of planning nodes is *a number*`
+- `the policy after a failed plan is *a policy*` (`replan` or `reactive`)
+
+See §3.8 of the same document.
+
 LPS2's `docs/user/reference/le-for-lps.md`, which an LPS2 server shows at
 `/docs/user/reference/le-for-lps`, describes the language one construct at a time.
 The example programs are in LPS2's `examples/le/`, and LPS2's

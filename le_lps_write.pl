@@ -128,7 +128,9 @@ le_lps_document(KB, Terms, Text, Options) :-
 
 %   p(Settings, Fluents, Events, Actions, PrologEvents, Body, Observations)
 partition_terms(Terms, p(S, F, E, A, PE, Body, Obs)) :-
-	findall(T, ( member(T, Terms), setting_term(T) ), S),
+	findall(T, ( member(T, Terms), setting_term(T) ), S0),
+	planning_settings(Terms, Plan),
+	append(S0, Plan, S),
 	decls(Terms, fluents, F),
 	decls(Terms, events, E),
 	decls(Terms, actions, A),
@@ -144,6 +146,39 @@ setting_term(maxTime(_)).
 setting_term(maxRealTime(_)).
 setting_term(minCycleTime(_)).
 
+%!  planning_settings(+Terms, -Settings) is det.
+%
+%   The options of `:- lps_engine(planning, Options)` as plan(Option) terms,
+%   each of which is written as a fact over a system template
+%   (le_lps:planning_setting/3). A document with a goal gets search(bfs) by
+%   itself, so a directive that says only that needs no sentence; one that
+%   does not say the search means the engine's own default, auto, and the
+%   document has to say so.
+planning_settings(Terms, Settings) :-
+	(   member((:- D), Terms), planning_options(D, Opts0)
+	->  include(planning_option, Opts0, Opts1),
+	    (	Opts1 == [search(bfs)] -> Opts = []
+	    ;	memberchk(search(_), Opts1) -> Opts = Opts1
+	    ;	Opts = [search(auto)|Opts1]
+	    ),
+	    findall(plan(O), member(O, Opts), Settings)
+	;   Settings = []
+	).
+
+planning_options(lps_engine(planning), []).
+planning_options(lps_engine(planning, Opts), Opts) :- is_list(Opts).
+
+planning_option(O) :-
+	compound(O), O =.. [Option, V],
+	le_lps:planning_setting(_, Option, Check),
+	call(le_lps:Check, V).
+
+write_planning_setting(plan(O)) :-
+	O =.. [Option, V],
+	le_lps:planning_setting(F, Option, _),
+	le_writer:sys_sentence(F, [V], S),
+	format('~w.~n', [S]).
+
 body_term(T) :-
 	\+ setting_term(T),
 	functor(T, F, N),
@@ -152,8 +187,9 @@ body_term(T) :-
 
 write_document(KB, p(Settings, F, E, A, PE, Body, Obs)) :-
 	format('the target language is: lps.~n~n'),
-	forall(member(S, Settings), write_setting(S)),
-	( Settings == [] -> true ; nl ),
+	partition([S]>>(S = plan(_)), Settings, Plan, Header),
+	forall(member(S, Header), write_setting(S)),
+	( Header == [] -> true ; nl ),
 	write_section(KB, 'the events are', E),
 	write_section(KB, 'the actions are', A),
 	write_section(KB, 'the prolog events are', PE),
@@ -171,6 +207,8 @@ write_document(KB, p(Settings, F, E, A, PE, Body, Obs)) :-
 	le_writer:kw(kb_open, KBO), le_writer:kw(kb_include, KBI),
 	( nb_current(le_lps_write_kb_name, KBName) -> true ; KBName = lps ),
 	format('~w ~w ~w:~n~n', [KBO, KBName, KBI]),
+	forall(member(S, Plan), write_planning_setting(S)),
+	( Plan == [] -> true ; nl ),
 	forall(member(T, Body1), write_sentence(KB, T)),
 	( Obs == [] -> true ; write_scenario(KB, Obs) ).
 
@@ -1090,11 +1128,12 @@ le_lps_from_internal_(Terms0, Options, LEText, Issues) :-
 	      register_issues(Terms, RegIssues),
 	      multi_kind_issues(Terms, KindIssues),
 	      nested_term_issues(Terms, NestIssues),
+	      article_name_issues(Terms, ArtIssues),
 	      le_lps_document(KB, Terms, Body, [residue(true), kb_name(Name)]),
 	      comment_block(Options, Comment),
 	      atomics_to_string([Comment, Body], LEText),
 	      append([ClashIssues, DrawIssues, DropIssues, RegIssues, KindIssues,
-		      NestIssues, CheckIssues], Issues) ),
+		      NestIssues, ArtIssues, CheckIssues], Issues) ),
 	    catch(le_kbs:le_kb_dispose(KB), _, true)).
 
 atomics_to_string(Parts, S) :-
@@ -1141,27 +1180,26 @@ drawing_term(T) :- nonvar(T), functor(T, F, N), memberchk(F/N, [display/2, displ
 clause_to_timeless(T, l_timeless(H, B)) :- nonvar(T), T = (H :- B), nonvar(H), !.
 clause_to_timeless(T, T).
 
-%   A directive (`:- lps_engine(planning, ...)`) has no Logical English form
-%   at all -- not even a residue comment, because le_lps_document drops it
-%   with the declarations. Saying so is the whole of §I.9.6's discipline: a
-%   converted program that silently stopped planning would be a lie.
+%   The planning engine's settings are written as sentences
+%   (planning_settings/2). A setting those sentences cannot say, and any other
+%   directive, has no Logical English form at all -- not even a residue
+%   comment, because le_lps_document drops it with the declarations. Saying so
+%   is the whole of §I.9.6's discipline: a converted program that silently
+%   ran another way would be a lie.
 dropped_issues(Terms, Issues) :-
 	findall(issue(error, lps_directive_dropped, Msg),
 		( member(T, Terms), T = (:- D), directive_message(D, Msg) ),
 		Issues).
 
-%	A document with a goal asks for the planning engine by itself (the
-%	goal IS that declaration, docs/user/reference/le-for-lps.md §3.8), so
-%	what is lost there is only the engine's settings -- and they are lost,
-%	which is worth a different sentence from a directive nothing carries.
-directive_message(lps_engine(planning, Opts), Msg) :-
-	Opts \== [], !,
+directive_message(D, Msg) :-
+	planning_options(D, Opts), !,
+	exclude(planning_option, Opts, Lost),
+	Lost \== [],
 	format(string(Msg),
-	       "the planning engine's settings ~q have no Logical English form. \c
-		A document with a goal asks for the planning engine by itself, \c
-		but with the engine's own settings, which are not these. Keep \c
+	       "the planning engine's settings ~q have no Logical English form: \c
+		the document is written without them. Keep \c
 		':- lps_engine(planning, ~q).' in a companion .lps file beside \c
-		the document", [Opts, Opts]).
+		the document", [Lost, Opts]).
 directive_message(D, Msg) :-
 	format(string(Msg),
 	       "the directive ':- ~q' has no Logical English form; keep it in a \c
@@ -1338,6 +1376,28 @@ updated_fluents(Terms, Registers) :-
 		  arg(I, Fluent, A), A == Old ),
 		Rs0),
 	sort(Rs0, Registers).
+
+%!	article_name_issues(+Terms, -Issues) is det.
+%
+%	A thing named by an article (the block `a` of a blocks world): in a
+%	sentence the word starts the name of a variable, so the writer puts
+%	it in quotes, and what is read back is the text "a", a different
+%	value. Said out loud, like the nested term below.
+article_name_issues(Terms, Issues) :-
+	findall(F/N-A,
+		( member(T, Terms), lps_literal(T, L), compound(L),
+		  arg(_, L, A), atom(A), le_i18n:class_member(article, A),
+		  functor(L, F, N) ),
+		Bad0),
+	sort(Bad0, Bad),
+	findall(issue(error, lps_article_name, M),
+		( member(F/N-A, Bad),
+		  format(string(M),
+			 "~w/~w has something named '~w' in one of its places. \c
+			  In a Logical English sentence that word is an article, \c
+			  so the name is written as the text \"~w\" instead, which \c
+			  is a different value. Rename it in the program", [F, N, A, A]) ),
+		Issues).
 
 %!	nested_term_issues(+Terms, -Issues) is det.
 %

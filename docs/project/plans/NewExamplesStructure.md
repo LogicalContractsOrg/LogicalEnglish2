@@ -176,7 +176,7 @@ In both cases, also flip the rows in `lpsPlus/migration/le2_paths.pl`
    - LE2 main tree: `alice_propositional`, `ecommerce`, `enclosure`,
      `inequality`, `propositional`, `sum_*`, `unknowns_in_*`, `royal_family.md`,
      all of `short/`, most of `tax/`, `rkBook/` (except `amazing_animals`).
-   - LPS2: `agent/approval_ide.lps`, `minecraft/hungry.lps`.
+   - LPS2: `agent/approval_ide.lps`, `minecraft/hungry.le`.
    - They are not wrong, but nothing says what they teach.
 8. **LPS2's listing is a fixed table read one level deep.** A new subfolder
    needs a row, and the migration clause assumes exactly two levels.

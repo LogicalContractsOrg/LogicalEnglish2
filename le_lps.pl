@@ -800,7 +800,7 @@ emit_terms(KB, Entries, Issues) :-
 emit_family(KB, Es, []) :- settings(KB, Es).
 emit_family(KB, Es, []) :- declarations(KB, Es).
 emit_family(KB, Es, Is) :- defaults_declaration(KB, Es, Is).
-emit_family(KB, Es, []) :- planning_directive(KB, Es).
+emit_family(KB, Es, Is) :- planning_directive(KB, Es, Is).
 emit_family(KB, Es, Is) :- initial_states(KB, Es, Is).
 emit_family(KB, Es, Is) :- observations(KB, Es, Is).
 emit_family(KB, Es, Is) :- timeless(KB, Es, Is).
@@ -1034,10 +1034,75 @@ lps_functor(KB, F0/N, F) :-
 	;   F = F0
 	).
 
-%   A goal is the declaration that this is a planning problem (§3.8).
-planning_directive(KB, [e((:- lps_engine(planning, [search(bfs)])), none)]) :-
-	item(KB, goal, _, _), !.
-planning_directive(_, []).
+%   A goal is the declaration that this is a planning problem (§3.8). The
+%   planning engine's settings are facts over five system templates
+%   (i18n/system_templates.csv, planning_setting/3 below), written anywhere in
+%   the knowledge base:
+%
+%       the maximum number of planned actions in a cycle is 1.
+%       the planning horizon is 14.
+%       the planning search is auto.
+%
+%   They become the options of the one `:- lps_engine(planning, Options)`
+%   directive, in the order written. A document that does not say the search
+%   gets search(bfs), as every document with a goal did before these
+%   sentences existed.
+planning_directive(KB, Es, Is) :-
+	findall(O-I, planning_setting_entry(KB, O, I), Pairs),
+	pairs_keys_values(Pairs, OLs, ILs),
+	append(OLs, Stated), append(ILs, Is0),
+	(   item(KB, goal, _, _)
+	->  (   memberchk(search(_), Stated)
+	    ->	Opts = Stated
+	    ;	Opts = [search(bfs)|Stated]
+	    ),
+	    Es = [e((:- lps_engine(planning, Opts)), none)],
+	    Is = Is0
+	;   Es = [],
+	    (	planning_setting_fact(KB, _, _, Start)
+	    ->	le_i18n:le_msg(lps_planning_setting_no_goal, [], Desc),
+		Is = [le_lps_issue(warning, lps_planning_setting_no_goal, Desc, Start, 0)|Is0]
+	    ;	Is = Is0
+	    )
+	).
+
+planning_setting_entry(KB, Opts, Issues) :-
+	planning_setting_fact(KB, Functor, Value, Start),
+	planning_setting(Functor, Option, Check),
+	(   nonvar(Value), call(Check, Value)
+	->  Opt =.. [Option, Value], Opts = [Opt], Issues = []
+	;   Opts = [],
+	    planning_setting_values(Functor, Allowed),
+	    le_i18n:le_msg(lps_planning_setting_value, [value-Value, allowed-Allowed], Desc),
+	    Issues = [le_lps_issue(error, lps_planning_setting_value, Desc, Start, 0)]
+	).
+
+%   A fact, not a rule: a setting is read before the program runs.
+planning_setting_fact(KB, Functor, Value, Start) :-
+	current_predicate(KB:le_source_info/4),
+	KB:le_source_info(Ref, Start, _, _),
+	catch(clause(KB:Head, true, Ref), _, fail),
+	callable(Head), Head =.. [Functor, Value],
+	planning_setting(Functor, _, _).
+
+%!  planning_setting(?Functor, ?Option, ?Check) is nondet.
+%
+%   The system template's functor, the option of lps2's planning engine it
+%   states (lps2's docs/user/reference/lps.md, "The planning engine"), and the
+%   test of a value.
+planning_setting(le_plan_concurrency, max_concurrency, positive_integer).
+planning_setting(le_plan_horizon,     horizon,         positive_integer).
+planning_setting(le_plan_nodes,       nodes,           positive_integer).
+planning_setting(le_plan_search,      search,          plan_search).
+planning_setting(le_plan_failure,     on_plan_failure, plan_failure).
+
+positive_integer(N) :- integer(N), N > 0.
+plan_search(S)  :- memberchk(S, [auto, bfs, greedy, astar]).
+plan_failure(P) :- memberchk(P, [replan, reactive]).
+
+planning_setting_values(le_plan_search,  'auto, bfs, greedy, astar') :- !.
+planning_setting_values(le_plan_failure, 'replan, reactive') :- !.
+planning_setting_values(_, '1, 2, 3, ...').
 
 initial_states(KB, Es, Is) :-
 	findall(E-I,
@@ -1155,6 +1220,7 @@ timeless_head(KB, Head) :-
 	functor(Head, F, N),
 	\+ le_kbs:is_system_predicate(F/N),
 	\+ lps_role(KB, Head, _),
+	\+ ( N =:= 1, planning_setting(F, _, _) ),
 	F \== lps_observe.
 
 %   The body of a timeless rule: LE's and/or tree, flattened, with its le_at

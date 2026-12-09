@@ -147,11 +147,31 @@ test(drawing_rules_are_left_out) :-
     assertion(issue_of(Issues, lps_drawing_rules)),
     assertion(\+ sub_string(Text, _, _, _, "display")).
 
-%   The planning engine's settings are lost, and a converted program that had
-%   quietly stopped planning the same way would be worse than one that refused.
-test(the_planning_settings_are_reported) :-
+%   The planning engine's settings are written as sentences over the system
+%   templates, and the document read back asks for the same engine.
+test(the_planning_settings_are_sentences) :-
     Terms = [ fluents([at(_)]), achieve([at(home)]),
-              (:- lps_engine(planning, [search(auto), horizon(10)])) ],
+              (:- lps_engine(planning, [search(auto), horizon(10), max_concurrency(1)])) ],
+    le_lps_write:le_lps_from_internal(Terms, [kb(p)], Text, Issues),
+    assertion(\+ issue_of(Issues, lps_directive_dropped)),
+    assertion(sub_string(Text, _, _, _, "the planning search is auto.")),
+    assertion(sub_string(Text, _, _, _, "the planning horizon is 10.")),
+    assertion(sub_string(Text, _, _, _, "the maximum number of planned actions in a cycle is 1.")),
+    le_lps:le_lps_text(Text, Internal, _, _),
+    assertion(sub_string(Internal, _, _, _,
+                         "lps_engine(planning,[search(auto),horizon(10),max_concurrency(1)])")).
+
+%   A directive that does not say the search means the engine's own default,
+%   which is not the default of a document with a goal: the document says it.
+test(a_directive_without_a_search_says_auto) :-
+    Terms = [ fluents([at(_)]), achieve([at(home)]), (:- lps_engine(planning, [horizon(10)])) ],
+    le_lps_write:le_lps_from_internal(Terms, [kb(p)], Text, _),
+    assertion(sub_string(Text, _, _, _, "the planning search is auto.")).
+
+%   A setting with no sentence is still said out loud.
+test(an_unknown_planning_setting_is_reported) :-
+    Terms = [ fluents([at(_)]), achieve([at(home)]),
+              (:- lps_engine(planning, [search(auto), weight(2)])) ],
     le_lps_write:le_lps_from_internal(Terms, [kb(p)], _, Issues),
     assertion(issue_of(Issues, lps_directive_dropped)).
 
