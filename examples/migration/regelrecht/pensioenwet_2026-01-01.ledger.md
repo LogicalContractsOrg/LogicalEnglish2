@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 31 |
+| encoded | 34 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 31 |
+| **total** | 34 |
 
 Fidelity: **14 of 14** source test expectation(s) reproduced (100%).
 
@@ -31,6 +31,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:pensioenwet#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:pensioenwet#franchise | input | encoded | input -> a fact the scenario states | rs_franchise |  |
 | rr:pensioenwet#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
+| rr:pensioenwet#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:pensioenwet#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:pensioenwet#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:pensioenwet#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:pensioenwet#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:pensioenwet#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |

@@ -19,11 +19,11 @@ the knowledge base rr_algemene_nabestaandenwet includes these resources:
 the templates are:
     the calculation date is *a date*; scenario element.
     the adres is *a text*; scenario element.
-    the adres huisnummer is *a number*; scenario element.
-    the adres postcode is *a number*; scenario element.
-    the adres straat is *a number*; scenario element.
+    the adres huisnummer is *a text*; scenario element.
+    the adres postcode is *a text*; scenario element.
+    the adres straat is *a text*; scenario element.
     the adres type is *a text*; scenario element.
-    the adres woonplaats is *a number*; scenario element.
+    the adres woonplaats is *a text*; scenario element.
     the ao percentage is *a number*; scenario element.
     the beleggingen is *a number*; scenario element.
     the bsn is *a text*; scenario element.
@@ -31,6 +31,9 @@ the templates are:
     the eigen woning is *a number*; scenario element.
     the geboortedatum is *a date*; scenario element.
     the rule heeft kinderen onder 12 holds; scenario element.
+    *a kinderen_gegevens_item* is in kinderen gegevens; scenario element.
+    *a medebewoners_item* is in medebewoners; scenario element.
+    the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date*; scenario element.
     the land verblijf is *a text*; scenario element.
     the levensverwachting 65 is *a number*; scenario element.
     the loon uit dienstbetrekking is *a number*; scenario element.
@@ -108,7 +111,7 @@ the vrijlating maandelijks is a number N if
 
 % RESIDUE r1 BEGIN: rr:algemene_nabestaandenwet#heeft_kind_onder_18
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_over_what_is_not_a_list_input_untranslated,[num(0)]).
 % Conclude: the rule heeft kind onder 18 holds.
 %   RuleSpec:
 %   | dtype: Judgment
@@ -117,7 +120,7 @@ the vrijlating maandelijks is a number N if
 %   | source: algemene_nabestaandenwet, article 14
 %   | versions:
 %   | - effective_from: 2026-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r1 END
 
@@ -184,6 +187,9 @@ the referentiedatum is a date if
 
 scenario Nabestaande_met_kind_onder_18_jaar_zonder_inkomen is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 1:
     the calculation date is 2026-07-01.
+    kinderen_gegevens_item_1 is a kinderen_gegevens_item.
+    kinderen_gegevens_item_1 is in kinderen gegevens.
+    the kinderen gegevens geboortedatum of kinderen_gegevens_item_1 is 2020-01-01.
     the ao percentage is 0.
     the beleggingen is 0.
     the bsn is 999300001.
@@ -271,6 +277,9 @@ scenario Nabestaande_met_arbeidsongeschiktheid_45__of_meer is, as stated in "sou
 
 scenario Nabestaande_met_inkomen_boven_vrijlating is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 3:
     the calculation date is 2026-07-01.
+    kinderen_gegevens_item_1 is a kinderen_gegevens_item.
+    kinderen_gegevens_item_1 is in kinderen gegevens.
+    the kinderen gegevens geboortedatum of kinderen_gegevens_item_1 is 2015-06-01.
     the ao percentage is 0.
     the beleggingen is 0.
     the bsn is 300000003.

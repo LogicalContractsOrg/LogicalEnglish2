@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 55 |
+| encoded | 58 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 55 |
+| **total** | 58 |
 
 Fidelity: **1 of 1** source test expectation(s) reproduced (100%).
 
@@ -35,6 +35,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgverzekeringswet/bijdrage#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:zorgverzekeringswet/bijdrage#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
 | rr:zorgverzekeringswet/bijdrage#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
+| rr:zorgverzekeringswet/bijdrage#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:zorgverzekeringswet/bijdrage#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:zorgverzekeringswet/bijdrage#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:zorgverzekeringswet/bijdrage#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:zorgverzekeringswet/bijdrage#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:zorgverzekeringswet/bijdrage#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |

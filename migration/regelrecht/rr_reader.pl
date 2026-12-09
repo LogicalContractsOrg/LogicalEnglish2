@@ -18,7 +18,7 @@
         op(Op, Args)           arithmetic, logic, comparison, list operations
         cmp(Op, Subject, Value) a comparison written with subject/value
         if(Cases, Default)     Cases = [When-Then]
-        foreach(Over, As, Body, Combine)
+        foreach(Over, As, Body, Combine)   Body = filtered(Filter, B) when it has a filter
         date_diff(From, To, Unit), date_op(Op, Dict)
         other(Op, Dict)        an operation the reader keeps whole (residue)
 
@@ -127,7 +127,10 @@ op_expr(Op, D, cmp(Op, S, V)) :-
 op_expr('FOREACH', D, foreach(Over, As, Body, Combine)) :- !,
     ( get_dict(collection, D, C0) -> expr(C0, Over) ; get_dict(over, D, C0) -> expr(C0, Over) ; Over = lit(null) ),
     ( get_dict(as, D, As) -> true ; As = item ),
-    ( get_dict(value, D, B0) -> expr(B0, Body) ; get_dict(body, D, B0) -> expr(B0, Body) ; Body = lit(null) ),
+    ( get_dict(value, D, B0) -> expr(B0, Body0) ; get_dict(body, D, B0) -> expr(B0, Body0) ; Body0 = lit(null) ),
+    (   get_dict(filter, D, F0) -> expr(F0, Fl), Body = filtered(Fl, Body0)     % only the members the filter keeps
+    ;   Body = Body0
+    ),
     ( get_dict(combine, D, Combine) -> true ; Combine = none ).
 op_expr('DATE_DIFF', D, date_diff(F, T, U)) :- !,
     ( get_dict(from, D, F0) -> expr(F0, F) ; F = lit(null) ),
@@ -182,5 +185,6 @@ sub_op(if(Cs, D), Op) :- ( Op = 'IF' ; member(W-T, Cs), ( sub_op(W, Op) ; sub_op
 sub_op(op(O, Es), Op) :- ( Op = O ; member(E, Es), sub_op(E, Op) ).
 sub_op(cmp(O, S, V), Op) :- ( Op = O ; sub_op(S, Op) ; sub_op(V, Op) ).
 sub_op(foreach(O, _, B, _), Op) :- ( Op = 'FOREACH' ; sub_op(O, Op) ; sub_op(B, Op) ).
+sub_op(filtered(F, B), Op) :- ( sub_op(F, Op) ; sub_op(B, Op) ).
 sub_op(date_diff(F, T, _), Op) :- ( Op = 'DATE_DIFF' ; sub_op(F, Op) ; sub_op(T, Op) ).
 sub_op(other(O, _), Op) :- O \== dict, atom_concat('kept:', O, Op).

@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":26,"residue":6},
+  "counts": {"approximated":0,"encoded":39,"residue":2},
   "entries": [
     {
       "element":"rr:wet_brp#adres",
@@ -114,6 +114,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:wet_brp#kind_max_leeftijd_combinatiekorting",
+      "in_program":"rs_kind_max_leeftijd_combinatiekorting",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:wet_brp#geboortedatum",
       "in_program":"rs_geboortedatum",
       "kind":"derived",
@@ -213,9 +221,9 @@
       "element":"rr:wet_brp#huishoudgrootte",
       "in_program":"rs_huishoudgrootte",
       "kind":"derived",
-      "mapping":"residue block r3 with the rule's YAML",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp#postadres",
@@ -237,25 +245,89 @@
       "element":"rr:wet_brp#huishoudleden",
       "in_program":"rs_huishoudleden",
       "kind":"derived",
-      "mapping":"residue block r4 with the rule's YAML",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp#kinderen",
       "in_program":"rs_kinderen",
       "kind":"derived",
-      "mapping":"residue block r5 with the rule's YAML",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp#heeft_kinderen_onder_12",
       "in_program":"rs_heeft_kinderen_onder_12",
       "kind":"derived",
-      "mapping":"residue block r6 with the rule's YAML",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_brp#is_in_kinderen_gegevens",
+      "in_program":"rs_is_in_kinderen_gegevens",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_brp#is_in_medebewoners",
+      "in_program":"rs_is_in_medebewoners",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_brp#kinderen_gegevens_geboortedatum",
+      "in_program":"rs_kinderen_gegevens_geboortedatum",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_brp#is_in_kinderen_gegevens_0",
+      "in_program":"rs_is_in_kinderen_gegevens_0",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input medebewoners_item",
+      "in_program":"rs_medebewoners_item",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input medebewoners",
+      "in_program":"rs_medebewoners",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input kinderen_gegevens_item",
+      "in_program":"rs_kinderen_gegevens_item",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input kinderen_gegevens",
+      "in_program":"rs_kinderen_gegevens",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
   "fidelity":null,

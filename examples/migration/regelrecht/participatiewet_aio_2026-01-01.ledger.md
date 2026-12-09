@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 61 |
+| encoded | 65 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 61 |
+| **total** | 65 |
 
 Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
 
@@ -35,6 +35,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:participatiewet/aio#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
 | rr:participatiewet/aio#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
+| rr:participatiewet/aio#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | rs_is_in_dienstverbandperiodes |  |
+| rr:participatiewet/aio#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:participatiewet/aio#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:participatiewet/aio#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:participatiewet/aio#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:participatiewet/aio#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:participatiewet/aio#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |

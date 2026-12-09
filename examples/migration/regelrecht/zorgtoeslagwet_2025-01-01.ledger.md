@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 68 |
+| encoded | 71 |
 | approximated | 0 |
 | residue | 1 |
-| **total** | 69 |
+| **total** | 72 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -37,7 +37,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
 | rr:zorgtoeslagwet#inrichting_type | input | encoded | input -> a fact the scenario states | rs_inrichting_type |  |
 | rr:zorgtoeslagwet#is_gedetineerd | input | encoded | input -> a fact the scenario states | rs_is_gedetineerd |  |
+| rr:zorgtoeslagwet#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:zorgtoeslagwet#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
 | rr:zorgtoeslagwet#is_verzekerde | input | encoded | input -> a fact the scenario states | rs_is_verzekerde |  |
+| rr:zorgtoeslagwet#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:zorgtoeslagwet#land_van_verblijf | input | encoded | input -> a fact the scenario states | rs_land_van_verblijf |  |
 | rr:zorgtoeslagwet#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:zorgtoeslagwet#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |

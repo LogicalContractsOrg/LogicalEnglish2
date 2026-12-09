@@ -57,8 +57,8 @@
 :- use_module('../rulespec/rulespec_reader').
 :- use_module('../rulespec/rulespec_twin').
 
-:- dynamic lib_/2.                     % lib_(File, Info): a cited law, lowered on its own
-:- thread_local dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
+:- dynamic lib_/2, upload_law_/3, missing_law_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
+:- thread_local extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
 
 %   The state of one lowering, over the law and the laws it cites:
 %     gname_(Law, Name, Global)  a name of Law (a parameter, a data input, a
@@ -98,10 +98,15 @@ cited_of(F, VF, RF) :-
     member(article(_, _, MR), Arts), MR \== none, member(I, MR.inputs), get_dict(source, I, S), is_dict(S),
     get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0), cited_file(R, VF, RF).
 
+%   A law it reads: among the files of an upload first (the version in
+%   force at Date, or the latest), then in the pinned corpus. A law found in
+%   neither: what the law reads from it is an input (missing_law_/1).
 cited_file(R, Date, F) :-
-    (   corpus_law_file(R, Date, F) -> true
-    ;   corpus_law_file(R, "9999-12-31", F) -> true
-    ;   format(string(M), "a cited law that is not in the corpus (~w)", [R]), throw(rr_twin_refused(M))
+    (   findall(VF-F0, ( upload_law_(R, VF, F0), VF @=< Date ), C1), C1 \== [] -> max_member(_-F, C1)
+    ;   findall(VF-F0, upload_law_(R, VF, F0), C2), C2 \== [] -> max_member(_-F, C2)
+    ;   catch(corpus_law_file(R, Date, F), _, fail) -> true
+    ;   catch(corpus_law_file(R, "9999-12-31", F), _, fail) -> true
+    ;   ( missing_law_(R) -> true ; assertz(missing_law_(R)) ), fail
     ).
 
 %   ensure_lib(+File): the law of File lowered on its own (once).
@@ -129,9 +134,12 @@ snapshot(F, Id, Module, Tests, lib(LawId, VF, Names, Types, Tris, Fields, Inputs
     findall(N-G-K, ( gname_(LawId, N, G), kind_(G, K) ), Names),
     findall(G-T, ( member(_-G-_, Names), dtype_(G, T) ), Types0),
     findall(R, ( member(R, Module.rules), get_dict(kind, R, input) ), InRs),
-    findall(G-T, ( member(R, InRs), get_dict(name, R, G0), atom_string(G, G0), get_dict(dtype, R, T) ), Inputs),
-    append(Types0, Inputs, Types),
-    findall(G, tri_(G), Tris0), findall(pres(G), presence_(G), Pres), append(Tris0, Pres, Tris),
+    findall(G-R, ( member(R, InRs), get_dict(name, R, G0), atom_string(G, G0) ), Inputs),       % (whole: an entity too)
+    findall(G-T, ( member(G-R, Inputs), get_dict(dtype, R, T) ), ITypes),
+    append(Types0, ITypes, Types),
+    findall(G, tri_(G), Tris0), findall(pres(G), presence_(G), Pres),
+    findall(list(G, E, M), list_ent_(G, E, M), Lists), findall(item(E, Fd, FG, T), item_field_(E, Fd, FG, T), Items),
+    append([Tris0, Pres, Lists, Items], Tris),
     findall(G-BF-T, field_input_(G, BF, T), Fields).
 
 lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
@@ -144,6 +152,8 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     retractall(tri_(_)), retractall(list_def_(_, _, _)), retractall(input_of_(_, _)), retractall(module_name_(_)), retractall(overr_(_, _)), retractall(cited_file_(_)), retractall(field_input_(_, _, _)), retractall(presence_(_)),
     retractall(bridge_(_, _, _)), retractall(strip_(_)), retractall(include_(_)),
     retractall(dep_(_, _)), retractall(residue_out_(_)),
+    retractall(extra_rule_(_)), retractall(list_ent_(_, _, _)), retractall(item_field_(_, _, _, _)),
+    nb_setval(rr_item, none),
     findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs),
     (   AMRs == [] -> throw(rr_twin_refused("no article has machine_readable")) ; true ),
     %  the laws it reads, as their own lowerings named them
@@ -174,20 +184,25 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     sort(Read, ReadSet),
     findall(G-_{name: G, kind: input, dtype: T}, ( member(G, ReadSet), kind_(G, cited(K)), K \== input, dtype_(G, T),
                                                    assertz(strip_(G)) ), CRs),
-    findall(G-_{name: G, kind: input, dtype: T}, ( member(RF, RFs), lib_(RF, lib(_, _, _, _, _, _, Ins-_-_, _, _, _)),
-                                                   member(G-T, Ins), \+ memberchk(G, Bridged) ), LRs),
+    findall(G-R, ( member(RF, RFs), lib_(RF, lib(_, _, _, _, _, _, Ins-_-_, _, _, _)),
+                   member(G-R, Ins), \+ memberchk(G, Bridged) ), LRs),
     append([IRs0, FRs, CRs, LRs], IRs1),
     sort(1, @<, IRs1, IRs), pairs_values(IRs, Inputs),
     findall(R, ( member(A-MR, AMRs), member(N0-V0, MR.definitions),
                  atom_string(N, N0), ( is_dict(V0), get_dict(value, V0, V) -> true ; V = V0 ), \+ is_list(V),
                  gname_(LawId, N, G), memberchk(G, Read), formula(lit(V), F), def_dtype(V, T),
                  rule_dict(G, T, A, LawId, VF, F, R) ), Defs),
-    append([Inputs, Defs, Derived, Bridges], Rules),
+    findall(R, extra_rule_(R), Extra),                % the members of lists (FOREACH)
+    findall(N, ( member(R, Extra), get_dict(name, R, N) ), ENs),
+    exclude(named_in(ENs), Inputs, Inputs1),          % (theirs: with the entity)
+    append([Inputs1, Defs, Derived, Bridges, Extra], Rules),
     forall(( member(R, Rules), get_dict(name, R, RN) ), assertz(module_name_(RN))),
     Module = _{format: "rulespec/v1",
                module: _{title: Title, summary: "A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl); the laws it reads are twins of their own, which it includes."},
                rules: Rules},
     law_tests(LawFile, LawId, [LawId], Id, Cases, LeftOut).
+
+named_in(Ns, R) :- get_dict(name, R, N), memberchk(N, Ns).
 
 %   cited_names(+File, +Direct): the names of a cited law's own lowering, and
 %   those of the laws it includes in turn (one program, after the include); a
@@ -203,6 +218,8 @@ cited_names(RF, Direct) :-
         forall(member(N-G-K, Names), cited_name(R, N, G, K)),
         forall(member(G-T, Types), ( dtype_(G, _) -> true ; assertz(dtype_(G, T)) )),
         forall(member(X, Tris), ( X = pres(G) -> ( presence_(G) -> true ; assertz(presence_(G)) )
+                                 ; X = list(G, E, M) -> ( list_ent_(G, E, M) -> true ; assertz(list_ent_(G, E, M)) )
+                                 ; X = item(E, F, FG, T) -> ( item_field_(E, F, FG, _) -> true ; assertz(item_field_(E, F, FG, T)) )
                                  ; tri_(X) -> true ; assertz(tri_(X)) )),
         forall(member(G-BF-T, Fields), ( field_input_(G, _, _) -> true ; assertz(field_input_(G, BF, T)) )),
         forall(member(G-Rs, Deps), assertz(dep_(G, Rs))),
@@ -331,7 +348,9 @@ law_aliases(law(L, _, _, AMRs)) :-
 
 input_alias(L, I, S) :-
     get_dict(name, I, N0), atom_string(N, N0),
-    (   get_dict(regulation, S, R0), R0 \== null
+    (   get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0), missing_law_(R)
+    ->  input_name(L, I)                         % a law not at hand: what it gives is an input
+    ;   get_dict(regulation, S, R0), R0 \== null
     ->  atom_string(R, R0), get_dict(output, S, O0), atom_string(O, O0),
         (   gname_(R, O, G) -> set_alias(L, N, G)
         ;   format(string(M), "~w reads ~w, which ~w does not compute", [L, O, R]), throw(rr_twin_refused(M))
@@ -412,8 +431,10 @@ residue_formula(Why0, F) :-
     format(string(Why), "~w", [Why0]),
     (   sub_string(Why, B, _, _, "the operation "), B1 is B + 14, sub_string(Why, B1, _, 0, Op0)
     ->  true ; Op0 = "expression" ),
-    string_lower(Op0, Op1), split_string(Op1, "", " .", [Op2]),
-    atomic_list_concat(Ws, ' ', Op2), atomic_list_concat(Ws, '_', Op),
+    string_lower(Op0, Op1), string_codes(Op1, Cs0),
+    maplist([C0, C]>>( code_type(C0, alnum) -> C = C0 ; C = 0'_ ), Cs0, Cs1),
+    atom_codes(Op3, Cs1), atomic_list_concat(Ws0, '_', Op3), exclude(==(''), Ws0, Ws),
+    atomic_list_concat(Ws, '_', Op),
     format(string(F), "regelrecht_~w_untranslated(0)", [Op]).
 
 rule_dict(N, T, A, LawId, VF, F, R) :-
@@ -458,6 +479,10 @@ f(op('AND', Es), T) :- !, exclude(redundant_presence(Es), Es, Es1),
     ( Es1 == [] -> T = true ; maplist(f, Es1, Ts), atomic_list_concat(Ts, ' and ', J), format(atom(T), "(~w)", [J]) ).
 f(op('OR', Es), T) :- !, maplist(f, Es, Ts), atomic_list_concat(Ts, ' or ', J), format(atom(T), "(~w)", [J]).
 f(op('NOT', [E]), T) :- !, f(E, T0), format(atom(T), "(not ~w)", [T0]).
+f(op('ADD', Es), T) :- member(lit(V), Es), \+ number(V), V \== null, !,   % texts joined
+    b_getval(rr_field_type, FT0), b_setval(rr_field_type, "Text"),
+    maplist(f, Es, Ts), b_setval(rr_field_type, FT0),
+    atomic_list_concat(Ts, ', ', J), format(atom(T), "concat(~w)", [J]).
 f(op(Op, Es), T) :- arith(Op, O), !,
     b_getval(rr_field_type, FT0), b_setval(rr_field_type, "Decimal"),     % (a field in arithmetic: a number)
     maplist(f, Es, Ts), b_setval(rr_field_type, FT0),
@@ -472,9 +497,36 @@ f(date_diff(F0, T0, U), T) :- !,
     ;   format(string(M), "a difference of dates in ~w", [U]), throw(rr_twin_unsupported(M))
     ).
 f(op('ROUND', [E]), T) :- !, f(E, TE), format(atom(T), "round(~w)", [TE]).
+%   FOREACH over a list input: its members are individuals of a type of
+%   their own (`kinderen_gegevens_item`), each a member by a yes-or-no input
+%   (`is_in_kinderen_gegevens`), its fields inputs of that type; the
+%   filter a yes-or-no of the type; a count or a sum is the twin builder's
+%   count_over or sum_over, OR "at least one", AND "none that fails". The
+%   list of the members' values (no combine) is not lowered.
+f(foreach(ref(L0), As0, Body0, Combine0), T) :- !,
+    list_entity(L0, G, Ent, Member),
+    ( Body0 = filtered(Fl, Body) -> true ; Fl = none, Body = Body0 ),
+    format(atom(Combine), "~w", [Combine0]),
+    atom_string(As, As0),
+    b_getval(rr_item, Saved), b_setval(rr_item, item(As, G, Ent)),
+    (   Combine == 'ADD', Body == lit(1)
+    ->  member_pred(Ent, Member, Fl, none, P), format(atom(T), "count_over(~w, ~w)", [Ent, P])
+    ;   Combine == 'ADD'
+    ->  member_pred(Ent, Member, Fl, none, P),
+        b_setval(rr_field_type, "Decimal"), f(Body, TB),
+        format(atom(T), "sum_over(~w, ~w, ~w)", [Ent, P, TB])
+    ;   Combine == 'OR'
+    ->  member_pred(Ent, Member, Fl, Body, P), format(atom(T), "(count_over(~w, ~w) > 0)", [Ent, P])
+    ;   Combine == 'AND'
+    ->  member_pred(Ent, Member, Fl, op('NOT', [Body]), P), format(atom(T), "(count_over(~w, ~w) == 0)", [Ent, P])
+    ;   b_setval(rr_item, Saved), throw(rr_twin_unsupported("the operation foreach (a list of the members' values)"))
+    ),
+    b_setval(rr_item, Saved).
+f(foreach(_, _, _, _), _) :- !, throw(rr_twin_unsupported("the operation foreach (over what is not a list input)")).
 f(other('AGE', D), T) :- !,                         % whole years from the date of birth
     get_dict(date_of_birth, D, B0), get_dict(reference_date, D, R0),
-    rr_reader:expr(B0, B), rr_reader:expr(R0, R), f(B, TB), f(R, TR),
+    rr_reader:expr(B0, B), rr_reader:expr(R0, R),
+    b_setval(rr_field_type, "Date"), f(B, TB), f(R, TR),
     format(atom(T), "whole_years(~w, ~w)", [TB, TR]).
 f(other('DATE_ADD', D), T) :- !,                    % months or years after a date
     get_dict(date, D, D0), rr_reader:expr(D0, DE), f(DE, TD),
@@ -491,6 +543,36 @@ f(E, _) :-
 
 redundant_presence(Es, op('NOT', [cmp('EQUALS', ref(N), lit(null))])) :-
     member(E, Es), E \= op('NOT', [cmp('EQUALS', _, lit(null))]), sub_term(ref(N1), E), N1 == N, !.
+
+%   list_entity(+Name, -G, -Ent, -Member): the list input Name, the type of
+%   its members and the yes-or-no input that says one is in it.
+list_entity(L0, G, Ent, Member) :-
+    atom_string(L, L0), b_getval(rr_law, Law),
+    (   resolve(Law, L, G), kind_(G, K), memberchk(K, [input, cited(input)]) -> true
+    ;   throw(rr_twin_unsupported("the operation foreach (over what is not a list input)"))
+    ),
+    format(atom(Ent), "~w_item", [G]), format(atom(Member), "is_in_~w", [G]),
+    (   list_ent_(G, Ent, Member) -> true
+    ;   assertz(list_ent_(G, Ent, Member)),
+        retractall(dtype_(G, bad(_))),                % (no input of its own: its members are)
+        assertz(extra_rule_(_{name: Member, kind: input, dtype: "Judgment", entity: Ent}))
+    ).
+
+%   member_pred(+Ent, +Member, +Filter, +Test, -Pred): a yes-or-no of the
+%   members: in the list, kept by the filter and passing the test; the
+%   membership alone when there is neither.
+member_pred(_, Member, none, none, Member) :- !.
+member_pred(Ent, Member, Fl, Test, P) :-
+    flag(rr_member_pred, K, K + 1),
+    format(atom(P), "~w_~w", [Member, K]),
+    b_getval(rr_field_type, FT0), b_setval(rr_field_type, none),
+    ( Fl == none -> TF = true ; f(Fl, TF) ),
+    ( Test == none -> TT = true ; f(Test, TT) ),
+    b_setval(rr_field_type, FT0),
+    format(string(F), "(~w and ~w and ~w)", [Member, TF, TT]),
+    b_getval(rr_law, Law),
+    assertz(extra_rule_(_{name: P, kind: derived, dtype: "Judgment", entity: Ent, source: Law,
+                         versions: [_{effective_from: "1900-01-01", formula: F}]})).
 
 eq_text(TS, V, X) :- f(V, TV), format(atom(X), "~w == ~w", [TS, TV]).
 
@@ -511,6 +593,19 @@ lit_text(V, T) :-
 date_like(S) :- string_length(S, 10), sub_string(S, 4, 1, _, "-"), sub_string(S, 7, 1, _, "-"),
     split_string(S, "-", "", [Y, M, D]), maplist([X]>>number_string(_, X), [Y, M, D]).
 
+ref_name(N0, T) :-                                                  % a field of a list's member
+    atom_string(N, N0), nb_current(rr_item, item(As, G, Ent)),
+    sub_atom(N, B, 1, A, '.'), sub_atom(N, 0, B, _, As), !,
+    sub_atom(N, _, A, 0, Field), downcase_atom(Field, F),
+    format(atom(T), "~w_~w", [G, F]),
+    (   item_field_(Ent, F, T, _) -> true
+    ;   ( nb_current(rr_field_type, FT), FT \== none -> true ; FT = "Text" ),
+        assertz(item_field_(Ent, F, T, FT)),
+        assertz(extra_rule_(_{name: T, kind: input, dtype: FT, entity: Ent}))
+    ).
+ref_name(N0, _) :-
+    atom_string(N, N0), nb_current(rr_item, item(As, _, _)), atom_string(As, N), !,
+    throw(rr_twin_unsupported("the operation foreach (a member read whole)")).
 ref_name(N0, T) :-
     atom_string(N, N0), sub_atom(N, B, 1, A, '.'), !,                 % a field of a record
     sub_atom(N, 0, B, _, Base), sub_atom(N, _, A, 0, Field),
@@ -607,7 +702,13 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
                    ( json_cell(V10) -> presence_(G), V1 = "present" ; V1 = V10 ),
                    ( tri_(G) -> ( V1 == true -> V = "yes" ; V1 == false -> V = "no" ; V = V1 ) ; V = V1 ),
                    format(atom(K), "~w#input.~w", [Id, G]) ), Ins0),
-    sort(1, @<, Ins0, Ins),
+    findall(K-Items, ( member(P-V0, All), json_cell(V0), atom_string(PA, P),
+                       declared_list(PA, G, Ent, Member),
+                       catch(atom_json_dict(V0, JL, []), _, fail), is_list(JL),
+                       format(atom(K), "~w#individuals.~w", [Id, Ent]),
+                       maplist(member_record(Id, Ent, Member), JL, Items) ), Lists),
+    append(Ins0, Lists, Ins1),
+    sort(1, @<, Ins1, Ins),
     expects(Steps, LawId, Id, Outs0, Left),
     Outs0 \== [],
     sort(1, @<, Outs0, Outs),
@@ -628,6 +729,15 @@ taint_fix(S0, Deps, S) :-
     findall(G, ( member(G-Rs, Deps), \+ ord_memberchk(G, S0), member(R, Rs), ord_memberchk(R, S0) ), New0),
     sort(New0, New),
     (   New == [] -> S = S0 ; ord_union(S0, New, S1), taint_fix(S1, Deps, S) ).
+
+declared_list(P, G, Ent, Member) :- ( gname_(_, P, G) -> true ; G = P ), list_ent_(G, Ent, Member), !.
+
+member_record(Id, Ent, Member, Item, Rec) :-
+    format(atom(KM), "~w#input.~w", [Id, Member]),
+    findall(KF-V, ( is_dict(Item), item_field_(Ent, F, FG, _), get_dict(F, Item, V0), V0 \== null,
+                    ( is_dict(V0) ; is_list(V0) -> fail ; V = V0 ),
+                    format(atom(KF), "~w#input.~w", [Id, FG]) ), Fs),
+    dict_pairs(Rec, _, [KM-true|Fs]).
 
 %   An input the module declares: a parameter or data input of some law
 %   that no citing law passes.
@@ -746,7 +856,7 @@ build_once(F, Id, Module, Cases, LE, report(LE, Issues, Counts, Fid)) :-
     atomic_list_concat(Parts, '/', LawId), atomic_list_concat(Parts, '_', Slug),
     %  all the twins side by side (a twin includes another by its name: LE
     %  takes a local resource only below the including file's folder)
-    twins_dir(regelrecht, Dir),
+    out_dir(Dir),
     atomic_list_concat([Dir, '/sources/rr/', LawId, '.yaml'], ModFile),         % where the twin's citations look
     atomic_list_concat([Dir, '/sources/rr/', LawId, '.test.yaml'], TestFile),
     file_directory_name(ModFile, SrcRR), make_directory_path(SrcRR),
@@ -805,6 +915,10 @@ lock_includes(Dir, Base, Incs) :-
 file_sha256(F, Hex) :-
     read_file_to_string(F, T, []),
     sha_hash(T, Hash, [algorithm(sha256), encoding(utf8)]), hash_atom(Hash, Hex).
+
+%   Where the twins go: LE2's examples/migration/regelrecht, or the folder of
+%   an import (rr_import.pl sets rr_out_dir).
+out_dir(Dir) :- ( nb_current(rr_out_dir, D), D \== none -> Dir = D ; twins_dir(regelrecht, Dir) ).
 
 relabel(migration(Meta0, IR, L, T), migration(Meta, IR, L, T)) :-
     selectchk(source(_), Meta0, Meta1), selectchk(translator(_), Meta1, Meta2),

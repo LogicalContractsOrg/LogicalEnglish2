@@ -1,45 +1,57 @@
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_handelingsonbekwaamheid#individuals.curatele_als_curandus_item:
+    - rr:burgerlijk_wetboek_handelingsonbekwaamheid#input.is_in_curatele_als_curandus: true
   name: Persoon onder curatele is handelingsonbekwaam
   output:
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_handelingsonbekwaam: true
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_handelingsonbekwaamheid#individuals.curatele_als_curandus_item: []
   name: Persoon zonder curatele is handelingsbekwaam
   output:
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_handelingsonbekwaam: false
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele: false
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_handelingsonbekwaamheid#individuals.curatele_als_curandus_item:
+    - rr:burgerlijk_wetboek_handelingsonbekwaamheid#input.is_in_curatele_als_curandus: true
   name: Beeindigde curatele - persoon is weer handelingsbekwaam
   output:
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_handelingsonbekwaam: false
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele: false
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_handelingsonbekwaamheid#individuals.curatele_als_curandus_item:
+    - rr:burgerlijk_wetboek_handelingsonbekwaamheid#input.is_in_curatele_als_curandus: true
   name: Curatele met einddatum in verleden - persoon is weer handelingsbekwaam
   output:
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_handelingsonbekwaam: false
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele: false
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_handelingsonbekwaamheid#individuals.curatele_als_curandus_item:
+    - rr:burgerlijk_wetboek_handelingsonbekwaamheid#input.is_in_curatele_als_curandus: true
   name: Curatele met toekomstige einddatum - nog handelingsonbekwaam
   output:
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_handelingsonbekwaam: true
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_handelingsonbekwaamheid#individuals.curatele_als_curandus_item:
+    - rr:burgerlijk_wetboek_handelingsonbekwaamheid#input.is_in_curatele_als_curandus: true
   name: Handelingsonbekwame heeft SELF delegatie met alleen leesrecht
   output:
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_handelingsonbekwaamheid#individuals.curatele_als_curandus_item: []
   name: Handelingsbekwame heeft SELF delegatie met volledige rechten
   output:
     rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties: true

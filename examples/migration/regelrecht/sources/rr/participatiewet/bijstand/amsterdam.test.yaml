@@ -1,4 +1,8 @@
 - input:
+    rr:participatiewet/bijstand/amsterdam#individuals.inschrijvingen_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.kinderen_gegevens_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.medebewoners_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.posities_item: []
     rr:participatiewet/bijstand/amsterdam#input.aantal_studerend_gezin: 0
     rr:participatiewet/bijstand/amsterdam#input.adres: present
     rr:participatiewet/bijstand/amsterdam#input.adres_huisnummer: !!str 1
@@ -47,9 +51,14 @@
   name: Standaard bijstandsuitkering voor alleenstaande
   output:
     rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden: true
+    rr:participatiewet/bijstand/amsterdam#uitkeringsbedrag: 108900
   period:
     start: 2025-03-01
 - input:
+    rr:participatiewet/bijstand/amsterdam#individuals.inschrijvingen_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.kinderen_gegevens_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.medebewoners_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.posities_item: []
     rr:participatiewet/bijstand/amsterdam#input.aantal_studerend_gezin: 0
     rr:participatiewet/bijstand/amsterdam#input.adres: present
     rr:participatiewet/bijstand/amsterdam#input.adres_huisnummer: !!str 1
@@ -98,10 +107,18 @@
   name: Dakloze met briefadres krijgt extra woonkostentoeslag
   output:
     rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden: true
+    rr:participatiewet/bijstand/amsterdam#uitkeringsbedrag: 108900
     rr:participatiewet/bijstand/amsterdam#woonkostentoeslag: 60000
   period:
     start: 2025-03-01
 - input:
+    rr:participatiewet/bijstand/amsterdam#individuals.inschrijvingen_item:
+    - rr:participatiewet/bijstand/amsterdam#input.inschrijvingen_rechtsvorm: EENMANSZAAK
+      rr:participatiewet/bijstand/amsterdam#input.inschrijvingen_status: ACTIEF
+      rr:participatiewet/bijstand/amsterdam#input.is_in_inschrijvingen: true
+    rr:participatiewet/bijstand/amsterdam#individuals.kinderen_gegevens_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.medebewoners_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.posities_item: []
     rr:participatiewet/bijstand/amsterdam#input.aantal_studerend_gezin: 0
     rr:participatiewet/bijstand/amsterdam#input.adres: present
     rr:participatiewet/bijstand/amsterdam#input.adres_huisnummer: !!str 1
@@ -150,9 +167,15 @@
   name: ZZP-er met laag inkomen krijgt aanvullende bijstand en startkapitaal
   output:
     rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden: true
+    rr:participatiewet/bijstand/amsterdam#startkapitaal: 200000
+    rr:participatiewet/bijstand/amsterdam#uitkeringsbedrag: 108969
   period:
     start: 2025-03-01
 - input:
+    rr:participatiewet/bijstand/amsterdam#individuals.inschrijvingen_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.kinderen_gegevens_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.medebewoners_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.posities_item: []
     rr:participatiewet/bijstand/amsterdam#input.aantal_studerend_gezin: 0
     rr:participatiewet/bijstand/amsterdam#input.adres: present
     rr:participatiewet/bijstand/amsterdam#input.adres_huisnummer: !!str 1
@@ -200,9 +223,17 @@
   name: Persoon met medische ontheffing krijgt bijstand zonder re-integratieverplichting
   output:
     rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden: true
+    rr:participatiewet/bijstand/amsterdam#uitkeringsbedrag: 108900
   period:
     start: 2025-03-01
 - input:
+    rr:participatiewet/bijstand/amsterdam#individuals.inschrijvingen_item:
+    - rr:participatiewet/bijstand/amsterdam#input.inschrijvingen_rechtsvorm: EENMANSZAAK
+      rr:participatiewet/bijstand/amsterdam#input.inschrijvingen_status: ACTIEF
+      rr:participatiewet/bijstand/amsterdam#input.is_in_inschrijvingen: true
+    rr:participatiewet/bijstand/amsterdam#individuals.kinderen_gegevens_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.medebewoners_item: []
+    rr:participatiewet/bijstand/amsterdam#individuals.posities_item: []
     rr:participatiewet/bijstand/amsterdam#input.aantal_studerend_gezin: 0
     rr:participatiewet/bijstand/amsterdam#input.adres: present
     rr:participatiewet/bijstand/amsterdam#input.adres_huisnummer: !!str 1

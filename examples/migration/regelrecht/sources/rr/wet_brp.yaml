@@ -7,19 +7,19 @@ rules:
 - dtype: Text
   kind: input
   name: adres
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_huisnummer
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_postcode
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_straat
 - dtype: Text
   kind: input
   name: adres_type
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_woonplaats
 - dtype: Text
@@ -46,6 +46,13 @@ rules:
 - dtype: Date
   kind: input
   name: referentiedatum
+- dtype: Decimal
+  kind: derived
+  name: kind_max_leeftijd_combinatiekorting
+  source: wet_brp, article 1.1
+  versions:
+  - effective_from: 2020-01-01
+    formula: !!str 12
 - dtype: Date
   kind: derived
   name: geboortedatum
@@ -81,7 +88,7 @@ rules:
   source: wet_brp, article 1.1
   versions:
   - effective_from: 2020-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: wet_brp_heeft_partner
@@ -123,8 +130,8 @@ rules:
   source: wet_brp, article 1.1
   versions:
   - effective_from: 2020-01-01
-    formula: '(if (not absent(adres)): (adres_straat + " " + adres_huisnummer + ",
-      " + adres_postcode + " " + adres_woonplaats))'
+    formula: '(if (not absent(adres)): concat(adres_straat, " ", adres_huisnummer,
+      ", ", adres_postcode, " ", adres_woonplaats))'
 - dtype: Text
   kind: derived
   name: woonsituatie
@@ -138,15 +145,16 @@ rules:
   source: wet_brp, article 1.1
   versions:
   - effective_from: 2020-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: '(if (count_over(medebewoners_item, is_in_medebewoners) > 0): (1 + count_over(medebewoners_item,
+      is_in_medebewoners)) else: 1)'
 - dtype: Text
   kind: derived
   name: postadres
   source: wet_brp, article 1.1
   versions:
   - effective_from: 2020-01-01
-    formula: '(if ((not absent(adres)) and (adres_type == "BRIEFADRES")): (adres_straat
-      + " " + adres_huisnummer + ", " + adres_postcode + " " + adres_woonplaats))'
+    formula: '(if ((not absent(adres)) and (adres_type == "BRIEFADRES")): concat(adres_straat,
+      " ", adres_huisnummer, ", ", adres_postcode, " ", adres_woonplaats))'
 - dtype: Text
   kind: derived
   name: woonplaats
@@ -160,18 +168,40 @@ rules:
   source: wet_brp, article 1.1
   versions:
   - effective_from: 2020-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: '(if (count_over(medebewoners_item, is_in_medebewoners) > 0): medebewoners)'
 - dtype: Decimal
   kind: derived
   name: kinderen
   source: wet_brp, article 1.1
   versions:
   - effective_from: 2020-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: '(if (count_over(kinderen_gegevens_item, is_in_kinderen_gegevens) > 0):
+      kinderen_gegevens)'
 - dtype: Judgment
   kind: derived
   name: heeft_kinderen_onder_12
   source: wet_brp, article 1.1
   versions:
   - effective_from: 2020-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: (count_over(kinderen_gegevens_item, is_in_kinderen_gegevens_0) > 0)
+- dtype: Judgment
+  entity: kinderen_gegevens_item
+  kind: input
+  name: is_in_kinderen_gegevens
+- dtype: Judgment
+  entity: medebewoners_item
+  kind: input
+  name: is_in_medebewoners
+- dtype: Date
+  entity: kinderen_gegevens_item
+  kind: input
+  name: kinderen_gegevens_geboortedatum
+- dtype: Judgment
+  entity: kinderen_gegevens_item
+  kind: derived
+  name: is_in_kinderen_gegevens_0
+  source: wet_brp
+  versions:
+  - effective_from: 1900-01-01
+    formula: (is_in_kinderen_gegevens and (whole_years(kinderen_gegevens_geboortedatum,
+      referentiedatum) < kind_max_leeftijd_combinatiekorting) and true)

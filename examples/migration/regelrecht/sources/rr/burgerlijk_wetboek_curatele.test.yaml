@@ -1,31 +1,42 @@
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_curatele#individuals.curatele_registraties_item:
+    - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
   name: Curator heeft actieve curatele voor curandus
   output:
     rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_heeft_delegaties: true
     rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_curatele#individuals.curatele_registraties_item: []
   name: Persoon zonder curatele-registraties heeft geen delegaties
   output:
     rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden: false
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_curatele#individuals.curatele_registraties_item:
+    - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
+    - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
   name: Curator met meerdere curandussen heeft meerdere delegaties
   output:
     rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_heeft_delegaties: true
     rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_curatele#individuals.curatele_registraties_item:
+    - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
+    - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
   name: Mix van actieve en beeindigde curatele
   output:
     rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_heeft_delegaties: true
     rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_curatele#individuals.curatele_registraties_item:
+    - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
   name: Curatele met toekomstige einddatum is nog actief
   output:
     rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_heeft_delegaties: true

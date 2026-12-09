@@ -10,19 +10,19 @@ rules:
 - dtype: Text
   kind: input
   name: adres
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_huisnummer
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_postcode
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_straat
 - dtype: Text
   kind: input
   name: adres_type
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_woonplaats
 - dtype: Decimal
@@ -73,6 +73,14 @@ rules:
 - dtype: Text
   kind: input
   name: inrichting_type
+- dtype: Text
+  entity: inschrijvingen_item
+  kind: input
+  name: inschrijvingen_rechtsvorm
+- dtype: Text
+  entity: inschrijvingen_item
+  kind: input
+  name: inschrijvingen_status
 - dtype: Judgment
   kind: input
   name: is_actieve_ondernemer
@@ -80,8 +88,28 @@ rules:
   kind: input
   name: is_gedetineerd
 - dtype: Judgment
+  entity: inschrijvingen_item
+  kind: input
+  name: is_in_inschrijvingen
+- dtype: Judgment
+  entity: kinderen_gegevens_item
+  kind: input
+  name: is_in_kinderen_gegevens
+- dtype: Judgment
+  entity: medebewoners_item
+  kind: input
+  name: is_in_medebewoners
+- dtype: Judgment
+  entity: posities_item
+  kind: input
+  name: is_in_posities
+- dtype: Judgment
   kind: input
   name: is_student
+- dtype: Date
+  entity: kinderen_gegevens_item
+  kind: input
+  name: kinderen_gegevens_geboortedatum
 - dtype: Decimal
   kind: input
   name: kostendelersnorm
@@ -169,6 +197,14 @@ rules:
 - dtype: Decimal
   kind: input
   name: persoonsgebonden_aftrek
+- dtype: Text
+  entity: posities_item
+  kind: input
+  name: posities_functie
+- dtype: Text
+  entity: posities_item
+  kind: input
+  name: posities_status
 - dtype: Text
   kind: input
   name: postadres

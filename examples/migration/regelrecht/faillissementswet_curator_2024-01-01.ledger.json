@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":0,"residue":10},
+  "counts": {"approximated":0,"encoded":1,"residue":10},
   "entries": [
     {
       "element":"rr:faillissementswet_curator#actieve_faillissementen",
@@ -80,6 +80,14 @@
       "mapping":"residue block r10 with the rule's YAML",
       "note":"",
       "verdict":"residue"
+    },
+    {
+      "element":"rr:faillissementswet_curator#is_in_faillissement_registraties",
+      "in_program":"rs_is_in_faillissement_registraties",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},

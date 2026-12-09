@@ -5,15 +5,15 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-08 22:16:49 UTC
+Generated:  2026-12-09 00:22:44 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 951
-Total tests:     12215
-Passed:          12215
+Files processed: 1006
+Total tests:     12321
+Passed:          12321
 Failed:          0
 Errors/Timeouts: 0
 -------------
@@ -771,28 +771,83 @@ Detailed File Summary:
   [NONE] examples/migration/lomo/lfds/temporal.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/openfisca/miniature_fr/prime_rentree.le: 3 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/openfisca/miniature/flat_tax.le: 2 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/algemene_ouderdomswet_leeftijdsbepaling/algemene_ouderdomswet_leeftijdsbepaling_2024-01-01.le: 3 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/wet_adviescollege_ict_toetsing/wet_adviescollege_ict_toetsing_2024-07-01.le: 16 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/archiefwet_overbrenging/archiefwet_overbrenging_2024-01-01.le: 6 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/wet_inkomstenbelasting_toetsingsinkomen/wet_inkomstenbelasting_toetsingsinkomen_2020-01-01.le: 11 Pass, 0 Fail, 0 Error
-  [NONE] examples/migration/regelrecht/algemene_ouderdomswet_gegevens/algemene_ouderdomswet_gegevens_2020-01-01.le: 0 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/alcoholwet_vergunning/alcoholwet_vergunning_2024-01-01.le: 4 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/handelsregisterwet_jaarrekening/handelsregisterwet_jaarrekening_2024-01-01.le: 2 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/wet_bibob/wet_bibob_2024-01-01.le: 3 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/omgevingswet_energiebesparing_informatieplicht/omgevingswet_energiebesparing_informatieplicht_2024-01-01.le: 5 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/warenwet_haccp/warenwet_haccp_2024-01-01.le: 11 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/omgevingswet_werkgebonden_personenmobiliteit/omgevingswet_werkgebonden_personenmobiliteit_2024-07-01.le: 4 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/alcoholwet_register_sociale_hygiene_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/alcoholwet_vergunning_2024-01-01.le: 4 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/algemene_kinderbijslagwet_2020-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/algemene_nabestaandenwet_2026-01-01.le: 5 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/algemene_ouderdomswet_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/algemene_ouderdomswet_gegevens_2020-01-01.le: 3 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/algemene_ouderdomswet_leeftijdsbepaling_2024-01-01.le: 3 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/archiefwet_openbaarheid_2024-01-01.le: 4 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/archiefwet_overbrenging_2024-01-01.le: 6 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/awb_beroep_2024-01-01.le: 1 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/belastingdienst_vermogen_2020-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/besluit_basisveiligheidsnormen_stralingsbescherming_2018-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/besluit_bijstandverlening_zelfstandigen_2025-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/besluit_kerninstallaties_2024-01-01.le: 29 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/burgerlijk_wetboek_beschermingsbewind_2024-01-01.le: 9 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/burgerlijk_wetboek_curatele_2024-01-01.le: 5 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/burgerlijk_wetboek_executeur_2024-01-01.le: 5 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/burgerlijk_wetboek_gezag_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/burgerlijk_wetboek_handelingsonbekwaamheid_2024-01-01.le: 2 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/burgerlijk_wetboek_mentorschap_2024-01-01.le: 4 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/burgerlijk_wetboek_volmacht_2024-01-01.le: 10 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/faillissementswet_curator_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/faillissementswet_wsnp_bewindvoerder_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/handelsregisterwet_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/handelsregisterwet_bedrijfsgegevens_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/handelsregisterwet_jaarrekening_2024-01-01.le: 2 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/kernenergiewet_2024-07-01.le: 6 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/kieswet_2024-01-01.le: 8 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/machtigingenwet_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/omgevingswet_energiebesparing_informatieplicht_2024-01-01.le: 5 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/omgevingswet_werkgebonden_personenmobiliteit_2024-07-01.le: 4 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/participatiewet_aio_2026-01-01.le: 3 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/participatiewet_bijstand_2025-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/participatiewet_bijstand_amsterdam_2024-01-01.le: 11 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/penitentiaire_beginselenwet_2022-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/pensioenwet_2026-01-01.le: 14 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/regeling_standaardpremie_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/temporal.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/text.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/uwv_toetsingsinkomen_2020-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/uwv_werkgegevens_2020-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/verordening_precariobelasting_2024-01-01.le: 16 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/vreemdelingenwet_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/warenwet_haccp_2024-01-01.le: 11 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/werkloosheidswet_2025-01-01.le: 11 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/wet_adviescollege_ict_toetsing_2024-07-01.le: 16 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_bag_2018-07-28.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/wet_bibob_2024-01-01.le: 3 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_brp_2020-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/wet_brp_laa_2023-05-15.le: 3 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_brp_terugmelding_belastingdienst_2023-05-15.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_brp_terugmelding_cjib_2023-05-15.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_brp_terugmelding_toeslagen_2023-05-15.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_forensische_zorg_2022-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/wet_inkomstenbelasting_2001-01-01.le: 17 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_inkomstenbelasting_toetsingsinkomen_2020-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_kinderopvang_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le: 19 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_op_de_huurtoeslag_2025-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_op_het_centraal_bureau_voor_de_statistiek_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_op_het_kindgebonden_budget_2025-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/wet_open_overheid_2025-02-12.le: 16 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_studiefinanciering_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wet_werk_en_inkomen_naar_arbeidsvermogen_2025-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/wetboek_van_strafrecht_2023-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/wgbo_vertegenwoordiger_2024-01-01.le: 14 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/ziektewet_2025-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/zorgtoeslagwet_2024-01-01.le: 4 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/zorgtoeslagwet_2025-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_2025-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/zorgverzekeringswet_1900-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/zorgverzekeringswet_bijdrage_2026-01-01.le: 1 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/regelrecht/zvw_2024-01-01.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/regelrecht/zvw_werkgeversbijdrage_2024-01-01.le: 20 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/regelrecht/burgerlijk_wetboek_boek_5/erfgrens_2024-01-01.le: 21 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/zvw_werkgeversbijdrage/zvw_werkgeversbijdrage_2024-01-01.le: 20 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/wet_brp_laa/wet_brp_laa_2023-05-15.le: 3 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/werkloosheidswet/werkloosheidswet_2025-01-01.le: 5 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/wet_op_de_accijns_accijnsplicht_alcohol/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le: 19 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/pensioenwet/pensioenwet_2026-01-01.le: 14 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/archiefwet_openbaarheid/archiefwet_openbaarheid_2024-01-01.le: 4 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/afstemmingsverordening_participatiewet_diemen/afstemmingsverordening_participatiewet_diemen_2015-01-01.le: 12 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/verordening_precariobelasting/verordening_precariobelasting_2024-01-01.le: 16 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/zorgverzekeringswet_bijdrage/zorgverzekeringswet_bijdrage_2026-01-01.le: 1 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/regelrecht/besluit_kerninstallaties/besluit_kerninstallaties_2024-01-01.le: 29 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/blocks/blocks.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/kinship/kinship.le: 5 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/metalevel/metalevel.le: 1 Pass, 0 Fail, 0 Error

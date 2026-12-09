@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":87,"residue":0},
+  "counts": {"approximated":0,"encoded":96,"residue":0},
   "entries": [
     {
       "element":"rr:participatiewet/bijstand/amsterdam#aantal_studerend_gezin",
@@ -186,6 +186,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:participatiewet/bijstand/amsterdam#inschrijvingen_rechtsvorm",
+      "in_program":"rs_inschrijvingen_rechtsvorm",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand/amsterdam#inschrijvingen_status",
+      "in_program":"rs_inschrijvingen_status",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:participatiewet/bijstand/amsterdam#is_actieve_ondernemer",
       "in_program":"rs_is_actieve_ondernemer",
       "kind":"input",
@@ -202,8 +218,48 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:participatiewet/bijstand/amsterdam#is_in_inschrijvingen",
+      "in_program":"rs_is_in_inschrijvingen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand/amsterdam#is_in_kinderen_gegevens",
+      "in_program":"rs_is_in_kinderen_gegevens",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand/amsterdam#is_in_medebewoners",
+      "in_program":"rs_is_in_medebewoners",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand/amsterdam#is_in_posities",
+      "in_program":"rs_is_in_posities",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:participatiewet/bijstand/amsterdam#is_student",
       "in_program":"rs_is_student",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand/amsterdam#kinderen_gegevens_geboortedatum",
+      "in_program":"rs_kinderen_gegevens_geboortedatum",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -436,6 +492,22 @@
     {
       "element":"rr:participatiewet/bijstand/amsterdam#persoonsgebonden_aftrek",
       "in_program":"rs_persoonsgebonden_aftrek",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand/amsterdam#posities_functie",
+      "in_program":"rs_posities_functie",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand/amsterdam#posities_status",
+      "in_program":"rs_posities_status",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -700,8 +772,8 @@
   ],
   "fidelity": {
     "errors":0,
-    "failed":2,
-    "passed":4,
+    "failed":0,
+    "passed":11,
     "tests": [
       {
 	"detail":"",
@@ -710,15 +782,27 @@
 	"scenario":"Standaard_bijstandsuitkering_voor_alleenstaande"
       },
       {
-	"detail":"expected [the rule participatiewet bijstand amsterdam voldoet aan voorwaarden holds], got []",
+	"detail":"",
+	"query":"q_uitkeringsbedrag",
+	"result":"pass",
+	"scenario":"Standaard_bijstandsuitkering_voor_alleenstaande"
+      },
+      {
+	"detail":"",
 	"query":"q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden",
-	"result":"fail",
+	"result":"pass",
 	"scenario":"Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag"
       },
       {
-	"detail":"expected [the woonkostentoeslag is 60000], got [the woonkostentoeslag is 0]",
+	"detail":"",
+	"query":"q_uitkeringsbedrag",
+	"result":"pass",
+	"scenario":"Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag"
+      },
+      {
+	"detail":"",
 	"query":"q_woonkostentoeslag",
-	"result":"fail",
+	"result":"pass",
 	"scenario":"Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag"
       },
       {
@@ -729,7 +813,25 @@
       },
       {
 	"detail":"",
+	"query":"q_startkapitaal",
+	"result":"pass",
+	"scenario":"ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkeringsbedrag",
+	"result":"pass",
+	"scenario":"ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal"
+      },
+      {
+	"detail":"",
 	"query":"q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkeringsbedrag",
 	"result":"pass",
 	"scenario":"Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting"
       },

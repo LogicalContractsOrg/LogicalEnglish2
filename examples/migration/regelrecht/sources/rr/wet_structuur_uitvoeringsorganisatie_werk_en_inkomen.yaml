@@ -24,11 +24,15 @@ rules:
   source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_expression_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: gewerkte_uren
   source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Judgment
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: is_in_dienstverbandperiodes

@@ -9,14 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 0 |
+| encoded | 3 |
 | approximated | 0 |
-| residue | 10 |
-| **total** | 10 |
+| residue | 9 |
+| **total** | 12 |
 
-Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
+Fidelity: **9 of 9** source test expectation(s) reproduced (100%).
 
-**17 further expectation(s) are pending** (waits for residue r1; waits for residue r3): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**8 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -24,32 +24,42 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | derived | residue | residue block r1 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden |  |
-| rr:burgerlijk_wetboek_beschermingsbewind#actief_bewind | derived | residue | residue block r2 with the rule's YAML | rs_actief_bewind |  |
-| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties | derived | residue | residue block r3 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties |  |
-| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_ids | derived | residue | residue block r4 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_subject_ids |  |
-| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_names | derived | residue | residue block r5 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_subject_names |  |
-| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_types | derived | residue | residue block r6 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_subject_types |  |
-| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_delegation_types | derived | residue | residue block r7 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_delegation_types |  |
-| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_permissions | derived | residue | residue block r8 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_permissions |  |
-| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_from_dates | derived | residue | residue block r9 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_valid_from_dates |  |
-| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_until_dates | derived | residue | residue block r10 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_valid_until_dates |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#actief_bewind | derived | residue | residue block r1 with the rule's YAML | rs_actief_bewind |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties | derived | residue | residue block r2 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_ids | derived | residue | residue block r3 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_subject_ids |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_names | derived | residue | residue block r4 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_subject_names |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_types | derived | residue | residue block r5 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_subject_types |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_delegation_types | derived | residue | residue block r6 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_delegation_types |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_permissions | derived | residue | residue block r7 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_permissions |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_from_dates | derived | residue | residue block r8 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_valid_from_dates |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_valid_until_dates |  |
+| rr:burgerlijk_wetboek_beschermingsbewind#is_in_bewind_registraties | input | encoded | input -> a fact the scenario states | rs_is_in_bewind_registraties |  |
+| input bewind_registraties_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_bewind_registraties_item |  |
 
 ## Residue
 
-- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden** (derived) — residue block r1 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden. 
-- **rr:burgerlijk_wetboek_beschermingsbewind#actief_bewind** (derived) — residue block r2 with the rule's YAML; in the program: rs_actief_bewind. 
-- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties** (derived) — residue block r3 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties. 
-- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_ids** (derived) — residue block r4 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_subject_ids. 
-- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_names** (derived) — residue block r5 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_subject_names. 
-- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_types** (derived) — residue block r6 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_subject_types. 
-- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_delegation_types** (derived) — residue block r7 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_delegation_types. 
-- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_permissions** (derived) — residue block r8 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_permissions. 
-- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_from_dates** (derived) — residue block r9 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_valid_from_dates. 
-- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_until_dates** (derived) — residue block r10 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_valid_until_dates. 
+- **rr:burgerlijk_wetboek_beschermingsbewind#actief_bewind** (derived) — residue block r1 with the rule's YAML; in the program: rs_actief_bewind. 
+- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties** (derived) — residue block r2 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties. 
+- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_ids** (derived) — residue block r3 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_subject_ids. 
+- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_names** (derived) — residue block r4 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_subject_names. 
+- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_types** (derived) — residue block r5 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_subject_types. 
+- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_delegation_types** (derived) — residue block r6 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_delegation_types. 
+- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_permissions** (derived) — residue block r7 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_permissions. 
+- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_from_dates** (derived) — residue block r8 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_valid_from_dates. 
+- **rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_until_dates** (derived) — residue block r9 with the rule's YAML; in the program: rs_burgerlijk_wetboek_beschermingsbewind_valid_until_dates. 
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Bewindvoerder_heeft_actief_volledig_bewind_voor_rechthebbende | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Bewindvoerder_met_meerdere_rechthebbenden | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Persoon_is_geen_bewindvoerder___geen_registraties | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Bewind_met_toekomstige_einddatum_is_nog_actief | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Gedeeltelijk_bewind___beperkt_tot_specifieke_goederen | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Combinatie_van_actief_en_beeindigd_bewind | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Bewindvoerder_krijgt_volledige_rechten_voor_financiele_zaken__Art__1_441_BW_ | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Bewind_ingegaan_voor_peildatum_is_actief | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Bewind_met_einddatum_na_peildatum_is_nog_actief | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
 

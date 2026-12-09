@@ -20,11 +20,11 @@ the templates are:
     the calculation date is *a date*; scenario element.
     the aanvraag soort opvang is *a text*; scenario element.
     the adres is *a text*; scenario element.
-    the adres huisnummer is *a number*; scenario element.
-    the adres postcode is *a number*; scenario element.
-    the adres straat is *a number*; scenario element.
+    the adres huisnummer is *a text*; scenario element.
+    the adres postcode is *a text*; scenario element.
+    the adres straat is *a text*; scenario element.
     the adres type is *a text*; scenario element.
-    the adres woonplaats is *a number*; scenario element.
+    the adres woonplaats is *a text*; scenario element.
     the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
     the beleggingen is *a number*; scenario element.
     the rule binnen aanloopperiode holds; scenario element.
@@ -33,6 +33,10 @@ the templates are:
     the geboortedatum is *a date*; scenario element.
     the rule heeft kinderen onder 12 holds; scenario element.
     the case is geregistreerd; scenario element.
+    *a dienstverbandperiodes_item* is in dienstverbandperiodes; scenario element.
+    *a kinderen_gegevens_item* is in kinderen gegevens; scenario element.
+    *a medebewoners_item* is in medebewoners; scenario element.
+    the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date*; scenario element.
     the land verblijf is *a text*; scenario element.
     the levensverwachting 65 is *a number*; scenario element.
     the loon uit dienstbetrekking is *a number*; scenario element.
@@ -80,6 +84,7 @@ the templates are:
     the jaarbedrag is *a number*.
     the referentiedatum is *a date*.
     the bsn is *a text*.
+    *an aangegeven_uren_item* is in aangegeven uren; scenario element.
 
 the knowledge base rr_wet_kinderopvang includes:
 
@@ -231,7 +236,7 @@ the rule wet kinderopvang is gerechtigd holds if
 
 % RESIDUE r1 BEGIN: rr:wet_kinderopvang#jaarbedrag
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the jaarbedrag is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -240,7 +245,7 @@ the rule wet kinderopvang is gerechtigd holds if
 %   | source: wet_kinderopvang, article 1.5
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r1 END
 

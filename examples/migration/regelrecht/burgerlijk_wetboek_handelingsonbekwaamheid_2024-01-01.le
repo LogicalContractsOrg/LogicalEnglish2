@@ -26,6 +26,7 @@ the templates are:
     the burgerlijk wetboek handelingsonbekwaamheid permissions is *a number*.
     the burgerlijk wetboek handelingsonbekwaamheid valid from dates is *a number*.
     the burgerlijk wetboek handelingsonbekwaamheid valid until dates is *a number*.
+    *a curatele_als_curandus_item* is in curatele als curandus; scenario element.
 
 the knowledge base rr_burgerlijk_wetboek_handelingsonbekwaamheid includes:
 
@@ -35,7 +36,7 @@ the text of "burgerlijk_wetboek_handelingsonbekwaamheid, article 381" is at "sou
 
 % RESIDUE r1 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_actieve_curatele
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_a_list_of_the_members_values_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek handelingsonbekwaamheid actieve curatele is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -44,13 +45,13 @@ the text of "burgerlijk_wetboek_handelingsonbekwaamheid, article 381" is at "sou
 %   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
 
 % RESIDUE r2 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_over_what_is_not_a_list_input_untranslated,[num(0)]).
 % Conclude: the case is onder curatele.
 %   RuleSpec:
 %   | dtype: Judgment
@@ -59,7 +60,7 @@ the text of "burgerlijk_wetboek_handelingsonbekwaamheid, article 381" is at "sou
 %   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r2 END
 
@@ -71,7 +72,7 @@ the case is handelingsonbekwaam if
 
 % RESIDUE r3 BEGIN: rr:burgerlijk_wetboek_handelingsonbekwaamheid#curator_bsn
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the curator bsn is *a text*.
 %   RuleSpec:
 %   | dtype: Text
@@ -80,7 +81,7 @@ the case is handelingsonbekwaam if
 %   | source: burgerlijk_wetboek_handelingsonbekwaamheid, article 381
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r3 END
 
@@ -211,6 +212,8 @@ the rule burgerlijk wetboek handelingsonbekwaamheid heeft delegaties holds if
 
 scenario Persoon_onder_curatele_is_handelingsonbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 1:
     the calculation date is 2025-03-01.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
     % pending — waits for residue r2:
     % q_is_handelingsonbekwaam expects answers ["the case is handelingsonbekwaam"].
     % pending — waits for residue r2:
@@ -225,6 +228,8 @@ scenario Persoon_zonder_curatele_is_handelingsbekwaam is, as stated in "sources/
 
 scenario Beeindigde_curatele___persoon_is_weer_handelingsbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 3:
     the calculation date is 2025-03-01.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
     % pending — waits for residue r2:
     % q_is_handelingsonbekwaam expects answers [].
     % pending — waits for residue r2:
@@ -232,6 +237,8 @@ scenario Beeindigde_curatele___persoon_is_weer_handelingsbekwaam is, as stated i
 
 scenario Curatele_met_einddatum_in_verleden___persoon_is_weer_handelingsbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 4:
     the calculation date is 2025-03-01.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
     % pending — waits for residue r2:
     % q_is_handelingsonbekwaam expects answers [].
     % pending — waits for residue r2:
@@ -239,6 +246,8 @@ scenario Curatele_met_einddatum_in_verleden___persoon_is_weer_handelingsbekwaam 
 
 scenario Curatele_met_toekomstige_einddatum___nog_handelingsonbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 5:
     the calculation date is 2025-03-01.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
     % pending — waits for residue r2:
     % q_is_handelingsonbekwaam expects answers ["the case is handelingsonbekwaam"].
     % pending — waits for residue r2:
@@ -246,6 +255,8 @@ scenario Curatele_met_toekomstige_einddatum___nog_handelingsonbekwaam is, as sta
 
 scenario Handelingsonbekwame_heeft_SELF_delegatie_met_alleen_leesrecht is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 6:
     the calculation date is 2025-03-01.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
     q_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties expects answers ["the rule burgerlijk wetboek handelingsonbekwaamheid heeft delegaties holds"].
 
 scenario Handelingsbekwame_heeft_SELF_delegatie_met_volledige_rechten is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 7:

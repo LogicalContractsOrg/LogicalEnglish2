@@ -1,32 +1,44 @@
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_executeur#individuals.executeur_registraties_item:
+    - rr:burgerlijk_wetboek_executeur#input.is_in_executeur_registraties: true
   name: Executeur heeft actieve nalatenschap
   output:
     rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_heeft_delegaties: true
     rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_executeur#individuals.executeur_registraties_item:
+    - rr:burgerlijk_wetboek_executeur#input.is_in_executeur_registraties: true
+    - rr:burgerlijk_wetboek_executeur#input.is_in_executeur_registraties: true
   name: Executeur met meerdere actieve nalatenschappen
   output:
     rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_heeft_delegaties: true
     rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_executeur#individuals.executeur_registraties_item:
+    - rr:burgerlijk_wetboek_executeur#input.is_in_executeur_registraties: true
+    - rr:burgerlijk_wetboek_executeur#input.is_in_executeur_registraties: true
   name: Executeur met mix van actieve en afgewikkelde nalatenschappen
   output:
     rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_heeft_delegaties: true
     rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_executeur#individuals.executeur_registraties_item:
+    - rr:burgerlijk_wetboek_executeur#input.is_in_executeur_registraties: true
   name: Executeurschap met einddatum in de toekomst blijft actief
   output:
     rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_heeft_delegaties: true
     rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:burgerlijk_wetboek_executeur#individuals.executeur_registraties_item:
+    - rr:burgerlijk_wetboek_executeur#input.is_in_executeur_registraties: true
   name: Executeur heeft correct rechten voor nalatenschap beheer
   output:
     rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden: true

@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 58 |
+| encoded | 61 |
 | approximated | 0 |
 | residue | 1 |
-| **total** | 59 |
+| **total** | 62 |
 
 Fidelity: **5 of 5** source test expectation(s) reproduced (100%).
 
@@ -38,6 +38,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_nabestaandenwet#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:algemene_nabestaandenwet#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
 | rr:algemene_nabestaandenwet#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
+| rr:algemene_nabestaandenwet#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:algemene_nabestaandenwet#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:algemene_nabestaandenwet#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:algemene_nabestaandenwet#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:algemene_nabestaandenwet#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:algemene_nabestaandenwet#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |

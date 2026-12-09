@@ -10,67 +10,71 @@ rules:
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: (count_over(familie_relaties_item, is_in_familie_relaties) > 0)
 - dtype: Decimal
   kind: derived
   name: wgbo_vertegenwoordigingen
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: wgbo_vertegenwoordiger_heeft_delegaties
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: wgbo_vertegenwoordiger_subject_ids
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: wgbo_vertegenwoordiger_subject_names
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: wgbo_vertegenwoordiger_subject_types
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: wgbo_vertegenwoordiger_delegation_types
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: wgbo_vertegenwoordiger_permissions
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: wgbo_vertegenwoordiger_valid_from_dates
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: wgbo_vertegenwoordiger_valid_until_dates
   source: wgbo_vertegenwoordiger, article 465
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
+- dtype: Judgment
+  entity: familie_relaties_item
+  kind: input
+  name: is_in_familie_relaties

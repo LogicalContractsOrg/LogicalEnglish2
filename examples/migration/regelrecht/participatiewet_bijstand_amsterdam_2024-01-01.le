@@ -19,11 +19,11 @@ the templates are:
     the calculation date is *a date*; scenario element.
     the aantal studerend gezin is *a number*; scenario element.
     the adres is *a text*; scenario element.
-    the adres huisnummer is *a number*; scenario element.
-    the adres postcode is *a number*; scenario element.
-    the adres straat is *a number*; scenario element.
+    the adres huisnummer is *a text*; scenario element.
+    the adres postcode is *a text*; scenario element.
+    the adres straat is *a text*; scenario element.
     the adres type is *a text*; scenario element.
-    the adres woonplaats is *a number*; scenario element.
+    the adres woonplaats is *a text*; scenario element.
     the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
     the arbeidsvermogen arbeidsvermogen is *a text*; scenario element.
     the arbeidsvermogen re integratie traject is *a text*; scenario element.
@@ -38,8 +38,15 @@ the templates are:
     the rule heeft nederlandse nationaliteit holds; scenario element.
     the huishoudgrootte is *a number*; scenario element.
     the inrichting type is *a text*; scenario element.
+    the inschrijvingen rechtsvorm of *an inschrijvingen_item* is *a text*; scenario element.
+    the inschrijvingen status of *an inschrijvingen_item* is *a text*; scenario element.
     the case is gedetineerd; scenario element.
+    *an inschrijvingen_item* is in inschrijvingen; scenario element.
+    *a kinderen_gegevens_item* is in kinderen gegevens; scenario element.
+    *a medebewoners_item* is in medebewoners; scenario element.
+    *a posities_item* is in posities; scenario element.
     the case is student; scenario element.
+    the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date*; scenario element.
     the land verblijf is *a text*; scenario element.
     the levensverwachting 65 is *a number*; scenario element.
     the loon uit dienstbetrekking is *a number*; scenario element.
@@ -66,6 +73,8 @@ the templates are:
     the partner winst uit onderneming is *a number*; scenario element.
     the partnerschap type is *a text*; scenario element.
     the persoonsgebonden aftrek is *a number*; scenario element.
+    the posities functie of *a posities_item* is *a text*; scenario element.
+    the posities status of *a posities_item* is *a text*; scenario element.
     the reguliere voordelen is *a number*; scenario element.
     the resultaat overige werkzaamheden is *a number*; scenario element.
     the schulden is *a number*; scenario element.
@@ -288,6 +297,7 @@ scenario Standaard_bijstandsuitkering_voor_alleenstaande is, as stated in "sourc
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden expects answers ["the rule participatiewet bijstand amsterdam voldoet aan voorwaarden holds"].
+    q_uitkeringsbedrag expects answers ["the uitkeringsbedrag is 108900"].
 
 scenario Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag is, as stated in "sources/rr/participatiewet/bijstand/amsterdam.test.yaml" at case 2:
     the calculation date is 2025-03-01.
@@ -337,10 +347,15 @@ scenario Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag is, as stated in 
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden expects answers ["the rule participatiewet bijstand amsterdam voldoet aan voorwaarden holds"].
+    q_uitkeringsbedrag expects answers ["the uitkeringsbedrag is 108900"].
     q_woonkostentoeslag expects answers ["the woonkostentoeslag is 60000"].
 
 scenario ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal is, as stated in "sources/rr/participatiewet/bijstand/amsterdam.test.yaml" at case 3:
     the calculation date is 2025-03-01.
+    inschrijvingen_item_1 is an inschrijvingen_item.
+    the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
+    the inschrijvingen status of inschrijvingen_item_1 is "ACTIEF".
+    inschrijvingen_item_1 is in inschrijvingen.
     the aantal studerend gezin is 0.
     the adres is "present".
     the adres huisnummer is "1".
@@ -387,6 +402,8 @@ scenario ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal is
     the verwachting 65 is 20.5.
     the winst uit onderneming is 50000.
     q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden expects answers ["the rule participatiewet bijstand amsterdam voldoet aan voorwaarden holds"].
+    q_startkapitaal expects answers ["the startkapitaal is 200000"].
+    q_uitkeringsbedrag expects answers ["the uitkeringsbedrag is 108969"].
 
 scenario Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting is, as stated in "sources/rr/participatiewet/bijstand/amsterdam.test.yaml" at case 4:
     the calculation date is 2025-03-01.
@@ -435,9 +452,14 @@ scenario Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratiever
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden expects answers ["the rule participatiewet bijstand amsterdam voldoet aan voorwaarden holds"].
+    q_uitkeringsbedrag expects answers ["the uitkeringsbedrag is 108900"].
 
 scenario ZZP_er_met_voldoende_inkomen_krijgt_geen_bijstand is, as stated in "sources/rr/participatiewet/bijstand/amsterdam.test.yaml" at case 5:
     the calculation date is 2025-03-01.
+    inschrijvingen_item_1 is an inschrijvingen_item.
+    the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
+    the inschrijvingen status of inschrijvingen_item_1 is "ACTIEF".
+    inschrijvingen_item_1 is in inschrijvingen.
     the aantal studerend gezin is 0.
     the adres is "present".
     the adres huisnummer is "1".
@@ -485,6 +507,12 @@ scenario ZZP_er_met_voldoende_inkomen_krijgt_geen_bijstand is, as stated in "sou
 
 query q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden is:
     the rule participatiewet bijstand amsterdam voldoet aan voorwaarden holds.
+
+query q_startkapitaal is:
+    the startkapitaal is which number.
+
+query q_uitkeringsbedrag is:
+    the uitkeringsbedrag is which number.
 
 query q_woonkostentoeslag is:
     the woonkostentoeslag is which number.

@@ -23,6 +23,8 @@ the templates are:
     the burgerlijk wetboek executeur permissions is *a number*.
     the burgerlijk wetboek executeur valid from dates is *a number*.
     the burgerlijk wetboek executeur valid until dates is *a number*.
+    *an executeur_registraties_item* is in executeur registraties; scenario element.
+    the executeur registraties item is *a value*; scenario element.
 
 the knowledge base rr_burgerlijk_wetboek_executeur includes:
 
@@ -30,24 +32,17 @@ the knowledge base rr_burgerlijk_wetboek_executeur includes:
 % Bepalen executeurschap en vertegenwoordigingsbevoegdheid executeur — rr:burgerlijk_wetboek_executeur
 the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burgerlijk_wetboek_executeur.yaml".
 
-% RESIDUE r1 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
-% Conclude: the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden
-%   | source: burgerlijk_wetboek_executeur, article 144
-%   | versions:
-%   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
-%   | 
-% RESIDUE r1 END
+rule burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden with provenance "burgerlijk_wetboek_executeur, article 144":
+the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and a number N is the count of each E such that
+        an executeur_registraties_item E is in executeur registraties
+    and N > 0.
 
-% RESIDUE r2 BEGIN: rr:burgerlijk_wetboek_executeur#actief_executeurschap
+% RESIDUE r1 BEGIN: rr:burgerlijk_wetboek_executeur#actief_executeurschap
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_a_list_of_the_members_values_untranslated, which has no counterpart in this translation.
 % Conclude: the actief executeurschap is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -56,13 +51,13 @@ the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burger
 %   | source: burgerlijk_wetboek_executeur, article 144
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
-% RESIDUE r2 END
+% RESIDUE r1 END
 
-% RESIDUE r3 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_heeft_delegaties
+% RESIDUE r2 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_heeft_delegaties
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_over_what_is_not_a_list_input_untranslated,[num(0)]).
 % Conclude: the rule burgerlijk wetboek executeur heeft delegaties holds.
 %   RuleSpec:
 %   | dtype: Judgment
@@ -71,13 +66,13 @@ the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burger
 %   | source: burgerlijk_wetboek_executeur, article 144
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r3 END
+% RESIDUE r2 END
 
-% RESIDUE r4 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_subject_ids
+% RESIDUE r3 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_subject_ids
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek executeur subject ids is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -86,13 +81,13 @@ the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burger
 %   | source: burgerlijk_wetboek_executeur, article 144
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r4 END
+% RESIDUE r3 END
 
-% RESIDUE r5 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_subject_names
+% RESIDUE r4 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_subject_names
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek executeur subject names is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -101,13 +96,13 @@ the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burger
 %   | source: burgerlijk_wetboek_executeur, article 144
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r5 END
+% RESIDUE r4 END
 
-% RESIDUE r6 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_subject_types
+% RESIDUE r5 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_subject_types
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek executeur subject types is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -116,13 +111,13 @@ the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burger
 %   | source: burgerlijk_wetboek_executeur, article 144
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r6 END
+% RESIDUE r5 END
 
-% RESIDUE r7 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_delegation_types
+% RESIDUE r6 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_delegation_types
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek executeur delegation types is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -131,13 +126,13 @@ the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burger
 %   | source: burgerlijk_wetboek_executeur, article 144
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r7 END
+% RESIDUE r6 END
 
-% RESIDUE r8 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_permissions
+% RESIDUE r7 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_permissions
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek executeur permissions is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -146,13 +141,13 @@ the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burger
 %   | source: burgerlijk_wetboek_executeur, article 144
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r8 END
+% RESIDUE r7 END
 
-% RESIDUE r9 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_valid_from_dates
+% RESIDUE r8 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_valid_from_dates
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek executeur valid from dates is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -161,13 +156,13 @@ the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burger
 %   | source: burgerlijk_wetboek_executeur, article 144
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r9 END
+% RESIDUE r8 END
 
-% RESIDUE r10 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_valid_until_dates
+% RESIDUE r9 BEGIN: rr:burgerlijk_wetboek_executeur#burgerlijk_wetboek_executeur_valid_until_dates
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek executeur valid until dates is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -176,42 +171,51 @@ the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burger
 %   | source: burgerlijk_wetboek_executeur, article 144
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r10 END
+% RESIDUE r9 END
 
 scenario Executeur_heeft_actieve_nalatenschap is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 1:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    executeur_registraties_item_1 is an executeur_registraties_item.
+    executeur_registraties_item_1 is in executeur registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers ["the rule burgerlijk wetboek executeur heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 scenario Executeur_met_meerdere_actieve_nalatenschappen is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 2:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    executeur_registraties_item_1 is an executeur_registraties_item.
+    executeur_registraties_item_1 is in executeur registraties.
+    executeur_registraties_item_2 is an executeur_registraties_item.
+    executeur_registraties_item_2 is in executeur registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers ["the rule burgerlijk wetboek executeur heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 scenario Executeur_met_mix_van_actieve_en_afgewikkelde_nalatenschappen is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 3:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    executeur_registraties_item_1 is an executeur_registraties_item.
+    executeur_registraties_item_1 is in executeur registraties.
+    executeur_registraties_item_2 is an executeur_registraties_item.
+    executeur_registraties_item_2 is in executeur registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers ["the rule burgerlijk wetboek executeur heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 scenario Executeurschap_met_einddatum_in_de_toekomst_blijft_actief is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 4:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    executeur_registraties_item_1 is an executeur_registraties_item.
+    executeur_registraties_item_1 is in executeur registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers ["the rule burgerlijk wetboek executeur heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 scenario Executeur_heeft_correct_rechten_voor_nalatenschap_beheer is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 5:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
+    executeur_registraties_item_1 is an executeur_registraties_item.
+    executeur_registraties_item_1 is in executeur registraties.
+    q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 query q_burgerlijk_wetboek_executeur_heeft_delegaties is:
     the rule burgerlijk wetboek executeur heeft delegaties holds.

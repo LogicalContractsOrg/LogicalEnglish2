@@ -15,6 +15,16 @@ the templates are:
     the calculation date is *a date*; scenario element.
     the case is actieve ondernemer.
     the kvk nummers actieve inschrijvingen is *a number*.
+    *an inschrijvingen_item* is in inschrijvingen; scenario element.
+    the inschrijvingen rechtsvorm of *an inschrijvingen_item* is *a text*; scenario element.
+    the inschrijvingen status of *an inschrijvingen_item* is *a text*; scenario element.
+    *an inschrijvingen_item* is in inschrijvingen 3.
+    *a posities_item* is in posities; scenario element.
+    the posities functie of *a posities_item* is *a text*; scenario element.
+    the posities status of *a posities_item* is *a text*; scenario element.
+    *a posities_item* is in posities 4.
+    the inschrijvingen item is *a value*; scenario element.
+    the posities item is *a value*; scenario element.
 
 the knowledge base rr_handelsregisterwet includes:
 
@@ -22,24 +32,27 @@ the knowledge base rr_handelsregisterwet includes:
 % Bepalen ondernemerschap — rr:handelsregisterwet
 the text of "handelsregisterwet, article 2" is at "sources/rr/handelsregisterwet.yaml".
 
-% RESIDUE r1 BEGIN: rr:handelsregisterwet#is_actieve_ondernemer
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
-% Conclude: the case is actieve ondernemer.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: is_actieve_ondernemer
-%   | source: handelsregisterwet, article 2
-%   | versions:
-%   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
-%   | 
-% RESIDUE r1 END
+the text of "handelsregisterwet" is at "sources/rr/handelsregisterwet.yaml".
 
-% RESIDUE r2 BEGIN: rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen
+rule is_actieve_ondernemer_1 with provenance "handelsregisterwet, article 2":
+the case is actieve ondernemer if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and a number M is the count of each N such that
+        an inschrijvingen_item N is in inschrijvingen 3
+    and M > 0.
+
+rule is_actieve_ondernemer_2 with provenance "handelsregisterwet, article 2":
+the case is actieve ondernemer if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and a number N is the count of each P such that
+        a posities_item P is in posities 4
+    and N > 0.
+
+% RESIDUE r1 BEGIN: rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_a_list_of_the_members_values_untranslated, which has no counterpart in this translation.
 % Conclude: the kvk nummers actieve inschrijvingen is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -48,7 +61,39 @@ the text of "handelsregisterwet, article 2" is at "sources/rr/handelsregisterwet
 %   | source: handelsregisterwet, article 2
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
-% RESIDUE r2 END
+% RESIDUE r1 END
+
+rule is_in_inschrijvingen_3_1 with provenance "handelsregisterwet":
+an inschrijvingen_item is in inschrijvingen 3 if
+    the inschrijvingen_item is in inschrijvingen
+    and the inschrijvingen rechtsvorm of the inschrijvingen_item is a text
+    and the text is in ["EENMANSZAAK", "VOF", "MAATSCHAP", "COMMANDITAIRE_VENNOOTSCHAP"]
+    and the inschrijvingen status of the inschrijvingen_item is a second text
+    and the second text is equal to "ACTIEF".
+
+rule is_in_inschrijvingen_3_2 with provenance "handelsregisterwet":
+an inschrijvingen_item is in inschrijvingen 3 if
+    the inschrijvingen_item is in inschrijvingen
+    and the inschrijvingen rechtsvorm of the inschrijvingen_item is a text
+    and the text is in ["EENMANSZAAK", "VOF", "MAATSCHAP", "COMMANDITAIRE_VENNOOTSCHAP"]
+    and the inschrijvingen status of the inschrijvingen_item is a second text
+    and the second text is equal to "TIJDELIJK_GESTAAKT".
+
+rule is_in_posities_4_1 with provenance "handelsregisterwet":
+a posities_item is in posities 4 if
+    the posities_item is in posities
+    and the posities functie of the posities_item is a text
+    and the text is in ["EIGENAAR", "VENNOOT", "MAAT", "BEHEREND_VENNOOT"]
+    and the posities status of the posities_item is a second text
+    and the second text is equal to "ACTIEF".
+
+rule is_in_posities_4_2 with provenance "handelsregisterwet":
+a posities_item is in posities 4 if
+    the posities_item is in posities
+    and the posities functie of the posities_item is a text
+    and the text is in ["EIGENAAR", "VENNOOT", "MAAT", "BEHEREND_VENNOOT"]
+    and the posities status of the posities_item is a second text
+    and the second text is equal to "TIJDELIJK_GESTAAKT".
 

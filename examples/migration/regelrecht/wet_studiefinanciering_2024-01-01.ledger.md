@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 68 |
+| encoded | 71 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 68 |
+| **total** | 71 |
 
 Fidelity: 0 source test(s) translated to scenarios; not run.
 
@@ -35,6 +35,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_studiefinanciering#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:wet_studiefinanciering#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
 | rr:wet_studiefinanciering#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
+| rr:wet_studiefinanciering#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:wet_studiefinanciering#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:wet_studiefinanciering#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:wet_studiefinanciering#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:wet_studiefinanciering#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:wet_studiefinanciering#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |

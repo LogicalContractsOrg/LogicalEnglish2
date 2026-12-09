@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":2,"residue":2},
+  "counts": {"approximated":0,"encoded":3,"residue":2},
   "entries": [
     {
       "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#dagen_per_jaar",
@@ -32,6 +32,14 @@
       "mapping":"residue block r2 with the rule's YAML",
       "note":"",
       "verdict":"residue"
+    },
+    {
+      "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#is_in_dienstverbandperiodes",
+      "in_program":"rs_is_in_dienstverbandperiodes",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
   "fidelity":null,

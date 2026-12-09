@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":42,"residue":2},
+  "counts": {"approximated":0,"encoded":46,"residue":2},
   "entries": [
     {
       "element":"rr:wet_op_het_kindgebonden_budget#aantal_kinderen",
@@ -82,6 +82,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:wet_op_het_kindgebonden_budget#is_in_kinderen_gegevens",
+      "in_program":"rs_is_in_kinderen_gegevens",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_het_kindgebonden_budget#is_in_medebewoners",
+      "in_program":"rs_is_in_medebewoners",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:wet_op_het_kindgebonden_budget#kinderen_data",
       "in_program":"rs_kinderen_data",
       "kind":"input",
@@ -108,6 +124,14 @@
     {
       "element":"rr:wet_op_het_kindgebonden_budget#kinderen_data_ontvangt_kinderbijslag",
       "in_program":"rs_kinderen_data_ontvangt_kinderbijslag",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_het_kindgebonden_budget#kinderen_gegevens_geboortedatum",
+      "in_program":"rs_kinderen_gegevens_geboortedatum",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -350,6 +374,14 @@
       "in_program":"rs_bsn",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_het_kindgebonden_budget#is_in_kinderen_woonlanden",
+      "in_program":"rs_is_in_kinderen_woonlanden",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     }

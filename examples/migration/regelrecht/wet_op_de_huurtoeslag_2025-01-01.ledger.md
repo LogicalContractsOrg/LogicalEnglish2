@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 82 |
+| encoded | 85 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 82 |
+| **total** | 85 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -38,6 +38,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
 | rr:wet_op_de_huurtoeslag#huishoudgrootte | input | encoded | input -> a fact the scenario states | rs_huishoudgrootte |  |
 | rr:wet_op_de_huurtoeslag#huurprijs | input | encoded | input -> a fact the scenario states | rs_huurprijs |  |
+| rr:wet_op_de_huurtoeslag#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:wet_op_de_huurtoeslag#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:wet_op_de_huurtoeslag#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:wet_op_de_huurtoeslag#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:wet_op_de_huurtoeslag#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:wet_op_de_huurtoeslag#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |

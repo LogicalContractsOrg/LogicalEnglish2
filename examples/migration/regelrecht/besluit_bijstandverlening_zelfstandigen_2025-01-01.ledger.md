@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 110 |
+| encoded | 119 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 110 |
+| **total** | 119 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -54,10 +54,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#huidige_uren_per_week | input | encoded | input -> a fact the scenario states | rs_huidige_uren_per_week |  |
 | rr:besluit_bijstandverlening_zelfstandigen#huishoudgrootte | input | encoded | input -> a fact the scenario states | rs_huishoudgrootte |  |
 | rr:besluit_bijstandverlening_zelfstandigen#inrichting_type | input | encoded | input -> a fact the scenario states | rs_inrichting_type |  |
+| rr:besluit_bijstandverlening_zelfstandigen#inschrijvingen_rechtsvorm | input | encoded | input -> a fact the scenario states | rs_inschrijvingen_rechtsvorm |  |
+| rr:besluit_bijstandverlening_zelfstandigen#inschrijvingen_status | input | encoded | input -> a fact the scenario states | rs_inschrijvingen_status |  |
 | rr:besluit_bijstandverlening_zelfstandigen#is_actieve_ondernemer | input | encoded | input -> a fact the scenario states | rs_is_actieve_ondernemer |  |
 | rr:besluit_bijstandverlening_zelfstandigen#is_gedetineerd | input | encoded | input -> a fact the scenario states | rs_is_gedetineerd |  |
+| rr:besluit_bijstandverlening_zelfstandigen#is_in_inschrijvingen | input | encoded | input -> a fact the scenario states | rs_is_in_inschrijvingen |  |
+| rr:besluit_bijstandverlening_zelfstandigen#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:besluit_bijstandverlening_zelfstandigen#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:besluit_bijstandverlening_zelfstandigen#is_in_posities | input | encoded | input -> a fact the scenario states | rs_is_in_posities |  |
 | rr:besluit_bijstandverlening_zelfstandigen#is_student | input | encoded | input -> a fact the scenario states | rs_is_student |  |
 | rr:besluit_bijstandverlening_zelfstandigen#jaarloon | input | encoded | input -> a fact the scenario states | rs_jaarloon |  |
+| rr:besluit_bijstandverlening_zelfstandigen#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:besluit_bijstandverlening_zelfstandigen#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:besluit_bijstandverlening_zelfstandigen#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:besluit_bijstandverlening_zelfstandigen#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
@@ -86,6 +93,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
 | rr:besluit_bijstandverlening_zelfstandigen#pensioengegevens_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_pensioengegevens_pensioenleeftijd |  |
 | rr:besluit_bijstandverlening_zelfstandigen#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
+| rr:besluit_bijstandverlening_zelfstandigen#posities_functie | input | encoded | input -> a fact the scenario states | rs_posities_functie |  |
+| rr:besluit_bijstandverlening_zelfstandigen#posities_status | input | encoded | input -> a fact the scenario states | rs_posities_status |  |
 | rr:besluit_bijstandverlening_zelfstandigen#reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_reguliere_voordelen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_resultaat_overige_werkzaamheden |  |
 | rr:besluit_bijstandverlening_zelfstandigen#schulden | input | encoded | input -> a fact the scenario states | rs_schulden |  |

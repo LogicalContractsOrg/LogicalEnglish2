@@ -7,19 +7,19 @@ rules:
 - dtype: Text
   kind: input
   name: adres
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_huisnummer
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_postcode
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_straat
 - dtype: Text
   kind: input
   name: adres_type
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_woonplaats
 - dtype: Decimal
@@ -37,6 +37,22 @@ rules:
 - dtype: Judgment
   kind: input
   name: heeft_kinderen_onder_12
+- dtype: Judgment
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: is_in_dienstverbandperiodes
+- dtype: Judgment
+  entity: kinderen_gegevens_item
+  kind: input
+  name: is_in_kinderen_gegevens
+- dtype: Judgment
+  entity: medebewoners_item
+  kind: input
+  name: is_in_medebewoners
+- dtype: Date
+  entity: kinderen_gegevens_item
+  kind: input
+  name: kinderen_gegevens_geboortedatum
 - dtype: Text
   kind: input
   name: land_verblijf

@@ -1,19 +1,19 @@
 {
-  "counts": {"approximated":0,"encoded":0,"residue":11},
+  "counts": {"approximated":0,"encoded":3,"residue":10},
   "entries": [
     {
       "element":"rr:machtigingenwet#machtigingenwet_voldoet_aan_voorwaarden",
       "in_program":"rs_machtigingenwet_voldoet_aan_voorwaarden",
       "kind":"derived",
-      "mapping":"residue block r1 with the rule's YAML",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:machtigingenwet#bevoegde_functionarissen",
       "in_program":"rs_bevoegde_functionarissen",
       "kind":"derived",
-      "mapping":"residue block r2 with the rule's YAML",
+      "mapping":"residue block r1 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -21,7 +21,7 @@
       "element":"rr:machtigingenwet#machtigingenwet_heeft_delegaties",
       "in_program":"rs_machtigingenwet_heeft_delegaties",
       "kind":"derived",
-      "mapping":"residue block r3 with the rule's YAML",
+      "mapping":"residue block r2 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -29,7 +29,7 @@
       "element":"rr:machtigingenwet#machtigingenwet_subject_ids",
       "in_program":"rs_machtigingenwet_subject_ids",
       "kind":"derived",
-      "mapping":"residue block r4 with the rule's YAML",
+      "mapping":"residue block r3 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -37,7 +37,7 @@
       "element":"rr:machtigingenwet#machtigingenwet_subject_names",
       "in_program":"rs_machtigingenwet_subject_names",
       "kind":"derived",
-      "mapping":"residue block r5 with the rule's YAML",
+      "mapping":"residue block r4 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -45,7 +45,7 @@
       "element":"rr:machtigingenwet#machtigingenwet_subject_types",
       "in_program":"rs_machtigingenwet_subject_types",
       "kind":"derived",
-      "mapping":"residue block r6 with the rule's YAML",
+      "mapping":"residue block r5 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -53,7 +53,7 @@
       "element":"rr:machtigingenwet#machtigingenwet_delegation_types",
       "in_program":"rs_machtigingenwet_delegation_types",
       "kind":"derived",
-      "mapping":"residue block r7 with the rule's YAML",
+      "mapping":"residue block r6 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -61,7 +61,7 @@
       "element":"rr:machtigingenwet#bevoegdheden",
       "in_program":"rs_bevoegdheden",
       "kind":"derived",
-      "mapping":"residue block r8 with the rule's YAML",
+      "mapping":"residue block r7 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -69,7 +69,7 @@
       "element":"rr:machtigingenwet#machtigingenwet_permissions",
       "in_program":"rs_machtigingenwet_permissions",
       "kind":"derived",
-      "mapping":"residue block r9 with the rule's YAML",
+      "mapping":"residue block r8 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -77,7 +77,7 @@
       "element":"rr:machtigingenwet#machtigingenwet_valid_from_dates",
       "in_program":"rs_machtigingenwet_valid_from_dates",
       "kind":"derived",
-      "mapping":"residue block r10 with the rule's YAML",
+      "mapping":"residue block r9 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -85,9 +85,25 @@
       "element":"rr:machtigingenwet#machtigingenwet_valid_until_dates",
       "in_program":"rs_machtigingenwet_valid_until_dates",
       "kind":"derived",
-      "mapping":"residue block r11 with the rule's YAML",
+      "mapping":"residue block r10 with the rule's YAML",
       "note":"",
       "verdict":"residue"
+    },
+    {
+      "element":"rr:machtigingenwet#is_in_functionarissen",
+      "in_program":"rs_is_in_functionarissen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input functionarissen_item",
+      "in_program":"rs_functionarissen_item",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},

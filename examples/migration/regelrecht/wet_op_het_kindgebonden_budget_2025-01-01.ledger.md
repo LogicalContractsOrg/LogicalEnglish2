@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 42 |
+| encoded | 46 |
 | approximated | 0 |
 | residue | 2 |
-| **total** | 44 |
+| **total** | 48 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -32,10 +32,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_het_kindgebonden_budget#belastingdienst_vermogen_vermogen | input | encoded | input -> a fact the scenario states | rs_belastingdienst_vermogen_vermogen |  |
 | rr:wet_op_het_kindgebonden_budget#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
 | rr:wet_op_het_kindgebonden_budget#inkomensgegevens_toetsingsinkomen | input | encoded | input -> a fact the scenario states | rs_inkomensgegevens_toetsingsinkomen |  |
+| rr:wet_op_het_kindgebonden_budget#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:wet_op_het_kindgebonden_budget#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
 | rr:wet_op_het_kindgebonden_budget#kinderen_data | input | encoded | input -> a fact the scenario states | rs_kinderen_data |  |
 | rr:wet_op_het_kindgebonden_budget#kinderen_data_aantal_kinderen | input | encoded | input -> a fact the scenario states | rs_kinderen_data_aantal_kinderen |  |
 | rr:wet_op_het_kindgebonden_budget#kinderen_data_kinderen_leeftijden | input | encoded | input -> a fact the scenario states | rs_kinderen_data_kinderen_leeftijden |  |
 | rr:wet_op_het_kindgebonden_budget#kinderen_data_ontvangt_kinderbijslag | input | encoded | input -> a fact the scenario states | rs_kinderen_data_ontvangt_kinderbijslag |  |
+| rr:wet_op_het_kindgebonden_budget#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:wet_op_het_kindgebonden_budget#kinderen_woonlanden | input | encoded | input -> a fact the scenario states | rs_kinderen_woonlanden |  |
 | rr:wet_op_het_kindgebonden_budget#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:wet_op_het_kindgebonden_budget#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
@@ -66,6 +69,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_het_kindgebonden_budget#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | rr:wet_op_het_kindgebonden_budget#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 | rr:wet_op_het_kindgebonden_budget#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
+| rr:wet_op_het_kindgebonden_budget#is_in_kinderen_woonlanden | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_woonlanden |  |
 
 ## Residue
 

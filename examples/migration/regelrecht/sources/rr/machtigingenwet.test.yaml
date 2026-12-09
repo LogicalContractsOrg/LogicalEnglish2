@@ -1,94 +1,128 @@
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Ondernemer met actieve inschrijving heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item: []
   name: Persoon zonder inschrijvingen heeft geen delegaties
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: false
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Ondernemer met meerdere bedrijven heeft meerdere delegaties
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
+    - rr:machtigingenwet#input.is_in_functionarissen: true
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Gemengde rollen - alleen bevoegde functies krijgen delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Bestuurder van BV heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Gemachtigde heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Bestuurder van NV heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Directeur van NV heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Bestuurder van Stichting heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Stichting met beperkte bevoegdheid
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Bestuurder van Vereniging heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Voorzitter van Vereniging heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Bestuurder van Coöperatie heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Maat in Maatschap heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Beherend vennoot van CV heeft delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:machtigingenwet#individuals.functionarissen_item:
+    - rr:machtigingenwet#input.is_in_functionarissen: true
   name: Commanditair vennoot van CV heeft GEEN delegatie
   output:
     rr:machtigingenwet#machtigingenwet_heeft_delegaties: false

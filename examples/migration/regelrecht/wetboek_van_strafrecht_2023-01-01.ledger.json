@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":0,"residue":1},
+  "counts": {"approximated":0,"encoded":1,"residue":1},
   "entries": [
     {
       "element":"rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting",
@@ -8,6 +8,14 @@
       "mapping":"residue block r1 with the rule's YAML",
       "note":"",
       "verdict":"residue"
+    },
+    {
+      "element":"rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen",
+      "in_program":"rs_is_in_stemrecht_uitsluitingen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
   "fidelity":null,

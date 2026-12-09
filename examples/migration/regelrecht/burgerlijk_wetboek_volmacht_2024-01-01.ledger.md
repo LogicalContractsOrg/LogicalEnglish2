@@ -9,14 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 0 |
+| encoded | 3 |
 | approximated | 0 |
-| residue | 10 |
-| **total** | 10 |
+| residue | 9 |
+| **total** | 12 |
 
-Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
+Fidelity: **10 of 10** source test expectation(s) reproduced (100%).
 
-**18 further expectation(s) are pending** (waits for residue r1; waits for residue r3): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**8 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -24,32 +24,43 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | derived | residue | residue block r1 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden |  |
-| rr:burgerlijk_wetboek_volmacht#actieve_volmachten | derived | residue | residue block r2 with the rule's YAML | rs_actieve_volmachten |  |
-| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties | derived | residue | residue block r3 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_heeft_delegaties |  |
-| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_ids | derived | residue | residue block r4 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_subject_ids |  |
-| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_names | derived | residue | residue block r5 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_subject_names |  |
-| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_types | derived | residue | residue block r6 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_subject_types |  |
-| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_delegation_types | derived | residue | residue block r7 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_delegation_types |  |
-| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_permissions | derived | residue | residue block r8 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_permissions |  |
-| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_from_dates | derived | residue | residue block r9 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_valid_from_dates |  |
-| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_until_dates | derived | residue | residue block r10 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_valid_until_dates |  |
+| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden |  |
+| rr:burgerlijk_wetboek_volmacht#actieve_volmachten | derived | residue | residue block r1 with the rule's YAML | rs_actieve_volmachten |  |
+| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties | derived | residue | residue block r2 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_heeft_delegaties |  |
+| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_ids | derived | residue | residue block r3 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_subject_ids |  |
+| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_names | derived | residue | residue block r4 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_subject_names |  |
+| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_types | derived | residue | residue block r5 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_subject_types |  |
+| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_delegation_types | derived | residue | residue block r6 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_delegation_types |  |
+| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_permissions | derived | residue | residue block r7 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_permissions |  |
+| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_from_dates | derived | residue | residue block r8 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_valid_from_dates |  |
+| rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_valid_until_dates |  |
+| rr:burgerlijk_wetboek_volmacht#is_in_volmacht_registraties | input | encoded | input -> a fact the scenario states | rs_is_in_volmacht_registraties |  |
+| input volmacht_registraties_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_volmacht_registraties_item |  |
 
 ## Residue
 
-- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden** (derived) — residue block r1 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden. 
-- **rr:burgerlijk_wetboek_volmacht#actieve_volmachten** (derived) — residue block r2 with the rule's YAML; in the program: rs_actieve_volmachten. 
-- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties** (derived) — residue block r3 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_heeft_delegaties. 
-- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_ids** (derived) — residue block r4 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_subject_ids. 
-- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_names** (derived) — residue block r5 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_subject_names. 
-- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_types** (derived) — residue block r6 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_subject_types. 
-- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_delegation_types** (derived) — residue block r7 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_delegation_types. 
-- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_permissions** (derived) — residue block r8 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_permissions. 
-- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_from_dates** (derived) — residue block r9 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_valid_from_dates. 
-- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_until_dates** (derived) — residue block r10 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_valid_until_dates. 
+- **rr:burgerlijk_wetboek_volmacht#actieve_volmachten** (derived) — residue block r1 with the rule's YAML; in the program: rs_actieve_volmachten. 
+- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties** (derived) — residue block r2 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_heeft_delegaties. 
+- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_ids** (derived) — residue block r3 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_subject_ids. 
+- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_names** (derived) — residue block r4 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_subject_names. 
+- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_types** (derived) — residue block r5 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_subject_types. 
+- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_delegation_types** (derived) — residue block r6 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_delegation_types. 
+- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_permissions** (derived) — residue block r7 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_permissions. 
+- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_from_dates** (derived) — residue block r8 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_valid_from_dates. 
+- **rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_until_dates** (derived) — residue block r9 with the rule's YAML; in the program: rs_burgerlijk_wetboek_volmacht_valid_until_dates. 
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Gevolmachtigde_heeft_actieve_algemene_volmacht | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
+| Algemene_volmacht_geeft_volledige_rechten__LEZEN__CLAIMS_INDIENEN__BESLUITEN_ONTVANGEN_ | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
+| Gevolmachtigde_heeft_actieve_bijzondere_volmacht | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
+| Bijzondere_volmacht_geeft_beperkte_rechten__alleen_LEZEN_ | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
+| Inactieve_volmacht_geeft_geen_bevoegdheid | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
+| Verlopen_volmacht_geeft_geen_bevoegdheid | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
+| Volmacht_met_toekomstige_einddatum_is_nog_actief | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
+| Gevolmachtigde_met_meerdere_volmachten_van_verschillende_volmachtgevers | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
+| Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
+| Volmacht_geldig_vanaf_ingangsdatum_wordt_correct_geregistreerd | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
 

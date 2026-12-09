@@ -23,6 +23,7 @@ the templates are:
     the faillissementswet curator permissions is *a number*.
     the faillissementswet curator valid from dates is *a number*.
     the faillissementswet curator valid until dates is *a number*.
+    *a faillissement_registraties_item* is in faillissement registraties; scenario element.
 
 the knowledge base rr_faillissementswet_curator includes:
 
@@ -32,7 +33,7 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 
 % RESIDUE r1 BEGIN: rr:faillissementswet_curator#actieve_faillissementen
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_a_list_of_the_members_values_untranslated, which has no counterpart in this translation.
 % Conclude: the actieve faillissementen is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -41,13 +42,13 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
 
 % RESIDUE r2 BEGIN: rr:faillissementswet_curator#faillissementswet_curator_voldoet_aan_voorwaarden
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_over_what_is_not_a_list_input_untranslated,[num(0)]).
 % Conclude: the rule faillissementswet curator voldoet aan voorwaarden holds.
 %   RuleSpec:
 %   | dtype: Judgment
@@ -56,13 +57,13 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r2 END
 
 % RESIDUE r3 BEGIN: rr:faillissementswet_curator#faillissementswet_curator_heeft_delegaties
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_over_what_is_not_a_list_input_untranslated,[num(0)]).
 % Conclude: the rule faillissementswet curator heeft delegaties holds.
 %   RuleSpec:
 %   | dtype: Judgment
@@ -71,13 +72,13 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r3 END
 
 % RESIDUE r4 BEGIN: rr:faillissementswet_curator#faillissementswet_curator_subject_ids
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the faillissementswet curator subject ids is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -86,13 +87,13 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r4 END
 
 % RESIDUE r5 BEGIN: rr:faillissementswet_curator#faillissementswet_curator_subject_names
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the faillissementswet curator subject names is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -101,13 +102,13 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r5 END
 
 % RESIDUE r6 BEGIN: rr:faillissementswet_curator#faillissementswet_curator_subject_types
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the faillissementswet curator subject types is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -116,13 +117,13 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r6 END
 
 % RESIDUE r7 BEGIN: rr:faillissementswet_curator#faillissementswet_curator_delegation_types
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the faillissementswet curator delegation types is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -131,13 +132,13 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r7 END
 
 % RESIDUE r8 BEGIN: rr:faillissementswet_curator#faillissementswet_curator_permissions
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the faillissementswet curator permissions is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -146,13 +147,13 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r8 END
 
 % RESIDUE r9 BEGIN: rr:faillissementswet_curator#faillissementswet_curator_valid_from_dates
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the faillissementswet curator valid from dates is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -161,13 +162,13 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
 
 % RESIDUE r10 BEGIN: rr:faillissementswet_curator#faillissementswet_curator_valid_until_dates
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the faillissementswet curator valid until dates is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -176,12 +177,14 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | source: faillissementswet_curator, article 68
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r10 END
 
 scenario Curator_heeft_actief_faillissement_natuurlijk_persoon is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 1:
     the calculation date is 2025-03-01.
+    faillissement_registraties_item_1 is a faillissement_registraties_item.
+    faillissement_registraties_item_1 is in faillissement registraties.
     % pending — waits for residue r3:
     % q_faillissementswet_curator_heeft_delegaties expects answers ["the rule faillissementswet curator heeft delegaties holds"].
     % pending — waits for residue r2:
@@ -189,6 +192,8 @@ scenario Curator_heeft_actief_faillissement_natuurlijk_persoon is, as stated in 
 
 scenario Curator_heeft_actief_faillissement_rechtspersoon is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 2:
     the calculation date is 2025-03-01.
+    faillissement_registraties_item_1 is a faillissement_registraties_item.
+    faillissement_registraties_item_1 is in faillissement registraties.
     % pending — waits for residue r3:
     % q_faillissementswet_curator_heeft_delegaties expects answers ["the rule faillissementswet curator heeft delegaties holds"].
     % pending — waits for residue r2:
@@ -196,6 +201,10 @@ scenario Curator_heeft_actief_faillissement_rechtspersoon is, as stated in "sour
 
 scenario Curator_beheert_meerdere_failliete_boedels is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 3:
     the calculation date is 2025-03-01.
+    faillissement_registraties_item_1 is a faillissement_registraties_item.
+    faillissement_registraties_item_1 is in faillissement registraties.
+    faillissement_registraties_item_2 is a faillissement_registraties_item.
+    faillissement_registraties_item_2 is in faillissement registraties.
     % pending — waits for residue r3:
     % q_faillissementswet_curator_heeft_delegaties expects answers ["the rule faillissementswet curator heeft delegaties holds"].
     % pending — waits for residue r2:
@@ -203,6 +212,10 @@ scenario Curator_beheert_meerdere_failliete_boedels is, as stated in "sources/rr
 
 scenario Curator_met_mix_van_actieve_en_opgeheven_faillissementen is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 4:
     the calculation date is 2025-03-01.
+    faillissement_registraties_item_1 is a faillissement_registraties_item.
+    faillissement_registraties_item_1 is in faillissement registraties.
+    faillissement_registraties_item_2 is a faillissement_registraties_item.
+    faillissement_registraties_item_2 is in faillissement registraties.
     % pending — waits for residue r3:
     % q_faillissementswet_curator_heeft_delegaties expects answers ["the rule faillissementswet curator heeft delegaties holds"].
     % pending — waits for residue r2:
@@ -210,6 +223,8 @@ scenario Curator_met_mix_van_actieve_en_opgeheven_faillissementen is, as stated 
 
 scenario Curator_krijgt_juiste_rechten_voor_boedelbeheer is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 5:
     the calculation date is 2025-03-01.
+    faillissement_registraties_item_1 is a faillissement_registraties_item.
+    faillissement_registraties_item_1 is in faillissement registraties.
     % pending — waits for residue r2:
     % q_faillissementswet_curator_voldoet_aan_voorwaarden expects answers ["the rule faillissementswet curator voldoet aan voorwaarden holds"].
 

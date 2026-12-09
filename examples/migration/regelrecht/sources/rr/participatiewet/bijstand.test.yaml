@@ -1,4 +1,6 @@
 - input:
+    rr:participatiewet/bijstand#individuals.kinderen_gegevens_item: []
+    rr:participatiewet/bijstand#individuals.medebewoners_item: []
     rr:participatiewet/bijstand#input.aantal_studerend_gezin: 0
     rr:participatiewet/bijstand#input.adres: present
     rr:participatiewet/bijstand#input.adres_huisnummer: !!str 1
@@ -49,6 +51,10 @@
   period:
     start: 2025-03-01
 - input:
+    rr:participatiewet/bijstand#individuals.kinderen_gegevens_item: []
+    rr:participatiewet/bijstand#individuals.medebewoners_item:
+    - rr:participatiewet/bijstand#input.is_in_medebewoners: true
+    - rr:participatiewet/bijstand#input.is_in_medebewoners: true
     rr:participatiewet/bijstand#input.aantal_studerend_gezin: 0
     rr:participatiewet/bijstand#input.adres: present
     rr:participatiewet/bijstand#input.adres_huisnummer: !!str 1
@@ -98,6 +104,8 @@
   period:
     start: 2025-03-01
 - input:
+    rr:participatiewet/bijstand#individuals.kinderen_gegevens_item: []
+    rr:participatiewet/bijstand#individuals.medebewoners_item: []
     rr:participatiewet/bijstand#input.aantal_studerend_gezin: 0
     rr:participatiewet/bijstand#input.adres: present
     rr:participatiewet/bijstand#input.adres_huisnummer: !!str 1

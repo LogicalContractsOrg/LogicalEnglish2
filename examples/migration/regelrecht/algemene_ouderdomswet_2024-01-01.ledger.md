@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 59 |
+| encoded | 63 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 59 |
+| **total** | 63 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -33,6 +33,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:algemene_ouderdomswet#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:algemene_ouderdomswet#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
+| rr:algemene_ouderdomswet#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | rs_is_in_dienstverbandperiodes |  |
+| rr:algemene_ouderdomswet#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:algemene_ouderdomswet#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:algemene_ouderdomswet#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:algemene_ouderdomswet#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:algemene_ouderdomswet#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:algemene_ouderdomswet#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |

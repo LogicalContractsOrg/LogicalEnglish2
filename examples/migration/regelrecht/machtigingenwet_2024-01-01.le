@@ -24,6 +24,8 @@ the templates are:
     the machtigingenwet permissions is *a number*.
     the machtigingenwet valid from dates is *a number*.
     the machtigingenwet valid until dates is *a number*.
+    *a functionarissen_item* is in functionarissen; scenario element.
+    the functionarissen item is *a value*; scenario element.
 
 the knowledge base rr_machtigingenwet includes:
 
@@ -31,24 +33,17 @@ the knowledge base rr_machtigingenwet includes:
 % Bepalen vertegenwoordigingsbevoegdheid namens rechtspersonen — rr:machtigingenwet
 the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yaml".
 
-% RESIDUE r1 BEGIN: rr:machtigingenwet#machtigingenwet_voldoet_aan_voorwaarden
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
-% Conclude: the rule machtigingenwet voldoet aan voorwaarden holds.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: machtigingenwet_voldoet_aan_voorwaarden
-%   | source: machtigingenwet, article 240
-%   | versions:
-%   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
-%   | 
-% RESIDUE r1 END
+rule machtigingenwet_voldoet_aan_voorwaarden with provenance "machtigingenwet, article 240":
+the rule machtigingenwet voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and a number N is the count of each F such that
+        a functionarissen_item F is in functionarissen
+    and N > 0.
 
-% RESIDUE r2 BEGIN: rr:machtigingenwet#bevoegde_functionarissen
+% RESIDUE r1 BEGIN: rr:machtigingenwet#bevoegde_functionarissen
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_a_list_of_the_members_values_untranslated, which has no counterpart in this translation.
 % Conclude: the bevoegde functionarissen is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -57,13 +52,13 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
-% RESIDUE r2 END
+% RESIDUE r1 END
 
-% RESIDUE r3 BEGIN: rr:machtigingenwet#machtigingenwet_heeft_delegaties
+% RESIDUE r2 BEGIN: rr:machtigingenwet#machtigingenwet_heeft_delegaties
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_over_what_is_not_a_list_input_untranslated,[num(0)]).
 % Conclude: the rule machtigingenwet heeft delegaties holds.
 %   RuleSpec:
 %   | dtype: Judgment
@@ -72,13 +67,13 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r3 END
+% RESIDUE r2 END
 
-% RESIDUE r4 BEGIN: rr:machtigingenwet#machtigingenwet_subject_ids
+% RESIDUE r3 BEGIN: rr:machtigingenwet#machtigingenwet_subject_ids
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the machtigingenwet subject ids is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -87,13 +82,13 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r4 END
+% RESIDUE r3 END
 
-% RESIDUE r5 BEGIN: rr:machtigingenwet#machtigingenwet_subject_names
+% RESIDUE r4 BEGIN: rr:machtigingenwet#machtigingenwet_subject_names
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the machtigingenwet subject names is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -102,13 +97,13 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r5 END
+% RESIDUE r4 END
 
-% RESIDUE r6 BEGIN: rr:machtigingenwet#machtigingenwet_subject_types
+% RESIDUE r5 BEGIN: rr:machtigingenwet#machtigingenwet_subject_types
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the machtigingenwet subject types is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -117,13 +112,13 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r6 END
+% RESIDUE r5 END
 
-% RESIDUE r7 BEGIN: rr:machtigingenwet#machtigingenwet_delegation_types
+% RESIDUE r6 BEGIN: rr:machtigingenwet#machtigingenwet_delegation_types
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the machtigingenwet delegation types is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -132,13 +127,13 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r7 END
+% RESIDUE r6 END
 
-% RESIDUE r8 BEGIN: rr:machtigingenwet#bevoegdheden
+% RESIDUE r7 BEGIN: rr:machtigingenwet#bevoegdheden
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the bevoegdheden is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -147,13 +142,13 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r8 END
+% RESIDUE r7 END
 
-% RESIDUE r9 BEGIN: rr:machtigingenwet#machtigingenwet_permissions
+% RESIDUE r8 BEGIN: rr:machtigingenwet#machtigingenwet_permissions
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the machtigingenwet permissions is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -162,13 +157,13 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r9 END
+% RESIDUE r8 END
 
-% RESIDUE r10 BEGIN: rr:machtigingenwet#machtigingenwet_valid_from_dates
+% RESIDUE r9 BEGIN: rr:machtigingenwet#machtigingenwet_valid_from_dates
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the machtigingenwet valid from dates is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -177,13 +172,13 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r10 END
+% RESIDUE r9 END
 
-% RESIDUE r11 BEGIN: rr:machtigingenwet#machtigingenwet_valid_until_dates
+% RESIDUE r10 BEGIN: rr:machtigingenwet#machtigingenwet_valid_until_dates
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the machtigingenwet valid until dates is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -192,88 +187,124 @@ the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yam
 %   | source: machtigingenwet, article 240
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r11 END
+% RESIDUE r10 END
 
 scenario Ondernemer_met_actieve_inschrijving_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 1:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Persoon_zonder_inschrijvingen_heeft_geen_delegaties is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 2:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers [].
 
 scenario Ondernemer_met_meerdere_bedrijven_heeft_meerdere_delegaties is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 3:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    functionarissen_item_2 is a functionarissen_item.
+    functionarissen_item_2 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Gemengde_rollen___alleen_bevoegde_functies_krijgen_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 4:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    functionarissen_item_2 is a functionarissen_item.
+    functionarissen_item_2 is in functionarissen.
+    functionarissen_item_3 is a functionarissen_item.
+    functionarissen_item_3 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_BV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 5:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Gemachtigde_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 6:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_NV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 7:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Directeur_van_NV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 8:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_Stichting_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 9:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Stichting_met_beperkte_bevoegdheid is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 10:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_Vereniging_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 11:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Voorzitter_van_Vereniging_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 12:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_Coöperatie_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 13:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Maat_in_Maatschap_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 14:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Beherend_vennoot_van_CV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 15:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Commanditair_vennoot_van_CV_heeft_GEEN_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 16:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers [].
 
 query q_machtigingenwet_heeft_delegaties is:

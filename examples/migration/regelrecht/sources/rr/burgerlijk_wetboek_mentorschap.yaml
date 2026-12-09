@@ -10,67 +10,72 @@ rules:
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: (count_over(mentorschap_registraties_item, is_in_mentorschap_registraties)
+      > 0)
 - dtype: Decimal
   kind: derived
   name: actief_mentorschap
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: burgerlijk_wetboek_mentorschap_heeft_delegaties
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_mentorschap_subject_ids
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_mentorschap_subject_names
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_mentorschap_subject_types
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_mentorschap_delegation_types
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_mentorschap_permissions
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_mentorschap_valid_from_dates
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_mentorschap_valid_until_dates
   source: burgerlijk_wetboek_mentorschap, article 450
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
+- dtype: Judgment
+  entity: mentorschap_registraties_item
+  kind: input
+  name: is_in_mentorschap_registraties

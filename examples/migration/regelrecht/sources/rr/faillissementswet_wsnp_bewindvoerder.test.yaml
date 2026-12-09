@@ -1,45 +1,62 @@
-- input: {}
+- input:
+    rr:faillissementswet_wsnp_bewindvoerder#individuals.wsnp_registraties_item:
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
   name: WSNP bewindvoerder heeft actieve schuldsanering
   output:
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:faillissementswet_wsnp_bewindvoerder#individuals.wsnp_registraties_item:
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
   name: Bewindvoerder heeft meerdere actieve WSNP-zaken
   output:
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:faillissementswet_wsnp_bewindvoerder#individuals.wsnp_registraties_item:
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
   name: Mix van actieve en voltooide WSNP-zaken - alleen actieve tellen mee
   output:
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:faillissementswet_wsnp_bewindvoerder#individuals.wsnp_registraties_item:
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
   name: WSNP met einddatum in de toekomst is nog actief
   output:
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:faillissementswet_wsnp_bewindvoerder#individuals.wsnp_registraties_item:
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
   name: WSNP bewindvoerder heeft correcte rechten voor boedelbeheer
   output:
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_heeft_delegaties: true
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:faillissementswet_wsnp_bewindvoerder#individuals.wsnp_registraties_item:
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
   name: WSNP standaardduur van 18 maanden
   output:
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01
-- input: {}
+- input:
+    rr:faillissementswet_wsnp_bewindvoerder#individuals.wsnp_registraties_item:
+    - rr:faillissementswet_wsnp_bewindvoerder#input.is_in_wsnp_registraties: true
   name: Sanietnamen bevatten WSNP Boedel prefix
   output:
     rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden: true

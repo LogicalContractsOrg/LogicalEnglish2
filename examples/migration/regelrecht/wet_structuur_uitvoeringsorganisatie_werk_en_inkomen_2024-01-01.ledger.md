@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 2 |
+| encoded | 3 |
 | approximated | 0 |
 | residue | 2 |
-| **total** | 4 |
+| **total** | 5 |
 
 Fidelity: 0 source test(s) translated to scenarios; not run.
 
@@ -26,6 +26,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#uren_per_dag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_uren_per_dag |  |
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren | derived | residue | residue block r1 with the rule's YAML | rs_verzekerde_jaren |  |
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#gewerkte_uren | derived | residue | residue block r2 with the rule's YAML | rs_gewerkte_uren |  |
+| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | rs_is_in_dienstverbandperiodes |  |
 
 ## Residue
 

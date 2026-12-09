@@ -1,19 +1,19 @@
 {
-  "counts": {"approximated":0,"encoded":0,"residue":10},
+  "counts": {"approximated":0,"encoded":3,"residue":9},
   "entries": [
     {
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden",
       "in_program":"rs_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden",
       "kind":"derived",
-      "mapping":"residue block r1 with the rule's YAML",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_actieve_curatele",
       "in_program":"rs_burgerlijk_wetboek_curatele_actieve_curatele",
       "kind":"derived",
-      "mapping":"residue block r2 with the rule's YAML",
+      "mapping":"residue block r1 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -21,7 +21,7 @@
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_heeft_delegaties",
       "in_program":"rs_burgerlijk_wetboek_curatele_heeft_delegaties",
       "kind":"derived",
-      "mapping":"residue block r3 with the rule's YAML",
+      "mapping":"residue block r2 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -29,7 +29,7 @@
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_subject_ids",
       "in_program":"rs_burgerlijk_wetboek_curatele_subject_ids",
       "kind":"derived",
-      "mapping":"residue block r4 with the rule's YAML",
+      "mapping":"residue block r3 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -37,7 +37,7 @@
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_subject_names",
       "in_program":"rs_burgerlijk_wetboek_curatele_subject_names",
       "kind":"derived",
-      "mapping":"residue block r5 with the rule's YAML",
+      "mapping":"residue block r4 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -45,7 +45,7 @@
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_subject_types",
       "in_program":"rs_burgerlijk_wetboek_curatele_subject_types",
       "kind":"derived",
-      "mapping":"residue block r6 with the rule's YAML",
+      "mapping":"residue block r5 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -53,7 +53,7 @@
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_delegation_types",
       "in_program":"rs_burgerlijk_wetboek_curatele_delegation_types",
       "kind":"derived",
-      "mapping":"residue block r7 with the rule's YAML",
+      "mapping":"residue block r6 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -61,7 +61,7 @@
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_permissions",
       "in_program":"rs_burgerlijk_wetboek_curatele_permissions",
       "kind":"derived",
-      "mapping":"residue block r8 with the rule's YAML",
+      "mapping":"residue block r7 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -69,7 +69,7 @@
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_valid_from_dates",
       "in_program":"rs_burgerlijk_wetboek_curatele_valid_from_dates",
       "kind":"derived",
-      "mapping":"residue block r9 with the rule's YAML",
+      "mapping":"residue block r8 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -77,12 +77,64 @@
       "element":"rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_valid_until_dates",
       "in_program":"rs_burgerlijk_wetboek_curatele_valid_until_dates",
       "kind":"derived",
-      "mapping":"residue block r10 with the rule's YAML",
+      "mapping":"residue block r9 with the rule's YAML",
       "note":"",
       "verdict":"residue"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_curatele#is_in_curatele_registraties",
+      "in_program":"rs_is_in_curatele_registraties",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input curatele_registraties_item",
+      "in_program":"rs_curatele_registraties_item",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
-  "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":5,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Curator_heeft_actieve_curatele_voor_curandus"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_zonder_curatele_registraties_heeft_geen_delegaties"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Curator_met_meerdere_curandussen_heeft_meerdere_delegaties"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Mix_van_actieve_en_beeindigde_curatele"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Curatele_met_toekomstige_einddatum_is_nog_actief"
+      }
+    ]
+  },
   "meta": {
     "artifacts": ["sources/rr/burgerlijk_wetboek_curatele.yaml" ],
     "date":"2026-12-08",
@@ -91,6 +143,6 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending_expectations":9,
+  "pending_expectations":4,
   "source_tests":5
 }

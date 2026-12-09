@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 56 |
+| encoded | 59 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 56 |
+| **total** | 59 |
 
 Fidelity: **11 of 11** source test expectation(s) reproduced (100%).
 
@@ -41,7 +41,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:werkloosheidswet#huidige_uren_per_week | input | encoded | input -> a fact the scenario states | rs_huidige_uren_per_week |  |
 | rr:werkloosheidswet#inrichting_type | input | encoded | input -> a fact the scenario states | rs_inrichting_type |  |
 | rr:werkloosheidswet#is_gedetineerd | input | encoded | input -> a fact the scenario states | rs_is_gedetineerd |  |
+| rr:werkloosheidswet#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:werkloosheidswet#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
 | rr:werkloosheidswet#jaarloon | input | encoded | input -> a fact the scenario states | rs_jaarloon |  |
+| rr:werkloosheidswet#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:werkloosheidswet#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:werkloosheidswet#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:werkloosheidswet#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |

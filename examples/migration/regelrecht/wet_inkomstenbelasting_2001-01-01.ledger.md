@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 105 |
+| encoded | 108 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 105 |
+| **total** | 108 |
 
 Fidelity: **17 of 17** source test expectation(s) reproduced (100%).
 
@@ -35,6 +35,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_inkomstenbelasting#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:wet_inkomstenbelasting#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
 | rr:wet_inkomstenbelasting#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
+| rr:wet_inkomstenbelasting#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:wet_inkomstenbelasting#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:wet_inkomstenbelasting#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:wet_inkomstenbelasting#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:wet_inkomstenbelasting#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:wet_inkomstenbelasting#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |

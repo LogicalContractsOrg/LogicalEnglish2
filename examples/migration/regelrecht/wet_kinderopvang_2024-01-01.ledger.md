@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 64 |
+| encoded | 69 |
 | approximated | 0 |
 | residue | 1 |
-| **total** | 65 |
+| **total** | 70 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -38,6 +38,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#gewerkte_uren | input | encoded | input -> a fact the scenario states | rs_gewerkte_uren |  |
 | rr:wet_kinderopvang#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
 | rr:wet_kinderopvang#is_geregistreerd | input | encoded | input -> a fact the scenario states | rs_is_geregistreerd |  |
+| rr:wet_kinderopvang#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | rs_is_in_dienstverbandperiodes |  |
+| rr:wet_kinderopvang#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:wet_kinderopvang#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:wet_kinderopvang#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:wet_kinderopvang#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:wet_kinderopvang#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:wet_kinderopvang#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
@@ -87,6 +91,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | rr:wet_kinderopvang#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 | rr:wet_kinderopvang#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
+| rr:wet_kinderopvang#is_in_aangegeven_uren | input | encoded | input -> a fact the scenario states | rs_is_in_aangegeven_uren |  |
 
 ## Residue
 

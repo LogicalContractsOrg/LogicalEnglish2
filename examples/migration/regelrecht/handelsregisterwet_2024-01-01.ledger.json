@@ -1,21 +1,101 @@
 {
-  "counts": {"approximated":0,"encoded":0,"residue":2},
+  "counts": {"approximated":0,"encoded":11,"residue":1},
   "entries": [
     {
       "element":"rr:handelsregisterwet#is_actieve_ondernemer",
       "in_program":"rs_is_actieve_ondernemer",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen",
+      "in_program":"rs_kvk_nummers_actieve_inschrijvingen",
       "kind":"derived",
       "mapping":"residue block r1 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
     {
-      "element":"rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen",
-      "in_program":"rs_kvk_nummers_actieve_inschrijvingen",
-      "kind":"derived",
-      "mapping":"residue block r2 with the rule's YAML",
+      "element":"rr:handelsregisterwet#is_in_inschrijvingen",
+      "in_program":"rs_is_in_inschrijvingen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet#inschrijvingen_rechtsvorm",
+      "in_program":"rs_inschrijvingen_rechtsvorm",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet#inschrijvingen_status",
+      "in_program":"rs_inschrijvingen_status",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet#is_in_inschrijvingen_3",
+      "in_program":"rs_is_in_inschrijvingen_3",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet#is_in_posities",
+      "in_program":"rs_is_in_posities",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet#posities_functie",
+      "in_program":"rs_posities_functie",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet#posities_status",
+      "in_program":"rs_posities_status",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:handelsregisterwet#is_in_posities_4",
+      "in_program":"rs_is_in_posities_4",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input inschrijvingen_item",
+      "in_program":"rs_inschrijvingen_item",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input posities_item",
+      "in_program":"rs_posities_item",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
   "fidelity":null,

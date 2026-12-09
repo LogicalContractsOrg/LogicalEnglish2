@@ -107,6 +107,11 @@ le_import:importer(l4, "L4 file (Legalese, SMU): its rules as LE, its contracts 
                    l4_import:import_l4, l4_import:detect_l4) :-
     adapter('l4/l4_import.pl', File).
 
+le_import:importer(regelrecht, "RegelRecht law file (YAML, the Dutch government's rules as code), alone or zipped with the laws it reads and its scenarios",
+                   [yaml, yml, zip], File,
+                   rr_import:import_regelrecht, rr_import:detect_regelrecht) :-
+    adapter('regelrecht/rr_import.pl', File).
+
 le_import:importer(rulespec, "Axiom RuleSpec module (YAML, rulespec/v1), alone or zipped with its imports",
                    [yaml, yml, zip], File,
                    rulespec_import:import_rulespec, rulespec_import:detect_rulespec) :-

@@ -1,19 +1,19 @@
 {
-  "counts": {"approximated":0,"encoded":0,"residue":10},
+  "counts": {"approximated":0,"encoded":3,"residue":9},
   "entries": [
     {
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
       "in_program":"rs_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
       "kind":"derived",
-      "mapping":"residue block r1 with the rule's YAML",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordigingen",
       "in_program":"rs_wgbo_vertegenwoordigingen",
       "kind":"derived",
-      "mapping":"residue block r2 with the rule's YAML",
+      "mapping":"residue block r1 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -21,7 +21,7 @@
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties",
       "in_program":"rs_wgbo_vertegenwoordiger_heeft_delegaties",
       "kind":"derived",
-      "mapping":"residue block r3 with the rule's YAML",
+      "mapping":"residue block r2 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -29,7 +29,7 @@
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_ids",
       "in_program":"rs_wgbo_vertegenwoordiger_subject_ids",
       "kind":"derived",
-      "mapping":"residue block r4 with the rule's YAML",
+      "mapping":"residue block r3 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -37,7 +37,7 @@
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_names",
       "in_program":"rs_wgbo_vertegenwoordiger_subject_names",
       "kind":"derived",
-      "mapping":"residue block r5 with the rule's YAML",
+      "mapping":"residue block r4 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -45,7 +45,7 @@
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_types",
       "in_program":"rs_wgbo_vertegenwoordiger_subject_types",
       "kind":"derived",
-      "mapping":"residue block r6 with the rule's YAML",
+      "mapping":"residue block r5 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -53,7 +53,7 @@
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_delegation_types",
       "in_program":"rs_wgbo_vertegenwoordiger_delegation_types",
       "kind":"derived",
-      "mapping":"residue block r7 with the rule's YAML",
+      "mapping":"residue block r6 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -61,7 +61,7 @@
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_permissions",
       "in_program":"rs_wgbo_vertegenwoordiger_permissions",
       "kind":"derived",
-      "mapping":"residue block r8 with the rule's YAML",
+      "mapping":"residue block r7 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -69,7 +69,7 @@
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_from_dates",
       "in_program":"rs_wgbo_vertegenwoordiger_valid_from_dates",
       "kind":"derived",
-      "mapping":"residue block r9 with the rule's YAML",
+      "mapping":"residue block r8 with the rule's YAML",
       "note":"",
       "verdict":"residue"
     },
@@ -77,12 +77,118 @@
       "element":"rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_until_dates",
       "in_program":"rs_wgbo_vertegenwoordiger_valid_until_dates",
       "kind":"derived",
-      "mapping":"residue block r10 with the rule's YAML",
+      "mapping":"residue block r9 with the rule's YAML",
       "note":"",
       "verdict":"residue"
+    },
+    {
+      "element":"rr:wgbo_vertegenwoordiger#is_in_familie_relaties",
+      "in_program":"rs_is_in_familie_relaties",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input familie_relaties_item",
+      "in_program":"rs_familie_relaties_item",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
-  "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":14,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Echtgenoot_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Geregistreerd_partner_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Ouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_meerderjarig_kind"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Kind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_ouder"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Broer_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_zus"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Zus_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_broer"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Levensgezel_is_WGBO_vertegenwoordiger__gelijk_aan_partner_in_hierarchie_"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_zonder_familierelatie_met_wilsonbekwame_heeft_geen_WGBO_vertegenwoordiging"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_is_vertegenwoordiger_voor_meerdere_wilsonbekwame_familieleden"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"WGBO_vertegenwoordiger_krijgt_volledige_medische_beslissingsrechten"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_met_zowel_wilsbekwame_als_wilsonbekwame_familieleden"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Schriftelijk_gemachtigde_is_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Grootouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_kleinkind__art__7_465_lid_3_BW_"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Kleinkind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_grootouder__art__7_465_lid_3_BW_"
+      }
+    ]
+  },
   "meta": {
     "artifacts": ["sources/rr/wgbo_vertegenwoordiger.yaml" ],
     "date":"2026-12-08",
@@ -91,6 +197,6 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending_expectations":27,
+  "pending_expectations":13,
   "source_tests":14
 }

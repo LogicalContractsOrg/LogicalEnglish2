@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":16,"residue":2},
+  "counts": {"approximated":0,"encoded":17,"residue":2},
   "entries": [
     {
       "element":"rr:awb/beroep#adres",
@@ -142,6 +142,14 @@
       "in_program":"rs_reden_direct_beroep",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#is_in_gebeurtenissen",
+      "in_program":"rs_is_in_gebeurtenissen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     }

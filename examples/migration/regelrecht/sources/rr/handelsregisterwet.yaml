@@ -10,11 +10,57 @@ rules:
   source: handelsregisterwet, article 2
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: ((count_over(inschrijvingen_item, is_in_inschrijvingen_3) > 0) or (count_over(posities_item,
+      is_in_posities_4) > 0))
 - dtype: Decimal
   kind: derived
   name: kvk_nummers_actieve_inschrijvingen
   source: handelsregisterwet, article 2
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
+- dtype: Judgment
+  entity: inschrijvingen_item
+  kind: input
+  name: is_in_inschrijvingen
+- dtype: Text
+  entity: inschrijvingen_item
+  kind: input
+  name: inschrijvingen_rechtsvorm
+- dtype: Text
+  entity: inschrijvingen_item
+  kind: input
+  name: inschrijvingen_status
+- dtype: Judgment
+  entity: inschrijvingen_item
+  kind: derived
+  name: is_in_inschrijvingen_3
+  source: handelsregisterwet
+  versions:
+  - effective_from: 1900-01-01
+    formula: (is_in_inschrijvingen and true and ((inschrijvingen_rechtsvorm == "EENMANSZAAK"
+      or inschrijvingen_rechtsvorm == "VOF" or inschrijvingen_rechtsvorm == "MAATSCHAP"
+      or inschrijvingen_rechtsvorm == "COMMANDITAIRE_VENNOOTSCHAP") and (inschrijvingen_status
+      == "ACTIEF" or inschrijvingen_status == "TIJDELIJK_GESTAAKT")))
+- dtype: Judgment
+  entity: posities_item
+  kind: input
+  name: is_in_posities
+- dtype: Text
+  entity: posities_item
+  kind: input
+  name: posities_functie
+- dtype: Text
+  entity: posities_item
+  kind: input
+  name: posities_status
+- dtype: Judgment
+  entity: posities_item
+  kind: derived
+  name: is_in_posities_4
+  source: handelsregisterwet
+  versions:
+  - effective_from: 1900-01-01
+    formula: (is_in_posities and true and ((posities_functie == "EIGENAAR" or posities_functie
+      == "VENNOOT" or posities_functie == "MAAT" or posities_functie == "BEHEREND_VENNOOT")
+      and (posities_status == "ACTIEF" or posities_status == "TIJDELIJK_GESTAAKT")))

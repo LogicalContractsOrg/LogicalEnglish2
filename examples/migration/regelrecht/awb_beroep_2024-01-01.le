@@ -31,6 +31,7 @@ the templates are:
     the beroepstermijn is *a number*.
     the rule direct beroep holds.
     the reden direct beroep is *a text*.
+    *a gebeurtenissen_item* is in gebeurtenissen; scenario element.
 
 the knowledge base rr_awb_beroep includes:
 
@@ -89,7 +90,7 @@ the bevoegde rechtbank is a text if
 
 % RESIDUE r1 BEGIN: rr:awb/beroep#beroep_mogelijk
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Not translated: a condition this translator does not read: call(regelrecht_expression_untranslated,[num(0)]).
 % Conclude: the rule beroep mogelijk holds.
 %   RuleSpec:
 %   | dtype: Judgment
@@ -98,13 +99,13 @@ the bevoegde rechtbank is a text if
 %   | source: awb/beroep, article 8:1
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r1 END
 
 % RESIDUE r2 BEGIN: rr:awb/beroep#awb_beroep_reden_niet_mogelijk
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the awb beroep reden niet mogelijk is *a text*.
 %   RuleSpec:
 %   | dtype: Text
@@ -113,7 +114,7 @@ the bevoegde rechtbank is a text if
 %   | source: awb/beroep, article 8:1
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r2 END
 
@@ -142,6 +143,8 @@ the reden direct beroep is a text if
 
 scenario Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar is, as stated in "sources/rr/awb/beroep.test.yaml" at case 1:
     the calculation date is 2024-06-01.
+    gebeurtenissen_item_1 is a gebeurtenissen_item.
+    gebeurtenissen_item_1 is in gebeurtenissen.
     the jurisdictie rechtbank is "RECHTBANK_DEN_HAAG".
     the wet decision type is "TOEKENNING".
     the wet legal character is "BESCHIKKING".

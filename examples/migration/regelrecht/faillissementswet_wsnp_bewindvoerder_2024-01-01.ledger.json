@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":0,"residue":10},
+  "counts": {"approximated":0,"encoded":1,"residue":10},
   "entries": [
     {
       "element":"rr:faillissementswet_wsnp_bewindvoerder#actieve_wsnp",
@@ -80,6 +80,14 @@
       "mapping":"residue block r10 with the rule's YAML",
       "note":"",
       "verdict":"residue"
+    },
+    {
+      "element":"rr:faillissementswet_wsnp_bewindvoerder#is_in_wsnp_registraties",
+      "in_program":"rs_is_in_wsnp_registraties",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},

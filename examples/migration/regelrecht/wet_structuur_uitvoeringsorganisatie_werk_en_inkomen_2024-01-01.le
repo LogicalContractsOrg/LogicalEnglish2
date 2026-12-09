@@ -17,6 +17,7 @@ the templates are:
     the uren per dag is *a number*.
     the verzekerde jaren is *a number*.
     the gewerkte uren is *a number*.
+    *a dienstverbandperiodes_item* is in dienstverbandperiodes; scenario element.
 
 the knowledge base rr_wet_structuur_uitvoeringsorganisatie_werk_en_inkomen includes:
 
@@ -38,7 +39,7 @@ the uren per dag is a number N if
 
 % RESIDUE r1 BEGIN: rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the verzekerde jaren is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -47,13 +48,13 @@ the uren per dag is a number N if
 %   | source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r1 END
 
 % RESIDUE r2 BEGIN: rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#gewerkte_uren
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the gewerkte uren is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -62,7 +63,7 @@ the uren per dag is a number N if
 %   | source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r2 END
 

@@ -4,73 +4,84 @@ module:
     the laws it reads are twins of their own, which it includes.
   title: Bepalen vertegenwoordigingsbevoegdheid minderjarigen
 rules:
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_gezag_meerderjarigheid_leeftijd
+  source: burgerlijk_wetboek_gezag, article 245
+  versions:
+  - effective_from: 2024-01-01
+    formula: !!str 18
 - dtype: Judgment
   kind: derived
   name: burgerlijk_wetboek_gezag_voldoet_aan_voorwaarden
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: (count_over(gezag_relaties_item, is_in_gezag_relaties) > 0)
 - dtype: Decimal
   kind: derived
   name: bevoegde_gezag_relaties
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: burgerlijk_wetboek_gezag_heeft_delegaties
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_gezag_subject_ids
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_gezag_subject_names
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_gezag_subject_types
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_gezag_delegation_types
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_gezag_permissions
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_gezag_valid_from_dates
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_gezag_valid_until_dates
   source: burgerlijk_wetboek_gezag, article 245
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
+- dtype: Judgment
+  entity: gezag_relaties_item
+  kind: input
+  name: is_in_gezag_relaties

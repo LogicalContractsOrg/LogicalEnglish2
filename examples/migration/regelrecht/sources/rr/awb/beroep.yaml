@@ -73,14 +73,14 @@ rules:
   source: awb/beroep, article 8:1
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_expression_untranslated(0)
 - dtype: Text
   kind: derived
   name: awb_beroep_reden_niet_mogelijk
   source: awb/beroep, article 8:1
   versions:
   - effective_from: 2024-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_expression_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: beroepstermijn
@@ -104,3 +104,7 @@ rules:
   - effective_from: 2024-01-01
     formula: '(if (wet_voorbereidingsprocedure == "UITGEBREID"): "besluit is voorbereid
       met uitgebreide procedure")'
+- dtype: Judgment
+  entity: gebeurtenissen_item
+  kind: input
+  name: is_in_gebeurtenissen

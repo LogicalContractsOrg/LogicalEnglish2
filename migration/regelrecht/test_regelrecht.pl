@@ -22,6 +22,7 @@
 :- use_module(rr_export).
 :- use_module(rr_bdd).
 :- use_module(rr_twin).
+:- use_module(rr_import).
 
 twin('/examples/migration/regelrecht/burgerlijk_wetboek_boek_5/erfgrens_2024-01-01.le').
 
@@ -179,5 +180,23 @@ test(the_included_twins_match_their_locks) :-
            ->  true
            ;   format(user_error, "~w: ~w no longer matches~n", [L, Line]), fail
            )).
+
+%   File ▸ Open of a RegelRecht law file, with its scenarios, zipped: the
+%   twin opens, and its scenarios pass.
+test(file_open_a_law_with_its_scenarios, [condition(have_corpus)]) :-
+    corpus_dir(R),
+    atom_concat(R, '/corpus/demo/regulation/nl/zvw/werkgeversbijdrage', LawDir),
+    tmp_file(rrimp, Tmp), atomic_list_concat([Tmp, '/zvw/scenarios'], SD), make_directory_path(SD),
+    atomic_list_concat([LawDir, '/BELASTINGDIENST-2024-01-01.yaml'], LF), atomic_list_concat([Tmp, '/zvw/BELASTINGDIENST-2024-01-01.yaml'], LT),
+    copy_file(LF, LT),
+    atomic_list_concat([LawDir, '/scenarios/zorgverzekeringswet_BELASTINGDIENST-2024-01-01.feature'], FF),
+    atomic_list_concat([SD, '/z.feature'], FT), copy_file(FF, FT),
+    atomic_list_concat([Tmp, '/out'], Out), make_directory_path(Out),
+    rr_import:detect_regelrecht(LT),
+    atomic_list_concat([Tmp, '/zvw'], In),
+    rr_import:import_regelrecht(In, Out, imported(LE, Notes)),
+    Notes = [N1|_], sub_string(N1, _, _, _, "20 pass 0 fail"),
+    le_kbs:runTestsFor(LE, test_file(_, Results)), length(Results, 20),
+    forall(member(X, Results), X = pass(_, _)).
 
 :- end_tests(regelrecht).

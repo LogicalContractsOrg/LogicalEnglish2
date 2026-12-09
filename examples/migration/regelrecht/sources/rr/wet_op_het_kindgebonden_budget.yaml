@@ -10,19 +10,19 @@ rules:
 - dtype: Text
   kind: input
   name: adres
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_huisnummer
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_postcode
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_straat
 - dtype: Text
   kind: input
   name: adres_type
-- dtype: Decimal
+- dtype: Text
   kind: input
   name: adres_woonplaats
 - dtype: Decimal
@@ -34,6 +34,14 @@ rules:
 - dtype: Decimal
   kind: input
   name: inkomensgegevens_toetsingsinkomen
+- dtype: Judgment
+  entity: kinderen_gegevens_item
+  kind: input
+  name: is_in_kinderen_gegevens
+- dtype: Judgment
+  entity: medebewoners_item
+  kind: input
+  name: is_in_medebewoners
 - dtype: Text
   kind: input
   name: kinderen_data
@@ -46,6 +54,10 @@ rules:
 - dtype: Text
   kind: input
   name: kinderen_data_ontvangt_kinderbijslag
+- dtype: Date
+  entity: kinderen_gegevens_item
+  kind: input
+  name: kinderen_gegevens_geboortedatum
 - dtype: Text
   kind: input
   name: kinderen_woonlanden
@@ -162,14 +174,14 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   versions:
   - effective_from: 2025-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: woonlandfactor
   source: wet_op_het_kindgebonden_budget, article 2
   versions:
   - effective_from: 2025-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: alo_kop_bedrag
@@ -229,3 +241,7 @@ rules:
   versions:
   - effective_from: 2025-01-01
     formula: partner_bsn
+- dtype: Judgment
+  entity: kinderen_woonlanden_item
+  kind: input
+  name: is_in_kinderen_woonlanden

@@ -9,12 +9,12 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 87 |
+| encoded | 96 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 87 |
+| **total** | 96 |
 
-Fidelity: **4 of 6** source test expectation(s) reproduced (66.7%); 2 fail, 0 could not be run.
+Fidelity: **11 of 11** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -45,9 +45,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#heeft_vast_adres | input | encoded | input -> a fact the scenario states | rs_heeft_vast_adres |  |
 | rr:participatiewet/bijstand/amsterdam#huishoudgrootte | input | encoded | input -> a fact the scenario states | rs_huishoudgrootte |  |
 | rr:participatiewet/bijstand/amsterdam#inrichting_type | input | encoded | input -> a fact the scenario states | rs_inrichting_type |  |
+| rr:participatiewet/bijstand/amsterdam#inschrijvingen_rechtsvorm | input | encoded | input -> a fact the scenario states | rs_inschrijvingen_rechtsvorm |  |
+| rr:participatiewet/bijstand/amsterdam#inschrijvingen_status | input | encoded | input -> a fact the scenario states | rs_inschrijvingen_status |  |
 | rr:participatiewet/bijstand/amsterdam#is_actieve_ondernemer | input | encoded | input -> a fact the scenario states | rs_is_actieve_ondernemer |  |
 | rr:participatiewet/bijstand/amsterdam#is_gedetineerd | input | encoded | input -> a fact the scenario states | rs_is_gedetineerd |  |
+| rr:participatiewet/bijstand/amsterdam#is_in_inschrijvingen | input | encoded | input -> a fact the scenario states | rs_is_in_inschrijvingen |  |
+| rr:participatiewet/bijstand/amsterdam#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
+| rr:participatiewet/bijstand/amsterdam#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:participatiewet/bijstand/amsterdam#is_in_posities | input | encoded | input -> a fact the scenario states | rs_is_in_posities |  |
 | rr:participatiewet/bijstand/amsterdam#is_student | input | encoded | input -> a fact the scenario states | rs_is_student |  |
+| rr:participatiewet/bijstand/amsterdam#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
 | rr:participatiewet/bijstand/amsterdam#kostendelersnorm | input | encoded | input -> a fact the scenario states | rs_kostendelersnorm |  |
 | rr:participatiewet/bijstand/amsterdam#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:participatiewet/bijstand/amsterdam#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
@@ -77,6 +84,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
 | rr:participatiewet/bijstand/amsterdam#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
 | rr:participatiewet/bijstand/amsterdam#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
+| rr:participatiewet/bijstand/amsterdam#posities_functie | input | encoded | input -> a fact the scenario states | rs_posities_functie |  |
+| rr:participatiewet/bijstand/amsterdam#posities_status | input | encoded | input -> a fact the scenario states | rs_posities_status |  |
 | rr:participatiewet/bijstand/amsterdam#postadres | input | encoded | input -> a fact the scenario states | rs_postadres |  |
 | rr:participatiewet/bijstand/amsterdam#reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_reguliere_voordelen |  |
 | rr:participatiewet/bijstand/amsterdam#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_resultaat_overige_werkzaamheden |  |
@@ -115,9 +124,14 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source test | Query | Result | Detail |
 |---|---|---|---|
 | Standaard_bijstandsuitkering_voor_alleenstaande | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
-| Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | fail | expected [the rule participatiewet bijstand amsterdam voldoet aan voorwaarden holds], got [] |
-| Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_woonkostentoeslag | fail | expected [the woonkostentoeslag is 60000], got [the woonkostentoeslag is 0] |
+| Standaard_bijstandsuitkering_voor_alleenstaande | q_uitkeringsbedrag | pass |  |
+| Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
+| Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_uitkeringsbedrag | pass |  |
+| Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_woonkostentoeslag | pass |  |
 | ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
+| ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal | q_startkapitaal | pass |  |
+| ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal | q_uitkeringsbedrag | pass |  |
 | Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
+| Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting | q_uitkeringsbedrag | pass |  |
 | ZZP_er_met_voldoende_inkomen_krijgt_geen_bijstand | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
 

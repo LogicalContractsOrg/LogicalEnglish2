@@ -49,6 +49,7 @@
 %   library, which the twin includes (le_migration:copy_library/2 puts it
 %   beside the twin).
 lib_template(temporal, template(rs_lib_year_of, "the year of *a date* is *a number*", [included])).
+lib_template(text, template(rs_lib_join, "the joining of *a list* is *a text*", [included])).
 
 use_rs_lib(L) :- ( rs_lib_used(L) -> true ; assertz(rs_lib_used(L)) ).
 
@@ -1706,6 +1707,11 @@ scalar(call(sum_over_months, [id(V), PE]), Ctx, X, G0, G) :- !,
 scalar(call(months_between, [A, B]), Ctx, M, G0, G) :- !,
     scalar(A, Ctx, DA, G0, G1), scalar(B, Ctx, DB, G1, [le_is_months_after(DB, M, DA)|G]).
 scalar(call(floor, [A]), Ctx, floor(XA), G0, G) :- !, scalar(A, Ctx, XA, G0, G).
+%   Texts joined (RegelRecht's ADD of texts; lib/text: `the joining of *a
+%   list* is *a text*`).
+scalar(call(concat, As), Ctx, X, G0, G) :- !,
+    use_rs_lib(text),
+    scalars(As, Ctx, Xs, G0, G1), G1 = [rs_lib_join(Xs, X)|G].
 %   The year of a date (lib/temporal: `the year of *a date* is *a number*`).
 scalar(call(year_of, [A]), Ctx, Y, G0, G) :- !,
     use_rs_lib(temporal),

@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 0 |
+| encoded | 1 |
 | approximated | 0 |
 | residue | 10 |
-| **total** | 10 |
+| **total** | 11 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -34,6 +34,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_permissions | derived | residue | residue block r8 with the rule's YAML | rs_faillissementswet_wsnp_bewindvoerder_permissions |  |
 | rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_valid_from_dates | derived | residue | residue block r9 with the rule's YAML | rs_faillissementswet_wsnp_bewindvoerder_valid_from_dates |  |
 | rr:faillissementswet_wsnp_bewindvoerder#faillissementswet_wsnp_bewindvoerder_valid_until_dates | derived | residue | residue block r10 with the rule's YAML | rs_faillissementswet_wsnp_bewindvoerder_valid_until_dates |  |
+| rr:faillissementswet_wsnp_bewindvoerder#is_in_wsnp_registraties | input | encoded | input -> a fact the scenario states | rs_is_in_wsnp_registraties |  |
 
 ## Residue
 

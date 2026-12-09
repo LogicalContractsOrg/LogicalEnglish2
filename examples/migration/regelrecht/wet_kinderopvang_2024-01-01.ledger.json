@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":64,"residue":1},
+  "counts": {"approximated":0,"encoded":69,"residue":1},
   "entries": [
     {
       "element":"rr:wet_kinderopvang#aanvraag_soort_opvang",
@@ -124,6 +124,38 @@
     {
       "element":"rr:wet_kinderopvang#is_geregistreerd",
       "in_program":"rs_is_geregistreerd",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#is_in_dienstverbandperiodes",
+      "in_program":"rs_is_in_dienstverbandperiodes",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#is_in_kinderen_gegevens",
+      "in_program":"rs_is_in_kinderen_gegevens",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#is_in_medebewoners",
+      "in_program":"rs_is_in_medebewoners",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#kinderen_gegevens_geboortedatum",
+      "in_program":"rs_kinderen_gegevens_geboortedatum",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -518,6 +550,14 @@
       "in_program":"rs_bsn",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#is_in_aangegeven_uren",
+      "in_program":"rs_is_in_aangegeven_uren",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     }

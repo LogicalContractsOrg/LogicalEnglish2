@@ -23,6 +23,8 @@ the templates are:
     the burgerlijk wetboek volmacht permissions is *a number*.
     the burgerlijk wetboek volmacht valid from dates is *a number*.
     the burgerlijk wetboek volmacht valid until dates is *a number*.
+    *a volmacht_registraties_item* is in volmacht registraties; scenario element.
+    the volmacht registraties item is *a value*; scenario element.
 
 the knowledge base rr_burgerlijk_wetboek_volmacht includes:
 
@@ -30,24 +32,17 @@ the knowledge base rr_burgerlijk_wetboek_volmacht includes:
 % Bepalen volmacht en vertegenwoordigingsbevoegdheid gevolmachtigde — rr:burgerlijk_wetboek_volmacht
 the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerlijk_wetboek_volmacht.yaml".
 
-% RESIDUE r1 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
-% Conclude: the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden
-%   | source: burgerlijk_wetboek_volmacht, article 60
-%   | versions:
-%   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
-%   | 
-% RESIDUE r1 END
+rule burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden with provenance "burgerlijk_wetboek_volmacht, article 60":
+the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and a number N is the count of each V such that
+        a volmacht_registraties_item V is in volmacht registraties
+    and N > 0.
 
-% RESIDUE r2 BEGIN: rr:burgerlijk_wetboek_volmacht#actieve_volmachten
+% RESIDUE r1 BEGIN: rr:burgerlijk_wetboek_volmacht#actieve_volmachten
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_a_list_of_the_members_values_untranslated, which has no counterpart in this translation.
 % Conclude: the actieve volmachten is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -56,13 +51,13 @@ the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerli
 %   | source: burgerlijk_wetboek_volmacht, article 60
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
-% RESIDUE r2 END
+% RESIDUE r1 END
 
-% RESIDUE r3 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties
+% RESIDUE r2 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_foreach_untranslated,[num(0)]).
+% Not translated: a condition this translator does not read: call(regelrecht_foreach_over_what_is_not_a_list_input_untranslated,[num(0)]).
 % Conclude: the rule burgerlijk wetboek volmacht heeft delegaties holds.
 %   RuleSpec:
 %   | dtype: Judgment
@@ -71,13 +66,13 @@ the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerli
 %   | source: burgerlijk_wetboek_volmacht, article 60
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r3 END
+% RESIDUE r2 END
 
-% RESIDUE r4 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_ids
+% RESIDUE r3 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_ids
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek volmacht subject ids is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -86,13 +81,13 @@ the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerli
 %   | source: burgerlijk_wetboek_volmacht, article 60
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r4 END
+% RESIDUE r3 END
 
-% RESIDUE r5 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_names
+% RESIDUE r4 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_names
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek volmacht subject names is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -101,13 +96,13 @@ the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerli
 %   | source: burgerlijk_wetboek_volmacht, article 60
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r5 END
+% RESIDUE r4 END
 
-% RESIDUE r6 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_types
+% RESIDUE r5 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_types
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek volmacht subject types is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -116,13 +111,13 @@ the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerli
 %   | source: burgerlijk_wetboek_volmacht, article 60
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r6 END
+% RESIDUE r5 END
 
-% RESIDUE r7 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_delegation_types
+% RESIDUE r6 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_delegation_types
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek volmacht delegation types is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -131,13 +126,13 @@ the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerli
 %   | source: burgerlijk_wetboek_volmacht, article 60
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r7 END
+% RESIDUE r6 END
 
-% RESIDUE r8 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_permissions
+% RESIDUE r7 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_permissions
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek volmacht permissions is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -146,13 +141,13 @@ the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerli
 %   | source: burgerlijk_wetboek_volmacht, article 60
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r8 END
+% RESIDUE r7 END
 
-% RESIDUE r9 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_from_dates
+% RESIDUE r8 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_from_dates
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek volmacht valid from dates is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -161,13 +156,13 @@ the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerli
 %   | source: burgerlijk_wetboek_volmacht, article 60
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r9 END
+% RESIDUE r8 END
 
-% RESIDUE r10 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_until_dates
+% RESIDUE r9 BEGIN: rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_until_dates
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_foreach_untranslated, which has no counterpart in this translation.
+% Not translated: the function regelrecht_foreach_over_what_is_not_a_list_input_untranslated, which has no counterpart in this translation.
 % Conclude: the burgerlijk wetboek volmacht valid until dates is *a number*.
 %   RuleSpec:
 %   | dtype: Decimal
@@ -176,75 +171,89 @@ the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerli
 %   | source: burgerlijk_wetboek_volmacht, article 60
 %   | versions:
 %   | - effective_from: 2024-01-01
-%   |   formula: regelrecht_foreach_untranslated(0)
+%   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
-% RESIDUE r10 END
+% RESIDUE r9 END
 
 scenario Gevolmachtigde_heeft_actieve_algemene_volmacht is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 1:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers ["the rule burgerlijk wetboek volmacht heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Algemene_volmacht_geeft_volledige_rechten__LEZEN__CLAIMS_INDIENEN__BESLUITEN_ONTVANGEN_ is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 2:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers ["the rule burgerlijk wetboek volmacht heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Gevolmachtigde_heeft_actieve_bijzondere_volmacht is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 3:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers ["the rule burgerlijk wetboek volmacht heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Bijzondere_volmacht_geeft_beperkte_rechten__alleen_LEZEN_ is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 4:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Inactieve_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 5:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers [].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Verlopen_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 6:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers [].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Volmacht_met_toekomstige_einddatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 7:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers ["the rule burgerlijk wetboek volmacht heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Gevolmachtigde_met_meerdere_volmachten_van_verschillende_volmachtgevers is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 8:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    volmacht_registraties_item_2 is a volmacht_registraties_item.
+    volmacht_registraties_item_2 is in volmacht registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers ["the rule burgerlijk wetboek volmacht heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 9:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r3:
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    volmacht_registraties_item_2 is a volmacht_registraties_item.
+    volmacht_registraties_item_2 is in volmacht registraties.
+    % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers ["the rule burgerlijk wetboek volmacht heeft delegaties holds"].
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Volmacht_geldig_vanaf_ingangsdatum_wordt_correct_geregistreerd is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 10:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r1:
-    % q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 query q_burgerlijk_wetboek_volmacht_heeft_delegaties is:
     the rule burgerlijk wetboek volmacht heeft delegaties holds.

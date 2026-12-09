@@ -10,4 +10,8 @@ rules:
   source: wetboek_van_strafrecht, article 28
   versions:
   - effective_from: 2023-01-01
-    formula: regelrecht_foreach_untranslated(0)
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Judgment
+  entity: stemrecht_uitsluitingen_item
+  kind: input
+  name: is_in_stemrecht_uitsluitingen
