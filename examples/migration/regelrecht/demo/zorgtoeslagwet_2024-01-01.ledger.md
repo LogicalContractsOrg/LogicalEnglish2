@@ -121,4 +121,4 @@ The law's feature files state 22 expectation(s) (`Then output ...`), counting ev
 |---|---|
 | taken: checked or pending | 7 |
 | another version of the law (its calculation date) | 13 |
-| not taken: is absent (no expectation of no answer yet) | 2 |
+| taken: is absent or is unknown (an expectation of no answer, when the twin computes the output) | 2 |

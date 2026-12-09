@@ -71,4 +71,4 @@ The law's feature files state 15 expectation(s) (`Then output ...`), counting ev
 | what became of an expectation | count |
 |---|---|
 | taken: checked or pending | 12 |
-| not taken: is absent (no expectation of no answer yet) | 3 |
+| taken: is absent or is unknown (an expectation of no answer, when the twin computes the output) | 3 |

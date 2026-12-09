@@ -1071,8 +1071,7 @@ expectation_class(Steps, V, LawId, VF, Until, Why) :-
     ;   ( findall(D, member(date(D), Steps), Ds), last(Ds, D0) -> format(string(Dt), "~w", [D0]) ; Dt = "2025-01-01" ),
         \+ ( Dt @>= VF, ( Until == none -> true ; Dt @=< Until ) )
     ->  Why = 'another version of the law (its calculation date)'
-    ;   V == null -> Why = 'not taken: is absent (no expectation of no answer yet)'
-    ;   V == unknown -> Why = 'not taken: is unknown (no expectation of no answer yet)'
+    ;   ( V == null ; V == unknown ) -> Why = 'taken: is absent or is unknown (an expectation of no answer, when the twin computes the output)'
     ;   V = step(_) -> Why = 'not taken: a value the reader does not take'
     ;   Why = 'taken (checked or pending)'
     ).
