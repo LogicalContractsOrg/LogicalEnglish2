@@ -22,11 +22,12 @@ the functions are:
     the papa of *a natural person* is *a maybe*.
     the birth place of *a natural person* is *a maybe*.
     the birth date of *a natural person* is *a maybe*.
+    the mother of *a person* is *a second person*; scenario element.
+    the father of *a person* is *a second person*; scenario element.
+    the plus for *a number* with *a second number* is *a third number*.
 
 the templates are:
     *a maybe* is a just.
-    the mother of *a person* is *a second person*; scenario element.
-    the father of *a person* is *a second person*; scenario element.
     *a person* is born in the united kingdom after commencement; scenario element.
     *a person* is born in a qualifying territory after the appointed day; scenario element.
     *a person* is settled in the united kingdom; scenario element.
@@ -38,7 +39,6 @@ the templates are:
     *a natural person* is born in US.
     after commencement for *a natural person*.
     after appointed day for *a natural person*.
-    the plus for *a number* with *a second number* is *a third number*.
     *a person* is a british citizen whether anything for *a boolean*.
     *a person* is a british citizen local.
     for father else mother of *a person* with *a property*.
@@ -171,35 +171,20 @@ section version using a global auxiliary declaration is:
 % RESIDUE r4 END
 
 the english name of british_overseas_territories_1 is "Anguilla".
-
 the english name of british_overseas_territories_2 is "Bermuda".
-
 the english name of british_overseas_territories_3 is "British Antarctic Territory".
-
 the english name of british_overseas_territories_4 is "British Indian Ocean Territory".
-
 the english name of british_overseas_territories_5 is "Cayman Islands".
-
 the english name of british_overseas_territories_6 is "Falkland Islands".
-
 the english name of british_overseas_territories_7 is "Gibraltar".
-
 the english name of british_overseas_territories_8 is "Hong Kong".
-
 the english name of british_overseas_territories_9 is "Montserrat".
-
 the english name of british_overseas_territories_10 is "Pitcairn, Henderson, Ducie and Oeno Islands".
-
 the english name of british_overseas_territories_11 is "St Helena, Ascension and Tristan da Cunha".
-
 the english name of british_overseas_territories_12 is "South Georgia and the South Sandwich Islands".
-
 the english name of british_overseas_territories_13 is "The Sovereign Base Areas of Akrotiri and Dhekelia".
-
 the english name of british_overseas_territories_14 is "Turks and Caicos Islands".
-
 the english name of british_overseas_territories_15 is "Virgin Islands".
-
 the english name of akdh is "Sovereign Base Areas of Akrotiri and Dhekelia".
 
 the year of commencement is 1983.
@@ -221,7 +206,7 @@ scenario line_73 is, as stated in the source program at line 73:
     the english name of place_1 is "Anguilla".
     line_73 expects answers ["qualifying territory for place_1"].
 
-scenario variant_1 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_1 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in the united kingdom after commencement.
@@ -231,7 +216,7 @@ scenario variant_1 is, as stated in the source program at a variant of the progr
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers ["person1 is a british citizen local"].
 
-scenario variant_2 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_2 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in the united kingdom after commencement.
@@ -240,7 +225,7 @@ scenario variant_2 is, as stated in the source program at a variant of the progr
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers ["person1 is a british citizen local"].
 
-scenario variant_3 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_3 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in the united kingdom after commencement.
@@ -249,7 +234,7 @@ scenario variant_3 is, as stated in the source program at a variant of the progr
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers ["person1 is a british citizen local"].
 
-scenario variant_4 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_4 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in the united kingdom after commencement.
@@ -257,7 +242,7 @@ scenario variant_4 is, as stated in the source program at a variant of the progr
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers [].
 
-scenario variant_5 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_5 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in a qualifying territory after the appointed day.
@@ -266,7 +251,7 @@ scenario variant_5 is, as stated in the source program at a variant of the progr
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers ["person1 is a british citizen local"].
 
-scenario variant_6 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_6 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in a qualifying territory after the appointed day.
@@ -274,7 +259,7 @@ scenario variant_6 is, as stated in the source program at a variant of the progr
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers ["person1 is a british citizen local"].
 
-scenario variant_7 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_7 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in a qualifying territory after the appointed day.
@@ -282,14 +267,14 @@ scenario variant_7 is, as stated in the source program at a variant of the progr
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers ["person1 is a british citizen local"].
 
-scenario variant_8 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_8 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in a qualifying territory after the appointed day.
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers [].
 
-scenario variant_9 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_9 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in the united kingdom after commencement.
@@ -298,7 +283,7 @@ scenario variant_9 is, as stated in the source program at a variant of the progr
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers ["person1 is a british citizen local"].
 
-scenario variant_10 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_10 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in the united kingdom after commencement.
@@ -306,7 +291,7 @@ scenario variant_10 is, as stated in the source program at a variant of the prog
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers ["person1 is a british citizen local"].
 
-scenario variant_11 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_11 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in the united kingdom after commencement.
@@ -314,14 +299,14 @@ scenario variant_11 is, as stated in the source program at a variant of the prog
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers ["person1 is a british citizen local"].
 
-scenario variant_12 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_12 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is born in the united kingdom after commencement.
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers [].
 
-scenario variant_13 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_13 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is settled in the united kingdom.
@@ -329,21 +314,21 @@ scenario variant_13 is, as stated in the source program at a variant of the prog
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers [].
 
-scenario variant_14 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_14 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is settled in the united kingdom.
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers [].
 
-scenario variant_15 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_15 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     person1 is settled in the qualifying territory in what the person is born.
     % pending — waits for residue r2:
     % is_a_british_citizen_local expects answers [].
 
-scenario variant_16 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_16 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     the mother of person1 is person1.
     the father of person1 is person1.
     % pending — waits for residue r2:

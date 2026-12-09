@@ -2,7 +2,7 @@
 
 Source: A user and a co-signing service, the user alone after 90 days — https://bitcoin.sipa.be/miniscript/
 Translator: LE2 migration/miniscript (ms_twin.pl)
-Date: 2026-09-16
+Date: 2026-12-09
 
 ## Summary
 

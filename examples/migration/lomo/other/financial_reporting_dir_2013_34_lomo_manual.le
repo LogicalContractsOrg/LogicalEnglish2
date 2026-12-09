@@ -87,18 +87,14 @@ actor micro undertaking is an agent type.
 actor micro undertaking has the label "Micro-undertaking".
 
 actor micro undertaking has for "eli-lo:balance_sheet" the resource actor micro undertaking balance sheet.
-
 actor micro undertaking has for "eli-lo:net_turn_over" the resource actor micro undertaking net turn over.
-
 actor micro undertaking has for "eli-lo:average_employees" the resource actor micro undertaking average employees.
-
 actor micro undertaking has for "eli-lo:size_category" the resource "http://example.org/accounting-graph#Size_Micro".
 
 
 actor micro undertaking balance sheet has the type "eli-lo:Amount".
 
 actor micro undertaking balance sheet has for "eli-lo:upper_value_limit" the value 350000.
-
 actor micro undertaking balance sheet has for "eli-lo:unit" the value "EUR".
 
 actor micro undertaking balance sheet has for "eli-lo:has_source" the resource "http://data.europa.eu/eli/dir/2013/34/art_3/par_1/pnt_a/oj".
@@ -109,7 +105,6 @@ actor micro undertaking balance sheet has for "eli-lo:source_text" the value "ba
 actor micro undertaking net turn over has the type "eli-lo:Amount".
 
 actor micro undertaking net turn over has for "eli-lo:upper_value_limit" the value 700000.
-
 actor micro undertaking net turn over has for "eli-lo:unit" the value "EUR".
 
 actor micro undertaking net turn over has for "eli-lo:has_source" the resource "http://data.europa.eu/eli/dir/2013/34/art_3/par_1/pnt_b/oj".
@@ -120,7 +115,6 @@ actor micro undertaking net turn over has for "eli-lo:source_text" the value "ne
 actor micro undertaking average employees has the type "eli-lo:Amount".
 
 actor micro undertaking average employees has for "eli-lo:upper_value_limit" the value 10.
-
 actor micro undertaking average employees has for "eli-lo:unit" the value "employees".
 
 actor micro undertaking average employees has for "eli-lo:has_source" the resource "http://data.europa.eu/eli/dir/2013/34/art_3/par_1/pnt_c/oj".
@@ -189,11 +183,8 @@ norm publication obligation has the label "General Publication Obligation".
 norm publication obligation has the modality obligation.
 
 norm publication obligation has for "eli-lo:applies_to" the resource actor micro undertaking.
-
 norm publication obligation has for "eli-lo:applies_to" the resource actor small undertaking.
-
 norm publication obligation has for "eli-lo:applies_to" the resource actor medium sized undertaking.
-
 norm publication obligation has for "eli-lo:applies_to" the resource actor large undertaking.
 
 norm publication obligation produces step publish full report.
@@ -210,9 +201,7 @@ step publish full report is an action.
 step publish full report has the label "publish statements, report, and auditor opinion".
 
 step publish full report has the result doc annual financial statements.
-
 step publish full report has the result doc management report.
-
 step publish full report has the result doc auditor opinion.
 
 step publish full report has the time specification step publish full report time.
@@ -222,11 +211,8 @@ step publish full report is established in "http://data.europa.eu/eli/dir/2013/3
 step publish full report has the legal text "publish within a reasonable period of time, which shall not exceed 12 months after the balance sheet date, the duly approved annual financial statements and the management report, together with the opinion submitted by the statutory auditor or audit firm...".
 
 step publish full report has the agent role agent role micro undertaking publisher.
-
 step publish full report has the agent role agent role small undertaking publisher.
-
 step publish full report has the agent role agent role medium sized undertaking publisher.
-
 step publish full report has the agent role agent role large undertaking publisher.
 
 
@@ -324,7 +310,6 @@ norm transposition obligation has the modality obligation.
 norm transposition obligation has for "eli-lo:applies_to" the resource agent member state.
 
 norm transposition obligation produces step bring in force.
-
 norm transposition obligation produces step communicate text.
 
 norm transposition obligation is established in "http://data.europa.eu/eli/dir/2013/34/art_53/par_1/oj".
@@ -376,7 +361,6 @@ step communicate text has the type "eli-lo:LegalProcedureStep".
 step communicate text has the label "communicate text of main provisions of national law".
 
 step communicate text has the agent role step communicate text role 1.
-
 step communicate text has the agent role step communicate text role 2.
 
 step communicate text has the result doc legislation.

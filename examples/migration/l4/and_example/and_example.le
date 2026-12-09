@@ -12,18 +12,20 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the age is *a number*; scenario element.
+    the person age is *a number*; scenario element.
+    the person income is *a number*; scenario element.
+    the access level for *an user age* with *a boolean* is *a text*.
+
+the templates are:
     has license; scenario element.
     can drive.
     all true for *a boolean* with *a second boolean* with *a third boolean*.
-    the person age is *a number*; scenario element.
-    the person income is *a number*; scenario element.
     has criminal record; scenario element.
     is eligible.
     in range for *a number* with *a second number*.
     passing grade for *a score*.
-    the access level for *an user age* with *a boolean* is *a text*.
     L4's answer at line 5 is reproduced.
     L4's answer at line 6 is reproduced.
     L4's answer at line 7 is reproduced.
@@ -36,8 +38,7 @@ the knowledge base and_example includes:
 the text of the source program is at "sources/and-example.l4".
 
 can drive if
-    the age is a number N
-    and N >= 16
+    the age >= 16
     and has license.
 
 all true for a boolean with a second boolean with a third boolean if
@@ -46,10 +47,8 @@ all true for a boolean with a second boolean with a third boolean if
     and true is equal to the third boolean.
 
 is eligible if
-    the person age is a number N
-    and N >= 18
-    and the person income is a number M
-    and M > 30000
+    the person age >= 18
+    and the person income > 30000
     and it is not the case that has criminal record.
 
 in range for a number N with a number M if

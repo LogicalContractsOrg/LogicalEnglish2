@@ -12,26 +12,27 @@
 
 the target language is: prolog.
 
+the functions are:
+    the annual pass fee is *a fee*.
+    the applicant's age is *a number*; scenario element.
+
 the templates are:
     the applicant is eligible for a concession bus pass.
-    the annual pass fee is *a fee*.
     the applicant lives in the city; scenario element.
-    the applicant's age is *a number*; scenario element.
     the applicant is registered disabled; scenario element.
 
 the knowledge base concession_bus_pass includes:
 
 the text of "Concession Bus Pass Rules.docx" is at "sources/concession_bus_pass_rules.txt".
 
-rule concession_bus_pass_rules_r1 with provenance "Concession Bus Pass Rules.docx",
+rule concession_bus_pass_rules_r1 with provenance "Concession Bus Pass Rules.docx" at paragraph 4,
         confer "the applicant is eligible for a concession bus pass if":
 the applicant is eligible for a concession bus pass if
     the applicant lives in the city
-    and the applicant's age is a number N
-        and N >= 65
+    and the applicant's age >= 65
         or the applicant is registered disabled.
 
-rule concession_bus_pass_rules_r2 with provenance "Concession Bus Pass Rules.docx",
+rule concession_bus_pass_rules_r2 with provenance "Concession Bus Pass Rules.docx" at paragraph 10,
         confer "the annual pass fee | 0 | the applicant is eligible for a concession bus pass and | the applicant is registered disabled | 20 | the applicant is eligible for a concession bus pass | 60 | otherwise":
 the annual pass fee is a fee if
     the applicant is eligible for a concession bus pass

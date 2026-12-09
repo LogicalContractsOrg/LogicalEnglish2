@@ -387,6 +387,17 @@ fetched, not committed.
   whose cache file was then removed). The ledgers' "Source" and "Source
   licence" lines were corrected by hand, because the translator writes
   `smucclaw/l4-ide` and Singapore Management University for every source.
+- **9 December 2026** (MigrationsRenewalPlan, wave A). The timeless twins
+  are built with LE2's `functions(auto)` (the LPS twins of contracts are not):
+  every template "… is *a value*" is a function, so a rule writes a value
+  where it uses it; 552 functions declared in the published twins (330
+  before, for record fields only). The twins rebuilt: every test passes, and
+  `test_l4.pl` 21 of 21. A list taken apart or built in a pattern
+  (`x FOLLOWED BY xs`) is `lib/lists`' sentence, `the list is an item
+  followed by a second list`, not a `prolog` goal: the rules twins have no
+  `prolog` goal left (12 before). Not done yet: the other library sentences
+  in place of residue (CONCAT, TOSTRING, sqrt, TRUNC), literal `MEANS` as
+  constants.
 
 ## Known defects
 

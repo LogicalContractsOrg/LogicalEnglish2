@@ -12,7 +12,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
     the first determination disqualification period years is *a number*.
     the second determination disqualification period years is *a number*.
@@ -23,6 +23,12 @@ the templates are:
     the controlled substance second finding occasion number is *a number*.
     the firearms ammunition or explosives first finding occasion number is *a number*.
     the section 2024 item value permanent disqualification threshold is *an amount*.
+    the determination occasion number of *a person* is *a number*; scenario element.
+    the controlled substance trading finding occasion number of *a person* is *a number*; scenario element.
+    the firearms ammunition or explosives trading finding occasion number of *a person* is *a number*; scenario element.
+    the section 2024 item value of *a person* is *an amount*; scenario element.
+
+the templates are:
     *a person* is intentional program violation determination.
     *a person* is ineligible for one year.
     *a person* is ineligible for two years.
@@ -33,185 +39,156 @@ the templates are:
     *a person* is intentionally made false or misleading statement or misrepresented concealed or withheld facts; scenario element.
     *a person* is intentionally committed act constituting violation of chapter regulations or state statute; scenario element.
     the act of *a person* was for purpose of using presenting transferring acquiring receiving or possessing program benefits; scenario element.
-    the determination occasion number of *a person* is *a number*; scenario element.
     *a person* is federal state or local court finding of trading controlled substance for benefits; scenario element.
-    the controlled substance trading finding occasion number of *a person* is *a number*; scenario element.
     *a person* is federal state or local court finding of trading firearms ammunition or explosives for benefits; scenario element.
-    the firearms ammunition or explosives trading finding occasion number of *a person* is *a number*; scenario element.
     *a person* is convicted of offense under 7 usc 2024 b or c involving item covered by 7 usc 2024 b or c; scenario element.
-    the section 2024 item value of *a person* is *an amount*; scenario element.
     *a household* has member disqualified under this subsection during period of ineligibility; scenario element.
 
 the knowledge base us_statutes_7_2015_b_1 includes:
 
 
 % 7 U.S.C. 2015(b)(1) — us:statutes/7/2015/b/1
+"7 U.S.C. 2015(b)(1)(i)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)(i)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
+"7 U.S.C. 2015(b)(1)(ii)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)(ii)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
+"7 U.S.C. 2015(b)(1)(ii)(I)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)(ii)(I)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
+"7 U.S.C. 2015(b)(1)(iii)(I)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)(iii)(I)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
+"7 U.S.C. 2015(b)(1)(ii)(II)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)(ii)(II)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
+"7 U.S.C. 2015(b)(1)(iii)(II)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)(iii)(II)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
+"7 U.S.C. 2015(b)(1)(iii)(III)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)(iii)(III)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
+"7 U.S.C. 2015(b)(1)(iii)(IV)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)(iii)(IV)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
+"7 U.S.C. 2015(b)(1)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
+"7 U.S.C. 2015(b)(1)(iii)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(b)(1)(iii)" is at "sources/us/statutes/7/2015/b/1.yaml".
 
 rule first_determination_disqualification_period_years with provenance "7 U.S.C. 2015(b)(1)(i)":
 the first determination disqualification period years is 1 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule second_determination_disqualification_period_years with provenance "7 U.S.C. 2015(b)(1)(ii)":
 the second determination disqualification period years is 2 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule first_determination_occasion_number with provenance "7 U.S.C. 2015(b)(1)(i)":
 the first determination occasion number is 1 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule second_determination_occasion_number with provenance "7 U.S.C. 2015(b)(1)(ii)(I)":
 the second determination occasion number is 2 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule third_determination_occasion_number with provenance "7 U.S.C. 2015(b)(1)(iii)(I)":
 the third determination occasion number is 3 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule controlled_substance_first_finding_occasion_number with provenance "7 U.S.C. 2015(b)(1)(ii)(II)":
 the controlled substance first finding occasion number is 1 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule controlled_substance_second_finding_occasion_number with provenance "7 U.S.C. 2015(b)(1)(iii)(II)":
 the controlled substance second finding occasion number is 2 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule firearms_ammunition_or_explosives_first_finding_occasion_number with provenance "7 U.S.C. 2015(b)(1)(iii)(III)":
 the firearms ammunition or explosives first finding occasion number is 1 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule section_2024_item_value_permanent_disqualification_threshold with provenance "7 U.S.C. 2015(b)(1)(iii)(IV)":
 the section 2024 item value permanent disqualification threshold is 500 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule intentional_program_violation_determination_1 with provenance "7 U.S.C. 2015(b)(1)":
 a person is intentional program violation determination if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is found by state or federal court or administrative agency
     and the person is intentionally made false or misleading statement or misrepresented concealed or withheld facts
     and the act of the person was for purpose of using presenting transferring acquiring receiving or possessing program benefits.
 
 rule intentional_program_violation_determination_2 with provenance "7 U.S.C. 2015(b)(1)":
 a person is intentional program violation determination if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is found by state or federal court or administrative agency
     and the person is intentionally committed act constituting violation of chapter regulations or state statute
     and the act of the person was for purpose of using presenting transferring acquiring receiving or possessing program benefits.
 
 rule ineligible_for_one_year with provenance "7 U.S.C. 2015(b)(1)(i)":
 a person is ineligible for one year if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is intentional program violation determination
-    and the determination occasion number of the person is a number N
-    and the first determination occasion number is a number M
-    and N = M.
+    and the determination occasion number of the person = the first determination occasion number.
 
 rule ineligible_for_two_years_1 with provenance "7 U.S.C. 2015(b)(1)(ii)":
 a person is ineligible for two years if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is intentional program violation determination
-    and the determination occasion number of the person is a number N
-    and the second determination occasion number is a number M
-    and N = M.
+    and the determination occasion number of the person = the second determination occasion number.
 
 rule ineligible_for_two_years_2 with provenance "7 U.S.C. 2015(b)(1)(ii)":
 a person is ineligible for two years if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is federal state or local court finding of trading controlled substance for benefits
-    and the controlled substance trading finding occasion number of the person is a number N
-    and the controlled substance first finding occasion number is a number M
-    and N = M.
+    and the controlled substance trading finding occasion number of the person = the controlled substance first finding occasion number.
 
 rule permanently_ineligible_1 with provenance "7 U.S.C. 2015(b)(1)(iii)":
 a person is permanently ineligible if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is intentional program violation determination
-    and the determination occasion number of the person is a number N
-    and the third determination occasion number is a number M
-    and N >= M.
+    and the determination occasion number of the person >= the third determination occasion number.
 
 rule permanently_ineligible_2 with provenance "7 U.S.C. 2015(b)(1)(iii)":
 a person is permanently ineligible if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is federal state or local court finding of trading controlled substance for benefits
-    and the controlled substance trading finding occasion number of the person is a number N
-    and the controlled substance second finding occasion number is a number M
-    and N >= M.
+    and the controlled substance trading finding occasion number of the person >= the controlled substance second finding occasion number.
 
 rule permanently_ineligible_3 with provenance "7 U.S.C. 2015(b)(1)(iii)":
 a person is permanently ineligible if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is federal state or local court finding of trading firearms ammunition or explosives for benefits
-    and the firearms ammunition or explosives trading finding occasion number of the person is a number N
-    and the firearms ammunition or explosives first finding occasion number is a number M
-    and N >= M.
+    and the firearms ammunition or explosives trading finding occasion number of the person >= the firearms ammunition or explosives first finding occasion number.
 
 rule permanently_ineligible_4 with provenance "7 U.S.C. 2015(b)(1)(iii)":
 a person is permanently ineligible if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is convicted of offense under 7 usc 2024 b or c involving item covered by 7 usc 2024 b or c
-    and the section 2024 item value of the person is an amount N
-    and the section 2024 item value permanent disqualification threshold is an amount M
-    and N >= M.
+    and the section 2024 item value of the person >= the section 2024 item value permanent disqualification threshold.
 
 rule ineligible_for_further_participation_1 with provenance "7 U.S.C. 2015(b)(1)":
 a person is ineligible for further participation if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is ineligible for one year.
 
 rule ineligible_for_further_participation_2 with provenance "7 U.S.C. 2015(b)(1)":
 a person is ineligible for further participation if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is ineligible for two years.
 
 rule ineligible_for_further_participation_3 with provenance "7 U.S.C. 2015(b)(1)":
 a person is ineligible for further participation if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the person is permanently ineligible.
 
-rule household_barred_from_increased_benefits_due_to_member_disqualification with provenance "7 U.S.C. 2015(b)(1)":
+rule household_barred_from_increased_benefits_due_to_member_disqualification with provenance "7 U.S.C. 2015(b)(1)",
+        confer "no household shall receive increased benefits under this chapter":
 a household is household barred from increased benefits due to member disqualification if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the household has member disqualified under this subsection during period of ineligibility.
 
 scenario first_intentional_program_violation_causes_one_year_ineligibility is, as stated in "sources/us/statutes/7/2015/b/1.test.yaml" at case 1:
@@ -310,35 +287,14 @@ query q_household_barred_from_increased_benefits_due_to_member_disqualification 
 query q_ineligible_for_further_participation is:
     which person is ineligible for further participation.
 
-query q_ineligible_for_further_participation is:
-    which person is ineligible for further participation.
-
-query q_ineligible_for_one_year is:
-    which person is ineligible for one year.
-
-query q_ineligible_for_one_year is:
-    which person is ineligible for one year.
-
 query q_ineligible_for_one_year is:
     which person is ineligible for one year.
 
 query q_ineligible_for_two_years is:
     which person is ineligible for two years.
 
-query q_ineligible_for_two_years is:
-    which person is ineligible for two years.
-
 query q_intentional_program_violation_determination is:
     which person is intentional program violation determination.
-
-query q_intentional_program_violation_determination is:
-    which person is intentional program violation determination.
-
-query q_intentional_program_violation_determination is:
-    which person is intentional program violation determination.
-
-query q_permanently_ineligible is:
-    which person is permanently ineligible.
 
 query q_permanently_ineligible is:
     which person is permanently ineligible.

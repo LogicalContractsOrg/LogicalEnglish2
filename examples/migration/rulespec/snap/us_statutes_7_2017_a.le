@@ -12,7 +12,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
     the snap earned income deduction rate is *a rate*.
     the snap earned income subject to deduction of *a household* is *an amount*.
@@ -52,7 +52,6 @@ the templates are:
     the medical deduction of *a household* is *an amount*; scenario element.
     the snap excess shelter deduction of *a household* is *an amount*; scenario element.
     the household size of *a household* is *a number*; scenario element.
-    *a household* is snap eligible; scenario element.
     the snap maximum allotment table for *a household size* from *a first date* to *a last date* is *an amount*.
     the snap maximum allotment alaska urban table for *a household size* from *a first date* to *a last date* is *an amount*.
     the snap maximum allotment alaska rural 1 table for *a household size* from *a first date* to *a last date* is *an amount*.
@@ -61,65 +60,56 @@ the templates are:
     the snap maximum allotment hawaii table for *a household size* from *a first date* to *a last date* is *an amount*.
     the snap maximum allotment virgin islands table for *a household size* from *a first date* to *a last date* is *an amount*.
 
+the templates are:
+    *a household* is snap eligible; scenario element.
+
 the knowledge base us_statutes_7_2017_a includes:
 
 
 % 7 U.S.C. 2014(e)(2)(B) — us:statutes/7/2014/e/2/B
+"7 USC 2014(e)(2)(B)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(2)(B)" is at "sources/us/statutes/7/2014/e/2/B.yaml".
 
-rule snap_earned_income_deduction_rate with provenance "7 USC 2014(e)(2)(B)":
+rule snap_earned_income_deduction_rate with provenance "7 USC 2014(e)(2)(B)",
+        confer "20 percent of all earned income":
 the snap earned income deduction rate is 0.2 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 
 % 7 U.S.C. 2014(e)(2) — us:statutes/7/2014/e/2
+"7 USC 2014(e)(2)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(2)" is at "sources/us/statutes/7/2014/e/2.yaml".
 
 rule snap_earned_income_subject_to_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income subject to deduction of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap countable earned income of the household is an amount M
-    and the work supplementation earned income of the household is an amount K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap countable earned income of the household - the work supplementation earned income of the household
+    and the maximum of 0 and M is N.
 
 rule snap_earned_income_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income deduction of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap earned income subject to deduction of the household is an amount M
-    and the snap earned income deduction rate is a rate R
-    and N = M * R.
+    2008-10-01 <= the calculation date
+    and N = the snap earned income subject to deduction of the household * the snap earned income deduction rate.
 
 
 % 7 U.S.C. 2014(e)(6)(A) — us:statutes/7/2014/e/6/A
+"7 USC 2014(e)(6)(A)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(6)(A)" is at "sources/us/statutes/7/2014/e/6/A.yaml".
 
+"7 USC 2014(d) and (e)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(d) and (e)" is at "sources/us/statutes/7/2014/e/6/A.yaml".
 
 rule snap_net_income_pre_shelter with provenance "7 USC 2014(e)(6)(A)":
 the snap net income pre shelter of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap monthly household income of the household is an amount M
-    and the snap standard deduction of the household is an amount K
-    and the snap earned income deduction of the household is an amount P
-    and the dependent care deduction of the household is an amount Q
-    and the child support deduction of the household is an amount R
-    and the medical deduction of the household is an amount S
-    and a number T = M - K - P - Q - R - S
-    and the maximum of 0 and T is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap monthly household income of the household - the snap standard deduction of the household - the snap earned income deduction of the household - the dependent care deduction of the household - the child support deduction of the household - the medical deduction of the household
+    and the maximum of 0 and M is N.
 
 rule snap_net_income with provenance "7 USC 2014(d) and (e)":
 the snap net income of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap net income pre shelter of the household is an amount M
-    and the snap excess shelter deduction of the household is an amount K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap net income pre shelter of the household - the snap excess shelter deduction of the household
+    and the maximum of 0 and M is N.
 
 
 % us:policies/usda/snap/fy-2026-cola/maximum-allotments
@@ -127,295 +117,214 @@ the text of "USDA SNAP FY 2026 maximum allotments and deductions" is at "sources
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap maximum allotment table for a household size is an amount if
-    the calculation date is a date D
-    and the snap maximum allotment table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap maximum allotment table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap maximum allotment table for 1 from 2025-10-01 to 9999-12-31 is 298, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment table for 2 from 2025-10-01 to 9999-12-31 is 546, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment table for 3 from 2025-10-01 to 9999-12-31 is 785, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment table for 4 from 2025-10-01 to 9999-12-31 is 994, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment table for 5 from 2025-10-01 to 9999-12-31 is 1183, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment table for 6 from 2025-10-01 to 9999-12-31 is 1421, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment table for 7 from 2025-10-01 to 9999-12-31 is 1571, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment table for 8 from 2025-10-01 to 9999-12-31 is 1789, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
 
 rule snap_maximum_allotment_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment additional member is 218 if
-    the calculation date is a date D
-    and 2025-10-01 <= D.
+    2025-10-01 <= the calculation date.
 
 rule snap_maximum_allotment with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment of a household is an amount N if
-    the calculation date is a date D
-    and 2025-10-01 <= D
+    2025-10-01 <= the calculation date
     and the household size of the household is a number M
     and the minimum of M and 8 is a number K
     and the maximum of K and 1 is a number P
     and the snap maximum allotment table for P is an amount Q
-    and the snap maximum allotment additional member is an amount R
-    and a number S = M - 8
-    and the maximum of S and 0 is a number T
-    and N = Q + T * R.
+    and a number R = M - 8
+    and the maximum of R and 0 is a number S
+    and N = Q + S * the snap maximum allotment additional member.
 
 rule snap_one_person_thrifty_food_plan_cost with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
-the snap one person thrifty food plan cost of a household is an amount if
-    the calculation date is a date D
-    and 2025-10-01 <= D
-    and the household is a household
-    and the snap maximum allotment table for 1 is the amount.
+the snap one person thrifty food plan cost of a household is the snap maximum allotment table for 1 if
+    2025-10-01 <= the calculation date
+    and the household is a household.
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap maximum allotment alaska urban table for a household size is an amount if
-    the calculation date is a date D
-    and the snap maximum allotment alaska urban table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap maximum allotment alaska urban table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap maximum allotment alaska urban table for 1 from 2025-10-01 to 9999-12-31 is 385, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska urban table for 2 from 2025-10-01 to 9999-12-31 is 707, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska urban table for 3 from 2025-10-01 to 9999-12-31 is 1015, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska urban table for 4 from 2025-10-01 to 9999-12-31 is 1285, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska urban table for 5 from 2025-10-01 to 9999-12-31 is 1529, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska urban table for 6 from 2025-10-01 to 9999-12-31 is 1838, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska urban table for 7 from 2025-10-01 to 9999-12-31 is 2031, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska urban table for 8 from 2025-10-01 to 9999-12-31 is 2314, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
 
 rule snap_maximum_allotment_alaska_urban_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment alaska urban additional member is 282 if
-    the calculation date is a date D
-    and 2025-10-01 <= D.
+    2025-10-01 <= the calculation date.
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap maximum allotment alaska rural 1 table for a household size is an amount if
-    the calculation date is a date D
-    and the snap maximum allotment alaska rural 1 table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap maximum allotment alaska rural 1 table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap maximum allotment alaska rural 1 table for 1 from 2025-10-01 to 9999-12-31 is 491, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 1 table for 2 from 2025-10-01 to 9999-12-31 is 901, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 1 table for 3 from 2025-10-01 to 9999-12-31 is 1295, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 1 table for 4 from 2025-10-01 to 9999-12-31 is 1639, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 1 table for 5 from 2025-10-01 to 9999-12-31 is 1950, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 1 table for 6 from 2025-10-01 to 9999-12-31 is 2344, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 1 table for 7 from 2025-10-01 to 9999-12-31 is 2590, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 1 table for 8 from 2025-10-01 to 9999-12-31 is 2950, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
 
 rule snap_maximum_allotment_alaska_rural_1_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment alaska rural 1 additional member is 360 if
-    the calculation date is a date D
-    and 2025-10-01 <= D.
+    2025-10-01 <= the calculation date.
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap maximum allotment alaska rural 2 table for a household size is an amount if
-    the calculation date is a date D
-    and the snap maximum allotment alaska rural 2 table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap maximum allotment alaska rural 2 table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap maximum allotment alaska rural 2 table for 1 from 2025-10-01 to 9999-12-31 is 598, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 2 table for 2 from 2025-10-01 to 9999-12-31 is 1097, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 2 table for 3 from 2025-10-01 to 9999-12-31 is 1576, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 2 table for 4 from 2025-10-01 to 9999-12-31 is 1995, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 2 table for 5 from 2025-10-01 to 9999-12-31 is 2374, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 2 table for 6 from 2025-10-01 to 9999-12-31 is 2853, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 2 table for 7 from 2025-10-01 to 9999-12-31 is 3152, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment alaska rural 2 table for 8 from 2025-10-01 to 9999-12-31 is 3591, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
 
 rule snap_maximum_allotment_alaska_rural_2_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment alaska rural 2 additional member is 438 if
-    the calculation date is a date D
-    and 2025-10-01 <= D.
+    2025-10-01 <= the calculation date.
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap maximum allotment guam table for a household size is an amount if
-    the calculation date is a date D
-    and the snap maximum allotment guam table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap maximum allotment guam table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap maximum allotment guam table for 1 from 2025-10-01 to 9999-12-31 is 439, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment guam table for 2 from 2025-10-01 to 9999-12-31 is 806, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment guam table for 3 from 2025-10-01 to 9999-12-31 is 1157, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment guam table for 4 from 2025-10-01 to 9999-12-31 is 1465, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment guam table for 5 from 2025-10-01 to 9999-12-31 is 1743, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment guam table for 6 from 2025-10-01 to 9999-12-31 is 2095, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment guam table for 7 from 2025-10-01 to 9999-12-31 is 2315, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment guam table for 8 from 2025-10-01 to 9999-12-31 is 2637, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
 
 rule snap_maximum_allotment_guam_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment guam additional member is 322 if
-    the calculation date is a date D
-    and 2025-10-01 <= D.
+    2025-10-01 <= the calculation date.
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap maximum allotment hawaii table for a household size is an amount if
-    the calculation date is a date D
-    and the snap maximum allotment hawaii table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap maximum allotment hawaii table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap maximum allotment hawaii table for 1 from 2025-10-01 to 9999-12-31 is 506, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment hawaii table for 2 from 2025-10-01 to 9999-12-31 is 929, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment hawaii table for 3 from 2025-10-01 to 9999-12-31 is 1334, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment hawaii table for 4 from 2025-10-01 to 9999-12-31 is 1689, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment hawaii table for 5 from 2025-10-01 to 9999-12-31 is 2010, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment hawaii table for 6 from 2025-10-01 to 9999-12-31 is 2415, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment hawaii table for 7 from 2025-10-01 to 9999-12-31 is 2668, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment hawaii table for 8 from 2025-10-01 to 9999-12-31 is 3040, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
 
 rule snap_maximum_allotment_hawaii_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment hawaii additional member is 371 if
-    the calculation date is a date D
-    and 2025-10-01 <= D.
+    2025-10-01 <= the calculation date.
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap maximum allotment virgin islands table for a household size is an amount if
-    the calculation date is a date D
-    and the snap maximum allotment virgin islands table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap maximum allotment virgin islands table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap maximum allotment virgin islands table for 1 from 2025-10-01 to 9999-12-31 is 383, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment virgin islands table for 2 from 2025-10-01 to 9999-12-31 is 703, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment virgin islands table for 3 from 2025-10-01 to 9999-12-31 is 1009, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment virgin islands table for 4 from 2025-10-01 to 9999-12-31 is 1278, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment virgin islands table for 5 from 2025-10-01 to 9999-12-31 is 1521, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment virgin islands table for 6 from 2025-10-01 to 9999-12-31 is 1827, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment virgin islands table for 7 from 2025-10-01 to 9999-12-31 is 2019, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
 the snap maximum allotment virgin islands table for 8 from 2025-10-01 to 9999-12-31 is 2300, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
 
 rule snap_maximum_allotment_virgin_islands_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment virgin islands additional member is 281 if
-    the calculation date is a date D
-    and 2025-10-01 <= D.
+    2025-10-01 <= the calculation date.
 
 
 % 7 U.S.C. 2017(a) — us:statutes/7/2017/a
+"7 USC 2017(a)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2017".
 the text of "7 USC 2017(a)" is at "sources/us/statutes/7/2017/a.yaml".
 
+"7 USC 2017(a), proviso for households of one and two persons" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2017".
 the text of "7 USC 2017(a), proviso for households of one and two persons" is at "sources/us/statutes/7/2017/a.yaml".
 
+"7 USC 2017(a), allotment authorized for households certified as eligible" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2017".
 the text of "7 USC 2017(a), allotment authorized for households certified as eligible" is at "sources/us/statutes/7/2017/a.yaml".
 
 rule snap_household_food_contribution_rate with provenance "7 USC 2017(a)",
         confer "30 per centum":
 the snap household food contribution rate is 0.3 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule snap_minimum_allotment_rate with provenance "7 USC 2017(a)",
         confer "8 percent":
 the snap minimum allotment rate is 0.08 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule snap_minimum_allotment_household_size_limit with provenance "7 USC 2017(a)",
         confer "households of one and two persons":
 the snap minimum allotment household size limit is 2 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule snap_net_income_for_allotment with provenance "7 USC 2017(a)",
         confer "income, as determined in accordance with section 2014(d) and (e)":
 the snap net income for allotment of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap net income of the household is an amount M
-    and the maximum of 0 and M is N.
+    2008-10-01 <= the calculation date
+    and the maximum of 0 and the snap net income of the household is N.
 
 rule snap_household_food_contribution with provenance "7 USC 2017(a)",
         confer "an amount equal to 30 per centum of the household's income":
 the snap household food contribution of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap net income for allotment of the household is an amount M
-    and the snap household food contribution rate is a rate R
-    and N = M * R.
+    2008-10-01 <= the calculation date
+    and N = the snap net income for allotment of the household * the snap household food contribution rate.
 
 rule snap_allotment_before_minimum with provenance "7 USC 2017(a)",
         confer "cost ... of the thrifty food plan reduced ... rounded to the nearest lower whole dollar":
 the snap allotment before minimum of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap maximum allotment of the household is an amount M
-    and the snap household food contribution of the household is an amount K
-    and a number P = M - K
-    and the maximum of 0 and P is a number Q
-    and N = floor(Q).
+    2008-10-01 <= the calculation date
+    and a number M = the snap maximum allotment of the household - the snap household food contribution of the household
+    and the maximum of 0 and M is a number K
+    and N = floor(K).
 
 rule snap_minimum_monthly_allotment with provenance "7 USC 2017(a), proviso for households of one and two persons":
 the snap minimum monthly allotment of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the household size of the household is a number M
-        and the snap minimum allotment household size limit is a number K
-        and M <= K
-        and the snap one person thrifty food plan cost of the household is an amount P
-        and the snap minimum allotment rate is a rate R
-        and N = floor(P * R + 0.5)
+        and M <= the snap minimum allotment household size limit
+        and N = floor(the snap one person thrifty food plan cost of the household * the snap minimum allotment rate + 0.5)
         otherwise the household is a household
         and N = 0.
 
 rule snap_regular_month_allotment with provenance "7 USC 2017(a), allotment authorized for households certified as eligible":
 the snap regular month allotment of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the household is snap eligible
         and the snap allotment before minimum of the household is an amount M
-        and the snap minimum monthly allotment of the household is an amount K
-        and the maximum of M and K is N
+        and the maximum of M and the snap minimum monthly allotment of the household is N
         otherwise the household is a household
         and N = 0.
 
@@ -494,15 +403,6 @@ scenario household_not_certified_eligible_receives_no_regular_month_allotment is
 query q_snap_allotment_before_minimum is:
     the snap allotment before minimum of which household is which amount.
 
-query q_snap_allotment_before_minimum is:
-    the snap allotment before minimum of which household is which amount.
-
-query q_snap_allotment_before_minimum is:
-    the snap allotment before minimum of which household is which amount.
-
-query q_snap_household_food_contribution is:
-    the snap household food contribution of which household is which amount.
-
 query q_snap_household_food_contribution is:
     the snap household food contribution of which household is which amount.
 
@@ -518,26 +418,8 @@ query q_snap_minimum_allotment_rate is:
 query q_snap_minimum_monthly_allotment is:
     the snap minimum monthly allotment of which household is which amount.
 
-query q_snap_minimum_monthly_allotment is:
-    the snap minimum monthly allotment of which household is which amount.
-
-query q_snap_minimum_monthly_allotment is:
-    the snap minimum monthly allotment of which household is which amount.
-
 query q_snap_net_income_for_allotment is:
     the snap net income for allotment of which household is which amount.
-
-query q_snap_net_income_for_allotment is:
-    the snap net income for allotment of which household is which amount.
-
-query q_snap_regular_month_allotment is:
-    the snap regular month allotment of which household is which amount.
-
-query q_snap_regular_month_allotment is:
-    the snap regular month allotment of which household is which amount.
-
-query q_snap_regular_month_allotment is:
-    the snap regular month allotment of which household is which amount.
 
 query q_snap_regular_month_allotment is:
     the snap regular month allotment of which household is which amount.

@@ -2,7 +2,7 @@
 
 Source: Wills Act — sources/wills_tutorial.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-09-15
+Date: 2026-12-09
 Source licence: Blawx: MIT
 
 ## Summary
@@ -22,7 +22,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| 0 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them0 |
+| 0 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them |
 | 0 #pred annotations | natural language | encoded | the wording of each template; the holds / according_to / defeated forms are the rules themselves | the templates |  |
 | blawxtest example | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | example | the test asks nothing |
 

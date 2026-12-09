@@ -36,7 +36,8 @@ the text of the New Bird Act is at "sources/bird.md".
 the text of the Blawx project is at "sources/bird.yaml".
 
 % The Act, section by section.
-rule section_1 with provenance the New Bird Act at section 1:
+rule section_1 with provenance the New Bird Act at section 1,
+        confer "Penguins are birds.":
 a thing is a bird if
     the thing is a penguin.
 
@@ -45,24 +46,28 @@ a thing can fly if
     the thing is a bird
     and it is not the case that the thing cannot fly under section_3.
 
-rule section_3 with provenance the New Bird Act at section 3:
+rule section_3 with provenance the New Bird Act at section 3,
+        confer "Despite 2, penguins do not fly, subject to 4.":
 a thing cannot fly under section_3 if
     the thing is a penguin
     and it is not the case that the thing can fly under section_4
     and it is not the case that the thing can fly under section_5.
 
 % What section 3 concludes holds.
-rule section_3_conclusion with provenance the New Bird Act at section 3:
+rule section_3_conclusion with provenance the New Bird Act at section 3,
+        confer "Despite 2, penguins do not fly, subject to 4.":
 a thing cannot fly if
     the thing cannot fly under section_3.
 
-rule section_4 with provenance the New Bird Act at section 4:
+rule section_4 with provenance the New Bird Act at section 4,
+        confer "Penguins on planes can fly.":
 a thing can fly under section_4 if
     the thing is a penguin
     and the thing is on a plane.
 
 % What section 4 concludes holds.
-rule section_4_conclusion with provenance the New Bird Act at section 4:
+rule section_4_conclusion with provenance the New Bird Act at section 4,
+        confer "Penguins on planes can fly.":
 a thing can fly if
     the thing can fly under section_4.
 
@@ -81,9 +86,9 @@ rule section_5_conclusion with provenance the New Bird Act at section 5:
 a thing can fly if
     the thing can fly under section_5.
 
-pingu is a penguin, as stated in the New Bird Act at section 5 the words pingu.
+pingu is a penguin, as stated in the New Bird Act at "section 5, the words \"pingu\"".
 
-section_5 does not apply to pingu under section_5_pingu, as stated in the New Bird Act at section 5 the words pingu.
+section_5 does not apply to pingu under section_5_pingu, as stated in the New Bird Act at "section 5, the words \"pingu\"".
 
 scenario is_pingu_a_bird is, as stated in the Blawx project at test is_pingu_a_bird:
     % The rule in section 1 holds, indefeasibly.

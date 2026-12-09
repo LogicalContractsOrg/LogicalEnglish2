@@ -87,11 +87,11 @@ Its test file has one case:
 The twin, without its first twelve lines (a header comment and a
 disclaimer):
 
-<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2_b.le lines 13-36 -->
+<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2_b.le lines 13-37 -->
 ```le
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
     the snap earned income deduction rate is *a rate*.
 
@@ -99,12 +99,13 @@ the knowledge base us_statutes_7_2014_e_2_b includes:
 
 
 % 7 U.S.C. 2014(e)(2)(B) — us:statutes/7/2014/e/2/B
+"7 USC 2014(e)(2)(B)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(2)(B)" is at "sources/us/statutes/7/2014/e/2/B.yaml".
 
-rule snap_earned_income_deduction_rate with provenance "7 USC 2014(e)(2)(B)":
+rule snap_earned_income_deduction_rate with provenance "7 USC 2014(e)(2)(B)",
+        confer "20 percent of all earned income":
 the snap earned income deduction rate is 0.2 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 scenario earned_income_deduction_rate_is_twenty_percent is, as stated in "sources/us/statutes/7/2014/e/2/B.test.yaml" at case 1:
     household_1 is a household.
@@ -119,18 +120,23 @@ What the translator made of each part:
 
 1. The rule's `name` became the words of a *template*, the sentence pattern
    of LE (`the snap earned income deduction rate is *a rate*`), and its
-   `dtype`, `Rate`, the type of the value's place. `the calculation date`
-   is a template of every twin that has dated versions, and the scenarios
-   state it.
+   `dtype`, `Rate`, the type of the value's place. The template has the
+   form `... is *a value*`, so it is declared as a *function* (`the
+   functions are:`, language reference §2.4): a rule can then write the value
+   where it uses it, `2008-10-01 <= the calculation date`, without a
+   condition that only names it. `the calculation date` is a function of
+   every twin that has dated versions, and the scenarios state it.
 2. The parameter's only version starts on 1 October 2008, so its value is a
    rule, labelled with the rule's `name`, that holds when the calculation
    date is on or after that day (see [Parameters and dated
    versions](#parameters-and-dated-versions)). The rule cites the `source`
-   field, and `the text of "7 USC 2014(e)(2)(B)"` points at the module's
-   original in `sources/`, which the editor opens from an explanation.
-3. The `module:` block and the rule's `metadata` are not translated, as
-   the engine does not execute them either; so the `deferred_outputs`
-   entry and the proof `excerpt` are not in the twin.
+   field, with the proof's `excerpt` as the quoted words (`confer`), which
+   the editor highlights in the module's original; `the text of "7 USC
+   2014(e)(2)(B)"` points at that original in `sources/`, and `is published
+   at` at the section on the US Code's own site.
+3. The `module:` block and the rest of the rule's `metadata` are not
+   translated, as the engine does not execute them either; so the
+   `deferred_outputs` entry is not in the twin.
 4. The test case became a scenario that cites the test file and the case's
    position in it. `period: 2026-01` became the calculation date
    2026-01-01, the period's start (`period_start`), and the output became an
@@ -245,22 +251,21 @@ explanations are shorter without it; the cost is stated under [Differences
 in meaning](#differences-in-meaning). The Medicaid twin has such a fact,
 from a version whose `effective_from` is `'0001-01-01'`:
 
-<!-- from: examples/migration/rulespec/medicaid/us_policies_medicaid_magi_household_income_pipeline.le lines 439-439 -->
+<!-- from: examples/migration/rulespec/medicaid/us_policies_medicaid_magi_household_income_pipeline.le lines 460-460 -->
 ```le
-the state plan child age threshold is 19, as stated in "42 CFR 435.603(f)(3)(iv)(A)".
+the state plan child age threshold is 19, as stated in "42 CFR 435.603(f)(3)(iv)(A)", confer "Age 19".
 ```
 
 The parameters of `us:statutes/7/2017/a` start on 1 October 2008, and their
 `source` fields quote the statute (`source: 7 USC 2017(a), "8 percent"`), so
 each is a labelled rule with a `confer`:
 
-<!-- from: examples/migration/rulespec/snap/us_statutes_7_2017_a.le lines 358-362 -->
+<!-- from: examples/migration/rulespec/snap/us_statutes_7_2017_a.le lines 283-286 -->
 ```le
 rule snap_minimum_allotment_rate with provenance "7 USC 2017(a)",
         confer "8 percent":
 the snap minimum allotment rate is 0.08 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 ```
 
 ### Derived rules
@@ -290,24 +295,18 @@ In the twin, the two names that no rule declares,
 are inputs of the household, and each formula is the last condition of its
 rule:
 
-<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2.le lines 38-53 -->
+<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2.le lines 40-49 -->
 ```le
 rule snap_earned_income_subject_to_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income subject to deduction of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap countable earned income of the household is an amount M
-    and the work supplementation earned income of the household is an amount K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap countable earned income of the household - the work supplementation earned income of the household
+    and the maximum of 0 and M is N.
 
 rule snap_earned_income_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income deduction of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap earned income subject to deduction of the household is an amount M
-    and the snap earned income deduction rate is a rate R
-    and N = M * R.
+    2008-10-01 <= the calculation date
+    and N = the snap earned income subject to deduction of the household * the snap earned income deduction rate.
 ```
 
 ### Derived relations

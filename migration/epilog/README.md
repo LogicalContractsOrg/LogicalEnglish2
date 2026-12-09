@@ -331,3 +331,8 @@ These were found while building the translator; each is worked around here.
 7. `le_writer:prolog_to_ir/3` gives no template to a predicate used only in
    bodies whose name is a SWI built-in (`succ/2`, `plus/3`): it becomes a
    Prolog goal. Worked around (typing clauses in head position).
+- **9 December 2026** (MigrationsRenewalPlan, wave A). LE2's writer puts
+  consecutive facts of one relation on consecutive lines: the 73 game twins
+  lost about 2,500 blank lines. The twins rebuilt; the rulesets' tests pass
+  (21 of 21).
+

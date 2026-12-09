@@ -12,6 +12,9 @@
 
 the target language is: prolog.
 
+the knowledge base giveth_example includes these resources:
+    lists.
+
 the functions are:
     the name of *a person* is *a text*.
     the age of *a person* is *a number*.
@@ -73,8 +76,8 @@ the describe for a num N is a text if
 the safe head for a list is a number if
     [] is equal to the list
     and the number is equal to nothing
-    otherwise prolog (the list=[T|N])
-    and the number is equal to T.
+    otherwise the list is an item followed by a second list
+    and the number is equal to the item.
 
 % RESIDUE r2 BEGIN: countdown
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically

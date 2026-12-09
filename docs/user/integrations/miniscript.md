@@ -177,48 +177,49 @@ satisfies (`user_and_service_1`, `user_and_service_2`, because the rule's
 requirement removed (`…_without_1`): a signature left out, or the spend one
 block before the relative timelock expires. A last scenario has an empty
 witness. Every expected answer comes from the evaluator, not from the
-program. (The comment that opens each scenario says *spending path* for
-the minimal satisfying set; this guide keeps that term for the rule.)
+program. (The header of each scenario says *spending path* for the minimal
+satisfying set, and the comment that opens it lists what the set needs;
+this guide keeps the term *spending path* for the rule.)
 
 <!-- from: examples/migration/miniscript/cosigning_service/cosigning_service.le lines 81-127 -->
 ```le
-scenario user_and_service_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_1 — the path needs: a coin 12960 blocks old, a signature by the user
+scenario user_and_service_1 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_1:
+    % the path needs: a coin 12960 blocks old, a signature by the user
     the witness contains a signature by the user.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers ["the coin can be spent"].
 
-scenario user_and_service_1_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_1 without requirement 1 — the path needs: a coin 12960 blocks old, a signature by the user
+scenario user_and_service_1_without_1 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_1 without requirement 1:
+    % the path needs: a coin 12960 blocks old, a signature by the user
     the witness contains a signature by the user.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862959.
     spendable expects answers [].
 
-scenario user_and_service_1_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_1 without requirement 2 — the path needs: a coin 12960 blocks old, a signature by the user
+scenario user_and_service_1_without_2 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_1 without requirement 2:
+    % the path needs: a coin 12960 blocks old, a signature by the user
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers [].
 
-scenario user_and_service_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_2 — the path needs: a signature by the cosigning service, a signature by the user
+scenario user_and_service_2 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_2:
+    % the path needs: a signature by the cosigning service, a signature by the user
     the witness contains a signature by the cosigning service.
     the witness contains a signature by the user.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers ["the coin can be spent"].
 
-scenario user_and_service_2_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_2 without requirement 1 — the path needs: a signature by the cosigning service, a signature by the user
+scenario user_and_service_2_without_1 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_2 without requirement 1:
+    % the path needs: a signature by the cosigning service, a signature by the user
     the witness contains a signature by the user.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].
 
-scenario user_and_service_2_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_2 without requirement 2 — the path needs: a signature by the cosigning service, a signature by the user
+scenario user_and_service_2_without_2 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_2 without requirement 2:
+    % the path needs: a signature by the cosigning service, a signature by the user
     the witness contains a signature by the cosigning service.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
@@ -463,7 +464,7 @@ that a scenario states: the included `temporal` library derives it from N
 condition. This rule of the Revault unvault twin is `after(424242)` with six
 signatures:
 
-<!-- from: examples/migration/miniscript/revault_unvault/revault_unvault.le lines 123-137 -->
+<!-- from: examples/migration/miniscript/revault_unvault/revault_unvault.le lines 114-127 -->
 ```le
 rule managers with provenance the Bitcoin Core wallet Miniscript tests,
         confer "A Revault Unvault policy with the older() replaced by an after()":
@@ -492,7 +493,7 @@ count of the signatures from a list of keys. A threshold whose members are
 not all keys counts *named conditions* (`the signature of key 1`, `the
 delay of 12960 blocks`, …), each defined by a rule of its own.
 
-<!-- from: examples/migration/miniscript/core_2of3_multisig/core_2of3_multisig.le lines 68-74 -->
+<!-- from: examples/migration/miniscript/core_2of3_multisig/core_2of3_multisig.le lines 66-72 -->
 ```le
 rule two_of_three with provenance the Bitcoin Core descriptor documentation,
         confer "describes a P2WSH *2-of-3* multisig output with keys in the specified order":

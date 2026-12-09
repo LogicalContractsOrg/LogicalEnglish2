@@ -98,7 +98,7 @@ build(P) :-
                [P, Pkg, Roots])
     ),
     with_upload([Id-ModFile], [],
-                module_migration(Id, [oracle_runs(Run), header(Header), language(Lang)], Migration0)),
+                module_migration(Id, [oracle_runs(Run), header(Header), language(Lang), functions(auto)], Migration0)),
     relabel(Migration0, Pkg, Migration1),
     live_cases(Migration1, Migration),
     write_migration(Migration, Dir, P, report(LE, Issues, Counts, Fid)),

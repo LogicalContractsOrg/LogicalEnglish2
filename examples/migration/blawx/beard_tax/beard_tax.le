@@ -35,29 +35,34 @@ the text of the Beard Tax Act is at "sources/beard_tax.md".
 the text of the Blawx project is at "sources/beard_tax.yaml".
 
 % The Act, section by section.
-rule section_1 with provenance the Beard Tax Act at section 1:
+rule section_1 with provenance the Beard Tax Act at section 1,
+        confer "In this Act, beard means any facial hair no shorter than 5 millimetres in":
 a person is bearded if
     the person is a person
     and the facial hair of the person is a number N mm in length
     and N >= 5
     and the person qualifies under section 1 a.
 
-rule section_1_2 with provenance the Beard Tax Act at section 1:
+rule section_1_2 with provenance the Beard Tax Act at section 1,
+        confer "In this Act, beard means any facial hair no shorter than 5 millimetres in":
 a person is bearded if
     the person is a person
     and the facial hair of the person is a number N mm in length
     and N >= 5
     and the person qualifies under section 1 b.
 
-rule section_1_a with provenance the Beard Tax Act at section 1 a:
+rule section_1_a with provenance the Beard Tax Act at "section 1(a)",
+        confer "occurs on or below the chin, or":
 a person qualifies under section 1 a if
     the facial hair of the person is on the chin.
 
-rule section_1_a_2 with provenance the Beard Tax Act at section 1 a:
+rule section_1_a_2 with provenance the Beard Tax Act at "section 1(a)",
+        confer "occurs on or below the chin, or":
 a person qualifies under section 1 a if
     the facial hair of the person is below the chin.
 
-rule section_1_b with provenance the Beard Tax Act at section 1 b:
+rule section_1_b with provenance the Beard Tax Act at "section 1(b)",
+        confer "exists in an uninterrupted line from the front of one ear to the front of the other ear below the nose.":
 a person qualifies under section 1 b if
     the facial hair of the person is ear to ear below the nose.
 
@@ -122,17 +127,17 @@ scenario case_2_missing_comparison_1 is, as stated in the case analysis of the e
     person_a qualifies under section 1 b.
     which_is_bearded expects answers [].
 
-scenario case_3 is, as stated in the case analysis of the encoding at section 1 a:
+scenario case_3 is, as stated in the case analysis of the encoding at "section 1(a)":
     % a case of the rule of section 1(a) (blawx_cases.pl), answered by Blawx
     the facial hair of person_a is on the chin.
     which_qualifies_under_section_1_a expects answers ["person_a qualifies under section 1 a"].
 
-scenario case_4 is, as stated in the case analysis of the encoding at section 1 a:
+scenario case_4 is, as stated in the case analysis of the encoding at "section 1(a)":
     % a case of the rule of section 1(a) (blawx_cases.pl), answered by Blawx
     the facial hair of person_a is below the chin.
     which_qualifies_under_section_1_a expects answers ["person_a qualifies under section 1 a"].
 
-scenario case_5 is, as stated in the case analysis of the encoding at section 1 b:
+scenario case_5 is, as stated in the case analysis of the encoding at "section 1(b)":
     % a case of the rule of section 1(b) (blawx_cases.pl), answered by Blawx
     the facial hair of person_a is ear to ear below the nose.
     which_qualifies_under_section_1_b expects answers ["person_a qualifies under section 1 b"].

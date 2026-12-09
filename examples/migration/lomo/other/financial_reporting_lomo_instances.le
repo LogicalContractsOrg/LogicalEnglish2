@@ -113,9 +113,7 @@ the bearer role is addresser.
 the texts of "lomo:frequencyUnit" have no language.
 
 the values of "lomo:frequencyValue" have the datatype "xsd:integer".
-
 the values of "lomo:hasDuration" have the datatype "xsd:duration".
-
 the values of "dcterms:created" have the datatype "xsd:date".
 
 
@@ -128,11 +126,9 @@ financial reporting has the title "Financial Reporting Directive 2013/34/EU - LO
 financial reporting has the description "Partial instantiation of Directive 2013/34/EU on annual financial statements, consolidated financial statements and related reports using the Legal Requirements Metadata Ontology (LOMO).".
 
 financial reporting has for "dcterms:created" the value 2025-12-01.
-
 financial reporting has for "dcterms:source" the value "Directive 2013/34/EU of the European Parliament and of the Council on annual financial statements".
 
 financial reporting has for "owl:imports" the resource "http://data.europa.eu/leg/lomo".
-
 financial reporting has for "owl:imports" the resource "http://data.europa.eu/leg/lomo/ontology/0.6.6".
 
 
@@ -379,7 +375,6 @@ result type consolidated management report has the explanation "Consolidated man
 frequency annual is identified by "http://data.europa.eu/leg/lomo/financial-reporting#Frequency_Annual".
 
 frequency annual has the type "owl:NamedIndividual".
-
 frequency annual has the type "lomo:Frequency".
 
 frequency annual has the label "Annually".
@@ -387,14 +382,12 @@ frequency annual has the label "Annually".
 frequency annual has the comment "Action must be performed once per year.".
 
 frequency annual has for "lomo:frequencyValue" the value 1.
-
 frequency annual has for "lomo:frequencyUnit" the value "year".
 
 
 frequency five years is identified by "http://data.europa.eu/leg/lomo/financial-reporting#Frequency_FiveYears".
 
 frequency five years has the type "owl:NamedIndividual".
-
 frequency five years has the type "lomo:Frequency".
 
 frequency five years has the label "At Least Every Five Years".
@@ -402,7 +395,6 @@ frequency five years has the label "At Least Every Five Years".
 frequency five years has the comment "Action must be performed at least once every five years.".
 
 frequency five years has for "lomo:frequencyValue" the value 5.
-
 frequency five years has for "lomo:frequencyUnit" the value "year".
 
 
@@ -424,7 +416,6 @@ trigger instant balance sheet date has the comment "The date of the balance shee
 temporal spec 12 months after balance sheet is identified by "http://data.europa.eu/leg/lomo/financial-reporting#TemporalSpec_12MonthsAfterBalanceSheet".
 
 temporal spec 12 months after balance sheet has the type "owl:NamedIndividual".
-
 temporal spec 12 months after balance sheet has the type "lomo:IntervalSpec".
 
 temporal spec 12 months after balance sheet has the label "Within 12 Months After Balance Sheet Date".
@@ -1147,7 +1138,6 @@ action art 3 review thresholds has the time specification temporal spec art 3 fi
 temporal spec art 3 five year review is identified by "http://data.europa.eu/leg/lomo/financial-reporting#TemporalSpec_Art3_FiveYearReview".
 
 temporal spec art 3 five year review has the type "owl:NamedIndividual".
-
 temporal spec art 3 five year review has the type "lomo:IntervalSpec".
 
 temporal spec art 3 five year review has the label "Five-Year Review Cycle".
@@ -1217,7 +1207,6 @@ requirement art 19 par 1 management report content has the requirement type "htt
 requirement art 19 par 1 management report content has the digital dimension data.
 
 requirement art 19 par 1 management report content defines def management report.
-
 requirement art 19 par 1 management report content defines def key performance indicators.
 
 requirement art 19 par 1 management report content produces action art 19 prepare management report.
@@ -1302,7 +1291,6 @@ requirement art 19 par 4 exempt small medium non has the label "Article 19(4) - 
 requirement art 19 par 4 exempt small medium non has the modality permission.
 
 requirement art 19 par 4 exempt small medium non uses the definition def small undertaking.
-
 requirement art 19 par 4 exempt small medium non uses the definition def medium sized undertaking.
 
 requirement art 19 par 4 exempt small medium non produces action art 19 exempt small medium from non financial.
@@ -1332,7 +1320,6 @@ action art 19 prepare management report has the time specification temporal spec
 temporal spec art 19 annual reporting is identified by "http://data.europa.eu/leg/lomo/financial-reporting#TemporalSpec_Art19_AnnualReporting".
 
 temporal spec art 19 annual reporting has the type "owl:NamedIndividual".
-
 temporal spec art 19 annual reporting has the type "lomo:IntervalSpec".
 
 temporal spec art 19 annual reporting has the label "Annual Management Report Cycle".
@@ -1517,9 +1504,7 @@ result published statements is an action result.
 result published statements has the label "Published Financial Statements and Reports".
 
 result published statements has for "lomo:hasResultType" the resource result type financial statements.
-
 result published statements has for "lomo:hasResultType" the resource result type management report.
-
 result published statements has for "lomo:hasResultType" the resource result type auditor opinion.
 
 
@@ -1560,7 +1545,6 @@ result published consolidated statements is an action result.
 result published consolidated statements has the label "Published Consolidated Financial Statements and Reports".
 
 result published consolidated statements has for "lomo:hasResultType" the resource result type consolidated financial statements.
-
 result published consolidated statements has for "lomo:hasResultType" the resource result type consolidated management report.
 
 
@@ -1691,7 +1675,6 @@ requirement art 53 par 1 transposition obligation has the requirement type "http
 requirement art 53 par 1 transposition obligation defines def transposition.
 
 requirement art 53 par 1 transposition obligation produces action art 53 bring into force.
-
 requirement art 53 par 1 transposition obligation produces action art 53 inform commission.
 
 requirement art 53 par 1 transposition obligation is established in "http://data.europa.eu/eli/dir/2013/34/oj/art_53/par_1".
@@ -1790,7 +1773,6 @@ action art 53 inform commission is an action.
 action art 53 inform commission has the label "Inform Commission of Transposition".
 
 action art 53 inform commission has the agent role agent role art 53 ms informer.
-
 action art 53 inform commission has the agent role agent role art 53 commission informed.
 
 action art 53 inform commission has the comment "Immediately inform Commission after transposition.".
@@ -1805,7 +1787,6 @@ action art 53 communicate text is an action.
 action art 53 communicate text has the label "Communicate Text of National Law Provisions".
 
 action art 53 communicate text has the agent role agent role art 53 ms communicator.
-
 action art 53 communicate text has the agent role agent role art 53 commission recipient.
 
 

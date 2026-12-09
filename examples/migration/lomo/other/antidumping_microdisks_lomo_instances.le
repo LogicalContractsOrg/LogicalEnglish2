@@ -35,7 +35,6 @@ the values of "http://data.europa.eu/leg/lomo/antidumping-microdisks#dutyPercent
 the texts of "http://data.europa.eu/leg/lomo/antidumping-microdisks#taricAdditionalCode" have no language.
 
 the values of "dcterms:created" have the datatype "xsd:date".
-
 the values of "dcterms:modified" have the datatype "xsd:date".
 
 
@@ -48,9 +47,7 @@ antidumping microdisks has the title "Anti-Dumping Duty on 3.5\" Microdisks - LO
 antidumping microdisks has the description "Instantiation of the European Council Regulation imposing definitive anti-dumping duty on imports of 3.5\" microdisks originating in Japan, Taiwan and the People's Republic of China, using the Legal Obligation Metadata Ontology (LOMO).".
 
 antidumping microdisks has for "dcterms:created" the value 2025-12-02.
-
 antidumping microdisks has for "dcterms:modified" the value 2026-02-10.
-
 antidumping microdisks has for "dcterms:source" the value "Council Regulation (EEC) No 2861/93".
 
 antidumping microdisks has for "owl:imports" the resource "http://data.europa.eu/leg/lomo".
@@ -228,7 +225,6 @@ duty rate japan general has for "skos:notation" the value "40.9%".
 duty rate japan general has the comment "General anti-dumping duty rate for products originating in Japan, applicable unless a specific company rate applies.".
 
 duty rate japan general has for "http://data.europa.eu/leg/lomo/antidumping-microdisks#dutyPercentage" the value 40.9.
-
 duty rate japan general has for "http://data.europa.eu/leg/lomo/antidumping-microdisks#countryOfOrigin" the value "Japan".
 
 
@@ -296,7 +292,6 @@ duty rate taiwan general has for "skos:notation" the value "32.7%".
 duty rate taiwan general has the comment "General anti-dumping duty rate for products originating in Taiwan, applicable unless a specific company rate applies.".
 
 duty rate taiwan general has for "http://data.europa.eu/leg/lomo/antidumping-microdisks#dutyPercentage" the value 32.7.
-
 duty rate taiwan general has for "http://data.europa.eu/leg/lomo/antidumping-microdisks#countryOfOrigin" the value "Taiwan".
 
 
@@ -330,7 +325,6 @@ duty rate china general has for "skos:notation" the value "39.4%".
 duty rate china general has the comment "General anti-dumping duty rate for products originating in the People's Republic of China, applicable unless a specific company rate applies.".
 
 duty rate china general has for "http://data.europa.eu/leg/lomo/antidumping-microdisks#dutyPercentage" the value 39.4.
-
 duty rate china general has for "http://data.europa.eu/leg/lomo/antidumping-microdisks#countryOfOrigin" the value "People's Republic of China".
 
 
@@ -460,7 +454,6 @@ requirement art 1 par 1 impose duty is a constitutive rule.
 requirement art 1 par 1 impose duty has the label "Article 1(1) - Imposition of Definitive Anti-Dumping Duty".
 
 requirement art 1 par 1 impose duty uses the definition def microdisks.
-
 requirement art 1 par 1 impose duty uses the definition def excluded microdisks.
 
 requirement art 1 par 1 impose duty is established in "http://data.europa.eu/eli/reg/1993/2861/art_1/par_1/oj".
@@ -514,11 +507,8 @@ requirement art 1 par 2 a japan produces action apply duty rate.
 requirement art 1 par 2 a japan has the condition condition products from japan.
 
 requirement art 1 par 2 a japan references duty rate japan general.
-
 requirement art 1 par 2 a japan references duty rate memorex telex japan.
-
 requirement art 1 par 2 a japan references duty rate hitachi maxell.
-
 requirement art 1 par 2 a japan references duty rate tdk.
 
 requirement art 1 par 2 a japan is established in "http://data.europa.eu/eli/reg/1993/2861/art_1/par_2/pnt_a/oj".
@@ -550,7 +540,6 @@ requirement art 1 par 2 b taiwan produces action apply duty rate.
 requirement art 1 par 2 b taiwan has the condition condition products from taiwan.
 
 requirement art 1 par 2 b taiwan references duty rate taiwan general.
-
 requirement art 1 par 2 b taiwan references duty rate cis technology.
 
 requirement art 1 par 2 b taiwan is established in "http://data.europa.eu/eli/reg/1993/2861/art_1/par_2/pnt_b/oj".
@@ -580,7 +569,6 @@ requirement art 1 par 2 c china produces action apply duty rate.
 requirement art 1 par 2 c china has the condition condition products from china.
 
 requirement art 1 par 2 c china references duty rate china general.
-
 requirement art 1 par 2 c china references duty rate hanny magnetics.
 
 requirement art 1 par 2 c china is established in "http://data.europa.eu/eli/reg/1993/2861/art_1/par_2/pnt_c/oj".
@@ -777,7 +765,6 @@ taric additional code has the label "TARIC Additional Code".
 taric additional code has the comment "The TARIC additional code used to identify specific exporters or country groups.".
 
 taric additional code has for "rdfs:domain" the resource "http://www.w3.org/2002/07/owl#Thing".
-
 taric additional code has for "rdfs:range" the resource "http://www.w3.org/2001/XMLSchema#string".
 
 
@@ -790,7 +777,6 @@ duty percentage has the label "Duty Percentage".
 duty percentage has the comment "The percentage rate of anti-dumping duty applicable.".
 
 duty percentage has for "rdfs:domain" the resource "http://data.europa.eu/leg/lomo#ActionResult".
-
 duty percentage has for "rdfs:range" the resource "http://www.w3.org/2001/XMLSchema#decimal".
 
 
@@ -803,7 +789,6 @@ country of origin has the label "Country of Origin".
 country of origin has the comment "The country from which the products originate.".
 
 country of origin has for "rdfs:domain" the resource "http://data.europa.eu/leg/lomo#ActionResult".
-
 country of origin has for "rdfs:range" the resource "http://www.w3.org/2001/XMLSchema#string".
 
 
@@ -816,7 +801,6 @@ company exporter has the label "Company Exporter".
 company exporter has the comment "Links a duty rate to the specific company exporter to which it applies.".
 
 company exporter has for "rdfs:domain" the resource "http://data.europa.eu/leg/lomo#ActionResult".
-
 company exporter has for "rdfs:range" the resource "http://data.europa.eu/leg/lomo#Agent".
 
 

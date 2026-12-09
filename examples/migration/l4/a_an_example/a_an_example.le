@@ -19,11 +19,8 @@ the functions are:
     the person age of *a person* is *a number*.
     the effective date of *a contract* is *a number*.
     the amount of *a contract* is *a number*.
-
-the templates are:
     the age is *a number*; scenario element.
     the name is *a text*; scenario element.
-    employed; scenario element.
     the double for *a number* is *a second number*.
     the my account is *an account*; scenario element.
     the get balance for *an acc* is *a value*.
@@ -33,6 +30,9 @@ the templates are:
     the agreement is *a contract*; scenario element.
     the contract date is *a value*.
     the contract amount is *a value*.
+
+the templates are:
+    employed; scenario element.
     L4's answer at line 14 is reproduced.
     L4's answer at line 45 is reproduced.
 
@@ -51,21 +51,17 @@ the johns age is the person age of john.
 
 the name via genitive is the person name of john.
 
-the contract date is the effective date of a contract if
-    the agreement is the contract.
+the contract date is the effective date of the agreement.
 
-the contract amount is the amount of a contract if
-    the agreement is the contract.
+the contract amount is the amount of the agreement.
 
 L4's answer at line 14 is reproduced if
-    the double for 21 is a number N
-    and N * 100000000 >= 4199999999
-    and N * 100000000 <= 4200000001.
+    the double for 21 * 100000000 >= 4199999999
+    and the double for 21 * 100000000 <= 4200000001.
 
 L4's answer at line 45 is reproduced if
-    the johns age is a value V
-    and V * 100000000 >= 2999999999
-    and V * 100000000 <= 3000000001.
+    the johns age * 100000000 >= 2999999999
+    and the johns age * 100000000 <= 3000000001.
 
 the person name of john is "John".
 

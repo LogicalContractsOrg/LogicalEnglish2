@@ -12,6 +12,9 @@
 
 the target language is: prolog.
 
+the knowledge base means_example includes these resources:
+    lists.
+
 the templates are:
     the greeting is *a text*.
     the answer is *a number*.
@@ -80,9 +83,9 @@ the value with means2 is 200.
 the sum an items is a number N if
     [] is equal to the items
     and N is equal to 0
-    otherwise prolog (the items=[T|M])
-    and the sum M is a number K
-    and N = T + K.
+    otherwise the items is an item M followed by a list
+    and the sum the list is a number K
+    and N = M + K.
 
 L4's answer at line 10 is reproduced if
     the answer is a number N

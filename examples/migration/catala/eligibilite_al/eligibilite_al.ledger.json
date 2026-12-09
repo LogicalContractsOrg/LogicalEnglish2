@@ -2085,12 +2085,16 @@
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
   "meta": {
     "artifacts": ["sources/cat/eligibilite_al.yaml" ],
-    "date":"2026-10-10",
+    "date":"2026-12-09",
     "licence":"Apache-2.0 (catala-examples, Inria and contributors)",
     "program":"cat_eligibilite_al",
     "source":"Catala (catala-examples)",
     "translator":"LE2 migration/catala"
   },
+  "pending": [
+    {"query":"q_éligibilité","reason":"waits for residue r1","scenario":"Exemple2"},
+    {"query":"q_éligibilité","reason":"waits for residue r1","scenario":"Exemple3"}
+  ],
   "pending_expectations":2,
   "source_tests":2
 }

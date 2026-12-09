@@ -12,10 +12,13 @@
 
 the target language is: prolog.
 
+the functions are:
+    the person age is *a number*; scenario element.
+    the inverted message for *a flag* is *a text*.
+
 the templates are:
     has criminal record; scenario element.
     is clean.
-    the person age is *a number*; scenario element.
     is blocked; scenario element.
     can access.
     *a boolean* has access for *a second boolean*.
@@ -23,7 +26,6 @@ the templates are:
     not both for *a value* with *a second value*.
     *a number* is not zero.
     *a value* is not positive.
-    the inverted message for *a flag* is *a text*.
     L4's answer at line 5 is reproduced.
     L4's answer at line 6 is reproduced.
     L4's answer at line 10 is reproduced.
@@ -37,8 +39,7 @@ is clean if
     it is not the case that has criminal record.
 
 can access if
-    the person age is a number N
-    and N >= 18
+    the person age >= 18
     and it is not the case that is blocked.
 
 a boolean has access for a second boolean if
@@ -122,11 +123,11 @@ scenario line_72 is, as stated in the source program at line 72:
 scenario line_73 is, as stated in the source program at line 73:
     line_73 expects answers ["the inverted message for false is flag is off"].
 
-scenario variant_1 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_1 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     has criminal record.
     is_clean expects answers [].
 
-scenario variant_2 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_2 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is_clean expects answers ["is clean"].
 
 query line_5 is:

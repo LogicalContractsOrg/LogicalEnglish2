@@ -12,13 +12,18 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
+    the individual income considered for household eligibility and allotment of *a person* is *an amount*.
+    the individual financial resources considered for household eligibility and allotment of *a person* is *an amount*.
+    the individual income of *a person* is *an amount*; scenario element.
+    the income pro rata share of *a person* is *a rate*; scenario element.
+    the individual financial resources of *a person* is *an amount*; scenario element.
+
+the templates are:
     *a person* is qualifying immigration or nationality status for snap participation.
     the citizenship or nationality of *a person* qualifies for snap participation.
     *a person* is individual ineligible for snap participation due to residence or status.
-    the individual income considered for household eligibility and allotment of *a person* is *an amount*.
-    the individual financial resources considered for household eligibility and allotment of *a person* is *an amount*.
     *a person* is alien lawfully admitted for permanent residence as immigrant; scenario element.
     *a person* has been granted status of cuban and haitian entrant; scenario element.
     the person lawfully of *a person* resides in united states in accordance with compact of free association; scenario element.
@@ -26,94 +31,93 @@ the templates are:
     *a person* is national of united states; scenario element.
     *a person* is member of household otherwise eligible to participate under this section; scenario element.
     *a person* is resident of united states; scenario element.
-    the individual income of *a person* is *an amount*; scenario element.
     *a person* is state exercises income pro rata share option; scenario element.
-    the income pro rata share of *a person* is *a rate*; scenario element.
-    the individual financial resources of *a person* is *an amount*; scenario element.
 
 the knowledge base us_statutes_7_2015_f includes:
 
 
 % 7 U.S.C. 2015(f) — us:statutes/7/2015/f
+"7 U.S.C. 2015(f)(2)(A)-(D)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(f)(2)(A)-(D)" is at "sources/us/statutes/7/2015/f.yaml".
 
+"7 U.S.C. 2015(f)(2)(A)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(f)(2)(A)" is at "sources/us/statutes/7/2015/f.yaml".
 
+"7 U.S.C. 2015(f)(1)-(2)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(f)(1)-(2)" is at "sources/us/statutes/7/2015/f.yaml".
 
+"7 U.S.C. 2015(f)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015".
 the text of "7 U.S.C. 2015(f)" is at "sources/us/statutes/7/2015/f.yaml".
 
-rule qualifying_immigration_or_nationality_status_for_snap_participation_1 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)":
+rule qualifying_immigration_or_nationality_status_for_snap_participation_1 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is qualifying immigration or nationality status for snap participation if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the citizenship or nationality of the person qualifies for snap participation.
 
-rule qualifying_immigration_or_nationality_status_for_snap_participation_2 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)":
+rule qualifying_immigration_or_nationality_status_for_snap_participation_2 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is qualifying immigration or nationality status for snap participation if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the person is alien lawfully admitted for permanent residence as immigrant.
 
-rule qualifying_immigration_or_nationality_status_for_snap_participation_3 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)":
+rule qualifying_immigration_or_nationality_status_for_snap_participation_3 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is qualifying immigration or nationality status for snap participation if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the person has been granted status of cuban and haitian entrant.
 
-rule qualifying_immigration_or_nationality_status_for_snap_participation_4 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)":
+rule qualifying_immigration_or_nationality_status_for_snap_participation_4 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is qualifying immigration or nationality status for snap participation if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the person lawfully of the person resides in united states in accordance with compact of free association.
 
-rule citizenship_or_nationality_qualifies_for_snap_participation_1 with provenance "7 U.S.C. 2015(f)(2)(A)":
+rule citizenship_or_nationality_qualifies_for_snap_participation_1 with provenance "7 U.S.C. 2015(f)(2)(A)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 the citizenship or nationality of a person qualifies for snap participation if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the person is citizen of united states.
 
-rule citizenship_or_nationality_qualifies_for_snap_participation_2 with provenance "7 U.S.C. 2015(f)(2)(A)":
+rule citizenship_or_nationality_qualifies_for_snap_participation_2 with provenance "7 U.S.C. 2015(f)(2)(A)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 the citizenship or nationality of a person qualifies for snap participation if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the person is national of united states.
 
-rule individual_ineligible_for_snap_participation_due_to_residence_or_status_1 with provenance "7 U.S.C. 2015(f)(1)-(2)":
+rule individual_ineligible_for_snap_participation_due_to_residence_or_status_1 with provenance "7 U.S.C. 2015(f)(1)-(2)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is individual ineligible for snap participation due to residence or status if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the person is member of household otherwise eligible to participate under this section
     and it is not the case that the person is resident of united states.
 
-rule individual_ineligible_for_snap_participation_due_to_residence_or_status_2 with provenance "7 U.S.C. 2015(f)(1)-(2)":
+rule individual_ineligible_for_snap_participation_due_to_residence_or_status_2 with provenance "7 U.S.C. 2015(f)(1)-(2)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is individual ineligible for snap participation due to residence or status if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the person is member of household otherwise eligible to participate under this section
     and it is not the case that the person is qualifying immigration or nationality status for snap participation.
 
-rule individual_income_considered_for_household_eligibility_and_allotment with provenance "7 U.S.C. 2015(f)":
+rule individual_income_considered_for_household_eligibility_and_allotment with provenance "7 U.S.C. 2015(f)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 the individual income considered for household eligibility and allotment of a person is an amount N if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the person is individual ineligible for snap participation due to residence or status
-        and the individual income of the person is an amount M
         and the person is state exercises income pro rata share option
             and the income pro rata share of the person is a rate R
-            otherwise R = 0
-        and a number K = M - R
-        and the maximum of 0 and K is N
+            otherwise a rate R = 0
+        and a number M = the individual income of the person - R
+        and the maximum of 0 and M is N
         otherwise the person is a person
         and N = 0.
 
-rule individual_financial_resources_considered_for_household_eligibility_and_allotment with provenance "7 U.S.C. 2015(f)":
+rule individual_financial_resources_considered_for_household_eligibility_and_allotment with provenance "7 U.S.C. 2015(f)",
+        confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 the individual financial resources considered for household eligibility and allotment of a person is an amount N if
-    the calculation date is a date D
-    and 2025-07-04 <= D
+    2025-07-04 <= the calculation date
     and the person is individual ineligible for snap participation due to residence or status
-        and the individual financial resources of the person is an amount M
-        and the maximum of 0 and M is N
+        and the maximum of 0 and the individual financial resources of the person is N
         otherwise the person is a person
         and N = 0.
 
@@ -256,104 +260,14 @@ scenario eligible_person_income_and_resources_are_not_considered is, as stated i
 query q_citizenship_or_nationality_qualifies_for_snap_participation is:
     the citizenship or nationality of which person qualifies for snap participation.
 
-query q_citizenship_or_nationality_qualifies_for_snap_participation is:
-    the citizenship or nationality of which person qualifies for snap participation.
-
-query q_citizenship_or_nationality_qualifies_for_snap_participation is:
-    the citizenship or nationality of which person qualifies for snap participation.
-
-query q_citizenship_or_nationality_qualifies_for_snap_participation is:
-    the citizenship or nationality of which person qualifies for snap participation.
-
-query q_citizenship_or_nationality_qualifies_for_snap_participation is:
-    the citizenship or nationality of which person qualifies for snap participation.
-
-query q_individual_financial_resources_considered_for_household_eligibility_and_allotment is:
-    the individual financial resources considered for household eligibility and allotment of which person is which amount.
-
-query q_individual_financial_resources_considered_for_household_eligibility_and_allotment is:
-    the individual financial resources considered for household eligibility and allotment of which person is which amount.
-
 query q_individual_financial_resources_considered_for_household_eligibility_and_allotment is:
     the individual financial resources considered for household eligibility and allotment of which person is which amount.
 
 query q_individual_income_considered_for_household_eligibility_and_allotment is:
     the individual income considered for household eligibility and allotment of which person is which amount.
 
-query q_individual_income_considered_for_household_eligibility_and_allotment is:
-    the individual income considered for household eligibility and allotment of which person is which amount.
-
-query q_individual_income_considered_for_household_eligibility_and_allotment is:
-    the individual income considered for household eligibility and allotment of which person is which amount.
-
-query q_individual_income_considered_for_household_eligibility_and_allotment is:
-    the individual income considered for household eligibility and allotment of which person is which amount.
-
 query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
     which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_individual_ineligible_for_snap_participation_due_to_residence_or_status is:
-    which person is individual ineligible for snap participation due to residence or status.
-
-query q_qualifying_immigration_or_nationality_status_for_snap_participation is:
-    which person is qualifying immigration or nationality status for snap participation.
-
-query q_qualifying_immigration_or_nationality_status_for_snap_participation is:
-    which person is qualifying immigration or nationality status for snap participation.
-
-query q_qualifying_immigration_or_nationality_status_for_snap_participation is:
-    which person is qualifying immigration or nationality status for snap participation.
-
-query q_qualifying_immigration_or_nationality_status_for_snap_participation is:
-    which person is qualifying immigration or nationality status for snap participation.
-
-query q_qualifying_immigration_or_nationality_status_for_snap_participation is:
-    which person is qualifying immigration or nationality status for snap participation.
-
-query q_qualifying_immigration_or_nationality_status_for_snap_participation is:
-    which person is qualifying immigration or nationality status for snap participation.
-
-query q_qualifying_immigration_or_nationality_status_for_snap_participation is:
-    which person is qualifying immigration or nationality status for snap participation.
-
-query q_qualifying_immigration_or_nationality_status_for_snap_participation is:
-    which person is qualifying immigration or nationality status for snap participation.
 
 query q_qualifying_immigration_or_nationality_status_for_snap_participation is:
     which person is qualifying immigration or nationality status for snap participation.

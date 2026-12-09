@@ -120,7 +120,7 @@ norm gdpr 6 1 has the modality permission.
 norm gdpr 6 1 is established in "http://data.europa.eu/eli/reg/2016/679/art_6/par_1/oj".
 ```
 
-<!-- from: examples/migration/lomo/cases/gdpr_article_6.le lines 48-99 -->
+<!-- from: examples/migration/lomo/cases/gdpr_article_6.le lines 48-101 -->
 ```le
 norm gdpr 6 1 produces process personal data.
 
@@ -132,7 +132,6 @@ process personal data is an action.
 process personal data has the label "process personal data".
 
 process personal data has the agent role role controller.
-
 process personal data has the agent role role data subject.
 
 
@@ -174,6 +173,9 @@ scenario description is, as stated in the source description:
     modalities expects answers ["norm gdpr 6 1 has the modality permission"].
     actions_of_rules expects answers ["norm gdpr 6 1 produces process personal data"].
     actions_of_agents expects answers ["controllers acts as addresser in process personal data", "data subjects acts as beneficiary in process personal data"].
+
+query obligations is:
+    which rule has the modality obligation for which agent as which role.
 ```
 
 What the translator made of each part:
@@ -462,7 +464,7 @@ The library `temporal.le` calculates with the ISO 8601 durations of
 `lomo:duration` and `lomo:frequency`. A deadline with a `temporalLabel`
 counts from the event of that name in the case:
 
-<!-- from: examples/migration/lomo/cases/probe.le lines 232-240 -->
+<!-- from: examples/migration/lomo/cases/probe.le lines 231-246 -->
 ```le
 scenario case_one is, as stated in the source description:
     acme is of the type controllers.
@@ -473,6 +475,13 @@ scenario case_one is, as stated in the source description:
     acme performs notify the breach on 2026-03-05.
     "balance sheet date" happens to acme on 2025-12-31.
     "balance sheet date" happens to tiny on 2025-12-31.
+    applies expects answers ["norm gdpr 33 applies to acme", "norm accounts 30 applies to acme", "norm micro 36 applies to tiny"].
+    set_aside expects answers ["norm accounts 30 is set aside for tiny by norm micro 36"].
+    must_perform expects answers ["acme must perform notify the breach by 2026-03-04 under norm gdpr 33", "acme must perform publish the statements by 2026-12-31 under norm accounts 30"].
+    late_on_1_april_2026 expects answers ["acme is late with notify the breach under norm gdpr 33 on 2026-04-01"].
+    permitted expects answers ["tiny is permitted that tiny performs skip the publication"].
+    violations expects answers ["the obligation of acme that acme performs publish the statements is violated"].
+    rules_without_conditions expects answers ["norm gdpr 33 has no written conditions", "norm accounts 30 has no written conditions", "norm micro 36 has no written conditions"].
 ```
 
 In this case, from the register `cases/probe`, GDPR Article 33(1) gives a

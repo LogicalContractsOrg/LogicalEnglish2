@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/apl_locatif.yaml
 Translator: LE2 migration/catala
-Date: 2026-12-08
+Date: 2026-12-09
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary
@@ -14,7 +14,7 @@ Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 | residue | 0 |
 | **total** | 50 |
 
-Fidelity: **49 of 49** source test expectation(s) reproduced (100%).
+Fidelity: **42 of 49** source test expectation(s) reproduced (85.7%); 0 fail, 7 could not be run.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -82,34 +82,34 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Exemple1 | q_participation_personnelle | pass |  |
 | Exemple1 | q_plafond_loyer_d823_16_2 | pass |  |
 | Exemple1 | q_taux_composition_familiale | pass |  |
-| Exemple1 | q_traitement_aide_finale_de_aide_finale_formule_initiale | pass |  |
+| Exemple1 | q_traitement_aide_finale_de_aide_finale_formule_initiale | error | Timeout exceeded |
 | Exemple2 | q_montant_forfaitaire_charges_d823_16 | pass |  |
 | Exemple2 | q_participation_minimale | pass |  |
 | Exemple2 | q_participation_personnelle | pass |  |
 | Exemple2 | q_plafond_loyer_d823_16_2 | pass |  |
 | Exemple2 | q_taux_composition_familiale | pass |  |
-| Exemple2 | q_traitement_aide_finale_de_aide_finale_formule_initiale | pass |  |
+| Exemple2 | q_traitement_aide_finale_de_aide_finale_formule_initiale | error | Timeout exceeded |
 | Exemple3 | q_montant_forfaitaire_charges_d823_16 | pass |  |
 | Exemple3 | q_participation_minimale | pass |  |
 | Exemple3 | q_participation_personnelle | pass |  |
 | Exemple3 | q_plafond_loyer_d823_16_2 | pass |  |
 | Exemple3 | q_taux_composition_familiale | pass |  |
-| Exemple3 | q_traitement_aide_finale_de_aide_finale_formule_initiale | pass |  |
+| Exemple3 | q_traitement_aide_finale_de_aide_finale_formule_initiale | error | Timeout exceeded |
 | Exemple4 | q_montant_forfaitaire_charges_d823_16 | pass |  |
 | Exemple4 | q_participation_minimale | pass |  |
 | Exemple4 | q_participation_personnelle | pass |  |
 | Exemple4 | q_plafond_loyer_d823_16_2 | pass |  |
 | Exemple4 | q_taux_composition_familiale | pass |  |
-| Exemple4 | q_traitement_aide_finale_de_aide_finale_formule_initiale | pass |  |
+| Exemple4 | q_traitement_aide_finale_de_aide_finale_formule_initiale | error | Timeout exceeded |
 | Exemple5 | q_montant_forfaitaire_charges_d823_16 | pass |  |
 | Exemple5 | q_participation_minimale | pass |  |
 | Exemple5 | q_participation_personnelle | pass |  |
 | Exemple5 | q_plafond_loyer_d823_16_2 | pass |  |
 | Exemple5 | q_taux_composition_familiale | pass |  |
-| Exemple5 | q_traitement_aide_finale_de_aide_finale_formule_initiale | pass |  |
+| Exemple5 | q_traitement_aide_finale_de_aide_finale_formule_initiale | error | Timeout exceeded |
 | Exemple6 | q_montant_forfaitaire_charges_d823_16 | pass |  |
 | Exemple6 | q_participation_minimale | pass |  |
-| Exemple6 | q_participation_personnelle | pass |  |
+| Exemple6 | q_participation_personnelle | error | Timeout exceeded |
 | Exemple6 | q_plafond_loyer_d823_16_2 | pass |  |
 | Exemple6 | q_taux_composition_familiale | pass |  |
 | Exemple6 | q_traitement_aide_finale_de_aide_finale_formule_initiale | pass |  |
@@ -118,7 +118,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Exemple7 | q_participation_personnelle | pass |  |
 | Exemple7 | q_plafond_loyer_d823_16_2 | pass |  |
 | Exemple7 | q_taux_composition_familiale | pass |  |
-| Exemple7 | q_traitement_aide_finale_de_aide_finale_formule_initiale | pass |  |
+| Exemple7 | q_traitement_aide_finale_de_aide_finale_formule_initiale | error | Timeout exceeded |
 | Exemple8 | q_montant_forfaitaire_charges_d823_16 | pass |  |
 | Exemple8 | q_participation_minimale | pass |  |
 | Exemple8 | q_participation_personnelle | pass |  |

@@ -520,3 +520,11 @@ The user guide was rewritten around a published miniature,
 `examples/migration/oia/miniature/` (a concession bus pass: Word rule
 document, `.ruletxt`, data model, Excel test file, twin, ledger and adapter
 mapping), and the figures were checked again (above).
+- **9 December 2026** (MigrationsRenewalPlan, wave A). The twins are built
+  with LE2's `functions(auto)`: a value attribute is a function, and a rule
+  reads as the OIA rule does (`the approval date >= the assessment date`).
+  A citation keeps both the paragraph and the quotation (`… at paragraph 4,
+  confer "…"`; LE2's writer had dropped the paragraph). The 15 private twins
+  and the miniature rebuilt: 953 of 953, and 10 of 10; the adapter's mapping
+  files are unchanged (the template words are the same).
+

@@ -12,10 +12,12 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the x is *a number*.
     the y is *a number*.
     the z is *a number*.
+
+the templates are:
     L4's answer at line 9 is reproduced.
     L4's answer at line 13 is reproduced.
 
@@ -30,18 +32,12 @@ the y is 4.
 the z is 5.
 
 L4's answer at line 9 is reproduced if
-    the x is a number N
-    and the y is a number M
-    and the z is a number K
-    and a thing T = N + M * K
+    a thing T = the x + the y * the z
     and T * 100000000 >= 2299999999
     and T * 100000000 <= 2300000001.
 
 L4's answer at line 13 is reproduced if
-    the x is a number N
-    and the y is a number M
-    and the z is a number K
-    and a thing T = (N + M) * K
+    a thing T = (the x + the y) * the z
     and T * 100000000 >= 3499999999
     and T * 100000000 <= 3500000001.
 

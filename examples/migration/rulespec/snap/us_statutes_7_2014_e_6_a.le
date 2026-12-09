@@ -12,7 +12,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
     the snap earned income deduction rate is *a rate*.
     the snap earned income subject to deduction of *a household* is *an amount*.
@@ -32,61 +32,49 @@ the knowledge base us_statutes_7_2014_e_6_a includes:
 
 
 % 7 U.S.C. 2014(e)(2)(B) — us:statutes/7/2014/e/2/B
+"7 USC 2014(e)(2)(B)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(2)(B)" is at "sources/us/statutes/7/2014/e/2/B.yaml".
 
-rule snap_earned_income_deduction_rate with provenance "7 USC 2014(e)(2)(B)":
+rule snap_earned_income_deduction_rate with provenance "7 USC 2014(e)(2)(B)",
+        confer "20 percent of all earned income":
 the snap earned income deduction rate is 0.2 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 
 % 7 U.S.C. 2014(e)(2) — us:statutes/7/2014/e/2
+"7 USC 2014(e)(2)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(2)" is at "sources/us/statutes/7/2014/e/2.yaml".
 
 rule snap_earned_income_subject_to_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income subject to deduction of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap countable earned income of the household is an amount M
-    and the work supplementation earned income of the household is an amount K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap countable earned income of the household - the work supplementation earned income of the household
+    and the maximum of 0 and M is N.
 
 rule snap_earned_income_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income deduction of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap earned income subject to deduction of the household is an amount M
-    and the snap earned income deduction rate is a rate R
-    and N = M * R.
+    2008-10-01 <= the calculation date
+    and N = the snap earned income subject to deduction of the household * the snap earned income deduction rate.
 
 
 % 7 U.S.C. 2014(e)(6)(A) — us:statutes/7/2014/e/6/A
+"7 USC 2014(e)(6)(A)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(6)(A)" is at "sources/us/statutes/7/2014/e/6/A.yaml".
 
+"7 USC 2014(d) and (e)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(d) and (e)" is at "sources/us/statutes/7/2014/e/6/A.yaml".
 
 rule snap_net_income_pre_shelter with provenance "7 USC 2014(e)(6)(A)":
 the snap net income pre shelter of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap monthly household income of the household is an amount M
-    and the snap standard deduction of the household is an amount K
-    and the snap earned income deduction of the household is an amount P
-    and the dependent care deduction of the household is an amount Q
-    and the child support deduction of the household is an amount R
-    and the medical deduction of the household is an amount S
-    and a number T = M - K - P - Q - R - S
-    and the maximum of 0 and T is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap monthly household income of the household - the snap standard deduction of the household - the snap earned income deduction of the household - the dependent care deduction of the household - the child support deduction of the household - the medical deduction of the household
+    and the maximum of 0 and M is N.
 
 rule snap_net_income with provenance "7 USC 2014(d) and (e)":
 the snap net income of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap net income pre shelter of the household is an amount M
-    and the snap excess shelter deduction of the household is an amount K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap net income pre shelter of the household - the snap excess shelter deduction of the household
+    and the maximum of 0 and M is N.
 
 scenario pre_shelter_net_income_subtracts_applicable_non_shelter_deductions is, as stated in "sources/us/statutes/7/2014/e/6/A.test.yaml" at case 1:
     household_1 is a household.
@@ -118,12 +106,6 @@ scenario deductions_cannot_reduce_snap_net_income_below_zero is, as stated in "s
 
 query q_snap_net_income is:
     the snap net income of which household is which amount.
-
-query q_snap_net_income is:
-    the snap net income of which household is which amount.
-
-query q_snap_net_income_pre_shelter is:
-    the snap net income pre shelter of which household is which amount.
 
 query q_snap_net_income_pre_shelter is:
     the snap net income pre shelter of which household is which amount.

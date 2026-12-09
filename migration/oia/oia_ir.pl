@@ -160,7 +160,10 @@ oia_migration(Model, TestFiles, Opts, migration(Meta, program(Header, Items), Le
     format(string(Comment),
            "~w: an LE twin of the Oracle Intelligent Advisor project, translated by\nthe OIA translator. Source licence: ~w.\nThe ledger is ~w.ledger.md.",
            [Title, Lic, Name]),
-    Header = [kb(Name), comment(Comment)|Includes].
+    %  values written the short way: `the person's age at assessment >= 65`
+    %  as the OIA rule reads (wave A of MigrationsRenewalPlan §8),
+    %  le_writer's functions(auto), checked against the source tests
+    Header = [kb(Name), comment(Comment), functions(auto)|Includes].
 
 %   A rule that reads one attribute twice in the same conjunction (or in a
 %   branch below it) reads one value: the second read takes the first's

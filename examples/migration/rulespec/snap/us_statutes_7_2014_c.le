@@ -12,7 +12,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
     the snap earned income deduction rate is *a rate*.
     the snap earned income subject to deduction of *a household* is *an amount*.
@@ -21,9 +21,6 @@ the templates are:
     the snap net income of *a household* is *an amount*.
     the snap gross income excess rate over poverty line is *a rate*.
     the snap income standard poverty line with territory cap of *a household* is *an amount*.
-    the snap net income of *a household* exceeds poverty line.
-    *a household* fails gross income standard.
-    *a household* is household ineligible to participate due to income standards.
     the snap countable earned income of *a household* is *an amount*; scenario element.
     the work supplementation earned income of *a household* is *an amount*; scenario element.
     the snap monthly household income of *a household* is *an amount*; scenario element.
@@ -32,123 +29,104 @@ the templates are:
     the child support deduction of *a household* is *an amount*; scenario element.
     the medical deduction of *a household* is *an amount*; scenario element.
     the snap excess shelter deduction of *a household* is *an amount*; scenario element.
-    *a household* is in virgin islands or guam; scenario element.
     the poverty line under 42 usc 9902 2 for household area of *a household* is *a code*; scenario element.
     the poverty line under 42 usc 9902 2 for forty eight contiguous states and dc of *a household* is *a value*; scenario element.
-    *a household* includes elderly or disabled member; scenario element.
     the snap total gross income of *a household* is *an amount*; scenario element.
+
+the templates are:
+    the snap net income of *a household* exceeds poverty line.
+    *a household* fails gross income standard.
+    *a household* is household ineligible to participate due to income standards.
+    *a household* is in virgin islands or guam; scenario element.
+    *a household* includes elderly or disabled member; scenario element.
 
 the knowledge base us_statutes_7_2014_c includes:
 
 
 % 7 U.S.C. 2014(e)(2)(B) — us:statutes/7/2014/e/2/B
+"7 USC 2014(e)(2)(B)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(2)(B)" is at "sources/us/statutes/7/2014/e/2/B.yaml".
 
-rule snap_earned_income_deduction_rate with provenance "7 USC 2014(e)(2)(B)":
+rule snap_earned_income_deduction_rate with provenance "7 USC 2014(e)(2)(B)",
+        confer "20 percent of all earned income":
 the snap earned income deduction rate is 0.2 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 
 % 7 U.S.C. 2014(e)(2) — us:statutes/7/2014/e/2
+"7 USC 2014(e)(2)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(2)" is at "sources/us/statutes/7/2014/e/2.yaml".
 
 rule snap_earned_income_subject_to_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income subject to deduction of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap countable earned income of the household is an amount M
-    and the work supplementation earned income of the household is an amount K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap countable earned income of the household - the work supplementation earned income of the household
+    and the maximum of 0 and M is N.
 
 rule snap_earned_income_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income deduction of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap earned income subject to deduction of the household is an amount M
-    and the snap earned income deduction rate is a rate R
-    and N = M * R.
+    2008-10-01 <= the calculation date
+    and N = the snap earned income subject to deduction of the household * the snap earned income deduction rate.
 
 
 % 7 U.S.C. 2014(e)(6)(A) — us:statutes/7/2014/e/6/A
+"7 USC 2014(e)(6)(A)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(6)(A)" is at "sources/us/statutes/7/2014/e/6/A.yaml".
 
+"7 USC 2014(d) and (e)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(d) and (e)" is at "sources/us/statutes/7/2014/e/6/A.yaml".
 
 rule snap_net_income_pre_shelter with provenance "7 USC 2014(e)(6)(A)":
 the snap net income pre shelter of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap monthly household income of the household is an amount M
-    and the snap standard deduction of the household is an amount K
-    and the snap earned income deduction of the household is an amount P
-    and the dependent care deduction of the household is an amount Q
-    and the child support deduction of the household is an amount R
-    and the medical deduction of the household is an amount S
-    and a number T = M - K - P - Q - R - S
-    and the maximum of 0 and T is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap monthly household income of the household - the snap standard deduction of the household - the snap earned income deduction of the household - the dependent care deduction of the household - the child support deduction of the household - the medical deduction of the household
+    and the maximum of 0 and M is N.
 
 rule snap_net_income with provenance "7 USC 2014(d) and (e)":
 the snap net income of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap net income pre shelter of the household is an amount M
-    and the snap excess shelter deduction of the household is an amount K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    2008-10-01 <= the calculation date
+    and a number M = the snap net income pre shelter of the household - the snap excess shelter deduction of the household
+    and the maximum of 0 and M is N.
 
 
 % 7 U.S.C. 2014(c) — us:statutes/7/2014/c
-the text of "7 USC 2014(c)(2)" is at "sources/us/statutes/7/2014/c.yaml".
-
+"7 USC 2014(c)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(c)" is at "sources/us/statutes/7/2014/c.yaml".
 
-the text of "7 USC 2014(c)(1)" is at "sources/us/statutes/7/2014/c.yaml".
-
-rule snap_gross_income_excess_rate_over_poverty_line with provenance "7 USC 2014(c)(2)":
+rule snap_gross_income_excess_rate_over_poverty_line with provenance "7 USC 2014(c)" at "(2)",
+        confer "exceeds such poverty line by more than 30 per centum":
 the snap gross income excess rate over poverty line is 0.3 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
-rule snap_income_standard_poverty_line_with_territory_cap with provenance "7 USC 2014(c)":
+rule snap_income_standard_poverty_line_with_territory_cap with provenance "7 USC 2014(c)",
+        confer "In no event shall the standards of eligibility for the Virgin Islands of the United States or Guam exceed those in the forty-eight contiguous States.":
 the snap income standard poverty line with territory cap of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the household is in virgin islands or guam
         and the poverty line under 42 usc 9902 2 for household area of the household is a code C
-        and the poverty line under 42 usc 9902 2 for forty eight contiguous states and dc of the household is a value V
-        and the minimum of C and V is N
+        and the minimum of C and the poverty line under 42 usc 9902 2 for forty eight contiguous states and dc of the household is N
         otherwise the poverty line under 42 usc 9902 2 for household area of the household is N.
 
-rule snap_net_income_exceeds_poverty_line with provenance "7 USC 2014(c)(1)":
+rule snap_net_income_exceeds_poverty_line with provenance "7 USC 2014(c)" at "(1)":
 the snap net income of a household exceeds poverty line if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the snap net income of the household is an amount N
-    and the snap income standard poverty line with territory cap of the household is an amount M
-    and N > M.
+    2008-10-01 <= the calculation date
+    and the snap net income of the household > the snap income standard poverty line with territory cap of the household.
 
-rule household_fails_gross_income_standard with provenance "7 USC 2014(c)(2)":
+rule household_fails_gross_income_standard with provenance "7 USC 2014(c)" at "(2)",
+        confer "in the case of a household that does not include an elderly or disabled member":
 a household fails gross income standard if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and it is not the case that the household includes elderly or disabled member
-    and the snap total gross income of the household is an amount N
-    and the snap income standard poverty line with territory cap of the household is an amount M
-    and the snap gross income excess rate over poverty line is a rate R
-    and N > M * (1 + R).
+    and the snap total gross income of the household > the snap income standard poverty line with territory cap of the household * (1 + the snap gross income excess rate over poverty line).
 
 rule household_ineligible_to_participate_due_to_income_standards_1 with provenance "7 USC 2014(c)":
 a household is household ineligible to participate due to income standards if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the snap net income of the household exceeds poverty line.
 
 rule household_ineligible_to_participate_due_to_income_standards_2 with provenance "7 USC 2014(c)":
 a household is household ineligible to participate due to income standards if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the household fails gross income standard.
 
 scenario net_income_above_poverty_line_makes_household_ineligible is, as stated in "sources/us/statutes/7/2014/c.test.yaml" at case 1:
@@ -250,24 +228,6 @@ scenario virgin_islands_or_guam_standard_is_capped_to_contiguous_states_standard
 query q_household_fails_gross_income_standard is:
     which household fails gross income standard.
 
-query q_household_fails_gross_income_standard is:
-    which household fails gross income standard.
-
-query q_household_fails_gross_income_standard is:
-    which household fails gross income standard.
-
-query q_household_fails_gross_income_standard is:
-    which household fails gross income standard.
-
-query q_household_ineligible_to_participate_due_to_income_standards is:
-    which household is household ineligible to participate due to income standards.
-
-query q_household_ineligible_to_participate_due_to_income_standards is:
-    which household is household ineligible to participate due to income standards.
-
-query q_household_ineligible_to_participate_due_to_income_standards is:
-    which household is household ineligible to participate due to income standards.
-
 query q_household_ineligible_to_participate_due_to_income_standards is:
     which household is household ineligible to participate due to income standards.
 
@@ -276,24 +236,6 @@ query q_snap_gross_income_excess_rate_over_poverty_line is:
 
 query q_snap_income_standard_poverty_line_with_territory_cap is:
     the snap income standard poverty line with territory cap of which household is which amount.
-
-query q_snap_income_standard_poverty_line_with_territory_cap is:
-    the snap income standard poverty line with territory cap of which household is which amount.
-
-query q_snap_income_standard_poverty_line_with_territory_cap is:
-    the snap income standard poverty line with territory cap of which household is which amount.
-
-query q_snap_income_standard_poverty_line_with_territory_cap is:
-    the snap income standard poverty line with territory cap of which household is which amount.
-
-query q_snap_net_income_exceeds_poverty_line is:
-    the snap net income of which household exceeds poverty line.
-
-query q_snap_net_income_exceeds_poverty_line is:
-    the snap net income of which household exceeds poverty line.
-
-query q_snap_net_income_exceeds_poverty_line is:
-    the snap net income of which household exceeds poverty line.
 
 query q_snap_net_income_exceeds_poverty_line is:
     the snap net income of which household exceeds poverty line.

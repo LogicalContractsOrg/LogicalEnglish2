@@ -118,7 +118,7 @@
       "in_program":"nothing",
       "kind":"temporal boilerplate",
       "mapping":"left out: nothing reads it",
-      "note":"Blawx writes these for every attribute and relationship; no rule or test of this project reads them1 (1 of them do not parse: typos of Blawx's generator)",
+      "note":"Blawx writes these for every attribute and relationship; no rule or test of this project reads them (1 of them do not parse: typos of Blawx's generator)",
       "verdict":"encoded"
     },
     {
@@ -225,12 +225,19 @@
       "sources/rps.yaml",
       "https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418"
     ],
-    "date":"2026-09-23",
+    "date":"2026-12-09",
     "licence":"Blawx: MIT",
     "program":"rps",
     "source":"Rock Paper Scissors Act",
     "translator":"LE2 migration/blawx (blawx_twin.pl)"
   },
+  "pending": [
+    {
+      "query":"hypothetical",
+      "reason":"abductive: the test lets s(CASP) assume game/1, player/2, throw/3 (#abducible); Blawx's answers are hypotheses, which an LE scenario states as facts or not at all",
+      "scenario":"hypothetical"
+    }
+  ],
   "pending_expectations":1,
   "source_tests":12
 }

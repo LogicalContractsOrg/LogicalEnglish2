@@ -328,8 +328,9 @@ fixed there:
    `write_scenario/4` bound the locator to the variable later used for the
    lines, so the scenario was written empty. Until the fix, the twins put
    the path each satisfaction scenario comes from in a comment rather than
-   in the header (`as stated in the satisfaction analysis of the policy`);
-   they still do.
+   in the header (`as stated in the satisfaction analysis of the policy`).
+   Since 9 December 2026 the path is the header's locator (`… at spending
+   path revocation:`), and the comment says only what the path needs.
 2. Comparisons with an arithmetic operand were not evaluated:
    `reasoner:le_compare/3` compared anything but two numbers by the
    standard order of terms, so `H - F >= 1008` was always true, and with it
@@ -369,3 +370,9 @@ than numbered in the analysis's order; the twins rebuilt.
 was identical to the published `cosigning_service.le`. The copies of
 `lib/temporal` in the twin folders are older than LE2's current library,
 which only matters if a twin is edited to use the newer templates.
+- **9 December 2026** (MigrationsRenewalPlan, wave A). The spending path a
+  scenario comes from is the header's locator (`… at spending path
+  revocation:`); the comment that opens the scenario says only what the path
+  needs. The twins were rebuilt with LE2's current `lib/temporal`; every
+  expectation passes, as before.
+

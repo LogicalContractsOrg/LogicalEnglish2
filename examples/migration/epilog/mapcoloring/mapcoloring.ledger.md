@@ -2,7 +2,7 @@
 
 Source: an Epilog ruleset — mapcoloring.rules, mapcoloring.data
 Translator: LE2 migration/epilog (epilog_twin.pl)
-Date: 2026-10-31
+Date: 2026-12-09
 
 ## Summary
 

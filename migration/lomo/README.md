@@ -301,3 +301,8 @@ loaded only when called. Checked on the WebAssembly build of 26 November
 2026 (`./wasm/build.sh --skip-editor`, served by `wasm/runtime/serve.mjs`):
 `importFormats` offers LOMO alone, File ▸ Open of `corpus/cases/probe.ttl`
 opens its register, and File ▸ Export ▸ LOMO writes its 61 statements back.
+- **9 December 2026** (MigrationsRenewalPlan, wave A). LE2's writer writes
+  consecutive facts of one template with no blank line between them: the
+  registers lost about a thousand blank lines. The twins were rebuilt; every
+  test passes, as before.
+

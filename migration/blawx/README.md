@@ -319,3 +319,11 @@ it.
   Logical English.
 - November 2026: the translator published as open source in
   `migration/blawx/`.
+- **9 December 2026** (MigrationsRenewalPlan, wave A). Each rule's citation
+  quotes the first line of its section of the Act (`confer`, 88 of the 95
+  rules; a heading or a line with Blawx's span markup quotes nothing), and a
+  locator with punctuation is written in quotes (`at "section 3(1)(a)"`).
+  `build.pl` reads Blawx's answers kept in `runs/` when the reasoner cannot
+  run here (`cached_run/3`): a rebuild without the oracle had written twins
+  with no expected answers. 163 of 163.
+

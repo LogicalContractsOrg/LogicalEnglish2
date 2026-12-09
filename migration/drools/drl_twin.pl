@@ -252,6 +252,7 @@ twin_final_state(LEFile, Fluents) :-
 %   sources) under sources/; the Drools run recorded in
 %   sources/<Id>.drools.json.
 build_case(Case, Root, report(Files, Reports)) :-
+    retractall(label_used(_)),
     Case = case(Id, Opts),
     atomic_list_concat([Root, '/', Id], Dir),
     make_directory_path(Dir),
@@ -300,6 +301,8 @@ stateless(Case) :-
     \+ member(rule(_, _, unsupported(_), _, _), Rules),
     \+ ( member(T, Terms), sub_term(S, T), nonvar(S),
           ( S = findall(_, _, _) ; S = holds(not(L), _), is_list(L) ) ).
+%   (the decision twin is timeless LE, which writes a negated conjunction
+%   too; it is left to the reactive reading until that is checked)
 
 case_terms(Case, Terms, Diags) :-
     case_drl(Case, DRL),
@@ -359,14 +362,16 @@ drl_migration(Case, Options, migration(Meta, program(Header, Items), Ledger, [])
             RuleItems, DriverLaws, Init], Items0),
     step_scenario(W, program(Header, Items0), Steps, 10, Scen),
     append([Items0, Scen, FinalComment], Items),
-    ledger(Rules, Diags, stateful, Ledger),
+    ledger(Rules, Diags, stateful, Ledger0),
+    skipped_declarations(DRL, Skipped), append(Ledger0, Skipped, Ledger),
     get_time(Now), format_time(atom(Date), '%Y-%m-%d', Now),
     Meta = [program(Id), source('a Drools rule base (DRL)'), artifacts([DB]),
             translator('LE2 migration/drools (drl_twin.pl, over LPS2''s lps_drools.pl)'), date(Date)].
 
 performed(Items, A) :-
     functor(A, N, Ar),
-    member(lps(R), Items), ( R = reactive_rule(_, Cons) ; R = reactive_rule(_, Cons, _) ),
+    ( member(lps(R), Items) ; member(lps(R, _), Items) ),
+    ( R = reactive_rule(_, Cons) ; R = reactive_rule(_, Cons, _) ),
     member(happens(E, _, _), Cons), functor(E, N, Ar), !.
 
 same_functor_in(As, E) :- functor(E, N, Ar), member(A, As), functor(A, N, Ar), !.
@@ -434,10 +439,9 @@ rule_item(DRL, Terms, Name, Sal, Body, RHS, Line, Items) :-
 %   Why a rule is a residue block, if it is one.
 rule_residue(unsupported(Why0), _, _, Why) :- !,
     format(string(Why), "LPS2's reader does not translate this rule: ~w", [Why0]).
-rule_residue(_, Rs, Ints, Why) :-
-    (   member(R, Rs) ; member(R, Ints) ),
-    sub_term(S, R), nonvar(S), S = holds(not(L), _), is_list(L), !,
-    Why = "a pattern under `not` with a comparison (no such fact with a value over the limit, say): LPS2 reads it as the negation of a conjunction, which Logical English for LPS does not write yet".
+%   (A pattern under `not` with a comparison — LPS2's negated conjunction —
+%   is translated since December 2026: Logical English for LPS writes it,
+%   `it is not the case that` with the conditions below it.)
 
 %   The reactive rules and intensional fluents LPS2 made of the rule at
 %   Line (its source position).
@@ -466,7 +470,25 @@ reaction_items(Terms, Name, Sal, RHS, Rule, Items) :-
     ),
     rule_comment(Name, Sal, RHS, Rule, Guard, C),
     findall(lps(L), member(L, Laws), LawItems),
-    Items = [comment(C), lps(R2)|LawItems].
+    %  the rule's name as its label (`rule RaiseAlarm:`), as the ledger
+    %  names it; the alternatives of an `or` get _2, _3 (wave A of
+    %  MigrationsRenewalPlan §8)
+    rule_label(Name, Label),
+    Items = [lps(R2, [label(Label), comment(C)])|LawItems].
+
+:- dynamic label_used/1.
+
+rule_label(Name, Label) :-
+    format(atom(A0), '~w', [Name]),
+    atom_codes(A0, Cs0),
+    maplist([C0, C]>>( code_type(C0, alnum) -> C = C0 ; C = 0'_ ), Cs0, Cs1),
+    atom_codes(A1, Cs1),
+    atomic_list_concat(Ws0, '_', A1), exclude(==(''), Ws0, Ws),
+    ( Ws == [] -> Base = rule ; atomic_list_concat(Ws, '_', Base) ),
+    (   \+ label_used(Base) -> Label = Base
+    ;   between(2, 1000, K), format(atom(Label), '~w_~w', [Base, K]), \+ label_used(Label) -> true
+    ),
+    assertz(label_used(Label)).
 
 %   (a causal law two alternatives of an `or` share, once)
 dedupe_items([], []).
@@ -690,7 +712,8 @@ drl_decision_migration(Case, Options, migration(Meta, program(Header, Items), Le
     findall(query(QN, G), ( member(T, CTs), memberchk(T/N, Types), functor(G, T, N), format(atom(QN), '~w', [T]) ), Queries),
     append([TTs, [document('the rule base', [text(DocText)])], RuleItems, Queries], Items),
     decision_tests(Options, Opts, CTs, Types, Tests),
-    ledger(Rules, Diags, stateless, Ledger),
+    ledger(Rules, Diags, stateless, Ledger0),
+    skipped_declarations(DRL, Skipped), append(Ledger0, Skipped, Ledger),
     get_time(Now), format_time(atom(Date), '%Y-%m-%d', Now),
     Meta = [program(Id), source('a Drools rule base (DRL), as a decision service'), artifacts([DB]),
             translator('LE2 migration/drools (drl_twin.pl)'), date(Date)].
@@ -828,6 +851,28 @@ decision_tests(Options, Opts, CTs, _Types, [test(drools_run, 'the Drools run', n
 		 /*******************************
 		 *           THE LEDGER         *
 		 *******************************/
+
+%!  skipped_declarations(+DRL, -Entries) is det.
+%
+%   A `global`, a `function` or a `query` of the rule base: LPS2's reader
+%   skips each without a word, and a rule that reads a global then compares
+%   with the bare word (`amount > limit`). Each is a residue row of the
+%   ledger, so that what is left out is said (wave A of
+%   MigrationsRenewalPlan §8; Drools R3).
+skipped_declarations(DRL, Entries) :-
+    (   catch(read_file_to_string(DRL, Text, [encoding(utf8)]), _, fail)
+    ->  split_string(Text, "\n", "\r", Lines),
+        findall(entry(E, Kind, residue, Why, none, none),
+                ( nth1(N, Lines, L0), normalize_space(string(L), L0),
+                  member(Kind-Why, [global-'a global is not read: a rule that names it compares with its name',
+                                    function-'a function (Java) is not read',
+                                    query-'a query is not read']),
+                  atom_string(Kind, KS), string_concat(KS, " ", P),
+                  sub_string(L, 0, _, _, P),
+                  format(string(E), "~w (line ~w)", [L, N]) ),
+                Entries)
+    ;   Entries = []
+    ).
 
 ledger(Rules, Diags, Reading, Ledger) :-
     findall(E, ( member(rule(Name, Sal, Body, RHS, Line), Rules), rule_entry(Reading, Name, Sal, Body, RHS, Line, E) ), L1),

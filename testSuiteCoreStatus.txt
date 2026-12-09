@@ -5,17 +5,17 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-09 15:13:37 UTC
+Generated:  2026-12-09 23:35:25 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 1007
-Total tests:     12354
-Passed:          12354
+Files processed: 1021
+Total tests:     12356
+Passed:          12355
 Failed:          0
-Errors/Timeouts: 0
+Errors/Timeouts: 1
 -------------
 
 Detailed File Summary:
@@ -393,10 +393,12 @@ Detailed File Summary:
   [PASS] examples/migration/l4/decide_example/decide_example.le: 9 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/party_example/party_example_history.le: 28 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/aka_example/aka_example.le: 6 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/l4/polymorphic_example/lists.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/polymorphic_example/polymorphic_example.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/ceo_performance_award/ceo_performance_award.le: 15 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/ceo_performance_award/ceo_performance_award_history.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/ceo_performance_award/l4_daydate.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/l4/ceo_performance_award/lists.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/assume_example/assume_example.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/textual_vs_symbolic_example/textual_vs_symbolic_example.le: 3 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/implies_example/implies_example.le: 24 Pass, 0 Fail, 0 Error
@@ -408,6 +410,7 @@ Detailed File Summary:
   [NONE] examples/migration/l4/charity_obligation/charity_obligation.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/charity_obligation/charity_obligation_history.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/consider_example/consider_example.le: 13 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/l4/consider_example/lists.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/not_example/not_example.le: 18 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/precedence_example/precedence_example.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/module_1_examples/module_1_examples.le: 3 Pass, 0 Fail, 0 Error
@@ -421,6 +424,7 @@ Detailed File Summary:
   [NONE] examples/migration/l4/module_a2_cross_cutting_examples/module_a2_cross_cutting_examples.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/module_a2_cross_cutting_examples/module_a2_cross_cutting_examples_history.le: 36 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/giveth_example/giveth_example.le: 8 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/l4/giveth_example/lists.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/sale_contract/sale_contract.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/sale_contract/sale_contract_history.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/because_example/because_example_history.le: 12 Pass, 0 Fail, 0 Error
@@ -429,9 +433,11 @@ Detailed File Summary:
   [PASS] examples/migration/l4/computed_fields_example/computed_fields_example.le: 8 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/unless_example/unless_example.le: 51 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/given_example/given_example.le: 8 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/l4/given_example/lists.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/genitive_example/genitive_example.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/enum_example/enum_example.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/asyndetic_example/asyndetic_example.le: 2 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/l4/where_example/lists.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/where_example/where_example.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/or_example/or_example.le: 27 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/ditto_example/ditto_example.le: 3 Pass, 0 Fail, 0 Error
@@ -449,8 +455,10 @@ Detailed File Summary:
   [NONE] examples/migration/l4/coercion_example/coercion_example.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/deontic_example/deontic_example_history.le: 48 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/module_2_examples/module_2_examples.le: 6 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/l4/module_3_examples/lists.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/module_3_examples/module_3_examples.le: 13 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/for_all_example/for_all_example.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/l4/for_all_example/lists.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/yield_example/yield_example.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/must_example/must_example_history.le: 30 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/refund/refund.le: 2 Pass, 0 Fail, 0 Error
@@ -459,6 +467,7 @@ Detailed File Summary:
   [PASS] examples/migration/l4/declare_example/declare_example.le: 3 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/if_example/if_example.le: 15 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/jerseycharities/jerseycharities.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/l4/means_example/lists.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/means_example/means_example.le: 10 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/list_example/list_example.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/let_example/let_example.le: 10 Pass, 0 Fail, 0 Error
@@ -863,7 +872,7 @@ Detailed File Summary:
   [PASS] examples/migration/catala/prestations_familiales/prestations_familiales.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/section_121/section_121.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/apl_foyer/apl_foyer.le: 14 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/catala/apl_locatif/apl_locatif.le: 49 Pass, 0 Fail, 0 Error
+  [FAIL] examples/migration/catala/apl_locatif/apl_locatif.le: 48 Pass, 0 Fail, 1 Error
   [PASS] examples/migration/catala/al_locatif/al_locatif.le: 5 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/catala/eligibilite_apl/eligibilite_apl.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/bmaf/bmaf.le: 6 Pass, 0 Fail, 0 Error
@@ -1006,6 +1015,11 @@ Detailed File Summary:
   [PASS] testing/fixtures/le/template_folding.le: 1 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/trace_sample.le: 2 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/type_check_test.le: 1 Pass, 0 Fail, 0 Error
+  [NONE] testing/fixtures/le/renewal/lps_fluent_function_timed.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] testing/fixtures/le/renewal/lps_goal_one_line.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] testing/fixtures/le/renewal/lps_law_provenance.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] testing/fixtures/le/renewal/scales.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] testing/fixtures/le/renewal/scales_test.le: 2 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/facts_background/cases.le: 1 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/facts_background/main.le: 2 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/facts_background/background/garments.le: 2 Pass, 0 Fail, 0 Error

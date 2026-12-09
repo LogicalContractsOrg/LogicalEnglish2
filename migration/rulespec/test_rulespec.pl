@@ -231,4 +231,30 @@ the age of charlie is 16.
     check_rulespec(KB, [text(T)], Ps),
     assertion(Ps == []).
 
+%   A decision table of values is an indexed parameter (MigrationsRenewalPlan
+%   §8, step 2.8): until December 2026 a program with a table was refused.
+test(decision_table_is_an_indexed_parameter) :-
+    T = "the target language is: prolog.
+
+the templates are:
+    the rate for a household of *a size* is *a number* under table rates.
+    the allotment of *a household* is *an amount*.
+    the size of *a household* is *a number*.
+
+the knowledge base snap includes:
+
+the table rates is, with first match:
+    size | number
+    1    | 298
+    2    | 546
+
+the allotment of a household is an amount if
+    the size of the household is a size
+    and the rate for a household of the size is the amount under table rates.
+",
+    le_kbs:load_text(T, KB),
+    export_rulespec(KB, [text(T)], exported(_, Y, _, _)),
+    assertion(sub_string(Y, _, _, _, "indexed_by: size")),
+    assertion(sub_string(Y, _, _, _, "2: 546")).
+
 :- end_tests(rulespec_export).

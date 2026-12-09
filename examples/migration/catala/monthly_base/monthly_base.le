@@ -11,7 +11,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the amount is *an amount*.
     the current date is *a date*; scenario element.
 
@@ -23,13 +23,10 @@ the text of "Instruction DSS/SD2B/2019/65 of 25 March 2019; Instruction DSS/SD2B
 
 rule amount with provenance "Instruction DSS/SD2B/2019/65 of 25 March 2019; Instruction DSS/SD2B/2020/33 of 18 February 2020":
 the amount is an amount N if
-    the current date is a date D
-    and D >= 2019-04-01
-    and the current date is a date M
-    and M < 2020-04-01
+    the current date >= 2019-04-01
+    and the current date < 2020-04-01
     and N = 413.16
-    otherwise the current date is a date K
-    and K >= 2020-04-01
+    otherwise the current date >= 2020-04-01
     and N = 414.4.
 
 scenario TestMonthlyBase is, as stated in "sources/cat/monthly_base.test.yaml" at case 1:

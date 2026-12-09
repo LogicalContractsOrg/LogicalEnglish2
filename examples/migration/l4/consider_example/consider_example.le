@@ -12,16 +12,15 @@
 
 the target language is: prolog.
 
+the knowledge base consider_example includes these resources:
+    lists.
+
 the functions are:
     the radius of *a circle* is *a number*.
     the width of *a rectangle* is *a number*.
     the height of *a rectangle* is *a number*.
     the first of *a pair num* is *a number*.
     the second of *a pair num* is *a number*.
-
-the templates are:
-    *a shape* is a circle.
-    *a shape* is a rectangle.
     the name of colour for *a colour* is *a text*.
     the sum of list for *a list* is *a number*.
     the first element else zero for *a list* is *a number*.
@@ -31,6 +30,10 @@ the templates are:
     the handle one of *a result* is *a value*.
     the add pair values for *a pair num* is *a number*.
     the sum of maybe list for *a maybe list* is *a number*.
+
+the templates are:
+    *a shape* is a circle.
+    *a shape* is a rectangle.
     L4's answer at line 27 is reproduced.
     L4's answer at line 37 is reproduced.
     L4's answer at line 38 is reproduced.
@@ -59,15 +62,14 @@ the name of colour for a colour is a text if
 the sum of list for a list is a number N if
     [] is equal to the list
     and N is equal to 0
-    otherwise prolog (the list=[T|L])
-    and the sum of list for L is a number M
-    and N = T + M.
+    otherwise the list is an item M followed by a second list
+    and N = M + the sum of list for the second list.
 
 the first element else zero for a list is a number if
     [] is equal to the list
     and the number is equal to 0
-    otherwise prolog (the list=[T|N])
-    and the number is equal to T.
+    otherwise the list is an item followed by a second list
+    and the number is equal to the item.
 
 % RESIDUE r1 BEGIN: length of list
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -89,12 +91,9 @@ the get value else default to zero for a number is a second number if
 
 the area of shape for a shape is a number N if
     the shape is a circle
-    and the radius of the shape is a number M
-    and N = 3.14159 * M * M
+    and N = 3.14159 * the radius of the shape * the radius of the shape
     otherwise the shape is a rectangle
-    and the width of the shape is a number K
-    and the height of the shape is a number P
-    and N = K * P
+    and N = the width of the shape * the height of the shape
     otherwise point is equal to the shape
     and N is equal to 0.
 
@@ -134,9 +133,8 @@ L4's answer at line 38 is reproduced if
     and N * 1000000000 <= 1.
 
 L4's answer at line 58 is reproduced if
-    the get value else default to zero for 42 is a number N
-    and N * 100000000 >= 4199999999
-    and N * 100000000 <= 4200000001.
+    the get value else default to zero for 42 * 100000000 >= 4199999999
+    and the get value else default to zero for 42 * 100000000 <= 4200000001.
 
 L4's answer at line 59 is reproduced if
     the get value else default to zero for nothing is a number N

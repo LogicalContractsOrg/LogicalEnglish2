@@ -2,7 +2,7 @@
 
 Source: Life Act. — sources/life_act.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-09-23
+Date: 2026-12-09
 Source licence: Blawx: MIT
 
 ## Summary
@@ -28,18 +28,18 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | 2 clause(s) of events in section 3 | events | residue | not translated: kept verbatim as a residue block | section_3_events | Blawx's event calculus (blawx_becomes, blawx_initially, blawx_ultimately, blawx_as_of, blawx_during): a value that events change belongs in an LPS twin (a fluent), or in lib/temporal's periods; not translated automatically |
 | 1 clause(s) of events in section 2 | events | residue | not translated: kept verbatim as a residue block | section_2_events | Blawx's event calculus (blawx_becomes, blawx_initially, blawx_ultimately, blawx_as_of, blawx_during): a value that events change belongs in an LPS twin (a fluent), or in lib/temporal's periods; not translated automatically |
 | 1 clause(s) of events in section 1 | events | residue | not translated: kept verbatim as a residue block | section_1_events | Blawx's event calculus (blawx_becomes, blawx_initially, blawx_ultimately, blawx_as_of, blawx_during): a value that events change belongs in an LPS twin (a fluent), or in lib/temporal's periods; not translated automatically |
-| 48 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them0 |
+| 48 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them |
 | 84 #pred annotations | natural language | encoded | the wording of each template; the holds / according_to / defeated forms are the rules themselves | the templates |  |
-| blawxtest when_did_bob_live | test | residue | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | when_did_bob_live | the query blawx_during(_25008,alive(bob),_25012) is not translated:  |
-| blawxtest when_is_bob_not_alive | test | residue | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | when_is_bob_not_alive | the query blawx_during(_24868,-alive(bob),_24872) is not translated:  |
+| blawxtest when_did_bob_live | test | residue | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | when_did_bob_live | the query blawx_during(_19172,alive(bob),_19176) is not translated:  |
+| blawxtest when_is_bob_not_alive | test | residue | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | when_is_bob_not_alive | the query blawx_during(_19032,-alive(bob),_19036) is not translated:  |
 
 ## Residue
 
 - **2 clause(s) of events in section 3** (events) — not translated: kept verbatim as a residue block; in the program: section_3_events. Blawx's event calculus (blawx_becomes, blawx_initially, blawx_ultimately, blawx_as_of, blawx_during): a value that events change belongs in an LPS twin (a fluent), or in lib/temporal's periods; not translated automatically
 - **1 clause(s) of events in section 2** (events) — not translated: kept verbatim as a residue block; in the program: section_2_events. Blawx's event calculus (blawx_becomes, blawx_initially, blawx_ultimately, blawx_as_of, blawx_during): a value that events change belongs in an LPS twin (a fluent), or in lib/temporal's periods; not translated automatically
 - **1 clause(s) of events in section 1** (events) — not translated: kept verbatim as a residue block; in the program: section_1_events. Blawx's event calculus (blawx_becomes, blawx_initially, blawx_ultimately, blawx_as_of, blawx_during): a value that events change belongs in an LPS twin (a fluent), or in lib/temporal's periods; not translated automatically
-- **blawxtest when_did_bob_live** (test) — a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py); in the program: when_did_bob_live. the query blawx_during(_25008,alive(bob),_25012) is not translated: 
-- **blawxtest when_is_bob_not_alive** (test) — a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py); in the program: when_is_bob_not_alive. the query blawx_during(_24868,-alive(bob),_24872) is not translated: 
+- **blawxtest when_did_bob_live** (test) — a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py); in the program: when_did_bob_live. the query blawx_during(_19172,alive(bob),_19176) is not translated: 
+- **blawxtest when_is_bob_not_alive** (test) — a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py); in the program: when_is_bob_not_alive. the query blawx_during(_19032,-alive(bob),_19036) is not translated: 
 
 ## Source tests
 

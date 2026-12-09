@@ -95,7 +95,7 @@ The twin, without its 13-line header (a comment and a disclaimer). Its two
 scenarios are two monthly checks of one policy, with the values the reference
 calculator gave for them:
 
-<!-- from: examples/migration/oipa/termlife_grace_check/termlife_grace_check.le lines 14-96 -->
+<!-- from: examples/migration/oipa/termlife_grace_check/termlife_grace_check.le lines 14-95 -->
 ```le
 the target language is: prolog.
 
@@ -132,9 +132,8 @@ the days past due of an activity is a number if
 rule in_grace with provenance "GraceCheck/Transaction.xml" at MathVariable InGraceMV:
 the in grace of an activity is a value if
     the days past due of the activity is a number N
-    and the grace period days of the plan is a number M
     and N > 0
-        and N <= M
+        and N <= the grace period days of the plan
     and the value is equal to "Yes"
     otherwise the activity is a grace check
     and the value is equal to "No".
@@ -384,7 +383,7 @@ surrender charge is set to 0 after the seventh policy year:
       </MathIF>
 ```
 
-<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 90-97 -->
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 88-94 -->
 ```le
 rule surrender_charge with provenance "Withdrawal/Transaction.xml" at MathVariable SurrenderChargeMV:
 the surrender charge of an activity is an amount N if
@@ -392,8 +391,7 @@ the surrender charge of an activity is an amount N if
     and M > 7
     and N = 0
     otherwise the chargeable amount of the activity is an amount K
-    and the surrender charge rate of the activity is a number P
-    and N = round(K * P * 100) / 100.
+    and N = round(K * the surrender charge rate of the activity * 100) / 100.
 ```
 
 A MathVariable that reads another *between* two of its assignments gets the
@@ -453,7 +451,7 @@ the table surrender_charge is loaded from surrender_charge.csv, with unique matc
     duration | rate
 ```
 
-<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 83-88 -->
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 81-86 -->
 ```le
 rule surrender_charge_rate with provenance "Withdrawal/Transaction.xml" at MathVariable SurrenderChargeRateMV:
 the surrender charge rate of an activity is a number N if
@@ -485,7 +483,7 @@ Withdrawal transaction:
   <Expression TYPE="ErrorOnTrue" MESSAGE="A withdrawal of $$$GrossAmountMV$$$ exceeds the account value of $$$AccountValueMV$$$." ERRORNUMBER="W002">GrossAmountMV &gt; AccountValueMV</Expression>
 ```
 
-<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 112-115 -->
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 109-112 -->
 ```le
 % A withdrawal of [the gross amount] exceeds the account value of [the account value].
 rule w002 with provenance "Withdrawal/ValidateExpressions.xml" at Expression W002:
@@ -497,12 +495,11 @@ The spawn and copy rules of a transaction with validations end with the
 condition `it is not the case that the activity fails the check a code`. A
 copy states what the policy field becomes after the activity:
 
-<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 125-128 -->
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 120-122 -->
 ```le
 rule copy_account_value with provenance "Withdrawal/CopyToPolicyFields.xml" at Field AccountValue:
-the account value of the policy after an activity is a value if
-    the remaining value of the activity is the value
-    and it is not the case that the activity fails the check a code.
+the account value of the policy after an activity is the remaining value of the activity if
+    it is not the case that the activity fails the check a code.
 ```
 
 The translator also writes the queries `checks` and `spawns`, and one

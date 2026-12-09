@@ -12,7 +12,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the annual rounding multiple is *an amount*.
     the prior rounding carryover increase of *a statutory dollar amount* is *an amount*.
     the amount after paragraph 1 increase of *a statutory dollar amount* is *an amount*.
@@ -28,7 +28,6 @@ the templates are:
     the annual benefit with eligible spouse of *a person* is *an amount*.
     the unrounded dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
     the dollar amount in effect for month of *a statutory dollar amount* is *a number*; scenario element.
-    the subchapter ii increase of *a statutory dollar amount* was determined on wage increase percentage; scenario element.
     the subchapter ii benefit increase percentage for month of *a statutory dollar amount* is *a number*; scenario element.
     the cpi basis subchapter ii increase percentage for month of *a statutory dollar amount* is *a number*; scenario element.
     the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
@@ -38,103 +37,86 @@ the templates are:
     the individual income not excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
     the individual and spouse income not excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
 
+the templates are:
+    the subchapter ii increase of *a statutory dollar amount* was determined on wage increase percentage; scenario element.
+
 the knowledge base us_statutes_42_1382_b includes:
 
 
 % 42 U.S.C. 1382f(a) — us:statutes/42/1382f/a
-the text of "42 USC 1382f(a)(2)" is at "sources/us/statutes/42/1382f/a.yaml".
+"42 USC 1382f(a)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382f".
+the text of "42 USC 1382f(a)" is at "sources/us/statutes/42/1382f/a.yaml".
 
-the text of "42 USC 1382f(a)(1)" is at "sources/us/statutes/42/1382f/a.yaml".
+the annual rounding multiple is 12, as stated in "42 USC 1382f(a)" at "(2)", confer "multiple of $12".
 
-the text of "42 USC 1382f(a)(1)-(2)" is at "sources/us/statutes/42/1382f/a.yaml".
-
-the annual rounding multiple is 12, as stated in "42 USC 1382f(a)(2)".
-
-rule prior_rounding_carryover_increase with provenance "42 USC 1382f(a)(1)":
+rule prior_rounding_carryover_increase with provenance "42 USC 1382f(a)" at "(1)",
+        confer "the amount which would have been in effect for such month ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase of a statutory dollar amount is an amount N if
-    the unrounded dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount is a number M
-    and the dollar amount in effect for month of the statutory dollar amount is a number K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    a number M = the unrounded dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the dollar amount in effect for month of the statutory dollar amount
+    and the maximum of 0 and M is N.
 
-rule amount_after_paragraph_1_increase with provenance "42 USC 1382f(a)(1)":
+rule amount_after_paragraph_1_increase with provenance "42 USC 1382f(a)" at "(1)",
+        confer "shall be increased by the amount (if any)":
 the amount after paragraph 1 increase of a statutory dollar amount is an amount N if
-    the dollar amount in effect for month of the statutory dollar amount is a number M
-    and the prior rounding carryover increase of the statutory dollar amount is an amount K
-    and N = M + K.
+    N = the dollar amount in effect for month of the statutory dollar amount + the prior rounding carryover increase of the statutory dollar amount.
 
-rule subsection_a_applicable_increase_percentage with provenance "42 USC 1382f(a)(2)":
+rule subsection_a_applicable_increase_percentage with provenance "42 USC 1382f(a)" at "(2)",
+        confer "the same percentage ... or, if greater ... the percentage ... on the basis of the CPI increase percentage":
 the subsection_a applicable increase percentage of a statutory dollar amount is a rate R if
     the subchapter ii increase of the statutory dollar amount was determined on wage increase percentage
     and the subchapter ii benefit increase percentage for month of the statutory dollar amount is a number N
-    and the cpi basis subchapter ii increase percentage for month of the statutory dollar amount is a number M
-    and the maximum of N and M is R
+    and the maximum of N and the cpi basis subchapter ii increase percentage for month of the statutory dollar amount is R
     otherwise the subchapter ii benefit increase percentage for month of the statutory dollar amount is R.
 
-rule amount_after_subsection_a_increase with provenance "42 USC 1382f(a)(2)":
+rule amount_after_subsection_a_increase with provenance "42 USC 1382f(a)" at "(2)",
+        confer "shall be further increased ... and rounded ... to the next lower multiple of $12":
 the amount after subsection_a increase of a statutory dollar amount is an amount N if
-    the amount after paragraph 1 increase of the statutory dollar amount is an amount M
-    and the subsection_a applicable increase percentage of the statutory dollar amount is a rate R
-    and the annual rounding multiple is an amount K
-    and N = floor(M * (1 + R) / K) * K.
+    N = floor(the amount after paragraph 1 increase of the statutory dollar amount * (1 + the subsection_a applicable increase percentage of the statutory dollar amount) / the annual rounding multiple) * the annual rounding multiple.
 
-rule prior_rounding_carryover_increase_for_section_1382_b_1_amount with provenance "42 USC 1382f(a)(1)":
+rule prior_rounding_carryover_increase_for_section_1382_b_1_amount with provenance "42 USC 1382f(a)" at "(1)",
+        confer "subsections ... (b)(1) ... of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 1 amount of a statutory dollar amount is an amount N if
-    the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount is a number M
-    and the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount is a number K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    a number M = the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount
+    and the maximum of 0 and M is N.
 
-rule amount_determined_under_section_1382f_for_section_1382_b_1 with provenance "42 USC 1382f(a)(1)-(2)":
+rule amount_determined_under_section_1382f_for_section_1382_b_1 with provenance "42 USC 1382f(a)" at "(1)-(2)",
+        confer "subsections ... (b)(1) ... of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
 the amount determined under section 1382 f for section 1382 b 1 of a statutory dollar amount is an amount N if
-    the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount is a number M
-    and the prior rounding carryover increase for section 1382 b 1 amount of the statutory dollar amount is an amount K
-    and the subsection_a applicable increase percentage of the statutory dollar amount is a rate R
-    and the annual rounding multiple is an amount P
-    and N = floor((M + K) * (1 + R) / P) * P.
+    N = floor((the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount + the prior rounding carryover increase for section 1382 b 1 amount of the statutory dollar amount) * (1 + the subsection_a applicable increase percentage of the statutory dollar amount) / the annual rounding multiple) * the annual rounding multiple.
 
-rule prior_rounding_carryover_increase_for_section_1382_b_2_amount with provenance "42 USC 1382f(a)(1)":
+rule prior_rounding_carryover_increase_for_section_1382_b_2_amount with provenance "42 USC 1382f(a)" at "(1)",
+        confer "subsections ... (b)(2) of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 2 amount of a statutory dollar amount is an amount N if
-    the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount is a number M
-    and the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount is a number K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    a number M = the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount
+    and the maximum of 0 and M is N.
 
-rule amount_determined_under_section_1382f_for_section_1382_b_2 with provenance "42 USC 1382f(a)(1)-(2)":
+rule amount_determined_under_section_1382f_for_section_1382_b_2 with provenance "42 USC 1382f(a)" at "(1)-(2)",
+        confer "subsections ... (b)(2) of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
 the amount determined under section 1382 f for section 1382 b 2 of a statutory dollar amount is an amount N if
-    the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount is a number M
-    and the prior rounding carryover increase for section 1382 b 2 amount of the statutory dollar amount is an amount K
-    and the subsection_a applicable increase percentage of the statutory dollar amount is a rate R
-    and the annual rounding multiple is an amount P
-    and N = floor((M + K) * (1 + R) / P) * P.
+    N = floor((the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount + the prior rounding carryover increase for section 1382 b 2 amount of the statutory dollar amount) * (1 + the subsection_a applicable increase percentage of the statutory dollar amount) / the annual rounding multiple) * the annual rounding multiple.
 
 
 % 42 U.S.C. 1382(b) — us:statutes/42/1382/b
-the text of "42 USC 1382(b)(1)" is at "sources/us/statutes/42/1382/b.yaml".
+"42 USC 1382(b)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382".
+the text of "42 USC 1382(b)" is at "sources/us/statutes/42/1382/b.yaml".
 
-the text of "42 USC 1382(b)(2)" is at "sources/us/statutes/42/1382/b.yaml".
+the statutory base annual rate without eligible spouse is 1752, as stated in "42 USC 1382(b)" at "(1)", confer "rate of $1,752".
 
-the statutory base annual rate without eligible spouse is 1752, as stated in "42 USC 1382(b)(1)".
+the statutory base annual rate with eligible spouse is 2628, as stated in "42 USC 1382(b)" at "(2)", confer "rate of $2,628".
 
-the statutory base annual rate with eligible spouse is 2628, as stated in "42 USC 1382(b)(2)".
-
-rule annual_benefit_without_eligible_spouse with provenance "42 USC 1382(b)(1)":
+rule annual_benefit_without_eligible_spouse with provenance "42 USC 1382(b)" at "(1)",
+        confer "reduced by the amount of income, not excluded pursuant to section 1382a(b)":
 the annual benefit without eligible spouse of a person is an amount N if
-    the statutory base annual rate without eligible spouse is an amount M
-    and the amount determined under section 1382 f for section 1382 b 1 of the person is an amount K
-    and the individual income not excluded pursuant to section 1382 a b of the person is an amount P
-    and the maximum of M and K is a number Q
-    and a number R = Q - P
-    and the maximum of 0 and R is N.
+    the maximum of the statutory base annual rate without eligible spouse and the amount determined under section 1382 f for section 1382 b 1 of the person is a number M
+    and a number K = M - the individual income not excluded pursuant to section 1382 a b of the person
+    and the maximum of 0 and K is N.
 
-rule annual_benefit_with_eligible_spouse with provenance "42 USC 1382(b)(2)":
+rule annual_benefit_with_eligible_spouse with provenance "42 USC 1382(b)" at "(2)",
+        confer "reduced by the amount of income, not excluded pursuant to section 1382a(b), of such individual and spouse":
 the annual benefit with eligible spouse of a person is an amount N if
-    the statutory base annual rate with eligible spouse is an amount M
-    and the amount determined under section 1382 f for section 1382 b 2 of the person is an amount K
-    and the individual and spouse income not excluded pursuant to section 1382 a b of the person is an amount P
-    and the maximum of M and K is a number Q
-    and a number R = Q - P
-    and the maximum of 0 and R is N.
+    the maximum of the statutory base annual rate with eligible spouse and the amount determined under section 1382 f for section 1382 b 2 of the person is a number M
+    and a number K = M - the individual and spouse income not excluded pursuant to section 1382 a b of the person
+    and the maximum of 0 and K is N.
 
 scenario base_rates_apply_when_section_1382f_amounts_are_lower is, as stated in "sources/us/statutes/42/1382/b.test.yaml" at case 1:
     person_1 is a person.
@@ -177,18 +159,6 @@ scenario income_reduction_cannot_make_payable_benefit_negative is, as stated in 
 
 query q_annual_benefit_with_eligible_spouse is:
     the annual benefit with eligible spouse of which person is which amount.
-
-query q_annual_benefit_with_eligible_spouse is:
-    the annual benefit with eligible spouse of which person is which amount.
-
-query q_annual_benefit_with_eligible_spouse is:
-    the annual benefit with eligible spouse of which person is which amount.
-
-query q_annual_benefit_without_eligible_spouse is:
-    the annual benefit without eligible spouse of which person is which amount.
-
-query q_annual_benefit_without_eligible_spouse is:
-    the annual benefit without eligible spouse of which person is which amount.
 
 query q_annual_benefit_without_eligible_spouse is:
     the annual benefit without eligible spouse of which person is which amount.

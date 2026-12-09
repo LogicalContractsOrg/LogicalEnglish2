@@ -38,6 +38,18 @@ the functions are:
     the payment amount of *a pay* is *a number*.
     the milestone of *a complete milestone* is *a milestone*.
     the milestone of *a pay milestone* is *a milestone*.
+    the USD for *a number* is *a money*.
+    the SGD for *a number* is *a money*.
+    the monthly rate for *a terms* is *a number*.
+    the power for *a base* with *an exp* is *a number*.
+    the monthly payment amount for *a terms* is *a money*.
+    the calculate next payment for *a terms* with *an outstanding* is *a money*.
+    the calculate due date for *a terms* with *an outstanding* is *a number*.
+    the p for *a terms* is *a value*.
+    the r for *a terms* is *a number*.
+    the n for *a terms* is *a value*.
+    the compound factor for *a terms* is *a number*.
+    the payment for *a terms* is *a number*.
 
 the templates are:
     *a party* is a borrower party.
@@ -51,19 +63,7 @@ the templates are:
     *a card action* is a pay.
     *a milestone action* is a complete milestone.
     *a milestone action* is a pay milestone.
-    the USD for *a number* is *a money*.
-    the SGD for *a number* is *a money*.
-    the monthly rate for *a terms* is *a number*.
-    the power for *a base* with *an exp* is *a number*.
-    the monthly payment amount for *a terms* is *a money*.
-    the calculate next payment for *a terms* with *an outstanding* is *a money*.
-    the calculate due date for *a terms* with *an outstanding* is *a number*.
     *a paid* is valid payment for *an expected*.
-    the p for *a terms* is *a value*.
-    the r for *a terms* is *a number*.
-    the n for *a terms* is *a value*.
-    the compound factor for *a terms* is *a number*.
-    the payment for *a terms* is *a number*.
 
 the knowledge base module_a3_contracts_examples includes:
 
@@ -89,8 +89,7 @@ the text of the source program is at "sources/module-a3-contracts-examples.l4".
 %   | SGD MEANS Money WITH amount IS n, currency IS "SGD"
 % RESIDUE r2 END
 
-the principal of example_loan is a money if
-    the USD for 25000 is the money.
+the principal of example_loan is the USD for 25000.
 
 the monthly rate for a terms is a number N if
     N = the annual interest rate of the terms / 12.
@@ -106,23 +105,16 @@ the power for a base B with an exp E is a number N if
 
 the p for a terms is the amount of the principal of the terms.
 
-the r for a terms is a number if
-    the monthly rate for the terms is the number.
+the r for a terms is the monthly rate for the terms.
 
 the n for a terms is the number of installments of the terms.
 
 the compound factor for a terms is a number if
-    the r for the terms is a number M
-    and a base B = 1 + M
-    and the n for the terms is a value
-    and the power for B with the value is the number.
+    a base B = 1 + the r for the terms
+    and the power for B with the n for the terms is the number.
 
 the payment for a terms is a number N if
-    the p for the terms is a value V
-    and the r for the terms is a number M
-    and the compound factor for the terms is a number K
-    and the compound factor for the terms is a number Q
-    and N = V * (M * K) / (Q - 1).
+    N = the p for the terms * (the r for the terms * the compound factor for the terms) / (the compound factor for the terms - 1).
 
 % RESIDUE r3 BEGIN: monthly payment amount
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -141,8 +133,7 @@ the payment for a terms is a number N if
 %   |         payment MEANS p * (r * compoundFactor) / (compoundFactor - 1)
 % RESIDUE r3 END
 
-the calculate next payment for a terms with an outstanding is a money if
-    the monthly payment amount for the terms is the money.
+the calculate next payment for a terms with an outstanding is the monthly payment amount for the terms.
 
 the calculate due date for a terms with an outstanding is 30.
 

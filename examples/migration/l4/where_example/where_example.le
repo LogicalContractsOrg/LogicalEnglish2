@@ -12,6 +12,9 @@
 
 the target language is: prolog.
 
+the knowledge base where_example includes these resources:
+    lists.
+
 the templates are:
     the area of circle for *a radius* is *a number*.
     the sum times difference for *a number* with *a second number* is *a third number*.
@@ -126,9 +129,9 @@ the rest sum for a tail is a number if
 the sum of list using where for a list is a number N if
     [] is equal to the list
     and N is equal to 0
-    otherwise prolog (the list=[T|M])
-    and the rest sum for M is a number K
-    and N = T + K.
+    otherwise the list is an item M followed by a second list
+    and the rest sum for the second list is a number K
+    and N = M + K.
 
 L4's answer at line 11 is reproduced if
     the area of circle for 10 is a number N

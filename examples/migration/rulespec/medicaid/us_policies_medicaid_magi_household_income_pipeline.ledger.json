@@ -2123,9 +2123,9 @@
     }
   ],
   "fidelity": {
-    "errors":0,
+    "errors":1,
     "failed":0,
-    "passed":315,
+    "passed":314,
     "tests": [
       {
 	"detail":"",
@@ -2200,9 +2200,9 @@
 	"scenario":"member_first_relation_orientation_is_observable_and_public_outputs_are_gated"
       },
       {
-	"detail":"",
+	"detail":"Timeout exceeded",
 	"query":"q_medicaid_adult_group_eligible",
-	"result":"pass",
+	"result":"error",
 	"scenario":"member_first_relation_orientation_is_observable_and_public_outputs_are_gated"
       },
       {
@@ -4030,12 +4030,59 @@
       "sources/us/statutes/26/36B/b.yaml",
       "sources/us/policies/medicaid/magi_household_income_pipeline.yaml"
     ],
-    "date":"2026-12-01",
+    "date":"2026-12-09",
     "licence":"CC-BY-4.0 (rulespec-us, Axiom Foundation)",
     "program":"us_policies_medicaid_magi_household_income_pipeline",
     "source":"Axiom RuleSpec",
     "translator":"LE2 migration/rulespec"
   },
+  "pending": [
+    {
+      "query":"q_eligible_under_highest_applicable_magi_income_standard",
+      "reason":"the engine does not reproduce this case of the test file (fail)",
+      "scenario":"annual_f2i_elected_support_uses_annual_stream"
+    },
+    {
+      "query":"q_five_percentage_point_disregard_changes_overall_magi_eligibility",
+      "reason":"the engine does not reproduce this case of the test file (fail)",
+      "scenario":"annual_f2i_elected_support_uses_annual_stream"
+    },
+    {
+      "query":"q_internal_five_percentage_point_disregard_changes_overall_magi_eligibility",
+      "reason":"the engine does not reproduce this case of the test file (fail)",
+      "scenario":"annual_f2i_elected_support_uses_annual_stream"
+    },
+    {
+      "query":"q_internal_projected_annual_cash_support_included",
+      "reason":"the engine does not reproduce this case of the test file (fail)",
+      "scenario":"annual_f2i_elected_support_uses_annual_stream"
+    },
+    {
+      "query":"q_internal_projected_annual_household_pre_disregard_magi",
+      "reason":"the engine does not reproduce this case of the test file (fail)",
+      "scenario":"annual_f2i_elected_support_uses_annual_stream"
+    },
+    {
+      "query":"q_medicaid_magi_household_runtime_inputs_valid",
+      "reason":"the engine does not reproduce this case of the test file (fail)",
+      "scenario":"annual_f2i_elected_support_uses_annual_stream"
+    },
+    {
+      "query":"q_medicaid_projected_annual_cash_support_included",
+      "reason":"the engine does not reproduce this case of the test file (fail)",
+      "scenario":"annual_f2i_elected_support_uses_annual_stream"
+    },
+    {
+      "query":"q_medicaid_projected_annual_household_eligibility_comparison_income",
+      "reason":"the engine does not reproduce this case of the test file (fail)",
+      "scenario":"annual_f2i_elected_support_uses_annual_stream"
+    },
+    {
+      "query":"q_medicaid_projected_annual_household_pre_disregard_magi",
+      "reason":"the engine does not reproduce this case of the test file (fail)",
+      "scenario":"annual_f2i_elected_support_uses_annual_stream"
+    }
+  ],
   "pending_expectations":9,
   "source_tests":43
 }

@@ -12,32 +12,35 @@
 
 the target language is: prolog.
 
+the knowledge base module_3_examples includes these resources:
+    lists.
+
 the functions are:
     the description of *a conviction* is *a text*.
     the name of *a person* is *a text*.
     the age of *a person* is *a number*.
     the convictions of *a person* is *a list*.
-
-the templates are:
-    *a conviction* is spent.
-    *a person* is bankrupt.
     the age category for *an age* is *a text*.
     the letter grade for *a score* is *a text*.
     the amount category for *an amount* is *a text*.
-    the person can vote for *an age* with *a boolean*.
-    the transaction needs review for *an amount* with *a boolean*.
-    the person is a minor for *an age*.
-    all *a numbers* are positive.
-    some number is negative for *a numbers*.
     the numbers above threshold for *a numbers* with *a threshold* is *a list*.
     the describe the list for *an items* is *a text*.
-    *a person* has an unspent conviction.
-    *a person* is eligible for the position.
     the positive numbers is *a list*.
     the mixed numbers is *a list*.
     the empty list is *a list*.
     the single item is *a list*.
     the multiple items is *a list*.
+
+the templates are:
+    *a conviction* is spent.
+    *a person* is bankrupt.
+    the person can vote for *an age* with *a boolean*.
+    the transaction needs review for *an amount* with *a boolean*.
+    the person is a minor for *an age*.
+    all *a numbers* are positive.
+    some number is negative for *a numbers*.
+    *a person* has an unspent conviction.
+    *a person* is eligible for the position.
 
 the knowledge base module_3_examples includes:
 
@@ -95,20 +98,18 @@ the numbers above threshold for a numbers with a threshold T is a list L if
 the describe the list for an items is a text if
     [] is equal to the items
     and the text is equal to "no items"
-    otherwise prolog (the items=[T|N])
-    and [] is equal to N
+    otherwise the items is an item followed by a list
+    and [] is equal to the list
     and the text is equal to "one item"
-    otherwise prolog (the items=[M|K])
+    otherwise the items is a second item followed by a second list
     and the text is equal to "multiple items".
 
 a person has an unspent conviction if
-    the convictions of the person is a list
-    and a conviction is in the list
+    a conviction is in the convictions of the person
     and it is not the case that the conviction is spent.
 
 a person is eligible for the position if
-    the age of the person is a number N
-    and N >= 21
+    the age of the person >= 21
     and it is not the case that the person is bankrupt
     and it is not the case that the person has an unspent conviction.
 

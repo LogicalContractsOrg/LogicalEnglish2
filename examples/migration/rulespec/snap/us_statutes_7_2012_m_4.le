@@ -12,8 +12,10 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
+
+the templates are:
     *a household* is individual or group shall not constitute household.
     the individual or group of *a household* resides in institution; scenario element.
     the individual or group of *a household* resides in boarding house; scenario element.
@@ -24,24 +26,22 @@ the knowledge base us_statutes_7_2012_m_4 includes:
 
 
 % 7 U.S.C. 2012(m)(4) — us:statutes/7/2012/m/4
+"7 U.S.C. 2012(m)(4)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2012".
 the text of "7 U.S.C. 2012(m)(4)" is at "sources/us/statutes/7/2012/m/4.yaml".
 
 rule individual_or_group_shall_not_constitute_household_1 with provenance "7 U.S.C. 2012(m)(4)":
 a household is individual or group shall not constitute household if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the individual or group of the household resides in institution.
 
 rule individual_or_group_shall_not_constitute_household_2 with provenance "7 U.S.C. 2012(m)(4)":
 a household is individual or group shall not constitute household if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the individual or group of the household resides in boarding house.
 
 rule individual_or_group_shall_not_constitute_household_3 with provenance "7 U.S.C. 2012(m)(4)":
 a household is individual or group shall not constitute household if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the individual or group of the household lives with others
     and the individual or group of the household pays compensation to others for meals.
 
@@ -69,15 +69,6 @@ scenario lives_with_others_and_pays_for_meals_cannot_constitute_household is, as
     the individual or group of household_1 lives with others.
     the individual or group of household_1 pays compensation to others for meals.
     q_individual_or_group_shall_not_constitute_household expects answers ["household_1 is individual or group shall not constitute household"].
-
-query q_individual_or_group_shall_not_constitute_household is:
-    which household is individual or group shall not constitute household.
-
-query q_individual_or_group_shall_not_constitute_household is:
-    which household is individual or group shall not constitute household.
-
-query q_individual_or_group_shall_not_constitute_household is:
-    which household is individual or group shall not constitute household.
 
 query q_individual_or_group_shall_not_constitute_household is:
     which household is individual or group shall not constitute household.

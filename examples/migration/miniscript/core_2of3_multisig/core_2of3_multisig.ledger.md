@@ -2,7 +2,7 @@
 
 Source: A 2-of-3 multisig (P2WSH) — https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md
 Translator: LE2 migration/miniscript (ms_twin.pl)
-Date: 2026-09-16
+Date: 2026-12-09
 
 ## Summary
 

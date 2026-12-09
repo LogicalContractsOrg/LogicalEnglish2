@@ -23,6 +23,14 @@ the functions are:
     the month of *a date* is *a number*.
     the day of *a date* is *a number*.
     the english name of *a place* is *a text*.
+    the constitution for *an entity* is *a constitution*; scenario element.
+    the name for *an entity* is *a name*; scenario element.
+    the registration date for *a x23* is *a date*; scenario element.
+    the deregistration date for *a x24* is *a date*; scenario element.
+    the registration section for *a x25* is *a register section*; scenario element.
+    the preserved charitable purposes for *a x100* is *a purpose*; scenario element.
+    the preserved public benefit statement for *a x101* is *a statement*; scenario element.
+    the known charitable purposes is *a list*.
 
 the templates are:
     charitable purpose for *a purpose*; scenario element.
@@ -31,9 +39,7 @@ the templates are:
     *an entity* is a jersey entity; scenario element.
     carries out substantial activity in jersey for *an entity*; scenario element.
     *an entity* has a principal address in jersey; scenario element.
-    the constitution for *an entity* is *a constitution*; scenario element.
     *a constitution* is a written document; scenario element.
-    the name for *an entity* is *a name*; scenario element.
     *a x10* is undesirable; scenario element.
     same as another charity for *a x11*; scenario element.
     too similar to another charity for *a x12*; scenario element.
@@ -46,9 +52,6 @@ the templates are:
     directed by equivalent in another jurisdiction for *a x20*; scenario element.
     *a x21* is registered; scenario element.
     *a x22* is deregistered; scenario element.
-    the registration date for *a x23* is *a date*; scenario element.
-    the deregistration date for *a x24* is *a date*; scenario element.
-    the registration section for *a x25* is *a register section*; scenario element.
     applied for registration for *a x26*; scenario element.
     applied for deregistration for *a x27*; scenario element.
     registration refused for *a x28*; scenario element.
@@ -107,13 +110,10 @@ the templates are:
     *a x97* is name change refusal; scenario element.
     organized religious charity for *a x98*; scenario element.
     acquired before deregistration for *a x99*; scenario element.
-    the preserved charitable purposes for *a x100* is *a purpose*; scenario element.
-    the preserved public benefit statement for *a x101* is *a statement*; scenario element.
     *a place* is BOT.
     qualifying territory for *a place*.
     *a x102* is ancillary; scenario element.
     *a x103* is analogous to charitable purpose; scenario element.
-    the known charitable purposes is *a list*.
     *an entity* meets the charity test.
     eligible for registration as charity for *an entity*.
     *a name* is undesirable variant one.
@@ -169,8 +169,7 @@ section section 5 charity test is:
 the known charitable purposes is ["the prevention or relief of poverty", "the advancement of education", "the advancement of religion", "the advancement of health", "the saving of lives", "the advancement of citizenship or community development", "the advancement of the arts, heritage, culture or science", "the advancement of public participation in sport", "the provision of recreational facilities, or the organisation of recreational activities, with the object of improving the conditions of life for the persons for whom the facilities or activities are primarily intended", "the advancement of human rights, conflict resolution or reconciliation", "the promotion of religious or racial harmony", "the promotion of equality and diversity", "the advancement of environmental protection or improvement", "the relief of those in need by reason of age, ill-health, disability, financial hardship or other disadvantage", "the advancement of animal welfare", "something analogous to one of the above"].
 
 a value is charitable if
-    the known charitable purposes is a list
-    and the value is in the list.
+    the value is in the known charitable purposes.
 
 all purposes are qualifying for an entity if
     the purposes of the entity is a list
@@ -373,32 +372,18 @@ the month of appointed_day is 2.
 the day of appointed_day is 21.
 
 the english name of british_overseas_territories_1 is "Anguilla".
-
 the english name of british_overseas_territories_2 is "Bermuda".
-
 the english name of british_overseas_territories_3 is "British Antarctic Territory".
-
 the english name of british_overseas_territories_4 is "British Indian Ocean Territory".
-
 the english name of british_overseas_territories_5 is "Cayman Islands".
-
 the english name of british_overseas_territories_6 is "Falkland Islands".
-
 the english name of british_overseas_territories_7 is "Gibraltar".
-
 the english name of british_overseas_territories_8 is "Hong Kong".
-
 the english name of british_overseas_territories_9 is "Montserrat".
-
 the english name of british_overseas_territories_10 is "Pitcairn, Henderson, Ducie and Oeno Islands".
-
 the english name of british_overseas_territories_11 is "St Helena, Ascension and Tristan da Cunha".
-
 the english name of british_overseas_territories_12 is "South Georgia and the South Sandwich Islands".
-
 the english name of british_overseas_territories_13 is "The Sovereign Base Areas of Akrotiri and Dhekelia".
-
 the english name of british_overseas_territories_14 is "Turks and Caicos Islands".
-
 the english name of british_overseas_territories_15 is "Virgin Islands".
 

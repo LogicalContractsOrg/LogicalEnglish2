@@ -109,125 +109,125 @@ the coin has been confirmed for a number N blocks if
     and the spending transaction is in block a height M
     and N = M - H.
 
-scenario family_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_1 — the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the younger child
+scenario family_1 is, as stated in the satisfaction analysis of the policy at spending path family_1:
+    % the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the younger child
     the witness contains a signature by the elder child.
     the witness contains a signature by the younger child.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902560.
     spendable expects answers ["the coin can be spent"].
 
-scenario family_1_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_1 without requirement 1 — the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the younger child
+scenario family_1_without_1 is, as stated in the satisfaction analysis of the policy at spending path family_1 without requirement 1:
+    % the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the younger child
     the witness contains a signature by the elder child.
     the witness contains a signature by the younger child.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902559.
     spendable expects answers [].
 
-scenario family_1_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_1 without requirement 2 — the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the younger child
+scenario family_1_without_2 is, as stated in the satisfaction analysis of the policy at spending path family_1 without requirement 2:
+    % the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the younger child
     the witness contains a signature by the younger child.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902560.
     spendable expects answers [].
 
-scenario family_1_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_1 without requirement 3 — the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the younger child
+scenario family_1_without_3 is, as stated in the satisfaction analysis of the policy at spending path family_1 without requirement 3:
+    % the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the younger child
     the witness contains a signature by the elder child.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902560.
     spendable expects answers [].
 
-scenario family_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_2 — the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the spouse
+scenario family_2 is, as stated in the satisfaction analysis of the policy at spending path family_2:
+    % the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the spouse
     the witness contains a signature by the elder child.
     the witness contains a signature by the spouse.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902560.
     spendable expects answers ["the coin can be spent"].
 
-scenario family_2_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_2 without requirement 1 — the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the spouse
+scenario family_2_without_1 is, as stated in the satisfaction analysis of the policy at spending path family_2 without requirement 1:
+    % the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the spouse
     the witness contains a signature by the elder child.
     the witness contains a signature by the spouse.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902559.
     spendable expects answers [].
 
-scenario family_2_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_2 without requirement 2 — the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the spouse
+scenario family_2_without_2 is, as stated in the satisfaction analysis of the policy at spending path family_2 without requirement 2:
+    % the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the spouse
     the witness contains a signature by the spouse.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902560.
     spendable expects answers [].
 
-scenario family_2_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_2 without requirement 3 — the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the spouse
+scenario family_2_without_3 is, as stated in the satisfaction analysis of the policy at spending path family_2 without requirement 3:
+    % the path needs: a coin 52560 blocks old, a signature by the elder child, a signature by the spouse
     the witness contains a signature by the elder child.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902560.
     spendable expects answers [].
 
-scenario family_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_3 — the path needs: a coin 52560 blocks old, a signature by the younger child, a signature by the spouse
+scenario family_3 is, as stated in the satisfaction analysis of the policy at spending path family_3:
+    % the path needs: a coin 52560 blocks old, a signature by the younger child, a signature by the spouse
     the witness contains a signature by the younger child.
     the witness contains a signature by the spouse.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902560.
     spendable expects answers ["the coin can be spent"].
 
-scenario family_3_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_3 without requirement 1 — the path needs: a coin 52560 blocks old, a signature by the younger child, a signature by the spouse
+scenario family_3_without_1 is, as stated in the satisfaction analysis of the policy at spending path family_3 without requirement 1:
+    % the path needs: a coin 52560 blocks old, a signature by the younger child, a signature by the spouse
     the witness contains a signature by the younger child.
     the witness contains a signature by the spouse.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902559.
     spendable expects answers [].
 
-scenario family_3_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_3 without requirement 2 — the path needs: a coin 52560 blocks old, a signature by the younger child, a signature by the spouse
+scenario family_3_without_2 is, as stated in the satisfaction analysis of the policy at spending path family_3 without requirement 2:
+    % the path needs: a coin 52560 blocks old, a signature by the younger child, a signature by the spouse
     the witness contains a signature by the spouse.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902560.
     spendable expects answers [].
 
-scenario family_3_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path family_3 without requirement 3 — the path needs: a coin 52560 blocks old, a signature by the younger child, a signature by the spouse
+scenario family_3_without_3 is, as stated in the satisfaction analysis of the policy at spending path family_3 without requirement 3:
+    % the path needs: a coin 52560 blocks old, a signature by the younger child, a signature by the spouse
     the witness contains a signature by the younger child.
     the coin was confirmed in block 850000.
     the spending transaction is in block 902560.
     spendable expects answers [].
 
-scenario third_party is, as stated in the satisfaction analysis of the policy:
-    % spending path third_party — the path needs: a coin 65535 blocks old, a signature by the third party
+scenario third_party is, as stated in the satisfaction analysis of the policy at spending path third_party:
+    % the path needs: a coin 65535 blocks old, a signature by the third party
     the witness contains a signature by the third party.
     the coin was confirmed in block 850000.
     the spending transaction is in block 915535.
     spendable expects answers ["the coin can be spent"].
 
-scenario third_party_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path third_party without requirement 1 — the path needs: a coin 65535 blocks old, a signature by the third party
+scenario third_party_without_1 is, as stated in the satisfaction analysis of the policy at spending path third_party without requirement 1:
+    % the path needs: a coin 65535 blocks old, a signature by the third party
     the witness contains a signature by the third party.
     the coin was confirmed in block 850000.
     the spending transaction is in block 915534.
     spendable expects answers [].
 
-scenario third_party_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path third_party without requirement 2 — the path needs: a coin 65535 blocks old, a signature by the third party
+scenario third_party_without_2 is, as stated in the satisfaction analysis of the policy at spending path third_party without requirement 2:
+    % the path needs: a coin 65535 blocks old, a signature by the third party
     the coin was confirmed in block 850000.
     the spending transaction is in block 915535.
     spendable expects answers [].
 
-scenario manager is, as stated in the satisfaction analysis of the policy:
-    % spending path manager — the path needs: a signature by the wallet manager
+scenario manager is, as stated in the satisfaction analysis of the policy at spending path manager:
+    % the path needs: a signature by the wallet manager
     the witness contains a signature by the wallet manager.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers ["the coin can be spent"].
 
-scenario manager_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path manager without requirement 1 — the path needs: a signature by the wallet manager
+scenario manager_without_1 is, as stated in the satisfaction analysis of the policy at spending path manager without requirement 1:
+    % the path needs: a signature by the wallet manager
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].

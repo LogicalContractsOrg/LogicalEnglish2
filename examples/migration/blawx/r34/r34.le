@@ -115,7 +115,8 @@ widget_sales is a business, as stated in the Blawx project at the root of the en
 
 megaCorp carries on widget_sales, as stated in the Blawx project at the root of the encoding.
 
-rule section_34_1 with provenance the Legal Profession Professional Conduct Rules at section 34 1:
+rule section_34_1 with provenance the Legal Profession Professional Conduct Rules at "section 34(1)",
+        confer "A legal practitioner must not accept any executive appointment associated with any of the following businesses":
 a legal practitioner must not accept the EA an executive appointment under section_34_1 if
     the executive appointment is an executive appointment
     and a business is a business
@@ -124,40 +125,48 @@ a legal practitioner must not accept the EA an executive appointment under secti
     and the business is described in section 1.
 
 % What section 34(1) concludes holds.
-rule section_34_1_conclusion with provenance the Legal Profession Professional Conduct Rules at section 34 1:
+rule section_34_1_conclusion with provenance the Legal Profession Professional Conduct Rules at "section 34(1)",
+        confer "A legal practitioner must not accept any executive appointment associated with any of the following businesses":
 a legal practitioner must not accept the EA an executive appointment if
     the legal practitioner must not accept the EA the executive appointment under section_34_1.
 
-rule section_34_1_a with provenance the Legal Profession Professional Conduct Rules at section 34 1 a:
+rule section_34_1_a with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(a)",
+        confer "any business which detracts from, is incompatible with, or derogates from the dignity of, the legal profession":
 a business is described in section 1 if
     the business is a business
     and the business detracts from the dignity of the legal profession.
 
-rule section_34_1_a_2 with provenance the Legal Profession Professional Conduct Rules at section 34 1 a:
+rule section_34_1_a_2 with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(a)",
+        confer "any business which detracts from, is incompatible with, or derogates from the dignity of, the legal profession":
 a business is described in section 1 if
     the business is a business
     and the business is incompatible with the dignity of the legal profession.
 
-rule section_34_1_a_3 with provenance the Legal Profession Professional Conduct Rules at section 34 1 a:
+rule section_34_1_a_3 with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(a)",
+        confer "any business which detracts from, is incompatible with, or derogates from the dignity of, the legal profession":
 a business is described in section 1 if
     the business is a business
     and the business derogates from the dignity of the legal profession.
 
-rule section_34_1_b with provenance the Legal Profession Professional Conduct Rules at section 34 1 b:
+rule section_34_1_b with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(b)",
+        confer "any business which materially interferes with -":
 a business is described in section 1 if
     the business is described in section 1 under section_34_1_b_i.
 
-rule section_34_1_b_2 with provenance the Legal Profession Professional Conduct Rules at section 34 1 b:
+rule section_34_1_b_2 with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(b)",
+        confer "any business which materially interferes with -":
 a business is described in section 1 if
     the business is described in section 1 under section_34_1_b_ii.
 
-rule section_34_1_b_3 with provenance the Legal Profession Professional Conduct Rules at section 34 1 b:
+rule section_34_1_b_3 with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(b)",
+        confer "any business which materially interferes with -":
 a business is described in section 1 if
     the business is described in section 1 under section_34_1_b_iii.
 
-practicing_as_a_lawyer is an occupation, as stated in the Legal Profession Professional Conduct Rules at section 34 1 b i.
+practicing_as_a_lawyer is an occupation, as stated in the Legal Profession Professional Conduct Rules at "section 34(1)(b)(i)", confer "the legal practitioner's primary occupation of practising as a lawyer".
 
-rule section_34_1_b_i with provenance the Legal Profession Professional Conduct Rules at section 34 1 b i:
+rule section_34_1_b_i with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(b)(i)",
+        confer "the legal practitioner's primary occupation of practising as a lawyer":
 a business is described in section 1 under section_34_1_b_i if
     the business is a business
     and a legal practitioner is a legal practitioner
@@ -165,64 +174,73 @@ a business is described in section 1 under section_34_1_b_i if
     and the business materially interferes with the primary occupation of the legal practitioner.
 
 % What section 34(1)(b)(i) concludes holds.
-rule section_34_1_b_i_conclusion with provenance the Legal Profession Professional Conduct Rules at section 34 1 b i:
+rule section_34_1_b_i_conclusion with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(b)(i)",
+        confer "the legal practitioner's primary occupation of practising as a lawyer":
 a business is described in section 1 if
     the business is described in section 1 under section_34_1_b_i.
 
-rule section_34_1_b_ii with provenance the Legal Profession Professional Conduct Rules at section 34 1 b ii:
+rule section_34_1_b_ii with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(b)(ii)",
+        confer "the legal practitioner's availability to those who may seek the legal practitioner's services as a lawyer; or":
 a business is described in section 1 under section_34_1_b_ii if
     the business is a business
     and a legal practitioner is a legal practitioner
     and the business materially interferes with the availability to practice law of the legal practitioner.
 
 % What section 34(1)(b)(ii) concludes holds.
-rule section_34_1_b_ii_conclusion with provenance the Legal Profession Professional Conduct Rules at section 34 1 b ii:
+rule section_34_1_b_ii_conclusion with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(b)(ii)",
+        confer "the legal practitioner's availability to those who may seek the legal practitioner's services as a lawyer; or":
 a business is described in section 1 if
     the business is described in section 1 under section_34_1_b_ii.
 
-rule section_34_1_e with provenance the Legal Profession Professional Conduct Rules at section 34 1 e:
+rule section_34_1_e with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(e)",
+        confer "any business set out in the First Schedule":
 a business is described in section 1 if
     the business is a business
     and the business is described in the first schedule.
 
-rule section_34_1_f with provenance the Legal Profession Professional Conduct Rules at section 34 1 f:
+rule section_34_1_f with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(f)",
+        confer "any business which is prohibited by -":
 a business is described in section 1 if
     the business is a business
     and the business is prohibited.
 
-rule section_34_1_c with provenance the Legal Profession Professional Conduct Rules at section 34 1 c:
+rule section_34_1_c with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(c)",
+        confer "any business which is likely to unfairly attract business in the practice of law":
 a business is described in section 1 if
     the business is a business
     and the business is likely to unfairly attract business.
 
-rule section_34_1_b_iii with provenance the Legal Profession Professional Conduct Rules at section 34 1 b iii:
+rule section_34_1_b_iii with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(b)(iii)",
+        confer "the representation of the legal practitioner's clients":
 a business is described in section 1 under section_34_1_b_iii if
     the business is a business
     and a legal practitioner is a legal practitioner
     and the business materially interferes with the representation of their clients of the legal practitioner.
 
 % What section 34(1)(b)(iii) concludes holds.
-rule section_34_1_b_iii_conclusion with provenance the Legal Profession Professional Conduct Rules at section 34 1 b iii:
+rule section_34_1_b_iii_conclusion with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(b)(iii)",
+        confer "the representation of the legal practitioner's clients":
 a business is described in section 1 if
     the business is described in section 1 under section_34_1_b_iii.
 
-sharing is a payment type, as stated in the Legal Profession Professional Conduct Rules at section 34 1 d.
+sharing is a payment type, as stated in the Legal Profession Professional Conduct Rules at "section 34(1)(d)", confer "any business which involves the sharing of the legal practitioner's fees with, or the payment of a commission to, any unauthorised person for legal work".
+paying is a payment type, as stated in the Legal Profession Professional Conduct Rules at "section 34(1)(d)", confer "any business which involves the sharing of the legal practitioner's fees with, or the payment of a commission to, any unauthorised person for legal work".
 
-paying is a payment type, as stated in the Legal Profession Professional Conduct Rules at section 34 1 d.
+fees is a compensation type, as stated in the Legal Profession Professional Conduct Rules at "section 34(1)(d)", confer "any business which involves the sharing of the legal practitioner's fees with, or the payment of a commission to, any unauthorised person for legal work".
+commission is a compensation type, as stated in the Legal Profession Professional Conduct Rules at "section 34(1)(d)", confer "any business which involves the sharing of the legal practitioner's fees with, or the payment of a commission to, any unauthorised person for legal work".
 
-fees is a compensation type, as stated in the Legal Profession Professional Conduct Rules at section 34 1 d.
-
-commission is a compensation type, as stated in the Legal Profession Professional Conduct Rules at section 34 1 d.
-
-rule section_34_1_d with provenance the Legal Profession Professional Conduct Rules at section 34 1 d:
+rule section_34_1_d with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(d)",
+        confer "any business which involves the sharing of the legal practitioner's fees with, or the payment of a commission to, any unauthorised person for legal work":
 a person is a person if
     the person is a legal practitioner.
 
-rule section_34_1_d_2 with provenance the Legal Profession Professional Conduct Rules at section 34 1 d:
+rule section_34_1_d_2 with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(d)",
+        confer "any business which involves the sharing of the legal practitioner's fees with, or the payment of a commission to, any unauthorised person for legal work":
 a payment reason is a payment reason if
     the payment reason is legal work.
 
-rule section_34_1_d_3 with provenance the Legal Profession Professional Conduct Rules at section 34 1 d:
+rule section_34_1_d_3 with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(d)",
+        confer "any business which involves the sharing of the legal practitioner's fees with, or the payment of a commission to, any unauthorised person for legal work":
 a business is described in section 1 if
     the business is a business
     and a payment is a payment
@@ -236,7 +254,8 @@ a business is described in section 1 if
     and the payment is of payment type sharing
     and the payment has fees.
 
-rule section_34_1_d_4 with provenance the Legal Profession Professional Conduct Rules at section 34 1 d:
+rule section_34_1_d_4 with provenance the Legal Profession Professional Conduct Rules at "section 34(1)(d)",
+        confer "any business which involves the sharing of the legal practitioner's fees with, or the payment of a commission to, any unauthorised person for legal work":
 a business is described in section 1 if
     the business is a business
     and a payment is a payment
@@ -250,7 +269,8 @@ a business is described in section 1 if
     and the payment is of payment type paying
     and the payment has commission.
 
-rule section_34_3 with provenance the Legal Profession Professional Conduct Rules at section 34 3:
+rule section_34_3 with provenance the Legal Profession Professional Conduct Rules at "section 34(3)",
+        confer "Subject to paragraph (1), a legal practitioner may accept an executive appointment in a business entity which provides law-related services.":
 a legal practitioner may accept the EA an executive appointment under section_34_3 if
     the legal practitioner is a legal practitioner
     and the executive appointment is an executive appointment
@@ -262,17 +282,20 @@ a legal practitioner may accept the EA an executive appointment under section_34
     and it is not the case that the legal practitioner must not accept the EA the executive appointment under section_34_1.
 
 % What section 34(3) concludes holds.
-rule section_34_3_conclusion with provenance the Legal Profession Professional Conduct Rules at section 34 3:
+rule section_34_3_conclusion with provenance the Legal Profession Professional Conduct Rules at "section 34(3)",
+        confer "Subject to paragraph (1), a legal practitioner may accept an executive appointment in a business entity which provides law-related services.":
 a legal practitioner may accept the EA an executive appointment if
     the legal practitioner may accept the EA the executive appointment under section_34_3.
 
-rule section_34_3_2 with provenance the Legal Profession Professional Conduct Rules at section 34 3:
+rule section_34_3_2 with provenance the Legal Profession Professional Conduct Rules at "section 34(3)",
+        confer "Subject to paragraph (1), a legal practitioner may accept an executive appointment in a business entity which provides law-related services.":
 an executive appointment is an executive appointment in a business entity if
     the executive appointment is an executive appointment
     and the business entity is a business entity
     and the executive appointment is in the business entity.
 
-rule section_34_2 with provenance the Legal Profession Professional Conduct Rules at section 34 2:
+rule section_34_2 with provenance the Legal Profession Professional Conduct Rules at "section 34(2)",
+        confer "Subject to paragraph (1), a legal practitioner in a Singapore law practice (called in this paragraph the main practice) may accept an executive appointment in":
 a legal practitioner may accept the EA an executive appointment under section_34_2 if
     the legal practitioner is a legal practitioner
     and a thing is a singapore law practice
@@ -284,11 +307,13 @@ a legal practitioner may accept the EA an executive appointment under section_34
     and it is not the case that the legal practitioner must not accept the EA the executive appointment under section_34_1.
 
 % What section 34(2) concludes holds.
-rule section_34_2_conclusion with provenance the Legal Profession Professional Conduct Rules at section 34 2:
+rule section_34_2_conclusion with provenance the Legal Profession Professional Conduct Rules at "section 34(2)",
+        confer "Subject to paragraph (1), a legal practitioner in a Singapore law practice (called in this paragraph the main practice) may accept an executive appointment in":
 a legal practitioner may accept the EA an executive appointment if
     the legal practitioner may accept the EA the executive appointment under section_34_2.
 
-rule section_34_2_2 with provenance the Legal Profession Professional Conduct Rules at section 34 2:
+rule section_34_2_2 with provenance the Legal Profession Professional Conduct Rules at "section 34(2)",
+        confer "Subject to paragraph (1), a legal practitioner in a Singapore law practice (called in this paragraph the main practice) may accept an executive appointment in":
 a legal practitioner may accept the EA an executive appointment under section_34_2 if
     the legal practitioner is a legal practitioner
     and a thing is a singapore law practice
@@ -300,7 +325,7 @@ a legal practitioner may accept the EA an executive appointment under section_34
     and it is not the case that it is prohibited for the thing to be involved in the second thing
     and it is not the case that the legal practitioner must not accept the EA the executive appointment under section_34_1.
 
-global is a globe, as stated in the Legal Profession Professional Conduct Rules at section 34 4.
+global is a globe, as stated in the Legal Profession Professional Conduct Rules at "section 34(4)", confer "Subject to paragraph (1), a legal practitioner (not being a locum solicitor) may accept an executive appointment in a business entity which does not provide".
 
 % RESIDUE section_34_4_residue BEGIN: section 34(4) of the Legal Profession Professional Conduct Rules
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -318,9 +343,10 @@ global is a globe, as stated in the Legal Profession Professional Conduct Rules 
 %   | according_to(sec_34__subsec_5_section,may_accept,LP,EA) :- legal_practitioner(LP), executive_appointment(EA), business_entity(BE), appointment_in(BE,EA), not service(S)provides(BE,S)law_related(S), not service(S)provides(BE,S)law_related(S), locum_solicitor(LP), second_schedule_satisfied(global). % BLAWX CHECK DUPLICATES holds(sec_34__subsec_5_section,may_accept,LP,EA) :- according_to(sec_34__subsec_5_section,may_accept,LP,EA), not blawx_defeated(sec_34__subsec_5_section,may_accept,LP,EA).
 % RESIDUE section_34_5_residue END
 
-singapore is a jurisdiction, as stated in the Legal Profession Professional Conduct Rules at section 34 6 a.
+singapore is a jurisdiction, as stated in the Legal Profession Professional Conduct Rules at "section 34(6)(a)", confer "a legal practitioner in a Singapore law practice must not accept any executive appointment in another Singapore law practice; and".
 
-rule section_34_6_a with provenance the Legal Profession Professional Conduct Rules at section 34 6 a:
+rule section_34_6_a with provenance the Legal Profession Professional Conduct Rules at "section 34(6)(a)",
+        confer "a legal practitioner in a Singapore law practice must not accept any executive appointment in another Singapore law practice; and":
 a legal practitioner must not accept the EA an executive appointment if
     the legal practitioner is a legal practitioner
     and the executive appointment is an executive appointment
@@ -335,7 +361,8 @@ a legal practitioner must not accept the EA an executive appointment if
     and it is not the case that the legal practitioner may accept the EA the executive appointment under section_34_4
     and it is not the case that the legal practitioner may accept the EA the executive appointment under section_34_5.
 
-rule section_34_6_b with provenance the Legal Profession Professional Conduct Rules at section 34 6 b:
+rule section_34_6_b with provenance the Legal Profession Professional Conduct Rules at "section 34(6)(b)",
+        confer "a legal practitioner must not accept any executive appointment in a business entity.":
 a legal practitioner must not accept the EA an executive appointment if
     the legal practitioner is a legal practitioner
     and the executive appointment is an executive appointment
@@ -346,7 +373,7 @@ a legal practitioner must not accept the EA an executive appointment if
     and it is not the case that the legal practitioner may accept the EA the executive appointment under section_34_4
     and it is not the case that the legal practitioner may accept the EA the executive appointment under section_34_5.
 
-rule section_34_9_c with provenance the Legal Profession Professional Conduct Rules at section 34 9 c:
+rule section_34_9_c with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(c)":
 an executive appointment is an executive appointment if
     the executive appointment is a category name
     and the executive appointment entitles the holder to executive authority
@@ -355,7 +382,7 @@ an executive appointment is an executive appointment if
     and a business is a business
     and the executive appointment is associated with the business.
 
-rule section_34_9_c_2 with provenance the Legal Profession Professional Conduct Rules at section 34 9 c:
+rule section_34_9_c_2 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(c)":
 an executive appointment is an executive appointment if
     the executive appointment is a category name
     and the executive appointment entitles the holder to executive authority
@@ -364,7 +391,7 @@ an executive appointment is an executive appointment if
     and a business entity is a business entity
     and the executive appointment is in the business entity.
 
-rule section_34_9_c_3 with provenance the Legal Profession Professional Conduct Rules at section 34 9 c:
+rule section_34_9_c_3 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(c)":
 an executive appointment is an executive appointment if
     the executive appointment is a category name
     and the executive appointment entitles the holder to executive authority
@@ -373,70 +400,70 @@ an executive appointment is an executive appointment if
     and a law practice is a law practice
     and the executive appointment is in the law practice the law practice.
 
-rule section_34_9_a with provenance the Legal Profession Professional Conduct Rules at section 34 9 a:
+rule section_34_9_a with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(a)":
 a business is a business if
     the business is a trade
     and the business is not equal to practicing_as_a_lawyer.
 
-rule section_34_9_a_2 with provenance the Legal Profession Professional Conduct Rules at section 34 9 a:
+rule section_34_9_a_2 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(a)":
 a business is a business if
     the business is a calling
     and the business is not equal to practicing_as_a_lawyer.
 
-rule section_34_9_b with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 a thing is a singapore law practice if
     the thing is a law practice
     and the thing is located in singapore.
 
-rule section_34_9_b_2 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_2 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a company.
 
-rule section_34_9_b_3 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_3 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a corporation.
 
-rule section_34_9_b_4 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_4 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a partnership.
 
-rule section_34_9_b_5 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_5 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is an llp.
 
-rule section_34_9_b_6 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_6 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a sole proprietorship.
 
-rule section_34_9_b_7 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_7 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a business trust.
 
-rule section_34_9_b_8 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_8 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a joint law venture.
 
-rule section_34_9_b_9 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_9 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity formal law alliance.
 
-rule section_34_9_b_10 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_10 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a legal practitioner.
 
-rule section_34_9_b_11 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_11 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a legal practitioner.
 
-rule section_34_9_b_12 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_12 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a singapore law practice.
 
-rule section_34_9_b_13 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_13 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 an entity is an entity if
     the entity is a law practice.
 
-rule section_34_9_b_14 with provenance the Legal Profession Professional Conduct Rules at section 34 9 b:
+rule section_34_9_b_14 with provenance the Legal Profession Professional Conduct Rules at "section 34(9)(b)":
 a business entity is a business entity if
     the business entity is an entity
     and a business is a business
@@ -461,119 +488,119 @@ scenario materialinterference is, as stated in the Blawx project at test Materia
     the primary occupation of jason is practicing_as_a_lawyer.
     materialinterference expects answers [].
 
-scenario case_2 is, as stated in the case analysis of the encoding at section 34 1 a:
+scenario case_2 is, as stated in the case analysis of the encoding at "section 34(1)(a)":
     % a case of the rule of section 34(1)(a) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     business_a detracts from the dignity of the legal profession.
     which_is_described_in_section_1 expects answers ["business_a is described in section 1"].
 
-scenario case_2_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 a:
+scenario case_2_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(a)":
     % a case of the rule of section 34(1)(a) (blawx_cases.pl), answered by Blawx
     business_a detracts from the dignity of the legal profession.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_2_without_fact_2 is, as stated in the case analysis of the encoding at section 34 1 a:
+scenario case_2_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(1)(a)":
     % a case of the rule of section 34(1)(a) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_3_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 a:
+scenario case_3_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(a)":
     % a case of the rule of section 34(1)(a) (blawx_cases.pl), answered by Blawx
     business_a is incompatible with the dignity of the legal profession.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_4 is, as stated in the case analysis of the encoding at section 34 1 a:
+scenario case_4 is, as stated in the case analysis of the encoding at "section 34(1)(a)":
     % a case of the rule of section 34(1)(a) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     business_a derogates from the dignity of the legal profession.
     which_is_described_in_section_1 expects answers ["business_a is described in section 1"].
 
-scenario case_4_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 a:
+scenario case_4_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(a)":
     % a case of the rule of section 34(1)(a) (blawx_cases.pl), answered by Blawx
     business_a derogates from the dignity of the legal profession.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_5_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 b:
+scenario case_5_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(b)":
     % a case of the rule of section 34(1)(b) (blawx_cases.pl), answered by Blawx
     the primary occupation of legal_practitioner_a is practicing_as_a_lawyer.
     legal_practitioner_a is a legal practitioner.
     business_a is a business.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_5_without_fact_2 is, as stated in the case analysis of the encoding at section 34 1 b:
+scenario case_5_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(1)(b)":
     % a case of the rule of section 34(1)(b) (blawx_cases.pl), answered by Blawx
     business_a materially interferes with the primary occupation of legal_practitioner_a.
     legal_practitioner_a is a legal practitioner.
     business_a is a business.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_5_without_fact_3 is, as stated in the case analysis of the encoding at section 34 1 b:
+scenario case_5_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(1)(b)":
     % a case of the rule of section 34(1)(b) (blawx_cases.pl), answered by Blawx
     business_a materially interferes with the primary occupation of legal_practitioner_a.
     the primary occupation of legal_practitioner_a is practicing_as_a_lawyer.
     business_a is a business.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_6 is, as stated in the case analysis of the encoding at section 34 1 b:
+scenario case_6 is, as stated in the case analysis of the encoding at "section 34(1)(b)":
     % a case of the rule of section 34(1)(b) (blawx_cases.pl), answered by Blawx
     business_a materially interferes with the availability to practice law of legal_practitioner_a.
     legal_practitioner_a is a legal practitioner.
     business_a is a business.
     which_is_described_in_section_1 expects answers ["business_a is described in section 1"].
 
-scenario case_6_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 b:
+scenario case_6_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(b)":
     % a case of the rule of section 34(1)(b) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     business_a is a business.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_6_without_fact_2 is, as stated in the case analysis of the encoding at section 34 1 b:
+scenario case_6_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(1)(b)":
     % a case of the rule of section 34(1)(b) (blawx_cases.pl), answered by Blawx
     business_a materially interferes with the availability to practice law of legal_practitioner_a.
     business_a is a business.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_7 is, as stated in the case analysis of the encoding at section 34 1 b:
+scenario case_7 is, as stated in the case analysis of the encoding at "section 34(1)(b)":
     % a case of the rule of section 34(1)(b) (blawx_cases.pl), answered by Blawx
     business_a materially interferes with the representation of their clients of legal_practitioner_a.
     legal_practitioner_a is a legal practitioner.
     business_a is a business.
     which_is_described_in_section_1 expects answers ["business_a is described in section 1"].
 
-scenario case_7_without_fact_2 is, as stated in the case analysis of the encoding at section 34 1 b:
+scenario case_7_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(1)(b)":
     % a case of the rule of section 34(1)(b) (blawx_cases.pl), answered by Blawx
     business_a materially interferes with the representation of their clients of legal_practitioner_a.
     business_a is a business.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_7_without_fact_3 is, as stated in the case analysis of the encoding at section 34 1 b:
+scenario case_7_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(1)(b)":
     % a case of the rule of section 34(1)(b) (blawx_cases.pl), answered by Blawx
     business_a materially interferes with the representation of their clients of legal_practitioner_a.
     legal_practitioner_a is a legal practitioner.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_10_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 e:
+scenario case_10_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(e)":
     % a case of the rule of section 34(1)(e) (blawx_cases.pl), answered by Blawx
     business_a is described in the first schedule.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_11 is, as stated in the case analysis of the encoding at section 34 1 f:
+scenario case_11 is, as stated in the case analysis of the encoding at "section 34(1)(f)":
     % a case of the rule of section 34(1)(f) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     business_a is prohibited.
     which_is_described_in_section_1 expects answers ["business_a is described in section 1"].
 
-scenario case_11_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 f:
+scenario case_11_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(f)":
     % a case of the rule of section 34(1)(f) (blawx_cases.pl), answered by Blawx
     business_a is prohibited.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_12_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 c:
+scenario case_12_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(c)":
     % a case of the rule of section 34(1)(c) (blawx_cases.pl), answered by Blawx
     business_a is likely to unfairly attract business.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_14 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_14 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -588,7 +615,7 @@ scenario case_14 is, as stated in the case analysis of the encoding at section 3
     payment_a has fees.
     which_is_described_in_section_1 expects answers ["business_a is described in section 1"].
 
-scenario case_14_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_14_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     payment_a is a payment.
     business_a involves payment_a.
@@ -602,7 +629,7 @@ scenario case_14_without_fact_1 is, as stated in the case analysis of the encodi
     payment_a has fees.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_14_without_fact_3 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_14_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -616,7 +643,7 @@ scenario case_14_without_fact_3 is, as stated in the case analysis of the encodi
     payment_a has fees.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_14_without_fact_4 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_14_without_fact_4 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -630,7 +657,7 @@ scenario case_14_without_fact_4 is, as stated in the case analysis of the encodi
     payment_a has fees.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_14_without_fact_5 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_14_without_fact_5 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -644,7 +671,7 @@ scenario case_14_without_fact_5 is, as stated in the case analysis of the encodi
     payment_a has fees.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_14_without_fact_7 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_14_without_fact_7 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -658,7 +685,7 @@ scenario case_14_without_fact_7 is, as stated in the case analysis of the encodi
     payment_a has fees.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_14_without_fact_8 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_14_without_fact_8 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -672,7 +699,7 @@ scenario case_14_without_fact_8 is, as stated in the case analysis of the encodi
     payment_a has fees.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_14_without_fact_9 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_14_without_fact_9 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -686,7 +713,7 @@ scenario case_14_without_fact_9 is, as stated in the case analysis of the encodi
     payment_a has fees.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_15_without_fact_1 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_15_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     payment_a is a payment.
     business_a involves payment_a.
@@ -700,7 +727,7 @@ scenario case_15_without_fact_1 is, as stated in the case analysis of the encodi
     payment_a has commission.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_15_without_fact_2 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_15_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     business_a involves payment_a.
@@ -714,7 +741,7 @@ scenario case_15_without_fact_2 is, as stated in the case analysis of the encodi
     payment_a has commission.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_15_without_fact_3 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_15_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -728,7 +755,7 @@ scenario case_15_without_fact_3 is, as stated in the case analysis of the encodi
     payment_a has commission.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_15_without_fact_5 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_15_without_fact_5 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -742,7 +769,7 @@ scenario case_15_without_fact_5 is, as stated in the case analysis of the encodi
     payment_a has commission.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_15_without_fact_6 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_15_without_fact_6 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -756,7 +783,7 @@ scenario case_15_without_fact_6 is, as stated in the case analysis of the encodi
     payment_a has commission.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_15_without_fact_8 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_15_without_fact_8 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -770,7 +797,7 @@ scenario case_15_without_fact_8 is, as stated in the case analysis of the encodi
     payment_a has commission.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_15_without_fact_9 is, as stated in the case analysis of the encoding at section 34 1 d:
+scenario case_15_without_fact_9 is, as stated in the case analysis of the encoding at "section 34(1)(d)":
     % a case of the rule of section 34(1)(d) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     payment_a is a payment.
@@ -784,7 +811,7 @@ scenario case_15_without_fact_9 is, as stated in the case analysis of the encodi
     payment_a has commission.
     which_is_described_in_section_1 expects answers [].
 
-scenario case_16 is, as stated in the case analysis of the encoding at section 34 3:
+scenario case_16 is, as stated in the case analysis of the encoding at "section 34(3)":
     % a case of the rule of section 34(3) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -794,7 +821,7 @@ scenario case_16 is, as stated in the case analysis of the encoding at section 3
     business_entity_a provides service_a.
     service_a is a law related service.
 
-scenario case_16_without_fact_2 is, as stated in the case analysis of the encoding at section 34 3:
+scenario case_16_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(3)":
     % a case of the rule of section 34(3) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     business_entity_a is a business entity.
@@ -804,7 +831,7 @@ scenario case_16_without_fact_2 is, as stated in the case analysis of the encodi
     service_a is a law related service.
     which_may_accept_the_EA expects answers [].
 
-scenario case_16_without_fact_3 is, as stated in the case analysis of the encoding at section 34 3:
+scenario case_16_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(3)":
     % a case of the rule of section 34(3) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -814,7 +841,7 @@ scenario case_16_without_fact_3 is, as stated in the case analysis of the encodi
     service_a is a law related service.
     which_may_accept_the_EA expects answers [].
 
-scenario case_16_without_fact_4 is, as stated in the case analysis of the encoding at section 34 3:
+scenario case_16_without_fact_4 is, as stated in the case analysis of the encoding at "section 34(3)":
     % a case of the rule of section 34(3) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -824,7 +851,7 @@ scenario case_16_without_fact_4 is, as stated in the case analysis of the encodi
     service_a is a law related service.
     which_may_accept_the_EA expects answers [].
 
-scenario case_16_without_fact_6 is, as stated in the case analysis of the encoding at section 34 3:
+scenario case_16_without_fact_6 is, as stated in the case analysis of the encoding at "section 34(3)":
     % a case of the rule of section 34(3) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -834,7 +861,7 @@ scenario case_16_without_fact_6 is, as stated in the case analysis of the encodi
     service_a is a law related service.
     which_may_accept_the_EA expects answers [].
 
-scenario case_16_without_fact_7 is, as stated in the case analysis of the encoding at section 34 3:
+scenario case_16_without_fact_7 is, as stated in the case analysis of the encoding at "section 34(3)":
     % a case of the rule of section 34(3) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -844,7 +871,7 @@ scenario case_16_without_fact_7 is, as stated in the case analysis of the encodi
     business_entity_a provides service_a.
     which_may_accept_the_EA expects answers [].
 
-scenario case_17 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_17 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     thing_a is a singapore law practice.
@@ -856,7 +883,7 @@ scenario case_17 is, as stated in the case analysis of the encoding at section 3
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_may_accept_the_EA expects answers ["legal_practitioner_a may accept the EA executive_appointment_a"].
 
-scenario case_17_without_fact_2 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_17_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -866,7 +893,7 @@ scenario case_17_without_fact_2 is, as stated in the case analysis of the encodi
     every owner of thing_b is sole prop, partner, or director of thing_a.
     which_may_accept_the_EA expects answers [].
 
-scenario case_17_without_fact_3 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_17_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     thing_a is a singapore law practice.
@@ -876,7 +903,7 @@ scenario case_17_without_fact_3 is, as stated in the case analysis of the encodi
     every owner of thing_b is sole prop, partner, or director of thing_a.
     which_may_accept_the_EA expects answers [].
 
-scenario case_17_without_fact_4 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_17_without_fact_4 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     thing_a is a singapore law practice.
@@ -886,7 +913,7 @@ scenario case_17_without_fact_4 is, as stated in the case analysis of the encodi
     every owner of thing_b is sole prop, partner, or director of thing_a.
     which_may_accept_the_EA expects answers [].
 
-scenario case_17_without_fact_6 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_17_without_fact_6 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     thing_a is a singapore law practice.
@@ -896,7 +923,7 @@ scenario case_17_without_fact_6 is, as stated in the case analysis of the encodi
     every owner of thing_b is sole prop, partner, or director of thing_a.
     which_may_accept_the_EA expects answers [].
 
-scenario case_17_without_fact_7 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_17_without_fact_7 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     thing_a is a singapore law practice.
@@ -906,7 +933,7 @@ scenario case_17_without_fact_7 is, as stated in the case analysis of the encodi
     executive_appointment_a is an executive appointment in thing_b.
     which_may_accept_the_EA expects answers [].
 
-scenario case_18 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_18 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     thing_a is a singapore law practice.
@@ -917,7 +944,7 @@ scenario case_18 is, as stated in the case analysis of the encoding at section 3
     legal_practitioner_a accepts executive_appointment_a as a representative.
     which_may_accept_the_EA expects answers ["legal_practitioner_a may accept the EA executive_appointment_a"].
 
-scenario case_18_without_fact_2 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_18_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -927,7 +954,7 @@ scenario case_18_without_fact_2 is, as stated in the case analysis of the encodi
     legal_practitioner_a accepts executive_appointment_a as a representative.
     which_may_accept_the_EA expects answers [].
 
-scenario case_18_without_fact_3 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_18_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     thing_a is a singapore law practice.
@@ -937,7 +964,7 @@ scenario case_18_without_fact_3 is, as stated in the case analysis of the encodi
     legal_practitioner_a accepts executive_appointment_a as a representative.
     which_may_accept_the_EA expects answers [].
 
-scenario case_18_without_fact_4 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_18_without_fact_4 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     thing_a is a singapore law practice.
@@ -947,7 +974,7 @@ scenario case_18_without_fact_4 is, as stated in the case analysis of the encodi
     legal_practitioner_a accepts executive_appointment_a as a representative.
     which_may_accept_the_EA expects answers [].
 
-scenario case_18_without_fact_6 is, as stated in the case analysis of the encoding at section 34 2:
+scenario case_18_without_fact_6 is, as stated in the case analysis of the encoding at "section 34(2)":
     % a case of the rule of section 34(2) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     thing_a is a singapore law practice.
@@ -957,7 +984,7 @@ scenario case_18_without_fact_6 is, as stated in the case analysis of the encodi
     legal_practitioner_a accepts executive_appointment_a as a representative.
     which_may_accept_the_EA expects answers [].
 
-scenario case_19 is, as stated in the case analysis of the encoding at section 34 6 a:
+scenario case_19 is, as stated in the case analysis of the encoding at "section 34(6)(a)":
     % a case of the rule of section 34(6)(a) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -968,7 +995,7 @@ scenario case_19 is, as stated in the case analysis of the encoding at section 3
     law_practice_b is located in singapore.
     executive_appointment_a is an executive appointment in law practice law_practice_b.
 
-scenario case_19_without_fact_1 is, as stated in the case analysis of the encoding at section 34 6 a:
+scenario case_19_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(6)(a)":
     % a case of the rule of section 34(6)(a) (blawx_cases.pl), answered by Blawx
     executive_appointment_a is an executive appointment.
     law_practice_a is a law practice.
@@ -980,7 +1007,7 @@ scenario case_19_without_fact_1 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_must_not_accept_the_EA expects answers ["jason must not accept the EA ceo_megaCorp", "jason must not accept the EA executive_appointment_a"].
 
-scenario case_19_without_fact_3 is, as stated in the case analysis of the encoding at section 34 6 a:
+scenario case_19_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(6)(a)":
     % a case of the rule of section 34(6)(a) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -990,7 +1017,7 @@ scenario case_19_without_fact_3 is, as stated in the case analysis of the encodi
     law_practice_b is located in singapore.
     executive_appointment_a is an executive appointment in law practice law_practice_b.
 
-scenario case_19_without_fact_4 is, as stated in the case analysis of the encoding at section 34 6 a:
+scenario case_19_without_fact_4 is, as stated in the case analysis of the encoding at "section 34(6)(a)":
     % a case of the rule of section 34(6)(a) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -1000,7 +1027,7 @@ scenario case_19_without_fact_4 is, as stated in the case analysis of the encodi
     law_practice_b is located in singapore.
     executive_appointment_a is an executive appointment in law practice law_practice_b.
 
-scenario case_19_without_fact_5 is, as stated in the case analysis of the encoding at section 34 6 a:
+scenario case_19_without_fact_5 is, as stated in the case analysis of the encoding at "section 34(6)(a)":
     % a case of the rule of section 34(6)(a) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -1010,7 +1037,7 @@ scenario case_19_without_fact_5 is, as stated in the case analysis of the encodi
     law_practice_b is located in singapore.
     executive_appointment_a is an executive appointment in law practice law_practice_b.
 
-scenario case_19_without_fact_7 is, as stated in the case analysis of the encoding at section 34 6 a:
+scenario case_19_without_fact_7 is, as stated in the case analysis of the encoding at "section 34(6)(a)":
     % a case of the rule of section 34(6)(a) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -1020,7 +1047,7 @@ scenario case_19_without_fact_7 is, as stated in the case analysis of the encodi
     law_practice_b is a law practice.
     executive_appointment_a is an executive appointment in law practice law_practice_b.
 
-scenario case_19_without_fact_8 is, as stated in the case analysis of the encoding at section 34 6 a:
+scenario case_19_without_fact_8 is, as stated in the case analysis of the encoding at "section 34(6)(a)":
     % a case of the rule of section 34(6)(a) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -1030,7 +1057,7 @@ scenario case_19_without_fact_8 is, as stated in the case analysis of the encodi
     law_practice_b is a law practice.
     law_practice_b is located in singapore.
 
-scenario case_19_with_sec_34__subsec_2_section is, as stated in the case analysis of the encoding at section 34 6 a:
+scenario case_19_with_sec_34__subsec_2_section is, as stated in the case analysis of the encoding at "section 34(6)(a)":
     % a case of the rule of section 34(6)(a) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -1046,7 +1073,7 @@ scenario case_19_with_sec_34__subsec_2_section is, as stated in the case analysi
     executive_appointment_a is an executive appointment in thing_b.
     every owner of thing_b is sole prop, partner, or director of thing_a.
 
-scenario case_20_without_fact_1 is, as stated in the case analysis of the encoding at section 34 6 b:
+scenario case_20_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(6)(b)":
     % a case of the rule of section 34(6)(b) (blawx_cases.pl), answered by Blawx
     executive_appointment_a is an executive appointment.
     business_entity_a is a business entity.
@@ -1054,7 +1081,7 @@ scenario case_20_without_fact_1 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_must_not_accept_the_EA expects answers ["jason must not accept the EA ceo_megaCorp", "jason must not accept the EA executive_appointment_a"].
 
-scenario case_20_without_fact_2 is, as stated in the case analysis of the encoding at section 34 6 b:
+scenario case_20_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(6)(b)":
     % a case of the rule of section 34(6)(b) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     business_entity_a is a business entity.
@@ -1062,13 +1089,13 @@ scenario case_20_without_fact_2 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_must_not_accept_the_EA expects answers [].
 
-scenario case_20_without_fact_4 is, as stated in the case analysis of the encoding at section 34 6 b:
+scenario case_20_without_fact_4 is, as stated in the case analysis of the encoding at "section 34(6)(b)":
     % a case of the rule of section 34(6)(b) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
     business_entity_a is a business entity.
 
-scenario case_20_with_sec_34__subsec_2_section is, as stated in the case analysis of the encoding at section 34 6 b:
+scenario case_20_with_sec_34__subsec_2_section is, as stated in the case analysis of the encoding at "section 34(6)(b)":
     % a case of the rule of section 34(6)(b) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -1080,7 +1107,7 @@ scenario case_20_with_sec_34__subsec_2_section is, as stated in the case analysi
     executive_appointment_a is an executive appointment in thing_b.
     every owner of thing_b is sole prop, partner, or director of thing_a.
 
-scenario case_20_with_sec_34__subsec_2_section is, as stated in the case analysis of the encoding at section 34 6 b:
+scenario case_20_with_sec_34__subsec_2_section is, as stated in the case analysis of the encoding at "section 34(6)(b)":
     % a case of the rule of section 34(6)(b) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     executive_appointment_a is an executive appointment.
@@ -1092,7 +1119,7 @@ scenario case_20_with_sec_34__subsec_2_section is, as stated in the case analysi
     executive_appointment_a is an executive appointment in thing_b.
     legal_practitioner_a accepts executive_appointment_a as a representative.
 
-scenario case_21 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_21 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     position_a entitles the holder to executive authority.
@@ -1101,7 +1128,7 @@ scenario case_21 is, as stated in the case analysis of the encoding at section 3
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment", "position_a is an executive appointment"].
 
-scenario case_21_without_fact_1 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_21_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a entitles the holder to executive authority.
     business_a is a business.
@@ -1109,7 +1136,7 @@ scenario case_21_without_fact_1 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment"].
 
-scenario case_21_without_fact_2 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_21_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     business_a is a business.
@@ -1117,7 +1144,7 @@ scenario case_21_without_fact_2 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment"].
 
-scenario case_21_without_fact_4 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_21_without_fact_4 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     position_a entitles the holder to executive authority.
@@ -1125,7 +1152,7 @@ scenario case_21_without_fact_4 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment", "position_a is an executive appointment"].
 
-scenario case_22 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_22 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     position_a entitles the holder to executive authority.
@@ -1134,7 +1161,7 @@ scenario case_22 is, as stated in the case analysis of the encoding at section 3
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["position_a is an executive appointment", "ceo_megaCorp is an executive appointment"].
 
-scenario case_22_without_fact_1 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_22_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a entitles the holder to executive authority.
     business_entity_a is a business entity.
@@ -1142,7 +1169,7 @@ scenario case_22_without_fact_1 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment"].
 
-scenario case_22_without_fact_3 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_22_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     position_a entitles the holder to executive authority.
@@ -1150,7 +1177,7 @@ scenario case_22_without_fact_3 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment", "position_a is an executive appointment"].
 
-scenario case_22_without_fact_4 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_22_without_fact_4 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     position_a entitles the holder to executive authority.
@@ -1158,7 +1185,7 @@ scenario case_22_without_fact_4 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment", "position_a is an executive appointment"].
 
-scenario case_23 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_23 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     position_a entitles the holder to executive authority.
@@ -1167,7 +1194,7 @@ scenario case_23 is, as stated in the case analysis of the encoding at section 3
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["position_a is an executive appointment", "ceo_megaCorp is an executive appointment"].
 
-scenario case_23_without_fact_2 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_23_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     law_practice_a is a law practice.
@@ -1175,7 +1202,7 @@ scenario case_23_without_fact_2 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment"].
 
-scenario case_23_without_fact_3 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_23_without_fact_3 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     position_a entitles the holder to executive authority.
@@ -1183,7 +1210,7 @@ scenario case_23_without_fact_3 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment", "position_a is an executive appointment"].
 
-scenario case_23_without_fact_4 is, as stated in the case analysis of the encoding at section 34 9 c:
+scenario case_23_without_fact_4 is, as stated in the case analysis of the encoding at "section 34(9)(c)":
     % a case of the rule of section 34(9)(c) (blawx_cases.pl), answered by Blawx
     position_a is a category name.
     position_a entitles the holder to executive authority.
@@ -1191,74 +1218,74 @@ scenario case_23_without_fact_4 is, as stated in the case analysis of the encodi
     % pending — Blawx's answer here needs it to assume a fact the case does not state (the Act declares #abducible), which LE reports as an unknown:
     % which_is_an_executive_appointment expects answers ["ceo_megaCorp is an executive appointment", "position_a is an executive appointment"].
 
-scenario case_25 is, as stated in the case analysis of the encoding at section 34 9 a:
+scenario case_25 is, as stated in the case analysis of the encoding at "section 34(9)(a)":
     % a case of the rule of section 34(9)(a) (blawx_cases.pl), answered by Blawx
     thing_a is a calling.
     which_is_a_business expects answers ["thing_a is a business", "widget_sales is a business"].
 
-scenario case_26 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_26 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     law_practice_a is a law practice.
     law_practice_a is located in singapore.
     which_is_a_singapore_law_practice expects answers ["law_practice_a is a singapore law practice", "abc_llp is a singapore law practice"].
 
-scenario case_26_without_fact_1 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_26_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     law_practice_a is located in singapore.
     which_is_a_singapore_law_practice expects answers ["abc_llp is a singapore law practice"].
 
-scenario case_27 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_27 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     thing_a is a company.
     which_is_an_entity expects answers ["abc_llp is an entity", "jason is an entity", "megaCorp is an entity", "thing_a is an entity"].
 
-scenario case_28 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_28 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     thing_a is a corporation.
     which_is_an_entity expects answers ["abc_llp is an entity", "jason is an entity", "thing_a is an entity", "megaCorp is an entity"].
 
-scenario case_29 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_29 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     thing_a is a partnership.
     which_is_an_entity expects answers ["abc_llp is an entity", "jason is an entity", "thing_a is an entity", "megaCorp is an entity"].
 
-scenario case_31 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_31 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     thing_a is a sole proprietorship.
     which_is_an_entity expects answers ["abc_llp is an entity", "jason is an entity", "thing_a is an entity", "megaCorp is an entity"].
 
-scenario case_32 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_32 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     thing_a is a business trust.
     which_is_an_entity expects answers ["abc_llp is an entity", "jason is an entity", "thing_a is an entity", "megaCorp is an entity"].
 
-scenario case_33 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_33 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     thing_a is a joint law venture.
     which_is_an_entity expects answers ["abc_llp is an entity", "jason is an entity", "thing_a is an entity", "megaCorp is an entity"].
 
-scenario case_35 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_35 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     legal_practitioner_a is a legal practitioner.
     which_is_an_entity expects answers ["abc_llp is an entity", "legal_practitioner_a is an entity", "jason is an entity", "megaCorp is an entity"].
 
-scenario case_37 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_37 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     thing_a is a singapore law practice.
     which_is_an_entity expects answers ["abc_llp is an entity", "thing_a is an entity", "jason is an entity", "megaCorp is an entity"].
 
-scenario case_38 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_38 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     law_practice_a is a law practice.
     which_is_an_entity expects answers ["law_practice_a is an entity", "abc_llp is an entity", "jason is an entity", "megaCorp is an entity"].
 
-scenario case_39_without_fact_1 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_39_without_fact_1 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     business_a is a business.
     entity_a carries on business_a.
     which_is_a_business_entity expects answers ["megaCorp is a business entity"].
 
-scenario case_39_without_fact_2 is, as stated in the case analysis of the encoding at section 34 9 b:
+scenario case_39_without_fact_2 is, as stated in the case analysis of the encoding at "section 34(9)(b)":
     % a case of the rule of section 34(9)(b) (blawx_cases.pl), answered by Blawx
     entity_a is an entity.
     entity_a carries on business_a.

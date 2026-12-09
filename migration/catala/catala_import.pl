@@ -60,7 +60,8 @@ import_catala(Input, OutDir0, imported(LEFile, Notes)) :-
         Subj = 'the case'
     ),
     with_upload([Id-ModFile], [], module_migration(Id, [header(Header), language(Lang), subject(none), judgment_subject(Subj),
-                                                 source('Catala'), translator('LE2 migration/catala'), licence(none)], Migration)),
+                                                 source('Catala'), translator('LE2 migration/catala'), licence(none),
+                                                 functions(auto)], Migration)),
     copy_originals(Dir, Files, ModFile, OutDir),
     write_migration(Migration, OutDir, Name, report(LEFile, Issues, counts(En, A, R), Fid)),
     include([issue(S, _, _)]>>(S == error), Issues, Errs), length(Errs, NE),

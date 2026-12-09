@@ -63,8 +63,7 @@ rule premium_rate with provenance "Issue/Transaction.xml" at MathVariable Premiu
 the premium rate of an activity is a number N if
     the issue age of the activity is a second number
     and the insured gender of the policy before the activity is a value
-    and the insured tobacco of the policy before the activity is a second value
-    and the term premium rate for issue age the second number and gender the value and tobacco the second value is N under table term_premium
+    and the term premium rate for issue age the second number and gender the value and tobacco the insured tobacco of the policy before the activity is N under table term_premium
     otherwise the activity is an issue
     and N = 0.
 
@@ -103,29 +102,24 @@ an activity fails the check "I002" if
     the face amount of the activity < 50000.
 
 rule copy_issue_date with provenance "Issue/CopyToPolicyFields.xml" at Field IssueDate:
-the issue date of the policy after an activity is a value if
-    the effective date of the activity is the value
-    and it is not the case that the activity fails the check a code.
+the issue date of the policy after an activity is the effective date of the activity if
+    it is not the case that the activity fails the check a code.
 
 rule copy_paid_to_date with provenance "Issue/CopyToPolicyFields.xml" at Field PaidToDate:
-the paid to date of the policy after an activity is a value if
-    the effective date of the activity is the value
-    and it is not the case that the activity fails the check a code.
+the paid to date of the policy after an activity is the effective date of the activity if
+    it is not the case that the activity fails the check a code.
 
 rule copy_face_amount with provenance "Issue/CopyToPolicyFields.xml" at Field FaceAmount:
-the face amount of the policy after an activity is a value if
-    the face amount of the activity is the value
-    and it is not the case that the activity fails the check a code.
+the face amount of the policy after an activity is the face amount of the activity if
+    it is not the case that the activity fails the check a code.
 
 rule copy_billing_mode with provenance "Issue/CopyToPolicyFields.xml" at Field BillingMode:
-the billing mode of the policy after an activity is a value if
-    the billing mode of the activity is the value
-    and it is not the case that the activity fails the check a code.
+the billing mode of the policy after an activity is the billing mode of the activity if
+    it is not the case that the activity fails the check a code.
 
 rule copy_modal_premium with provenance "Issue/CopyToPolicyFields.xml" at Field ModalPremium:
-the modal premium of the policy after an activity is a value if
-    the modal premium of the activity is the value
-    and it is not the case that the activity fails the check a code.
+the modal premium of the policy after an activity is the modal premium of the activity if
+    it is not the case that the activity fails the check a code.
 
 rule copy_policy_status with provenance "Issue/CopyToPolicyFields.xml" at Field PolicyStatus:
 the policy status of the policy after an activity is Active if

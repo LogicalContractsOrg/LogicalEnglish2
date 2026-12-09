@@ -54,6 +54,7 @@ lib_template(text, template(rs_lib_join, "the joining of *a list* is *a text*", 
 use_rs_lib(L) :- ( rs_lib_used(L) -> true ; assertz(rs_lib_used(L)) ).
 
 :- use_module(library(lists)).
+:- use_module(library(pcre)).
 :- use_module(library(apply)).
 :- use_module(library(yaml)).
 :- use_module(library(pairs)).
@@ -109,7 +110,8 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     ;   format(string(C1), "~w~nRuleSpec module ~w (Axiom Foundation, rulespec-us, CC-BY-4.0), with the ~w module(s) it imports.~nTranslated by LE2 migration/rulespec.",
                [Title, Id, Nm1])
     ),
-    ( Lang == en -> Header00 = [kb(KB), comment(C1)] ; Header00 = [kb(KB), comment(C1), language(Lang)] ),
+    ( Lang == en -> Header000 = [kb(KB), comment(C1)] ; Header000 = [kb(KB), comment(C1), language(Lang)] ),
+    ( option(functions(auto), Options) -> append(Header000, [functions(auto)], Header00) ; Header00 = Header000 ),
     %  the rules first: they say which period relations the formulas ask for,
     %  and the templates must declare those (Phase 3b′, item 1)
     maplist(module_items(Options), Modules, MItemss), append(MItemss, MItems),
@@ -995,6 +997,7 @@ module_items(_Options, module(Id, D), Items) :-
     title(Id, D, T),
     (   atom_string(Id, T) -> format(string(C), "~w", [Id]) ; format(string(C), "~w — ~w", [T, Id]) ),
     rules_of(D, Rs),
+    b_setval(rs_module, Id),
     findall(I, ( member(R, Rs), rule_name(R, N), sym(N, _, info(Id, _, _, _)), rule_items(N, R, Is), member(I, Is) ), Is0),
     module_documents(Id, Rs, Docs),
     (   Is0 == [] -> Items = [] ; append([blank, comment(C)|Docs], Is0, Items) ).
@@ -1009,8 +1012,9 @@ module_documents(Id, Rs, Docs) :-
     findall(Doc-DP, ( member(R, Rs), provenance(R, P), member(as_stated_in(Doc), P),
                       ( get_dict(source_document, R, SD) -> atom_string(DP, SD) ; DP = Path ) ), Docs0),
     list_to_set(Docs0, Docs1),
-    findall(document(Doc, [text(DP)]),
-            ( member(Doc-DP, Docs1), \+ nb_current_doc(Doc), assert_doc(Doc) ), Docs).
+    findall(document(Doc, Opts),
+            ( member(Doc-DP, Docs1), \+ nb_current_doc(Doc), assert_doc(Doc),
+              ( statute_address(Doc, U) -> Opts = [url(U), text(DP)] ; Opts = [text(DP)] ) ), Docs).
 
 :- dynamic doc_written/1.
 nb_current_doc(Doc) :- doc_written(Doc).
@@ -1162,11 +1166,63 @@ provenance(R, P) :-
         (   sub_string(S, B, _, _, "\"")
         ->  sub_string(S, 0, B, _, Cit0), split_string(Cit0, "", " ,", [Cit]),
             sub_string(S, B, _, 0, Q0), split_string(Q0, "", "\" ", [Q]),
-            ( Cit == "" -> P = [confer(Q)] ; P = [confer(Q), as_stated_in(Cit)] )
-        ;   split_string(S, "", " ", [Cit]), P = [as_stated_in(Cit)]
+            ( Cit == "" -> P0 = [confer(Q)] ; cited(Cit, CP), append(CP, [confer(Q)], P0) )
+        ;   split_string(S, "", " ", [Cit]), cited(Cit, P0)
+        ),
+        %  the statute's own words, which the source keeps as the proof of a
+        %  rule (metadata.proof.atoms[].source.excerpt): 435 of them in the
+        %  sources, 6 in the twins until December 2026
+        (   \+ memberchk(confer(_), P0), rule_excerpt(R, X)
+        ->  append(P0, [confer(X)], P)
+        ;   P = P0
         )
     ;   P = []
     ).
+
+%   A citation of the US Code within the provision of the module being
+%   translated: the provision is the document, and the rest of the citation
+%   its locator — in module us:statutes/26/32, "26 USC 32(a)(1)" is 26 USC 32
+%   at (a)(1) — so that the rules of one module cite one document, whose text
+%   is the module's file and holds their quotations. Any other citation is
+%   its own document, as before.
+cited(Cit, P) :-
+    nb_current(rs_module, Id), Id \== [],
+    module_provision(Id, MDoc),
+    string_concat(MDoc, Rest0, Cit), !,
+    normalize_space(string(Rest), Rest0),
+    (   Rest == "" -> P = [as_stated_in(MDoc)]
+    ;   ( sub_string(Rest, 0, 1, _, "(") ; sub_string(Rest, 0, 1, _, " ") )
+    ->  P = [as_stated_in(MDoc), at(Rest)]
+    ;   P = [as_stated_in(Cit)]                 % "26 USC 321" is not in 26 USC 32
+    ).
+cited(Cit, [as_stated_in(Cit)]).
+
+%   us:statutes/26/32/c/2 is "26 USC 32(c)(2)".
+module_provision(Id, Doc) :-
+    atomic_list_concat(['us:statutes', T, S|Subs], '/', Id),
+    maplist([X, Y]>>format(atom(Y), '(~w)', [X]), Subs, Ps),
+    atomic_list_concat(Ps, PT),
+    format(string(Doc), "~w USC ~w~w", [T, S, PT]).
+
+%   The first excerpt of a rule's proof.
+rule_excerpt(R, X) :-
+    get_dict(metadata, R, Md), is_dict(Md),
+    get_dict(proof, Md, Pf), is_dict(Pf),
+    get_dict(atoms, Pf, As), is_list(As),
+    member(A, As), is_dict(A),
+    get_dict(source, A, Src), is_dict(Src),
+    get_dict(excerpt, Src, X0), X0 \== null, !,
+    format(string(X1), "~w", [X0]),
+    %  typographic apostrophes as the statute's text in sources/ has them
+    normalize_space(string(X), X1), X \== "".
+
+%   The public address of a section of the US Code or of the CFR.
+statute_address(Doc, Url) :-
+    re_matchsub("^(?<t>\\d+) (?:USC|U\\.S\\.C\\.) (?<s>[0-9A-Za-z\\-]+)(\\(.*)?$", Doc, M, []), !,
+    format(string(Url), "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title~w-section~w", [M.t, M.s]).
+statute_address(Doc, Url) :-
+    re_matchsub("^(?<t>\\d+) (?:CFR|C\\.F\\.R\\.) (?<s>[0-9A-Za-z.\\-]+)(\\(.*)?$", Doc, M, []), !,
+    format(string(Url), "https://www.ecfr.gov/current/title-~w/section-~w", [M.t, M.s]).
 
 %   A table with dated versions: one fact per row and version, with the
 %   version's dates, and one rule reading the row in force on the

@@ -30,7 +30,8 @@ the text of the Net Thirty Act is at "sources/net30.md".
 the text of the Blawx project is at "sources/net30.yaml".
 
 % The Act, section by section.
-rule section_1 with provenance the Net Thirty Act at section 1:
+rule section_1 with provenance the Net Thirty Act at section 1,
+        confer "The payment due date of an invoice is 30 days after the date the invoice is issued.":
 the payment due date of an invoice is a time T if
     the invoice is an invoice
     and the invoice date of the invoice is a time N

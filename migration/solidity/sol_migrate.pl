@@ -431,8 +431,12 @@ twin_full_ir(Name, program(H, Items), Ledger) :-
     ).
 
 twin_text(Name, Text, Ledger) :-
-    twin_ir(Name, IR, Ledger),
-    le_write(IR, Text, Issues),
+    twin_ir(Name, program(H0, Items), Ledger),
+    %  the disclaimer every twin carries (le_migration, §9 of
+    %  docs/dev/migration.md): this translator writes its own text, and a
+    %  rebuild lost it (December 2026)
+    le_migration:with_disclaimer(H0, H),
+    le_write(program(H, Items), Text, Issues),
     forall(member(issue(error, C, M), Issues), print_message(error, format("~w: ~w", [C, M]))).
 
 %!  observation_lines(+IR, +Observations, -Lines) is det.

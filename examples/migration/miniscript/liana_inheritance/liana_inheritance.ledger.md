@@ -2,7 +2,7 @@
 
 Source: A Liana inheritance wallet: the wallet manager, or two of the family after a year, or a third party after fifteen months — https://github.com/wizardsardine/liana#about
 Translator: LE2 migration/miniscript (ms_twin.pl)
-Date: 2026-09-16
+Date: 2026-12-09
 
 ## Summary
 

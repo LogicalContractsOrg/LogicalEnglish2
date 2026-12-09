@@ -39,6 +39,14 @@ the functions are:
     the steps of *a required steps notice* is *a list*.
     the deadline of *a required steps notice* is *a number*.
     the modifications of *an appeal partially allowed* is *a text*.
+    the practicable days for *a timing* is *a number*.
+    the to calendar days for *a business days* is *a number*.
+    the ten business days is *a number*.
+    the original decision takes effect is *a value*.
+    the decision has no effect is *a value*.
+    the licence suspended is *a value*.
+    the licence revoked is *a value*.
+    the appeal procedure is *a value*.
 
 the templates are:
     *an actor* is a charity actor.
@@ -52,14 +60,6 @@ the templates are:
     *an action* is a pay with late fee.
     *a court decision* is a varied.
     *an appeal outcome* is an appeal partially allowed.
-    the practicable days for *a timing* is *a number*.
-    the to calendar days for *a business days* is *a number*.
-    the ten business days is *a number*.
-    the original decision takes effect is *a value*.
-    the decision has no effect is *a value*.
-    the licence suspended is *a value*.
-    the licence revoked is *a value*.
-    the appeal procedure is *a value*.
 
 the knowledge base module_a2_cross_cutting_examples includes:
 
@@ -78,8 +78,7 @@ the practicable days for a timing is a number if
 the to calendar days for a business days B is a number N if
     N = B * 7 / 5.
 
-the ten business days is a number if
-    the to calendar days for 10 is the number.
+the ten business days is the to calendar days for 10.
 
 % RESIDUE r1 BEGIN: original decision takes effect
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically

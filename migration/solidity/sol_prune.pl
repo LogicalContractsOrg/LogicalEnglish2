@@ -113,6 +113,7 @@ clp_op('==', =:=).
 %!  expr(+Value, -ClpExpr, +Map0, -Map) is semidet.
 expr(c(N), N, M, M) :- integer(N), !.
 expr(c(const(_, V)), V, M, M) :- integer(V), !.
+expr(c(largest_number), V, M, M) :- !, V is 2^256 - 1.
 expr(N, N, M, M) :- integer(N), !.
 expr(max(Bits), Max, M, M) :- integer(Bits), !, Max is 2^Bits - 1.
 expr(bin(Op, A, B), E, M0, M) :-

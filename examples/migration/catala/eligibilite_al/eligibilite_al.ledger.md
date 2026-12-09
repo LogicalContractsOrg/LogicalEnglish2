@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/eligibilite_al.yaml
 Translator: LE2 migration/catala
-Date: 2026-10-10
+Date: 2026-12-09
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary

@@ -2,7 +2,7 @@
 
 Source: New Bird Act — sources/bird.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-09-23
+Date: 2026-12-09
 Source licence: Blawx: MIT
 
 ## Summary
@@ -36,11 +36,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | according_to(sec_2_section, flies, ...) :- ... | rule | encoded | a defeasible rule: guarded by the failure of its defeaters under their sections | section_2 |  |
 | according_to(sec_3_section, -flies, ...) :- ... | rule | encoded | a defeasible rule: guarded by the failure of its defeaters under their sections | section_3 |  |
 | according_to(sec_4_section, flies, ...) :- ... | rule | encoded | a rule of the section, citing it | section_4 |  |
-| blawx_applies(sec_5_section,_338956) :- ... | rule | encoded | a rule of the section, citing it | section_5 |  |
+| blawx_applies(sec_5_section,_84746) :- ... | rule | encoded | a rule of the section, citing it | section_5 |  |
 | according_to(sec_5_section, flies, ...) :- ... | rule | encoded | a rule of the section, citing it | section_5_2 |  |
 | penguin(pingu) | fact | encoded | a fact of the section, citing it | penguin(pingu) |  |
 | holds(sec_5__span_pingu_section,-blawx_applies,sec_5_section,pingu) | fact | encoded | a conclusion stated by a section -> a fact under that section | holds(sec_5__span_pingu_section,-blawx_applies,sec_5_section,pingu) |  |
-| 0 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them0 |
+| 0 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them |
 | 54 #pred annotations | natural language | encoded | the wording of each template; the holds / according_to / defeated forms are the rules themselves | the templates |  |
 | blawxtest is_pingu_a_bird | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | is_pingu_a_bird |  |
 | blawxtest pingu_cant_fly | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | pingu_cant_fly | Blawx proves `not <the query>`: the twin's query expects no answer |

@@ -2,7 +2,7 @@
 
 Source: Beard Tax Act — sources/beard_tax.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-09-15
+Date: 2026-12-09
 Source licence: Blawx: MIT
 
 ## Summary
@@ -35,7 +35,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | according_to(sec_1__para_a_section, qualifies_s1a, ...) :- ... | rule | encoded | a rule of the section, citing it | section_1_a |  |
 | according_to(sec_1__para_a_section, qualifies_s1a, ...) :- ... | rule | encoded | a rule of the section, citing it | section_1_a_2 |  |
 | according_to(sec_1__para_b_section, qualifies_s1b, ...) :- ... | rule | encoded | a rule of the section, citing it | section_1_b |  |
-| 80 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them0 |
+| 80 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them |
 | 152 #pred annotations | natural language | encoded | the wording of each template; the holds / according_to / defeated forms are the rules themselves | the templates |  |
 | blawxtest are_they_bearded | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | are_they_bearded |  |
 | 12 cases generated from the rules | generated cases | encoded | each rule met by facts, each near miss, each defeat: Blawx's answers as the expectations | the case_ scenarios | not Blawx's tests: written by blawx_cases.pl from the encoding; the answers are Blawx's own |

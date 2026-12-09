@@ -39,7 +39,9 @@ build_twin(Id, Report) :-
     make_directory_path(Dir),
     copy_sources(Id, Dir),
     oracle_run(Id, Run),
-    module_migration(Id, [oracle_runs(Run)], Migration),
+    %  values written the short way (MigrationsRenewalPlan §8, wave A):
+    %  le_writer's functions(auto), checked against the source tests
+    module_migration(Id, [oracle_runs(Run), functions(auto)], Migration),
     module_twin_name(Id, Name),
     write_migration(Migration, Dir, Name, Report).
 

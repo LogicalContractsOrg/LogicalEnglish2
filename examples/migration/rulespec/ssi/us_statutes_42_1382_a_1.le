@@ -12,10 +12,9 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
     the aged age threshold years is *a number*.
-    *a person* is aged blind or disabled individual.
     the resource limit amount for paragraph 1 B i and paragraph 2 B is *an amount*.
     the resource limit amount for paragraph 1 B ii is *an amount*.
     the couple or living with spouse resource limit of *a person* is *an amount*.
@@ -31,8 +30,21 @@ the templates are:
     the amount determined under section 1382f for section 1382 b 2 of *a statutory dollar amount* is *an amount*.
     the individual annual income base limit is *an amount*.
     the applicable individual annual income limit of *a person* is *an amount*.
-    *a person* is eligible individual.
     the individual age years of *a person* is *a number*; scenario element.
+    the unrounded dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
+    the dollar amount in effect for month of *a statutory dollar amount* is *a number*; scenario element.
+    the subchapter ii benefit increase percentage for month of *a statutory dollar amount* is *a number*; scenario element.
+    the cpi basis subchapter ii increase percentage for month of *a statutory dollar amount* is *a number*; scenario element.
+    the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
+    the section 1382 b 1 dollar amount in effect for month of *a statutory dollar amount* is *a number*; scenario element.
+    the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
+    the section 1382 b 2 dollar amount in effect for month of *a statutory dollar amount* is *a number*; scenario element.
+    the annual income other than excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
+    the resources other than excluded pursuant to section 1382b_a of *a person* is *an amount*; scenario element.
+
+the templates are:
+    *a person* is aged blind or disabled individual.
+    *a person* is eligible individual.
     *a person* is blind as determined under paragraph 2; scenario element.
     *a person* is disabled as determined under paragraph 3; scenario element.
     *a person* is resident of united states; scenario element.
@@ -42,35 +54,24 @@ the templates are:
     *a person* is alien lawfully present due to section 1182 d 5 application; scenario element.
     *a person* is child citizen of united states; scenario element.
     *a person* is living with parent member of armed forces assigned to permanent duty ashore outside united states; scenario element.
-    the unrounded dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
-    the dollar amount in effect for month of *a statutory dollar amount* is *a number*; scenario element.
     the subchapter ii increase of *a statutory dollar amount* was determined on wage increase percentage; scenario element.
-    the subchapter ii benefit increase percentage for month of *a statutory dollar amount* is *a number*; scenario element.
-    the cpi basis subchapter ii increase percentage for month of *a statutory dollar amount* is *a number*; scenario element.
-    the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
-    the section 1382 b 1 dollar amount in effect for month of *a statutory dollar amount* is *a number*; scenario element.
-    the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
-    the section 1382 b 2 dollar amount in effect for month of *a statutory dollar amount* is *a number*; scenario element.
     the individual of *a person* has eligible spouse; scenario element.
-    the annual income other than excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
     the individual of *a person* has spouse with whom living; scenario element.
-    the resources other than excluded pursuant to section 1382b_a of *a person* is *an amount*; scenario element.
 
 the knowledge base us_statutes_42_1382_a_1 includes:
 
 
 % 42 U.S.C. 1382c(a)(1) — us:statutes/42/1382c/a/1
-the text of "42 USC 1382c(a)(1)(A)" is at "sources/us/statutes/42/1382c/a/1.yaml".
-
+"42 USC 1382c(a)(1)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382c".
 the text of "42 USC 1382c(a)(1)" is at "sources/us/statutes/42/1382c/a/1.yaml".
 
-the aged age threshold years is 65, as stated in "42 USC 1382c(a)(1)(A)".
+the aged age threshold years is 65, as stated in "42 USC 1382c(a)(1)" at "(A)", confer "65 years of age or older".
 
-rule aged_blind_or_disabled_individual with provenance "42 USC 1382c(a)(1)":
+rule aged_blind_or_disabled_individual with provenance "42 USC 1382c(a)(1)",
+        confer "is blind (as determined under paragraph (2)), or is disabled (as determined under paragraph (3))":
 a person is aged blind or disabled individual if
     the individual age years of the person is a number N
-        and the aged age threshold years is a number M
-        and N >= M
+        and N >= the aged age threshold years
         or the person is blind as determined under paragraph 2
         or the person is disabled as determined under paragraph 3
     and the person is resident of united states
@@ -83,195 +84,171 @@ a person is aged blind or disabled individual if
 
 
 % 42 U.S.C. 1382(a)(3) — us:statutes/42/1382/a/3
-the text of "42 USC 1382(a)(3)(A)" is at "sources/us/statutes/42/1382/a/3.yaml".
+"42 USC 1382(a)(3)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382".
+the text of "42 USC 1382(a)(3)" is at "sources/us/statutes/42/1382/a/3.yaml".
 
-the text of "42 USC 1382(a)(3)(B)" is at "sources/us/statutes/42/1382/a/3.yaml".
-
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2250 if
-    the calculation date is a date D
-    and 1974-01-01 <= D
-    and D < 1985-01-01.
+    1974-01-01 <= the calculation date
+    and the calculation date < 1985-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2400 if
-    the calculation date is a date D
-    and 1985-01-01 <= D
-    and D < 1986-01-01.
+    1985-01-01 <= the calculation date
+    and the calculation date < 1986-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2550 if
-    the calculation date is a date D
-    and 1986-01-01 <= D
-    and D < 1987-01-01.
+    1986-01-01 <= the calculation date
+    and the calculation date < 1987-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2700 if
-    the calculation date is a date D
-    and 1987-01-01 <= D
-    and D < 1988-01-01.
+    1987-01-01 <= the calculation date
+    and the calculation date < 1988-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2850 if
-    the calculation date is a date D
-    and 1988-01-01 <= D
-    and D < 1989-01-01.
+    1988-01-01 <= the calculation date
+    and the calculation date < 1989-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 3000 if
-    the calculation date is a date D
-    and 1989-01-01 <= D.
+    1989-01-01 <= the calculation date.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1500 if
-    the calculation date is a date D
-    and 1974-01-01 <= D
-    and D < 1985-01-01.
+    1974-01-01 <= the calculation date
+    and the calculation date < 1985-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1600 if
-    the calculation date is a date D
-    and 1985-01-01 <= D
-    and D < 1986-01-01.
+    1985-01-01 <= the calculation date
+    and the calculation date < 1986-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1700 if
-    the calculation date is a date D
-    and 1986-01-01 <= D
-    and D < 1987-01-01.
+    1986-01-01 <= the calculation date
+    and the calculation date < 1987-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1800 if
-    the calculation date is a date D
-    and 1987-01-01 <= D
-    and D < 1988-01-01.
+    1987-01-01 <= the calculation date
+    and the calculation date < 1988-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1900 if
-    the calculation date is a date D
-    and 1988-01-01 <= D
-    and D < 1989-01-01.
+    1988-01-01 <= the calculation date
+    and the calculation date < 1989-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 2000 if
-    the calculation date is a date D
-    and 1989-01-01 <= D.
+    1989-01-01 <= the calculation date.
 
-rule couple_or_living_with_spouse_resource_limit with provenance "42 USC 1382(a)(3)(A)":
-the couple or living with spouse resource limit of a person is an amount if
-    the person is a person
-    and the resource limit amount for paragraph 1 B i and paragraph 2 B is the amount.
+rule couple_or_living_with_spouse_resource_limit with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "The dollar amount referred to in clause (i) of paragraph (1)(B), and in paragraph (2)(B)":
+the couple or living with spouse resource limit of a person is the resource limit amount for paragraph 1 B i and paragraph 2 B if
+    the person is a person.
 
-rule individual_no_spouse_resource_limit with provenance "42 USC 1382(a)(3)(B)":
-the individual no spouse resource limit of a person is an amount if
-    the person is a person
-    and the resource limit amount for paragraph 1 B ii is the amount.
+rule individual_no_spouse_resource_limit with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "The dollar amount referred to in clause (ii) of paragraph (1)(B)":
+the individual no spouse resource limit of a person is the resource limit amount for paragraph 1 B ii if
+    the person is a person.
 
 
 % 42 U.S.C. 1382f(a) — us:statutes/42/1382f/a
-the text of "42 USC 1382f(a)(2)" is at "sources/us/statutes/42/1382f/a.yaml".
+"42 USC 1382f(a)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382f".
+the text of "42 USC 1382f(a)" is at "sources/us/statutes/42/1382f/a.yaml".
 
-the text of "42 USC 1382f(a)(1)" is at "sources/us/statutes/42/1382f/a.yaml".
+the annual rounding multiple is 12, as stated in "42 USC 1382f(a)" at "(2)", confer "multiple of $12".
 
-the text of "42 USC 1382f(a)(1)-(2)" is at "sources/us/statutes/42/1382f/a.yaml".
-
-the annual rounding multiple is 12, as stated in "42 USC 1382f(a)(2)".
-
-rule prior_rounding_carryover_increase with provenance "42 USC 1382f(a)(1)":
+rule prior_rounding_carryover_increase with provenance "42 USC 1382f(a)" at "(1)",
+        confer "the amount which would have been in effect for such month ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase of a statutory dollar amount is an amount N if
-    the unrounded dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount is a number M
-    and the dollar amount in effect for month of the statutory dollar amount is a number K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    a number M = the unrounded dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the dollar amount in effect for month of the statutory dollar amount
+    and the maximum of 0 and M is N.
 
-rule amount_after_paragraph_1_increase with provenance "42 USC 1382f(a)(1)":
+rule amount_after_paragraph_1_increase with provenance "42 USC 1382f(a)" at "(1)",
+        confer "shall be increased by the amount (if any)":
 the amount after paragraph 1 increase of a statutory dollar amount is an amount N if
-    the dollar amount in effect for month of the statutory dollar amount is a number M
-    and the prior rounding carryover increase of the statutory dollar amount is an amount K
-    and N = M + K.
+    N = the dollar amount in effect for month of the statutory dollar amount + the prior rounding carryover increase of the statutory dollar amount.
 
-rule subsection_a_applicable_increase_percentage with provenance "42 USC 1382f(a)(2)":
+rule subsection_a_applicable_increase_percentage with provenance "42 USC 1382f(a)" at "(2)",
+        confer "the same percentage ... or, if greater ... the percentage ... on the basis of the CPI increase percentage":
 the subsection_a applicable increase percentage of a statutory dollar amount is a rate R if
     the subchapter ii increase of the statutory dollar amount was determined on wage increase percentage
     and the subchapter ii benefit increase percentage for month of the statutory dollar amount is a number N
-    and the cpi basis subchapter ii increase percentage for month of the statutory dollar amount is a number M
-    and the maximum of N and M is R
+    and the maximum of N and the cpi basis subchapter ii increase percentage for month of the statutory dollar amount is R
     otherwise the subchapter ii benefit increase percentage for month of the statutory dollar amount is R.
 
-rule amount_after_subsection_a_increase with provenance "42 USC 1382f(a)(2)":
+rule amount_after_subsection_a_increase with provenance "42 USC 1382f(a)" at "(2)",
+        confer "shall be further increased ... and rounded ... to the next lower multiple of $12":
 the amount after subsection_a increase of a statutory dollar amount is an amount N if
-    the amount after paragraph 1 increase of the statutory dollar amount is an amount M
-    and the subsection_a applicable increase percentage of the statutory dollar amount is a rate R
-    and the annual rounding multiple is an amount K
-    and N = floor(M * (1 + R) / K) * K.
+    N = floor(the amount after paragraph 1 increase of the statutory dollar amount * (1 + the subsection_a applicable increase percentage of the statutory dollar amount) / the annual rounding multiple) * the annual rounding multiple.
 
-rule prior_rounding_carryover_increase_for_section_1382_b_1_amount with provenance "42 USC 1382f(a)(1)":
+rule prior_rounding_carryover_increase_for_section_1382_b_1_amount with provenance "42 USC 1382f(a)" at "(1)",
+        confer "subsections ... (b)(1) ... of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 1 amount of a statutory dollar amount is an amount N if
-    the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount is a number M
-    and the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount is a number K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    a number M = the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount
+    and the maximum of 0 and M is N.
 
-rule amount_determined_under_section_1382f_for_section_1382_b_1 with provenance "42 USC 1382f(a)(1)-(2)":
+rule amount_determined_under_section_1382f_for_section_1382_b_1 with provenance "42 USC 1382f(a)" at "(1)-(2)",
+        confer "subsections ... (b)(1) ... of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
 the amount determined under section 1382 f for section 1382 b 1 of a statutory dollar amount is an amount N if
-    the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount is a number M
-    and the prior rounding carryover increase for section 1382 b 1 amount of the statutory dollar amount is an amount K
-    and the subsection_a applicable increase percentage of the statutory dollar amount is a rate R
-    and the annual rounding multiple is an amount P
-    and N = floor((M + K) * (1 + R) / P) * P.
+    N = floor((the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount + the prior rounding carryover increase for section 1382 b 1 amount of the statutory dollar amount) * (1 + the subsection_a applicable increase percentage of the statutory dollar amount) / the annual rounding multiple) * the annual rounding multiple.
 
-rule prior_rounding_carryover_increase_for_section_1382_b_2_amount with provenance "42 USC 1382f(a)(1)":
+rule prior_rounding_carryover_increase_for_section_1382_b_2_amount with provenance "42 USC 1382f(a)" at "(1)",
+        confer "subsections ... (b)(2) of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 2 amount of a statutory dollar amount is an amount N if
-    the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount is a number M
-    and the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount is a number K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    a number M = the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount
+    and the maximum of 0 and M is N.
 
-rule amount_determined_under_section_1382f_for_section_1382_b_2 with provenance "42 USC 1382f(a)(1)-(2)":
+rule amount_determined_under_section_1382f_for_section_1382_b_2 with provenance "42 USC 1382f(a)" at "(1)-(2)",
+        confer "subsections ... (b)(2) of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
 the amount determined under section 1382 f for section 1382 b 2 of a statutory dollar amount is an amount N if
-    the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount is a number M
-    and the prior rounding carryover increase for section 1382 b 2 amount of the statutory dollar amount is an amount K
-    and the subsection_a applicable increase percentage of the statutory dollar amount is a rate R
-    and the annual rounding multiple is an amount P
-    and N = floor((M + K) * (1 + R) / P) * P.
+    N = floor((the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount + the prior rounding carryover increase for section 1382 b 2 amount of the statutory dollar amount) * (1 + the subsection_a applicable increase percentage of the statutory dollar amount) / the annual rounding multiple) * the annual rounding multiple.
 
 
 % 42 U.S.C. 1382(a)(1) — us:statutes/42/1382/a/1
-the text of "42 USC 1382(a)(1)(A)" is at "sources/us/statutes/42/1382/a/1.yaml".
-
+"42 USC 1382(a)(1)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382".
 the text of "42 USC 1382(a)(1)" is at "sources/us/statutes/42/1382/a/1.yaml".
 
-the individual annual income base limit is 1752, as stated in "42 USC 1382(a)(1)(A)".
+the individual annual income base limit is 1752, as stated in "42 USC 1382(a)(1)" at "(A)", confer "not more than $1,752".
 
-rule applicable_individual_annual_income_limit with provenance "42 USC 1382(a)(1)(A)":
+rule applicable_individual_annual_income_limit with provenance "42 USC 1382(a)(1)" at "(A)",
+        confer "not more than $1,752 (or, if greater, the amount determined under section 1382f)":
 the applicable individual annual income limit of a person is an amount N if
-    the individual annual income base limit is an amount M
-    and the amount after subsection_a increase of the person is an amount K
-    and the maximum of M and K is N.
+    the maximum of the individual annual income base limit and the amount after subsection_a increase of the person is N.
 
-rule eligible_individual_1 with provenance "42 USC 1382(a)(1)":
+rule eligible_individual_1 with provenance "42 USC 1382(a)(1)",
+        confer "Each aged, blind, or disabled individual":
 a person is eligible individual if
     the person is aged blind or disabled individual
     and it is not the case that the individual of the person has eligible spouse
-    and the annual income other than excluded pursuant to section 1382 a b of the person is an amount N
-    and the applicable individual annual income limit of the person is an amount M
-    and N <= M
+    and the annual income other than excluded pursuant to section 1382 a b of the person <= the applicable individual annual income limit of the person
     and the individual of the person has spouse with whom living
-    and the resources other than excluded pursuant to section 1382 b_a of the person is an amount K
-    and the couple or living with spouse resource limit of the person is an amount P
-    and K <= P.
+    and the resources other than excluded pursuant to section 1382 b_a of the person <= the couple or living with spouse resource limit of the person.
 
-rule eligible_individual_2 with provenance "42 USC 1382(a)(1)":
+rule eligible_individual_2 with provenance "42 USC 1382(a)(1)",
+        confer "Each aged, blind, or disabled individual":
 a person is eligible individual if
     the person is aged blind or disabled individual
     and it is not the case that the individual of the person has eligible spouse
-    and the annual income other than excluded pursuant to section 1382 a b of the person is an amount N
-    and the applicable individual annual income limit of the person is an amount M
-    and N <= M
+    and the annual income other than excluded pursuant to section 1382 a b of the person <= the applicable individual annual income limit of the person
     and it is not the case that the individual of the person has spouse with whom living
-    and the resources other than excluded pursuant to section 1382 b_a of the person is an amount K
-    and the individual no spouse resource limit of the person is an amount P
-    and K <= P.
+    and the resources other than excluded pursuant to section 1382 b_a of the person <= the individual no spouse resource limit of the person.
 
 scenario aged_citizen_no_eligible_spouse_income_and_resources_within_limits_qualifies is, as stated in "sources/us/statutes/42/1382/a/1.test.yaml" at case 1:
     person_1 is a person.
@@ -334,15 +311,6 @@ scenario living_with_spouse_uses_couple_resource_limit is, as stated in "sources
 
 query q_applicable_individual_annual_income_limit is:
     the applicable individual annual income limit of which person is which amount.
-
-query q_eligible_individual is:
-    which person is eligible individual.
-
-query q_eligible_individual is:
-    which person is eligible individual.
-
-query q_eligible_individual is:
-    which person is eligible individual.
 
 query q_eligible_individual is:
     which person is eligible individual.

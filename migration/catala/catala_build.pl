@@ -64,7 +64,7 @@ build(P) :-
     header(Lang, P, Roots, Header),
     ( Lang == fr -> Subj = 'le cas' ; Subj = 'the case' ),
     with_upload([Id-ModFile], [],
-                module_migration(Id, [oracle_runs(Run), header(Header), language(Lang), subject(none), judgment_subject(Subj)], Migration0)),
+                module_migration(Id, [oracle_runs(Run), header(Header), language(Lang), subject(none), judgment_subject(Subj), functions(auto)], Migration0)),
     relabel(Migration0, Migration),
     write_migration(Migration, Dir, P, report(LE, Issues, Counts, Fid)),
     include(issue_of(error), Issues, Errs), length(Errs, NE),

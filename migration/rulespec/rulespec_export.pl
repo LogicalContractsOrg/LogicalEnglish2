@@ -154,7 +154,12 @@ analyse(KB, MId, Rules, Cases, Options) :-
     forall(( member(It, Items0), ( It = rule(H, _, O) ; It = fact(H, O) ), compound_or_atom(H),
              is_list(O), memberchk(source(L, S, E), O), integer(L) ),
            ( functor(H, F, N), assertz(src_(F, N, L, S, E)) )),
-    maplist(strip_at, Items0, Items),
+    maplist(strip_at, Items0, Items1),
+    %  a decision table is the family of rules it stands for (step 2.8 of
+    %  MigrationsRenewalPlan §8): until December 2026 a program with a table
+    %  could not be exported to RuleSpec, OpenFisca or Catala at all
+    table_rules(KB, TRs),
+    append(Items1, TRs, Items),
     include([I]>>( I = template(_, _, _) ; I = function(_, _, _) ), Items, Ts),
     findall(rule(H, B, O), member(rule(H, B, O), Items), Rs),
     findall(fact(H, O), ( member(fact(H, O), Items), \+ functor(H, le_text_at, _), \+ functor(H, le_published_at, _) ), Fs),
@@ -169,6 +174,96 @@ analyse(KB, MId, Rules, Cases, Options) :-
     findall(case(N, Lines), member(scenario(N, Lines, _), Items), Ss),
     findall(Q-G, member(query(Q, G), Items), Qs),
     maplist(case_out(MId, Ts, Qs), Ss, Cases).
+
+%!  table_rules(+KB, -Rules) is det.
+%
+%   Each global decision table of KB as one rule of its template: the rows
+%   as the alternatives of an `otherwise` chain (first match, and unique
+%   match, where the order cannot change an answer), or as one rule per row
+%   (all matches). A row's input cell is a value of the head, a condition
+%   on the place, or nothing (`any`); its last cell is the output.
+:- dynamic from_table_/1.
+
+table_rules(KB, Rules) :-
+    retractall(from_table_(_)),
+    forall(( current_predicate(KB:le_table/6), KB:le_table(K, _, F/_, _, _, _), atom(K) ),
+           assertz(from_table_(F))),
+    findall(R, ( current_predicate(KB:le_table/6),
+                 KB:le_table(Key, Policy, F/A, _, _, _),
+                 atom(Key),                                  % not a scenario's table
+                 table_rule(KB, Key, Policy, F, A, R) ),
+            Rules0),
+    append(Rules0, Rules).
+
+table_rule(KB, Key, Policy, F, A, Rules) :-
+    findall(I-Cells, ( current_predicate(KB:le_table_row/6),
+                       KB:le_table_row(Key, I, _, Cells, _, _) ), Rows0),
+    keysort(Rows0, Rows1), pairs_values(Rows1, Rows),
+    Rows \== [],
+    format(atom(Label), 'table_~w', [Key]),
+    (   forall(member(Cells, Rows), forall(member(C, Cells), C = val(_)))
+    ->  %  a table of values only is a family of facts, which the exporter
+        %  reads as a lookup (a parameter by its keys)
+        findall(fact(H, []), ( member(Cells, Rows), findall(V, member(val(V), Cells), Vs),
+                               H =.. [F|Vs] ), Rules)
+    ;   Policy == all
+    ->  findall(rule(H, B, [label(Label)]),
+                ( member(Cells, Rows), row_alternative(F, A, Cells, H, B) ),
+                Rules)
+    ;   length(Args, A), H =.. [F|Args],
+        findall(H-(C-O), ( member(Cells, Rows), row_parts(F, A, Cells, H, C, O) ), HCOs),
+        maplist(alt_of(H), HCOs, Alts),
+        chain(Alts, Body),
+        Rules = [rule(H, Body, [label(Label)])]
+    ).
+
+alt_of(H, H1-CO, CO) :- H = H1.
+
+%   The alternatives as LE compiles an `otherwise` chain: or(A, and(not(the
+%   conditions of A), the rest)).
+chain([C-O], B) :- !, conj2(C, O, B).
+chain([C-O|Rest], or(B1, and(not(C), B2))) :- conj2(C, O, B1), chain(Rest, B2).
+
+conj2(true, O, O) :- !.
+conj2(C, true, C) :- !.
+conj2(C, O, and(C, O)).
+
+%   One row: Head with its arguments, Body its conditions (true when none).
+row_alternative(F, A, Cells, H, B) :-
+    row_parts(F, A, Cells, H, C, O),
+    conj2(C, O, B).
+
+%   A row's input conditions (C) and its output (O, the assignment).
+row_parts(F, A, Cells, H, C, O) :-
+    length(Args, A), H =.. [F|Args],
+    length(Cells, A),
+    append(InCells, [OutCell], Cells),
+    append(InArgs, [Out], Args),
+    foldl(cell_condition, InCells, InArgs, [], Cs0),
+    reverse(Cs0, Cs),
+    conj(Cs, C),
+    (   OutCell = val(V) -> O = le_assign(Out, V) ; O = true ).
+
+cell_condition(any, _, Cs, Cs) :- !.
+cell_condition(val(V), X, Cs, [le_assign(X, V)|Cs]) :- !.
+cell_condition(test(E), X, Cs, [G|Cs]) :- !, test_goal(E, X, G).
+cell_condition(_, _, Cs, Cs).
+
+test_goal(cmp(Op, V), X, G) :- !, cmp_goal(Op, X, V, G).
+test_goal(and(A, B), X, and(GA, GB)) :- !, test_goal(A, X, GA), test_goal(B, X, GB).
+test_goal(or(A, B), X, or(GA, GB)) :- !, test_goal(A, X, GA), test_goal(B, X, GB).
+
+cmp_goal(>, X, V, le_gt(X, V)).
+cmp_goal(>=, X, V, le_ge(X, V)).
+cmp_goal(<, X, V, le_lt(X, V)).
+cmp_goal(=<, X, V, le_le(X, V)).
+cmp_goal(<=, X, V, le_le(X, V)).
+cmp_goal(=, X, V, le_equal_to(X, V)).
+cmp_goal(\=, X, V, le_not_equal_to(X, V)).
+
+conj([], true).
+conj([G], G) :- !.
+conj([G|Gs], and(G, B)) :- conj(Gs, B).
 
 %   A value a case may give in place of its rule's (the twin of a Catala
 %   `context`: `the X given is V`, the rule's first alternative): not an
@@ -234,7 +329,9 @@ classify(T, Rs, Fs) :-
     ( stated_by_fact(F, N, Fs) -> Facted = yes ; Facted = no ),
     value_place(Words, Places, ValueAt),
     entity_of(Places, ValueAt, Entity),
-    (   N =:= 4, Facted == yes, Ruled == no, sub_atom(Text, _, _, _, 'from *a first date* to *a last date*')
+    (   Facted == yes, N =:= 2, from_table_(F)
+    ->  Places = [K|_], Shape = table(K)               % a decision table's rows
+    ;   N =:= 4, Facted == yes, Ruled == no, sub_atom(Text, _, _, _, 'from *a first date* to *a last date*')
     ->  Shape = dated_rows
     ;   N =:= 2, Ruled == yes, ValueAt \== none, selects_dated_rows(F, Rs, _)
     ->  Places = [K|_], Shape = table(K)
@@ -589,8 +686,15 @@ dtype(D, 'Date') :- memberchk(D, [date, "date"]), !.
 dtype(_, 'Decimal').
 
 opt_prov(O, P) :-
-    (   memberchk(provenance(Ps), O), memberchk(as_stated_in(D), Ps)
-    ->  ( memberchk(confer(Q), Ps) -> format(string(P), "~w, \"~w\"", [D, Q]) ; format(string(P), "~w", [D]) )
+    (   memberchk(provenance(Ps), O), memberchk(as_stated_in(D0), Ps)
+    ->  %  the document and its locator as one citation again: "26 USC 32"
+        %  at "(a)(1)" is "26 USC 32(a)(1)"
+        (   memberchk(at(L), Ps)
+        ->  ( sub_atom(L, 0, 1, _, '(') -> Sep = '' ; Sep = ' ' ),
+            format(string(D), "~w~w~w", [D0, Sep, L])
+        ;   D = D0
+        ),
+        ( memberchk(confer(Q), Ps) -> format(string(P), "~w, \"~w\"", [D, Q]) ; format(string(P), "~w", [D]) )
     ;   P = none
     ).
 

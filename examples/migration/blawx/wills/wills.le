@@ -31,13 +31,15 @@ the text of the Wills Act is at "sources/wills.md".
 the text of the Blawx project is at "sources/wills.yaml".
 
 % The Act, section by section.
-rule section_1 with provenance the Wills Act at section 1:
+rule section_1 with provenance the Wills Act at section 1,
+        confer "A person over the age of 18 may make a will.":
 a person may make a will if
     the person is a person
     and the person is a number N years of age
     and N >= 18.
 
-rule section_2 with provenance the Wills Act at section 2:
+rule section_2 with provenance the Wills Act at section 2,
+        confer "An active military member over the age of 14 may make a will.":
 a person may make a will if
     the person is a person
     and the person is an active military member

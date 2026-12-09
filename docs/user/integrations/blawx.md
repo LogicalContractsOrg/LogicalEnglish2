@@ -78,7 +78,7 @@ whose steps are the sentences of `mortal`, `holds` and `according_to` for
 section 1. This is the twin, after its opening comment and the disclaimer
 (header omitted):
 
-<!-- from: examples/migration/blawx/mortality/mortality.le lines 19-59 -->
+<!-- from: examples/migration/blawx/mortality/mortality.le lines 19-60 -->
 ```le
 the target language is: prolog.
 
@@ -93,7 +93,8 @@ the text of the Mortality Act is at "sources/mortality.md".
 the text of the Blawx project is at "sources/mortality.yaml".
 
 % The Act, section by section.
-rule section_1 with provenance the Mortality Act at section 1:
+rule section_1 with provenance the Mortality Act at section 1,
+        confer "Humans are mortal.":
 a thing is a mortal if
     the thing is a human.
 
@@ -144,7 +145,11 @@ What the translator made of each part:
    Nothing concludes `human`, so it is marked `scenario element`: a fact
    that each scenario states.
 2. The three clauses of section 1 became one rule, named after the section
-   and citing it with `with provenance`.
+   and citing it with `with provenance`. The citation quotes the first line
+   of the section in the Act (`confer "Humans are mortal."`), which the
+   editor highlights in the Act's text and the verifier checks against it. A
+   section whose first line is a heading, or holds Blawx's markup of a span,
+   is cited without a quotation.
 3. The test became the scenario `socrates`, and Blawx's answer its expected
    answer. The translator also wrote `case_1`, a case that meets every
    condition of the rule, and had Blawx answer it too
@@ -198,13 +203,13 @@ The table follows what Blawx generates for a project, in s(CASP).
 |---|---|---|
 | a category, `#pred C(X) :: '@(X) is a C'` | the template `*a thing* is a C` | When a category types an attribute, its name types the place: `*a test* is a test` |
 | an attribute or a relationship, with its `#pred` sentence | a template in the words of the sentence, its places typed and in the order of the sentence | Blawx's possessive `@(X) 's facial hair is …` becomes `the facial hair of *a person* is …`. Brackets in your words become underscores: "qualifies under s3(1)(a)" becomes `qualifies under s3_1_a`, because Logical English would read `s3(1)(a)` as several words |
-| an attributed rule, `according_to(S, P, …) :- Body` | a rule that concludes P, named after section S and citing it: `rule section_4 with provenance the Rock Paper Scissors Act at section 4:` | |
+| an attributed rule, `according_to(S, P, …) :- Body` | a rule that concludes P, named after section S and citing it, with the first line of the section: `rule section_4 with provenance the Rock Paper Scissors Act at section 4, confer "…":` | |
 | `holds` and the plain conclusion, and their `% BLAWX CHECK DUPLICATES` copies | nothing: they are folded into the rule | |
 | `overrules`: `blawx_defeated(S, P, …) :- holds(S2, P2, …)` | a condition of S's rule: `it is not the case that <P2> under section_S2` | See [Overrules](#overrules) |
 | logical negation, `-P(…)` | the opposite form of P's template: `; opposite: *a thing* cannot fly` | |
 | default negation, `not P(…)` | `it is not the case that` | |
 | applicability, `blawx_applies(S, X)` | `section_5 applies to *a thing*`, with its opposite `does not apply` | |
-| facts in a section | facts that cite the section: `rock beats scissors, as stated in the Rock Paper Scissors Act at section 3 a.` | |
+| facts in a section | facts that cite the section: `rock beats scissors, as stated in the Rock Paper Scissors Act at "section 3(a)", confer "Rock beats Scissors".` | |
 | `#abducible P(…)` in a section of the Act (Rule 34's root section) | `; unknown` on P's template: a sentence the reasoner may assume, which an answer then lists among its unknowns | |
 | `#abducible P(…)` in a test (the test's assumptions) | nothing in the scenario; the test's expected answer is pending | See [What is not translated](#what-is-not-translated) |
 | a constraint, `false :- Body` | an integrity constraint, `it must not be true that …` | A case whose facts break it answers nothing, as in Blawx |
@@ -228,21 +233,23 @@ concludes is held "under" that section. In the New Bird Act ("2. Birds fly.
 and `holds(sec_3_section,-flies,A) :- according_to(sec_3_section,-flies,A),
 not blawx_defeated(sec_3_section,-flies,A).`; the twin writes:
 
-<!-- from: examples/migration/blawx/bird/bird.le lines 43-57 -->
+<!-- from: examples/migration/blawx/bird/bird.le lines 44-60 -->
 ```le
 rule section_2 with provenance the New Bird Act at section 2:
 a thing can fly if
     the thing is a bird
     and it is not the case that the thing cannot fly under section_3.
 
-rule section_3 with provenance the New Bird Act at section 3:
+rule section_3 with provenance the New Bird Act at section 3,
+        confer "Despite 2, penguins do not fly, subject to 4.":
 a thing cannot fly under section_3 if
     the thing is a penguin
     and it is not the case that the thing can fly under section_4
     and it is not the case that the thing can fly under section_5.
 
 % What section 3 concludes holds.
-rule section_3_conclusion with provenance the New Bird Act at section 3:
+rule section_3_conclusion with provenance the New Bird Act at section 3,
+        confer "Despite 2, penguins do not fly, subject to 4.":
 a thing cannot fly if
     the thing cannot fly under section_3.
 ```
@@ -277,9 +284,10 @@ date_add(PD_date,time(0),Payment_date).
 
 and the twin writes:
 
-<!-- from: examples/migration/blawx/net30/net30.le lines 33-38 -->
+<!-- from: examples/migration/blawx/net30/net30.le lines 33-39 -->
 ```le
-rule section_1 with provenance the Net Thirty Act at section 1:
+rule section_1 with provenance the Net Thirty Act at section 1,
+        confer "The payment due date of an invoice is 30 days after the date the invoice is issued.":
 the payment due date of an invoice is a time T if
     the invoice is an invoice
     and the invoice date of the invoice is a time N

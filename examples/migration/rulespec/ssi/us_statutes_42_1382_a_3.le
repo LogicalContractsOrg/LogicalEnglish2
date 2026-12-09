@@ -12,7 +12,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
     the resource limit amount for paragraph 1 B i and paragraph 2 B is *an amount*.
     the resource limit amount for paragraph 1 B ii is *an amount*.
@@ -23,89 +23,88 @@ the knowledge base us_statutes_42_1382_a_3 includes:
 
 
 % 42 U.S.C. 1382(a)(3) — us:statutes/42/1382/a/3
-the text of "42 USC 1382(a)(3)(A)" is at "sources/us/statutes/42/1382/a/3.yaml".
+"42 USC 1382(a)(3)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382".
+the text of "42 USC 1382(a)(3)" is at "sources/us/statutes/42/1382/a/3.yaml".
 
-the text of "42 USC 1382(a)(3)(B)" is at "sources/us/statutes/42/1382/a/3.yaml".
-
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2250 if
-    the calculation date is a date D
-    and 1974-01-01 <= D
-    and D < 1985-01-01.
+    1974-01-01 <= the calculation date
+    and the calculation date < 1985-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2400 if
-    the calculation date is a date D
-    and 1985-01-01 <= D
-    and D < 1986-01-01.
+    1985-01-01 <= the calculation date
+    and the calculation date < 1986-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2550 if
-    the calculation date is a date D
-    and 1986-01-01 <= D
-    and D < 1987-01-01.
+    1986-01-01 <= the calculation date
+    and the calculation date < 1987-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2700 if
-    the calculation date is a date D
-    and 1987-01-01 <= D
-    and D < 1988-01-01.
+    1987-01-01 <= the calculation date
+    and the calculation date < 1988-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2850 if
-    the calculation date is a date D
-    and 1988-01-01 <= D
-    and D < 1989-01-01.
+    1988-01-01 <= the calculation date
+    and the calculation date < 1989-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 3000 if
-    the calculation date is a date D
-    and 1989-01-01 <= D.
+    1989-01-01 <= the calculation date.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1500 if
-    the calculation date is a date D
-    and 1974-01-01 <= D
-    and D < 1985-01-01.
+    1974-01-01 <= the calculation date
+    and the calculation date < 1985-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1600 if
-    the calculation date is a date D
-    and 1985-01-01 <= D
-    and D < 1986-01-01.
+    1985-01-01 <= the calculation date
+    and the calculation date < 1986-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1700 if
-    the calculation date is a date D
-    and 1986-01-01 <= D
-    and D < 1987-01-01.
+    1986-01-01 <= the calculation date
+    and the calculation date < 1987-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1800 if
-    the calculation date is a date D
-    and 1987-01-01 <= D
-    and D < 1988-01-01.
+    1987-01-01 <= the calculation date
+    and the calculation date < 1988-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 1900 if
-    the calculation date is a date D
-    and 1988-01-01 <= D
-    and D < 1989-01-01.
+    1988-01-01 <= the calculation date
+    and the calculation date < 1989-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)(B)":
+rule resource_limit_amount_for_paragraph_1_B_ii with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "shall be $1,500 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B ii is 2000 if
-    the calculation date is a date D
-    and 1989-01-01 <= D.
+    1989-01-01 <= the calculation date.
 
-rule couple_or_living_with_spouse_resource_limit with provenance "42 USC 1382(a)(3)(A)":
-the couple or living with spouse resource limit of a person is an amount if
-    the person is a person
-    and the resource limit amount for paragraph 1 B i and paragraph 2 B is the amount.
+rule couple_or_living_with_spouse_resource_limit with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "The dollar amount referred to in clause (i) of paragraph (1)(B), and in paragraph (2)(B)":
+the couple or living with spouse resource limit of a person is the resource limit amount for paragraph 1 B i and paragraph 2 B if
+    the person is a person.
 
-rule individual_no_spouse_resource_limit with provenance "42 USC 1382(a)(3)(B)":
-the individual no spouse resource limit of a person is an amount if
-    the person is a person
-    and the resource limit amount for paragraph 1 B ii is the amount.
+rule individual_no_spouse_resource_limit with provenance "42 USC 1382(a)(3)" at "(B)",
+        confer "The dollar amount referred to in clause (ii) of paragraph (1)(B)":
+the individual no spouse resource limit of a person is the resource limit amount for paragraph 1 B ii if
+    the person is a person.
 
 scenario resource_limits_prior_to_january_1985 is, as stated in "sources/us/statutes/42/1382/a/3.test.yaml" at case 1:
     person_1 is a person.
@@ -127,18 +126,6 @@ scenario resource_limits_on_january_1989 is, as stated in "sources/us/statutes/4
 
 query q_couple_or_living_with_spouse_resource_limit is:
     the couple or living with spouse resource limit of which person is which amount.
-
-query q_couple_or_living_with_spouse_resource_limit is:
-    the couple or living with spouse resource limit of which person is which amount.
-
-query q_couple_or_living_with_spouse_resource_limit is:
-    the couple or living with spouse resource limit of which person is which amount.
-
-query q_individual_no_spouse_resource_limit is:
-    the individual no spouse resource limit of which person is which amount.
-
-query q_individual_no_spouse_resource_limit is:
-    the individual no spouse resource limit of which person is which amount.
 
 query q_individual_no_spouse_resource_limit is:
     the individual no spouse resource limit of which person is which amount.

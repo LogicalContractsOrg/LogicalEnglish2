@@ -306,7 +306,7 @@
       "verdict":"encoded"
     },
     {
-      "element":"according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_29188):-not(pensioner_july...",
+      "element":"according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24692):-not(pensioner_july...",
       "in_program":"section_3_1_b_i_residue",
       "kind":"rule",
       "mapping":"not translated: kept verbatim as a residue block",
@@ -314,7 +314,7 @@
       "verdict":"residue"
     },
     {
-      "element":"according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_28966):-not(pensioner_july...",
+      "element":"according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24470):-not(pensioner_july...",
       "in_program":"section_3_1_b_i_residue_2",
       "kind":"rule",
       "mapping":"not translated: kept verbatim as a residue block",
@@ -322,7 +322,7 @@
       "verdict":"residue"
     },
     {
-      "element":"according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_28744):-not(pensioner_july...",
+      "element":"according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24248):-not(pensioner_july...",
       "in_program":"section_3_1_b_i_residue_3",
       "kind":"rule",
       "mapping":"not translated: kept verbatim as a residue block",
@@ -330,7 +330,7 @@
       "verdict":"residue"
     },
     {
-      "element":"according_to(sec_3__subsec_1__para_b__subpara_ii_section,meets_age_requirement_s3_1_b_ii,_28428):-blawx_today(_28438),bi...",
+      "element":"according_to(sec_3__subsec_1__para_b__subpara_ii_section,meets_age_requirement_s3_1_b_ii,_23932):-blawx_today(_23942),bi...",
       "in_program":"section_3_1_b_ii_residue",
       "kind":"rule",
       "mapping":"not translated: kept verbatim as a residue block",
@@ -394,7 +394,7 @@
       "verdict":"encoded"
     },
     {
-      "element":"according_to(sec_3__subsec_1__para_c__subpara_ii_section,meets_s3_1_c_ii,_26952):-blawx_today(_26962),birthdate(_26952,_...",
+      "element":"according_to(sec_3__subsec_1__para_c__subpara_ii_section,meets_s3_1_c_ii,_22456):-blawx_today(_22466),birthdate(_22456,_...",
       "in_program":"section_3_1_c_ii_residue",
       "kind":"rule",
       "mapping":"not translated: kept verbatim as a residue block",
@@ -446,7 +446,7 @@
       "in_program":"nothing",
       "kind":"temporal boilerplate",
       "mapping":"left out: nothing reads it",
-      "note":"Blawx writes these for every attribute and relationship; no rule or test of this project reads them0",
+      "note":"Blawx writes these for every attribute and relationship; no rule or test of this project reads them",
       "verdict":"encoded"
     },
     {
@@ -696,12 +696,19 @@
       "sources/oasa.yaml",
       "https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418"
     ],
-    "date":"2026-09-23",
+    "date":"2026-12-09",
     "licence":"Blawx: MIT",
     "program":"oasa",
     "source":"Old Age Security Act",
     "translator":"LE2 migration/blawx (blawx_twin.pl)"
   },
+  "pending": [
+    {
+      "query":"which_satisfies_the_non_pensioner_requirement_of_s3_1_c_i",
+      "reason":"the answer is symbolic (a variable or a constraint), which LE's answers are not",
+      "scenario":"case_14"
+    }
+  ],
   "pending_expectations":1,
   "source_tests":31
 }

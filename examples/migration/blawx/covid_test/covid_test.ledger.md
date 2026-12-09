@@ -2,7 +2,7 @@
 
 Source: Covid Test Rule — sources/covid_test.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-09-23
+Date: 2026-12-09
 Source licence: Blawx: MIT
 
 ## Summary
@@ -35,7 +35,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | test_result(positive) | fact | encoded | a fact of the section, citing it | test_result(positive) |  |
 | test_result(negative) | fact | encoded | a fact of the section, citing it | test_result(negative) |  |
 | according_to(sec_1_section, may_board, ...) :- ... | rule | encoded | a rule of the section, citing it | section_1 |  |
-| 100 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them0 |
+| 100 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them |
 | 190 #pred annotations | natural language | encoded | the wording of each template; the holds / according_to / defeated forms are the rules themselves | the templates |  |
 | blawxtest can_fly | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | can_fly |  |
 | blawxtest good_test | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | good_test |  |

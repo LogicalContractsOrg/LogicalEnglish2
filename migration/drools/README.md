@@ -245,3 +245,11 @@ files added beside the Drools examples.
 `shipping.spec.json` added beside the shipping twin's DRL; the comment
 of `corpus/drl/shipping.drl` (and of its copy in LPS2) points to the rule base's
 present path in LPS2, `examples/migration/drools/drl/shipping.drl`.
+- **9 December 2026** (MigrationsRenewalPlan, wave A). A `not` over a
+  pattern with a comparison is translated (LE for LPS's negated
+  conjunction), no longer a residue block. Each reactive rule has the DRL
+  rule's name as its label (`rule RaiseAlarm:`), as the ledger names it.
+  A `global`, a `function` and a `query` of the rule base, which the
+  reader skips, are each a residue row of the ledger with its line
+  (`skipped_declarations/2`). `test_drools.pl` 15 of 15.
+

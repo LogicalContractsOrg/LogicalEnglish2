@@ -62,7 +62,7 @@
       "in_program":"nothing",
       "kind":"temporal boilerplate",
       "mapping":"left out: nothing reads it",
-      "note":"Blawx writes these for every attribute and relationship; no rule or test of this project reads them0",
+      "note":"Blawx writes these for every attribute and relationship; no rule or test of this project reads them",
       "verdict":"encoded"
     },
     {
@@ -161,12 +161,19 @@
       "sources/siblings.yaml",
       "https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418"
     ],
-    "date":"2026-09-15",
+    "date":"2026-12-09",
     "licence":"Blawx: MIT",
     "program":"siblings",
     "source":"Siblings Act",
     "translator":"LE2 migration/blawx (blawx_twin.pl)"
   },
+  "pending": [
+    {
+      "query":"broken_rule",
+      "reason":"abductive: the test lets s(CASP) assume ward/1 (#abducible); Blawx's answers are hypotheses, which an LE scenario states as facts or not at all",
+      "scenario":"broken_rule"
+    }
+  ],
   "pending_expectations":1,
   "source_tests":11
 }

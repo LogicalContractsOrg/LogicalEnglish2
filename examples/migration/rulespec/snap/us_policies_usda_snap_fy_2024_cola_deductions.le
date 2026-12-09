@@ -12,10 +12,8 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
-    *a person* is a member of *a household*; scenario element.
-    the snap household of *a household* has elderly or disabled member.
     the snap standard deduction 48 states dc table for *a household size* is *an amount*.
     the snap standard deduction 48 states dc of *a household* is *an amount*.
     the snap standard deduction of *a household* is *an amount*.
@@ -32,7 +30,6 @@ the templates are:
     the snap asset limit elderly or disabled member is *an amount*.
     the snap asset limit other households is *an amount*.
     the snap asset limit of *a household* is *an amount*.
-    the snap member of *a person* is elderly or disabled; scenario element.
     the household size of *a household* is *a number*; scenario element.
     the snap standard deduction 48 states dc table for *a household size* from *a first date* to *a last date* is *an amount*.
     the snap standard deduction alaska table for *a household size* from *a first date* to *a last date* is *an amount*.
@@ -40,16 +37,21 @@ the templates are:
     the snap standard deduction hawaii table for *a household size* from *a first date* to *a last date* is *an amount*.
     the snap standard deduction virgin islands table for *a household size* from *a first date* to *a last date* is *an amount*.
 
+the templates are:
+    *a person* is a member of *a household*; scenario element.
+    the snap household of *a household* has elderly or disabled member.
+    the snap member of *a person* is elderly or disabled; scenario element.
+
 the knowledge base us_policies_usda_snap_fy_2024_cola_deductions includes:
 
 
 % 7 U.S.C. 2012(j) — us:statutes/7/2012/j
+"7 USC 2012(j)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2012".
 the text of "7 USC 2012(j)" is at "sources/us/statutes/7/2012/j.yaml".
 
 rule snap_household_has_elderly_or_disabled_member with provenance "7 USC 2012(j)":
 the snap household of a household has elderly or disabled member if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the household is a household
     and a number N is the count of each P such that
         a person P is a member of the household
@@ -64,157 +66,115 @@ the text of "USDA SNAP FY 2024 cost-of-living adjustments" is at "sources/us/pol
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap standard deduction 48 states dc table for a household size is an amount if
-    the calculation date is a date D
-    and the snap standard deduction 48 states dc table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap standard deduction 48 states dc table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap standard deduction 48 states dc table for 1 from 2023-10-01 to 9999-12-31 is 198, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction 48 states dc table for 2 from 2023-10-01 to 9999-12-31 is 198, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction 48 states dc table for 3 from 2023-10-01 to 9999-12-31 is 198, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction 48 states dc table for 4 from 2023-10-01 to 9999-12-31 is 208, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction 48 states dc table for 5 from 2023-10-01 to 9999-12-31 is 244, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction 48 states dc table for 6 from 2023-10-01 to 9999-12-31 is 279, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
 
 rule snap_standard_deduction_48_states_dc with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap standard deduction 48 states dc of a household is an amount if
-    the calculation date is a date D
-    and 2023-10-01 <= D
+    2023-10-01 <= the calculation date
     and the household size of the household is a number N
     and the minimum of N and 6 is a number M
     and the snap standard deduction 48 states dc table for M is the amount.
 
 rule snap_standard_deduction with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
-the snap standard deduction of a household is an amount if
-    the calculation date is a date D
-    and 2023-10-01 <= D
-    and the snap standard deduction 48 states dc of the household is the amount.
+the snap standard deduction of a household is the snap standard deduction 48 states dc of the household if
+    2023-10-01 <= the calculation date.
 
 rule snap_maximum_excess_shelter_deduction_48_states_dc with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum excess shelter deduction 48 states dc is 672 if
-    the calculation date is a date D
-    and 2023-10-01 <= D.
+    2023-10-01 <= the calculation date.
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap standard deduction alaska table for a household size is an amount if
-    the calculation date is a date D
-    and the snap standard deduction alaska table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap standard deduction alaska table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap standard deduction alaska table for 1 from 2023-10-01 to 9999-12-31 is 338, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction alaska table for 2 from 2023-10-01 to 9999-12-31 is 338, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction alaska table for 3 from 2023-10-01 to 9999-12-31 is 338, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction alaska table for 4 from 2023-10-01 to 9999-12-31 is 338, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction alaska table for 5 from 2023-10-01 to 9999-12-31 is 338, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction alaska table for 6 from 2023-10-01 to 9999-12-31 is 349, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap standard deduction guam table for a household size is an amount if
-    the calculation date is a date D
-    and the snap standard deduction guam table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap standard deduction guam table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap standard deduction guam table for 1 from 2023-10-01 to 9999-12-31 is 397, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction guam table for 2 from 2023-10-01 to 9999-12-31 is 397, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction guam table for 3 from 2023-10-01 to 9999-12-31 is 397, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction guam table for 4 from 2023-10-01 to 9999-12-31 is 416, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction guam table for 5 from 2023-10-01 to 9999-12-31 is 487, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction guam table for 6 from 2023-10-01 to 9999-12-31 is 558, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap standard deduction hawaii table for a household size is an amount if
-    the calculation date is a date D
-    and the snap standard deduction hawaii table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap standard deduction hawaii table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap standard deduction hawaii table for 1 from 2023-10-01 to 9999-12-31 is 279, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction hawaii table for 2 from 2023-10-01 to 9999-12-31 is 279, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction hawaii table for 3 from 2023-10-01 to 9999-12-31 is 279, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction hawaii table for 4 from 2023-10-01 to 9999-12-31 is 279, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction hawaii table for 5 from 2023-10-01 to 9999-12-31 is 280, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction hawaii table for 6 from 2023-10-01 to 9999-12-31 is 321, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
 
 % The row in force on the calculation date, of the table's dated versions below.
 the snap standard deduction virgin islands table for a household size is an amount if
-    the calculation date is a date D
-    and the snap standard deduction virgin islands table for the household size from a date N to a date M is the amount
-    and N <= D
-    and D <= M.
+    the snap standard deduction virgin islands table for the household size from a date D to a date N is the amount
+    and D <= the calculation date
+    and the calculation date <= N.
 
 the snap standard deduction virgin islands table for 1 from 2023-10-01 to 9999-12-31 is 174, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction virgin islands table for 2 from 2023-10-01 to 9999-12-31 is 174, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction virgin islands table for 3 from 2023-10-01 to 9999-12-31 is 174, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction virgin islands table for 4 from 2023-10-01 to 9999-12-31 is 208, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction virgin islands table for 5 from 2023-10-01 to 9999-12-31 is 244, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-
 the snap standard deduction virgin islands table for 6 from 2023-10-01 to 9999-12-31 is 279, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
 
 rule snap_maximum_excess_shelter_deduction_alaska with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum excess shelter deduction alaska is 1073 if
-    the calculation date is a date D
-    and 2023-10-01 <= D.
+    2023-10-01 <= the calculation date.
 
 rule snap_maximum_excess_shelter_deduction_guam with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum excess shelter deduction guam is 789 if
-    the calculation date is a date D
-    and 2023-10-01 <= D.
+    2023-10-01 <= the calculation date.
 
 rule snap_maximum_excess_shelter_deduction_hawaii with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum excess shelter deduction hawaii is 905 if
-    the calculation date is a date D
-    and 2023-10-01 <= D.
+    2023-10-01 <= the calculation date.
 
 rule snap_maximum_excess_shelter_deduction_virgin_islands with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum excess shelter deduction virgin islands is 529 if
-    the calculation date is a date D
-    and 2023-10-01 <= D.
+    2023-10-01 <= the calculation date.
 
 rule snap_homeless_shelter_deduction with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap homeless shelter deduction is 179.66 if
-    the calculation date is a date D
-    and 2023-10-01 <= D.
+    2023-10-01 <= the calculation date.
 
 rule snap_asset_limit_elderly_or_disabled_member with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap asset limit elderly or disabled member is 4250 if
-    the calculation date is a date D
-    and 2023-10-01 <= D.
+    2023-10-01 <= the calculation date.
 
 rule snap_asset_limit_other_households with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap asset limit other households is 2750 if
-    the calculation date is a date D
-    and 2023-10-01 <= D.
+    2023-10-01 <= the calculation date.
 
 rule snap_asset_limit with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap asset limit of a household is an amount if
-    the calculation date is a date D
-    and 2023-10-01 <= D
+    2023-10-01 <= the calculation date
     and the snap household of the household has elderly or disabled member
         and the snap asset limit elderly or disabled member is the amount
         otherwise the household is a household
@@ -272,9 +232,6 @@ scenario asset_limit_for_other_households is, as stated in "sources/us/policies/
 query q_snap_asset_limit is:
     the snap asset limit of which household is which amount.
 
-query q_snap_asset_limit is:
-    the snap asset limit of which household is which amount.
-
 query q_snap_asset_limit_elderly_or_disabled_member is:
     the snap asset limit elderly or disabled member is which amount.
 
@@ -283,9 +240,6 @@ query q_snap_asset_limit_other_households is:
 
 query q_snap_homeless_shelter_deduction is:
     the snap homeless shelter deduction is which amount.
-
-query q_snap_household_has_elderly_or_disabled_member is:
-    the snap household of which household has elderly or disabled member.
 
 query q_snap_household_has_elderly_or_disabled_member is:
     the snap household of which household has elderly or disabled member.
@@ -307,18 +261,6 @@ query q_snap_maximum_excess_shelter_deduction_virgin_islands is:
 
 query q_snap_standard_deduction is:
     the snap standard deduction of which household is which amount.
-
-query q_snap_standard_deduction is:
-    the snap standard deduction of which household is which amount.
-
-query q_snap_standard_deduction is:
-    the snap standard deduction of which household is which amount.
-
-query q_snap_standard_deduction_48_states_dc is:
-    the snap standard deduction 48 states dc of which household is which amount.
-
-query q_snap_standard_deduction_48_states_dc is:
-    the snap standard deduction 48 states dc of which household is which amount.
 
 query q_snap_standard_deduction_48_states_dc is:
     the snap standard deduction 48 states dc of which household is which amount.

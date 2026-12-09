@@ -64,6 +64,7 @@
   ]).
 
 :- use_module(library(lists)).
+:- use_module(library(pcre)).
 :- use_module(library(apply)).
 :- use_module(library(option)).
 :- use_module(library(pairs)).
@@ -120,6 +121,7 @@ project_migration(File, Id, Opts, migration(Meta, program(Header, Items), Ledger
     file_base_name(File, FB),
     format(atom(ActText), 'sources/~w.md', [Id]),
     format(atom(ProjText), 'sources/~w', [FB]),
+    nb_setval(blawx_act_text, RuleText),
     (   option(dir(Dir), Opts)
     ->  atomic_list_concat([Dir, '/', ActText], AF),
         setup_call_cleanup(open(AF, write, S, [encoding(utf8)]), write(S, RuleText), close(S))
@@ -140,11 +142,11 @@ project_migration(File, Id, Opts, migration(Meta, program(Header, Items), Ledger
     clock_items(Ctx, Clauses, ClockItems, CLedger),
     blawx_documents(Doc, ActText, ProjText, Docs),
     (   option(oracle(Oracle), Opts) -> true
-    ;   oracle_available -> oracle_answers(File, Id, Opts, Oracle)
+    ;   ( oracle_available ; cached_run(Id, Opts, json) ) -> oracle_answers(File, Id, Opts, Oracle)
     ;   Oracle = []
     ),
     tests(Ctx, Id, BTests, Oracle, Tests0, Queries, XLedger0),
-    (   oracle_available
+    (   ( oracle_available ; cached_run(Id, Opts, 'cases.json') )
     ->  generated_tests(Ctx, File, Id, Opts, Decls, Clauses, Queries, GTests, GQueries, GLedger)
     ;   GTests = [], GQueries = [], GLedger = []
     ),
@@ -879,7 +881,50 @@ new_label(S, Kind, Seen0, Lab, [label(Lab)|Seen0]) :-
 %   Jason and ABC LLP), is the encoder's example, not the Act's words: it
 %   cites the Blawx project.
 section_prov(_, root_section, [as_stated_in('the Blawx project'), at('the root of the encoding')], 'the root of the encoding') :- !.
-section_prov(Ctx, S, [as_stated_in(Doc), at(Loc)], Loc) :- ctx_doc(Ctx, Doc), section_locator(S, Loc).
+section_prov(Ctx, S, P, Loc) :-
+    ctx_doc(Ctx, Doc), section_locator(S, Loc),
+    %  the Act's own words for the section (wave A of MigrationsRenewalPlan
+    %  §8): the source viewer highlights them, the verifier checks them
+    (   nb_current(blawx_act_text, Text), Text \== [],
+        blawx_reader:section_parts(S, Parts, none),
+        section_quote(Text, Parts, Q)
+    ->  P = [as_stated_in(Doc), at(Loc), confer(Q)]
+    ;   P = [as_stated_in(Doc), at(Loc)]
+    ).
+
+%!  section_quote(+ActText, +Parts, -Quote) is semidet.
+%
+%   The first line of the provision Parts (["3", "1", "a"]) of the Act's
+%   text, after its number: the lines are numbered `3.` and `(1)`, `(a)`,
+%   `(i)`, a deeper level indented further. At most 25 words, and nothing
+%   with a bracket or a quotation mark, which the text marks up.
+section_quote(Text, Parts, Quote) :-
+    split_string(Text, "\n", "\r", Lines),
+    foldl(numbered_line, Lines, []-[], _-Found),
+    member(Path-Q0, Found), Path == Parts, !,
+    split_string(Q0, " ", " ", Ws0), exclude(==(""), Ws0, Ws1),
+    Ws1 \== [],
+    ( length(Ws1, L), L > 25 -> length(Ws, 25), append(Ws, _, Ws1) ; Ws = Ws1 ),
+    atomic_list_concat(Ws, ' ', QA), atom_string(QA, Quote0),
+    split_string(Quote0, "", " ,;:", [Quote]),
+    string_length(Quote, QL), QL >= 12,
+    \+ ( sub_string(Quote, _, 1, _, C), memberchk(C, ["[", "]", "{", "}", "\""]) ).
+
+%   Stack: [Indent-Label, ...], the innermost first; Found: Path-Text.
+numbered_line(Line, Stack0-F0, Stack-F) :-
+    (   re_matchsub("^(?<ind>\\s*)(?<n>\\d+)\\.\\s*(?<t>.*)$", Line, M, [])
+    ->  string_length(M.ind, I), Stack = [I-M.n], Text = M.t
+    ;   re_matchsub("^(?<ind>\\s*)\\((?<n>[0-9A-Za-z]+)\\)\\s*(?<t>.*)$", Line, M, [])
+    ->  string_length(M.ind, I),
+        exclude({I}/[J-_]>>(J >= I), Stack0, Outer),
+        Stack = [I-M.n|Outer], Text = M.t
+    ;   Stack = Stack0, F = F0
+    ),
+    (   var(F)
+    ->  reverse(Stack, Rev), findall(X, ( member(_-L, Rev), atom_string(X, L) ), Path),
+        F = [Path-Text|F0]
+    ;   true
+    ).
 
 %   The guard of a defeasible conclusion: for each defeater, it is not the
 %   case that the defeater's conclusion holds under its section.
@@ -1276,9 +1321,22 @@ scasp_available :-
     Ok == true.
 
 runs_dir(Opts, D) :- ( option(runs(D0), Opts) -> D = D0 ; here(H), format(atom(D), '~w/runs', [H]) ).
+
+%   Blawx's answers kept in runs/ (Ext json: the project's tests, cases.json:
+%   the generated cases). Where the reasoner cannot run, they are used as
+%   they are, whatever their date: a rebuild of a twin that only changes how
+%   LE is written needs no oracle (December 2026: a rebuild without it wrote
+%   twins with no expected answers).
+cached_run(Id, Opts, Ext) :-
+    runs_dir(Opts, RD), format(atom(Run), '~w/~w.~w', [RD, Id, Ext]), exists_file(Run).
+
+fresh_enough(Run, File) :-
+    (   \+ oracle_available -> true
+    ;   time_file(Run, TR), time_file(File, TF), TR >= TF
+    ).
 oracle_answers(File, Id, Opts, Answers) :-
     runs_dir(Opts, RD), format(atom(Run), '~w/~w.json', [RD, Id]),
-    (   exists_file(Run), time_file(Run, TR), time_file(File, TF), TR >= TF
+    (   exists_file(Run), fresh_enough(Run, File)
     ->  true
     ;   make_directory_path(RD),
         oracle_run(['--all'], File, Out),
@@ -1402,7 +1460,7 @@ case_answers(File, Id, Opts, CJ, Answers) :-
     (   exists_file(Run),
         setup_call_cleanup(open(Run, read, In, [encoding(utf8)]), json_read_dict(In, Old), close(In)),
         json_text(Old.cases, K1), json_text(CJ, K2), K1 == K2,      % (dicts read back have other tags)
-        time_file(Run, TR), time_file(File, TF), TR >= TF
+        fresh_enough(Run, File)
     ->  Answers = Old.answers
     ;   tmp_file_stream(text, CF, S0), json_write_dict(S0, CJ, [width(0)]), close(S0),
         oracle_flags(File, Flags),

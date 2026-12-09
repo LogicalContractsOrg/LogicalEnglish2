@@ -2,7 +2,7 @@
 
 Source: A 4-of-4 that decays to 3, 2 and 1 of 4 at each of the next halvings — https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md
 Translator: LE2 migration/miniscript (ms_twin.pl)
-Date: 2026-09-16
+Date: 2026-12-09
 
 ## Summary
 

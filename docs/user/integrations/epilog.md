@@ -77,7 +77,7 @@ parent(bea,coe)
 The translator wrote the following twin (its first 15 lines, a comment that
 names the source and a disclaimer, are omitted here):
 
-<!-- from: examples/migration/epilog/kinship/kinship.le lines 16-81 -->
+<!-- from: examples/migration/epilog/kinship/kinship.le lines 16-80 -->
 ```le
 the target language is: prolog.
 

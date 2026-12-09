@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/regulations/42-cfr/435/603/e.yaml, sources/us/regulations/42-cfr/435/603/d.yaml, sources/us/regulations/42-cfr/435/603/f.yaml, sources/us/regulations/42-cfr/435/603/h.yaml, sources/us/regulations/42-cfr/435/603/i.yaml, sources/us/regulations/42-cfr/435/119.yaml, sources/us/statutes/26/36B/b.yaml, sources/us/policies/medicaid/magi_household_income_pipeline.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-01
+Date: 2026-12-09
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -14,7 +14,7 @@ Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 | residue | 0 |
 | **total** | 265 |
 
-Fidelity: **315 of 315** source test expectation(s) reproduced (100%).
+Fidelity: **314 of 315** source test expectation(s) reproduced (99.7%); 0 fail, 1 could not be run.
 
 **9 further expectation(s) are pending** (the engine does not reproduce this case of the test file (fail)): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
@@ -306,7 +306,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | member_first_relation_orientation_is_observable_and_public_outputs_are_gated | q_internal_household_income_after_five_percentage_point_subtraction_as_fraction_of_fpl | pass |  |
 | member_first_relation_orientation_is_observable_and_public_outputs_are_gated | q_internal_projected_annual_cash_support_included | pass |  |
 | member_first_relation_orientation_is_observable_and_public_outputs_are_gated | q_internal_selected_budget_period_household_income_as_fraction_of_fpl | pass |  |
-| member_first_relation_orientation_is_observable_and_public_outputs_are_gated | q_medicaid_adult_group_eligible | pass |  |
+| member_first_relation_orientation_is_observable_and_public_outputs_are_gated | q_medicaid_adult_group_eligible | error | Timeout exceeded |
 | member_first_relation_orientation_is_observable_and_public_outputs_are_gated | q_medicaid_applicant_lives_with_dependent_child_under_state_selected_age | pass |  |
 | member_first_relation_orientation_is_observable_and_public_outputs_are_gated | q_medicaid_applicant_under_state_plan_age | pass |  |
 | member_first_relation_orientation_is_observable_and_public_outputs_are_gated | q_medicaid_budget_period_contract_valid | pass |  |

@@ -2,7 +2,7 @@
 
 Source: Rock Paper Scissors Act — sources/rps.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-09-23
+Date: 2026-12-09
 Source licence: Blawx: MIT
 
 ## Summary
@@ -38,7 +38,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | beats(paper,rock) | fact | encoded | a fact of the section, citing it | beats(paper,rock) |  |
 | beats(scissors,paper) | fact | encoded | a fact of the section, citing it | beats(scissors,paper) |  |
 | according_to(sec_4_section, winner, ...) :- ... | rule | encoded | a rule of the section, citing it | section_4 |  |
-| 18 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them1 (1 of them do not parse: typos of Blawx's generator) |
+| 18 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them (1 of them do not parse: typos of Blawx's generator) |
 | 83 #pred annotations | natural language | encoded | the wording of each template; the holds / according_to / defeated forms are the rules themselves | the templates |  |
 | blawxtest bobjane | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | bobjane |  |
 | blawxtest hypothetical | test | approximated | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | hypothetical | abductive: the test lets s(CASP) assume game/1, player/2, throw/3 (#abducible); Blawx's answers are hypotheses, which an LE scenario states as facts or not at all |

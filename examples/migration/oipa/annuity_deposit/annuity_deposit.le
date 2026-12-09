@@ -77,9 +77,8 @@ an activity fails the check "D002" if
     the gross amount of the activity > 1000000.
 
 rule copy_account_value with provenance "Deposit/CopyToPolicyFields.xml" at Field AccountValue:
-the account value of the policy after an activity is a value if
-    the new account value of the activity is the value
-    and it is not the case that the activity fails the check a code.
+the account value of the policy after an activity is the new account value of the activity if
+    it is not the case that the activity fails the check a code.
 
 scenario steady_saver_d1 is:
     the effective date of d1 is 2020-03-15.

@@ -203,6 +203,12 @@ The twins are published under the same licence.
   an entity other than Activity, Policy and Plan is residue with its own
   reason (it was reported as "set inside a MathIF"). Neither changes a
   published twin. The corpus comments no longer say "InsurLE2 Phase 2b".
+- **9 December 2026** (MigrationsRenewalPlan, wave A). The library's
+  sentences are functions without the translator saying so (LE2's writer
+  reads `lib/*.le`): `the duration of an activity is the age on the effective
+  date of the activity of someone born on the issue date of the policy`. A
+  function nested in the value of a conclusion is asked first now (LE2's
+  grammar), which this shape needed. 103 of 103.
 
 ## Not done
 

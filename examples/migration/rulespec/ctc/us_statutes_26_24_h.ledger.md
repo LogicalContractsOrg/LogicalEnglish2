@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/26/24/h.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-10-07
+Date: 2026-12-09
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary

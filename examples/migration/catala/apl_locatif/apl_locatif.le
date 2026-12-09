@@ -1,13 +1,14 @@
 % apl_locatif — jumeau des champs d'application Catala CalculAidePersonnaliséeLogementLocatif (catala-examples, Apache-2.0), avec les tests de leurs fichiers.
 % Traduit par LE2 migration/catala.
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% AVERTISSEMENT. Ce programme a été écrit par un traducteur à partir d'un
+% programme d'un autre système. Il est fourni « tel quel », sans garantie
+% d'aucune sorte, expresse ou implicite, y compris toute garantie d'exactitude,
+% d'exhaustivité ou d'adéquation à un usage particulier. La traduction peut être
+% erronée : vérifiez-la par rapport à sa source avant de vous y fier. Ce n'est
+% pas un conseil juridique, fiscal, d'assurance, financier ou professionnel
+% d'aucune autre sorte. Ses auteurs déclinent toute responsabilité pour toute
+% perte ou tout dommage résultant de son utilisation.
 
 la langue cible est: prolog.
 
@@ -1081,7 +1082,8 @@ règle contributions_sociales_date_courante avec pour source "Secteur locatif":
 les contributions sociales date courante est une date si
     la date courante est la date.
 
-la condition contributions sociales exonéré csg est remplie, comme indiqué dans "Article L136-1-3 | LEGIARTI000045232415".
+règle contributions_sociales_exonéré_csg avec pour source "Article L136-1-3 | LEGIARTI000045232415":
+la condition contributions sociales exonéré csg est remplie.
 
 règle contributions_sociales_lieu avec pour source "Secteur locatif":
 les contributions sociales lieu est un code si

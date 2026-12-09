@@ -12,8 +12,10 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
+
+the templates are:
     *a person* is a member of *a household*; scenario element.
     the snap household of *a household* has elderly or disabled member.
     the snap member of *a person* is elderly or disabled; scenario element.
@@ -22,12 +24,12 @@ the knowledge base us_statutes_7_2012_j includes:
 
 
 % 7 U.S.C. 2012(j) — us:statutes/7/2012/j
+"7 USC 2012(j)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2012".
 the text of "7 USC 2012(j)" is at "sources/us/statutes/7/2012/j.yaml".
 
 rule snap_household_has_elderly_or_disabled_member with provenance "7 USC 2012(j)":
 the snap household of a household has elderly or disabled member if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the household is a household
     and a number N is the count of each P such that
         a person P is a member of the household
@@ -48,9 +50,6 @@ scenario household_without_elderly_or_disabled_member is, as stated in "sources/
     household_1 is a household.
     the calculation date is 2026-01-01.
     q_snap_household_has_elderly_or_disabled_member expects answers [].
-
-query q_snap_household_has_elderly_or_disabled_member is:
-    the snap household of which household has elderly or disabled member.
 
 query q_snap_household_has_elderly_or_disabled_member is:
     the snap household of which household has elderly or disabled member.

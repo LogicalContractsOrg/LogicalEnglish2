@@ -44,8 +44,7 @@ a governor is an adult if
     the age of the governor >= 18.
 
 a governor has a disqualifying conviction if
-    the convictions of the governor is a list
-    and a conviction is in the list
+    a conviction is in the convictions of the governor
     and it is not the case that the conviction is spent.
 
 the person can be a governor if
@@ -62,20 +61,16 @@ a purpose is charitable if
 
 a charity is valid if
     the status of the charity is active
-    and it is not the case that
-        the purposes of the charity is a list
-        and [] is equal to the list
-    and the purposes of the charity is a second list
+    and it is not the case that [] is equal to the purposes of the charity
+    and the purposes of the charity is a list
     and for all cases in which
-        a purpose is in the second list
+        a purpose is in the list
         it is the case that
             the purpose is charitable
-    and it is not the case that
-        the governors of the charity is a third list
-        and [] is equal to the third list
-    and the governors of the charity is a fourth list
+    and it is not the case that [] is equal to the governors of the charity
+    and the governors of the charity is a second list
     and for all cases in which
-        a governor is in the fourth list
+        a governor is in the second list
         it is the case that
             the person can be the governor.
 

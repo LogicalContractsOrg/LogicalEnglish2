@@ -280,7 +280,7 @@ the templates are:
     the medicaid applicant of *a person* is spouse of parent or caretaker relative living with them; scenario element.
     condition 1 holds for *a person*.
     condition 2 holds for *a person*.
-    condition 11 of condition 2 holds for holds for *a person*.
+    condition 11 of condition 2 holds for *a person*.
     condition 3 holds for *a person*.
     condition 4 holds for *a person*.
     condition 5 holds for *a person*.
@@ -294,6 +294,7 @@ the knowledge base us_policies_medicaid_magi_household_income_pipeline includes:
 
 
 % us:regulations/42-cfr/435/603/e
+"42 CFR 435.603(e)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(e)" is at "sources/us/regulations/42-cfr/435/603/e.yaml".
 
 rule payment_excluded_from_magi_based_income_1 with provenance "42 CFR 435.603(e)":
@@ -351,7 +352,8 @@ a payment is payment excluded from magi based income if
     and 2014-01-01 <= D
     and the payment is student financial assistance under bureau of indian affairs education program.
 
-rule magi_based_income with provenance "42 CFR 435.603(e)":
+rule magi_based_income with provenance "42 CFR 435.603(e)",
+        confer "An amount received as a lump sum is counted as income only in the month received.":
 the magi based income of a payment is an amount N if
     the calculation date is a date M
     and 2014-01-01 <= M
@@ -368,22 +370,29 @@ the magi based income of a payment is an amount N if
 
 
 % us:regulations/42-cfr/435/603/d
+"42 CFR 435.603(d)(2)(i)-(ii)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(2)(i)-(ii)" is at "sources/us/regulations/42-cfr/435/603/d.yaml".
 
+"42 CFR 435.603(d)(1)-(2)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1)-(2)" is at "sources/us/regulations/42-cfr/435/603/d.yaml".
 
+"42 CFR 435.603(d)(3)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(3)" is at "sources/us/regulations/42-cfr/435/603/d.yaml".
 
+"42 CFR 435.603(d)(1)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1)" is at "sources/us/regulations/42-cfr/435/603/d.yaml".
 
+"42 CFR 435.603(d)(4)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4)" is at "sources/us/regulations/42-cfr/435/603/d.yaml".
 
-rule household_member_income_excluded_1 with provenance "42 CFR 435.603(d)(2)(i)-(ii)":
+rule household_member_income_excluded_1 with provenance "42 CFR 435.603(d)(2)(i)-(ii)",
+        confer "is not included in household income whether or not the individual files a tax return":
 a person is household member income excluded if
     the person is included in household of natural adopted or step parent
     and it is not the case that the person is expected required to file return under_6012_a 1.
 
-rule household_member_income_excluded_2 with provenance "42 CFR 435.603(d)(2)(i)-(ii)":
+rule household_member_income_excluded_2 with provenance "42 CFR 435.603(d)(2)(i)-(ii)",
+        confer "is not included in household income whether or not the individual files a tax return":
 a person is household member income excluded if
     the person is tax dependent described in paragraph f 2 i
     and it is not the case that the person is expected required to file return under_6012_a 1.
@@ -394,7 +403,8 @@ the household member counted magi based income of a person is an amount N if
     and N = 0
     otherwise the magi based income of the person is N.
 
-rule state_option_available_cash_support_included with provenance "42 CFR 435.603(d)(3)":
+rule state_option_available_cash_support_included with provenance "42 CFR 435.603(d)(3)",
+        confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 the state option available cash support included of a person is an amount N if
     the state option of the person includes actually available cash support
     and the person is tax dependent described in paragraph f 2 i
@@ -403,12 +413,14 @@ the state option available cash support included of a person is an amount N if
     otherwise the person is a person
     and N = 0.
 
-rule fpl_five_percentage_point_disregard_rate with provenance "42 CFR 435.603(d)(4)":
+rule fpl_five_percentage_point_disregard_rate with provenance "42 CFR 435.603(d)(4)",
+        confer "5 percentage points of the Federal poverty level":
 the fpl five percentage point disregard rate is 0.05 if
     the calculation date is a date D
     and 2014-01-01 <= D.
 
-rule fpl_five_percentage_point_disregard_amount with provenance "42 CFR 435.603(d)(4)":
+rule fpl_five_percentage_point_disregard_amount with provenance "42 CFR 435.603(d)(4)",
+        confer "an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size":
 the fpl five percentage point disregard amount of a person is an amount N if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -418,27 +430,36 @@ the fpl five percentage point disregard amount of a person is an amount N if
 
 
 % us:regulations/42-cfr/435/603/f
+"42 CFR 435.603(f)(3)(iv)(A)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(3)(iv)(A)" is at "sources/us/regulations/42-cfr/435/603/f.yaml".
 
+"42 CFR 435.603(f)(3)(iv)(B)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(3)(iv)(B)" is at "sources/us/regulations/42-cfr/435/603/f.yaml".
 
+"42 CFR 435.603(f)(3)(iv)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(3)(iv)" is at "sources/us/regulations/42-cfr/435/603/f.yaml".
 
+"42 CFR 435.603(f)(2)(i)-(iii)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(2)(i)-(iii)" is at "sources/us/regulations/42-cfr/435/603/f.yaml".
 
+"42 CFR 435.603(f)(3)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(3)" is at "sources/us/regulations/42-cfr/435/603/f.yaml".
 
+"42 CFR 435.603(f)(1), (f)(5)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(1), (f)(5)" is at "sources/us/regulations/42-cfr/435/603/f.yaml".
 
+"42 CFR 435.603(f)(2)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(2)" is at "sources/us/regulations/42-cfr/435/603/f.yaml".
 
+"42 CFR 435.603(f)(4)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(4)" is at "sources/us/regulations/42-cfr/435/603/f.yaml".
 
+"42 CFR 435.603(f)(1)-(5)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(1)-(5)" is at "sources/us/regulations/42-cfr/435/603/f.yaml".
 
-the state plan child age threshold is 19, as stated in "42 CFR 435.603(f)(3)(iv)(A)".
+the state plan child age threshold is 19, as stated in "42 CFR 435.603(f)(3)(iv)(A)", confer "Age 19".
 
-the state plan full time student age threshold is 21, as stated in "42 CFR 435.603(f)(3)(iv)(B)".
+the state plan full time student age threshold is 21, as stated in "42 CFR 435.603(f)(3)(iv)(B)", confer "in the case of full-time students, age 21".
 
 rule under_state_plan_age_1 with provenance "42 CFR 435.603(f)(3)(iv)":
 a person is under state plan age if
@@ -553,10 +574,13 @@ a person is medicaid household member if
 
 
 % us:regulations/42-cfr/435/603/h
+"42 CFR 435.603(h)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(h)" is at "sources/us/regulations/42-cfr/435/603/h.yaml".
 
+"42 CFR 435.603(h)(2)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(h)(2)" is at "sources/us/regulations/42-cfr/435/603/h.yaml".
 
+"42 CFR 435.603(h)(3)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(h)(3)" is at "sources/us/regulations/42-cfr/435/603/h.yaml".
 
 rule current_monthly_budget_period_required_for_applicant_or_new_enrollee_1 with provenance "42 CFR 435.603(h)":
@@ -616,9 +640,11 @@ a person is reasonably predictable future change budget adjustment available if
 
 
 % us:regulations/42-cfr/435/603/i
+"42 CFR 435.603(i)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(i)" is at "sources/us/regulations/42-cfr/435/603/i.yaml".
 
-rule fpl_threshold_for_alternative_household_income_method with provenance "42 CFR 435.603(i)":
+rule fpl_threshold_for_alternative_household_income_method with provenance "42 CFR 435.603(i)",
+        confer "below 100 percent FPL":
 the fpl threshold for alternative household income method is 1 if
     the calculation date is a date D
     and 2014-01-01 <= D.
@@ -634,37 +660,47 @@ a person is alternative household income method required for medicaid financial 
 
 
 % us:regulations/42-cfr/435/119
+"42 CFR 435.119(b)(1)" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(b)(1)" is at "sources/us/regulations/42-cfr/435/119.yaml".
 
+"42 CFR 435.119(b)(5)" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(b)(5)" is at "sources/us/regulations/42-cfr/435/119.yaml".
 
+"42 CFR 435.119(c)(2)" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(c)(2)" is at "sources/us/regulations/42-cfr/435/119.yaml".
 
+"42 CFR 435.119(c)(1)" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(c)(1)" is at "sources/us/regulations/42-cfr/435/119.yaml".
 
+"42 CFR 435.119(b)" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(b)" is at "sources/us/regulations/42-cfr/435/119.yaml".
 
-rule adult_group_minimum_age with provenance "42 CFR 435.119(b)(1)":
+rule adult_group_minimum_age with provenance "42 CFR 435.119(b)(1)",
+        confer "Are age 19 or older and under age 65":
 the adult group minimum age is 19 if
     the calculation date is a date D
     and 2014-01-01 <= D.
 
-rule adult_group_maximum_age with provenance "42 CFR 435.119(b)(1)":
+rule adult_group_maximum_age with provenance "42 CFR 435.119(b)(1)",
+        confer "Are age 19 or older and under age 65":
 the adult group maximum age is 65 if
     the calculation date is a date D
     and 2014-01-01 <= D.
 
-rule adult_group_income_limit_fpl_ratio with provenance "42 CFR 435.119(b)(5)":
+rule adult_group_income_limit_fpl_ratio with provenance "42 CFR 435.119(b)(5)",
+        confer "Have household income that is at or below 133 percent FPL for the applicable family size":
 the adult group income limit fpl ratio is 1.33 if
     the calculation date is a date D
     and 2014-01-01 <= D.
 
-rule dependent_child_default_age_threshold with provenance "42 CFR 435.119(c)(2)":
+rule dependent_child_default_age_threshold with provenance "42 CFR 435.119(c)(2)",
+        confer "the age specified is under age 19":
 the dependent child default age threshold is 19 if
     the calculation date is a date D
     and 2014-01-01 <= D.
 
-rule dependent_child_age_threshold with provenance "42 CFR 435.119(c)(2)":
+rule dependent_child_age_threshold with provenance "42 CFR 435.119(c)(2)",
+        confer "unless the State had elected as of March 23, 2010 to provide Medicaid to individuals under age 20 or 21 under § 435.222 of this part, in which case the age specified is such higher age":
 the dependent child age threshold of a person is a number if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -673,7 +709,8 @@ the dependent child age threshold of a person is a number if
         otherwise the person is a person
         and the dependent child default age threshold is the number.
 
-rule adult_group_age_eligible with provenance "42 CFR 435.119(b)(1)":
+rule adult_group_age_eligible with provenance "42 CFR 435.119(b)(1)",
+        confer "Are age 19 or older and under age 65":
 a person is adult group age eligible if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -684,7 +721,8 @@ a person is adult group age eligible if
     and the adult group maximum age is a number P
     and K < P.
 
-rule parent_or_caretaker_relative_blocked_by_dependent_child with provenance "42 CFR 435.119(c)(1)":
+rule parent_or_caretaker_relative_blocked_by_dependent_child with provenance "42 CFR 435.119(c)(1)",
+        confer "A State may not provide Medicaid under this section to a parent or other caretaker relative living with a dependent child if the child is under the age specified in paragraph (c)(2) of this section, unless such child is receiving benefits under Medicaid, the Children's Health Insurance Program under subchapter D of this chapter, or otherwise is enrolled in minimum essential coverage as defined in § 435.4 of this part.":
 a person is parent or caretaker relative blocked by dependent child if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -694,7 +732,8 @@ a person is parent or caretaker relative blocked by dependent child if
     and it is not the case that the person is dependent child receiving chip
     and it is not the case that the person is dependent child enrolled in minimum essential coverage.
 
-rule adult_group_eligible with provenance "42 CFR 435.119(b)":
+rule adult_group_eligible with provenance "42 CFR 435.119(b)",
+        confer "Effective January 1, 2014, the agency must provide Medicaid to individuals who: (1) Are age 19 or older and under age 65; (2) Are not pregnant; (3) Are not entitled to or enrolled for Medicare benefits under part A or B of title XVIII of the Act; (4) Are not otherwise eligible for and enrolled for mandatory coverage under a State's Medicaid State plan in accordance with subpart B of this part; and (5) Have household income that is at or below 133 percent FPL for the applicable family size.":
 a person is adult group eligible if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -709,24 +748,23 @@ a person is adult group eligible if
 
 
 % 26 U.S.C. 36B(b) — us:statutes/26/36B/b
-the text of "26 USC 36B(b)(1)" is at "sources/us/statutes/26/36B/b.yaml".
-
-the text of "26 USC 36B(b)(2)(B)(ii)" is at "sources/us/statutes/26/36B/b.yaml".
-
-the text of "26 USC 36B(b)(2)" is at "sources/us/statutes/26/36B/b.yaml".
+"26 USC 36B(b)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section36B".
+the text of "26 USC 36B(b)" is at "sources/us/statutes/26/36B/b.yaml".
 
 the text of "paragraph (1)" is at "sources/us/statutes/26/36B/b.yaml".
 
-the required contribution annual to monthly divisor is 12, as stated in "26 USC 36B(b)(2)(B)(ii)".
+the required contribution annual to monthly divisor is 12, as stated in "26 USC 36B(b)" at "(2)(B)(ii)", confer "1/12 of the product".
 
-rule required_monthly_contribution with provenance "26 USC 36B(b)(2)(B)(ii)":
+rule required_monthly_contribution with provenance "26 USC 36B(b)" at "(2)(B)(ii)",
+        confer "1/12 of the product":
 the required monthly contribution of a tax unit is an amount N if
     the household income for taxable year of the tax unit is a number M
     and the required contribution annual to monthly divisor is a number K
     and the applicable percentage for taxable year of the tax unit is a number P
     and N = M / K * P.
 
-rule premium_assistance_amount with provenance "26 USC 36B(b)(2)":
+rule premium_assistance_amount with provenance "26 USC 36B(b)" at "(2)",
+        confer "lesser of":
 the premium assistance amount of a tax unit is an amount N if
     the monthly premiums for exchange qualified health plans covering taxpayer spouse or dependents of the tax unit is a value V
     and the adjusted monthly premium for applicable second lowest cost silver plan of the tax unit is an amount M
@@ -736,7 +774,8 @@ the premium assistance amount of a tax unit is an amount N if
     and the maximum of 0 and Q is a number R
     and the minimum of P and R is N.
 
-rule premium_assistance_credit_amount with provenance "paragraph (1)":
+rule premium_assistance_credit_amount with provenance "paragraph (1)",
+        confer "sum of the premium assistance amounts":
 the premium assistance credit amount of a tax unit is an amount N if
     the tax unit is a tax_unit
     and N is the sum of each M such that
@@ -745,128 +784,190 @@ the premium assistance credit amount of a tax unit is an amount N if
 
 
 % us:policies/medicaid/magi_household_income_pipeline
+"42 CFR 435.603(d)(1), executable member-first applicant traversal" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1), executable member-first applicant traversal" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f)(3)(iv), resolved State-plan age election" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(3)(iv), resolved State-plan age election" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f)(3)(iv), candidate age under resolved State election" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(3)(iv), candidate age under resolved State election" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f)(3)(iv), applicant age copied onto relation row" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(3)(iv), applicant age copied onto relation row" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f)(2)-(3)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(2)-(3)" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f)(3)(i)-(iii)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(3)(i)-(iii)" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f)(5), mandatory fallback to paragraph (f)(3)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(5), mandatory fallback to paragraph (f)(3)" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(2), applicant-scoped child and dependent exclusions" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(2), applicant-scoped child and dependent exclusions" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(1)-(2) and (e), current-month counted member MAGI" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1)-(2) and (e), current-month counted member MAGI" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(1)-(2) and (h)(2), projected-annual counted member MAGI" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1)-(2) and (h)(2), projected-annual counted member MAGI" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d) and (f), structurally valid applicant/member row" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d) and (f), structurally valid applicant/member row" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f)(1)-(5), row-level fail-closed membership result" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(1)-(5), row-level fail-closed membership result" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f)(1)-(4), valid self membership" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f)(1)-(4), valid self membership" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f), every applicant household includes the individual" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f), every applicant household includes the individual" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d) and (f), every supplied candidate row is valid" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d) and (f), every supplied candidate row is valid" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(f), one applicant classification across all candidate rows" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(f), one applicant classification across all candidate rows" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d) and (f), complete unique applicant/member relation" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d) and (f), complete unique applicant/member relation" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(h)(1)-(2), coherent applicant or beneficiary status" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(h)(1)-(2), coherent applicant or beneficiary status" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(h)(1)-(2), mandatory or elected current-month basis" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(h)(1)-(2), mandatory or elected current-month basis" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(h)(2), resolved State-elected projected-annual basis" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(h)(2), resolved State-elected projected-annual basis" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(h), exactly one legally available budget basis" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(h), exactly one legally available budget basis" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(b), (d), and (f), resolved scalar boundaries" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(b), (d), and (f), resolved scalar boundaries" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(3), resolved applicant-scoped State election" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(3), resolved applicant-scoped State election" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(3), current-month applicant-scoped optional support" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(3), current-month applicant-scoped optional support" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(3), projected-annual applicant-scoped optional support" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(3), projected-annual applicant-scoped optional support" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(1)-(3), current-month applicant household sum" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1)-(3), current-month applicant household sum" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(1)-(3) and (h)(2), projected-annual applicant household sum" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1)-(3) and (h)(2), projected-annual applicant household sum" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(1), private executable relation-orientation witness" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1), private executable relation-orientation witness" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(h)(1), annual FPL converted to current-month scale" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(h)(1), annual FPL converted to current-month scale" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4) and (h), period-specific income/FPL ratio" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4) and (h), period-specific income/FPL ratio" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), mechanical five-point ratio candidate" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), mechanical five-point ratio candidate" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), highest-standard-only eligibility backstop" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), highest-standard-only eligibility backstop" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), selected highest-standard comparison ratio" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), selected highest-standard comparison ratio" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), ordinary paragraph-(d) highest-standard result" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), ordinary paragraph-(d) highest-standard result" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(i), alternative method trigger after ordinary denial" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(i), alternative method trigger after ordinary denial" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(j), non-MAGI eligibility groups" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(j), non-MAGI eligibility groups" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(k), resolved section 435.214 State options" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(k), resolved section 435.214 State options" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(b)-(k), fail-closed public computation contract" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(b)-(k), fail-closed public computation contract" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(3), fail-closed current-month optional support" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(3), fail-closed current-month optional support" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(3), fail-closed projected-annual optional support" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(3), fail-closed projected-annual optional support" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(1)-(3) and (h)(1), fail-closed current-month income" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1)-(3) and (h)(1), fail-closed current-month income" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(1)-(3) and (h)(2), fail-closed annual income" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(1)-(3) and (h)(2), fail-closed annual income" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4) and (h)(1), fail-closed monthly FPL amount" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4) and (h)(1), fail-closed monthly FPL amount" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4) and (h)(2), fail-closed annual FPL amount" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4) and (h)(2), fail-closed annual FPL amount" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), fail-closed current-month five-point amount" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), fail-closed current-month five-point amount" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), fail-closed projected-annual five-point amount" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), fail-closed projected-annual five-point amount" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4) and (h), fail-closed selected-basis raw ratio" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4) and (h), fail-closed selected-basis raw ratio" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), fail-closed mechanical five-point candidate" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), fail-closed mechanical five-point candidate" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), fail-closed highest-standard backstop" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), fail-closed highest-standard backstop" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), fail-closed selected comparison ratio" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), fail-closed selected comparison ratio" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), fail-closed current-month comparison amount" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), fail-closed current-month comparison amount" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4), fail-closed projected-annual comparison amount" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4), fail-closed projected-annual comparison amount" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(c)-(d), fail-closed overall ordinary MAGI result" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(c)-(d), fail-closed overall ordinary MAGI result" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.603(d)(4) and 435.119(b)(5), adult consumer bridge" is published at "https://www.ecfr.gov/current/title-42/section-435.603".
 the text of "42 CFR 435.603(d)(4) and 435.119(b)(5), adult consumer bridge" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.110(b) and 435.603(d)(4), actual State-plan standard" is published at "https://www.ecfr.gov/current/title-42/section-435.110".
 the text of "42 CFR 435.110(b) and 435.603(d)(4), actual State-plan standard" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.119(c)(2), lower allowed elected higher age" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(c)(2), lower allowed elected higher age" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.119(c)(2), upper allowed elected higher age" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(c)(2), upper allowed elected higher age" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.119(c)(2), resolved State-elected dependent-child age" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(c)(2), resolved State-elected dependent-child age" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.119(c)(1)-(2), derived dependent-child condition" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(c)(1)-(2), derived dependent-child condition" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.119(b), locally recomposed with unique pipeline inputs" is published at "https://www.ecfr.gov/current/title-42/section-435.119".
 the text of "42 CFR 435.119(b), locally recomposed with unique pipeline inputs" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
+"42 CFR 435.110(b), locally recomposed with actual State-plan standard" is published at "https://www.ecfr.gov/current/title-42/section-435.110".
 the text of "42 CFR 435.110(b), locally recomposed with actual State-plan standard" is at "sources/us/policies/medicaid/magi_household_income_pipeline.yaml".
 
 rule medicaid_household_member_of_applicant with provenance "42 CFR 435.603(d)(1), executable member-first applicant traversal":
@@ -999,7 +1100,8 @@ a person is household row matches paragraph f 3 relationship body if
     and the household row candidate of the person is applicants sibling
     and the person is household row candidate under state plan age.
 
-rule household_row_paragraph_f_5_fallback_member with provenance "42 CFR 435.603(f)(5), mandatory fallback to paragraph (f)(3)":
+rule household_row_paragraph_f_5_fallback_member with provenance "42 CFR 435.603(f)(5), mandatory fallback to paragraph (f)(3)",
+        confer "the inclusion of such individual in the household of the taxpayer is determined in accordance with paragraph (f)(3) of this section.":
 a person is household row paragraph f 5 fallback member if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1148,9 +1250,9 @@ condition 1 holds for a person if
 
 condition 2 holds for a person if
     it is not the case that the household row candidate of the person is described in paragraph f 2 i
-    or condition 11 of condition 2 holds for holds for the person.
+    or condition 11 of condition 2 holds for the person.
 
-condition 11 of condition 2 holds for holds for a person if
+condition 11 of condition 2 holds for a person if
     it is not the case that the household row candidate of the person is applicants spouse
     and it is not the case that the household row candidate of the person is applicants child.
 
@@ -1405,13 +1507,15 @@ a person is medicaid budget status contract valid if
     and the individual of the person is current medicaid beneficiary
     and the person is individual determined financially eligible using magi based methods.
 
-rule medicaid_current_month_budget_basis_selected_1 with provenance "42 CFR 435.603(h)(1)-(2), mandatory or elected current-month basis":
+rule medicaid_current_month_budget_basis_selected_1 with provenance "42 CFR 435.603(h)(1)-(2), mandatory or elected current-month basis",
+        confer "Financial eligibility for Medicaid for applicants, and other individuals not receiving Medicaid benefits":
 a person is medicaid current month budget basis selected if
     the calculation date is a date D
     and 2014-01-01 <= D
     and the person is current monthly budget period required for applicant or new enrollee.
 
-rule medicaid_current_month_budget_basis_selected_2 with provenance "42 CFR 435.603(h)(1)-(2), mandatory or elected current-month basis":
+rule medicaid_current_month_budget_basis_selected_2 with provenance "42 CFR 435.603(h)(1)-(2), mandatory or elected current-month basis",
+        confer "Financial eligibility for Medicaid for applicants, and other individuals not receiving Medicaid benefits":
 a person is medicaid current month budget basis selected if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1420,7 +1524,8 @@ a person is medicaid current month budget basis selected if
     and it is not the case that the state plan of the person elects projected annual household income and family size budget period for remainder of current calendar year
     and the person is current beneficiary current monthly budget period available.
 
-rule medicaid_projected_annual_budget_basis_selected with provenance "42 CFR 435.603(h)(2), resolved State-elected projected-annual basis":
+rule medicaid_projected_annual_budget_basis_selected with provenance "42 CFR 435.603(h)(2), resolved State-elected projected-annual basis",
+        confer "For individuals who have been determined financially-eligible for Medicaid using the MAGI-based methods set forth in this section":
 a person is medicaid projected annual budget basis selected if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1446,7 +1551,8 @@ a person is medicaid budget period contract valid if
     and the person is medicaid projected annual budget basis selected
     and it is not the case that the person is medicaid current month budget basis selected.
 
-rule medicaid_scalar_contract_valid with provenance "42 CFR 435.603(b), (d), and (f), resolved scalar boundaries":
+rule medicaid_scalar_contract_valid with provenance "42 CFR 435.603(b), (d), and (f), resolved scalar boundaries",
+        confer "Federal poverty level for the applicable family size":
 a person is medicaid scalar contract valid if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1521,21 +1627,24 @@ condition 10 holds for a person if
     it is not the case that the medicaid agency of the person elects paragraph h 3 future change method
     and it is not the case that the person is medicaid selected income and family size include elected verified paragraph h 3 adjustment.
 
-rule medicaid_cash_support_contract_valid_for_selected_basis_1 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election":
+rule medicaid_cash_support_contract_valid_for_selected_basis_1 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
+        confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
     the calculation date is a date D
     and 2014-01-01 <= D
     and the person is a person
     and it is not the case that the medicaid applicant of the person is described in paragraph f 2 i.
 
-rule medicaid_cash_support_contract_valid_for_selected_basis_2 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election":
+rule medicaid_cash_support_contract_valid_for_selected_basis_2 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
+        confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
     the calculation date is a date D
     and 2014-01-01 <= D
     and the medicaid cash support state election of the person is known
     and it is not the case that the medicaid state option of the person includes actually available cash support.
 
-rule medicaid_cash_support_contract_valid_for_selected_basis_3 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election":
+rule medicaid_cash_support_contract_valid_for_selected_basis_3 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
+        confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1546,7 +1655,8 @@ a person is medicaid cash support contract valid for selected basis if
     and N >= 0
     and it is not the case that the medicaid cash support of the person exceeds nominal amount.
 
-rule medicaid_cash_support_contract_valid_for_selected_basis_4 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election":
+rule medicaid_cash_support_contract_valid_for_selected_basis_4 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
+        confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1559,7 +1669,8 @@ a person is medicaid cash support contract valid for selected basis if
     and the medicaid current month actually available cash support of the person is an amount M
     and M > 0.
 
-rule medicaid_cash_support_contract_valid_for_selected_basis_5 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election":
+rule medicaid_cash_support_contract_valid_for_selected_basis_5 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
+        confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1572,7 +1683,8 @@ a person is medicaid cash support contract valid for selected basis if
     and the medicaid projected annual actually available cash support of the person is an amount M
     and M > 0.
 
-rule medicaid_cash_support_contract_valid_for_selected_basis_6 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election":
+rule medicaid_cash_support_contract_valid_for_selected_basis_6 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
+        confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1583,7 +1695,8 @@ a person is medicaid cash support contract valid for selected basis if
     and N >= 0
     and it is not the case that the medicaid cash support of the person exceeds nominal amount.
 
-rule medicaid_cash_support_contract_valid_for_selected_basis_7 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election":
+rule medicaid_cash_support_contract_valid_for_selected_basis_7 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
+        confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1596,7 +1709,8 @@ a person is medicaid cash support contract valid for selected basis if
     and the medicaid current month actually available cash support of the person is an amount M
     and M > 0.
 
-rule medicaid_cash_support_contract_valid_for_selected_basis_8 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election":
+rule medicaid_cash_support_contract_valid_for_selected_basis_8 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
+        confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1663,7 +1777,8 @@ the internal projected annual cash support included of a person is an amount N i
         otherwise the person is a person
         and N = 0.
 
-rule internal_current_month_household_pre_disregard_magi with provenance "42 CFR 435.603(d)(1)-(3), current-month applicant household sum":
+rule internal_current_month_household_pre_disregard_magi with provenance "42 CFR 435.603(d)(1)-(3), current-month applicant household sum",
+        confer "the sum of the MAGI-based income, as defined in paragraph (e) of this section, of every individual included in the individual's household":
 the internal current month household pre disregard magi of a person is an amount N if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1693,7 +1808,8 @@ the internal projected annual household pre disregard magi of a person is an amo
     and the internal projected annual cash support included of the person is an amount R
     and N = K - Q + R.
 
-rule internal_current_month_relation_orientation_witness with provenance "42 CFR 435.603(d)(1), private executable relation-orientation witness":
+rule internal_current_month_relation_orientation_witness with provenance "42 CFR 435.603(d)(1), private executable relation-orientation witness",
+        confer "every individual included in the individual's household":
 the internal current month relation orientation witness of a person is an amount N if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1731,7 +1847,8 @@ the internal selected budget period household income as fraction of fpl of a per
         and the annual federal poverty level for applicable family size of the person is a number P
         and R = K / P.
 
-rule internal_household_income_after_five_percentage_point_subtraction_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4), mechanical five-point ratio candidate":
+rule internal_household_income_after_five_percentage_point_subtraction_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4), mechanical five-point ratio candidate",
+        confer "a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level":
 the internal household income after five percentage point subtraction as fraction of fpl of a person is a rate R if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1739,7 +1856,8 @@ the internal household income after five percentage point subtraction as fractio
     and the fpl five percentage point disregard rate is a rate M
     and R = N - M.
 
-rule internal_five_percentage_point_disregard_changes_overall_magi_eligibility with provenance "42 CFR 435.603(d)(4), highest-standard-only eligibility backstop":
+rule internal_five_percentage_point_disregard_changes_overall_magi_eligibility with provenance "42 CFR 435.603(d)(4), highest-standard-only eligibility backstop",
+        confer "only to determine the eligibility of an individual for medical assistance under the eligibility group with the highest income standard using MAGI-based methodologies":
 a person is internal five percentage point disregard changes overall magi eligibility if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -1839,7 +1957,8 @@ the paragraph k special methodology of a person applies if
     and the medicaid section 435 214 state option elections of the person are known
     and the medicaid agency of the person uses section 435 214 family size increase option.
 
-rule paragraph_c_routes_to_paragraph_d_household_income_1 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)":
+rule paragraph_c_routes_to_paragraph_d_household_income_1 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)",
+        confer "Except as specified in paragraph (i), (j), and (k)":
 a person is paragraph c routes to paragraph d household income if
     the calculation date is a date N
     and 2014-01-01 <= N
@@ -1849,7 +1968,8 @@ a person is paragraph c routes to paragraph d household income if
     and it is not the case that the person is medicaid eligibility being determined under section 435 214
     and the person is internal eligible under highest applicable magi income standard.
 
-rule paragraph_c_routes_to_paragraph_d_household_income_2 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)":
+rule paragraph_c_routes_to_paragraph_d_household_income_2 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)",
+        confer "Except as specified in paragraph (i), (j), and (k)":
 a person is paragraph c routes to paragraph d household income if
     the calculation date is a date N
     and 2014-01-01 <= N
@@ -1860,7 +1980,8 @@ a person is paragraph c routes to paragraph d household income if
     and the medicaid paragraph i alternative income facts of the person are resolved
     and it is not the case that the person is paragraph i alternative household income method required.
 
-rule paragraph_c_routes_to_paragraph_d_household_income_3 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)":
+rule paragraph_c_routes_to_paragraph_d_household_income_3 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)",
+        confer "Except as specified in paragraph (i), (j), and (k)":
 a person is paragraph c routes to paragraph d household income if
     the calculation date is a date N
     and 2014-01-01 <= N
@@ -1871,7 +1992,8 @@ a person is paragraph c routes to paragraph d household income if
     and it is not the case that the paragraph k special methodology of the person applies
     and the person is internal eligible under highest applicable magi income standard.
 
-rule paragraph_c_routes_to_paragraph_d_household_income_4 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)":
+rule paragraph_c_routes_to_paragraph_d_household_income_4 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)",
+        confer "Except as specified in paragraph (i), (j), and (k)":
 a person is paragraph c routes to paragraph d household income if
     the calculation date is a date N
     and 2014-01-01 <= N
@@ -2042,7 +2164,8 @@ a person is eligible under highest applicable magi income standard if
     and the person is medicaid magi household runtime inputs valid
     and the person is internal eligible under highest applicable magi income standard.
 
-rule adult_group_applicant_comparison_income_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4) and 435.119(b)(5), adult consumer bridge":
+rule adult_group_applicant_comparison_income_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4) and 435.119(b)(5), adult consumer bridge",
+        confer "individuals who:":
 the adult group applicant comparison income as fraction of fpl of a person is a rate if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -2074,17 +2197,20 @@ a person is parent or caretaker applicant income at or below state plan standard
     and the state plan parent or caretaker income standard fpl ratio of the person is a rate K
     and M <= K.
 
-rule medicaid_section_435_119_higher_age_minimum with provenance "42 CFR 435.119(c)(2), lower allowed elected higher age":
+rule medicaid_section_435_119_higher_age_minimum with provenance "42 CFR 435.119(c)(2), lower allowed elected higher age",
+        confer "under age 20 or 21":
 the medicaid section 435 119 higher age minimum is 20 if
     the calculation date is a date D
     and 2014-01-01 <= D.
 
-rule medicaid_section_435_119_higher_age_maximum with provenance "42 CFR 435.119(c)(2), upper allowed elected higher age":
+rule medicaid_section_435_119_higher_age_maximum with provenance "42 CFR 435.119(c)(2), upper allowed elected higher age",
+        confer "under age 20 or 21":
 the medicaid section 435 119 higher age maximum is 21 if
     the calculation date is a date D
     and 2014-01-01 <= D.
 
-rule medicaid_section_435_119_dependent_child_age_threshold with provenance "42 CFR 435.119(c)(2), resolved State-elected dependent-child age":
+rule medicaid_section_435_119_dependent_child_age_threshold with provenance "42 CFR 435.119(c)(2), resolved State-elected dependent-child age",
+        confer "unless the State had elected as of March 23, 2010 to provide Medicaid to individuals under age 20 or 21":
 the medicaid section 435 119 dependent child age threshold of a person is a number if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -2093,7 +2219,8 @@ the medicaid section 435 119 dependent child age threshold of a person is a numb
         otherwise the person is a person
         and the dependent child default age threshold is the number.
 
-rule medicaid_applicant_lives_with_dependent_child_under_state_selected_age with provenance "42 CFR 435.119(c)(1)-(2), derived dependent-child condition":
+rule medicaid_applicant_lives_with_dependent_child_under_state_selected_age with provenance "42 CFR 435.119(c)(1)-(2), derived dependent-child condition",
+        confer "living with a dependent child if the child is under the age specified in paragraph (c)(2)":
 the medicaid applicant of a person lives with dependent child under state selected age if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -2102,7 +2229,8 @@ the medicaid applicant of a person lives with dependent child under state select
     and the medicaid section 435 119 dependent child age threshold of the person is a number M
     and N < M.
 
-rule medicaid_adult_group_eligible_1 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs":
+rule medicaid_adult_group_eligible_1 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
+        confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -2121,7 +2249,8 @@ a person is medicaid adult group eligible if
     and R <= Q
     and it is not the case that the medicaid applicant of the person is parent or caretaker relative.
 
-rule medicaid_adult_group_eligible_2 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs":
+rule medicaid_adult_group_eligible_2 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
+        confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -2140,7 +2269,8 @@ a person is medicaid adult group eligible if
     and R <= Q
     and it is not the case that the medicaid applicant of the person lives with dependent child under state selected age.
 
-rule medicaid_adult_group_eligible_3 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs":
+rule medicaid_adult_group_eligible_3 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
+        confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -2159,7 +2289,8 @@ a person is medicaid adult group eligible if
     and R <= Q
     and the medicaid dependent child of the person receives medicaid.
 
-rule medicaid_adult_group_eligible_4 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs":
+rule medicaid_adult_group_eligible_4 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
+        confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -2178,7 +2309,8 @@ a person is medicaid adult group eligible if
     and R <= Q
     and the medicaid dependent child of the person receives chip.
 
-rule medicaid_adult_group_eligible_5 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs":
+rule medicaid_adult_group_eligible_5 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
+        confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -2197,7 +2329,8 @@ a person is medicaid adult group eligible if
     and R <= Q
     and the medicaid dependent child of the person has minimum essential coverage.
 
-rule medicaid_parent_or_caretaker_relative_eligible_1 with provenance "42 CFR 435.110(b), locally recomposed with actual State-plan standard":
+rule medicaid_parent_or_caretaker_relative_eligible_1 with provenance "42 CFR 435.110(b), locally recomposed with actual State-plan standard",
+        confer "The agency must provide Medicaid to parents and other caretaker relatives":
 a person is medicaid parent or caretaker relative eligible if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -2205,7 +2338,8 @@ a person is medicaid parent or caretaker relative eligible if
     and the medicaid applicant of the person is parent or caretaker relative
     and the person is parent or caretaker applicant income at or below state plan standard.
 
-rule medicaid_parent_or_caretaker_relative_eligible_2 with provenance "42 CFR 435.110(b), locally recomposed with actual State-plan standard":
+rule medicaid_parent_or_caretaker_relative_eligible_2 with provenance "42 CFR 435.110(b), locally recomposed with actual State-plan standard",
+        confer "The agency must provide Medicaid to parents and other caretaker relatives":
 a person is medicaid parent or caretaker relative eligible if
     the calculation date is a date D
     and 2014-01-01 <= D
@@ -4544,12 +4678,6 @@ query q_household_row_candidate_under_state_plan_age is:
 query q_household_row_current_month_counted_magi is:
     the household row current month counted magi of person_1 is which amount.
 
-query q_household_row_current_month_counted_magi is:
-    the household row current month counted magi of person_1 is which amount.
-
-query q_household_row_current_month_counted_magi is:
-    the household row current month counted magi of person_1 is which amount.
-
 query q_household_row_inputs_valid is:
     person_1 is household row inputs valid.
 
@@ -4571,56 +4699,11 @@ query q_household_row_paragraph_f_5_fallback_member is:
 query q_household_row_projected_annual_counted_magi is:
     the household row projected annual counted magi of person_1 is which amount.
 
-query q_household_row_projected_annual_counted_magi is:
-    the household row projected annual counted magi of person_1 is which amount.
-
-query q_household_row_projected_annual_counted_magi is:
-    the household row projected annual counted magi of person_1 is which amount.
-
-query q_internal_current_month_cash_support_included is:
-    the internal current month cash support included of person_1 is which amount.
-
-query q_internal_current_month_cash_support_included is:
-    the internal current month cash support included of person_1 is which amount.
-
-query q_internal_current_month_cash_support_included is:
-    the internal current month cash support included of person_1 is which amount.
-
 query q_internal_current_month_cash_support_included is:
     the internal current month cash support included of person_1 is which amount.
 
 query q_internal_current_month_federal_poverty_level_amount is:
     the internal current month federal poverty level amount of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
-
-query q_internal_current_month_household_pre_disregard_magi is:
-    the internal current month household pre disregard magi of person_1 is which amount.
 
 query q_internal_current_month_household_pre_disregard_magi is:
     the internal current month household pre disregard magi of person_1 is which amount.
@@ -4637,32 +4720,14 @@ query q_internal_five_percentage_point_disregard_changes_overall_magi_eligibilit
 query q_internal_household_eligibility_comparison_income_as_fraction_of_fpl is:
     the internal household eligibility comparison income as fraction of fpl of person_1 is which rate.
 
-query q_internal_household_eligibility_comparison_income_as_fraction_of_fpl is:
-    the internal household eligibility comparison income as fraction of fpl of person_1 is which rate.
-
-query q_internal_household_income_after_five_percentage_point_subtraction_as_fraction_of_fpl is:
-    the internal household income after five percentage point subtraction as fraction of fpl of person_1 is which rate.
-
 query q_internal_household_income_after_five_percentage_point_subtraction_as_fraction_of_fpl is:
     the internal household income after five percentage point subtraction as fraction of fpl of person_1 is which rate.
 
 query q_internal_projected_annual_cash_support_included is:
     the internal projected annual cash support included of person_1 is which amount.
 
-query q_internal_projected_annual_cash_support_included is:
-    the internal projected annual cash support included of person_1 is which amount.
-
 query q_internal_projected_annual_household_pre_disregard_magi is:
     the internal projected annual household pre disregard magi of person_1 is which amount.
-
-query q_internal_projected_annual_household_pre_disregard_magi is:
-    the internal projected annual household pre disregard magi of person_1 is which amount.
-
-query q_internal_selected_budget_period_household_income_as_fraction_of_fpl is:
-    the internal selected budget period household income as fraction of fpl of person_1 is which rate.
-
-query q_internal_selected_budget_period_household_income_as_fraction_of_fpl is:
-    the internal selected budget period household income as fraction of fpl of person_1 is which rate.
 
 query q_internal_selected_budget_period_household_income_as_fraction_of_fpl is:
     the internal selected budget period household income as fraction of fpl of person_1 is which rate.
@@ -4691,158 +4756,20 @@ query q_medicaid_current_month_budget_basis_selected is:
 query q_medicaid_current_month_cash_support_included is:
     the medicaid current month cash support included of person_1 is which amount.
 
-query q_medicaid_current_month_cash_support_included is:
-    the medicaid current month cash support included of person_1 is which amount.
-
-query q_medicaid_current_month_cash_support_included is:
-    the medicaid current month cash support included of person_1 is which amount.
-
-query q_medicaid_current_month_cash_support_included is:
-    the medicaid current month cash support included of person_1 is which amount.
-
-query q_medicaid_current_month_cash_support_included is:
-    the medicaid current month cash support included of person_1 is which amount.
-
-query q_medicaid_current_month_cash_support_included is:
-    the medicaid current month cash support included of person_1 is which amount.
-
-query q_medicaid_current_month_cash_support_included is:
-    the medicaid current month cash support included of person_1 is which amount.
-
-query q_medicaid_current_month_federal_poverty_level_amount is:
-    the medicaid current month federal poverty level amount of person_1 is which amount.
-
-query q_medicaid_current_month_federal_poverty_level_amount is:
-    the medicaid current month federal poverty level amount of person_1 is which amount.
-
-query q_medicaid_current_month_federal_poverty_level_amount is:
-    the medicaid current month federal poverty level amount of person_1 is which amount.
-
 query q_medicaid_current_month_federal_poverty_level_amount is:
     the medicaid current month federal poverty level amount of person_1 is which amount.
 
 query q_medicaid_current_month_five_percentage_point_disregard_amount is:
     the medicaid current month five percentage point disregard amount of person_1 is which amount.
 
-query q_medicaid_current_month_five_percentage_point_disregard_amount is:
-    the medicaid current month five percentage point disregard amount of person_1 is which amount.
-
-query q_medicaid_current_month_five_percentage_point_disregard_amount is:
-    the medicaid current month five percentage point disregard amount of person_1 is which amount.
-
 query q_medicaid_current_month_household_eligibility_comparison_income is:
     the medicaid current month household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_current_month_household_eligibility_comparison_income is:
-    the medicaid current month household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_current_month_household_eligibility_comparison_income is:
-    the medicaid current month household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_current_month_household_eligibility_comparison_income is:
-    the medicaid current month household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_current_month_household_eligibility_comparison_income is:
-    the medicaid current month household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_current_month_household_pre_disregard_magi is:
-    the medicaid current month household pre disregard magi of person_1 is which amount.
 
 query q_medicaid_current_month_household_pre_disregard_magi is:
     the medicaid current month household pre disregard magi of person_1 is which amount.
 
 query q_medicaid_household_eligibility_comparison_income_as_fraction_of_fpl is:
     the medicaid household eligibility comparison income as fraction of fpl of person_1 is which rate.
-
-query q_medicaid_household_eligibility_comparison_income_as_fraction_of_fpl is:
-    the medicaid household eligibility comparison income as fraction of fpl of person_1 is which rate.
-
-query q_medicaid_household_eligibility_comparison_income_as_fraction_of_fpl is:
-    the medicaid household eligibility comparison income as fraction of fpl of person_1 is which rate.
-
-query q_medicaid_household_income_after_five_percentage_point_subtraction_as_fraction_of_fpl is:
-    the medicaid household income after five percentage point subtraction as fraction of fpl of person_1 is which rate.
 
 query q_medicaid_household_income_after_five_percentage_point_subtraction_as_fraction_of_fpl is:
     the medicaid household income after five percentage point subtraction as fraction of fpl of person_1 is which rate.
@@ -4874,62 +4801,14 @@ query q_medicaid_projected_annual_budget_basis_selected is:
 query q_medicaid_projected_annual_cash_support_included is:
     the medicaid projected annual cash support included of person_1 is which amount.
 
-query q_medicaid_projected_annual_cash_support_included is:
-    the medicaid projected annual cash support included of person_1 is which amount.
-
-query q_medicaid_projected_annual_cash_support_included is:
-    the medicaid projected annual cash support included of person_1 is which amount.
-
-query q_medicaid_projected_annual_federal_poverty_level_amount is:
-    the medicaid projected annual federal poverty level amount of person_1 is which amount.
-
-query q_medicaid_projected_annual_federal_poverty_level_amount is:
-    the medicaid projected annual federal poverty level amount of person_1 is which amount.
-
 query q_medicaid_projected_annual_federal_poverty_level_amount is:
     the medicaid projected annual federal poverty level amount of person_1 is which amount.
 
 query q_medicaid_projected_annual_five_percentage_point_disregard_amount is:
     the medicaid projected annual five percentage point disregard amount of person_1 is which amount.
 
-query q_medicaid_projected_annual_five_percentage_point_disregard_amount is:
-    the medicaid projected annual five percentage point disregard amount of person_1 is which amount.
-
-query q_medicaid_projected_annual_five_percentage_point_disregard_amount is:
-    the medicaid projected annual five percentage point disregard amount of person_1 is which amount.
-
 query q_medicaid_projected_annual_household_eligibility_comparison_income is:
     the medicaid projected annual household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_eligibility_comparison_income is:
-    the medicaid projected annual household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_eligibility_comparison_income is:
-    the medicaid projected annual household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_eligibility_comparison_income is:
-    the medicaid projected annual household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_eligibility_comparison_income is:
-    the medicaid projected annual household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_eligibility_comparison_income is:
-    the medicaid projected annual household eligibility comparison income of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_pre_disregard_magi is:
-    the medicaid projected annual household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_pre_disregard_magi is:
-    the medicaid projected annual household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_pre_disregard_magi is:
-    the medicaid projected annual household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_pre_disregard_magi is:
-    the medicaid projected annual household pre disregard magi of person_1 is which amount.
-
-query q_medicaid_projected_annual_household_pre_disregard_magi is:
-    the medicaid projected annual household pre disregard magi of person_1 is which amount.
 
 query q_medicaid_projected_annual_household_pre_disregard_magi is:
     the medicaid projected annual household pre disregard magi of person_1 is which amount.
@@ -4939,15 +4818,6 @@ query q_medicaid_scalar_contract_valid is:
 
 query q_medicaid_section_435_119_dependent_child_age_threshold is:
     the medicaid section 435 119 dependent child age threshold of person_1 is which number.
-
-query q_medicaid_section_435_119_dependent_child_age_threshold is:
-    the medicaid section 435 119 dependent child age threshold of person_1 is which number.
-
-query q_medicaid_selected_budget_period_household_income_as_fraction_of_fpl is:
-    the medicaid selected budget period household income as fraction of fpl of person_1 is which rate.
-
-query q_medicaid_selected_budget_period_household_income_as_fraction_of_fpl is:
-    the medicaid selected budget period household income as fraction of fpl of person_1 is which rate.
 
 query q_medicaid_selected_budget_period_household_income_as_fraction_of_fpl is:
     the medicaid selected budget period household income as fraction of fpl of person_1 is which rate.

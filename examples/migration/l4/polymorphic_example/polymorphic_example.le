@@ -12,9 +12,14 @@
 
 the target language is: prolog.
 
-the templates are:
+the knowledge base polymorphic_example includes these resources:
+    lists.
+
+the functions are:
     the length of *a list* for *a value* is *a number*.
     the go for *an acc* with *a value* is *a second value*.
+
+the templates are:
     L4's answer at line 14 is reproduced.
     L4's answer at line 15 is reproduced.
 
@@ -25,10 +30,9 @@ the text of the source program is at "sources/polymorphic-example.l4".
 the go for an acc N with a value is a second value if
     [] is equal to the value
     and the second value is equal to N
-    otherwise prolog (the value=[T|V])
+    otherwise the value is an item followed by a list
     and an acc M = N + 1
-    and the go for M with V is the second value.
+    and the go for M with the list is the second value.
 
-the length of a list for a value is a number if
-    the go for 0 with the value is the number.
+the length of a list for a value is the go for 0 with the value.
 

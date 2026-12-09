@@ -31,7 +31,6 @@ the text of the source description is at "sources/vehicle-registration-lomo-inst
 the bearer role is addresser.
 
 the values of "dcterms:created" have the datatype "xsd:date".
-
 the values of "dcterms:modified" have the datatype "xsd:date".
 
 
@@ -44,9 +43,7 @@ vehicle registration has the title "Vehicle Registration Directive - LOMO Instan
 vehicle registration has the description "Instantiation of the Vehicle Registration Directive provisions (Articles 10 and 16) using the Legal Requirements Modeling Ontology (LOMO). Covers certificate acceptance requirements and triennial reporting obligations.".
 
 vehicle registration has for "dcterms:created" the value 2025-12-02.
-
 vehicle registration has for "dcterms:modified" the value 2026-02-10.
-
 vehicle registration has for "dcterms:source" the value "Proposal for a Directive on registration documents for vehicles (COM/2025/179)".
 
 vehicle registration has for "owl:imports" the resource "http://data.europa.eu/leg/lomo".
@@ -423,13 +420,10 @@ requirement art 10 par 2 has the digital dimension digital public service.
 requirement art 10 par 2 is established in "https://data.europa.eu/eli/dl/proc/2025/96/cod/doc/com/COM_2025_179/art_10/par_2/FINAL/eng".
 
 requirement art 10 par 2 produces action require physical cert.
-
 requirement art 10 par 2 produces action accept mobile cert.
 
 requirement art 10 par 2 uses the definition def physical registration certificate.
-
 requirement art 10 par 2 uses the definition def mobile registration certificate.
-
 requirement art 10 par 2 uses the definition def vehicle.
 
 
@@ -446,7 +440,6 @@ action require physical cert has the legal text "the competent authorities shall
 action require physical cert has the time specification temporal spec four years after entry.
 
 action require physical cert has the agent role agent role comp auth require physical.
-
 action require physical cert has the agent role agent role owner submit physical.
 
 action require physical cert has the result result physical cert submission.
@@ -500,7 +493,6 @@ action accept mobile cert has the legal text "they may also accept the presentat
 action accept mobile cert has the time specification temporal spec four years after entry.
 
 action accept mobile cert has the agent role agent role comp auth accept mobile.
-
 action accept mobile cert has the agent role agent role owner present mobile.
 
 action accept mobile cert has the result result mobile cert presentation.
@@ -560,13 +552,10 @@ requirement art 10 par 3 has the digital dimension digital public service.
 requirement art 10 par 3 is established in "https://data.europa.eu/eli/dl/proc/2025/96/cod/doc/com/COM_2025_179/art_10/par_3/FINAL/eng".
 
 requirement art 10 par 3 produces action accept both certs.
-
 requirement art 10 par 3 produces action verify formats.
 
 requirement art 10 par 3 uses the definition def physical registration certificate.
-
 requirement art 10 par 3 uses the definition def mobile registration certificate.
-
 requirement art 10 par 3 uses the definition def vehicle.
 
 
@@ -628,7 +617,6 @@ action verify formats has the legal text "The re-registering Member State shall 
 action verify formats has the time specification temporal spec four years one day after entry.
 
 action verify formats has the agent role agent role rereg ms verify.
-
 action verify formats has the agent role agent role orig ms respond.
 
 action verify formats has the result result verification info.
@@ -692,19 +680,15 @@ requirement art 16 par 1 has the modality obligation.
 requirement art 16 par 1 has the requirement type "http://publications.europa.eu/resource/dataset/administrative-obligation/c_80214a02".
 
 requirement art 16 par 1 has the digital dimension data.
-
 requirement art 16 par 1 has the digital dimension digital public service.
 
 requirement art 16 par 1 is established in "https://data.europa.eu/eli/dl/proc/2025/96/cod/doc/com/COM_2025_179/art_16/par_1/FINAL/eng".
 
 requirement art 16 par 1 produces action communicate data to commission.
-
 requirement art 16 par 1 produces action transmit data to parliament council.
 
 requirement art 16 par 1 uses the definition def physical registration certificate.
-
 requirement art 16 par 1 uses the definition def mobile registration certificate.
-
 requirement art 16 par 1 uses the definition def vehicle.
 
 
@@ -719,11 +703,9 @@ action communicate data to commission has the label "Communicate Vehicle Registr
 action communicate data to commission has the legal text "By 31 March 2030, and by 31 March of each third year thereafter, Member States shall communicate to the Commission through the online reporting platform referred to in Article 28 of Regulation (EU) 2018/1999 of the European Parliament and of the Council (e-platform), the data relating to the vehicles registered in their territory during each of the previous three calendar years.".
 
 action communicate data to commission has the time specification temporal spec march 31 2030.
-
 action communicate data to commission has the time specification temporal spec triennial deadline.
 
 action communicate data to commission has the agent role agent role ms communicate.
-
 action communicate data to commission has the agent role agent role commission receive.
 
 action communicate data to commission has the result result triennial report.
@@ -766,11 +748,8 @@ result triennial report has for "lomo:hasAnnotation" the value "report containin
 result triennial report has for "lomo:hasResultType" the resource result type vehicle registration report.
 
 result triennial report is composed of result physical cert data.
-
 result triennial report is composed of result mobile cert data.
-
 result triennial report is composed of result reregistration data.
-
 result triennial report is composed of result suspension data.
 
 
@@ -837,9 +816,7 @@ action transmit data to parliament council has the label "Transmit Data to Parli
 action transmit data to parliament council has the legal text "The Commission shall transmit the data collected to the European Parliament and to the Council.".
 
 action transmit data to parliament council has the agent role agent role commission transmit.
-
 action transmit data to parliament council has the agent role agent role parliament receive.
-
 action transmit data to parliament council has the agent role agent role council receive.
 
 action transmit data to parliament council has the result result data transmission to institutions.
@@ -912,9 +889,7 @@ requirement art 10 par 1 obligation is established in "https://data.europa.eu/el
 requirement art 10 par 1 obligation produces action ms accept both forms for id.
 
 requirement art 10 par 1 obligation uses the definition def physical registration certificate.
-
 requirement art 10 par 1 obligation uses the definition def mobile registration certificate.
-
 requirement art 10 par 1 obligation uses the definition def vehicle.
 
 requirement art 10 par 1 obligation has the comment "This obligation on Member States creates a correlative right for drivers/vehicle owners.".
@@ -933,7 +908,6 @@ action ms accept both forms for id has the legal text "Member States shall accep
 action ms accept both forms for id has the time specification temporal spec four years after entry.
 
 action ms accept both forms for id has the agent role agent role ms accept both id bearer.
-
 action ms accept both forms for id has the agent role agent role driver benefits from acceptance.
 
 action ms accept both forms for id has the result result acceptance both for id.
@@ -999,9 +973,7 @@ requirement art 10 par 1 right is established in "https://data.europa.eu/eli/dl/
 requirement art 10 par 1 right produces action driver use format.
 
 requirement art 10 par 1 right uses the definition def physical registration certificate.
-
 requirement art 10 par 1 right uses the definition def mobile registration certificate.
-
 requirement art 10 par 1 right uses the definition def vehicle.
 
 requirement art 10 par 1 right has the comment "This right for drivers/vehicle owners is the correlative of the obligation on Member States. Same legal provision, different perspectives.".
@@ -1020,7 +992,6 @@ action driver use format has the legal text "Member States shall accept both phy
 action driver use format has the time specification temporal spec four years after entry.
 
 action driver use format has the agent role agent role driver right holder.
-
 action driver use format has the agent role agent role ms duty bearer.
 
 action driver use format has the result result certificate presentation.
@@ -1063,7 +1034,6 @@ result certificate presentation has the label "Presentation of Either Certificat
 result certificate presentation has for "lomo:hasAnnotation" the value "driver presents either physical or mobile registration certificate for vehicle identification".
 
 result certificate presentation has for "lomo:hasResultType" the resource result type physical certificate part i.
-
 result certificate presentation has for "lomo:hasResultType" the resource result type mobile certificate presentation.
 
 

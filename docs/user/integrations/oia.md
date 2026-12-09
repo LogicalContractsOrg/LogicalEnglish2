@@ -98,30 +98,31 @@ The expected values were worked out by hand from the rules. The twin that
 the translator writes, without its
 first twelve lines (a header comment and a disclaimer):
 
-<!-- from: examples/migration/oia/miniature/concession_bus_pass.le lines 13-89 -->
+<!-- from: examples/migration/oia/miniature/concession_bus_pass.le lines 13-79 -->
 ```le
 the target language is: prolog.
 
+the functions are:
+    the annual pass fee is *a fee*.
+    the applicant's age is *a number*; scenario element.
+
 the templates are:
     the applicant is eligible for a concession bus pass.
-    the annual pass fee is *a fee*.
     the applicant lives in the city; scenario element.
-    the applicant's age is *a number*; scenario element.
     the applicant is registered disabled; scenario element.
 
 the knowledge base concession_bus_pass includes:
 
 the text of "Concession Bus Pass Rules.docx" is at "sources/concession_bus_pass_rules.txt".
 
-rule concession_bus_pass_rules_r1 with provenance "Concession Bus Pass Rules.docx",
+rule concession_bus_pass_rules_r1 with provenance "Concession Bus Pass Rules.docx" at paragraph 4,
         confer "the applicant is eligible for a concession bus pass if":
 the applicant is eligible for a concession bus pass if
     the applicant lives in the city
-    and the applicant's age is a number N
-        and N >= 65
+    and the applicant's age >= 65
         or the applicant is registered disabled.
 
-rule concession_bus_pass_rules_r2 with provenance "Concession Bus Pass Rules.docx",
+rule concession_bus_pass_rules_r2 with provenance "Concession Bus Pass Rules.docx" at paragraph 10,
         confer "the annual pass fee | 0 | the applicant is eligible for a concession bus pass and | the applicant is registered disabled | 20 | the applicant is eligible for a concession bus pass | 60 | otherwise":
 the annual pass fee is a fee if
     the applicant is eligible for a concession bus pass
@@ -166,17 +167,6 @@ query q_annual_pass_fee is:
 
 query q_applicant_eligible_for_concession_bus_pass is:
     the applicant is eligible for a concession bus pass.
-
-the view interview is:
-    the title is "Concession Bus Pass".
-    the facts about "the case" are
-        the applicant lives in the city,
-        the applicant's age is a number,
-        the applicant is registered disabled.
-    the facts are asked one at a time.
-    the result is the answer to query q_annual_pass_fee.
-    the result shows its reasons.
-    the result can be flipped.
 ```
 
 What the translator made of each part:
@@ -184,16 +174,17 @@ What the translator made of each part:
 1. Each attribute became a *template*, a sentence pattern with a place for
    each value. A boolean attribute is a sentence with no place; a number or
    currency attribute has a place for its value, named after the attribute's
-   last word (`*a fee*`). The attributes that no rule concludes are the
-   inputs of the case, marked `; scenario element`.
+   last word (`*a fee*`), and is a *function* (`the functions are:`): a rule
+   can write its value where it uses it, as the OIA rule does
+   (`the applicant's age >= 65`). The attributes that no rule concludes are
+   the inputs of the case, marked `; scenario element`.
 2. The first rule kept its words and its levels. The `any` group became the
-   two indented lines under `the applicant's age is a number N`: the `or`
-   line is an alternative to that line, so the rule reads "lives in the city,
-   and either 65 or older or registered disabled" ([language reference
-   §4](../reference/language.md#sec-4)). The comparison `>= 65` needs the age
-   as a value, which is what `is a number N` gives it.
-3. Each rule has a label, names its document, and quotes (`confer`) the first
-   line of its paragraph; for the rule table, the quotation is the table's
+   indented line under `the applicant's age >= 65`: the `or` line is an
+   alternative to that line, so the rule reads "lives in the city, and either
+   65 or older or registered disabled" ([language reference
+   §4](../reference/language.md#sec-4)).
+3. Each rule has a label, names its document and the paragraph (`at
+   paragraph 4`), and quotes (`confer`) the first line of the paragraph; for the rule table, the quotation is the table's
    cells joined by `|`. The quotation is checked against the paragraphs of the
    document in `sources/concession_bus_pass_rules.txt`. In the editor, each
    step of an explanation that uses the rule has a § mark: click it to see

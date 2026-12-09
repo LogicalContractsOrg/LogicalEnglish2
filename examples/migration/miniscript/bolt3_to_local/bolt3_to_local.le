@@ -79,35 +79,35 @@ the coin has been confirmed for a number N blocks if
     and the spending transaction is in block a height M
     and N = M - H.
 
-scenario local_after_delay is, as stated in the satisfaction analysis of the policy:
-    % spending path local_after_delay — the path needs: a coin 1008 blocks old, a signature by the local node
+scenario local_after_delay is, as stated in the satisfaction analysis of the policy at spending path local_after_delay:
+    % the path needs: a coin 1008 blocks old, a signature by the local node
     the witness contains a signature by the local node.
     the coin was confirmed in block 850000.
     the spending transaction is in block 851008.
     spendable expects answers ["the coin can be spent"].
 
-scenario local_after_delay_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path local_after_delay without requirement 1 — the path needs: a coin 1008 blocks old, a signature by the local node
+scenario local_after_delay_without_1 is, as stated in the satisfaction analysis of the policy at spending path local_after_delay without requirement 1:
+    % the path needs: a coin 1008 blocks old, a signature by the local node
     the witness contains a signature by the local node.
     the coin was confirmed in block 850000.
     the spending transaction is in block 851007.
     spendable expects answers [].
 
-scenario local_after_delay_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path local_after_delay without requirement 2 — the path needs: a coin 1008 blocks old, a signature by the local node
+scenario local_after_delay_without_2 is, as stated in the satisfaction analysis of the policy at spending path local_after_delay without requirement 2:
+    % the path needs: a coin 1008 blocks old, a signature by the local node
     the coin was confirmed in block 850000.
     the spending transaction is in block 851008.
     spendable expects answers [].
 
-scenario revocation is, as stated in the satisfaction analysis of the policy:
-    % spending path revocation — the path needs: a signature by the revocation key
+scenario revocation is, as stated in the satisfaction analysis of the policy at spending path revocation:
+    % the path needs: a signature by the revocation key
     the witness contains a signature by the revocation key.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers ["the coin can be spent"].
 
-scenario revocation_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path revocation without requirement 1 — the path needs: a signature by the revocation key
+scenario revocation_without_1 is, as stated in the satisfaction analysis of the policy at spending path revocation without requirement 1:
+    % the path needs: a signature by the revocation key
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].

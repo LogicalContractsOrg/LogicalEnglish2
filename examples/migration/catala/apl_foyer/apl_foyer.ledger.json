@@ -445,12 +445,34 @@
   },
   "meta": {
     "artifacts": ["sources/cat/apl_foyer.yaml" ],
-    "date":"2026-10-11",
+    "date":"2026-12-09",
     "licence":"Apache-2.0 (catala-examples, Inria and contributors)",
     "program":"cat_apl_foyer",
     "source":"Catala (catala-examples)",
     "translator":"LE2 migration/catala"
   },
+  "pending": [
+    {
+      "query":"q_équivalence_loyer_minimale",
+      "reason":"waits for residue r1",
+      "scenario":"CasTest1"
+    },
+    {
+      "query":"q_équivalence_loyer_minimale",
+      "reason":"waits for residue r1",
+      "scenario":"CasTest3"
+    },
+    {
+      "query":"q_équivalence_loyer_minimale",
+      "reason":"waits for residue r1",
+      "scenario":"CasTest4"
+    },
+    {
+      "query":"q_équivalence_loyer_minimale",
+      "reason":"waits for residue r1",
+      "scenario":"CasTest5"
+    }
+  ],
   "pending_expectations":4,
   "source_tests":4
 }

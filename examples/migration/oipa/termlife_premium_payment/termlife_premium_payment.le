@@ -82,9 +82,8 @@ an activity fails the check "P001" if
     the amount of the activity < the modal premium of the policy before the activity.
 
 rule copy_paid_to_date with provenance "PremiumPayment/CopyToPolicyFields.xml" at Field PaidToDate:
-the paid to date of the policy after an activity is a value if
-    the new paid to date of the activity is the value
-    and it is not the case that the activity fails the check a code.
+the paid to date of the policy after an activity is the new paid to date of the activity if
+    it is not the case that the activity fails the check a code.
 
 scenario monthly_payer_p1 is:
     the effective date of p1 is 2024-04-01.

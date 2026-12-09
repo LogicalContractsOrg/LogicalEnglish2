@@ -12,7 +12,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the annual rounding multiple is *an amount*.
     the prior rounding carryover increase of *a statutory dollar amount* is *an amount*.
     the amount after paragraph 1 increase of *a statutory dollar amount* is *an amount*.
@@ -37,19 +37,11 @@ the templates are:
     the timely inmate reporting deadline days is *a number*.
     the later inmate reporting deadline days is *a number*.
     the duplicate reporting payment reduction rate is *a rate*.
-    *a person* is qualifying publicly operated community residence.
-    *a person* is inmate of public institution for subparagraph_a.
-    the public emergency shelter eligibility exception of *a person* applies.
-    the retained benefit institutional month eligibility of *a person* applies.
-    the temporary institutionalization exception of *a person* applies.
-    *a person* is public institution inmate ineligible for month.
     the medical facility annual benefit payable of *a person* is *an amount*.
-    *a person* is not treated as eligible under section 1382h for subparagraph e preceding month test.
     the temporary institutionalization benefit payable at prior month rate of *a person* is *an amount*.
     the inmate reporting payment to institution of *a person* is *an amount*.
     the unrounded dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
     the dollar amount in effect for month of *a statutory dollar amount* is *a number*; scenario element.
-    the subchapter ii increase of *a statutory dollar amount* was determined on wage increase percentage; scenario element.
     the subchapter ii benefit increase percentage for month of *a statutory dollar amount* is *a number*; scenario element.
     the cpi basis subchapter ii increase percentage for month of *a statutory dollar amount* is *a number*; scenario element.
     the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*; scenario element.
@@ -58,11 +50,26 @@ the templates are:
     the section 1382 b 2 dollar amount in effect for month of *a statutory dollar amount* is *a number*; scenario element.
     the individual income not excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
     the individual and spouse income not excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
-    the residence of *a person* is publicly operated community residence; scenario element.
     the residence number of residents of *a person* is *a number*; scenario element.
+    the months eligible by reason of public emergency shelter in current nine month period of *a person* is *a number*; scenario element.
+    the month number in continuous institutionalization period of *a person* is *a number*; scenario element.
+    the combined income not excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
+    the spouse income not excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
+    the benefit rate applicable in month prior to first full month in institution or facility of *a person* is *a number*; scenario element.
+    the days after inmate entry when information furnished of *a person* is *a number*; scenario element.
+
+the templates are:
+    *a person* is qualifying publicly operated community residence.
+    *a person* is inmate of public institution for subparagraph_a.
+    the public emergency shelter eligibility exception of *a person* applies.
+    the retained benefit institutional month eligibility of *a person* applies.
+    the temporary institutionalization exception of *a person* applies.
+    *a person* is public institution inmate ineligible for month.
+    *a person* is not treated as eligible under section 1382h for subparagraph e preceding month test.
+    the subchapter ii increase of *a statutory dollar amount* was determined on wage increase percentage; scenario element.
+    the residence of *a person* is publicly operated community residence; scenario element.
     *a person* is inmate of public institution throughout month; scenario element.
     *a person* is resident of public emergency shelter for homeless throughout month; scenario element.
-    the months eligible by reason of public emergency shelter in current nine month period of *a person* is *a number*; scenario element.
     *a person* is inmate of public institution primarily for medical or psychiatric care throughout month; scenario element.
     *a person* is in medical treatment facility throughout month; scenario element.
     *a person* was eligible under section 1382h_a or b for preceding month; scenario element.
@@ -70,222 +77,164 @@ the templates are:
     the month of *a person* is initial or succeeding month for continuing subparagraph e institution or facility status; scenario element.
     *a person* is in medical treatment facility receiving medicaid or child private health insurance payments throughout month; scenario element.
     *a person* is physician certifies stay likely not to exceed temporary institutionalization month limit; scenario element.
-    the month number in continuous institutionalization period of *a person* is *a number*; scenario element.
     *a person* needs to maintain home or living arrangement expenses for return; scenario element.
     *a person* is in medical treatment facility receiving payments under subparagraph b throughout month; scenario element.
     the individual of *a person* has eligible spouse; scenario element.
     the spouse of *a person* is in medical treatment facility throughout month; scenario element.
-    the combined income not excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
-    the spouse income not excluded pursuant to section 1382a b of *a person* is *an amount*; scenario element.
-    the benefit rate applicable in month prior to first full month in institution or facility of *a person* is *a number*; scenario element.
     the institution of *a person* has agreement to report inmates to commissioner; scenario element.
     the individual of *a person* received benefit under this subchapter for month preceding first full month of confinement; scenario element.
     *a person* is commissioner determines individual ineligible by reason of confinement based on institution information; scenario element.
-    the days after inmate entry when information furnished of *a person* is *a number*; scenario element.
     *a person* is commissioner also required to pay institution under section 402 x 3 B for same individual; scenario element.
 
 the knowledge base us_statutes_42_1382_e_1 includes:
 
 
 % 42 U.S.C. 1382f(a) — us:statutes/42/1382f/a
-the text of "42 USC 1382f(a)(2)" is at "sources/us/statutes/42/1382f/a.yaml".
+"42 USC 1382f(a)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382f".
+the text of "42 USC 1382f(a)" is at "sources/us/statutes/42/1382f/a.yaml".
 
-the text of "42 USC 1382f(a)(1)" is at "sources/us/statutes/42/1382f/a.yaml".
+the annual rounding multiple is 12, as stated in "42 USC 1382f(a)" at "(2)", confer "multiple of $12".
 
-the text of "42 USC 1382f(a)(1)-(2)" is at "sources/us/statutes/42/1382f/a.yaml".
-
-the annual rounding multiple is 12, as stated in "42 USC 1382f(a)(2)".
-
-rule prior_rounding_carryover_increase with provenance "42 USC 1382f(a)(1)":
+rule prior_rounding_carryover_increase with provenance "42 USC 1382f(a)" at "(1)",
+        confer "the amount which would have been in effect for such month ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase of a statutory dollar amount is an amount N if
-    the unrounded dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount is a number M
-    and the dollar amount in effect for month of the statutory dollar amount is a number K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    a number M = the unrounded dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the dollar amount in effect for month of the statutory dollar amount
+    and the maximum of 0 and M is N.
 
-rule amount_after_paragraph_1_increase with provenance "42 USC 1382f(a)(1)":
+rule amount_after_paragraph_1_increase with provenance "42 USC 1382f(a)" at "(1)",
+        confer "shall be increased by the amount (if any)":
 the amount after paragraph 1 increase of a statutory dollar amount is an amount N if
-    the dollar amount in effect for month of the statutory dollar amount is a number M
-    and the prior rounding carryover increase of the statutory dollar amount is an amount K
-    and N = M + K.
+    N = the dollar amount in effect for month of the statutory dollar amount + the prior rounding carryover increase of the statutory dollar amount.
 
-rule subsection_a_applicable_increase_percentage with provenance "42 USC 1382f(a)(2)":
+rule subsection_a_applicable_increase_percentage with provenance "42 USC 1382f(a)" at "(2)",
+        confer "the same percentage ... or, if greater ... the percentage ... on the basis of the CPI increase percentage":
 the subsection_a applicable increase percentage of a statutory dollar amount is a rate R if
     the subchapter ii increase of the statutory dollar amount was determined on wage increase percentage
     and the subchapter ii benefit increase percentage for month of the statutory dollar amount is a number N
-    and the cpi basis subchapter ii increase percentage for month of the statutory dollar amount is a number M
-    and the maximum of N and M is R
+    and the maximum of N and the cpi basis subchapter ii increase percentage for month of the statutory dollar amount is R
     otherwise the subchapter ii benefit increase percentage for month of the statutory dollar amount is R.
 
-rule amount_after_subsection_a_increase with provenance "42 USC 1382f(a)(2)":
+rule amount_after_subsection_a_increase with provenance "42 USC 1382f(a)" at "(2)",
+        confer "shall be further increased ... and rounded ... to the next lower multiple of $12":
 the amount after subsection_a increase of a statutory dollar amount is an amount N if
-    the amount after paragraph 1 increase of the statutory dollar amount is an amount M
-    and the subsection_a applicable increase percentage of the statutory dollar amount is a rate R
-    and the annual rounding multiple is an amount K
-    and N = floor(M * (1 + R) / K) * K.
+    N = floor(the amount after paragraph 1 increase of the statutory dollar amount * (1 + the subsection_a applicable increase percentage of the statutory dollar amount) / the annual rounding multiple) * the annual rounding multiple.
 
-rule prior_rounding_carryover_increase_for_section_1382_b_1_amount with provenance "42 USC 1382f(a)(1)":
+rule prior_rounding_carryover_increase_for_section_1382_b_1_amount with provenance "42 USC 1382f(a)" at "(1)",
+        confer "subsections ... (b)(1) ... of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 1 amount of a statutory dollar amount is an amount N if
-    the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount is a number M
-    and the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount is a number K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    a number M = the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount
+    and the maximum of 0 and M is N.
 
-rule amount_determined_under_section_1382f_for_section_1382_b_1 with provenance "42 USC 1382f(a)(1)-(2)":
+rule amount_determined_under_section_1382f_for_section_1382_b_1 with provenance "42 USC 1382f(a)" at "(1)-(2)",
+        confer "subsections ... (b)(1) ... of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
 the amount determined under section 1382 f for section 1382 b 1 of a statutory dollar amount is an amount N if
-    the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount is a number M
-    and the prior rounding carryover increase for section 1382 b 1 amount of the statutory dollar amount is an amount K
-    and the subsection_a applicable increase percentage of the statutory dollar amount is a rate R
-    and the annual rounding multiple is an amount P
-    and N = floor((M + K) * (1 + R) / P) * P.
+    N = floor((the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount + the prior rounding carryover increase for section 1382 b 1 amount of the statutory dollar amount) * (1 + the subsection_a applicable increase percentage of the statutory dollar amount) / the annual rounding multiple) * the annual rounding multiple.
 
-rule prior_rounding_carryover_increase_for_section_1382_b_2_amount with provenance "42 USC 1382f(a)(1)":
+rule prior_rounding_carryover_increase_for_section_1382_b_2_amount with provenance "42 USC 1382f(a)" at "(1)",
+        confer "subsections ... (b)(2) of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 2 amount of a statutory dollar amount is an amount N if
-    the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount is a number M
-    and the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount is a number K
-    and a number P = M - K
-    and the maximum of 0 and P is N.
+    a number M = the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount
+    and the maximum of 0 and M is N.
 
-rule amount_determined_under_section_1382f_for_section_1382_b_2 with provenance "42 USC 1382f(a)(1)-(2)":
+rule amount_determined_under_section_1382f_for_section_1382_b_2 with provenance "42 USC 1382f(a)" at "(1)-(2)",
+        confer "subsections ... (b)(2) of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
 the amount determined under section 1382 f for section 1382 b 2 of a statutory dollar amount is an amount N if
-    the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount is a number M
-    and the prior rounding carryover increase for section 1382 b 2 amount of the statutory dollar amount is an amount K
-    and the subsection_a applicable increase percentage of the statutory dollar amount is a rate R
-    and the annual rounding multiple is an amount P
-    and N = floor((M + K) * (1 + R) / P) * P.
+    N = floor((the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount + the prior rounding carryover increase for section 1382 b 2 amount of the statutory dollar amount) * (1 + the subsection_a applicable increase percentage of the statutory dollar amount) / the annual rounding multiple) * the annual rounding multiple.
 
 
 % 42 U.S.C. 1382(b) — us:statutes/42/1382/b
-the text of "42 USC 1382(b)(1)" is at "sources/us/statutes/42/1382/b.yaml".
+"42 USC 1382(b)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382".
+the text of "42 USC 1382(b)" is at "sources/us/statutes/42/1382/b.yaml".
 
-the text of "42 USC 1382(b)(2)" is at "sources/us/statutes/42/1382/b.yaml".
+the statutory base annual rate without eligible spouse is 1752, as stated in "42 USC 1382(b)" at "(1)", confer "rate of $1,752".
 
-the statutory base annual rate without eligible spouse is 1752, as stated in "42 USC 1382(b)(1)".
+the statutory base annual rate with eligible spouse is 2628, as stated in "42 USC 1382(b)" at "(2)", confer "rate of $2,628".
 
-the statutory base annual rate with eligible spouse is 2628, as stated in "42 USC 1382(b)(2)".
-
-rule annual_benefit_without_eligible_spouse with provenance "42 USC 1382(b)(1)":
+rule annual_benefit_without_eligible_spouse with provenance "42 USC 1382(b)" at "(1)",
+        confer "reduced by the amount of income, not excluded pursuant to section 1382a(b)":
 the annual benefit without eligible spouse of a person is an amount N if
-    the statutory base annual rate without eligible spouse is an amount M
-    and the amount determined under section 1382 f for section 1382 b 1 of the person is an amount K
-    and the individual income not excluded pursuant to section 1382 a b of the person is an amount P
-    and the maximum of M and K is a number Q
-    and a number R = Q - P
-    and the maximum of 0 and R is N.
+    the maximum of the statutory base annual rate without eligible spouse and the amount determined under section 1382 f for section 1382 b 1 of the person is a number M
+    and a number K = M - the individual income not excluded pursuant to section 1382 a b of the person
+    and the maximum of 0 and K is N.
 
-rule annual_benefit_with_eligible_spouse with provenance "42 USC 1382(b)(2)":
+rule annual_benefit_with_eligible_spouse with provenance "42 USC 1382(b)" at "(2)",
+        confer "reduced by the amount of income, not excluded pursuant to section 1382a(b), of such individual and spouse":
 the annual benefit with eligible spouse of a person is an amount N if
-    the statutory base annual rate with eligible spouse is an amount M
-    and the amount determined under section 1382 f for section 1382 b 2 of the person is an amount K
-    and the individual and spouse income not excluded pursuant to section 1382 a b of the person is an amount P
-    and the maximum of M and K is a number Q
-    and a number R = Q - P
-    and the maximum of 0 and R is N.
+    the maximum of the statutory base annual rate with eligible spouse and the amount determined under section 1382 f for section 1382 b 2 of the person is a number M
+    and a number K = M - the individual and spouse income not excluded pursuant to section 1382 a b of the person
+    and the maximum of 0 and K is N.
 
 
 % 42 U.S.C. 1382(e)(1) — us:statutes/42/1382/e/1
-the text of "42 USC 1382(e)(1)(B)(i)" is at "sources/us/statutes/42/1382/e/1.yaml".
+"42 USC 1382(e)(1)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382".
+the text of "42 USC 1382(e)(1)" is at "sources/us/statutes/42/1382/e/1.yaml".
 
-the text of "42 USC 1382(e)(1)(B)(iii)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the medical facility individual annual rate cap is 360, as stated in "42 USC 1382(e)(1)" at "(B)(i)", confer "$360 per year".
 
-the text of "42 USC 1382(e)(1)(C)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the medical facility couple both in facility annual rate cap is 720, as stated in "42 USC 1382(e)(1)" at "(B)(iii)", confer "$720 per year".
 
-the text of "42 USC 1382(e)(1)(D)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the publicly operated community residence resident limit is 16, as stated in "42 USC 1382(e)(1)" at "(C)", confer "serves no more than 16 residents".
 
-the text of "42 USC 1382(e)(1)(G)(i)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the emergency shelter eligibility month limit is 6, as stated in "42 USC 1382(e)(1)" at "(D)", confer "more than 6 months".
 
-the text of "42 USC 1382(e)(1)(I)(i)(II)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the emergency shelter lookback period months is 9, as stated in "42 USC 1382(e)(1)" at "(D)", confer "in any 9-month period".
 
-the text of "42 USC 1382(e)(1)(I)(ii)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the temporary institutionalization month limit is 3, as stated in "42 USC 1382(e)(1)" at "(G)(i)", confer "not to exceed 3 months".
 
-the text of "42 USC 1382(e)(1)(A), (C)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the timely inmate reporting payment amount is 400, as stated in "42 USC 1382(e)(1)" at "(I)(i)(II)", confer "$400".
 
-the text of "42 USC 1382(e)(1)(E)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the later inmate reporting payment amount is 200, as stated in "42 USC 1382(e)(1)" at "(I)(i)(II)", confer "$200".
 
-the text of "42 USC 1382(e)(1)(G)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the timely inmate reporting deadline days is 15, as stated in "42 USC 1382(e)(1)" at "(I)(i)(II)", confer "within 15 days".
 
-the text of "42 USC 1382(e)(1)(A), (B), (D), (E), (G)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the later inmate reporting deadline days is 90, as stated in "42 USC 1382(e)(1)" at "(I)(i)(II)", confer "within 90 days".
 
-the text of "42 USC 1382(e)(1)(B)" is at "sources/us/statutes/42/1382/e/1.yaml".
+the duplicate reporting payment reduction rate is 0.5, as stated in "42 USC 1382(e)(1)" at "(I)(ii)", confer "reduced by 50 percent".
 
-the text of "42 USC 1382(e)(1)(F)" is at "sources/us/statutes/42/1382/e/1.yaml".
-
-the text of "42 USC 1382(e)(1)(I)(i)(II), (ii)" is at "sources/us/statutes/42/1382/e/1.yaml".
-
-the medical facility individual annual rate cap is 360, as stated in "42 USC 1382(e)(1)(B)(i)".
-
-the medical facility couple both in facility annual rate cap is 720, as stated in "42 USC 1382(e)(1)(B)(iii)".
-
-the publicly operated community residence resident limit is 16, as stated in "42 USC 1382(e)(1)(C)".
-
-the emergency shelter eligibility month limit is 6, as stated in "42 USC 1382(e)(1)(D)".
-
-the emergency shelter lookback period months is 9, as stated in "42 USC 1382(e)(1)(D)".
-
-the temporary institutionalization month limit is 3, as stated in "42 USC 1382(e)(1)(G)(i)".
-
-the timely inmate reporting payment amount is 400, as stated in "42 USC 1382(e)(1)(I)(i)(II)".
-
-the later inmate reporting payment amount is 200, as stated in "42 USC 1382(e)(1)(I)(i)(II)".
-
-the timely inmate reporting deadline days is 15, as stated in "42 USC 1382(e)(1)(I)(i)(II)".
-
-the later inmate reporting deadline days is 90, as stated in "42 USC 1382(e)(1)(I)(i)(II)".
-
-the duplicate reporting payment reduction rate is 0.5, as stated in "42 USC 1382(e)(1)(I)(ii)".
-
-rule qualifying_publicly_operated_community_residence with provenance "42 USC 1382(e)(1)(C)":
+rule qualifying_publicly_operated_community_residence with provenance "42 USC 1382(e)(1)" at "(C)":
 a person is qualifying publicly operated community residence if
     the residence of the person is publicly operated community residence
-    and the residence number of residents of the person is a number N
-    and the publicly operated community residence resident limit is a number M
-    and N <= M.
+    and the residence number of residents of the person <= the publicly operated community residence resident limit.
 
-rule inmate_of_public_institution_for_subparagraph_a with provenance "42 USC 1382(e)(1)(A), (C)":
+rule inmate_of_public_institution_for_subparagraph_a with provenance "42 USC 1382(e)(1)" at "(A), (C)":
 a person is inmate of public institution for subparagraph_a if
     the person is inmate of public institution throughout month
     and it is not the case that the person is qualifying publicly operated community residence.
 
-rule public_emergency_shelter_eligibility_exception_applies with provenance "42 USC 1382(e)(1)(D)":
+rule public_emergency_shelter_eligibility_exception_applies with provenance "42 USC 1382(e)(1)" at "(D)":
 the public emergency shelter eligibility exception of a person applies if
     the person is resident of public emergency shelter for homeless throughout month
-    and the months eligible by reason of public emergency shelter in current nine month period of the person is a number N
-    and the emergency shelter eligibility month limit is a number M
-    and N < M.
+    and the months eligible by reason of public emergency shelter in current nine month period of the person < the emergency shelter eligibility month limit.
 
-rule retained_benefit_institutional_month_eligibility_applies_1 with provenance "42 USC 1382(e)(1)(E)":
+rule retained_benefit_institutional_month_eligibility_applies_1 with provenance "42 USC 1382(e)(1)" at "(E)":
 the retained benefit institutional month eligibility of a person applies if
     the person is inmate of public institution primarily for medical or psychiatric care throughout month
     and the person was eligible under section 1382 h_a or b for preceding month
     and the person is institution or facility agreement permits retention of benefit payable by reason of subparagraph e
     and the month of the person is initial or succeeding month for continuing subparagraph e institution or facility status.
 
-rule retained_benefit_institutional_month_eligibility_applies_2 with provenance "42 USC 1382(e)(1)(E)":
+rule retained_benefit_institutional_month_eligibility_applies_2 with provenance "42 USC 1382(e)(1)" at "(E)":
 the retained benefit institutional month eligibility of a person applies if
     the person is in medical treatment facility throughout month
     and the person was eligible under section 1382 h_a or b for preceding month
     and the person is institution or facility agreement permits retention of benefit payable by reason of subparagraph e
     and the month of the person is initial or succeeding month for continuing subparagraph e institution or facility status.
 
-rule temporary_institutionalization_exception_applies_1 with provenance "42 USC 1382(e)(1)(G)":
+rule temporary_institutionalization_exception_applies_1 with provenance "42 USC 1382(e)(1)" at "(G)":
 the temporary institutionalization exception of a person applies if
     the person is inmate of public institution primarily for medical or psychiatric care throughout month
     and the person is physician certifies stay likely not to exceed temporary institutionalization month limit
-    and the month number in continuous institutionalization period of the person is a number N
-    and the temporary institutionalization month limit is a number M
-    and N <= M
+    and the month number in continuous institutionalization period of the person <= the temporary institutionalization month limit
     and the person needs to maintain home or living arrangement expenses for return.
 
-rule temporary_institutionalization_exception_applies_2 with provenance "42 USC 1382(e)(1)(G)":
+rule temporary_institutionalization_exception_applies_2 with provenance "42 USC 1382(e)(1)" at "(G)":
 the temporary institutionalization exception of a person applies if
     the person is in medical treatment facility receiving medicaid or child private health insurance payments throughout month
     and the person is physician certifies stay likely not to exceed temporary institutionalization month limit
-    and the month number in continuous institutionalization period of the person is a number N
-    and the temporary institutionalization month limit is a number M
-    and N <= M
+    and the month number in continuous institutionalization period of the person <= the temporary institutionalization month limit
     and the person needs to maintain home or living arrangement expenses for return.
 
-rule public_institution_inmate_ineligible_for_month with provenance "42 USC 1382(e)(1)(A), (B), (D), (E), (G)":
+rule public_institution_inmate_ineligible_for_month with provenance "42 USC 1382(e)(1)" at "(A), (B), (D), (E), (G)":
 a person is public institution inmate ineligible for month if
     the person is inmate of public institution for subparagraph_a
     and it is not the case that the person is in medical treatment facility receiving payments under subparagraph b throughout month
@@ -293,7 +242,7 @@ a person is public institution inmate ineligible for month if
     and it is not the case that the retained benefit institutional month eligibility of the person applies
     and it is not the case that the temporary institutionalization exception of the person applies.
 
-rule medical_facility_annual_benefit_payable with provenance "42 USC 1382(e)(1)(B)":
+rule medical_facility_annual_benefit_payable with provenance "42 USC 1382(e)(1)" at "(B)":
 the medical facility annual benefit payable of a person is an amount N if
     the retained benefit institutional month eligibility of the person applies
     and N = 0
@@ -304,38 +253,30 @@ the medical facility annual benefit payable of a person is an amount N if
     and N = 0
     otherwise the individual of the person has eligible spouse
     and the spouse of the person is in medical treatment facility throughout month
-    and the medical facility couple both in facility annual rate cap is an amount M
-    and the combined income not excluded pursuant to section 1382 a b of the person is an amount K
-    and a number P = M - K
-    and the maximum of 0 and P is N
+    and a number M = the medical facility couple both in facility annual rate cap - the combined income not excluded pursuant to section 1382 a b of the person
+    and the maximum of 0 and M is N
     otherwise the individual of the person has eligible spouse
-    and the medical facility individual annual rate cap is an amount Q
-    and the individual income not excluded pursuant to section 1382 a b of the person is an amount R
-    and the statutory base annual rate without eligible spouse is an amount S
-    and the spouse income not excluded pursuant to section 1382 a b of the person is an amount T
-    and a number U = Q - R
-    and the maximum of 0 and U is a number V
-    and a number W = S - T
-    and the maximum of 0 and W is a number X
-    and N = V + X
-    otherwise the medical facility individual annual rate cap is an amount Y
-    and the individual income not excluded pursuant to section 1382 a b of the person is an amount Z
-    and a number C = Y - Z
-    and the maximum of 0 and C is N.
+    and a number K = the medical facility individual annual rate cap - the individual income not excluded pursuant to section 1382 a b of the person
+    and the maximum of 0 and K is a number P
+    and a number Q = the statutory base annual rate without eligible spouse - the spouse income not excluded pursuant to section 1382 a b of the person
+    and the maximum of 0 and Q is a number R
+    and N = P + R
+    otherwise the individual income not excluded pursuant to section 1382 a b of the person is an amount S
+    and a number T = the medical facility individual annual rate cap - S
+    and the maximum of 0 and T is N.
 
-rule not_treated_as_eligible_under_section_1382h_for_subparagraph_e_preceding_month_test with provenance "42 USC 1382(e)(1)(F)":
+rule not_treated_as_eligible_under_section_1382h_for_subparagraph_e_preceding_month_test with provenance "42 USC 1382(e)(1)" at "(F)":
 a person is not treated as eligible under section 1382 h for subparagraph e preceding month test if
     the retained benefit institutional month eligibility of the person applies.
 
-rule temporary_institutionalization_benefit_payable_at_prior_month_rate with provenance "42 USC 1382(e)(1)(G)":
+rule temporary_institutionalization_benefit_payable_at_prior_month_rate with provenance "42 USC 1382(e)(1)" at "(G)":
 the temporary institutionalization benefit payable at prior month rate of a person is an amount N if
     the temporary institutionalization exception of the person applies
-    and the benefit rate applicable in month prior to first full month in institution or facility of the person is a number M
-    and the maximum of 0 and M is N
+    and the maximum of 0 and the benefit rate applicable in month prior to first full month in institution or facility of the person is N
     otherwise the person is a person
     and N = 0.
 
-rule inmate_reporting_payment_to_institution with provenance "42 USC 1382(e)(1)(I)(i)(II), (ii)":
+rule inmate_reporting_payment_to_institution with provenance "42 USC 1382(e)(1)" at "(I)(i)(II), (ii)":
 the inmate reporting payment to institution of a person is an amount N if
     the person is a person
     and it is not the case that the institution of the person has agreement to report inmates to commissioner
@@ -347,19 +288,15 @@ the inmate reporting payment to institution of a person is an amount N if
     and it is not the case that the person is commissioner determines individual ineligible by reason of confinement based on institution information
     and N = 0
     otherwise the person is a person
-    and the days after inmate entry when information furnished of the person is a number M
-        and the timely inmate reporting deadline days is a number K
-        and M <= K
-        and the timely inmate reporting payment amount is an amount P
-        otherwise the days after inmate entry when information furnished of the person is a number Q
-        and the later inmate reporting deadline days is a number R
-        and Q <= R
-        and the later inmate reporting payment amount is P
-        otherwise P = 0
+    and the days after inmate entry when information furnished of the person <= the timely inmate reporting deadline days
+        and the timely inmate reporting payment amount is an amount M
+        otherwise the days after inmate entry when information furnished of the person <= the later inmate reporting deadline days
+        and the later inmate reporting payment amount is an amount M
+        otherwise an amount M = 0
     and the person is commissioner also required to pay institution under section 402 x 3 B for same individual
-        and the duplicate reporting payment reduction rate is a rate S
-        otherwise S = 1
-    and N = P * S.
+        and the duplicate reporting payment reduction rate is a rate R
+        otherwise a rate R = 1
+    and N = M * R.
 
 scenario public_institution_inmate_is_ineligible_absent_exceptions is, as stated in "sources/us/statutes/42/1382/e/1.test.yaml" at case 1:
     person_1 is a person.
@@ -493,17 +430,8 @@ query q_inmate_of_public_institution_for_subparagraph_a is:
 query q_inmate_reporting_payment_to_institution is:
     the inmate reporting payment to institution of which person is which amount.
 
-query q_inmate_reporting_payment_to_institution is:
-    the inmate reporting payment to institution of which person is which amount.
-
 query q_medical_facility_annual_benefit_payable is:
     the medical facility annual benefit payable of which person is which amount.
-
-query q_medical_facility_annual_benefit_payable is:
-    the medical facility annual benefit payable of which person is which amount.
-
-query q_not_treated_as_eligible_under_section_1382h_for_subparagraph_e_preceding_month_test is:
-    which person is not treated as eligible under section 1382 h for subparagraph e preceding month test.
 
 query q_not_treated_as_eligible_under_section_1382h_for_subparagraph_e_preceding_month_test is:
     which person is not treated as eligible under section 1382 h for subparagraph e preceding month test.
@@ -511,38 +439,17 @@ query q_not_treated_as_eligible_under_section_1382h_for_subparagraph_e_preceding
 query q_public_emergency_shelter_eligibility_exception_applies is:
     the public emergency shelter eligibility exception of which person applies.
 
-query q_public_emergency_shelter_eligibility_exception_applies is:
-    the public emergency shelter eligibility exception of which person applies.
-
-query q_public_institution_inmate_ineligible_for_month is:
-    which person is public institution inmate ineligible for month.
-
 query q_public_institution_inmate_ineligible_for_month is:
     which person is public institution inmate ineligible for month.
 
 query q_qualifying_publicly_operated_community_residence is:
     which person is qualifying publicly operated community residence.
-
-query q_qualifying_publicly_operated_community_residence is:
-    which person is qualifying publicly operated community residence.
-
-query q_retained_benefit_institutional_month_eligibility_applies is:
-    the retained benefit institutional month eligibility of which person applies.
-
-query q_retained_benefit_institutional_month_eligibility_applies is:
-    the retained benefit institutional month eligibility of which person applies.
 
 query q_retained_benefit_institutional_month_eligibility_applies is:
     the retained benefit institutional month eligibility of which person applies.
 
 query q_temporary_institutionalization_benefit_payable_at_prior_month_rate is:
     the temporary institutionalization benefit payable at prior month rate of which person is which amount.
-
-query q_temporary_institutionalization_exception_applies is:
-    the temporary institutionalization exception of which person applies.
-
-query q_temporary_institutionalization_exception_applies is:
-    the temporary institutionalization exception of which person applies.
 
 query q_temporary_institutionalization_exception_applies is:
     the temporary institutionalization exception of which person applies.

@@ -307,12 +307,16 @@
   },
   "meta": {
     "artifacts": ["giveth-example.l4" ],
-    "date":"2026-10-26",
+    "date":"2026-12-09",
     "licence":"Apache-2.0, Singapore Management University",
     "program":"giveth_example",
     "source":"an L4 program (smucclaw/l4-ide)",
     "translator":"LE2 migration/l4 (l4_twin.pl)"
   },
+  "pending": [
+    {"query":"line_43","reason":"waits for residue r1","scenario":"line_43"},
+    {"query":"line_67","reason":"waits for residue r2","scenario":"line_67"}
+  ],
   "pending_expectations":2,
   "source_tests":10
 }

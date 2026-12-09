@@ -12,6 +12,9 @@
 
 the target language is: prolog.
 
+the functions are:
+    the get priority for *an user type* with *a boolean* is *a text*.
+
 the templates are:
     is student; scenario element.
     is senior; scenario element.
@@ -22,7 +25,6 @@ the templates are:
     has permission; scenario element.
     has access.
     is terminal *a status*.
-    the get priority for *an user type* with *a boolean* is *a text*.
     complex condition for *a number* with *a boolean*.
     L4's answer at line 5 is reproduced.
     L4's answer at line 6 is reproduced.
@@ -122,56 +124,56 @@ scenario line_76 is, as stated in the source program at line 76:
 scenario line_77 is, as stated in the source program at line 77:
     line_77 expects answers ["complex condition for 150 with true"].
 
-scenario variant_1 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_1 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is student.
     is senior.
     gets_discount expects answers ["gets discount"].
 
-scenario variant_2 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_2 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is senior.
     gets_discount expects answers ["gets discount"].
 
-scenario variant_3 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_3 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is student.
     gets_discount expects answers ["gets discount"].
 
-scenario variant_4 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_4 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     gets_discount expects answers [].
 
-scenario variant_5 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_5 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is admin.
     is owner.
     has permission.
     has_access expects answers ["has access"].
 
-scenario variant_6 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_6 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is admin.
     has permission.
     has_access expects answers ["has access"].
 
-scenario variant_7 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_7 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is owner.
     has permission.
     has_access expects answers ["has access"].
 
-scenario variant_8 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_8 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     has permission.
     has_access expects answers ["has access"].
 
-scenario variant_9 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_9 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is admin.
     is owner.
     has_access expects answers ["has access"].
 
-scenario variant_10 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_10 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is admin.
     has_access expects answers ["has access"].
 
-scenario variant_11 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_11 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is owner.
     has_access expects answers ["has access"].
 
-scenario variant_12 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_12 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     has_access expects answers [].
 
 query line_5 is:

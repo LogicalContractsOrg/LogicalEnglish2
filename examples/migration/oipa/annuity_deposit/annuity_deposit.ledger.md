@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — Deposit/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-10-26
+Date: 2026-12-09
 
 ## Summary
 

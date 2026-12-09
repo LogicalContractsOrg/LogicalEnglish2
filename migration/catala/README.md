@@ -623,3 +623,12 @@ As of 8 December 2026, two of these hold only for the built twins: the
 refusal of a twin with residue is in `catala_roundtrip.pl`, not in the
 exporter, and the citations of a file opened with File ▸ Open point to
 `sources/cat/` (see [Known issues](#known-issues)).
+- **9 December 2026** (MigrationsRenewalPlan, wave A). The twins, and a
+  file opened with File ▸ Open, are written with LE2's `functions(auto)`:
+  every template "… is *a value*" is a function, and a rule writes the value
+  where it uses it, in each alternative of an `otherwise` chain
+  (`la date courante >= 2019-01-01`; `smic.le` went from 399 lines to 278).
+  The guide's miniature `monthly_base` was remade the same way. Every
+  expectation passes as before; the way back (`catala_roundtrip.pl`) gives
+  the same results, with one problem fewer for `apl_locatif`.
+

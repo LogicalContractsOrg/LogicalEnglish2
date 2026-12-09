@@ -12,6 +12,9 @@
 
 the target language is: prolog.
 
+the knowledge base for_all_example includes these resources:
+    lists.
+
 the functions are:
     the payload of *a left* is *a thing*.
     the payload of *a right* is *a b*.
@@ -21,13 +24,6 @@ the functions are:
     the value of *a leaf* is *a thing*.
     the left of *a node* is *a tree*.
     the right of *a node* is *a tree*.
-
-the templates are:
-    *a choice* is a left.
-    *a choice* is a right.
-    *an optional* is a some.
-    *a tree* is a leaf.
-    *a tree* is a node.
     the identity is *a value*; scenario element.
     the const is *a value*; scenario element.
     the map is *a value*; scenario element.
@@ -46,6 +42,13 @@ the templates are:
     the compose is *a value*; scenario element.
     the flip is *a value*; scenario element.
     the tree size for *a value* with *a tree* is *a number*.
+
+the templates are:
+    *a choice* is a left.
+    *a choice* is a right.
+    *an optional* is a some.
+    *a tree* is a leaf.
+    *a tree* is a node.
     L4's answer at line 146 is reproduced.
     L4's answer at line 147 is reproduced.
     L4's answer at line 153 is reproduced.
@@ -156,6 +159,5 @@ leaf_3 is a leaf.
 the value of leaf_3 is 3.
 
 the right of node_1 is leaf_3.
-
 the right of example_tree is node_1.
 

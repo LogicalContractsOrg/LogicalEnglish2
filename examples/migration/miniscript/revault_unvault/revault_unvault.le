@@ -100,23 +100,14 @@ the text of the Tape run of 2026-09-14 is at "sources/revault_unvault.chain.json
 
 % The keys and hashes of the policy, as the source writes them.
 the public key of manager 1 is "tpubD6NzVbkrYhZ4YPAbyf6urxqqnmJF79PzQtyERAmvkSVS9fweCTjxjDh22Z5St9fGb1a5DUCv8G27nYupKP1Ctr1pkamJossoetzws1moNRn/*".
-
 the public key of manager 2 is "tpubD6NzVbkrYhZ4YMQC15JS7QcrsAyfGrGiykweqMmPxTkEVScu7vCZLNpPXW1XphHwzsgmqdHWDQAfucbM72EEB1ZEyfgZxYvkZjYVXx1xS9p/*".
-
 the public key of cosigning server 1 is "02aebf2d10b040eb936a6f02f44ee82f8b34f5c1ccb20ff3949c2b28206b7c1068".
-
 the public key of cosigning server 2 is "030f64b922aee2fd597f104bc6cb3b670f1ca2c6c49b1071a1a6c010575d94fe5a".
-
 the public key of cosigning server 3 is "02abe475b199ec3d62fa576faee16a334fdb86ffb26dce75becebaaedf328ac3fe".
-
 the public key of cosigning server 4 is "0314f3dc33595b0d016bb522f6fe3a67680723d842c1b9b8ae6b59fdd8ab5cccb4".
-
 the public key of stakeholder 1 is "tpubD6NzVbkrYhZ4YU9vM1s53UhD75UyJatx8EMzMZ3VUjR2FciNfLLkAw6a4pWACChzobTseNqdWk4G7ZdBqRDLtLSACKykTScmqibb1ZrCvJu/*".
-
 the public key of stakeholder 2 is "tpubD6NzVbkrYhZ4XRMcMFMMFvzVt6jaDAtjZhD7JLwdPdMm9xa76DnxYYP7w9TZGJDVFkek3ArwVsuacheqqPog8TH5iBCX1wuig8PLXim4n9a/*".
-
 the public key of stakeholder 3 is "tpubD6NzVbkrYhZ4WsqRzDmkL82SWcu42JzUvKWzrJHQ8EC2vEHRHkXj1De93sD3biLrKd8XGnamXURGjMbYavbszVDXpjXV2cGUERucLJkE6cy/*".
-
 the public key of stakeholder 4 is "tpubDEFLeBkKTm8aiYkySz8hXAXPVnPSfxMi7Fxhg9sejUrkwJuRWvPdLEiXjTDbhGbjLKCZUDUUibLxTnK5UP1q7qYrSnPqnNe7M8mvAW1STcc/*".
 
 % The spending paths of the policy.
@@ -143,8 +134,8 @@ the coin can be spent if
     and the witness contains a signature by stakeholder 3
     and the witness contains a signature by stakeholder 4.
 
-scenario managers is, as stated in the satisfaction analysis of the policy:
-    % spending path managers — the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
+scenario managers is, as stated in the satisfaction analysis of the policy at spending path managers:
+    % the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
     the witness contains a signature by cosigning server 3.
     the witness contains a signature by cosigning server 1.
     the witness contains a signature by cosigning server 2.
@@ -155,8 +146,8 @@ scenario managers is, as stated in the satisfaction analysis of the policy:
     the spending transaction has the lock time 424242.
     spendable expects answers ["the coin can be spent"].
 
-scenario managers_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path managers without requirement 1 — the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
+scenario managers_without_1 is, as stated in the satisfaction analysis of the policy at spending path managers without requirement 1:
+    % the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
     the witness contains a signature by cosigning server 3.
     the witness contains a signature by cosigning server 1.
     the witness contains a signature by cosigning server 2.
@@ -167,8 +158,8 @@ scenario managers_without_1 is, as stated in the satisfaction analysis of the po
     the spending transaction has the lock time 424241.
     spendable expects answers [].
 
-scenario managers_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path managers without requirement 2 — the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
+scenario managers_without_2 is, as stated in the satisfaction analysis of the policy at spending path managers without requirement 2:
+    % the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
     the witness contains a signature by cosigning server 1.
     the witness contains a signature by cosigning server 2.
     the witness contains a signature by cosigning server 4.
@@ -178,8 +169,8 @@ scenario managers_without_2 is, as stated in the satisfaction analysis of the po
     the spending transaction has the lock time 424242.
     spendable expects answers [].
 
-scenario managers_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path managers without requirement 3 — the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
+scenario managers_without_3 is, as stated in the satisfaction analysis of the policy at spending path managers without requirement 3:
+    % the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
     the witness contains a signature by cosigning server 3.
     the witness contains a signature by cosigning server 2.
     the witness contains a signature by cosigning server 4.
@@ -189,8 +180,8 @@ scenario managers_without_3 is, as stated in the satisfaction analysis of the po
     the spending transaction has the lock time 424242.
     spendable expects answers [].
 
-scenario managers_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path managers without requirement 4 — the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
+scenario managers_without_4 is, as stated in the satisfaction analysis of the policy at spending path managers without requirement 4:
+    % the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
     the witness contains a signature by cosigning server 3.
     the witness contains a signature by cosigning server 1.
     the witness contains a signature by cosigning server 4.
@@ -200,8 +191,8 @@ scenario managers_without_4 is, as stated in the satisfaction analysis of the po
     the spending transaction has the lock time 424242.
     spendable expects answers [].
 
-scenario managers_without_5 is, as stated in the satisfaction analysis of the policy:
-    % spending path managers without requirement 5 — the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
+scenario managers_without_5 is, as stated in the satisfaction analysis of the policy at spending path managers without requirement 5:
+    % the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
     the witness contains a signature by cosigning server 3.
     the witness contains a signature by cosigning server 1.
     the witness contains a signature by cosigning server 2.
@@ -211,8 +202,8 @@ scenario managers_without_5 is, as stated in the satisfaction analysis of the po
     the spending transaction has the lock time 424242.
     spendable expects answers [].
 
-scenario managers_without_6 is, as stated in the satisfaction analysis of the policy:
-    % spending path managers without requirement 6 — the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
+scenario managers_without_6 is, as stated in the satisfaction analysis of the policy at spending path managers without requirement 6:
+    % the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
     the witness contains a signature by cosigning server 3.
     the witness contains a signature by cosigning server 1.
     the witness contains a signature by cosigning server 2.
@@ -222,8 +213,8 @@ scenario managers_without_6 is, as stated in the satisfaction analysis of the po
     the spending transaction has the lock time 424242.
     spendable expects answers [].
 
-scenario managers_without_7 is, as stated in the satisfaction analysis of the policy:
-    % spending path managers without requirement 7 — the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
+scenario managers_without_7 is, as stated in the satisfaction analysis of the policy at spending path managers without requirement 7:
+    % the path needs: a lock time of at least 424242, a signature by cosigning server 3, a signature by cosigning server 1, a signature by cosigning server 2, a signature by cosigning server 4, a signature by manager 2, a signature by manager 1
     the witness contains a signature by cosigning server 3.
     the witness contains a signature by cosigning server 1.
     the witness contains a signature by cosigning server 2.
@@ -233,8 +224,8 @@ scenario managers_without_7 is, as stated in the satisfaction analysis of the po
     the spending transaction has the lock time 424242.
     spendable expects answers [].
 
-scenario stakeholders is, as stated in the satisfaction analysis of the policy:
-    % spending path stakeholders — the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
+scenario stakeholders is, as stated in the satisfaction analysis of the policy at spending path stakeholders:
+    % the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
     the witness contains a signature by stakeholder 3.
     the witness contains a signature by stakeholder 2.
     the witness contains a signature by stakeholder 1.
@@ -243,8 +234,8 @@ scenario stakeholders is, as stated in the satisfaction analysis of the policy:
     the spending transaction has the lock time 0.
     spendable expects answers ["the coin can be spent"].
 
-scenario stakeholders_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path stakeholders without requirement 1 — the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
+scenario stakeholders_without_1 is, as stated in the satisfaction analysis of the policy at spending path stakeholders without requirement 1:
+    % the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
     the witness contains a signature by stakeholder 2.
     the witness contains a signature by stakeholder 1.
     the witness contains a signature by stakeholder 4.
@@ -252,8 +243,8 @@ scenario stakeholders_without_1 is, as stated in the satisfaction analysis of th
     the spending transaction has the lock time 0.
     spendable expects answers [].
 
-scenario stakeholders_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path stakeholders without requirement 2 — the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
+scenario stakeholders_without_2 is, as stated in the satisfaction analysis of the policy at spending path stakeholders without requirement 2:
+    % the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
     the witness contains a signature by stakeholder 3.
     the witness contains a signature by stakeholder 1.
     the witness contains a signature by stakeholder 4.
@@ -261,8 +252,8 @@ scenario stakeholders_without_2 is, as stated in the satisfaction analysis of th
     the spending transaction has the lock time 0.
     spendable expects answers [].
 
-scenario stakeholders_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path stakeholders without requirement 3 — the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
+scenario stakeholders_without_3 is, as stated in the satisfaction analysis of the policy at spending path stakeholders without requirement 3:
+    % the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
     the witness contains a signature by stakeholder 3.
     the witness contains a signature by stakeholder 2.
     the witness contains a signature by stakeholder 4.
@@ -270,8 +261,8 @@ scenario stakeholders_without_3 is, as stated in the satisfaction analysis of th
     the spending transaction has the lock time 0.
     spendable expects answers [].
 
-scenario stakeholders_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path stakeholders without requirement 4 — the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
+scenario stakeholders_without_4 is, as stated in the satisfaction analysis of the policy at spending path stakeholders without requirement 4:
+    % the path needs: a signature by stakeholder 3, a signature by stakeholder 2, a signature by stakeholder 1, a signature by stakeholder 4
     the witness contains a signature by stakeholder 3.
     the witness contains a signature by stakeholder 2.
     the witness contains a signature by stakeholder 1.

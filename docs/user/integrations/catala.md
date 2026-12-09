@@ -96,11 +96,11 @@ following twin. We print it as the translator wrote it, without its first
 eleven lines, which name the source and give the disclaimer that every twin
 carries:
 
-<!-- from: examples/migration/catala/monthly_base/monthly_base.le lines 12-40 -->
+<!-- from: examples/migration/catala/monthly_base/monthly_base.le lines 12-37 -->
 ```
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the amount is *an amount*.
     the current date is *a date*; scenario element.
 
@@ -112,13 +112,10 @@ the text of "Instruction DSS/SD2B/2019/65 of 25 March 2019; Instruction DSS/SD2B
 
 rule amount with provenance "Instruction DSS/SD2B/2019/65 of 25 March 2019; Instruction DSS/SD2B/2020/33 of 18 February 2020":
 the amount is an amount N if
-    the current date is a date D
-    and D >= 2019-04-01
-    and the current date is a date M
-    and M < 2020-04-01
+    the current date >= 2019-04-01
+    and the current date < 2020-04-01
     and N = 413.16
-    otherwise the current date is a date K
-    and K >= 2020-04-01
+    otherwise the current date >= 2020-04-01
     and N = 414.4.
 
 scenario TestMonthlyBase is, as stated in "sources/cat/monthly_base.test.yaml" at case 1:
@@ -133,9 +130,11 @@ For a reader new to Logical English, the parts are these:
 
 - `the target language is: prolog.` is the first statement of every
   program; it also says which language the program is written in.
-- `the templates are:` declares the sentence patterns of the program, one per
+- `the functions are:` declares the sentence patterns of the program, one per
   scope variable, with the type of each argument in asterisks (see the
-  [glossary](../reference/glossary.md)). `; scenario element` marks the input:
+  [glossary](../reference/glossary.md)). Each has the form `... is *a value*`,
+  so it is a *function*: a rule can write its value where it uses it, as
+  `the current date >= 2019-04-01`. `; scenario element` marks the input:
   each scenario states it, and no rule concludes it.
 - `the knowledge base cat_monthly_base includes:` opens the rules.
 - `the text of "…" is at "…"` says where the text of the cited headings is
@@ -143,11 +142,10 @@ For a reader new to Logical English, the parts are these:
 - `rule amount with provenance "…":` names the rule after the Catala variable
   and cites the headings of the literate sections that its definitions sit
   under.
-- A capital letter (`D`, `M`, `N`, `K`) is a logical variable.
-  `the current date is a date D` holds when the current date is some date, and
-  names that date `D`; `D >= 2019-04-01` then tests it. The translator writes
-  each reference to `current_date` as its own condition, so the date is named
-  twice in the first part.
+- A capital letter (`N`) is a logical variable: `N = 414.4` gives the amount
+  its value. `the current date >= 2019-04-01` tests the date that the scenario
+  states; the full form, `the current date is a date D and D >= 2019-04-01`,
+  means the same.
 - The two definitions of `amount` became one rule whose parts are joined by
   `otherwise`, in the order of the file: a part is used only when the parts
   before it do not apply.
@@ -272,7 +270,7 @@ and an exception raises it to $500,000 when the conditions of paragraph
 `gain_cap` is also declared `context`, so a test may give its value. The twin
 writes all three in one rule, most specific first:
 
-<!-- from: examples/migration/catala/section_121/section_121.le lines 331-336 -->
+<!-- from: examples/migration/catala/section_121/section_121.le lines 328-333 -->
 ```
 rule section121_two_persons_gain_cap with provenance "(1) In general; (A) $500,000 Limitation for certain joint returns":
 the section121 two persons gain cap is an amount N if
@@ -343,7 +341,7 @@ The scenario of the twin states the same return leaf by leaf. A list leaf,
 such as a person's periods of ownership, becomes one fact per element, and
 each period is an individual with its own begin and end:
 
-<!-- from: examples/migration/catala/section_121/section_121.le lines 697-718 -->
+<!-- from: examples/migration/catala/section_121/section_121.le lines 673-694 -->
 ```
 scenario Test6 is, as stated in "sources/cat/section_121.test.yaml" at case 6:
     period_1 is a period.
@@ -406,7 +404,7 @@ The twin has no separate rule for the function. Each call is inlined as a sum
 over the elements of the list it is given; this is the call on
 `property_ownage`:
 
-<!-- from: examples/migration/catala/section_121/section_121.le lines 278-298 -->
+<!-- from: examples/migration/catala/section_121/section_121.le lines 277-297 -->
 ```
 rule section121_single_person_requirements_ownership_met with provenance "(a) Exclusion":
 the rule section121 single person requirements ownership met holds if
@@ -423,11 +421,11 @@ the rule section121 single person requirements ownership met holds if
             and the end of the period is a date P
             and a date Q is 60 months after P
             and K >= Q
-            and N = 0
+            and a number N = 0
             otherwise the section121 single person date of sale or exchange is a date R
             and the end of the period is a date S
             and a date T is 60 months after S
-            and T is N days after R
+            and T is a number N days after R
     and U >= 730.
 ```
 

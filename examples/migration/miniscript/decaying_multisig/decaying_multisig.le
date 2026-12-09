@@ -96,98 +96,98 @@ the coin has been confirmed for a number N blocks if
     and the spending transaction is in block a height M
     and N = M - H.
 
-scenario decaying_threshold_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_1 — the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 2
+scenario decaying_threshold_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_1:
+    % the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 2
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_1_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_1 without requirement 1 — the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 2
+scenario decaying_threshold_1_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_1 without requirement 1:
+    % the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 2
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862959.
     spendable expects answers [].
 
-scenario decaying_threshold_1_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_1 without requirement 2 — the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 2
+scenario decaying_threshold_1_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_1 without requirement 2:
+    % the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 2
     the witness contains a signature by key 2.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers [].
 
-scenario decaying_threshold_1_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_1 without requirement 3 — the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 2
+scenario decaying_threshold_1_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_1 without requirement 3:
+    % the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 2
     the witness contains a signature by key 1.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers [].
 
-scenario decaying_threshold_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_2 — the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 3
+scenario decaying_threshold_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_2:
+    % the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 3
     the witness contains a signature by key 1.
     the witness contains a signature by key 3.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_2_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_2 without requirement 1 — the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 3
+scenario decaying_threshold_2_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_2 without requirement 1:
+    % the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 3
     the witness contains a signature by key 1.
     the witness contains a signature by key 3.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862959.
     spendable expects answers [].
 
-scenario decaying_threshold_2_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_2 without requirement 2 — the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 3
+scenario decaying_threshold_2_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_2 without requirement 2:
+    % the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 3
     the witness contains a signature by key 3.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers [].
 
-scenario decaying_threshold_2_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_2 without requirement 3 — the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 3
+scenario decaying_threshold_2_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_2 without requirement 3:
+    % the path needs: a coin 12960 blocks old, a signature by key 1, a signature by key 3
     the witness contains a signature by key 1.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers [].
 
-scenario decaying_threshold_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_3 — the path needs: a coin 12960 blocks old, a signature by key 2, a signature by key 3
+scenario decaying_threshold_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_3:
+    % the path needs: a coin 12960 blocks old, a signature by key 2, a signature by key 3
     the witness contains a signature by key 2.
     the witness contains a signature by key 3.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_3_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_3 without requirement 1 — the path needs: a coin 12960 blocks old, a signature by key 2, a signature by key 3
+scenario decaying_threshold_3_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_3 without requirement 1:
+    % the path needs: a coin 12960 blocks old, a signature by key 2, a signature by key 3
     the witness contains a signature by key 2.
     the witness contains a signature by key 3.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862959.
     spendable expects answers [].
 
-scenario decaying_threshold_3_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_3 without requirement 2 — the path needs: a coin 12960 blocks old, a signature by key 2, a signature by key 3
+scenario decaying_threshold_3_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_3 without requirement 2:
+    % the path needs: a coin 12960 blocks old, a signature by key 2, a signature by key 3
     the witness contains a signature by key 3.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers [].
 
-scenario decaying_threshold_3_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_3 without requirement 3 — the path needs: a coin 12960 blocks old, a signature by key 2, a signature by key 3
+scenario decaying_threshold_3_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_3 without requirement 3:
+    % the path needs: a coin 12960 blocks old, a signature by key 2, a signature by key 3
     the witness contains a signature by key 2.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers [].
 
-scenario decaying_threshold_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_4 — the path needs: a signature by key 1, a signature by key 2, a signature by key 3
+scenario decaying_threshold_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_4:
+    % the path needs: a signature by key 1, a signature by key 2, a signature by key 3
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
     the witness contains a signature by key 3.
@@ -195,24 +195,24 @@ scenario decaying_threshold_4 is, as stated in the satisfaction analysis of the 
     the spending transaction is in block 850000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_4_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_4 without requirement 1 — the path needs: a signature by key 1, a signature by key 2, a signature by key 3
+scenario decaying_threshold_4_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_4 without requirement 1:
+    % the path needs: a signature by key 1, a signature by key 2, a signature by key 3
     the witness contains a signature by key 2.
     the witness contains a signature by key 3.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].
 
-scenario decaying_threshold_4_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_4 without requirement 2 — the path needs: a signature by key 1, a signature by key 2, a signature by key 3
+scenario decaying_threshold_4_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_4 without requirement 2:
+    % the path needs: a signature by key 1, a signature by key 2, a signature by key 3
     the witness contains a signature by key 1.
     the witness contains a signature by key 3.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].
 
-scenario decaying_threshold_4_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_4 without requirement 3 — the path needs: a signature by key 1, a signature by key 2, a signature by key 3
+scenario decaying_threshold_4_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_4 without requirement 3:
+    % the path needs: a signature by key 1, a signature by key 2, a signature by key 3
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
     the coin was confirmed in block 850000.

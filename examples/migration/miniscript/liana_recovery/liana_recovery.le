@@ -66,7 +66,6 @@ the text of the Tape run of 2026-09-14 is at "sources/liana_recovery.chain.json"
 
 % The keys and hashes of the policy, as the source writes them.
 the public key of the primary key is "[a5c6b76e/48'/1'/0'/2']tpubDF5861hj6vR3iJr3aPjGJz4rNbqDCRujQ21mczzKT5SiedaQqNVgHC8HT9ceyxvMFRoPMx4P6HAcL3NZrUPhRUbwCyj3TKSa64bAfnE3sLh/<0;1>/*".
-
 the public key of the recovery key is "[c477fd13/48'/1'/0'/2']tpubDFn7iPbFqGrTQ2aRACNsUK1MXQR4Z6dYfU2nD1WA9ifSaia642j3Wah4n5pBUEpERNWGJsyv3Dv5qwBabC9TLQrwSboKzukw9wmurGu7XVH/<0;1>/*".
 
 % The spending paths of the policy.
@@ -89,35 +88,35 @@ the coin has been confirmed for a number N blocks if
     and the spending transaction is in block a height M
     and N = M - H.
 
-scenario recovery is, as stated in the satisfaction analysis of the policy:
-    % spending path recovery — the path needs: a coin 3 blocks old, a signature by the recovery key
+scenario recovery is, as stated in the satisfaction analysis of the policy at spending path recovery:
+    % the path needs: a coin 3 blocks old, a signature by the recovery key
     the witness contains a signature by the recovery key.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850003.
     spendable expects answers ["the coin can be spent"].
 
-scenario recovery_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path recovery without requirement 1 — the path needs: a coin 3 blocks old, a signature by the recovery key
+scenario recovery_without_1 is, as stated in the satisfaction analysis of the policy at spending path recovery without requirement 1:
+    % the path needs: a coin 3 blocks old, a signature by the recovery key
     the witness contains a signature by the recovery key.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850002.
     spendable expects answers [].
 
-scenario recovery_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path recovery without requirement 2 — the path needs: a coin 3 blocks old, a signature by the recovery key
+scenario recovery_without_2 is, as stated in the satisfaction analysis of the policy at spending path recovery without requirement 2:
+    % the path needs: a coin 3 blocks old, a signature by the recovery key
     the coin was confirmed in block 850000.
     the spending transaction is in block 850003.
     spendable expects answers [].
 
-scenario primary is, as stated in the satisfaction analysis of the policy:
-    % spending path primary — the path needs: a signature by the primary key
+scenario primary is, as stated in the satisfaction analysis of the policy at spending path primary:
+    % the path needs: a signature by the primary key
     the witness contains a signature by the primary key.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers ["the coin can be spent"].
 
-scenario primary_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path primary without requirement 1 — the path needs: a signature by the primary key
+scenario primary_without_1 is, as stated in the satisfaction analysis of the policy at spending path primary without requirement 1:
+    % the path needs: a signature by the primary key
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].

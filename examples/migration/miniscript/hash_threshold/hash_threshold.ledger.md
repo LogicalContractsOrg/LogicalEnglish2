@@ -2,7 +2,7 @@
 
 Source: Two of a signature, a SHA-256 preimage and a HASH160 preimage — https://github.com/bitcoin/bitcoin/blob/master/src/test/miniscript_tests.cpp
 Translator: LE2 migration/miniscript (ms_twin.pl)
-Date: 2026-09-16
+Date: 2026-12-09
 
 ## Summary
 

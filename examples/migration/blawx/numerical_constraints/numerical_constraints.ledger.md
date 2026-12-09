@@ -2,7 +2,7 @@
 
 Source: Sucker Act — sources/numerical_constraints.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-09-15
+Date: 2026-12-09
 Source licence: Blawx: MIT
 
 ## Summary
@@ -32,7 +32,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | according_to(sec_1_section, may_vote, ...) :- ... | rule | encoded | a rule of the section, citing it | section_1 |  |
 | according_to(sec_2_section, must_pay_taxes, ...) :- ... | rule | encoded | a rule of the section, citing it | section_2 |  |
 | according_to(sec_3_section, is_sucker, ...) :- ... | rule | encoded | a rule of the section, citing it | section_3 |  |
-| 0 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them0 |
+| 0 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them |
 | 45 #pred annotations | natural language | encoded | the wording of each template; the holds / according_to / defeated forms are the rules themselves | the templates |  |
 | blawxtest sucker | test | approximated | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | sucker | abductive: the test lets s(CASP) assume person/1, age/2 (#abducible); Blawx's answers are hypotheses, which an LE scenario states as facts or not at all |
 | 11 cases generated from the rules | generated cases | encoded | each rule met by facts, each near miss, each defeat: Blawx's answers as the expectations | the case_ scenarios | not Blawx's tests: written by blawx_cases.pl from the encoding; the answers are Blawx's own |

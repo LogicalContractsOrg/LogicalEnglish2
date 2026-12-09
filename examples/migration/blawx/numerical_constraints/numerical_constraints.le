@@ -32,19 +32,22 @@ the text of the Sucker Act is at "sources/numerical_constraints.md".
 the text of the Blawx project is at "sources/numerical_constraints.yaml".
 
 % The Act, section by section.
-rule section_1 with provenance the Sucker Act at section 1:
+rule section_1 with provenance the Sucker Act at section 1,
+        confer "A person may vote if they are 18 years of age or older.":
 a person may vote at a number N years of age if
     the person is a person
     and the person is N years of age
     and N >= 18.
 
-rule section_2 with provenance the Sucker Act at section 2:
+rule section_2 with provenance the Sucker Act at section 2,
+        confer "A person must pay taxes if they are 16 years of age or older.":
 a person must pay taxes at a number N years of age if
     the person is a person
     and the person is N years of age
     and N >= 16.
 
-rule section_3 with provenance the Sucker Act at section 3:
+rule section_3 with provenance the Sucker Act at section 3,
+        confer "A person who must pay taxes and may not vote is a sucker.":
 a person is a sucker if
     the person is a person
     and the person must pay taxes at a number years of age

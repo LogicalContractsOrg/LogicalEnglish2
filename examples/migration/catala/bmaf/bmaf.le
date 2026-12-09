@@ -12,7 +12,7 @@
 
 la langue cible est: prolog.
 
-les modèles sont:
+les fonctions sont:
     la date courante est *une date*; élément de scénario.
     le montant est *un montant*.
 
@@ -24,28 +24,19 @@ le texte de "Instruction ministérielle N°DSS/SD2B/2019/65 du 25 mars 2019 rela
 
 règle montant avec pour source "Instruction ministérielle N°DSS/SD2B/2019/65 du 25 mars 2019 relative à la revalorisation au 1er avril 2019 des prestations familiales servies en métropole; Instruction interministérielle no DSS/SD2B/2020/33 du 18 février 2020 relative à la revalorisation au 1er avril 2020 des prestations familiales servies en métropole, en Guadeloupe, en Guyane, en Martinique, à La Réunion, à Saint-Barthélemy, à Saint-Martin et dans le département de Mayotte; Instruction interministérielle n°DSS/2B/2021/65 du 19 mars 2021 relative à la revalorisation au 1er avril 2021 des prestations familiales servies en métropole, en Guadeloupe, en Guyane, en Martinique, à la Réunion, à Saint-Barthélemy, à Saint-Martin et dans le département de Mayotte; Instruction interministérielle n°DSS/2B/2022/82 du 28 mars 2022 relative à la revalorisation au 1er avril 2022 des prestations familiales servies en métropole, en Guadeloupe, en Guyane, en Martinique, à la Réunion, à Saint-Barthélemy, à Saint-Martin et dans le département de Mayotte; Instruction interministérielle N° DSS/2B/2023/41 du 24 mars 2023 relative à la revalorisation au 1er avril 2023 des prestations familiales servies en métropole, en Guadeloupe, en Guyane, en Martinique, à la Réunion, à Saint-Barthélemy, à Saint-Martin et dans le département de Mayotte":
 le montant est un montant M si
-    la date courante est une date D
-    et D >= 2019-04-01
-    et la date courante est une date N
-    et N < 2020-04-01
+    la date courante >= 2019-04-01
+    et la date courante < 2020-04-01
     et M = 413,16
-    sinon la date courante est une date K
-    et K >= 2020-04-01
-    et la date courante est une date P
-    et P < 2021-04-01
+    sinon la date courante >= 2020-04-01
+    et la date courante < 2021-04-01
     et M = 414,4
-    sinon la date courante est une date Q
-    et Q >= 2021-04-01
-    et la date courante est une date R
-    et R < 2022-04-01
+    sinon la date courante >= 2021-04-01
+    et la date courante < 2022-04-01
     et M = 414,81
-    sinon la date courante est une date S
-    et S >= 2022-04-01
-    et la date courante est une date T
-    et T < 2023-04-01
+    sinon la date courante >= 2022-04-01
+    et la date courante < 2023-04-01
     et M = 422,28
-    sinon la date courante est une date U
-    et U >= 2023-04-01
+    sinon la date courante >= 2023-04-01
     et M = 445,93.
 
 scénario Gen1 est, comme indiqué dans "sources/cat/bmaf.test.yaml" à cas 1:
@@ -71,21 +62,6 @@ scénario Gen5 est, comme indiqué dans "sources/cat/bmaf.test.yaml" à cas 5:
 scénario Gen6 est, comme indiqué dans "sources/cat/bmaf.test.yaml" à cas 6:
     la date courante est 2024-06-15.
     q_montant attend les réponses ["le montant est 445,93"].
-
-requête q_montant est:
-    le montant est quel montant.
-
-requête q_montant est:
-    le montant est quel montant.
-
-requête q_montant est:
-    le montant est quel montant.
-
-requête q_montant est:
-    le montant est quel montant.
-
-requête q_montant est:
-    le montant est quel montant.
 
 requête q_montant est:
     le montant est quel montant.

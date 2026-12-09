@@ -2,7 +2,7 @@
 
 Source: Logical Constraints — sources/logical_constraints.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-09-15
+Date: 2026-12-09
 Source licence: Blawx: MIT
 
 ## Summary
@@ -28,7 +28,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | age(bob,40) | fact | encoded | a fact of the section, citing it | age(bob,40) |  |
 | age(bob,50) | fact | encoded | a fact of the section, citing it | age(bob,50) |  |
 | false :- ... (section 3) | constraint | encoded | a denial -> an integrity constraint, it must not be true that … | it must not be true that … | as in s(CASP), a model that meets the conditions is rejected: a case whose facts meet them answers nothing |
-| 0 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them0 |
+| 0 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them |
 | 18 #pred annotations | natural language | encoded | the wording of each template; the holds / according_to / defeated forms are the rules themselves | the templates |  |
 | blawxtest how_old_bob | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | how_old_bob |  |
 

@@ -11,17 +11,19 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the aggregate cost is *an amount*.
     the customer price is *an amount*; scenario element.
     the discount type is *a text*; scenario element.
     the employee discount is *an amount*.
     the employee price is *an amount*; scenario element.
     the gross profit percentage is *a number*.
-    the case is property.
-    the case is services.
     the qualified employee discount is *an amount*.
     the aggregate cost given is *an amount*; scenario element.
+
+the templates are:
+    the case is property.
+    the case is services.
 
 the knowledge base cat_section_132 includes:
 
@@ -43,18 +45,14 @@ the aggregate cost is an amount N if
 
 rule employee_discount with provenance "(3) Employee discount defined":
 the employee discount is an amount N if
-    the customer price is an amount M
-    and the employee price is an amount K
-    and N = M - K.
+    N = the customer price - the employee price.
 
 rule gross_profit_percentage with provenance "(1) Qualified employee discount; (A) In general":
 the gross profit percentage is a number N if
     the case is services
     and N = 0
     otherwise the case is property
-    and the customer price is an amount M
-    and the aggregate cost is an amount K
-    and N = (M - K) / M.
+    and N = (the customer price - the aggregate cost) / the customer price.
 
 rule is_property with provenance "Section 132":
 the case is property if
@@ -69,21 +67,13 @@ the case is services if
 rule qualified_employee_discount with provenance "(1) Qualified employee discount":
 the qualified employee discount is an amount N if
     the case is property
-    and the employee discount is an amount M
-    and the customer price is an amount K
-    and the gross profit percentage is a number P
-    and M > round(K * P * 100) / 100
-    and the customer price is an amount Q
-    and the gross profit percentage is a number R
-    and N = round(Q * R * 100) / 100
+    and the employee discount > round(the customer price * the gross profit percentage * 100) / 100
+    and N = round(the customer price * the gross profit percentage * 100) / 100
     otherwise the case is property
     and the employee discount is N
     otherwise the case is services
-    and the employee discount is an amount S
-    and the customer price is an amount T
-    and S > round(T * 0.2 * 100) / 100
-    and the customer price is an amount U
-    and N = round(U * 0.2 * 100) / 100
+    and the employee discount > round(the customer price * 0.2 * 100) / 100
+    and N = round(the customer price * 0.2 * 100) / 100
     otherwise the case is services
     and the employee discount is N.
 
@@ -115,23 +105,8 @@ scenario TestSection132_3 is, as stated in "sources/cat/section_132.test.yaml" a
 query q_employee_discount is:
     the employee discount is which amount.
 
-query q_employee_discount is:
-    the employee discount is which amount.
-
-query q_employee_discount is:
-    the employee discount is which amount.
-
 query q_gross_profit_percentage is:
     the gross profit percentage is which number.
-
-query q_gross_profit_percentage is:
-    the gross profit percentage is which number.
-
-query q_qualified_employee_discount is:
-    the qualified employee discount is which amount.
-
-query q_qualified_employee_discount is:
-    the qualified employee discount is which amount.
 
 query q_qualified_employee_discount is:
     the qualified employee discount is which amount.

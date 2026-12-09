@@ -12,13 +12,15 @@
 
 the target language is: prolog.
 
+the functions are:
+    the person age is *a number*; scenario element.
+
 the templates are:
     implies version for *a boolean* with *a second boolean*.
     else version for *a value* with *a second value*.
     is employee; scenario element.
     has badge; scenario element.
     badge rule.
-    the person age is *a number*; scenario element.
     has parental consent; scenario element.
     consent rule.
     chained impl for *a boolean* with *a second boolean* with *a third boolean*.
@@ -50,9 +52,7 @@ badge rule if
     or has badge.
 
 consent rule if
-    it is not the case that
-        the person age is a number N
-        and N < 18
+    it is not the case that the person age < 18
     or has parental consent.
 
 chained impl for a boolean with a second boolean with a third boolean if
@@ -145,20 +145,20 @@ scenario line_79 is, as stated in the source program at line 79:
 scenario line_80 is, as stated in the source program at line 80:
     line_80 expects answers [].
 
-scenario variant_1 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_1 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is employee.
     has badge.
     badge_rule expects answers ["badge rule"].
 
-scenario variant_2 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_2 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     has badge.
     badge_rule expects answers ["badge rule"].
 
-scenario variant_3 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_3 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     is employee.
     badge_rule expects answers [].
 
-scenario variant_4 is, as stated in the source program at a variant of the program each ASSUMEd fact given a value:
+scenario variant_4 is, as stated in the source program at "a variant of the program: each ASSUMEd fact given a value":
     badge_rule expects answers ["badge rule"].
 
 query line_5 is:

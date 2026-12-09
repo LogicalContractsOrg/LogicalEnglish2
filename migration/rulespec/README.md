@@ -250,14 +250,6 @@ the engine does not reproduce are pending in the twin.
 - `period_end` reads `the calculation period ends on`, which the scenarios
   do not state (no module in scope reads it).
 
-- **Queries declared more than once.** 39 of the 40 published twins
-  declare some queries several times, identically: the writer declared a
-  query once per test case that reads it (146 query names, 346 extra
-  declarations; `snap/us_statutes_7_2012_j.le` declares
-  `q_snap_household_has_elderly_or_disabled_member` twice). The writer
-  now declares each query once (`queries/1`, 8 December 2026); the published twins keep
-  the duplicates until they are rebuilt with `build.pl`. The duplicates do
-  not change any answer.
 - The comment at the top of `rulespec_twin.pl` says that a rule with one
   version open at its end carries no guard; `version_spans/2` also requires
   that version to start before 1 January 2000.
@@ -316,3 +308,16 @@ implies that the Axiom Foundation endorses it or the twins.
 - **December 2026.** `module_migration/3` takes `source`, `translator` and
   `licence` options, for the OpenFisca, PolicyEngine and Catala doors that
   share it; each query is declared once.
+- **9 December 2026** (MigrationsRenewalPlan, wave A). The twins are built
+  with LE2's `functions(auto)`: every template "… is *a value*" is a
+  function, and a rule writes the value where it uses it (`2008-10-01 <= the
+  calculation date`). A citation inside the module's own provision is that
+  provision at a locator (`"26 USC 32" at "(a)(1)"`, `module_provision/2`),
+  with the US Code's or the eCFR's address (`statute_address/2`); the
+  proof's `excerpt` is the rule's quotation (`confer`); the exporter joins
+  document and locator again. A decision table of a hand-written program is
+  exported as an indexed parameter (`table_rules/2`). The 40 twins rebuilt:
+  18,307 lines became 16,126; the lines that only name a value, 37% of the
+  body lines, 19%; every test passes; each query declared once; the way
+  back, 39 exported and reproduced by the engine, 2 refused, as before.
+

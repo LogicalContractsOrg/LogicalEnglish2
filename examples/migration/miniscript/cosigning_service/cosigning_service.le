@@ -78,43 +78,43 @@ the coin has been confirmed for a number N blocks if
     and the spending transaction is in block a height M
     and N = M - H.
 
-scenario user_and_service_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_1 — the path needs: a coin 12960 blocks old, a signature by the user
+scenario user_and_service_1 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_1:
+    % the path needs: a coin 12960 blocks old, a signature by the user
     the witness contains a signature by the user.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers ["the coin can be spent"].
 
-scenario user_and_service_1_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_1 without requirement 1 — the path needs: a coin 12960 blocks old, a signature by the user
+scenario user_and_service_1_without_1 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_1 without requirement 1:
+    % the path needs: a coin 12960 blocks old, a signature by the user
     the witness contains a signature by the user.
     the coin was confirmed in block 850000.
     the spending transaction is in block 862959.
     spendable expects answers [].
 
-scenario user_and_service_1_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_1 without requirement 2 — the path needs: a coin 12960 blocks old, a signature by the user
+scenario user_and_service_1_without_2 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_1 without requirement 2:
+    % the path needs: a coin 12960 blocks old, a signature by the user
     the coin was confirmed in block 850000.
     the spending transaction is in block 862960.
     spendable expects answers [].
 
-scenario user_and_service_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_2 — the path needs: a signature by the cosigning service, a signature by the user
+scenario user_and_service_2 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_2:
+    % the path needs: a signature by the cosigning service, a signature by the user
     the witness contains a signature by the cosigning service.
     the witness contains a signature by the user.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers ["the coin can be spent"].
 
-scenario user_and_service_2_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_2 without requirement 1 — the path needs: a signature by the cosigning service, a signature by the user
+scenario user_and_service_2_without_1 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_2 without requirement 1:
+    % the path needs: a signature by the cosigning service, a signature by the user
     the witness contains a signature by the user.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].
 
-scenario user_and_service_2_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path user_and_service_2 without requirement 2 — the path needs: a signature by the cosigning service, a signature by the user
+scenario user_and_service_2_without_2 is, as stated in the satisfaction analysis of the policy at spending path user_and_service_2 without requirement 2:
+    % the path needs: a signature by the cosigning service, a signature by the user
     the witness contains a signature by the cosigning service.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.

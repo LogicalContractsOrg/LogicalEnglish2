@@ -2,7 +2,7 @@
 
 Source: A Liquid-like federated peg-in: five functionaries, or two of three emergency keys after about 90 days — https://github.com/bitcoin/bitcoin/blob/master/test/functional/wallet_miniscript.py
 Translator: LE2 migration/miniscript (ms_twin.pl)
-Date: 2026-09-16
+Date: 2026-12-09
 
 ## Summary
 

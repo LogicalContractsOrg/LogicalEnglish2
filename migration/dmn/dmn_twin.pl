@@ -481,6 +481,13 @@ with_provenance(rule(H, B, Opts0), rule(H, B, Opts)) :-
     (   N1 =:= 1, Desc \== '' -> AllC = [Desc|Comments] ; AllC = Comments ),
     (   AllC == [] -> CO = [] ; atomic_list_concat(AllC, ' ', C), CO = [comment(C)] ),
     append([Opts0, [label(Label), provenance([as_stated_in('the model'), at(Loc)])], CO], Opts).
+%   A decision table cites the model at its decision, as the rules beside it
+%   do (wave A of MigrationsRenewalPlan §8, review 2 D4).
+with_provenance(table(T, Opts0, Hs, Rows), table(T, Opts, Hs, Rows)) :-
+    \+ memberchk(provenance(_), Opts0),
+    nb_current(dmn_decision, d(Name, _, _)), Name \== none, !,
+    format(atom(Loc), 'decision ~w', [Name]),
+    append(Opts0, [provenance([as_stated_in('the model'), at(Loc)])], Opts).
 with_provenance(I, I).
 
 set_decision(Name, Meta) :-

@@ -29,16 +29,16 @@ the functions are:
     the area of *a shape* is *a number*.
     the diag sq of *a shape* is *a number*.
     the scaled of *a shape* is *a number*.
-
-the templates are:
-    *an employee* has senior.
-    *an employee* has eligible.
     the apply *a rate* for *a base* is *a number*.
     the square for *a number* is *a second number*.
     the w2 is *a number*.
     the h2 is *a number*.
     the result is *a number*.
     the factor is *a number*.
+
+the templates are:
+    *an employee* has senior.
+    *an employee* has eligible.
     L4's answer at line 40 is reproduced.
     L4's answer at line 41 is reproduced.
     L4's answer at line 42 is reproduced.
@@ -66,8 +66,7 @@ an employee has eligible if
     the employee has senior
     and the monthly salary of the employee <= 6000.
 
-the interest of an account is a number if
-    the apply the balance of the account for the rate of the account is the number.
+the interest of an account is the apply the balance of the account for the rate of the account.
 
 the projected of an account is a number N if
     N = the balance of the account + the interest of the account.
@@ -92,18 +91,14 @@ the area of a shape is a number N if
 % RESIDUE r2 END
 
 the result is a number N if
-    the w2 is a number M
-    and the h2 is a number K
-    and N = M + K.
+    N = the w2 + the h2.
 
-the diag sq of a shape is a number if
-    the result is the number.
+the diag sq of a shape is the result.
 
 the factor is 2.
 
 the scaled of a shape is a number N if
-    the factor is a number M
-    and N = the area of the shape * M.
+    N = the area of the shape * the factor.
 
 the apply a rate R for a base B is a number N if
     N = R * B / 100.

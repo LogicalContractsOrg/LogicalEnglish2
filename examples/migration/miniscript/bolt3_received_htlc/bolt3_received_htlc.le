@@ -96,28 +96,28 @@ the coin has been confirmed for a number N blocks if
     and the spending transaction is in block a height M
     and N = M - H.
 
-scenario remote_with_preimage_or_timeout_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path remote_with_preimage_or_timeout_1 — the path needs: a coin 1008 blocks old, a signature by the remote node
+scenario remote_with_preimage_or_timeout_1 is, as stated in the satisfaction analysis of the policy at spending path remote_with_preimage_or_timeout_1:
+    % the path needs: a coin 1008 blocks old, a signature by the remote node
     the witness contains a signature by the remote node.
     the coin was confirmed in block 850000.
     the spending transaction is in block 851008.
     spendable expects answers ["the coin can be spent"].
 
-scenario remote_with_preimage_or_timeout_1_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path remote_with_preimage_or_timeout_1 without requirement 1 — the path needs: a coin 1008 blocks old, a signature by the remote node
+scenario remote_with_preimage_or_timeout_1_without_1 is, as stated in the satisfaction analysis of the policy at spending path remote_with_preimage_or_timeout_1 without requirement 1:
+    % the path needs: a coin 1008 blocks old, a signature by the remote node
     the witness contains a signature by the remote node.
     the coin was confirmed in block 850000.
     the spending transaction is in block 851007.
     spendable expects answers [].
 
-scenario remote_with_preimage_or_timeout_1_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path remote_with_preimage_or_timeout_1 without requirement 2 — the path needs: a coin 1008 blocks old, a signature by the remote node
+scenario remote_with_preimage_or_timeout_1_without_2 is, as stated in the satisfaction analysis of the policy at spending path remote_with_preimage_or_timeout_1 without requirement 2:
+    % the path needs: a coin 1008 blocks old, a signature by the remote node
     the coin was confirmed in block 850000.
     the spending transaction is in block 851008.
     spendable expects answers [].
 
-scenario remote_with_preimage_or_timeout_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path remote_with_preimage_or_timeout_2 — the path needs: the preimage of the payment hash, a signature by the local node, a signature by the remote node
+scenario remote_with_preimage_or_timeout_2 is, as stated in the satisfaction analysis of the policy at spending path remote_with_preimage_or_timeout_2:
+    % the path needs: the preimage of the payment hash, a signature by the local node, a signature by the remote node
     the witness contains a signature by the local node.
     the witness contains a signature by the remote node.
     the witness reveals the preimage of the payment hash.
@@ -125,39 +125,39 @@ scenario remote_with_preimage_or_timeout_2 is, as stated in the satisfaction ana
     the spending transaction is in block 850000.
     spendable expects answers ["the coin can be spent"].
 
-scenario remote_with_preimage_or_timeout_2_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path remote_with_preimage_or_timeout_2 without requirement 1 — the path needs: the preimage of the payment hash, a signature by the local node, a signature by the remote node
+scenario remote_with_preimage_or_timeout_2_without_1 is, as stated in the satisfaction analysis of the policy at spending path remote_with_preimage_or_timeout_2 without requirement 1:
+    % the path needs: the preimage of the payment hash, a signature by the local node, a signature by the remote node
     the witness contains a signature by the local node.
     the witness contains a signature by the remote node.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].
 
-scenario remote_with_preimage_or_timeout_2_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path remote_with_preimage_or_timeout_2 without requirement 2 — the path needs: the preimage of the payment hash, a signature by the local node, a signature by the remote node
+scenario remote_with_preimage_or_timeout_2_without_2 is, as stated in the satisfaction analysis of the policy at spending path remote_with_preimage_or_timeout_2 without requirement 2:
+    % the path needs: the preimage of the payment hash, a signature by the local node, a signature by the remote node
     the witness contains a signature by the remote node.
     the witness reveals the preimage of the payment hash.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].
 
-scenario remote_with_preimage_or_timeout_2_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path remote_with_preimage_or_timeout_2 without requirement 3 — the path needs: the preimage of the payment hash, a signature by the local node, a signature by the remote node
+scenario remote_with_preimage_or_timeout_2_without_3 is, as stated in the satisfaction analysis of the policy at spending path remote_with_preimage_or_timeout_2 without requirement 3:
+    % the path needs: the preimage of the payment hash, a signature by the local node, a signature by the remote node
     the witness contains a signature by the local node.
     the witness reveals the preimage of the payment hash.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].
 
-scenario revocation is, as stated in the satisfaction analysis of the policy:
-    % spending path revocation — the path needs: a signature by the revocation key
+scenario revocation is, as stated in the satisfaction analysis of the policy at spending path revocation:
+    % the path needs: a signature by the revocation key
     the witness contains a signature by the revocation key.
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers ["the coin can be spent"].
 
-scenario revocation_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path revocation without requirement 1 — the path needs: a signature by the revocation key
+scenario revocation_without_1 is, as stated in the satisfaction analysis of the policy at spending path revocation without requirement 1:
+    % the path needs: a signature by the revocation key
     the coin was confirmed in block 850000.
     the spending transaction is in block 850000.
     spendable expects answers [].

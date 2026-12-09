@@ -29,6 +29,8 @@ the functions are:
     the bank account of *a company* is *a bank account*.
     the person of *an individual* is *a person*.
     the company of *a corporation* is *a company*.
+    the entitys name for *an entity* is *a text*.
+    the education purpose is *a value*.
 
 the templates are:
     *a purpose* is an other purpose.
@@ -37,8 +39,6 @@ the templates are:
     *a legal entity* is a corporation.
     *a person* is a governor.
     *a purpose* is charitable.
-    the entitys name for *an entity* is *a text*.
-    the education purpose is *a value*.
     L4's answer at line 112 is reproduced.
     L4's answer at line 113 is reproduced.
     L4's answer at line 116 is reproduced.
@@ -56,11 +56,9 @@ a purpose is charitable if
 
 the entitys name for an entity is a text if
     the entity is an individual
-    and the person of the entity is a person
-    and the name of the person is the text
+    and the name of the person of the entity is the text
     otherwise the entity is a corporation
-    and the company of the entity is a company
-    and the company name of the company is the text.
+    and the company name of the company of the entity is the text.
 
 the education purpose is advancement_of_education.
 

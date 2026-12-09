@@ -769,13 +769,12 @@ panic_op('-', under_cond, 17).
 panic_op('/', zero_cond, 18).
 panic_op('%', zero_cond, 18).
 
-%   The ceiling is written as the named constant the twin already uses for
-%   `type(uint256).max` — `the largest amount` — so that the constraint reads
-%   as a sentence and not as a 78-digit literal. The per-function reviewed
-%   wording is deliberately not asked for here: this is not the unlimited
-%   allowance, it is the width of the word.
-over_cond(Op, A, B, cmp('>', bin(Op, A, B), c(const(Name, V)))) :-
-    constant_name(none, max(256), Name), V is 2^256 - 1.
+%   The ceiling is LE for LPS's own `the largest whole number` (le-for-lps.md
+%   §3.10), the width of the word, which Deploy as Solidity knows is checked
+%   already: written as a named constant (`the largest amount`, until
+%   December 2026), the way back added a check that could never fire and a
+%   note that the program did not forbid the overflow it forbids.
+over_cond(Op, A, B, cmp('>', bin(Op, A, B), c(largest_number))).
 under_cond(A, B, cmp('<', A, B)).
 zero_cond(_, B, cmp('==', B, c(0))).
 
@@ -1123,6 +1122,7 @@ simplify(V, V).
 
 %   A named constant's value, for constant folding.
 const_number(const(_, V), V) :- !.
+const_number(largest_number, V) :- !, V is 2^256 - 1.
 const_number(V, V).
 
 fold_cmp('==', X, Y, T) :- ( X == Y -> T = true ; ( number(X), number(Y) ) -> ( X =:= Y -> T = true ; T = false ) ; atomic(X), atomic(Y) -> T = false ).
@@ -1471,6 +1471,7 @@ lower_value(_, b(_, _, PM, _, _), p(Id), V, []) :- !, memberchk(Id-V, PM).
 lower_value(_, _, c(zero), 'the zero address', []) :- !.
 %   A named constant: the goal of its template binds its value, and the
 %   writer writes its name there (`the constants are:`).
+lower_value(_, _, c(largest_number), X, [le_largest_number(X)]) :- !.
 lower_value(_, _, c(const(Name, V)), X, [G]) :- !,
     constant_functor(Name, F),
     ( constant_used(F, Name, V) -> true ; assertz(constant_used(F, Name, V)) ),

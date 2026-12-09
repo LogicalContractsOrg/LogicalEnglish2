@@ -1,43 +1,19 @@
 % section_121 — a twin of the Catala scope(s) Section121SinglePerson, Section121TwoPersons (catala-examples, Apache-2.0), with the tests of their files.
 % Translated by LE2 migration/catala.
 %
-% AVERTISSEMENT. Ce programme a été écrit par un traducteur à partir d'un
-% programme d'un autre système. Il est fourni « tel quel », sans garantie
-% d'aucune sorte, expresse ou implicite, y compris toute garantie d'exactitude,
-% d'exhaustivité ou d'adéquation à un usage particulier. La traduction peut être
-% erronée : vérifiez-la par rapport à sa source avant de vous y fier. Ce n'est
-% pas un conseil juridique, fiscal, d'assurance, financier ou professionnel
-% d'aucune autre sorte. Ses auteurs déclinent toute responsabilité pour toute
-% perte ou tout dommage résultant de son utilisation.
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the begin of *a period* is *a date*; scenario element.
     the end of *a period* is *a date*; scenario element.
-    *a period* is in section121 single person property ownage; scenario element.
-    *a period* is in section121 single person property usage as principal residence; scenario element.
-    *a period* is in section121 two persons period merge output periods.
-    *a period* is in section121 two persons period merge periods1.
-    *a period* is in section121 two persons period merge periods2.
-    *a period* is in section121 two persons person1 property ownage.
-    *a period* is in section121 two persons person1 property usage as principal residence.
-    *a period* is in section121 two persons person2 property ownage.
-    *a period* is in section121 two persons person2 property usage as principal residence.
-    *a period* is in section121 two persons return type JointReturn person1 property ownage; scenario element.
-    *a period* is in section121 two persons return type JointReturn person1 property usage as principal residence; scenario element.
-    *a period* is in section121 two persons return type JointReturn person2 property ownage; scenario element.
-    *a period* is in section121 two persons return type JointReturn person2 property usage as principal residence; scenario element.
-    *a period* is in section121 two persons return type SingleReturnSurvivingSpouse death spouse info at time of death property ownage; scenario element.
-    *a period* is in section121 two persons return type SingleReturnSurvivingSpouse death spouse info at time of death property usage as principal residence; scenario element.
-    *a period* is in section121 two persons return type SingleReturnSurvivingSpouse return property ownage; scenario element.
-    *a period* is in section121 two persons return type SingleReturnSurvivingSpouse return property usage as principal residence; scenario element.
-    *a period* is in section121 two persons return type SingleReturn property ownage; scenario element.
-    *a period* is in section121 two persons return type SingleReturn property usage as principal residence; scenario element.
-    *a period* is in section121 two persons section121Person1 property ownage.
-    *a period* is in section121 two persons section121Person1 property usage as principal residence.
-    *a period* is in section121 two persons section121Person2 property ownage.
-    *a period* is in section121 two persons section121Person2 property usage as principal residence.
     the section121 single person date of sale or exchange is *a date*; scenario element.
     the section121 single person gain cap is *an amount*.
     the section121 single person gain from sale or exchange of property is *an amount*; scenario element.
@@ -45,10 +21,6 @@ the templates are:
     the section121 single person income excluded from gross income uncapped is *an amount*.
     the section121 single person other section 121a sale is *a text*; scenario element.
     the section121 single person other section 121a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is *a date*; scenario element.
-    the rule section121 single person requirements met holds.
-    the rule section121 single person requirements ownership met holds.
-    the rule section121 single person requirements usage met holds.
-    the rule section121 single person section 121 b 3 applies holds.
     the section121 two persons date of sale or exchange is *a date*; scenario element.
     the section121 two persons gain cap is *an amount*.
     the section121 two persons gain cap person 1 is *an amount*.
@@ -80,10 +52,6 @@ the templates are:
     the section121 two persons section121Person1 income excluded from gross income uncapped is *an amount*.
     the section121 two persons section121Person1 other section 121a sale is *a text*.
     the section121 two persons section121Person1 other section 121a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is *a date*.
-    the rule section121 two persons section121Person1 requirements met holds.
-    the rule section121 two persons section121Person1 requirements ownership met holds.
-    the rule section121 two persons section121Person1 requirements usage met holds.
-    the rule section121 two persons section121Person1 section 121 b 3 applies holds.
     the section121 two persons section121Person2 date of sale or exchange is *a date*.
     the section121 two persons section121Person2 gain cap is *an amount*.
     the section121 two persons section121Person2 gain from sale or exchange of property is *an amount*.
@@ -91,12 +59,6 @@ the templates are:
     the section121 two persons section121Person2 income excluded from gross income uncapped is *an amount*.
     the section121 two persons section121Person2 other section 121a sale is *a text*.
     the section121 two persons section121Person2 other section 121a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is *a date*.
-    the rule section121 two persons section121Person2 requirements met holds.
-    the rule section121 two persons section121Person2 requirements ownership met holds.
-    the rule section121 two persons section121Person2 requirements usage met holds.
-    the rule section121 two persons section121Person2 section 121 b 3 applies holds.
-    the rule section121 two persons section121a requirements met holds.
-    the rule section121 two persons section 121 b 2 A condition holds.
     the section121 single person gain cap given is *an amount*; scenario element.
     the section121 two persons gain cap given is *an amount*; scenario element.
     the section121 two persons person1 other section 121a sale given is *a text*; scenario element.
@@ -104,6 +66,45 @@ the templates are:
     the section121 two persons person2 other section 121a sale given is *a text*; scenario element.
     the section121 two persons person2 other section 121a sale MostRecentSaleWhereSection121aApplied date of sale or exchange given is *a date*; scenario element.
     the Period is *a value*; scenario element.
+
+the templates are:
+    *a period* is in section121 single person property ownage; scenario element.
+    *a period* is in section121 single person property usage as principal residence; scenario element.
+    *a period* is in section121 two persons period merge output periods.
+    *a period* is in section121 two persons period merge periods1.
+    *a period* is in section121 two persons period merge periods2.
+    *a period* is in section121 two persons person1 property ownage.
+    *a period* is in section121 two persons person1 property usage as principal residence.
+    *a period* is in section121 two persons person2 property ownage.
+    *a period* is in section121 two persons person2 property usage as principal residence.
+    *a period* is in section121 two persons return type JointReturn person1 property ownage; scenario element.
+    *a period* is in section121 two persons return type JointReturn person1 property usage as principal residence; scenario element.
+    *a period* is in section121 two persons return type JointReturn person2 property ownage; scenario element.
+    *a period* is in section121 two persons return type JointReturn person2 property usage as principal residence; scenario element.
+    *a period* is in section121 two persons return type SingleReturnSurvivingSpouse death spouse info at time of death property ownage; scenario element.
+    *a period* is in section121 two persons return type SingleReturnSurvivingSpouse death spouse info at time of death property usage as principal residence; scenario element.
+    *a period* is in section121 two persons return type SingleReturnSurvivingSpouse return property ownage; scenario element.
+    *a period* is in section121 two persons return type SingleReturnSurvivingSpouse return property usage as principal residence; scenario element.
+    *a period* is in section121 two persons return type SingleReturn property ownage; scenario element.
+    *a period* is in section121 two persons return type SingleReturn property usage as principal residence; scenario element.
+    *a period* is in section121 two persons section121Person1 property ownage.
+    *a period* is in section121 two persons section121Person1 property usage as principal residence.
+    *a period* is in section121 two persons section121Person2 property ownage.
+    *a period* is in section121 two persons section121Person2 property usage as principal residence.
+    the rule section121 single person requirements met holds.
+    the rule section121 single person requirements ownership met holds.
+    the rule section121 single person requirements usage met holds.
+    the rule section121 single person section 121 b 3 applies holds.
+    the rule section121 two persons section121Person1 requirements met holds.
+    the rule section121 two persons section121Person1 requirements ownership met holds.
+    the rule section121 two persons section121Person1 requirements usage met holds.
+    the rule section121 two persons section121Person1 section 121 b 3 applies holds.
+    the rule section121 two persons section121Person2 requirements met holds.
+    the rule section121 two persons section121Person2 requirements ownership met holds.
+    the rule section121 two persons section121Person2 requirements usage met holds.
+    the rule section121 two persons section121Person2 section 121 b 3 applies holds.
+    the rule section121 two persons section121a requirements met holds.
+    the rule section121 two persons section 121 b 2 A condition holds.
 
 the knowledge base cat_section_121 includes:
 
@@ -256,9 +257,7 @@ the section121 single person gain cap is an amount N if
 
 rule section121_single_person_income_excluded_from_gross_income with provenance "(1) In general":
 the section121 single person income excluded from gross income is an amount if
-    the section121 single person income excluded from gross income uncapped is an amount N
-    and the section121 single person gain cap is an amount M
-    and N >= M
+    the section121 single person income excluded from gross income uncapped >= the section121 single person gain cap
     and the section121 single person gain cap is the amount
     otherwise the section121 single person income excluded from gross income uncapped is the amount.
 
@@ -290,11 +289,11 @@ the rule section121 single person requirements ownership met holds if
             and the end of the period is a date P
             and a date Q is 60 months after P
             and K >= Q
-            and N = 0
+            and a number N = 0
             otherwise the section121 single person date of sale or exchange is a date R
             and the end of the period is a date S
             and a date T is 60 months after S
-            and T is N days after R
+            and T is a number N days after R
     and U >= 730.
 
 rule section121_single_person_requirements_usage_met with provenance "(a) Exclusion":
@@ -312,21 +311,19 @@ the rule section121 single person requirements usage met holds if
             and the end of the period is a date P
             and a date Q is 60 months after P
             and K >= Q
-            and N = 0
+            and a number N = 0
             otherwise the section121 single person date of sale or exchange is a date R
             and the end of the period is a date S
             and a date T is 60 months after S
-            and T is N days after R
+            and T is a number N days after R
     and U >= 730.
 
 rule section121_single_person_section_121_b_3_applies with provenance "(3) Application to only 1 sale or exchange every 2 years":
 the rule section121 single person section 121 b 3 applies holds if
     the section121 single person other section 121 a sale is a text
     and the text is equal to "MostRecentSaleWhereSection121aApplied"
-    and the section121 single person date of sale or exchange is a date D
-    and the section121 single person other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is a second date
-    and a date N is 24 months after the second date
-    and D <= N.
+    and a date D is 24 months after the section121 single person other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange
+    and the section121 single person date of sale or exchange <= D.
 
 rule section121_two_persons_gain_cap with provenance "(1) In general; (A) $500,000 Limitation for certain joint returns":
 the section121 two persons gain cap is an amount N if
@@ -336,24 +333,19 @@ the section121 two persons gain cap is an amount N if
     otherwise the section121 two persons section121Person1 gain cap is N.
 
 rule section121_two_persons_gain_cap_person_1 with provenance "Section 121":
-the section121 two persons gain cap person 1 is an amount if
-    the section121 two persons section121Person1 gain cap is the amount.
+the section121 two persons gain cap person 1 is the section121 two persons section121Person1 gain cap.
 
 rule section121_two_persons_gain_cap_person_2 with provenance "Section 121":
-the section121 two persons gain cap person 2 is an amount if
-    the section121 two persons section121Person2 gain cap is the amount.
+the section121 two persons gain cap person 2 is the section121 two persons section121Person2 gain cap.
 
 rule section121_two_persons_income_excluded_from_gross_income with provenance "(1) In general":
 the section121 two persons income excluded from gross income is an amount if
-    the section121 two persons income excluded from gross income uncapped is an amount N
-    and the section121 two persons gain cap is an amount M
-    and N >= M
+    the section121 two persons income excluded from gross income uncapped >= the section121 two persons gain cap
     and the section121 two persons gain cap is the amount
     otherwise the section121 two persons income excluded from gross income uncapped is the amount.
 
 rule section121_two_persons_income_excluded_from_gross_income_uncapped with provenance "(a) Exclusion":
-the section121 two persons income excluded from gross income uncapped is an amount if
-    the section121 two persons section121Person1 income excluded from gross income uncapped is the amount.
+the section121 two persons income excluded from gross income uncapped is the section121 two persons section121Person1 income excluded from gross income uncapped.
 
 rule section121_two_persons_person1_other_section_121a_sale with provenance "Section 121":
 the section121 two persons person1 other section 121 a sale is a text if
@@ -408,22 +400,18 @@ the section121 two persons person2 other section 121 a sale MostRecentSaleWhereS
     and the section121 two persons return type SingleReturnSurvivingSpouse return other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is the date.
 
 rule section121_two_persons_section121Person1_date_of_sale_or_exchange with provenance "Section 121":
-the section121 two persons section121Person1 date of sale or exchange is a date if
-    the section121 two persons date of sale or exchange is the date.
+the section121 two persons section121Person1 date of sale or exchange is the section121 two persons date of sale or exchange.
 
 rule section121_two_persons_section121Person1_gain_cap with provenance "(1) In general":
 the section121 two persons section121Person1 gain cap is an amount N if
     N = 250000.
 
 rule section121_two_persons_section121Person1_gain_from_sale_or_exchange_of_property with provenance "Section 121":
-the section121 two persons section121Person1 gain from sale or exchange of property is an amount if
-    the section121 two persons gain from sale or exchange of property is the amount.
+the section121 two persons section121Person1 gain from sale or exchange of property is the section121 two persons gain from sale or exchange of property.
 
 rule section121_two_persons_section121Person1_income_excluded_from_gross_income with provenance "(1) In general":
 the section121 two persons section121Person1 income excluded from gross income is an amount if
-    the section121 two persons section121Person1 income excluded from gross income uncapped is an amount N
-    and the section121 two persons section121Person1 gain cap is an amount M
-    and N >= M
+    the section121 two persons section121Person1 income excluded from gross income uncapped >= the section121 two persons section121Person1 gain cap
     and the section121 two persons section121Person1 gain cap is the amount
     otherwise the section121 two persons section121Person1 income excluded from gross income uncapped is the amount.
 
@@ -436,12 +424,10 @@ the section121 two persons section121Person1 income excluded from gross income u
     otherwise N = 0.
 
 rule section121_two_persons_section121Person1_other_section_121a_sale with provenance "Section 121":
-the section121 two persons section121Person1 other section 121 a sale is a text if
-    the section121 two persons person1 other section 121 a sale is the text.
+the section121 two persons section121Person1 other section 121 a sale is the section121 two persons person1 other section 121 a sale.
 
 rule section121_two_persons_section121Person1_other_section_121a_sale_MostRecentSaleWhereSection121aApplied_date_of_sale_or_exchange with provenance "Section 121":
-the section121 two persons section121Person1 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is a date if
-    the section121 two persons person1 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is the date.
+the section121 two persons section121Person1 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is the section121 two persons person1 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange.
 
 rule section121_two_persons_section121Person1_requirements_met with provenance "(a) Exclusion":
 the rule section121 two persons section121Person1 requirements met holds if
@@ -463,11 +449,11 @@ the rule section121 two persons section121Person1 requirements ownership met hol
             and the end of the period is a date P
             and a date Q is 60 months after P
             and K >= Q
-            and N = 0
+            and a number N = 0
             otherwise the section121 two persons section121Person1 date of sale or exchange is a date R
             and the end of the period is a date S
             and a date T is 60 months after S
-            and T is N days after R
+            and T is a number N days after R
     and U >= 730.
 
 rule section121_two_persons_section121Person1_requirements_usage_met with provenance "(a) Exclusion":
@@ -485,39 +471,33 @@ the rule section121 two persons section121Person1 requirements usage met holds i
             and the end of the period is a date P
             and a date Q is 60 months after P
             and K >= Q
-            and N = 0
+            and a number N = 0
             otherwise the section121 two persons section121Person1 date of sale or exchange is a date R
             and the end of the period is a date S
             and a date T is 60 months after S
-            and T is N days after R
+            and T is a number N days after R
     and U >= 730.
 
 rule section121_two_persons_section121Person1_section_121_b_3_applies with provenance "(3) Application to only 1 sale or exchange every 2 years":
 the rule section121 two persons section121Person1 section 121 b 3 applies holds if
     the section121 two persons section121Person1 other section 121 a sale is a text
     and the text is equal to "MostRecentSaleWhereSection121aApplied"
-    and the section121 two persons section121Person1 date of sale or exchange is a date D
-    and the section121 two persons section121Person1 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is a second date
-    and a date N is 24 months after the second date
-    and D <= N.
+    and a date D is 24 months after the section121 two persons section121Person1 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange
+    and the section121 two persons section121Person1 date of sale or exchange <= D.
 
 rule section121_two_persons_section121Person2_date_of_sale_or_exchange with provenance "Section 121":
-the section121 two persons section121Person2 date of sale or exchange is a date if
-    the section121 two persons date of sale or exchange is the date.
+the section121 two persons section121Person2 date of sale or exchange is the section121 two persons date of sale or exchange.
 
 rule section121_two_persons_section121Person2_gain_cap with provenance "(1) In general":
 the section121 two persons section121Person2 gain cap is an amount N if
     N = 250000.
 
 rule section121_two_persons_section121Person2_gain_from_sale_or_exchange_of_property with provenance "Section 121":
-the section121 two persons section121Person2 gain from sale or exchange of property is an amount if
-    the section121 two persons gain from sale or exchange of property is the amount.
+the section121 two persons section121Person2 gain from sale or exchange of property is the section121 two persons gain from sale or exchange of property.
 
 rule section121_two_persons_section121Person2_income_excluded_from_gross_income with provenance "(1) In general":
 the section121 two persons section121Person2 income excluded from gross income is an amount if
-    the section121 two persons section121Person2 income excluded from gross income uncapped is an amount N
-    and the section121 two persons section121Person2 gain cap is an amount M
-    and N >= M
+    the section121 two persons section121Person2 income excluded from gross income uncapped >= the section121 two persons section121Person2 gain cap
     and the section121 two persons section121Person2 gain cap is the amount
     otherwise the section121 two persons section121Person2 income excluded from gross income uncapped is the amount.
 
@@ -530,12 +510,10 @@ the section121 two persons section121Person2 income excluded from gross income u
     otherwise N = 0.
 
 rule section121_two_persons_section121Person2_other_section_121a_sale with provenance "Section 121":
-the section121 two persons section121Person2 other section 121 a sale is a text if
-    the section121 two persons person2 other section 121 a sale is the text.
+the section121 two persons section121Person2 other section 121 a sale is the section121 two persons person2 other section 121 a sale.
 
 rule section121_two_persons_section121Person2_other_section_121a_sale_MostRecentSaleWhereSection121aApplied_date_of_sale_or_exchange with provenance "Section 121":
-the section121 two persons section121Person2 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is a date if
-    the section121 two persons person2 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is the date.
+the section121 two persons section121Person2 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is the section121 two persons person2 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange.
 
 rule section121_two_persons_section121Person2_requirements_met with provenance "(a) Exclusion":
 the rule section121 two persons section121Person2 requirements met holds if
@@ -557,11 +535,11 @@ the rule section121 two persons section121Person2 requirements ownership met hol
             and the end of the period is a date P
             and a date Q is 60 months after P
             and K >= Q
-            and N = 0
+            and a number N = 0
             otherwise the section121 two persons section121Person2 date of sale or exchange is a date R
             and the end of the period is a date S
             and a date T is 60 months after S
-            and T is N days after R
+            and T is a number N days after R
     and U >= 730.
 
 rule section121_two_persons_section121Person2_requirements_usage_met with provenance "(a) Exclusion":
@@ -579,21 +557,19 @@ the rule section121 two persons section121Person2 requirements usage met holds i
             and the end of the period is a date P
             and a date Q is 60 months after P
             and K >= Q
-            and N = 0
+            and a number N = 0
             otherwise the section121 two persons section121Person2 date of sale or exchange is a date R
             and the end of the period is a date S
             and a date T is 60 months after S
-            and T is N days after R
+            and T is a number N days after R
     and U >= 730.
 
 rule section121_two_persons_section121Person2_section_121_b_3_applies with provenance "(3) Application to only 1 sale or exchange every 2 years":
 the rule section121 two persons section121Person2 section 121 b 3 applies holds if
     the section121 two persons section121Person2 other section 121 a sale is a text
     and the text is equal to "MostRecentSaleWhereSection121aApplied"
-    and the section121 two persons section121Person2 date of sale or exchange is a date D
-    and the section121 two persons section121Person2 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange is a second date
-    and a date N is 24 months after the second date
-    and D <= N.
+    and a date D is 24 months after the section121 two persons section121Person2 other section 121 a sale MostRecentSaleWhereSection121aApplied date of sale or exchange
+    and the section121 two persons section121Person2 date of sale or exchange <= D.
 
 rule section121_two_persons_section121a_requirements_met_1 with provenance "(a) Exclusion; (A) $500,000 Limitation for certain joint returns":
 the rule section121 two persons section121a requirements met holds if
@@ -719,9 +695,6 @@ scenario Test6 is, as stated in "sources/cat/section_121.test.yaml" at case 6:
 
 query q_section121_single_person_requirements_met is:
     the rule section121 single person requirements met holds.
-
-query q_section121_two_persons_income_excluded_from_gross_income is:
-    the section121 two persons income excluded from gross income is which amount.
 
 query q_section121_two_persons_income_excluded_from_gross_income is:
     the section121 two persons income excluded from gross income is which amount.

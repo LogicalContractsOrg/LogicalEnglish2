@@ -12,13 +12,16 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the annual general income exclusion limit is *an amount*.
     the default state age payment age is *a number*.
     the state age payment residency year requirement is *a number*.
     the annual general income excluded of *a person* is *an amount*.
-    *a payment* is state age residency payment excluded.
     the annual income not paid on basis of need of *a person* is *an amount*; scenario element.
+    the individual residency years under program as in effect prior to january first nineteen eighty three of *a payment* is *a number*; scenario element.
+
+the templates are:
+    *a payment* is state age residency payment excluded.
     *a payment* is monthly or other periodic; scenario element.
     *a payment* received by individual; scenario element.
     *a payment* is program established prior to july first nineteen seventy three; scenario element.
@@ -27,34 +30,28 @@ the templates are:
     *a payment* is payment program eligibility not based on need; scenario element.
     *a payment* is payment program eligibility based solely on required age and state residency; scenario element.
     *a payment* is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five; scenario element.
-    the individual residency years under program as in effect prior to january first nineteen eighty three of *a payment* is *a number*; scenario element.
 
 the knowledge base us_statutes_42_1382a_b_2 includes:
 
 
 % 42 U.S.C. 1382a(b)(2) — us:statutes/42/1382a/b/2
-the text of "42 USC 1382a(b)(2)(A)" is at "sources/us/statutes/42/1382a/b/2.yaml".
+"42 USC 1382a(b)(2)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1382a".
+the text of "42 USC 1382a(b)(2)" is at "sources/us/statutes/42/1382a/b/2.yaml".
 
-the text of "42 USC 1382a(b)(2)(B)(ii)" is at "sources/us/statutes/42/1382a/b/2.yaml".
+the annual general income exclusion limit is 240, as stated in "42 USC 1382a(b)(2)" at "(A)", confer "the first $240 per year".
 
-the text of "42 USC 1382a(b)(2)(B)(iii)(II)" is at "sources/us/statutes/42/1382a/b/2.yaml".
+the default state age payment age is 65, as stated in "42 USC 1382a(b)(2)" at "(B)(ii)", confer "attainment of age 65 or any other age set by the State".
 
-the text of "42 USC 1382a(b)(2)(B)" is at "sources/us/statutes/42/1382a/b/2.yaml".
+the state age payment residency year requirement is 25, as stated in "42 USC 1382a(b)(2)" at "(B)(iii)(II)", confer "twenty-five-year residency requirement".
 
-the annual general income exclusion limit is 240, as stated in "42 USC 1382a(b)(2)(A)".
-
-the default state age payment age is 65, as stated in "42 USC 1382a(b)(2)(B)(ii)".
-
-the state age payment residency year requirement is 25, as stated in "42 USC 1382a(b)(2)(B)(iii)(II)".
-
-rule annual_general_income_excluded with provenance "42 USC 1382a(b)(2)(A)":
+rule annual_general_income_excluded with provenance "42 USC 1382a(b)(2)" at "(A)",
+        confer "the first $240 per year ... of income ... other than income which is paid on the basis of ... need":
 the annual general income excluded of a person is an amount N if
-    the annual income not paid on basis of need of the person is an amount M
-    and the annual general income exclusion limit is an amount K
-    and the maximum of 0 and M is a number P
-    and the minimum of P and K is N.
+    the maximum of 0 and the annual income not paid on basis of need of the person is a number M
+    and the minimum of M and the annual general income exclusion limit is N.
 
-rule state_age_residency_payment_excluded_1 with provenance "42 USC 1382a(b)(2)(B)":
+rule state_age_residency_payment_excluded_1 with provenance "42 USC 1382a(b)(2)" at "(B)",
+        confer "monthly (or other periodic) payments received by any individual":
 a payment is state age residency payment excluded if
     the payment is monthly or other periodic
     and the payment received by individual
@@ -63,11 +60,10 @@ a payment is state age residency payment excluded if
     and the payment is payment program eligibility not based on need
     and the payment is payment program eligibility based solely on required age and state residency
     and the payment is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five
-    and the individual residency years under program as in effect prior to january first nineteen eighty three of the payment is a number N
-    and the state age payment residency year requirement is a number M
-    and N >= M.
+    and the individual residency years under program as in effect prior to january first nineteen eighty three of the payment >= the state age payment residency year requirement.
 
-rule state_age_residency_payment_excluded_2 with provenance "42 USC 1382a(b)(2)(B)":
+rule state_age_residency_payment_excluded_2 with provenance "42 USC 1382a(b)(2)" at "(B)",
+        confer "monthly (or other periodic) payments received by any individual":
 a payment is state age residency payment excluded if
     the payment is monthly or other periodic
     and the payment received by individual
@@ -76,9 +72,7 @@ a payment is state age residency payment excluded if
     and the payment is payment program eligibility not based on need
     and the payment is payment program eligibility based solely on required age and state residency
     and the payment is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five
-    and the individual residency years under program as in effect prior to january first nineteen eighty three of the payment is a number N
-    and the state age payment residency year requirement is a number M
-    and N >= M.
+    and the individual residency years under program as in effect prior to january first nineteen eighty three of the payment >= the state age payment residency year requirement.
 
 scenario annual_general_income_exclusion_capped_at_240 is, as stated in "sources/us/statutes/42/1382a/b/2.test.yaml" at case 1:
     person_1 is a person.
@@ -120,14 +114,8 @@ scenario oracle_parameter_annual_general_income_exclusion_limit is, as stated in
 query q_annual_general_income_excluded is:
     the annual general income excluded of which person is which amount.
 
-query q_annual_general_income_excluded is:
-    the annual general income excluded of which person is which amount.
-
 query q_annual_general_income_exclusion_limit is:
     the annual general income exclusion limit is which amount.
-
-query q_state_age_residency_payment_excluded is:
-    which payment is state age residency payment excluded.
 
 query q_state_age_residency_payment_excluded is:
     which payment is state age residency payment excluded.

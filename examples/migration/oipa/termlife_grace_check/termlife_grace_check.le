@@ -46,9 +46,8 @@ the days past due of an activity is a number if
 rule in_grace with provenance "GraceCheck/Transaction.xml" at MathVariable InGraceMV:
 the in grace of an activity is a value if
     the days past due of the activity is a number N
-    and the grace period days of the plan is a number M
     and N > 0
-        and N <= M
+        and N <= the grace period days of the plan
     and the value is equal to "Yes"
     otherwise the activity is a grace check
     and the value is equal to "No".

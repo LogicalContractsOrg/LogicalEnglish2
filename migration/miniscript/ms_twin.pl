@@ -653,7 +653,7 @@ sample_paths(Sets, Sample) :-
 path_tests(Id, I, Set, Policy, Names, Fs, T) :-
     format(atom(Loc), 'spending path ~w', [I]),       % I: the name of the rule it satisfies
     state_for(Set, Policy, State),
-    (   T = test(Tid, Doc, none, Facts, [expects(spendable, Ans)]),
+    (   T = test(Tid, Doc, Loc, Facts, [expects(spendable, Ans)]),
         Tid = I, analysis_doc(Id, Doc),
         state_facts(State, Names, Fs, Facts0), answer(Policy, State, Ans),
         located(Loc, Set, Names, Facts0, Facts)
@@ -661,7 +661,7 @@ path_tests(Id, I, Set, Policy, Names, Fs, T) :-
         format(atom(Tid), '~w_without_~w', [I, J]),
         format(atom(Loc1), 'spending path ~w without requirement ~w', [I, J]),
         analysis_doc(Id, Doc1),
-        T = test(Tid, Doc1, none, Facts1, [expects(spendable, Ans1)]),
+        T = test(Tid, Doc1, Loc1, Facts1, [expects(spendable, Ans1)]),
         state_facts(State1, Names, Fs, Facts10), answer(Policy, State1, Ans1),
         located(Loc1, Set, Names, Facts10, Facts1)
     ).
@@ -675,12 +675,15 @@ empty_test(Id, Policy, Names, Fs, test(no_witness, Doc, none, [comment("an empty
     state_facts(State, Names, Fs, Facts),
     answer(Policy, State, Ans).
 
-%   The test's place in the analysis, as a comment opening the scenario
-%   (the source locator; see the README on why it is not the header's).
-located(Loc, Set, Names, Facts, [comment(C)|Facts]) :-
+%   The test's place in the analysis is the scenario header's locator (`…,
+%   as stated in the satisfaction analysis of the policy at spending path
+%   revocation:`); what the path needs opens the scenario as a comment.
+%   Until December 2026 the locator was in the comment too, because of a
+%   writer defect since repaired (wave A of MigrationsRenewalPlan §8).
+located(_Loc, Set, Names, Facts, [comment(C)|Facts]) :-
     maplist(requirement_words(Names), Set, Ws),
     atomic_list_concat(Ws, ', ', W),
-    format(string(C), "~w — the path needs: ~w", [Loc, W]).
+    format(string(C), "the path needs: ~w", [W]).
 
 requirement_words(Names, sig(K), W) :- name_of(Names, pk(K), C), format(atom(W), 'a signature by ~w', [C]).
 requirement_words(Names, preimage(H), W) :- name_of(Names, hash(H), C), format(atom(W), 'the preimage of ~w', [C]).

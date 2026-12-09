@@ -99,6 +99,26 @@ test(file_open_untranslated_rules, [setup(tmp_dir(D)), cleanup(delete_directory_
     assertion(sub_string(S, _, _, _, "if there is an order with id an id and value a value")),
     assertion(sub_string(N1, _, _, _, "1 rule(s) encoded, 0 approximated (salience, a rule attribute, a value computed in Java), 3 left as residue")).
 
+%   A pattern under `not` with a comparison is LPS2's negated conjunction,
+%   which Logical English for LPS writes: a rule, not a residue block (wave A
+%   of MigrationsRenewalPlan §8; until December 2026 it was residue).
+test(not_with_a_comparison_is_a_rule, [setup(tmp_dir(D)), cleanup(delete_directory_and_contents(D))]) :-
+    fixture_drl('negcompare.drl', DRL),
+    import_drl(DRL, D, imported(LE, _)),
+    read_file_to_string(LE, S, []),
+    assertion(\+ sub_string(S, _, _, _, "% RESIDUE")),
+    assertion(sub_string(S, _, _, _, "it is not the case that")).
+
+%   A global, a function and a query, which LPS2's reader skips, are residue
+%   rows of the ledger (wave A of MigrationsRenewalPlan §8).
+test(skipped_declarations_are_said, [setup(tmp_dir(D)), cleanup(delete_directory_and_contents(D))]) :-
+    fixture_drl('glob.drl', DRL),
+    import_drl(DRL, D, imported(LE, _)),
+    file_name_extension(B, _, LE), atom_concat(B, '.ledger.md', M),
+    read_file_to_string(M, S, []),
+    assertion(sub_string(S, _, _, _, "a global is not read")),
+    assertion(sub_string(S, _, _, _, "a query is not read")).
+
 %   An accumulate is an aggregate sentence (`a total is the sum of each a
 %   value such that …`), not a residue block; the program compiles to the
 %   reading LPS2's reader makes (findall and sum_list, length) and, on the

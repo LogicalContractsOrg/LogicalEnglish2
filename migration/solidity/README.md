@@ -113,7 +113,7 @@ negation, `msg.sender == address(0)`) are pruned.
 | Solidity's zero default of mappings | the fluent's `; 0 by default`: an absent entry reads as 0 and an update reads 0 as its old value; no law materialises it, no read has an absent variant (before the default existed: 86 of the ERC-20 twin's 181 law lines) |
 | `if … else …` with both sides succeeding | the branch condition on the laws of each side |
 | `x / y`, `x % y` | LE's `//` and `mod` |
-| a checked `+ - *` that can overflow on its path | one more constraint, `reverts: Panic 0x11`, with the ceiling as the named constant *the largest amount*; one the path already forbids is not written (`sol_prune.pl`) |
+| a checked `+ - *` that can overflow on its path | one more constraint, `reverts: Panic 0x11`, with the ceiling as LE for LPS's *the largest whole number* (until December 2026 a named constant, *the largest amount*, for which the way back wrote a check that could never fire); one the path already forbids is not written (`sol_prune.pl`) |
 | a checked `/ %` whose divisor can be zero | one more constraint, `reverts: Panic 0x12` |
 | `unchecked { … }` | no constraint: the plain arithmetic where the path or the block's own comment forbids the wrap, `mod 2^256` where neither does; one ledger row per block either way |
 | `emit Event(…)` | the call itself records it (ledger: approximated; the logs are what the replay reads) |
@@ -408,3 +408,13 @@ counted as encoded, make their path residue. The comment at the top of
 it cited a folder `…/solidity/oracle/` that never existed, and called `borrow` a
 withdrawal. The published `vault.le` and its ledger were updated for the shifted
 source offsets of `borrow`.
+- **9 December 2026** (MigrationsRenewalPlan, wave A). A `Panic 0x11`
+  constraint compares with LE for LPS's `the largest whole number`, not the
+  constant `the largest amount`: Deploy as Solidity knows that bound is
+  checked, so a round trip adds no dead check and no false
+  `unbounded_arithmetic` note. The effects of one call are one sentence
+  (`then A and B`, written by LE2's writer). The twins carry the disclaimer
+  again (`twin_text/3` adds it; the earlier rebuild did not). Every twin
+  reproduces its source test expectations; the two USDC replays agree with
+  the chain (215 of 215, 849 of 849); `test_solidity.pl` 49 of 49.
+

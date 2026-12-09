@@ -65,11 +65,9 @@ the policy in Minsc is published at "https://min.sc/#c=//%20Two%20of%20a%20signa
 the public key of the key holder is "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc".
 
 the hash function of the payment secret is sha256.
-
 the hash function of the release secret is hash160.
 
 the hash value of the payment secret is "e38990d0c7fc009880a9c07c23842e886c6bbdc964ce6bdd5817ad357335ee6f".
-
 the hash value of the release secret is "dd69735817e0e3f6f826a9238dc2e291184f0131".
 
 % The spending paths of the policy.
@@ -96,51 +94,51 @@ rule two_of_three_condition_3 with provenance the Bitcoin Core Miniscript tests,
 the condition the preimage of the release secret is met if
     the witness reveals the preimage of the release secret.
 
-scenario two_of_three_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_1 — the path needs: the preimage of the release secret, the preimage of the payment secret
+scenario two_of_three_1 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_1:
+    % the path needs: the preimage of the release secret, the preimage of the payment secret
     the witness reveals the preimage of the release secret.
     the witness reveals the preimage of the payment secret.
     spendable expects answers ["the coin can be spent"].
 
-scenario two_of_three_1_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_1 without requirement 1 — the path needs: the preimage of the release secret, the preimage of the payment secret
+scenario two_of_three_1_without_1 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_1 without requirement 1:
+    % the path needs: the preimage of the release secret, the preimage of the payment secret
     the witness reveals the preimage of the payment secret.
     spendable expects answers [].
 
-scenario two_of_three_1_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_1 without requirement 2 — the path needs: the preimage of the release secret, the preimage of the payment secret
+scenario two_of_three_1_without_2 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_1 without requirement 2:
+    % the path needs: the preimage of the release secret, the preimage of the payment secret
     the witness reveals the preimage of the release secret.
     spendable expects answers [].
 
-scenario two_of_three_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_2 — the path needs: the preimage of the release secret, a signature by the key holder
+scenario two_of_three_2 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_2:
+    % the path needs: the preimage of the release secret, a signature by the key holder
     the witness contains a signature by the key holder.
     the witness reveals the preimage of the release secret.
     spendable expects answers ["the coin can be spent"].
 
-scenario two_of_three_2_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_2 without requirement 1 — the path needs: the preimage of the release secret, a signature by the key holder
+scenario two_of_three_2_without_1 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_2 without requirement 1:
+    % the path needs: the preimage of the release secret, a signature by the key holder
     the witness contains a signature by the key holder.
     spendable expects answers [].
 
-scenario two_of_three_2_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_2 without requirement 2 — the path needs: the preimage of the release secret, a signature by the key holder
+scenario two_of_three_2_without_2 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_2 without requirement 2:
+    % the path needs: the preimage of the release secret, a signature by the key holder
     the witness reveals the preimage of the release secret.
     spendable expects answers [].
 
-scenario two_of_three_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_3 — the path needs: the preimage of the payment secret, a signature by the key holder
+scenario two_of_three_3 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_3:
+    % the path needs: the preimage of the payment secret, a signature by the key holder
     the witness contains a signature by the key holder.
     the witness reveals the preimage of the payment secret.
     spendable expects answers ["the coin can be spent"].
 
-scenario two_of_three_3_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_3 without requirement 1 — the path needs: the preimage of the payment secret, a signature by the key holder
+scenario two_of_three_3_without_1 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_3 without requirement 1:
+    % the path needs: the preimage of the payment secret, a signature by the key holder
     the witness contains a signature by the key holder.
     spendable expects answers [].
 
-scenario two_of_three_3_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_3 without requirement 2 — the path needs: the preimage of the payment secret, a signature by the key holder
+scenario two_of_three_3_without_2 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_3 without requirement 2:
+    % the path needs: the preimage of the payment secret, a signature by the key holder
     the witness reveals the preimage of the payment secret.
     spendable expects answers [].
 

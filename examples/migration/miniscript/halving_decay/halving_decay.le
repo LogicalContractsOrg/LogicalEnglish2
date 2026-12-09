@@ -79,11 +79,8 @@ the text of the Tape run of 2026-09-14 is at "sources/halving_decay.chain.json".
 
 % The keys and hashes of the policy, as the source writes them.
 the public key of key 1 is "[7258e4f9/44h/1h/0h]tpubDCZrkQoEU3845aFKUu9VQBYWZtrTwxMzcxnBwKFCYXHD6gEXvtFcxddCCLFsEwmxQaG15izcHxj48SXg1QS5FQGMBx5Ak6deXKPAL7wauBU/<0;1>/*".
-
 the public key of key 2 is "[c80b1469/44h/1h/0h]tpubDD3UwwHoNUF4F3Vi5PiUVTc3ji1uThuRfFyBexTSHoAcHuWW2z8qEE2YujegcLtgthr3wMp3ZauvNG9eT9xfJyxXCfNty8h6rDBYU8UU1qq/<0;1>/*".
-
 the public key of key 3 is "[4e5024fe/44h/1h/0h]tpubDDLrpPymPLSCJyCMLQdmcWxrAWwsqqssm5NdxT2WSdEBPSXNXxwbeKtsHAyXPpLkhUyKovtZgCi47QxVpw9iVkg95UUgeevyAqtJ9dqBqa1/<0;1>/*".
-
 the public key of key 4 is "[3b1d1ee9/44h/1h/0h]tpubDCmDTANBWPzf6d8Ap1J5Ku7J1Ay92MpHMrEV7M5muWxCrTBN1g5f1NPcjMEL6dJHxbvEKNZtYCdowaSTN81DAyLsmv6w6xjJHCQNkxrsrfu/<0;1>/*".
 
 % The spending paths of the policy.
@@ -142,228 +139,228 @@ the condition the lock at block 1260000 is met if
     and the spending transaction is in block a height H
     and N < H.
 
-scenario decaying_threshold_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_1 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
+scenario decaying_threshold_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_1:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
     the witness contains a signature by key 4.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_1_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_1 without requirement 1 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
+scenario decaying_threshold_1_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_1 without requirement 1:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
     the witness contains a signature by key 4.
     the spending transaction is in block 850000.
     the spending transaction has the lock time 839999.
     spendable expects answers [].
 
-scenario decaying_threshold_1_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_1 without requirement 2 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
+scenario decaying_threshold_1_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_1 without requirement 2:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
     the witness contains a signature by key 4.
     the spending transaction is in block 1050000.
     the spending transaction has the lock time 1049999.
     spendable expects answers [].
 
-scenario decaying_threshold_1_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_1 without requirement 3 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
+scenario decaying_threshold_1_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_1 without requirement 3:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
     the witness contains a signature by key 4.
     the spending transaction is in block 1260000.
     the spending transaction has the lock time 1259999.
     spendable expects answers [].
 
-scenario decaying_threshold_1_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_1 without requirement 4 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
+scenario decaying_threshold_1_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_1 without requirement 4:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers [].
 
-scenario decaying_threshold_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_2 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
+scenario decaying_threshold_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_2:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
     the witness contains a signature by key 1.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_2_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_2 without requirement 1 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
+scenario decaying_threshold_2_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_2 without requirement 1:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
     the witness contains a signature by key 1.
     the spending transaction is in block 850000.
     the spending transaction has the lock time 839999.
     spendable expects answers [].
 
-scenario decaying_threshold_2_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_2 without requirement 2 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
+scenario decaying_threshold_2_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_2 without requirement 2:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
     the witness contains a signature by key 1.
     the spending transaction is in block 1050000.
     the spending transaction has the lock time 1049999.
     spendable expects answers [].
 
-scenario decaying_threshold_2_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_2 without requirement 3 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
+scenario decaying_threshold_2_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_2 without requirement 3:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
     the witness contains a signature by key 1.
     the spending transaction is in block 1260000.
     the spending transaction has the lock time 1259999.
     spendable expects answers [].
 
-scenario decaying_threshold_2_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_2 without requirement 4 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
+scenario decaying_threshold_2_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_2 without requirement 4:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 1
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers [].
 
-scenario decaying_threshold_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_3 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_3:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_3_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_3 without requirement 1 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_3_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_3 without requirement 1:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the spending transaction is in block 850000.
     the spending transaction has the lock time 839999.
     spendable expects answers [].
 
-scenario decaying_threshold_3_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_3 without requirement 2 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_3_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_3 without requirement 2:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the spending transaction is in block 1050000.
     the spending transaction has the lock time 1049999.
     spendable expects answers [].
 
-scenario decaying_threshold_3_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_3 without requirement 3 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_3_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_3 without requirement 3:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 1.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers [].
 
-scenario decaying_threshold_3_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_3 without requirement 4 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_3_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_3 without requirement 4:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 4.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers [].
 
-scenario decaying_threshold_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_4 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_4:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_4_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_4 without requirement 1 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_4_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_4 without requirement 1:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
     the spending transaction is in block 850000.
     the spending transaction has the lock time 839999.
     spendable expects answers [].
 
-scenario decaying_threshold_4_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_4 without requirement 2 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_4_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_4 without requirement 2:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
     the spending transaction is in block 1050000.
     the spending transaction has the lock time 1049999.
     spendable expects answers [].
 
-scenario decaying_threshold_4_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_4 without requirement 3 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_4_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_4 without requirement 3:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 2.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers [].
 
-scenario decaying_threshold_4_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_4 without requirement 4 — the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_4_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_4 without requirement 4:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1050000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 3.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers [].
 
-scenario decaying_threshold_5 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_5 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_5 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_5:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_5_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_5 without requirement 1 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_5_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_5 without requirement 1:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the spending transaction is in block 850000.
     the spending transaction has the lock time 839999.
     spendable expects answers [].
 
-scenario decaying_threshold_5_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_5 without requirement 2 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_5_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_5 without requirement 2:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the spending transaction is in block 1260000.
     the spending transaction has the lock time 1259999.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_5_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_5 without requirement 3 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_5_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_5 without requirement 3:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 1.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_5_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_5 without requirement 4 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
+scenario decaying_threshold_5_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_5 without requirement 4:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 4, a signature by key 1
     the witness contains a signature by key 4.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_6 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_6 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_6 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_6:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_6_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_6 without requirement 1 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_6_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_6 without requirement 1:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
     the spending transaction is in block 850000.
     the spending transaction has the lock time 839999.
     spendable expects answers [].
 
-scenario decaying_threshold_6_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_6 without requirement 2 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_6_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_6 without requirement 2:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
     the spending transaction is in block 1260000.
     the spending transaction has the lock time 1259999.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_6_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_6 without requirement 3 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_6_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_6 without requirement 3:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 2.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_6_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_6 without requirement 4 — the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
+scenario decaying_threshold_6_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_6 without requirement 4:
+    % the path needs: a lock time of at least 840000, a lock time of at least 1260000, a signature by key 3, a signature by key 2
     the witness contains a signature by key 3.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_7 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_7 — the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
+scenario decaying_threshold_7 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_7:
+    % the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
@@ -371,8 +368,8 @@ scenario decaying_threshold_7 is, as stated in the satisfaction analysis of the 
     the spending transaction has the lock time 840000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_7_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_7 without requirement 1 — the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
+scenario decaying_threshold_7_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_7 without requirement 1:
+    % the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
@@ -380,108 +377,108 @@ scenario decaying_threshold_7_without_1 is, as stated in the satisfaction analys
     the spending transaction has the lock time 839999.
     spendable expects answers [].
 
-scenario decaying_threshold_7_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_7 without requirement 2 — the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
+scenario decaying_threshold_7_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_7 without requirement 2:
+    % the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
     the spending transaction is in block 850000.
     the spending transaction has the lock time 840000.
     spendable expects answers [].
 
-scenario decaying_threshold_7_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_7 without requirement 3 — the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
+scenario decaying_threshold_7_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_7 without requirement 3:
+    % the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 2.
     the spending transaction is in block 850000.
     the spending transaction has the lock time 840000.
     spendable expects answers [].
 
-scenario decaying_threshold_7_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_7 without requirement 4 — the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
+scenario decaying_threshold_7_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_7 without requirement 4:
+    % the path needs: a lock time of at least 840000, a signature by key 4, a signature by key 3, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the spending transaction is in block 850000.
     the spending transaction has the lock time 840000.
     spendable expects answers [].
 
-scenario decaying_threshold_8 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_8 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
+scenario decaying_threshold_8 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_8:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_8_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_8 without requirement 1 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
+scenario decaying_threshold_8_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_8 without requirement 1:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the spending transaction is in block 1050000.
     the spending transaction has the lock time 1049999.
     spendable expects answers [].
 
-scenario decaying_threshold_8_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_8 without requirement 2 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
+scenario decaying_threshold_8_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_8 without requirement 2:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the spending transaction is in block 1260000.
     the spending transaction has the lock time 1259999.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_8_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_8 without requirement 3 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
+scenario decaying_threshold_8_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_8 without requirement 3:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
     the witness contains a signature by key 3.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_8_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_8 without requirement 4 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
+scenario decaying_threshold_8_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_8 without requirement 4:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 4, a signature by key 3
     the witness contains a signature by key 4.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_9 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_9 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
+scenario decaying_threshold_9 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_9:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_9_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_9 without requirement 1 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
+scenario decaying_threshold_9_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_9 without requirement 1:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
     the spending transaction is in block 1050000.
     the spending transaction has the lock time 1049999.
     spendable expects answers [].
 
-scenario decaying_threshold_9_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_9 without requirement 2 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
+scenario decaying_threshold_9_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_9 without requirement 2:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
     the spending transaction is in block 1260000.
     the spending transaction has the lock time 1259999.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_9_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_9 without requirement 3 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
+scenario decaying_threshold_9_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_9 without requirement 3:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
     the witness contains a signature by key 1.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_9_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_9 without requirement 4 — the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
+scenario decaying_threshold_9_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_9 without requirement 4:
+    % the path needs: a lock time of at least 1050000, a lock time of at least 1260000, a signature by key 3, a signature by key 1
     the witness contains a signature by key 3.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_10 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_10 — the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
+scenario decaying_threshold_10 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_10:
+    % the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
@@ -489,8 +486,8 @@ scenario decaying_threshold_10 is, as stated in the satisfaction analysis of the
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_10_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_10 without requirement 1 — the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
+scenario decaying_threshold_10_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_10 without requirement 1:
+    % the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
@@ -498,32 +495,32 @@ scenario decaying_threshold_10_without_1 is, as stated in the satisfaction analy
     the spending transaction has the lock time 1049999.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_10_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_10 without requirement 2 — the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
+scenario decaying_threshold_10_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_10 without requirement 2:
+    % the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_10_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_10 without requirement 3 — the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
+scenario decaying_threshold_10_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_10 without requirement 3:
+    % the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_10_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_10 without requirement 4 — the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
+scenario decaying_threshold_10_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_10 without requirement 4:
+    % the path needs: a lock time of at least 1050000, a signature by key 4, a signature by key 3, a signature by key 1
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_11 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_11 — the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_11 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_11:
+    % the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
@@ -531,8 +528,8 @@ scenario decaying_threshold_11 is, as stated in the satisfaction analysis of the
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_11_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_11 without requirement 1 — the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_11_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_11 without requirement 1:
+    % the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
@@ -540,32 +537,32 @@ scenario decaying_threshold_11_without_1 is, as stated in the satisfaction analy
     the spending transaction has the lock time 1049999.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_11_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_11 without requirement 2 — the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_11_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_11 without requirement 2:
+    % the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_11_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_11 without requirement 3 — the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_11_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_11 without requirement 3:
+    % the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_11_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_11 without requirement 4 — the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_11_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_11 without requirement 4:
+    % the path needs: a lock time of at least 1050000, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
     the spending transaction is in block 1050001.
     the spending transaction has the lock time 1050000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_12 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_12 — the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
+scenario decaying_threshold_12 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_12:
+    % the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
@@ -573,8 +570,8 @@ scenario decaying_threshold_12 is, as stated in the satisfaction analysis of the
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_12_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_12 without requirement 1 — the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
+scenario decaying_threshold_12_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_12 without requirement 1:
+    % the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
@@ -582,32 +579,32 @@ scenario decaying_threshold_12_without_1 is, as stated in the satisfaction analy
     the spending transaction has the lock time 1259999.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_12_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_12 without requirement 2 — the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
+scenario decaying_threshold_12_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_12 without requirement 2:
+    % the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_12_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_12 without requirement 3 — the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
+scenario decaying_threshold_12_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_12 without requirement 3:
+    % the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 2.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_12_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_12 without requirement 4 — the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
+scenario decaying_threshold_12_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_12 without requirement 4:
+    % the path needs: a lock time of at least 1260000, a signature by key 4, a signature by key 1, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the spending transaction is in block 1260001.
     the spending transaction has the lock time 1260000.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_13 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_13 — the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_13 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_13:
+    % the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
@@ -616,8 +613,8 @@ scenario decaying_threshold_13 is, as stated in the satisfaction analysis of the
     the spending transaction has the lock time 0.
     spendable expects answers ["the coin can be spent"].
 
-scenario decaying_threshold_13_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_13 without requirement 1 — the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_13_without_1 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_13 without requirement 1:
+    % the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
@@ -625,8 +622,8 @@ scenario decaying_threshold_13_without_1 is, as stated in the satisfaction analy
     the spending transaction has the lock time 0.
     spendable expects answers [].
 
-scenario decaying_threshold_13_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_13 without requirement 2 — the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_13_without_2 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_13 without requirement 2:
+    % the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 1.
     the witness contains a signature by key 2.
@@ -634,8 +631,8 @@ scenario decaying_threshold_13_without_2 is, as stated in the satisfaction analy
     the spending transaction has the lock time 0.
     spendable expects answers [].
 
-scenario decaying_threshold_13_without_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_13 without requirement 3 — the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_13_without_3 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_13 without requirement 3:
+    % the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the witness contains a signature by key 2.
@@ -643,8 +640,8 @@ scenario decaying_threshold_13_without_3 is, as stated in the satisfaction analy
     the spending transaction has the lock time 0.
     spendable expects answers [].
 
-scenario decaying_threshold_13_without_4 is, as stated in the satisfaction analysis of the policy:
-    % spending path decaying_threshold_13 without requirement 4 — the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
+scenario decaying_threshold_13_without_4 is, as stated in the satisfaction analysis of the policy at spending path decaying_threshold_13 without requirement 4:
+    % the path needs: a signature by key 4, a signature by key 3, a signature by key 1, a signature by key 2
     the witness contains a signature by key 4.
     the witness contains a signature by key 3.
     the witness contains a signature by key 1.

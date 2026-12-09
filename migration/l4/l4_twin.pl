@@ -171,8 +171,14 @@ twin_migration(File, Options, migration(Meta, program(Header, Items), Ledger, Te
     append(Ledger0, CLedger, Ledger),
     format(string(C0), "The Logical English twin of an L4 program, written by the L4 translator~nfrom ~w (kept in sources/; L4 is Apache-2.0, Singapore Management University).~nEvery expected answer in the scenarios is L4's own evaluator's on the source.", [Copy]),
     option(target(Target), Options, prolog),
-    ( template_(l4dd_serial/2, _, _) -> Incl = [includes([l4_daydate])] ; Incl = [] ),
-    append([kb(Name), target(Target), comment(C0)], Incl, Header),
+    findall(Lb, ( member(Lb-FA, [l4_daydate-(l4dd_serial/2), lists-(l4_followed_by/3)]),
+                  template_(FA, _, _) ), Libs),
+    ( Libs == [] -> Incl = [] ; Incl = [includes(Libs)] ),
+    %  values written the short way, in the timeless twins (wave A of
+    %  MigrationsRenewalPlan §8): le_writer's functions(auto), checked
+    %  against the source tests by write_migration/5
+    ( Target == prolog -> Auto = [functions(auto)] ; Auto = [] ),
+    append([[kb(Name), target(Target), comment(C0)], Incl, Auto], Header),
     get_time(Now), format_time(atom(Date), '%Y-%m-%d', Now),
     Meta = [program(Name), source('an L4 program (smucclaw/l4-ide)'), artifacts([Copy]),
             translator('LE2 migration/l4 (l4_twin.pl)'), date(Date),
@@ -1194,7 +1200,9 @@ pattern(papp('JUST', [P]), SV, Env0, Env, G) :- !,
     pattern(P, SV, Env0, Env, G0), conj(not(nothing = SV), G0, G).
 pattern(pcons(P1, P2), SV, Env0, Env, G) :- !,
     pattern(P1, H, Env0, Env1, G1), pattern(P2, T, Env1, Env, G2),
-    conj(prolog(SV = [H|T]), G1, G3), conj(G3, G2, G).
+    %  lib/lists' sentence, `the list is H followed by T` (wave A of
+    %  MigrationsRenewalPlan §8): until December 2026 a `prolog` goal
+    uses_lists, conj(l4_followed_by(SV, H, T), G1, G3), conj(G3, G2, G).
 pattern(papp(C, Ps), SV, Env0, Env, G) :- rectype_(C, Fs), length(Fs, N), length(Ps, N), !,
     ( conpred_(C, CF) -> G0 =.. [CF, SV] ; G0 = true ),
     field_patterns(Fs, Ps, C, SV, Env0, Env, G0, G).
@@ -1277,6 +1285,12 @@ uses_daydate :-
     ).
 
 dd_lit(K, Args, L) :- uses_daydate, dd_template(K, F/_, _), L =.. [F|Args].
+
+%   lib/lists.le's sentence for a list taken apart or built.
+uses_lists :-
+    (   template_(l4_followed_by/3, _, _) -> true
+    ;   assertz(template_(l4_followed_by/3, "*a list* is *an item* followed by *a second list*", [included]))
+    ).
 
 month_number(N, M) :-
     nth1(M, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',

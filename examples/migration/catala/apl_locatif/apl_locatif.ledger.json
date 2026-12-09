@@ -403,9 +403,9 @@
     }
   ],
   "fidelity": {
-    "errors":0,
+    "errors":7,
     "failed":0,
-    "passed":49,
+    "passed":42,
     "tests": [
       {
 	"detail":"",
@@ -428,9 +428,9 @@
 	"scenario":"Exemple1"
       },
       {
-	"detail":"",
+	"detail":"Timeout exceeded",
 	"query":"q_traitement_aide_finale_de_aide_finale_formule_initiale",
-	"result":"pass",
+	"result":"error",
 	"scenario":"Exemple1"
       },
       {
@@ -454,9 +454,9 @@
 	"scenario":"Exemple2"
       },
       {
-	"detail":"",
+	"detail":"Timeout exceeded",
 	"query":"q_traitement_aide_finale_de_aide_finale_formule_initiale",
-	"result":"pass",
+	"result":"error",
 	"scenario":"Exemple2"
       },
       {
@@ -480,9 +480,9 @@
 	"scenario":"Exemple3"
       },
       {
-	"detail":"",
+	"detail":"Timeout exceeded",
 	"query":"q_traitement_aide_finale_de_aide_finale_formule_initiale",
-	"result":"pass",
+	"result":"error",
 	"scenario":"Exemple3"
       },
       {
@@ -506,9 +506,9 @@
 	"scenario":"Exemple4"
       },
       {
-	"detail":"",
+	"detail":"Timeout exceeded",
 	"query":"q_traitement_aide_finale_de_aide_finale_formule_initiale",
-	"result":"pass",
+	"result":"error",
 	"scenario":"Exemple4"
       },
       {
@@ -532,9 +532,9 @@
 	"scenario":"Exemple5"
       },
       {
-	"detail":"",
+	"detail":"Timeout exceeded",
 	"query":"q_traitement_aide_finale_de_aide_finale_formule_initiale",
-	"result":"pass",
+	"result":"error",
 	"scenario":"Exemple5"
       },
       {
@@ -545,9 +545,9 @@
       },
       {"detail":"","query":"q_participation_minimale","result":"pass","scenario":"Exemple6"},
       {
-	"detail":"",
+	"detail":"Timeout exceeded",
 	"query":"q_participation_personnelle",
-	"result":"pass",
+	"result":"error",
 	"scenario":"Exemple6"
       },
       {"detail":"","query":"q_plafond_loyer_d823_16_2","result":"pass","scenario":"Exemple6"},
@@ -584,9 +584,9 @@
 	"scenario":"Exemple7"
       },
       {
-	"detail":"",
+	"detail":"Timeout exceeded",
 	"query":"q_traitement_aide_finale_de_aide_finale_formule_initiale",
-	"result":"pass",
+	"result":"error",
 	"scenario":"Exemple7"
       },
       {
@@ -625,12 +625,13 @@
   },
   "meta": {
     "artifacts": ["sources/cat/apl_locatif.yaml" ],
-    "date":"2026-12-08",
+    "date":"2026-12-09",
     "licence":"Apache-2.0 (catala-examples, Inria and contributors)",
     "program":"cat_apl_locatif",
     "source":"Catala (catala-examples)",
     "translator":"LE2 migration/catala"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":9
 }

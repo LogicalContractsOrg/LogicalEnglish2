@@ -59,9 +59,7 @@ the text of the Tape run of 2026-09-14 is at "sources/core_2of3_multisig.chain.j
 
 % The keys and hashes of the policy, as the source writes them.
 the public key of cosigner A is "03a0434d9e47f3c86235477c7b1ae6ae5d3442d49b1943c2b752a68e2a47e247c7".
-
 the public key of cosigner B is "03774ae7f858a9411e5ef4246b70c65aac5649980be5c17891bbec17895da008cb".
-
 the public key of cosigner C is "03d01115d548e7561b15c38f004d734633687cf4419620095bc5b0f47070afe85a".
 
 % The spending paths of the policy.
@@ -73,51 +71,51 @@ the coin can be spent if
         and the witness contains a signature by K
     and N >= 2.
 
-scenario two_of_three_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_1 — the path needs: a signature by cosigner B, a signature by cosigner A
+scenario two_of_three_1 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_1:
+    % the path needs: a signature by cosigner B, a signature by cosigner A
     the witness contains a signature by cosigner B.
     the witness contains a signature by cosigner A.
     spendable expects answers ["the coin can be spent"].
 
-scenario two_of_three_1_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_1 without requirement 1 — the path needs: a signature by cosigner B, a signature by cosigner A
+scenario two_of_three_1_without_1 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_1 without requirement 1:
+    % the path needs: a signature by cosigner B, a signature by cosigner A
     the witness contains a signature by cosigner A.
     spendable expects answers [].
 
-scenario two_of_three_1_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_1 without requirement 2 — the path needs: a signature by cosigner B, a signature by cosigner A
+scenario two_of_three_1_without_2 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_1 without requirement 2:
+    % the path needs: a signature by cosigner B, a signature by cosigner A
     the witness contains a signature by cosigner B.
     spendable expects answers [].
 
-scenario two_of_three_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_2 — the path needs: a signature by cosigner B, a signature by cosigner C
+scenario two_of_three_2 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_2:
+    % the path needs: a signature by cosigner B, a signature by cosigner C
     the witness contains a signature by cosigner B.
     the witness contains a signature by cosigner C.
     spendable expects answers ["the coin can be spent"].
 
-scenario two_of_three_2_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_2 without requirement 1 — the path needs: a signature by cosigner B, a signature by cosigner C
+scenario two_of_three_2_without_1 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_2 without requirement 1:
+    % the path needs: a signature by cosigner B, a signature by cosigner C
     the witness contains a signature by cosigner C.
     spendable expects answers [].
 
-scenario two_of_three_2_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_2 without requirement 2 — the path needs: a signature by cosigner B, a signature by cosigner C
+scenario two_of_three_2_without_2 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_2 without requirement 2:
+    % the path needs: a signature by cosigner B, a signature by cosigner C
     the witness contains a signature by cosigner B.
     spendable expects answers [].
 
-scenario two_of_three_3 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_3 — the path needs: a signature by cosigner A, a signature by cosigner C
+scenario two_of_three_3 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_3:
+    % the path needs: a signature by cosigner A, a signature by cosigner C
     the witness contains a signature by cosigner A.
     the witness contains a signature by cosigner C.
     spendable expects answers ["the coin can be spent"].
 
-scenario two_of_three_3_without_1 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_3 without requirement 1 — the path needs: a signature by cosigner A, a signature by cosigner C
+scenario two_of_three_3_without_1 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_3 without requirement 1:
+    % the path needs: a signature by cosigner A, a signature by cosigner C
     the witness contains a signature by cosigner C.
     spendable expects answers [].
 
-scenario two_of_three_3_without_2 is, as stated in the satisfaction analysis of the policy:
-    % spending path two_of_three_3 without requirement 2 — the path needs: a signature by cosigner A, a signature by cosigner C
+scenario two_of_three_3_without_2 is, as stated in the satisfaction analysis of the policy at spending path two_of_three_3 without requirement 2:
+    % the path needs: a signature by cosigner A, a signature by cosigner C
     the witness contains a signature by cosigner A.
     spendable expects answers [].
 

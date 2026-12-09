@@ -68,7 +68,7 @@ import_openfisca(Input, OutDir0, imported(LEFile, Notes)) :-
     (   Lang == fr -> Src = 'openfisca-france code (an upload)' ; Src = 'OpenFisca or PolicyEngine code (an upload)' ),
     with_upload([Id-ModFile], [],
                 module_migration(Id, [header(Header), language(Lang), source(Src),
-                                      translator('LE2 migration/openfisca'), licence(none)], Migration)),
+                                      translator('LE2 migration/openfisca'), licence(none), functions(auto)], Migration)),
     copy_originals(Dir, ModFile, OutDir),
     write_migration(Migration, OutDir, Name, report(LEFile, Issues, counts(En, A, R), Fid)),
     include([issue(S, _, _)]>>(S == error), Issues, Errs), length(Errs, NE),

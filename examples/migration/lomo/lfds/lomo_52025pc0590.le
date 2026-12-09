@@ -42,7 +42,6 @@ action 1 has the label "Business and bank data from registers, company informati
 action 1 has the time specification legal obligations 95.
 
 action 1 has the agent role addressee national authorities european commission other european bodies authorities.
-
 action 1 has the agent role addresser national authorities businesses consumers citizens investors european commission.
 
 action 1 has the result action 1 result.
@@ -71,7 +70,6 @@ action 10 has the label "Customs data".
 action 10 has the time specification continuously.
 
 action 10 has the agent role item 10 role addressee member states authorities the commission.
-
 action 10 has the agent role item 10 role addresser economic operators member states customs authorities.
 
 action 10 has the result action 10 result.
@@ -100,7 +98,6 @@ action 11 has the label "Transport data".
 action 11 has the time specification continuously 2.
 
 action 11 has the agent role item 11 role addressee member states authorities the commission.
-
 action 11 has the agent role item 11 role addresser economic operators member states customs authorities.
 
 action 11 has the result action 11 result.
@@ -129,7 +126,6 @@ action 12 has the label "Trade data".
 action 12 has the time specification continuously 3.
 
 action 12 has the agent role item 12 role addressee member states authorities the commission.
-
 action 12 has the agent role addresser statistical authorities economic operators.
 
 action 12 has the result action 12 result.
@@ -158,7 +154,6 @@ action 13 has the label "Data on EU funded projects".
 action 13 has the time specification continuously 4.
 
 action 13 has the agent role item 13 role addressee member states authorities the commission.
-
 action 13 has the agent role addresser economic operators member states authorities the commission.
 
 action 13 has the result action 13 result.
@@ -187,7 +182,6 @@ action 2 has the label "Standardisation data".
 action 2 has the time specification demand periodic.
 
 action 2 has the agent role addressee commission.
-
 action 2 has the agent role addresser european standardisation organisations national standardisation bodies.
 
 action 2 has the result action 2 result.
@@ -216,7 +210,6 @@ action 3 has the label "Procurement data, metadata, personal data, external serv
 action 3 has the time specification continuously periodically automatically demand.
 
 action 3 has the agent role item 3 role addressee national administrations commission.
-
 action 3 has the agent role addresser publication office national administrationseconomic operators.
 
 action 3 has the result action 3 result.
@@ -245,7 +238,6 @@ action 4 has the label "Market Surveillance data".
 action 4 has the time specification demand periodic 2.
 
 action 4 has the agent role item 4 role addressee national administrations commission.
-
 action 4 has the agent role addresser economic operators.
 
 action 4 has the result action 4 result.
@@ -274,7 +266,6 @@ action 5 has the label "Stakeholder profiles, consumer complaints and inquiries 
 action 5 has the time specification action 5 time.
 
 action 5 has the agent role addressee member states eu institutions authorities bodies authorised third.
-
 action 5 has the agent role addresser member states eu institutions authorities bodies authorised third.
 
 action 5 has the result action 5 result.
@@ -303,27 +294,16 @@ action 6 has the label "European statistics cover all key EU policy areas – Eu
 action 6 has the time specification action 6 time.
 
 action 6 has the agent role addressee businesses financial markets.
-
 action 6 has the agent role addressee citizens.
-
 action 6 has the agent role addressee eurostat validates the data disseminates them as european.
-
 action 6 has the agent role addressee media.
-
 action 6 has the agent role addressee researchers academia.
-
 action 6 has the agent role addresser authorised third parties eg international organisations.
-
 action 6 has the agent role addresser businesses.
-
 action 6 has the agent role addresser consumerscitizens.
-
 action 6 has the agent role addresser efta countries enlargement countries.
-
 action 6 has the agent role addresser eu institutions authorities bodies.
-
 action 6 has the agent role addresser statistical authorities of member states.
-
 action 6 has the agent role addresser third countries.
 
 action 6 has the result action 6 result.
@@ -352,7 +332,6 @@ action 7 has the label "Business-related information, case-investigation informa
 action 7 has the time specification continuously 5.
 
 action 7 has the agent role addressee european commission dg comp authorised third parties businesses.
-
 action 7 has the agent role addresser european commission dg comp authorised third parties businesses.
 
 action 7 has the result action 7 result.
@@ -381,7 +360,6 @@ action 8 has the label "Taxation data".
 action 8 has the time specification continuously 6.
 
 action 8 has the agent role addressee member states tax authoritieseurofiscthe commission.
-
 action 8 has the agent role addresser economic operators individuals member states tax authorities.
 
 action 8 has the result action 8 result.
@@ -410,7 +388,6 @@ action 9 has the label "Customs data".
 action 9 has the time specification continuously 7.
 
 action 9 has the agent role addressee economic operators member states customs authorities the commission.
-
 action 9 has the agent role item 9 role addresser economic operators member states customs authorities.
 
 action 9 has the result action 9 result.
@@ -435,15 +412,11 @@ assessment 1 is identified by "http://example.org/analysis/assessment/1".
 assessment 1 is an assessment.
 
 assessment 1 has for "cav:assesses" the resource description 11.
-
 assessment 1 has for "cav:assesses" the resource description 8.
 
 assessment 1 results in item 1 measure.
-
 assessment 1 results in item 2 measure.
-
 assessment 1 results in item 3 measure.
-
 assessment 1 results in item 4 measure.
 
 assessment 1 has for "m8g:isProvidedBy" the resource com.
@@ -473,9 +446,7 @@ description 10 has the label "Article 3 (b), (e) and (f)".
 description 10 is established in "https://data.europa.eu/eli/dl/proc/2025/590/cod/doc/com/COM_2025_590/FINAL/eng/art_3".
 
 description 10 involves the process functioning of taxation related union digital systems common components.
-
 description 10 involves the process taxation related digital landscape composed of 30 systems with.
-
 description 10 involves the process tools required to enable the implementation of programme activities.
 
 description 10 produces item 10 action.
@@ -1153,41 +1124,23 @@ description 11 is a legal rule.
 description 11 has the label "Article 3 (b), (d) and (f)".
 
 description 11 has for "iopa:affects" the resource interop 1.
-
 description 11 has for "iopa:affects" the resource interop 10.
-
 description 11 has for "iopa:affects" the resource interop 11.
-
 description 11 has for "iopa:affects" the resource interop 12.
-
 description 11 has for "iopa:affects" the resource interop 13.
-
 description 11 has for "iopa:affects" the resource interop 14.
-
 description 11 has for "iopa:affects" the resource interop 15.
-
 description 11 has for "iopa:affects" the resource interop 16.
-
 description 11 has for "iopa:affects" the resource interop 17.
-
 description 11 has for "iopa:affects" the resource interop 18.
-
 description 11 has for "iopa:affects" the resource interop 19.
-
 description 11 has for "iopa:affects" the resource interop 2.
-
 description 11 has for "iopa:affects" the resource interop 3.
-
 description 11 has for "iopa:affects" the resource interop 4.
-
 description 11 has for "iopa:affects" the resource interop 5.
-
 description 11 has for "iopa:affects" the resource interop 6.
-
 description 11 has for "iopa:affects" the resource interop 7.
-
 description 11 has for "iopa:affects" the resource interop 8.
-
 description 11 has for "iopa:affects" the resource interop 9.
 
 description 11 has for "cav:valueDescription" the value "(b) to foster cooperation among Member States national authorities, and between Member States national authorities, the Commission and other Union bodies in all programme areas, including the preparedness and economic security of the Single Market and response to crises; to develop and operate the common components of Union-level digital solutions; and to boost the operational, technical, and administrative capacities of national authorities; (d) to support the Customs Union and customs authorities working together and acting as one in achieving their mission and contributing to Europe’s economic security; (f) to improve evidence-based and digital-ready policymaking, and the use of digital implementation tools to support above-mentioned specific objectives.".
@@ -1195,9 +1148,7 @@ description 11 has for "cav:valueDescription" the value "(b) to foster cooperati
 description 11 is established in "https://data.europa.eu/eli/dl/proc/2025/590/cod/doc/com/COM_2025_590/FINAL/eng/art_3".
 
 description 11 involves the process customs union related digital landscape composed of more than.
-
 description 11 involves the process functioning of customs digital systems common components including legacy.
-
 description 11 involves the process tools required to enable the implementation of programme activities.
 
 description 11 produces item 11 action.
@@ -1205,17 +1156,11 @@ description 11 produces item 11 action.
 description 11 has the description "(b) to foster cooperation among Member States national authorities, and between Member States national authorities, the Commission and other Union bodies in all programme areas, including the preparedness and economic security of the Single Market and response to crises; to develop and operate the common components of Union-level digital solutions; and to boost the operational, technical, and administrative capacities of national authorities; (d) to support the Customs Union and customs authorities working together and acting as one in achieving their mission and contributing to Europe’s economic security; (f) to improve evidence-based and digital-ready policymaking, and the use of digital implementation tools to support above-mentioned specific objectives.".
 
 description 11 has for "dcterms:relation" the resource item all customs systems interoperable between themselves with the national.
-
 description 11 has for "dcterms:relation" the resource ie solution harmonised data models for case types legal.
-
 description 11 has for "dcterms:relation" the resource ie solution harmonised data models for case types legal 2.
-
 description 11 has for "dcterms:relation" the resource interoperability mainly with national components of system.
-
 description 11 has for "dcterms:relation" the resource interoperable with systems of eu entities member state authorities.
-
 description 11 has for "dcterms:relation" the resource secure messaging document sharing modules aligned with isa principles.
-
 description 11 has for "dcterms:relation" the resource standardised procedural templates for alerts multilingual interfaces glossary terms.
 
 
@@ -1344,13 +1289,10 @@ description 8 has for "iopa:affects" the resource interop 18.
 description 8 has for "cav:valueDescription" the value "(b) to foster cooperation among Member States national authorities, and between Member States national authorities, the Commission and other Union bodies in all programme areas; to develop and operate the common components of Union-level digital solutions; and to boost the operational, technical, and administrative capacities of national authorities; (e)to protect the Union’s and its Member States’ economic and financial interest from fraud, corruption and other illegal activities, including risks related to expenditure, revenue and assets, as well as reputational risks; f) to improve evidence-based and digital-ready policymaking, and the use of digital implementation tools to support above-mentioned specific objectives.".
 
 description 8 is established in "https://data.europa.eu/eli/dl/proc/2025/590/cod/doc/com/COM_2025_590/FINAL/eng/art_3".
-
 description 8 is established in "https://data.europa.eu/eli/dl/proc/2025/590/cod/doc/com/COM_2025_590/FINAL/eng/art_31/par_31".
-
 description 8 is established in "https://data.europa.eu/eli/dl/proc/2025/590/cod/doc/com/COM_2025_590/FINAL/eng/art_515".
 
 description 8 involves the process anti fraud activities coordination cooperation mutual assistance between the.
-
 description 8 involves the process evidence based policy making coordination cooperation implementation enforcement monitoring.
 
 description 8 produces item 8 action.
@@ -1931,7 +1873,6 @@ interop 18 is a public service.
 interop 18 has the label "Anti-Fraud Information System (AFIS)".
 
 interop 18 is established in "https://data.europa.eu/eli/dl/proc/2025/590/cod/doc/com/COM_2025_590/FINAL/eng/art_3".
-
 interop 18 is established in "https://data.europa.eu/eli/dl/proc/2025/590/cod/doc/com/COM_2025_590/FINAL/eng/art_515".
 
 interop 18 has the description "Facilitates cross-border interactions between EU entities and Member States authorities and economic operators".
@@ -1948,7 +1889,6 @@ customs data is identified by "http://example.org/dataset/customs-data".
 customs data is a dataset.
 
 customs data manifests customs data result 1.
-
 customs data manifests customs data result 2.
 
 customs data has the title "Customs data".

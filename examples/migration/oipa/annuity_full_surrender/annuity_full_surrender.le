@@ -44,8 +44,7 @@ an activity is a full surrender if
     the effective date of the activity is a date.
 
 rule duration with provenance "FullSurrender/Transaction.xml" at MathVariable DurationMV:
-the duration of an activity is a number if
-    the age on the effective date of the activity of someone born on the issue date of the policy before the activity is the number.
+the duration of an activity is the age on the effective date of the activity of someone born on the issue date of the policy before the activity.
 
 rule policy_year with provenance "FullSurrender/Transaction.xml" at MathVariable PolicyYearMV:
 the policy year of an activity is a number N if

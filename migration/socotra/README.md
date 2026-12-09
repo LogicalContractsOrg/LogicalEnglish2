@@ -281,3 +281,10 @@ written in Socotra's format, under Apache-2.0 with a disclaimer.
 - 8 December 2026: after a practitioner's review, the miniature's first
   underwriting note no longer says "refer" next to a `reject`; the twin was
   written again, and differs only in that note.
+- **9 December 2026** (MigrationsRenewalPlan, wave A). A field's title, as
+  the product's file gives it, is the words of its template (`the annual
+  revenue of *a location*`, not `the revenuethisyear of *a location*`), when
+  no other field of the scope has that title and it holds no word that LE
+  reserves (`register_title/3`, `field_words/3`). The 17 private twins
+  rebuilt: 992 of 992.
+

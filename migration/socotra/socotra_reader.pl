@@ -70,13 +70,14 @@
     g_select/3,         % Scope, Field, Values
     g_exposure_noun/2,  % exposure dir, noun
     g_field_noun/2,     % exposure field, noun of its template
+    g_field_title/3,    % Scope, Field, the words of its title
     g_residue/2.        % script file, reason
 
 reset_gen :-
     retractall(g_materialized(_, _)),
     retractall(g_template(_, _, _)), retractall(g_item(_)), retractall(g_ledger(_)),
     retractall(g_counter(_, _)), retractall(g_table_used(_)), retractall(g_field_type(_, _, _)),
-    retractall(g_select(_, _, _)), retractall(g_exposure_noun(_, _)), retractall(g_field_noun(_, _)),
+    retractall(g_select(_, _, _)), retractall(g_exposure_noun(_, _)), retractall(g_field_noun(_, _)), retractall(g_field_title(_, _, _)),
     retractall(g_residue(_, _)).
 
 next_id(Key, N) :-
@@ -325,7 +326,7 @@ slot(Noun, S) :- ( sub_atom(Noun, 0, 1, _, C), memberchk(C, [a,e,i,o,u]) -> Art 
 t_policy_field(Field, F) :-
     functor_of(policy, Field, F),
     ( g_field_type(policy, Field, T) -> true ; T = string ),
-    type_noun(T, TN), slot(TN, S), id_text(Field, W),
+    type_noun(T, TN), slot(TN, S), field_words(policy, Field, W),
     format(atom(Text), 'the ~w of *a policy* is ~w', [W, S]),
     declare(F, Text, [undefined]).
 
@@ -333,7 +334,7 @@ t_exposure_field(Field, F) :-
     functor_of(exposure, Field, F),
     ( g_field_type(exposure, Field, T) -> true ; T = string ),
     ( g_field_noun(Field, Noun) -> true ; Noun = exposure ),
-    type_noun(T, TN), slot(TN, S), slot(Noun, ES), id_text(Field, W),
+    type_noun(T, TN), slot(TN, S), slot(Noun, ES), field_words(exposure, Field, W),
     format(atom(Text), 'the ~w of ~w is ~w', [W, ES, S]),
     declare(F, Text, [undefined]).
 
@@ -345,7 +346,7 @@ t_peril_char(Char, F) :-
 t_peril_field(Field, F) :-
     functor_of(peril_field, Field, F),
     ( g_field_type(peril, Field, T) -> true ; T = string ),
-    type_noun(T, TN), slot(TN, S), id_text(Field, W),
+    type_noun(T, TN), slot(TN, S), field_words(peril, Field, W),
     format(atom(Text), 'the ~w for *a peril* on *an exposure* is ~w', [W, S]),
     declare(F, Text, [undefined]).
 
@@ -1643,7 +1644,40 @@ register_fields(PFields, Exps) :-
            ( g_field_type(peril, N, _) -> true ; assertz(g_field_type(peril, N, T)), register_select(peril, F, N) )).
 
 register_select(Scope, F, N) :-
-    (   get_dict(values, F, Vs), is_list(Vs) -> assertz(g_select(Scope, N, Vs)) ; true ).
+    (   get_dict(values, F, Vs), is_list(Vs) -> assertz(g_select(Scope, N, Vs)) ; true ),
+    register_title(Scope, F, N).
+
+%   The field's title, as the carrier's screens show it ("Annual Revenue"),
+%   for the words of its template: `the annual revenue of *a location*`, not
+%   `the revenuethisyear of *a location*` (wave A of MigrationsRenewalPlan
+%   §8). Kept only when it reads as words: no word that LE reserves, no
+%   number first; and only when no other field of the scope has the same
+%   title (field_words/3 checks that).
+register_title(Scope, F, N) :-
+    (   get_dict(title, F, T0), ( string(T0) ; atom(T0) ),
+        format(string(T1), "~w", [T0]),
+        string_lower(T1, T2),
+        split_string(T2, " -/_.,:;()'\"?!&", " -/_.,:;()'\"?!&", Ws0),
+        exclude(==(""), Ws0, Ws1), Ws1 \== [],
+        maplist([W, A]>>atom_string(A, W), Ws1, Ws),
+        \+ ( member(W, Ws), title_reserved(W) ),
+        Ws = [W1|_], \+ ( atom_codes(W1, [C|_]), code_type(C, digit) ),
+        \+ g_field_title(Scope, N, _)
+    ->  atomic_list_concat(Ws, ' ', Text),
+        assertz(g_field_title(Scope, N, Text))
+    ;   true
+    ).
+
+title_reserved(W) :- memberchk(W, [if, and, or, not, is, are, otherwise, unless, then, when, either, which, of, for, on, with]).
+
+%   The words of a field in its template: its title, when no other field of
+%   the scope has that title; its name's words otherwise.
+field_words(Scope, Field, W) :-
+    (   g_field_title(Scope, Field, W0),
+        \+ ( g_field_title(Scope, Other, W0), Other \== Field )
+    ->  W = W0
+    ;   id_text(Field, W)
+    ).
 
 %   add_fee: its description, a rule of its own beside the amount.
 fee_descriptions(_).

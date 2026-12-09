@@ -12,10 +12,12 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the value is present is *a value*.
     the value is absent is *a value*.
     the get the value else default to zero is *a value*.
+
+the templates are:
     L4's answer at line 12 is reproduced.
 
 the knowledge base maybe_example includes:
@@ -33,9 +35,8 @@ the get the value else default to zero is a value if
     otherwise the value is equal to 0.
 
 L4's answer at line 12 is reproduced if
-    the get the value else default to zero is a value V
-    and V * 100000000 >= 4199999999
-    and V * 100000000 <= 4200000001.
+    the get the value else default to zero * 100000000 >= 4199999999
+    and the get the value else default to zero * 100000000 <= 4200000001.
 
 scenario line_12 is, as stated in the source program at line 12:
     line_12 expects answers ["L4's answer at line 12 is reproduced"].
