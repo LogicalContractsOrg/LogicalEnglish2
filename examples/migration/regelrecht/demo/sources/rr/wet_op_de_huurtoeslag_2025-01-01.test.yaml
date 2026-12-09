@@ -77,8 +77,8 @@
     rr:wet_op_de_huurtoeslag#input.winst_uit_onderneming: 0
   name: Basishuur wordt naar boven afgerond op hele euro's
   output:
-    rr:wet_op_de_huurtoeslag#basishuur: 35600
-    rr:wet_op_de_huurtoeslag#subsidiebedrag: 23222
+    rr:wet_op_de_huurtoeslag#basishuur_in_eurocent: 35600
+    rr:wet_op_de_huurtoeslag#subsidiebedrag_in_eurocent: 23222
   period:
     start: 2025-02-01
 - input:
@@ -120,7 +120,7 @@
     rr:wet_op_de_huurtoeslag#input.winst_uit_onderneming: 0
   name: Alleenstaande met laag inkomen en hogere huur
   output:
-    rr:wet_op_de_huurtoeslag#subsidiebedrag: 40695
+    rr:wet_op_de_huurtoeslag#subsidiebedrag_in_eurocent: 40695
     rr:wet_op_de_huurtoeslag#wet_op_de_huurtoeslag_voldoet_aan_voorwaarden: true
   period:
     start: 2025-02-01

@@ -58,7 +58,7 @@
 :- use_module('../rulespec/rulespec_twin').
 
 :- dynamic lib_/2, upload_law_/3, missing_law_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
-:- thread_local out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
+:- thread_local unit_suffix_/2, out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
 
 %   The state of one lowering, over the law and the laws it cites:
 %     gname_(Law, Name, Global)  a name of Law (a parameter, a data input, a
@@ -317,6 +317,12 @@ law_names(law(L, _, _, AMRs)) :-
            (   ( is_dict(V0), get_dict(value, V0, V) -> true ; V = V0 ), atom_string(N, N0),
                ( is_list(V) -> assertz(list_def_(L, N, V)) ; own_name(L, N, definition, _) ) )),
     law_actions(AMRs, Acts),
+    %  an amount in eurocent says so in its name (guru review, recommendation
+    %  9: `the hoogte toeslag in eurocent is 197205`, not 197,205 euros)
+    retractall(unit_suffix_(_, _)),
+    forall(( member(_-MR, AMRs), member(O, MR.outputs), is_dict(O), get_dict(name, O, ON0), atom_string(ON, ON0),
+             get_dict(type_spec, O, TS), is_dict(TS), get_dict(unit, TS, U), U == "eurocent", \+ unit_suffix_(ON, _) ),
+           assertz(unit_suffix_(ON, '_in_eurocent'))),
     forall(member(_-Out0-_, Acts), ( atom_string(Out, Out0), own_name(L, Out, output, _) )),
     forall(( member(_-MR, AMRs), member(O, MR.outputs), get_dict(name, O, N0), atom_string(N, N0), gname_(L, N, G) ),
            ( catch(param_dtype(O, T), _, fail) -> retractall(dtype_(G, _)), assertz(dtype_(G, T)) ; true )).
@@ -340,9 +346,10 @@ input_name(L, P) :-
     ).
 
 own_name(L, N, K, G) :-
-    downcase_atom(N, G0),
+    downcase_atom(N, G00),
+    ( K == output, unit_suffix_(N, Sfx), \+ sub_atom(G00, _, _, 0, Sfx) -> atom_concat(G00, Sfx, G0) ; G0 = G00 ),
     (   gname_(L, N, G) -> true
-    ;   common_name(G0)                     % a name several laws define: always its law's
+    ;   common_name(G00)                     % a name several laws define: always its law's
     ->  atomic_list_concat(Ps, '/', L), atomic_list_concat(Ps, '_', Slug),
         format(atom(G), "~w_~w", [Slug, G0]), assertz(gname_(L, N, G)), assertz(kind_(G, K))
     ;   kind_(G0, _)

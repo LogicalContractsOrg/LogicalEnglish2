@@ -32,9 +32,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#adres_type | input | encoded | input -> a fact the scenario states | rs_adres_type |  |
 | rr:participatiewet/bijstand#adres_woonplaats | input | encoded | input -> a fact the scenario states | rs_adres_woonplaats |  |
 | rr:participatiewet/bijstand#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
-| rr:participatiewet/bijstand#bedrijfsinkomen | input | encoded | input -> a fact the scenario states | rs_bedrijfsinkomen |  |
+| rr:participatiewet/bijstand#bedrijfsinkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_bedrijfsinkomen_in_eurocent |  |
 | rr:participatiewet/bijstand#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
-| rr:participatiewet/bijstand#bezittingen | input | encoded | input -> a fact the scenario states | rs_bezittingen |  |
+| rr:participatiewet/bijstand#bezittingen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_bezittingen_in_eurocent |  |
 | rr:participatiewet/bijstand#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:participatiewet/bijstand#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:participatiewet/bijstand#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
@@ -52,7 +52,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:participatiewet/bijstand#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:participatiewet/bijstand#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
-| rr:participatiewet/bijstand#maandelijks_inkomen | input | encoded | input -> a fact the scenario states | rs_maandelijks_inkomen |  |
+| rr:participatiewet/bijstand#maandelijks_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_maandelijks_inkomen_in_eurocent |  |
 | rr:participatiewet/bijstand#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:participatiewet/bijstand#onderwijstype | input | encoded | input -> a fact the scenario states | rs_onderwijstype |  |
 | rr:participatiewet/bijstand#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
@@ -96,7 +96,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
 | rr:participatiewet/bijstand#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:participatiewet/bijstand#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:participatiewet/bijstand#wet_inkomstenbelasting_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen |  |
+| rr:participatiewet/bijstand#wet_inkomstenbelasting_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
 | rr:participatiewet/bijstand#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
 | rr:participatiewet/bijstand#woonsituatie | input | encoded | input -> a fact the scenario states | rs_woonsituatie |  |
 | rr:participatiewet/bijstand#basisbedrag_alleenstaand_21_plus | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_basisbedrag_alleenstaand_21_plus |  |
@@ -110,7 +110,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#participatiewet_bijstand_vermogensgrens_partner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_vermogensgrens_partner |  |
 | rr:participatiewet/bijstand#participatiewet_bijstand_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | rs_participatiewet_bijstand_voldoet_aan_voorwaarden | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:participatiewet/bijstand#participatiewet_bijstand_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_is_gerechtigd |  |
-| rr:participatiewet/bijstand#participatiewet_bijstand_basisbedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_basisbedrag |  |
+| rr:participatiewet/bijstand#participatiewet_bijstand_basisbedrag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_basisbedrag_in_eurocent |  |
 | rr:participatiewet/bijstand#kostendelersnorm | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_kostendelersnorm |  |
 | rr:participatiewet/bijstand#aanvullend_gelijkgestelde_verblijfsvergunning | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_aanvullend_gelijkgestelde_verblijfsvergunning |  |
 | rr:participatiewet/bijstand#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |

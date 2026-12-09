@@ -38,7 +38,7 @@
     rr:zorgtoeslagwet#input.winst_uit_onderneming: 0
   name: Persoon onder 18 heeft geen recht op zorgtoeslag
   output:
-    rr:zorgtoeslagwet#hoogte_toeslag: $no_answer
+    rr:zorgtoeslagwet#hoogte_toeslag_in_eurocent: $no_answer
     rr:zorgtoeslagwet#zorgtoeslagwet_voldoet_aan_voorwaarden: false
   period:
     start: 2024-02-01
@@ -80,7 +80,7 @@
     rr:zorgtoeslagwet#input.winst_uit_onderneming: 0
   name: Persoon boven 18 heeft recht op zorgtoeslag
   output:
-    rr:zorgtoeslagwet#hoogte_toeslag: 197205
+    rr:zorgtoeslagwet#hoogte_toeslag_in_eurocent: 197205
   period:
     start: 2024-02-01
 - input:
@@ -121,7 +121,7 @@
     rr:zorgtoeslagwet#input.winst_uit_onderneming: 0
   name: Alleenstaande met laag inkomen heeft recht op zorgtoeslag
   output:
-    rr:zorgtoeslagwet#hoogte_toeslag: 198324
+    rr:zorgtoeslagwet#hoogte_toeslag_in_eurocent: 198324
     rr:zorgtoeslagwet#is_verzekerde_zorgtoeslag: true
   period:
     start: 2024-02-01
@@ -163,7 +163,7 @@
     rr:zorgtoeslagwet#input.winst_uit_onderneming: 0
   name: Persoon met studiefinanciering heeft recht op zorgtoeslag
   output:
-    rr:zorgtoeslagwet#hoogte_toeslag: 198418
+    rr:zorgtoeslagwet#hoogte_toeslag_in_eurocent: 198418
     rr:zorgtoeslagwet#is_verzekerde_zorgtoeslag: true
   period:
     start: 2024-02-01
@@ -205,7 +205,7 @@
     rr:zorgtoeslagwet#input.winst_uit_onderneming: 0
   name: Alleenstaande met vermogen boven de grens heeft geen aanspraak op zorgtoeslag
   output:
-    rr:zorgtoeslagwet#hoogte_toeslag: $no_answer
+    rr:zorgtoeslagwet#hoogte_toeslag_in_eurocent: $no_answer
     rr:zorgtoeslagwet#zorgtoeslagwet_voldoet_aan_voorwaarden: false
   period:
     start: 2024-02-01

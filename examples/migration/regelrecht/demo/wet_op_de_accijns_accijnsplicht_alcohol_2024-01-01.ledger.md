@@ -51,34 +51,34 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_accijns/accijnsplicht_alcohol#wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden |  |
 | rr:wet_op_de_accijns/accijnsplicht_alcohol#is_accijnsgoed | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_accijnsgoed |  |
 | rr:wet_op_de_accijns/accijnsplicht_alcohol#accijnscategorie | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_accijnscategorie |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_per_hectoliter |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verschuldigde_accijns |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_per_hectoliter_in_eurocent |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verschuldigde_accijns_in_eurocent |  |
 | rr:wet_op_de_accijns/accijnsplicht_alcohol#agp_vergunning_vereist | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_agp_vergunning_vereist |  |
 | rr:wet_op_de_accijns/accijnsplicht_alcohol#voldoet_aan_vergunningsplicht | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_vergunningsplicht |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_bier |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_wijn |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussenproduct | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_tussenproduct |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_overige_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_overige_alcohol |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_bier_in_eurocent |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_wijn_in_eurocent |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussenproduct_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_tussenproduct_in_eurocent |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_overige_alcohol_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_overige_alcohol_in_eurocent |  |
 | rr:wet_op_de_accijns/accijnsplicht_alcohol#heeft_agp_vergunning | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_heeft_agp_vergunning |  |
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
-| Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 | q_tarief_per_hectoliter | pass |  |
-| Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 | q_verschuldigde_accijns | pass |  |
-| Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 | q_tarief_per_hectoliter | pass |  |
-| Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 | q_verschuldigde_accijns | pass |  |
-| Zwak_bier_valt_terug_op_het_minimumbedrag | q_tarief_per_hectoliter | pass |  |
-| Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij | q_tarief_per_hectoliter | pass |  |
-| Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij | q_verschuldigde_accijns | pass |  |
-| Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter | q_tarief_per_hectoliter | pass |  |
-| Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter | q_verschuldigde_accijns | pass |  |
+| Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 | q_verschuldigde_accijns_in_eurocent | pass |  |
+| Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 | q_verschuldigde_accijns_in_eurocent | pass |  |
+| Zwak_bier_valt_terug_op_het_minimumbedrag | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij | q_verschuldigde_accijns_in_eurocent | pass |  |
+| Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter | q_verschuldigde_accijns_in_eurocent | pass |  |
 | Alcoholvrij_bier_is_geen_accijnsgoed | q_is_accijnsgoed | pass |  |
-| Alcoholvrij_bier_is_geen_accijnsgoed | q_verschuldigde_accijns | pass |  |
+| Alcoholvrij_bier_is_geen_accijnsgoed | q_verschuldigde_accijns_in_eurocent | pass |  |
 | Alcoholvrij_bier_is_geen_accijnsgoed | q_wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden | pass |  |
-| Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 | q_tarief_per_hectoliter | pass |  |
-| Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende | q_tarief_per_hectoliter | pass |  |
+| Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende | q_tarief_per_hectoliter_in_eurocent | pass |  |
 | Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht | q_agp_vergunning_vereist | pass |  |
 | Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht | q_heeft_agp_vergunning | pass |  |
 | Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht | q_voldoet_aan_vergunningsplicht | pass |  |

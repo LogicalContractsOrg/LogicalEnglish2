@@ -426,8 +426,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_studiefinanciering#wet_inkomstenbelasting_inkomen",
-      "in_program":"rs_wet_inkomstenbelasting_inkomen",
+      "element":"rr:wet_studiefinanciering#wet_inkomstenbelasting_inkomen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -546,16 +546,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_studiefinanciering#studiefinanciering",
-      "in_program":"rs_studiefinanciering",
+      "element":"rr:wet_studiefinanciering#studiefinanciering_in_eurocent",
+      "in_program":"rs_studiefinanciering_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write",
       "verdict":"approximated"
     },
     {
-      "element":"rr:wet_studiefinanciering#partner_studiefinanciering",
-      "in_program":"rs_partner_studiefinanciering",
+      "element":"rr:wet_studiefinanciering#partner_studiefinanciering_in_eurocent",
+      "in_program":"rs_partner_studiefinanciering_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",

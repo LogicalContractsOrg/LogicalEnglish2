@@ -82,7 +82,7 @@ the templates are:
     the vergunning gegevens type is *a text*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
     the verwachting 65 is *a number*; scenario element.
-    the wet inkomstenbelasting inkomen is *a number*; scenario element.
+    the wet inkomstenbelasting inkomen in eurocent is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
     the woonsituatie is *a text*; scenario element.
     the basisbedrag alleenstaand 21 plus is *a number*.
@@ -96,7 +96,7 @@ the templates are:
     the participatiewet bijstand vermogensgrens partner is *a number*.
     the rule participatiewet bijstand voldoet aan voorwaarden holds.
     the rule participatiewet bijstand is gerechtigd holds.
-    the participatiewet bijstand basisbedrag is *a number*.
+    the participatiewet bijstand basisbedrag in eurocent is *a number*.
     the kostendelersnorm is *a number*.
     the aanvullend gelijkgestelde verblijfsvergunning is *a number*.
     the referentiedatum is *a date*.
@@ -191,27 +191,27 @@ the rule participatiewet bijstand voldoet aan voorwaarden holds if
     and condition 1 of the rule participatiewet bijstand voldoet aan voorwaarden holds holds
     and it is not the case that the case is gedetineerd
     and the rule wet brp heeft partner holds
-        and the bezittingen is a number R
+        and the bezittingen in eurocent is a number R
         and a number U = 0
             and it is not the case that the partner bezittingen is a number S
             otherwise the partner bezittingen is a number U
         and the participatiewet bijstand vermogensgrens partner is a number V
         and R + U < V
-        or the bezittingen is a number W
+        or the bezittingen in eurocent is a number W
             and it is not the case that the rule wet brp heeft partner holds
             and the participatiewet bijstand vermogensgrens alleenstaand is a number X
             and W < X
     and the rule wet brp heeft partner holds
-        and the maandelijks inkomen is a number Y
-        and the bedrijfsinkomen is a number Z
+        and the maandelijks inkomen in eurocent is a number Y
+        and the bedrijfsinkomen in eurocent is a number Z
         and a number C = 0
             and it is not the case that the partner inkomen is a number B
             otherwise the partner inkomen is a number C
         and the basisbedrag partners 21 plus is a number E
         and Y + Z + C < E
-        or the maandelijks inkomen is a number F
+        or the maandelijks inkomen in eurocent is a number F
             and it is not the case that the rule wet brp heeft partner holds
-            and the bedrijfsinkomen is a number G
+            and the bedrijfsinkomen in eurocent is a number G
             and the basisbedrag alleenstaand 21 plus is a number H
             and F + G < H.
 
@@ -224,8 +224,8 @@ the rule participatiewet bijstand is gerechtigd holds if
     the calculation date is a date D
     and 2025-01-01 <= D.
 
-rule participatiewet_bijstand_basisbedrag with provenance "Participatiewet, article 20":
-the participatiewet bijstand basisbedrag is a number if
+rule participatiewet_bijstand_basisbedrag_in_eurocent with provenance "Participatiewet, article 20":
+the participatiewet bijstand basisbedrag in eurocent is a number if
     the calculation date is a date D
     and 2025-01-01 <= D
     and the rule wet brp heeft partner holds

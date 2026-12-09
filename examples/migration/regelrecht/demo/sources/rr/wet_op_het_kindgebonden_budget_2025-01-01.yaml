@@ -206,7 +206,7 @@ rules:
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Decimal
   kind: derived
-  name: alo_kop_bedrag
+  name: alo_kop_bedrag_in_eurocent
   source: Wet op het kindgebonden budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
@@ -224,7 +224,7 @@ rules:
     does not write
   dtype: Decimal
   kind: derived
-  name: kindgebonden_budget_jaar
+  name: kindgebonden_budget_jaar_in_eurocent
   source: Wet op het kindgebonden budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
@@ -236,9 +236,10 @@ rules:
       (((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(partner_toetsingsinkomen):
       0 else: partner_toetsingsinkomen)) - (drempelinkomen_partner + extra_drempel_partner))
       * afbouwpercentage) else: 0)), 0) else: max(((((aantal_kinderen * basisbedrag_per_kind)
-      + leeftijdstoeslagen + alo_kop_bedrag) * (woonlandfactor / 100)) - (if (uwv_toetsingsinkomen_toetsingsinkomen
-      > drempelinkomen_alleenstaand): ((uwv_toetsingsinkomen_toetsingsinkomen - drempelinkomen_alleenstaand)
-      * afbouwpercentage) else: 0)), 0)))'
+      + leeftijdstoeslagen + alo_kop_bedrag_in_eurocent) * (woonlandfactor / 100))
+      - (if (uwv_toetsingsinkomen_toetsingsinkomen > drempelinkomen_alleenstaand):
+      ((uwv_toetsingsinkomen_toetsingsinkomen - drempelinkomen_alleenstaand) * afbouwpercentage)
+      else: 0)), 0)))'
 - dtype: Decimal
   kind: derived
   name: woonlandpercentage

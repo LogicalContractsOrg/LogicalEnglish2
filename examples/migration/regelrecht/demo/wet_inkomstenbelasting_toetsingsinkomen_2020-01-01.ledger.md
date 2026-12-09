@@ -30,7 +30,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_inkomstenbelasting/toetsingsinkomen#adres_woonplaats | input | encoded | input -> a fact the scenario states | rs_adres_woonplaats |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
-| rr:wet_inkomstenbelasting/toetsingsinkomen#box3_inkomen | input | encoded | input -> a fact the scenario states | rs_box3_inkomen |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#box3_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_box3_inkomen_in_eurocent |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
@@ -45,9 +45,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_inkomstenbelasting/toetsingsinkomen#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
-| rr:wet_inkomstenbelasting/toetsingsinkomen#partner_box1_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_box1_inkomen |  |
-| rr:wet_inkomstenbelasting/toetsingsinkomen#partner_box2_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_box2_inkomen |  |
-| rr:wet_inkomstenbelasting/toetsingsinkomen#partner_box3_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_box3_inkomen |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#partner_box1_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_partner_box1_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#partner_box2_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_partner_box2_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#partner_box3_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_partner_box3_inkomen_in_eurocent |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
@@ -72,11 +72,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_inkomstenbelasting/toetsingsinkomen#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_box1_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_box1_inkomen |  |
-| rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_box2_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_box2_inkomen |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_box1_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_box1_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_box2_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_box2_inkomen_in_eurocent |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
-| rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_toetsingsinkomen_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_toetsingsinkomen_inkomen |  |
-| rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent |  |
 
 
 ## Coverage of the law's feature files

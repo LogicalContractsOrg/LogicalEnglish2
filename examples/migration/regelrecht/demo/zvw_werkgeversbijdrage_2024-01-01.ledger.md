@@ -25,33 +25,33 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zvw/werkgeversbijdrage#bruto_loon | input | encoded | input -> a fact the scenario states | rs_bruto_loon |  |
 | rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_maximum_bijdrage_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_werkgeversbijdrage_maximum_bijdrage_inkomen |  |
 | rr:zvw/werkgeversbijdrage#zvw_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_percentage |  |
-| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_bijdrage_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_werkgeversbijdrage_bijdrage_inkomen |  |
-| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_werkgeversbijdrage |  |
+| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent |  |
+| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_werkgeversbijdrage_in_eurocent |  |
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
-| Werknemer_met_modaal_inkomen___volledige_berekening | q_zvw_werkgeversbijdrage | pass |  |
-| Werknemer_met_modaal_inkomen___volledige_berekening | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
-| Werknemer_met_laag_inkomen__minimumloon_ | q_zvw_werkgeversbijdrage | pass |  |
-| Werknemer_met_laag_inkomen__minimumloon_ | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
-| Werknemer_met_hoog_inkomen___aftopping_op_maximum_bijdrage_inkomen | q_zvw_werkgeversbijdrage | pass |  |
-| Werknemer_met_hoog_inkomen___aftopping_op_maximum_bijdrage_inkomen | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
-| Werknemer_met_inkomen_precies_op_maximum | q_zvw_werkgeversbijdrage | pass |  |
-| Werknemer_met_inkomen_precies_op_maximum | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
-| Werknemer_met_inkomen_net_onder_maximum | q_zvw_werkgeversbijdrage | pass |  |
-| Werknemer_met_inkomen_net_onder_maximum | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
-| Werknemer_met_zeer_hoog_inkomen___maximale_werkgeversbijdrage | q_zvw_werkgeversbijdrage | pass |  |
-| Werknemer_met_zeer_hoog_inkomen___maximale_werkgeversbijdrage | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
-| Werknemer_met_nul_inkomen | q_zvw_werkgeversbijdrage | pass |  |
-| Werknemer_met_nul_inkomen | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
-| Werknemer_parttime___proportioneel_inkomen | q_zvw_werkgeversbijdrage | pass |  |
-| Werknemer_parttime___proportioneel_inkomen | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
-| Directeur_grootaandeelhouder__DGA__met_gebruikelijk_loon | q_zvw_werkgeversbijdrage | pass |  |
-| Directeur_grootaandeelhouder__DGA__met_gebruikelijk_loon | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
-| Berekening_met_decimalen_in_bruto_loon | q_zvw_werkgeversbijdrage | pass |  |
-| Berekening_met_decimalen_in_bruto_loon | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
+| Werknemer_met_modaal_inkomen___volledige_berekening | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Werknemer_met_modaal_inkomen___volledige_berekening | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
+| Werknemer_met_laag_inkomen__minimumloon_ | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Werknemer_met_laag_inkomen__minimumloon_ | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
+| Werknemer_met_hoog_inkomen___aftopping_op_maximum_bijdrage_inkomen | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Werknemer_met_hoog_inkomen___aftopping_op_maximum_bijdrage_inkomen | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
+| Werknemer_met_inkomen_precies_op_maximum | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Werknemer_met_inkomen_precies_op_maximum | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
+| Werknemer_met_inkomen_net_onder_maximum | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Werknemer_met_inkomen_net_onder_maximum | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
+| Werknemer_met_zeer_hoog_inkomen___maximale_werkgeversbijdrage | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Werknemer_met_zeer_hoog_inkomen___maximale_werkgeversbijdrage | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
+| Werknemer_met_nul_inkomen | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Werknemer_met_nul_inkomen | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
+| Werknemer_parttime___proportioneel_inkomen | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Werknemer_parttime___proportioneel_inkomen | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
+| Directeur_grootaandeelhouder__DGA__met_gebruikelijk_loon | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Directeur_grootaandeelhouder__DGA__met_gebruikelijk_loon | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
+| Berekening_met_decimalen_in_bruto_loon | q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Berekening_met_decimalen_in_bruto_loon | q_zvw_werkgeversbijdrage_in_eurocent | pass |  |
 
 
 ## Coverage of the law's feature files

@@ -78,7 +78,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
 | rr:wet_kinderopvang#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:wet_kinderopvang#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:wet_kinderopvang#wet_inkomstenbelasting_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen |  |
+| rr:wet_kinderopvang#wet_inkomstenbelasting_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
 | rr:wet_kinderopvang#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
 | rr:wet_kinderopvang#inkomensdrempel_1 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensdrempel_1 |  |
 | rr:wet_kinderopvang#inkomensdrempel_2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensdrempel_2 |  |
@@ -92,14 +92,14 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#percentage_3 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_percentage_3 |  |
 | rr:wet_kinderopvang#wet_kinderopvang_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | rs_wet_kinderopvang_voldoet_aan_voorwaarden | it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:wet_kinderopvang#wet_kinderopvang_is_gerechtigd | derived | approximated | derived judgment -> a rule concluding a sentence | rs_wet_kinderopvang_is_gerechtigd | it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
-| rr:wet_kinderopvang#jaarbedrag | derived | residue | residue block r1 with the rule's YAML | rs_jaarbedrag |  |
+| rr:wet_kinderopvang#jaarbedrag_in_eurocent | derived | residue | residue block r1 with the rule's YAML | rs_jaarbedrag_in_eurocent |  |
 | rr:wet_kinderopvang#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | rr:wet_kinderopvang#is_in_aangegeven_uren | input | encoded | input -> a fact the scenario states | rs_is_in_aangegeven_uren |  |
 | article 1.5: iteratie over variabel aantal kinderen voor toeslagberekening | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal aangegeven kinderopvanguren per kind is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 
-- **rr:wet_kinderopvang#jaarbedrag** (derived) — residue block r1 with the rule's YAML; in the program: rs_jaarbedrag. 
+- **rr:wet_kinderopvang#jaarbedrag_in_eurocent** (derived) — residue block r1 with the rule's YAML; in the program: rs_jaarbedrag_in_eurocent. 
 
 ## Source tests
 

@@ -35,24 +35,24 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:verordening_precariobelasting#vrijstellingsdrempel_m2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vrijstellingsdrempel_m2 |  |
 | rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_verordening_precariobelasting_voldoet_aan_voorwaarden |  |
 | rr:verordening_precariobelasting#is_belastingplichtig | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_belastingplichtig |  |
-| rr:verordening_precariobelasting#tarief_per_m2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_per_m2 |  |
+| rr:verordening_precariobelasting#tarief_per_m2_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_per_m2_in_eurocent |  |
 | rr:verordening_precariobelasting#heffingsmaatstaf_m2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_heffingsmaatstaf_m2 |  |
-| rr:verordening_precariobelasting#belasting_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_belasting_per_jaar |  |
+| rr:verordening_precariobelasting#belasting_per_jaar_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_belasting_per_jaar_in_eurocent |  |
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
-| Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ | q_belasting_per_jaar | pass |  |
+| Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ | q_belasting_per_jaar_in_eurocent | pass |  |
 | Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ | q_heffingsmaatstaf_m2 | pass |  |
 | Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ | q_is_belastingplichtig | pass |  |
-| Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ | q_tarief_per_m2 | pass |  |
+| Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ | q_tarief_per_m2_in_eurocent | pass |  |
 | Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ | q_verordening_precariobelasting_voldoet_aan_voorwaarden | pass |  |
-| Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_ | q_belasting_per_jaar | pass |  |
+| Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_ | q_belasting_per_jaar_in_eurocent | pass |  |
 | Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_ | q_heffingsmaatstaf_m2 | pass |  |
 | Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_ | q_is_belastingplichtig | pass |  |
 | Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_ | q_verordening_precariobelasting_voldoet_aan_voorwaarden | pass |  |
-| Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_ | q_belasting_per_jaar | pass |  |
+| Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_ | q_belasting_per_jaar_in_eurocent | pass |  |
 | Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_ | q_heffingsmaatstaf_m2 | pass |  |
 | Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_ | q_is_belastingplichtig | pass |  |
 | Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_ | q_verordening_precariobelasting_voldoet_aan_voorwaarden | pass |  |

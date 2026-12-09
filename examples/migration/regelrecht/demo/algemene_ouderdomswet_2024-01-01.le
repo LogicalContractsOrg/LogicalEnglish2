@@ -77,9 +77,9 @@ the templates are:
     the partner toeslag maximum is *a number*.
     the rule algemene ouderdomswet voldoet aan voorwaarden holds.
     the rule algemene ouderdomswet is gerechtigd holds.
-    the algemene ouderdomswet basisbedrag is *a number*.
+    the algemene ouderdomswet basisbedrag in eurocent is *a number*.
     the opbouwpercentage is *a number*.
-    the pensioenbedrag is *a number*.
+    the pensioenbedrag in eurocent is *a number*.
     the referentiedatum is *a date*.
 
 the knowledge base rr_algemene_ouderdomswet includes:
@@ -149,8 +149,8 @@ the rule algemene ouderdomswet is gerechtigd holds if
     and 2024-01-01 <= D
     and the rule algemene ouderdomswet voldoet aan voorwaarden holds.
 
-rule algemene_ouderdomswet_basisbedrag with provenance "Algemene Ouderdomswet, article 9":
-the algemene ouderdomswet basisbedrag is a number if
+rule algemene_ouderdomswet_basisbedrag_in_eurocent with provenance "Algemene Ouderdomswet, article 9":
+the algemene ouderdomswet basisbedrag in eurocent is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the rule wet brp heeft partner holds
@@ -168,23 +168,23 @@ the opbouwpercentage is a number N if
     and the minimum of Q and P is a number R
     and N = R / P.
 
-rule pensioenbedrag with provenance "Algemene Ouderdomswet, article 9":
-the pensioenbedrag is a number N if
+rule pensioenbedrag_in_eurocent with provenance "Algemene Ouderdomswet, article 9":
+the pensioenbedrag in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the algemene ouderdomswet basisbedrag is a number M
+    and the algemene ouderdomswet basisbedrag in eurocent is a number M
     and the opbouwpercentage is a number K
     and the rule wet brp heeft partner holds
         and the partner leeftijd is a number P
             and the partner pensioenleeftijd is a number Q
             and P < Q
-            and the wet inkomstenbelasting partner inkomen is a number R
+            and the wet inkomstenbelasting partner inkomen in eurocent is a number R
             and the inkomensgrens partner is a number S
             and R < S
             and the partner toeslag maximum is a number T
             and the basisbedrag gedeeld is a number U
             and the inkomensgrens partner is a number V
-            and the wet inkomstenbelasting partner inkomen is a number W
+            and the wet inkomstenbelasting partner inkomen in eurocent is a number W
             and the kortingsdeler is a number X
             and a number Y = T / U
             and a number Z = (V - W) / X
@@ -242,7 +242,7 @@ scenario Persoon_met_gemengde_verzekeringsjaren_ontvangt_gedeeltelijk_pensioen i
     % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
     % q_algemene_ouderdomswet_voldoet_aan_voorwaarden expects answers ["the rule algemene ouderdomswet voldoet aan voorwaarden holds"].
     % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_pensioenbedrag expects answers ["the pensioenbedrag is 132480"].
+    % q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 132480"].
 
 scenario Persoon_met_volledige_opbouw_ontvangt_volledig_pensioen is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 2:
     the calculation date is 2025-03-01.
@@ -280,7 +280,7 @@ scenario Persoon_met_volledige_opbouw_ontvangt_volledig_pensioen is, as stated i
     the winst uit onderneming is 0.
     the woonperiodes is 50.
     % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_pensioenbedrag expects answers ["the pensioenbedrag is 138000"].
+    % q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 138000"].
 
 scenario Persoon_met_partner_ontvangt_lager_basisbedrag is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 3:
     the calculation date is 2025-03-01.
@@ -319,7 +319,7 @@ scenario Persoon_met_partner_ontvangt_lager_basisbedrag is, as stated in "source
     the winst uit onderneming is 0.
     the woonperiodes is 50.
     % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_pensioenbedrag expects answers ["the pensioenbedrag is 95200"].
+    % q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 95200"].
 
 scenario Te_jonge_persoon_is_nog_niet_AOW_gerechtigd is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 4:
     the calculation date is 2025-03-01.
@@ -396,11 +396,11 @@ scenario Partner_onder_AOW_leeftijd_geeft_recht_op_toeslag is, as stated in "sou
     the winst uit onderneming is 0.
     the woonperiodes is 50.
     % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_pensioenbedrag expects answers ["the pensioenbedrag is 121000"].
+    % q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 121000"].
 
 query q_algemene_ouderdomswet_voldoet_aan_voorwaarden is:
     the rule algemene ouderdomswet voldoet aan voorwaarden holds.
 
-query q_pensioenbedrag is:
-    the pensioenbedrag is which number.
+query q_pensioenbedrag_in_eurocent is:
+    the pensioenbedrag in eurocent is which number.
 

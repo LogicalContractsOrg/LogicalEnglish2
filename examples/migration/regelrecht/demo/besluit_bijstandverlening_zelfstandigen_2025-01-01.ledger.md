@@ -37,9 +37,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#bbz_aanvraag_beeindigingsdatum | input | encoded | input -> a fact the scenario states | rs_bbz_aanvraag_beeindigingsdatum |  |
 | rr:besluit_bijstandverlening_zelfstandigen#bbz_aanvraag_jaren_ondernemerschap | input | encoded | input -> a fact the scenario states | rs_bbz_aanvraag_jaren_ondernemerschap |  |
 | rr:besluit_bijstandverlening_zelfstandigen#bbz_aanvraag_type_zelfstandige | input | encoded | input -> a fact the scenario states | rs_bbz_aanvraag_type_zelfstandige |  |
-| rr:besluit_bijstandverlening_zelfstandigen#bedrijfsinkomen | input | encoded | input -> a fact the scenario states | rs_bedrijfsinkomen |  |
+| rr:besluit_bijstandverlening_zelfstandigen#bedrijfsinkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_bedrijfsinkomen_in_eurocent |  |
 | rr:besluit_bijstandverlening_zelfstandigen#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
-| rr:besluit_bijstandverlening_zelfstandigen#bezittingen | input | encoded | input -> a fact the scenario states | rs_bezittingen |  |
+| rr:besluit_bijstandverlening_zelfstandigen#bezittingen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_bezittingen_in_eurocent |  |
 | rr:besluit_bijstandverlening_zelfstandigen#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:besluit_bijstandverlening_zelfstandigen#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
@@ -69,12 +69,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:besluit_bijstandverlening_zelfstandigen#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:besluit_bijstandverlening_zelfstandigen#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
-| rr:besluit_bijstandverlening_zelfstandigen#maandelijks_inkomen | input | encoded | input -> a fact the scenario states | rs_maandelijks_inkomen |  |
+| rr:besluit_bijstandverlening_zelfstandigen#maandelijks_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_maandelijks_inkomen_in_eurocent |  |
 | rr:besluit_bijstandverlening_zelfstandigen#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:besluit_bijstandverlening_zelfstandigen#onderwijstype | input | encoded | input -> a fact the scenario states | rs_onderwijstype |  |
 | rr:besluit_bijstandverlening_zelfstandigen#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
 | rr:besluit_bijstandverlening_zelfstandigen#ontvangt_studiefinanciering | input | approximated | input -> a fact the scenario states | rs_ontvangt_studiefinanciering | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
-| rr:besluit_bijstandverlening_zelfstandigen#participatiewet_bijstand_basisbedrag | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_basisbedrag |  |
+| rr:besluit_bijstandverlening_zelfstandigen#participatiewet_bijstand_basisbedrag_in_eurocent | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_basisbedrag_in_eurocent |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_aantal_studerend_gezin | input | encoded | input -> a fact the scenario states | rs_partner_aantal_studerend_gezin |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_bezittingen | input | encoded | input -> a fact the scenario states | rs_partner_bezittingen |  |
@@ -123,7 +123,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#werkgegevens_jaarloon | input | encoded | input -> a fact the scenario states | rs_werkgegevens_jaarloon |  |
 | rr:besluit_bijstandverlening_zelfstandigen#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:besluit_bijstandverlening_zelfstandigen#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:besluit_bijstandverlening_zelfstandigen#wet_inkomstenbelasting_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen |  |
+| rr:besluit_bijstandverlening_zelfstandigen#wet_inkomstenbelasting_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
 | rr:besluit_bijstandverlening_zelfstandigen#wia_uitkering_status_status | input | encoded | input -> a fact the scenario states | rs_wia_uitkering_status_status |  |
 | rr:besluit_bijstandverlening_zelfstandigen#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
 | rr:besluit_bijstandverlening_zelfstandigen#woonsituatie | input | encoded | input -> a fact the scenario states | rs_woonsituatie |  |
@@ -142,9 +142,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden |  |
 | rr:besluit_bijstandverlening_zelfstandigen#besluit_bijstandverlening_zelfstandigen_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_besluit_bijstandverlening_zelfstandigen_is_gerechtigd |  |
 | rr:besluit_bijstandverlening_zelfstandigen#categorie_zelfstandige | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_categorie_zelfstandige |  |
-| rr:besluit_bijstandverlening_zelfstandigen#algemene_bijstand_bedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_bijstand_bedrag |  |
+| rr:besluit_bijstandverlening_zelfstandigen#algemene_bijstand_bedrag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_bijstand_bedrag_in_eurocent |  |
 | rr:besluit_bijstandverlening_zelfstandigen#max_duur_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_max_duur_maanden |  |
-| rr:besluit_bijstandverlening_zelfstandigen#bedrijfskapitaal_max | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bedrijfskapitaal_max |  |
+| rr:besluit_bijstandverlening_zelfstandigen#bedrijfskapitaal_max_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bedrijfskapitaal_max_in_eurocent |  |
 | rr:besluit_bijstandverlening_zelfstandigen#bedrijfskapitaal_type | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bedrijfskapitaal_type |  |
 | rr:besluit_bijstandverlening_zelfstandigen#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | article 2: "een inkomen geniet dat duurzaam ontoereikend is om in de noodzakelijke kosten van het bestaan te voorzien" (art. 2 lid 1 onder c) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De tekst geeft geen inkomensgrens of berekeningswijze voor "duurzaam ontoereikend"; dat is een discretionair oordeel van het college. Dit bestand bevat geen ander artikel dat de grens stelt, en de eerder gebruikte definitie min_inkomen_ouder had geen bron in de tekst (verwijderd bij de getrouwheidsaudit). |

@@ -74,7 +74,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#verzekerde_jaren | input | encoded | input -> a fact the scenario states | rs_verzekerde_jaren |  |
 | rr:algemene_ouderdomswet#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:algemene_ouderdomswet#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:algemene_ouderdomswet#wet_inkomstenbelasting_partner_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_partner_inkomen |  |
+| rr:algemene_ouderdomswet#wet_inkomstenbelasting_partner_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_partner_inkomen_in_eurocent |  |
 | rr:algemene_ouderdomswet#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
 | rr:algemene_ouderdomswet#woonperiodes | input | encoded | input -> a fact the scenario states | rs_woonperiodes |  |
 | rr:algemene_ouderdomswet#basisbedrag_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_basisbedrag_alleenstaand |  |
@@ -85,9 +85,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#partner_toeslag_maximum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_toeslag_maximum |  |
 | rr:algemene_ouderdomswet#algemene_ouderdomswet_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | rs_algemene_ouderdomswet_voldoet_aan_voorwaarden | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:algemene_ouderdomswet#algemene_ouderdomswet_is_gerechtigd | derived | approximated | derived judgment -> a rule concluding a sentence | rs_algemene_ouderdomswet_is_gerechtigd | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
-| rr:algemene_ouderdomswet#algemene_ouderdomswet_basisbedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_ouderdomswet_basisbedrag |  |
+| rr:algemene_ouderdomswet#algemene_ouderdomswet_basisbedrag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_ouderdomswet_basisbedrag_in_eurocent |  |
 | rr:algemene_ouderdomswet#opbouwpercentage | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_opbouwpercentage | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
-| rr:algemene_ouderdomswet#pensioenbedrag | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_pensioenbedrag | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:algemene_ouderdomswet#pensioenbedrag_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_pensioenbedrag_in_eurocent | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:algemene_ouderdomswet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 
 ## Source tests

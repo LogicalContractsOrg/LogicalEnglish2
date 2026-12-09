@@ -382,7 +382,7 @@ rules:
     formula: !!str 0.11213
 - dtype: Decimal
   kind: derived
-  name: wet_inkomstenbelasting_box1_inkomen
+  name: wet_inkomstenbelasting_box1_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -391,7 +391,7 @@ rules:
       + resultaat_overige_werkzaamheden + eigen_woning)
 - dtype: Decimal
   kind: derived
-  name: wet_inkomstenbelasting_box2_inkomen
+  name: wet_inkomstenbelasting_box2_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -409,7 +409,7 @@ rules:
       0)'
 - dtype: Decimal
   kind: derived
-  name: box3_inkomen
+  name: box3_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -417,13 +417,13 @@ rules:
     formula: (box3_bezittingen * box3_forfaitair_rendement)
 - dtype: Decimal
   kind: derived
-  name: belastbaar_inkomen
+  name: belastbaar_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: (wet_inkomstenbelasting_box1_inkomen + wet_inkomstenbelasting_box2_inkomen
-      + box3_inkomen + (0 - persoonsgebonden_aftrek))
+    formula: (wet_inkomstenbelasting_box1_inkomen_in_eurocent + wet_inkomstenbelasting_box2_inkomen_in_eurocent
+      + box3_inkomen_in_eurocent + (0 - persoonsgebonden_aftrek))
 - dtype: Decimal
   kind: derived
   name: box1_inkomen_na_aftrek
@@ -431,7 +431,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: max((wet_inkomstenbelasting_box1_inkomen - persoonsgebonden_aftrek),
+    formula: max((wet_inkomstenbelasting_box1_inkomen_in_eurocent - persoonsgebonden_aftrek),
       0)
 - dtype: Decimal
   kind: derived
@@ -440,7 +440,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: max((persoonsgebonden_aftrek - wet_inkomstenbelasting_box1_inkomen),
+    formula: max((persoonsgebonden_aftrek - wet_inkomstenbelasting_box1_inkomen_in_eurocent),
       0)
 - dtype: Decimal
   kind: derived
@@ -449,7 +449,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: max((box3_inkomen - resterende_aftrek_na_box1), 0)
+    formula: max((box3_inkomen_in_eurocent - resterende_aftrek_na_box1), 0)
 - dtype: Decimal
   kind: derived
   name: resterende_aftrek_na_box3
@@ -457,7 +457,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: max((resterende_aftrek_na_box1 - box3_inkomen), 0)
+    formula: max((resterende_aftrek_na_box1 - box3_inkomen_in_eurocent), 0)
 - dtype: Decimal
   kind: derived
   name: box2_inkomen_na_aftrek
@@ -465,7 +465,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: max((wet_inkomstenbelasting_box2_inkomen - resterende_aftrek_na_box3),
+    formula: max((wet_inkomstenbelasting_box2_inkomen_in_eurocent - resterende_aftrek_na_box3),
       0)
 - dtype: Decimal
   kind: derived
@@ -477,7 +477,7 @@ rules:
     formula: (wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
 - dtype: Decimal
   kind: derived
-  name: box1_belasting
+  name: box1_belasting_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -490,7 +490,7 @@ rules:
       - box1_schijf1_grens) * box1_tarief2))))'
 - dtype: Decimal
   kind: derived
-  name: box2_belasting
+  name: box2_belasting_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -500,7 +500,7 @@ rules:
       - box2_schijf1_grens) * box2_tarief2)))'
 - dtype: Decimal
   kind: derived
-  name: box3_belasting
+  name: box3_belasting_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -508,23 +508,23 @@ rules:
     formula: (box3_inkomen_na_aftrek * box3_belastingtarief)
 - dtype: Decimal
   kind: derived
-  name: algemene_heffingskorting
+  name: algemene_heffingskorting_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
     formula: '(if (is_aow_leeftijd == true): max((algemene_heffingskorting_max_aow
-      - (if (wet_inkomstenbelasting_box1_inkomen > algemene_heffingskorting_afbouw_start):
-      (min((wet_inkomstenbelasting_box1_inkomen - algemene_heffingskorting_afbouw_start),
+      - (if (wet_inkomstenbelasting_box1_inkomen_in_eurocent > algemene_heffingskorting_afbouw_start):
+      (min((wet_inkomstenbelasting_box1_inkomen_in_eurocent - algemene_heffingskorting_afbouw_start),
       (algemene_heffingskorting_nulpunt - algemene_heffingskorting_afbouw_start))
       * algemene_heffingskorting_afbouw_aow) else: 0)), 0) else: max((algemene_heffingskorting_max
-      - (if (wet_inkomstenbelasting_box1_inkomen > algemene_heffingskorting_afbouw_start):
-      (min((wet_inkomstenbelasting_box1_inkomen - algemene_heffingskorting_afbouw_start),
+      - (if (wet_inkomstenbelasting_box1_inkomen_in_eurocent > algemene_heffingskorting_afbouw_start):
+      (min((wet_inkomstenbelasting_box1_inkomen_in_eurocent - algemene_heffingskorting_afbouw_start),
       (algemene_heffingskorting_nulpunt - algemene_heffingskorting_afbouw_start))
       * algemene_heffingskorting_afbouw) else: 0)), 0))'
 - dtype: Decimal
   kind: derived
-  name: arbeidskorting
+  name: arbeidskorting_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -538,7 +538,7 @@ rules:
       else: 0)), 0))'
 - dtype: Decimal
   kind: derived
-  name: inkomensafhankelijke_combinatiekorting
+  name: inkomensafhankelijke_combinatiekorting_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -550,21 +550,22 @@ rules:
       else: 0)'
 - dtype: Decimal
   kind: derived
-  name: totale_heffingskortingen
+  name: totale_heffingskortingen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: round((algemene_heffingskorting + arbeidskorting + inkomensafhankelijke_combinatiekorting))
+    formula: round((algemene_heffingskorting_in_eurocent + arbeidskorting_in_eurocent
+      + inkomensafhankelijke_combinatiekorting_in_eurocent))
 - dtype: Decimal
   kind: derived
-  name: totale_belastingschuld
+  name: totale_belastingschuld_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: round(max(((box1_belasting + box2_belasting + box3_belasting) - totale_heffingskortingen),
-      0))
+    formula: round(max(((box1_belasting_in_eurocent + box2_belasting_in_eurocent +
+      box3_belasting_in_eurocent) - totale_heffingskortingen_in_eurocent), 0))
 - dtype: Decimal
   kind: derived
   name: buitenlands_inkomen
@@ -575,16 +576,16 @@ rules:
     formula: buitenlands_inkomen
 - dtype: Decimal
   kind: derived
-  name: wet_inkomstenbelasting_inkomen
+  name: wet_inkomstenbelasting_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: (wet_inkomstenbelasting_box1_inkomen + wet_inkomstenbelasting_box2_inkomen
-      + box3_inkomen + buitenlands_inkomen)
+    formula: (wet_inkomstenbelasting_box1_inkomen_in_eurocent + wet_inkomstenbelasting_box2_inkomen_in_eurocent
+      + box3_inkomen_in_eurocent + buitenlands_inkomen)
 - dtype: Decimal
   kind: derived
-  name: wet_inkomstenbelasting_vermogen
+  name: wet_inkomstenbelasting_vermogen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -592,7 +593,7 @@ rules:
     formula: ((spaargeld + beleggingen + onroerend_goed) - schulden)
 - dtype: Decimal
   kind: derived
-  name: partner_box1_inkomen
+  name: partner_box1_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -605,7 +606,7 @@ rules:
       0 else: partner_eigen_woning)) else: 0)'
 - dtype: Decimal
   kind: derived
-  name: partner_box2_inkomen
+  name: partner_box2_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -615,7 +616,7 @@ rules:
       0 else: partner_vervreemdingsvoordelen)) else: 0)'
 - dtype: Decimal
   kind: derived
-  name: partner_box3_inkomen
+  name: partner_box3_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -635,28 +636,28 @@ rules:
     formula: partner_buitenlands_inkomen
 - dtype: Decimal
   kind: derived
-  name: wet_inkomstenbelasting_partner_inkomen
+  name: wet_inkomstenbelasting_partner_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: '(partner_box1_inkomen + partner_box2_inkomen + partner_box3_inkomen
-      + (if (not absent(partner_buitenlands_inkomen)): partner_buitenlands_inkomen
-      else: 0))'
+    formula: '(partner_box1_inkomen_in_eurocent + partner_box2_inkomen_in_eurocent
+      + partner_box3_inkomen_in_eurocent + (if (not absent(partner_buitenlands_inkomen)):
+      partner_buitenlands_inkomen else: 0))'
 - dtype: Decimal
   kind: derived
-  name: gezamenlijk_vermogen
+  name: gezamenlijk_vermogen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: '(if (not absent(partner_bsn)): (wet_inkomstenbelasting_vermogen + (((if
-      absent(partner_spaargeld): 0 else: partner_spaargeld) + (if absent(partner_beleggingen):
+    formula: '(if (not absent(partner_bsn)): (wet_inkomstenbelasting_vermogen_in_eurocent
+      + (((if absent(partner_spaargeld): 0 else: partner_spaargeld) + (if absent(partner_beleggingen):
       0 else: partner_beleggingen) + (if absent(partner_onroerend_goed): 0 else: partner_onroerend_goed))
-      - (if absent(partner_schulden): 0 else: partner_schulden))) else: wet_inkomstenbelasting_vermogen)'
+      - (if absent(partner_schulden): 0 else: partner_schulden))) else: wet_inkomstenbelasting_vermogen_in_eurocent)'
 - dtype: Decimal
   kind: derived
-  name: bezittingen
+  name: bezittingen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -664,7 +665,7 @@ rules:
     formula: (spaargeld + beleggingen + onroerend_goed)
 - dtype: Decimal
   kind: derived
-  name: bedrijfsinkomen
+  name: bedrijfsinkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
@@ -672,13 +673,13 @@ rules:
     formula: (winst_uit_onderneming / 12)
 - dtype: Decimal
   kind: derived
-  name: maandelijks_inkomen
+  name: maandelijks_inkomen_in_eurocent
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 2001-01-01
-    formula: ((wet_inkomstenbelasting_box1_inkomen + wet_inkomstenbelasting_box2_inkomen
-      + box3_inkomen) / 12)
+    formula: ((wet_inkomstenbelasting_box1_inkomen_in_eurocent + wet_inkomstenbelasting_box2_inkomen_in_eurocent
+      + box3_inkomen_in_eurocent) / 12)
 - dtype: Date
   kind: derived
   name: referentiedatum

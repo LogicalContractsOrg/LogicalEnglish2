@@ -234,16 +234,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter",
-      "in_program":"rs_tarief_per_hectoliter",
+      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent",
+      "in_program":"rs_tarief_per_hectoliter_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns",
-      "in_program":"rs_verschuldigde_accijns",
+      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent",
+      "in_program":"rs_verschuldigde_accijns_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -266,32 +266,32 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier",
-      "in_program":"rs_tarief_bier",
+      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_in_eurocent",
+      "in_program":"rs_tarief_bier_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn",
-      "in_program":"rs_tarief_wijn",
+      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn_in_eurocent",
+      "in_program":"rs_tarief_wijn_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussenproduct",
-      "in_program":"rs_tarief_tussenproduct",
+      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussenproduct_in_eurocent",
+      "in_program":"rs_tarief_tussenproduct_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_overige_alcohol",
-      "in_program":"rs_tarief_overige_alcohol",
+      "element":"rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_overige_alcohol_in_eurocent",
+      "in_program":"rs_tarief_overige_alcohol_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -313,55 +313,55 @@
     "tests": [
       {
 	"detail":"",
-	"query":"q_tarief_per_hectoliter",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
 	"result":"pass",
 	"scenario":"Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1"
       },
       {
 	"detail":"",
-	"query":"q_verschuldigde_accijns",
+	"query":"q_verschuldigde_accijns_in_eurocent",
 	"result":"pass",
 	"scenario":"Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1"
       },
       {
 	"detail":"",
-	"query":"q_tarief_per_hectoliter",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
 	"result":"pass",
 	"scenario":"Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2"
       },
       {
 	"detail":"",
-	"query":"q_verschuldigde_accijns",
+	"query":"q_verschuldigde_accijns_in_eurocent",
 	"result":"pass",
 	"scenario":"Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2"
       },
       {
 	"detail":"",
-	"query":"q_tarief_per_hectoliter",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
 	"result":"pass",
 	"scenario":"Zwak_bier_valt_terug_op_het_minimumbedrag"
       },
       {
 	"detail":"",
-	"query":"q_tarief_per_hectoliter",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
 	"result":"pass",
 	"scenario":"Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij"
       },
       {
 	"detail":"",
-	"query":"q_verschuldigde_accijns",
+	"query":"q_verschuldigde_accijns_in_eurocent",
 	"result":"pass",
 	"scenario":"Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij"
       },
       {
 	"detail":"",
-	"query":"q_tarief_per_hectoliter",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
 	"result":"pass",
 	"scenario":"Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter"
       },
       {
 	"detail":"",
-	"query":"q_verschuldigde_accijns",
+	"query":"q_verschuldigde_accijns_in_eurocent",
 	"result":"pass",
 	"scenario":"Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter"
       },
@@ -373,7 +373,7 @@
       },
       {
 	"detail":"",
-	"query":"q_verschuldigde_accijns",
+	"query":"q_verschuldigde_accijns_in_eurocent",
 	"result":"pass",
 	"scenario":"Alcoholvrij_bier_is_geen_accijnsgoed"
       },
@@ -385,13 +385,13 @@
       },
       {
 	"detail":"",
-	"query":"q_tarief_per_hectoliter",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
 	"result":"pass",
 	"scenario":"Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10"
       },
       {
 	"detail":"",
-	"query":"q_tarief_per_hectoliter",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
 	"result":"pass",
 	"scenario":"Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende"
       },

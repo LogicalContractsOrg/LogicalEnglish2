@@ -151,7 +151,7 @@ test(a_law_lowered_for_the_twin_builder, [condition(have_corpus)]) :-
     rr_oracle:corpus_law_file("zvw/werkgeversbijdrage", "2024-06-01", F),
     lower_law(F, 'rr:zvw/werkgeversbijdrage', Module, tests(Cases, 0)),
     get_dict(rules, Module, Rules),
-    member(R, Rules), get_dict(name, R, N), atom_string(N, "zvw_werkgeversbijdrage"), !,
+    member(R, Rules), get_dict(name, R, N), atom_string(N, "zvw_werkgeversbijdrage_in_eurocent"), !,
     R.versions = [V], sub_string(V.formula, _, _, _, "round("),
     length(Cases, 10).
 

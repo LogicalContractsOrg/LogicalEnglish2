@@ -98,60 +98,60 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_max | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting_max |  |
 | rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_min_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting_min_inkomen |  |
 | rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting_percentage |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_box1_inkomen |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_box2_inkomen |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_box1_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_box2_inkomen_in_eurocent |  |
 | rr:wet_inkomstenbelasting#box3_bezittingen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_bezittingen |  |
-| rr:wet_inkomstenbelasting#box3_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_inkomen |  |
-| rr:wet_inkomstenbelasting#belastbaar_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_belastbaar_inkomen |  |
+| rr:wet_inkomstenbelasting#box3_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#belastbaar_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_belastbaar_inkomen_in_eurocent |  |
 | rr:wet_inkomstenbelasting#box1_inkomen_na_aftrek | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_inkomen_na_aftrek |  |
 | rr:wet_inkomstenbelasting#resterende_aftrek_na_box1 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_resterende_aftrek_na_box1 |  |
 | rr:wet_inkomstenbelasting#box3_inkomen_na_aftrek | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_inkomen_na_aftrek |  |
 | rr:wet_inkomstenbelasting#resterende_aftrek_na_box3 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_resterende_aftrek_na_box3 |  |
 | rr:wet_inkomstenbelasting#box2_inkomen_na_aftrek | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box2_inkomen_na_aftrek |  |
 | rr:wet_inkomstenbelasting#is_aow_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_is_aow_leeftijd |  |
-| rr:wet_inkomstenbelasting#box1_belasting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_belasting |  |
-| rr:wet_inkomstenbelasting#box2_belasting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box2_belasting |  |
-| rr:wet_inkomstenbelasting#box3_belasting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_belasting |  |
-| rr:wet_inkomstenbelasting#algemene_heffingskorting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_heffingskorting |  |
-| rr:wet_inkomstenbelasting#arbeidskorting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_arbeidskorting |  |
-| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting |  |
-| rr:wet_inkomstenbelasting#totale_heffingskortingen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_totale_heffingskortingen |  |
-| rr:wet_inkomstenbelasting#totale_belastingschuld | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_totale_belastingschuld |  |
+| rr:wet_inkomstenbelasting#box1_belasting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_belasting_in_eurocent |  |
+| rr:wet_inkomstenbelasting#box2_belasting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box2_belasting_in_eurocent |  |
+| rr:wet_inkomstenbelasting#box3_belasting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_belasting_in_eurocent |  |
+| rr:wet_inkomstenbelasting#algemene_heffingskorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_heffingskorting_in_eurocent |  |
+| rr:wet_inkomstenbelasting#arbeidskorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_arbeidskorting_in_eurocent |  |
+| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting_in_eurocent |  |
+| rr:wet_inkomstenbelasting#totale_heffingskortingen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_totale_heffingskortingen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#totale_belastingschuld_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_totale_belastingschuld_in_eurocent |  |
 | rr:wet_inkomstenbelasting#buitenlands_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_buitenlands_inkomen |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_inkomen |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_vermogen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_vermogen |  |
-| rr:wet_inkomstenbelasting#partner_box1_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_box1_inkomen |  |
-| rr:wet_inkomstenbelasting#partner_box2_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_box2_inkomen |  |
-| rr:wet_inkomstenbelasting#partner_box3_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_box3_inkomen |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_vermogen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_vermogen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#partner_box1_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_box1_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#partner_box2_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_box2_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#partner_box3_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_box3_inkomen_in_eurocent |  |
 | rr:wet_inkomstenbelasting#partner_buitenlands_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_buitenlands_inkomen |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_partner_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_partner_inkomen |  |
-| rr:wet_inkomstenbelasting#gezamenlijk_vermogen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_gezamenlijk_vermogen |  |
-| rr:wet_inkomstenbelasting#bezittingen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bezittingen |  |
-| rr:wet_inkomstenbelasting#bedrijfsinkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bedrijfsinkomen |  |
-| rr:wet_inkomstenbelasting#maandelijks_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_maandelijks_inkomen |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_partner_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_partner_inkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#gezamenlijk_vermogen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_gezamenlijk_vermogen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#bezittingen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bezittingen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#bedrijfsinkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bedrijfsinkomen_in_eurocent |  |
+| rr:wet_inkomstenbelasting#maandelijks_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_maandelijks_inkomen_in_eurocent |  |
 | rr:wet_inkomstenbelasting#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
-| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_belastbaar_inkomen | pass |  |
-| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_box3_inkomen | pass |  |
-| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_totale_belastingschuld | pass |  |
-| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_wet_inkomstenbelasting_box1_inkomen | pass |  |
-| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_wet_inkomstenbelasting_box2_inkomen | pass |  |
-| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_box3_inkomen | pass |  |
-| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_totale_belastingschuld | pass |  |
-| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_wet_inkomstenbelasting_box1_inkomen | pass |  |
-| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_wet_inkomstenbelasting_box2_inkomen | pass |  |
-| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_box3_inkomen | pass |  |
-| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_totale_belastingschuld | pass |  |
-| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_totale_heffingskortingen | pass |  |
-| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_wet_inkomstenbelasting_box1_inkomen | pass |  |
-| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_wet_inkomstenbelasting_box2_inkomen | pass |  |
-| Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_box3_inkomen | pass |  |
-| Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_partner_box3_inkomen | pass |  |
-| Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_wet_inkomstenbelasting_partner_inkomen | pass |  |
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_belastbaar_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_box3_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_totale_belastingschuld_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_wet_inkomstenbelasting_box1_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_wet_inkomstenbelasting_box2_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_box3_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_totale_belastingschuld_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_wet_inkomstenbelasting_box1_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_wet_inkomstenbelasting_box2_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_box3_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_totale_belastingschuld_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_totale_heffingskortingen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_wet_inkomstenbelasting_box1_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_wet_inkomstenbelasting_box2_inkomen_in_eurocent | pass |  |
+| Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_box3_inkomen_in_eurocent | pass |  |
+| Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_partner_box3_inkomen_in_eurocent | pass |  |
+| Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_wet_inkomstenbelasting_partner_inkomen_in_eurocent | pass |  |
 
 
 ## Coverage of the law's feature files

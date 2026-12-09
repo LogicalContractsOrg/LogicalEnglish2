@@ -85,8 +85,8 @@ the templates are:
     the max aanvullende beurs mbo is *a number*.
     the max aanvullende beurs wo is *a number*.
     the verhoging drempel per kind is *a number*.
-    the studiefinanciering is *a number*.
-    the partner studiefinanciering is *a number*.
+    the studiefinanciering in eurocent is *a number*.
+    the partner studiefinanciering in eurocent is *a number*.
     the case is student.
     the rule ontvangt studiefinanciering holds.
     the referentiedatum is *a date*.
@@ -177,8 +177,8 @@ the verhoging drempel per kind is a number N if
     and 2024-01-01 <= D
     and N = 350000.
 
-rule studiefinanciering with provenance "Wet studiefinanciering 2000, article 3.1":
-the studiefinanciering is a number N if
+rule studiefinanciering_in_eurocent with provenance "Wet studiefinanciering 2000, article 3.1":
+the studiefinanciering in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the onderwijstype is a text
@@ -207,7 +207,7 @@ the studiefinanciering is a number N if
             and the sixth text is equal to "MBO"
             and the basisbeurs mbo thuis is a number M
             otherwise a number M = 0
-        and the wet inkomstenbelasting inkomen is a number K
+        and the wet inkomstenbelasting inkomen in eurocent is a number K
             and the inkomen grens geen beurs is a number P
             and K + K < P
             and the onderwijstype is a text Q
@@ -220,7 +220,7 @@ the studiefinanciering is a number N if
                 and U is equal to "MBO"
                 and the max aanvullende beurs mbo is a number R
                 otherwise a number R = 0
-            and the wet inkomstenbelasting inkomen is a number V
+            and the wet inkomstenbelasting inkomen in eurocent is a number V
             and the inkomensdrempel basis is a number W
             and the aantal studerend gezin is a number X
             and the verhoging drempel per kind is a number Y
@@ -230,8 +230,8 @@ the studiefinanciering is a number N if
         and N = M + B
         otherwise N = 0.
 
-rule partner_studiefinanciering with provenance "Wet studiefinanciering 2000, article 3.1":
-the partner studiefinanciering is a number N if
+rule partner_studiefinanciering_in_eurocent with provenance "Wet studiefinanciering 2000, article 3.1":
+the partner studiefinanciering in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the partner onderwijstype is a text
@@ -305,7 +305,7 @@ rule ontvangt_studiefinanciering with provenance "Wet studiefinanciering 2000, a
 the rule ontvangt studiefinanciering holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the studiefinanciering is a number N
+    and the studiefinanciering in eurocent is a number N
     and N > 0.
 
 rule referentiedatum with provenance "wet_studiefinanciering, what it passes to a law it reads":

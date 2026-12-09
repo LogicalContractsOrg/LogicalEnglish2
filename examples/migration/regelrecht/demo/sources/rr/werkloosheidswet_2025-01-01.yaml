@@ -236,7 +236,7 @@ rules:
     formula: werkloosheidswet_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
-  name: ww_dagloon
+  name: ww_dagloon_in_eurocent
   source: Werkloosheidswet, article 1b
   source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk1_Artikel1b
   versions:
@@ -244,12 +244,12 @@ rules:
     formula: min((jaarloon / werkdagen_per_jaar), maximum_dagloon)
 - dtype: Decimal
   kind: derived
-  name: ww_uitkering_per_maand
+  name: ww_uitkering_per_maand_in_eurocent
   source: Werkloosheidswet, article 47
   source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk2_Paragraaf5_Artikel47
   versions:
   - effective_from: 2025-01-01
-    formula: round(((ww_dagloon * percentage_eerste_2_maanden) * werkdagen_per_maand))
+    formula: round(((ww_dagloon_in_eurocent * percentage_eerste_2_maanden) * werkdagen_per_maand))
 - dtype: Decimal
   kind: derived
   name: ww_duur_maanden

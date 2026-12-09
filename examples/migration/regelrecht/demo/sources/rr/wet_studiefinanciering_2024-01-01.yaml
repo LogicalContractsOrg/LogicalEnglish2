@@ -168,7 +168,7 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_inkomen
+  name: wet_inkomstenbelasting_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
@@ -275,7 +275,7 @@ rules:
     the translation does not write
   dtype: Decimal
   kind: derived
-  name: studiefinanciering
+  name: studiefinanciering_in_eurocent
   source: Wet studiefinanciering 2000, article 3.1
   source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk3_Paragraaf3.1_Artikel3.1
   versions:
@@ -284,16 +284,16 @@ rules:
       == "UIT"): basisbeurs_wo_uit else: basisbeurs_wo_thuis) elif (onderwijstype
       == "HBO"): (if (woonsituatie == "UIT"): basisbeurs_hbo_uit else: basisbeurs_hbo_thuis)
       elif (onderwijstype == "MBO"): (if (woonsituatie == "UIT"): basisbeurs_mbo_uit
-      else: basisbeurs_mbo_thuis) else: 0) + (if ((wet_inkomstenbelasting_inkomen
-      + wet_inkomstenbelasting_inkomen) < inkomen_grens_geen_beurs): ((if (onderwijstype
-      == "WO"): max_aanvullende_beurs_wo elif (onderwijstype == "HBO"): max_aanvullende_beurs_hbo
-      elif (onderwijstype == "MBO"): max_aanvullende_beurs_mbo else: 0) * (1 - (((wet_inkomstenbelasting_inkomen
-      + wet_inkomstenbelasting_inkomen) - inkomensdrempel_basis - (aantal_studerend_gezin
-      * verhoging_drempel_per_kind)) / (inkomen_grens_geen_beurs - inkomensdrempel_basis))))
-      else: 0)) else: 0)'
+      else: basisbeurs_mbo_thuis) else: 0) + (if ((wet_inkomstenbelasting_inkomen_in_eurocent
+      + wet_inkomstenbelasting_inkomen_in_eurocent) < inkomen_grens_geen_beurs): ((if
+      (onderwijstype == "WO"): max_aanvullende_beurs_wo elif (onderwijstype == "HBO"):
+      max_aanvullende_beurs_hbo elif (onderwijstype == "MBO"): max_aanvullende_beurs_mbo
+      else: 0) * (1 - (((wet_inkomstenbelasting_inkomen_in_eurocent + wet_inkomstenbelasting_inkomen_in_eurocent)
+      - inkomensdrempel_basis - (aantal_studerend_gezin * verhoging_drempel_per_kind))
+      / (inkomen_grens_geen_beurs - inkomensdrempel_basis)))) else: 0)) else: 0)'
 - dtype: Decimal
   kind: derived
-  name: partner_studiefinanciering
+  name: partner_studiefinanciering_in_eurocent
   source: Wet studiefinanciering 2000, article 3.1
   source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk3_Paragraaf3.1_Artikel3.1
   versions:
@@ -329,7 +329,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk2_Artikel2.2
   versions:
   - effective_from: 2024-01-01
-    formula: (studiefinanciering > 0)
+    formula: (studiefinanciering_in_eurocent > 0)
 - dtype: Date
   kind: derived
   name: referentiedatum

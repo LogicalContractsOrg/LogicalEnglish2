@@ -15,7 +15,7 @@
   name: Gepensioneerde met beschikbare premieregeling
   output:
     rr:pensioenwet#is_gepensioneerd: true
-    rr:pensioenwet#pensioen_uitkering_maandelijks: 125000
+    rr:pensioenwet#pensioen_uitkering_maandelijks_in_eurocent: 125000
     rr:pensioenwet#pensioenwet_voldoet_aan_voorwaarden: true
   period:
     start: 2026-07-01
@@ -36,7 +36,7 @@
   name: Gepensioneerde met middelloonregeling
   output:
     rr:pensioenwet#is_gepensioneerd: true
-    rr:pensioenwet#pensioen_uitkering_maandelijks: 191406
+    rr:pensioenwet#pensioen_uitkering_maandelijks_in_eurocent: 191406
     rr:pensioenwet#pensioenwet_voldoet_aan_voorwaarden: true
   period:
     start: 2026-07-01
@@ -57,7 +57,7 @@
   name: Gepensioneerde met eindloonregeling
   output:
     rr:pensioenwet#is_gepensioneerd: true
-    rr:pensioenwet#pensioen_uitkering_maandelijks: 292250
+    rr:pensioenwet#pensioen_uitkering_maandelijks_in_eurocent: 292250
     rr:pensioenwet#pensioenwet_voldoet_aan_voorwaarden: true
   period:
     start: 2026-07-01
@@ -115,7 +115,7 @@
     rr:pensioenwet#input.type_regeling: beschikbare_premie
   name: Vervroegd pensioen bij lagere pensioenleeftijd
   output:
-    rr:pensioenwet#pensioen_uitkering_maandelijks: 83333
+    rr:pensioenwet#pensioen_uitkering_maandelijks_in_eurocent: 83333
     rr:pensioenwet#pensioenwet_pensioenleeftijd: 65
     rr:pensioenwet#pensioenwet_voldoet_aan_voorwaarden: true
   period:

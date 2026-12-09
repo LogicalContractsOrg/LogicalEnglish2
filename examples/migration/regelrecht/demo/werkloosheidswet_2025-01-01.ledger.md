@@ -77,8 +77,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:werkloosheidswet#werkdagen_per_maand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_werkdagen_per_maand |  |
 | rr:werkloosheidswet#werkloosheidswet_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_werkloosheidswet_voldoet_aan_voorwaarden |  |
 | rr:werkloosheidswet#heeft_recht_op_ww | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_heeft_recht_op_ww |  |
-| rr:werkloosheidswet#ww_dagloon | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_ww_dagloon |  |
-| rr:werkloosheidswet#ww_uitkering_per_maand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_ww_uitkering_per_maand |  |
+| rr:werkloosheidswet#ww_dagloon_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_ww_dagloon_in_eurocent |  |
+| rr:werkloosheidswet#ww_uitkering_per_maand_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_ww_uitkering_per_maand_in_eurocent |  |
 | rr:werkloosheidswet#ww_duur_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_ww_duur_maanden |  |
 | rr:werkloosheidswet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 
@@ -88,13 +88,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|
 | Werknemer_met_voldoende_arbeidsverleden_krijgt_WW | q_heeft_recht_op_ww | pass |  |
 | Werknemer_met_voldoende_arbeidsverleden_krijgt_WW | q_ww_duur_maanden | pass |  |
-| Werknemer_met_voldoende_arbeidsverleden_krijgt_WW | q_ww_uitkering_per_maand | pass |  |
+| Werknemer_met_voldoende_arbeidsverleden_krijgt_WW | q_ww_uitkering_per_maand_in_eurocent | pass |  |
 | Werknemer_met_te_weinig_arbeidsverleden_krijgt_geen_WW | q_heeft_recht_op_ww | pass |  |
 | Werknemer_boven_AOW_leeftijd_krijgt_geen_WW | q_heeft_recht_op_ww | pass |  |
 | Werknemer_met_ziektewet_krijgt_geen_WW | q_heeft_recht_op_ww | pass |  |
 | Maximale_WW_uitkering_bij_hoog_inkomen | q_heeft_recht_op_ww | pass |  |
 | Maximale_WW_uitkering_bij_hoog_inkomen | q_ww_duur_maanden | pass |  |
-| Maximale_WW_uitkering_bij_hoog_inkomen | q_ww_uitkering_per_maand | pass |  |
+| Maximale_WW_uitkering_bij_hoog_inkomen | q_ww_uitkering_per_maand_in_eurocent | pass |  |
 | Deeltijd_werkloosheid__minimaal_5_uur_minder_ | q_heeft_recht_op_ww | pass |  |
 | Deeltijd_werkloosheid__minimaal_5_uur_minder_ | q_ww_duur_maanden | pass |  |
 

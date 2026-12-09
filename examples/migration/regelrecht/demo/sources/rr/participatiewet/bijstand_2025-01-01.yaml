@@ -30,13 +30,13 @@ rules:
   name: algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd
 - dtype: Decimal
   kind: input
-  name: bedrijfsinkomen
+  name: bedrijfsinkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: beleggingen
 - dtype: Decimal
   kind: input
-  name: bezittingen
+  name: bezittingen_in_eurocent
 - dtype: Text
   kind: input
   name: bsn
@@ -93,7 +93,7 @@ rules:
   name: loon_uit_dienstbetrekking
 - dtype: Decimal
   kind: input
-  name: maandelijks_inkomen
+  name: maandelijks_inkomen_in_eurocent
 - dtype: Text
   kind: input
   name: nationaliteit
@@ -227,7 +227,7 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_inkomen
+  name: wet_inkomstenbelasting_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
@@ -322,11 +322,12 @@ rules:
       == "FAMILY_REUNIFICATION") or (verblijfsvergunning_type == aanvullend_gelijkgestelde_verblijfsvergunning))
       and (not absent(verblijfsadres)) and ((is_student == false) or (ontvangt_studiefinanciering
       == false)) and (is_gedetineerd == false) and (if (wet_brp_heeft_partner == true):
-      ((bezittingen + (if absent(partner_bezittingen): 0 else: partner_bezittingen))
-      < participatiewet_bijstand_vermogensgrens_partner) else: (bezittingen < participatiewet_bijstand_vermogensgrens_alleenstaand))
-      and (if (wet_brp_heeft_partner == true): ((maandelijks_inkomen + bedrijfsinkomen
-      + (if absent(partner_inkomen): 0 else: partner_inkomen)) < basisbedrag_partners_21_plus)
-      else: ((maandelijks_inkomen + bedrijfsinkomen) < basisbedrag_alleenstaand_21_plus)))'
+      ((bezittingen_in_eurocent + (if absent(partner_bezittingen): 0 else: partner_bezittingen))
+      < participatiewet_bijstand_vermogensgrens_partner) else: (bezittingen_in_eurocent
+      < participatiewet_bijstand_vermogensgrens_alleenstaand)) and (if (wet_brp_heeft_partner
+      == true): ((maandelijks_inkomen_in_eurocent + bedrijfsinkomen_in_eurocent +
+      (if absent(partner_inkomen): 0 else: partner_inkomen)) < basisbedrag_partners_21_plus)
+      else: ((maandelijks_inkomen_in_eurocent + bedrijfsinkomen_in_eurocent) < basisbedrag_alleenstaand_21_plus)))'
 - dtype: Judgment
   kind: derived
   name: participatiewet_bijstand_is_gerechtigd
@@ -337,7 +338,7 @@ rules:
     formula: !!str true
 - dtype: Decimal
   kind: derived
-  name: participatiewet_bijstand_basisbedrag
+  name: participatiewet_bijstand_basisbedrag_in_eurocent
   source: Participatiewet, article 20
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk3_Paragraaf3.1_Artikel20
   versions:

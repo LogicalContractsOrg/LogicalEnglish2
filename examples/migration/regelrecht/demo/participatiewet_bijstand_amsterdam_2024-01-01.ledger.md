@@ -32,9 +32,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
 | rr:participatiewet/bijstand/amsterdam#arbeidsvermogen_arbeidsvermogen | input | encoded | input -> a fact the scenario states | rs_arbeidsvermogen_arbeidsvermogen |  |
 | rr:participatiewet/bijstand/amsterdam#arbeidsvermogen_re_integratie_traject | input | encoded | input -> a fact the scenario states | rs_arbeidsvermogen_re_integratie_traject |  |
-| rr:participatiewet/bijstand/amsterdam#bedrijfsinkomen | input | encoded | input -> a fact the scenario states | rs_bedrijfsinkomen |  |
+| rr:participatiewet/bijstand/amsterdam#bedrijfsinkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_bedrijfsinkomen_in_eurocent |  |
 | rr:participatiewet/bijstand/amsterdam#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
-| rr:participatiewet/bijstand/amsterdam#bezittingen | input | encoded | input -> a fact the scenario states | rs_bezittingen |  |
+| rr:participatiewet/bijstand/amsterdam#bezittingen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_bezittingen_in_eurocent |  |
 | rr:participatiewet/bijstand/amsterdam#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:participatiewet/bijstand/amsterdam#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:participatiewet/bijstand/amsterdam#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
@@ -59,12 +59,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
 | rr:participatiewet/bijstand/amsterdam#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
 | rr:participatiewet/bijstand/amsterdam#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
-| rr:participatiewet/bijstand/amsterdam#maandelijks_inkomen | input | encoded | input -> a fact the scenario states | rs_maandelijks_inkomen |  |
+| rr:participatiewet/bijstand/amsterdam#maandelijks_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_maandelijks_inkomen_in_eurocent |  |
 | rr:participatiewet/bijstand/amsterdam#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:participatiewet/bijstand/amsterdam#onderwijstype | input | encoded | input -> a fact the scenario states | rs_onderwijstype |  |
 | rr:participatiewet/bijstand/amsterdam#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
 | rr:participatiewet/bijstand/amsterdam#ontvangt_studiefinanciering | input | approximated | input -> a fact the scenario states | rs_ontvangt_studiefinanciering | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
-| rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_basisbedrag | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_basisbedrag |  |
+| rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_basisbedrag_in_eurocent | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_basisbedrag_in_eurocent |  |
 | rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_is_gerechtigd | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_is_gerechtigd |  |
 | rr:participatiewet/bijstand/amsterdam#partner_aantal_studerend_gezin | input | encoded | input -> a fact the scenario states | rs_partner_aantal_studerend_gezin |  |
 | rr:participatiewet/bijstand/amsterdam#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
@@ -108,7 +108,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
 | rr:participatiewet/bijstand/amsterdam#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:participatiewet/bijstand/amsterdam#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:participatiewet/bijstand/amsterdam#wet_inkomstenbelasting_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen |  |
+| rr:participatiewet/bijstand/amsterdam#wet_inkomstenbelasting_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
 | rr:participatiewet/bijstand/amsterdam#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
 | rr:participatiewet/bijstand/amsterdam#woonsituatie | input | encoded | input -> a fact the scenario states | rs_woonsituatie |  |
 | rr:participatiewet/bijstand/amsterdam#jeugd_max_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_jeugd_max_leeftijd |  |
@@ -119,9 +119,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#zzp_inkomen_vrijlating_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zzp_inkomen_vrijlating_percentage |  |
 | rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden |  |
 | rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_amsterdam_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_amsterdam_is_gerechtigd |  |
-| rr:participatiewet/bijstand/amsterdam#uitkeringsbedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_uitkeringsbedrag |  |
-| rr:participatiewet/bijstand/amsterdam#woonkostentoeslag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_woonkostentoeslag |  |
-| rr:participatiewet/bijstand/amsterdam#startkapitaal | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_startkapitaal |  |
+| rr:participatiewet/bijstand/amsterdam#uitkeringsbedrag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_uitkeringsbedrag_in_eurocent |  |
+| rr:participatiewet/bijstand/amsterdam#woonkostentoeslag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_woonkostentoeslag_in_eurocent |  |
+| rr:participatiewet/bijstand/amsterdam#startkapitaal_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_startkapitaal_in_eurocent |  |
 | rr:participatiewet/bijstand/amsterdam#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 
 ## Source tests
@@ -129,15 +129,15 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source test | Query | Result | Detail |
 |---|---|---|---|
 | Standaard_bijstandsuitkering_voor_alleenstaande | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
-| Standaard_bijstandsuitkering_voor_alleenstaande | q_uitkeringsbedrag | pass |  |
+| Standaard_bijstandsuitkering_voor_alleenstaande | q_uitkeringsbedrag_in_eurocent | pass |  |
 | Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
-| Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_uitkeringsbedrag | pass |  |
-| Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_woonkostentoeslag | pass |  |
+| Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_uitkeringsbedrag_in_eurocent | pass |  |
+| Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag | q_woonkostentoeslag_in_eurocent | pass |  |
 | ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
-| ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal | q_startkapitaal | pass |  |
-| ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal | q_uitkeringsbedrag | pass |  |
+| ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal | q_startkapitaal_in_eurocent | pass |  |
+| ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal | q_uitkeringsbedrag_in_eurocent | pass |  |
 | Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
-| Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting | q_uitkeringsbedrag | pass |  |
+| Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting | q_uitkeringsbedrag_in_eurocent | pass |  |
 | ZZP_er_met_voldoende_inkomen_krijgt_geen_bijstand | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
 
 

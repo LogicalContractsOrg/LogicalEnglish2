@@ -160,7 +160,7 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_partner_inkomen
+  name: wet_inkomstenbelasting_partner_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
@@ -238,7 +238,7 @@ rules:
     formula: algemene_ouderdomswet_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
-  name: algemene_ouderdomswet_basisbedrag
+  name: algemene_ouderdomswet_basisbedrag_in_eurocent
   source: Algemene Ouderdomswet, article 9
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel9
   versions:
@@ -259,16 +259,17 @@ rules:
     which the translation does not write
   dtype: Decimal
   kind: derived
-  name: pensioenbedrag
+  name: pensioenbedrag_in_eurocent
   source: Algemene Ouderdomswet, article 9
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel9
   versions:
   - effective_from: 2024-01-01
-    formula: 'round((algemene_ouderdomswet_basisbedrag * opbouwpercentage * (if (wet_brp_heeft_partner
-      == true): (1 + (if ((partner_leeftijd < partner_pensioenleeftijd) and (wet_inkomstenbelasting_partner_inkomen
-      < inkomensgrens_partner)): min((partner_toeslag_maximum / basisbedrag_gedeeld),
-      ((inkomensgrens_partner - wet_inkomstenbelasting_partner_inkomen) / kortingsdeler))
-      else: 0)) else: 1)))'
+    formula: 'round((algemene_ouderdomswet_basisbedrag_in_eurocent * opbouwpercentage
+      * (if (wet_brp_heeft_partner == true): (1 + (if ((partner_leeftijd < partner_pensioenleeftijd)
+      and (wet_inkomstenbelasting_partner_inkomen_in_eurocent < inkomensgrens_partner)):
+      min((partner_toeslag_maximum / basisbedrag_gedeeld), ((inkomensgrens_partner
+      - wet_inkomstenbelasting_partner_inkomen_in_eurocent) / kortingsdeler)) else:
+      0)) else: 1)))'
 - dtype: Date
   kind: derived
   name: referentiedatum

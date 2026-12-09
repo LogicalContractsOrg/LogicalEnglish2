@@ -95,9 +95,11 @@ review"`). For the agent who picks this up, per recommendation:
    adds these up into this table instead of by hand.
 9. **Rounding (done for precision).** `ROUND`, `CEIL` and `FLOOR` keep their
    precision (the excise twin now floors to one decimal, the
-   huurtoeslag twin to whole euros). **Left:** units (eurocent amounts written
-   as euros, or named), record fields typed from the declaration, list
-   outputs typed as lists; a fixture run on RegelRecht's engine.
+   huurtoeslag twin to whole euros). An output whose `type_spec` unit is
+   eurocent says so in its name (*the hoogte toeslag in eurocent is …*).
+   **Left:** units of inputs (an input's name is shared by the laws that
+   read it), record fields typed from the declaration, list outputs typed as
+   lists; a fixture run on RegelRecht's engine.
 10. **Two corpora (done).** A law reads and is versioned within its corpus;
     demo twins in `examples/migration/regelrecht/demo/` (72 `example_alias`
     rows for the old names); each header names corpus, commit, path and

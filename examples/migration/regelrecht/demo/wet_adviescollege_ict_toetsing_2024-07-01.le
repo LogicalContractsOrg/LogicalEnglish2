@@ -20,7 +20,7 @@ the templates are:
     the totale kosten is *a number*; scenario element.
     the kosten drempel is *a number*.
     the rule adviesplicht holds.
-    the project kosten is *a number*.
+    the project kosten in eurocent is *a number*.
 
 the knowledge base rr_wet_adviescollege_ict_toetsing includes:
 
@@ -50,8 +50,8 @@ the rule adviesplicht holds if
     and the project type is a second text
     and the second text is not equal to "WAPENSYSTEEM".
 
-rule project_kosten with provenance "Wet Adviescollege ICT-toetsing, article 1":
-the project kosten is a number if
+rule project_kosten_in_eurocent with provenance "Wet Adviescollege ICT-toetsing, article 1":
+the project kosten in eurocent is a number if
     the calculation date is a date D
     and 2024-07-01 <= D
     and the totale kosten is the number.
@@ -62,7 +62,7 @@ scenario ICT_project_ministerie_van__10_miljoen_valt_onder_adviesplicht is, as s
     the project type is "REGULIER".
     the totale kosten is 1000000000.
     q_adviesplicht expects answers ["the rule adviesplicht holds"].
-    q_project_kosten expects answers ["the project kosten is 1000000000"].
+    q_project_kosten_in_eurocent expects answers ["the project kosten in eurocent is 1000000000"].
 
 scenario ICT_project_ZBO_van__6_miljoen_valt_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 2:
     the calculation date is 2024-10-01.
@@ -70,7 +70,7 @@ scenario ICT_project_ZBO_van__6_miljoen_valt_onder_adviesplicht is, as stated in
     the project type is "REGULIER".
     the totale kosten is 600000000.
     q_adviesplicht expects answers ["the rule adviesplicht holds"].
-    q_project_kosten expects answers ["the project kosten is 600000000"].
+    q_project_kosten_in_eurocent expects answers ["the project kosten in eurocent is 600000000"].
 
 scenario ICT_project_politie_van__5_miljoen_valt_precies_op_drempel is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 3:
     the calculation date is 2024-10-01.
@@ -78,7 +78,7 @@ scenario ICT_project_politie_van__5_miljoen_valt_precies_op_drempel is, as state
     the project type is "REGULIER".
     the totale kosten is 500000000.
     q_adviesplicht expects answers ["the rule adviesplicht holds"].
-    q_project_kosten expects answers ["the project kosten is 500000000"].
+    q_project_kosten_in_eurocent expects answers ["the project kosten in eurocent is 500000000"].
 
 scenario ICT_project_ministerie_van__4_miljoen_valt_niet_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 4:
     the calculation date is 2024-10-01.
@@ -86,7 +86,7 @@ scenario ICT_project_ministerie_van__4_miljoen_valt_niet_onder_adviesplicht is, 
     the project type is "REGULIER".
     the totale kosten is 400000000.
     q_adviesplicht expects answers [].
-    q_project_kosten expects answers ["the project kosten is 400000000"].
+    q_project_kosten_in_eurocent expects answers ["the project kosten in eurocent is 400000000"].
 
 scenario Wapensysteem_defensie_van__20_miljoen_valt_niet_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 5:
     the calculation date is 2024-10-01.
@@ -94,7 +94,7 @@ scenario Wapensysteem_defensie_van__20_miljoen_valt_niet_onder_adviesplicht is, 
     the project type is "WAPENSYSTEEM".
     the totale kosten is 2000000000.
     q_adviesplicht expects answers [].
-    q_project_kosten expects answers ["the project kosten is 2000000000"].
+    q_project_kosten_in_eurocent expects answers ["the project kosten in eurocent is 2000000000"].
 
 scenario ICT_project_rechterlijke_macht_van__8_miljoen_valt_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 6:
     the calculation date is 2024-10-01.
@@ -102,7 +102,7 @@ scenario ICT_project_rechterlijke_macht_van__8_miljoen_valt_onder_adviesplicht i
     the project type is "REGULIER".
     the totale kosten is 800000000.
     q_adviesplicht expects answers ["the rule adviesplicht holds"].
-    q_project_kosten expects answers ["the project kosten is 800000000"].
+    q_project_kosten_in_eurocent expects answers ["the project kosten in eurocent is 800000000"].
 
 scenario ICT_project_gemeente_van__10_miljoen_valt_niet_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 7:
     the calculation date is 2024-10-01.
@@ -110,7 +110,7 @@ scenario ICT_project_gemeente_van__10_miljoen_valt_niet_onder_adviesplicht is, a
     the project type is "REGULIER".
     the totale kosten is 1000000000.
     q_adviesplicht expects answers [].
-    q_project_kosten expects answers ["the project kosten is 1000000000"].
+    q_project_kosten_in_eurocent expects answers ["the project kosten in eurocent is 1000000000"].
 
 scenario Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 8:
     the calculation date is 2024-10-01.
@@ -118,11 +118,11 @@ scenario Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht is, as 
     the project type is "REGULIER".
     the totale kosten is 5000000000.
     q_adviesplicht expects answers ["the rule adviesplicht holds"].
-    q_project_kosten expects answers ["the project kosten is 5000000000"].
+    q_project_kosten_in_eurocent expects answers ["the project kosten in eurocent is 5000000000"].
 
 query q_adviesplicht is:
     the rule adviesplicht holds.
 
-query q_project_kosten is:
-    the project kosten is which number.
+query q_project_kosten_in_eurocent is:
+    the project kosten in eurocent is which number.
 

@@ -73,7 +73,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_nabestaandenwet#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
 | rr:algemene_nabestaandenwet#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:algemene_nabestaandenwet#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:algemene_nabestaandenwet#wet_inkomstenbelasting_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen |  |
+| rr:algemene_nabestaandenwet#wet_inkomstenbelasting_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
 | rr:algemene_nabestaandenwet#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
 | rr:algemene_nabestaandenwet#ao_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_ao_drempel |  |
 | rr:algemene_nabestaandenwet#bruto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bruto_uitkering |  |
@@ -83,8 +83,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_nabestaandenwet#algemene_nabestaandenwet_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | rs_algemene_nabestaandenwet_voldoet_aan_voorwaarden | it reads residue (heeft_kind_onder_18), which the translation does not write |
 | rr:algemene_nabestaandenwet#algemene_nabestaandenwet_is_gerechtigd | derived | approximated | derived judgment -> a rule concluding a sentence | rs_algemene_nabestaandenwet_is_gerechtigd | it reads residue (heeft_kind_onder_18), which the translation does not write |
 | rr:algemene_nabestaandenwet#bruto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bruto_uitkering |  |
-| rr:algemene_nabestaandenwet#inkomenskorting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomenskorting |  |
-| rr:algemene_nabestaandenwet#netto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_netto_uitkering |  |
+| rr:algemene_nabestaandenwet#inkomenskorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomenskorting_in_eurocent |  |
+| rr:algemene_nabestaandenwet#netto_uitkering_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_netto_uitkering_in_eurocent |  |
 | rr:algemene_nabestaandenwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | article 14: "ongehuwd" en "niet tot het huishouden van een ander behoort" als eisen aan het kind (art. 14 lid 1 onder a) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De Wet BRP levert per kind alleen kind_bsn en geboortedatum (zie bindings.yaml "kinderen_gegevens"); er is geen bronveld voor de burgerlijke staat van een kind, en geen bronveld voor de vraag of een kind tot het huishouden van een ander (dan de nabestaande) behoort. De leeftijdstoets (AGE < 18) is wel gemodelleerd (output heeft_kind_onder_18). |
 
@@ -96,11 +96,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
-| Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_inkomenskorting | pass |  |
-| Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_netto_uitkering | pass |  |
-| Nabestaande_met_arbeidsongeschiktheid_45__of_meer | q_netto_uitkering | pass |  |
-| Nabestaande_met_inkomen_boven_vrijlating | q_inkomenskorting | pass |  |
-| Nabestaande_met_inkomen_boven_vrijlating | q_netto_uitkering | pass |  |
+| Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_inkomenskorting_in_eurocent | pass |  |
+| Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_netto_uitkering_in_eurocent | pass |  |
+| Nabestaande_met_arbeidsongeschiktheid_45__of_meer | q_netto_uitkering_in_eurocent | pass |  |
+| Nabestaande_met_inkomen_boven_vrijlating | q_inkomenskorting_in_eurocent | pass |  |
+| Nabestaande_met_inkomen_boven_vrijlating | q_netto_uitkering_in_eurocent | pass |  |
 
 
 ## Coverage of the law's feature files

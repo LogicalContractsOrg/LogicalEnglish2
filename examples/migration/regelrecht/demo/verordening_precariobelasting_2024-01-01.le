@@ -31,9 +31,9 @@ the templates are:
     the vrijstellingsdrempel m2 is *a number*.
     the rule verordening precariobelasting voldoet aan voorwaarden holds.
     the case is belastingplichtig.
-    the tarief per m2 is *a number*.
+    the tarief per m2 in eurocent is *a number*.
     the heffingsmaatstaf m2 is *a number*.
-    the belasting per jaar is *a number*.
+    the belasting per jaar in eurocent is *a number*.
 
 the knowledge base rr_verordening_precariobelasting includes:
 
@@ -75,8 +75,8 @@ the case is belastingplichtig if
     and 2024-01-01 <= D
     and the rule verordening precariobelasting voldoet aan voorwaarden holds.
 
-rule tarief_per_m2 with provenance "Verordening precario- en reclamebelasting Rotterdam 2024, article 5":
-the tarief per m2 is a number if
+rule tarief_per_m2_in_eurocent with provenance "Verordening precario- en reclamebelasting Rotterdam 2024, article 5":
+the tarief per m2 in eurocent is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the precario tarief per m2 is the number.
@@ -90,8 +90,8 @@ the heffingsmaatstaf m2 is a number N if
     and a number P = M - K
     and the maximum of P and 0 is N.
 
-rule belasting_per_jaar with provenance "Verordening precariobelasting Rotterdam 2024, article 5":
-the belasting per jaar is a number N if
+rule belasting_per_jaar_in_eurocent with provenance "Verordening precariobelasting Rotterdam 2024, article 5":
+the belasting per jaar in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the heffingsmaatstaf m2 is a number M
@@ -108,10 +108,10 @@ scenario Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ is, as st
     the organisatie gegevens status is "Actief".
     the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
     the vergunde oppervlakte is 80.
-    q_belasting_per_jaar expects answers ["the belasting per jaar is 108300"].
+    q_belasting_per_jaar_in_eurocent expects answers ["the belasting per jaar in eurocent is 108300"].
     q_heffingsmaatstaf_m2 expects answers ["the heffingsmaatstaf m2 is 30"].
     q_is_belastingplichtig expects answers ["the case is belastingplichtig"].
-    q_tarief_per_m2 expects answers ["the tarief per m2 is 3610"].
+    q_tarief_per_m2_in_eurocent expects answers ["the tarief per m2 in eurocent is 3610"].
     q_verordening_precariobelasting_voldoet_aan_voorwaarden expects answers ["the rule verordening precariobelasting voldoet aan voorwaarden holds"].
 
 scenario Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_ is, as stated in "sources/rr/verordening_precariobelasting.test.yaml" at case 2:
@@ -124,7 +124,7 @@ scenario Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_ is, 
     the organisatie gegevens status is "Actief".
     the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
     the vergunde oppervlakte is 50.
-    q_belasting_per_jaar expects answers ["the belasting per jaar is 0"].
+    q_belasting_per_jaar_in_eurocent expects answers ["the belasting per jaar in eurocent is 0"].
     q_heffingsmaatstaf_m2 expects answers ["the heffingsmaatstaf m2 is 0"].
     q_is_belastingplichtig expects answers ["the case is belastingplichtig"].
     q_verordening_precariobelasting_voldoet_aan_voorwaarden expects answers ["the rule verordening precariobelasting voldoet aan voorwaarden holds"].
@@ -139,7 +139,7 @@ scenario Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_ is,
     the organisatie gegevens status is "Actief".
     the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
     the vergunde oppervlakte is 20.
-    q_belasting_per_jaar expects answers ["the belasting per jaar is 0"].
+    q_belasting_per_jaar_in_eurocent expects answers ["the belasting per jaar in eurocent is 0"].
     q_heffingsmaatstaf_m2 expects answers ["the heffingsmaatstaf m2 is 0"].
     q_is_belastingplichtig expects answers ["the case is belastingplichtig"].
     q_verordening_precariobelasting_voldoet_aan_voorwaarden expects answers ["the rule verordening precariobelasting voldoet aan voorwaarden holds"].
@@ -179,8 +179,8 @@ scenario Niet_belastingplichtig___locatie_niet_op_openbare_weg is, as stated in 
     the vergunde oppervlakte is 10.
     q_verordening_precariobelasting_voldoet_aan_voorwaarden expects answers [].
 
-query q_belasting_per_jaar is:
-    the belasting per jaar is which number.
+query q_belasting_per_jaar_in_eurocent is:
+    the belasting per jaar in eurocent is which number.
 
 query q_heffingsmaatstaf_m2 is:
     the heffingsmaatstaf m2 is which number.
@@ -188,8 +188,8 @@ query q_heffingsmaatstaf_m2 is:
 query q_is_belastingplichtig is:
     the case is belastingplichtig.
 
-query q_tarief_per_m2 is:
-    the tarief per m2 is which number.
+query q_tarief_per_m2_in_eurocent is:
+    the tarief per m2 in eurocent is which number.
 
 query q_verordening_precariobelasting_voldoet_aan_voorwaarden is:
     the rule verordening precariobelasting voldoet aan voorwaarden holds.

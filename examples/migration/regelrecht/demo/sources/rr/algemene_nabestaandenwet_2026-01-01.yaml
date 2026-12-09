@@ -156,7 +156,7 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_inkomen
+  name: wet_inkomstenbelasting_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
@@ -232,21 +232,21 @@ rules:
     formula: bruto_uitkering
 - dtype: Decimal
   kind: derived
-  name: inkomenskorting
+  name: inkomenskorting_in_eurocent
   source: Algemene nabestaandenwet, article 18
   source_document: https://wetten.overheid.nl/BWBR0007795/2024-01-01#Hoofdstuk3_Paragraaf2_Artikel18
   versions:
   - effective_from: 2026-01-01
-    formula: max(((wet_inkomstenbelasting_inkomen / algemene_nabestaandenwet_maanden_per_jaar)
+    formula: max(((wet_inkomstenbelasting_inkomen_in_eurocent / algemene_nabestaandenwet_maanden_per_jaar)
       - vrijlating_maandelijks), 0)
 - dtype: Decimal
   kind: derived
-  name: netto_uitkering
+  name: netto_uitkering_in_eurocent
   source: Algemene nabestaandenwet, article 18
   source_document: https://wetten.overheid.nl/BWBR0007795/2024-01-01#Hoofdstuk3_Paragraaf2_Artikel18
   versions:
   - effective_from: 2026-01-01
-    formula: max((bruto_uitkering - inkomenskorting), 0)
+    formula: max((bruto_uitkering - inkomenskorting_in_eurocent), 0)
 - dtype: Date
   kind: derived
   name: referentiedatum

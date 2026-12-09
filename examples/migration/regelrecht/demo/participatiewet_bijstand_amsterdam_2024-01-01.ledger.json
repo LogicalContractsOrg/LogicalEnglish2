@@ -82,8 +82,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/bijstand/amsterdam#bedrijfsinkomen",
-      "in_program":"rs_bedrijfsinkomen",
+      "element":"rr:participatiewet/bijstand/amsterdam#bedrijfsinkomen_in_eurocent",
+      "in_program":"rs_bedrijfsinkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -98,8 +98,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/bijstand/amsterdam#bezittingen",
-      "in_program":"rs_bezittingen",
+      "element":"rr:participatiewet/bijstand/amsterdam#bezittingen_in_eurocent",
+      "in_program":"rs_bezittingen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -298,8 +298,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/bijstand/amsterdam#maandelijks_inkomen",
-      "in_program":"rs_maandelijks_inkomen",
+      "element":"rr:participatiewet/bijstand/amsterdam#maandelijks_inkomen_in_eurocent",
+      "in_program":"rs_maandelijks_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -338,8 +338,8 @@
       "verdict":"approximated"
     },
     {
-      "element":"rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_basisbedrag",
-      "in_program":"rs_participatiewet_bijstand_basisbedrag",
+      "element":"rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_basisbedrag_in_eurocent",
+      "in_program":"rs_participatiewet_bijstand_basisbedrag_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -690,8 +690,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/bijstand/amsterdam#wet_inkomstenbelasting_inkomen",
-      "in_program":"rs_wet_inkomstenbelasting_inkomen",
+      "element":"rr:participatiewet/bijstand/amsterdam#wet_inkomstenbelasting_inkomen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -778,24 +778,24 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/bijstand/amsterdam#uitkeringsbedrag",
-      "in_program":"rs_uitkeringsbedrag",
+      "element":"rr:participatiewet/bijstand/amsterdam#uitkeringsbedrag_in_eurocent",
+      "in_program":"rs_uitkeringsbedrag_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/bijstand/amsterdam#woonkostentoeslag",
-      "in_program":"rs_woonkostentoeslag",
+      "element":"rr:participatiewet/bijstand/amsterdam#woonkostentoeslag_in_eurocent",
+      "in_program":"rs_woonkostentoeslag_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/bijstand/amsterdam#startkapitaal",
-      "in_program":"rs_startkapitaal",
+      "element":"rr:participatiewet/bijstand/amsterdam#startkapitaal_in_eurocent",
+      "in_program":"rs_startkapitaal_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -823,7 +823,7 @@
       },
       {
 	"detail":"",
-	"query":"q_uitkeringsbedrag",
+	"query":"q_uitkeringsbedrag_in_eurocent",
 	"result":"pass",
 	"scenario":"Standaard_bijstandsuitkering_voor_alleenstaande"
       },
@@ -835,13 +835,13 @@
       },
       {
 	"detail":"",
-	"query":"q_uitkeringsbedrag",
+	"query":"q_uitkeringsbedrag_in_eurocent",
 	"result":"pass",
 	"scenario":"Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag"
       },
       {
 	"detail":"",
-	"query":"q_woonkostentoeslag",
+	"query":"q_woonkostentoeslag_in_eurocent",
 	"result":"pass",
 	"scenario":"Dakloze_met_briefadres_krijgt_extra_woonkostentoeslag"
       },
@@ -853,13 +853,13 @@
       },
       {
 	"detail":"",
-	"query":"q_startkapitaal",
+	"query":"q_startkapitaal_in_eurocent",
 	"result":"pass",
 	"scenario":"ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal"
       },
       {
 	"detail":"",
-	"query":"q_uitkeringsbedrag",
+	"query":"q_uitkeringsbedrag_in_eurocent",
 	"result":"pass",
 	"scenario":"ZZP_er_met_laag_inkomen_krijgt_aanvullende_bijstand_en_startkapitaal"
       },
@@ -871,7 +871,7 @@
       },
       {
 	"detail":"",
-	"query":"q_uitkeringsbedrag",
+	"query":"q_uitkeringsbedrag_in_eurocent",
 	"result":"pass",
 	"scenario":"Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting"
       },

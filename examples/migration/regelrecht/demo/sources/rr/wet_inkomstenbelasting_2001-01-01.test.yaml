@@ -36,11 +36,11 @@
   name: Berekening inkomstenbelasting voor alleenstaande met inkomen uit verschillende
     boxen
   output:
-    rr:wet_inkomstenbelasting#belastbaar_inkomen: 7743626
-    rr:wet_inkomstenbelasting#box3_inkomen: 1213626
-    rr:wet_inkomstenbelasting#totale_belastingschuld: 2309416
-    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen: 6380000
-    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen: 500000
+    rr:wet_inkomstenbelasting#belastbaar_inkomen_in_eurocent: 7743626
+    rr:wet_inkomstenbelasting#box3_inkomen_in_eurocent: 1213626
+    rr:wet_inkomstenbelasting#totale_belastingschuld_in_eurocent: 2309416
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen_in_eurocent: 6380000
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen_in_eurocent: 500000
   period:
     start: 2025-03-01
 - input:
@@ -80,10 +80,10 @@
     rr:wet_inkomstenbelasting#input.winst_uit_onderneming: 0
   name: Berekening inkomstenbelasting voor gepensioneerde met AOW
   output:
-    rr:wet_inkomstenbelasting#box3_inkomen: 253626
-    rr:wet_inkomstenbelasting#totale_belastingschuld: 126308
-    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen: 2250000
-    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen: 0
+    rr:wet_inkomstenbelasting#box3_inkomen_in_eurocent: 253626
+    rr:wet_inkomstenbelasting#totale_belastingschuld_in_eurocent: 126308
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen_in_eurocent: 2250000
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen_in_eurocent: 0
   period:
     start: 2025-03-01
 - input:
@@ -123,11 +123,11 @@
     rr:wet_inkomstenbelasting#input.winst_uit_onderneming: 0
   name: Berekening inkomstenbelasting voor werkende ouder met heffingskortingen
   output:
-    rr:wet_inkomstenbelasting#box3_inkomen: 0
-    rr:wet_inkomstenbelasting#totale_belastingschuld: 347017
-    rr:wet_inkomstenbelasting#totale_heffingskortingen: 727646
-    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen: 2910000
-    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen: 0
+    rr:wet_inkomstenbelasting#box3_inkomen_in_eurocent: 0
+    rr:wet_inkomstenbelasting#totale_belastingschuld_in_eurocent: 347017
+    rr:wet_inkomstenbelasting#totale_heffingskortingen_in_eurocent: 727646
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen_in_eurocent: 2910000
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen_in_eurocent: 0
   period:
     start: 2025-03-01
 - input:
@@ -168,8 +168,8 @@
     rr:wet_inkomstenbelasting#input.winst_uit_onderneming: 0
   name: Berekening box 3 partnerinkomen zonder dubbele heffingsvrije voet
   output:
-    rr:wet_inkomstenbelasting#box3_inkomen: 0
-    rr:wet_inkomstenbelasting#partner_box3_inkomen: 1348000
-    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_partner_inkomen: 1348000
+    rr:wet_inkomstenbelasting#box3_inkomen_in_eurocent: 0
+    rr:wet_inkomstenbelasting#partner_box3_inkomen_in_eurocent: 1348000
+    rr:wet_inkomstenbelasting#wet_inkomstenbelasting_partner_inkomen_in_eurocent: 1348000
   period:
     start: 2025-03-01

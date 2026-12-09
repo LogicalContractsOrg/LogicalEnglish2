@@ -144,7 +144,7 @@ rules:
     formula: pensioen_leeftijd_fonds
 - dtype: Decimal
   kind: derived
-  name: pensioen_uitkering_bruto
+  name: pensioen_uitkering_bruto_in_eurocent
   source: Pensioenwet, article 10
   source_document: https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk2_Artikel10
   versions:
@@ -160,12 +160,12 @@ rules:
       * omrekenfactor_kapitaal))'
 - dtype: Decimal
   kind: derived
-  name: pensioen_uitkering_maandelijks
+  name: pensioen_uitkering_maandelijks_in_eurocent
   source: Pensioenwet, article 10
   source_document: https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk2_Artikel10
   versions:
   - effective_from: 2026-01-01
-    formula: round((pensioen_uitkering_bruto / pensioenwet_maanden_per_jaar))
+    formula: round((pensioen_uitkering_bruto_in_eurocent / pensioenwet_maanden_per_jaar))
 - dtype: Date
   kind: derived
   name: referentiedatum

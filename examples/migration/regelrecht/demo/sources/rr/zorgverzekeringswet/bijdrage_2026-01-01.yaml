@@ -147,7 +147,7 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_box1_inkomen
+  name: wet_inkomstenbelasting_box1_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
@@ -201,29 +201,29 @@ rules:
     formula: '(if (is_aow_gerechtigd == true): "LAAG" else: "HOOG")'
 - dtype: Decimal
   kind: derived
-  name: zorgverzekeringswet_bijdrage_bijdrage_inkomen
+  name: zorgverzekeringswet_bijdrage_bijdrage_inkomen_in_eurocent
   source: Zorgverzekeringswet, article 43
   source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.1_Artikel43
   versions:
   - effective_from: 2026-01-01
-    formula: wet_inkomstenbelasting_box1_inkomen
+    formula: wet_inkomstenbelasting_box1_inkomen_in_eurocent
 - dtype: Decimal
   kind: derived
-  name: bijdrage_inkomen_begrensd
+  name: bijdrage_inkomen_begrensd_in_eurocent
   source: Zorgverzekeringswet, article 43
   source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.1_Artikel43
   versions:
   - effective_from: 2026-01-01
-    formula: min(zorgverzekeringswet_bijdrage_bijdrage_inkomen, zorgverzekeringswet_bijdrage_maximum_bijdrage_inkomen)
+    formula: min(zorgverzekeringswet_bijdrage_bijdrage_inkomen_in_eurocent, zorgverzekeringswet_bijdrage_maximum_bijdrage_inkomen)
 - dtype: Decimal
   kind: derived
-  name: verschuldigde_bijdrage
+  name: verschuldigde_bijdrage_in_eurocent
   source: Zorgverzekeringswet, article 41
   source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.1_Artikel41
   versions:
   - effective_from: 2026-01-01
-    formula: '(if (bijdrage_type == "HOOG"): (bijdrage_inkomen_begrensd * percentage_hoog)
-      else: (bijdrage_inkomen_begrensd * percentage_laag))'
+    formula: '(if (bijdrage_type == "HOOG"): (bijdrage_inkomen_begrensd_in_eurocent
+      * percentage_hoog) else: (bijdrage_inkomen_begrensd_in_eurocent * percentage_laag))'
 - dtype: Date
   kind: derived
   name: referentiedatum

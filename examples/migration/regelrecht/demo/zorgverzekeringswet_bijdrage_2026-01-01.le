@@ -71,9 +71,9 @@ the templates are:
     the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds.
     the case is aow gerechtigd.
     the bijdrage type is *a text*.
-    the zorgverzekeringswet bijdrage bijdrage inkomen is *a number*.
-    the bijdrage inkomen begrensd is *a number*.
-    the verschuldigde bijdrage is *a number*.
+    the zorgverzekeringswet bijdrage bijdrage inkomen in eurocent is *a number*.
+    the bijdrage inkomen begrensd in eurocent is *a number*.
+    the verschuldigde bijdrage in eurocent is *a number*.
     the referentiedatum is *a date*.
 
 the knowledge base rr_zorgverzekeringswet_bijdrage includes:
@@ -127,30 +127,30 @@ the bijdrage type is a text if
         and the text is equal to "LAAG"
         otherwise the text is equal to "HOOG".
 
-rule zorgverzekeringswet_bijdrage_bijdrage_inkomen with provenance "Zorgverzekeringswet, article 43":
-the zorgverzekeringswet bijdrage bijdrage inkomen is a number if
+rule zorgverzekeringswet_bijdrage_bijdrage_inkomen_in_eurocent with provenance "Zorgverzekeringswet, article 43":
+the zorgverzekeringswet bijdrage bijdrage inkomen in eurocent is a number if
     the calculation date is a date D
     and 2026-01-01 <= D
-    and the wet inkomstenbelasting box1 inkomen is the number.
+    and the wet inkomstenbelasting box1 inkomen in eurocent is the number.
 
-rule bijdrage_inkomen_begrensd with provenance "Zorgverzekeringswet, article 43":
-the bijdrage inkomen begrensd is a number N if
+rule bijdrage_inkomen_begrensd_in_eurocent with provenance "Zorgverzekeringswet, article 43":
+the bijdrage inkomen begrensd in eurocent is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D
-    and the zorgverzekeringswet bijdrage bijdrage inkomen is a number M
+    and the zorgverzekeringswet bijdrage bijdrage inkomen in eurocent is a number M
     and the zorgverzekeringswet bijdrage maximum bijdrage inkomen is a number K
     and the minimum of M and K is N.
 
-rule verschuldigde_bijdrage with provenance "Zorgverzekeringswet, article 41":
-the verschuldigde bijdrage is a number N if
+rule verschuldigde_bijdrage_in_eurocent with provenance "Zorgverzekeringswet, article 41":
+the verschuldigde bijdrage in eurocent is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D
     and the bijdrage type is a text
         and the text is equal to "HOOG"
-        and the bijdrage inkomen begrensd is a number M
+        and the bijdrage inkomen begrensd in eurocent is a number M
         and the percentage hoog is a number K
         and N = M * K
-        otherwise the bijdrage inkomen begrensd is a number P
+        otherwise the bijdrage inkomen begrensd in eurocent is a number P
         and the percentage laag is a number Q
         and N = P * Q.
 

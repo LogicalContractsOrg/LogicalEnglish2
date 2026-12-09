@@ -18,8 +18,8 @@ the templates are:
     the bruto loon is *a number*; scenario element.
     the zvw werkgeversbijdrage maximum bijdrage inkomen is *a number*.
     the zvw percentage is *a number*.
-    the zvw werkgeversbijdrage bijdrage inkomen is *a number*.
-    the zvw werkgeversbijdrage is *a number*.
+    the zvw werkgeversbijdrage bijdrage inkomen in eurocent is *a number*.
+    the zvw werkgeversbijdrage in eurocent is *a number*.
 
 the knowledge base rr_zvw_werkgeversbijdrage includes:
 
@@ -43,8 +43,8 @@ the zvw percentage is a number N if
     and 2024-01-01 <= D
     and N = 6.57.
 
-rule zvw_werkgeversbijdrage_bijdrage_inkomen with provenance "Zorgverzekeringswet, article 43":
-the zvw werkgeversbijdrage bijdrage inkomen is a number N if
+rule zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent with provenance "Zorgverzekeringswet, article 43":
+the zvw werkgeversbijdrage bijdrage inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the bruto loon is a number M
@@ -52,77 +52,77 @@ the zvw werkgeversbijdrage bijdrage inkomen is a number N if
     and a number P = M * 100
     and the minimum of P and K is N.
 
-rule zvw_werkgeversbijdrage with provenance "Zorgverzekeringswet, article 42":
-the zvw werkgeversbijdrage is a number N if
+rule zvw_werkgeversbijdrage_in_eurocent with provenance "Zorgverzekeringswet, article 42":
+the zvw werkgeversbijdrage in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the zvw werkgeversbijdrage bijdrage inkomen is a number M
+    and the zvw werkgeversbijdrage bijdrage inkomen in eurocent is a number M
     and the zvw percentage is a number K
     and N = round(M * (K / 100)).
 
 scenario Werknemer_met_modaal_inkomen___volledige_berekening is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the bruto loon is 40000.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 262800"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 4000000"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 4000000"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 262800"].
 
 scenario Werknemer_met_laag_inkomen__minimumloon_ is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 2:
     the calculation date is 2024-06-01.
     the bruto loon is 24000.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 157680"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 2400000"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 2400000"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 157680"].
 
 scenario Werknemer_met_hoog_inkomen___aftopping_op_maximum_bijdrage_inkomen is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 3:
     the calculation date is 2024-06-01.
     the bruto loon is 100000.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 470596"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 7162800"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 7162800"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 470596"].
 
 scenario Werknemer_met_inkomen_precies_op_maximum is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 4:
     the calculation date is 2024-06-01.
     the bruto loon is 71628.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 470596"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 7162800"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 7162800"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 470596"].
 
 scenario Werknemer_met_inkomen_net_onder_maximum is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 5:
     the calculation date is 2024-06-01.
     the bruto loon is 71627.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 470589"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 7162700"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 7162700"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 470589"].
 
 scenario Werknemer_met_zeer_hoog_inkomen___maximale_werkgeversbijdrage is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 6:
     the calculation date is 2024-06-01.
     the bruto loon is 200000.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 470596"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 7162800"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 7162800"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 470596"].
 
 scenario Werknemer_met_nul_inkomen is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 7:
     the calculation date is 2024-06-01.
     the bruto loon is 0.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 0"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 0"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 0"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 0"].
 
 scenario Werknemer_parttime___proportioneel_inkomen is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 8:
     the calculation date is 2024-06-01.
     the bruto loon is 20000.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 131400"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 2000000"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 2000000"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 131400"].
 
 scenario Directeur_grootaandeelhouder__DGA__met_gebruikelijk_loon is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 9:
     the calculation date is 2024-06-01.
     the bruto loon is 56000.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 367920"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 5600000"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 5600000"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 367920"].
 
 scenario Berekening_met_decimalen_in_bruto_loon is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 10:
     the calculation date is 2024-06-01.
     the bruto loon is 45123.45.
-    q_zvw_werkgeversbijdrage expects answers ["the zvw werkgeversbijdrage is 296461"].
-    q_zvw_werkgeversbijdrage_bijdrage_inkomen expects answers ["the zvw werkgeversbijdrage bijdrage inkomen is 4512345"].
+    q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zvw werkgeversbijdrage bijdrage inkomen in eurocent is 4512345"].
+    q_zvw_werkgeversbijdrage_in_eurocent expects answers ["the zvw werkgeversbijdrage in eurocent is 296461"].
 
-query q_zvw_werkgeversbijdrage is:
-    the zvw werkgeversbijdrage is which number.
+query q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent is:
+    the zvw werkgeversbijdrage bijdrage inkomen in eurocent is which number.
 
-query q_zvw_werkgeversbijdrage_bijdrage_inkomen is:
-    the zvw werkgeversbijdrage bijdrage inkomen is which number.
+query q_zvw_werkgeversbijdrage_in_eurocent is:
+    the zvw werkgeversbijdrage in eurocent is which number.
 

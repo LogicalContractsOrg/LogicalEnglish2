@@ -78,7 +78,7 @@ rules:
       "no"))
 - dtype: Decimal
   kind: derived
-  name: normbedrag_artikel_21
+  name: normbedrag_artikel_21_in_eurocent
   source: participatiewet, article 21
   source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel21
   versions:
@@ -124,15 +124,16 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel43
   versions:
   - effective_from: 2022-04-01
-    formula: ((normbedrag_artikel_21 * participatiewet_verlaging_percentage) / 100)
+    formula: ((normbedrag_artikel_21_in_eurocent * participatiewet_verlaging_percentage)
+      / 100)
 - dtype: Decimal
   kind: derived
-  name: uitkering_bedrag
+  name: uitkering_bedrag_in_eurocent
   source: participatiewet, article 43
   source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel43
   versions:
   - effective_from: 2022-04-01
-    formula: '(if not_voldoet_aan_voorwaarden_artikel_21: 0 else: (normbedrag_artikel_21
+    formula: '(if not_voldoet_aan_voorwaarden_artikel_21: 0 else: (normbedrag_artikel_21_in_eurocent
       - verlaging_bedrag))'
 - dtype: Decimal
   kind: derived

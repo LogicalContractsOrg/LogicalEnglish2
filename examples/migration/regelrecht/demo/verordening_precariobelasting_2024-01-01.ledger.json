@@ -106,8 +106,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:verordening_precariobelasting#tarief_per_m2",
-      "in_program":"rs_tarief_per_m2",
+      "element":"rr:verordening_precariobelasting#tarief_per_m2_in_eurocent",
+      "in_program":"rs_tarief_per_m2_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -122,8 +122,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:verordening_precariobelasting#belasting_per_jaar",
-      "in_program":"rs_belasting_per_jaar",
+      "element":"rr:verordening_precariobelasting#belasting_per_jaar_in_eurocent",
+      "in_program":"rs_belasting_per_jaar_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -137,7 +137,7 @@
     "tests": [
       {
 	"detail":"",
-	"query":"q_belasting_per_jaar",
+	"query":"q_belasting_per_jaar_in_eurocent",
 	"result":"pass",
 	"scenario":"Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_"
       },
@@ -155,7 +155,7 @@
       },
       {
 	"detail":"",
-	"query":"q_tarief_per_m2",
+	"query":"q_tarief_per_m2_in_eurocent",
 	"result":"pass",
 	"scenario":"Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_"
       },
@@ -167,7 +167,7 @@
       },
       {
 	"detail":"",
-	"query":"q_belasting_per_jaar",
+	"query":"q_belasting_per_jaar_in_eurocent",
 	"result":"pass",
 	"scenario":"Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_"
       },
@@ -191,7 +191,7 @@
       },
       {
 	"detail":"",
-	"query":"q_belasting_per_jaar",
+	"query":"q_belasting_per_jaar_in_eurocent",
 	"result":"pass",
 	"scenario":"Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_"
       },

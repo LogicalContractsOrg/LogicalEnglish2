@@ -34,13 +34,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet#participatiewet_duur_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_duur_maanden |  |
 | rr:participatiewet#verlaging_percentage_lid_5 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verlaging_percentage_lid_5 |  |
 | rr:participatiewet#voldoet_aan_voorwaarden_artikel_21 | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_voorwaarden_artikel_21 |  |
-| rr:participatiewet#normbedrag_artikel_21 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_normbedrag_artikel_21 |  |
+| rr:participatiewet#normbedrag_artikel_21_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_normbedrag_artikel_21_in_eurocent |  |
 | rr:participatiewet#aantal_kostendelende_medebewoners | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_aantal_kostendelende_medebewoners |  |
 | rr:participatiewet#is_kostendelersnorm_van_toepassing | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_kostendelersnorm_van_toepassing |  |
 | rr:participatiewet#rekengetal_a | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_rekengetal_a |  |
 | rr:participatiewet#heeft_recht_op_bijstand | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_heeft_recht_op_bijstand |  |
 | rr:participatiewet#verlaging_bedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verlaging_bedrag |  |
-| rr:participatiewet#uitkering_bedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_uitkering_bedrag |  |
+| rr:participatiewet#uitkering_bedrag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_uitkering_bedrag_in_eurocent |  |
 | rr:participatiewet#participatiewet_verlaging_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_verlaging_percentage |  |
 | rr:participatiewet#participatiewet_duur_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_duur_maanden |  |
 | rr:participatiewet#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |

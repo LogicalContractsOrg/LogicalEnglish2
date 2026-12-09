@@ -216,25 +216,25 @@ rules:
       == type_overige_alcohol): "overige_alcoholhoudende_producten" else: "onbekend")'
 - dtype: Decimal
   kind: derived
-  name: tarief_per_hectoliter
+  name: tarief_per_hectoliter_in_eurocent
   source: Wet op de accijns, article 1
   source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
-    formula: '(if (type_product == type_bier): tarief_bier elif (type_product == type_wijn_niet_mousserend
-      or type_product == type_wijn_mousserend): tarief_wijn elif (type_product ==
-      type_tussenproduct_niet_mousserend or type_product == type_tussenproduct_mousserend):
-      tarief_tussenproduct elif (type_product == type_overige_alcohol): tarief_overige_alcohol
-      else: 0)'
+    formula: '(if (type_product == type_bier): tarief_bier_in_eurocent elif (type_product
+      == type_wijn_niet_mousserend or type_product == type_wijn_mousserend): tarief_wijn_in_eurocent
+      elif (type_product == type_tussenproduct_niet_mousserend or type_product ==
+      type_tussenproduct_mousserend): tarief_tussenproduct_in_eurocent elif (type_product
+      == type_overige_alcohol): tarief_overige_alcohol_in_eurocent else: 0)'
 - dtype: Decimal
   kind: derived
-  name: verschuldigde_accijns
+  name: verschuldigde_accijns_in_eurocent
   source: Wet op de accijns, article 1
   source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
-    formula: 'round((if (is_accijnsgoed == true): (tarief_per_hectoliter * hoeveelheid_hectoliter)
-      else: 0))'
+    formula: 'round((if (is_accijnsgoed == true): (tarief_per_hectoliter_in_eurocent
+      * hoeveelheid_hectoliter) else: 0))'
 - dtype: Judgment
   kind: derived
   name: agp_vergunning_vereist
@@ -254,7 +254,7 @@ rules:
       or (heeft_agp_vergunning == true))
 - dtype: Decimal
   kind: derived
-  name: tarief_bier
+  name: tarief_bier_in_eurocent
   source: Wet op de accijns, article 7
   source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel7
   versions:
@@ -264,7 +264,7 @@ rules:
       * (floor(alcoholpercentage * 10) / 10)), tarief_bier_minimum_per_hl)))'
 - dtype: Decimal
   kind: derived
-  name: tarief_wijn
+  name: tarief_wijn_in_eurocent
   source: Wet op de accijns, article 10
   source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel10
   versions:
@@ -273,7 +273,7 @@ rules:
       else: tarief_wijn_hoog_per_hl)'
 - dtype: Decimal
   kind: derived
-  name: tarief_tussenproduct
+  name: tarief_tussenproduct_in_eurocent
   source: Wet op de accijns, article 11d
   source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel11d
   versions:
@@ -282,7 +282,7 @@ rules:
       else: tarief_tussen_hoog_per_hl)'
 - dtype: Decimal
   kind: derived
-  name: tarief_overige_alcohol
+  name: tarief_overige_alcohol_in_eurocent
   source: Wet op de accijns, article 13
   source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel13
   versions:

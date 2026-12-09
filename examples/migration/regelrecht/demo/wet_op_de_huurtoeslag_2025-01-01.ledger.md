@@ -30,12 +30,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#adres_woonplaats | input | encoded | input -> a fact the scenario states | rs_adres_woonplaats |  |
 | rr:wet_op_de_huurtoeslag#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
 | rr:wet_op_de_huurtoeslag#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
-| rr:wet_op_de_huurtoeslag#box3_inkomen | input | encoded | input -> a fact the scenario states | rs_box3_inkomen |  |
+| rr:wet_op_de_huurtoeslag#box3_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_box3_inkomen_in_eurocent |  |
 | rr:wet_op_de_huurtoeslag#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:wet_op_de_huurtoeslag#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:wet_op_de_huurtoeslag#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:wet_op_de_huurtoeslag#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
-| rr:wet_op_de_huurtoeslag#gezamenlijk_vermogen | input | encoded | input -> a fact the scenario states | rs_gezamenlijk_vermogen |  |
+| rr:wet_op_de_huurtoeslag#gezamenlijk_vermogen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_gezamenlijk_vermogen_in_eurocent |  |
 | rr:wet_op_de_huurtoeslag#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
 | rr:wet_op_de_huurtoeslag#huishoudgrootte | input | encoded | input -> a fact the scenario states | rs_huishoudgrootte |  |
 | rr:wet_op_de_huurtoeslag#huurprijs | input | encoded | input -> a fact the scenario states | rs_huurprijs |  |
@@ -49,9 +49,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
 | rr:wet_op_de_huurtoeslag#partner_adres | input | encoded | input -> a fact the scenario states | rs_partner_adres |  |
 | rr:wet_op_de_huurtoeslag#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
-| rr:wet_op_de_huurtoeslag#partner_box1_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_box1_inkomen |  |
-| rr:wet_op_de_huurtoeslag#partner_box2_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_box2_inkomen |  |
-| rr:wet_op_de_huurtoeslag#partner_box3_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_box3_inkomen |  |
+| rr:wet_op_de_huurtoeslag#partner_box1_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_partner_box1_inkomen_in_eurocent |  |
+| rr:wet_op_de_huurtoeslag#partner_box2_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_partner_box2_inkomen_in_eurocent |  |
+| rr:wet_op_de_huurtoeslag#partner_box3_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_partner_box3_inkomen_in_eurocent |  |
 | rr:wet_op_de_huurtoeslag#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
 | rr:wet_op_de_huurtoeslag#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
 | rr:wet_op_de_huurtoeslag#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
@@ -78,11 +78,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
 | rr:wet_op_de_huurtoeslag#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:wet_op_de_huurtoeslag#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box1_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_box1_inkomen |  |
-| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box2_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_box2_inkomen |  |
-| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_toetsingsinkomen_inkomen |  |
-| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen |  |
-| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_vermogen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_vermogen |  |
+| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box1_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_box1_inkomen_in_eurocent |  |
+| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box2_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_box2_inkomen_in_eurocent |  |
+| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent |  |
+| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent |  |
+| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_vermogen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_vermogen_in_eurocent |  |
 | rr:wet_op_de_huurtoeslag#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
 | rr:wet_op_de_huurtoeslag#aftoppingsgrens_1_2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_aftoppingsgrens_1_2 |  |
 | rr:wet_op_de_huurtoeslag#aftoppingsgrens_3_plus | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_aftoppingsgrens_3_plus |  |
@@ -105,8 +105,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#vermogensgrens_partners | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vermogensgrens_partners |  |
 | rr:wet_op_de_huurtoeslag#wet_op_de_huurtoeslag_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden |  |
 | rr:wet_op_de_huurtoeslag#wet_op_de_huurtoeslag_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wet_op_de_huurtoeslag_is_gerechtigd |  |
-| rr:wet_op_de_huurtoeslag#basishuur | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_basishuur |  |
-| rr:wet_op_de_huurtoeslag#subsidiebedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_subsidiebedrag |  |
+| rr:wet_op_de_huurtoeslag#basishuur_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_basishuur_in_eurocent |  |
+| rr:wet_op_de_huurtoeslag#subsidiebedrag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_subsidiebedrag_in_eurocent |  |
 | rr:wet_op_de_huurtoeslag#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 
 ## Source tests
@@ -114,9 +114,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source test | Query | Result | Detail |
 |---|---|---|---|
 | Persoon_onder_18_heeft_geen_recht_op_huurtoeslag | q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden | pass |  |
-| Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s | q_basishuur | pass |  |
-| Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s | q_subsidiebedrag | pass |  |
-| Alleenstaande_met_laag_inkomen_en_hogere_huur | q_subsidiebedrag | pass |  |
+| Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s | q_basishuur_in_eurocent | pass |  |
+| Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s | q_subsidiebedrag_in_eurocent | pass |  |
+| Alleenstaande_met_laag_inkomen_en_hogere_huur | q_subsidiebedrag_in_eurocent | pass |  |
 | Alleenstaande_met_laag_inkomen_en_hogere_huur | q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden | pass |  |
 | Te_hoog_inkomen_voor_huurtoeslag | q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden | pass |  |
 

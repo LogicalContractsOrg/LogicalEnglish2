@@ -442,16 +442,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:werkloosheidswet#ww_dagloon",
-      "in_program":"rs_ww_dagloon",
+      "element":"rr:werkloosheidswet#ww_dagloon_in_eurocent",
+      "in_program":"rs_ww_dagloon_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:werkloosheidswet#ww_uitkering_per_maand",
-      "in_program":"rs_ww_uitkering_per_maand",
+      "element":"rr:werkloosheidswet#ww_uitkering_per_maand_in_eurocent",
+      "in_program":"rs_ww_uitkering_per_maand_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -493,7 +493,7 @@
       },
       {
 	"detail":"",
-	"query":"q_ww_uitkering_per_maand",
+	"query":"q_ww_uitkering_per_maand_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_voldoende_arbeidsverleden_krijgt_WW"
       },
@@ -529,7 +529,7 @@
       },
       {
 	"detail":"",
-	"query":"q_ww_uitkering_per_maand",
+	"query":"q_ww_uitkering_per_maand_in_eurocent",
 	"result":"pass",
 	"scenario":"Maximale_WW_uitkering_bij_hoog_inkomen"
       },

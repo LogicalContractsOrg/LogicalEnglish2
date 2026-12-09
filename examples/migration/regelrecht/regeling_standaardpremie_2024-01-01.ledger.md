@@ -22,7 +22,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:regeling_standaardpremie#regeling_standaardpremie_standaardpremie | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_regeling_standaardpremie_standaardpremie |  |
+| rr:regeling_standaardpremie#regeling_standaardpremie_standaardpremie_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_regeling_standaardpremie_standaardpremie_in_eurocent |  |
 | rr:regeling_standaardpremie#regeling_standaardpremie_berekeningsjaar | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_regeling_standaardpremie_berekeningsjaar |  |
 | rr:regeling_standaardpremie#datum_inwerkingtreding | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_datum_inwerkingtreding |  |
 | rr:regeling_standaardpremie#regeling_standaardpremie_wet_naam | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_regeling_standaardpremie_wet_naam |  |

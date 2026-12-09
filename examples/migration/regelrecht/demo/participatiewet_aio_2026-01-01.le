@@ -65,7 +65,7 @@ the templates are:
     the vervreemdingsvoordelen is *a number*; scenario element.
     the verwachting 65 is *a number*; scenario element.
     the verzekerde jaren is *a number*; scenario element.
-    the wet inkomstenbelasting partner inkomen is *a number*; scenario element.
+    the wet inkomstenbelasting partner inkomen in eurocent is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
     the woonperiodes is *a number*; scenario element.
     the participatiewet aio maanden per jaar is *a number*.
@@ -75,9 +75,9 @@ the templates are:
     the vermogensgrens gehuwden is *a number*.
     the rule participatiewet aio voldoet aan voorwaarden holds.
     the rule participatiewet aio is gerechtigd holds.
-    the sociaal minimum is *a number*.
-    the totaal inkomen is *a number*.
-    the aio aanvulling is *a number*.
+    the sociaal minimum in eurocent is *a number*.
+    the totaal inkomen in eurocent is *a number*.
+    the aio aanvulling in eurocent is *a number*.
     the referentiedatum is *a date*.
 
 the knowledge base rr_participatiewet_aio includes:
@@ -132,7 +132,7 @@ the rule participatiewet aio voldoet aan voorwaarden holds if
     and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
     and N >= M
     and it is not the case that the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting vermogen is a number K
+    and the wet inkomstenbelasting vermogen in eurocent is a number K
     and the participatiewet aio vermogensgrens alleenstaand is a number P
     and K < P.
 
@@ -144,7 +144,7 @@ the rule participatiewet aio voldoet aan voorwaarden holds if
     and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
     and N >= M
     and the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting vermogen is a number K
+    and the wet inkomstenbelasting vermogen in eurocent is a number K
     and the vermogensgrens gehuwden is a number P
     and K < P.
 
@@ -153,29 +153,29 @@ the rule participatiewet aio is gerechtigd holds if
     the calculation date is a date D
     and 2026-01-01 <= D.
 
-rule sociaal_minimum with provenance "Participatiewet, article 22":
-the sociaal minimum is a number if
+rule sociaal_minimum_in_eurocent with provenance "Participatiewet, article 22":
+the sociaal minimum in eurocent is a number if
     the calculation date is a date D
     and 2026-01-01 <= D
     and the rule wet brp heeft partner holds
         and the participatiewet aio norm gehuwden is the number
         otherwise the norm alleenstaand is the number.
 
-rule totaal_inkomen with provenance "Participatiewet, article 32":
-the totaal inkomen is a number N if
+rule totaal_inkomen_in_eurocent with provenance "Participatiewet, article 32":
+the totaal inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D
-    and the pensioenbedrag is a number M
-    and the wet inkomstenbelasting inkomen is a number K
+    and the pensioenbedrag in eurocent is a number M
+    and the wet inkomstenbelasting inkomen in eurocent is a number K
     and the participatiewet aio maanden per jaar is a number P
     and N = M + K / P.
 
-rule aio_aanvulling with provenance "Participatiewet, article 47a":
-the aio aanvulling is a number N if
+rule aio_aanvulling_in_eurocent with provenance "Participatiewet, article 47a":
+the aio aanvulling in eurocent is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D
-    and the sociaal minimum is a number M
-    and the totaal inkomen is a number K
+    and the sociaal minimum in eurocent is a number M
+    and the totaal inkomen in eurocent is a number K
     and a number P = M - K
     and the maximum of P and 0 is N.
 
@@ -221,15 +221,15 @@ scenario Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvul
     the winst uit onderneming is 0.
     the woonperiodes is 50.
     % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_aio_aanvulling expects answers ["the aio aanvulling is 0"].
+    % q_aio_aanvulling_in_eurocent expects answers ["the aio aanvulling in eurocent is 0"].
     q_participatiewet_aio_is_gerechtigd expects answers ["the rule participatiewet aio is gerechtigd holds"].
     q_participatiewet_aio_voldoet_aan_voorwaarden expects answers ["the rule participatiewet aio voldoet aan voorwaarden holds"].
-    q_sociaal_minimum expects answers ["the sociaal minimum is 121306"].
+    q_sociaal_minimum_in_eurocent expects answers ["the sociaal minimum in eurocent is 121306"].
     % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_totaal_inkomen expects answers ["the totaal inkomen is 138000"].
+    % q_totaal_inkomen_in_eurocent expects answers ["the totaal inkomen in eurocent is 138000"].
 
-query q_aio_aanvulling is:
-    the aio aanvulling is which number.
+query q_aio_aanvulling_in_eurocent is:
+    the aio aanvulling in eurocent is which number.
 
 query q_participatiewet_aio_is_gerechtigd is:
     the rule participatiewet aio is gerechtigd holds.
@@ -237,9 +237,9 @@ query q_participatiewet_aio_is_gerechtigd is:
 query q_participatiewet_aio_voldoet_aan_voorwaarden is:
     the rule participatiewet aio voldoet aan voorwaarden holds.
 
-query q_sociaal_minimum is:
-    the sociaal minimum is which number.
+query q_sociaal_minimum_in_eurocent is:
+    the sociaal minimum in eurocent is which number.
 
-query q_totaal_inkomen is:
-    the totaal inkomen is which number.
+query q_totaal_inkomen_in_eurocent is:
+    the totaal inkomen in eurocent is which number.
 

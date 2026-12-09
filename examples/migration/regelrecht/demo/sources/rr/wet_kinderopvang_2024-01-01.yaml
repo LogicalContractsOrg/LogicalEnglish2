@@ -172,7 +172,7 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_inkomen
+  name: wet_inkomstenbelasting_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
@@ -281,7 +281,7 @@ rules:
     formula: wet_kinderopvang_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
-  name: jaarbedrag
+  name: jaarbedrag_in_eurocent
   source: Wet kinderopvang, article 1.6
   source_document: https://wetten.overheid.nl/BWBR0017017/2024-12-11#Hoofdstuk1_Afdeling1_Paragraaf4_Artikel1.6
   versions:

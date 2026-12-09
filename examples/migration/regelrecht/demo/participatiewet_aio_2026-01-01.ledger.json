@@ -314,8 +314,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/aio#pensioenbedrag",
-      "in_program":"rs_pensioenbedrag",
+      "element":"rr:participatiewet/aio#pensioenbedrag_in_eurocent",
+      "in_program":"rs_pensioenbedrag_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
@@ -410,24 +410,24 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/aio#wet_inkomstenbelasting_inkomen",
-      "in_program":"rs_wet_inkomstenbelasting_inkomen",
+      "element":"rr:participatiewet/aio#wet_inkomstenbelasting_inkomen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/aio#wet_inkomstenbelasting_partner_inkomen",
-      "in_program":"rs_wet_inkomstenbelasting_partner_inkomen",
+      "element":"rr:participatiewet/aio#wet_inkomstenbelasting_partner_inkomen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_partner_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/aio#wet_inkomstenbelasting_vermogen",
-      "in_program":"rs_wet_inkomstenbelasting_vermogen",
+      "element":"rr:participatiewet/aio#wet_inkomstenbelasting_vermogen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_vermogen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -506,24 +506,24 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/aio#sociaal_minimum",
-      "in_program":"rs_sociaal_minimum",
+      "element":"rr:participatiewet/aio#sociaal_minimum_in_eurocent",
+      "in_program":"rs_sociaal_minimum_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/aio#totaal_inkomen",
-      "in_program":"rs_totaal_inkomen",
+      "element":"rr:participatiewet/aio#totaal_inkomen_in_eurocent",
+      "in_program":"rs_totaal_inkomen_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
       "verdict":"approximated"
     },
     {
-      "element":"rr:participatiewet/aio#aio_aanvulling",
-      "in_program":"rs_aio_aanvulling",
+      "element":"rr:participatiewet/aio#aio_aanvulling_in_eurocent",
+      "in_program":"rs_aio_aanvulling_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
@@ -565,7 +565,7 @@
       },
       {
 	"detail":"",
-	"query":"q_sociaal_minimum",
+	"query":"q_sociaal_minimum_in_eurocent",
 	"result":"pass",
 	"scenario":"Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig"
       }

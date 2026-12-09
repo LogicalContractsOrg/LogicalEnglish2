@@ -66,8 +66,8 @@ the templates are:
     the werkdagen per maand is *a number*.
     the rule werkloosheidswet voldoet aan voorwaarden holds.
     the rule heeft recht op ww holds.
-    the ww dagloon is *a number*.
-    the ww uitkering per maand is *a number*.
+    the ww dagloon in eurocent is *a number*.
+    the ww uitkering per maand in eurocent is *a number*.
     the ww duur maanden is *a number*.
     the referentiedatum is *a date*.
 
@@ -194,8 +194,8 @@ the rule heeft recht op ww holds if
     and 2025-01-01 <= D
     and the rule werkloosheidswet voldoet aan voorwaarden holds.
 
-rule ww_dagloon with provenance "Werkloosheidswet, article 1b":
-the ww dagloon is a number N if
+rule ww_dagloon_in_eurocent with provenance "Werkloosheidswet, article 1b":
+the ww dagloon in eurocent is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
     and the jaarloon is a number M
@@ -204,11 +204,11 @@ the ww dagloon is a number N if
     and a number Q = M / K
     and the minimum of Q and P is N.
 
-rule ww_uitkering_per_maand with provenance "Werkloosheidswet, article 47":
-the ww uitkering per maand is a number N if
+rule ww_uitkering_per_maand_in_eurocent with provenance "Werkloosheidswet, article 47":
+the ww uitkering per maand in eurocent is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
-    and the ww dagloon is a number M
+    and the ww dagloon in eurocent is a number M
     and the percentage eerste 2 maanden is a number K
     and the werkdagen per maand is a number P
     and N = round(M * K * P).
@@ -250,7 +250,7 @@ scenario Werknemer_met_voldoende_arbeidsverleden_krijgt_WW is, as stated in "sou
     the zw uitkering heeft ziektewet uitkering is 0.
     q_heeft_recht_op_ww expects answers ["the rule heeft recht op ww holds"].
     q_ww_duur_maanden expects answers ["the ww duur maanden is 10"].
-    q_ww_uitkering_per_maand expects answers ["the ww uitkering per maand is 262500"].
+    q_ww_uitkering_per_maand_in_eurocent expects answers ["the ww uitkering per maand in eurocent is 262500"].
 
 scenario Werknemer_met_te_weinig_arbeidsverleden_krijgt_geen_WW is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 2:
     the calculation date is 2025-02-01.
@@ -316,7 +316,7 @@ scenario Maximale_WW_uitkering_bij_hoog_inkomen is, as stated in "sources/rr/wer
     the zw uitkering heeft ziektewet uitkering is 0.
     q_heeft_recht_op_ww expects answers ["the rule heeft recht op ww holds"].
     q_ww_duur_maanden expects answers ["the ww duur maanden is 12"].
-    q_ww_uitkering_per_maand expects answers ["the ww uitkering per maand is 474155"].
+    q_ww_uitkering_per_maand_in_eurocent expects answers ["the ww uitkering per maand in eurocent is 474155"].
 
 scenario Deeltijd_werkloosheid__minimaal_5_uur_minder_ is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 6:
     the calculation date is 2025-02-01.
@@ -341,6 +341,6 @@ query q_heeft_recht_op_ww is:
 query q_ww_duur_maanden is:
     the ww duur maanden is which number.
 
-query q_ww_uitkering_per_maand is:
-    the ww uitkering per maand is which number.
+query q_ww_uitkering_per_maand_in_eurocent is:
+    the ww uitkering per maand in eurocent is which number.
 

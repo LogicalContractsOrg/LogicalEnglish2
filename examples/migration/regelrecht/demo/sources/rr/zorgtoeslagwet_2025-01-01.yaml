@@ -42,7 +42,7 @@ rules:
   name: geboortedatum
 - dtype: Decimal
   kind: input
-  name: gezamenlijk_vermogen
+  name: gezamenlijk_vermogen_in_eurocent
 - dtype: Judgment
   kind: input
   name: heeft_kinderen_onder_12
@@ -174,19 +174,19 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_inkomen
+  name: wet_inkomstenbelasting_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_partner_inkomen
+  name: wet_inkomstenbelasting_partner_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_vermogen
+  name: wet_inkomstenbelasting_vermogen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
 - dtype: Decimal
   kind: input
-  name: zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
+  name: zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent
 - dtype: Decimal
   kind: derived
   name: afbouwpercentage_boven_drempel
@@ -279,31 +279,31 @@ rules:
     translation does not write
   dtype: Decimal
   kind: derived
-  name: hoogte_toeslag
+  name: hoogte_toeslag_in_eurocent
   source: Zorgtoeslagwet, article 2
   source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01/0/Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: '(if (zorgtoeslagwet_voldoet_aan_voorwaarden == true): round((if (wet_brp_heeft_partner
-      == true): (if ((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
+      == true): (if ((wet_inkomstenbelasting_inkomen_in_eurocent + wet_inkomstenbelasting_partner_inkomen_in_eurocent)
       > drempelinkomen_toeslagpartner): 0 else: (if (partner_is_verzekerde == "no"):
-      (0.5 * ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
-      * 2) - ((percentage_drempelinkomen_met_partner * min((wet_inkomstenbelasting_inkomen
-      + wet_inkomstenbelasting_partner_inkomen), drempelinkomen_toeslagpartner)) +
-      (if ((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
-      > drempelinkomen_toeslagpartner): (((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
-      - drempelinkomen_toeslagpartner) * afbouwpercentage_boven_drempel) else: 0))))
-      else: ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
-      * 2) - ((percentage_drempelinkomen_met_partner * min((wet_inkomstenbelasting_inkomen
-      + wet_inkomstenbelasting_partner_inkomen), drempelinkomen_toeslagpartner)) +
-      (if ((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
-      > drempelinkomen_toeslagpartner): (((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
-      - drempelinkomen_toeslagpartner) * afbouwpercentage_boven_drempel) else: 0)))))
-      else: (if (wet_inkomstenbelasting_inkomen > zorgtoeslagwet_drempelinkomen_alleenstaande):
-      0 else: (zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
-      - ((percentage_drempelinkomen_alleenstaand * min(wet_inkomstenbelasting_inkomen,
-      zorgtoeslagwet_drempelinkomen_alleenstaande)) + (if (wet_inkomstenbelasting_inkomen
-      > zorgtoeslagwet_drempelinkomen_alleenstaande): ((wet_inkomstenbelasting_inkomen
+      (0.5 * ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent
+      * 2) - ((percentage_drempelinkomen_met_partner * min((wet_inkomstenbelasting_inkomen_in_eurocent
+      + wet_inkomstenbelasting_partner_inkomen_in_eurocent), drempelinkomen_toeslagpartner))
+      + (if ((wet_inkomstenbelasting_inkomen_in_eurocent + wet_inkomstenbelasting_partner_inkomen_in_eurocent)
+      > drempelinkomen_toeslagpartner): (((wet_inkomstenbelasting_inkomen_in_eurocent
+      + wet_inkomstenbelasting_partner_inkomen_in_eurocent) - drempelinkomen_toeslagpartner)
+      * afbouwpercentage_boven_drempel) else: 0)))) else: ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent
+      * 2) - ((percentage_drempelinkomen_met_partner * min((wet_inkomstenbelasting_inkomen_in_eurocent
+      + wet_inkomstenbelasting_partner_inkomen_in_eurocent), drempelinkomen_toeslagpartner))
+      + (if ((wet_inkomstenbelasting_inkomen_in_eurocent + wet_inkomstenbelasting_partner_inkomen_in_eurocent)
+      > drempelinkomen_toeslagpartner): (((wet_inkomstenbelasting_inkomen_in_eurocent
+      + wet_inkomstenbelasting_partner_inkomen_in_eurocent) - drempelinkomen_toeslagpartner)
+      * afbouwpercentage_boven_drempel) else: 0))))) else: (if (wet_inkomstenbelasting_inkomen_in_eurocent
+      > zorgtoeslagwet_drempelinkomen_alleenstaande): 0 else: (zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent
+      - ((percentage_drempelinkomen_alleenstaand * min(wet_inkomstenbelasting_inkomen_in_eurocent,
+      zorgtoeslagwet_drempelinkomen_alleenstaande)) + (if (wet_inkomstenbelasting_inkomen_in_eurocent
+      > zorgtoeslagwet_drempelinkomen_alleenstaande): ((wet_inkomstenbelasting_inkomen_in_eurocent
       - zorgtoeslagwet_drempelinkomen_alleenstaande) * afbouwpercentage_minimum) else:
       0)))))))'
 - dtype: Date

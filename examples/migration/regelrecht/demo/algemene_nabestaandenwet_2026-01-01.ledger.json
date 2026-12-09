@@ -394,8 +394,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:algemene_nabestaandenwet#wet_inkomstenbelasting_inkomen",
-      "in_program":"rs_wet_inkomstenbelasting_inkomen",
+      "element":"rr:algemene_nabestaandenwet#wet_inkomstenbelasting_inkomen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -474,16 +474,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:algemene_nabestaandenwet#inkomenskorting",
-      "in_program":"rs_inkomenskorting",
+      "element":"rr:algemene_nabestaandenwet#inkomenskorting_in_eurocent",
+      "in_program":"rs_inkomenskorting_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:algemene_nabestaandenwet#netto_uitkering",
-      "in_program":"rs_netto_uitkering",
+      "element":"rr:algemene_nabestaandenwet#netto_uitkering_in_eurocent",
+      "in_program":"rs_netto_uitkering_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -513,31 +513,31 @@
     "tests": [
       {
 	"detail":"",
-	"query":"q_inkomenskorting",
+	"query":"q_inkomenskorting_in_eurocent",
 	"result":"pass",
 	"scenario":"Nabestaande_met_kind_onder_18_jaar_zonder_inkomen"
       },
       {
 	"detail":"",
-	"query":"q_netto_uitkering",
+	"query":"q_netto_uitkering_in_eurocent",
 	"result":"pass",
 	"scenario":"Nabestaande_met_kind_onder_18_jaar_zonder_inkomen"
       },
       {
 	"detail":"",
-	"query":"q_netto_uitkering",
+	"query":"q_netto_uitkering_in_eurocent",
 	"result":"pass",
 	"scenario":"Nabestaande_met_arbeidsongeschiktheid_45__of_meer"
       },
       {
 	"detail":"",
-	"query":"q_inkomenskorting",
+	"query":"q_inkomenskorting_in_eurocent",
 	"result":"pass",
 	"scenario":"Nabestaande_met_inkomen_boven_vrijlating"
       },
       {
 	"detail":"",
-	"query":"q_netto_uitkering",
+	"query":"q_netto_uitkering_in_eurocent",
 	"result":"pass",
 	"scenario":"Nabestaande_met_inkomen_boven_vrijlating"
       }

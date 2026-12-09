@@ -30,7 +30,7 @@ rules:
   name: beleggingen
 - dtype: Decimal
   kind: input
-  name: box3_inkomen
+  name: box3_inkomen_in_eurocent
 - dtype: Text
   kind: input
   name: bsn
@@ -45,7 +45,7 @@ rules:
   name: geboortedatum
 - dtype: Decimal
   kind: input
-  name: gezamenlijk_vermogen
+  name: gezamenlijk_vermogen_in_eurocent
 - dtype: Judgment
   kind: input
   name: heeft_kinderen_onder_12
@@ -90,13 +90,13 @@ rules:
   name: partner_beleggingen
 - dtype: Decimal
   kind: input
-  name: partner_box1_inkomen
+  name: partner_box1_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: partner_box2_inkomen
+  name: partner_box2_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: partner_box3_inkomen
+  name: partner_box3_inkomen_in_eurocent
 - dtype: Text
   kind: input
   name: partner_bsn
@@ -177,19 +177,19 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_box1_inkomen
+  name: wet_inkomstenbelasting_box1_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_box2_inkomen
+  name: wet_inkomstenbelasting_box2_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_toetsingsinkomen_inkomen
+  name: wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen
+  name: wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_vermogen
+  name: wet_inkomstenbelasting_vermogen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
@@ -352,17 +352,17 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
   - effective_from: 2025-01-01
-    formula: '((wet_brp_leeftijd >= wet_op_de_huurtoeslag_minimum_leeftijd) and ((wet_inkomstenbelasting_toetsingsinkomen_inkomen
-      + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen) < (if (wet_brp_heeft_partner
-      == true): inkomensgrens_partners else: inkomensgrens_alleenstaande)) and (if
-      (wet_brp_heeft_partner == true): (verblijfsadres == partner_adres) else: true)
-      and (if (wet_brp_heeft_partner == true): (gezamenlijk_vermogen < vermogensgrens_partners)
-      else: (wet_inkomstenbelasting_vermogen < wet_op_de_huurtoeslag_vermogensgrens_alleenstaande))
-      and (if (wet_brp_heeft_partner == true): ((wet_inkomstenbelasting_toetsingsinkomen_inkomen
-      + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen) < inkomensgrens_partners)
-      else: (wet_inkomstenbelasting_toetsingsinkomen_inkomen < inkomensgrens_alleenstaande))
-      and ((huurprijs + min(subsidiabele_servicekosten, maximale_servicekosten)) <
-      maximale_huurgrens))'
+    formula: '((wet_brp_leeftijd >= wet_op_de_huurtoeslag_minimum_leeftijd) and ((wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent
+      + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent) < (if
+      (wet_brp_heeft_partner == true): inkomensgrens_partners else: inkomensgrens_alleenstaande))
+      and (if (wet_brp_heeft_partner == true): (verblijfsadres == partner_adres) else:
+      true) and (if (wet_brp_heeft_partner == true): (gezamenlijk_vermogen_in_eurocent
+      < vermogensgrens_partners) else: (wet_inkomstenbelasting_vermogen_in_eurocent
+      < wet_op_de_huurtoeslag_vermogensgrens_alleenstaande)) and (if (wet_brp_heeft_partner
+      == true): ((wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent)
+      < inkomensgrens_partners) else: (wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent
+      < inkomensgrens_alleenstaande)) and ((huurprijs + min(subsidiabele_servicekosten,
+      maximale_servicekosten)) < maximale_huurgrens))'
 - dtype: Judgment
   kind: derived
   name: wet_op_de_huurtoeslag_is_gerechtigd
@@ -373,18 +373,19 @@ rules:
     formula: !!str true
 - dtype: Decimal
   kind: derived
-  name: basishuur
+  name: basishuur_in_eurocent
   source: Wet op de huurtoeslag, article 19
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Paragraaf3_Artikel19
   versions:
   - effective_from: 2025-01-01
-    formula: '(if ((if (wet_brp_heeft_partner == true): (wet_inkomstenbelasting_toetsingsinkomen_inkomen
-      + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen) else: wet_inkomstenbelasting_toetsingsinkomen_inkomen)
-      <= (if (wet_brp_heeft_partner == true): minimum_inkomensijkpunt_partners else:
-      minimum_inkomensijkpunt_alleenstaande)): normhuur_bij_minimum_inkomen else:
-      (ceil((normhuur_bij_minimum_inkomen + ((((if (wet_brp_heeft_partner == true):
-      (wet_inkomstenbelasting_toetsingsinkomen_inkomen + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen)
-      else: wet_inkomstenbelasting_toetsingsinkomen_inkomen) - (if (wet_brp_heeft_partner
+    formula: '(if ((if (wet_brp_heeft_partner == true): (wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent
+      + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent) else:
+      wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent) <= (if (wet_brp_heeft_partner
+      == true): minimum_inkomensijkpunt_partners else: minimum_inkomensijkpunt_alleenstaande)):
+      normhuur_bij_minimum_inkomen else: (ceil((normhuur_bij_minimum_inkomen + ((((if
+      (wet_brp_heeft_partner == true): (wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent
+      + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent) else:
+      wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent) - (if (wet_brp_heeft_partner
       == true): minimum_inkomensijkpunt_partners else: minimum_inkomensijkpunt_alleenstaande))
       / ((if (wet_brp_heeft_partner == true): referentie_inkomensijkpunt_partners
       else: referentie_inkomensijkpunt_alleenstaande) - (if (wet_brp_heeft_partner
@@ -393,13 +394,13 @@ rules:
       * 100))'
 - dtype: Decimal
   kind: derived
-  name: subsidiebedrag
+  name: subsidiebedrag_in_eurocent
   source: Wet op de huurtoeslag, article 21
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Paragraaf3_Artikel21
   versions:
   - effective_from: 2025-01-01
-    formula: '((min(max(0, ((huurprijs + subsidiabele_servicekosten) - basishuur)),
-      (kwaliteitskortingsgrens - basishuur)) * subsidiepercentage_onder_kwaliteitskortingsgrens)
+    formula: '((min(max(0, ((huurprijs + subsidiabele_servicekosten) - basishuur_in_eurocent)),
+      (kwaliteitskortingsgrens - basishuur_in_eurocent)) * subsidiepercentage_onder_kwaliteitskortingsgrens)
       + (max(0, min(((huurprijs + subsidiabele_servicekosten) - kwaliteitskortingsgrens),
       ((if (huishoudgrootte <= 2): aftoppingsgrens_1_2 else: aftoppingsgrens_3_plus)
       - kwaliteitskortingsgrens))) * subsidiepercentage_tussen_kwaliteit_aftop) +

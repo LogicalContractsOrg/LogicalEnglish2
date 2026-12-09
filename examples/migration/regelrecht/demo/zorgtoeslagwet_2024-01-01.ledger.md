@@ -36,7 +36,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:zorgtoeslagwet#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:zorgtoeslagwet#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
-| rr:zorgtoeslagwet#gezamenlijk_vermogen | input | encoded | input -> a fact the scenario states | rs_gezamenlijk_vermogen |  |
+| rr:zorgtoeslagwet#gezamenlijk_vermogen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_gezamenlijk_vermogen_in_eurocent |  |
 | rr:zorgtoeslagwet#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
 | rr:zorgtoeslagwet#heeft_verdragsverzekering | input | encoded | input -> a fact the scenario states | rs_heeft_verdragsverzekering |  |
 | rr:zorgtoeslagwet#heeft_verzekering | input | encoded | input -> a fact the scenario states | rs_heeft_verzekering |  |
@@ -81,11 +81,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
 | rr:zorgtoeslagwet#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:zorgtoeslagwet#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:zorgtoeslagwet#wet_inkomstenbelasting_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen |  |
-| rr:zorgtoeslagwet#wet_inkomstenbelasting_partner_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_partner_inkomen |  |
-| rr:zorgtoeslagwet#wet_inkomstenbelasting_vermogen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_vermogen |  |
+| rr:zorgtoeslagwet#wet_inkomstenbelasting_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
+| rr:zorgtoeslagwet#wet_inkomstenbelasting_partner_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_partner_inkomen_in_eurocent |  |
+| rr:zorgtoeslagwet#wet_inkomstenbelasting_vermogen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_vermogen_in_eurocent |  |
 | rr:zorgtoeslagwet#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
-| rr:zorgtoeslagwet#zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie | input | encoded | input -> a fact the scenario states | rs_zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie |  |
+| rr:zorgtoeslagwet#zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent | input | encoded | input -> a fact the scenario states | rs_zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent |  |
 | rr:zorgtoeslagwet#zorgtype | input | encoded | input -> a fact the scenario states | rs_zorgtype |  |
 | rr:zorgtoeslagwet#afbouwpercentage_boven_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_afbouwpercentage_boven_drempel |  |
 | rr:zorgtoeslagwet#afbouwpercentage_minimum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_afbouwpercentage_minimum |  |
@@ -98,7 +98,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#vermogensgrens_toeslagpartner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vermogensgrens_toeslagpartner |  |
 | rr:zorgtoeslagwet#zorgtoeslagwet_voldoet_aan_voorwaarden | derived | residue | residue block r1 with the rule's YAML | rs_zorgtoeslagwet_voldoet_aan_voorwaarden |  |
 | rr:zorgtoeslagwet#is_verzekerde_zorgtoeslag | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_verzekerde_zorgtoeslag |  |
-| rr:zorgtoeslagwet#hoogte_toeslag | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_hoogte_toeslag | it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write |
+| rr:zorgtoeslagwet#hoogte_toeslag_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_hoogte_toeslag_in_eurocent | it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write |
 | rr:zorgtoeslagwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 
 ## Residue

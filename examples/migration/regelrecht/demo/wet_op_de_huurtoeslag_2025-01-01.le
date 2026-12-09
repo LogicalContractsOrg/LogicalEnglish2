@@ -28,7 +28,7 @@ the templates are:
     the adres woonplaats is *a text*; scenario element.
     the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
     the beleggingen is *a number*; scenario element.
-    the box3 inkomen is *a number*; scenario element.
+    the box3 inkomen in eurocent is *a number*; scenario element.
     the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
     the eigen woning is *a number*; scenario element.
@@ -45,9 +45,9 @@ the templates are:
     the onroerend goed is *a number*; scenario element.
     the partner adres is *a text*; scenario element.
     the partner beleggingen is *a number*; scenario element.
-    the partner box1 inkomen is *a number*; scenario element.
-    the partner box2 inkomen is *a number*; scenario element.
-    the partner box3 inkomen is *a number*; scenario element.
+    the partner box1 inkomen in eurocent is *a number*; scenario element.
+    the partner box2 inkomen in eurocent is *a number*; scenario element.
+    the partner box3 inkomen in eurocent is *a number*; scenario element.
     the partner bsn is *a text*; scenario element.
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
@@ -71,8 +71,8 @@ the templates are:
     the uitkeringen en pensioenen is *a number*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
     the verwachting 65 is *a number*; scenario element.
-    the wet inkomstenbelasting box1 inkomen is *a number*; scenario element.
-    the wet inkomstenbelasting box2 inkomen is *a number*; scenario element.
+    the wet inkomstenbelasting box1 inkomen in eurocent is *a number*; scenario element.
+    the wet inkomstenbelasting box2 inkomen in eurocent is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
     the aftoppingsgrens 1 2 is *a number*.
     the aftoppingsgrens 3 plus is *a number*.
@@ -95,8 +95,8 @@ the templates are:
     the vermogensgrens partners is *a number*.
     the rule wet op de huurtoeslag voldoet aan voorwaarden holds.
     the rule wet op de huurtoeslag is gerechtigd holds.
-    the basishuur is *a number*.
-    the subsidiebedrag is *a number*.
+    the basishuur in eurocent is *a number*.
+    the subsidiebedrag in eurocent is *a number*.
     the referentiedatum is *a date*.
 
 the knowledge base rr_wet_op_de_huurtoeslag includes:
@@ -234,8 +234,8 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the wet brp leeftijd is a number N
     and the wet op de huurtoeslag minimum leeftijd is a number M
     and N >= M
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number P
     and the rule wet brp heeft partner holds
         and the inkomensgrens partners is a number Q
         otherwise the inkomensgrens alleenstaande is a number Q
@@ -245,12 +245,12 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the partner adres is a text R
     and T = R
     and the rule wet brp heeft partner holds
-    and the gezamenlijk vermogen is a number S
+    and the gezamenlijk vermogen in eurocent is a number S
     and the vermogensgrens partners is a number U
     and S < U
     and the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number V
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number W
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number V
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number W
     and the inkomensgrens partners is a number X
     and V + W < X
     and the huurprijs is a number Y
@@ -267,8 +267,8 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the wet brp leeftijd is a number N
     and the wet op de huurtoeslag minimum leeftijd is a number M
     and N >= M
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number P
     and the rule wet brp heeft partner holds
         and the inkomensgrens partners is a number Q
         otherwise the inkomensgrens alleenstaande is a number Q
@@ -278,11 +278,11 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the partner adres is a text R
     and T = R
     and the rule wet brp heeft partner holds
-    and the gezamenlijk vermogen is a number S
+    and the gezamenlijk vermogen in eurocent is a number S
     and the vermogensgrens partners is a number U
     and S < U
     and it is not the case that the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number V
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number V
     and the inkomensgrens alleenstaande is a number W
     and V < W
     and the huurprijs is a number X
@@ -299,8 +299,8 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the wet brp leeftijd is a number N
     and the wet op de huurtoeslag minimum leeftijd is a number M
     and N >= M
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number P
     and the rule wet brp heeft partner holds
         and the inkomensgrens partners is a number Q
         otherwise the inkomensgrens alleenstaande is a number Q
@@ -310,12 +310,12 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the partner adres is a text R
     and T = R
     and it is not the case that the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting vermogen is a number S
+    and the wet inkomstenbelasting vermogen in eurocent is a number S
     and the wet op de huurtoeslag vermogensgrens alleenstaande is a number U
     and S < U
     and the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number V
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number W
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number V
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number W
     and the inkomensgrens partners is a number X
     and V + W < X
     and the huurprijs is a number Y
@@ -332,8 +332,8 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the wet brp leeftijd is a number N
     and the wet op de huurtoeslag minimum leeftijd is a number M
     and N >= M
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number P
     and the rule wet brp heeft partner holds
         and the inkomensgrens partners is a number Q
         otherwise the inkomensgrens alleenstaande is a number Q
@@ -343,11 +343,11 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the partner adres is a text R
     and T = R
     and it is not the case that the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting vermogen is a number S
+    and the wet inkomstenbelasting vermogen in eurocent is a number S
     and the wet op de huurtoeslag vermogensgrens alleenstaande is a number U
     and S < U
     and it is not the case that the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number V
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number V
     and the inkomensgrens alleenstaande is a number W
     and V < W
     and the huurprijs is a number X
@@ -364,20 +364,20 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the wet brp leeftijd is a number N
     and the wet op de huurtoeslag minimum leeftijd is a number M
     and N >= M
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number P
     and the rule wet brp heeft partner holds
         and the inkomensgrens partners is a number Q
         otherwise the inkomensgrens alleenstaande is a number Q
     and K + P < Q
     and it is not the case that the rule wet brp heeft partner holds
     and the rule wet brp heeft partner holds
-    and the gezamenlijk vermogen is a number R
+    and the gezamenlijk vermogen in eurocent is a number R
     and the vermogensgrens partners is a number S
     and R < S
     and the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number T
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number U
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number T
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number U
     and the inkomensgrens partners is a number V
     and T + U < V
     and the huurprijs is a number W
@@ -394,19 +394,19 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the wet brp leeftijd is a number N
     and the wet op de huurtoeslag minimum leeftijd is a number M
     and N >= M
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number P
     and the rule wet brp heeft partner holds
         and the inkomensgrens partners is a number Q
         otherwise the inkomensgrens alleenstaande is a number Q
     and K + P < Q
     and it is not the case that the rule wet brp heeft partner holds
     and the rule wet brp heeft partner holds
-    and the gezamenlijk vermogen is a number R
+    and the gezamenlijk vermogen in eurocent is a number R
     and the vermogensgrens partners is a number S
     and R < S
     and it is not the case that the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number T
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number T
     and the inkomensgrens alleenstaande is a number U
     and T < U
     and the huurprijs is a number V
@@ -423,20 +423,20 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the wet brp leeftijd is a number N
     and the wet op de huurtoeslag minimum leeftijd is a number M
     and N >= M
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number P
     and the rule wet brp heeft partner holds
         and the inkomensgrens partners is a number Q
         otherwise the inkomensgrens alleenstaande is a number Q
     and K + P < Q
     and it is not the case that the rule wet brp heeft partner holds
     and it is not the case that the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting vermogen is a number R
+    and the wet inkomstenbelasting vermogen in eurocent is a number R
     and the wet op de huurtoeslag vermogensgrens alleenstaande is a number S
     and R < S
     and the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number T
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number U
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number T
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number U
     and the inkomensgrens partners is a number V
     and T + U < V
     and the huurprijs is a number W
@@ -453,19 +453,19 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the wet brp leeftijd is a number N
     and the wet op de huurtoeslag minimum leeftijd is a number M
     and N >= M
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number K
-    and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number P
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number K
+    and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number P
     and the rule wet brp heeft partner holds
         and the inkomensgrens partners is a number Q
         otherwise the inkomensgrens alleenstaande is a number Q
     and K + P < Q
     and it is not the case that the rule wet brp heeft partner holds
     and it is not the case that the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting vermogen is a number R
+    and the wet inkomstenbelasting vermogen in eurocent is a number R
     and the wet op de huurtoeslag vermogensgrens alleenstaande is a number S
     and R < S
     and it is not the case that the rule wet brp heeft partner holds
-    and the wet inkomstenbelasting toetsingsinkomen inkomen is a number T
+    and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number T
     and the inkomensgrens alleenstaande is a number U
     and T < U
     and the huurprijs is a number V
@@ -480,26 +480,26 @@ the rule wet op de huurtoeslag is gerechtigd holds if
     the calculation date is a date D
     and 2025-01-01 <= D.
 
-rule basishuur with provenance "Wet op de huurtoeslag, article 19":
-the basishuur is a number N if
+rule basishuur_in_eurocent with provenance "Wet op de huurtoeslag, article 19":
+the basishuur in eurocent is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
     and the normhuur bij minimum inkomen is N
         and the rule wet brp heeft partner holds
-            and the wet inkomstenbelasting toetsingsinkomen inkomen is a number M
-            and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number K
+            and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number M
+            and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number K
             and a number P = M + K
-            otherwise the wet inkomstenbelasting toetsingsinkomen inkomen is a number P
+            otherwise the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number P
         and the rule wet brp heeft partner holds
             and the minimum inkomensijkpunt partners is a number Q
             otherwise the minimum inkomensijkpunt alleenstaande is a number Q
         and P <= Q
         otherwise the normhuur bij minimum inkomen is a number R
         and the rule wet brp heeft partner holds
-            and the wet inkomstenbelasting toetsingsinkomen inkomen is a number S
-            and the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number T
+            and the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number S
+            and the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number T
             and a number U = S + T
-            otherwise the wet inkomstenbelasting toetsingsinkomen inkomen is a number U
+            otherwise the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number U
         and the rule wet brp heeft partner holds
             and the minimum inkomensijkpunt partners is a number V
             otherwise the minimum inkomensijkpunt alleenstaande is a number V
@@ -512,13 +512,13 @@ the basishuur is a number N if
         and the normhuur bij referentie inkomen is a number Y
         and N = ceiling((R + (U - V) / (W - X) * (Y - R)) / 100) * 100.
 
-rule subsidiebedrag with provenance "Wet op de huurtoeslag, article 21":
-the subsidiebedrag is a number N if
+rule subsidiebedrag_in_eurocent with provenance "Wet op de huurtoeslag, article 21":
+the subsidiebedrag in eurocent is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
     and the huurprijs is a number M
     and the subsidiabele servicekosten is a number K
-    and the basishuur is a number P
+    and the basishuur in eurocent is a number P
     and the kwaliteitskortingsgrens is a number Q
     and the subsidiepercentage onder kwaliteitskortingsgrens is a number R
     and the huishoudgrootte is a number S
@@ -621,8 +621,8 @@ scenario Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s is, as stated in "so
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    q_basishuur expects answers ["the basishuur is 35600"].
-    q_subsidiebedrag expects answers ["the subsidiebedrag is 23222"].
+    q_basishuur_in_eurocent expects answers ["the basishuur in eurocent is 35600"].
+    q_subsidiebedrag_in_eurocent expects answers ["the subsidiebedrag in eurocent is 23222"].
 
 scenario Alleenstaande_met_laag_inkomen_en_hogere_huur is, as stated in "sources/rr/wet_op_de_huurtoeslag.test.yaml" at case 3:
     the calculation date is 2025-02-01.
@@ -660,7 +660,7 @@ scenario Alleenstaande_met_laag_inkomen_en_hogere_huur is, as stated in "sources
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    q_subsidiebedrag expects answers ["the subsidiebedrag is 40695"].
+    q_subsidiebedrag_in_eurocent expects answers ["the subsidiebedrag in eurocent is 40695"].
     q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden expects answers ["the rule wet op de huurtoeslag voldoet aan voorwaarden holds"].
 
 scenario Te_hoog_inkomen_voor_huurtoeslag is, as stated in "sources/rr/wet_op_de_huurtoeslag.test.yaml" at case 4:
@@ -701,11 +701,11 @@ scenario Te_hoog_inkomen_voor_huurtoeslag is, as stated in "sources/rr/wet_op_de
     the winst uit onderneming is 0.
     q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden expects answers [].
 
-query q_basishuur is:
-    the basishuur is which number.
+query q_basishuur_in_eurocent is:
+    the basishuur in eurocent is which number.
 
-query q_subsidiebedrag is:
-    the subsidiebedrag is which number.
+query q_subsidiebedrag_in_eurocent is:
+    the subsidiebedrag in eurocent is which number.
 
 query q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden is:
     the rule wet op de huurtoeslag voldoet aan voorwaarden holds.

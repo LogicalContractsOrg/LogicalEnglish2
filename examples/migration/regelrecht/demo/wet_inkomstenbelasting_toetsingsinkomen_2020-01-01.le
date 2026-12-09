@@ -65,8 +65,8 @@ the templates are:
     the rule wet brp heeft partner holds; scenario element.
     the wet brp leeftijd is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
-    the wet inkomstenbelasting toetsingsinkomen inkomen is *a number*.
-    the wet inkomstenbelasting toetsingsinkomen partner inkomen is *a number*.
+    the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is *a number*.
+    the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is *a number*.
 
 the knowledge base rr_wet_inkomstenbelasting_toetsingsinkomen includes:
 
@@ -74,23 +74,23 @@ the knowledge base rr_wet_inkomstenbelasting_toetsingsinkomen includes:
 % Bepalen toetsingsinkomen — rr:wet_inkomstenbelasting/toetsingsinkomen
 the text of "wet_inkomstenbelasting/toetsingsinkomen, article 2.11" is at "https://wetten.overheid.nl/BWBR0011353/2020-01-01#Artikel2.11".
 
-rule wet_inkomstenbelasting_toetsingsinkomen_inkomen with provenance "wet_inkomstenbelasting/toetsingsinkomen, article 2.11":
-the wet inkomstenbelasting toetsingsinkomen inkomen is a number N if
+rule wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent with provenance "wet_inkomstenbelasting/toetsingsinkomen, article 2.11":
+the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2020-01-01 <= D
-    and the wet inkomstenbelasting box1 inkomen is a number M
-    and the wet inkomstenbelasting box2 inkomen is a number K
-    and the box3 inkomen is a number P
+    and the wet inkomstenbelasting box1 inkomen in eurocent is a number M
+    and the wet inkomstenbelasting box2 inkomen in eurocent is a number K
+    and the box3 inkomen in eurocent is a number P
     and the buitenlands inkomen is a number Q
     and N = M + K + P + Q.
 
-rule wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen with provenance "wet_inkomstenbelasting/toetsingsinkomen, article 2.11":
-the wet inkomstenbelasting toetsingsinkomen partner inkomen is a number N if
+rule wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent with provenance "wet_inkomstenbelasting/toetsingsinkomen, article 2.11":
+the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2020-01-01 <= D
-    and the partner box1 inkomen is a number M
-    and the partner box2 inkomen is a number K
-    and the partner box3 inkomen is a number P
+    and the partner box1 inkomen in eurocent is a number M
+    and the partner box2 inkomen in eurocent is a number K
+    and the partner box3 inkomen in eurocent is a number P
     and the partner buitenlands inkomen is a fifth number
         and the partner buitenlands inkomen is a number Q
         otherwise a number Q = 0

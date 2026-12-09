@@ -44,14 +44,14 @@ the templates are:
     the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds.
     the case is accijnsgoed.
     the accijnscategorie is *a text*.
-    the tarief per hectoliter is *a number*.
-    the verschuldigde accijns is *a number*.
+    the tarief per hectoliter in eurocent is *a number*.
+    the verschuldigde accijns in eurocent is *a number*.
     the rule agp vergunning vereist holds.
     the rule voldoet aan vergunningsplicht holds.
-    the tarief bier is *a number*.
-    the tarief wijn is *a number*.
-    the tarief tussenproduct is *a number*.
-    the tarief overige alcohol is *a number*.
+    the tarief bier in eurocent is *a number*.
+    the tarief wijn in eurocent is *a number*.
+    the tarief tussenproduct in eurocent is *a number*.
+    the tarief overige alcohol in eurocent is *a number*.
     the rule heeft agp vergunning holds.
 
 the knowledge base rr_wet_op_de_accijns_accijnsplicht_alcohol includes:
@@ -432,42 +432,42 @@ the accijnscategorie is a text if
         and the text is equal to "overige_alcoholhoudende_producten"
         otherwise the text is equal to "onbekend".
 
-rule tarief_per_hectoliter with provenance "Wet op de accijns, article 1":
-the tarief per hectoliter is a number N if
+rule tarief_per_hectoliter_in_eurocent with provenance "Wet op de accijns, article 1":
+the tarief per hectoliter in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the type product is a text T
         and the type bier is a text M
         and T = M
-        and the tarief bier is N
+        and the tarief bier in eurocent is N
         otherwise the type product is a text K
         and the type wijn niet mousserend is a text P
         and K = P
-        and the tarief wijn is N
+        and the tarief wijn in eurocent is N
         otherwise the type product is a text Q
         and the type wijn mousserend is a text R
         and Q = R
-        and the tarief wijn is N
+        and the tarief wijn in eurocent is N
         otherwise the type product is a text S
         and the type tussenproduct niet mousserend is a text U
         and S = U
-        and the tarief tussenproduct is N
+        and the tarief tussenproduct in eurocent is N
         otherwise the type product is a text V
         and the type tussenproduct mousserend is a text W
         and V = W
-        and the tarief tussenproduct is N
+        and the tarief tussenproduct in eurocent is N
         otherwise the type product is a text X
         and the type overige alcohol is a text Y
         and X = Y
-        and the tarief overige alcohol is N
+        and the tarief overige alcohol in eurocent is N
         otherwise N = 0.
 
-rule verschuldigde_accijns with provenance "Wet op de accijns, article 1":
-the verschuldigde accijns is a number N if
+rule verschuldigde_accijns_in_eurocent with provenance "Wet op de accijns, article 1":
+the verschuldigde accijns in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is accijnsgoed
-        and the tarief per hectoliter is a number M
+        and the tarief per hectoliter in eurocent is a number M
         and the hoeveelheid hectoliter is a number K
         and a thing T = M * K
         otherwise a thing T = 0
@@ -506,8 +506,8 @@ the rule voldoet aan vergunningsplicht holds if
     and 2024-01-01 <= D
     and the rule heeft agp vergunning holds.
 
-rule tarief_bier with provenance "Wet op de accijns, article 7":
-the tarief bier is a number N if
+rule tarief_bier_in_eurocent with provenance "Wet op de accijns, article 7":
+the tarief bier in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is kleine brouwerij
@@ -523,8 +523,8 @@ the tarief bier is a number N if
         and the maximum of V and U is a number R
     and N = round(R).
 
-rule tarief_wijn with provenance "Wet op de accijns, article 10":
-the tarief wijn is a number if
+rule tarief_wijn_in_eurocent with provenance "Wet op de accijns, article 10":
+the tarief wijn in eurocent is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the alcoholpercentage is a number N
@@ -533,8 +533,8 @@ the tarief wijn is a number if
         and the tarief wijn laag per hl is the number
         otherwise the tarief wijn hoog per hl is the number.
 
-rule tarief_tussenproduct with provenance "Wet op de accijns, article 11d":
-the tarief tussenproduct is a number if
+rule tarief_tussenproduct_in_eurocent with provenance "Wet op de accijns, article 11d":
+the tarief tussenproduct in eurocent is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the alcoholpercentage is a number N
@@ -543,8 +543,8 @@ the tarief tussenproduct is a number if
         and the tarief tussen laag per hl is the number
         otherwise the tarief tussen hoog per hl is the number.
 
-rule tarief_overige_alcohol with provenance "Wet op de accijns, article 13":
-the tarief overige alcohol is a number N if
+rule tarief_overige_alcohol_in_eurocent with provenance "Wet op de accijns, article 13":
+the tarief overige alcohol in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the tarief overige per hl per procent is a number M
@@ -563,8 +563,8 @@ scenario Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 is, as stated in "sour
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.
     the type product is "bier".
-    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 4060"].
-    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 40600"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 4060"].
+    q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 40600"].
 
 scenario Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 2:
     the calculation date is 2024-06-01.
@@ -573,8 +573,8 @@ scenario Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 is, a
     the hoeveelheid hectoliter is 10.
     the case is kleine brouwerij.
     the type product is "bier".
-    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 3755"].
-    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 37550"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 3755"].
+    q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 37550"].
 
 scenario Zwak_bier_valt_terug_op_het_minimumbedrag is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 3:
     the calculation date is 2024-06-01.
@@ -582,7 +582,7 @@ scenario Zwak_bier_valt_terug_op_het_minimumbedrag is, as stated in "sources/rr/
     the alcoholpercentage is 0.6.
     the hoeveelheid hectoliter is 1.
     the type product is "bier".
-    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 2613"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 2613"].
 
 scenario Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 4:
     the calculation date is 2024-06-01.
@@ -590,8 +590,8 @@ scenario Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij is, as
     the alcoholpercentage is 0.6.
     the hoeveelheid hectoliter is 10.
     the type product is "bier".
-    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 2613"].
-    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 26130"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 2613"].
+    q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 26130"].
 
 scenario Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 5:
     the calculation date is 2024-06-01.
@@ -600,8 +600,8 @@ scenario Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectolite
     the hoeveelheid hectoliter is 10.
     the case is kleine brouwerij.
     the type product is "bier".
-    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 2613"].
-    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 26130"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 2613"].
+    q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 26130"].
 
 scenario Alcoholvrij_bier_is_geen_accijnsgoed is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 6:
     the calculation date is 2024-06-01.
@@ -610,7 +610,7 @@ scenario Alcoholvrij_bier_is_geen_accijnsgoed is, as stated in "sources/rr/wet_o
     the hoeveelheid hectoliter is 10.
     the type product is "bier".
     q_is_accijnsgoed expects answers [].
-    q_verschuldigde_accijns expects answers ["the verschuldigde accijns is 0"].
+    q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 0"].
     q_wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden expects answers [].
 
 scenario Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 7:
@@ -619,7 +619,7 @@ scenario Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 is, a
     the alcoholpercentage is 8.
     the hoeveelheid hectoliter is 5.
     the type product is "wijn_niet_mousserend".
-    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 4795"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 4795"].
 
 scenario Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 8:
     the calculation date is 2024-06-01.
@@ -627,7 +627,7 @@ scenario Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende is, as stated i
     the alcoholpercentage is 12.
     the hoeveelheid hectoliter is 5.
     the type product is "wijn_mousserend".
-    q_tarief_per_hectoliter expects answers ["the tarief per hectoliter is 9569"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 9569"].
 
 scenario Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 9:
     the calculation date is 2024-06-01.
@@ -657,11 +657,11 @@ query q_heeft_agp_vergunning is:
 query q_is_accijnsgoed is:
     the case is accijnsgoed.
 
-query q_tarief_per_hectoliter is:
-    the tarief per hectoliter is which number.
+query q_tarief_per_hectoliter_in_eurocent is:
+    the tarief per hectoliter in eurocent is which number.
 
-query q_verschuldigde_accijns is:
-    the verschuldigde accijns is which number.
+query q_verschuldigde_accijns_in_eurocent is:
+    the verschuldigde accijns in eurocent is which number.
 
 query q_voldoet_aan_vergunningsplicht is:
     the rule voldoet aan vergunningsplicht holds.

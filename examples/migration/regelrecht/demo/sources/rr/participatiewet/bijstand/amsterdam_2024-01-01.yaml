@@ -36,13 +36,13 @@ rules:
   name: arbeidsvermogen_re_integratie_traject
 - dtype: Decimal
   kind: input
-  name: bedrijfsinkomen
+  name: bedrijfsinkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: beleggingen
 - dtype: Decimal
   kind: input
-  name: bezittingen
+  name: bezittingen_in_eurocent
 - dtype: Text
   kind: input
   name: bsn
@@ -124,7 +124,7 @@ rules:
   name: loon_uit_dienstbetrekking
 - dtype: Decimal
   kind: input
-  name: maandelijks_inkomen
+  name: maandelijks_inkomen_in_eurocent
 - dtype: Text
   kind: input
   name: nationaliteit
@@ -141,7 +141,7 @@ rules:
   name: ontvangt_studiefinanciering
 - dtype: Decimal
   kind: input
-  name: participatiewet_bijstand_basisbedrag
+  name: participatiewet_bijstand_basisbedrag_in_eurocent
 - dtype: Judgment
   kind: input
   name: participatiewet_bijstand_is_gerechtigd
@@ -275,7 +275,7 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_inkomen
+  name: wet_inkomstenbelasting_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
@@ -353,20 +353,21 @@ rules:
     formula: participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
-  name: uitkeringsbedrag
+  name: uitkeringsbedrag_in_eurocent
   source: participatiewet/bijstand/amsterdam, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
-    formula: 'round(((participatiewet_bijstand_basisbedrag * kostendelersnorm) + (if
-      ((wet_brp_leeftijd <= jeugd_max_leeftijd) and (heeft_vast_adres == true)): jeugd_toeslag
-      else: 0) + (if ((is_actieve_ondernemer == true) and (bedrijfsinkomen > 0) and
-      ((bedrijfsinkomen / participatiewet_bijstand_amsterdam_maanden_per_jaar) < (participatiewet_bijstand_basisbedrag
-      * kostendelersnorm))): ((bedrijfsinkomen / participatiewet_bijstand_amsterdam_maanden_per_jaar)
-      * zzp_inkomen_vrijlating_percentage) else: 0) + 0))'
+    formula: 'round(((participatiewet_bijstand_basisbedrag_in_eurocent * kostendelersnorm)
+      + (if ((wet_brp_leeftijd <= jeugd_max_leeftijd) and (heeft_vast_adres == true)):
+      jeugd_toeslag else: 0) + (if ((is_actieve_ondernemer == true) and (bedrijfsinkomen_in_eurocent
+      > 0) and ((bedrijfsinkomen_in_eurocent / participatiewet_bijstand_amsterdam_maanden_per_jaar)
+      < (participatiewet_bijstand_basisbedrag_in_eurocent * kostendelersnorm))): ((bedrijfsinkomen_in_eurocent
+      / participatiewet_bijstand_amsterdam_maanden_per_jaar) * zzp_inkomen_vrijlating_percentage)
+      else: 0) + 0))'
 - dtype: Decimal
   kind: derived
-  name: woonkostentoeslag
+  name: woonkostentoeslag_in_eurocent
   source: participatiewet/bijstand/amsterdam, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
@@ -376,15 +377,15 @@ rules:
       Heils Amsterdam")): woonkostentoeslag_bedrag else: 0)'
 - dtype: Decimal
   kind: derived
-  name: startkapitaal
+  name: startkapitaal_in_eurocent
   source: participatiewet/bijstand/amsterdam, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: '(if ((not absent(kostendelersnorm)) and ((is_actieve_ondernemer == true)
-      and ((bedrijfsinkomen / participatiewet_bijstand_amsterdam_maanden_per_jaar)
-      < (participatiewet_bijstand_basisbedrag * kostendelersnorm)))): startkapitaal_maximum
-      else: 0)'
+      and ((bedrijfsinkomen_in_eurocent / participatiewet_bijstand_amsterdam_maanden_per_jaar)
+      < (participatiewet_bijstand_basisbedrag_in_eurocent * kostendelersnorm)))):
+      startkapitaal_maximum else: 0)'
 - dtype: Date
   kind: derived
   name: referentiedatum

@@ -87,7 +87,7 @@ the templates are:
     the vermogensgrens toeslagpartner is *a number*.
     the rule zorgtoeslagwet voldoet aan voorwaarden holds.
     the case is verzekerde zorgtoeslag.
-    the hoogte toeslag is *a number*.
+    the hoogte toeslag in eurocent is *a number*.
     the referentiedatum is *a date*.
 
 the knowledge base rr_zorgtoeslagwet includes:
@@ -192,34 +192,34 @@ the case is verzekerde zorgtoeslag if
     and D <= 2024-12-31
     and the rule heeft verdragsverzekering holds.
 
-rule hoogte_toeslag with provenance "zorgtoeslagwet, article 1":
-the hoogte toeslag is a number N if
+rule hoogte_toeslag_in_eurocent with provenance "zorgtoeslagwet, article 1":
+the hoogte toeslag in eurocent is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
     and D <= 2024-12-31
     and the rule zorgtoeslagwet voldoet aan voorwaarden holds
     and the rule wet brp heeft partner holds
-        and the wet inkomstenbelasting inkomen is a number M
-        and the wet inkomstenbelasting partner inkomen is a number K
+        and the wet inkomstenbelasting inkomen in eurocent is a number M
+        and the wet inkomstenbelasting partner inkomen in eurocent is a number K
         and the drempelinkomen toeslagpartner is a number P
         and M + K > P
         and a thing T = 0
         otherwise the rule wet brp heeft partner holds
-        and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is a number Q
+        and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number Q
         and the percentage drempelinkomen met partner is a number R
-        and the wet inkomstenbelasting inkomen is a number S
-        and the wet inkomstenbelasting partner inkomen is a number U
+        and the wet inkomstenbelasting inkomen in eurocent is a number S
+        and the wet inkomstenbelasting partner inkomen in eurocent is a number U
         and the drempelinkomen toeslagpartner is a number V
         and a number W = S + U
         and the minimum of W and V is a number X
         and a thing T = Q * 2 - (R * X + 0)
-        otherwise the wet inkomstenbelasting inkomen is a number Y
+        otherwise the wet inkomstenbelasting inkomen in eurocent is a number Y
         and the zorgtoeslagwet drempelinkomen alleenstaande is a number Z
         and Y > Z
         and a thing T = 0
-        otherwise the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is a number B
+        otherwise the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number B
         and the percentage drempelinkomen alleenstaand is a number C
-        and the wet inkomstenbelasting inkomen is a number E
+        and the wet inkomstenbelasting inkomen in eurocent is a number E
         and the zorgtoeslagwet drempelinkomen alleenstaande is a number F
         and the minimum of E and F is a number G
         and a thing T = B - (C * G + 0)
@@ -270,7 +270,7 @@ scenario Persoon_onder_18_heeft_geen_recht_op_zorgtoeslag is, as stated in "sour
     the verwachting 65 is 20.4.
     the winst uit onderneming is 0.
     % pending — it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write:
-    % q_hoogte_toeslag expects answers [].
+    % q_hoogte_toeslag_in_eurocent expects answers [].
     % pending — waits for residue r1:
     % q_zorgtoeslagwet_voldoet_aan_voorwaarden expects answers [].
 
@@ -310,7 +310,7 @@ scenario Persoon_boven_18_heeft_recht_op_zorgtoeslag is, as stated in "sources/r
     the verwachting 65 is 20.4.
     the winst uit onderneming is 0.
     % pending — it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write:
-    % q_hoogte_toeslag expects answers ["the hoogte toeslag is 197205"].
+    % q_hoogte_toeslag_in_eurocent expects answers ["the hoogte toeslag in eurocent is 197205"].
 
 scenario Alleenstaande_met_laag_inkomen_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 3:
     the calculation date is 2024-02-01.
@@ -348,7 +348,7 @@ scenario Alleenstaande_met_laag_inkomen_heeft_recht_op_zorgtoeslag is, as stated
     the verwachting 65 is 20.4.
     the winst uit onderneming is 0.
     % pending — it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write:
-    % q_hoogte_toeslag expects answers ["the hoogte toeslag is 198324"].
+    % q_hoogte_toeslag_in_eurocent expects answers ["the hoogte toeslag in eurocent is 198324"].
     q_is_verzekerde_zorgtoeslag expects answers ["the case is verzekerde zorgtoeslag"].
 
 scenario Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 4:
@@ -387,7 +387,7 @@ scenario Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag is, as stated
     the verwachting 65 is 20.4.
     the winst uit onderneming is 0.
     % pending — it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write:
-    % q_hoogte_toeslag expects answers ["the hoogte toeslag is 198418"].
+    % q_hoogte_toeslag_in_eurocent expects answers ["the hoogte toeslag in eurocent is 198418"].
     q_is_verzekerde_zorgtoeslag expects answers ["the case is verzekerde zorgtoeslag"].
 
 scenario Alleenstaande_met_vermogen_boven_de_grens_heeft_geen_aanspraak_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 5:
@@ -426,12 +426,12 @@ scenario Alleenstaande_met_vermogen_boven_de_grens_heeft_geen_aanspraak_op_zorgt
     the verwachting 65 is 20.4.
     the winst uit onderneming is 0.
     % pending — it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write:
-    % q_hoogte_toeslag expects answers [].
+    % q_hoogte_toeslag_in_eurocent expects answers [].
     % pending — waits for residue r1:
     % q_zorgtoeslagwet_voldoet_aan_voorwaarden expects answers [].
 
-query q_hoogte_toeslag is:
-    the hoogte toeslag is which number.
+query q_hoogte_toeslag_in_eurocent is:
+    the hoogte toeslag in eurocent is which number.
 
 query q_is_verzekerde_zorgtoeslag is:
     the case is verzekerde zorgtoeslag.

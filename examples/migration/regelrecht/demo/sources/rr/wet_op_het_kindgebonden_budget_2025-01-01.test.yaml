@@ -16,8 +16,8 @@
     rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 5000000
   name: Alleenstaande ouder met 1 kind krijgt basisbedrag + ALO-kop
   output:
-    rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag: 338900
-    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag_in_eurocent: 338900
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar_in_eurocent: 590000
     rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
   period:
     start: 2025-02-01
@@ -41,8 +41,8 @@
     rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 8000000
   name: Paar met 2 kinderen krijgt aangepast bedrag zonder ALO-kop
   output:
-    rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag: 0
-    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 392541
+    rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag_in_eurocent: 0
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar_in_eurocent: 392541
     rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
   period:
     start: 2025-02-01
@@ -64,7 +64,7 @@
     rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 5000000
   name: Alleenstaande met inkomen boven grens krijgt geen kindgebonden budget
   output:
-    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 0
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar_in_eurocent: 0
     rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
   period:
     start: 2025-02-01
@@ -86,7 +86,7 @@
     rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 3000000
   name: Alleenstaande met kind krijgt basisbedrag
   output:
-    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar_in_eurocent: 590000
     rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
   period:
     start: 2025-02-01
@@ -108,7 +108,7 @@
     rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 4000000
   name: Alleenstaande met kind en hoger inkomen
   output:
-    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar_in_eurocent: 590000
     rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
   period:
     start: 2025-02-01
@@ -171,8 +171,8 @@
     rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 1000000
   name: Alleenstaande met laag inkomen krijgt maximaal kindgebonden budget
   output:
-    rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag: 338900
-    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag_in_eurocent: 338900
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar_in_eurocent: 590000
     rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden: true
   period:
     start: 2025-02-01
@@ -197,7 +197,7 @@
     rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 1000000
   name: Onbekend woonland telt niet als woonland buiten Nederland
   output:
-    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar_in_eurocent: 590000
     rr:wet_op_het_kindgebonden_budget#woonlandfactor: 100
   period:
     start: 2025-02-01
@@ -222,7 +222,7 @@
     rr:wet_op_het_kindgebonden_budget#input.vermogensgegevens_vermogen: 1000000
   name: Kind woont in Nederland telt volledig mee voor de woonlandfactor
   output:
-    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar_in_eurocent: 590000
     rr:wet_op_het_kindgebonden_budget#woonlandfactor: 100
   period:
     start: 2025-02-01
@@ -248,7 +248,7 @@
   name: Kind woont buiten Nederland zonder ministeriële regeling houdt de woonlandfactor
     op 100
   output:
-    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar: 590000
+    rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar_in_eurocent: 590000
     rr:wet_op_het_kindgebonden_budget#woonlandfactor: 100
   period:
     start: 2025-02-01

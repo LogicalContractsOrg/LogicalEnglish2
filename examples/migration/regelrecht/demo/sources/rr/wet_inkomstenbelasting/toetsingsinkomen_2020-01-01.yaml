@@ -30,7 +30,7 @@ rules:
   name: beleggingen
 - dtype: Decimal
   kind: input
-  name: box3_inkomen
+  name: box3_inkomen_in_eurocent
 - dtype: Text
   kind: input
   name: bsn
@@ -78,13 +78,13 @@ rules:
   name: partner_beleggingen
 - dtype: Decimal
   kind: input
-  name: partner_box1_inkomen
+  name: partner_box1_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: partner_box2_inkomen
+  name: partner_box2_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: partner_box3_inkomen
+  name: partner_box3_inkomen_in_eurocent
 - dtype: Text
   kind: input
   name: partner_bsn
@@ -159,29 +159,29 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_box1_inkomen
+  name: wet_inkomstenbelasting_box1_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_box2_inkomen
+  name: wet_inkomstenbelasting_box2_inkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
 - dtype: Decimal
   kind: derived
-  name: wet_inkomstenbelasting_toetsingsinkomen_inkomen
+  name: wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent
   source: wet_inkomstenbelasting/toetsingsinkomen, article 2.11
   source_document: https://wetten.overheid.nl/BWBR0011353/2020-01-01#Artikel2.11
   versions:
   - effective_from: 2020-01-01
-    formula: (wet_inkomstenbelasting_box1_inkomen + wet_inkomstenbelasting_box2_inkomen
-      + box3_inkomen + buitenlands_inkomen)
+    formula: (wet_inkomstenbelasting_box1_inkomen_in_eurocent + wet_inkomstenbelasting_box2_inkomen_in_eurocent
+      + box3_inkomen_in_eurocent + buitenlands_inkomen)
 - dtype: Decimal
   kind: derived
-  name: wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen
+  name: wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent
   source: wet_inkomstenbelasting/toetsingsinkomen, article 2.11
   source_document: https://wetten.overheid.nl/BWBR0011353/2020-01-01#Artikel2.11
   versions:
   - effective_from: 2020-01-01
-    formula: '(partner_box1_inkomen + partner_box2_inkomen + partner_box3_inkomen
-      + (if (not absent(partner_buitenlands_inkomen)): partner_buitenlands_inkomen
-      else: 0))'
+    formula: '(partner_box1_inkomen_in_eurocent + partner_box2_inkomen_in_eurocent
+      + partner_box3_inkomen_in_eurocent + (if (not absent(partner_buitenlands_inkomen)):
+      partner_buitenlands_inkomen else: 0))'

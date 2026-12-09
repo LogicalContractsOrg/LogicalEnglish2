@@ -27,13 +27,13 @@ the templates are:
     the participatiewet duur maanden is *a number*.
     the verlaging percentage lid 5 is *a number*.
     the rule voldoet aan voorwaarden artikel 21 holds.
-    the normbedrag artikel 21 is *a number*.
+    the normbedrag artikel 21 in eurocent is *a number*.
     the aantal kostendelende medebewoners is *a number*.
     the case is kostendelersnorm van toepassing.
     the rekengetal_a is *a number*.
     the rule heeft recht op bijstand holds.
     the verlaging bedrag is *a number*.
-    the uitkering bedrag is *a number*.
+    the uitkering bedrag in eurocent is *a number*.
     *a medebewoners_item* is in medebewoners; scenario element.
     the rule not voldoet aan voorwaarden artikel 21 holds.
     the medebewoners item is *a value*; scenario element.
@@ -97,8 +97,8 @@ the rule voldoet aan voorwaarden artikel 21 holds if
     and the heeft pensioengerechtigde leeftijd bereikt is a text
     and the text is equal to "no".
 
-rule normbedrag_artikel_21 with provenance "participatiewet, article 21":
-the normbedrag artikel 21 is a number if
+rule normbedrag_artikel_21_in_eurocent with provenance "participatiewet, article 21":
+the normbedrag artikel 21 in eurocent is a number if
     the calculation date is a date D
     and 2022-04-01 <= D
     and the case is alleenstaande
@@ -143,17 +143,17 @@ rule verlaging_bedrag with provenance "participatiewet, article 43":
 the verlaging bedrag is a number N if
     the calculation date is a date D
     and 2022-04-01 <= D
-    and the normbedrag artikel 21 is a number M
+    and the normbedrag artikel 21 in eurocent is a number M
     and the participatiewet verlaging percentage is a number K
     and N = M * K / 100.
 
-rule uitkering_bedrag with provenance "participatiewet, article 43":
-the uitkering bedrag is a number N if
+rule uitkering_bedrag_in_eurocent with provenance "participatiewet, article 43":
+the uitkering bedrag in eurocent is a number N if
     the calculation date is a date D
     and 2022-04-01 <= D
     and the rule not voldoet aan voorwaarden artikel 21 holds
         and N = 0
-        otherwise the normbedrag artikel 21 is a number M
+        otherwise the normbedrag artikel 21 in eurocent is a number M
         and the verlaging bedrag is a number K
         and N = M - K.
 

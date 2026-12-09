@@ -51,13 +51,13 @@ rules:
   name: bbz_aanvraag_type_zelfstandige
 - dtype: Decimal
   kind: input
-  name: bedrijfsinkomen
+  name: bedrijfsinkomen_in_eurocent
 - dtype: Decimal
   kind: input
   name: beleggingen
 - dtype: Decimal
   kind: input
-  name: bezittingen
+  name: bezittingen_in_eurocent
 - dtype: Text
   kind: input
   name: bsn
@@ -154,7 +154,7 @@ rules:
   name: loon_uit_dienstbetrekking
 - dtype: Decimal
   kind: input
-  name: maandelijks_inkomen
+  name: maandelijks_inkomen_in_eurocent
 - dtype: Text
   kind: input
   name: nationaliteit
@@ -171,7 +171,7 @@ rules:
   name: ontvangt_studiefinanciering
 - dtype: Decimal
   kind: input
-  name: participatiewet_bijstand_basisbedrag
+  name: participatiewet_bijstand_basisbedrag_in_eurocent
 - dtype: Decimal
   kind: input
   name: partner_aantal_studerend_gezin
@@ -320,7 +320,7 @@ rules:
   name: wet_brp_leeftijd
 - dtype: Decimal
   kind: input
-  name: wet_inkomstenbelasting_inkomen
+  name: wet_inkomstenbelasting_inkomen_in_eurocent
 - dtype: Text
   kind: input
   name: wia_uitkering_status_status
@@ -448,12 +448,12 @@ rules:
     formula: bbz_aanvraag_type_zelfstandige
 - dtype: Decimal
   kind: derived
-  name: algemene_bijstand_bedrag
+  name: algemene_bijstand_bedrag_in_eurocent
   source: Besluit bijstandverlening zelfstandigen 2004, article 10
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk2_Artikel10
   versions:
   - effective_from: 2025-01-01
-    formula: participatiewet_bijstand_basisbedrag
+    formula: participatiewet_bijstand_basisbedrag_in_eurocent
 - dtype: Decimal
   kind: derived
   name: max_duur_maanden
@@ -466,7 +466,7 @@ rules:
       (bbz_aanvraag_type_zelfstandige == "OUDER"): max_duur_ouder else: max_duur_beeindigend)'
 - dtype: Decimal
   kind: derived
-  name: bedrijfskapitaal_max
+  name: bedrijfskapitaal_max_in_eurocent
   source: Besluit bijstandverlening zelfstandigen 2004, article 20
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk3_Paragraaf1_Artikel20
   versions:

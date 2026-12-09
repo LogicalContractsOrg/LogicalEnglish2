@@ -7,8 +7,8 @@
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: bier
   name: Bier tegen het gewone tarief van artikel 7 lid 1
   output:
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter: 4060
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns: 40600
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 4060
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent: 40600
   period:
     start: 2024-06-01
 - input:
@@ -20,8 +20,8 @@
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: bier
   name: Kleine brouwerij betaalt het verlaagde tarief van artikel 7 lid 2
   output:
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter: 3755
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns: 37550
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 3755
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent: 37550
   period:
     start: 2024-06-01
 - input:
@@ -33,7 +33,7 @@
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: bier
   name: Zwak bier valt terug op het minimumbedrag
   output:
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter: 2613
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 2613
   period:
     start: 2024-06-01
 - input:
@@ -45,8 +45,8 @@
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: bier
   name: Het minimumbedrag geldt per hectoliter, ook bij een grote partij
   output:
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter: 2613
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns: 26130
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 2613
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent: 26130
   period:
     start: 2024-06-01
 - input:
@@ -58,8 +58,8 @@
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: bier
   name: Ook het verlaagde tarief van lid 2 kent hetzelfde minimum per hectoliter
   output:
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter: 2613
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns: 26130
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 2613
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent: 26130
   period:
     start: 2024-06-01
 - input:
@@ -72,7 +72,7 @@
   name: Alcoholvrij bier is geen accijnsgoed
   output:
     rr:wet_op_de_accijns/accijnsplicht_alcohol#is_accijnsgoed: false
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns: 0
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent: 0
     rr:wet_op_de_accijns/accijnsplicht_alcohol#wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden: false
   period:
     start: 2024-06-01
@@ -84,7 +84,7 @@
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: wijn_niet_mousserend
   name: Wijn tot en met 8,5%vol valt onder het lage tarief van artikel 10
   output:
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter: 4795
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 4795
   period:
     start: 2024-06-01
 - input:
@@ -95,7 +95,7 @@
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: wijn_mousserend
   name: Mousserende wijn betaalt hetzelfde als niet-mousserende
   output:
-    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter: 9569
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 9569
   period:
     start: 2024-06-01
 - input:

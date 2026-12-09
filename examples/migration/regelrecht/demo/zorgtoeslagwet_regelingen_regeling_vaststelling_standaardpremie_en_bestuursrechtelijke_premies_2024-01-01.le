@@ -16,7 +16,7 @@ the target language is: prolog.
 the templates are:
     the calculation date is *a date*; scenario element.
     the standaardpremie 2024 is *a number*.
-    the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is *a number*.
+    the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is *a number*.
 
 the knowledge base rr_zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies includes:
 
@@ -33,8 +33,8 @@ the standaardpremie 2024 is a number N if
     and D <= 2024-12-31
     and N = 198700.
 
-rule zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie with provenance "Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2024, article 1":
-the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is a number if
+rule zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent with provenance "Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2024, article 1":
+the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
     and D <= 2024-12-31

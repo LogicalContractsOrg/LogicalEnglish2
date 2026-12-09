@@ -66,8 +66,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#box3_inkomen",
-      "in_program":"rs_box3_inkomen",
+      "element":"rr:wet_op_de_huurtoeslag#box3_inkomen_in_eurocent",
+      "in_program":"rs_box3_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -106,8 +106,8 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#gezamenlijk_vermogen",
-      "in_program":"rs_gezamenlijk_vermogen",
+      "element":"rr:wet_op_de_huurtoeslag#gezamenlijk_vermogen_in_eurocent",
+      "in_program":"rs_gezamenlijk_vermogen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -218,24 +218,24 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#partner_box1_inkomen",
-      "in_program":"rs_partner_box1_inkomen",
+      "element":"rr:wet_op_de_huurtoeslag#partner_box1_inkomen_in_eurocent",
+      "in_program":"rs_partner_box1_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#partner_box2_inkomen",
-      "in_program":"rs_partner_box2_inkomen",
+      "element":"rr:wet_op_de_huurtoeslag#partner_box2_inkomen_in_eurocent",
+      "in_program":"rs_partner_box2_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#partner_box3_inkomen",
-      "in_program":"rs_partner_box3_inkomen",
+      "element":"rr:wet_op_de_huurtoeslag#partner_box3_inkomen_in_eurocent",
+      "in_program":"rs_partner_box3_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -450,40 +450,40 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box1_inkomen",
-      "in_program":"rs_wet_inkomstenbelasting_box1_inkomen",
+      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box1_inkomen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_box1_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box2_inkomen",
-      "in_program":"rs_wet_inkomstenbelasting_box2_inkomen",
+      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box2_inkomen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_box2_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_inkomen",
-      "in_program":"rs_wet_inkomstenbelasting_toetsingsinkomen_inkomen",
+      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen",
-      "in_program":"rs_wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen",
+      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_vermogen",
-      "in_program":"rs_wet_inkomstenbelasting_vermogen",
+      "element":"rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_vermogen_in_eurocent",
+      "in_program":"rs_wet_inkomstenbelasting_vermogen_in_eurocent",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -666,16 +666,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#basishuur",
-      "in_program":"rs_basishuur",
+      "element":"rr:wet_op_de_huurtoeslag#basishuur_in_eurocent",
+      "in_program":"rs_basishuur_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_huurtoeslag#subsidiebedrag",
-      "in_program":"rs_subsidiebedrag",
+      "element":"rr:wet_op_de_huurtoeslag#subsidiebedrag_in_eurocent",
+      "in_program":"rs_subsidiebedrag_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -703,19 +703,19 @@
       },
       {
 	"detail":"",
-	"query":"q_basishuur",
+	"query":"q_basishuur_in_eurocent",
 	"result":"pass",
 	"scenario":"Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s"
       },
       {
 	"detail":"",
-	"query":"q_subsidiebedrag",
+	"query":"q_subsidiebedrag_in_eurocent",
 	"result":"pass",
 	"scenario":"Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s"
       },
       {
 	"detail":"",
-	"query":"q_subsidiebedrag",
+	"query":"q_subsidiebedrag_in_eurocent",
 	"result":"pass",
 	"scenario":"Alleenstaande_met_laag_inkomen_en_hogere_huur"
       },

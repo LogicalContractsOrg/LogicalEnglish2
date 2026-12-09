@@ -26,16 +26,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_bijdrage_inkomen",
-      "in_program":"rs_zvw_werkgeversbijdrage_bijdrage_inkomen",
+      "element":"rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
+      "in_program":"rs_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage",
-      "in_program":"rs_zvw_werkgeversbijdrage",
+      "element":"rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_in_eurocent",
+      "in_program":"rs_zvw_werkgeversbijdrage_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -49,121 +49,121 @@
     "tests": [
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_modaal_inkomen___volledige_berekening"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_modaal_inkomen___volledige_berekening"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_laag_inkomen__minimumloon_"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_laag_inkomen__minimumloon_"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_hoog_inkomen___aftopping_op_maximum_bijdrage_inkomen"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_hoog_inkomen___aftopping_op_maximum_bijdrage_inkomen"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_inkomen_precies_op_maximum"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_inkomen_precies_op_maximum"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_inkomen_net_onder_maximum"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_inkomen_net_onder_maximum"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_zeer_hoog_inkomen___maximale_werkgeversbijdrage"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_zeer_hoog_inkomen___maximale_werkgeversbijdrage"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_nul_inkomen"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_met_nul_inkomen"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_parttime___proportioneel_inkomen"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Werknemer_parttime___proportioneel_inkomen"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Directeur_grootaandeelhouder__DGA__met_gebruikelijk_loon"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Directeur_grootaandeelhouder__DGA__met_gebruikelijk_loon"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage",
+	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
 	"result":"pass",
 	"scenario":"Berekening_met_decimalen_in_bruto_loon"
       },
       {
 	"detail":"",
-	"query":"q_zvw_werkgeversbijdrage_bijdrage_inkomen",
+	"query":"q_zvw_werkgeversbijdrage_in_eurocent",
 	"result":"pass",
 	"scenario":"Berekening_met_decimalen_in_bruto_loon"
       }

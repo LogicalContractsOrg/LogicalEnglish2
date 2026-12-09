@@ -63,7 +63,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_partner_vervreemdingsvoordelen |  |
 | rr:participatiewet/aio#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
 | rr:participatiewet/aio#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
-| rr:participatiewet/aio#pensioenbedrag | input | approximated | input -> a fact the scenario states | rs_pensioenbedrag | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:participatiewet/aio#pensioenbedrag_in_eurocent | input | approximated | input -> a fact the scenario states | rs_pensioenbedrag_in_eurocent | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:participatiewet/aio#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
 | rr:participatiewet/aio#reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_reguliere_voordelen |  |
 | rr:participatiewet/aio#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_resultaat_overige_werkzaamheden |  |
@@ -75,9 +75,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#verzekerde_jaren | input | encoded | input -> a fact the scenario states | rs_verzekerde_jaren |  |
 | rr:participatiewet/aio#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
 | rr:participatiewet/aio#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:participatiewet/aio#wet_inkomstenbelasting_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen |  |
-| rr:participatiewet/aio#wet_inkomstenbelasting_partner_inkomen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_partner_inkomen |  |
-| rr:participatiewet/aio#wet_inkomstenbelasting_vermogen | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_vermogen |  |
+| rr:participatiewet/aio#wet_inkomstenbelasting_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
+| rr:participatiewet/aio#wet_inkomstenbelasting_partner_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_partner_inkomen_in_eurocent |  |
+| rr:participatiewet/aio#wet_inkomstenbelasting_vermogen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_vermogen_in_eurocent |  |
 | rr:participatiewet/aio#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
 | rr:participatiewet/aio#woonperiodes | input | encoded | input -> a fact the scenario states | rs_woonperiodes |  |
 | rr:participatiewet/aio#participatiewet_aio_maanden_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_maanden_per_jaar |  |
@@ -87,9 +87,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#vermogensgrens_gehuwden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vermogensgrens_gehuwden |  |
 | rr:participatiewet/aio#participatiewet_aio_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_voldoet_aan_voorwaarden |  |
 | rr:participatiewet/aio#participatiewet_aio_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_is_gerechtigd |  |
-| rr:participatiewet/aio#sociaal_minimum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_sociaal_minimum |  |
-| rr:participatiewet/aio#totaal_inkomen | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_totaal_inkomen | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
-| rr:participatiewet/aio#aio_aanvulling | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_aio_aanvulling | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:participatiewet/aio#sociaal_minimum_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_sociaal_minimum_in_eurocent |  |
+| rr:participatiewet/aio#totaal_inkomen_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_totaal_inkomen_in_eurocent | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:participatiewet/aio#aio_aanvulling_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_aio_aanvulling_in_eurocent | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:participatiewet/aio#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | article 47a: inkomensvrijlating art. 33 lid 5 op het inkomen van een AOW- of Anw-gerechtigde bij de AIO-berekening | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De tekst van art. 33 Participatiewet staat niet in dit bestand en niet in corpus/regulation, dus de hoogte van de vrijlating volgt niet uit een wettekst in de corpus. |
 
@@ -99,7 +99,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|
 | Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig | q_participatiewet_aio_is_gerechtigd | pass |  |
 | Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig | q_participatiewet_aio_voldoet_aan_voorwaarden | pass |  |
-| Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig | q_sociaal_minimum | pass |  |
+| Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig | q_sociaal_minimum_in_eurocent | pass |  |
 
 
 ## Coverage of the law's feature files

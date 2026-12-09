@@ -25,7 +25,7 @@ rules:
     formula: !!str 6.57
 - dtype: Decimal
   kind: derived
-  name: zvw_werkgeversbijdrage_bijdrage_inkomen
+  name: zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent
   source: Zorgverzekeringswet, article 43
   source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.2_Artikel43
   versions:
@@ -33,9 +33,10 @@ rules:
     formula: min((bruto_loon * 100), zvw_werkgeversbijdrage_maximum_bijdrage_inkomen)
 - dtype: Decimal
   kind: derived
-  name: zvw_werkgeversbijdrage
+  name: zvw_werkgeversbijdrage_in_eurocent
   source: Zorgverzekeringswet, article 42
   source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.2_Artikel42
   versions:
   - effective_from: 2024-01-01
-    formula: round((zvw_werkgeversbijdrage_bijdrage_inkomen * (zvw_percentage / 100)))
+    formula: round((zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent * (zvw_percentage
+      / 100)))

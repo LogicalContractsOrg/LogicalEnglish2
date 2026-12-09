@@ -250,16 +250,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:pensioenwet#pensioen_uitkering_bruto",
-      "in_program":"rs_pensioen_uitkering_bruto",
+      "element":"rr:pensioenwet#pensioen_uitkering_bruto_in_eurocent",
+      "in_program":"rs_pensioen_uitkering_bruto_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:pensioenwet#pensioen_uitkering_maandelijks",
-      "in_program":"rs_pensioen_uitkering_maandelijks",
+      "element":"rr:pensioenwet#pensioen_uitkering_maandelijks_in_eurocent",
+      "in_program":"rs_pensioen_uitkering_maandelijks_in_eurocent",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
@@ -287,7 +287,7 @@
       },
       {
 	"detail":"",
-	"query":"q_pensioen_uitkering_maandelijks",
+	"query":"q_pensioen_uitkering_maandelijks_in_eurocent",
 	"result":"pass",
 	"scenario":"Gepensioneerde_met_beschikbare_premieregeling"
       },
@@ -305,7 +305,7 @@
       },
       {
 	"detail":"",
-	"query":"q_pensioen_uitkering_maandelijks",
+	"query":"q_pensioen_uitkering_maandelijks_in_eurocent",
 	"result":"pass",
 	"scenario":"Gepensioneerde_met_middelloonregeling"
       },
@@ -323,7 +323,7 @@
       },
       {
 	"detail":"",
-	"query":"q_pensioen_uitkering_maandelijks",
+	"query":"q_pensioen_uitkering_maandelijks_in_eurocent",
 	"result":"pass",
 	"scenario":"Gepensioneerde_met_eindloonregeling"
       },
@@ -347,7 +347,7 @@
       },
       {
 	"detail":"",
-	"query":"q_pensioen_uitkering_maandelijks",
+	"query":"q_pensioen_uitkering_maandelijks_in_eurocent",
 	"result":"pass",
 	"scenario":"Vervroegd_pensioen_bij_lagere_pensioenleeftijd"
       },

@@ -53,8 +53,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:pensioenwet#is_gepensioneerd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_gepensioneerd |  |
 | rr:pensioenwet#pensioenkapitaal | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenkapitaal |  |
 | rr:pensioenwet#pensioenwet_pensioenleeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenwet_pensioenleeftijd |  |
-| rr:pensioenwet#pensioen_uitkering_bruto | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioen_uitkering_bruto |  |
-| rr:pensioenwet#pensioen_uitkering_maandelijks | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioen_uitkering_maandelijks |  |
+| rr:pensioenwet#pensioen_uitkering_bruto_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioen_uitkering_bruto_in_eurocent |  |
+| rr:pensioenwet#pensioen_uitkering_maandelijks_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioen_uitkering_maandelijks_in_eurocent |  |
 | rr:pensioenwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 
 ## Source tests
@@ -62,17 +62,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source test | Query | Result | Detail |
 |---|---|---|---|
 | Gepensioneerde_met_beschikbare_premieregeling | q_is_gepensioneerd | pass |  |
-| Gepensioneerde_met_beschikbare_premieregeling | q_pensioen_uitkering_maandelijks | pass |  |
+| Gepensioneerde_met_beschikbare_premieregeling | q_pensioen_uitkering_maandelijks_in_eurocent | pass |  |
 | Gepensioneerde_met_beschikbare_premieregeling | q_pensioenwet_voldoet_aan_voorwaarden | pass |  |
 | Gepensioneerde_met_middelloonregeling | q_is_gepensioneerd | pass |  |
-| Gepensioneerde_met_middelloonregeling | q_pensioen_uitkering_maandelijks | pass |  |
+| Gepensioneerde_met_middelloonregeling | q_pensioen_uitkering_maandelijks_in_eurocent | pass |  |
 | Gepensioneerde_met_middelloonregeling | q_pensioenwet_voldoet_aan_voorwaarden | pass |  |
 | Gepensioneerde_met_eindloonregeling | q_is_gepensioneerd | pass |  |
-| Gepensioneerde_met_eindloonregeling | q_pensioen_uitkering_maandelijks | pass |  |
+| Gepensioneerde_met_eindloonregeling | q_pensioen_uitkering_maandelijks_in_eurocent | pass |  |
 | Gepensioneerde_met_eindloonregeling | q_pensioenwet_voldoet_aan_voorwaarden | pass |  |
 | Persoon_nog_niet_pensioengerechtigd | q_pensioenwet_voldoet_aan_voorwaarden | pass |  |
 | Persoon_zonder_pensioenkapitaal | q_pensioenwet_voldoet_aan_voorwaarden | pass |  |
-| Vervroegd_pensioen_bij_lagere_pensioenleeftijd | q_pensioen_uitkering_maandelijks | pass |  |
+| Vervroegd_pensioen_bij_lagere_pensioenleeftijd | q_pensioen_uitkering_maandelijks_in_eurocent | pass |  |
 | Vervroegd_pensioen_bij_lagere_pensioenleeftijd | q_pensioenwet_pensioenleeftijd | pass |  |
 | Vervroegd_pensioen_bij_lagere_pensioenleeftijd | q_pensioenwet_voldoet_aan_voorwaarden | pass |  |
 

@@ -27,28 +27,28 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_adviescollege_ict_toetsing#totale_kosten | input | encoded | input -> a fact the scenario states | rs_totale_kosten |  |
 | rr:wet_adviescollege_ict_toetsing#kosten_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_kosten_drempel |  |
 | rr:wet_adviescollege_ict_toetsing#adviesplicht | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_adviesplicht |  |
-| rr:wet_adviescollege_ict_toetsing#project_kosten | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_project_kosten |  |
+| rr:wet_adviescollege_ict_toetsing#project_kosten_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_project_kosten_in_eurocent |  |
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
 | ICT_project_ministerie_van__10_miljoen_valt_onder_adviesplicht | q_adviesplicht | pass |  |
-| ICT_project_ministerie_van__10_miljoen_valt_onder_adviesplicht | q_project_kosten | pass |  |
+| ICT_project_ministerie_van__10_miljoen_valt_onder_adviesplicht | q_project_kosten_in_eurocent | pass |  |
 | ICT_project_ZBO_van__6_miljoen_valt_onder_adviesplicht | q_adviesplicht | pass |  |
-| ICT_project_ZBO_van__6_miljoen_valt_onder_adviesplicht | q_project_kosten | pass |  |
+| ICT_project_ZBO_van__6_miljoen_valt_onder_adviesplicht | q_project_kosten_in_eurocent | pass |  |
 | ICT_project_politie_van__5_miljoen_valt_precies_op_drempel | q_adviesplicht | pass |  |
-| ICT_project_politie_van__5_miljoen_valt_precies_op_drempel | q_project_kosten | pass |  |
+| ICT_project_politie_van__5_miljoen_valt_precies_op_drempel | q_project_kosten_in_eurocent | pass |  |
 | ICT_project_ministerie_van__4_miljoen_valt_niet_onder_adviesplicht | q_adviesplicht | pass |  |
-| ICT_project_ministerie_van__4_miljoen_valt_niet_onder_adviesplicht | q_project_kosten | pass |  |
+| ICT_project_ministerie_van__4_miljoen_valt_niet_onder_adviesplicht | q_project_kosten_in_eurocent | pass |  |
 | Wapensysteem_defensie_van__20_miljoen_valt_niet_onder_adviesplicht | q_adviesplicht | pass |  |
-| Wapensysteem_defensie_van__20_miljoen_valt_niet_onder_adviesplicht | q_project_kosten | pass |  |
+| Wapensysteem_defensie_van__20_miljoen_valt_niet_onder_adviesplicht | q_project_kosten_in_eurocent | pass |  |
 | ICT_project_rechterlijke_macht_van__8_miljoen_valt_onder_adviesplicht | q_adviesplicht | pass |  |
-| ICT_project_rechterlijke_macht_van__8_miljoen_valt_onder_adviesplicht | q_project_kosten | pass |  |
+| ICT_project_rechterlijke_macht_van__8_miljoen_valt_onder_adviesplicht | q_project_kosten_in_eurocent | pass |  |
 | ICT_project_gemeente_van__10_miljoen_valt_niet_onder_adviesplicht | q_adviesplicht | pass |  |
-| ICT_project_gemeente_van__10_miljoen_valt_niet_onder_adviesplicht | q_project_kosten | pass |  |
+| ICT_project_gemeente_van__10_miljoen_valt_niet_onder_adviesplicht | q_project_kosten_in_eurocent | pass |  |
 | Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht | q_adviesplicht | pass |  |
-| Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht | q_project_kosten | pass |  |
+| Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht | q_project_kosten_in_eurocent | pass |  |
 
 
 ## Coverage of the law's feature files

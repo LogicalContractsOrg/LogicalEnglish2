@@ -91,35 +91,35 @@ the templates are:
     the inkomensafhankelijke combinatiekorting max is *a number*.
     the inkomensafhankelijke combinatiekorting min inkomen is *a number*.
     the inkomensafhankelijke combinatiekorting percentage is *a number*.
-    the wet inkomstenbelasting box1 inkomen is *a number*.
-    the wet inkomstenbelasting box2 inkomen is *a number*.
+    the wet inkomstenbelasting box1 inkomen in eurocent is *a number*.
+    the wet inkomstenbelasting box2 inkomen in eurocent is *a number*.
     the box3 bezittingen is *a number*.
-    the box3 inkomen is *a number*.
-    the belastbaar inkomen is *a number*.
+    the box3 inkomen in eurocent is *a number*.
+    the belastbaar inkomen in eurocent is *a number*.
     the box1 inkomen na aftrek is *a number*.
     the resterende aftrek na box1 is *a number*.
     the box3 inkomen na aftrek is *a number*.
     the resterende aftrek na box3 is *a number*.
     the box2 inkomen na aftrek is *a number*.
     the is aow leeftijd is *a number*.
-    the box1 belasting is *a number*.
-    the box2 belasting is *a number*.
-    the box3 belasting is *a number*.
-    the algemene heffingskorting is *a number*.
-    the arbeidskorting is *a number*.
-    the inkomensafhankelijke combinatiekorting is *a number*.
-    the totale heffingskortingen is *a number*.
-    the totale belastingschuld is *a number*.
-    the wet inkomstenbelasting inkomen is *a number*.
-    the wet inkomstenbelasting vermogen is *a number*.
-    the partner box1 inkomen is *a number*.
-    the partner box2 inkomen is *a number*.
-    the partner box3 inkomen is *a number*.
-    the wet inkomstenbelasting partner inkomen is *a number*.
-    the gezamenlijk vermogen is *a number*.
-    the bezittingen is *a number*.
-    the bedrijfsinkomen is *a number*.
-    the maandelijks inkomen is *a number*.
+    the box1 belasting in eurocent is *a number*.
+    the box2 belasting in eurocent is *a number*.
+    the box3 belasting in eurocent is *a number*.
+    the algemene heffingskorting in eurocent is *a number*.
+    the arbeidskorting in eurocent is *a number*.
+    the inkomensafhankelijke combinatiekorting in eurocent is *a number*.
+    the totale heffingskortingen in eurocent is *a number*.
+    the totale belastingschuld in eurocent is *a number*.
+    the wet inkomstenbelasting inkomen in eurocent is *a number*.
+    the wet inkomstenbelasting vermogen in eurocent is *a number*.
+    the partner box1 inkomen in eurocent is *a number*.
+    the partner box2 inkomen in eurocent is *a number*.
+    the partner box3 inkomen in eurocent is *a number*.
+    the wet inkomstenbelasting partner inkomen in eurocent is *a number*.
+    the gezamenlijk vermogen in eurocent is *a number*.
+    the bezittingen in eurocent is *a number*.
+    the bedrijfsinkomen in eurocent is *a number*.
+    the maandelijks inkomen in eurocent is *a number*.
     the referentiedatum is *a date*.
 
 the knowledge base rr_wet_inkomstenbelasting includes:
@@ -304,8 +304,8 @@ the inkomensafhankelijke combinatiekorting percentage is a number N if
     and 2001-01-01 <= D
     and N = 0.11213.
 
-rule wet_inkomstenbelasting_box1_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the wet inkomstenbelasting box1 inkomen is a number N if
+rule wet_inkomstenbelasting_box1_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting box1 inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the loon uit dienstbetrekking is a number M
@@ -315,8 +315,8 @@ the wet inkomstenbelasting box1 inkomen is a number N if
     and the eigen woning is a number R
     and N = M + K + P + Q + R.
 
-rule wet_inkomstenbelasting_box2_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the wet inkomstenbelasting box2 inkomen is a number N if
+rule wet_inkomstenbelasting_box2_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting box2 inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the reguliere voordelen is a number M
@@ -337,21 +337,21 @@ the box3 bezittingen is a number N if
     and a number S = M + K + P - Q - R
     and the maximum of S and 0 is N.
 
-rule box3_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the box3 inkomen is a number N if
+rule box3_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the box3 bezittingen is a number M
     and the box3 forfaitair rendement is a number K
     and N = M * K.
 
-rule belastbaar_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the belastbaar inkomen is a number N if
+rule belastbaar_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the belastbaar inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
-    and the wet inkomstenbelasting box1 inkomen is a number M
-    and the wet inkomstenbelasting box2 inkomen is a number K
-    and the box3 inkomen is a number P
+    and the wet inkomstenbelasting box1 inkomen in eurocent is a number M
+    and the wet inkomstenbelasting box2 inkomen in eurocent is a number K
+    and the box3 inkomen in eurocent is a number P
     and the persoonsgebonden aftrek is a number Q
     and N = M + K + P + (0 - Q).
 
@@ -359,7 +359,7 @@ rule box1_inkomen_na_aftrek with provenance "wet_inkomstenbelasting, article 2.1
 the box1 inkomen na aftrek is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
-    and the wet inkomstenbelasting box1 inkomen is a number M
+    and the wet inkomstenbelasting box1 inkomen in eurocent is a number M
     and the persoonsgebonden aftrek is a number K
     and a number P = M - K
     and the maximum of P and 0 is N.
@@ -369,7 +369,7 @@ the resterende aftrek na box1 is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the persoonsgebonden aftrek is a number M
-    and the wet inkomstenbelasting box1 inkomen is a number K
+    and the wet inkomstenbelasting box1 inkomen in eurocent is a number K
     and a number P = M - K
     and the maximum of P and 0 is N.
 
@@ -377,7 +377,7 @@ rule box3_inkomen_na_aftrek with provenance "wet_inkomstenbelasting, article 2.1
 the box3 inkomen na aftrek is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
-    and the box3 inkomen is a number M
+    and the box3 inkomen in eurocent is a number M
     and the resterende aftrek na box1 is a number K
     and a number P = M - K
     and the maximum of P and 0 is N.
@@ -387,7 +387,7 @@ the resterende aftrek na box3 is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the resterende aftrek na box1 is a number M
-    and the box3 inkomen is a number K
+    and the box3 inkomen in eurocent is a number K
     and a number P = M - K
     and the maximum of P and 0 is N.
 
@@ -395,7 +395,7 @@ rule box2_inkomen_na_aftrek with provenance "wet_inkomstenbelasting, article 2.1
 the box2 inkomen na aftrek is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
-    and the wet inkomstenbelasting box2 inkomen is a number M
+    and the wet inkomstenbelasting box2 inkomen in eurocent is a number M
     and the resterende aftrek na box3 is a number K
     and a number P = M - K
     and the maximum of P and 0 is N.
@@ -410,8 +410,8 @@ the is aow leeftijd is a number N if
         and N = 1
         otherwise N = 0.
 
-rule box1_belasting with provenance "wet_inkomstenbelasting, article 2.1":
-the box1 belasting is a number N if
+rule box1_belasting_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the box1 belasting in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the is aow leeftijd is a number M
@@ -441,8 +441,8 @@ the box1 belasting is a number N if
         and the box1 tarief2 is a number F
         and N = B * C + (E - B) * F.
 
-rule box2_belasting with provenance "wet_inkomstenbelasting, article 2.1":
-the box2 belasting is a number N if
+rule box2_belasting_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the box2 belasting in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the box2 inkomen na aftrek is a number M
@@ -457,25 +457,25 @@ the box2 belasting is a number N if
         and the box2 tarief2 is a number U
         and N = R * S + (T - R) * U.
 
-rule box3_belasting with provenance "wet_inkomstenbelasting, article 2.1":
-the box3 belasting is a number N if
+rule box3_belasting_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 belasting in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the box3 inkomen na aftrek is a number M
     and the box3 belastingtarief is a number K
     and N = M * K.
 
-rule algemene_heffingskorting with provenance "wet_inkomstenbelasting, article 2.1":
-the algemene heffingskorting is a number N if
+rule algemene_heffingskorting_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the algemene heffingskorting in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the is aow leeftijd is a number M
         and it is not the case that M = 0
         and the algemene heffingskorting max aow is a number K
-        and the wet inkomstenbelasting box1 inkomen is a number P
+        and the wet inkomstenbelasting box1 inkomen in eurocent is a number P
             and the algemene heffingskorting afbouw start is a number Q
             and P > Q
-            and the wet inkomstenbelasting box1 inkomen is a number R
+            and the wet inkomstenbelasting box1 inkomen in eurocent is a number R
             and the algemene heffingskorting afbouw start is a number S
             and the algemene heffingskorting nulpunt is a number T
             and the algemene heffingskorting afbouw aow is a number U
@@ -487,10 +487,10 @@ the algemene heffingskorting is a number N if
         and a number Z = K - Y
         and the maximum of Z and 0 is N
         otherwise the algemene heffingskorting max is a number B
-        and the wet inkomstenbelasting box1 inkomen is a number C
+        and the wet inkomstenbelasting box1 inkomen in eurocent is a number C
             and the algemene heffingskorting afbouw start is a number E
             and C > E
-            and the wet inkomstenbelasting box1 inkomen is a number F
+            and the wet inkomstenbelasting box1 inkomen in eurocent is a number F
             and the algemene heffingskorting afbouw start is a number G
             and the algemene heffingskorting nulpunt is a number H
             and the algemene heffingskorting afbouw is a number J
@@ -502,8 +502,8 @@ the algemene heffingskorting is a number N if
         and a number NP = B - NK
         and the maximum of NP and 0 is N.
 
-rule arbeidskorting with provenance "wet_inkomstenbelasting, article 2.1":
-the arbeidskorting is a number N if
+rule arbeidskorting_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the arbeidskorting in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the is aow leeftijd is a number M
@@ -539,8 +539,8 @@ the arbeidskorting is a number N if
         and a number NP = B - NK
         and the maximum of NP and 0 is N.
 
-rule inkomensafhankelijke_combinatiekorting with provenance "wet_inkomstenbelasting, article 2.1":
-the inkomensafhankelijke combinatiekorting is a number N if
+rule inkomensafhankelijke_combinatiekorting_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the inkomensafhankelijke combinatiekorting in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the rule heeft kinderen onder 12 holds
@@ -556,39 +556,39 @@ the inkomensafhankelijke combinatiekorting is a number N if
         and the minimum of U and T is N
         otherwise N = 0.
 
-rule totale_heffingskortingen with provenance "wet_inkomstenbelasting, article 2.1":
-the totale heffingskortingen is a number N if
+rule totale_heffingskortingen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the totale heffingskortingen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
-    and the algemene heffingskorting is a number M
-    and the arbeidskorting is a number K
-    and the inkomensafhankelijke combinatiekorting is a number P
+    and the algemene heffingskorting in eurocent is a number M
+    and the arbeidskorting in eurocent is a number K
+    and the inkomensafhankelijke combinatiekorting in eurocent is a number P
     and N = round(M + K + P).
 
-rule totale_belastingschuld with provenance "wet_inkomstenbelasting, article 2.1":
-the totale belastingschuld is a number N if
+rule totale_belastingschuld_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the totale belastingschuld in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
-    and the box1 belasting is a number M
-    and the box2 belasting is a number K
-    and the box3 belasting is a number P
-    and the totale heffingskortingen is a number Q
+    and the box1 belasting in eurocent is a number M
+    and the box2 belasting in eurocent is a number K
+    and the box3 belasting in eurocent is a number P
+    and the totale heffingskortingen in eurocent is a number Q
     and a number R = M + K + P - Q
     and the maximum of R and 0 is a number S
     and N = round(S).
 
-rule wet_inkomstenbelasting_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the wet inkomstenbelasting inkomen is a number N if
+rule wet_inkomstenbelasting_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
-    and the wet inkomstenbelasting box1 inkomen is a number M
-    and the wet inkomstenbelasting box2 inkomen is a number K
-    and the box3 inkomen is a number P
+    and the wet inkomstenbelasting box1 inkomen in eurocent is a number M
+    and the wet inkomstenbelasting box2 inkomen in eurocent is a number K
+    and the box3 inkomen in eurocent is a number P
     and the buitenlands inkomen is a number Q
     and N = M + K + P + Q.
 
-rule wet_inkomstenbelasting_vermogen with provenance "wet_inkomstenbelasting, article 2.1":
-the wet inkomstenbelasting vermogen is a number N if
+rule wet_inkomstenbelasting_vermogen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting vermogen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the spaargeld is a number M
@@ -597,8 +597,8 @@ the wet inkomstenbelasting vermogen is a number N if
     and the schulden is a number Q
     and N = M + K + P - Q.
 
-rule partner_box1_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the partner box1 inkomen is a number N if
+rule partner_box1_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the partner box1 inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the partner bsn is a text
@@ -620,8 +620,8 @@ the partner box1 inkomen is a number N if
         and N = M + K + P + R + T
         otherwise N = 0.
 
-rule partner_box2_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the partner box2 inkomen is a number N if
+rule partner_box2_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the partner box2 inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the partner bsn is a text
@@ -634,8 +634,8 @@ the partner box2 inkomen is a number N if
         and N = M + K
         otherwise N = 0.
 
-rule partner_box3_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the partner box3 inkomen is a number N if
+rule partner_box3_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the partner box3 inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the partner bsn is a text
@@ -656,24 +656,24 @@ the partner box3 inkomen is a number N if
         and N = (M + K + P + T) * S
         otherwise N = 0.
 
-rule wet_inkomstenbelasting_partner_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the wet inkomstenbelasting partner inkomen is a number N if
+rule wet_inkomstenbelasting_partner_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting partner inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
-    and the partner box1 inkomen is a number M
-    and the partner box2 inkomen is a number K
-    and the partner box3 inkomen is a number P
+    and the partner box1 inkomen in eurocent is a number M
+    and the partner box2 inkomen in eurocent is a number K
+    and the partner box3 inkomen in eurocent is a number P
     and the partner buitenlands inkomen is a fifth number
         and the partner buitenlands inkomen is a number Q
         otherwise a number Q = 0
     and N = M + K + P + Q.
 
-rule gezamenlijk_vermogen with provenance "wet_inkomstenbelasting, article 2.1":
-the gezamenlijk vermogen is a number N if
+rule gezamenlijk_vermogen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the gezamenlijk vermogen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the partner bsn is a text
-        and the wet inkomstenbelasting vermogen is a number M
+        and the wet inkomstenbelasting vermogen in eurocent is a number M
         and a number K = 0
             and it is not the case that the partner spaargeld is a third number
             otherwise the partner spaargeld is a number K
@@ -687,10 +687,10 @@ the gezamenlijk vermogen is a number N if
             and it is not the case that the partner schulden is a number S
             otherwise the partner schulden is a number T
         and N = M + (K + P + R - T)
-        otherwise the wet inkomstenbelasting vermogen is N.
+        otherwise the wet inkomstenbelasting vermogen in eurocent is N.
 
-rule bezittingen with provenance "wet_inkomstenbelasting, article 2.1":
-the bezittingen is a number N if
+rule bezittingen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the bezittingen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the spaargeld is a number M
@@ -698,20 +698,20 @@ the bezittingen is a number N if
     and the onroerend goed is a number P
     and N = M + K + P.
 
-rule bedrijfsinkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the bedrijfsinkomen is a number N if
+rule bedrijfsinkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the bedrijfsinkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
     and the winst uit onderneming is a number M
     and N = M / 12.
 
-rule maandelijks_inkomen with provenance "wet_inkomstenbelasting, article 2.1":
-the maandelijks inkomen is a number N if
+rule maandelijks_inkomen_in_eurocent with provenance "wet_inkomstenbelasting, article 2.1":
+the maandelijks inkomen in eurocent is a number N if
     the calculation date is a date D
     and 2001-01-01 <= D
-    and the wet inkomstenbelasting box1 inkomen is a number M
-    and the wet inkomstenbelasting box2 inkomen is a number K
-    and the box3 inkomen is a number P
+    and the wet inkomstenbelasting box1 inkomen in eurocent is a number M
+    and the wet inkomstenbelasting box2 inkomen in eurocent is a number K
+    and the box3 inkomen in eurocent is a number P
     and N = (M + K + P) / 12.
 
 rule referentiedatum with provenance "wet_inkomstenbelasting, what it passes to a law it reads":
@@ -754,11 +754,11 @@ scenario Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_versch
     the vervreemdingsvoordelen is 200000.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 1200000.
-    q_belastbaar_inkomen expects answers ["the belastbaar inkomen is 7743626"].
-    q_box3_inkomen expects answers ["the box3 inkomen is 1213626"].
-    q_totale_belastingschuld expects answers ["the totale belastingschuld is 2309416"].
-    q_wet_inkomstenbelasting_box1_inkomen expects answers ["the wet inkomstenbelasting box1 inkomen is 6380000"].
-    q_wet_inkomstenbelasting_box2_inkomen expects answers ["the wet inkomstenbelasting box2 inkomen is 500000"].
+    q_belastbaar_inkomen_in_eurocent expects answers ["the belastbaar inkomen in eurocent is 7743626"].
+    q_box3_inkomen_in_eurocent expects answers ["the box3 inkomen in eurocent is 1213626"].
+    q_totale_belastingschuld_in_eurocent expects answers ["the totale belastingschuld in eurocent is 2309416"].
+    q_wet_inkomstenbelasting_box1_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box1 inkomen in eurocent is 6380000"].
+    q_wet_inkomstenbelasting_box2_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box2 inkomen in eurocent is 500000"].
 
 scenario Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW is, as stated in "sources/rr/wet_inkomstenbelasting.test.yaml" at case 2:
     the calculation date is 2025-03-01.
@@ -794,10 +794,10 @@ scenario Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW is, as stated
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    q_box3_inkomen expects answers ["the box3 inkomen is 253626"].
-    q_totale_belastingschuld expects answers ["the totale belastingschuld is 126308"].
-    q_wet_inkomstenbelasting_box1_inkomen expects answers ["the wet inkomstenbelasting box1 inkomen is 2250000"].
-    q_wet_inkomstenbelasting_box2_inkomen expects answers ["the wet inkomstenbelasting box2 inkomen is 0"].
+    q_box3_inkomen_in_eurocent expects answers ["the box3 inkomen in eurocent is 253626"].
+    q_totale_belastingschuld_in_eurocent expects answers ["the totale belastingschuld in eurocent is 126308"].
+    q_wet_inkomstenbelasting_box1_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box1 inkomen in eurocent is 2250000"].
+    q_wet_inkomstenbelasting_box2_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box2 inkomen in eurocent is 0"].
 
 scenario Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen is, as stated in "sources/rr/wet_inkomstenbelasting.test.yaml" at case 3:
     the calculation date is 2025-03-01.
@@ -833,11 +833,11 @@ scenario Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    q_box3_inkomen expects answers ["the box3 inkomen is 0"].
-    q_totale_belastingschuld expects answers ["the totale belastingschuld is 347017"].
-    q_totale_heffingskortingen expects answers ["the totale heffingskortingen is 727646"].
-    q_wet_inkomstenbelasting_box1_inkomen expects answers ["the wet inkomstenbelasting box1 inkomen is 2910000"].
-    q_wet_inkomstenbelasting_box2_inkomen expects answers ["the wet inkomstenbelasting box2 inkomen is 0"].
+    q_box3_inkomen_in_eurocent expects answers ["the box3 inkomen in eurocent is 0"].
+    q_totale_belastingschuld_in_eurocent expects answers ["the totale belastingschuld in eurocent is 347017"].
+    q_totale_heffingskortingen_in_eurocent expects answers ["the totale heffingskortingen in eurocent is 727646"].
+    q_wet_inkomstenbelasting_box1_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box1 inkomen in eurocent is 2910000"].
+    q_wet_inkomstenbelasting_box2_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box2 inkomen in eurocent is 0"].
 
 scenario Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet is, as stated in "sources/rr/wet_inkomstenbelasting.test.yaml" at case 4:
     the calculation date is 2025-03-01.
@@ -874,31 +874,31 @@ scenario Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet is, a
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    q_box3_inkomen expects answers ["the box3 inkomen is 0"].
-    q_partner_box3_inkomen expects answers ["the partner box3 inkomen is 1348000"].
-    q_wet_inkomstenbelasting_partner_inkomen expects answers ["the wet inkomstenbelasting partner inkomen is 1348000"].
+    q_box3_inkomen_in_eurocent expects answers ["the box3 inkomen in eurocent is 0"].
+    q_partner_box3_inkomen_in_eurocent expects answers ["the partner box3 inkomen in eurocent is 1348000"].
+    q_wet_inkomstenbelasting_partner_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting partner inkomen in eurocent is 1348000"].
 
-query q_belastbaar_inkomen is:
-    the belastbaar inkomen is which number.
+query q_belastbaar_inkomen_in_eurocent is:
+    the belastbaar inkomen in eurocent is which number.
 
-query q_box3_inkomen is:
-    the box3 inkomen is which number.
+query q_box3_inkomen_in_eurocent is:
+    the box3 inkomen in eurocent is which number.
 
-query q_partner_box3_inkomen is:
-    the partner box3 inkomen is which number.
+query q_partner_box3_inkomen_in_eurocent is:
+    the partner box3 inkomen in eurocent is which number.
 
-query q_totale_belastingschuld is:
-    the totale belastingschuld is which number.
+query q_totale_belastingschuld_in_eurocent is:
+    the totale belastingschuld in eurocent is which number.
 
-query q_totale_heffingskortingen is:
-    the totale heffingskortingen is which number.
+query q_totale_heffingskortingen_in_eurocent is:
+    the totale heffingskortingen in eurocent is which number.
 
-query q_wet_inkomstenbelasting_box1_inkomen is:
-    the wet inkomstenbelasting box1 inkomen is which number.
+query q_wet_inkomstenbelasting_box1_inkomen_in_eurocent is:
+    the wet inkomstenbelasting box1 inkomen in eurocent is which number.
 
-query q_wet_inkomstenbelasting_box2_inkomen is:
-    the wet inkomstenbelasting box2 inkomen is which number.
+query q_wet_inkomstenbelasting_box2_inkomen_in_eurocent is:
+    the wet inkomstenbelasting box2 inkomen in eurocent is which number.
 
-query q_wet_inkomstenbelasting_partner_inkomen is:
-    the wet inkomstenbelasting partner inkomen is which number.
+query q_wet_inkomstenbelasting_partner_inkomen_in_eurocent is:
+    the wet inkomstenbelasting partner inkomen in eurocent is which number.
 

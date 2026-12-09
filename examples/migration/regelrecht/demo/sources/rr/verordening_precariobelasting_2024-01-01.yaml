@@ -66,7 +66,7 @@ rules:
     formula: verordening_precariobelasting_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
-  name: tarief_per_m2
+  name: tarief_per_m2_in_eurocent
   source: Verordening precario- en reclamebelasting Rotterdam 2024, article 5
   source_document: https://lokaleregelgeving.overheid.nl/CVDR704478/1
   versions:
@@ -82,7 +82,7 @@ rules:
     formula: max((vergunde_oppervlakte - vrijstellingsdrempel_m2), 0)
 - dtype: Decimal
   kind: derived
-  name: belasting_per_jaar
+  name: belasting_per_jaar_in_eurocent
   source: Verordening precariobelasting Rotterdam 2024, article 5
   source_document: https://lokaleregelgeving.overheid.nl/CVDR704478/1
   versions:
