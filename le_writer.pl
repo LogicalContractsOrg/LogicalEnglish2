@@ -5,7 +5,7 @@
     Solidity contracts, plain Prolog — ends with the same step: a set of
     clauses and a template dictionary become an LE document a lawyer can read
     and the LE server can run. This module is that step (extension E1 of
-    InsurLE2/docs/migration/roadmap.md, §4.2 and §7.2). It is
+    lpsPlus/docs/migration/roadmap.md, §4.2 and §7.2). It is
     le_lps_write.pl's idea — render each literal through its template, name
     each variable from the type of the place it first appears in — taken from
     LPS internal terms to the whole of timeless LE: rules with nested
@@ -24,6 +24,8 @@
         Items:   template(F, "text with *a slot*", Additions)
                  fluent/event/action(F, Text, Additions)       (target lps)
                  constant(F, Name, Value)       a named value (`the constants are:`)
+                 constant(F, Name, Value, Opts) the same, Opts [provenance(P)] its citation;
+                     when every constant cites the same, the header cites it once
                  rule(Head, Body, Options)   fact(Head, Options)
                  table(Name, Options, Columns, Rows)
                  section(Name)   comment(Text)   blank   raw(Text)
@@ -33,6 +35,8 @@
                      table(Name, Options, Columns, Rows) for a table of its own
                  document(Name, Options)   view(Name, Sentences)
                  lps(InternalTerm)                              (target lps)
+                 lps(InternalTerm, Options)   the same, with label(L), provenance(P),
+                     comment(C): `rule L with provenance …:` before the sentence
 
     The functor F of a template is the translator's own name for it; the
     literals of the IR use it (`balance(Account, Amount)`), and the writer
@@ -68,7 +72,7 @@
     later mention `the person` / `the second person`. A variable that takes
     part in arithmetic, a comparison, an aggregate or a Prolog goal also gets
     an id (`an amount A`, then `A`), because LE reads a bare word in an
-    expression as a variable only when it is an id (le_summary.md §7). In a
+    expression as a variable only when it is an id (docs/user/reference/language.md §6.1). In a
     query the first mention is `which person`.
 */
 
@@ -145,12 +149,126 @@ writer_word(Key, Word) :-
 le_write(IR, Text) :-
     le_write(IR, Text, _).
 
-le_write(program(Header, Items), Text, Issues) :-
+le_write(program(Header, Items0), Text, Issues) :-
+    %  in the program's language: the copula of "... is *a value*" is its
+    option(language(Lang0), Header, en),
+    le_i18n:with_le_language(Lang0, le_writer:auto_functions(Header, Items0, Items00)),
+    library_functions(Header, Items00, Items1),
+    one_query_per_name(Items1, Items),
     setup_call_cleanup(
         asserta(issue_sink([]), Ref),
         ( write_program(Header, Items, Text),
           collect_issues(Issues) ),
         erase(Ref)).
+
+%!  auto_functions(+Header, +Items0, -Items) is det.
+%
+%   With functions(auto) in the header, every template of the form "... is
+%   *a value*" (function_shaped/1) is declared a function, for a translator
+%   that does not say which of its templates are (MigrationsRenewalPlan §8,
+%   step 2.13): the writer may then write their values the short way. A
+%   template with an opposite, a template that is a scenario's element only,
+%   and a library's are left as they are (the libraries' own functions are
+%   library_functions/3's). le_migration's write_migration/5 checks the
+%   result against the source tests, and writes the long form instead when
+%   the short one passes fewer of them.
+auto_functions(Header, Items0, Items) :-
+    (   memberchk(functions(auto), Header)
+    ->  maplist(auto_function_item, Items0, Items)
+    ;   Items = Items0
+    ).
+
+auto_function_item(template(F, Text), I) :- !, auto_function_item(template(F, Text, []), I).
+auto_function_item(template(F, Text, Adds), function(F, Text, Adds)) :-
+    \+ memberchk(included, Adds),
+    \+ memberchk(opposite(_), Adds),
+    function_shaped(Text), !.
+auto_function_item(I, I).
+
+%!  one_query_per_name(+Items0, -Items) is det.
+%
+%   A query written again under the same name, with the same body, is the
+%   same query: the later copies are left out. A translator that writes a
+%   query per source test wrote the same one hundreds of times (146 in the
+%   RuleSpec twins, 109 in the Catala ones); its removal "by sort" kept them
+%   all, since terms with fresh variables never compare equal (B10). A
+%   query of the same name with ANOTHER body is kept, and noted.
+one_query_per_name(Items0, Items) :-
+    one_query_(Items0, [], Items).
+
+one_query_([], _, []).
+one_query_([query(N, B)|Is0], Seen, Is) :- !,
+    (   memberchk(N-B0, Seen)
+    ->  (   B0 =@= B
+        ->  Is = Is1
+        ;   note(warning, query_name_twice, "two queries named ~w with different bodies"-[N]),
+            Is = [query(N, B)|Is1]
+        ),
+        one_query_(Is0, Seen, Is1)
+    ;   Is = [query(N, B)|Is1],
+        one_query_(Is0, [N-B|Seen], Is1)
+    ).
+one_query_([I|Is0], Seen, [I|Is]) :- one_query_(Is0, Seen, Is).
+
+%!  library_functions(+Header, +Items0, -Items) is det.
+%
+%   A template a translator declares as a shared library's (`[included]`)
+%   whose words are a function of that library (lib/<name>.le, `the
+%   functions are:`) is that function, so the writer may write its value the
+%   short way, as the library's own users do: `the year of the date` and not
+%   `the year of the date is a number N`. The translators re-typed the
+%   library's texts as plain templates (MigrationsRenewalPlan §3.1, item 2);
+%   this reads the one source instead. A header `library_functions(false)`
+%   keeps them plain templates.
+library_functions(Header, Items0, Items) :-
+    (   memberchk(library_functions(false), Header)
+    ->  Items = Items0
+    ;   library_function_texts(Texts),
+        maplist(library_function_item(Texts), Items0, Items)
+    ).
+
+library_function_item(Texts, template(F, Text, Adds), function(F, Text, Adds)) :-
+    memberchk(included, Adds),
+    template_key(Text, Key),
+    memberchk(Key, Texts), !.
+library_function_item(_, I, I).
+
+%   The words of a template, as one key: spaces normalised, no final full stop.
+template_key(Text, Key) :-
+    format(string(S0), "~w", [Text]),
+    normalize_space(string(S1), S0),
+    (   string_concat(S2, ".", S1) -> true ; S2 = S1 ),
+    string_lower(S2, Key).
+
+:- dynamic library_function_texts_cache/1.
+
+%!  library_function_texts(-Keys) is det.
+%
+%   The template keys of the functions that lib/*.le declare: the lines of
+%   each `the functions are:` section, up to the blank line that ends it.
+library_function_texts(Keys) :-
+    library_function_texts_cache(Keys), !.
+library_function_texts(Keys) :-
+    writer_dir(Dir),
+    atomic_list_concat([Dir, '/lib/*.le'], Pattern),
+    expand_file_name(Pattern, Files),
+    findall(K, ( member(F, Files), library_file_function(F, K) ), Ks0),
+    sort(Ks0, Keys),
+    assertz(library_function_texts_cache(Keys)).
+
+library_file_function(File, Key) :-
+    catch(read_file_to_string(File, Text, [encoding(utf8)]), _, fail),
+    split_string(Text, "\n", "", Lines),
+    append(_, [H|Rest], Lines),
+    normalize_space(string(HN), H),
+    sub_string(HN, 0, _, _, "the functions are:"),
+    append(Section, After, Rest),
+    ( After = [Blank|_] -> normalize_space(string(""), Blank) ; After == [] ), !,
+    member(L, Section),
+    normalize_space(string(LN), L), LN \== "",
+    \+ sub_string(LN, 0, _, _, "%"),
+    (   sub_string(LN, B, _, _, ";") -> sub_string(LN, 0, B, _, L1) ; L1 = LN ),
+    template_key(L1, Key).
 
 note(Severity, Code, Fmt-Args) :- !,
     format(string(Msg), Fmt, Args),
@@ -272,6 +390,8 @@ template_item(action(F, Text, Adds), action, F, Text, Adds).
 %   A named constant is the template `the value of <name> is *a <type>*` with
 %   its name (docs/user/reference/language.md §2.3); F is its functor.
 template_item(constant(F, Name, Value), constant, F, Text, [defines_global(Name)]) :-
+    constant_template_text(Name, Value, Text).
+template_item(constant(F, Name, Value, _), constant, F, Text, [defines_global(Name)]) :-
     constant_template_text(Name, Value, Text).
 
 constant_template_text(Name, Value, Text) :-
@@ -536,7 +656,7 @@ write_header(Header, Target, KBName) :-
     ;   true
     ),
     nl,
-    %  `the knowledge base <name> extends <base>, <base>.` (le_lps_surface.md §1.1)
+    %  `the knowledge base <name> extends <base>, <base>.` (docs/user/reference/lps-target.md §1.1)
     (   memberchk(extends(Bs), Header), Bs \== []
     ->  kw(kb_open, KOE), kw(kb_extends, KE),
         atomic_list_concat(Bs, ', ', BList),
@@ -593,13 +713,34 @@ write_templates(ctx(Dicts, _, Target), _Items) :-
     write_template_section(Dicts, template, templates).
 
 %   `the constants are:` — one line per named value.
+%   A constant may cite its source (constant/4, provenance(P)): on its line,
+%   as a fact does, or once on the header when every constant cites the same.
 write_constants(Items) :-
-    (   memberchk(constant(_, _, _), Items)
+    findall(c(Name, Value, P),
+            (   member(constant(_, Name, Value), Items), P = []
+            ;   member(constant(_, Name, Value, Opts), Items),
+                ( option(provenance(P0), Opts) -> provenance_parts(P0, P) ; P = [] )
+            ),
+            Cs),
+    (   Cs \== []
     ->  kw(constants, Header),
-        format("~w:~n", [Header]),
+        (   Cs = [c(_, _, P1)|_], P1 \== [],
+            forall(member(c(_, _, P), Cs), P == P1), Cs = [_, _|_]
+        ->  trailer_text(P1, HT),
+            format("~w, ~w:~n", [Header, HT]),
+            Line = header
+        ;   format("~w:~n", [Header]),
+            Line = own
+        ),
         kw(marker_is, Is),
-        forall(member(constant(_, Name, Value), Items),
-               ( render_constant(Value, VT), format("    ~w ~w ~w.~n", [Name, Is, VT]) )),
+        forall(member(c(Name, Value, P), Cs),
+               (   render_constant(Value, VT),
+                   (   Line == own, P \== []
+                   ->  trailer_text(P, TT),
+                       format("    ~w ~w ~w, ~w.~n", [Name, Is, VT, TT])
+                   ;   format("    ~w ~w ~w.~n", [Name, Is, VT])
+                   )
+               )),
         nl
     ;   true
     ).
@@ -641,7 +782,12 @@ addition_text(synonym(S), T)    :- kw(synonym, K), format(atom(T), '; ~w ~w', [K
 addition_text(via_service(S), T) :- kw(via_service, K), format(atom(T), '; ~w ~w', [K, S]).
 addition_text(known_as(F), T)   :- kw(known_as, K), format(atom(T), '; ~w ~w', [K, F]).
 addition_text(default(V), T)    :- kw(by_default, K), render_constant(V, VT), format(atom(T), '; ~w ~w', [VT, K]).
-addition_text(defines_global(G), T) :- kw(defines_global, K), format(atom(T), '; ~w ~w', [K, G]).
+%   `; defines global` is no longer in the language (§2.3 replaced it with
+%   `the constants are:` and §2.4 with functions): a translator that still
+%   asks for it gets a warning, and nothing is written (B14).
+addition_text(defines_global(G), '') :-
+    note(warning, defines_global_removed,
+         "`; defines global ~w` is no longer part of LE: declare a constant (constant/3) or a function"-[G]).
 
 		 /*******************************
 		 *            TABLES            *
@@ -761,7 +907,42 @@ write_kb(Ctx, KBName, Items) :-
     group_effects(KBItems0, KBItems),
     kw(kb_open, KO), kw(kb_include, KI),
     format("~w ~w ~w:~n~n", [KO, KBName, KI]),
-    forall(member(I, KBItems), write_kb_item(Ctx, I)).
+    write_kb_items(Ctx, KBItems).
+
+%   The items one after the other. Consecutive facts of one template are
+%   one block, with no blank line between them: a register of 3,000 facts
+%   was half blank lines (MigrationsRenewalPlan §3.6).
+write_kb_items(_, []).
+write_kb_items(Ctx, [I|Is]) :-
+    (   Is = [Next|_], same_template_facts(I, Next)
+    ->  block_fact(I, I1)
+    ;   I1 = I
+    ),
+    write_kb_item(Ctx, I1),
+    write_kb_items(Ctx, Is).
+
+same_template_facts(fact(H1, O1), fact(H2, O2)) :- !,
+    \+ memberchk(comment(_), O1), \+ memberchk(comment(_), O2),
+    callable(H1), callable(H2), H1 \= not(_), H2 \= not(_),
+    functor(H1, F, N), functor(H2, F, N).
+same_template_facts(fact(H1), N) :- !, same_template_facts(fact(H1, []), N).
+same_template_facts(I, fact(H2)) :- !, same_template_facts(I, fact(H2, [])).
+same_template_facts(lps(T1), lps(T2)) :-
+    lps_plain_fact(T1), lps_plain_fact(T2),
+    functor(T1, F, N), functor(T2, F, N).
+
+lps_plain_fact(T) :-
+    callable(T),
+    \+ ( functor(T, F, _),
+          memberchk(F, [initiated, terminated, updated, effects, reactive_rule, d_pre,
+                        l_int, l_events, l_timeless, initial_state, achieve, observe,
+                        (:-), maxTime, fluents, events, actions]) ).
+
+block_fact(fact(H, O), fact(H, [blank(false)|O])) :- !.
+block_fact(fact(H), fact(H, [blank(false)])) :- !.
+block_fact(lps(T), lps_block(T)).
+
+
 
 %   Adjacent causal laws of one event under the same conditions are one
 %   sentence, `then A and it is not the case that B` (le_lps_write's
@@ -784,6 +965,9 @@ adjacent_effects(Is, _, [], Is).
 
 law_cause(initiated(Tr, F, Cs), Tr, Cs, initiated(F)).
 law_cause(terminated(Tr, F, Cs), Tr, Cs, terminated(F)).
+law_cause(updated(Tr, F, Old-New, Cs0), Tr, Cs, updated(F, Old, Expr)) :-
+    ensure_lps_writer,
+    le_lps_write:select_update_goal(Cs0, New, Expr, Cs).
 
 %   A fact marked `ontology` goes to the ontology section (`the ontology
 %   is:`), where it came from.
@@ -806,6 +990,7 @@ kb_item(raw(_)).
 kb_item(residue(_, _)).
 kb_item(document(_, _)).
 kb_item(lps(_)).
+kb_item(lps(_, _)).
 kb_item(constraint(_, _)).
 
 write_kb_item(Ctx, rule(H, B)) :- !, write_kb_item(Ctx, rule(H, B, [])).
@@ -822,6 +1007,13 @@ write_kb_item(_, raw(T)) :- !, format("~w~n~n", [T]).
 write_kb_item(_, residue(Id, Opts)) :- !, write_residue(Id, Opts).
 write_kb_item(_, document(Name, Opts)) :- !, write_document_facts(Name, Opts).
 write_kb_item(Ctx, lps(Term)) :- !, write_lps_term(Ctx, Term).
+write_kb_item(Ctx, lps_block(Term)) :- !,       % a fact the next one follows at once
+    with_output_to(string(S0), write_lps_term(Ctx, Term)),
+    (   string_concat(S1, "\n\n", S0) -> format("~w~n", [S1]) ; write(S0) ).
+write_kb_item(Ctx, lps(Term, Opts)) :- !,
+    forall(member(comment(C), Opts), write_comment_block(0, C)),
+    write_rule_label(Opts),
+    write_lps_term(Ctx, Term).
 write_kb_item(Ctx, constraint(B, Opts)) :- !,
     written_or_noted(constraint, none, write_constraint(Ctx, B, Opts)).
 
@@ -952,7 +1144,14 @@ write_rule_body(Ctx, H, B, Opts) :-
     %  Compaction can empty a body outright: a rule whose only condition
     %  asked a function for the value its head states — "the label of
     %  thimble is our currency." That is a fact, not "... if true".
-    (   B == true
+    (   B == true, option(label(_), Opts)
+    ->  %  A labelled rule keeps its label, and the provenance the label
+        %  carries: `rule <label> with provenance …:` before the fact.
+        forall(member(comment(C), Opts), write_comment_block(0, C)),
+        write_rule_label(Opts),
+        exclude([O]>>( O = comment(_) ; O = provenance(_) ), Opts, FOpts),
+        write_fact(Ctx, H, FOpts)
+    ;   B == true
     ->  write_fact(Ctx, H, Opts)
     ;   forall(member(comment(C), Opts), write_comment_block(0, C)),
         write_rule_label(Opts),
@@ -973,7 +1172,7 @@ write_rule_body(Ctx, H, B, Opts) :-
         nl
     ).
 
-%   An integrity constraint of a timeless program (le_summary.md §3.3):
+%   An integrity constraint of a timeless program (docs/user/reference/language.md §3.3):
 %   `it must not be true that` and its conditions, named as a rule's body is.
 write_constraint(Ctx, Body0, Opts) :-
     strip_at(Body0, Body1),
@@ -1013,24 +1212,97 @@ write_constraint(Ctx, Body0, Opts) :-
 %   variable the head or an earlier condition binds. A function asked to
 %   enumerate — its inputs still open — keeps its condition.
 compact_functions(Ctx, Head, Body0, Body) :-
-    %  Only a body that is a plain conjunction, and only conditions of that
-    %  conjunction. Inside an `otherwise` cascade, a negation, a universal or
-    %  an aggregate, the goal LE re-inserts where the phrase is written would
-    %  land INSIDE that structure — a different program: an alternative of a
-    %  cascade guarded by one more condition, a value bound only within a
-    %  negation. A Socotra twin showed exactly that (a premium whose cascade
-    %  was nested under the condition that bound its value), which is why this
-    %  pass stays out of everything but the flat case.
-    (   plain_conjunction(Body0),
-        body_conjuncts(Body0, Cs),
-        compact_pass(Ctx, Head, [], Cs, Dropped),
-        Dropped \== []
+    %  Scope by scope (MigrationsRenewalPlan §8, step 2.2). At each level of
+    %  the body — the rule's own conjunction, then each alternative of an
+    %  `otherwise` or an `or`, and the body of a negation — a condition that
+    %  asks a function is dropped only when every use of its value is in a
+    %  plain condition of that SAME level. A phrase written there asks the
+    %  function there, so the program is the one it was. A use inside a
+    %  nested structure would move the question into it: an alternative of a
+    %  cascade guarded by one more condition, a value asked only within a
+    %  negation (a Socotra twin's premium, nested under the condition that
+    %  bound its value, showed it) — so such a value keeps its condition. And
+    %  a function asked within an alternative is shortened only within it.
+    compact_scope(Ctx, top(Head), [], Body0, Body).
+
+%!  compact_scope(+Ctx, +Scope, +Known, +Body0, -Body) is det.
+%
+%   Scope is top(Head), or nested(Forbid): the terms whose variables a
+%   condition of a nested scope must not bind for them (the head, and what
+%   follows the structure). Known: terms whose variables are known on entry.
+compact_scope(Ctx, Scope, Known, Body0, Body) :-
+    compact_scope(Ctx, Scope, Known, Body0, Body, _).
+
+compact_scope(Ctx, Scope, Known, Body0, Body, Dropped) :-
+    body_conjuncts(Body0, Cs),
+    partition(plain_conjunct, Cs, _, Structs),
+    (   Scope = top(Head)
+    ->  HeadT = Head, Forbid = Structs
+    ;   Scope = nested(Out),
+        term_variables(Known, KVs),
+        HeadT = '$scope'(KVs), Forbid = [Out|Structs]
+    ),
+    (   compact_pass(Ctx, HeadT, Known, Forbid, Cs, Dropped), Dropped \== []
     %  The conditions that are left keep the shape they had: a body is
     %  rewritten in place, not flattened and rebuilt, so a clause the writer
     %  did not change comes back out of the reader exactly as it went in.
-    ->  drop_conjuncts(Dropped, Body0, Body)
-    ;   Body = Body0
+    ->  drop_conjuncts(Dropped, Body0, Body1)
+    ;   Body1 = Body0, Dropped = []
+    ),
+    %  then inside each structure of this level
+    (   Structs == []
+    ->  Body = Body1
+    ;   ( Scope = top(H0) -> Outer0 = H0 ; Scope = nested(Outer0) ),
+        rewrite_structs(Ctx, Outer0, Known, Body1, Body)
     ).
+
+plain_conjunct(G) :- \+ ( sub_term(S, G), nonvar(S), control_structure(S) ).
+
+%   The structures of a conjunction, each compacted as a scope of its own:
+%   known there is what comes before it; forbidden, what comes after it and
+%   the scope that holds it.
+rewrite_structs(Ctx, Outer, Known, Body0, Body) :-
+    body_conjuncts(Body0, Cs),
+    rewrite_list(Cs, Ctx, Outer, Known, Cs1),
+    (   Cs1 == Cs -> Body = Body0
+    ;   rebuild_like(Body0, Cs, Cs1, Body)
+    ).
+
+rewrite_list([], _, _, _, []).
+rewrite_list([C|Cs], Ctx, Outer, Known, [C1|Cs1]) :-
+    (   plain_conjunct(C)
+    ->  C1 = C
+    ;   rewrite_struct(Ctx, f(Outer, Cs), Known, C, C1)
+    ),
+    rewrite_list(Cs, Ctx, Outer, [C|Known], Cs1).
+
+%   `A otherwise B` as LE compiles it, or(A, and(not(Guard), B)), Guard a
+%   copy of A's conditions sharing A's variables: A is one scope, and what is
+%   dropped there is dropped from its copy in the guard, so that the guard is
+%   still A's and the writer still writes `otherwise` (otherwise_pattern/3).
+%   B is the next scope; the guard itself is not a scope of its own.
+rewrite_struct(Ctx, Out, Known, or(A0, and(not(G0), B0)), or(A, and(not(G), B))) :-
+    le_grammar:otherwise_guard(A0, GA), strip_at(GA, GA1), GA1 =@= G0, !,
+    compact_scope(Ctx, nested(f(Out, B0)), Known, A0, A, DroppedA),
+    drop_conjuncts(DroppedA, G0, G),
+    compact_scope(Ctx, nested(f(Out, A, G)), Known, B0, B).
+rewrite_struct(Ctx, Out, Known, otherwise(Alts0), otherwise(Alts)) :- !,
+    is_list(Alts0),
+    maplist(compact_scope(Ctx, nested(Out), Known), Alts0, Alts).
+rewrite_struct(Ctx, Out, Known, or(A0, B0), or(A, B)) :- !,
+    compact_scope(Ctx, nested(f(Out, B0)), Known, A0, A),
+    compact_scope(Ctx, nested(f(Out, A)), Known, B0, B).
+rewrite_struct(Ctx, Out, Known, not(G0), not(G)) :- !,
+    compact_scope(Ctx, nested(Out), Known, G0, G).
+rewrite_struct(_, _, _, S, S).
+
+%   Body0's and-tree with its conjuncts Cs replaced, one by one, by Cs1.
+rebuild_like(and(A0, B0), Cs, Cs1, and(A, B)) :- !,
+    body_conjuncts(A0, As), length(As, NA),
+    length(CA, NA), append(CA, CB, Cs), length(CA1, NA), append(CA1, CB1, Cs1),
+    rebuild_like(A0, CA, CA1, A),
+    rebuild_like(B0, CB, CB1, B).
+rebuild_like(_, [_], [C1], C1).
 
 body_conjuncts(and(A, B), Cs) :- !,
     body_conjuncts(A, As), body_conjuncts(B, Bs), append(As, Bs, Cs).
@@ -1071,13 +1343,26 @@ member_eq(X, [Y|Ys]) :- ( X == Y -> true ; member_eq(X, Ys) ).
 %   Which conditions can go, deciding them left to right: Before is what is
 %   known by the time each one is reached. The marker is bound here, which is
 %   what makes every use of the value write the function's own words.
-compact_pass(_, _, _, [], []).
-compact_pass(Ctx, Head, Before, [C|Cs], Dropped) :-
-    (   function_value_goal(Ctx, C, V, Inputs, Marker),
+compact_pass(_, _, _, _, [], []).
+compact_pass(Ctx, Head, Before, Forbid, [C|Cs], Dropped) :-
+    (   plain_conjunct(C),
+        function_value_goal(Ctx, C, V, Inputs, Marker),
+        %  not used in a structure of this level, or outside this scope
+        \+ sub_var(V, Forbid),
         %  the value is used somewhere else, which is where the phrase goes
         ( sub_var(V, Cs) ; sub_var(V, Head) ),
         %  and every use is a place where the phrase can be written at all
         forall(( member(U, [Head|Cs]), sub_var(V, U) ), safe_function_use(Ctx, V, U)),
+        %  A phrase that ends with an input place ("the household size of
+        %  *a household*") takes in the words that follow it in a sentence:
+        %  `the minimum of the household size of the household and 8` gave
+        %  the place "the household and 8". Such a phrase goes only where an
+        %  operator or the end of the line closes it: a comparison, an
+        %  assignment, arithmetic.
+        (   ends_with_place(Ctx, C)
+        ->  forall(( member(U, [Head|Cs]), sub_var(V, U) ), closed_use(Ctx, V, U))
+        ;   true
+        ),
         %  and nowhere that the phrase could not be written. A function is
         %  an arithmetic operand (§2.4) — `N = round(the lookup of the key *
         %  0.9)` — only when its words read back as one operand: none is an
@@ -1091,12 +1376,66 @@ compact_pass(Ctx, Head, Before, [C|Cs], Dropped) :-
             operand_function(Ctx, C, Inputs)
         ),
         %  and the inputs are known where this condition stood
-        forall(member(I, Inputs), known_here(I, Head, Before))
+        forall(member(I, Inputs), known_here(I, Head, Before)),
+        %  and the phrase does not end in an id: a variable that arithmetic
+        %  or a comparison also uses is written as one (`K`), and "the
+        %  table for K" is then read as the variable K, not as the function
+        %  applied to it (language.md §6.1; a SNAP twin lost 5 answers so)
+        \+ ends_in_id_input(Ctx, C, Inputs, f(Head, Before, Cs, Forbid)),
+        %  and, for a value the conclusion states, known before any condition:
+        %  LE asks the functions of a conclusion first (le_grammar), so an
+        %  input that a condition of the body binds would still be open there
+        %  — `the issue age of an activity is the age on a date of …` asked
+        %  the age before the date was known, and an OIPA twin failed 40
+        %  expectations with an instantiation error.
+        (   sub_var(V, Head)
+        ->  forall(member(I, Inputs), known_in_head(I, Head))
+        ;   true
+        )
     ->  V = Marker,
         Dropped = [C|Rest],
-        compact_pass(Ctx, Head, Before, Cs, Rest)
-    ;   compact_pass(Ctx, Head, [C|Before], Cs, Dropped)
+        compact_pass(Ctx, Head, Before, Forbid, Cs, Rest)
+    ;   compact_pass(Ctx, Head, [C|Before], Forbid, Cs, Dropped)
     ).
+
+ends_with_place(ctx(Dicts, _, _), C) :-
+    functor(C, F, N), lookup_td(Dicts, F, N, TD),
+    function_td_prefix(TD, Prefix, _),
+    last(Prefix, L), var(L).
+
+closed_use(_, _, U) :- comparison_goal(U, _, _, _), !.
+closed_use(_, _, U) :- assign_goal(U, _, _), !.
+closed_use(_, _, U) :- arith_expr(U), !.
+%   in a sentence, where the word after the place is not `and` or `or`: a
+%   template's own words close the place (`*a date* is *a number* months
+%   after *a date*`), a connective does not
+closed_use(_, V, U) :-
+    word_system_goal(U, Parts), !,
+    \+ ( append(_, [arg(A), W|_], Parts), A == V, connective_word(W) ).
+closed_use(ctx(Dicts, _, _), V, U) :-
+    callable(U), functor(U, F, N), lookup_td(Dicts, F, N, TD), !,
+    TD = td(_, _, WV, _, _, _, _),
+    copy_term(WV, WV1), template_fa_vars(WV1, FAVars),
+    U =.. [_|Args],
+    \+ ( nth1(K, Args, A), A == V, nth1(K, FAVars, P),
+          append(_, [P1, W|_], WV1), P1 == P, connective_word(W) ).
+
+connective_word(W) :- atom(W), ( kw(and, W) ; kw(or, W) ), !.
+
+%   The function's words end with an input place, filled by a variable that
+%   the clause also uses in arithmetic or a comparison (so the writer names
+%   it with an id).
+ends_in_id_input(ctx(Dicts, _, _), C, Inputs, Clause) :-
+    functor(C, F, N), lookup_td(Dicts, F, N, TD),
+    function_td_prefix(TD, Prefix, _),
+    last(Prefix, LastW), var(LastW),
+    TD = td(_, _, WV, _, _, _, _),
+    copy_term(WV, WV1), template_fa_vars(WV1, FAVars),
+    function_td_prefix(td(x, x, WV1, x, x, x, x), Prefix1, _), last(Prefix1, L1),
+    nth1(K, FAVars, FV), FV == L1,
+    nth1(K, Inputs, I), var(I),
+    id_vars(Clause, IdVs),
+    memberchk_eq(I, IdVs).
 
 %   C asks a function for its value: V is its last place, still open, Inputs
 %   the others, and Marker what V becomes so that every place it is used
@@ -1198,6 +1537,11 @@ value_in_arithmetic(V, T) :-
 
 %   Whether X is known where a dropped condition stood: a value, or a variable
 %   the head or one of the earlier conditions mentions.
+known_in_head(X, Head) :- nonvar(X), X = '$function'(_, Ins), !,
+    forall(member(I, Ins), known_in_head(I, Head)).
+known_in_head(X, _) :- nonvar(X), !, ground(X).
+known_in_head(X, Head) :- sub_var(X, Head).
+
 known_here(X, _, _) :- nonvar(X), !.
 known_here(X, Head, _) :- sub_var(X, Head), !.
 known_here(X, _, Before) :- member(C, Before), sub_var(X, C), !.
@@ -1890,10 +2234,36 @@ group_name(ctx(Dicts, _, _), H, Name) :-
     exclude(==(""), Ws0, Ws1),
     Ws1 \== [],
     maplist([X, A]>>atom_string(A, X), Ws1, Ws2),
-    drop_trailing_particle(Ws2, Ws3),
+    drop_trailing_words(Ws2, Ws3),
     Ws3 \== [],
     template_safe_words(Ws3, Ws),
     atomic_list_concat(Ws, ' ', Name).
+
+%   The words that end a name and are not part of it: `for` and `holds`
+%   of a group's own template (a group of a group was named "condition 3 of
+%   condition 2 of the result holds for holds for"), the copula ("the
+%   result is holds") and a preposition. Repeated until none is left.
+drop_trailing_words(Ws0, Ws) :-
+    (   group_tail_words(Tail), append(Ws1, Tail, Ws0), Ws1 \== []
+    ->  drop_trailing_words(Ws1, Ws)
+    ;   append(Ws1, [Last], Ws0), Ws1 \== [],
+        downcase_atom(Last, L),
+        (   writer_word(group_rule_for, For), L == For
+        ;   kw(marker_is, Is), L == Is
+        )
+    ->  drop_trailing_words(Ws1, Ws)
+    ;   drop_trailing_particle(Ws0, Ws1), Ws1 \== Ws0, Ws1 \== []
+    ->  drop_trailing_words(Ws1, Ws)
+    ;   Ws = Ws0
+    ).
+
+%   The words of the group sentence after its number: [holds] in English.
+group_tail_words(Tail) :-
+    writer_word(group_rule, Pat), to_text(Pat, P),
+    atomic_list_concat([_, After], '{1}', P),
+    split_string(After, " ", " ", Ws0), exclude(==(""), Ws0, Ws1),
+    Ws1 \== [],
+    maplist([X, A]>>atom_string(A, X), Ws1, Tail).
 
 drop_trailing_particle(Ws0, Ws) :-
     append(Ws, [Last], Ws0),
@@ -2806,7 +3176,7 @@ trailer_text(Parts, T) :-
 trailer_part(Parts, T) :- memberchk(according_to(S), Parts), render_constant(S, ST), kw(according_to, K), format(atom(T), '~w ~w', [K, ST]).
 trailer_part(Parts, T) :-
     memberchk(as_stated_in(D), Parts), document_text(D, DT), kw(as_stated_in, K),
-    (   memberchk(at(L), Parts), \+ memberchk(confer(_), Parts)
+    (   memberchk(at(L), Parts)
     ->  locator_text(L, LT), kw(at_locator, AtK), format(atom(T), '~w ~w ~w ~w', [K, DT, AtK, LT])
     ;   format(atom(T), '~w ~w', [K, DT])
     ).
@@ -2817,7 +3187,7 @@ rule_provenance_text(Parts, T) :-
     (   memberchk(as_stated_in(D), Parts) -> true ; memberchk(document(D), Parts) ),
     !,
     document_text(D, DT),
-    (   memberchk(at(L), Parts), \+ memberchk(confer(_), Parts)
+    (   memberchk(at(L), Parts)
     ->  locator_text(L, LT), kw(at_locator, AtK), format(atom(T0), '~w ~w ~w', [DT, AtK, LT])
     ;   T0 = DT
     ),
@@ -2840,12 +3210,20 @@ locator_code(C, D) :- ( bad_char(C) -> D = 0'  ; D = C ).
 
 %   A locator is plain words: brackets, dots and the like would end the
 %   sentence or open a list, so they become spaces.
+%   A locator with punctuation of its own ("Article 12(2), point (b)") is
+%   written in quotes, which the reader takes off again (le_provenance's
+%   at_locator_text/2); until December 2026 its punctuation became spaces,
+%   and the locator read back was another one.
 locator_text(L, T) :-
     format(atom(A), '~w', [L]),
     atom_codes(A, Cs),
-    maplist(locator_code, Cs, Ds),
-    atom_codes(A1, Ds),
-    normalize_space(atom(T), A1).
+    (   member(C, Cs), bad_char(C), \+ memberchk(C, `"\n\t`)
+    ->  normalize_space(atom(A1), A),
+        render_string(A1, T)
+    ;   maplist(locator_code, Cs, Ds),
+        atom_codes(A1, Ds),
+        normalize_space(atom(T), A1)
+    ).
 
 		 /*******************************
 		 *          SCENARIOS           *
@@ -2882,6 +3260,15 @@ scenario_line(Ctx, fact(F, Prov)) :- !,
     ->  trailer_text(Parts, TT), format("    ~w, ~w.~n", [T, TT])
     ;   format("    ~w.~n", [T])
     ).
+scenario_line(Ctx, not(F)) :- !,      % `it is not the case that …` (B8)
+    scenario_line(Ctx, not(F, [])).
+scenario_line(Ctx, not(F, Prov)) :- !,
+    scenario_literal_text(Ctx, F, T),
+    kw(not_the_case, Not),
+    (   Prov \== [], provenance_parts(Prov, Parts), Parts \== []
+    ->  trailer_text(Parts, TT), format("    ~w ~w, ~w.~n", [Not, T, TT])
+    ;   format("    ~w ~w.~n", [Not, T])
+    ).
 scenario_line(Ctx, unknown(F)) :- !,
     scenario_literal_text(Ctx, F, T),
     kw(it_is, ItIs), kw(whether, Wh),
@@ -2917,7 +3304,8 @@ scenario_line(Ctx, pending(Why, Line)) :- !,
     %  way): written as a comment, ready to be restored, and counted in the
     %  ledger.
     format(string(Why0), "~w", [Why]), normalize_space(string(Why1), Why0),   % one line
-    format("    % pending — ~w:~n", [Why1]),
+    writer_word(pending_comment, PW),
+    format("    % ~w — ~w:~n", [PW, Why1]),
     with_output_to(string(S), scenario_line(Ctx, Line)),
     split_string(S, "\n", "", Ls),
     forall(( member(L0, Ls), normalize_space(string(L), L0), L \== "" ),
@@ -3115,7 +3503,10 @@ kb_to_ir_(KB, program(Header, Items)) :-
     (   current_predicate(KB:le_provenance_required/0), KB:le_provenance_required
     ->  PR = [provenance_required] ; PR = [] ),
     ( catch(KB:le_lang(L), _, fail) -> Lang = [language(L)] ; Lang = [] ),
-    findall(R, ( current_predicate(KB:le_included_resource/3), KB:le_included_resource(R, _, _) ), Rs0),
+    %  the program's own `includes these resources:`, not those of a library
+    %  it includes (whose ranges are in the library's own file)
+    findall(R, ( current_predicate(KB:le_included_resource/3), KB:le_included_resource(R, RS, _),
+                 own_range(RS) ), Rs0),
     list_to_set(Rs0, Rs),
     ( Rs == [] -> Inc = [] ; Inc = [includes(Rs)] ),
     findall(R, ( current_predicate(KB:le_included_scenarios/3), KB:le_included_scenarios(R, _, _) ), Ss0),
@@ -3133,9 +3524,15 @@ kb_to_ir_(KB, program(Header, Items)) :-
 %   The named constants (`the constants are:`), each with the value its fact
 %   states; their templates and facts are the section's, not written again.
 kb_constants(KB, Items) :-
-    findall(constant(F, Name, V),
+    findall(Item,
             ( current_predicate(KB:le_constant/2), KB:le_constant(Name, F/1),
-              G =.. [F, V], once(clause(KB:G, true)) ),
+              G =.. [F, V], once(clause(KB:G, true)),
+              (   current_predicate(KB:le_fact_provenance/4),
+                  once(KB:le_fact_provenance(_, _, G, Prov)),
+                  prov_ir(Prov, P), P \== []
+              ->  Item = constant(F, Name, V, [provenance(P)])
+              ;   Item = constant(F, Name, V)
+              ) ),
             Items).
 
 kb_constant_functor(KB, F/N) :-
@@ -3239,11 +3636,19 @@ kb_tables(KB, Items) :-
               kb_table_item(KB, Key, Item) ),
             Items).
 
-kb_table_item(KB, Key, table(Name, [policy(P)|Load], Columns, Rows)) :-
+kb_table_item(KB, Key, table(Name, [policy(P)|Opts], Columns, Rows)) :-
     KB:le_table(Key, Policy, _, Columns, _IdCol, Source),
     table_name(Key, Name),
     policy_key(P, PK), policy_word(PK, Policy),
     ( Source = csv(File) -> Load = [loaded_from(File)] ; Load = [] ),
+    %  the table's own `with provenance …` (recorded as table_<name>)
+    (   format(atom(TID), 'table_~w', [Name]),
+        current_predicate(KB:le_rule_provenance/2),
+        KB:le_rule_provenance(TID, Prov),
+        prov_ir(Prov, PP), PP \== []
+    ->  append(Load, [provenance(PP)], Opts)
+    ;   Opts = Load
+    ),
     findall(Row, ( current_predicate(KB:le_table_row/6),
                    KB:le_table_row(Key, _, RowId, Cells, _, _),
                    table_row_cells(RowId, Cells, Columns, Row) ), Rows).
@@ -3310,8 +3715,21 @@ offset_line(Doc, Offset, Line) :-
     length(Parts, Line).
 
 clause_item(_, le_constraint(_), B, _, _, constraint(B, [])) :- !.
-clause_item(KB, H, true, _, Start, fact(H, Opts)) :- !,
-    fact_opts(KB, Start, Opts).
+clause_item(KB, H, true, ID, Start, Item) :- !,
+    fact_opts(KB, Start, Opts0),
+    %  its trailers (`…, as stated in <document>.`) and its label (a fact
+    %  after `rule <label> with provenance …:`)
+    (   current_predicate(KB:le_fact_provenance/4),
+        once(KB:le_fact_provenance(Start, _, H, Prov)),
+        prov_ir(Prov, P), P \== []
+    ->  Opts1 = [provenance(P)|Opts0]
+    ;   Opts1 = Opts0
+    ),
+    (   user_label(ID)
+    ->  rule_opts(KB, ID, LOpts),
+        Item = rule(H, true, LOpts)
+    ;   Item = fact(H, Opts1)
+    ).
 clause_item(KB, H, B, ID, _, rule(H, B, Opts)) :-
     rule_opts(KB, ID, Opts).
 
@@ -3324,8 +3742,10 @@ fact_opts(KB, Start, Opts) :-
     ;   Opts = []
     ).
 
+user_label(ID) :- atom(ID), \+ sub_atom(ID, 0, _, _, rule_), \+ sub_atom(ID, 0, _, _, lps_).
+
 rule_opts(KB, ID, Opts) :-
-    (   atom(ID), \+ sub_atom(ID, 0, _, _, rule_), \+ sub_atom(ID, 0, _, _, lps_)
+    (   user_label(ID)
     ->  (   current_predicate(KB:le_rule_provenance/2), KB:le_rule_provenance(ID, Prov)
         ->  prov_ir(Prov, P), Opts0 = [label(ID), provenance(P)]
         ;   Opts0 = [label(ID)]
@@ -3340,7 +3760,8 @@ rule_opts(KB, ID, Opts) :-
 prov_ir(prov(S, D, L, R), P) :-
     findall(X, ( S \== none, X = according_to(S)
                ; D = doc(Const, _), X = as_stated_in(Const)
-               ; L \== none, ( le_provenance:quoted_text(L, Q) -> X = confer(Q) ; X = at(L) )
+               ; le_provenance:plain_locator(L, At), X = at(At)
+               ; L \== none, le_provenance:quoted_text(L, Q), X = confer(Q)
                ; R \== none, X = because(R) ), P).
 
 %   Section markers, where the rule's section changes.
@@ -3359,14 +3780,44 @@ item_id(rule(_, _, Opts), ID) :- ( memberchk(label(ID), Opts) -> true ; true ).
 item_id(fact(_, _), _).
 
 kb_scenarios(KB, Items) :-
-    findall(Start-scenario(Name, Lines, []),
+    findall(Start-scenario(Name, Lines, Opts),
             ( current_predicate(KB:scenario/2),
               clause(KB:scenario(Name, Terms), true, Ref),
               catch(KB:le_source_info(Ref, Start, _, _), _, Start = 0),
               own_range(Start),         % not one of "includes these scenarios:"
-              scenario_lines(KB, Name, Terms, Lines) ),
+              scenario_default(KB, Name, Default, Opts),
+              scenario_lines(KB, Name, Terms, Lines0),
+              maplist(without_default(Default), Lines0, Lines) ),
             Pairs),
     keysort(Pairs, Sorted), pairs_values(Sorted, Items).
+
+%   `scenario <name> is, as stated in <document> at <locator>:` — the default
+%   document of its facts, given back as the scenario's options; a fact that
+%   cites only that default cites nothing of its own.
+scenario_default(KB, Name, P, Opts) :-
+    (   current_predicate(KB:le_scenario_provenance/2),
+        KB:le_scenario_provenance(Name, Prov),
+        prov_ir(Prov, P), memberchk(as_stated_in(_), P)
+    ->  include([O]>>( O = as_stated_in(_) ; O = at(_) ), P, Opts)
+    ;   P = none, Opts = []
+    ).
+
+%   The parts of a fact's citation that only repeat the scenario's default
+%   (its document, and its locator) are left out: the scenario says them.
+without_default(Default, fact(F, P), fact(F, P1)) :-
+    Default \== none, !, own_citation(Default, P, P1).
+without_default(Default, not(F, P), not(F, P1)) :-
+    Default \== none, !, own_citation(Default, P, P1).
+without_default(_, L, L).
+
+own_citation(Default, P, P1) :-
+    (   memberchk(as_stated_in(D), P), memberchk(as_stated_in(D), Default)
+    ->  exclude(default_part(Default), P, P1)
+    ;   P1 = P
+    ).
+
+default_part(_, as_stated_in(_)) :- !.
+default_part(Default, at(A)) :- memberchk(at(A), Default).
 
 scenario_lines(KB, Name, Terms, Lines) :-
     findall(L, ( member(T, Terms), scenario_term_line(KB, T, L) ), Facts0),
@@ -3386,11 +3837,13 @@ scenario_lines(KB, Name, Terms, Lines) :-
 scenario_term_line(KB, fact_with_source(F0, S, E), Line) :- !,
     (   F0 \= (_ :- _), current_predicate(KB:le_fact_provenance/4),
         KB:le_fact_provenance(S, E, _, Prov)
-    ->  prov_ir(Prov, P), Line = fact(F0, P)
+    ->  prov_ir(Prov, P),
+        ( F0 = le_neg(F1) -> Line = not(F1, P) ; Line = fact(F0, P) )
     ;   scenario_term_line(KB, F0, Line)
     ).
 scenario_term_line(_, (H :- B), rule(H, B)) :- !.
 scenario_term_line(_, unknown(F), unknown(F)) :- !.
+scenario_term_line(_, le_neg(F), not(F)) :- !.
 scenario_term_line(_, le_unknown(F), unknown(F)) :- !.
 scenario_term_line(_, F, fact(F)).
 
@@ -3477,7 +3930,7 @@ pop_scasp_ops.
 %                                that link and is not repeated
 %     #abducible p(X)            `; assumable`
 %     :- B.  /  false :- B.      a denial: an integrity constraint, `it must
-%                                not be true that B` (le_summary.md §3.3),
+%                                not be true that B` (docs/user/reference/language.md §3.3),
 %                                which, as in s(CASP), no case and no set of
 %                                assumptions may meet
 %     X #> Y, #>=, #<, #=<,      comparisons; X #= E with E arithmetic is an

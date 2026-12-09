@@ -36,6 +36,7 @@
     normalized_text/2,            % +Text, -Norm
     quote_in_normalized/2,        % +Quote, +Norm
     quoted_text/2,                % +Locator, -Quote
+    plain_locator/2,              % +Locator, -At
     same_document/2,              % +Doc1, +Doc2
     parse_provenance_trailers/2,  % +Tokens, -Prov
     prov_effective_source/2,      % +Prov, -Source
@@ -224,7 +225,10 @@ light_provenance(Tokens, Prov) :-
     ->  Prov = prov(none, D, L0, none)
     ;   parse_provenance_trailers(TrailerToks, prov(S, D1, L1, R)),
         ( D1 == none -> D2 = D ; D2 = D1 ),
-        ( L1 == none -> L = L0 ; L = L1 ),
+        (   L1 == none -> L = L0
+        ;   L0 \== none, string(L1), quoted_text(L1, _) -> with_passage(L0, L1, L)
+        ;   L = L1
+        ),
         Prov = prov(S, D2, L, R)
     ).
 
@@ -256,7 +260,10 @@ provenance_dict(SM, KB, Prov, Dict) :-
         ; TextAt = null )
     ;   Doc = null, Url0 = null, TextAt = null
     ),
-    ( Loc0 == none -> Loc = null ; Loc = Loc0 ),
+    (   Loc0 == none -> Loc = null
+    ;   Loc0 = at_confer(At, _) -> Loc = At
+    ;   Loc = Loc0
+    ),
     ( Loc0 \== none, quoted_text(Loc0, Q) -> Quote = Q ; Quote = null ),
     ( Rat0 == none -> Rat = null ; Rat = Rat0 ),
     Dict = _{source: Src, document: Doc, locator: Loc, quote: Quote,
@@ -316,7 +323,10 @@ plain_space(C0, C) :-
 
 % The text inside a quotation (a `confer "..."` stored with its quotes): the
 % passage it quotes.
+quoted_text(at_confer(_, Q), Quote) :- !,
+    quoted_text(Q, Quote).
 quoted_text(Loc, Quote) :-
+    string(Loc),
     string_concat("\"", Rest, Loc),
     string_concat(Quote, "\"", Rest).
 
@@ -408,17 +418,19 @@ apply_trailer(Group, prov(S0, D0, L0, R0), prov(S, D, L, R)) :-
         document_parts(DocToks, DocConst, DocText),
         D = doc(DocConst, DocText),
         (   LocToks == [] -> L = L0
-        ;   quoted_locator(L0) -> L = L0          % a confer before it is kept
+        ;   quoted_locator(L0)                    % a confer before it: both kept
+        ->  at_locator_text(LocToks, At), with_passage(At, L0, L)
         ;   at_locator_text(LocToks, L)
         ),
         S = S0, R = R0
     ;   trailer_body(confer, Group, Rest)
     ->  % confer "<passage>": the passage of the document (quoted locator).
-        % One slot holds the locator or the passage: with both (`as stated in
-        % the agreement at C1, confer "..."`, as a rule's label writes it),
-        % the passage is kept, as it is for a rule.
+        % With a locator as well (`as stated in the agreement at C1, confer
+        % "..."`), both are kept: at_confer(Locator, Passage) (with_passage/3).
+        % Until December 2026 the passage replaced the locator.
         \+ quoted_locator(L0), Rest \== [],
-        locator_text(Rest, L),
+        locator_text(Rest, Q),
+        with_passage(L0, Q, L),
         S = S0, D = D0, R = R0
     ;   trailer_body(because, Group, Rest)
     ->  R0 == none, Rest \== [],
@@ -428,7 +440,24 @@ apply_trailer(Group, prov(S0, D0, L0, R0), prov(S, D, L, R)) :-
         S = S0, D = D0, L = L0
     ).
 
+quoted_locator(at_confer(_, _)) :- !.
 quoted_locator(L) :- string(L), sub_string(L, 0, 1, _, "\"").
+
+%!  with_passage(+Locator, +Passage, -L) is det.
+%
+%   The locator slot of prov/4 for a citation that has a locator ("at
+%   section 4"), a passage (`confer "..."`, kept with its quotes), or both:
+%   at_confer(Locator, Passage). quoted_text/2 gives the passage of either
+%   form, plain_locator/2 the locator.
+with_passage(none, Q, Q) :- !.
+with_passage(At, Q, at_confer(At, Q)).
+
+%!  plain_locator(+L, -Locator) is semidet.
+%
+%   The locator of a citation's locator slot, if it has one that is not a
+%   quotation.
+plain_locator(at_confer(At, _), At) :- !.
+plain_locator(L, L) :- L \== none, \+ quoted_text(L, _).
 
 trailer_body(Key, Tokens, Rest) :-
     le_i18n:kw_synonym_words(Key, Words),
@@ -584,13 +613,13 @@ provenance_suffix(prov(S, D, L, R), Suffix) :-
     findall(Part,
             (   S \== none, main_phrase(according_to, KW), format(string(Part), "~w ~w", [KW, S])
             ;   D = doc(_, DocText), main_phrase(as_stated_in, KW),
-                (   L \== none, \+ quoted_text(L, _)
+                (   plain_locator(L, At)
                 ->  main_phrase(at_locator, AtW),
-                    format(string(Part), "~w ~w ~w ~w", [KW, DocText, AtW, L])
+                    format(string(Part), "~w ~w ~w ~w", [KW, DocText, AtW, At])
                 ;   format(string(Part), "~w ~w", [KW, DocText])
                 )
-            ;   L \== none, quoted_text(L, _), main_phrase(confer, KW),
-                format(string(Part), "~w ~w", [KW, L])
+            ;   L \== none, quoted_text(L, Q), main_phrase(confer, KW),
+                format(string(Part), "~w \"~w\"", [KW, Q])
             ;   R \== none, main_phrase(because, KW), format(string(Part), "~w \"~w\"", [KW, R])
             ),
             Parts),

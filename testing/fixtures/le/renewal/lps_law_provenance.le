@@ -1,0 +1,42 @@
+the target language is: lps.
+
+the maximum time is 8.
+
+the actions are:
+    *a sender* transfers *an amount* to *a recipient*; known as transfer.
+    *a spender* moves *an amount* from *an owner* to *a recipient*; known as transfer_from.
+
+the fluents are:
+    the total supply is *an amount*; known as total_supply; 0 by default.
+    the balance of *an account* is *an amount*; known as balance; 0 by default.
+    the allowance of *an owner* for *a spender* is *an amount*; known as allowance; 0 by default.
+
+the functions are:
+    the balance of *an account* is *an amount*.
+    the allowance of *an owner* for *a spender* is *an amount*.
+
+the constants are:
+    the unlimited allowance is 1000000.
+
+the knowledge base lps_law_provenance includes:
+
+initially the balance of alice is 1000.
+
+rule transfer_insufficient_balance with provenance ERC20 at "function _update", confer "ERC20InsufficientBalance":
+it must not be true that
+    a sender transfers an amount to a recipient
+    and the balance of the sender < the amount.
+
+it must not be true that
+    a spender moves an amount from an owner to a recipient
+    and the allowance of the owner for the spender =\= the unlimited allowance
+    and the allowance of the owner for the spender < the amount.
+
+rule transfer_2, as stated in ERC20 at function transfer:
+when a sender transfers an amount to a recipient
+then the balance of the sender that is a second amount becomes second amount - amount
+    and the balance of the recipient that is a third amount becomes third amount + amount.
+
+scenario one is:
+    alice transfers 300 to bob from 1 to 2.
+    bob transfers 500 to carol from 2 to 3.

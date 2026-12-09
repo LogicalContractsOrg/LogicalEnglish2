@@ -381,8 +381,15 @@ prepend_ledger_summary_(LEFile) :-
     (   get_dict(fidelity, Ledger, F), is_dict(F)
     ->  Total is F.passed + F.failed + F.errors,
         le_i18n:le_msg(import_ledger_tests, [passed-F.passed, total-Total], Tests),
-        Lines0 = [Summary, Tests]
-    ;   Lines0 = [Summary]
+        Lines00 = [Summary, Tests]
+    ;   Lines00 = [Summary]
+    ),
+    %  the expectations of the source written as comments, which the count
+    %  above leaves out: how many, so the reader knows they are there
+    (   get_dict(pending_expectations, Ledger, NP), integer(NP), NP > 0
+    ->  le_i18n:le_msg(import_ledger_pending, [count-NP], PendingLine),
+        append(Lines00, [PendingLine], Lines0)
+    ;   Lines0 = Lines00
     ),
     file_name_extension(Stem, _, LEFile), file_base_name(Stem, Base),
     atom_concat(Base, '.ledger.md', MdName),

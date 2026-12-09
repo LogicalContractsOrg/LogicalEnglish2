@@ -134,7 +134,7 @@ locator_keys(Loc, Keys) :-
 
 %!  construct_at(+KB, +Pos, +LS, +LE, -Construct) is semidet.
 %
-%   c(Kind, Label, Head, ID): Kind rule, fact, table, template, scenario, query;
+%   c(Kind, Label, Head, ID): Kind rule, law (LPS), fact, table, template, scenario, query;
 %   Label its name or `none`; Head a term with the construct's predicate (or
 %   `none`); ID the source id (a rule's id, for its provenance). The smallest
 %   source range holding Pos, else — a label line before its rule — the one
@@ -167,12 +167,16 @@ item_construct(scenario(Name, Facts), _, _, Pos, C) :- !,
     ;   C = c(scenario, Name, none, none)
     ).
 item_construct(query_info(Name, _, _), _, _, _, c(query, Name, none, none)) :- !.
+%   A law, reactive rule or constraint of an LPS document: found by its label
+%   and by what its label's provenance cites (le_rule_provenance/2), as a rule.
+item_construct(le_lps_item(_, _, ID), _, _, _, c(law, Label, none, ID)) :- !,
+    ( atom(ID), \+ sub_atom(ID, 0, _, _, lps_) -> Label = ID ; Label = none ).
 item_construct(le_dict(D), _, _, _, c(template, none, Head, none)) :- !,
     arg(1, D, [F|Args]), length(Args, A), functor(Head, F, A).
 item_construct(Item, _, _, _, _) :-
     functor(Item, IF, IN),
     memberchk(IF/IN, [le_kb/1, le_expected/4, le_expected_changes/3, le_included_resource/3, le_included_scenarios/3,
-                      ontology/1, le_lps_item/3, le_lps_role/2, le_source_section/2,
+                      ontology/1, le_lps_role/2, le_source_section/2,
                       le_issue/6, le_service/3, le_provenance_required/0, le_unknown/1]),
     !, fail.
 item_construct(Head, le_table(Name, _), _, _, c(table, Name, Head, none)) :- !.
@@ -185,7 +189,7 @@ construct_preference(c(Kind, _, _, _), Prefer) :-
     ( memberchk(Kind, [rule, fact]) -> Prefer = head ; Prefer = any ).
 
 label_of(c(Kind, Label, _, _), L) :-
-    ( Label \== none, memberchk(Kind, [rule, table, fact]) -> atom_string(Label, L) ; L = null ).
+    ( Label \== none, memberchk(Kind, [rule, law, table, fact]) -> atom_string(Label, L) ; L = null ).
 
 construct_description(c(Kind, Label, _, _), _{kind: Kind, name: Name}) :-
     ( Label == none -> Name = null ; atom_string(Label, Name) ).
@@ -487,7 +491,10 @@ cited_keys(KB, prov(_, Doc, Loc, _), Keys, Hints) :-
         append(H1, H2, Hints)
     ;   K1 = [], K2 = [], Hints = []
     ),
-    ( string(Loc), \+ le_lines_locator(Loc) -> locator_keys(Loc, K3) ; K3 = [] ),
+    (   le_provenance:plain_locator(Loc, At), string(At), \+ le_lines_locator(At)
+    ->  locator_keys(At, K3)
+    ;   K3 = []
+    ),
     append([K1, K2, K3], Keys).
 
 % ---------------------------------------------------------------------------

@@ -440,7 +440,19 @@ The system finds the type of the value from the value as you wrote it: a number,
 piece of text, or a name. When the name itself contains the word `is`, the value
 is the part after the last `is`. The verifier reports a constant that nothing uses
 (`unused_constant`). `le_writer.pl`, the part of the software that writes an LE
-program out again, writes the section from the item `constant(F, Name, Value)`.
+program out again, writes the section from the item `constant(F, Name, Value)`, or
+`constant(F, Name, Value, [provenance(P)])` for a constant with a citation.
+
+A constant can cite its source as a fact does (§17.1), after its value. When all
+the constants of the section come from one document, cite it once, on the header;
+a line with its own citation keeps it:
+```le
+the constants are, as stated in the Finance Act 2026:
+    the standard rate is 0.2, as stated in the Finance Act 2026 at section 4.
+    the reduced rate is 0.05.
+```
+Here the reduced rate cites the Finance Act 2026, and the standard rate cites its
+section 4. An explanation shows the citation with the value.
 
 A constant is a special case of a **function** (§2.4): its value is written, not
 calculated. When the rules calculate the value, use the functions section.
@@ -472,7 +484,13 @@ fact defines the function (`the price of a cup with capacity a number ml is an a
 A function can also be a relation with **several answers**, and then each sentence
 that uses it also has several answers. When one sentence uses the same function
 twice in the same way, the system asks the question **once**, so the
-repeated phrase does not multiply the answers.
+repeated phrase does not multiply the answers. The same holds for one phrase in
+two conditions joined by `and`. Where the earlier use cannot give its value to
+the later one, because it is in another alternative of an `otherwise` or an
+`or`, or inside a negation, the system asks the function again where the later
+phrase is. A function written in a place of another function
+(`the double of the employee discount`) is asked first, so the outer function
+gets its value.
 
 A function with no place of its own is a value with a name, for example
 `our policy is *a policy*`, used as `our policy`. It replaces the `; defines global`
@@ -483,6 +501,12 @@ the words of its sentence, not a separate invented name. When a program still ha
 
 Important details:
 
+- **A phrase that ends in an id is a variable** (§6.1). `the count of the list L`
+  is the variable `L`, not the function `the count of the list *a list*` applied
+  to `L`. When the words before the id are a declared function, the verifier
+  reports it (`phrase_read_as_variable`). To apply the function, give the
+  variable a name in words where you introduce it (`a list` … `the count of the
+  list the list`), or ask the function in a condition of its own.
 - **Where you can write it.** In each location where a value is necessary: a
   comparison, an `is`, a place of another template, or the value of the head of
   a rule (`the label of thimble is our currency.`). A fact whose value is the value
@@ -519,7 +543,13 @@ Important details:
 - **LPS.** The same section, with the same meaning, is available with
   `the target language is: lps.` (`/lps2/examples/le/functions.le`). A fluent, an
   event or an action keeps its own declaration section, because that section gives
-  it its LPS role; you must therefore still write the value of a fluent in full.
+  it its LPS role. To write the value of a fluent in the short form, declare its
+  template in both sections: in `the fluents are:`, with its additions, and again,
+  bare, in `the functions are:`. Then `the balance of the sender < the amount` is
+  the same condition as `the balance of the sender is an amount A and A < the
+  amount`, at the time of the condition, and so is the short form with a time of
+  its own (`the hunger of the person > 2 at the time`). A template only in
+  `the functions are:` is not a fluent.
 - **The writer** changes a program back into LE text. It writes the section again
   from the item `function(F, Text)`. When the program uses a value after its inputs
   are known, the writer writes the function in the short form. The translators from
@@ -1206,6 +1236,13 @@ for the translators), so a program and its libraries are in one directory.
   `*a list* is *an item* followed by *a second list*`. With this template, you can
   make a list one item at a time, in each direction (for example, the payments of a
   loan from the first to the last, each payment from the payment before it).
+- **`lib/scales.le`**: a marginal scale (a tax schedule in brackets).
+  `the part of *an amount* between *a lower bound* and *an upper bound* is *a part*`
+  is a function: the part of the amount above the lower bound and not above the
+  upper bound. A program states its brackets as a decision table, one row for each
+  bracket, and adds the tax of each part with `the sum of each … such that`; the
+  comment at the top of the library shows the rule (the French income tax scale,
+  `testing/fixtures/le/renewal/scales_test.le`).
 - **`lib/deontic.le`**: obligations, permissions and prohibitions (the
   deontic pattern library). The library has
   `*a party* is obliged / permitted / forbidden that *a sentence*`,
@@ -1487,7 +1524,13 @@ text such as a web address (`with provenance "https://example.org/act.html#s2"`)
 After the document, you can write `at <locator>` (`at section 4`), or
 `, confer "<passage>"`, a quotation of the document (§17.1).
 The system also accepts here the trailers of a fact (`according to`,
-`as stated in`, `because`). The system records the provenance as
+`as stated in`, `because`), and a trailer straight after the label and a comma,
+with no `with provenance`: `rule tax1, because "Income is reported in the
+following year.":`. A citation with both a locator and a passage
+(`at section 4, confer "…"`) keeps both: the source viewer opens the passage,
+and the explanation shows the locator. In an LPS document
+(`the target language is: lps.`) the same label can stand before a law, a
+reactive rule or a constraint. The system records the provenance as
 `le_rule_provenance(ID, Prov)`. Prov has the same shape as for a fact. The
 provenance changes nothing in the proof. Explanations and the editor show it
 (§17.1, *Documents*). The header of a decision table accepts the same addition:

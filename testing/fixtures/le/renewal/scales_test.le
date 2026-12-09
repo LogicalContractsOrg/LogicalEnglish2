@@ -1,0 +1,31 @@
+the target language is: prolog.
+
+the knowledge base test_scales includes these resources:
+    scales.
+
+the templates are:
+    the rate between *a lower bound* and *an upper bound* is *a rate* under table income_tax_scale.
+    the gross tax on *an amount* is *a tax*.
+
+the knowledge base test_scales includes:
+
+the table income_tax_scale is, with all matches:
+    lower | upper     | rate
+    0     | 11294     | 0
+    11294 | 28797     | 0.11
+    28797 | 82341     | 0.30
+    82341 | 999999999 | 0.41
+
+the gross tax on an amount is a tax T if
+    T is the sum of each P such that
+        the rate between a lower bound L and an upper bound U is a rate R under table income_tax_scale
+        and P = R * the part of the amount between L and U.
+
+scenario one is:
+    q expects answers ["the gross tax on 40000 is 5286.23"].
+    r expects answers ["the gross tax on 5000 is 0"].
+
+query q is:
+    the gross tax on 40000 is which tax.
+query r is:
+    the gross tax on 5000 is which tax.

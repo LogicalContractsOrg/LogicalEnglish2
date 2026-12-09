@@ -1,0 +1,96 @@
+the target language is: lps.
+
+% Written from gripper-domain.pddl and gripper-p1.pddl (two balls only).
+
+the maximum time is 24.
+
+the actions are:
+    the robot moves from *a room* to *a second room*; known as move.
+    the robot picks *a ball* in *a room* with *a gripper*; known as pick.
+    the robot drops *a ball* in *a room* with *a gripper*; known as drop.
+
+the fluents are:
+    the robot stands in *a room*; known as at_robby.
+    *a gripper* is free; known as free.
+    *a ball* lies in *a room*; known as at.
+    *a gripper* carries *a ball*; known as carry.
+
+the templates are:
+    *a thing* is a room.
+    *a thing* is a ball.
+    *a thing* is a gripper.
+
+the knowledge base gripper includes:
+
+rooma is a room.
+roomb is a room.
+ball1 is a ball.
+ball2 is a ball.
+left is a gripper.
+right is a gripper.
+
+initially the robot stands in rooma
+    and left is free
+    and right is free
+    and ball1 lies in rooma
+    and ball2 lies in rooma.
+
+rule move:
+when the robot moves from a room to a second room
+then the robot stands in the second room
+    and it is not the case that the robot stands in the room.
+
+rule move_needs_at_robby:
+it must not be true that
+    the robot moves from a room to a second room
+    and it is not the case that the robot stands in the room.
+
+it must not be true that
+    the robot moves from a room to a second room
+    and it is not the case that the second room is a room.
+
+rule pick:
+when the robot picks a ball in a room with a gripper
+then the gripper carries the ball
+    and it is not the case that the ball lies in the room
+    and it is not the case that the gripper is free.
+
+it must not be true that
+    the robot picks a ball in a room with a gripper
+    and it is not the case that the ball is a ball.
+
+it must not be true that
+    the robot picks a ball in a room with a gripper
+    and it is not the case that the gripper is a gripper.
+
+it must not be true that
+    the robot picks a ball in a room with a gripper
+    and it is not the case that the ball lies in the room.
+
+it must not be true that
+    the robot picks a ball in a room with a gripper
+    and it is not the case that the robot stands in the room.
+
+it must not be true that
+    the robot picks a ball in a room with a gripper
+    and it is not the case that the gripper is free.
+
+rule drop:
+when the robot drops a ball in a room with a gripper
+then the ball lies in the room
+    and the gripper is free
+    and it is not the case that the gripper carries the ball.
+
+it must not be true that
+    the robot drops a ball in a room with a gripper
+    and it is not the case that the gripper carries the ball.
+
+it must not be true that
+    the robot drops a ball in a room with a gripper
+    and it is not the case that the robot stands in the room.
+
+it must not be true that
+    the robot drops a ball in a room with a gripper
+    and it is not the case that the room is a room.
+
+the goal is that ball1 lies in roomb and ball2 lies in roomb.

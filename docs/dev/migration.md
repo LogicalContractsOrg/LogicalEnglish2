@@ -49,7 +49,9 @@ source tests ──translator──▶ test(...) terms ──le_migration.pl─�
 | `migration/le_importers.pl` | The rows of that registry for the translators of `migration/`: one row for each translator, which loads it only when a file of its kind is opened or a program is exported. `le_kbs.pl` loads this file when it is there |
 | `migration/le2_paths.pl` | Where LE2, LPS2 and the twins are, so that no translator holds a fixed path (below) |
 | `le_adapter.pl`, `migration/adapter_access.pl` | The adapter kit: a twin answers the callers of its source system (§8), and who may call it |
-| `lib/*.le` (with `lib/*.pl`) | LE libraries that twins include: `temporal` (dates, periods, lock times), `rounding` (half up, half even, down, up, to a step), `feel` (the FEEL functions DMN needs), `deontic` (obligations, permissions, prohibitions), `lists`, `maths`, `text`, `l4_daydate` (L4's date library) and `lomo` (the words of LOMO). `le_migration:copy_library/2` copies one beside a twin |
+| `lib/*.le` (with `lib/*.pl`) | LE libraries that twins include: `temporal` (dates, periods, lock times), `rounding` (half up, half even, down, up, to a step), `feel` (the FEEL functions DMN needs), `deontic` (obligations, permissions, prohibitions), `lists`, `maths`, `text`, `scales` (marginal tax scales), `l4_daydate` (L4's date library) and `lomo` (the words of LOMO). `le_migration:copy_library/2` copies one beside a twin. A template a translator declares `included` whose words are a function of one of them is written as that function |
+| `le_wording.pl` | Wording tables: `<stem>.wording` beside a source, one line per relation (`name: words with *places*; known as X`), the format of LPS2's Drools reader, for every translator that names relations by hand |
+| `docs/dev/residue-reasons.md` | The reasons the twins give for their residue, grouped by what in the language would lift them |
 
 The residue mode of the Contract Assistant, which asks a language model to
 translate what a translator left as residue, is not part of this
@@ -572,9 +574,9 @@ passes `checked(true)` so that the exporter need not check again; an
 `Applies` decides what the menu offers (a program of this kind), the check
 whether this program can be written. An offered exporter may therefore
 refuse, and its list says what to change. LE's integrity constraints (`it
-must not be true that …`) are not in the Migration IR: an exporter to a
-target without constraints asks `le_import:kb_constraint_problems/3` for
-them.
+must not be true that …`) are in the Migration IR (`constraint(Body,
+Options)`); an exporter to a target without constraints asks
+`le_import:kb_constraint_problems/3` for them, to refuse the program.
 
 Every other conversion of an LE or LPS program into another language
 refuses in the same way, with the same reply:
@@ -638,17 +640,20 @@ program(Header, Items)
 | `provenance_required` | `scenario facts require provenance.` |
 | `extensions(true\|false\|auto)` | Whether the program may use the constructs of `le_extensions.pl` (`all of`/`either` blocks, numbered outlines). The default is `false`: the writer writes core LE, which a server without `le_extensions.pl` can read. `auto` allows them when the module is loaded |
 | `setting(max_time, N)` etc. | LPS settings |
+| `scenarios([File, ...])` | `the knowledge base N includes these scenarios:` (language.md §14.3) |
+| `functions(auto)` | Every template of the form `... is *a value*` (`le_writer:function_shaped/1`) is declared a function, for a translator that does not say which of its templates are. `write_migration/5` writes the long form instead when the short one passes fewer source tests (since 9 December 2026) |
+| `library_functions(false)` | Keep a template marked `included` a plain template even when a library of `lib/` declares its words as a function. By default it becomes that function, so its value is written the short way (since 9 December 2026) |
 
 ### Items
 
 | Item | Written as |
 |---|---|
 | `template(F, Text, Additions)` | A line of `the templates are:`. `F` is the translator's name for the predicate (its literals use it, with as many arguments as `Text` has places); LE derives its own functor from the words, and the two need not agree. `Text` is the declaration, `"*a person* is born in *a place* on *a date*"`. Additions: `undefined`, `assumable`, `judged`, `prepositional`, `opposite(Text)`, `synonym(Text)`, `via_service(S)`, `known_as(F)`, `default(V)` (a fluent's `; V by default`), `included` (declared by an included resource or a base: known for writing, not written) |
-| `constant(F, Name, Value)` | A line of `the constants are:` (`Name is Value.`, `docs/user/reference/language.md` §2.3). `F` is the functor of its template `the value of Name is *a type*` (`the_value_of_<name words>_is`); where a body reads the value, the writer writes the name |
+| `constant(F, Name, Value)` / `constant(F, Name, Value, [provenance(P)])` | A line of `the constants are:` (`Name is Value.`, `docs/user/reference/language.md` §2.3). `F` is the functor of its template `the value of Name is *a type*` (`the_value_of_<name words>_is`); where a body reads the value, the writer writes the name. With a citation, the line ends with its trailers; when every constant cites the same, the header cites it once (`the constants are, as stated in …:`) |
 | `function(F, Text)` / `function(F, Text, Additions)` | A line of `the functions are:` (language.md §2.4): a template of the form `... is *a value*` whose value may be written without that last place. Use it for a relation the source says is functional (a rate, a lookup, a computed field), and the writer writes the compact form (`and the price of the cup > 10` rather than one condition that binds the value and another that uses it) wherever the value is used and its inputs are already known |
 | `fluent/event/action(F, Text, Additions)` | The LPS declaration sections |
 | `rule(Head, Body, Options)` | A rule. Options: `label(L)` (`rule L:`), `provenance(P)` (with a label: `rule L with provenance ...:`), `numbered(true)` (a numbered outline, `docs/user/reference/extensions.md` §15.5, written only with `extensions(true)` in the header, and as a plain body otherwise), `comment(Text)` |
-| `fact(Head, Options)` | A fact. Options: `provenance(P)`, `ontology` (in `the ontology is:`) |
+| `fact(Head, Options)` | A fact. Options: `provenance(P)`, `ontology` (in `the ontology is:`), `blank(false)`. Consecutive facts of one template are written with no blank line between them |
 | `constraint(Body, Options)` | An integrity constraint, `it must not be true that` and the conditions (language.md §3.3). Options: `comment(Text)` |
 | `table(Name, Options, Columns, Rows)` | A decision table (language.md §17.3). Options: `policy(first\|unique\|all)`, `loaded_from(File)`, `provenance(P)`. Cells: a constant, `any`, `or_list([...])`, `cond(E)` with `E` built from `Op-Value` (`(>=)-1`) and `and/2`, `or/2`, `quote(Text)` (a citation column), `raw(Text)` |
 | `section(Name)` | `section Name is:` |
@@ -658,12 +663,14 @@ program(Header, Items)
 | `query(Name, Body)` / `query(Name, flip(Goal))` | A query; its variables are written `which <type>` |
 | `view(Name, Sentences)` | A view (language.md §17.10), its sentences as given |
 | `comment(Text)`, `blank`, `raw(Text)` | Material copied into the knowledge base as it is |
-| `lps(Term)` | An LPS internal-syntax term (target `lps`), written by `le_lps_write.pl` |
+| `lps(Term)` / `lps(Term, Options)` | An LPS internal-syntax term (target `lps`), written by `le_lps_write.pl`. Options: `label(L)`, `provenance(P)`, `comment(Text)`: `rule L with provenance …:` before a law, a reactive rule or a constraint (since 9 December 2026). Adjacent causal laws of one event under the same conditions (`initiated`, `terminated`, `updated`) are one sentence, `then A and B` |
 
 **Provenance** is a list of `according_to(Source)`, `as_stated_in(Document)`,
 `at(Locator)`, `confer(Quote)`, `because(Reason)`. A document whose name
 would not read back as a constant (`policy.json`) is written in quotes; a
-locator is written as plain words (`coverages[2]` becomes `coverages 2`).
+locator with punctuation of its own (`Article 12(2), point (b)`) is written in
+quotes too, and read back the same. A citation keeps both `at` and `confer`
+(since 9 December 2026: until then the passage replaced the locator).
 
 **Bodies** combine `and/2`, `or/2`, `not/1` (or Prolog's `,`, `;`, `\+`,
 `->`), `otherwise([Alt1, Alt2, ...])`, `forall(Condition, Goal)`,
@@ -819,7 +826,8 @@ Tests  = [test(Id, Document, Locator, Facts, Expectations), ...]
 | `ledger_markdown(+Migration, +Fidelity, -Markdown)`, `ledger_dict(+Migration, +Fidelity, -Dict)` | The ledger as Markdown, and as a dict ready for JSON |
 | `ledger_counts(+Ledger, -Counts)` | `counts(Encoded, Approximated, Residue)` |
 | `migration_fidelity(+LEFile, +Tests, -Fidelity)` | Runs the written program's tests (`runTestsFor/2`, in a thread with its own stacks) and reports each source test as reproduced or not |
-| `copy_library(+Name, +Dir)` | Copies `lib/<Name>.le`, and `lib/<Name>.pl` if there is one, beside a twin |
+| `write_migration(+Migration, +Dir, +Base, +Options, -Report)` | The same. With `cases_file(true)`, the scenarios and queries go to `Base_cases.le`, which includes `Base`; `Base.le` includes the scenarios of that file (language.md §14.3). Not the default |
+| `copy_library(+Name, +Dir)` | Copies `lib/<Name>.le`, and `lib/<Name>.pl` if there is one, beside a twin. `migration/library_copies.pl` (`check`, `refresh`) finds and refreshes the copies of the published twins that differ from `lib/`, and `testing/test_library_copies.pl` fails when one does |
 
 ### 6.1 Source tests as scenarios
 
@@ -836,7 +844,10 @@ translated cannot hold yet. When the residue item declares `concludes([F,
 ...])`, `le_migration.pl` follows the IR's rules from each query, and every
 expectation that reaches one of those functors becomes `pending(Why,
 Expectation)`: written as a comment in its scenario (`% pending — waits for
-residue r1:`), counted in the ledger, and checked again once the block is
+residue r1:`, the word in the program's language), counted in the ledger
+(`pending_expectations`, and each one with its scenario, query and reason in
+`pending` of the ledger's JSON), shown in the summary that File ▸ Open puts at
+the top of the program, and checked again once the block is
 translated and the twin rebuilt. A rule that gives a case's own value first
 (`otherwise` with the given value as its first alternative) stops that
 search, for the cases that give the value. A translator may also mark an

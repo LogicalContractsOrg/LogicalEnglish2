@@ -61,9 +61,20 @@ record_view_source(M, Name, Rows, Start, End) :-
     ->  findall(T, ( member(row(Ts, _, _), Rows), member(T, Ts) ), Tokens0),
         exclude(le_grammar:is_indent_or_comment, Tokens0, Tokens),
         split_sentences(Tokens, Sentences),
-        assertz(M:le_view_source(Name, Sentences, Start, End))
+        %  the same view read twice — a scenario file that includes the
+        %  program that includes it (language.md §14.3) — is one view
+        (   catch(M:le_view_source(Name, S0, _, _), _, fail),
+            view_words(S0, W), view_words(Sentences, W)
+        ->  true
+        ;   assertz(M:le_view_source(Name, Sentences, Start, End))
+        )
     ;   true
     ).
+
+%   The words of a view's sentences, without their positions.
+view_words(Sentences, Words) :-
+    findall(W, ( member(sentence(Ts, _, _), Sentences), member(T, Ts),
+                 catch(le_grammar:extract_simple_word(T, W), _, fail) ), Words).
 
 split_sentences([], []) :- !.
 split_sentences(Tokens, Sentences) :-

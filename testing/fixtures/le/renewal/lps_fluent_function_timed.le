@@ -1,0 +1,44 @@
+the target language is: lps.
+
+the maximum time is 8.
+
+the events are:
+    the turn begins; known as turn_begins.
+
+the actions are:
+    *a person* growls; known as growl.
+
+the fluents are:
+    the hunger of *a person* is *a number*; known as hunger; 0 by default.
+    *a person* is hungry; known as hungry.
+
+the functions are:
+    the hunger of *a person* is *a number*.
+
+the templates are:
+    *a thing* is a person.
+
+the knowledge base hunger includes:
+
+ogg is a person.
+
+initially the hunger of ogg is 0.
+
+% BostonCream.ni line 69: Definition: Ogg is hungry if the hunger of Ogg is greater than 2.
+a person is hungry at a time if
+    the person is a person
+    and the hunger of the person > 2 at the time.
+
+% BostonCream.ni line 42: Every turn: increment the hunger of Ogg
+when the turn begins
+then the hunger of ogg that is a number becomes number + 1.
+
+if the turn begins from a first time to a second time
+    and ogg is hungry at the second time
+then ogg growls from the second time to a third time.
+
+scenario one is:
+    the turn begins from 1 to 2.
+    the turn begins from 2 to 3.
+    the turn begins from 3 to 4.
+    the turn begins from 4 to 5.

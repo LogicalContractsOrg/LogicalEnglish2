@@ -1,7 +1,7 @@
 /** <module> Migrations into Logical English: the ledger and the source tests
 
     What every translator into LE shares after the writer (le_writer.pl):
-    extension E14 of InsurLE2/docs/migration/roadmap.md (§4.3, §4.5,
+    extension E14 of lpsPlus/docs/migration/roadmap.md (§4.3, §4.5,
     §7.2) — the MIGRATION LEDGER and the SCENARIO GENERATOR — and the check
     that joins them, the migration's FIDELITY.
 
@@ -63,6 +63,7 @@
     ledger_dict/3,               % +Migration, +Fidelity, -Dict
     migration_fidelity/3,        % +LEFile, +Tests, -Fidelity
     write_migration/4,           % +Migration, +Dir, +BaseName, -Report
+    write_migration/5,           % +Migration, +Dir, +BaseName, +Options, -Report
     copy_library/2               % +Name, +Dir
   ]).
 
@@ -131,6 +132,93 @@ migration_text(Migration0, Text, Issues) :-
     with_disclaimer(Header0, Header),
     le_write(program(Header, Items), Text, Issues).
 
+write_texts(Migration, Dir, Base, LEFile, Options, Issues) :-
+    (   option(cases_file(true), Options)
+    ->  migration_texts_split(Migration, Base, Text, CasesText, Issues),
+        atomic_list_concat([Dir, '/', Base, '_cases.le'], CasesFile),
+        write_text(CasesFile, CasesText)
+    ;   migration_text(Migration, Text, Issues)
+    ),
+    write_text(LEFile, Text).
+
+%   functions(auto) in the program's header (le_writer:auto_functions/3):
+%   when the short form passes fewer source tests than the long one, the
+%   long one is written (MigrationsRenewalPlan §8, step 2.13).
+auto_functions_guard(Migration, Dir, Base, LEFile, Options, Tests, Fidelity0, Fidelity) :-
+    Migration = migration(Meta, program(Header, Items), Ledger, Tests),
+    (   memberchk(functions(auto), Header),
+        fidelity_passed(Fidelity0, P0),
+        fidelity_total(Fidelity0, T0), P0 < T0
+    ->  selectchk(functions(auto), Header, Header1),
+        Long = migration(Meta, program(Header1, Items), Ledger, Tests),
+        atomic_list_concat([LEFile, '.long'], LongFile),
+        write_texts(Long, Dir, Base, LongFile, Options, _),
+        catch(migration_fidelity(LongFile, Tests, Fidelity1), _, Fidelity1 = none),
+        (   fidelity_passed(Fidelity1, P1), P1 > P0
+        ->  copy_file(LongFile, LEFile), Fidelity = Fidelity1,
+            print_message(informational, format("~w: the long form passes ~w source tests, the short ~w: the long form is kept", [Base, P1, P0]))
+        ;   Fidelity = Fidelity0
+        ),
+        delete_file(LongFile)
+    ;   Fidelity = Fidelity0
+    ).
+
+fidelity_passed(fidelity(P, _, _, _), P).
+fidelity_total(fidelity(P, F, E, _), T) :- T is P + F + E.
+
+%!  migration_texts_split(+Migration, +Base, -Text, -CasesText, -Issues) is det.
+%
+%   The program without its scenarios and queries, and the file that has
+%   them (write_migration/5, cases_file(true)).
+migration_texts_split(Migration, Base, Text, CasesText, Issues) :-
+    Migration = migration(_Meta, program(Header0, Items0), _Ledger, Tests),
+    source_tests_scenarios(Tests, Scenarios),
+    append(Items0, Scenarios, Items),
+    partition(case_item, Items, Cases, Rules),
+    atom_concat(Base, '_cases', CasesBase),
+    (   Cases == []
+    ->  Header1 = Header0
+    ;   ( selectchk(scenarios(S0), Header0, H0) -> true ; S0 = [], H0 = Header0 ),
+        append(S0, [CasesBase], S1),
+        append(H0, [scenarios(S1)], Header1)
+    ),
+    with_disclaimer(Header1, Header),
+    le_write(program(Header, Rules), Text, Issues1),
+    %  the cases file: the program's words (not written again) and its cases
+    include(declaration_item, Items, Decls0),
+    maplist(as_included, Decls0, Decls),
+    findall(H, ( member(H, Header0), cases_header_item(H) ), CH0),
+    ( memberchk(kb(K), Header0) -> atom_concat(K, '_cases', CK) ; CK = CasesBase ),
+    append([[kb(CK)], CH0, [includes([Base]), library_functions(false)]], CHeader),
+    append(Decls, Cases, CasesItems),
+    le_write(program(CHeader, CasesItems), CasesText, Issues2),
+    append(Issues1, Issues2, Issues).
+
+case_item(scenario(_, _, _)).
+case_item(scenario(_, _)).
+case_item(query(_, _)).
+
+declaration_item(I) :- functor(I, F, _),
+    memberchk(F, [template, function, fluent, event, action, constant]).
+
+%   A declaration the cases file has from the program it includes: known to
+%   the writer, not written again.
+as_included(template(F, T), template(F, T, [included])) :- !.
+as_included(template(F, T, A), template(F, T, [included|A])) :- !.
+as_included(function(F, T), function(F, T, [included])) :- !.
+as_included(function(F, T, A), function(F, T, [included|A])) :- !.
+as_included(constant(F, N, V), template(F, T, [included])) :- !,
+    le_writer:constant_template_text(N, V, T).
+as_included(constant(F, N, V, _), template(F, T, [included])) :- !,
+    le_writer:constant_template_text(N, V, T).
+as_included(I0, I) :-
+    I0 =.. [K, F, T, A], memberchk(K, [fluent, event, action]), !,
+    I =.. [K, F, T, [included|A]].
+as_included(I, I).
+
+cases_header_item(target(_)).
+cases_header_item(language(_)).
+
 %!  with_disclaimer(+Header0, -Header) is det.
 %
 %   Header0 with the disclaimer (i18n/writer_words.csv, `twin_disclaimer`)
@@ -138,7 +226,12 @@ migration_text(Migration0, Text, Issues) :-
 %   when other comments come before it. A header that has it already is left
 %   as it is.
 with_disclaimer(Header0, Header) :-
-    le_writer:writer_word(twin_disclaimer, D),
+    %  in the program's own language, not the one that happened to be
+    %  active (an English Catala twin had the French text: B11, step 2.7)
+    (   memberchk(language(L), Header0), le_writer:writer_word(twin_disclaimer, L, D0)
+    ->  D = D0
+    ;   le_writer:writer_word(twin_disclaimer, en, D)
+    ),
     wrap_words(D, 78, Wrapped),
     (   memberchk(comment(Wrapped), Header0)
     ->  Header = Header0
@@ -180,7 +273,12 @@ fill_line(Ws, _, Line, Line, Ws).
 %   concludes([F, ...]) (IR functors); a query depends on it when its body
 %   reaches one of them through the IR's rules. A reader may also mark an
 %   expectation pending itself: pending(Reason, expects(...)) in a test.
-migration_pending(migration(Meta, IR, Ledger, Tests0), migration(Meta, IR, Ledger, Tests)) :-
+migration_pending(M, M) :-
+    %  walked already (write_migration/5 walks once, then hands the result to
+    %  migration_text/3 and the ledger, which walked it again each: B21)
+    M = migration(Meta, _, _, _), is_list(Meta), memberchk(pending_walked, Meta), !.
+migration_pending(migration(Meta0, IR, Ledger, Tests0), migration(Meta, IR, Ledger, Tests)) :-
+    ( is_list(Meta0) -> Meta = [pending_walked|Meta0] ; Meta = Meta0 ),
     IR = program(_, Items),
     findall(Id-Fs, ( member(residue(Id, Opts), Items), memberchk(concludes(Fs), Opts), Fs \== [] ), Rs),
     (   Rs == []
@@ -462,8 +560,15 @@ ledger_dict(Migration0, Fidelity, Dict) :-
     meta_dict(Meta, MD),
     Counts0 = _{encoded: E, approximated: A, residue: R},
     ( S + N > 0 -> Counts = Counts0.put(_{skipped: S, not_addressed: N}) ; Counts = Counts0 ),
+    findall(_{scenario: SN, query: QS, reason: WS},
+            ( member(test(Id, _, _, _, Es), Tests), member(pending(W, Exp), Es),
+              scenario_name(Id, SN0), atom_string(SN0, SN),
+              ( compound(Exp), arg(1, Exp, Q) -> json_text(Q, QS) ; QS = "" ),
+              json_text(W, WS) ),
+            Pending),
     Dict = _{meta: MD, counts: Counts,
-             entries: Entries, source_tests: NT, pending_expectations: NPending, fidelity: FD}.
+             entries: Entries, source_tests: NT, pending_expectations: NPending,
+             pending: Pending, fidelity: FD}.
 
 entry_dict(entry(El, K, V, M, In, N), _{element: ElS, kind: KS, verdict: VS,
                                         mapping: MS, in_program: InS, note: NS}) :-
@@ -542,17 +647,29 @@ result_row(error(Q, S, M), row(S, Q, error, M)).
 %   Writes <Dir>/<BaseName>.le, runs its source tests, and writes
 %   <Dir>/<BaseName>.ledger.md and .ledger.json. Report is
 %   report(LEFile, Issues, Counts, Fidelity).
-write_migration(Migration0, Dir, Base, report(LEFile, Issues, Counts, Fidelity)) :-
+write_migration(Migration0, Dir, Base, Report) :-
+    write_migration(Migration0, Dir, Base, [], Report).
+
+%!  write_migration(+Migration, +Dir, +Base, +Options, -Report) is det.
+%
+%   As write_migration/4. With cases_file(true) in Options, the scenarios
+%   and the queries — the source tests, and any the translator wrote — go to
+%   a second file, <Base>_cases.le, which includes the program
+%   (`includes these resources:`); the program includes the scenarios of
+%   that file (`includes these scenarios:`, language.md §14.3). A reader who
+%   opens the twin sees its rules; the tests still run with the program
+%   (MigrationsRenewalPlan §8, step 2.3). Not the default.
+write_migration(Migration0, Dir, Base, Options, report(LEFile, Issues, Counts, Fidelity)) :-
     migration_pending(Migration0, Migration),
     make_directory_path(Dir),
-    migration_text(Migration, Text, Issues),
     atomic_list_concat([Dir, '/', Base, '.le'], LEFile),
-    write_text(LEFile, Text),
+    write_texts(Migration, Dir, Base, LEFile, Options, Issues),
     Migration = migration(_, _, Ledger, Tests),
     ledger_counts(Ledger, Counts),
     (   Tests == [] -> Fidelity = none
-    ;   catch(migration_fidelity(LEFile, Tests, Fidelity), E,
-              ( print_message(error, E), Fidelity = none ))
+    ;   catch(migration_fidelity(LEFile, Tests, Fidelity0), E,
+              ( print_message(error, E), Fidelity0 = none )),
+        auto_functions_guard(Migration, Dir, Base, LEFile, Options, Tests, Fidelity0, Fidelity)
     ),
     ledger_markdown(Migration, Fidelity, MD),
     atomic_list_concat([Dir, '/', Base, '.ledger.md'], MDFile),

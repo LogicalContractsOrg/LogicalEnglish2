@@ -750,3 +750,83 @@ query q is:
     assertion(As == ["cup is red"-[]]).
 
 :- end_tests(provenance).
+
+:- begin_tests(provenance_locator_and_passage).
+
+%   A citation with both a locator and a quotation keeps both (renewal plan
+%   §4, defect 5): until December 2026 the quotation replaced the locator,
+%   for a rule's label and for a fact.
+test(rule_label_keeps_locator_and_passage) :-
+    le_kbs:load_text("the target language is: prolog.
+
+the templates are:
+    *a person* reports income in *a year*.
+
+the knowledge base c includes:
+
+rule tax1 with provenance the act at section 4, confer \"income is reported\":
+a person reports income in a year Y if
+    Y = 2025.
+
+bob reports income in 2020, as stated in the act at section 5, confer \"bob reported\".
+", KB),
+    KB:le_rule_provenance(tax1, prov(_, _, L, _)),
+    assertion(le_provenance:plain_locator(L, "section 4")),
+    assertion(le_provenance:quoted_text(L, "income is reported")),
+    once(KB:le_fact_provenance(_, _, _, prov(_, _, L2, _))),
+    assertion(le_provenance:plain_locator(L2, "section 5")),
+    assertion(le_provenance:quoted_text(L2, "bob reported")),
+    le_provenance:provenance_dict(none, KB, prov(none, none, L, none), D),
+    assertion(D.locator == "section 4"),
+    assertion(D.quote == "income is reported").
+
+%   The writer writes both back.
+test(writer_writes_locator_and_passage) :-
+    IR = program([kb(w), target(prolog)], [
+        template(r, "*a person* reports income in *a year*"),
+        rule(r(_, 2025), true, [label(tax1), provenance([as_stated_in('the act'), at("section 4"), confer("income is reported")])])
+    ]),
+    le_writer:le_write(IR, Text, _),
+    assertion(sub_string(Text, _, _, _, "the act at section 4")),
+    assertion(sub_string(Text, _, _, _, "confer \"income is reported\"")).
+
+:- end_tests(provenance_locator_and_passage).
+
+:- begin_tests(constants_with_citations).
+
+constants_program(Header, Text) :-
+    format(string(Text), "the target language is: prolog.
+
+~w
+    the standard rate is 0.2, as stated in the act at section 4.
+    the reduced rate is 0.05.
+
+the templates are:
+    the tax on *an amount* is *an amount*.
+
+the knowledge base k includes:
+
+the tax on an amount A is an amount T if
+    T = A * the standard rate + A * the reduced rate.
+", [Header]).
+
+%   A citation on a constant's line is its provenance, not part of its value
+%   (renewal plan §4, defect 4); the header's citation goes to every line
+%   that has none.
+test(constant_line_and_header_citations) :-
+    constants_program("the constants are, as stated in the finance act:", Text),
+    le_kbs:load_text(Text, KB),
+    assertion(KB:the_value_of_the_standard_rate_is(0.2)),
+    findall(G-D, KB:le_fact_provenance(_, _, G, prov(_, doc(D, _), _, _)), Ps),
+    assertion(memberchk(the_value_of_the_standard_rate_is(0.2)-'the act', Ps)),
+    assertion(memberchk(the_value_of_the_reduced_rate_is(0.05)-'the finance act', Ps)).
+
+test(constants_read_back_with_citations) :-
+    constants_program("the constants are:", Text),
+    le_kbs:load_text(Text, KB),
+    le_writer:kb_to_ir(KB, program(_, Items)),
+    assertion(memberchk(constant(_, 'the standard rate', 0.2, [provenance(_)]), Items)),
+    le_writer:le_write(program([kb(k), target(prolog)], Items), Out, _),
+    assertion(sub_string(Out, _, _, _, "the standard rate is 0.2, as stated in the act at section 4.")).
+
+:- end_tests(constants_with_citations).

@@ -209,8 +209,54 @@ write_document(KB, p(Settings, F, E, A, PE, Body, Obs)) :-
 	format('~w ~w ~w:~n~n', [KBO, KBName, KBI]),
 	forall(member(S, Plan), write_planning_setting(S)),
 	( Plan == [] -> true ; nl ),
-	forall(member(T, Body1), write_sentence(KB, T)),
+	group_law_effects(Body1, Body2),
+	write_sentences(KB, Body2),
 	( Obs == [] -> true ; write_scenario(KB, Obs) ).
+
+%   The sentences one after the other; consecutive facts of one predicate
+%   with no blank line between them.
+write_sentences(_, []).
+write_sentences(KB, [T|Ts]) :-
+	(   Ts = [N|_], plain_fact_term(T), plain_fact_term(N),
+	    functor(T, F, A), functor(N, F, A)
+	->  with_output_to(string(S0), write_sentence(KB, T)),
+	    (   string_concat(S1, "\n\n", S0) -> format("~w~n", [S1]) ; write(S0) )
+	;   write_sentence(KB, T)
+	),
+	write_sentences(KB, Ts).
+
+plain_fact_term(T) :-
+	callable(T), T \= (_ :- _),
+	functor(T, F, _),
+	\+ memberchk(F, [initiated, terminated, updated, effects, reactive_rule, d_pre,
+			 l_int, l_events, l_timeless, initial_state, achieve, observe]).
+
+%!  group_law_effects(+Terms, -Grouped) is det.
+%
+%   Adjacent causal laws of one event under the same conditions — an
+%   initiation, a termination or an update each — are one sentence,
+%   `effects(Trigger, Conds, Effects)`: `then A and B` reads back as the
+%   same laws (le-for-lps.md §3.4). A Solidity transfer that moves an amount
+%   from one balance to another is one sentence, as in the source.
+group_law_effects([], []).
+group_law_effects([L|Ts0], [G|Ts]) :-
+	law_effect(L, Tr, Cs, E), !,
+	adjacent_law_effects(Ts0, Tr-Cs, Es, Ts1),
+	( Es == [] -> G = L ; G = effects(Tr, Cs, [E|Es]) ),
+	group_law_effects(Ts1, Ts).
+group_law_effects([T|Ts0], [T|Ts]) :- group_law_effects(Ts0, Ts).
+
+adjacent_law_effects([L|Ts0], C, [E|Es], Ts) :-
+	law_effect(L, Tr, Cs, E), Tr-Cs =@= C, !,
+	Tr-Cs = C,
+	adjacent_law_effects(Ts0, C, Es, Ts).
+adjacent_law_effects(Ts, _, [], Ts).
+
+%   A causal law as its trigger, its conditions and its one effect.
+law_effect(initiated(Tr, F, Cs), Tr, Cs, initiated(F)).
+law_effect(terminated(Tr, F, Cs), Tr, Cs, terminated(F)).
+law_effect(updated(Tr, F, Old-New, Cs0), Tr, Cs, updated(F, Old, Expr)) :-
+	select_update_goal(Cs0, New, Expr, Cs).
 
 %   A named constant (`the constants are:`): a one-place timeless template
 %   that names its value, and its fact. The name is an ATOM in the dict's
@@ -586,8 +632,9 @@ sentence(KB, Ns, terminated(Trigger, F, Conds), Text) :- !,
 %   come first.
 sentence(KB, Ns, effects(Trigger, Conds, Effects), Text) :- !,
 	causal(KB, Ns, Trigger, Conds, Head),
-	partition([E]>>(E = initiated(_)), Effects, Adds, Dels),
-	append(Adds, Dels, Es),
+	partition([E]>>(E = initiated(_)), Effects, Adds, Rest),
+	partition([E]>>(E = updated(_, _, _)), Rest, Upds, Dels),
+	append([Adds, Upds, Dels], Es),
 	maplist(effect_text(KB, Ns), Es, Ss),
 	join(Ss, '\n    and ', Body),
 	format(atom(Text), '~w\nthen ~w.', [Head, Body]).
@@ -636,6 +683,7 @@ sentence(KB, Ns, Fact, Text) :-
 	format(atom(Text), '~w.', [S]).
 
 effect_text(KB, Ns, initiated(F), S) :- render(KB, Ns, F, S).
+effect_text(KB, Ns, updated(F, Old, Expr), S) :- render_update(KB, Ns, F, Old, Expr, S).
 effect_text(KB, Ns, terminated(F), S) :-
 	render(KB, Ns, F, S0),
 	format(atom(S), 'it is not the case that ~w', [S0]).
@@ -751,6 +799,10 @@ condition(KB, Ns, happens(E, T1, T2), S) :- !,
 	render(KB, Ns, E, ES),
 	event_times(Ns, T1, T2, TS),
 	format(atom(S), '~w~w', [ES, TS]).
+%   LE for LPS's built-in ceiling, `the largest whole number is X` (§3.10).
+condition(_, Ns, le_largest_number(X), S) :- !,
+	expr_text(Ns, X, XS),
+	le_writer:sys_sentence(le_largest_number, [XS], S).
 %   `member(X, L)`: LE's `X is in L`.
 condition(_, Ns, member(X, L), S) :- !,
 	expr_text(Ns, X, XS), expr_text(Ns, L, LS),
@@ -1770,18 +1822,34 @@ preposition(W) :-
 
 %   The third person singular of the first word: `praise` -> `praises`,
 %   `pick up` -> `picks up`, `carry` -> `carries`, `push` -> `pushes`.
+%   A name whose first word is not a verb is left as it is: a later word is
+%   the verb already (`emergency occurs`), or the first word has the ending
+%   of a noun or an adjective (`improper use`). The old-syntax converter
+%   wrote "emergenies occurs" and "impropers use" (MigrationsRenewalPlan,
+%   review 5, C1).
+third_person([W|Ws], [W|Ws]) :-
+	Ws \== [],
+	(   member(L, Ws), already_third(L), L \== is
+	;   not_a_verb(W)
+	), !.
 third_person([W|Ws], [W3|Ws]) :- third_person_word(W, W3).
+
+not_a_verb(W) :-
+	member(E, [ency, ance, ence, ment, ion, ness, ity, ous, ive, ful, less, able,
+		   ible, al, ic, er, ory, ary]),
+	atom_length(E, LE), atom_length(W, LW), LW > LE + 2,
+	sub_atom(W, _, LE, 0, E), !.
 
 third_person_word(W, W3) :- irregular_third(W, W3), !.
 third_person_word(W, W) :- already_third(W), !.
 third_person_word(W, W3) :-
-	(   sub_atom(W, _, 2, 0, S2), memberchk(S2, [ch, sh])
+	(   sub_atom(W, _, 2, 0, S2), memberchk(S2, [ch, sh, ss])
 	->  atom_concat(W, es, W3)
 	;   sub_atom(W, _, 1, 0, S1), memberchk(S1, [x, z])
 	->  atom_concat(W, es, W3)
 	;   atom_length(W, L), L > 1, sub_atom(W, _, 1, 0, y),
 	    L1 is L - 1, L2 is L1 - 1, sub_atom(W, L2, 1, _, C), \+ vowel(C)
-	->  sub_atom(W, 0, L2, _, Stem), atom_concat(Stem, ies, W3)
+	->  sub_atom(W, 0, L1, _, Stem), atom_concat(Stem, ies, W3)      % carry -> carries
 	;   atom_concat(W, s, W3)
 	).
 

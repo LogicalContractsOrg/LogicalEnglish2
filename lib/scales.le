@@ -1,0 +1,35 @@
+% lib/scales.le — a marginal scale (a tax schedule in brackets), as LE templates.
+%
+% A marginal scale taxes each part of an amount at the rate of the bracket the
+% part falls in: the first 11,294 at 0 %, the part from 11,294 to 28,797 at
+% 11 %, and so on. A program states its brackets as a decision table, one row
+% per bracket, and its rule sums the tax of each part:
+%
+%     the table income_tax_scale is, with all matches:
+%         lower | upper     | rate
+%         0     | 11294     | 0
+%         11294 | 28797     | 0.11
+%         28797 | 999999999 | 0.30
+%
+%     the gross tax on an amount is a tax T if
+%         T is the sum of each P such that
+%             the rate between a lower bound L and an upper bound U is a rate R under table income_tax_scale
+%             and P = R * the part of the amount between L and U.
+%
+% (MigrationsRenewalPlan §8, step 2.9: the tax scales of OpenFisca and Catala
+% were written out bracket by bracket.) The template is a function (§2.4 of
+% the language reference).
+
+the functions are:
+    the part of *an amount* between *a lower bound* and *an upper bound* is *a part*.
+
+the knowledge base scales includes:
+
+% The part of the amount above the lower bound and not above the upper
+% bound: 0 when the amount is at or below the lower bound.
+the part of an amount between a lower bound and an upper bound is a part if
+    the amount =< the lower bound
+    and the part = 0
+    otherwise the amount >= the upper bound
+    and the part = the upper bound - the lower bound
+    otherwise the part = the amount - the lower bound.

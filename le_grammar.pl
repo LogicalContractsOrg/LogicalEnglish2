@@ -629,9 +629,23 @@ section(functions(Dicts)) -->
 % The name is then a global (§6.0) wherever a rule, a scenario or a query uses
 % it, and the fact is timeless (an LPS law reads it at any time). The type of
 % the value is taken from the literal: a number, a text, or a name.
+%
+% A constant can cite its source like a fact (`the rate is 0.2, as stated in
+% the act at section 4.`), and the header can cite one for every line that
+% cites none (`the constants are, as stated in the act:`), which saves a
+% citation per line when all of them come from one document. Until December
+% 2026 a trailer on a line became part of the value, and the rules that used
+% the constant silently failed (MigrationsRenewalPlan §4, defect 4).
 section(constants(Dicts, Facts, Start, End)) -->
-    any_indent, kw_start(constants, Start), t(punctuation(':', loc(_, HEnd))),
-    constant_lines(Dicts, Facts, HEnd, End).
+    any_indent, kw_start(constants, Start),
+    (   t(punctuation(',', _)), rule_provenance_tokens(HeaderProv), { HeaderProv \== [] }
+    ->  []
+    ;   { HeaderProv = [] }
+    ),
+    t(punctuation(':', loc(_, HEnd))),
+    constant_lines(Dicts, Facts0, HEnd, End),
+    { maplist(constant_default_provenance(HeaderProv), Facts0, Facts) }.
+
 
 % section(fluents(...)) parses a fluents declaration section.
 section(fluents(Dicts)) -->
@@ -1202,6 +1216,18 @@ kb_item(lps_labelled(Label, Item)) -->
     { lps_target },
     any_indent, kw(rule), ( t(word(Label)) | t(number(Label)) ), t(punctuation(':')),
     kb_item(Item), { Item =.. [F|_], memberchk(F, [lps_rule, lps_denial]) }, !.
+% The full label of §15.5 before a law, a reactive rule or a constraint:
+% `rule transfer_2 with provenance ERC20 at "function _update", confer
+% "ERC20InsufficientBalance":` (or `rule <label>, as stated in …:`). Until
+% December 2026 only a one-word label was read there, so no LPS twin could
+% point a law at its source (MigrationsRenewalPlan §4, defect 6).
+kb_item(lps_labelled_prov(Label, ProvTokens, Item)) -->
+    { lps_target },
+    any_indent, kw(rule), ( t(word(Label)) | t(number(Label)) ),
+    (   kw(with_provenance) -> [] ; t(punctuation(',')) ),
+    rule_provenance_tokens(ProvTokens), { ProvTokens \== [] },
+    t(punctuation(':')),
+    kb_item(Item), { Item =.. [F|_], memberchk(F, [lps_rule, lps_denial]) }, !.
 
 % "this law replaces law <label> of <base>." / "this constraint replaces
 % constraint <label> of <base>." — the next law (constraint) of this knowledge
@@ -1290,6 +1316,17 @@ kb_item(rule_prov(Item, ProvTokens)) -->
     t(punctuation(':')),
     labelled_item(ID, Item).
 
+% The same, with the trailer straight after the label and a comma, no
+% document named: `rule tax1, because "If income is earned ...":`. Until
+% December 2026 this was an unknown_section error, and the rule was missing
+% from every answer (MigrationsRenewalPlan §4, defect 8). The trailer is read
+% as the provenance, as after `with provenance`.
+kb_item(rule_prov(Item, ProvTokens)) -->
+    kw(rule), (t(word(ID)) | t(number(ID))), t(punctuation(',')),
+    rule_provenance_tokens(ProvTokens), { ProvTokens \== [] },
+    t(punctuation(':')), !,
+    labelled_item(ID, Item).
+
 % kb_item(rule(Head, Body, Indent, Start, End, ID)) parses a Logical English rule (Head if Body).
 kb_item(Item) -->
     kw(rule), !, (t(word(ID)) | t(number(ID))), t(punctuation(':')),
@@ -1329,6 +1366,9 @@ kb_item(rule(Head, Body, Indent, Start, End, ID)) -->
 % this, the line parsed as a fact of the template with "it" and "not the case
 % that <subject>" for arguments, and silently stated nothing.
 kb_item(negated_fact(Head, Start, End)) -->
+    %  one with a citation on its own line is fact_prov's, below: read here,
+    %  the citation became words of the fact
+    \+ sentence_has_trailer,
     kw(not_the_case), template_instance(Head),
     { Head = [First|_], get_token_start(First, Start) },
     any_indent, t(punctuation('.', loc(_, End))).
@@ -1699,11 +1739,24 @@ constant_lines(Dicts, [F|Fs], _, End) -->
     { append(D, Ds, Dicts) }.
 constant_lines([], [], End, End) --> [].
 
-constant_line(Dicts, fact(Head, Start, End), End) -->
+%   A line with no citation of its own takes the header's.
+constant_default_provenance([], F, F) :- !.
+constant_default_provenance(HP, fact(Head, S, E), fact_prov(Head, HP, Full, S, E)) :- !,
+    append(Head, [punctuation(',', loc(S, S))|HP], Full).
+constant_default_provenance(_, F, F).
+
+
+constant_line(Dicts, Item, End) -->
     any_indent,
-    constant_tokens(Toks), { Toks = [First|_] },
+    constant_tokens(Toks0), { Toks0 = [First|_] },
     t(punctuation('.', loc(_, End))),
     {   get_token_start(First, Start),
+        %   a citation after the value: `…, as stated in <document> …`
+        (   append(Toks, [Comma|Trailers], Toks0), Toks \== [],
+            comma_part(Comma), starts_with_trailer_keyword(Trailers)
+        ->  true
+        ;   Toks = Toks0, Trailers = []
+        ),
         constant_split(Toks, NameToks, IsTok, ValueToks),
         constant_value_type(ValueToks, Type),
         le_i18n:kw_main_words(constant_value_of, VOWords),
@@ -1724,7 +1777,12 @@ constant_line(Dicts, fact(Head, Start, End), End) -->
         %   the name, and a constant with no name is not a constant: the
         %   line is left for the rest of the grammar to report.
         Dicts = [MainDict|_], arg(6, MainDict, [_|_]),
-        append([VOToks, NameToks, [IsTok], ValueToks], Head)
+        append([VOToks, NameToks, [IsTok], ValueToks], Head),
+        (   Trailers == []
+        ->  Item = fact(Head, Start, End)
+        ;   append(Head, [Comma|Trailers], Full),
+            Item = fact_prov(Head, Trailers, Full, Start, End)
+        )
     }.
 
 constant_tokens([T|Ts]) -->
@@ -2682,10 +2740,60 @@ check_function_application(Parts, Templates, Value, VMIn, VMOut, AllowVars, Dept
     Goal =.. FunctorArgs,
     !,
     (   member(function_app(Seen)-SeenVar, VM1), same_application(Seen, Goal)
-    ->  Value = SeenVar, VMOut = VM1
+    ->  Value = SeenVar,
+        %  Still waiting to be placed (the same sentence): one goal. Placed
+        %  already, with an earlier condition: that condition may be in
+        %  another alternative of an `otherwise` or an `or`, or inside a
+        %  negation, where its answer does not reach this one, so it is asked
+        %  again here, of the same value. In a plain conjunction the second
+        %  goal only confirms the value the first one gave.
+        (   member(extra_goal(G0), VM1), G0 == Seen
+        ->  VMOut = VM1
+        ;   VMOut = [extra_goal(Seen) | VM1]
+        )
     ;   Value = ValueVar,
-        VMOut = [function_app(Goal)-ValueVar, extra_goal(Goal) | VM1]
+        inner_goals_first(VMIn, VM1, Inner, VM2),
+        append(Inner, [function_app(Goal)-ValueVar, extra_goal(Goal) | VM2], VMOut)
     ).
+
+%!  inner_goals_first(+VMIn, +VM1, -Inner, -VM2) is det.
+%
+%   A function nested in another — `the double of the employee discount` —
+%   is asked first: its value is an input of the outer one. The goals that
+%   reading Goal's places added (those in VM1 and not in VMIn)
+%   are taken out of VM1 and put back in front of Goal's own, so the
+%   collected conditions read inner, then outer. Asked outer first, the outer
+%   function ran with an unknown input: `M = N * 2` left `500*2` as the value
+%   of a conclusion, and a library function raised an instantiation error.
+%   The entries stay among the new ones that lead the list, which is what
+%   collect_literal_extra_goals/3 counts on.
+inner_goals_first(VMIn, VM1, Inner, VM2) :-
+    inner_goal_entries(VM1, VMIn, Inner),
+    (   Inner == []
+    ->  VM2 = VM1
+    ;   exclude_eq(VM1, Inner, VM2)
+    ).
+
+%   The extra_goal/1 entries of VM that are new (not in VMIn): all of them
+%   came from reading the function's own places, so all of them must be asked
+%   before it — including the inner function of an inner function, whose
+%   value is not one of Goal's own inputs. Collected without findall/3, which
+%   would copy them: they must stay the very entries of the map.
+inner_goal_entries([], _, []).
+inner_goal_entries([E|Es], VMIn, Inner) :-
+    (   E = extra_goal(_),
+        \+ memberchk_eq(E, VMIn)
+    ->  Inner = [E|Inner1]
+    ;   Inner = Inner1
+    ),
+    inner_goal_entries(Es, VMIn, Inner1).
+
+exclude_eq([], _, []).
+exclude_eq([E|Es], Out, Rest) :-
+    (   memberchk_eq(E, Out) -> Rest = Rest1 ; Rest = [E|Rest1] ),
+    exclude_eq(Es, Out, Rest1).
+
+
 
 %   The same application: the same function asked of the same inputs — the
 %   same variables, not merely variables in the same places. A variant test
@@ -2815,10 +2923,13 @@ extract_value_from_parts(Parts, Value, VMIn, VMOut, Templates, NoTransform, Allo
               definite_phrase(Words),
               allow_var_name(AllowVars, Words, Name),
               definite_is_anaphoric(Words, Name, VMIn)
-          ->  unify_with_vmap(Name, Value, VMIn, VMOut, true)
+          ->  phrase_read_as_variable_warning(Parts, Words, Name, Templates, VMIn, AllowVars, Depth),
+              unify_with_vmap(Name, Value, VMIn, VMOut, true)
           ;   check_global_abbreviation(Words, Templates, Value, VMIn, VMOut) -> true
               ; allow_var_name(AllowVars, Words, Name),
-                definite_is_anaphoric(Words, Name, VMIn) -> unify_with_vmap(Name, Value, VMIn, VMOut, true)
+                definite_is_anaphoric(Words, Name, VMIn) ->
+                phrase_read_as_variable_warning(Parts, Words, Name, Templates, VMIn, AllowVars, Depth),
+                unify_with_vmap(Name, Value, VMIn, VMOut, true)
               % A declared function (`the functions are:`) written without its
               % last place: the value it gives, here. Before transform_instance,
               % which never fails (it falls back to reading the words as a
@@ -2836,6 +2947,40 @@ extract_value_from_parts(Parts, Value, VMIn, VMOut, Templates, NoTransform, Allo
                 tokens_to_string(Parts, Value), VMOut = VMIn
           )
     ).
+
+%!  phrase_read_as_variable_warning(+Parts, +Words, +Name, +Templates, +VMIn,
+%!                                   +AllowVars, +Depth) is det.
+%
+%   A phrase that ends in an id is that variable (§6.1): "the count of the
+%   list L" is the variable L, described as "count of the list". When the
+%   same words are a declared function applied to that id — the count of the
+%   list *L* — the author most likely meant the function, and got a variable,
+%   with no message: `the count of the list L > 0` compared the list itself,
+%   and `X - the quotient of X by Y * 10` subtracted Y (MigrationsRenewalPlan
+%   §4, defect 7). Warn, and say how to write either meaning.
+phrase_read_as_variable_warning(Parts, Words, Name, Templates, VMIn, AllowVars, Depth) :-
+    (   is_id(Name),
+        append(TypeWords, [Last], Words), Last == Name,
+        length(TypeWords, NT), NT >= 3,
+        once(( member(D0, Templates), function_dict(D0) )),
+        catch(check_function_application(Parts, Templates, _, VMIn, _, AllowVars, Depth), _, fail),
+        le_kbs:current_compiling_module(M), M \== (-),
+        parts_range(Parts, Start, End)
+    ->  atomic_list_concat(Words, ' ', Phrase),
+        le_i18n:le_msg(phrase_read_as_variable_desc, [phrase-Phrase, id-Name], Desc),
+        le_i18n:le_msg(phrase_read_as_variable_fix, [id-Name], Fix),
+        (   M:le_issue(warning, phrase_read_as_variable, Desc, _, Start, End) -> true
+        ;   assertz(M:le_issue(warning, phrase_read_as_variable, Desc, Fix, Start, End))
+        )
+    ;   true
+    ).
+
+parts_range(Parts, Start, End) :-
+    Parts = [First|_], last(Parts, Last),
+    part_loc(First, loc(Start, _)), part_loc(Last, loc(_, End)),
+    integer(Start), integer(End).
+
+part_loc(P, Loc) :- compound(P), functor(P, _, N), N >= 2, arg(N, P, Loc), nonvar(Loc), Loc = loc(_, _).
 
 % raw_list_elements(+Parts, -Elements): Parts are '[' e1 ',' e2 ... ']' as raw
 % tokens; Elements the token lists of the elements (nested lists kept whole).
@@ -3720,7 +3865,8 @@ second_pass_item(Templates, rule(Head, BodyTokens, Indent, Start, End, ID), clau
             % a claim if ...") only fire for arguments of the matching type.
             head_var_type_checks(NewHead, VM1, Templates, TypeChecks),
             append(TypeChecks, ExtraGoals, PreGoals),
-            ( PreGoals == [] -> NewBody = Body0 ; append(PreGoals, [Body0], AllGoals), list_to_conj(AllGoals, NewBody) ),
+            ( PreGoals == [] -> NewBody0 = Body0 ; append(PreGoals, [Body0], AllGoals), list_to_conj(AllGoals, NewBody0) ),
+            dedupe_function_goals(VMOut, NewBody0, NewBody),
             store_rule_var_names(ActualID, NewHead, NewBody, VMOut)
             ;
             ( le_kbs:do_log -> print_message(informational,'  Rule body failed to parse~n'); true),
@@ -3955,6 +4101,38 @@ well_formed_image_url(URL0) :-
 %   is the head of a template that declares a (non-empty) global. Such goals bind
 %   the global's value and so are placed before the literal that uses them, unlike
 %   prepositional extra goals which constrain a variable the literal introduces.
+%!  inputs_first(+Goals, -Ordered) is det.
+%
+%   Goals are the goals of named values (constants, and functions applied:
+%   the value is the last place of each). Ordered has each goal after the
+%   goals whose values it takes as inputs, and is otherwise in the order
+%   given. A sentence's extra goals are collected newest first, so a value
+%   read earlier in the sentence came AFTER a function that took it:
+%   `the double of (the fee + 1)` asked the double of an unknown fee.
+inputs_first(Goals, Ordered) :-
+    (   Goals = [_, _|_]
+    ->  inputs_first_(Goals, Ordered)
+    ;   Ordered = Goals
+    ).
+
+inputs_first_([], []) :- !.
+inputs_first_(Goals, [G|Ordered]) :-
+    (   select_eq_first(G, Goals, Rest),
+        \+ ( member(O, Rest), goal_value(O, V), goal_inputs(G, Ins), sub_var_strict(V, Ins) )
+    ->  true
+    ;   Goals = [G|Rest]                % a cycle: keep the order given
+    ),
+    inputs_first_(Rest, Ordered).
+
+select_eq_first(G, [G|Gs], Gs).
+select_eq_first(G, [X|Xs], [X|Ys]) :- select_eq_first(G, Xs, Ys).
+
+goal_value(G, V) :- compound(G), functor(G, _, N), N >= 1, arg(N, G, V), var(V).
+goal_inputs(G, Ins) :- compound(G), G =.. [_|Args], append(Ins, [_], Args), !.
+goal_inputs(_, []).
+
+sub_var_strict(V, T) :- \+ \+ ( sub_term(S, T), S == V ).
+
 is_global_extra_goal(Templates, Goal) :-
     callable(Goal),
     functor(Goal, F, _),
@@ -4022,6 +4200,43 @@ remove_leading_extra_goals([extra_goal(_)|Rest], N, Out) :-
     remove_leading_extra_goals(Rest, N1, Out).
 remove_leading_extra_goals([X|Rest], N, [X|Out]) :-
     remove_leading_extra_goals(Rest, N, Out).
+
+%!  dedupe_function_goals(+VM, +Body0, -Body) is det.
+%
+%   A function's goal is asked again where its phrase is written in a later
+%   condition (check_function_application/7): the earlier one may be in
+%   another alternative, or inside a negation. Where the earlier goal is
+%   certain to have run — it stands before, in the same conjunction, outside
+%   any alternative, negation, universal or aggregate — the later one only
+%   repeats it, and is dropped here. A plain conjunction that writes a phrase
+%   twice keeps one goal.
+dedupe_function_goals(VM, Body0, Body) :-
+    function_goals(VM, Fs),
+    (   Fs == []
+    ->  Body = Body0
+    ;   dedupe_walk(Body0, Fs, [], Body, _)
+    ).
+
+function_goals([], []).
+function_goals([E|Es], Fs) :-
+    (   nonvar(E), E = function_app(G)-_ -> Fs = [G|Fs1] ; Fs = Fs1 ),
+    function_goals(Es, Fs1).
+
+dedupe_walk(B, _, Seen, B, Seen) :- var(B), !.
+dedupe_walk(and(A, C), Fs, Seen0, B, Seen) :- !,
+    dedupe_walk(A, Fs, Seen0, A1, Seen1),
+    dedupe_walk(C, Fs, Seen1, C1, Seen),
+    (   A1 == true -> B = C1
+    ;   C1 == true -> B = A1
+    ;   B = and(A1, C1)
+    ).
+dedupe_walk(le_at(X, S, E), Fs, Seen0, B, Seen) :- !,
+    dedupe_walk(X, Fs, Seen0, X1, Seen),
+    (   X1 == true -> B = true ; B = le_at(X1, S, E) ).
+dedupe_walk(G, Fs, Seen0, B, Seen) :-
+    memberchk_eq(G, Fs), !,
+    (   memberchk_eq(G, Seen0) -> B = true, Seen = Seen0 ; B = G, Seen = [G|Seen0] ).
+dedupe_walk(G, _, Seen, G, Seen).
 
 list_to_conj([G], G) :- !.
 list_to_conj([G|Gs], and(G, Rest)) :- list_to_conj(Gs, Rest).
@@ -4849,7 +5064,11 @@ factor_logic(F, VMIn, VMOut, Ts, AllowVars) --> [expr(E)], { parse_expression(E,
 factor_logic(F, VMIn, VMOut, Ts, AllowVars) -->
     operand_run(Parts),
     {   maplist(extract_simple_word, Parts, Words),
-        \+ ( extract_var_name(Words, Name0), member_var_name(Name0, _, VMIn) ),
+        (   extract_var_name(Words, Name0), member_var_name(Name0, _, VMIn)
+        ->  phrase_read_as_variable_warning(Parts, Words, Name0, Ts, VMIn, AllowVars, 0),
+            fail
+        ;   true
+        ),
         (   check_global_abbreviation(Words, Ts, F, VMIn, VMOut) -> true
         ;   Parts = [_, _|_],
             check_function_application(Parts, Ts, F, VMIn, VMOut, AllowVars, 0)
@@ -5567,7 +5786,8 @@ parse_node(Tokens, Children, Templates, VMIn, VMOut, Logic) :-
             % literal that uses it. Prepositional extra goals instead further
             % constrain a variable the literal itself introduces, so they stay
             % AFTER it (preserving the previous behaviour for them).
-            partition(is_global_extra_goal(Templates), LiteralExtraGoals, GlobalGoals, OtherGoals),
+            partition(is_global_extra_goal(Templates), LiteralExtraGoals, GlobalGoals0, OtherGoals),
+            inputs_first(GlobalGoals0, GlobalGoals),
             (   in_query_body_parse
             ->  % In a QUERY, the prepositional constraints run BEFORE the main
                 % literal, so they bind the shared variables (e.g. the claim in

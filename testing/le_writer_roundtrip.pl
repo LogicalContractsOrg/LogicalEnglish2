@@ -87,8 +87,22 @@ quietly_load(Text, Dir, KB) :-
 %!  kb_digest(+KB, -Digest) is det.
 %
 %   What must survive the round trip, position-free: d(Clauses, Scenarios,
-%   Expectations, Queries, Tables).
-kb_digest(KB, d(Clauses, Scenarios, Expected, Queries, Tables)) :-
+%   Expectations, Queries, Tables, Provenance, Includes).
+kb_digest(KB, d(Clauses, Scenarios, Expected, Queries, Tables, Provenance, Includes)) :-
+    %  since December 2026 (MigrationsRenewalPlan §4, defect 11): the
+    %  citations of labelled rules, facts, tables and scenarios, and the
+    %  program's own includes
+    %  (a label whose clause LE kept once, as the same clause written
+    %  twice, has its provenance recorded but no clause: left out)
+    findall(r(ID)-P, ( current_predicate(KB:le_rule_provenance/2), KB:le_rule_provenance(ID, P),
+                       once(( catch(KB:le_source_info(Ref, _, _, ID), _, fail), Ref \== none )) ), RP),
+    findall(f(H)-P, ( current_predicate(KB:le_fact_provenance/4), KB:le_fact_provenance(S, _, H0, P),
+                      integer(S), S < 10000000, normal_body(H0, H) ), FP),
+    findall(s(N)-P, ( current_predicate(KB:le_scenario_provenance/2), KB:le_scenario_provenance(N, P) ), SP),
+    append([RP, FP, SP], Prov1), maplist(prov_key, Prov1, Prov0), msort(Prov0, Provenance),
+    findall(R, ( current_predicate(KB:le_included_resource/3), KB:le_included_resource(R, RS, _),
+                 integer(RS), RS < 10000000 ), Inc0),
+    sort(Inc0, Includes),
     findall(P-C, own_clause(KB, P, C), Clauses0), msort_by_pred(Clauses0, Clauses),
     findall(N-Fs, ( current_predicate(KB:scenario/2), KB:scenario(N, Ts),
                     maplist(scenario_fact, Ts, Fs) ), Scenarios0),
@@ -102,6 +116,10 @@ kb_digest(KB, d(Clauses, Scenarios, Expected, Queries, Tables)) :-
                       findall(r(Id, Cs), KB:le_table_row(T, _, Id, Cs, _, _), Rows0),
                       Rows = [P, FA, Cols|Rows0] ), T0),
     msort(T0, Tables).
+
+%   A document is its name: whether it is written in quotes is layout.
+prov_key(K-prov(S, doc(C, _), L, R), K-prov(S, C, L, R)) :- !.
+prov_key(P, P).
 
 own_clause(KB, F/N, (H :- B)) :-
     current_predicate(KB:F/N),
@@ -153,12 +171,14 @@ agg_var(V, V).
 
 %   same_digest(+D1, +D2, -What): What is `same`, or the first difference.
 same_digest(D1, D2, What) :-
-    D1 = d(C1, S1, E1, Q1, T1), D2 = d(C2, S2, E2, Q2, T2),
+    D1 = d(C1, S1, E1, Q1, T1, P1, I1), D2 = d(C2, S2, E2, Q2, T2, P2, I2),
     (   \+ variant(C1, C2) -> first_difference(clauses, C1, C2, What)
     ;   \+ variant(S1, S2) -> first_difference(scenarios, S1, S2, What)
     ;   E1 \== E2 -> first_difference(expectations, E1, E2, What)
     ;   \+ variant(Q1, Q2) -> first_difference(queries, Q1, Q2, What)
     ;   \+ variant(T1, T2) -> first_difference(tables, T1, T2, What)
+    ;   \+ variant(P1, P2) -> first_difference(provenance, P1, P2, What)
+    ;   I1 \== I2 -> first_difference(includes, I1, I2, What)
     ;   What = same
     ).
 

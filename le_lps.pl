@@ -218,6 +218,13 @@ le_grammar:second_pass_item_extension(Templates, lps_labelled(Label, Item),
 				      lps(Kind, Payload, Start, End, Label), M) :-
 	le_grammar:second_pass_item_extension(Templates, Item, lps(Kind, Payload, Start, End, _), M).
 
+%   A law or constraint whose label carries its provenance: the law as above,
+%   and the provenance recorded against the label, as for a rule.
+le_grammar:second_pass_item_extension(Templates, lps_labelled_prov(Label, ProvTokens, Item),
+				      lps(Kind, Payload, Start, End, Label), M) :-
+	le_grammar:second_pass_item_extension(Templates, Item, lps(Kind, Payload, Start, End, _), M),
+	le_provenance:record_rule_provenance(M, Label, ProvTokens, Start, End).
+
 %   `this law replaces law <label> of <base>.` — kept as it is for the loader,
 %   which gives the next law (constraint) of the knowledge base the label it
 %   replaces (le_kbs:process_item/2).
@@ -325,7 +332,39 @@ literals_and([L|Ls], and(L, Rest)) :- literals_and(Ls, Rest).
 le_grammar:second_pass_item_extension(Templates, lps_goal(BodyToks, Indent, Start, End),
 				      lps(goal, Body, Start, End, ID), _M) :-
 	item_id(Start, ID),
-	le_grammar:parse_body(BodyToks, Indent, Templates, [], _, Body).
+	le_grammar:parse_body(BodyToks, Indent, Templates, [], _, Body0),
+	(   swallowed_and(Body0),
+	    inline_and_split(BodyToks, Segs), Segs = [_, _|_],
+	    maplist(goal_segment(Indent, Templates), Segs, Parts),
+	    \+ ( member(P, Parts), swallowed_and(P) )
+	->  le_grammar:list_to_conj(Parts, Body)
+	;   Body = Body0
+	).
+
+%   `the goal is that ball1 lies in roomb and ball2 lies in roomb.` on one
+%   line (as le-for-lps.md §3.8 writes it): a body reads `and` as a
+%   connective only at the start of a line, so the line was one condition
+%   whose place swallowed "roomb and ball2", and the planner found no plan
+%   (MigrationsRenewalPlan §4, defect 10). When a value of the reading holds
+%   " and ", the line is read again, split at each `and` of its own line.
+swallowed_and(T) :-
+	sub_term(A, T), atom(A), sub_atom(A, _, _, _, ' and '), !.
+
+inline_and_split(Toks, Segs) :-
+	(   append(Before, [AndTok|After], Toks),
+	    le_grammar:extract_simple_word(AndTok, W),
+	    once(le_i18n:kw_synonym_words(and, [W])),
+	    Before \== []
+	->
+	    inline_and_split(After, Rest),
+	    Segs = [Before|Rest]
+	;   Segs = [Toks]
+	).
+
+goal_segment(Indent, Templates, Toks, Goal) :-
+	exclude(le_grammar:is_indent_or_comment, Toks, Toks1),
+	Toks1 \== [],
+	le_grammar:parse_body(Toks1, Indent, Templates, [], _, Goal).
 
 le_grammar:second_pass_item_extension(_Templates, lps_setting(Key, Value, Start, End),
 				      lps(setting, Key-Value, Start, End, ID), _M) :-
@@ -1541,6 +1580,10 @@ lower_all(KB, [G|Gs], Ctx, Out, Issues) :-
 	lower_all(KB, Gs, Ctx, Rest, Is2),
 	(   G1 == true      -> Out = Rest
 	;   G1 = goals(Many) -> append(Many, Rest, Out)
+	%   a conjunction under one time (`the hunger of the person > 2 at the
+	%   time`: the function's goal and the comparison) is its goals, in the
+	%   list: nested, LPS called ','/2 as a goal of its own and stopped
+	;   G1 = (_, _)      -> conj_goals(G1, Gs1), append(Gs1, Rest, Out)
 	;   Out = [G1|Rest]
 	),
 	append(Is1, Is2, Issues).
