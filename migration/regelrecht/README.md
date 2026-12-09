@@ -107,6 +107,12 @@ review"`). For the agent who picks this up, per recommendation:
     parameter) is fixed; the folder README has a line per law file of the
     central corpus.
 
+Known issue from recommendation 4: a twin's scenarios still say *as stated
+in "sources/rr/<law>.test.yaml"*, the name before the files were named by
+version (`<law>_<valid_from>.test.yaml`); the twin builder derives that path
+from the module's id (`rulespec_twin:source_file_rel/2`). Pass the file's
+path to the twin builder, or name the module by its version.
+
 Not touched: recommendations 11 (a source lock in place of the twin lock),
 12 (File ▸ Open notes) and 13 (Dutch readability). Rebuild all twins with
 `swipl -g "consult(rr_twin), twins, halt."` (about 30 seconds); delete the
