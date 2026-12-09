@@ -725,7 +725,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":2,
+    "passed":3,
     "tests": [
       {
 	"detail":"",
@@ -738,6 +738,12 @@
 	"query":"q_kostendelersnorm",
 	"result":"pass",
 	"scenario":"Huishouden_van_drie_kostendelende_personen_heeft_kostendelersnorm_0_43"
+      },
+      {
+	"detail":"",
+	"query":"q_kostendelersnorm",
+	"result":"pass",
+	"scenario":"Huishouden_van_vijf_of_meer_kostendelende_personen_heeft_geen_bekende_kostendelersnorm"
       }
     ]
   },
@@ -750,5 +756,5 @@
     "translator":"LE2 migration/regelrecht"
   },
   "pending_expectations":2,
-  "source_tests":3
+  "source_tests":4
 }

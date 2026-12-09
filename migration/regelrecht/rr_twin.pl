@@ -934,7 +934,9 @@ expects(Steps, LawId, Id, Outs, Left) :-
 
 expect_step(_, eval(_, L0), _-Acc, L-Acc) :- !, atom_string(L, L0).
 expect_step(Id, expect(O0, V), L-(Os-N), L-Acc) :- !,
-    (   ( V == null ; V == unknown ) -> N1 is N + 1, Acc = Os-N1
+    (   ( V == null ; V == unknown ), atom_string(O, O0), gname_(L, O, G), kind_(G, output), module_name_(G)
+    ->  format(atom(K), "~w#~w", [Id, G]), Acc = [K-'$no_answer'|Os]-N       % no answer: stated (guru review, 3)
+    ;   ( V == null ; V == unknown ) -> N1 is N + 1, Acc = Os-N1
     ;   V = step(_) -> Acc = Os-N
     ;   atom_string(O, O0), gname_(L, O, G), kind_(G, output), module_name_(G)
     ->  format(atom(K), "~w#~w", [Id, G]), Acc = [K-V|Os]-N
@@ -1004,8 +1006,20 @@ build(F, Id, Module0, Cases, Left) :-
     get_dict(rules, Module0, Rules0),
     maplist(mark_approximated(Pending), Rules0, Rules),
     Module = Module0.put(rules, Rules),
-    nb_setval(rr_pending, Pending),
-    build_once(F, Id, Module, Cases, LE, Report),
+    nb_setval(rr_pending, Pending), nb_setval(rr_pending_cases, []),
+    build_once(F, Id, Module, Cases, LE0, Report0),
+    %  an expectation of no answer (absent, unknown) that the twin answers:
+    %  a difference from the engine, written pending with the reason, not
+    %  removed (guru review, recommendation 3)
+    (   Report0 = report(_, _, _, fidelity(_, _, _, Rows)),
+        findall(S-G-Why, ( member(row(S, Q, fail, _), Rows), atom_concat(q_, G, Q), no_answer_case(Cases, S, Id, G),
+                           Why = 'RegelRecht''s engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed' ),
+                PCs), PCs \== []
+    ->  nb_setval(rr_pending_cases, PCs),
+        build_once(F, Id, Module, Cases, LE, Report)
+    ;   LE = LE0, Report = Report0
+    ),
+    nb_setval(rr_pending_cases, []),
     length(Pending, NP),
     report(Report, Left, NP),
     catch(coverage(F, LE, Report), E, print_message(error, E)).
@@ -1063,6 +1077,11 @@ expectation_class(Steps, V, LawId, VF, Until, Why) :-
     ;   Why = 'taken (checked or pending)'
     ).
 
+no_answer_case(Cases, S, Id, G) :-
+    member(C, Cases), get_dict(name, C, N0), atom_string(N1, N0), rulespec_twin:case_name(N1, S1), S1 == S,
+    format(atom(K), "~w#~w", [Id, G]), get_dict(output, C, Out), get_dict(K, Out, V),
+    ( V == '$no_answer' ; V == "$no_answer" ), !.
+
 mark_approximated(Pending, R0, R) :-
     (   get_dict(name, R0, N0), atom_string(N, N0), memberchk(N-Why, Pending), \+ get_dict(approximated, R0, _)
     ->  R = R0.put(approximated, Why)
@@ -1111,7 +1130,8 @@ build_once(F, Id, Module, Cases, LE, report(LE, Issues, Counts, Fid)) :-
     format(string(Header), "~w — a twin of the RegelRecht law ~w (valid from ~w; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.~n~w~n~w~nTranslated by LE2 migration/regelrecht.", [Slug, LawId, VF, SrcLine, MetaLine]),
     with_upload([Id-ModFile], [],
                 ( ( nb_current(rr_pending, PO) -> true ; PO = [] ),
-                  module_migration(Id, [oracle_runs(Run), header(Header), language(en), subject(none), judgment_subject('the case'), pending_outputs(PO)], M0),
+                  ( nb_current(rr_pending_cases, PC) -> true ; PC = [] ),
+                  module_migration(Id, [oracle_runs(Run), header(Header), language(en), subject(none), judgment_subject('the case'), pending_outputs(PO), pending_cases(PC)], M0),
                   findall(SF, ( strip_(G), rulespec_twin:functor_of(G, SF) ), SFs) )),
     relabel(M0, M10),
     with_untranslatables(F, M10, M1),

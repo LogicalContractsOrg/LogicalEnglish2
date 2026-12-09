@@ -166,9 +166,14 @@ scenario Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar is, as stated in "s
     the wet legal character is "BESCHIKKING".
     the wet name is "participatiewet".
     the wet voorbereidingsprocedure is "REGULIER".
+    % pending — waits for residue r2:
+    % q_awb_beroep_reden_niet_mogelijk expects answers [].
     % pending — waits for residue r1:
     % q_beroep_mogelijk expects answers ["the rule beroep mogelijk holds"].
     q_beroepstermijn expects answers ["the beroepstermijn is 6"].
+
+query q_awb_beroep_reden_niet_mogelijk is:
+    the awb beroep reden niet mogelijk is which text.
 
 query q_beroep_mogelijk is:
     the rule beroep mogelijk holds.

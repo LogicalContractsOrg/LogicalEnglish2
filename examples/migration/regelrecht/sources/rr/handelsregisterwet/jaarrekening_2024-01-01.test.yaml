@@ -7,3 +7,11 @@
     rr:handelsregisterwet/jaarrekening#heeft_deponeringsplicht: false
   period:
     start: 2024-06-01
+- input:
+    rr:handelsregisterwet/jaarrekening#input.laatste_boekjaar_einde: 2023-12-31
+    rr:handelsregisterwet/jaarrekening#input.rechtsvorm: BV
+  name: Geen ontheffings- of AFM-register - reden vrijstelling onbekend
+  output:
+    rr:handelsregisterwet/jaarrekening#reden_vrijstelling: $no_answer
+  period:
+    start: 2024-06-01

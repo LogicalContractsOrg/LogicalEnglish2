@@ -38,6 +38,7 @@
     rr:zorgtoeslagwet#input.winst_uit_onderneming: 0
   name: Persoon onder 18 heeft geen recht op zorgtoeslag
   output:
+    rr:zorgtoeslagwet#hoogte_toeslag: $no_answer
     rr:zorgtoeslagwet#zorgtoeslagwet_voldoet_aan_voorwaarden: false
   period:
     start: 2025-02-01
@@ -246,6 +247,7 @@
     rr:zorgtoeslagwet#input.winst_uit_onderneming: 0
   name: Alleenstaande met vermogen boven de grens heeft geen aanspraak op zorgtoeslag
   output:
+    rr:zorgtoeslagwet#hoogte_toeslag: $no_answer
     rr:zorgtoeslagwet#zorgtoeslagwet_voldoet_aan_voorwaarden: false
   period:
     start: 2025-02-01

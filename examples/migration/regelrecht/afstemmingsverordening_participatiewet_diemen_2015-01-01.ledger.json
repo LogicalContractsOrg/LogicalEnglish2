@@ -157,7 +157,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":12,
+    "passed":14,
     "tests": [
       {
 	"detail":"",
@@ -215,6 +215,18 @@
       },
       {
 	"detail":"",
+	"query":"q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage",
+	"result":"pass",
+	"scenario":"Geen_van_de_gedragingen_geeft_geen_gedragscategorie"
+      },
+      {
+	"detail":"",
+	"query":"q_gedragscategorie",
+	"result":"pass",
+	"scenario":"Geen_van_de_gedragingen_geeft_geen_gedragscategorie"
+      },
+      {
+	"detail":"",
 	"query":"q_afstemmingsverordening_participatiewet_diemen_duur_maanden",
 	"result":"pass",
 	"scenario":"Art__9_leest_de_categorie_via_art__7_zonder_losse_parameter"
@@ -241,6 +253,6 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending_expectations":0,
-  "source_tests":7
+  "pending_expectations":1,
+  "source_tests":8
 }

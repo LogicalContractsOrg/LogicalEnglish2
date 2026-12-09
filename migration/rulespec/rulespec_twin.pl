@@ -92,6 +92,8 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     %  written pending whatever the run says (they read residue of a twin
     %  this one includes: a pass would rest on what is not translated)
     option(pending_outputs(PO), Options, []), nb_setval(rs_pending_outputs, PO),
+    %  pending_cases([Case-Name-Why, ...]): the same, for one case only
+    option(pending_cases(PC), Options, []), nb_setval(rs_pending_cases, PC),
     %  What a rule itself asserts, written as an integrity constraint: off
     %  unless the build asks for it (see must_items/3 for the measurement
     %  that decided the default).
@@ -2128,6 +2130,7 @@ case_test(I, C, Run, Doc, test(Name, Doc, Loc, Facts, Expects)) :-
                            format(string(Cm), "The test file also gives ~w the value ~w; the twin keeps the input's own key.", [K, V]) ), Cms),
     (   QE == none -> append(Facts1, Cms, Facts2) ; append([is_a(X, QT)|Facts1], Cms, Facts2) ),
     list_to_set(Facts2, Facts),
+    b_setval(rs_case_name, Name),
     findall(E, ( member(K-V, OutPairs), expectation(K, V, X, Status, E) ), Expects0),
     merge_expects(Expects0, Expects).
 
@@ -2443,7 +2446,9 @@ expectation(K, V, X, Status, Exp) :-
     %  period (an expectation of `rfr` without one was a sentence of one
     %  place fewer than the program declares: openfisca-france's income tax)
     (   by_period(N), nb_current(rs_case_period, CP), CP \== none -> Per = [CP] ; Per = [] ),
-    (   Kind = derived(judgment)
+    (   ( V == '$no_answer' ; V == "$no_answer" )   % an expectation of no answer (RegelRecht's absent or unknown)
+    ->  Answers = []
+    ;   Kind = derived(judgment)
     ->  judgment_value(V, J),
         ( J == holds -> head_args(E, X, Per, As), lit(N, As, L0),
                         ( Per = [CP] -> L = and(rs_calculation_period(CP), L0) ; L = L0 ),
@@ -2459,6 +2464,8 @@ expectation(K, V, X, Status, Exp) :-
     ;   Exp0 = expects(Q, Answers)
     ),
     (   nb_current(rs_pending_outputs, PO), memberchk(N-PW, PO)
+    ->  format(atom(Why), '~w', [PW]), Exp = pending(Why, Exp0)
+    ;   nb_current(rs_pending_cases, PC), nb_current(rs_case_name, CN), memberchk(CN-N-PW, PC)
     ->  format(atom(Why), '~w', [PW]), Exp = pending(Why, Exp0)
     ;   Status == pass -> Exp = Exp0
     ;   Status == unknown -> Exp = Exp0

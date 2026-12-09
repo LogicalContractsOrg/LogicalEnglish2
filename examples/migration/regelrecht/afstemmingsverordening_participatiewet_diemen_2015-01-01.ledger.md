@@ -14,7 +14,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 19 |
 
-Fidelity: **12 of 12** source test expectation(s) reproduced (100%).
+Fidelity: **14 of 14** source test expectation(s) reproduced (100%).
+
+**1 further expectation(s) are pending** (RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -55,6 +57,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Niet_naar_vermogen_arbeid_getracht_te_verkrijgen_geeft_categorie_3 | q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage | pass |  |
 | Niet_naar_vermogen_arbeid_getracht_te_verkrijgen_geeft_categorie_3 | q_gedragscategorie | pass |  |
 | Samenloop_van_categorie_1_en_categorie_3_geeft_de_zwaarste_categorie | q_gedragscategorie | pass |  |
+| Geen_van_de_gedragingen_geeft_geen_gedragscategorie | q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage | pass |  |
+| Geen_van_de_gedragingen_geeft_geen_gedragscategorie | q_gedragscategorie | pass |  |
 | Art__9_leest_de_categorie_via_art__7_zonder_losse_parameter | q_afstemmingsverordening_participatiewet_diemen_duur_maanden | pass |  |
 | Art__9_leest_de_categorie_via_art__7_zonder_losse_parameter | q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage | pass |  |
 | Rechtstreeks_meegegeven_gedragscategorie_overschrijft_de_afleiding_via_art__7 | q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage | pass |  |
@@ -62,7 +66,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 15 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 12 (12 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 15 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 14 (14 pass, 0 fail) and keeps 1 as pending comments.
 
 | what became of an expectation | count |
 |---|---|

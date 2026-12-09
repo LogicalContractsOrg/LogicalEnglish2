@@ -90,9 +90,19 @@ scenario Eenmanszaak_heeft_geen_deponeringsplicht is, as stated in "sources/rr/h
     q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden expects answers [].
     q_heeft_deponeringsplicht expects answers [].
 
+scenario Geen_ontheffings__of_AFM_register___reden_vrijstelling_onbekend is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    the laatste boekjaar einde is 2023-12-31.
+    the rechtsvorm is "BV".
+    % pending — RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed:
+    % q_reden_vrijstelling expects answers [].
+
 query q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden is:
     the rule handelsregisterwet jaarrekening voldoet aan voorwaarden holds.
 
 query q_heeft_deponeringsplicht is:
     the rule heeft deponeringsplicht holds.
+
+query q_reden_vrijstelling is:
+    the reden vrijstelling is which text.
 

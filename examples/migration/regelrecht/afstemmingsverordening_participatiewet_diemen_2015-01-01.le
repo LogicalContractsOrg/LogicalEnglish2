@@ -136,14 +136,22 @@ scenario Samenloop_van_categorie_1_en_categorie_3_geeft_de_zwaarste_categorie is
     the heeft pensioengerechtigde leeftijd bereikt is "absent".
     q_gedragscategorie expects answers ["the gedragscategorie is 3"].
 
-scenario Art__9_leest_de_categorie_via_art__7_zonder_losse_parameter is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 6:
+scenario Geen_van_de_gedragingen_geeft_geen_gedragscategorie is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 6:
+    the calculation date is 2024-06-01.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
+    % pending — RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed:
+    % q_afstemmingsverordening_participatiewet_diemen_duur_maanden expects answers [].
+    q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage expects answers [].
+    q_gedragscategorie expects answers [].
+
+scenario Art__9_leest_de_categorie_via_art__7_zonder_losse_parameter is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 7:
     the calculation date is 2024-06-01.
     the rule heeft niet meegewerkt plan van aanpak holds.
     the heeft pensioengerechtigde leeftijd bereikt is "absent".
     q_afstemmingsverordening_participatiewet_diemen_duur_maanden expects answers ["the afstemmingsverordening participatiewet diemen duur maanden is 1"].
     q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage expects answers ["the afstemmingsverordening participatiewet diemen verlaging percentage is 30"].
 
-scenario Rechtstreeks_meegegeven_gedragscategorie_overschrijft_de_afleiding_via_art__7 is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 7:
+scenario Rechtstreeks_meegegeven_gedragscategorie_overschrijft_de_afleiding_via_art__7 is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 8:
     the calculation date is 2024-06-01.
     the gedragscategorie given is 2.
     the heeft pensioengerechtigde leeftijd bereikt is "absent".

@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 90 |
 
-Fidelity: **2 of 2** source test expectation(s) reproduced (100%).
+Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
 
 **2 further expectation(s) are pending** (it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
@@ -121,11 +121,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|
 | Alleenstaande_met_recht_op_bijstand_heeft_kostendelersnorm_1_0 | q_kostendelersnorm | pass |  |
 | Huishouden_van_drie_kostendelende_personen_heeft_kostendelersnorm_0_43 | q_kostendelersnorm | pass |  |
+| Huishouden_van_vijf_of_meer_kostendelende_personen_heeft_geen_bekende_kostendelersnorm | q_kostendelersnorm | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 5 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 2 (2 pass, 0 fail) and keeps 2 as pending comments.
+The law's feature files state 5 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 3 (3 pass, 0 fail) and keeps 2 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
