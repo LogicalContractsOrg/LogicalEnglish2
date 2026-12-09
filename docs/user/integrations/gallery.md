@@ -1,4 +1,4 @@
-# The Migration Gallery: twenty-two systems, and how each twin was checked
+# The Migration Gallery: twenty-three systems, and how each twin was checked
 
 *Kind: gallery · Audience: experts in another rule system, deciding whether Logical English can read their programs · Status: current (checked 2026-12-08)*
 
@@ -8,7 +8,7 @@ rules as a Logical English program, which we call its *twin*. The tests of the
 other system come across too, as *scenarios*: the facts of a case, together
 with the answers that the other system gives for it. Running the scenarios
 therefore checks the twin against the system it was translated from, and this
-page reports that check for each of the twenty-two systems. The words *twin*,
+page reports that check for each of the twenty-three systems. The words *twin*,
 *ledger*, *pending* and *written back* are defined in
 [The ideas you will meet](index.md#the-ideas-you-will-meet).
 
@@ -16,7 +16,7 @@ Where a twin can be published, its **Open** link runs it in your browser, with
 no account and nothing to install. Where the licence of the source does not
 allow a twin to be published, the row says so, and the video shows the twin
 running. The [map of the systems](/docs/user/integrations/systems-map.html)
-shows the twenty-two systems and the ideas they share (exceptions, decision
+shows twenty-two of them (not yet RegelRecht) and the ideas they share (exceptions, decision
 tables, obligations and others); click a system there to see its result, with
 links to its guide and a twin.
 
@@ -27,7 +27,7 @@ owners.
 ## Contents
 
 - [How to read the results](#how-to-read-the-results)
-- [The twenty-two systems](#the-twenty-two-systems)
+- [The twenty-three systems](#the-twenty-three-systems)
 - [Try one in two minutes](#try-one-in-two-minutes)
 - [A free twin of your own program](#a-free-twin-of-your-own-program)
 - [See also](#see-also)
@@ -63,7 +63,7 @@ The dates are those of the run that produced the figures: the date in the twins'
 ledgers where the twins are published, otherwise the month of the guide that
 reports them.
 
-## The twenty-two systems
+## The twenty-three systems
 
 "Both ways" means that an exporter can also write a Logical English program back
 in the format of the other system. *LE for LPS* is Logical English for programs
@@ -91,6 +91,7 @@ detail in [the Migration Gallery of LPS2](https://lps2.logicalcontracts.com/docs
 | **PDDL** (the Planning Domain Definition Language: actions, a first state and a goal) | into LPS only; LPS2 reads PDDL itself, not through Logical English | Against a PDDL plan simulator that reads the PDDL files, not the translation, and replays each plan, December 2026: 14 of 14 example problems get a plan, and the simulator accepts all 14. For the 12 problems whose shortest plan is known, the planner finds it. The largest problem, `logistics-p1`, takes about three minutes | [Open in LPS2](https://lps2.logicalcontracts.com/ide?example=planning/blocks-p1.pddl) (four blocks, stacked into one tower) | [watch](https://www.youtube.com/watch?v=6csWIzdZiJI) | [guide](https://lps2.logicalcontracts.com/docs/user/integrations/pddl) |
 | **PolicyEngine and OpenFisca** (tax and benefit models) | both ways, *preliminary*: large parts of the country models are residue | Against the engines of the models, October 2026: 719 of the 774 expected answers that the twins can check, in 6 programs from 3 models (the country template of OpenFisca, PolicyEngine US, PolicyEngine UK); the ledger of each twin lists the 55 that differ. On the model of France: 2,286 of 2,302 income tax answers, in 432 test cases | Not published: the licence of the models (AGPL-3.0) would apply to the twins | [watch](https://www.youtube.com/watch?v=WgYGTqR1GJE) | [guide](/docs/user/integrations/openfisca) |
 | **Ponens** (policies that examine the record of an AI agent's session; its packs follow texts of ESMA, NIST, IOSCO, MISRA, DO-178C and others) | both ways, as LE for LPS | Against `ponens trace check`, the Ponens evaluator, October 2026: 11,236 of 11,236 verdicts, from 212 of Ponens's 213 policies (13 packs, and the policies in no pack), each on 53 traces. Ponens gives no verdict on the other policy. Written back: the same 11,236 | [Open in LPS2](https://lps2.logicalcontracts.com/ide?example=migration/ponens/esma_mifid_ai_investment_services/esma_mifid_ai_investment_services.le) | (not yet on the channel) | [guide](https://lps2.logicalcontracts.com/docs/user/integrations/ponens) |
+| **RegelRecht** (Dutch laws as code: the text of each article beside its logic, from the Dutch government) | both ways | Against RegelRecht's own engine and BDD runner (commit `9a4d7c79`), December 2026: 327 of 327 expected answers in 75 twins, 70 of them of RegelRecht's demo corpus and 5 of its central test corpus. Expected answers that depend on residue are pending, and each one names the residue. Written back: 13 twins give 155 of 155 expected answers the same on RegelRecht's engine, and their law files pass RegelRecht's schema; the export refuses a twin that includes other twins | [Open](/editor/index.html?example=migration/regelrecht/demo/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01) | — | [guide](/docs/user/integrations/regelrecht) |
 | **RUML** (rulemaps of laws: the Rulemapping Logic Format 1.0, published by Law as Code Institut GmbH, Berlin) | both ways; Logical English can also answer a case of a rulemap, without claiming conformance to RUML | Against RUML's 103 evaluation tests and, on generated cases, an evaluator that the authors of the translator wrote from the specification (the publisher of RUML has published none), November 2026: 3,508 of 3,508 expected answers in 80 rulemaps (384 from RUML's tests, 3,124 from generated cases), and 12 more pending in 1 rulemap because they depend on a residue block. As an evaluator: 103 of 103 of RUML's tests, in both modes. Written back: 80 of 80 rulemaps give the same results (1,575 of 1,575 node results) | [Open](/editor/index.html?example=migration/ruml/spec/4_14_haertefall/4_14_haertefall) | [watch](https://youtu.be/3pDlUJKa1jI) | [guide](/docs/user/integrations/ruml) |
 | **Rune** (the language of the Common Domain Model, a FINOS project, and of ISDA's Digital Regulatory Reporting rules) | both ways | Against the expected reports of the test pack of Digital Regulatory Reporting (DRR 7.14.0), October 2026: 102,550 of 103,504 expected values (99.1%; a field value, or one eligibility expectation per report instruction), in DRR's 28 reports. Written back: 2,197 of 2,249 report instructions give output identical to those of DRR's own engine | Not published: DRR's licence allows its rules to be shared only without changes | (not yet on the channel) | [guide](/docs/user/integrations/rune) |
 | **s(CASP) and Prolog** (logic programs) | both ways | Against s(CASP) itself, September 2026: 21 of 21 expected answers in 15 programs, and 2 more pending (one answer is a constraint, not a value; in the other, s(CASP)'s answer contradicts the program's own rules, and the twin follows the rules). The way back: of 93 Logical English examples written as s(CASP) and read again, 87 give the same s(CASP) program | [Open](/editor/index.html?example=migration/scasp/loanwithcure/loanwithcure) | [watch](https://www.youtube.com/watch?v=BI6TJf6TVHk) | [guide](/docs/user/integrations/scasp) |
@@ -137,7 +138,7 @@ you rely on it.
 ## See also
 
 - [The map of the systems](/docs/user/integrations/systems-map.html): the ideas
-  that the twenty-two systems share, on a map that you can move and zoom.
+  that twenty-two of the systems share, on a map that you can move and zoom.
 - [Other systems: importing and exporting](/docs/user/integrations/index): what
   the translators do, the ideas they share, and the guide to each system.
 - [The Migration Gallery in LPS2](https://lps2.logicalcontracts.com/docs/user/integrations/gallery):
