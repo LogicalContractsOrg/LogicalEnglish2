@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":85,"residue":0},
+  "counts": {"approximated":0,"encoded":86,"residue":0},
   "entries": [
     {
       "element":"rr:wet_op_de_huurtoeslag#adres",
@@ -68,6 +68,14 @@
     {
       "element":"rr:wet_op_de_huurtoeslag#box3_inkomen",
       "in_program":"rs_box3_inkomen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_huurtoeslag#bsn",
+      "in_program":"rs_bsn",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -188,6 +196,14 @@
     {
       "element":"rr:wet_op_de_huurtoeslag#onroerend_goed",
       "in_program":"rs_onroerend_goed",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_huurtoeslag#partner_adres",
+      "in_program":"rs_partner_adres",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -672,17 +688,51 @@
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
-    },
-    {
-      "element":"rr:wet_op_de_huurtoeslag#bsn",
-      "in_program":"rs_bsn",
-      "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
     }
   ],
-  "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":6,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_onder_18_heeft_geen_recht_op_huurtoeslag"
+      },
+      {
+	"detail":"",
+	"query":"q_basishuur",
+	"result":"pass",
+	"scenario":"Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s"
+      },
+      {
+	"detail":"",
+	"query":"q_subsidiebedrag",
+	"result":"pass",
+	"scenario":"Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s"
+      },
+      {
+	"detail":"",
+	"query":"q_subsidiebedrag",
+	"result":"pass",
+	"scenario":"Alleenstaande_met_laag_inkomen_en_hogere_huur"
+      },
+      {
+	"detail":"",
+	"query":"q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Alleenstaande_met_laag_inkomen_en_hogere_huur"
+      },
+      {
+	"detail":"",
+	"query":"q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Te_hoog_inkomen_voor_huurtoeslag"
+      }
+    ]
+  },
   "meta": {
     "artifacts": ["sources/rr/wet_op_de_huurtoeslag.yaml" ],
     "date":"2026-12-09",

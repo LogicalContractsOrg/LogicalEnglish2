@@ -9,12 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 70 |
+| encoded | 71 |
 | approximated | 1 |
 | residue | 1 |
-| **total** | 72 |
+| **total** | 73 |
 
-Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
+Fidelity: **2 of 2** source test expectation(s) reproduced (100%).
+
+**9 further expectation(s) are pending** (it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write; waits for residue r1): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -30,6 +32,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#adres_woonplaats | input | encoded | input -> a fact the scenario states | rs_adres_woonplaats |  |
 | rr:zorgtoeslagwet#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
 | rr:zorgtoeslagwet#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
+| rr:zorgtoeslagwet#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:zorgtoeslagwet#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:zorgtoeslagwet#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:zorgtoeslagwet#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
@@ -52,6 +55,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
 | rr:zorgtoeslagwet#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
 | rr:zorgtoeslagwet#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
+| rr:zorgtoeslagwet#partner_is_verzekerde | input | encoded | input -> a fact the scenario states | rs_partner_is_verzekerde |  |
 | rr:zorgtoeslagwet#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
 | rr:zorgtoeslagwet#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
 | rr:zorgtoeslagwet#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
@@ -93,7 +97,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#is_verzekerde_zorgtoeslag | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_verzekerde_zorgtoeslag |  |
 | rr:zorgtoeslagwet#hoogte_toeslag | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_hoogte_toeslag | it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write |
 | rr:zorgtoeslagwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
-| rr:zorgtoeslagwet#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 
 ## Residue
 
@@ -103,15 +106,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Alleenstaande_met_laag_inkomen_heeft_recht_op_zorgtoeslag | q_is_verzekerde_zorgtoeslag | pass |  |
+| Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag | q_is_verzekerde_zorgtoeslag | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 22 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 22 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 2 (2 pass, 0 fail) and keeps 9 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| not written: an output the twin does not compute, or a scenario with no expectation it can state | 11 |
-| taken: checked or pending | 0 |
+| taken: checked or pending | 11 |
 | another version of the law (its calculation date) | 9 |
 | not taken: is absent (no expectation of no answer yet) | 2 |

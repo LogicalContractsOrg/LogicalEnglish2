@@ -34,6 +34,9 @@ rules:
 - dtype: Text
   kind: input
   name: binnen_aanloopperiode
+- dtype: Text
+  kind: input
+  name: bsn
 - dtype: Decimal
   kind: input
   name: buitenlands_inkomen
@@ -98,6 +101,12 @@ rules:
 - dtype: Date
   kind: input
   name: partner_geboortedatum
+- dtype: Decimal
+  kind: input
+  name: partner_gewerkte_uren
+- dtype: Decimal
+  kind: input
+  name: partner_inkomen
 - dtype: Decimal
   kind: input
   name: partner_loon_uit_dienstbetrekking
@@ -257,7 +266,7 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: ((is_geregistreerd == true) and ((aanvraag_soort_opvang != "OUDERPARTICIPATIECRECHE")
-      or (binnen_aanloopperiode != "yes")) and (absent(partner_bsn) or (((gewerkte_uren
+      or (binnen_aanloopperiode != "yes")) and (absent(partner_bsn) or (((partner_gewerkte_uren
       >= min_hours_partner)) or (verwachte_partner_uren >= min_hours_per_week))) and
       (gewerkte_uren > 0))
 - approximated: it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
@@ -285,20 +294,6 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: period_start
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: wet_kinderopvang, what it passes to a law it reads
-  versions:
-  - effective_from: 2024-01-01
-    formula: partner_bsn
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: wet_kinderopvang, what it passes to a law it reads
-  versions:
-  - effective_from: 2024-01-01
-    formula: partner_bsn
 - dtype: Judgment
   entity: aangegeven_uren_item
   kind: input

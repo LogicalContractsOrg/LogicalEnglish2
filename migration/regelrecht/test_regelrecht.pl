@@ -221,4 +221,23 @@ test(rounding_keeps_its_precision) :-
     T2 == "(ceil(197251 / 100) * 100)",
     rr_reader:expr(_{operation: "ROUND", value: 3.5}, E3), rr_twin:formula(E3, T3), T3 == "round(3.5)".
 
+%   A law read twice with different parameters is not one value (guru
+%   review, recommendation 1, finding 1): the AOW twin reads the partner's
+%   age as an input of its own, so an applicant born in 1965 with a partner
+%   born in 1955 is not entitled at 1 March 2025 (RegelRecht's engine:
+%   false), and no twin has a rule that makes the partner's bsn the case's.
+test(a_partner_is_not_the_applicant) :-
+    le2_paths:twins_dir(regelrecht, D),
+    atomic_list_concat([D, '/algemene_ouderdomswet_2024-01-01.le'], F),
+    read_file_to_string(F, T0, []),
+    sub_string(T0, B, _, _, "\nscenario "), sub_string(T0, 0, B, _, Head),
+    string_concat(Head, "\nscenario aow_partner is:\n    the calculation date is 2025-03-01.\n    the bsn is 999993653.\n    the geboortedatum is 1965-01-01.\n    the partner bsn is 999990019.\n    the partner geboortedatum is 1955-01-01.\n    the partner leeftijd is 70.\n    the woonperiodes is 40.\n    the verzekerde jaren is 40.\n    q expects answers [].\n\nquery q is:\n    the rule algemene ouderdomswet voldoet aan voorwaarden holds.\n", Text),
+    atomic_list_concat([D, '/aow_partner_probe.le'], Probe),          % (beside the twins it includes)
+    setup_call_cleanup(( open(Probe, write, S, [encoding(utf8)]), write(S, Text), close(S) ),
+        le_kbs:runTestsFor(Probe, test_file(_, Results)),
+        delete_file(Probe)),
+    Results = [_|_], forall(member(X, Results), X = pass(_, _)),
+    forall(( directory_member(D, Le, [extensions([le])]), read_file_to_string(Le, LT, []) ),
+           \+ sub_string(LT, _, _, _, "the partner bsn is the text")).
+
 :- end_tests(regelrecht).

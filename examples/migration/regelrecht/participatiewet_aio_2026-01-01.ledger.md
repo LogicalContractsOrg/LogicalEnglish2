@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 62 |
+| encoded | 64 |
 | approximated | 4 |
 | residue | 0 |
-| **total** | 66 |
+| **total** | 68 |
 
 Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
 
@@ -51,8 +51,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
 | rr:participatiewet/aio#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
 | rr:participatiewet/aio#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
+| rr:participatiewet/aio#partner_leeftijd | input | encoded | input -> a fact the scenario states | rs_partner_leeftijd |  |
 | rr:participatiewet/aio#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
 | rr:participatiewet/aio#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
+| rr:participatiewet/aio#partner_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_partner_pensioenleeftijd |  |
 | rr:participatiewet/aio#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
 | rr:participatiewet/aio#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_partner_resultaat_overige_werkzaamheden |  |
 | rr:participatiewet/aio#partner_schulden | input | encoded | input -> a fact the scenario states | rs_partner_schulden |  |

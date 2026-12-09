@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":3,"encoded":68,"residue":0},
+  "counts": {"approximated":2,"encoded":71,"residue":0},
   "entries": [
     {
       "element":"rr:wet_studiefinanciering#aantal_studerend_gezin",
@@ -68,6 +68,14 @@
     {
       "element":"rr:wet_studiefinanciering#beleggingen",
       "in_program":"rs_beleggingen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_studiefinanciering#bsn",
+      "in_program":"rs_bsn",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -250,6 +258,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:wet_studiefinanciering#partner_ouder1_inkomen",
+      "in_program":"rs_partner_ouder1_inkomen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_studiefinanciering#partner_ouder2_inkomen",
+      "in_program":"rs_partner_ouder2_inkomen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:wet_studiefinanciering#partner_reguliere_voordelen",
       "in_program":"rs_partner_reguliere_voordelen",
       "kind":"input",
@@ -300,6 +324,14 @@
     {
       "element":"rr:wet_studiefinanciering#partner_winst_uit_onderneming",
       "in_program":"rs_partner_winst_uit_onderneming",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_studiefinanciering#partner_woonsituatie",
+      "in_program":"rs_partner_woonsituatie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -525,9 +557,9 @@
       "element":"rr:wet_studiefinanciering#partner_studiefinanciering",
       "in_program":"rs_partner_studiefinanciering",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
-      "note":"it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write",
-      "verdict":"approximated"
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
     },
     {
       "element":"rr:wet_studiefinanciering#is_student",
@@ -548,22 +580,6 @@
     {
       "element":"rr:wet_studiefinanciering#referentiedatum",
       "in_program":"rs_referentiedatum",
-      "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:wet_studiefinanciering#bsn",
-      "in_program":"rs_bsn",
-      "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:wet_studiefinanciering#bsn",
-      "in_program":"rs_bsn",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",

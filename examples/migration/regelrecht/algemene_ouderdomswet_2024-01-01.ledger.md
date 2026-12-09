@@ -9,12 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 59 |
+| encoded | 61 |
 | approximated | 4 |
 | residue | 0 |
-| **total** | 63 |
+| **total** | 65 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
+
+**6 further expectation(s) are pending** (it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -30,8 +32,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#adres_woonplaats | input | encoded | input -> a fact the scenario states | rs_adres_woonplaats |  |
 | rr:algemene_ouderdomswet#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
 | rr:algemene_ouderdomswet#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
+| rr:algemene_ouderdomswet#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:algemene_ouderdomswet#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:algemene_ouderdomswet#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
+| rr:algemene_ouderdomswet#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
 | rr:algemene_ouderdomswet#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
 | rr:algemene_ouderdomswet#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | rs_is_in_dienstverbandperiodes |  |
 | rr:algemene_ouderdomswet#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
@@ -47,8 +51,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
 | rr:algemene_ouderdomswet#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
 | rr:algemene_ouderdomswet#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
+| rr:algemene_ouderdomswet#partner_leeftijd | input | encoded | input -> a fact the scenario states | rs_partner_leeftijd |  |
 | rr:algemene_ouderdomswet#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
 | rr:algemene_ouderdomswet#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
+| rr:algemene_ouderdomswet#partner_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_partner_pensioenleeftijd |  |
 | rr:algemene_ouderdomswet#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
 | rr:algemene_ouderdomswet#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_partner_resultaat_overige_werkzaamheden |  |
 | rr:algemene_ouderdomswet#partner_schulden | input | encoded | input -> a fact the scenario states | rs_partner_schulden |  |
@@ -83,8 +89,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#opbouwpercentage | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_opbouwpercentage | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:algemene_ouderdomswet#pensioenbedrag | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_pensioenbedrag | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:algemene_ouderdomswet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
-| rr:algemene_ouderdomswet#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
-| rr:algemene_ouderdomswet#geboortedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_geboortedatum |  |
 
 ## Source tests
 
@@ -94,9 +98,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 6 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 6 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 6 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| not written: an output the twin does not compute, or a scenario with no expectation it can state | 6 |
-| taken: checked or pending | 0 |
+| taken: checked or pending | 6 |

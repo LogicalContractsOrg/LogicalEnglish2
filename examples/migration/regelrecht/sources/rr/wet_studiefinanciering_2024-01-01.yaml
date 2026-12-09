@@ -31,6 +31,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: beleggingen
+- dtype: Text
+  kind: input
+  name: bsn
 - dtype: Decimal
   kind: input
   name: buitenlands_inkomen
@@ -102,6 +105,12 @@ rules:
   name: partner_onroerend_goed
 - dtype: Decimal
   kind: input
+  name: partner_ouder1_inkomen
+- dtype: Decimal
+  kind: input
+  name: partner_ouder2_inkomen
+- dtype: Decimal
+  kind: input
   name: partner_reguliere_voordelen
 - dtype: Decimal
   kind: input
@@ -121,6 +130,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: partner_winst_uit_onderneming
+- dtype: Text
+  kind: input
+  name: partner_woonsituatie
 - dtype: Text
   kind: input
   name: partnerschap_type
@@ -279,9 +291,7 @@ rules:
       + wet_inkomstenbelasting_inkomen) - inkomensdrempel_basis - (aantal_studerend_gezin
       * verhoging_drempel_per_kind)) / (inkomen_grens_geen_beurs - inkomensdrempel_basis))))
       else: 0)) else: 0)'
-- approximated: it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which
-    the translation does not write
-  dtype: Decimal
+- dtype: Decimal
   kind: derived
   name: partner_studiefinanciering
   source: Wet studiefinanciering 2000, article 3.1
@@ -289,17 +299,17 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: '(if (not absent(partner_onderwijstype)): ((if (partner_onderwijstype
-      == "WO"): (if (woonsituatie == "UIT"): basisbeurs_wo_uit else: basisbeurs_wo_thuis)
-      elif (partner_onderwijstype == "HBO"): (if (woonsituatie == "UIT"): basisbeurs_hbo_uit
-      else: basisbeurs_hbo_thuis) elif (partner_onderwijstype == "MBO"): (if (woonsituatie
-      == "UIT"): basisbeurs_mbo_uit else: basisbeurs_mbo_thuis) else: 0) + (if (((if
-      absent(wet_inkomstenbelasting_inkomen): 0 else: wet_inkomstenbelasting_inkomen)
-      + (if absent(wet_inkomstenbelasting_inkomen): 0 else: wet_inkomstenbelasting_inkomen))
-      < inkomen_grens_geen_beurs): ((if (partner_onderwijstype == "WO"): max_aanvullende_beurs_wo
-      elif (partner_onderwijstype == "HBO"): max_aanvullende_beurs_hbo elif (partner_onderwijstype
-      == "MBO"): max_aanvullende_beurs_mbo else: 0) * (1 - ((((if absent(wet_inkomstenbelasting_inkomen):
-      0 else: wet_inkomstenbelasting_inkomen) + (if absent(wet_inkomstenbelasting_inkomen):
-      0 else: wet_inkomstenbelasting_inkomen)) - inkomensdrempel_basis - ((if absent(partner_aantal_studerend_gezin):
+      == "WO"): (if (partner_woonsituatie == "UIT"): basisbeurs_wo_uit else: basisbeurs_wo_thuis)
+      elif (partner_onderwijstype == "HBO"): (if (partner_woonsituatie == "UIT"):
+      basisbeurs_hbo_uit else: basisbeurs_hbo_thuis) elif (partner_onderwijstype ==
+      "MBO"): (if (partner_woonsituatie == "UIT"): basisbeurs_mbo_uit else: basisbeurs_mbo_thuis)
+      else: 0) + (if (((if absent(partner_ouder1_inkomen): 0 else: partner_ouder1_inkomen)
+      + (if absent(partner_ouder2_inkomen): 0 else: partner_ouder2_inkomen)) < inkomen_grens_geen_beurs):
+      ((if (partner_onderwijstype == "WO"): max_aanvullende_beurs_wo elif (partner_onderwijstype
+      == "HBO"): max_aanvullende_beurs_hbo elif (partner_onderwijstype == "MBO"):
+      max_aanvullende_beurs_mbo else: 0) * (1 - ((((if absent(partner_ouder1_inkomen):
+      0 else: partner_ouder1_inkomen) + (if absent(partner_ouder2_inkomen): 0 else:
+      partner_ouder2_inkomen)) - inkomensdrempel_basis - ((if absent(partner_aantal_studerend_gezin):
       0 else: partner_aantal_studerend_gezin) * verhoging_drempel_per_kind)) / (inkomen_grens_geen_beurs
       - inkomensdrempel_basis)))) else: 0)) else: 0)'
 - dtype: Judgment
@@ -327,17 +337,3 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: period_start
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: wet_studiefinanciering, what it passes to a law it reads
-  versions:
-  - effective_from: 2024-01-01
-    formula: partner_bsn
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: wet_studiefinanciering, what it passes to a law it reads
-  versions:
-  - effective_from: 2024-01-01
-    formula: partner_bsn

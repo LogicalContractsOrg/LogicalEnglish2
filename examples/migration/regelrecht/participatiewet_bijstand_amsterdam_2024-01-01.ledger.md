@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 95 |
+| encoded | 100 |
 | approximated | 1 |
 | residue | 0 |
-| **total** | 96 |
+| **total** | 101 |
 
 Fidelity: **11 of 11** source test expectation(s) reproduced (100%).
 
@@ -68,13 +68,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_is_gerechtigd | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_is_gerechtigd |  |
 | rr:participatiewet/bijstand/amsterdam#partner_aantal_studerend_gezin | input | encoded | input -> a fact the scenario states | rs_partner_aantal_studerend_gezin |  |
 | rr:participatiewet/bijstand/amsterdam#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
+| rr:participatiewet/bijstand/amsterdam#partner_bezittingen | input | encoded | input -> a fact the scenario states | rs_partner_bezittingen |  |
 | rr:participatiewet/bijstand/amsterdam#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
 | rr:participatiewet/bijstand/amsterdam#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
 | rr:participatiewet/bijstand/amsterdam#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
 | rr:participatiewet/bijstand/amsterdam#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
+| rr:participatiewet/bijstand/amsterdam#partner_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_inkomen |  |
 | rr:participatiewet/bijstand/amsterdam#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
 | rr:participatiewet/bijstand/amsterdam#partner_onderwijstype | input | encoded | input -> a fact the scenario states | rs_partner_onderwijstype |  |
 | rr:participatiewet/bijstand/amsterdam#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
+| rr:participatiewet/bijstand/amsterdam#partner_ouder1_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_ouder1_inkomen |  |
+| rr:participatiewet/bijstand/amsterdam#partner_ouder2_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_ouder2_inkomen |  |
 | rr:participatiewet/bijstand/amsterdam#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
 | rr:participatiewet/bijstand/amsterdam#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_partner_resultaat_overige_werkzaamheden |  |
 | rr:participatiewet/bijstand/amsterdam#partner_schulden | input | encoded | input -> a fact the scenario states | rs_partner_schulden |  |
@@ -82,6 +86,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_partner_uitkeringen_en_pensioenen |  |
 | rr:participatiewet/bijstand/amsterdam#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_partner_vervreemdingsvoordelen |  |
 | rr:participatiewet/bijstand/amsterdam#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
+| rr:participatiewet/bijstand/amsterdam#partner_woonsituatie | input | encoded | input -> a fact the scenario states | rs_partner_woonsituatie |  |
 | rr:participatiewet/bijstand/amsterdam#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
 | rr:participatiewet/bijstand/amsterdam#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
 | rr:participatiewet/bijstand/amsterdam#posities_functie | input | encoded | input -> a fact the scenario states | rs_posities_functie |  |

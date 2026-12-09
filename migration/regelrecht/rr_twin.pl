@@ -373,8 +373,37 @@ clumped_pairs(Ks, Cs) :- clumped(Ks, Cs).
 %   The inputs of a law read as other names: an output of the law, an
 %   output of a cited law; and the parameters a citing law passes to it.
 law_aliases(law(L, _, _, AMRs)) :-
-    forall(( member(_-MR, AMRs), member(I, MR.inputs), get_dict(source, I, S), is_dict(S) ),
-           input_alias(L, I, S)).
+    findall(I, ( member(_-MR, AMRs), member(I, MR.inputs), get_dict(source, I, S), is_dict(S) ), Is),
+    other_calls(Is, Others),
+    forall(( member(I, Is), get_dict(source, I, S) ),
+           (   memberchk_eq(I, Others) -> input_name(L, I)
+           ;   input_alias(L, I, S)
+           )).
+
+memberchk_eq(X, L) :- member(Y, L), Y == X, !.
+
+%   other_calls(+Inputs, -Others): the inputs that read a law with another
+%   value for one of its parameters than another input passes (guru review,
+%   recommendation 1: `wet_brp.leeftijd` with `bsn: $bsn` and with `bsn:
+%   $partner_bsn`). A twin has no person in it: every value of a law is one
+%   sentence, so both reads would be one value, and the applicant would have
+%   the partner's age too. Until the twins have subjects, the read with the
+%   other value is an input of the law of its own (`partner_leeftijd`),
+%   which a case states, and nothing is passed for it; the read whose value
+%   is the parameter's own name (`bsn: $bsn`), or else the first, keeps the
+%   alias.
+other_calls(Is, Others) :-
+    findall(R-P-X-I, ( member(I, Is), get_dict(source, I, S), get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0),
+                       get_dict(parameters, S, PD), is_dict(PD), get_dict(P0, PD, X0), atom_string(P, P0),
+                       ( ( string(X0) ; atom(X0) ), atom_string(XA, X0), sub_atom(XA, 0, 1, _, '$') -> sub_atom(XA, 1, _, 0, X) ; format(atom(X), "~w", [X0]) ) ),
+            Calls),
+    findall(I, ( member(R-P-X-I, Calls),
+                 findall(X2, member(R-P-X2-_, Calls), Xs0), sort(Xs0, Xs), Xs = [_, _|_],
+                 (   memberchk(P, Xs) -> X \== P
+                 ;   once(member(R-P-X1-_, Calls)), X \== X1
+                 ) ), Others0),
+    list_to_set(Others0, Others).
+
 
 input_alias(L, I, S) :-
     get_dict(name, I, N0), atom_string(N, N0),

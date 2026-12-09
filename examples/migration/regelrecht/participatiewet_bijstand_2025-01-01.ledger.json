@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":2,"encoded":83,"residue":0},
+  "counts": {"approximated":2,"encoded":88,"residue":0},
   "entries": [
     {
       "element":"rr:participatiewet/bijstand#aantal_studerend_gezin",
@@ -84,6 +84,14 @@
     {
       "element":"rr:participatiewet/bijstand#bezittingen",
       "in_program":"rs_bezittingen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#bsn",
+      "in_program":"rs_bsn",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -274,6 +282,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:participatiewet/bijstand#partner_bezittingen",
+      "in_program":"rs_partner_bezittingen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:participatiewet/bijstand#partner_bsn",
       "in_program":"rs_partner_bsn",
       "kind":"input",
@@ -306,6 +322,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:participatiewet/bijstand#partner_inkomen",
+      "in_program":"rs_partner_inkomen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:participatiewet/bijstand#partner_loon_uit_dienstbetrekking",
       "in_program":"rs_partner_loon_uit_dienstbetrekking",
       "kind":"input",
@@ -324,6 +348,22 @@
     {
       "element":"rr:participatiewet/bijstand#partner_onroerend_goed",
       "in_program":"rs_partner_onroerend_goed",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#partner_ouder1_inkomen",
+      "in_program":"rs_partner_ouder1_inkomen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#partner_ouder2_inkomen",
+      "in_program":"rs_partner_ouder2_inkomen",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -380,6 +420,14 @@
     {
       "element":"rr:participatiewet/bijstand#partner_winst_uit_onderneming",
       "in_program":"rs_partner_winst_uit_onderneming",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#partner_woonsituatie",
+      "in_program":"rs_partner_woonsituatie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -672,17 +720,27 @@
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
-    },
-    {
-      "element":"rr:participatiewet/bijstand#bsn",
-      "in_program":"rs_bsn",
-      "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
     }
   ],
-  "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":2,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_kostendelersnorm",
+	"result":"pass",
+	"scenario":"Alleenstaande_met_recht_op_bijstand_heeft_kostendelersnorm_1_0"
+      },
+      {
+	"detail":"",
+	"query":"q_kostendelersnorm",
+	"result":"pass",
+	"scenario":"Huishouden_van_drie_kostendelende_personen_heeft_kostendelersnorm_0_43"
+      }
+    ]
+  },
   "meta": {
     "artifacts": ["sources/rr/participatiewet/bijstand.yaml" ],
     "date":"2026-12-09",
@@ -691,6 +749,6 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending_expectations":0,
+  "pending_expectations":2,
   "source_tests":3
 }

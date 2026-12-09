@@ -28,6 +28,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: beleggingen
+- dtype: Text
+  kind: input
+  name: bsn
 - dtype: Decimal
   kind: input
   name: buitenlands_inkomen
@@ -97,6 +100,9 @@ rules:
 - dtype: Date
   kind: input
   name: partner_geboortedatum
+- dtype: Text
+  kind: input
+  name: partner_is_verzekerde
 - dtype: Decimal
   kind: input
   name: partner_loon_uit_dienstbetrekking
@@ -280,8 +286,8 @@ rules:
   - effective_from: 2025-01-01
     formula: '(if (zorgtoeslagwet_voldoet_aan_voorwaarden == true): round((if (wet_brp_heeft_partner
       == true): (if ((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
-      > drempelinkomen_toeslagpartner): 0 else: (if (is_verzekerde == false): (0.5
-      * ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
+      > drempelinkomen_toeslagpartner): 0 else: (if (partner_is_verzekerde == "no"):
+      (0.5 * ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
       * 2) - ((percentage_drempelinkomen_met_partner * min((wet_inkomstenbelasting_inkomen
       + wet_inkomstenbelasting_partner_inkomen), drempelinkomen_toeslagpartner)) +
       (if ((wet_inkomstenbelasting_inkomen + wet_inkomstenbelasting_partner_inkomen)
@@ -307,10 +313,3 @@ rules:
   versions:
   - effective_from: 2025-01-01
     formula: period_start
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: zorgtoeslagwet, what it passes to a law it reads
-  versions:
-  - effective_from: 2025-01-01
-    formula: partner_bsn

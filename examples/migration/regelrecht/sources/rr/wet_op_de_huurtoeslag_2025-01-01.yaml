@@ -31,6 +31,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: box3_inkomen
+- dtype: Text
+  kind: input
+  name: bsn
 - dtype: Decimal
   kind: input
   name: buitenlands_inkomen
@@ -79,6 +82,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: onroerend_goed
+- dtype: Text
+  kind: input
+  name: partner_adres
 - dtype: Decimal
   kind: input
   name: partner_beleggingen
@@ -349,7 +355,7 @@ rules:
     formula: '((wet_brp_leeftijd >= wet_op_de_huurtoeslag_minimum_leeftijd) and ((wet_inkomstenbelasting_toetsingsinkomen_inkomen
       + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen) < (if (wet_brp_heeft_partner
       == true): inkomensgrens_partners else: inkomensgrens_alleenstaande)) and (if
-      (wet_brp_heeft_partner == true): (verblijfsadres == verblijfsadres) else: true)
+      (wet_brp_heeft_partner == true): (verblijfsadres == partner_adres) else: true)
       and (if (wet_brp_heeft_partner == true): (gezamenlijk_vermogen < vermogensgrens_partners)
       else: (wet_inkomstenbelasting_vermogen < wet_op_de_huurtoeslag_vermogensgrens_alleenstaande))
       and (if (wet_brp_heeft_partner == true): ((wet_inkomstenbelasting_toetsingsinkomen_inkomen
@@ -406,10 +412,3 @@ rules:
   versions:
   - effective_from: 2025-01-01
     formula: period_start
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: wet_op_de_huurtoeslag, what it passes to a law it reads
-  versions:
-  - effective_from: 2025-01-01
-    formula: partner_bsn

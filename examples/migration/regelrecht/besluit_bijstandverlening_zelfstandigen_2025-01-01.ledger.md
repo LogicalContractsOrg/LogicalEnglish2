@@ -9,12 +9,12 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 118 |
+| encoded | 124 |
 | approximated | 2 |
 | residue | 0 |
-| **total** | 120 |
+| **total** | 126 |
 
-Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
+Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -40,6 +40,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#bedrijfsinkomen | input | encoded | input -> a fact the scenario states | rs_bedrijfsinkomen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#bezittingen | input | encoded | input -> a fact the scenario states | rs_bezittingen |  |
+| rr:besluit_bijstandverlening_zelfstandigen#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:besluit_bijstandverlening_zelfstandigen#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:besluit_bijstandverlening_zelfstandigen#eu_inschrijving_type | input | encoded | input -> a fact the scenario states | rs_eu_inschrijving_type |  |
@@ -76,13 +77,18 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#participatiewet_bijstand_basisbedrag | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_basisbedrag |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_aantal_studerend_gezin | input | encoded | input -> a fact the scenario states | rs_partner_aantal_studerend_gezin |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
+| rr:besluit_bijstandverlening_zelfstandigen#partner_bezittingen | input | encoded | input -> a fact the scenario states | rs_partner_bezittingen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
+| rr:besluit_bijstandverlening_zelfstandigen#partner_heeft_ww_uitkering | input | encoded | input -> a fact the scenario states | rs_partner_heeft_ww_uitkering |  |
+| rr:besluit_bijstandverlening_zelfstandigen#partner_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_inkomen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_onderwijstype | input | encoded | input -> a fact the scenario states | rs_partner_onderwijstype |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
+| rr:besluit_bijstandverlening_zelfstandigen#partner_ouder1_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_ouder1_inkomen |  |
+| rr:besluit_bijstandverlening_zelfstandigen#partner_ouder2_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_ouder2_inkomen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_partner_resultaat_overige_werkzaamheden |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_schulden | input | encoded | input -> a fact the scenario states | rs_partner_schulden |  |
@@ -90,6 +96,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_partner_uitkeringen_en_pensioenen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_partner_vervreemdingsvoordelen |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
+| rr:besluit_bijstandverlening_zelfstandigen#partner_woonsituatie | input | encoded | input -> a fact the scenario states | rs_partner_woonsituatie |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
 | rr:besluit_bijstandverlening_zelfstandigen#pensioengegevens_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_pensioengegevens_pensioenleeftijd |  |
 | rr:besluit_bijstandverlening_zelfstandigen#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
@@ -140,21 +147,25 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#bedrijfskapitaal_max | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bedrijfskapitaal_max |  |
 | rr:besluit_bijstandverlening_zelfstandigen#bedrijfskapitaal_type | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bedrijfskapitaal_type |  |
 | rr:besluit_bijstandverlening_zelfstandigen#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
-| rr:besluit_bijstandverlening_zelfstandigen#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 | article 2: "een inkomen geniet dat duurzaam ontoereikend is om in de noodzakelijke kosten van het bestaan te voorzien" (art. 2 lid 1 onder c) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De tekst geeft geen inkomensgrens of berekeningswijze voor "duurzaam ontoereikend"; dat is een discretionair oordeel van het college. Dit bestand bevat geen ander artikel dat de grens stelt, en de eerder gebruikte definitie min_inkomen_ouder had geen bron in de tekst (verwijderd bij de getrouwheidsaudit). |
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Gevestigde_zelfstandige_met_niet_levensvatbaar_bedrijf_krijgt_geen_bijstand | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Beginnende_zelfstandige_zonder_WW_uitkering_krijgt_geen_bijstand | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Oudere_zelfstandige_geboren_na_1960_komt_niet_in_aanmerking_als_oudere | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Oudere_zelfstandige_met_minder_dan_10_jaar_ondernemerschap_komt_niet_in_aanmerking | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Persoon_zonder_actieve_onderneming_krijgt_geen_Bbz | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 22 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 22 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| not written: an output the twin does not compute, or a scenario with no expectation it can state | 6 |
-| taken: checked or pending | 0 |
+| taken: checked or pending | 6 |
 | not taken: a step the reader does not take | 16 |

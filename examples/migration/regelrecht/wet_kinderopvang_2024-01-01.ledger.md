@@ -9,12 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 67 |
+| encoded | 68 |
 | approximated | 3 |
 | residue | 1 |
-| **total** | 71 |
+| **total** | 72 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
+
+**11 further expectation(s) are pending** (it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write; waits for residue r1): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -32,6 +34,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
 | rr:wet_kinderopvang#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
 | rr:wet_kinderopvang#binnen_aanloopperiode | input | encoded | input -> a fact the scenario states | rs_binnen_aanloopperiode |  |
+| rr:wet_kinderopvang#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:wet_kinderopvang#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:wet_kinderopvang#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:wet_kinderopvang#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
@@ -52,6 +55,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
 | rr:wet_kinderopvang#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
 | rr:wet_kinderopvang#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
+| rr:wet_kinderopvang#partner_gewerkte_uren | input | encoded | input -> a fact the scenario states | rs_partner_gewerkte_uren |  |
+| rr:wet_kinderopvang#partner_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_inkomen |  |
 | rr:wet_kinderopvang#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
 | rr:wet_kinderopvang#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
 | rr:wet_kinderopvang#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
@@ -89,8 +94,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#wet_kinderopvang_is_gerechtigd | derived | approximated | derived judgment -> a rule concluding a sentence | rs_wet_kinderopvang_is_gerechtigd | it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:wet_kinderopvang#jaarbedrag | derived | residue | residue block r1 with the rule's YAML | rs_jaarbedrag |  |
 | rr:wet_kinderopvang#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
-| rr:wet_kinderopvang#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
-| rr:wet_kinderopvang#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 | rr:wet_kinderopvang#is_in_aangegeven_uren | input | encoded | input -> a fact the scenario states | rs_is_in_aangegeven_uren |  |
 | article 1.5: iteratie over variabel aantal kinderen voor toeslagberekening | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal aangegeven kinderopvanguren per kind is dynamisch en kan niet vooraf worden uitgerold |
 
@@ -106,9 +109,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 11 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 11 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 11 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| not written: an output the twin does not compute, or a scenario with no expectation it can state | 11 |
-| taken: checked or pending | 0 |
+| taken: checked or pending | 11 |

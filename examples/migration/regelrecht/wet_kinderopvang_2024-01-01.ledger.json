@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":3,"encoded":67,"residue":1},
+  "counts": {"approximated":3,"encoded":68,"residue":1},
   "entries": [
     {
       "element":"rr:wet_kinderopvang#aanvraag_soort_opvang",
@@ -76,6 +76,14 @@
     {
       "element":"rr:wet_kinderopvang#binnen_aanloopperiode",
       "in_program":"rs_binnen_aanloopperiode",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#bsn",
+      "in_program":"rs_bsn",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -236,6 +244,22 @@
     {
       "element":"rr:wet_kinderopvang#partner_geboortedatum",
       "in_program":"rs_partner_geboortedatum",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#partner_gewerkte_uren",
+      "in_program":"rs_partner_gewerkte_uren",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#partner_inkomen",
+      "in_program":"rs_partner_inkomen",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -538,22 +562,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_kinderopvang#bsn",
-      "in_program":"rs_bsn",
-      "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:wet_kinderopvang#bsn",
-      "in_program":"rs_bsn",
-      "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
       "element":"rr:wet_kinderopvang#is_in_aangegeven_uren",
       "in_program":"rs_is_in_aangegeven_uren",
       "kind":"input",
@@ -579,6 +587,6 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending_expectations":0,
+  "pending_expectations":11,
   "source_tests":7
 }

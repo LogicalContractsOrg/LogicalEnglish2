@@ -30,6 +30,7 @@ the templates are:
     the adres type is *a text*; scenario element.
     the adres woonplaats is *a text*; scenario element.
     the beleggingen is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
     the eigen woning is *a number*; scenario element.
     the eu inschrijving type is *a text*; scenario element.
@@ -47,13 +48,17 @@ the templates are:
     the onroerend goed is *a number*; scenario element.
     the partner aantal studerend gezin is *a number*; scenario element.
     the partner beleggingen is *a number*; scenario element.
+    the partner bezittingen is *a number*; scenario element.
     the partner bsn is *a text*; scenario element.
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
     the partner geboortedatum is *a date*; scenario element.
+    the partner inkomen is *a number*; scenario element.
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onderwijstype is *a text*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
+    the partner ouder1 inkomen is *a number*; scenario element.
+    the partner ouder2 inkomen is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
     the partner resultaat overige werkzaamheden is *a number*; scenario element.
     the partner schulden is *a number*; scenario element.
@@ -61,6 +66,7 @@ the templates are:
     the partner uitkeringen en pensioenen is *a number*; scenario element.
     the partner vervreemdingsvoordelen is *a number*; scenario element.
     the partner winst uit onderneming is *a number*; scenario element.
+    the partner woonsituatie is *a text*; scenario element.
     the partnerschap type is *a text*; scenario element.
     the persoonsgebonden aftrek is *a number*; scenario element.
     the reguliere voordelen is *a number*; scenario element.
@@ -93,7 +99,6 @@ the templates are:
     the kostendelersnorm is *a number*.
     the aanvullend gelijkgestelde verblijfsvergunning is *a number*.
     the referentiedatum is *a date*.
-    the bsn is *a text*.
     condition 1 of the rule participatiewet bijstand voldoet aan voorwaarden holds holds.
 
 the knowledge base rr_participatiewet_bijstand includes:
@@ -187,8 +192,8 @@ the rule participatiewet bijstand voldoet aan voorwaarden holds if
     and the rule wet brp heeft partner holds
         and the bezittingen is a number R
         and a number U = 0
-            and it is not the case that the bezittingen is a number S
-            otherwise the bezittingen is a number U
+            and it is not the case that the partner bezittingen is a number S
+            otherwise the partner bezittingen is a number U
         and the participatiewet bijstand vermogensgrens partner is a number V
         and R + U < V
         or the bezittingen is a number W
@@ -199,8 +204,8 @@ the rule participatiewet bijstand voldoet aan voorwaarden holds if
         and the maandelijks inkomen is a number Y
         and the bedrijfsinkomen is a number Z
         and a number C = 0
-            and it is not the case that the maandelijks inkomen is a number B
-            otherwise the maandelijks inkomen is a number C
+            and it is not the case that the partner inkomen is a number B
+            otherwise the partner inkomen is a number C
         and the basisbedrag partners 21 plus is a number E
         and Y + Z + C < E
         or the maandelijks inkomen is a number F
@@ -255,18 +260,156 @@ the referentiedatum is a date if
     and 2025-01-01 <= D
     and the calculation date is the date.
 
-rule bsn with provenance "participatiewet/bijstand, what it passes to a law it reads":
-the bsn is a text if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the partner bsn is the text.
-
 scenario Alleenstaande_met_recht_op_bijstand_heeft_kostendelersnorm_1_0 is, as stated in "sources/rr/participatiewet/bijstand.test.yaml" at case 1:
     the calculation date is 2025-03-01.
+    the aantal studerend gezin is 0.
+    the adres is "present".
+    the adres huisnummer is "1".
+    the adres postcode is "1012NX".
+    the adres straat is "Kalverstraat".
+    the adres type is "WOONADRES".
+    the adres woonplaats is "Amsterdam".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1990-01-01.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 5000.
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens ingangsdatum is 2015-01-01.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_kostendelersnorm expects answers ["the kostendelersnorm is 1.0"].
+    % pending — it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write:
+    % q_participatiewet_bijstand_voldoet_aan_voorwaarden expects answers ["the rule participatiewet bijstand voldoet aan voorwaarden holds"].
 
 scenario Huishouden_van_drie_kostendelende_personen_heeft_kostendelersnorm_0_43 is, as stated in "sources/rr/participatiewet/bijstand.test.yaml" at case 2:
     the calculation date is 2025-03-01.
+    medebewoners_item_1 is a medebewoners_item.
+    medebewoners_item_1 is in medebewoners.
+    medebewoners_item_2 is a medebewoners_item.
+    medebewoners_item_2 is in medebewoners.
+    the aantal studerend gezin is 0.
+    the adres is "present".
+    the adres huisnummer is "1".
+    the adres postcode is "1012NX".
+    the adres straat is "Kalverstraat".
+    the adres type is "WOONADRES".
+    the adres woonplaats is "Amsterdam".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1990-01-01.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 5000.
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens ingangsdatum is 2015-01-01.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_kostendelersnorm expects answers ["the kostendelersnorm is 0.43"].
 
 scenario Vreemdeling_zonder_EU___permanente_of_nareis_vergunning_en_zonder_AMvB_gelijkstelling_heeft_geen_recht is, as stated in "sources/rr/participatiewet/bijstand.test.yaml" at case 3:
     the calculation date is 2025-03-01.
+    the aantal studerend gezin is 0.
+    the adres is "present".
+    the adres huisnummer is "1".
+    the adres postcode is "1012NX".
+    the adres straat is "Kalverstraat".
+    the adres type is "WOONADRES".
+    the adres woonplaats is "Amsterdam".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1990-01-01.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "TURKS".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens type is "TIJDELIJK_ARBEID".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write:
+    % q_participatiewet_bijstand_voldoet_aan_voorwaarden expects answers [].
+
+query q_kostendelersnorm is:
+    the kostendelersnorm is which number.
+
+query q_participatiewet_bijstand_voldoet_aan_voorwaarden is:
+    the rule participatiewet bijstand voldoet aan voorwaarden holds.
 

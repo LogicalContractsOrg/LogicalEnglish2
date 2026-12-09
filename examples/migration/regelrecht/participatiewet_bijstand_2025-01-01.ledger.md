@@ -9,12 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 83 |
+| encoded | 88 |
 | approximated | 2 |
 | residue | 0 |
-| **total** | 85 |
+| **total** | 90 |
 
-Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
+Fidelity: **2 of 2** source test expectation(s) reproduced (100%).
+
+**2 further expectation(s) are pending** (it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -33,6 +35,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#bedrijfsinkomen | input | encoded | input -> a fact the scenario states | rs_bedrijfsinkomen |  |
 | rr:participatiewet/bijstand#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
 | rr:participatiewet/bijstand#bezittingen | input | encoded | input -> a fact the scenario states | rs_bezittingen |  |
+| rr:participatiewet/bijstand#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:participatiewet/bijstand#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:participatiewet/bijstand#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:participatiewet/bijstand#eu_inschrijving_type | input | encoded | input -> a fact the scenario states | rs_eu_inschrijving_type |  |
@@ -56,13 +59,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#ontvangt_studiefinanciering | input | approximated | input -> a fact the scenario states | rs_ontvangt_studiefinanciering | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:participatiewet/bijstand#partner_aantal_studerend_gezin | input | encoded | input -> a fact the scenario states | rs_partner_aantal_studerend_gezin |  |
 | rr:participatiewet/bijstand#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
+| rr:participatiewet/bijstand#partner_bezittingen | input | encoded | input -> a fact the scenario states | rs_partner_bezittingen |  |
 | rr:participatiewet/bijstand#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
 | rr:participatiewet/bijstand#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
 | rr:participatiewet/bijstand#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
 | rr:participatiewet/bijstand#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
+| rr:participatiewet/bijstand#partner_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_inkomen |  |
 | rr:participatiewet/bijstand#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
 | rr:participatiewet/bijstand#partner_onderwijstype | input | encoded | input -> a fact the scenario states | rs_partner_onderwijstype |  |
 | rr:participatiewet/bijstand#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
+| rr:participatiewet/bijstand#partner_ouder1_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_ouder1_inkomen |  |
+| rr:participatiewet/bijstand#partner_ouder2_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_ouder2_inkomen |  |
 | rr:participatiewet/bijstand#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
 | rr:participatiewet/bijstand#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_partner_resultaat_overige_werkzaamheden |  |
 | rr:participatiewet/bijstand#partner_schulden | input | encoded | input -> a fact the scenario states | rs_partner_schulden |  |
@@ -70,6 +77,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_partner_uitkeringen_en_pensioenen |  |
 | rr:participatiewet/bijstand#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_partner_vervreemdingsvoordelen |  |
 | rr:participatiewet/bijstand#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
+| rr:participatiewet/bijstand#partner_woonsituatie | input | encoded | input -> a fact the scenario states | rs_partner_woonsituatie |  |
 | rr:participatiewet/bijstand#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
 | rr:participatiewet/bijstand#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
 | rr:participatiewet/bijstand#reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_reguliere_voordelen |  |
@@ -106,20 +114,20 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#kostendelersnorm | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_kostendelersnorm |  |
 | rr:participatiewet/bijstand#aanvullend_gelijkgestelde_verblijfsvergunning | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_aanvullend_gelijkgestelde_verblijfsvergunning |  |
 | rr:participatiewet/bijstand#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
-| rr:participatiewet/bijstand#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Alleenstaande_met_recht_op_bijstand_heeft_kostendelersnorm_1_0 | q_kostendelersnorm | pass |  |
+| Huishouden_van_drie_kostendelende_personen_heeft_kostendelersnorm_0_43 | q_kostendelersnorm | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 5 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 5 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 2 (2 pass, 0 fail) and keeps 2 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| not written: an output the twin does not compute, or a scenario with no expectation it can state | 4 |
-| taken: checked or pending | 0 |
+| taken: checked or pending | 4 |
 | not taken: is absent (no expectation of no answer yet) | 1 |

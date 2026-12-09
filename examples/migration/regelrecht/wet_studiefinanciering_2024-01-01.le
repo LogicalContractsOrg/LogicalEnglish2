@@ -27,6 +27,7 @@ the templates are:
     the adres woonplaats is *a text*; scenario element.
     the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
     the beleggingen is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
     the eigen woning is *a number*; scenario element.
     the geboortedatum is *a date*; scenario element.
@@ -49,6 +50,8 @@ the templates are:
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onderwijstype is *a text*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
+    the partner ouder1 inkomen is *a number*; scenario element.
+    the partner ouder2 inkomen is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
     the partner resultaat overige werkzaamheden is *a number*; scenario element.
     the partner schulden is *a number*; scenario element.
@@ -56,6 +59,7 @@ the templates are:
     the partner uitkeringen en pensioenen is *a number*; scenario element.
     the partner vervreemdingsvoordelen is *a number*; scenario element.
     the partner winst uit onderneming is *a number*; scenario element.
+    the partner woonsituatie is *a text*; scenario element.
     the partnerschap type is *a text*; scenario element.
     the persoonsgebonden aftrek is *a number*; scenario element.
     the reguliere voordelen is *a number*; scenario element.
@@ -85,7 +89,6 @@ the templates are:
     the case is student.
     the rule ontvangt studiefinanciering holds.
     the referentiedatum is *a date*.
-    the bsn is *a text*.
 
 the knowledge base rr_wet_studiefinanciering includes:
 
@@ -233,7 +236,7 @@ the partner studiefinanciering is a number N if
     and the partner onderwijstype is a text
         and the partner onderwijstype is a second text
             and the second text is equal to "WO"
-            and the woonsituatie is a third text
+            and the partner woonsituatie is a third text
             and the third text is equal to "UIT"
             and the basisbeurs wo uit is a number M
             otherwise the partner onderwijstype is a second text
@@ -241,7 +244,7 @@ the partner studiefinanciering is a number N if
             and the basisbeurs wo thuis is a number M
             otherwise the partner onderwijstype is a fourth text
             and the fourth text is equal to "HBO"
-            and the woonsituatie is a fifth text
+            and the partner woonsituatie is a fifth text
             and the fifth text is equal to "UIT"
             and the basisbeurs hbo uit is a number M
             otherwise the partner onderwijstype is a fourth text
@@ -249,7 +252,7 @@ the partner studiefinanciering is a number N if
             and the basisbeurs hbo thuis is a number M
             otherwise the partner onderwijstype is a sixth text
             and the sixth text is equal to "MBO"
-            and the woonsituatie is a text T
+            and the partner woonsituatie is a text T
             and T is equal to "UIT"
             and the basisbeurs mbo uit is a number M
             otherwise the partner onderwijstype is a sixth text
@@ -258,11 +261,11 @@ the partner studiefinanciering is a number N if
             otherwise a number M = 0
         and the inkomen grens geen beurs is a number Q
             and a number K = 0
-                and it is not the case that the wet inkomstenbelasting inkomen is a third number
-                otherwise the wet inkomstenbelasting inkomen is a number K
+                and it is not the case that the partner ouder1 inkomen is a third number
+                otherwise the partner ouder1 inkomen is a number K
             and a number P = 0
-                and it is not the case that the wet inkomstenbelasting inkomen is a fifth number
-                otherwise the wet inkomstenbelasting inkomen is a number P
+                and it is not the case that the partner ouder2 inkomen is a fifth number
+                otherwise the partner ouder2 inkomen is a number P
             and K + P < Q
             and the partner onderwijstype is a text R
                 and R is equal to "WO"
@@ -275,11 +278,11 @@ the partner studiefinanciering is a number N if
                 and the max aanvullende beurs mbo is a number S
                 otherwise a number S = 0
             and a number X = 0
-                and it is not the case that the wet inkomstenbelasting inkomen is a number W
-                otherwise the wet inkomstenbelasting inkomen is a number X
+                and it is not the case that the partner ouder1 inkomen is a number W
+                otherwise the partner ouder1 inkomen is a number X
             and a number Z = 0
-                and it is not the case that the wet inkomstenbelasting inkomen is a number Y
-                otherwise the wet inkomstenbelasting inkomen is a number Z
+                and it is not the case that the partner ouder2 inkomen is a number Y
+                otherwise the partner ouder2 inkomen is a number Z
             and the inkomensdrempel basis is a number B
             and a number E = 0
                 and it is not the case that the partner aantal studerend gezin is a number C
@@ -309,16 +312,4 @@ the referentiedatum is a date if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the calculation date is the date.
-
-rule bsn with provenance "wet_studiefinanciering, what it passes to a law it reads":
-the bsn is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the partner bsn is the text.
-
-rule bsn with provenance "wet_studiefinanciering, what it passes to a law it reads":
-the bsn is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the partner bsn is the text.
 

@@ -9,12 +9,12 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 85 |
+| encoded | 86 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 85 |
+| **total** | 86 |
 
-Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
+Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -31,6 +31,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
 | rr:wet_op_de_huurtoeslag#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
 | rr:wet_op_de_huurtoeslag#box3_inkomen | input | encoded | input -> a fact the scenario states | rs_box3_inkomen |  |
+| rr:wet_op_de_huurtoeslag#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
 | rr:wet_op_de_huurtoeslag#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
 | rr:wet_op_de_huurtoeslag#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
 | rr:wet_op_de_huurtoeslag#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
@@ -46,6 +47,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
 | rr:wet_op_de_huurtoeslag#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:wet_op_de_huurtoeslag#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
+| rr:wet_op_de_huurtoeslag#partner_adres | input | encoded | input -> a fact the scenario states | rs_partner_adres |  |
 | rr:wet_op_de_huurtoeslag#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
 | rr:wet_op_de_huurtoeslag#partner_box1_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_box1_inkomen |  |
 | rr:wet_op_de_huurtoeslag#partner_box2_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_box2_inkomen |  |
@@ -106,19 +108,23 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#basishuur | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_basishuur |  |
 | rr:wet_op_de_huurtoeslag#subsidiebedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_subsidiebedrag |  |
 | rr:wet_op_de_huurtoeslag#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
-| rr:wet_op_de_huurtoeslag#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Persoon_onder_18_heeft_geen_recht_op_huurtoeslag | q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden | pass |  |
+| Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s | q_basishuur | pass |  |
+| Basishuur_wordt_naar_boven_afgerond_op_hele_euro_s | q_subsidiebedrag | pass |  |
+| Alleenstaande_met_laag_inkomen_en_hogere_huur | q_subsidiebedrag | pass |  |
+| Alleenstaande_met_laag_inkomen_en_hogere_huur | q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden | pass |  |
+| Te_hoog_inkomen_voor_huurtoeslag | q_wet_op_de_huurtoeslag_voldoet_aan_voorwaarden | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 6 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 6 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| not written: an output the twin does not compute, or a scenario with no expectation it can state | 6 |
-| taken: checked or pending | 0 |
+| taken: checked or pending | 6 |

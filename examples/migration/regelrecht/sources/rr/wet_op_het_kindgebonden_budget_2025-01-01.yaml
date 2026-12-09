@@ -28,6 +28,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: belastingdienst_vermogen_vermogen
+- dtype: Text
+  kind: input
+  name: bsn
 - dtype: Date
   kind: input
   name: geboortedatum
@@ -76,6 +79,12 @@ rules:
 - dtype: Date
   kind: input
   name: partner_geboortedatum
+- dtype: Decimal
+  kind: input
+  name: partner_toetsingsinkomen
+- dtype: Decimal
+  kind: input
+  name: partner_vermogen
 - dtype: Text
   kind: input
   name: partnerschap_type
@@ -176,8 +185,8 @@ rules:
   versions:
   - effective_from: 2025-01-01
     formula: '((ontvangt_kinderbijslag == true) and (aantal_kinderen > 0) and (if
-      (wet_brp_heeft_partner == true): ((belastingdienst_vermogen_vermogen + (if absent(belastingdienst_vermogen_vermogen):
-      0 else: belastingdienst_vermogen_vermogen)) < wet_op_het_kindgebonden_budget_vermogensgrens_partner)
+      (wet_brp_heeft_partner == true): ((belastingdienst_vermogen_vermogen + (if absent(partner_vermogen):
+      0 else: partner_vermogen)) < wet_op_het_kindgebonden_budget_vermogensgrens_partner)
       else: (belastingdienst_vermogen_vermogen < wet_op_het_kindgebonden_budget_vermogensgrens_alleenstaand)))'
 - dtype: Decimal
   kind: derived
@@ -222,15 +231,14 @@ rules:
   - effective_from: 2025-01-01
     formula: 'round((if (wet_brp_heeft_partner == true): max(((((aantal_kinderen *
       basisbedrag_per_kind) + leeftijdstoeslagen) * (woonlandfactor / 100)) - (if
-      ((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(uwv_toetsingsinkomen_toetsingsinkomen):
-      0 else: uwv_toetsingsinkomen_toetsingsinkomen)) > (drempelinkomen_partner +
-      extra_drempel_partner)): (((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(uwv_toetsingsinkomen_toetsingsinkomen):
-      0 else: uwv_toetsingsinkomen_toetsingsinkomen)) - (drempelinkomen_partner +
-      extra_drempel_partner)) * afbouwpercentage) else: 0)), 0) else: max(((((aantal_kinderen
-      * basisbedrag_per_kind) + leeftijdstoeslagen + alo_kop_bedrag) * (woonlandfactor
-      / 100)) - (if (uwv_toetsingsinkomen_toetsingsinkomen > drempelinkomen_alleenstaand):
-      ((uwv_toetsingsinkomen_toetsingsinkomen - drempelinkomen_alleenstaand) * afbouwpercentage)
-      else: 0)), 0)))'
+      ((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(partner_toetsingsinkomen):
+      0 else: partner_toetsingsinkomen)) > (drempelinkomen_partner + extra_drempel_partner)):
+      (((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(partner_toetsingsinkomen):
+      0 else: partner_toetsingsinkomen)) - (drempelinkomen_partner + extra_drempel_partner))
+      * afbouwpercentage) else: 0)), 0) else: max(((((aantal_kinderen * basisbedrag_per_kind)
+      + leeftijdstoeslagen + alo_kop_bedrag) * (woonlandfactor / 100)) - (if (uwv_toetsingsinkomen_toetsingsinkomen
+      > drempelinkomen_alleenstaand): ((uwv_toetsingsinkomen_toetsingsinkomen - drempelinkomen_alleenstaand)
+      * afbouwpercentage) else: 0)), 0)))'
 - dtype: Decimal
   kind: derived
   name: woonlandpercentage
@@ -246,20 +254,6 @@ rules:
   versions:
   - effective_from: 2025-01-01
     formula: period_start
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: wet_op_het_kindgebonden_budget, what it passes to a law it reads
-  versions:
-  - effective_from: 2025-01-01
-    formula: partner_bsn
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: wet_op_het_kindgebonden_budget, what it passes to a law it reads
-  versions:
-  - effective_from: 2025-01-01
-    formula: partner_bsn
 - dtype: Judgment
   entity: kinderen_woonlanden_item
   kind: input

@@ -28,6 +28,7 @@ the templates are:
     the adres woonplaats is *a text*; scenario element.
     the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
     the beleggingen is *a number*; scenario element.
+    the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
     the eigen woning is *a number*; scenario element.
     the geboortedatum is *a date*; scenario element.
@@ -48,6 +49,7 @@ the templates are:
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
     the partner geboortedatum is *a date*; scenario element.
+    the partner is verzekerde is *a text*; scenario element.
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
@@ -84,7 +86,6 @@ the templates are:
     the case is verzekerde zorgtoeslag.
     the hoogte toeslag is *a number*.
     the referentiedatum is *a date*.
-    the bsn is *a text*.
 
 the knowledge base rr_zorgtoeslagwet includes:
 
@@ -184,7 +185,8 @@ the hoogte toeslag is a number N if
         and M + K > P
         and a thing T = 0
         otherwise the rule wet brp heeft partner holds
-        and it is not the case that the case is verzekerde
+        and the partner is verzekerde is a text
+        and the text is equal to "no"
         and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is a number Q
         and the percentage drempelinkomen met partner is a number R
         and the wet inkomstenbelasting inkomen is a number S
@@ -220,36 +222,365 @@ the referentiedatum is a date if
     and 2025-01-01 <= D
     and the calculation date is the date.
 
-rule bsn with provenance "zorgtoeslagwet, what it passes to a law it reads":
-the bsn is a text if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the partner bsn is the text.
-
 scenario Persoon_onder_18_heeft_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 1:
     the calculation date is 2025-02-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 2008-01-01.
+    the inrichting type is "GEEN".
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the status is "VRIJ".
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_zorgtoeslagwet_voldoet_aan_voorwaarden expects answers [].
 
 scenario Persoon_boven_18_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 2:
     the calculation date is 2025-02-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 2005-01-01.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 79547.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write:
+    % q_hoogte_toeslag expects answers ["the hoogte toeslag is 209692"].
 
 scenario Alleenstaande_met_laag_inkomen_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 3:
     the calculation date is 2025-02-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1998-01-01.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 20000.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 10000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write:
+    % q_hoogte_toeslag expects answers ["the hoogte toeslag is 210821"].
+    q_is_verzekerde_zorgtoeslag expects answers ["the case is verzekerde zorgtoeslag"].
 
 scenario Partner_die_geen_verzekerde_is_geeft_de_helft_van_de_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 4:
     the calculation date is 2025-02-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1998-01-01.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 20000.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is 999200003.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "HUWELIJK".
+    the persoonsgebonden aftrek is 0.
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 10000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write:
+    % q_hoogte_toeslag expects answers ["the hoogte toeslag is 210773"].
 
 scenario Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 5:
     the calculation date is 2025-02-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 2004-01-01.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 15000.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write:
+    % q_hoogte_toeslag expects answers ["the hoogte toeslag is 210916"].
+    q_is_verzekerde_zorgtoeslag expects answers ["the case is verzekerde zorgtoeslag"].
 
 scenario Alleenstaande_met_vermogen_boven_de_grens_heeft_geen_aanspraak_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 6:
     the calculation date is 2025-02-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 2005-01-01.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 79547.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 20000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_zorgtoeslagwet_voldoet_aan_voorwaarden expects answers [].
 
 scenario Wie_in_de_maand_van_de_rekendatum_18_wordt__telt_pas_de_maand_erna_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 7:
     the calculation date is 2025-02-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 2007-02-01.
+    the inrichting type is "GEEN".
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the status is "VRIJ".
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_zorgtoeslagwet_voldoet_aan_voorwaarden expects answers [].
 
 scenario Wie_in_de_maand_voor_de_rekendatum_18_werd__telt_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 8:
     the calculation date is 2025-02-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 2007-01-31.
+    the inrichting type is "GEEN".
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the status is "VRIJ".
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_zorgtoeslagwet_voldoet_aan_voorwaarden expects answers ["the rule zorgtoeslagwet voldoet aan voorwaarden holds"].
 
 scenario Over_de_jaargrens__wie_in_december_18_werd__telt_in_januari_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 9:
     the calculation date is 2025-01-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 2006-12-31.
+    the inrichting type is "GEEN".
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the status is "VRIJ".
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    % pending — waits for residue r1:
+    % q_zorgtoeslagwet_voldoet_aan_voorwaarden expects answers ["the rule zorgtoeslagwet voldoet aan voorwaarden holds"].
+
+query q_hoogte_toeslag is:
+    the hoogte toeslag is which number.
+
+query q_is_verzekerde_zorgtoeslag is:
+    the case is verzekerde zorgtoeslag.
+
+query q_zorgtoeslagwet_voldoet_aan_voorwaarden is:
+    the rule zorgtoeslagwet voldoet aan voorwaarden holds.
 

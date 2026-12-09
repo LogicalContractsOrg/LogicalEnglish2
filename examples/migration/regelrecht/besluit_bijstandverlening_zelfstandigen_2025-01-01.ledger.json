@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":2,"encoded":118,"residue":0},
+  "counts": {"approximated":2,"encoded":124,"residue":0},
   "entries": [
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#aantal_studerend_gezin",
@@ -140,6 +140,14 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#bezittingen",
       "in_program":"rs_bezittingen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#bsn",
+      "in_program":"rs_bsn",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -434,6 +442,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_bezittingen",
+      "in_program":"rs_partner_bezittingen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_bsn",
       "in_program":"rs_partner_bsn",
       "kind":"input",
@@ -466,6 +482,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_heeft_ww_uitkering",
+      "in_program":"rs_partner_heeft_ww_uitkering",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_inkomen",
+      "in_program":"rs_partner_inkomen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_loon_uit_dienstbetrekking",
       "in_program":"rs_partner_loon_uit_dienstbetrekking",
       "kind":"input",
@@ -484,6 +516,22 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_onroerend_goed",
       "in_program":"rs_partner_onroerend_goed",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_ouder1_inkomen",
+      "in_program":"rs_partner_ouder1_inkomen",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_ouder2_inkomen",
+      "in_program":"rs_partner_ouder2_inkomen",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -540,6 +588,14 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_winst_uit_onderneming",
       "in_program":"rs_partner_winst_uit_onderneming",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_woonsituatie",
+      "in_program":"rs_partner_woonsituatie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -946,14 +1002,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:besluit_bijstandverlening_zelfstandigen#bsn",
-      "in_program":"rs_bsn",
-      "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
       "element":"article 2: \"een inkomen geniet dat duurzaam ontoereikend is om in de noodzakelijke kosten van het bestaan te voorzien\" (art. 2 lid 1 onder c)",
       "in_program":"",
       "kind":"untranslatable",
@@ -962,7 +1010,49 @@
       "verdict":"approximated"
     }
   ],
-  "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":6,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_"
+      },
+      {
+	"detail":"",
+	"query":"q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Gevestigde_zelfstandige_met_niet_levensvatbaar_bedrijf_krijgt_geen_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Beginnende_zelfstandige_zonder_WW_uitkering_krijgt_geen_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Oudere_zelfstandige_geboren_na_1960_komt_niet_in_aanmerking_als_oudere"
+      },
+      {
+	"detail":"",
+	"query":"q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Oudere_zelfstandige_met_minder_dan_10_jaar_ondernemerschap_komt_niet_in_aanmerking"
+      },
+      {
+	"detail":"",
+	"query":"q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_zonder_actieve_onderneming_krijgt_geen_Bbz"
+      }
+    ]
+  },
   "meta": {
     "artifacts": ["sources/rr/besluit_bijstandverlening_zelfstandigen.yaml" ],
     "date":"2026-12-09",
