@@ -1111,7 +1111,7 @@ build_once(F, Id, Module, Cases, LE, report(LE, Issues, Counts, Fid)) :-
     atomic_list_concat(Parts, '/', LawId), atomic_list_concat(Parts, '_', Slug),
     %  all the twins side by side (a twin includes another by its name: LE
     %  takes a local resource only below the including file's folder)
-    out_dir(Dir),
+    out_dir(F, Dir),
     atomic_list_concat([Dir, '/sources/rr/', LawId, '_', VF, '.yaml'], ModFile),         % where the twin's citations look
     atomic_list_concat([Dir, '/sources/rr/', LawId, '_', VF, '.test.yaml'], TestFile),
     file_directory_name(ModFile, SrcRR), make_directory_path(SrcRR),
@@ -1226,6 +1226,18 @@ file_sha256(F, Hex) :-
 %   Where the twins go: LE2's examples/migration/regelrecht, or the folder of
 %   an import (rr_import.pl sets rr_out_dir).
 out_dir(Dir) :- ( nb_current(rr_out_dir, D), D \== none -> Dir = D ; twins_dir(regelrecht, Dir) ).
+
+%   out_dir(+LawFile, -Dir): a law of the demo corpus has its twin in demo/
+%   (guru review, recommendation 10: two test corpora, never mixed); its
+%   includes are beside it, in the same corpus.
+out_dir(F, Dir) :-
+    out_dir(Dir0),
+    (   \+ ( nb_current(rr_out_dir, D), D \== none ), law_corpus(F, demo)
+    ->  atom_concat(Dir0, '/demo', Dir), make_directory_path(Dir),
+        atom_concat(Dir0, '/LICENSE', L0), atom_concat(Dir, '/LICENSE', L1),
+        ( exists_file(L0), \+ exists_file(L1) -> copy_file(L0, L1) ; true )
+    ;   Dir = Dir0
+    ).
 
 relabel(migration(Meta0, IR, L, T), migration(Meta, IR, L, T)) :-
     selectchk(source(_), Meta0, Meta1), selectchk(translator(_), Meta1, Meta2),

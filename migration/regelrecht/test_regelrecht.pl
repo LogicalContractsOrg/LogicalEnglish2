@@ -157,9 +157,9 @@ test(a_law_lowered_for_the_twin_builder, [condition(have_corpus)]) :-
 
 test(the_built_twins_pass_their_scenarios) :-
     le2_paths:twins_dir(regelrecht, D),
-    forall(member(T, ['zvw_werkgeversbijdrage_2024-01-01.le',
-                      'besluit_kerninstallaties_2024-01-01.le',
-                      'werkloosheidswet_2025-01-01.le']),          % (one that includes seven twins)
+    forall(member(T, ['demo/zvw_werkgeversbijdrage_2024-01-01.le',
+                      'demo/besluit_kerninstallaties_2024-01-01.le',
+                      'demo/werkloosheidswet_2025-01-01.le']),          % (one that includes seven twins)
            ( atomic_list_concat([D, '/', T], F),
              le_kbs:runTestsFor(F, test_file(_, Results)),
              Results = [_|_], forall(member(X, Results), X = pass(_, _)) )).
@@ -169,11 +169,11 @@ test(the_built_twins_pass_their_scenarios) :-
 %   (rebuilt, or edited by hand) without the twins that include it is found
 %   here.
 test(the_included_twins_match_their_locks) :-
-    le2_paths:twins_dir(regelrecht, D),
-    directory_files(D, Es),
-    findall(L, ( member(E, Es), sub_atom(E, _, _, 0, '.includes.lock'), atomic_list_concat([D, '/', E], L) ), Locks),
+    le2_paths:twins_dir(regelrecht, D0), atom_concat(D0, '/demo', D1),     % (the central corpus's twins, and demo/)
+    findall(D-L, ( member(D, [D0, D1]), directory_files(D, Es), member(E, Es), sub_atom(E, _, _, 0, '.includes.lock'),
+                   atomic_list_concat([D, '/', E], L) ), Locks),
     Locks = [_|_],
-    forall(( member(L, Locks), read_file_to_string(L, Text, []), split_string(Text, "\n", "", Lines),
+    forall(( member(D-L, Locks), read_file_to_string(L, Text, []), split_string(Text, "\n", "", Lines),
              member(Line, Lines), Line \== "", \+ sub_string(Line, 0, 1, _, "#") ),
            (   split_string(Line, " ", " ", [H, File]),
                atomic_list_concat([D, '/', File], F),
@@ -205,7 +205,7 @@ test(file_open_a_law_with_its_scenarios, [condition(have_corpus)]) :-
 %   check says so (guru review, recommendation 5).
 test(export_refuses_a_twin_that_includes_others) :-
     le2_paths:twins_dir(regelrecht, D),
-    atomic_list_concat([D, '/kieswet_2024-01-01.le'], F),
+    atomic_list_concat([D, '/demo/kieswet_2024-01-01.le'], F),
     tmp_file(rrx, Out),
     catch(( export_file(F, le_program, Out), R = exported ), error(rr_export_refused(Ps), _), R = refused(Ps)),
     R = refused(Ps), member(problem(includes, _), Ps),
@@ -229,16 +229,16 @@ test(rounding_keeps_its_precision) :-
 %   false), and no twin has a rule that makes the partner's bsn the case's.
 test(a_partner_is_not_the_applicant) :-
     le2_paths:twins_dir(regelrecht, D),
-    atomic_list_concat([D, '/algemene_ouderdomswet_2024-01-01.le'], F),
+    atomic_list_concat([D, '/demo/algemene_ouderdomswet_2024-01-01.le'], F),
     read_file_to_string(F, T0, []),
     sub_string(T0, B, _, _, "\nscenario "), sub_string(T0, 0, B, _, Head),
     string_concat(Head, "\nscenario aow_partner is:\n    the calculation date is 2025-03-01.\n    the bsn is 999993653.\n    the geboortedatum is 1965-01-01.\n    the partner bsn is 999990019.\n    the partner geboortedatum is 1955-01-01.\n    the partner leeftijd is 70.\n    the woonperiodes is 40.\n    the verzekerde jaren is 40.\n    q expects answers [].\n\nquery q is:\n    the rule algemene ouderdomswet voldoet aan voorwaarden holds.\n", Text),
-    atomic_list_concat([D, '/aow_partner_probe.le'], Probe),          % (beside the twins it includes)
+    atomic_list_concat([D, '/demo/aow_partner_probe.le'], Probe),          % (beside the twins it includes)
     setup_call_cleanup(( open(Probe, write, S, [encoding(utf8)]), write(S, Text), close(S) ),
         le_kbs:runTestsFor(Probe, test_file(_, Results)),
         delete_file(Probe)),
     Results = [_|_], forall(member(X, Results), X = pass(_, _)),
-    forall(( directory_member(D, Le, [extensions([le])]), read_file_to_string(Le, LT, []) ),
+    forall(( directory_member(D, Le, [extensions([le]), recursive(true)]), read_file_to_string(Le, LT, []) ),
            \+ sub_string(LT, _, _, _, "the partner bsn is the text")).
 
 %   What the way back writes is accepted by RegelRecht's schema (guru
@@ -251,7 +251,7 @@ test(exports_validate_against_the_schema, [condition(have_schema)]) :-
     corpus_dir(R), atom_concat(R, '/schema/latest/schema.json', Schema),
     le2_paths:twins_dir(regelrecht, D),
     tmp_file(rrs, Tmp), make_directory(Tmp),
-    forall(member(T-B, ['wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le'-acc, 'burgerlijk_wetboek_boek_5/erfgrens_2024-01-01.le'-erf]),
+    forall(member(T-B, ['demo/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le'-acc, 'burgerlijk_wetboek_boek_5/erfgrens_2024-01-01.le'-erf]),
            ( atomic_list_concat([D, '/', T], F), atomic_list_concat([Tmp, '/', B], Out),
              export_file(F, le_program, Out) )),
     atomic_list_concat([Tmp, '/acc.yaml'], Y1), atomic_list_concat([Tmp, '/erf.yaml'], Y2),
