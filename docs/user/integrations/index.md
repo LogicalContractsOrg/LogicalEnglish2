@@ -324,6 +324,7 @@ on its own map, [other systems in LPS2](https://lps2.logicalcontracts.com/docs/u
 | Oracle Intelligent Advisor project or rulebase | import; an adapter answers the callers of Oracle Intelligent Advisor | [Oracle Intelligent Advisor](oia.md) |
 | OpenFisca or PolicyEngine model (Python variables, YAML parameters and tests) | import, export | [OpenFisca and PolicyEngine](openfisca.md) |
 | Ponens policies | import, export, as LE for LPS | [Ponens, in the LPS2 documentation](https://lps2.logicalcontracts.com/docs/user/integrations/ponens) |
+| RegelRecht law file (Dutch laws as code, in YAML), with its Gherkin scenarios | import, export | [RegelRecht](regelrecht.md) |
 | RUML rulemap (the Rulemapping Logic Format 1.0) | import, export; LE can also answer a case in RUML's result format | [RUML](ruml.md) |
 | Rune file: ISDA's Digital Regulatory Reporting, the Common Domain Model, or a model of your own | import; export, run on DRR's own engine | [Rune](rune.md) |
 | s(CASP) or Prolog program, and the s(CASP) translations of LE1 | import; the other way, **See s(CASP)** in the editor and the s(CASP) engine | [s(CASP), Prolog and LE1](scasp.md) |
@@ -437,6 +438,7 @@ The exporters are these:
 | LOMO | a LOMO description in Turtle: a register written back, or the rules that cite provisions, described in LOMO's terms | registers, and programs that cite provisions |
 | OpenFisca | an OpenFisca tax and benefit system (Python), with the scenarios as its tests | rule programs |
 | Ponens | Ponens policies, one for each law that records a breach | LE for LPS programs |
+| RegelRecht law file | a RegelRecht law file (YAML), with the scenarios as Gherkin | rule programs about one case |
 | RUML | a RUML rulemap: the first query as a tree, its conditions in JSONata, its text in comments | rule programs |
 | Rune | the rules changed in a twin of a DRR report, for DRR's own engine | twins of DRR reports |
 
@@ -495,6 +497,9 @@ folders of `examples/migration/` in LE2 are these:
   queries for lost keys, and scenarios from recorded spending attempts on a test
   chain;
 - `oipa/`: OIPA transactions on example plans that we wrote;
+- `regelrecht/`: Dutch laws from RegelRecht's corpora (the demo corpus in
+  `demo/`), among them the excise act, the election act and the healthcare
+  allowance;
 - `rulespec/`: United States benefit and tax rules from the RuleSpec programs of
   Axiom (SNAP food assistance, the Child Tax Credit, the Earned Income Tax
   Credit, Supplemental Security Income, Medicaid);
