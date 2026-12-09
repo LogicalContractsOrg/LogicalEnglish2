@@ -198,7 +198,7 @@ ein Ding.
 - **Eine Vorlage ohne Leerstelle** ist ein fester Satz, etwa `der Strom ist an`. In der
   Logik ist sie eine Aussage.
 - **Eine Vorlage ist ein Hauptsatz.** Das gebeugte Verb steht an zweiter Stelle, wie in
-  einer Aussage: `*eine Person* wurde an *einem Datum* in *einem Ort* geboren`. In einem
+  einer Aussage: `*eine Person* wurde am *Datum* in *einem Ort* geboren`. In einem
   Nebensatz findet das System die Vorlage trotzdem (§18).
 - **Mehrere Vorlagen.** Die Vorlagen eines Abschnitts enden je mit einem Punkt, oder sie
   sind durch Kommas getrennt, und nur die letzte endet mit einem Punkt.
@@ -1253,14 +1253,14 @@ sie.
   Eine ganze Zahl (`2398`) vergleicht das System genau.
 **Beispiel.** Das Szenario `alice` des Staatsangehörigkeitsbeispiels:
 
-<!-- from: examples/de/staatsangehoerigkeit.le lines 35-40 -->
+<!-- from: examples/de/staatsangehoerigkeit.le lines 45-50 -->
 ```le
 Szenario alice ist:
     John wurde am 09.10.2021 im Vereinigten Königreich geboren.
-    2021-10-09 liegt nach dem Inkrafttreten.
+    Der 09.10.2021 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
     Alice ist die Mutter von John.
-    Alice besitzt am 09.10.2021 die britische Staatsangehörigkeit.
-    eins erwartet die Antworten ["John erwirbt am 2021-10-09 die britische Staatsangehörigkeit"].
+    Alice besitzt ab dem 09.10.2021 die britische Staatsangehörigkeit.
+    eins erwartet die Antworten ["John erwirbt zum 2021-10-09 die britische Staatsangehörigkeit"].
 ```
 Ein Szenario, in dem die Abfrage nichts beweisen darf, erwartet `die Antworten []`. Eine
 Erwartung mit Unbekannten:
@@ -2521,26 +2521,41 @@ Sprachspalten von `i18n/languages.csv` (`word_order`, `separable_prefixes`,
 ### 18.1 Die Vorlage ist ein Hauptsatz
 **Form.** Jede Vorlage steht als Aussagesatz, mit dem gebeugten Verb an zweiter Stelle:
 
-<!-- from: examples/de/staatsangehoerigkeit.le lines 6-15 -->
+<!-- from: examples/de/staatsangehoerigkeit.le lines 6-17 -->
 ```le
 Die Vorlagen sind:
-*eine Person* erwirbt an *einem Datum* die britische Staatsangehörigkeit,
-*eine Person* wurde an *einem Datum* in *einem Ort* geboren,
-*ein Datum* liegt nach dem Inkrafttreten,
+*eine Person* erwirbt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* wurde am *Datum* in *einem Ort* geboren,
+*ein Zeitpunkt* liegt nach dem Inkrafttreten der maßgeblichen Regelung,
 *eine Person* ist die Mutter *einer Person*,
 *eine Person* ist der Vater *einer Person*,
-*eine Person* besitzt an *einem Datum* die britische Staatsangehörigkeit,
-*eine Person* ist an *einem Datum* im Vereinigten Königreich niedergelassen,
+*eine Person* besitzt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* besitzt ab *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* ist zu *einem Zeitpunkt* im Vereinigten Königreich niedergelassen,
+*eine Person* ist ab *einem Zeitpunkt* im Vereinigten Königreich niedergelassen,
 *eine Person* erklärt, dass *ein Satz*,
 *eine Person* ist zur Feststellung der Vaterschaft befugt.
 ```
 
 **Bedeutung.** Die Stellung der Vorlage ist die Grundform. Ein Fakt in einem Szenario,
 der Kopf einer Regel und eine Abfrage stehen in dieser Stellung. Die Artikel der
-Leerstellen (`*einem Datum*`, `*einer Person*`) stehen im Kasus, den der Satz verlangt;
-für das System bedeuten `*ein Datum*` und `*einem Datum*` dieselbe Leerstelle vom Typ
-`Datum`. Feste Wörter mit Artikel (`nach dem Inkrafttreten`, `im Vereinigten
-Königreich`) gehören zur Vorlage und lauten in jedem Satz genau so.
+Leerstellen (`*einem Zeitpunkt*`, `*einer Person*`) stehen im Kasus, den der Satz
+verlangt; für das System bedeuten `*ein Zeitpunkt*` und `*einem Zeitpunkt*` dieselbe
+Leerstelle vom Typ `Zeitpunkt`. Eine Leerstelle darf auch ohne Artikel nach einer
+Kurzform stehen: `am *Datum*` ist dieselbe Leerstelle wie `an *einem Datum*` (§18.12).
+Feste Wörter mit Artikel (`nach dem Inkrafttreten der maßgeblichen Regelung`, `im
+Vereinigten Königreich`) gehören zur Vorlage und lauten in jedem Satz genau so.
+
+**Zeitangaben in der Rechtssprache.** Für einen Zeitpunkt schreibt die Rechtssprache
+`zu einem Zeitpunkt`, für den Beginn eines Zustands `ab einem Zeitpunkt` und für einen
+Tag `am *Datum*`. Das Beispiel hat dafür verschiedene Vorlagen und verbindet sie mit
+einer Regel: Wer ab einem Zeitpunkt die Staatsangehörigkeit besitzt, besitzt sie zu
+jedem späteren Zeitpunkt.
+
+**Das Verb im Präsens.** Das Englische unterscheidet die einfache Form und die
+Verlaufsform (*smokes*, *is smoking*); das Deutsche nicht. Beide werden zu `raucht`:
+`*ein Wesen* raucht`. Schreiben Sie keine Vorlage mit `ist` und einem Adjektiv, wenn
+ein Verb gemeint ist: `*ein Wesen* ist rauchig` beschreibt eine Eigenschaft (nach Rauch riechend), nicht das Rauchen.
 
 ### 18.2 Das Verb am Ende: nach `wenn`, `falls`, `dass` und `ob`
 **Form.** In einem Nebensatz steht das gebeugte Verb am Ende, wie im Deutschen:
@@ -2549,23 +2564,23 @@ nach `wenn` und `falls`, nach `und` und `oder` innerhalb der Bedingungen, nach `
 
 **Bedeutung.** Passt ein Satz, so wie er steht, zu keiner Vorlage, versucht das System
 ihn noch einmal mit seinem letzten Wort an einer früheren Stelle. So wird
-`die Person an dem Datum im Vereinigten Königreich geboren wurde` zu
-`die Person wurde an dem Datum im Vereinigten Königreich geboren`. Das Verb rückt dabei
+`die Person an diesem Zeitpunkt im Vereinigten Königreich geboren wurde` zu
+`die Person wurde an diesem Zeitpunkt im Vereinigten Königreich geboren`. Das Verb rückt dabei
 nie in eine Wortgruppe mit Artikel hinein. Ein Satz in der Stellung der Vorlage ist nach
 `wenn` ebenfalls richtig (`falls die Person ist reich`); das System liest beide Formen.
 
 **Beispiel.** Die Regel des Staatsangehörigkeitsbeispiels, mit dem Verb am Ende jeder
 Bedingung:
 
-<!-- from: examples/de/staatsangehoerigkeit.le lines 19-25 -->
+<!-- from: examples/de/staatsangehoerigkeit.le lines 21-27 -->
 ```le
-Eine Person erwirbt an einem Datum die britische Staatsangehörigkeit,
-wenn die Person an dem Datum im Vereinigten Königreich geboren wurde
-    und das Datum nach dem Inkrafttreten liegt
+Eine Person erwirbt zu einem Zeitpunkt die britische Staatsangehörigkeit,
+wenn die Person an diesem Zeitpunkt im Vereinigten Königreich geboren wurde
+    und der Zeitpunkt nach dem Inkrafttreten der maßgeblichen Regelung liegt
     und eine andere Person die Mutter der Person ist
         oder die andere Person der Vater der Person ist
-    und die andere Person an dem Datum die britische Staatsangehörigkeit besitzt
-        oder die andere Person an dem Datum im Vereinigten Königreich niedergelassen ist.
+    und diese andere Person zu diesem Zeitpunkt die britische Staatsangehörigkeit besitzt
+        oder diese andere Person zu diesem Zeitpunkt im Vereinigten Königreich niedergelassen ist.
 ```
 
 Nach `dass` gilt dasselbe, auch in einer Meta-Vorlage (§11), und ebenso in einer
@@ -2582,7 +2597,7 @@ Ein Wesen ist glücklich,
 ```
 
 Auch die Systemvorlagen (§7) stehen in einem Nebensatz mit dem Verb am Ende:
-`und der Betrag mindestens 1.000 ist`, `und das Datum nach dem Inkrafttreten liegt`,
+`und der Betrag mindestens 1.000 ist`, `und der andere Zeitpunkt nicht nach dem Zeitpunkt liegt`,
 `wenn das Minimum von dem Betrag und dem zweiten Betrag der dritte Betrag ist`.
 
 **Grenzen.**
@@ -2602,7 +2617,7 @@ am Ende (`zugeht` → `geht … zu`). Die Präfixe sind `zurück`, `zusammen`, `
 
 **Beispiel.**
 
-<!-- from: testing/test_multilingual_de.pl lines 258-260 -->
+<!-- from: testing/test_multilingual_de.pl lines 265-267 -->
 ```le
 Eine Erklärung wird an einem Datum wirksam,
     wenn die Erklärung einem Empfänger an dem Datum zugeht,
@@ -2644,7 +2659,7 @@ in einer Vorlage mit `; Gegenteil:`, §15.1), ist es ein gewöhnliches Wort.
 
 **Beispiel.**
 
-<!-- from: testing/test_multilingual_de.pl lines 254-256 -->
+<!-- from: testing/test_multilingual_de.pl lines 261-263 -->
 ```le
 Eine Person ist geschäftsunfähig,
     wenn die Person ein Mensch ist
@@ -2719,9 +2734,13 @@ bezeichnen dieselbe Variable. Die Qualifizierer sind die Ordnungszahlen `erste` 
 `gleiche`, `selbe`, `ursprüngliche`, `einzige` und `gegebene` (Klasse `qualifier` von
 `i18n/keywords.csv`, mit allen Formen).
 
+**Hinweisende Artikel.** `dieser`, `diese`, `dieses`, `diesem` und `diesen` sind für das
+System bestimmte Artikel: `diese andere Person` ist dieselbe Variable wie `die andere
+Person`, und `zu diesem Zeitpunkt` ist `zu dem Zeitpunkt`.
+
 **Beispiel.**
 
-<!-- from: examples/de/staatsangehoerigkeit.le lines 27-30 -->
+<!-- from: examples/de/staatsangehoerigkeit.le lines 37-40 -->
 ```le
 Eine Person ist der Vater einer anderen Person,
 wenn eine dritte Person erklärt,
@@ -2740,7 +2759,7 @@ Nomen der Variablen unterscheidet. Das gilt nur für Variablen, nicht für Namen
 
 **Beispiel.**
 
-<!-- from: testing/test_multilingual_de.pl lines 153-154 -->
+<!-- from: testing/test_multilingual_de.pl lines 160-161 -->
 ```le
 ein Kunde hat einen Betrag erhalten,
     wenn eine Person den Betrag an den Kunden zahlt.
@@ -2773,7 +2792,7 @@ mit `Kunz`. Ein Artikel bleibt stehen, wo die Wortgruppe eine Variable der Regel
 
 **Beispiel.**
 
-<!-- from: testing/test_multilingual_de.pl lines 262-265 -->
+<!-- from: testing/test_multilingual_de.pl lines 269-272 -->
 ```le
 Ein Kunde ist ein Großkunde,
     wenn die Bestellung des Kunden wirksam ist
@@ -2797,8 +2816,11 @@ Mit `die Bestellung von Kunz ist wirksam.`, `Kunz schuldet 1.250,50.`,
 **Bedeutung.** Eine Vorlage mit `an *einem Datum*` passt zu `an dem Datum` in einer
 Regel und zu `am 09.10.2021` in einem Fakt. Vor einer Zahl oder einem Datum steht die
 Kurzform nur für die Präposition (`am 2021-10-09` ist `an 2021-10-09`;
-`value_contractions`). Eine Antwort schreibt dort wieder die Kurzform:
-`John erwirbt am 2021-10-09 die britische Staatsangehörigkeit`. Das gilt nur vor einem
+`value_contractions`). Dasselbe gilt vor einer Leerstelle in einer Vorlage: `am *Datum*`
+ist `an *einem Datum*`. Ein bestimmter Artikel direkt vor einem Datum gehört nicht zum
+Wert: `Der 09.10.2021 liegt nach …` und `ab dem 09.10.2021` geben der Leerstelle das
+Datum. Eine Antwort schreibt vor einem Datum wieder die Kurzform:
+`John erwirbt zum 2021-10-09 die britische Staatsangehörigkeit`. Das gilt nur vor einem
 Datum: Vor einer Zahl schreibt eine Antwort die Präposition allein
 (`Alice hat ein Gehalt von 1250000`).
 
@@ -2844,6 +2866,7 @@ Antwort genau so.
 | Eine verneinte Bedingung einer Abfrage ebenso | `und es ist nicht der Fall, dass die Person traurig ist` | `… und es ist nicht der Fall dass Anna ist traurig` |
 | Zahlen ohne Tausenderpunkte, mit Dezimalkomma | `Bob hat einen Bonus von 10.000,50.` | `Bob hat eine Gesamtvergütung von 100000,5` |
 | Daten mit dem Jahr zuerst, mit Kurzform | `John wurde am 09.10.2021 … geboren.` | `John wurde am 2021-10-09 … geboren` |
+| Eine offene Leerstelle mit dem Artikel ihrer Vorlage | `wenn die Person ab einem anderen Zeitpunkt die … besitzt` | `Bea besitzt ab einem Zeitpunkt die …` |
 | Rechenschritte einer Erklärung mit Dezimalpunkt | `der Betrag = der Grundbetrag + der Bonusbetrag` | `100000,5 = 90000+10000.5` |
 
 In einer Erwartung:
@@ -2876,6 +2899,9 @@ fehlgeschlagener Test.
 | Ein Relativsatz: `Eine Person, die in Berlin wohnt, ist geschäftsfähig, wenn …` | **Keine Meldung** zur Regel; sie gibt keine Antwort | Eine Bedingung: `Eine Person ist geschäftsfähig, wenn die Person in Berlin wohnt und …` |
 | Ein Pronomen: `wenn sie volljährig ist` | Warnung `unnamed_conclusion_variable`; `sie` ist ein Name | Das Nomen wiederholen: `wenn die Person volljährig ist` |
 | Ein Plural: `Anna und Bert sind volljährig.` | Fehler `missing_template` | Ein Fakt pro Individuum |
+| Eine Aufzählung von Bedingungen mit Kommas: `wenn die Person … geboren wurde,` / `der Zeitpunkt … liegt und …` | Warnung `unread_condition`; die Bedingung mit dem Komma ist nie wahr | `und` (oder `oder`) am Anfang jeder Bedingung |
+| Das Prädikativ zuerst: `wenn die Mutter der Person eine andere Person ist` | Gelesen als `ist ein`; keine eigene Meldung, nur fehlgeschlagene Tests | Die Stellung der Vorlage: `wenn eine andere Person die Mutter der Person ist` |
+| Weitere Wörter nach einer Variablen: `zum Zeitpunkt der Geburt` | Ein Name, keine Variable; Warnung `variable_with_more_words` | `zu diesem Zeitpunkt`, wenn der Zeitpunkt schon genannt ist |
 | Ein Punkt nach einer Ordnungszahl: `das 18. Lebensjahr` | Der Satz endet am Punkt; Fehler `missing_template` | `das achtzehnte Lebensjahr` |
 | Eine Zahl `1.5`, `1 000`, `1.250,50 €`; ein Datum `2. März 2026` | Ein Name; Warnung `name_like_number` | `1,5`, `1.000`, `1.250,50` (Einheit in der Vorlage), `02.03.2026` |
 | Eine englische Ressource oder Bibliothek | Fehler `unknown_section` in der Ressource | Eine eigene Ressource in Logischem Deutsch (§14, §14.2) |

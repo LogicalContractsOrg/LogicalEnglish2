@@ -108,6 +108,8 @@ check_issue(KB, _, Issue) :- negation_only_variable(KB, Issue).
 check_issue(KB, _, Issue) :- unnamed_conclusion_variable(KB, Issue).
 check_issue(KB, _, Issue) :- article_variant_constant(KB, Issue).
 check_issue(KB, _, Issue) :- negation_in_name(KB, Issue).
+check_issue(KB, _, Issue) :- unread_condition(KB, Issue).
+check_issue(KB, _, Issue) :- variable_with_more_words(KB, Issue).
 check_issue(KB, _, Issue) :- name_like_number(KB, Issue).
 check_issue(KB, _, Issue) :- comparison_of_names(KB, Issue).
 check_issue(KB, _, Issue) :- near_variable_name(KB, Issue).
@@ -2168,6 +2170,30 @@ negation_in_name(KB, issue(negation_in_name, Description, Fix, Start, End)) :-
     le_i18n:le_msg(negation_in_name_desc, [name-Name, word-Word], Description),
     le_i18n:le_msg(negation_in_name_fix, [name-Name, word-Word], Fix).
 
+% A condition of a rule that the system could not read at all
+% (unknown_tokens: a punctuation mark it cannot place). Such a condition is
+% never true, and before this check it failed without a message: a German
+% list of conditions with commas ("wenn die Person … geboren wurde,
+% der Zeitpunkt … liegt und …") gave no answer and no warning.
+unread_condition(KB, issue(unread_condition, Description, Fix, Start, End)) :-
+    findall(Start0-End0-Text,
+            ( current_predicate(KB:F/A), functor(Head, F, A),
+              le_kbs:kb_own_predicate(KB, Head),
+              clause(KB:Head, Body, _),
+              sub_term(T, Body), nonvar(T), T = unknown_tokens(Tokens),
+              Tokens \== [],
+              le_grammar:tokens_range(Tokens, Start0, End0),
+              tokenizer:tokens_to_string(Tokens, Text0),
+              normalize_space(atom(Text), Text0) ),
+            Found0),
+    sort(Found0, Found),
+    member(Start-End-Text, Found),
+    (   sub_atom(Text, _, 1, 0, ',')
+    ->  le_i18n:le_msg(unread_condition_comma_fix, [], Fix)
+    ;   le_i18n:le_msg(unread_condition_fix, [], Fix)
+    ),
+    le_i18n:le_msg(unread_condition_desc, [text-Text], Description).
+
 % `1.5` in a program whose language writes 1,5; `2.50`; `1 000`; `1250.5 €`;
 % `9. Oktober 2021`: a number, an amount or a date that was read as a name. A
 % name compares greater than every number, so `der Betrag größer als 1.000
@@ -2228,6 +2254,34 @@ near_variable_name(KB, issue(near_variable_name, Description, Fix, Start, End)) 
     member(Name-Variable-where(Start, End), Found),
     le_i18n:le_msg(near_variable_name_desc, [name-Name, variable-Variable], Description),
     le_i18n:le_msg(near_variable_name_fix, [], Fix).
+
+% `zum Zeitpunkt der Geburt`, in a rule that has the variable `Zeitpunkt`: a
+% phrase with a definite article that begins with the name of a variable
+% and has more words after it. It is read as a name of its own, and the
+% condition holds for nothing; the reader meant the variable. For a
+% language whose nouns change their ending (languages.csv, `noun_endings`).
+variable_with_more_words(KB, issue(variable_with_more_words, Description, Fix, Start, End)) :-
+    catch(le_i18n:le_active_language(Lang), _, fail),
+    catch(le_i18n:language_param(Lang, noun_endings, Endings), _, fail),
+    Endings \== [],
+    findall(A-V-where(S, E),
+            ( kb_rule(KB, H, B, Ref),
+              clause(KB:le_source_info(Ref, S, E, ID), true),
+              current_predicate(KB:le_var_names/2),
+              KB:le_var_names(ID, Pairs),
+              strip_type_checks(H-B, T),
+              literal_argument(T, A, _),
+              atomic_list_concat([Art|Rest], ' ', A), Rest = [_, _|_],
+              le_i18n:class_member(definite_article, Art),
+              member(_-V, Pairs), atom(V),
+              atomic_list_concat(VWords, ' ', V),
+              append(VWords, [Next|_], Rest),
+              le_i18n:class_member(article, Next) ),
+            Found0),
+    sort(1, @<, Found0, Found),
+    member(Name-Variable-where(Start, End), Found),
+    le_i18n:le_msg(variable_with_more_words_desc, [name-Name, variable-Variable], Description),
+    le_i18n:le_msg(variable_with_more_words_fix, [variable-Variable], Fix).
 
 %   Two names with the same beginning (four letters or more) and at most
 %   three other letters at the end of each.

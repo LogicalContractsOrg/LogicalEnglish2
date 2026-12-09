@@ -47,6 +47,13 @@ test(de_contractions) :-
     findall(W, member(word(W, _), Ts), Ws),
     Ws == ['John', wurde, an, in, dem, 'Vereinigten', 'Königreich', zu, dem, 'Bürger'].
 
+%   Before the place of a template, the article of a short form goes into
+%   the place: "am *Datum*" is "an *dem Datum*".
+test(de_contraction_before_slot) :-
+    tokenizer:tokenize("wurde am *Datum* in", ',', '.', de, Ts),
+    findall(W, ( member(T, Ts), ( T = word(W, _) ; T = punctuation(W, _) ) ), Ws),
+    Ws == [wurde, an, *, dem, 'Datum', *, in].
+
 %   A comma before wenn, dass, und is no part of the sentence; a comma in a
 %   list stays.
 test(de_clause_commas) :-
@@ -289,6 +296,52 @@ Abfrage gross ist:
     welcher Kunde ist ein Großkunde.
 ").
 
+%   Times as legal German writes them (a German reader's review, December
+%   2026): `zu einem Zeitpunkt`, `am *Datum*` in a template, `ab dem
+%   09.10.2021` and `Der 09.10.2021 …` (an article before a date), and
+%   `diese andere Person`, `zu diesem Zeitpunkt` (a demonstrative is a
+%   definite article).
+test(legal_german_times) :-
+    passes("Die Zielsprache ist: prolog.
+
+Die Vorlagen sind:
+*eine Person* erwirbt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* wurde am *Datum* in *einem Ort* geboren,
+*ein Zeitpunkt* liegt nach dem Inkrafttreten der maßgeblichen Regelung,
+*eine Person* ist die Mutter *einer Person*,
+*eine Person* besitzt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* besitzt ab *einem Zeitpunkt* die britische Staatsangehörigkeit.
+
+Die Wissensbasis Test enthält:
+
+Eine Person erwirbt zu einem Zeitpunkt die britische Staatsangehörigkeit,
+wenn die Person an diesem Zeitpunkt im Vereinigten Königreich geboren wurde
+    und der Zeitpunkt nach dem Inkrafttreten der maßgeblichen Regelung liegt
+    und eine andere Person die Mutter der Person ist
+    und diese andere Person zu diesem Zeitpunkt die britische Staatsangehörigkeit besitzt.
+
+Eine Person besitzt zu einem Zeitpunkt die britische Staatsangehörigkeit,
+wenn die Person ab einem anderen Zeitpunkt die britische Staatsangehörigkeit besitzt
+    und der andere Zeitpunkt nicht nach dem Zeitpunkt liegt.
+
+Szenario frueher ist:
+    John wurde am 09.10.2021 im Vereinigten Königreich geboren.
+    Der 09.10.2021 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
+    Alice ist die Mutter von John.
+    Alice besitzt ab dem 01.01.1990 die britische Staatsangehörigkeit.
+    eins erwartet die Antworten [\"John erwirbt zum 2021-10-09 die britische Staatsangehörigkeit\"].
+
+Szenario spaeter ist:
+    John wurde am 09.10.2021 im Vereinigten Königreich geboren.
+    Der 09.10.2021 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
+    Alice ist die Mutter von John.
+    Alice besitzt ab dem 10.10.2021 die britische Staatsangehörigkeit.
+    eins erwartet die Antworten [].
+
+Abfrage eins ist:
+    welche Person erwirbt zu welchem Zeitpunkt die britische Staatsangehörigkeit.
+").
+
 %   A sentence that is still not read is reported, not taken in silence:
 %   `kein`, a number written with a point, a nominalised adjective.
 test(misreadings_are_reported) :-
@@ -322,5 +375,40 @@ Abfrage q ist:
     assertion(memberchk(near_variable_name, Kinds)),
     assertion(memberchk(negation_in_name, Kinds)),
     assertion(memberchk(name_like_number, Kinds)).
+
+%   The two other forms of the reviewed rule that are not read are
+%   reported: a list of conditions with commas, and more words after a
+%   variable ("zum Zeitpunkt der Prüfung").
+test(comma_list_and_words_after_variable_are_reported) :-
+    Text = "Die Zielsprache ist: prolog.
+
+Die Vorlagen sind:
+*ein Ding* kostet zu *einem Zeitpunkt* mehr als 1.000 Euro,
+*ein Ding* ist zu *einem Zeitpunkt* verfügbar,
+*ein Ding* ist zu *einem Zeitpunkt* teuer.
+
+Die Wissensbasis Test enthält:
+
+Ein Ding ist zu einem Zeitpunkt teuer,
+    wenn das Ding zum Zeitpunkt der Prüfung mehr als 1.000 Euro kostet
+    und das Ding zu dem Zeitpunkt verfügbar ist.
+
+Ein Ding ist zu einem Zeitpunkt teuer,
+    wenn das Ding zu dem Zeitpunkt verfügbar ist,
+    das Ding zu dem Zeitpunkt mehr als 1.000 Euro kostet.
+
+Szenario s ist:
+    der Helm kostet zum 01.01.2026 mehr als 1.000 Euro.
+    der Helm ist zum 01.01.2026 verfügbar.
+
+Abfrage q ist:
+    welches Ding ist zu welchem Zeitpunkt teuer.
+",
+    load_text(Text, M),
+    findall(K, M:le_issue(_, K, _, _, _, _), Kinds0),
+    le_i18n:set_le_language(default),
+    sort(Kinds0, Kinds),
+    assertion(memberchk(unread_condition, Kinds)),
+    assertion(memberchk(variable_with_more_words, Kinds)).
 
 :- end_tests(multilingual_de_programs).

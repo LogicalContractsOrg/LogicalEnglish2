@@ -242,52 +242,58 @@ der britischen Staatsangehörigkeit durch Geburt nach dem British Nationality Ac
 Die Vorlagen des Programms zeigen mehr von der deutschen Grammatik als das erste
 Beispiel:
 
-<!-- from: examples/de/staatsangehoerigkeit.le lines 6-15 -->
+<!-- from: examples/de/staatsangehoerigkeit.le lines 6-17 -->
 ```
 Die Vorlagen sind:
-*eine Person* erwirbt an *einem Datum* die britische Staatsangehörigkeit,
-*eine Person* wurde an *einem Datum* in *einem Ort* geboren,
-*ein Datum* liegt nach dem Inkrafttreten,
+*eine Person* erwirbt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* wurde am *Datum* in *einem Ort* geboren,
+*ein Zeitpunkt* liegt nach dem Inkrafttreten der maßgeblichen Regelung,
 *eine Person* ist die Mutter *einer Person*,
 *eine Person* ist der Vater *einer Person*,
-*eine Person* besitzt an *einem Datum* die britische Staatsangehörigkeit,
-*eine Person* ist an *einem Datum* im Vereinigten Königreich niedergelassen,
+*eine Person* besitzt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* besitzt ab *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* ist zu *einem Zeitpunkt* im Vereinigten Königreich niedergelassen,
+*eine Person* ist ab *einem Zeitpunkt* im Vereinigten Königreich niedergelassen,
 *eine Person* erklärt, dass *ein Satz*,
 *eine Person* ist zur Feststellung der Vaterschaft befugt.
 ```
 
 Die Vorlagen dürfen durch Kommas statt durch Punkte getrennt sein; der Punkt steht
-dann nur nach der letzten. Drei Dinge sind neu:
+dann nur nach der letzten. Vier Dinge sind neu:
 
 - **Der Genitiv.** `*eine Person* ist die Mutter *einer Person*` hat eine Leerstelle
   im Genitiv. In einer Regel heißt es dann `die Mutter der Person`, in einem Fakt
   mit einem Namen `die Mutter von John`.
 - **Ein Satz über einen Satz.** In `*eine Person* erklärt, dass *ein Satz*` steht in
   der zweiten Leerstelle kein Ding, sondern ein ganzer Satz: was die Person erklärt.
-- **Feste Wörter mit Artikel.** `nach dem Inkrafttreten` und `im Vereinigten
-  Königreich` gehören zur Vorlage. Sie müssen in jedem Satz genau so lauten.
+- **Feste Wörter mit Artikel.** `nach dem Inkrafttreten der maßgeblichen Regelung`
+  und `im Vereinigten Königreich` gehören zur Vorlage. Sie müssen in jedem Satz genau
+  so lauten.
+- **Zeitangaben wie in der Rechtssprache.** `zu *einem Zeitpunkt*` steht für einen
+  Zeitpunkt, `ab *einem Zeitpunkt*` für den Beginn eines Zustands und `am *Datum*`
+  für einen Tag. `am *Datum*` ist für das System dasselbe wie `an *einem Datum*`.
 
 Die Hauptregel verbindet `und` mit `oder`:
 
-<!-- from: examples/de/staatsangehoerigkeit.le lines 19-25 -->
+<!-- from: examples/de/staatsangehoerigkeit.le lines 21-27 -->
 ```
-Eine Person erwirbt an einem Datum die britische Staatsangehörigkeit,
-wenn die Person an dem Datum im Vereinigten Königreich geboren wurde
-    und das Datum nach dem Inkrafttreten liegt
+Eine Person erwirbt zu einem Zeitpunkt die britische Staatsangehörigkeit,
+wenn die Person an diesem Zeitpunkt im Vereinigten Königreich geboren wurde
+    und der Zeitpunkt nach dem Inkrafttreten der maßgeblichen Regelung liegt
     und eine andere Person die Mutter der Person ist
         oder die andere Person der Vater der Person ist
-    und die andere Person an dem Datum die britische Staatsangehörigkeit besitzt
-        oder die andere Person an dem Datum im Vereinigten Königreich niedergelassen ist.
+    und diese andere Person zu diesem Zeitpunkt die britische Staatsangehörigkeit besitzt
+        oder diese andere Person zu diesem Zeitpunkt im Vereinigten Königreich niedergelassen ist.
 ```
 
 Lesen Sie die Bedingungen nach `wenn` Zeile für Zeile neben den Vorlagen:
 
 | Vorlage (Hauptsatz) | Bedingung (Nebensatz, Verb am Ende) |
 |---|---|
-| `*eine Person* wurde an *einem Datum* in *einem Ort* geboren` | `die Person an dem Datum im Vereinigten Königreich geboren wurde` |
-| `*ein Datum* liegt nach dem Inkrafttreten` | `das Datum nach dem Inkrafttreten liegt` |
+| `*eine Person* wurde am *Datum* in *einem Ort* geboren` | `die Person an diesem Zeitpunkt im Vereinigten Königreich geboren wurde` |
+| `*ein Zeitpunkt* liegt nach dem Inkrafttreten der …` | `der Zeitpunkt nach dem Inkrafttreten der … liegt` |
 | `*eine Person* ist die Mutter *einer Person*` | `eine andere Person die Mutter der Person ist` |
-| `*eine Person* besitzt an *einem Datum* die …` | `die andere Person an dem Datum die … besitzt` |
+| `*eine Person* besitzt zu *einem Zeitpunkt* die …` | `diese andere Person zu diesem Zeitpunkt die … besitzt` |
 
 Das System sucht in jeder Bedingung die Vorlage, deren Wörter in derselben
 Reihenfolge vorkommen, wobei nur das gebeugte Verb ans Ende gerückt ist. Bei einem
@@ -303,6 +309,18 @@ Weitere Einzelheiten:
 - **`an dem` und `am`** sind dasselbe. `am`, `im`, `zum`, `zur`, `vom`, `beim`,
   `ins` und `ans` dürfen überall dort stehen, wo die Vorlage `an dem`, `in dem`,
   `zu dem` usw. hat.
+- **`diese` und `die`.** `diese andere Person` ist dieselbe Variable wie `die andere
+  Person`, und `zu diesem Zeitpunkt` ist `zu dem Zeitpunkt`.
+- **Von `ab` zu `zu`.** Eine zweite Regel verbindet die beiden Vorlagen mit
+  `besitzt`: Wer ab einem Zeitpunkt die Staatsangehörigkeit besitzt, besitzt sie zu
+  jedem Zeitpunkt, der nicht davor liegt.
+
+<!-- from: examples/de/staatsangehoerigkeit.le lines 29-31 -->
+```
+Eine Person besitzt zu einem Zeitpunkt die britische Staatsangehörigkeit,
+wenn die Person ab einem anderen Zeitpunkt die britische Staatsangehörigkeit besitzt
+    und der andere Zeitpunkt nicht nach dem Zeitpunkt liegt.
+```
 - **Einrückung und `oder`.** Ein `oder`, das weiter eingerückt ist als die `und`
   davor, gehört zu der Bedingung direkt darüber. Die Regel verlangt also: Mutter
   *oder* Vater, und dieser Elternteil besitzt die Staatsangehörigkeit *oder* ist
@@ -310,32 +328,34 @@ Weitere Einzelheiten:
 
 Das Szenario `alice` beschreibt einen Fall:
 
-<!-- from: examples/de/staatsangehoerigkeit.le lines 35-40 -->
+<!-- from: examples/de/staatsangehoerigkeit.le lines 45-50 -->
 ```
 Szenario alice ist:
     John wurde am 09.10.2021 im Vereinigten Königreich geboren.
-    2021-10-09 liegt nach dem Inkrafttreten.
+    Der 09.10.2021 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
     Alice ist die Mutter von John.
-    Alice besitzt am 09.10.2021 die britische Staatsangehörigkeit.
-    eins erwartet die Antworten ["John erwirbt am 2021-10-09 die britische Staatsangehörigkeit"].
+    Alice besitzt ab dem 09.10.2021 die britische Staatsangehörigkeit.
+    eins erwartet die Antworten ["John erwirbt zum 2021-10-09 die britische Staatsangehörigkeit"].
 ```
 
 Ein Datum schreiben Sie als `09.10.2021` oder als `2021-10-09`; beide Schreibweisen
 bezeichnen denselben Tag. In Antworten und Erklärungen steht das Datum immer mit
-dem Jahr zuerst. `am` vor einem Datum ist hier die Kurzform von `an dem`.
+dem Jahr zuerst. `am` vor einem Datum ist hier die Kurzform von `an dem`. Ein
+Artikel direkt vor einem Datum gehört nicht zum Wert: `Der 09.10.2021 liegt …` und
+`ab dem 09.10.2021` geben der Vorlage das Datum.
 
-Die Abfrage fragt nach Person und Datum:
+Die Abfrage fragt nach Person und Zeitpunkt:
 
-<!-- from: examples/de/staatsangehoerigkeit.le lines 65-66 -->
+<!-- from: examples/de/staatsangehoerigkeit.le lines 75-76 -->
 ```
 Abfrage eins ist:
-    welche Person erwirbt an welchem Datum die britische Staatsangehörigkeit.
+    welche Person erwirbt zu welchem Zeitpunkt die britische Staatsangehörigkeit.
 ```
 
 1. Wählen Sie unter **Szenario:** den Eintrag `alice` und unter **Abfrage:** den
    Eintrag mit `eins`.
 2. Klicken Sie auf **Abfrage**.
-3. Klicken Sie auf die Antwort „John erwirbt am 2021-10-09 die britische
+3. Klicken Sie auf die Antwort „John erwirbt zum 2021-10-09 die britische
    Staatsangehörigkeit“.
 
 Alle vier Zeilen unter der Antwort sind grün: John wurde nach dem Inkrafttreten im
@@ -367,14 +387,14 @@ in dem Bea weder Staatsangehörige noch niedergelassen ist.
 ```
 Szenario maria ist:
     Maria wurde am 01.03.2022 im Vereinigten Königreich geboren.
-    01.03.2022 liegt nach dem Inkrafttreten.
+    Der 01.03.2022 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
     Bea ist die Mutter von Maria.
-    Bea ist am 01.03.2022 im Vereinigten Königreich niedergelassen.
-    eins erwartet die Antworten ["Maria erwirbt am 2022-03-01 die britische Staatsangehörigkeit"].
+    Bea ist ab dem 01.03.2022 im Vereinigten Königreich niedergelassen.
+    eins erwartet die Antworten ["Maria erwirbt zum 2022-03-01 die britische Staatsangehörigkeit"].
 
 Szenario maria_ohne ist:
     Maria wurde am 01.03.2022 im Vereinigten Königreich geboren.
-    01.03.2022 liegt nach dem Inkrafttreten.
+    Der 01.03.2022 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
     Bea ist die Mutter von Maria.
     eins erwartet die Antworten [].
 ```
@@ -383,7 +403,7 @@ Szenario maria_ohne ist:
    neuen Szenarien erscheinen dann in der Liste **Szenario:**.
 4. Wählen Sie `maria` und die Abfrage `eins`, und klicken Sie auf **Abfrage**.
 
-Die Antwort lautet „Maria erwirbt am 2022-03-01 die britische
+Die Antwort lautet „Maria erwirbt zum 2022-03-01 die britische
 Staatsangehörigkeit“. Die Erklärung zeigt, dass diesmal der zweite Teil des `oder`
 greift: Bea ist niedergelassen.
 
@@ -391,8 +411,8 @@ greift: Bea ist niedergelassen.
 
 Statt einer Antwort steht dort **Keine Antworten (falsch)**: Das Programm kann den
 Erwerb nicht ableiten. Die Erklärung zeigt jetzt, woran es scheitert: Rot sind
-unter anderem die Zeilen „Bea besitzt am 2022-03-01 die britische
-Staatsangehörigkeit“ und „Bea ist am 2022-03-01 im Vereinigten Königreich
+unter anderem die Zeilen „Bea besitzt ab einem Zeitpunkt die britische
+Staatsangehörigkeit“ und „Bea ist ab einem Zeitpunkt im Vereinigten Königreich
 niedergelassen“. Der Test
 `eins erwartet die Antworten [].` hält genau dieses Ergebnis fest: Die leeren
 eckigen Klammern bedeuten „keine Antwort“.
@@ -402,10 +422,10 @@ eckigen Klammern bedeuten „keine Antwort“.
 Das Fenster zeigt sechs bestandene Tests: die vier des Beispiels und Ihre zwei.
 
 Um zu sehen, wie ein fehlgeschlagener Test aussieht, ändern Sie im Szenario `maria`
-die erwartete Antwort auf `am 2022-03-02` und führen Sie die Tests erneut aus. Der
+die erwartete Antwort auf `zum 2022-03-02` und führen Sie die Tests erneut aus. Der
 Test von `maria` hat jetzt ein rotes Kreuz; unter **Erwartet** steht „Maria erwirbt
-am 2022-03-02 die britische Staatsangehörigkeit“, unter **Erhalten** „Maria erwirbt
-am 2022-03-01 die britische Staatsangehörigkeit“. Stellen Sie das Datum danach
+zum 2022-03-02 die britische Staatsangehörigkeit“, unter **Erhalten** „Maria erwirbt
+zum 2022-03-01 die britische Staatsangehörigkeit“. Stellen Sie das Datum danach
 wieder richtig.
 
 ---
@@ -442,7 +462,7 @@ nicht der Fall, dass …`; in einem Nebensatz nach `wenn` lautet sie `es nicht d
 Fall ist, dass …`.
 
 Die zweite Regel verlangt, dass *jedes* Kind des Drachen gesund ist. Ein Drache
-ohne Kinder ist deshalb ebenfalls glücklich. Im Szenario `rauchig` mit der Abfrage
+ohne Kinder ist deshalb ebenfalls glücklich. Im Szenario `bob_und_alice` mit der Abfrage
 `gluecklich` sind Bob und Alice glücklich; die Erklärung für Alice zeigt unter
 „für alle Fälle, in denen …“ den einen Fall, ihr Kind Bob, und darunter, warum Bob
 gesund ist.

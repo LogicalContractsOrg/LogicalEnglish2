@@ -2834,7 +2834,8 @@ item_to_instance(KBmodule, Head, WordsAndVars) :-
             HeadCopy =.. [Functor|Args],
             check_types(NTs)
         ->  maplist(maybe_transform_value(KBmodule), WordsAndVars0, WordsAndVars1),
-            maplist(fill_variable_name(NTs), WordsAndVars1, WordsAndVars2a),
+            maplist(slot_article_name(KBmodule, Functor, Args, NTs), WordsAndVars1, WordsAndVars1b),
+            maplist(fill_variable_name(NTs), WordsAndVars1b, WordsAndVars2a),
             genitive_names(Marks, WordsAndVars2a, WordsAndVars2),
             flatten(WordsAndVars2, WordsAndVars)
         ;   builtin_goal_string(Head, Str) -> WordsAndVars = [Str]
@@ -3177,6 +3178,20 @@ check_types([Var-Type|NTs]) :-
     ;   true
     ),
     check_types(NTs).
+
+%   An open place of a template whose article is recorded
+%   (le_grammar:record_slot_articles/2, German) is named with that article:
+%   "ab einem Zeitpunkt", the case of the template, not "ab ein Zeitpunkt".
+slot_article_name(KB, Functor, Args, NTs, V, Name) :-
+    (   var(V), atom(KB), KB \== none,
+        catch(current_predicate(KB:le_slot_article/3), _, fail),
+        nth1(N, Args, A), A == V,
+        KB:le_slot_article(Functor, N, Art),
+        member(V1-Type, NTs), V1 == V, atom(Type), Type \== any,
+        \+ memberchk(Type, [number, date, list])
+    ->  format(atom(Name), "~w ~w", [Art, Type])
+    ;   Name = V
+    ).
 
 fill_variable_name(NTs, V, Name) :-
     var(V),
@@ -3646,6 +3661,7 @@ is_system_predicate(le_genitive_slot/2).
 % The article of each type in the templates (le_grammar:record_type_articles/1),
 % for the gender of the type (type_gender/3).
 is_system_predicate(le_type_article/2).
+is_system_predicate(le_slot_article/3).
 % Include bookkeeping (see fetch_resources/3 and load_prolog_resource/4).
 is_system_predicate(le_included_resource/3).
 is_system_predicate(le_included_scenarios/3).

@@ -109,36 +109,51 @@ Below is the rule about British nationality in Logisches Deutsch:
 Die Zielsprache ist: prolog.
 
 Die Vorlagen sind:
-*eine Person* erwirbt an *einem Datum* die britische Staatsangehörigkeit,
-*eine Person* wurde an *einem Datum* in *einem Ort* geboren,
-*ein Datum* liegt nach dem Inkrafttreten,
+*eine Person* erwirbt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* wurde am *Datum* in *einem Ort* geboren,
+*ein Zeitpunkt* liegt nach dem Inkrafttreten der maßgeblichen Regelung,
 *eine Person* ist die Mutter *einer Person*,
-*eine Person* besitzt an *einem Datum* die britische Staatsangehörigkeit.
+*eine Person* besitzt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* besitzt ab *einem Zeitpunkt* die britische Staatsangehörigkeit.
 
 Die Wissensbasis Staatsangehoerigkeit enthält:
 
-Eine Person erwirbt an einem Datum die britische Staatsangehörigkeit,
-wenn die Person an dem Datum im Vereinigten Königreich geboren wurde
-    und das Datum nach dem Inkrafttreten liegt
+Eine Person erwirbt zu einem Zeitpunkt die britische Staatsangehörigkeit,
+wenn die Person an diesem Zeitpunkt im Vereinigten Königreich geboren wurde
+    und der Zeitpunkt nach dem Inkrafttreten der maßgeblichen Regelung liegt
     und eine andere Person die Mutter der Person ist
-    und die andere Person an dem Datum die britische Staatsangehörigkeit besitzt.
+    und diese andere Person zu diesem Zeitpunkt die britische Staatsangehörigkeit besitzt.
+
+Eine Person besitzt zu einem Zeitpunkt die britische Staatsangehörigkeit,
+wenn die Person ab einem anderen Zeitpunkt die britische Staatsangehörigkeit besitzt
+    und der andere Zeitpunkt nicht nach dem Zeitpunkt liegt.
 
 Szenario alice ist:
     John wurde am 09.10.2021 im Vereinigten Königreich geboren.
-    2021-10-09 liegt nach dem Inkrafttreten.
+    Der 09.10.2021 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
     Alice ist die Mutter von John.
-    Alice besitzt am 09.10.2021 die britische Staatsangehörigkeit.
+    Alice besitzt ab dem 09.10.2021 die britische Staatsangehörigkeit.
 ```
+
+Legal German says `zu einem Zeitpunkt` (at a point in time) where
+English says *on a date*, `ab einem Zeitpunkt` (from a point in time) for the
+start of a status, and `am *Datum*` (on the day) for an event such as a birth. The
+second rule connects `ab` and `zu`: a person who has the nationality from a point
+in time has it at every later point in time.
 
 ### What Logisches Deutsch reads
 
 - **A template is a main clause.** Write each template with its verb in the
-  second position, as in a statement: `*eine Person* wurde an *einem Datum* in
+  second position, as in a statement: `*eine Person* wurde am *Datum* in
   *einem Ort* geboren`. A fact in a scenario has the same order.
+- **A template uses the German present tense.** German has no progressive form:
+  English *is smoking* and *smokes* are both `raucht`. Write the template
+  `*ein Wesen* raucht`. Do not write `ist` with an adjective when you mean a
+  verb: `ist rauchig` means *is smoky*.
 - **Each condition of a rule starts on a new line**, as in every language of
   Logical English. Write `wenn`, `und` or `oder` at the start of the line.
 - **After `wenn`, `falls` and `dass`, the verb is at the end**: `wenn die Person
-  an dem Datum im Vereinigten Königreich geboren wurde`. Logisches Deutsch finds
+  an diesem Zeitpunkt im Vereinigten Königreich geboren wurde`. Logisches Deutsch finds
   the template of such a clause. A verb in two parts is one word there, and
   Logisches Deutsch finds its template too: `wenn die Erklärung dem Empfänger
   zugeht` for the template `*eine Erklärung* geht *einem Empfänger* zu`.
@@ -163,7 +178,9 @@ Szenario alice ist:
 - **The article and the ending of an adjective change with the case.** `eine
   andere Person`, `die andere Person` and `der anderen Person` are the same
   variable, and so are `ein erster Zeitpunkt`, `der erste Zeitpunkt` and `dem
-  ersten Zeitpunkt`. The adjectives with this property are the
+  ersten Zeitpunkt`. `dieser`, `diese`, `diesem` and the other forms of
+  *this* are definite articles too: `diese andere Person` is `die andere
+  Person`. The adjectives with this property are the
   ordinal numbers (`erste`, `zweite`, …) and `andere`, `weitere`, `neue`,
   `vorherige`, `nächste`, `aktuelle`, `letzte`, `gleiche`, `ursprüngliche`,
   `einzige` and `gegebene`.
@@ -178,7 +195,10 @@ Szenario alice ist:
   the same as `an dem`, `in dem`, `zu dem`, `zu der`, `von dem`, `bei dem`, `in
   das` and `an das`. Before a date or a number, the short form is only the
   preposition: `am 2021-10-09` gives the date to the template `an *einem Datum*`.
-  An answer shows the short form again.
+  The same is true before the place of a template: `am *Datum*` is the template
+  `an *einem Datum*`. An answer shows the short form again.
+- **An article before a date** is not part of the date: `Der 09.10.2021 liegt nach
+  …` and `ab dem 09.10.2021` give the date to the template.
 - **Thresholds.** `ist mindestens`, `ist höchstens`, `beträgt mindestens`,
   `beträgt höchstens`, `übersteigt` and `unterschreitet` compare two numbers.
 - **Names.** A name is one word or more, with or without a capital letter:
@@ -210,6 +230,17 @@ sentence that is read incorrectly shows up as a failed test.
 - **A sentence has the order of its template, with only the verb moved.** A
   sentence that starts with another part (`durch die Geburt erwirbt ein
   Kind …`) does not match the template `*ein Kind* erwirbt durch die Geburt …`.
+- **A list of conditions with commas is not read.** In `wenn die Person … geboren
+  wurde,` followed by `der Zeitpunkt … liegt und …`, the condition with the comma
+  is never true, and the editor shows the warning `unread_condition`. Start each
+  condition with `und` or `oder`.
+- **The order of the template is the order of the condition.** `wenn die Mutter
+  der Person eine andere Person ist` does not match the template `*eine Person*
+  ist die Mutter *einer Person*`: write `wenn eine andere Person die Mutter der
+  Person ist`. The editor does not show a warning, but the tests fail.
+- **A variable has no words after it.** In `zum Zeitpunkt der Geburt`, the words
+  `der Geburt` make a new name, and the editor shows the warning
+  `variable_with_more_words`. Write `zu diesem Zeitpunkt`.
 - **Relative clauses, pronouns and plurals are not read**: `eine Person, die …`,
   `wenn sie volljährig ist`, `Anna und Bert sind Menschen`. Write one sentence
   for each fact, and repeat the noun.

@@ -1758,6 +1758,7 @@ template(Dicts) -->
     { process_template(Tokens, FunctorArgs, NamesTypes, WordsAndVars) },
     { record_genitive_slots(Tokens, FunctorArgs) },
     { record_type_articles(Tokens) },
+    { record_slot_articles(Tokens, FunctorArgs) },
     template_additions(Globals, Opposite, OppositeWV, Prep, Unknown, Synonyms, NamesTypes, FunctorArgs, Start, End),
     { warn_template_over_lines(Start, End) },
     { validate_prepositional_template(Prep, FunctorArgs, WordsAndVars, Start, End) },
@@ -2091,6 +2092,28 @@ genitive_slot(Tokens, N) :-
     (   le_i18n:class_member(article, Art) -> true
     ;   le_i18n:class_member(definite_article, Art)
     ).
+
+%!  record_slot_articles(+Tokens, +FunctorArgs) is det.
+%
+%   In a language whose articles change with the case (languages.csv,
+%   `inflection_endings`: German), the article of each place of a template,
+%   as le_slot_article(Functor, N, Article). An answer or an explanation
+%   that names an open place writes it with that article: "Bea besitzt ab
+%   einem Zeitpunkt …" for the template "*eine Person* besitzt ab *einem
+%   Zeitpunkt* …", not "ab ein Zeitpunkt".
+record_slot_articles(Tokens, [F|_]) :-
+    (   le_kbs:current_compiling_module(M), M \== (-),
+        le_i18n:le_active_language(Lang),
+        catch(le_i18n:language_param(Lang, inflection_endings, [_|_]), _, fail)
+    ->  include([T]>>(T = var(_, _) ; T = var(_)), Tokens, Vars),
+        forall(( nth1(N, Vars, Var),
+                 ( Var = var([Art, _|_], _) ; Var = var([Art, _|_]) ),
+                 is_article(Art),
+                 \+ M:le_slot_article(F, N, _) ),
+               assertz(M:le_slot_article(F, N, Art)))
+    ;   true
+    ).
+record_slot_articles(_, []).
 
 %!  record_type_articles(+Tokens) is det.
 %
@@ -2765,6 +2788,15 @@ extract_value_from_parts([P|Parts], Value, VMIn, VMOut, Templates, NoTransform, 
            definite_is_anaphoric(Words, Name, VMIn)
        ), !,
     extract_value_from_parts(Parts, Value, VMIn, VMOut, Templates, NoTransform, AllowVars, Depth).
+%   In a language with `value_contractions` (German), a definite article
+%   before a date is not part of the value: "der 09.10.2021 liegt nach …",
+%   "ab dem 09.10.2021". The date is the value.
+extract_value_from_parts([P, D], Value, VM, VM, _, _, _, _) :-
+    ( P = word(W, _) ; P = word(W) ), atom(W),
+    ( D = date(Value, _) ; D = date(Value) ), !,
+    le_i18n:class_member(definite_article, W),
+    le_i18n:le_active_language(Lang),
+    catch(le_i18n:language_param(Lang, value_contractions, true), _, fail).
 extract_value_from_parts(Parts, Value, VMIn, VMOut, Templates, NoTransform, AllowVars, Depth) :-
     (   Parts = [Part], extract_value(Part, Value, VMIn, VMOut, Templates, AllowVars) -> true
         % A list literal written in a rule body arrives as raw tokens ('[' ...
@@ -4687,6 +4719,11 @@ parse_literal_template(Tokens, Templates, VMIn, VMOut, Literal, Instance, AllowV
     ).
 
 parse_literal_generic(Tokens, Templates, VMIn, VMOut, Literal, Instance, AllowVars) :-
+    %  A sentence that ends with a comma is no "X ist Y": German "wenn das
+    %  Ding verfügbar ist," (a list of conditions with commas) was read as
+    %  "das Ding verfügbar" is ",". Left unread, it is reported
+    %  (le_verifier, unread_condition).
+    \+ ( last(Tokens, Last), tokenizer:comma_token(Last) ),
     (   match_is_a(Tokens, Type, SuperType, VMIn, VMOut, AllowVars) ->
         Literal = is_a(Type, SuperType),
         ( le_i18n:kw_main_words(is_a, IsAWords) -> true ; IsAWords = [is, a] ),
@@ -4695,7 +4732,12 @@ parse_literal_generic(Tokens, Templates, VMIn, VMOut, Literal, Instance, AllowVa
         % Fallback to le_is
         member(dict([le_is, V1, V2], _NTs2, WordsAndVars, _Start2, _End2, _NIW2, _Globals2, _Opposite2, _Prep2, _Unknown2), Templates),
         copy_term(dict([le_is, V1, V2], WordsAndVars), dict([le_is, V1Copy, V2Copy], WordsAndVarsCopy)),
-        match_instance_to_template(Tokens, WordsAndVarsCopy, VMIn, VMOut, Templates, AllowVars, 0) -> Literal = le_is(V1Copy, V2Copy), Instance = WordsAndVarsCopy
+        match_instance_to_template(Tokens, WordsAndVarsCopy, VMIn, VMOut, Templates, AllowVars, 0),
+        %  (nor with a comma at the edge of a value: with the verb moved,
+        %  the same sentence was "Ding … verfügbar" is ", das")
+        \+ ( member(V, [V1Copy, V2Copy]), atom(V),
+              ( sub_atom(V, 0, 1, _, ',') ; sub_atom(V, _, 1, 0, ',') ) )
+        -> Literal = le_is(V1Copy, V2Copy), Instance = WordsAndVarsCopy
     ).
 
 

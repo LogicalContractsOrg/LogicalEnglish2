@@ -4,25 +4,35 @@
 Die Zielsprache ist: prolog.
 
 Die Vorlagen sind:
-*eine Person* erwirbt an *einem Datum* die britische Staatsangehörigkeit,
-*eine Person* wurde an *einem Datum* in *einem Ort* geboren,
-*ein Datum* liegt nach dem Inkrafttreten,
+*eine Person* erwirbt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* wurde am *Datum* in *einem Ort* geboren,
+*ein Zeitpunkt* liegt nach dem Inkrafttreten der maßgeblichen Regelung,
 *eine Person* ist die Mutter *einer Person*,
 *eine Person* ist der Vater *einer Person*,
-*eine Person* besitzt an *einem Datum* die britische Staatsangehörigkeit,
-*eine Person* ist an *einem Datum* im Vereinigten Königreich niedergelassen,
+*eine Person* besitzt zu *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* besitzt ab *einem Zeitpunkt* die britische Staatsangehörigkeit,
+*eine Person* ist zu *einem Zeitpunkt* im Vereinigten Königreich niedergelassen,
+*eine Person* ist ab *einem Zeitpunkt* im Vereinigten Königreich niedergelassen,
 *eine Person* erklärt, dass *ein Satz*,
 *eine Person* ist zur Feststellung der Vaterschaft befugt.
 
 Die Wissensbasis Staatsangehoerigkeit enthält:
 
-Eine Person erwirbt an einem Datum die britische Staatsangehörigkeit,
-wenn die Person an dem Datum im Vereinigten Königreich geboren wurde
-    und das Datum nach dem Inkrafttreten liegt
+Eine Person erwirbt zu einem Zeitpunkt die britische Staatsangehörigkeit,
+wenn die Person an diesem Zeitpunkt im Vereinigten Königreich geboren wurde
+    und der Zeitpunkt nach dem Inkrafttreten der maßgeblichen Regelung liegt
     und eine andere Person die Mutter der Person ist
         oder die andere Person der Vater der Person ist
-    und die andere Person an dem Datum die britische Staatsangehörigkeit besitzt
-        oder die andere Person an dem Datum im Vereinigten Königreich niedergelassen ist.
+    und diese andere Person zu diesem Zeitpunkt die britische Staatsangehörigkeit besitzt
+        oder diese andere Person zu diesem Zeitpunkt im Vereinigten Königreich niedergelassen ist.
+
+Eine Person besitzt zu einem Zeitpunkt die britische Staatsangehörigkeit,
+wenn die Person ab einem anderen Zeitpunkt die britische Staatsangehörigkeit besitzt
+    und der andere Zeitpunkt nicht nach dem Zeitpunkt liegt.
+
+Eine Person ist zu einem Zeitpunkt im Vereinigten Königreich niedergelassen,
+wenn die Person ab einem anderen Zeitpunkt im Vereinigten Königreich niedergelassen ist
+    und der andere Zeitpunkt nicht nach dem Zeitpunkt liegt.
 
 Eine Person ist der Vater einer anderen Person,
 wenn eine dritte Person erklärt,
@@ -34,33 +44,33 @@ Eine Person X ist der Vater einer Person Y,
 
 Szenario alice ist:
     John wurde am 09.10.2021 im Vereinigten Königreich geboren.
-    2021-10-09 liegt nach dem Inkrafttreten.
+    Der 09.10.2021 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
     Alice ist die Mutter von John.
-    Alice besitzt am 09.10.2021 die britische Staatsangehörigkeit.
-    eins erwartet die Antworten ["John erwirbt am 2021-10-09 die britische Staatsangehörigkeit"].
+    Alice besitzt ab dem 09.10.2021 die britische Staatsangehörigkeit.
+    eins erwartet die Antworten ["John erwirbt zum 2021-10-09 die britische Staatsangehörigkeit"].
 
 Szenario harry ist:
     John wurde am 09.10.2021 im Vereinigten Königreich geboren.
-    2021-10-09 liegt nach dem Inkrafttreten.
+    Der 09.10.2021 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
     Harry ist der Vater von John.
-    Harry ist am 09.10.2021 im Vereinigten Königreich niedergelassen.
-    eins erwartet die Antworten ["John erwirbt am 2021-10-09 die britische Staatsangehörigkeit"].
+    Harry ist ab dem 09.10.2021 im Vereinigten Königreich niedergelassen.
+    eins erwartet die Antworten ["John erwirbt zum 2021-10-09 die britische Staatsangehörigkeit"].
 
 Szenario harry_erklaert ist:
     John wurde am 09.10.2021 im Vereinigten Königreich geboren.
-    2021-10-09 liegt nach dem Inkrafttreten.
+    Der 09.10.2021 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
     Harry erklärt, dass Harry der Vater von John ist.
-    Harry ist am 09.10.2021 im Vereinigten Königreich niedergelassen.
-    eins erwartet die Antworten ["John erwirbt am 2021-10-09 die britische Staatsangehörigkeit"].
+    Harry ist ab dem 09.10.2021 im Vereinigten Königreich niedergelassen.
+    eins erwartet die Antworten ["John erwirbt zum 2021-10-09 die britische Staatsangehörigkeit"].
 
 Szenario alice_harry ist:
     John wurde am 09.10.2021 im Vereinigten Königreich geboren.
-    2021-10-09 liegt nach dem Inkrafttreten.
+    Der 09.10.2021 liegt nach dem Inkrafttreten der maßgeblichen Regelung.
     Alice ist die Mutter von John.
     Alice erklärt, dass Harry der Vater von John ist.
     Alice ist zur Feststellung der Vaterschaft befugt.
-    Harry ist am 09.10.2021 im Vereinigten Königreich niedergelassen.
-    eins erwartet die Antworten ["John erwirbt am 2021-10-09 die britische Staatsangehörigkeit"].
+    Harry ist ab dem 09.10.2021 im Vereinigten Königreich niedergelassen.
+    eins erwartet die Antworten ["John erwirbt zum 2021-10-09 die britische Staatsangehörigkeit"].
 
 Abfrage eins ist:
-    welche Person erwirbt an welchem Datum die britische Staatsangehörigkeit.
+    welche Person erwirbt zu welchem Zeitpunkt die britische Staatsangehörigkeit.

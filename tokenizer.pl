@@ -283,10 +283,22 @@ elide_word(word(W, loc(S, E)), Ts, Els, Cons0, Out) :-
         %  "am 2021-10-09" is "an 2021-10-09", so that the value of the
         %  template "an *einem Datum*" is the date, not "dem 2021-10-09".
         %  (languages.csv, `value_contractions`)
-        ( ValueShort == true, Ts = [Next|_], number_or_date_token(Next) -> Rest = [] ; Rest = Rest0 ),
-        findall(word(X, loc(M, E)), member(X, Rest), RTs),
-        append([word(F, loc(S, M))|RTs], Out1, Out),
-        elide(Ts, Els, Cons0, Out1)
+        %  Before the place of a template, the article goes into the
+        %  place: "am *Datum*" is "an *dem Datum*", the template "an *einem
+        %  Datum*" whose place an answer writes "an dem Datum" or "am …".
+        (   ValueShort == true, Rest0 = [_|_],
+            Ts = [Star|Ts1], Star = punctuation(*, loc(_, SE))
+        ->  findall(word(X, loc(SE, SE)), member(X, Rest0), ATs),
+            append([word(F, loc(S, M)), Star|ATs], Out1, Out),
+            elide(Ts1, Els, Cons0, Out1)
+        ;   (   ValueShort == true, Ts = [Next|_], number_or_date_token(Next)
+            ->  Rest = []
+            ;   Rest = Rest0
+            ),
+            findall(word(X, loc(M, E)), member(X, Rest), RTs),
+            append([word(F, loc(S, M))|RTs], Out1, Out),
+            elide(Ts, Els, Cons0, Out1)
+        )
     ;   append(PCs, [39|RCs], Cs), PCs \== [],
         atom_codes(P0, PCs), downcase_atom(P0, P), memberchk(P-Full0, Els)
     ->  same_case(P0, Full0, Full), length(PCs, PL), M is S + PL + 1,

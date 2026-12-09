@@ -109,6 +109,8 @@ modelling_warning("unnamed_conclusion_variable").
 %   query, `uk exemption check` in the rules): no rule answers the query.
 modelling_warning("article_variant_constant").
 modelling_warning("negation_in_name").
+modelling_warning("unread_condition").
+modelling_warning("variable_with_more_words").
 modelling_warning("name_like_number").
 modelling_warning("comparison_of_names").
 modelling_warning("near_variable_name").
