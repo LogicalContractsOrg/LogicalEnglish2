@@ -1,15 +1,19 @@
 ---
 # Written by Logical English (migration/regelrecht/rr_export.pl).
-$schema: https://raw.githubusercontent.com/MinBZK/regelrecht/refs/tags/schema-v0.5.7/schema/v0.5.7/schema.json
-$id: le_erfgrens
+$schema: https://raw.githubusercontent.com/MinBZK/regelrecht/refs/tags/schema-v0.8.26/schema/v0.8.26/schema.json
+$id: burgerlijk_wetboek_boek_5
 regulatory_layer: WET
 publication_date: '2024-01-01'
 valid_from: '2024-01-01'
+name: 'Burgerlijk Wetboek Boek 5'
+bwb_id: 'BWBR0005288'
+url: 'https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42'
 
 articles:
   - number: '1'
+    url: 'https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42'
     text: |
-      (The program's text goes here: see README, State.)
+      (The rules of the program that cite no document.)
     machine_readable:
       execution:
         parameters:
@@ -67,156 +71,95 @@ articles:
         actions:
           - output: municipal_distance
             value:
-              operation: IF
-              cases:
-                - when:
-                    operation: AND
-                    conditions:
-                      -
-                        operation: EQUALS
-                        subject: $municipality
-                        value: 'gm0363'
-                      -
-                        operation: EQUALS
-                        subject: $type
-                        value: 'boom'
-                      -
-                        operation: NOT
-                        value:
-                          operation: EQUALS
-                          subject: $postcode
-                          value: null
-                      -
-                        operation: GREATER_THAN_OR_EQUAL
-                        subject: $postcode
-                        value: 1011
-                      -
-                        operation: LESS_THAN_OR_EQUAL
-                        subject: $postcode
-                        value: 1018
-                  then: 100
-                - when:
-                    operation: AND
-                    conditions:
-                      -
-                        operation: EQUALS
-                        subject: $municipality
-                        value: 'gm0363'
-                      -
-                        operation: EQUALS
-                        subject: $type
-                        value: 'heg_of_heester'
-                  then: 50
-              default: null
+             operation: IF
+             cases:
+              - when:
+                 operation: AND
+                 conditions:
+                  - {operation: EQUALS, subject: $municipality, value: 'gm0363'}
+                  - {operation: EQUALS, subject: $type, value: 'boom'}
+                  - {operation: NOT, value: {operation: EQUALS, subject: $postcode, value: null}}
+                  - {operation: GREATER_THAN_OR_EQUAL, subject: $postcode, value: 1011}
+                  - {operation: LESS_THAN_OR_EQUAL, subject: $postcode, value: 1018}
+                then: 100
+              - when:
+                 operation: AND
+                 conditions:
+                  - {operation: EQUALS, subject: $municipality, value: 'gm0363'}
+                  - {operation: EQUALS, subject: $type, value: 'heg_of_heester'}
+                then: 50
+             default: null
           - output: minimum_distance_in_centimetres
             value:
-              operation: IF
-              cases:
-                - when:
-                    operation: NOT
-                    value:
-                      operation: EQUALS
-                      subject: $municipal_distance
-                      value: null
-                  then: $municipal_distance
-                - when:
-                    operation: AND
-                    conditions:
-                      -
-                        operation: EQUALS
-                        subject: $type
-                        value: 'boom'
-                      -
-                        operation: EQUALS
-                        subject: $municipal_distance
-                        value: null
-                  then: 200
-                - when:
-                    operation: AND
-                    conditions:
-                      -
-                        operation: EQUALS
-                        subject: $type
-                        value: 'heg_of_heester'
-                      -
-                        operation: EQUALS
-                        subject: $municipal_distance
-                        value: null
-                  then: 50
-              default: null
+             operation: IF
+             cases:
+              - when:
+                 {operation: NOT, value: {operation: EQUALS, subject: $municipal_distance, value: null}}
+                then: $municipal_distance
+              - when:
+                 operation: AND
+                 conditions:
+                  - {operation: EQUALS, subject: $type, value: 'boom'}
+                  - {operation: EQUALS, subject: $municipal_distance, value: null}
+                then: 200
+              - when:
+                 operation: AND
+                 conditions:
+                  - {operation: EQUALS, subject: $type, value: 'heg_of_heester'}
+                  - {operation: EQUALS, subject: $municipal_distance, value: null}
+                then: 50
+             default: null
           - output: minimum_distance_in_metres
             value:
-              operation: IF
-              cases:
-                - when:
-                    operation: NOT
-                    value:
-                      operation: EQUALS
-                      subject: $minimum_distance_in_centimetres
-                      value: null
-                  then:
-                    operation: DIVIDE
-                    values:
-                      - $minimum_distance_in_centimetres
-                      - 100
-              default: null
+             operation: IF
+             cases:
+              - when:
+                 {operation: NOT, value: {operation: EQUALS, subject: $minimum_distance_in_centimetres, value: null}}
+                then:
+                 operation: DIVIDE
+                 values:
+                  - $minimum_distance_in_centimetres
+                  - 100
+             default: null
           - output: permission
             value:
-              operation: IF
-              cases:
-                - when:
-                    operation: EQUALS
-                    subject: $consent
-                    value: true
-                  then: true
-                - when:
-                    operation: EQUALS
-                    subject: $openness
-                    value: true
-                  then: true
-                - when:
-                    operation: EQUALS
-                    subject: $consent
-                    value: null
-                  then: null
-                - when:
-                    operation: EQUALS
-                    subject: $openness
-                    value: null
-                  then: null
-              default: false
+             operation: IF
+             cases:
+              - when:
+                 {operation: EQUALS, subject: $consent, value: true}
+                then: true
+              - when:
+                 {operation: EQUALS, subject: $openness, value: true}
+                then: true
+              - when:
+                 {operation: EQUALS, subject: $consent, value: null}
+                then: null
+              - when:
+                 {operation: EQUALS, subject: $openness, value: null}
+                then: null
+             default: false
           - output: objection_right
             value:
-              operation: IF
-              cases:
-                - when:
-                    operation: EQUALS
-                    subject: $height_above_the_wall
-                    value: null
-                  then: null
-                - when:
-                    operation: EQUALS
-                    subject: $height_above_the_wall
-                    value: false
-                  then: false
-              default: true
+             operation: IF
+             cases:
+              - when:
+                 {operation: EQUALS, subject: $height_above_the_wall, value: null}
+                then: null
+              - when:
+                 {operation: EQUALS, subject: $height_above_the_wall, value: false}
+                then: false
+             default: true
           - output: compensability
             value:
-              operation: IF
-              cases:
-                - when:
-                    operation: EQUALS
-                    subject: $summons_date
-                    value: null
-                  then: null
-                - when:
-                    operation: EQUALS
-                    subject: $damage_date
-                    value: null
-                  then: null
-                - when:
-                    operation: GREATER_THAN
-                    subject: $damage_date
-                    value: $summons_date
-                  then: true
-              default: false
+             operation: IF
+             cases:
+              - when:
+                 {operation: EQUALS, subject: $summons_date, value: null}
+                then: null
+              - when:
+                 {operation: EQUALS, subject: $damage_date, value: null}
+                then: null
+              - when:
+                 {operation: GREATER_THAN, subject: $damage_date, value: $summons_date}
+                then: true
+             default: false

@@ -13,6 +13,7 @@
 
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
+:- use_module(library(process)).
 :- use_module('../le2_paths', []).
 :- use_module(le2(le_kbs)).
 :- use_module(corpus).
@@ -239,5 +240,25 @@ test(a_partner_is_not_the_applicant) :-
     Results = [_|_], forall(member(X, Results), X = pass(_, _)),
     forall(( directory_member(D, Le, [extensions([le])]), read_file_to_string(Le, LT, []) ),
            \+ sub_string(LT, _, _, _, "the partner bsn is the text")).
+
+%   What the way back writes is accepted by RegelRecht's schema (guru
+%   review, recommendation 6): the excise twin and the step-0 twin, exported,
+%   validate against schema/latest with jsonschema (validate_schema.py).
+have_schema :- corpus_dir(R), atom_concat(R, '/schema/latest/schema.json', S), exists_file(S),
+    catch(( process_create(path(python3), ['-c', 'import jsonschema, yaml'], [process(P)]), process_wait(P, exit(0)) ), _, fail).
+
+test(exports_validate_against_the_schema, [condition(have_schema)]) :-
+    corpus_dir(R), atom_concat(R, '/schema/latest/schema.json', Schema),
+    le2_paths:twins_dir(regelrecht, D),
+    tmp_file(rrs, Tmp), make_directory(Tmp),
+    forall(member(T-B, ['wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le'-acc, 'burgerlijk_wetboek_boek_5/erfgrens_2024-01-01.le'-erf]),
+           ( atomic_list_concat([D, '/', T], F), atomic_list_concat([Tmp, '/', B], Out),
+             export_file(F, le_program, Out) )),
+    atomic_list_concat([Tmp, '/acc.yaml'], Y1), atomic_list_concat([Tmp, '/erf.yaml'], Y2),
+    module_property(test_regelrecht, file(TF)), file_directory_name(TF, Here),
+    atomic_list_concat([Here, '/validate_schema.py'], V),
+    process_create(path(python3), [V, Schema, Y1, Y2], [stdout(pipe(Out1)), process(P)]),
+    read_string(Out1, _, Report), close(Out1), process_wait(P, Status),
+    (   Status == exit(0) -> true ; format(user_error, "~s", [Report]), fail ).
 
 :- end_tests(regelrecht).

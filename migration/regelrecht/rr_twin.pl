@@ -1107,7 +1107,8 @@ build_once(F, Id, Module, Cases, LE, report(LE, Issues, Counts, Fid)) :-
     Run = _{engine: "RegelRecht (BDD runner)", cases: RCs},
     format(atom(Base), "~w_~w", [Slug, VF]),
     source_line(F, SrcLine),
-    format(string(Header), "~w — a twin of the RegelRecht law ~w (valid from ~w; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.~n~w~nTranslated by LE2 migration/regelrecht.", [Slug, LawId, VF, SrcLine]),
+    law_meta_line(F, LawId, MetaLine),
+    format(string(Header), "~w — a twin of the RegelRecht law ~w (valid from ~w; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.~n~w~n~w~nTranslated by LE2 migration/regelrecht.", [Slug, LawId, VF, SrcLine, MetaLine]),
     with_upload([Id-ModFile], [],
                 ( ( nb_current(rr_pending, PO) -> true ; PO = [] ),
                   module_migration(Id, [oracle_runs(Run), header(Header), language(en), subject(none), judgment_subject('the case'), pending_outputs(PO)], M0),
@@ -1135,6 +1136,24 @@ with_untranslatables(F, migration(Meta, IR, L0, T), migration(Meta, IR, L, T)) :
     append(L0, Us, L).
 
 norm_space(S0, S) :- format(string(S1), "~w", [S0]), split_string(S1, " \n\t", " \n\t", Ws0), exclude(==(""), Ws0, Ws), atomic_list_concat(Ws, ' ', A), atom_string(A, S).
+
+%   law_meta_line(+File, +LawId, -Line): `RegelRecht law: {...}`, the
+%   law's own `$id`, dates, layer, BWB id, url and name, and the original
+%   file under sources/, as JSON on one line of the twin's header. The
+%   exporter (rr_export:export_file/3) writes them back (guru review,
+%   recommendation 6).
+law_meta_line(F, LawId, Line) :-
+    catch(yaml_read(F, Y), _, Y = _{}),
+    findall(K-V, ( member(K, ['$id', regulatory_layer, publication_date, valid_from, name, bwb_id, url, gemeente_code, officiele_titel]),
+                   get_dict(K, Y, V0), V0 \== null, format(string(V), "~w", [V0]) ), Ps0),
+    law_valid_from(F, Y, VF),
+    ( memberchk(valid_from-_, Ps0) -> Ps1 = Ps0 ; append(Ps0, [valid_from-VF], Ps1) ),
+    ( nb_current(rr_until, U), U \== none -> append(Ps1, [valid_to-U], Ps2) ; Ps2 = Ps1 ),
+    file_base_name(F, B), format(string(Src), "sources/~w/~w", [LawId, B]),
+    append(Ps2, [source-Src], Ps),
+    dict_pairs(D, _, Ps),
+    with_output_to(string(J), json_write_dict(current_output, D, [width(0)])),
+    format(string(Line), "RegelRecht law: ~w", [J]).
 
 %   source_line(+File, -Line): which corpus and commit the law came from,
 %   its path there and the sha256 of its text (a demo law is a demo

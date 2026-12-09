@@ -51,6 +51,7 @@
 :- use_module(library(apply)).
 :- use_module(library(readutil)).
 :- use_module(library(json)).
+:- use_module(library(yaml)).
 :- use_module('../le2_paths', []).
 :- use_module(le2(le_writer), []).
 :- use_module(le2(le_kbs), []).
@@ -58,15 +59,53 @@
 %!  export_file(+LeFile, +LawId, +OutBase) is det.
 %   Writes OutBase.yaml and OutBase.feature.
 export_file(LeFile, LawId, OutBase) :-
+    export_file(LeFile, LawId, OutBase, []).
+
+%!  export_file(+LeFile, +LawId, +OutBase, +Options) is det.
+%   Options: law_meta(Dict), the law's `$id`, `valid_from`, `valid_to`,
+%   `publication_date`, `regulatory_layer`, `bwb_id`, `url`, `name` and
+%   `source` (its original law file, relative to the program); by default
+%   the `% RegelRecht law: {...}` line of a twin's header (rr_twin.pl).
+%   Without them, the law has `$id` LawId and no url (which RegelRecht's
+%   schema asks for).
+export_file(LeFile, LawId, OutBase, Options) :-
     read_file_to_string(LeFile, Text, []),
+    (   memberchk(law_meta(M0), Options) -> true
+    ;   header_meta(Text, M0) -> true
+    ;   M0 = _{}
+    ),
+    file_directory_name(LeFile, Dir),
+    set_law_meta(M0, Dir),
     le_kbs:load_text(Text, LeFile, KB),            % (its includes are relative to it)
-    export_regelrecht(KB, LawId, Yaml, Feature),
+    call_cleanup(export_regelrecht(KB, LawId, Yaml, Feature), retractall(meta_(_, _))),
     atom_concat(OutBase, '.yaml', Y), atom_concat(OutBase, '.feature', F),
     setup_call_cleanup(open(Y, write, S1, [encoding(utf8)]), write(S1, Yaml), close(S1)),
     setup_call_cleanup(open(F, write, S2, [encoding(utf8)]), write(S2, Feature), close(S2)).
 
-export_regelrecht(KB, LawId, Yaml, Feature) :-
-    le_writer:kb_to_ir(KB, program(Header, Items)),
+%   header_meta(+Text, -Meta): the JSON of the `% RegelRecht law: ` line.
+header_meta(Text, M) :-
+    sub_string(Text, B, _, _, "% RegelRecht law: "), B1 is B + 18,
+    sub_string(Text, B1, _, 0, Rest), ( sub_string(Rest, E, _, _, "\n") -> true ; string_length(Rest, E) ),
+    sub_string(Rest, 0, E, _, J), catch(atom_json_dict(J, M, []), _, fail), !.
+
+:- dynamic meta_/2, src_article_/3.
+set_law_meta(M, Dir) :-
+    retractall(meta_(_, _)), retractall(src_article_(_, _, _)),
+    forall(get_dict(K, M, V), assertz(meta_(K, V))),
+    (   get_dict(source, M, S), atomic_list_concat([Dir, '/', S], SF), exists_file(SF),
+        catch(yaml_read(SF, Y), _, fail), get_dict(articles, Y, As), is_list(As)
+    ->  forall(( member(A, As), is_dict(A), get_dict(number, A, N0) ),
+               ( format(atom(N), "~w", [N0]),
+                 ( get_dict(text, A, T0) -> format(string(T), "~w", [T0]) ; T = "" ),
+                 ( get_dict(url, A, U0) -> format(string(U), "~w", [U0]) ; U = none ),
+                 assertz(src_article_(N, T, U)) ))
+    ;   true
+    ).
+
+export_regelrecht(KB, LawId0, Yaml, Feature) :-
+    ( meta_('$id', MId) -> atom_string(LawId, MId) ; LawId = LawId0 ),     % (the law's own $id, when the twin says it)
+    le_writer:kb_to_ir(KB, program(Header, Items0)),
+    strip_version_guards(Items0, Items),
     findall(F-T, member(template(F, T, _), Items), Templates),
     retractall(tmpl_(_, _)), forall(member(F-T, Templates), assertz(tmpl_(F, T))),
     retractall(lang_(_)), ( memberchk(language(L0), Header) -> assertz(lang_(L0)) ; assertz(lang_(en)) ),
@@ -326,7 +365,9 @@ two_place(F, Templates) :- member(F-T, Templates), split_string(T, "*", "", Part
 %   rr_name(+Functor, -Name): the_minimum_distance_in_centimetres_of_is -> minimum_distance_in_centimetres
 rr_name(F, N) :-
     atom_string(F, S0),
-    (   string_concat("the_", S1, S0) -> true
+    (   string_concat("the_rule_", S10, S0), string_concat(S11, "_holds", S10)   % a twin's yes-or-no: its output's name
+    ->  S1 = S11
+    ;   string_concat("the_", S1, S0) -> true
     ;   string_concat("is_", S1, S0) -> true
     ;   S1 = S0
     ),
@@ -673,7 +714,7 @@ conjuncts(A, [A]).
 
 % cond(+Subj, +Val, +Goal, +S0, -S): S = s(Conds, Bindings(Var-Expr), Then)
 cond(Subj, Val, G, s(Cs, Bs, T), s(Cs1, Bs1, T1)) :-
-    (   G = is_a(_, _)                                   % a type: no condition
+    (   ( G = is_a(_, _) ; G == true )                   % a type, or a version guard taken out: no condition
     ->  Cs1 = Cs, Bs1 = Bs, T1 = T
     ;   compound(G), functor(G, F, _), kind_(F, dtable)   % a decision table: an IF over its rows
     ->  G =.. [F|Args], append(Ins, [Out], Args),
@@ -967,7 +1008,7 @@ branch_cond(Subj, Val, Bs, D, W) :-
 
 cmp_op(le_gt, 'GREATER_THAN'). cmp_op(le_lt, 'LESS_THAN').
 cmp_op(le_ge, 'GREATER_THAN_OR_EQUAL'). cmp_op(le_le, 'LESS_THAN_OR_EQUAL').
-cmp_op(le_eq, 'EQUALS'). cmp_op(le_equal_to, 'EQUALS'). cmp_op(>, 'GREATER_THAN'). cmp_op(<, 'LESS_THAN').
+cmp_op(le_eq, 'EQUALS'). cmp_op(le_equal_to, 'EQUALS'). cmp_op(le_not_equal_to, 'NOT_EQUALS'). cmp_op(le_neq, 'NOT_EQUALS'). cmp_op(>, 'GREATER_THAN'). cmp_op(<, 'LESS_THAN').
 cmp_op(>=, 'GREATER_THAN_OR_EQUAL'). cmp_op(=<, 'LESS_THAN_OR_EQUAL').
 
 expr(X, Bs, E) :- var(X), !, ( member(Y-E, Bs), Y == X -> true ; E = unbound ).
@@ -1004,8 +1045,16 @@ sentence_t(F, Templates) :- template_kind(F, Templates, sentence).
 %   definitions it reads. Each action cites its document (`legal_basis`).
 write_law(LawId, Defs, Params, Outputs, Actions) :-
     format("---~n# Written by Logical English (migration/regelrecht/rr_export.pl).~n"),
-    format("$schema: https://raw.githubusercontent.com/MinBZK/regelrecht/refs/tags/schema-v0.5.7/schema/v0.5.7/schema.json~n"),
-    format("$id: ~w~nregulatory_layer: WET~npublication_date: '1900-01-01'~nvalid_from: '1900-01-01'~n~narticles:~n", [LawId]),
+    format("$schema: https://raw.githubusercontent.com/MinBZK/regelrecht/refs/tags/schema-v0.8.26/schema/v0.8.26/schema.json~n"),
+    ( meta_('$id', Id) -> true ; Id = LawId ),
+    ( meta_(regulatory_layer, RL) -> true ; RL = 'WET' ),
+    ( meta_(valid_from, VF) -> true ; VF = '1900-01-01' ),
+    ( meta_(publication_date, PD) -> true ; PD = VF ),
+    format("$id: ~w~nregulatory_layer: ~w~npublication_date: '~w'~nvalid_from: '~w'~n", [Id, RL, PD, VF]),
+    ( meta_(valid_to, VT) -> format("valid_to: '~w'~n", [VT]) ; true ),
+    forall(( member(K, [name, bwb_id, url, gemeente_code, officiele_titel]), meta_(K, V) ),
+           ( format("~w: ", [K]), scalar(V), nl )),
+    format("~narticles:~n"),
     findall(N-T, ( member(F, Outputs), rr_name(F, N), member(action(N, if(Cs0, D)), Actions),
                    append(Cs0, [x-D], Cs),
                    (   tmpl_(F, Tx), sub_string(Tx, _, _, 0, "date*") -> T = date
@@ -1024,6 +1073,86 @@ write_law(LawId, Defs, Params, Outputs, Actions) :-
     forall(nth1(I, Arts, A),
            write_article(I, A, NAs, OutTypes, Defs, Params, Actions)).
 
+%   article_number(+Art, -Number): `<this law>, article N` is article N
+%   (the twin's citation of its own law); another citation is kept whole.
+article_number(A, N) :-
+    format(string(S), "~w", [A]),
+    (   sub_string(S, B, _, After, ", article "), sub_string(S, 0, B, _, Law),
+        ( meta_('$id', Id), atom_string(Id, Law) ; meta_(name, Nm), atom_string(Nm, Law) ; \+ meta_('$id', _) ),
+        B1 is B + 10, sub_string(S, B1, After, 0, N0)
+    ->  atom_string(N, N0)
+    ;   N = A
+    ).
+
+%   article_url(+Art, +Number, -Url): where the article's text is: the
+%   program's `the text of D is at "http..."`, the law file's article,
+%   or the law's url.
+article_url(A, Num, U) :-
+    (   art_law_(A, Doc, _), atom_string(DA, Doc), doc_file_(DA, F), sub_atom(F, 0, _, _, http) -> U = F
+    ;   doc_file_(A, F), sub_atom(F, 0, _, _, http) -> U = F
+    ;   src_article_(Num, _, U0), U0 \== none -> U = U0
+    ;   meta_(url, U)
+    ), !.
+
+%   strip_version_guards(+Items0, -Items): the version's dates are the
+%   law's valid_from (and valid_to), not conditions: a twin's rule guarded
+%   by `the calculation date is a date D and <valid_from> <= D` (and
+%   `D <= <valid_to>`) loses the guard; the calculation date goes too when
+%   nothing else reads it.
+strip_version_guards(Items0, Items) :-
+    (   meta_(valid_from, VF0) -> date_of(VF0, VF) ; VF = none ),
+    (   meta_(valid_to, VT0) -> date_of(VT0, VT) ; VT = none ),
+    (   VF == none, VT == none -> Items = Items0
+    ;   maplist(strip_rule(VF, VT), Items0, Items)
+    ).
+
+date_of(S, date(Y, M, D)) :- split_string(S, "-", "", [Y0, M0, D0]), maplist(number_string, [Y, M, D], [Y0, M0, D0]).
+
+strip_rule(VF, VT, rule(H, B0, O), rule(H, B, O)) :- !,
+    cd_vars(B0, [], Ds),                              % (not findall/3: it would copy the variables)
+    strip_goal(VF, VT, Ds, B0, B1),
+    (   Ds = [D], occurrences_of_var(D, B1, 1), occurrences_of_var(D, H, 0)
+    ->  strip_cd(D, B1, B2)
+    ;   B2 = B1
+    ),
+    simplify_true(B2, B).
+strip_rule(_, _, I, I).
+
+cd_vars(G, Ds0, Ds) :-
+    (   var(G) -> Ds = Ds0
+    ;   G = the_calculation_date_is(D), var(D) -> Ds = [D|Ds0]
+    ;   compound(G) -> G =.. [_|As], foldl(cd_vars, As, Ds0, Ds)
+    ;   Ds = Ds0
+    ).
+
+strip_goal(VF, VT, Ds, G0, G) :-
+    (   var(G0) -> G = G0
+    ;   G0 = le_at(X, _, _), guard(VF, VT, Ds, X) -> G = true
+    ;   guard(VF, VT, Ds, G0) -> G = true
+    ;   compound(G0), G0 = and(A0, B0) -> strip_goal(VF, VT, Ds, A0, A), strip_goal(VF, VT, Ds, B0, B), G = and(A, B)
+    ;   G0 = le_at(X0, P1, P2), X0 = and(_, _) -> strip_goal(VF, VT, Ds, X0, X), G = le_at(X, P1, P2)
+    ;   G = G0
+    ).
+
+guard(VF, _, Ds, le_le(Dt, D)) :- VF \== none, Dt == VF, var(D), member(D1, Ds), D1 == D, !.
+guard(_, VT, Ds, le_le(D, Dt)) :- VT \== none, Dt == VT, var(D), member(D1, Ds), D1 == D, !.
+
+strip_cd(D, G0, G) :-
+    (   var(G0) -> G = G0
+    ;   ( G0 = le_at(the_calculation_date_is(X), _, _) ; G0 = the_calculation_date_is(X) ), X == D -> G = true
+    ;   G0 = and(A0, B0) -> strip_cd(D, A0, A), strip_cd(D, B0, B), G = and(A, B)
+    ;   G0 = le_at(X0, P1, P2), X0 = and(_, _) -> strip_cd(D, X0, X), G = le_at(X, P1, P2)
+    ;   G = G0
+    ).
+
+simplify_true(G0, G) :-
+    (   var(G0) -> G = G0
+    ;   G0 = and(A0, B0) -> simplify_true(A0, A), simplify_true(B0, B),
+        ( A == true -> G = B ; B == true -> G = A ; G = and(A, B) )
+    ;   G0 = le_at(X0, P1, P2), X0 = and(_, _) -> simplify_true(X0, X), ( X == true -> G = true ; G = le_at(X, P1, P2) )
+    ;   G = G0
+    ).
+
 action_article(N, A) :-
     (   aux_of_(N, Of) -> action_article(Of, A)
     ;   out_doc_(N, A) -> true
@@ -1037,9 +1166,13 @@ write_article(I, A, NAs, OutTypes, Defs, Params, Actions) :-
     findall(param(N, T), ( member(param(N, T), Params), once(( memberchk(N, Rs) ; I == 1 )) ), Ps),
     findall(N-V, ( member(N-V, Defs), memberchk(N, Rs) ), Ds),
     findall(N-T, ( member(N, Rs), \+ memberchk(N, Ns), member(N-T, OutTypes) ), Ins),
-    format("  - number: "), scalar(A), nl,
+    article_number(A, Num),
+    format("  - number: "), scalar(Num), nl,
+    (   article_url(A, Num, Url) -> format("    url: "), scalar(Url), nl ; true ),
     format("    text: |~n"),
-    (   \+ art_law_(A, _, _)                    % outputs whose rules cite no document
+    (   src_article_(Num, ST, _), ST \== ""          % the article's own text, from the law file the twin came from
+    ->  split_string(ST, "\n", "", SLs), forall(member(SL, SLs), format("      ~w~n", [SL]))
+    ;   \+ art_law_(A, _, _)                    % outputs whose rules cite no document
     ->  format("      (The rules of the program that cite no document.)~n")
     ;   art_law_(A, Doc, Loc),
         (   Loc == none -> format("      ~w~n", [Doc]) ; format("      ~w, ~w~n", [Doc, Loc]) ),
