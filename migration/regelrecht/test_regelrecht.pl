@@ -261,4 +261,22 @@ test(exports_validate_against_the_schema, [condition(have_schema)]) :-
     read_string(Out1, _, Report), close(Out1), process_wait(P, Status),
     (   Status == exit(0) -> true ; format(user_error, "~s", [Report]), fail ).
 
+%   Unknown is not no (guru review, recommendation 3, finding 3): a Dutch
+%   voter of 35 living in Aruba, ingezetenschapsduur and public service not
+%   given. RegelRecht: heeft_stemrecht is unknown. The twin answers neither
+%   the exception nor its "no", so not heeft stemrecht either; a resident of
+%   the Netherlands has the exception's "no".
+test(unknown_is_not_no) :-
+    le2_paths:twins_dir(regelrecht, D),
+    atomic_list_concat([D, '/demo/kieswet_2024-01-01.le'], F),
+    read_file_to_string(F, T0, []),
+    sub_string(T0, B, _, _, "\nscenario "), sub_string(T0, 0, B, _, Head),
+    Sc = "\nscenario aruba is:\n    the calculation date is 2025-03-15.\n    the bsn is 999993653.\n    the geboortedatum is 1990-01-01.\n    the land verblijf is \"ARUBA\".\n    the nationaliteit is \"NEDERLANDS\".\n    the verkiezingsdatum is 2025-10-29.\n    q1 expects answers [].\n    q2 expects answers [].\n    q3 expects answers [].\n\nscenario netherlands is:\n    the calculation date is 2025-03-15.\n    the bsn is 999993653.\n    the geboortedatum is 1990-01-01.\n    the land verblijf is \"NLD\".\n    the nationaliteit is \"NEDERLANDS\".\n    the verkiezingsdatum is 2025-10-29.\n    q3 expects answers [\"the rule not uitzondering caribisch nederland van toepassing holds\"].\n\nquery q1 is:\n    the rule heeft stemrecht holds.\n\nquery q2 is:\n    the rule uitzondering caribisch nederland van toepassing holds.\n\nquery q3 is:\n    the rule not uitzondering caribisch nederland van toepassing holds.\n",
+    string_concat(Head, Sc, Text),
+    atomic_list_concat([D, '/demo/kieswet_aruba_probe.le'], Probe),
+    setup_call_cleanup(( open(Probe, write, S, [encoding(utf8)]), write(S, Text), close(S) ),
+        le_kbs:runTestsFor(Probe, test_file(_, Results)),
+        delete_file(Probe)),
+    length(Results, 4), forall(member(X, Results), X = pass(_, _)).
+
 :- end_tests(regelrecht).

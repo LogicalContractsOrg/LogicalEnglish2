@@ -58,7 +58,7 @@
 :- use_module('../rulespec/rulespec_twin').
 
 :- dynamic lib_/2, upload_law_/3, missing_law_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
-:- thread_local optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
+:- thread_local out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
 
 %   The state of one lowering, over the law and the laws it cites:
 %     gname_(Law, Name, Global)  a name of Law (a parameter, a data input, a
@@ -184,6 +184,10 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     needed([Law], LawId, Needed, Read0),
     findall(X, ( bridge_(_, _, X), X \== period_start ), BXs),             % what it passes is read too
     append(Read0, BXs, Read),
+    retractall(out_expr_(_, _, _)), retractall(neg_done_(_)),
+    forall(( law_actions(AMRs, Acts), member(A-Out-E, Acts), atom_string(OA, Out), gname_(LawId, OA, G), \+ out_expr_(G, _, _) ),
+           assertz(out_expr_(G, A, E))),
+    nb_setval(rr_vf, VF),
     findall(R, ( law_actions(AMRs, Acts), member(A-Out-E, Acts),
                  atom_string(OA, Out), gname_(LawId, OA, G), memberchk(G, Needed),
                  out_rule(LawId, A, Out, E, VF, R) ), Derived),
@@ -597,6 +601,8 @@ f(cmp(Op, S, lit(null)), _) :- memberchk(Op, ['EQUALS', 'NOT_EQUALS']), !,
 f(cmp(Op, ref(N0), lit(B)), T) :-                       % a yes-or-no of three values
     memberchk(B, [true, false]), ref_name(N0, G), tri_(G), cmp_op(Op, O), !,
     ( B == true -> V = yes ; V = no ), format(atom(T), "(~w ~w \"~w\")", [G, O, V]).
+f(cmp(Op, ref(N0), lit(B)), T) :-                       % a yes-or-no the law computes, tested for false: its own "no"
+    memberchk(Op-B, ['EQUALS'-false, 'NOT_EQUALS'-true]), neg_output(N0, G), f(negref(G), T), !.
 f(cmp('IN', S, op('LIST', Vs)), T) :- !,
     f(S, TS), maplist(eq_text(TS), Vs, Xs),
     atomic_list_concat(Xs, ' or ', J), format(atom(T), "(~w)", [J]).
@@ -625,7 +631,20 @@ f(op('OR', Es), T) :- !, maplist(f, Es, Ts), atomic_list_concat(Ts, ' or ', J), 
 %   yes-or-no of three values is tested for a stated "no"; NOT of AND and
 %   of OR by De Morgan. What is left (a value the twin computes) is LE's
 %   negation as failure.
-f(op('NOT', [E]), T) :- not_pushed(E, E1), !, f(E1, T).
+%   negref(G): the name of G's own "no", its rule written once.
+f(negref(G), T) :- !,
+    format(atom(T), "not_~w", [G]),
+    (   neg_done_(G) -> true
+    ;   assertz(neg_done_(G)),
+        out_expr_(G, A, E), b_getval(rr_law, L), ( nb_current(rr_vf, VF) -> true ; VF = "1900-01-01" ),
+        b_setval(rr_out, none),
+        (   catch(formula(op('NOT', [E]), F), rr_twin_unsupported(_), fail)
+        ->  rule_dict(T, "Judgment", A, L, VF, F, R), assertz(extra_rule_(R)), assertz(dep_(T, [G]))
+        ;   retract(neg_done_(G)), fail
+        )
+    ).
+
+f(op('NOT', [E]), T) :- not_pushed(E, E1), f(E1, T), !.
 f(op('NOT', [E]), T) :- !, f(E, T0), format(atom(T), "(not ~w)", [T0]).
 f(op('ADD', Es), T) :- member(lit(V), Es), \+ number(V), V \== null, !,   % texts joined
     b_getval(rr_field_type, FT0), b_setval(rr_field_type, "Text"),
@@ -697,6 +716,9 @@ f(E, _) :-
     format(string(M), "the operation ~w", [Op]), throw(rr_twin_unsupported(M)).
 
 not_pushed(op('NOT', [E]), E).
+not_pushed(ref(N0), negref(G)) :- neg_output(N0, G).            % a yes-or-no the law computes: its own "no"
+not_pushed(cmp(Op, ref(N0), lit(B)), Neg) :- memberchk(Op-B, ['EQUALS'-true, 'NOT_EQUALS'-false]), neg_output(N0, G), Neg = negref(G).
+not_pushed(cmp(Op, ref(N0), lit(B)), ref(N0)) :- memberchk(Op-B, ['EQUALS'-false, 'NOT_EQUALS'-true]), neg_output(N0, _).
 not_pushed(op('OR', Es), op('AND', Ns)) :- maplist([X, op('NOT', [X])]>>true, Es, Ns).
 not_pushed(op('AND', Es), op('OR', Ns)) :-          % (a presence test is not redundant here: its NOT is "absent")
     maplist([X, op('NOT', [X])]>>true, Es, Ns).
@@ -708,6 +730,18 @@ not_pushed(cmp(Op, S, V), cmp(Op1, S, V)) :-
     memberchk(Op-Op1, ['EQUALS'-'NOT_EQUALS', 'NOT_EQUALS'-'EQUALS', 'GREATER_THAN'-'LESS_THAN_OR_EQUAL',
                        'LESS_THAN_OR_EQUAL'-'GREATER_THAN', 'LESS_THAN'-'GREATER_THAN_OR_EQUAL',
                        'GREATER_THAN_OR_EQUAL'-'LESS_THAN', 'IN'-'NOT_IN', 'NOT_IN'-'IN']).
+
+%   neg_output(+N, -G): $N is a yes-or-no output of this law with a plain
+%   expression (no IF, no FOREACH, no operation kept whole): its negation
+%   is a rule of its own, `not_<G>`, whose formula is the negation of the
+%   expression pushed down to the atoms (RFC-036: NOT of unknown is
+%   unknown). The output is then true, false or neither, as in RegelRecht.
+neg_output(N0, G) :-
+    atom_string(N, N0), \+ sub_atom(N, _, _, _, '.'), b_getval(rr_law, L), resolve(L, N, G),
+    kind_(G, output), dtype_(G, "Judgment"), out_expr_(G, _, E), plain_bool(E).
+
+plain_bool(E) :- \+ sub_term(if(_, _), E), \+ sub_term(foreach(_, _, _, _), E), \+ sub_term(other(_, _), E),
+    \+ sub_term(date_diff(_, _, _), E).
 
 ref_tri(N0) :- atom_string(N, N0), \+ sub_atom(N, _, _, _, '.'), b_getval(rr_law, L), resolve(L, N, G), tri_(G).   % (no side effect: ref_name/2 retypes)
 

@@ -47,6 +47,7 @@ the templates are:
     the rule uitzondering caribisch nederland van toepassing holds.
     the rule heeft stemrecht holds.
     the referentiedatum is *a date*.
+    the rule not uitzondering caribisch nederland van toepassing holds.
 
 the knowledge base rr_kieswet includes:
 
@@ -95,7 +96,7 @@ the rule uitzondering caribisch nederland van toepassing holds if
     and the werkzaam in nederlandse openbare dienst is a second text
     and the second text is not equal to "yes".
 
-rule heeft_stemrecht with provenance "Kieswet, article B1":
+rule heeft_stemrecht with provenance "kieswet, article B1":
 the rule heeft stemrecht holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -104,13 +105,38 @@ the rule heeft stemrecht holds if
     and the kieswet minimum leeftijd is a number M
     and N >= M
     and it is not the case that the rule heeft stemrecht uitsluiting holds
-    and it is not the case that the rule uitzondering caribisch nederland van toepassing holds.
+    and the rule not uitzondering caribisch nederland van toepassing holds.
 
 rule referentiedatum with provenance "kieswet, what it passes to a law it reads":
 the referentiedatum is a date if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the verkiezingsdatum is the date.
+
+rule not_uitzondering_caribisch_nederland_van_toepassing_1 with provenance "kieswet, article B1":
+the rule not uitzondering caribisch nederland van toepassing holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the land van verblijf is a text
+    and the text is not equal to "ARUBA"
+    and the land van verblijf is a second text
+    and the second text is not equal to "CURACAO"
+    and the land van verblijf is a third text
+    and the third text is not equal to "SINT_MAARTEN".
+
+rule not_uitzondering_caribisch_nederland_van_toepassing_2 with provenance "kieswet, article B1":
+the rule not uitzondering caribisch nederland van toepassing holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the ingezetenschapsduur jaren is a number N
+    and N >= 10.
+
+rule not_uitzondering_caribisch_nederland_van_toepassing_3 with provenance "kieswet, article B1":
+the rule not uitzondering caribisch nederland van toepassing holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the werkzaam in nederlandse openbare dienst is a text
+    and the text is equal to "yes".
 
 scenario Persoon_met_Nederlandse_nationaliteit_van_18__mag_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 1:
     the calculation date is 2025-03-15.

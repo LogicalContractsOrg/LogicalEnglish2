@@ -42,7 +42,7 @@ review"`). For the agent who picks this up, per recommendation:
    pending (`% pending — it reads residue (X of the twin Y) …`, the twin
    builder's `pending_outputs` option) and the rule is *approximated* in the
    ledger. `set_aside` is gone: kieswet has its 9 scenarios.
-3. **Unknown apart from no (mostly done).** A boolean input that the law
+3. **Unknown apart from no (done, but for IFs and included twins).** A boolean input that the law
    compares with false, negates, or declares `nullable` (and required) has
    three values (`"yes"`, `"no"`, `"absent"` when a case states null; an
    input that is not required and not given is `"absent"`). `NOT` is pushed
@@ -51,10 +51,14 @@ review"`). For the agent who picks this up, per recommendation:
    expectations of no answer (`'$no_answer'` → `expects answers []` in
    `rulespec_twin.pl`); 2 that the twin answers anyway are pending with the
    difference named (handelsregisterwet_jaarrekening, the Diemen
-   afstemmingsverordening). **Left:** three-valued NOT/AND/OR over values the
-   twin computes (RFC-036): `it is not the case that` on a derived value is
-   still negation as failure, so kieswet's Aruba voter still gets *heeft
-   stemrecht* through `NOT uitzondering`; and a test that states that.
+   afstemmingsverordening). A yes-or-no output of the law with a plain
+   expression (no IF, FOREACH or operation kept whole) that the law negates
+   or compares with false has its own "no", `not_<output>`: the negation of
+   its expression pushed down to the atoms (RFC-036), so kieswet's Aruba
+   voter, with ingezetenschapsduur and public service not given, has neither
+   *uitzondering* nor its "no", and no *heeft stemrecht* (test
+   `unknown_is_not_no`). **Left:** the same for an output computed by an IF,
+   and for a yes-or-no of an included twin (still negation as failure).
 4. **Versions by date (done).** `valid_from` from the file name when the key
    is missing (`rr_reader:law_valid_from/3`, also in `rr_oracle`'s index); a
    rule ends the day before the next version of the same law in the same
@@ -133,7 +137,7 @@ and `LICENSE`).
 - `rr_twin.pl`: RegelRecht → LE twins (`twin/1`, `twins/0`; step 2).
 - `rr_import.pl`: File ▸ Open of a RegelRecht law file (the importer of `le_importers.pl`).
 - `validate_schema.py`: validates law files against RegelRecht's JSON schema (`jsonschema`).
-- `test_regelrecht.pl`: 23 plunit tests (`testing/run_tests.sh migration regelrecht`).
+- `test_regelrecht.pl`: 24 plunit tests (`testing/run_tests.sh migration regelrecht`).
 - The twin and the written-back files are in LE2
   `examples/migration/regelrecht/burgerlijk_wetboek_boek_5/`:
   - `erfgrens_2024-01-01.le`: the twin.

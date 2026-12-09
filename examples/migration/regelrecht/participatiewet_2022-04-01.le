@@ -35,6 +35,7 @@ the templates are:
     the verlaging bedrag is *a number*.
     the uitkering bedrag is *a number*.
     *a medebewoners_item* is in medebewoners; scenario element.
+    the rule not voldoet aan voorwaarden artikel 21 holds.
     the medebewoners item is *a value*; scenario element.
 
 the knowledge base rr_participatiewet includes:
@@ -150,8 +151,8 @@ rule uitkering_bedrag with provenance "participatiewet, article 43":
 the uitkering bedrag is a number N if
     the calculation date is a date D
     and 2022-04-01 <= D
-    and N = 0
-        and it is not the case that the rule voldoet aan voorwaarden artikel 21 holds
+    and the rule not voldoet aan voorwaarden artikel 21 holds
+        and N = 0
         otherwise the normbedrag artikel 21 is a number M
         and the verlaging bedrag is a number K
         and N = M - K.
@@ -167,6 +168,20 @@ the participatiewet duur maanden is a number N if
     the calculation date is a date D
     and 2022-04-01 <= D
     and N = 0.
+
+rule not_voldoet_aan_voorwaarden_artikel_21_1 with provenance "participatiewet, article 21":
+the rule not voldoet aan voorwaarden artikel 21 holds if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the leeftijd is a number N
+    and N < 21.
+
+rule not_voldoet_aan_voorwaarden_artikel_21_2 with provenance "participatiewet, article 21":
+the rule not voldoet aan voorwaarden artikel 21 holds if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the heeft pensioengerechtigde leeftijd bereikt is a text
+    and the text is not equal to "no".
 
 scenario Een_alleenstaande_van_21_of_ouder_met_drie_medebewoners is, as stated in "sources/rr/participatiewet.test.yaml" at case 1:
     the calculation date is 2025-01-01.

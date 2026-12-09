@@ -132,7 +132,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel43
   versions:
   - effective_from: 2022-04-01
-    formula: '(if (voldoet_aan_voorwaarden_artikel_21 == false): 0 else: (normbedrag_artikel_21
+    formula: '(if not_voldoet_aan_voorwaarden_artikel_21: 0 else: (normbedrag_artikel_21
       - verlaging_bedrag))'
 - dtype: Decimal
   kind: derived
@@ -154,3 +154,11 @@ rules:
   entity: medebewoners_item
   kind: input
   name: is_in_medebewoners
+- dtype: Judgment
+  kind: derived
+  name: not_voldoet_aan_voorwaarden_artikel_21
+  source: participatiewet, article 21
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel21
+  versions:
+  - effective_from: 2022-04-01
+    formula: ((leeftijd < 21) or (heeft_pensioengerechtigde_leeftijd_bereikt != "no"))

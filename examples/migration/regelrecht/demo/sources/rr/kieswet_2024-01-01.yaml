@@ -120,13 +120,12 @@ rules:
   dtype: Judgment
   kind: derived
   name: heeft_stemrecht
-  source: Kieswet, article B1
-  source_document: https://wetten.overheid.nl/BWBR0004627/2025-02-12#AfdelingII_HoofdstukB_ArtikelB1
+  source: kieswet, article B1
+  source_document: https://wetten.overheid.nl/BWBR0004627/2024-01-01#ArtikelB1
   versions:
   - effective_from: 2024-01-01
     formula: ((heeft_nederlandse_nationaliteit == true) and (wet_brp_leeftijd >= kieswet_minimum_leeftijd)
-      and (heeft_stemrecht_uitsluiting == false) and (uitzondering_caribisch_nederland_van_toepassing
-      == false))
+      and (heeft_stemrecht_uitsluiting == false) and not_uitzondering_caribisch_nederland_van_toepassing)
 - dtype: Date
   kind: derived
   name: referentiedatum
@@ -134,3 +133,13 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: verkiezingsdatum
+- dtype: Judgment
+  kind: derived
+  name: not_uitzondering_caribisch_nederland_van_toepassing
+  source: kieswet, article B1
+  source_document: https://wetten.overheid.nl/BWBR0004627/2024-01-01#ArtikelB1
+  versions:
+  - effective_from: 2024-01-01
+    formula: ((land_van_verblijf != "ARUBA" and land_van_verblijf != "CURACAO" and
+      land_van_verblijf != "SINT_MAARTEN") or (((ingezetenschapsduur_jaren >= 10))
+      or (werkzaam_in_nederlandse_openbare_dienst == "yes")))

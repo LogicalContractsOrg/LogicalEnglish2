@@ -173,7 +173,7 @@ rules:
   versions:
   - effective_from: 2025-02-12
     formula: ((not heeft_absolute_weigeringsgrond) and (not heeft_relatieve_weigeringsgrond)
-      and (not heeft_lid5_weigeringsgrond))
+      and not_heeft_lid5_weigeringsgrond)
 - dtype: Decimal
   kind: derived
   name: informatie_leeftijd_jaren
@@ -198,3 +198,11 @@ rules:
   versions:
   - effective_from: 2025-02-12
     formula: !!str false
+- dtype: Judgment
+  kind: derived
+  name: not_heeft_lid5_weigeringsgrond
+  source: wet_open_overheid, article 5.1
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
+  versions:
+  - effective_from: 2025-02-12
+    formula: ((is_milieu_informatie == "yes") or (not onevenredige_benadeling_ander_belang))

@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 39 |
+| encoded | 40 |
 | approximated | 0 |
 | residue | 2 |
-| **total** | 41 |
+| **total** | 42 |
 
 Fidelity: **16 of 16** source test expectation(s) reproduced (100%).
 
@@ -63,6 +63,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_open_overheid#informatie_leeftijd_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_informatie_leeftijd_jaren |  |
 | rr:wet_open_overheid#verzwaarde_motiveringsplicht | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_verzwaarde_motiveringsplicht |  |
 | rr:wet_open_overheid#dwangsom_van_toepassing | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_dwangsom_van_toepassing |  |
+| rr:wet_open_overheid#not_heeft_lid5_weigeringsgrond | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_not_heeft_lid5_weigeringsgrond |  |
 
 ## Residue
 

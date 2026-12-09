@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 23 |
+| encoded | 24 |
 | approximated | 3 |
 | residue | 0 |
-| **total** | 26 |
+| **total** | 27 |
 
 Fidelity: **12 of 12** source test expectation(s) reproduced (100%).
 
@@ -44,6 +44,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet#participatiewet_verlaging_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_verlaging_percentage |  |
 | rr:participatiewet#participatiewet_duur_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_duur_maanden |  |
 | rr:participatiewet#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
+| rr:participatiewet#not_voldoet_aan_voorwaarden_artikel_21 | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_not_voldoet_aan_voorwaarden_artikel_21 |  |
 | input medebewoners_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_medebewoners_item |  |
 | article 22a: de norm per kalendermaand als functie van A en B (lid 1) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De formule staat in de BWB-bron als afbeelding en niet als tekst, dus de verhouding tussen A en B volgt niet uit de wettekst. |
 | article 22a: de norm voor gehuwden (lid 2) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | Lid 2 is de som van de normen uit lid 1 voor elk van de rechthebbende echtgenoten, en die norm volgt hierboven al niet uit de tekst. |
