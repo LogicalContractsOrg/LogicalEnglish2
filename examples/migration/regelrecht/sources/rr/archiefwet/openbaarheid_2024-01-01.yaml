@@ -26,6 +26,7 @@ rules:
   kind: derived
   name: beperking_onevenredige_gevolgen
   source: archiefwet/openbaarheid, article 15
+  source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel15
   versions:
   - effective_from: 2024-01-01
     formula: '"ONEVENREDIGE_GEVOLGEN"'
@@ -33,6 +34,7 @@ rules:
   kind: derived
   name: beperking_privacy
   source: archiefwet/openbaarheid, article 15
+  source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel15
   versions:
   - effective_from: 2024-01-01
     formula: '"PRIVACY"'
@@ -40,6 +42,7 @@ rules:
   kind: derived
   name: beperking_staatsbelang
   source: archiefwet/openbaarheid, article 15
+  source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel15
   versions:
   - effective_from: 2024-01-01
     formula: '"STAATSBELANG"'
@@ -47,13 +50,15 @@ rules:
   kind: derived
   name: maximale_beperking_jaren
   source: archiefwet/openbaarheid, article 15
+  source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel15
   versions:
   - effective_from: 2024-01-01
     formula: !!str 75
 - dtype: Judgment
   kind: derived
   name: is_openbaar
-  source: archiefwet/openbaarheid, article 15
+  source: Archiefwet 1995, article 15
+  source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Hoofdstuk2_Artikel15
   versions:
   - effective_from: 2024-01-01
     formula: ((absent(beperking_type) and (not absent(overbrengdatum))) or ((whole_years(aanmaakdatum,
@@ -65,7 +70,8 @@ rules:
 - dtype: Text
   kind: derived
   name: beperking_reden
-  source: archiefwet/openbaarheid, article 15
+  source: Archiefwet 1995, article 15
+  source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Hoofdstuk2_Artikel15
   versions:
   - effective_from: 2024-01-01
     formula: '(if (is_openbaar == false): (if (beperking_type == beperking_privacy):
@@ -77,7 +83,8 @@ rules:
 - dtype: Date
   kind: derived
   name: openbaar_vanaf_datum
-  source: archiefwet/openbaarheid, article 15
+  source: Archiefwet 1995, article 15
+  source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Hoofdstuk2_Artikel15
   versions:
   - effective_from: 2024-01-01
     formula: '(if (is_openbaar == false): add_months(aanmaakdatum, (maximale_beperking_jaren

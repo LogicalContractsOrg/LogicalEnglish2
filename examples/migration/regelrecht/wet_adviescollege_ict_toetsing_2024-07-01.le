@@ -1,4 +1,5 @@
 % wet_adviescollege_ict_toetsing — a twin of the RegelRecht law wet_adviescollege_ict_toetsing (valid from 2024-07-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_adviescollege_ict_toetsing/ACICT-2024-07-01.yaml (sha256 726ec8b5b7e5bba56da9bca00d0545b859fcf7fde835f4a0de5402de77c07f6a).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -24,7 +25,11 @@ the knowledge base rr_wet_adviescollege_ict_toetsing includes:
 
 
 % ICT-toetsing Adviesplicht — rr:wet_adviescollege_ict_toetsing
-the text of "wet_adviescollege_ict_toetsing, article 1" is at "sources/rr/wet_adviescollege_ict_toetsing.yaml".
+the text of "wet_adviescollege_ict_toetsing, article 1" is at "https://wetten.overheid.nl/BWBR0049412/2024-07-01#Artikel1".
+
+the text of "Wet Adviescollege ICT-toetsing, article 7" is at "https://wetten.overheid.nl/BWBR0049412/2024-07-01#Artikel7".
+
+the text of "Wet Adviescollege ICT-toetsing, article 1" is at "https://wetten.overheid.nl/BWBR0049412/2024-07-01#Artikel1".
 
 rule kosten_drempel with provenance "wet_adviescollege_ict_toetsing, article 1":
 the kosten drempel is a number N if
@@ -32,7 +37,7 @@ the kosten drempel is a number N if
     and 2024-07-01 <= D
     and N = 500000000.
 
-rule adviesplicht with provenance "wet_adviescollege_ict_toetsing, article 1":
+rule adviesplicht with provenance "Wet Adviescollege ICT-toetsing, article 7":
 the rule adviesplicht holds if
     the calculation date is a date D
     and 2024-07-01 <= D
@@ -45,7 +50,7 @@ the rule adviesplicht holds if
         the project type is a second text
         and the second text is equal to "WAPENSYSTEEM".
 
-rule project_kosten with provenance "wet_adviescollege_ict_toetsing, article 1":
+rule project_kosten with provenance "Wet Adviescollege ICT-toetsing, article 1":
 the project kosten is a number if
     the calculation date is a date D
     and 2024-07-01 <= D

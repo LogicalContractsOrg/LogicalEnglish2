@@ -1,0 +1,81 @@
+- input:
+    rr:participatiewet#individuals.medebewoners_item:
+    - rr:participatiewet#input.is_in_medebewoners: true
+    - rr:participatiewet#input.is_in_medebewoners: true
+    - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.is_gehuwd: false
+    rr:participatiewet#input.leeftijd: 35
+  name: Een alleenstaande van 21 of ouder met drie medebewoners
+  output:
+    rr:participatiewet#aantal_kostendelende_medebewoners: 3
+    rr:participatiewet#is_kostendelersnorm_van_toepassing: true
+    rr:participatiewet#rekengetal_a: 4
+  period:
+    start: 2025-01-01
+- input:
+    rr:participatiewet#individuals.medebewoners_item:
+    - rr:participatiewet#input.is_in_medebewoners: true
+    - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.is_gehuwd: false
+    rr:participatiewet#input.leeftijd: 19
+  name: Een belanghebbende jonger dan 21 valt buiten dit artikel
+  output:
+    rr:participatiewet#aantal_kostendelende_medebewoners: 2
+    rr:participatiewet#is_kostendelersnorm_van_toepassing: false
+  period:
+    start: 2025-01-01
+- input:
+    rr:participatiewet#individuals.medebewoners_item:
+    - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.is_gehuwd: true
+    rr:participatiewet#input.leeftijd: 35
+    rr:participatiewet#input.leeftijd_echtgenoot: 33
+  name: Een echtgenoot van 21 of ouder telt mee in A
+  output:
+    rr:participatiewet#rekengetal_a: 3
+  period:
+    start: 2025-01-01
+- input:
+    rr:participatiewet#individuals.medebewoners_item:
+    - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.is_gehuwd: true
+    rr:participatiewet#input.leeftijd: 35
+    rr:participatiewet#input.leeftijd_echtgenoot: 19
+  name: Een echtgenoot jonger dan 21 telt niet mee in A
+  output:
+    rr:participatiewet#rekengetal_a: 2
+  period:
+    start: 2025-01-01
+- input:
+    rr:participatiewet#individuals.medebewoners_item:
+    - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.is_gehuwd: true
+    rr:participatiewet#input.leeftijd: 35
+    rr:participatiewet#input.leeftijd_echtgenoot: 19
+  name: Bij een echtgenoot van 18, 19 of 20 jaar geldt lid 3, niet lid 1
+  output:
+    rr:participatiewet#rekengetal_a: 2
+  period:
+    start: 2025-01-01
+- input:
+    rr:participatiewet#individuals.medebewoners_item: []
+    rr:participatiewet#input.is_gehuwd: false
+    rr:participatiewet#input.leeftijd: 35
+  name: Zonder medebewoners is de kostendelersnorm niet van toepassing
+  output:
+    rr:participatiewet#aantal_kostendelende_medebewoners: 0
+    rr:participatiewet#is_kostendelersnorm_van_toepassing: false
+  period:
+    start: 2025-01-01
+- input:
+    rr:participatiewet#individuals.medebewoners_item:
+    - rr:participatiewet#input.is_in_medebewoners: true
+    - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.is_gehuwd: false
+    rr:participatiewet#input.leeftijd: 35
+  name: Medebewoners onder de 21 tellen gewoon mee
+  output:
+    rr:participatiewet#is_kostendelersnorm_van_toepassing: true
+    rr:participatiewet#rekengetal_a: 3
+  period:
+    start: 2025-01-01

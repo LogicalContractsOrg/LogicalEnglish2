@@ -22,7 +22,8 @@ rules:
 - dtype: Text
   kind: derived
   name: verblijfsvergunning_type
-  source: vreemdelingenwet, article 8
+  source: Vreemdelingenwet 2000, article 8
+  source_document: https://wetten.overheid.nl/BWBR0011823/2024-01-01#Hoofdstuk3_Afdeling1_Artikel8
   versions:
   - effective_from: 2024-01-01
     formula: '(if ((vergunning_gegevens_type == "ONBEPAALDE_TIJD_REGULIER" or vergunning_gegevens_type

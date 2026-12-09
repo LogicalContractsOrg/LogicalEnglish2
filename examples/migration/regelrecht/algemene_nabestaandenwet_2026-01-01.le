@@ -1,4 +1,5 @@
 % algemene_nabestaandenwet — a twin of the RegelRecht law algemene_nabestaandenwet (valid from 2026-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/algemene_nabestaandenwet/SVB-2026-01-01.yaml (sha256 d88b82de7087ea4316ce33220d1ef7531332708fec36fda8fe078d86965e6360).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -81,7 +82,13 @@ the knowledge base rr_algemene_nabestaandenwet includes:
 
 
 % Anw-uitkering — rr:algemene_nabestaandenwet
-the text of "algemene_nabestaandenwet, article 14" is at "sources/rr/algemene_nabestaandenwet.yaml".
+the text of "algemene_nabestaandenwet, article 14" is at "https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14".
+
+the text of "Algemene nabestaandenwet, article 14" is at "https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14".
+
+the text of "Algemene nabestaandenwet, article 17" is at "https://wetten.overheid.nl/BWBR0007795/2024-01-01#Hoofdstuk3_Paragraaf1_Artikel17".
+
+the text of "Algemene nabestaandenwet, article 18" is at "https://wetten.overheid.nl/BWBR0007795/2024-01-01#Hoofdstuk3_Paragraaf2_Artikel18".
 
 the text of "algemene_nabestaandenwet, what it passes to a law it reads" is at "sources/rr/algemene_nabestaandenwet.yaml".
 
@@ -117,7 +124,8 @@ the vrijlating maandelijks is a number N if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: heeft_kind_onder_18
-%   | source: algemene_nabestaandenwet, article 14
+%   | source: Algemene nabestaandenwet, article 14
+%   | source_document: https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14
 %   | versions:
 %   | - effective_from: 2026-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -148,19 +156,19 @@ the rule algemene nabestaandenwet voldoet aan voorwaarden holds if
     and the ao drempel is a number P
     and K >= P.
 
-rule algemene_nabestaandenwet_is_gerechtigd with provenance "algemene_nabestaandenwet, article 14":
+rule algemene_nabestaandenwet_is_gerechtigd with provenance "Algemene nabestaandenwet, article 14":
 the rule algemene nabestaandenwet is gerechtigd holds if
     the calculation date is a date D
     and 2026-01-01 <= D
     and the rule algemene nabestaandenwet voldoet aan voorwaarden holds.
 
-rule bruto_uitkering with provenance "algemene_nabestaandenwet, article 14":
+rule bruto_uitkering with provenance "Algemene nabestaandenwet, article 17":
 the bruto uitkering is a number if
     the calculation date is a date D
     and 2026-01-01 <= D
     and the bruto uitkering is the number.
 
-rule inkomenskorting with provenance "algemene_nabestaandenwet, article 14":
+rule inkomenskorting with provenance "Algemene nabestaandenwet, article 18":
 the inkomenskorting is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D
@@ -170,7 +178,7 @@ the inkomenskorting is a number N if
     and a number Q = M / K - P
     and the maximum of Q and 0 is N.
 
-rule netto_uitkering with provenance "algemene_nabestaandenwet, article 14":
+rule netto_uitkering with provenance "Algemene nabestaandenwet, article 18":
 the netto uitkering is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D

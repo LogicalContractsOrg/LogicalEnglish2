@@ -1,4 +1,5 @@
 % zvw — a twin of the RegelRecht law zvw (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/zvw/RVZ-2024-01-01.yaml (sha256 d78e1bba67ff516cb7d2aab4a5161f2410a08818338730d9f86d6b8f612214ab).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -46,25 +47,29 @@ the knowledge base rr_zvw includes:
 
 
 % Bepalen verzekeringsstatus 2024 — rr:zvw
-the text of "zvw, article 1" is at "sources/rr/zvw.yaml".
+the text of "Zorgverzekeringswet, article 2" is at "https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk2_Paragraaf2.1_Artikel2".
+
+the text of "Zorgverzekeringswet, article 9" is at "https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk2_Paragraaf2.2_Artikel9".
+
+the text of "Zorgverzekeringswet, article 1" is at "https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk1_Artikel1".
 
 the text of "zvw, what it passes to a law it reads" is at "sources/rr/zvw.yaml".
 
-rule heeft_verzekering_1 with provenance "zvw, article 1":
+rule heeft_verzekering_1 with provenance "Zorgverzekeringswet, article 2":
 the rule heeft verzekering holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the polis status is a text
     and the text is equal to "ACTIEF".
 
-rule heeft_verzekering_2 with provenance "zvw, article 1":
+rule heeft_verzekering_2 with provenance "Zorgverzekeringswet, article 2":
 the rule heeft verzekering holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the polis status is a text
     and the text is equal to "GESCHORST_MET_TERUGWERKENDE_KRACHT".
 
-rule heeft_verdragsverzekering with provenance "zvw, article 1":
+rule heeft_verdragsverzekering with provenance "Zorgverzekeringswet, article 9":
 the rule heeft verdragsverzekering holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -73,14 +78,14 @@ the rule heeft verdragsverzekering holds if
     and the registratie is a second text
     and the second text is equal to "ACTIEF".
 
-rule is_verzekerde_1 with provenance "zvw, article 1":
+rule is_verzekerde_1 with provenance "Zorgverzekeringswet, article 1":
 the case is verzekerde if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the rule heeft verzekering holds
     and it is not the case that the case is gedetineerd.
 
-rule is_verzekerde_2 with provenance "zvw, article 1":
+rule is_verzekerde_2 with provenance "Zorgverzekeringswet, article 1":
 the case is verzekerde if
     the calculation date is a date D
     and 2024-01-01 <= D

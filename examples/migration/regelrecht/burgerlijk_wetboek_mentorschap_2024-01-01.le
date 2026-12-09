@@ -1,4 +1,5 @@
 % burgerlijk_wetboek_mentorschap — a twin of the RegelRecht law burgerlijk_wetboek_mentorschap (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/burgerlijk_wetboek_mentorschap/RECHTSPRAAK-2024-01-01.yaml (sha256 5de50c47e40e6aa75ec301859dbd38f9c5d3208937b1af12570bc6b92a46046b).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -30,7 +31,17 @@ the knowledge base rr_burgerlijk_wetboek_mentorschap includes:
 
 
 % Bepalen mentorschap en vertegenwoordigingsbevoegdheid mentor — rr:burgerlijk_wetboek_mentorschap
-the text of "burgerlijk_wetboek_mentorschap, article 450" is at "sources/rr/burgerlijk_wetboek_mentorschap.yaml".
+the text of "burgerlijk_wetboek_mentorschap, article 450" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Artikel450".
+
+the text of "Burgerlijk Wetboek Boek 1, article 462" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling3_Artikel462".
+
+the text of "Burgerlijk Wetboek Boek 1, article 453" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling2_Artikel453".
+
+the text of "Burgerlijk Wetboek Boek 1, article 452" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel452".
+
+the text of "Burgerlijk Wetboek Boek 1, article 450" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel450".
+
+the text of "Burgerlijk Wetboek Boek 1, article 451" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel451".
 
 rule burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden with provenance "burgerlijk_wetboek_mentorschap, article 450":
 the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
@@ -48,7 +59,8 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: actief_mentorschap
-%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | source: Burgerlijk Wetboek Boek 1, article 462
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling3_Artikel462
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
@@ -63,7 +75,8 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: burgerlijk_wetboek_mentorschap_heeft_delegaties
-%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | source: Burgerlijk Wetboek Boek 1, article 453
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling2_Artikel453
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -78,7 +91,8 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_mentorschap_subject_ids
-%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | source: Burgerlijk Wetboek Boek 1, article 452
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel452
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -93,7 +107,8 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_mentorschap_subject_names
-%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | source: Burgerlijk Wetboek Boek 1, article 452
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel452
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -108,7 +123,8 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_mentorschap_subject_types
-%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | source: Burgerlijk Wetboek Boek 1, article 450
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel450
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -123,7 +139,8 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_mentorschap_delegation_types
-%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | source: Burgerlijk Wetboek Boek 1, article 452
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel452
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -138,7 +155,8 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_mentorschap_permissions
-%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | source: Burgerlijk Wetboek Boek 1, article 453
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling2_Artikel453
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -153,7 +171,8 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_mentorschap_valid_from_dates
-%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | source: Burgerlijk Wetboek Boek 1, article 451
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel451
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -168,7 +187,8 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_mentorschap_valid_until_dates
-%   | source: burgerlijk_wetboek_mentorschap, article 450
+%   | source: Burgerlijk Wetboek Boek 1, article 462
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling3_Artikel462
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

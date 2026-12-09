@@ -1,4 +1,5 @@
 % wet_op_de_huurtoeslag — a twin of the RegelRecht law wet_op_de_huurtoeslag (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_op_de_huurtoeslag/TOESLAGEN-2025-01-01.yaml (sha256 bb756d556d5f174cb647f52da9d6f61b6ad3469ea17e3954c24ee66e90fcf2fb).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -100,7 +101,13 @@ the knowledge base rr_wet_op_de_huurtoeslag includes:
 
 
 % Huurtoeslag — rr:wet_op_de_huurtoeslag
-the text of "wet_op_de_huurtoeslag, article 1" is at "sources/rr/wet_op_de_huurtoeslag.yaml".
+the text of "wet_op_de_huurtoeslag, article 1" is at "https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1".
+
+the text of "Wet op de huurtoeslag, article 7" is at "https://wetten.overheid.nl/BWBR0008659/2025-01-01#Paragraaf2_Artikel7".
+
+the text of "Wet op de huurtoeslag, article 19" is at "https://wetten.overheid.nl/BWBR0008659/2025-01-01#Paragraaf3_Artikel19".
+
+the text of "Wet op de huurtoeslag, article 21" is at "https://wetten.overheid.nl/BWBR0008659/2025-01-01#Paragraaf3_Artikel21".
 
 the text of "wet_op_de_huurtoeslag, what it passes to a law it reads" is at "sources/rr/wet_op_de_huurtoeslag.yaml".
 
@@ -462,12 +469,12 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and the minimum of W and X is a number Z
     and V + Z < Y.
 
-rule wet_op_de_huurtoeslag_is_gerechtigd with provenance "wet_op_de_huurtoeslag, article 1":
+rule wet_op_de_huurtoeslag_is_gerechtigd with provenance "Wet op de huurtoeslag, article 7":
 the rule wet op de huurtoeslag is gerechtigd holds if
     the calculation date is a date D
     and 2025-01-01 <= D.
 
-rule basishuur with provenance "wet_op_de_huurtoeslag, article 1":
+rule basishuur with provenance "Wet op de huurtoeslag, article 19":
 the basishuur is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
@@ -499,7 +506,7 @@ the basishuur is a number N if
         and the normhuur bij referentie inkomen is a number Y
         and N = ceiling((R + (U - V) / (W - X) * (Y - R)) / 100) * 100.
 
-rule subsidiebedrag with provenance "wet_op_de_huurtoeslag, article 1":
+rule subsidiebedrag with provenance "Wet op de huurtoeslag, article 21":
 the subsidiebedrag is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D

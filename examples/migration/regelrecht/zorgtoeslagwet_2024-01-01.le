@@ -1,4 +1,5 @@
 % zorgtoeslagwet — a twin of the RegelRecht law zorgtoeslagwet (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/zorgtoeslagwet/TOESLAGEN-2024-01-01.yaml (sha256 daf622ff27e5bc0b71cab5279da75add1c4f4a40a8f66e8de7ae4b2d469324cd).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -92,7 +93,7 @@ the knowledge base rr_zorgtoeslagwet includes:
 
 
 % Zorgtoeslag — rr:zorgtoeslagwet
-the text of "zorgtoeslagwet, article 1" is at "sources/rr/zorgtoeslagwet.yaml".
+the text of "zorgtoeslagwet, article 1" is at "https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1".
 
 the text of "zorgtoeslagwet, what it passes to a law it reads" is at "sources/rr/zorgtoeslagwet.yaml".
 
@@ -168,6 +169,7 @@ the vermogensgrens toeslagpartner is a number N if
 %   | kind: derived
 %   | name: zorgtoeslagwet_voldoet_aan_voorwaarden
 %   | source: zorgtoeslagwet, article 1
+%   | source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   effective_to: 2024-12-31

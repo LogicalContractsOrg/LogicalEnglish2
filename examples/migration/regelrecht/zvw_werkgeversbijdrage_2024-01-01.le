@@ -1,4 +1,5 @@
 % zvw_werkgeversbijdrage — a twin of the RegelRecht law zvw/werkgeversbijdrage (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/zvw/werkgeversbijdrage/BELASTINGDIENST-2024-01-01.yaml (sha256 4d93db1327642427e448fc4b846d5994a419e8adf23ff4a80c838080c567fbd8).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -23,7 +24,11 @@ the knowledge base rr_zvw_werkgeversbijdrage includes:
 
 
 % Werkgeversbijdrage Zorgverzekeringswet 2024 — rr:zvw/werkgeversbijdrage
-the text of "zvw/werkgeversbijdrage, article 42" is at "sources/rr/zvw/werkgeversbijdrage.yaml".
+the text of "zvw/werkgeversbijdrage, article 42" is at "https://wetten.overheid.nl/BWBR0018450/2024-01-01#Artikel42".
+
+the text of "Zorgverzekeringswet, article 43" is at "https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.2_Artikel43".
+
+the text of "Zorgverzekeringswet, article 42" is at "https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.2_Artikel42".
 
 rule zvw_werkgeversbijdrage_maximum_bijdrage_inkomen with provenance "zvw/werkgeversbijdrage, article 42":
 the zvw werkgeversbijdrage maximum bijdrage inkomen is a number N if
@@ -37,7 +42,7 @@ the zvw percentage is a number N if
     and 2024-01-01 <= D
     and N = 6.57.
 
-rule zvw_werkgeversbijdrage_bijdrage_inkomen with provenance "zvw/werkgeversbijdrage, article 42":
+rule zvw_werkgeversbijdrage_bijdrage_inkomen with provenance "Zorgverzekeringswet, article 43":
 the zvw werkgeversbijdrage bijdrage inkomen is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -46,7 +51,7 @@ the zvw werkgeversbijdrage bijdrage inkomen is a number N if
     and a number P = M * 100
     and the minimum of P and K is N.
 
-rule zvw_werkgeversbijdrage with provenance "zvw/werkgeversbijdrage, article 42":
+rule zvw_werkgeversbijdrage with provenance "Zorgverzekeringswet, article 42":
 the zvw werkgeversbijdrage is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D

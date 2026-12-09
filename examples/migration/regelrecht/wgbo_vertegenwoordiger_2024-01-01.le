@@ -1,4 +1,5 @@
 % wgbo_vertegenwoordiger — a twin of the RegelRecht law wgbo_vertegenwoordiger (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wgbo_vertegenwoordiger/RvIG-2024-01-01.yaml (sha256 4eab33cb1bd31be763d1c5eab6b635e5ed8be3ba180eee06e898e196ff4ab8d4).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -30,7 +31,9 @@ the knowledge base rr_wgbo_vertegenwoordiger includes:
 
 
 % Bepalen WGBO-vertegenwoordiger voor wilsonbekwame patienten — rr:wgbo_vertegenwoordiger
-the text of "wgbo_vertegenwoordiger, article 465" is at "sources/rr/wgbo_vertegenwoordiger.yaml".
+the text of "wgbo_vertegenwoordiger, article 465" is at "https://wetten.overheid.nl/BWBR0005290/2024-01-01#Artikel465".
+
+the text of "Burgerlijk Wetboek Boek 7, article 465" is at "https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465".
 
 rule wgbo_vertegenwoordiger_voldoet_aan_voorwaarden with provenance "wgbo_vertegenwoordiger, article 465":
 the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
@@ -48,7 +51,8 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: wgbo_vertegenwoordigingen
-%   | source: wgbo_vertegenwoordiger, article 465
+%   | source: Burgerlijk Wetboek Boek 7, article 465
+%   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
@@ -63,7 +67,8 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: wgbo_vertegenwoordiger_heeft_delegaties
-%   | source: wgbo_vertegenwoordiger, article 465
+%   | source: Burgerlijk Wetboek Boek 7, article 465
+%   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -78,7 +83,8 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: wgbo_vertegenwoordiger_subject_ids
-%   | source: wgbo_vertegenwoordiger, article 465
+%   | source: Burgerlijk Wetboek Boek 7, article 465
+%   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -93,7 +99,8 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: wgbo_vertegenwoordiger_subject_names
-%   | source: wgbo_vertegenwoordiger, article 465
+%   | source: Burgerlijk Wetboek Boek 7, article 465
+%   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -108,7 +115,8 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: wgbo_vertegenwoordiger_subject_types
-%   | source: wgbo_vertegenwoordiger, article 465
+%   | source: Burgerlijk Wetboek Boek 7, article 465
+%   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -123,7 +131,8 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: wgbo_vertegenwoordiger_delegation_types
-%   | source: wgbo_vertegenwoordiger, article 465
+%   | source: Burgerlijk Wetboek Boek 7, article 465
+%   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -138,7 +147,8 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: wgbo_vertegenwoordiger_permissions
-%   | source: wgbo_vertegenwoordiger, article 465
+%   | source: Burgerlijk Wetboek Boek 7, article 465
+%   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -153,7 +163,8 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: wgbo_vertegenwoordiger_valid_from_dates
-%   | source: wgbo_vertegenwoordiger, article 465
+%   | source: Burgerlijk Wetboek Boek 7, article 465
+%   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -168,7 +179,8 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: wgbo_vertegenwoordiger_valid_until_dates
-%   | source: wgbo_vertegenwoordiger, article 465
+%   | source: Burgerlijk Wetboek Boek 7, article 465
+%   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

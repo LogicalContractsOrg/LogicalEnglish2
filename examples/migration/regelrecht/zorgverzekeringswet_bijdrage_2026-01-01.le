@@ -1,4 +1,5 @@
 % zorgverzekeringswet_bijdrage — a twin of the RegelRecht law zorgverzekeringswet/bijdrage (valid from 2026-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/zorgverzekeringswet/bijdrage/BELASTINGDIENST-2026-01-01.yaml (sha256 03444e8d22d3abeb5797222e5c7ad512fe23af7dee010a571ee19e0ed57f8455).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -78,7 +79,11 @@ the knowledge base rr_zorgverzekeringswet_bijdrage includes:
 
 
 % Inkomensafhankelijke bijdrage Zvw — rr:zorgverzekeringswet/bijdrage
-the text of "zorgverzekeringswet/bijdrage, article 41" is at "sources/rr/zorgverzekeringswet/bijdrage.yaml".
+the text of "zorgverzekeringswet/bijdrage, article 41" is at "https://wetten.overheid.nl/BWBR0018450/2026-01-01#Artikel41".
+
+the text of "Zorgverzekeringswet, article 41" is at "https://wetten.overheid.nl/BWBR0018450/2026-01-01#Artikel41".
+
+the text of "Zorgverzekeringswet, article 43" is at "https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.1_Artikel43".
 
 the text of "zorgverzekeringswet/bijdrage, what it passes to a law it reads" is at "sources/rr/zorgverzekeringswet/bijdrage.yaml".
 
@@ -100,12 +105,12 @@ the percentage laag is a number N if
     and 2026-01-01 <= D
     and N = 0.0525.
 
-rule zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden with provenance "zorgverzekeringswet/bijdrage, article 41":
+rule zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden with provenance "Zorgverzekeringswet, article 41":
 the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2026-01-01 <= D.
 
-rule is_aow_gerechtigd with provenance "zorgverzekeringswet/bijdrage, article 41":
+rule is_aow_gerechtigd with provenance "Zorgverzekeringswet, article 43":
 the case is aow gerechtigd if
     the calculation date is a date D
     and 2026-01-01 <= D
@@ -113,7 +118,7 @@ the case is aow gerechtigd if
     and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
     and N >= M.
 
-rule bijdrage_type with provenance "zorgverzekeringswet/bijdrage, article 41":
+rule bijdrage_type with provenance "Zorgverzekeringswet, article 43":
 the bijdrage type is a text if
     the calculation date is a date D
     and 2026-01-01 <= D
@@ -121,13 +126,13 @@ the bijdrage type is a text if
         and the text is equal to "LAAG"
         otherwise the text is equal to "HOOG".
 
-rule zorgverzekeringswet_bijdrage_bijdrage_inkomen with provenance "zorgverzekeringswet/bijdrage, article 41":
+rule zorgverzekeringswet_bijdrage_bijdrage_inkomen with provenance "Zorgverzekeringswet, article 43":
 the zorgverzekeringswet bijdrage bijdrage inkomen is a number if
     the calculation date is a date D
     and 2026-01-01 <= D
     and the wet inkomstenbelasting box1 inkomen is the number.
 
-rule bijdrage_inkomen_begrensd with provenance "zorgverzekeringswet/bijdrage, article 41":
+rule bijdrage_inkomen_begrensd with provenance "Zorgverzekeringswet, article 43":
 the bijdrage inkomen begrensd is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D
@@ -135,7 +140,7 @@ the bijdrage inkomen begrensd is a number N if
     and the zorgverzekeringswet bijdrage maximum bijdrage inkomen is a number K
     and the minimum of M and K is N.
 
-rule verschuldigde_bijdrage with provenance "zorgverzekeringswet/bijdrage, article 41":
+rule verschuldigde_bijdrage with provenance "Zorgverzekeringswet, article 41":
 the verschuldigde bijdrage is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D

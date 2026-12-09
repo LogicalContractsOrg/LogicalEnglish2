@@ -171,6 +171,7 @@ rules:
   kind: derived
   name: inkomensdrempel_1
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 3500000
@@ -178,6 +179,7 @@ rules:
   kind: derived
   name: inkomensdrempel_2
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 7000000
@@ -185,6 +187,7 @@ rules:
   kind: derived
   name: max_hours_per_year
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 2760
@@ -192,6 +195,7 @@ rules:
   kind: derived
   name: max_uurtarief_bso
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 766
@@ -199,6 +203,7 @@ rules:
   kind: derived
   name: max_uurtarief_dagopvang
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 902
@@ -206,6 +211,7 @@ rules:
   kind: derived
   name: min_hours_partner
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 1040
@@ -213,6 +219,7 @@ rules:
   kind: derived
   name: min_hours_per_week
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 20
@@ -220,6 +227,7 @@ rules:
   kind: derived
   name: percentage_1
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 0.96
@@ -227,6 +235,7 @@ rules:
   kind: derived
   name: percentage_2
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 0.8
@@ -234,6 +243,7 @@ rules:
   kind: derived
   name: percentage_3
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: !!str 0.33
@@ -243,6 +253,7 @@ rules:
   kind: derived
   name: wet_kinderopvang_voldoet_aan_voorwaarden
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: ((is_geregistreerd == true) and (not ((aanvraag_soort_opvang == "OUDERPARTICIPATIECRECHE")
@@ -255,13 +266,15 @@ rules:
   kind: derived
   name: wet_kinderopvang_is_gerechtigd
   source: wet_kinderopvang, article 1.5
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
     formula: wet_kinderopvang_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
   name: jaarbedrag
-  source: wet_kinderopvang, article 1.5
+  source: Wet kinderopvang, article 1.6
+  source_document: https://wetten.overheid.nl/BWBR0017017/2024-12-11#Hoofdstuk1_Afdeling1_Paragraaf4_Artikel1.6
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_expression_untranslated(0)

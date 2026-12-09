@@ -17,6 +17,7 @@ rules:
   kind: derived
   name: dosis_limiet_bevolking_algemeen
   source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Artikel3.7
   versions:
   - effective_from: 2018-01-01
     formula: !!str 1.0
@@ -24,6 +25,7 @@ rules:
   kind: derived
   name: dosis_limiet_bevolking_buiten_locatie
   source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Artikel3.7
   versions:
   - effective_from: 2018-01-01
     formula: !!str 0.1
@@ -31,6 +33,7 @@ rules:
   kind: derived
   name: dosis_limiet_huid
   source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Artikel3.7
   versions:
   - effective_from: 2018-01-01
     formula: !!str 50.0
@@ -38,27 +41,31 @@ rules:
   kind: derived
   name: besluit_basisveiligheidsnormen_stralingsbescherming_voldoet_aan_voorwaarden
   source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Artikel3.7
   versions:
   - effective_from: 2018-01-01
     formula: (verwachte_dosis_jaar >= 0)
 - dtype: Decimal
   kind: derived
   name: verwachte_dosis_bevolking
-  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  source: Besluit basisveiligheidsnormen stralingsbescherming, article 3.7
+  source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Hoofdstuk3_Paragraaf3.2_Artikel3.7
   versions:
   - effective_from: 2018-01-01
     formula: verwachte_dosis_jaar
 - dtype: Decimal
   kind: derived
   name: overschreden_limieten
-  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  source: Besluit basisveiligheidsnormen stralingsbescherming, article 3.7
+  source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Hoofdstuk3_Paragraaf3.2_Artikel3.7
   versions:
   - effective_from: 2018-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: dosislimiet_overschreden
-  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  source: Besluit basisveiligheidsnormen stralingsbescherming, article 3.7
+  source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Hoofdstuk3_Paragraaf3.2_Artikel3.7
   versions:
   - effective_from: 2018-01-01
     formula: regelrecht_list_untranslated(0)
@@ -67,7 +74,8 @@ rules:
   dtype: Judgment
   kind: derived
   name: vergunning_toegestaan_straling
-  source: besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7
+  source: Besluit basisveiligheidsnormen stralingsbescherming, article 3.7
+  source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Hoofdstuk3_Paragraaf3.2_Artikel3.7
   versions:
   - effective_from: 2018-01-01
     formula: '(if (dosislimiet_overschreden == false): true else: false)'

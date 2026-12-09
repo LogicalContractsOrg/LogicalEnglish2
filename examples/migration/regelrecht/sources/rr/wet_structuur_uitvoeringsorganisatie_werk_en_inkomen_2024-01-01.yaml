@@ -8,6 +8,7 @@ rules:
   kind: derived
   name: dagen_per_jaar
   source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
+  source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
   versions:
   - effective_from: 2024-01-01
     formula: !!str 365.25
@@ -15,6 +16,7 @@ rules:
   kind: derived
   name: uren_per_dag
   source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
+  source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
   versions:
   - effective_from: 2024-01-01
     formula: !!str 8
@@ -22,6 +24,7 @@ rules:
   kind: derived
   name: verzekerde_jaren
   source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
+  source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_expression_untranslated(0)
@@ -29,6 +32,7 @@ rules:
   kind: derived
   name: gewerkte_uren
   source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
+  source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_expression_untranslated(0)

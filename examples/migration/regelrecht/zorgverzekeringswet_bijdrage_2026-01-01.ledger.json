@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":58,"residue":0},
+  "counts": {"approximated":1,"encoded":58,"residue":0},
   "entries": [
     {
       "element":"rr:zorgverzekeringswet/bijdrage#adres",
@@ -464,6 +464,14 @@
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
+    },
+    {
+      "element":"article 41: optelling van de vier IB-bestanddelen (loon, winst uit onderneming, resultaat overige werkzaamheden, periodieke uitkeringen) tot het bijdrage-inkomen, zonder eigenwoningforfait",
+      "in_program":"",
+      "kind":"untranslatable",
+      "mapping":"what the law file's authors list as not encoded (untranslatables): the twin does not encode it either",
+      "note":"wet_inkomstenbelasting in deze corpus exposeert loon_uit_dienstbetrekking, winst_uit_onderneming, resultaat_overige_werkzaamheden en uitkeringen_en_pensioenen alleen als inputs, niet als outputs; alleen de opgetelde box1_inkomen (mét eigenwoningforfait) is een output van die wet. De vier bestanddelen kunnen daardoor niet los als source-outputs worden opgehaald om de juiste optelling te modelleren.",
+      "verdict":"approximated"
     }
   ],
   "fidelity": {

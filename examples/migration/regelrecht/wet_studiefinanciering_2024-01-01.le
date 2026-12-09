@@ -1,4 +1,5 @@
 % wet_studiefinanciering — a twin of the RegelRecht law wet_studiefinanciering (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_studiefinanciering/DUO-2024-01-01.yaml (sha256 c2e6bd2bcfed8555cdb495b31c9842eb881d0c958b5d5063b8966f06a8a626c9).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -90,7 +91,13 @@ the knowledge base rr_wet_studiefinanciering includes:
 
 
 % Bepalen studiefinanciering 2024 — rr:wet_studiefinanciering
-the text of "wet_studiefinanciering, article 3.1" is at "sources/rr/wet_studiefinanciering.yaml".
+the text of "wet_studiefinanciering, article 3.1" is at "https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1".
+
+the text of "Wet studiefinanciering 2000, article 3.1" is at "https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk3_Paragraaf3.1_Artikel3.1".
+
+the text of "Wet studiefinanciering 2000, article 2.1" is at "https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk2_Artikel2.1".
+
+the text of "Wet studiefinanciering 2000, article 2.2" is at "https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk2_Artikel2.2".
 
 the text of "wet_studiefinanciering, what it passes to a law it reads" is at "sources/rr/wet_studiefinanciering.yaml".
 
@@ -166,7 +173,7 @@ the verhoging drempel per kind is a number N if
     and 2024-01-01 <= D
     and N = 350000.
 
-rule studiefinanciering with provenance "wet_studiefinanciering, article 3.1":
+rule studiefinanciering with provenance "Wet studiefinanciering 2000, article 3.1":
 the studiefinanciering is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -219,7 +226,7 @@ the studiefinanciering is a number N if
         and N = M + B
         otherwise N = 0.
 
-rule partner_studiefinanciering with provenance "wet_studiefinanciering, article 3.1":
+rule partner_studiefinanciering with provenance "Wet studiefinanciering 2000, article 3.1":
 the partner studiefinanciering is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -284,13 +291,13 @@ the partner studiefinanciering is a number N if
         and N = M + H
         otherwise N = 0.
 
-rule is_student with provenance "wet_studiefinanciering, article 3.1":
+rule is_student with provenance "Wet studiefinanciering 2000, article 2.1":
 the case is student if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the onderwijstype is a text.
 
-rule ontvangt_studiefinanciering with provenance "wet_studiefinanciering, article 3.1":
+rule ontvangt_studiefinanciering with provenance "Wet studiefinanciering 2000, article 2.2":
 the rule ontvangt studiefinanciering holds if
     the calculation date is a date D
     and 2024-01-01 <= D

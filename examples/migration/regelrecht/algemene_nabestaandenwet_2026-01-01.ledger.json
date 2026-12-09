@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":2,"encoded":59,"residue":1},
+  "counts": {"approximated":3,"encoded":59,"residue":1},
   "entries": [
     {
       "element":"rr:algemene_nabestaandenwet#adres",
@@ -496,6 +496,14 @@
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
+    },
+    {
+      "element":"article 14: \"ongehuwd\" en \"niet tot het huishouden van een ander behoort\" als eisen aan het kind (art. 14 lid 1 onder a)",
+      "in_program":"",
+      "kind":"untranslatable",
+      "mapping":"what the law file's authors list as not encoded (untranslatables): the twin does not encode it either",
+      "note":"De Wet BRP levert per kind alleen kind_bsn en geboortedatum (zie bindings.yaml \"kinderen_gegevens\"); er is geen bronveld voor de burgerlijke staat van een kind, en geen bronveld voor de vraag of een kind tot het huishouden van een ander (dan de nabestaande) behoort. De leeftijdstoets (AGE < 18) is wel gemodelleerd (output heeft_kind_onder_18).",
+      "verdict":"approximated"
     }
   ],
   "fidelity": {

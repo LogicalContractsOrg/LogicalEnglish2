@@ -9,6 +9,7 @@ rules:
   name: standaardpremie_2024
   source: zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies,
     article 1
+  source_document: https://wetten.overheid.nl/BWBR0049005/2024-01-01#Artikel1
   versions:
   - effective_from: 2024-01-01
     effective_to: 2024-12-31
@@ -16,8 +17,9 @@ rules:
 - dtype: Decimal
   kind: derived
   name: zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
-  source: zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies,
+  source: Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2024,
     article 1
+  source_document: https://wetten.overheid.nl/BWBR0049005/2024-01-01#Artikel1
   versions:
   - effective_from: 2024-01-01
     effective_to: 2024-12-31

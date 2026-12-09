@@ -1,4 +1,5 @@
 % wet_bag — a twin of the RegelRecht law wet_bag (valid from 2018-07-28; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_bag/KADASTER-2018-07-28.yaml (sha256 4aef7a6dc3b2aab095893d2a8a140040cdb16a30320310d6a225b8f17abfdbb9).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -25,27 +26,29 @@ the knowledge base rr_wet_bag includes:
 
 
 % Bepalen BAG gegevens — rr:wet_bag
-the text of "wet_bag, article 1" is at "sources/rr/wet_bag.yaml".
+the text of "Wet basisregistratie adressen en gebouwen, article 1" is at "https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel1".
 
-rule gebruiksdoel with provenance "wet_bag, article 1":
+the text of "Wet basisregistratie adressen en gebouwen, article 2" is at "https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel2".
+
+rule gebruiksdoel with provenance "Wet basisregistratie adressen en gebouwen, article 1":
 the gebruiksdoel is a text if
     the calculation date is a date D
     and 2018-07-28 <= D
     and the verblijfsobject gebruiksdoel is the text.
 
-rule oppervlakte with provenance "wet_bag, article 1":
+rule oppervlakte with provenance "Wet basisregistratie adressen en gebouwen, article 1":
 the oppervlakte is a number if
     the calculation date is a date D
     and 2018-07-28 <= D
     and the verblijfsobject oppervlakte is the number.
 
-rule wet_bag_status with provenance "wet_bag, article 1":
+rule wet_bag_status with provenance "Wet basisregistratie adressen en gebouwen, article 1":
 the wet bag status is a text if
     the calculation date is a date D
     and 2018-07-28 <= D
     and the verblijfsobject status is the text.
 
-rule is_woonfunctie with provenance "wet_bag, article 1":
+rule is_woonfunctie with provenance "Wet basisregistratie adressen en gebouwen, article 2":
 the case is woonfunctie if
     the calculation date is a date D
     and 2018-07-28 <= D

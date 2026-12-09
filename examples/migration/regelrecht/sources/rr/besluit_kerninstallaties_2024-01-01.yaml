@@ -20,6 +20,7 @@ rules:
   kind: derived
   name: minimaal_financiele_zekerheid
   source: besluit_kerninstallaties, article 1
+  source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 100000000
@@ -27,6 +28,7 @@ rules:
   kind: derived
   name: minimum_aantal_deskundigen
   source: besluit_kerninstallaties, article 1
+  source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 1
@@ -34,13 +36,15 @@ rules:
   kind: derived
   name: besluit_kerninstallaties_voldoet_aan_voorwaarden
   source: besluit_kerninstallaties, article 1
+  source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: (financiele_zekerheid_bedrag >= 0)
 - dtype: Judgment
   kind: derived
   name: financiele_zekerheid_gesteld
-  source: besluit_kerninstallaties, article 1
+  source: Kernenergiewet, article 15b
+  source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
   versions:
   - effective_from: 2024-01-01
     formula: '(if (financiele_zekerheid_bedrag >= minimaal_financiele_zekerheid):
@@ -49,6 +53,7 @@ rules:
   kind: derived
   name: beveiligingsplan_voldoet
   source: besluit_kerninstallaties, article 1
+  source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: heeft_beveiligingsplan
@@ -56,6 +61,7 @@ rules:
   kind: derived
   name: noodplan_voldoet
   source: besluit_kerninstallaties, article 1
+  source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: heeft_noodplan
@@ -63,6 +69,7 @@ rules:
   kind: derived
   name: deskundigheid_voldoende
   source: besluit_kerninstallaties, article 1
+  source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '(if (aantal_deskundigen >= minimum_aantal_deskundigen): true else: false)'
@@ -70,6 +77,7 @@ rules:
   kind: derived
   name: administratieve_eisen_voldaan
   source: besluit_kerninstallaties, article 1
+  source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '(if ((financiele_zekerheid_gesteld == true) and (beveiligingsplan_voldoet

@@ -1,4 +1,5 @@
 % kieswet — a twin of the RegelRecht law kieswet (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/kieswet/KIESRAAD-2024-01-01.yaml (sha256 c79100f78829079cd9015a46bc04a582106ce501f7e37304f63ede63573316f2).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -50,7 +51,9 @@ the knowledge base rr_kieswet includes:
 
 
 % Kiesrecht Tweede Kamer — rr:kieswet
-the text of "kieswet, article B1" is at "sources/rr/kieswet.yaml".
+the text of "kieswet, article B1" is at "https://wetten.overheid.nl/BWBR0004627/2024-01-01#ArtikelB1".
+
+the text of "Kieswet, article B1" is at "https://wetten.overheid.nl/BWBR0004627/2025-02-12#AfdelingII_HoofdstukB_ArtikelB1".
 
 the text of "kieswet, what it passes to a law it reads" is at "sources/rr/kieswet.yaml".
 
@@ -70,7 +73,7 @@ the rule kieswet voldoet aan voorwaarden holds if
     and N >= M
     and it is not the case that the rule heeft stemrecht uitsluiting holds.
 
-rule uitzondering_caribisch_nederland_van_toepassing with provenance "kieswet, article B1":
+rule uitzondering_caribisch_nederland_van_toepassing with provenance "Kieswet, article B1":
 the rule uitzondering caribisch nederland van toepassing holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -81,7 +84,7 @@ the rule uitzondering caribisch nederland van toepassing holds if
         and N >= 10
     and it is not the case that the rule werkzaam in nederlandse openbare dienst holds.
 
-rule heeft_stemrecht with provenance "kieswet, article B1":
+rule heeft_stemrecht with provenance "Kieswet, article B1":
 the rule heeft stemrecht holds if
     the calculation date is a date D
     and 2024-01-01 <= D

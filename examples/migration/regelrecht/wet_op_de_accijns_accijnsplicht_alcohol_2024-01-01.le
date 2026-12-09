@@ -1,4 +1,5 @@
 % wet_op_de_accijns_accijnsplicht_alcohol — a twin of the RegelRecht law wet_op_de_accijns/accijnsplicht_alcohol (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_op_de_accijns/accijnsplicht_alcohol/DOUANE-2024-01-01.yaml (sha256 60710831fdb30d1d0cde952c27d1a51a11c7590bc1228e41483ab16a1a3591e3).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -56,19 +57,31 @@ the knowledge base rr_wet_op_de_accijns_accijnsplicht_alcohol includes:
 
 
 % Accijnsplicht en tarief alcoholhoudende dranken — rr:wet_op_de_accijns/accijnsplicht_alcohol
-the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 1" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 1" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1".
 
-the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 5" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 5" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel5".
 
-the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 7" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 7" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel7".
 
-the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 10" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 10" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel10".
 
-the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 11d" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 11d" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel11d".
 
-the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 13" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 13" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel13".
 
-the text of "wet_op_de_accijns/accijnsplicht_alcohol, article 39" is at "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml".
+the text of "Wet op de accijns, article 1" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1".
+
+the text of "Wet op de accijns, article 5" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel5".
+
+the text of "Wet op de accijns, article 7" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel7".
+
+the text of "Wet op de accijns, article 10" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel10".
+
+the text of "Wet op de accijns, article 11d" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel11d".
+
+the text of "Wet op de accijns, article 13" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel13".
+
+the text of "Wet op de accijns, article 39" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukIII_Afdeling1_Artikel39".
 
 rule grens_bier_alcohol with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
 the grens bier alcohol is a number N if
@@ -388,13 +401,13 @@ the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds i
     and the hoeveelheid hectoliter is a number R
     and R > 0.
 
-rule is_accijnsgoed with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+rule is_accijnsgoed with provenance "Wet op de accijns, article 1":
 the case is accijnsgoed if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds.
 
-rule accijnscategorie with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+rule accijnscategorie with provenance "Wet op de accijns, article 1":
 the accijnscategorie is a text if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -424,7 +437,7 @@ the accijnscategorie is a text if
         and the text is equal to "overige_alcoholhoudende_producten"
         otherwise the text is equal to "onbekend".
 
-rule tarief_per_hectoliter with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+rule tarief_per_hectoliter with provenance "Wet op de accijns, article 1":
 the tarief per hectoliter is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -454,7 +467,7 @@ the tarief per hectoliter is a number N if
         and the tarief overige alcohol is N
         otherwise N = 0.
 
-rule verschuldigde_accijns with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 1":
+rule verschuldigde_accijns with provenance "Wet op de accijns, article 1":
 the verschuldigde accijns is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -465,7 +478,7 @@ the verschuldigde accijns is a number N if
         otherwise a thing T = 0
     and N = round(T).
 
-rule agp_vergunning_vereist_1 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+rule agp_vergunning_vereist_1 with provenance "Wet op de accijns, article 5":
 the rule agp vergunning vereist holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -473,7 +486,7 @@ the rule agp vergunning vereist holds if
     and the activiteit productie is a text N
     and T = N.
 
-rule agp_vergunning_vereist_2 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+rule agp_vergunning_vereist_2 with provenance "Wet op de accijns, article 5":
 the rule agp vergunning vereist holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -481,7 +494,7 @@ the rule agp vergunning vereist holds if
     and the activiteit opslag is a text N
     and T = N.
 
-rule voldoet_aan_vergunningsplicht_1 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+rule voldoet_aan_vergunningsplicht_1 with provenance "Wet op de accijns, article 5":
 the rule voldoet aan vergunningsplicht holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -494,13 +507,13 @@ the rule voldoet aan vergunningsplicht holds if
         and the activiteit opslag is a text K
         and M = K.
 
-rule voldoet_aan_vergunningsplicht_2 with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 5":
+rule voldoet_aan_vergunningsplicht_2 with provenance "Wet op de accijns, article 5":
 the rule voldoet aan vergunningsplicht holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the rule heeft agp vergunning holds.
 
-rule tarief_bier with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 7":
+rule tarief_bier with provenance "Wet op de accijns, article 7":
 the tarief bier is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -517,7 +530,7 @@ the tarief bier is a number N if
         and the maximum of V and U is a number R
     and N = round(R).
 
-rule tarief_wijn with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 10":
+rule tarief_wijn with provenance "Wet op de accijns, article 10":
 the tarief wijn is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -527,7 +540,7 @@ the tarief wijn is a number if
         and the tarief wijn laag per hl is the number
         otherwise the tarief wijn hoog per hl is the number.
 
-rule tarief_tussenproduct with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 11d":
+rule tarief_tussenproduct with provenance "Wet op de accijns, article 11d":
 the tarief tussenproduct is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -537,7 +550,7 @@ the tarief tussenproduct is a number if
         and the tarief tussen laag per hl is the number
         otherwise the tarief tussen hoog per hl is the number.
 
-rule tarief_overige_alcohol with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 13":
+rule tarief_overige_alcohol with provenance "Wet op de accijns, article 13":
 the tarief overige alcohol is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -545,7 +558,7 @@ the tarief overige alcohol is a number N if
     and the alcoholpercentage is a number K
     and N = round(M * (floor(K * 10) / 10)).
 
-rule heeft_agp_vergunning with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 39":
+rule heeft_agp_vergunning with provenance "Wet op de accijns, article 39":
 the rule heeft agp vergunning holds if
     the calculation date is a date D
     and 2024-01-01 <= D

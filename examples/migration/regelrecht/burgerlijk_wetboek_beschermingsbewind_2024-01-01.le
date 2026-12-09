@@ -1,4 +1,5 @@
 % burgerlijk_wetboek_beschermingsbewind — a twin of the RegelRecht law burgerlijk_wetboek_beschermingsbewind (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/burgerlijk_wetboek_beschermingsbewind/RECHTSPRAAK-2024-01-01.yaml (sha256 784523d70babb8790878174fd1570e8576c66d89d216b466750d43f954970830).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -30,7 +31,19 @@ the knowledge base rr_burgerlijk_wetboek_beschermingsbewind includes:
 
 
 % Bepalen beschermingsbewind en vertegenwoordigingsbevoegdheid bewindvoerder — rr:burgerlijk_wetboek_beschermingsbewind
-the text of "burgerlijk_wetboek_beschermingsbewind, article 431" is at "sources/rr/burgerlijk_wetboek_beschermingsbewind.yaml".
+the text of "burgerlijk_wetboek_beschermingsbewind, article 431" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Artikel431".
+
+the text of "Burgerlijk Wetboek Boek 1, article 449" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel449".
+
+the text of "Burgerlijk Wetboek Boek 1, article 441" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel441".
+
+the text of "Burgerlijk Wetboek Boek 1, article 436" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel436".
+
+the text of "Burgerlijk Wetboek Boek 1, article 431" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel431".
+
+the text of "Burgerlijk Wetboek Boek 1, article 435" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel435".
+
+the text of "Burgerlijk Wetboek Boek 1, article 432" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel432".
 
 rule burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden with provenance "burgerlijk_wetboek_beschermingsbewind, article 431":
 the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
@@ -48,7 +61,8 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: actief_bewind
-%   | source: burgerlijk_wetboek_beschermingsbewind, article 431
+%   | source: Burgerlijk Wetboek Boek 1, article 449
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel449
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
@@ -63,7 +77,8 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: burgerlijk_wetboek_beschermingsbewind_heeft_delegaties
-%   | source: burgerlijk_wetboek_beschermingsbewind, article 431
+%   | source: Burgerlijk Wetboek Boek 1, article 441
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel441
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -78,7 +93,8 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_beschermingsbewind_subject_ids
-%   | source: burgerlijk_wetboek_beschermingsbewind, article 431
+%   | source: Burgerlijk Wetboek Boek 1, article 436
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel436
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -93,7 +109,8 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_beschermingsbewind_subject_names
-%   | source: burgerlijk_wetboek_beschermingsbewind, article 431
+%   | source: Burgerlijk Wetboek Boek 1, article 436
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel436
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -108,7 +125,8 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_beschermingsbewind_subject_types
-%   | source: burgerlijk_wetboek_beschermingsbewind, article 431
+%   | source: Burgerlijk Wetboek Boek 1, article 431
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel431
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -123,7 +141,8 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_beschermingsbewind_delegation_types
-%   | source: burgerlijk_wetboek_beschermingsbewind, article 431
+%   | source: Burgerlijk Wetboek Boek 1, article 435
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel435
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -138,7 +157,8 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_beschermingsbewind_permissions
-%   | source: burgerlijk_wetboek_beschermingsbewind, article 431
+%   | source: Burgerlijk Wetboek Boek 1, article 441
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel441
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -153,7 +173,8 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_beschermingsbewind_valid_from_dates
-%   | source: burgerlijk_wetboek_beschermingsbewind, article 431
+%   | source: Burgerlijk Wetboek Boek 1, article 432
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel432
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -168,7 +189,8 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_beschermingsbewind_valid_until_dates
-%   | source: burgerlijk_wetboek_beschermingsbewind, article 431
+%   | source: Burgerlijk Wetboek Boek 1, article 449
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel449
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

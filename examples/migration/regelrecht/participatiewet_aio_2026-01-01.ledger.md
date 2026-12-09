@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 62 |
-| approximated | 3 |
+| approximated | 4 |
 | residue | 0 |
-| **total** | 65 |
+| **total** | 66 |
 
 Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
 
@@ -89,6 +89,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#totaal_inkomen | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_totaal_inkomen | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:participatiewet/aio#aio_aanvulling | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_aio_aanvulling | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:participatiewet/aio#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
+| article 47a: inkomensvrijlating art. 33 lid 5 op het inkomen van een AOW- of Anw-gerechtigde bij de AIO-berekening | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De tekst van art. 33 Participatiewet staat niet in dit bestand en niet in corpus/regulation, dus de hoogte van de vrijlating volgt niet uit een wettekst in de corpus. |
 
 ## Source tests
 

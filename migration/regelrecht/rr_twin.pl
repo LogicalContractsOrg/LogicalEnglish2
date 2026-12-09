@@ -165,6 +165,7 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     atom_concat('rr:', LawId, Id),
     law_valid_from(LawFile, Meta, VF),
     law_until(LawId, VF, Until), nb_setval(rr_until, Until),
+    law_citations(LawFile, LawId, Arts),
     ( get_dict(name, Meta, Nm0), \+ sub_atom(Nm0, 0, 1, _, '#') -> format(string(Title), "~w", [Nm0]) ; format(string(Title), "~w", [LawId]) ),
     retractall(gname_(_, _, _)), retractall(alias_(_, _, _)), retractall(kind_(_, _)), retractall(dtype_(_, _)),
     retractall(tri_(_)), retractall(list_def_(_, _, _)), retractall(input_of_(_, _)), retractall(module_name_(_)), retractall(overr_(_, _)), retractall(cited_file_(_)), retractall(field_input_(_, _, _)), retractall(presence_(_)),
@@ -209,7 +210,7 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     findall(R, ( member(A-MR, AMRs), member(N0-V0, MR.definitions),
                  atom_string(N, N0), ( is_dict(V0), get_dict(value, V0, V) -> true ; V = V0 ), \+ is_list(V),
                  gname_(LawId, N, G), memberchk(G, Read), formula(lit(V), F), def_dtype(V, T),
-                 rule_dict(G, T, A, LawId, VF, F, R) ), Defs),
+                 b_setval(rr_out, none), rule_dict(G, T, A, LawId, VF, F, R) ), Defs),
     findall(R, extra_rule_(R), Extra),                % the members of lists (FOREACH)
     findall(N, ( member(R, Extra), get_dict(name, R, N) ), ENs),
     exclude(named_in(ENs), Inputs, Inputs1),          % (theirs: with the entity)
@@ -441,7 +442,7 @@ param_dtype(P, T) :-
 def_dtype(V, T) :- ( number(V) -> T = "Decimal" ; ( V == true ; V == false ) -> T = "Judgment" ; T = "Text" ).
 
 out_rule(L, A, Out0, E, VF, R) :-
-    atom_string(Out, Out0), gname_(L, Out, G),
+    atom_string(Out, Out0), gname_(L, Out, G), b_setval(rr_out, Out),
     b_setval(rr_law, L),
     %  a field of a record read as the output's value has the output's type
     ( dtype_(G, OT0), OT0 \= bad(_), OT0 \== "Judgment" -> b_setval(rr_field_type, OT0) ; b_setval(rr_field_type, none) ),
@@ -492,10 +493,42 @@ day_before(D, B) :-
     format_time(string(B), "%Y-%m-%d", S).
 
 rule_dict(N, T, A, LawId, VF, F, R) :-
-    format(string(Src), "~w, article ~w", [LawId, A]),
+    rule_citation(LawId, A, Src, Doc),
     version(VF, F, V),
-    R0 = _{name: N, kind: derived, dtype: T, source: Src, versions: [V]},
+    R0 = _{name: N, kind: derived, dtype: T, source: Src, source_document: Doc, versions: [V]},
     (   gname_(LawId, O, N), overr_(LawId, O) -> R = R0.put(overridable, true) ; R = R0 ).
+
+%   What a rule cites (guru review, recommendation 7): the action's
+%   `legal_basis` when it has one (BW 1:389 for curatele's
+%   actieve_curatele, not the article whose machine_readable holds it),
+%   else the article; and where the text is: the legal basis's or the
+%   article's `url` in the law file, wetten.overheid.nl by the BWB id
+%   (juriconnect), or else the original law file under sources/<law>/,
+%   never the lowering under sources/rr/.
+:- thread_local art_url_/2, act_lb_/2, law_src_/2.
+
+law_citations(LawFile, LawId, Arts) :-
+    retractall(art_url_(_, _)), retractall(act_lb_(_, _)), retractall(law_src_(_, _)),
+    catch(( yaml_read(LawFile, Y), get_dict(articles, Y, As), is_list(As) ), _, As = []),
+    forall(( member(Ar, As), is_dict(Ar), get_dict(number, Ar, N0), get_dict(url, Ar, U0) ),
+           ( format(atom(N), "~w", [N0]), format(string(U), "~w", [U0]), assertz(art_url_(N, U)) )),
+    forall(( member(article(_, _, MR), Arts), MR \== none, member(action(O, _, LB), MR.actions), is_dict(LB) ),
+           ( atom_string(OA, O), assertz(act_lb_(OA, LB)) )),
+    file_base_name(LawFile, B), format(string(Orig), "sources/~w/~w", [LawId, B]),
+    assertz(law_src_(LawId, Orig)).
+
+rule_citation(LawId, A, Src, Doc) :-
+    (   nb_current(rr_out, Out), Out \== none, act_lb_(Out, LB), get_dict(article, LB, LA)
+    ->  ( get_dict(law, LB, LL) -> true ; LL = LawId ),
+        format(string(Src), "~w, article ~w", [LL, LA]),
+        (   get_dict(url, LB, U) -> format(string(Doc), "~w", [U])
+        ;   get_dict(bwb_id, LB, BW) -> format(string(Doc), "https://wetten.overheid.nl/jci1.3:c:~w&artikel=~w", [BW, LA])
+        ;   art_url_(A, Doc) -> true
+        ;   law_src_(LawId, Doc)
+        )
+    ;   format(string(Src), "~w, article ~w", [LawId, A]),
+        (   art_url_(A, Doc) -> true ; law_src_(LawId, Doc) -> true ; format(string(Doc), "sources/~w", [LawId]) )
+    ).
 
 %!  formula(+Expr, -Text) is det.
 %   A RegelRecht expression as a RuleSpec formula; throws
@@ -831,6 +864,12 @@ expect_step(Id, expect(O0, V), L-(Os-N), L-Acc) :- !,
     ).
 expect_step(_, _, S, S).
 
+%   A `the collection:` parameter (a table of records): a JSON list, as a
+%   scenario's list cell is.
+param_input(collection(Rows), V) :- !,
+    maplist([Row, D]>>( findall(K-X, ( member(K0-X0, Row), atom_string(K, K0), param_input(X0, X) ), Ps), dict_pairs(D, _, Ps) ), Rows, Ds),
+    with_output_to(string(V), json_write_dict(current_output, Ds, [width(0)])).
+param_input(S, V) :- \+ ( string(S) ; atom(S) ), !, V = S.
 param_input(S, V) :-
     (   S == "true" -> V = true ; S == "false" -> V = false ; S == "null" -> V = null
     ;   number_string(N, S) -> V = N
@@ -935,18 +974,49 @@ build_once(F, Id, Module, Cases, LE, report(LE, Issues, Counts, Fid)) :-
             ( member(C, Cases), get_dict(name, C, N) ), RCs),
     Run = _{engine: "RegelRecht (BDD runner)", cases: RCs},
     format(atom(Base), "~w_~w", [Slug, VF]),
-    format(string(Header), "~w — a twin of the RegelRecht law ~w (valid from ~w; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.~nTranslated by LE2 migration/regelrecht.", [Slug, LawId, VF]),
+    source_line(F, SrcLine),
+    format(string(Header), "~w — a twin of the RegelRecht law ~w (valid from ~w; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.~n~w~nTranslated by LE2 migration/regelrecht.", [Slug, LawId, VF, SrcLine]),
     with_upload([Id-ModFile], [],
                 ( ( nb_current(rr_pending, PO) -> true ; PO = [] ),
                   module_migration(Id, [oracle_runs(Run), header(Header), language(en), subject(none), judgment_subject('the case'), pending_outputs(PO)], M0),
                   findall(SF, ( strip_(G), rulespec_twin:functor_of(G, SF) ), SFs) )),
-    relabel(M0, M1),
+    relabel(M0, M10),
+    with_untranslatables(F, M10, M1),
     %  a shared library a formula used (lib/temporal): one copy beside the twins
     (   M1 = migration(_, program(H1, _), _, _), memberchk(includes(Libs), H1)
     ->  forall(member(Lib, Libs), copy_library(Lib, Dir)) ; true ),
     with_includes(M1, Incs, SFs, M),
     write_migration(M, Dir, Base, report(LE, Issues, Counts, Fid)),
     lock_includes(Dir, Base, Incs).
+
+%   with_untranslatables(+File, +M0, -M): each `untranslatables` entry of
+%   the law file (what its authors say the YAML does not encode) is an
+%   approximated element of the ledger, with its construct and reason.
+with_untranslatables(F, migration(Meta, IR, L0, T), migration(Meta, IR, L, T)) :-
+    read_law(F, law(_, Arts)),
+    findall(entry(El, untranslatable, approximated, "what the law file's authors list as not encoded (untranslatables): the twin does not encode it either", none, Note),
+            ( member(article(A, _, MR), Arts), MR \== none, member(U, MR.untranslatables), is_dict(U),
+              ( get_dict(construct, U, C0) -> true ; C0 = "?" ),
+              ( get_dict(reason, U, R0) -> true ; R0 = "" ),
+              norm_space(C0, C), norm_space(R0, R),
+              format(string(El), "article ~w: ~w", [A, C]), Note = R ), Us),
+    append(L0, Us, L).
+
+norm_space(S0, S) :- format(string(S1), "~w", [S0]), split_string(S1, " \n\t", " \n\t", Ws0), exclude(==(""), Ws0, Ws), atomic_list_concat(Ws, ' ', A), atom_string(A, S).
+
+%   source_line(+File, -Line): which corpus and commit the law came from,
+%   its path there and the sha256 of its text (a demo law is a demo
+%   encoding of RegelRecht's test corpus, not its law corpus).
+source_line(F, Line) :-
+    file_sha256(F, H),
+    (   corpus_dir(CD), atom_concat(CD, '/', CD1), atom_concat(CD1, Rel, F)
+    ->  corpus_commit(C), sub_atom(C, 0, 8, _, C8), law_corpus(F, K),
+        (   K == demo -> Kind = "the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus)"
+        ;   Kind = "the central test corpus (corpus/regulation)"
+        ),
+        format(string(Line), "From ~w at commit ~w: ~w (sha256 ~w).", [Kind, C8, Rel, H])
+    ;   file_base_name(F, B), format(string(Line), "From the file ~w (sha256 ~w), not from RegelRecht's corpus.", [B, H])
+    ).
 
 %   with_includes(+M0, +Includes, +Functors, -M): the twins it reads in the
 %   header (`includes these resources:`), and the templates of the values

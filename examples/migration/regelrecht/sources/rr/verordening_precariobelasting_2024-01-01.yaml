@@ -35,6 +35,7 @@ rules:
   kind: derived
   name: precario_tarief_per_m2
   source: verordening_precariobelasting, article 2
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR719500/1#artikel_2
   versions:
   - effective_from: 2024-01-01
     formula: !!str 3610
@@ -42,6 +43,7 @@ rules:
   kind: derived
   name: vrijstellingsdrempel_m2
   source: verordening_precariobelasting, article 2
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR719500/1#artikel_2
   versions:
   - effective_from: 2024-01-01
     formula: !!str 50
@@ -49,6 +51,7 @@ rules:
   kind: derived
   name: verordening_precariobelasting_voldoet_aan_voorwaarden
   source: verordening_precariobelasting, article 2
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR719500/1#artikel_2
   versions:
   - effective_from: 2024-01-01
     formula: ((heeft_terras == true) and (is_openbare_weg == true) and (heeft_actieve_vergunning
@@ -56,28 +59,32 @@ rules:
 - dtype: Judgment
   kind: derived
   name: is_belastingplichtig
-  source: verordening_precariobelasting, article 2
+  source: Verordening precariobelasting Rotterdam 2024, article 2
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR719500/1
   versions:
   - effective_from: 2024-01-01
     formula: verordening_precariobelasting_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
   name: tarief_per_m2
-  source: verordening_precariobelasting, article 2
+  source: Verordening precario- en reclamebelasting Rotterdam 2024, article 5
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR704478/1
   versions:
   - effective_from: 2024-01-01
     formula: precario_tarief_per_m2
 - dtype: Decimal
   kind: derived
   name: heffingsmaatstaf_m2
-  source: verordening_precariobelasting, article 2
+  source: Verordening precariobelasting Rotterdam 2024, article 5
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR704478/1
   versions:
   - effective_from: 2024-01-01
     formula: max((vergunde_oppervlakte - vrijstellingsdrempel_m2), 0)
 - dtype: Decimal
   kind: derived
   name: belasting_per_jaar
-  source: verordening_precariobelasting, article 2
+  source: Verordening precariobelasting Rotterdam 2024, article 5
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR704478/1
   versions:
   - effective_from: 2024-01-01
     formula: (heffingsmaatstaf_m2 * precario_tarief_per_m2)

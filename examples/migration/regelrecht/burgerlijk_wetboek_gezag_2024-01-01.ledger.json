@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":4,"residue":9},
+  "counts": {"approximated":1,"encoded":4,"residue":9},
   "entries": [
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_meerderjarigheid_leeftijd",
@@ -104,6 +104,14 @@
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
+    },
+    {
+      "element":"article 245: iteratie over variabel aantal gezagsrelaties",
+      "in_program":"",
+      "kind":"untranslatable",
+      "mapping":"what the law file's authors list as not encoded (untranslatables): the twin does not encode it either",
+      "note":"FOREACH niet beschikbaar in v0.5.1 schema; het aantal gezagsrelaties per persoon is dynamisch en kan niet vooraf worden uitgerold",
+      "verdict":"approximated"
     }
   ],
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},

@@ -92,6 +92,7 @@ rules:
   kind: derived
   name: afbouwpercentage
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 0.071
@@ -99,6 +100,7 @@ rules:
   kind: derived
   name: alo_kop
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 338900
@@ -106,6 +108,7 @@ rules:
   kind: derived
   name: basisbedrag_per_kind
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 251100
@@ -113,6 +116,7 @@ rules:
   kind: derived
   name: drempelinkomen_alleenstaand
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 2840600
@@ -120,6 +124,7 @@ rules:
   kind: derived
   name: drempelinkomen_partner
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 4041600
@@ -127,6 +132,7 @@ rules:
   kind: derived
   name: extra_12_15_jaar
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 70300
@@ -134,6 +140,7 @@ rules:
   kind: derived
   name: extra_16_17_jaar
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 93600
@@ -141,6 +148,7 @@ rules:
   kind: derived
   name: extra_drempel_partner
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 913900
@@ -148,6 +156,7 @@ rules:
   kind: derived
   name: wet_op_het_kindgebonden_budget_vermogensgrens_alleenstaand
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 14189600
@@ -155,6 +164,7 @@ rules:
   kind: derived
   name: wet_op_het_kindgebonden_budget_vermogensgrens_partner
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 17942900
@@ -162,6 +172,7 @@ rules:
   kind: derived
   name: wet_op_het_kindgebonden_budget_voldoet_aan_voorwaarden
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: '((ontvangt_kinderbijslag == true) and (aantal_kinderen > 0) and (if
@@ -172,6 +183,7 @@ rules:
   kind: derived
   name: leeftijdstoeslagen
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -179,20 +191,23 @@ rules:
   kind: derived
   name: woonlandfactor
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: alo_kop_bedrag
-  source: wet_op_het_kindgebonden_budget, article 2
+  source: Wet op het kindgebonden budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: '(if (wet_brp_heeft_partner == false): alo_kop else: 0)'
 - dtype: Decimal
   kind: derived
   name: wet_op_het_kindgebonden_budget_heeft_partner
-  source: wet_op_het_kindgebonden_budget, article 2
+  source: Wet op het kindgebonden budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: wet_brp_heeft_partner
@@ -201,7 +216,8 @@ rules:
   dtype: Decimal
   kind: derived
   name: kindgebonden_budget_jaar
-  source: wet_op_het_kindgebonden_budget, article 2
+  source: Wet op het kindgebonden budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: 'round((if (wet_brp_heeft_partner == true): max(((((aantal_kinderen *
@@ -219,6 +235,7 @@ rules:
   kind: derived
   name: woonlandpercentage
   source: wet_op_het_kindgebonden_budget, article 2
+  source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 100

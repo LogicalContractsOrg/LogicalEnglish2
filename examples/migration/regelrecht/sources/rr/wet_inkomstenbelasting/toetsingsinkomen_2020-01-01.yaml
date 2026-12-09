@@ -170,6 +170,7 @@ rules:
   kind: derived
   name: wet_inkomstenbelasting_toetsingsinkomen_inkomen
   source: wet_inkomstenbelasting/toetsingsinkomen, article 2.11
+  source_document: https://wetten.overheid.nl/BWBR0011353/2020-01-01#Artikel2.11
   versions:
   - effective_from: 2020-01-01
     formula: (wet_inkomstenbelasting_box1_inkomen + wet_inkomstenbelasting_box2_inkomen
@@ -178,6 +179,7 @@ rules:
   kind: derived
   name: wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen
   source: wet_inkomstenbelasting/toetsingsinkomen, article 2.11
+  source_document: https://wetten.overheid.nl/BWBR0011353/2020-01-01#Artikel2.11
   versions:
   - effective_from: 2020-01-01
     formula: '(partner_box1_inkomen + partner_box2_inkomen + partner_box3_inkomen

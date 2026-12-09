@@ -90,6 +90,7 @@ rules:
   kind: derived
   name: kieswet_minimum_leeftijd
   source: kieswet, article B1
+  source_document: https://wetten.overheid.nl/BWBR0004627/2024-01-01#ArtikelB1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 18
@@ -99,6 +100,7 @@ rules:
   kind: derived
   name: kieswet_voldoet_aan_voorwaarden
   source: kieswet, article B1
+  source_document: https://wetten.overheid.nl/BWBR0004627/2024-01-01#ArtikelB1
   versions:
   - effective_from: 2024-01-01
     formula: ((heeft_nederlandse_nationaliteit == true) and (wet_brp_leeftijd >= kieswet_minimum_leeftijd)
@@ -106,7 +108,8 @@ rules:
 - dtype: Judgment
   kind: derived
   name: uitzondering_caribisch_nederland_van_toepassing
-  source: kieswet, article B1
+  source: Kieswet, article B1
+  source_document: https://wetten.overheid.nl/BWBR0004627/2025-02-12#AfdelingII_HoofdstukB_ArtikelB1
   versions:
   - effective_from: 2024-01-01
     formula: ((land_van_verblijf == "ARUBA" or land_van_verblijf == "CURACAO" or land_van_verblijf
@@ -117,7 +120,8 @@ rules:
   dtype: Judgment
   kind: derived
   name: heeft_stemrecht
-  source: kieswet, article B1
+  source: Kieswet, article B1
+  source_document: https://wetten.overheid.nl/BWBR0004627/2025-02-12#AfdelingII_HoofdstukB_ArtikelB1
   versions:
   - effective_from: 2024-01-01
     formula: ((heeft_nederlandse_nationaliteit == true) and (wet_brp_leeftijd >= kieswet_minimum_leeftijd)

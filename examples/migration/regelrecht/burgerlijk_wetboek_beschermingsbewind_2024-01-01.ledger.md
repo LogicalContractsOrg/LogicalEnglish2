@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 3 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 9 |
-| **total** | 12 |
+| **total** | 13 |
 
 Fidelity: **9 of 9** source test expectation(s) reproduced (100%).
 
@@ -36,6 +36,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | rs_burgerlijk_wetboek_beschermingsbewind_valid_until_dates |  |
 | rr:burgerlijk_wetboek_beschermingsbewind#is_in_bewind_registraties | input | encoded | input -> a fact the scenario states | rs_is_in_bewind_registraties |  |
 | input bewind_registraties_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_bewind_registraties_item |  |
+| article 431: iteratie over variabel aantal bewind-registraties | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal actieve beschermingsbewind-registraties is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 

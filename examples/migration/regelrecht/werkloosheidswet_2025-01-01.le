@@ -1,4 +1,5 @@
 % werkloosheidswet — a twin of the RegelRecht law werkloosheidswet (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/werkloosheidswet/UWV-2025-01-01.yaml (sha256 11aa2d145b019df20baa546b100f15cfda50c65fa5119229820de39e8f03a407).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -73,7 +74,15 @@ the knowledge base rr_werkloosheidswet includes:
 
 
 % Werkloosheidsuitkering — rr:werkloosheidswet
-the text of "werkloosheidswet, article 16" is at "sources/rr/werkloosheidswet.yaml".
+the text of "werkloosheidswet, article 16" is at "https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16".
+
+the text of "Werkloosheidswet, article 16" is at "https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk2_Artikel16".
+
+the text of "Werkloosheidswet, article 1b" is at "https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk1_Artikel1b".
+
+the text of "Werkloosheidswet, article 47" is at "https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk2_Paragraaf5_Artikel47".
+
+the text of "Werkloosheidswet, article 42" is at "https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk2_Paragraaf4_Artikel42".
 
 the text of "werkloosheidswet, what it passes to a law it reads" is at "sources/rr/werkloosheidswet.yaml".
 
@@ -178,13 +187,13 @@ the rule werkloosheidswet voldoet aan voorwaarden holds if
     and it is not the case that the rule heeft wia uitkering holds
     and it is not the case that the case is gedetineerd.
 
-rule heeft_recht_op_ww with provenance "werkloosheidswet, article 16":
+rule heeft_recht_op_ww with provenance "Werkloosheidswet, article 16":
 the rule heeft recht op ww holds if
     the calculation date is a date D
     and 2025-01-01 <= D
     and the rule werkloosheidswet voldoet aan voorwaarden holds.
 
-rule ww_dagloon with provenance "werkloosheidswet, article 16":
+rule ww_dagloon with provenance "Werkloosheidswet, article 1b":
 the ww dagloon is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
@@ -194,7 +203,7 @@ the ww dagloon is a number N if
     and a number Q = M / K
     and the minimum of Q and P is N.
 
-rule ww_uitkering_per_maand with provenance "werkloosheidswet, article 16":
+rule ww_uitkering_per_maand with provenance "Werkloosheidswet, article 47":
 the ww uitkering per maand is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
@@ -203,7 +212,7 @@ the ww uitkering per maand is a number N if
     and the werkdagen per maand is a number P
     and N = round(M * K * P).
 
-rule ww_duur_maanden with provenance "werkloosheidswet, article 16":
+rule ww_duur_maanden with provenance "Werkloosheidswet, article 42":
 the ww duur maanden is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D

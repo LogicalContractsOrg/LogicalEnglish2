@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 4 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 9 |
-| **total** | 13 |
+| **total** | 14 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -37,6 +37,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | rs_burgerlijk_wetboek_gezag_valid_until_dates |  |
 | rr:burgerlijk_wetboek_gezag#is_in_gezag_relaties | input | encoded | input -> a fact the scenario states | rs_is_in_gezag_relaties |  |
 | input gezag_relaties_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_gezag_relaties_item |  |
+| article 245: iteratie over variabel aantal gezagsrelaties | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal gezagsrelaties per persoon is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 

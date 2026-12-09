@@ -7,7 +7,8 @@ rules:
 - dtype: Judgment
   kind: derived
   name: is_actieve_ondernemer
-  source: handelsregisterwet, article 2
+  source: Handelsregisterwet 2007, article 7
+  source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk2_Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: ((count_over(inschrijvingen_item, is_in_inschrijvingen_3) > 0) or (count_over(posities_item,
@@ -15,7 +16,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: kvk_nummers_actieve_inschrijvingen
-  source: handelsregisterwet, article 2
+  source: Handelsregisterwet 2007, article 9
+  source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk2_Artikel9
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)

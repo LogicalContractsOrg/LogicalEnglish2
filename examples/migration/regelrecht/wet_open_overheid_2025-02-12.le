@@ -1,4 +1,5 @@
 % wet_open_overheid — a twin of the RegelRecht law wet_open_overheid (valid from 2025-02-12; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/wet_open_overheid/2025-02-12.yaml (sha256 9877bcc21f84aba5068d5b4f00d605bfdd8f61aec6402aba9ebe08f792b3335e).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -59,15 +60,15 @@ the knowledge base rr_wet_open_overheid includes:
 
 
 % wet_open_overheid — rr:wet_open_overheid
-the text of "wet_open_overheid, article 2.1" is at "sources/rr/wet_open_overheid.yaml".
+the text of "wet_open_overheid, article 2.1" is at "https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel2.1".
 
-the text of "wet_open_overheid, article 4.4" is at "sources/rr/wet_open_overheid.yaml".
+the text of "wet_open_overheid, article 4.4" is at "https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4".
 
-the text of "wet_open_overheid, article 5.1" is at "sources/rr/wet_open_overheid.yaml".
+the text of "wet_open_overheid, article 5.1" is at "https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1".
 
-the text of "wet_open_overheid, article 5.3" is at "sources/rr/wet_open_overheid.yaml".
+the text of "wet_open_overheid, article 5.3" is at "https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.3".
 
-the text of "wet_open_overheid, article 8.2" is at "sources/rr/wet_open_overheid.yaml".
+the text of "wet_open_overheid, article 8.2" is at "https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel8.2".
 
 rule wet_open_overheid_wet_naam with provenance "wet_open_overheid, article 2.1":
 the wet open overheid wet naam is a number if
@@ -98,6 +99,7 @@ the beslistermijn weken is a number N if
 %   | kind: derived
 %   | name: wet_open_overheid_uiterste_beslisdatum
 %   | source: wet_open_overheid, article 4.4
+%   | source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
 %   | versions:
 %   | - effective_from: 2025-02-12
 %   |   formula: regelrecht_expression_untranslated(0)
@@ -113,6 +115,7 @@ the beslistermijn weken is a number N if
 %   | kind: derived
 %   | name: uiterste_openbaarmaking_datum
 %   | source: wet_open_overheid, article 4.4
+%   | source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
 %   | versions:
 %   | - effective_from: 2025-02-12
 %   |   formula: regelrecht_expression_untranslated(0)

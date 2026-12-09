@@ -32,6 +32,7 @@ rules:
   kind: derived
   name: default_court
   source: awb/beroep, article 8:1
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel8:1
   versions:
   - effective_from: 2024-01-01
     formula: '"RECHTBANK_DEN_HAAG"'
@@ -39,6 +40,7 @@ rules:
   kind: derived
   name: default_court_type
   source: awb/beroep, article 8:1
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel8:1
   versions:
   - effective_from: 2024-01-01
     formula: '"RECHTBANK"'
@@ -46,13 +48,15 @@ rules:
   kind: derived
   name: default_termijn_beroep_weken
   source: awb/beroep, article 8:1
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel8:1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 6
 - dtype: Text
   kind: derived
   name: type_rechter
-  source: awb/beroep, article 8:1
+  source: Algemene wet bestuursrecht, article 8:6
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Afdeling8.1.2_Artikel8:6
   versions:
   - effective_from: 2024-01-01
     formula: '(if (wet_name == "wet_studiefinanciering"): "CENTRALE_RAAD_VAN_BEROEP"
@@ -62,7 +66,8 @@ rules:
 - dtype: Text
   kind: derived
   name: bevoegde_rechtbank
-  source: awb/beroep, article 8:1
+  source: Algemene wet bestuursrecht, article 8:7
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Afdeling8.1.2_Artikel8:7
   versions:
   - effective_from: 2024-01-01
     formula: '(if (type_rechter == "RECHTBANK"): (if (not absent(adres)): jurisdictie_rechtbank
@@ -70,21 +75,24 @@ rules:
 - dtype: Judgment
   kind: derived
   name: beroep_mogelijk
-  source: awb/beroep, article 8:1
+  source: Algemene wet bestuursrecht, article 8:1
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:1
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Text
   kind: derived
   name: awb_beroep_reden_niet_mogelijk
-  source: awb/beroep, article 8:1
+  source: Algemene wet bestuursrecht, article 8:3
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:3
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: beroepstermijn
-  source: awb/beroep, article 8:1
+  source: Algemene wet bestuursrecht, article 6:7
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk6_Afdeling6.2_Artikel6:7
   versions:
   - effective_from: 2024-01-01
     formula: '(if (not absent(wet_beroepstermijn_weken)): wet_beroepstermijn_weken
@@ -92,14 +100,16 @@ rules:
 - dtype: Judgment
   kind: derived
   name: direct_beroep
-  source: awb/beroep, article 8:1
+  source: Algemene wet bestuursrecht, article 3:11
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk3_Afdeling3.3_Artikel3:11
   versions:
   - effective_from: 2024-01-01
     formula: (wet_voorbereidingsprocedure == "UITGEBREID")
 - dtype: Text
   kind: derived
   name: reden_direct_beroep
-  source: awb/beroep, article 8:1
+  source: Algemene wet bestuursrecht, article 3:11
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk3_Afdeling3.3_Artikel3:11
   versions:
   - effective_from: 2024-01-01
     formula: '(if (wet_voorbereidingsprocedure == "UITGEBREID"): "besluit is voorbereid

@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 67 |
-| approximated | 2 |
+| approximated | 3 |
 | residue | 1 |
-| **total** | 70 |
+| **total** | 71 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -92,6 +92,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 | rr:wet_kinderopvang#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 | rr:wet_kinderopvang#is_in_aangegeven_uren | input | encoded | input -> a fact the scenario states | rs_is_in_aangegeven_uren |  |
+| article 1.5: iteratie over variabel aantal kinderen voor toeslagberekening | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal aangegeven kinderopvanguren per kind is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 

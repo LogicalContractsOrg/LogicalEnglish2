@@ -1,4 +1,5 @@
 % wet_brp_terugmelding_cjib — a twin of the RegelRecht law wet_brp/terugmelding/cjib (valid from 2023-05-15; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_brp/terugmelding/CJIB-2023-05-15.yaml (sha256 fe7e50d0178a880d84d58db628a4d1a2a97aeee0a275669addd66bccd1263de0).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -25,7 +26,11 @@ the knowledge base rr_wet_brp_terugmelding_cjib includes:
 
 
 % BRP Terugmeldplicht CJIB — rr:wet_brp/terugmelding/cjib
-the text of "wet_brp/terugmelding/cjib, article 2.34" is at "sources/rr/wet_brp/terugmelding/cjib.yaml".
+the text of "wet_brp/terugmelding/cjib, article 2.34" is at "https://wetten.overheid.nl/BWBR0033715/2023-05-15#Artikel2.34".
+
+the text of "Wet basisregistratie personen, article 2.34" is at "https://wetten.overheid.nl/BWBR0033715/2023-05-15#Hoofdstuk2_Paragraaf2.5_Artikel2.34".
+
+the text of "Besluit basisregistratie personen, article 28" is at "https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.5_Artikel28".
 
 rule obr_drempel_herhaald with provenance "wet_brp/terugmelding/cjib, article 2.34":
 the obr drempel herhaald is a number N if
@@ -45,13 +50,13 @@ the twijfel obr herhaald is a text if
     and 2023-05-15 <= D
     and the text is equal to "Post meerdere keren onbestelbaar retour (OBR)".
 
-rule wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres with provenance "wet_brp/terugmelding/cjib, article 2.34":
+rule wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres with provenance "Wet basisregistratie personen, article 2.34":
 the rule wet brp terugmelding cjib heeft gerede twijfel adres holds if
     the calculation date is a date D
     and 2023-05-15 <= D
     and the rule onbestelbaar retour holds.
 
-rule wet_brp_terugmelding_cjib_twijfel_reden with provenance "wet_brp/terugmelding/cjib, article 2.34":
+rule wet_brp_terugmelding_cjib_twijfel_reden with provenance "Besluit basisregistratie personen, article 28":
 the wet brp terugmelding cjib twijfel reden is a text if
     the calculation date is a date D
     and 2023-05-15 <= D

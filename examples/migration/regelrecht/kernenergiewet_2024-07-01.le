@@ -1,4 +1,5 @@
 % kernenergiewet — a twin of the RegelRecht law kernenergiewet (valid from 2024-07-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/kernenergiewet/ANVS-2024-07-01.yaml (sha256 72fbea2a5635aa0a2f6633e662ae3dd9403885ab1ee802eee605eab00d8ef765).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -37,7 +38,11 @@ the knowledge base rr_kernenergiewet includes:
 
 
 % Kernenergiewet Vergunningverlening Splijtstoffen — rr:kernenergiewet
-the text of "kernenergiewet, article 15" is at "sources/rr/kernenergiewet.yaml".
+the text of "kernenergiewet, article 15" is at "https://wetten.overheid.nl/BWBR0002402/2024-07-01#Artikel15".
+
+the text of "Kernenergiewet, article 15" is at "https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15".
+
+the text of "Kernenergiewet, article 15b" is at "https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b".
 
 rule kernenergiewet_voldoet_aan_voorwaarden with provenance "kernenergiewet, article 15":
 the rule kernenergiewet voldoet aan voorwaarden holds if
@@ -46,7 +51,7 @@ the rule kernenergiewet voldoet aan voorwaarden holds if
     and the activiteit type is a text
     and the text is in ["transport", "bezit", "invoer", "uitvoer", "inrichting_oprichten", "inrichting_exploiteren", "kernvoortstuwing"].
 
-rule vergunning_vereist with provenance "kernenergiewet, article 15":
+rule vergunning_vereist with provenance "Kernenergiewet, article 15":
 the rule vergunning vereist holds if
     the calculation date is a date D
     and 2024-07-01 <= D.
@@ -59,7 +64,8 @@ the rule vergunning vereist holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: weigeringsgronden
-%   | source: kernenergiewet, article 15
+%   | source: Kernenergiewet, article 15b
+%   | source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
 %   | versions:
 %   | - effective_from: 2024-07-01
 %   |   formula: regelrecht_list_untranslated(0)
@@ -74,14 +80,15 @@ the rule vergunning vereist holds if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: vergunning_toegestaan
-%   | source: kernenergiewet, article 15
+%   | source: Kernenergiewet, article 15b
+%   | source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
 %   | versions:
 %   | - effective_from: 2024-07-01
 %   |   formula: regelrecht_list_untranslated(0)
 %   | 
 % RESIDUE r2 END
 
-rule verouderde_technologie_te_beoordelen with provenance "kernenergiewet, article 15":
+rule verouderde_technologie_te_beoordelen with provenance "Kernenergiewet, article 15b":
 the rule verouderde technologie te beoordelen holds if
     the calculation date is a date D
     and 2024-07-01 <= D

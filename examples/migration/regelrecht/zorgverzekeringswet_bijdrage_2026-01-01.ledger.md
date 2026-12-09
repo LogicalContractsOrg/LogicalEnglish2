@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 58 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 0 |
-| **total** | 58 |
+| **total** | 59 |
 
 Fidelity: **1 of 1** source test expectation(s) reproduced (100%).
 
@@ -80,6 +80,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgverzekeringswet/bijdrage#bijdrage_inkomen_begrensd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bijdrage_inkomen_begrensd |  |
 | rr:zorgverzekeringswet/bijdrage#verschuldigde_bijdrage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verschuldigde_bijdrage |  |
 | rr:zorgverzekeringswet/bijdrage#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
+| article 41: optelling van de vier IB-bestanddelen (loon, winst uit onderneming, resultaat overige werkzaamheden, periodieke uitkeringen) tot het bijdrage-inkomen, zonder eigenwoningforfait | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | wet_inkomstenbelasting in deze corpus exposeert loon_uit_dienstbetrekking, winst_uit_onderneming, resultaat_overige_werkzaamheden en uitkeringen_en_pensioenen alleen als inputs, niet als outputs; alleen de opgetelde box1_inkomen (mét eigenwoningforfait) is een output van die wet. De vier bestanddelen kunnen daardoor niet los als source-outputs worden opgehaald om de juiste optelling te modelleren. |
 
 ## Source tests
 

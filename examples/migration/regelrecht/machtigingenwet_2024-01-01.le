@@ -1,4 +1,5 @@
 % machtigingenwet — a twin of the RegelRecht law machtigingenwet (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/machtigingenwet/KVK-2024-01-01.yaml (sha256 620b1bf3d40b03d137a58076a56064dd0f251f275439bfa17310225b83877684).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -31,7 +32,13 @@ the knowledge base rr_machtigingenwet includes:
 
 
 % Bepalen vertegenwoordigingsbevoegdheid namens rechtspersonen — rr:machtigingenwet
-the text of "machtigingenwet, article 240" is at "sources/rr/machtigingenwet.yaml".
+the text of "machtigingenwet, article 240" is at "https://wetten.overheid.nl/BWBR0003045/2024-01-01#Artikel240".
+
+the text of "Burgerlijk Wetboek Boek 2, article 240" is at "https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel5_Afdeling4_Artikel240".
+
+the text of "Handelsregisterwet 2007, article 18" is at "https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel18".
+
+the text of "Handelsregisterwet 2007, article 9" is at "https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel9".
 
 rule machtigingenwet_voldoet_aan_voorwaarden with provenance "machtigingenwet, article 240":
 the rule machtigingenwet voldoet aan voorwaarden holds if
@@ -49,7 +56,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: bevoegde_functionarissen
-%   | source: machtigingenwet, article 240
+%   | source: Burgerlijk Wetboek Boek 2, article 240
+%   | source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel5_Afdeling4_Artikel240
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
@@ -64,7 +72,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: machtigingenwet_heeft_delegaties
-%   | source: machtigingenwet, article 240
+%   | source: Burgerlijk Wetboek Boek 2, article 240
+%   | source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel5_Afdeling4_Artikel240
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -79,7 +88,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: machtigingenwet_subject_ids
-%   | source: machtigingenwet, article 240
+%   | source: Handelsregisterwet 2007, article 18
+%   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel18
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -94,7 +104,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: machtigingenwet_subject_names
-%   | source: machtigingenwet, article 240
+%   | source: Handelsregisterwet 2007, article 9
+%   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel9
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -109,7 +120,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: machtigingenwet_subject_types
-%   | source: machtigingenwet, article 240
+%   | source: Handelsregisterwet 2007, article 9
+%   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel9
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -124,7 +136,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: machtigingenwet_delegation_types
-%   | source: machtigingenwet, article 240
+%   | source: Handelsregisterwet 2007, article 18
+%   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel18
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -139,7 +152,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: bevoegdheden
-%   | source: machtigingenwet, article 240
+%   | source: Burgerlijk Wetboek Boek 2, article 240
+%   | source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel5_Afdeling4_Artikel240
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -154,7 +168,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: machtigingenwet_permissions
-%   | source: machtigingenwet, article 240
+%   | source: Burgerlijk Wetboek Boek 2, article 240
+%   | source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel5_Afdeling4_Artikel240
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -169,7 +184,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: machtigingenwet_valid_from_dates
-%   | source: machtigingenwet, article 240
+%   | source: Handelsregisterwet 2007, article 18
+%   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel18
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -184,7 +200,8 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: machtigingenwet_valid_until_dates
-%   | source: machtigingenwet, article 240
+%   | source: Handelsregisterwet 2007, article 18
+%   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel18
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

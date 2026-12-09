@@ -1,4 +1,5 @@
 % zorgtoeslagwet — a twin of the RegelRecht law zorgtoeslagwet (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/zorgtoeslagwet/TOESLAGEN-2025-01-01.yaml (sha256 f6c3c3767193ce3ce7c1668fa555f3ec5077ecc05f60474b4f5a26a5278217ed).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -89,7 +90,9 @@ the knowledge base rr_zorgtoeslagwet includes:
 
 
 % Zorgtoeslag — rr:zorgtoeslagwet
-the text of "zorgtoeslagwet, article 2" is at "sources/rr/zorgtoeslagwet.yaml".
+the text of "zorgtoeslagwet, article 2" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2".
+
+the text of "Zorgtoeslagwet, article 2" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01/0/Artikel2".
 
 the text of "zorgtoeslagwet, what it passes to a law it reads" is at "sources/rr/zorgtoeslagwet.yaml".
 
@@ -156,6 +159,7 @@ the vermogensgrens toeslagpartner is a number N if
 %   | kind: derived
 %   | name: zorgtoeslagwet_voldoet_aan_voorwaarden
 %   | source: zorgtoeslagwet, article 2
+%   | source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
 %   | versions:
 %   | - effective_from: 2025-01-01
 %   |   formula: regelrecht_date_untranslated(0)
@@ -168,7 +172,7 @@ the case is verzekerde zorgtoeslag if
     and 2025-01-01 <= D
     and the case is verzekerde.
 
-rule hoogte_toeslag with provenance "zorgtoeslagwet, article 2":
+rule hoogte_toeslag with provenance "Zorgtoeslagwet, article 2":
 the hoogte toeslag is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D

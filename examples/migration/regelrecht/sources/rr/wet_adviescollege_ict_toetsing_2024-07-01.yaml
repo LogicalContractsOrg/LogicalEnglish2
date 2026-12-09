@@ -17,13 +17,15 @@ rules:
   kind: derived
   name: kosten_drempel
   source: wet_adviescollege_ict_toetsing, article 1
+  source_document: https://wetten.overheid.nl/BWBR0049412/2024-07-01#Artikel1
   versions:
   - effective_from: 2024-07-01
     formula: !!str 500000000
 - dtype: Judgment
   kind: derived
   name: adviesplicht
-  source: wet_adviescollege_ict_toetsing, article 1
+  source: Wet Adviescollege ICT-toetsing, article 7
+  source_document: https://wetten.overheid.nl/BWBR0049412/2024-07-01#Artikel7
   versions:
   - effective_from: 2024-07-01
     formula: ((totale_kosten >= kosten_drempel) and (organisatie_type == "MINISTERIE"
@@ -32,7 +34,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: project_kosten
-  source: wet_adviescollege_ict_toetsing, article 1
+  source: Wet Adviescollege ICT-toetsing, article 1
+  source_document: https://wetten.overheid.nl/BWBR0049412/2024-07-01#Artikel1
   versions:
   - effective_from: 2024-07-01
     formula: totale_kosten

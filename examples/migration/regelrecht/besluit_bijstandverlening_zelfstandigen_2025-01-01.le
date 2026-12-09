@@ -1,4 +1,5 @@
 % besluit_bijstandverlening_zelfstandigen — a twin of the RegelRecht law besluit_bijstandverlening_zelfstandigen (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/besluit_bijstandverlening_zelfstandigen/SZW-2025-01-01.yaml (sha256 7fb0fbd1784d27ac42b46ca7979ca30f97186801d8e7a0133a790a0b7dac4c16).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -139,7 +140,17 @@ the knowledge base rr_besluit_bijstandverlening_zelfstandigen includes:
 
 
 % Bijstand voor Zelfstandigen (Bbz 2004) — rr:besluit_bijstandverlening_zelfstandigen
-the text of "besluit_bijstandverlening_zelfstandigen, article 2" is at "sources/rr/besluit_bijstandverlening_zelfstandigen.yaml".
+the text of "besluit_bijstandverlening_zelfstandigen, article 2" is at "https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2".
+
+the text of "Besluit bijstandverlening zelfstandigen 2004, article 2" is at "https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk1_Artikel2".
+
+the text of "Besluit bijstandverlening zelfstandigen 2004, article 10" is at "https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk2_Artikel10".
+
+the text of "Besluit bijstandverlening zelfstandigen 2004, article 18" is at "https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk3_Paragraaf1_Artikel18".
+
+the text of "Besluit bijstandverlening zelfstandigen 2004, article 20" is at "https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk3_Paragraaf1_Artikel20".
+
+the text of "Besluit bijstandverlening zelfstandigen 2004, article 14" is at "https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk2_Artikel14".
 
 the text of "besluit_bijstandverlening_zelfstandigen, what it passes to a law it reads" is at "sources/rr/besluit_bijstandverlening_zelfstandigen.yaml".
 
@@ -265,24 +276,24 @@ the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds i
     and the second text is equal to "BEEINDIGEND"
     and the bbz aanvraag beeindigingsdatum is a third text.
 
-rule besluit_bijstandverlening_zelfstandigen_is_gerechtigd with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+rule besluit_bijstandverlening_zelfstandigen_is_gerechtigd with provenance "Besluit bijstandverlening zelfstandigen 2004, article 2":
 the rule besluit bijstandverlening zelfstandigen is gerechtigd holds if
     the calculation date is a date D
     and 2025-01-01 <= D.
 
-rule categorie_zelfstandige with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+rule categorie_zelfstandige with provenance "Besluit bijstandverlening zelfstandigen 2004, article 2":
 the categorie zelfstandige is a text if
     the calculation date is a date D
     and 2025-01-01 <= D
     and the bbz aanvraag type zelfstandige is the text.
 
-rule algemene_bijstand_bedrag with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+rule algemene_bijstand_bedrag with provenance "Besluit bijstandverlening zelfstandigen 2004, article 10":
 the algemene bijstand bedrag is a number if
     the calculation date is a date D
     and 2025-01-01 <= D
     and the participatiewet bijstand basisbedrag is the number.
 
-rule max_duur_maanden with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+rule max_duur_maanden with provenance "Besluit bijstandverlening zelfstandigen 2004, article 18":
 the max duur maanden is a number if
     the calculation date is a date D
     and 2025-01-01 <= D
@@ -297,7 +308,7 @@ the max duur maanden is a number if
         and the max duur ouder is the number
         otherwise the max duur beeindigend is the number.
 
-rule bedrijfskapitaal_max with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+rule bedrijfskapitaal_max with provenance "Besluit bijstandverlening zelfstandigen 2004, article 20":
 the bedrijfskapitaal max is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
@@ -312,7 +323,7 @@ the bedrijfskapitaal max is a number N if
         and the bedrijfskapitaal ouder is N
         otherwise N = 0.
 
-rule bedrijfskapitaal_type with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
+rule bedrijfskapitaal_type with provenance "Besluit bijstandverlening zelfstandigen 2004, article 14":
 the bedrijfskapitaal type is a text if
     the calculation date is a date D
     and 2025-01-01 <= D

@@ -1,4 +1,5 @@
 % burgerlijk_wetboek_executeur — a twin of the RegelRecht law burgerlijk_wetboek_executeur (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/burgerlijk_wetboek_executeur/NOTARIAAT-2024-01-01.yaml (sha256 e796b8ff92c681722efb325503522217a9e115a481bbee8df71a23d295fdb843).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -30,7 +31,13 @@ the knowledge base rr_burgerlijk_wetboek_executeur includes:
 
 
 % Bepalen executeurschap en vertegenwoordigingsbevoegdheid executeur — rr:burgerlijk_wetboek_executeur
-the text of "burgerlijk_wetboek_executeur, article 144" is at "sources/rr/burgerlijk_wetboek_executeur.yaml".
+the text of "burgerlijk_wetboek_executeur, article 144" is at "https://wetten.overheid.nl/BWBR0002761/2024-01-01#Artikel144".
+
+the text of "Burgerlijk Wetboek Boek 4, article 149" is at "https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel149".
+
+the text of "Burgerlijk Wetboek Boek 4, article 145" is at "https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel145".
+
+the text of "Burgerlijk Wetboek Boek 4, article 144" is at "https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144".
 
 rule burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden with provenance "burgerlijk_wetboek_executeur, article 144":
 the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
@@ -48,7 +55,8 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: actief_executeurschap
-%   | source: burgerlijk_wetboek_executeur, article 144
+%   | source: Burgerlijk Wetboek Boek 4, article 149
+%   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel149
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
@@ -63,7 +71,8 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: burgerlijk_wetboek_executeur_heeft_delegaties
-%   | source: burgerlijk_wetboek_executeur, article 144
+%   | source: Burgerlijk Wetboek Boek 4, article 145
+%   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel145
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -78,7 +87,8 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_executeur_subject_ids
-%   | source: burgerlijk_wetboek_executeur, article 144
+%   | source: Burgerlijk Wetboek Boek 4, article 144
+%   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -93,7 +103,8 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_executeur_subject_names
-%   | source: burgerlijk_wetboek_executeur, article 144
+%   | source: Burgerlijk Wetboek Boek 4, article 144
+%   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -108,7 +119,8 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_executeur_subject_types
-%   | source: burgerlijk_wetboek_executeur, article 144
+%   | source: Burgerlijk Wetboek Boek 4, article 144
+%   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -123,7 +135,8 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_executeur_delegation_types
-%   | source: burgerlijk_wetboek_executeur, article 144
+%   | source: Burgerlijk Wetboek Boek 4, article 144
+%   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -138,7 +151,8 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_executeur_permissions
-%   | source: burgerlijk_wetboek_executeur, article 144
+%   | source: Burgerlijk Wetboek Boek 4, article 145
+%   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel145
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -153,7 +167,8 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_executeur_valid_from_dates
-%   | source: burgerlijk_wetboek_executeur, article 144
+%   | source: Burgerlijk Wetboek Boek 4, article 144
+%   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -168,7 +183,8 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_executeur_valid_until_dates
-%   | source: burgerlijk_wetboek_executeur, article 144
+%   | source: Burgerlijk Wetboek Boek 4, article 149
+%   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel149
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

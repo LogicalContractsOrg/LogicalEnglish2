@@ -143,6 +143,7 @@ rules:
   kind: derived
   name: maximum_dagloon
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: !!str 29067
@@ -150,6 +151,7 @@ rules:
   kind: derived
   name: maximum_duur_maanden
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: !!str 24
@@ -157,6 +159,7 @@ rules:
   kind: derived
   name: minimum_duur_maanden
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: !!str 3
@@ -164,6 +167,7 @@ rules:
   kind: derived
   name: minimum_gewerkte_weken
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: !!str 26
@@ -171,6 +175,7 @@ rules:
   kind: derived
   name: werkloosheidswet_minimum_leeftijd
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: !!str 18
@@ -178,6 +183,7 @@ rules:
   kind: derived
   name: minimum_urenvermindering
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: !!str 5
@@ -185,6 +191,7 @@ rules:
   kind: derived
   name: percentage_eerste_2_maanden
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: !!str 0.75
@@ -192,6 +199,7 @@ rules:
   kind: derived
   name: werkdagen_per_jaar
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: !!str 261
@@ -199,6 +207,7 @@ rules:
   kind: derived
   name: werkdagen_per_maand
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: !!str 21.75
@@ -206,6 +215,7 @@ rules:
   kind: derived
   name: werkloosheidswet_voldoet_aan_voorwaarden
   source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: ((wet_brp_leeftijd >= werkloosheidswet_minimum_leeftijd) and (wet_brp_leeftijd
@@ -219,28 +229,32 @@ rules:
 - dtype: Judgment
   kind: derived
   name: heeft_recht_op_ww
-  source: werkloosheidswet, article 16
+  source: Werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk2_Artikel16
   versions:
   - effective_from: 2025-01-01
     formula: werkloosheidswet_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
   name: ww_dagloon
-  source: werkloosheidswet, article 16
+  source: Werkloosheidswet, article 1b
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk1_Artikel1b
   versions:
   - effective_from: 2025-01-01
     formula: min((jaarloon / werkdagen_per_jaar), maximum_dagloon)
 - dtype: Decimal
   kind: derived
   name: ww_uitkering_per_maand
-  source: werkloosheidswet, article 16
+  source: Werkloosheidswet, article 47
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk2_Paragraaf5_Artikel47
   versions:
   - effective_from: 2025-01-01
     formula: round(((ww_dagloon * percentage_eerste_2_maanden) * werkdagen_per_maand))
 - dtype: Decimal
   kind: derived
   name: ww_duur_maanden
-  source: werkloosheidswet, article 16
+  source: Werkloosheidswet, article 42
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk2_Paragraaf4_Artikel42
   versions:
   - effective_from: 2025-01-01
     formula: 'floor(min(max((if (arbeidsverleden_jaren <= 10): arbeidsverleden_jaren

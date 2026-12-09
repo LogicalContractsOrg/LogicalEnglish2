@@ -220,6 +220,7 @@ rules:
   kind: derived
   name: basisbedrag_alleenstaand_21_plus
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str 108900
@@ -227,6 +228,7 @@ rules:
   kind: derived
   name: basisbedrag_partners_21_plus
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str 155600
@@ -234,6 +236,7 @@ rules:
   kind: derived
   name: kostendelersnorm_factor_1
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str 1.0
@@ -241,6 +244,7 @@ rules:
   kind: derived
   name: kostendelersnorm_factor_2
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str 0.5
@@ -248,6 +252,7 @@ rules:
   kind: derived
   name: kostendelersnorm_factor_3
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str 0.43
@@ -255,6 +260,7 @@ rules:
   kind: derived
   name: kostendelersnorm_factor_4
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str 0.4
@@ -262,6 +268,7 @@ rules:
   kind: derived
   name: participatiewet_bijstand_minimum_leeftijd
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str 18
@@ -269,6 +276,7 @@ rules:
   kind: derived
   name: participatiewet_bijstand_vermogensgrens_alleenstaand
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str 750000
@@ -276,6 +284,7 @@ rules:
   kind: derived
   name: participatiewet_bijstand_vermogensgrens_partner
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str 1500000
@@ -285,6 +294,7 @@ rules:
   kind: derived
   name: participatiewet_bijstand_voldoet_aan_voorwaarden
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: '((wet_brp_leeftijd >= participatiewet_bijstand_minimum_leeftijd) and
@@ -302,14 +312,16 @@ rules:
 - dtype: Judgment
   kind: derived
   name: participatiewet_bijstand_is_gerechtigd
-  source: participatiewet/bijstand, article 11
+  source: Participatiewet, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk2_Paragraaf2.2_Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
   name: participatiewet_bijstand_basisbedrag
-  source: participatiewet/bijstand, article 11
+  source: Participatiewet, article 20
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk3_Paragraaf3.1_Artikel20
   versions:
   - effective_from: 2025-01-01
     formula: '(if (wet_brp_heeft_partner == true): basisbedrag_partners_21_plus else:
@@ -317,7 +329,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: kostendelersnorm
-  source: participatiewet/bijstand, article 11
+  source: Participatiewet, article 22a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk3_Paragraaf3.1_Artikel22a
   versions:
   - effective_from: 2025-01-01
     formula: '(if (huishoudgrootte == 1): kostendelersnorm_factor_1 elif (huishoudgrootte
@@ -327,6 +340,7 @@ rules:
   kind: derived
   name: aanvullend_gelijkgestelde_verblijfsvergunning
   source: participatiewet/bijstand, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
   - effective_from: 2025-01-01
     formula: '""'

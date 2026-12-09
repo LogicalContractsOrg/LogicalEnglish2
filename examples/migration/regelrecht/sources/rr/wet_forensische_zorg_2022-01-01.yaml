@@ -13,7 +13,8 @@ rules:
 - dtype: Judgment
   kind: derived
   name: is_forensisch
-  source: wet_forensische_zorg, article 1.1
+  source: Wet forensische zorg, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0040635/2024-01-01#Hoofdstuk2_Artikel2.1
   versions:
   - effective_from: 2022-01-01
     formula: ((zorgtype == "GGZ" or zorgtype == "VERSLAVINGSZORG" or zorgtype == "VG_ZORG")

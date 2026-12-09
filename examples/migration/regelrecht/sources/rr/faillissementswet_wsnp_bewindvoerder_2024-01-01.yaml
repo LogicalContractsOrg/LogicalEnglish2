@@ -7,70 +7,80 @@ rules:
 - dtype: Decimal
   kind: derived
   name: actieve_wsnp
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 356
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel356
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 316
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel316
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: faillissementswet_wsnp_bewindvoerder_heeft_delegaties
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 316
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel316
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_wsnp_bewindvoerder_subject_ids
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 294
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel294
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_wsnp_bewindvoerder_subject_names
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 316
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel316
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_wsnp_bewindvoerder_subject_types
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 284
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel284
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_wsnp_bewindvoerder_delegation_types
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 316
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel316
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_wsnp_bewindvoerder_permissions
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 316
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel316
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_wsnp_bewindvoerder_valid_from_dates
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 289
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel289
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_wsnp_bewindvoerder_valid_until_dates
-  source: faillissementswet_wsnp_bewindvoerder, article 316
+  source: Faillissementswet, article 356
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelIII_Artikel356
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

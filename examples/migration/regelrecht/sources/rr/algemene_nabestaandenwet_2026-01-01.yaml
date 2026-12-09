@@ -164,6 +164,7 @@ rules:
   kind: derived
   name: ao_drempel
   source: algemene_nabestaandenwet, article 14
+  source_document: https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14
   versions:
   - effective_from: 2026-01-01
     formula: !!str 45
@@ -171,6 +172,7 @@ rules:
   kind: derived
   name: bruto_uitkering
   source: algemene_nabestaandenwet, article 14
+  source_document: https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14
   versions:
   - effective_from: 2026-01-01
     formula: !!str 146500
@@ -178,6 +180,7 @@ rules:
   kind: derived
   name: algemene_nabestaandenwet_maanden_per_jaar
   source: algemene_nabestaandenwet, article 14
+  source_document: https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14
   versions:
   - effective_from: 2026-01-01
     formula: !!str 12
@@ -185,13 +188,15 @@ rules:
   kind: derived
   name: vrijlating_maandelijks
   source: algemene_nabestaandenwet, article 14
+  source_document: https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14
   versions:
   - effective_from: 2026-01-01
     formula: !!str 77000
 - dtype: Judgment
   kind: derived
   name: heeft_kind_onder_18
-  source: algemene_nabestaandenwet, article 14
+  source: Algemene nabestaandenwet, article 14
+  source_document: https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14
   versions:
   - effective_from: 2026-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -201,6 +206,7 @@ rules:
   kind: derived
   name: algemene_nabestaandenwet_voldoet_aan_voorwaarden
   source: algemene_nabestaandenwet, article 14
+  source_document: https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14
   versions:
   - effective_from: 2026-01-01
     formula: ((partner_verzekerd == true) and (not absent(overlijdensdatum_partner))
@@ -211,21 +217,24 @@ rules:
   dtype: Judgment
   kind: derived
   name: algemene_nabestaandenwet_is_gerechtigd
-  source: algemene_nabestaandenwet, article 14
+  source: Algemene nabestaandenwet, article 14
+  source_document: https://wetten.overheid.nl/BWBR0007795/2024-01-01#Hoofdstuk3_Paragraaf1_Artikel14
   versions:
   - effective_from: 2026-01-01
     formula: algemene_nabestaandenwet_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
   name: bruto_uitkering
-  source: algemene_nabestaandenwet, article 14
+  source: Algemene nabestaandenwet, article 17
+  source_document: https://wetten.overheid.nl/BWBR0007795/2024-01-01#Hoofdstuk3_Paragraaf1_Artikel17
   versions:
   - effective_from: 2026-01-01
     formula: bruto_uitkering
 - dtype: Decimal
   kind: derived
   name: inkomenskorting
-  source: algemene_nabestaandenwet, article 14
+  source: Algemene nabestaandenwet, article 18
+  source_document: https://wetten.overheid.nl/BWBR0007795/2024-01-01#Hoofdstuk3_Paragraaf2_Artikel18
   versions:
   - effective_from: 2026-01-01
     formula: max(((wet_inkomstenbelasting_inkomen / algemene_nabestaandenwet_maanden_per_jaar)
@@ -233,7 +242,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: netto_uitkering
-  source: algemene_nabestaandenwet, article 14
+  source: Algemene nabestaandenwet, article 18
+  source_document: https://wetten.overheid.nl/BWBR0007795/2024-01-01#Hoofdstuk3_Paragraaf2_Artikel18
   versions:
   - effective_from: 2026-01-01
     formula: max((bruto_uitkering - inkomenskorting), 0)

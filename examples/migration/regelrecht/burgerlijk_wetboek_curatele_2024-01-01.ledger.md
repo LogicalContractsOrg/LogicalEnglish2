@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 3 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 9 |
-| **total** | 12 |
+| **total** | 13 |
 
 Fidelity: **5 of 5** source test expectation(s) reproduced (100%).
 
@@ -36,6 +36,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | rs_burgerlijk_wetboek_curatele_valid_until_dates |  |
 | rr:burgerlijk_wetboek_curatele#is_in_curatele_registraties | input | encoded | input -> a fact the scenario states | rs_is_in_curatele_registraties |  |
 | input curatele_registraties_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_curatele_registraties_item |  |
+| article 378: iteratie over variabel aantal curatele-registraties | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal actieve curatele-registraties is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 

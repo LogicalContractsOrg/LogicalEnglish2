@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 17 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 2 |
-| **total** | 19 |
+| **total** | 20 |
 
 Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
 
@@ -43,6 +43,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:kernenergiewet#weigeringsgronden | derived | residue | residue block r1 with the rule's YAML | rs_weigeringsgronden |  |
 | rr:kernenergiewet#vergunning_toegestaan | derived | residue | residue block r2 with the rule's YAML | rs_vergunning_toegestaan |  |
 | rr:kernenergiewet#verouderde_technologie_te_beoordelen | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_verouderde_technologie_te_beoordelen |  |
+| article 15: "naar het oordeel van de Autoriteit ... zal zijn verouderd" (art. 15b lid 2) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De tekst legt het oordeel over technologische veroudering expliciet bij de Autoriteit; er is geen norm die de engine zelf kan toepassen (geen drempel, geen lijst van verouderde technieken). verouderde_technologie_te_beoordelen signaleert wanneer de casus uit lid 2 zich voordoet (oprichting van een nieuwe installatie met een technologiebeschrijving); of die techniek verouderd zal zijn is en blijft een discretionair oordeel. |
 
 ## Residue
 

@@ -1,4 +1,5 @@
 % wet_brp — a twin of the RegelRecht law wet_brp (valid from 2020-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_brp/RvIG-2020-01-01.yaml (sha256 4935ff13eeb4dab2c41e11dccdc6f9386a609f0a2af7b0f2e23eaaeadae0f37a).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -60,7 +61,19 @@ the knowledge base rr_wet_brp includes:
 
 
 % Bepalen persoonsgegevens BRP — rr:wet_brp
-the text of "wet_brp, article 1.1" is at "sources/rr/wet_brp.yaml".
+the text of "wet_brp, article 1.1" is at "https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1".
+
+the text of "Wet basisregistratie personen, article 1.6" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.6".
+
+the text of "Wet basisregistratie personen, article 2.9" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9".
+
+the text of "Wet basisregistratie personen, article 1.7" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.7".
+
+the text of "Wet basisregistratie personen, article 2.7" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7".
+
+the text of "Wet basisregistratie personen, article 2.1" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.10".
+
+the text of "Wet basisregistratie personen, article 2.4" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.1_Artikel2.4".
 
 the text of "wet_brp" is at "sources/rr/wet_brp.yaml".
 
@@ -70,7 +83,7 @@ the kind max leeftijd combinatiekorting is a number N if
     and 2020-01-01 <= D
     and N = 12.
 
-rule wet_brp_leeftijd with provenance "wet_brp, article 1.1":
+rule wet_brp_leeftijd with provenance "Wet basisregistratie personen, article 1.6":
 the wet brp leeftijd is a number N if
     the calculation date is a date D
     and 2020-01-01 <= D
@@ -87,48 +100,49 @@ the wet brp leeftijd is a number N if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: kinderen_bsns
-%   | source: wet_brp, article 1.1
+%   | source: Wet basisregistratie personen, article 2.9
+%   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9
 %   | versions:
 %   | - effective_from: 2020-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
 
-rule wet_brp_heeft_partner_1 with provenance "wet_brp, article 1.1":
+rule wet_brp_heeft_partner_1 with provenance "Wet basisregistratie personen, article 1.7":
 the rule wet brp heeft partner holds if
     the calculation date is a date D
     and 2020-01-01 <= D
     and the partnerschap type is a text
     and the text is equal to "HUWELIJK".
 
-rule wet_brp_heeft_partner_2 with provenance "wet_brp, article 1.1":
+rule wet_brp_heeft_partner_2 with provenance "Wet basisregistratie personen, article 1.7":
 the rule wet brp heeft partner holds if
     the calculation date is a date D
     and 2020-01-01 <= D
     and the partnerschap type is a text
     and the text is equal to "GEREGISTREERD_PARTNERSCHAP".
 
-rule land_van_verblijf with provenance "wet_brp, article 1.1":
+rule land_van_verblijf with provenance "Wet basisregistratie personen, article 2.7":
 the land van verblijf is a text if
     the calculation date is a date D
     and 2020-01-01 <= D
     and the land verblijf is the text.
 
-rule heeft_nederlandse_nationaliteit with provenance "wet_brp, article 1.1":
+rule heeft_nederlandse_nationaliteit with provenance "Wet basisregistratie personen, article 2.7":
 the rule heeft nederlandse nationaliteit holds if
     the calculation date is a date D
     and 2020-01-01 <= D
     and the nationaliteit is a text
     and the text is equal to "NEDERLANDS".
 
-rule woont_in_nederland with provenance "wet_brp, article 1.1":
+rule woont_in_nederland with provenance "Wet basisregistratie personen, article 2.1":
 the rule woont in nederland holds if
     the calculation date is a date D
     and 2020-01-01 <= D
     and the land verblijf is a text
     and the text is equal to "NEDERLAND".
 
-rule heeft_vast_adres with provenance "wet_brp, article 1.1":
+rule heeft_vast_adres with provenance "Wet basisregistratie personen, article 2.1":
 the rule heeft vast adres holds if
     the calculation date is a date D
     and 2020-01-01 <= D
@@ -155,7 +169,8 @@ the verblijfsadres is a text if
 %   | dtype: Text
 %   | kind: derived
 %   | name: woonsituatie
-%   | source: wet_brp, article 1.1
+%   | source: Wet basisregistratie personen, article 2.4
+%   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.1_Artikel2.4
 %   | versions:
 %   | - effective_from: 2020-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
@@ -190,14 +205,14 @@ the postadres is a text if
     and the adres woonplaats is a text T
     and the joining of [the fourth text, " ", the fifth text, ", ", the sixth text, " ", T] is the text.
 
-rule woonplaats with provenance "wet_brp, article 1.1":
+rule woonplaats with provenance "Wet basisregistratie personen, article 2.1":
 the woonplaats is a text if
     the calculation date is a date D
     and 2020-01-01 <= D
     and the adres is a second text
     and the adres woonplaats is the text.
 
-rule huishoudleden with provenance "wet_brp, article 1.1":
+rule huishoudleden with provenance "Wet basisregistratie personen, article 2.4":
 the huishoudleden is a number if
     the calculation date is a date D
     and 2020-01-01 <= D
@@ -206,7 +221,7 @@ the huishoudleden is a number if
     and N > 0
     and the medebewoners is the number.
 
-rule kinderen with provenance "wet_brp, article 1.1":
+rule kinderen with provenance "Wet basisregistratie personen, article 1.6":
 the kinderen is a number if
     the calculation date is a date D
     and 2020-01-01 <= D
@@ -215,7 +230,7 @@ the kinderen is a number if
     and N > 0
     and the kinderen gegevens is the number.
 
-rule heeft_kinderen_onder_12 with provenance "wet_brp, article 1.1":
+rule heeft_kinderen_onder_12 with provenance "Wet basisregistratie personen, article 1.6":
 the rule heeft kinderen onder 12 holds if
     the calculation date is a date D
     and 2020-01-01 <= D

@@ -319,6 +319,7 @@ rules:
   kind: derived
   name: bedrijfskapitaal_beginnend
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 4665600
@@ -326,6 +327,7 @@ rules:
   kind: derived
   name: bedrijfskapitaal_gevestigd
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 25342000
@@ -333,6 +335,7 @@ rules:
   kind: derived
   name: bedrijfskapitaal_ouder
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 1267100
@@ -340,6 +343,7 @@ rules:
   kind: derived
   name: geboren_voor_datum
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: date("1960-01-01")
@@ -347,6 +351,7 @@ rules:
   kind: derived
   name: max_duur_beeindigend
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 12
@@ -354,6 +359,7 @@ rules:
   kind: derived
   name: max_duur_beginnend
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 36
@@ -361,6 +367,7 @@ rules:
   kind: derived
   name: max_duur_gevestigd
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 12
@@ -368,6 +375,7 @@ rules:
   kind: derived
   name: max_duur_ouder
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str 0
@@ -375,6 +383,7 @@ rules:
   kind: derived
   name: type_lening_rente
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: '"LENING_RENTE"'
@@ -382,6 +391,7 @@ rules:
   kind: derived
   name: type_om_niet
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: '"OM_NIET"'
@@ -389,6 +399,7 @@ rules:
   kind: derived
   name: besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden
   source: besluit_bijstandverlening_zelfstandigen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: ((not absent(bbz_aanvraag)) and (is_actieve_ondernemer == true) and (((bbz_aanvraag_type_zelfstandige
@@ -401,28 +412,32 @@ rules:
 - dtype: Judgment
   kind: derived
   name: besluit_bijstandverlening_zelfstandigen_is_gerechtigd
-  source: besluit_bijstandverlening_zelfstandigen, article 2
+  source: Besluit bijstandverlening zelfstandigen 2004, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk1_Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: !!str true
 - dtype: Text
   kind: derived
   name: categorie_zelfstandige
-  source: besluit_bijstandverlening_zelfstandigen, article 2
+  source: Besluit bijstandverlening zelfstandigen 2004, article 2
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk1_Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: bbz_aanvraag_type_zelfstandige
 - dtype: Decimal
   kind: derived
   name: algemene_bijstand_bedrag
-  source: besluit_bijstandverlening_zelfstandigen, article 2
+  source: Besluit bijstandverlening zelfstandigen 2004, article 10
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk2_Artikel10
   versions:
   - effective_from: 2025-01-01
     formula: participatiewet_bijstand_basisbedrag
 - dtype: Decimal
   kind: derived
   name: max_duur_maanden
-  source: besluit_bijstandverlening_zelfstandigen, article 2
+  source: Besluit bijstandverlening zelfstandigen 2004, article 18
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk3_Paragraaf1_Artikel18
   versions:
   - effective_from: 2025-01-01
     formula: '(if (bbz_aanvraag_type_zelfstandige == "GEVESTIGD"): max_duur_gevestigd
@@ -431,7 +446,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: bedrijfskapitaal_max
-  source: besluit_bijstandverlening_zelfstandigen, article 2
+  source: Besluit bijstandverlening zelfstandigen 2004, article 20
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk3_Paragraaf1_Artikel20
   versions:
   - effective_from: 2025-01-01
     formula: '(if (bbz_aanvraag_type_zelfstandige == "GEVESTIGD"): bedrijfskapitaal_gevestigd
@@ -441,7 +457,8 @@ rules:
 - dtype: Text
   kind: derived
   name: bedrijfskapitaal_type
-  source: besluit_bijstandverlening_zelfstandigen, article 2
+  source: Besluit bijstandverlening zelfstandigen 2004, article 14
+  source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk2_Artikel14
   versions:
   - effective_from: 2025-01-01
     formula: '(if (bbz_aanvraag_type_zelfstandige == "OUDER"): type_om_niet elif (bbz_aanvraag_type_zelfstandige

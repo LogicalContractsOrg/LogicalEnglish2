@@ -23,6 +23,7 @@ rules:
   kind: derived
   name: mate_ernstig_gevaar
   source: wet_bibob, article 9
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Artikel9
   versions:
   - effective_from: 2024-01-01
     formula: '"ernstig_gevaar"'
@@ -30,6 +31,7 @@ rules:
   kind: derived
   name: mate_geen_gevaar
   source: wet_bibob, article 9
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Artikel9
   versions:
   - effective_from: 2024-01-01
     formula: '"geen_gevaar"'
@@ -37,34 +39,43 @@ rules:
   kind: derived
   name: mate_mindere_mate
   source: wet_bibob, article 9
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Artikel9
   versions:
   - effective_from: 2024-01-01
     formula: '"mindere_mate"'
 - dtype: Judgment
   kind: derived
   name: advies_uitgebracht
-  source: wet_bibob, article 9
+  source: Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article
+    9
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf3_Artikel9
   versions:
   - effective_from: 2024-01-01
     formula: advies_uitgebracht
 - dtype: Text
   kind: derived
   name: mate_van_gevaar
-  source: wet_bibob, article 9
+  source: Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article
+    3
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
     formula: '(if (advies_uitgebracht == true): advies_mate_van_gevaar)'
 - dtype: Judgment
   kind: derived
   name: weigering_mogelijk
-  source: wet_bibob, article 9
+  source: Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article
+    3
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
     formula: ((advies_uitgebracht == true) and (advies_mate_van_gevaar == mate_ernstig_gevaar))
 - dtype: Judgment
   kind: derived
   name: voorschriften_mogelijk
-  source: wet_bibob, article 9
+  source: Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article
+    3
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
     formula: ((advies_uitgebracht == true) and ((advies_mate_van_gevaar == mate_mindere_mate)
@@ -73,21 +84,27 @@ rules:
 - dtype: Judgment
   kind: derived
   name: verlening_geadviseerd
-  source: wet_bibob, article 9
+  source: Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article
+    3
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
     formula: ((advies_uitgebracht == false) or (advies_mate_van_gevaar == mate_geen_gevaar))
 - dtype: Judgment
   kind: derived
   name: financieringsrisico
-  source: wet_bibob, article 9
+  source: Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article
+    3
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
     formula: financieringsrisico
 - dtype: Judgment
   kind: derived
   name: relatie_strafbare_feiten
-  source: wet_bibob, article 9
+  source: Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article
+    3
+  source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
     formula: relatie_tot_strafbare_feiten

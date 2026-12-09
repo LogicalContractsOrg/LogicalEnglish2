@@ -26,6 +26,7 @@ rules:
   kind: derived
   name: wet_brp_terugmelding_belastingdienst_twijfel_adres_afwijking
   source: wet_brp/terugmelding/belastingdienst, article 2.34
+  source_document: https://wetten.overheid.nl/BWBR0033715/2023-05-15#Artikel2.34
   versions:
   - effective_from: 2023-05-15
     formula: '"Adres bij Belastingdienst wijkt af van BRP"'
@@ -33,13 +34,15 @@ rules:
   kind: derived
   name: twijfel_langdurig_afwezig
   source: wet_brp/terugmelding/belastingdienst, article 2.34
+  source_document: https://wetten.overheid.nl/BWBR0033715/2023-05-15#Artikel2.34
   versions:
   - effective_from: 2023-05-15
     formula: '"Persoon langdurig in buitenland, mogelijk geen ingezetene"'
 - dtype: Judgment
   kind: derived
   name: wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres
-  source: wet_brp/terugmelding/belastingdienst, article 2.34
+  source: Wet basisregistratie personen, article 2.34
+  source_document: https://wetten.overheid.nl/BWBR0033715/2023-05-15#Hoofdstuk2_Paragraaf2.5_Artikel2.34
   versions:
   - effective_from: 2023-05-15
     formula: (((not absent(belasting_adres)) and ((not (adres_postcode == belasting_adres_postcode))
@@ -48,7 +51,8 @@ rules:
 - dtype: Text
   kind: derived
   name: wet_brp_terugmelding_belastingdienst_twijfel_reden
-  source: wet_brp/terugmelding/belastingdienst, article 2.34
+  source: Besluit basisregistratie personen, article 28
+  source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.5_Artikel28
   versions:
   - effective_from: 2023-05-15
     formula: '(if ((not absent(belasting_adres)) and ((not (adres_postcode == belasting_adres_postcode))

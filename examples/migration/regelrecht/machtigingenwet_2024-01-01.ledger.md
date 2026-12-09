@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 3 |
-| approximated | 0 |
+| approximated | 2 |
 | residue | 10 |
-| **total** | 13 |
+| **total** | 15 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -37,6 +37,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:machtigingenwet#machtigingenwet_valid_until_dates | derived | residue | residue block r10 with the rule's YAML | rs_machtigingenwet_valid_until_dates |  |
 | rr:machtigingenwet#is_in_functionarissen | input | encoded | input -> a fact the scenario states | rs_is_in_functionarissen |  |
 | input functionarissen_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_functionarissen_item |  |
+| article 240: iteratie over variabel aantal functionarissen en bevoegdheden | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal functionarissen en bevoegdheden per rechtspersoon is dynamisch en kan niet vooraf worden uitgerold |
+| article 240: vertegenwoordigingsbevoegdheid van eigenaar (eenmanszaak), vennoot/maat (VOF, maatschap) en beherend vennoot (CV) (definitie eigenaar_functies) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | Art. 2:240 BW regelt uitsluitend de vertegenwoordiging van rechtspersonen met een bestuur in de zin van Boek 2 BW. Eenmanszaak, VOF, maatschap en CV zijn geen rechtspersonen en hebben geen bestuur; hun vertegenwoordigingsbevoegdheid berust op Boek 7A BW (titel 9, maatschap/vennootschap) en op de vennootschapsovereenkomst, niet op art. 2:240. Die wettekst staat niet in dit corpus (alleen Burgerlijk Wetboek Boek 2 en de Handelsregisterwet 2007), dus de grondslag kan hier niet worden aangehaald. |
 
 ## Residue
 

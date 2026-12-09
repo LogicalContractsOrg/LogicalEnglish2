@@ -1,4 +1,5 @@
 % awb_beroep — a twin of the RegelRecht law awb/beroep (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/awb/beroep/JenV-2024-01-01.yaml (sha256 8d65eb9568b07aac24cc349e6a34080d0af7cb5cfd56225c652393711bd0032f).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -37,7 +38,19 @@ the knowledge base rr_awb_beroep includes:
 
 
 % Algemene wet bestuursrecht - Beroepmogelijkheid en Termijnen — rr:awb/beroep
-the text of "awb/beroep, article 8:1" is at "sources/rr/awb/beroep.yaml".
+the text of "awb/beroep, article 8:1" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel8:1".
+
+the text of "Algemene wet bestuursrecht, article 8:6" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Afdeling8.1.2_Artikel8:6".
+
+the text of "Algemene wet bestuursrecht, article 8:7" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Afdeling8.1.2_Artikel8:7".
+
+the text of "Algemene wet bestuursrecht, article 8:1" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:1".
+
+the text of "Algemene wet bestuursrecht, article 8:3" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:3".
+
+the text of "Algemene wet bestuursrecht, article 6:7" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk6_Afdeling6.2_Artikel6:7".
+
+the text of "Algemene wet bestuursrecht, article 3:11" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk3_Afdeling3.3_Artikel3:11".
 
 rule default_court with provenance "awb/beroep, article 8:1":
 the default court is a text if
@@ -57,7 +70,7 @@ the default termijn beroep weken is a number N if
     and 2024-01-01 <= D
     and N = 6.
 
-rule type_rechter with provenance "awb/beroep, article 8:1":
+rule type_rechter with provenance "Algemene wet bestuursrecht, article 8:6":
 the type rechter is a text if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -75,7 +88,7 @@ the type rechter is a text if
         and the text is equal to "COLLEGE_VAN_BEROEP_BEDRIJFSLEVEN"
         otherwise the default court type is the text.
 
-rule bevoegde_rechtbank with provenance "awb/beroep, article 8:1":
+rule bevoegde_rechtbank with provenance "Algemene wet bestuursrecht, article 8:7":
 the bevoegde rechtbank is a text if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -96,7 +109,8 @@ the bevoegde rechtbank is a text if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: beroep_mogelijk
-%   | source: awb/beroep, article 8:1
+%   | source: Algemene wet bestuursrecht, article 8:1
+%   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:1
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
@@ -111,14 +125,15 @@ the bevoegde rechtbank is a text if
 %   | dtype: Text
 %   | kind: derived
 %   | name: awb_beroep_reden_niet_mogelijk
-%   | source: awb/beroep, article 8:1
+%   | source: Algemene wet bestuursrecht, article 8:3
+%   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:3
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r2 END
 
-rule beroepstermijn with provenance "awb/beroep, article 8:1":
+rule beroepstermijn with provenance "Algemene wet bestuursrecht, article 6:7":
 the beroepstermijn is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -126,14 +141,14 @@ the beroepstermijn is a number if
         and the wet beroepstermijn weken is the number
         otherwise the default termijn beroep weken is the number.
 
-rule direct_beroep with provenance "awb/beroep, article 8:1":
+rule direct_beroep with provenance "Algemene wet bestuursrecht, article 3:11":
 the rule direct beroep holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the wet voorbereidingsprocedure is a text
     and the text is equal to "UITGEBREID".
 
-rule reden_direct_beroep with provenance "awb/beroep, article 8:1":
+rule reden_direct_beroep with provenance "Algemene wet bestuursrecht, article 3:11":
 the reden direct beroep is a text if
     the calculation date is a date D
     and 2024-01-01 <= D

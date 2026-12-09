@@ -271,6 +271,7 @@ rules:
   kind: derived
   name: jeugd_max_leeftijd
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: !!str 27
@@ -278,6 +279,7 @@ rules:
   kind: derived
   name: jeugd_toeslag
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: !!str 25000
@@ -285,6 +287,7 @@ rules:
   kind: derived
   name: participatiewet_bijstand_amsterdam_maanden_per_jaar
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: !!str 12
@@ -292,6 +295,7 @@ rules:
   kind: derived
   name: startkapitaal_maximum
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: !!str 200000
@@ -299,6 +303,7 @@ rules:
   kind: derived
   name: woonkostentoeslag_bedrag
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: !!str 60000
@@ -306,6 +311,7 @@ rules:
   kind: derived
   name: zzp_inkomen_vrijlating_percentage
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: !!str 0.2
@@ -313,6 +319,7 @@ rules:
   kind: derived
   name: participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: ((participatiewet_bijstand_is_gerechtigd == true) and ((heeft_vast_adres
@@ -325,6 +332,7 @@ rules:
   kind: derived
   name: participatiewet_bijstand_amsterdam_is_gerechtigd
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden
@@ -332,6 +340,7 @@ rules:
   kind: derived
   name: uitkeringsbedrag
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: 'round(((participatiewet_bijstand_basisbedrag * kostendelersnorm) + (if
@@ -344,6 +353,7 @@ rules:
   kind: derived
   name: woonkostentoeslag
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: '(if ((heeft_vast_adres == false) and (postadres == "De Regenboog Groep
@@ -353,6 +363,7 @@ rules:
   kind: derived
   name: startkapitaal
   source: participatiewet/bijstand/amsterdam, article 11
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Artikel11
   versions:
   - effective_from: 2024-01-01
     formula: '(if ((not absent(kostendelersnorm)) and ((is_actieve_ondernemer == true)

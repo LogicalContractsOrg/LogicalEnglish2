@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 118 |
-| approximated | 1 |
+| approximated | 2 |
 | residue | 0 |
-| **total** | 119 |
+| **total** | 120 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -141,6 +141,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#bedrijfskapitaal_type | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bedrijfskapitaal_type |  |
 | rr:besluit_bijstandverlening_zelfstandigen#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | rr:besluit_bijstandverlening_zelfstandigen#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
+| article 2: "een inkomen geniet dat duurzaam ontoereikend is om in de noodzakelijke kosten van het bestaan te voorzien" (art. 2 lid 1 onder c) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De tekst geeft geen inkomensgrens of berekeningswijze voor "duurzaam ontoereikend"; dat is een discretionair oordeel van het college. Dit bestand bevat geen ander artikel dat de grens stelt, en de eerder gebruikte definitie min_inkomen_ouder had geen bron in de tekst (verwijderd bij de getrouwheidsaudit). |
 
 ## Source tests
 

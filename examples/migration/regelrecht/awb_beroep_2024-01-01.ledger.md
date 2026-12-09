@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 17 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 2 |
-| **total** | 19 |
+| **total** | 20 |
 
 Fidelity: **1 of 1** source test expectation(s) reproduced (100%).
 
@@ -43,6 +43,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:awb/beroep#direct_beroep | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_direct_beroep |  |
 | rr:awb/beroep#reden_direct_beroep | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_reden_direct_beroep |  |
 | rr:awb/beroep#is_in_gebeurtenissen | input | encoded | input -> a fact the scenario states | rs_is_in_gebeurtenissen |  |
+| article 8:1: iteratie over variabel aantal gebeurtenissen voor beroepscheck | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal zaakgebeurtenissen is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 

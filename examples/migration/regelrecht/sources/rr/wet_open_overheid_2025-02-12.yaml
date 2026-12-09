@@ -95,6 +95,7 @@ rules:
   kind: derived
   name: wet_open_overheid_wet_naam
   source: wet_open_overheid, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel2.1
   versions:
   - effective_from: 2025-02-12
     formula: '"Wet open overheid"'
@@ -102,6 +103,7 @@ rules:
   kind: derived
   name: wet_open_overheid_bevoegd_gezag
   source: wet_open_overheid, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel2.1
   versions:
   - effective_from: 2025-02-12
     formula: '"Minister van Binnenlandse Zaken en Koninkrijksrelaties"'
@@ -109,6 +111,7 @@ rules:
   kind: derived
   name: beslistermijn_weken
   source: wet_open_overheid, article 4.4
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
   versions:
   - effective_from: 2025-02-12
     formula: '(if (is_verdaagd == true): 6 else: 4)'
@@ -116,6 +119,7 @@ rules:
   kind: derived
   name: wet_open_overheid_uiterste_beslisdatum
   source: wet_open_overheid, article 4.4
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
   versions:
   - effective_from: 2025-02-12
     formula: regelrecht_expression_untranslated(0)
@@ -123,6 +127,7 @@ rules:
   kind: derived
   name: uiterste_openbaarmaking_datum
   source: wet_open_overheid, article 4.4
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
   versions:
   - effective_from: 2025-02-12
     formula: regelrecht_expression_untranslated(0)
@@ -130,6 +135,7 @@ rules:
   kind: derived
   name: heeft_absolute_weigeringsgrond
   source: wet_open_overheid, article 5.1
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
   - effective_from: 2025-02-12
     formula: '(if (is_milieu_informatie and betreft_emissies): false else: (raakt_eenheid_kroon
@@ -143,6 +149,7 @@ rules:
   kind: derived
   name: heeft_relatieve_weigeringsgrond
   source: wet_open_overheid, article 5.1
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
   - effective_from: 2025-02-12
     formula: '(if (is_milieu_informatie and betreft_emissies): false else: ((not belang_openbaarheid_weegt_zwaarder)
@@ -153,6 +160,7 @@ rules:
   kind: derived
   name: heeft_lid5_weigeringsgrond
   source: wet_open_overheid, article 5.1
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
   - effective_from: 2025-02-12
     formula: ((not is_milieu_informatie) and onevenredige_benadeling_ander_belang)
@@ -160,6 +168,7 @@ rules:
   kind: derived
   name: openbaarmaking_toegestaan
   source: wet_open_overheid, article 5.1
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
   - effective_from: 2025-02-12
     formula: ((not heeft_absolute_weigeringsgrond) and (not heeft_relatieve_weigeringsgrond)
@@ -168,6 +177,7 @@ rules:
   kind: derived
   name: informatie_leeftijd_jaren
   source: wet_open_overheid, article 5.3
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.3
   versions:
   - effective_from: 2025-02-12
     formula: whole_years(informatie_datum, peildatum)
@@ -175,6 +185,7 @@ rules:
   kind: derived
   name: verzwaarde_motiveringsplicht
   source: wet_open_overheid, article 5.3
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.3
   versions:
   - effective_from: 2025-02-12
     formula: (informatie_leeftijd_jaren > 5)
@@ -182,6 +193,7 @@ rules:
   kind: derived
   name: dwangsom_van_toepassing
   source: wet_open_overheid, article 8.2
+  source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel8.2
   versions:
   - effective_from: 2025-02-12
     formula: !!str false

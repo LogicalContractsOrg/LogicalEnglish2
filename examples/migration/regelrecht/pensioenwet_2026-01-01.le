@@ -1,4 +1,5 @@
 % pensioenwet — a twin of the RegelRecht law pensioenwet (valid from 2026-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/pensioenwet/PENSIOENFONDS-2026-01-01.yaml (sha256 c621660ee515388a0de4e151a42bf9259c63bc7922fe57a30a6707de0f8a7ec3).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -53,7 +54,13 @@ the knowledge base rr_pensioenwet includes:
 
 
 % Pensioenuitkering — rr:pensioenwet
-the text of "pensioenwet, article 1" is at "sources/rr/pensioenwet.yaml".
+the text of "pensioenwet, article 1" is at "https://wetten.overheid.nl/BWBR0020809/2026-01-01#Artikel1".
+
+the text of "Pensioenwet, article 10" is at "https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk2_Artikel10".
+
+the text of "Pensioenwet, article 51" is at "https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk5_Artikel51".
+
+the text of "Pensioenwet, article 18" is at "https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk3_Artikel18".
 
 the text of "pensioenwet, what it passes to a law it reads" is at "sources/rr/pensioenwet.yaml".
 
@@ -95,18 +102,18 @@ the rule pensioenwet voldoet aan voorwaarden holds if
         otherwise the pensioenkapitaal is a number K
     and K > 0.
 
-rule is_gepensioneerd with provenance "pensioenwet, article 1":
+rule is_gepensioneerd with provenance "Pensioenwet, article 10":
 the case is gepensioneerd if
     the calculation date is a date D
     and 2026-01-01 <= D.
 
-rule pensioenwet_pensioenleeftijd with provenance "pensioenwet, article 1":
+rule pensioenwet_pensioenleeftijd with provenance "Pensioenwet, article 18":
 the pensioenwet pensioenleeftijd is a number if
     the calculation date is a date D
     and 2026-01-01 <= D
     and the pensioen leeftijd fonds is the number.
 
-rule pensioen_uitkering_bruto with provenance "pensioenwet, article 1":
+rule pensioen_uitkering_bruto with provenance "Pensioenwet, article 10":
 the pensioen uitkering bruto is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D
@@ -151,7 +158,7 @@ the pensioen uitkering bruto is a number N if
         and the omrekenfactor kapitaal is a number G
         and N = F * G.
 
-rule pensioen_uitkering_maandelijks with provenance "pensioenwet, article 1":
+rule pensioen_uitkering_maandelijks with provenance "Pensioenwet, article 10":
 the pensioen uitkering maandelijks is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D

@@ -1,0 +1,156 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Participatiewet
+rules:
+- dtype: Judgment
+  kind: input
+  name: heeft_pensioengerechtigde_leeftijd_bereikt
+- dtype: Judgment
+  kind: input
+  name: is_alleenstaande
+- dtype: Judgment
+  kind: input
+  name: is_gehuwd
+- dtype: Decimal
+  kind: input
+  name: leeftijd
+- dtype: Decimal
+  kind: input
+  name: leeftijd_echtgenoot
+- dtype: Decimal
+  kind: derived
+  name: percentage_lid_5
+  source: participatiewet, article 18
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel18
+  versions:
+  - effective_from: 2022-04-01
+    formula: !!str 100
+- dtype: Decimal
+  kind: derived
+  name: norm_alleenstaande
+  source: participatiewet, article 21
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel21
+  versions:
+  - effective_from: 2022-04-01
+    formula: !!str 109171
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_norm_gehuwden
+  source: participatiewet, article 21
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel21
+  versions:
+  - effective_from: 2022-04-01
+    formula: !!str 155958
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_verlaging_percentage
+  source: participatiewet, article 8
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel8
+  versions:
+  - effective_from: 2022-04-01
+    formula: participatiewet_verlaging_percentage
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_duur_maanden
+  source: participatiewet, article 8
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel8
+  versions:
+  - effective_from: 2022-04-01
+    formula: participatiewet_duur_maanden
+- dtype: Decimal
+  kind: derived
+  name: verlaging_percentage_lid_5
+  source: participatiewet, article 18
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel18
+  versions:
+  - effective_from: 2022-04-01
+    formula: percentage_lid_5
+- dtype: Judgment
+  kind: derived
+  name: voldoet_aan_voorwaarden_artikel_21
+  source: participatiewet, article 21
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel21
+  versions:
+  - effective_from: 2022-04-01
+    formula: ((leeftijd >= 21) and (heeft_pensioengerechtigde_leeftijd_bereikt ==
+      false))
+- dtype: Decimal
+  kind: derived
+  name: normbedrag_artikel_21
+  source: participatiewet, article 21
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel21
+  versions:
+  - effective_from: 2022-04-01
+    formula: '(if (is_alleenstaande == true): norm_alleenstaande else: participatiewet_norm_gehuwden)'
+- dtype: Decimal
+  kind: derived
+  name: aantal_kostendelende_medebewoners
+  source: participatiewet, article 22a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel22a
+  versions:
+  - effective_from: 2022-04-01
+    formula: count_over(medebewoners_item, is_in_medebewoners)
+- dtype: Judgment
+  kind: derived
+  name: is_kostendelersnorm_van_toepassing
+  source: participatiewet, article 22a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel22a
+  versions:
+  - effective_from: 2022-04-01
+    formula: ((leeftijd >= 21) and (aantal_kostendelende_medebewoners > 0))
+- dtype: Decimal
+  kind: derived
+  name: rekengetal_a
+  source: participatiewet, article 22a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel22a
+  versions:
+  - effective_from: 2022-04-01
+    formula: '(aantal_kostendelende_medebewoners + 1 + (if ((is_gehuwd == true) and
+      (leeftijd_echtgenoot >= 21)): 1 else: 0))'
+- dtype: Judgment
+  kind: derived
+  name: heeft_recht_op_bijstand
+  source: participatiewet, article 43
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel43
+  versions:
+  - effective_from: 2022-04-01
+    formula: voldoet_aan_voorwaarden_artikel_21
+- dtype: Decimal
+  kind: derived
+  name: verlaging_bedrag
+  source: participatiewet, article 43
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel43
+  versions:
+  - effective_from: 2022-04-01
+    formula: ((normbedrag_artikel_21 * participatiewet_verlaging_percentage) / 100)
+- dtype: Decimal
+  kind: derived
+  name: uitkering_bedrag
+  source: participatiewet, article 43
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel43
+  versions:
+  - effective_from: 2022-04-01
+    formula: '(if (voldoet_aan_voorwaarden_artikel_21 == false): 0 else: (normbedrag_artikel_21
+      - verlaging_bedrag))'
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_verlaging_percentage
+  source: participatiewet, article 8
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel8
+  versions:
+  - effective_from: 2022-04-01
+    formula: !!str 0
+- dtype: Decimal
+  kind: derived
+  name: participatiewet_duur_maanden
+  source: participatiewet, article 8
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel8
+  versions:
+  - effective_from: 2022-04-01
+    formula: !!str 0
+- dtype: Judgment
+  entity: medebewoners_item
+  kind: input
+  name: is_in_medebewoners

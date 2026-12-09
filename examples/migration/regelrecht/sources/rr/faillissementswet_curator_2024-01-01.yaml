@@ -7,70 +7,80 @@ rules:
 - dtype: Decimal
   kind: derived
   name: actieve_faillissementen
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 193
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel193
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: faillissementswet_curator_voldoet_aan_voorwaarden
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 68
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: faillissementswet_curator_heeft_delegaties
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 68
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_curator_subject_ids
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 19
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel19
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_curator_subject_names
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 68
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_curator_subject_types
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 1
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_curator_delegation_types
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 68
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_curator_permissions
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 68
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_curator_valid_from_dates
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 14
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel14
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: faillissementswet_curator_valid_until_dates
-  source: faillissementswet_curator, article 68
+  source: Faillissementswet, article 193
+  source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel193
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

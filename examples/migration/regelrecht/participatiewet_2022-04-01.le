@@ -1,0 +1,243 @@
+% participatiewet — a twin of the RegelRecht law participatiewet (valid from 2022-04-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/participatiewet/2022-04-01.yaml (sha256 9335627b0d4ebd200d864ba1eb6d4502d551a34bd8bd77263f0e936f08ee24fb).
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule heeft pensioengerechtigde leeftijd bereikt holds; scenario element.
+    the case is alleenstaande; scenario element.
+    the case is gehuwd; scenario element.
+    the leeftijd is *a number*; scenario element.
+    the leeftijd echtgenoot is *a number*; scenario element.
+    the percentage lid 5 is *a number*.
+    the norm alleenstaande is *a number*.
+    the participatiewet norm gehuwden is *a number*.
+    the participatiewet verlaging percentage is *a number*.
+    the participatiewet duur maanden is *a number*.
+    the verlaging percentage lid 5 is *a number*.
+    the rule voldoet aan voorwaarden artikel 21 holds.
+    the normbedrag artikel 21 is *a number*.
+    the aantal kostendelende medebewoners is *a number*.
+    the case is kostendelersnorm van toepassing.
+    the rekengetal_a is *a number*.
+    the rule heeft recht op bijstand holds.
+    the verlaging bedrag is *a number*.
+    the uitkering bedrag is *a number*.
+    *a medebewoners_item* is in medebewoners; scenario element.
+    the medebewoners item is *a value*; scenario element.
+
+the knowledge base rr_participatiewet includes:
+
+
+% Participatiewet — rr:participatiewet
+the text of "participatiewet, article 18" is at "https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel18".
+
+the text of "participatiewet, article 21" is at "https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel21".
+
+the text of "participatiewet, article 8" is at "https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel8".
+
+the text of "participatiewet, article 22a" is at "https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel22a".
+
+the text of "participatiewet, article 43" is at "https://wetten.overheid.nl/BWBR0015703/2022-04-01#Artikel43".
+
+rule percentage_lid_5 with provenance "participatiewet, article 18":
+the percentage lid 5 is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N = 100.
+
+rule norm_alleenstaande with provenance "participatiewet, article 21":
+the norm alleenstaande is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N = 109171.
+
+rule participatiewet_norm_gehuwden with provenance "participatiewet, article 21":
+the participatiewet norm gehuwden is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N = 155958.
+
+rule participatiewet_verlaging_percentage with provenance "participatiewet, article 8":
+the participatiewet verlaging percentage is a number if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the participatiewet verlaging percentage is the number.
+
+rule participatiewet_duur_maanden with provenance "participatiewet, article 8":
+the participatiewet duur maanden is a number if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the participatiewet duur maanden is the number.
+
+rule verlaging_percentage_lid_5 with provenance "participatiewet, article 18":
+the verlaging percentage lid 5 is a number if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the percentage lid 5 is the number.
+
+rule voldoet_aan_voorwaarden_artikel_21 with provenance "participatiewet, article 21":
+the rule voldoet aan voorwaarden artikel 21 holds if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the leeftijd is a number N
+    and N >= 21
+    and it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
+
+rule normbedrag_artikel_21 with provenance "participatiewet, article 21":
+the normbedrag artikel 21 is a number if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the case is alleenstaande
+        and the norm alleenstaande is the number
+        otherwise the participatiewet norm gehuwden is the number.
+
+rule aantal_kostendelende_medebewoners with provenance "participatiewet, article 22a":
+the aantal kostendelende medebewoners is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N is the count of each M such that
+        a medebewoners_item M is in medebewoners.
+
+rule is_kostendelersnorm_van_toepassing with provenance "participatiewet, article 22a":
+the case is kostendelersnorm van toepassing if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the leeftijd is a number N
+    and N >= 21
+    and the aantal kostendelende medebewoners is a number M
+    and M > 0.
+
+rule rekengetal_a with provenance "participatiewet, article 22a":
+the rekengetal_a is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the aantal kostendelende medebewoners is a number M
+    and the case is gehuwd
+        and the leeftijd echtgenoot is a number K
+        and K >= 21
+        and a thing T = 1
+        otherwise a thing T = 0
+    and N = M + 1 + T.
+
+rule heeft_recht_op_bijstand with provenance "participatiewet, article 43":
+the rule heeft recht op bijstand holds if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the rule voldoet aan voorwaarden artikel 21 holds.
+
+rule verlaging_bedrag with provenance "participatiewet, article 43":
+the verlaging bedrag is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the normbedrag artikel 21 is a number M
+    and the participatiewet verlaging percentage is a number K
+    and N = M * K / 100.
+
+rule uitkering_bedrag with provenance "participatiewet, article 43":
+the uitkering bedrag is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N = 0
+        and it is not the case that the rule voldoet aan voorwaarden artikel 21 holds
+        otherwise the normbedrag artikel 21 is a number M
+        and the verlaging bedrag is a number K
+        and N = M - K.
+
+rule participatiewet_verlaging_percentage with provenance "participatiewet, article 8":
+the participatiewet verlaging percentage is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N = 0.
+
+rule participatiewet_duur_maanden with provenance "participatiewet, article 8":
+the participatiewet duur maanden is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N = 0.
+
+scenario Een_alleenstaande_van_21_of_ouder_met_drie_medebewoners is, as stated in "sources/rr/participatiewet.test.yaml" at case 1:
+    the calculation date is 2025-01-01.
+    medebewoners_item_1 is a medebewoners_item.
+    medebewoners_item_1 is in medebewoners.
+    medebewoners_item_2 is a medebewoners_item.
+    medebewoners_item_2 is in medebewoners.
+    medebewoners_item_3 is a medebewoners_item.
+    medebewoners_item_3 is in medebewoners.
+    the leeftijd is 35.
+    q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 3"].
+    q_is_kostendelersnorm_van_toepassing expects answers ["the case is kostendelersnorm van toepassing"].
+    q_rekengetal_a expects answers ["the rekengetal_a is 4"].
+
+scenario Een_belanghebbende_jonger_dan_21_valt_buiten_dit_artikel is, as stated in "sources/rr/participatiewet.test.yaml" at case 2:
+    the calculation date is 2025-01-01.
+    medebewoners_item_1 is a medebewoners_item.
+    medebewoners_item_1 is in medebewoners.
+    medebewoners_item_2 is a medebewoners_item.
+    medebewoners_item_2 is in medebewoners.
+    the leeftijd is 19.
+    q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 2"].
+    q_is_kostendelersnorm_van_toepassing expects answers [].
+
+scenario Een_echtgenoot_van_21_of_ouder_telt_mee_in_A is, as stated in "sources/rr/participatiewet.test.yaml" at case 3:
+    the calculation date is 2025-01-01.
+    medebewoners_item_1 is a medebewoners_item.
+    medebewoners_item_1 is in medebewoners.
+    the case is gehuwd.
+    the leeftijd is 35.
+    the leeftijd echtgenoot is 33.
+    q_rekengetal_a expects answers ["the rekengetal_a is 3"].
+
+scenario Een_echtgenoot_jonger_dan_21_telt_niet_mee_in_A is, as stated in "sources/rr/participatiewet.test.yaml" at case 4:
+    the calculation date is 2025-01-01.
+    medebewoners_item_1 is a medebewoners_item.
+    medebewoners_item_1 is in medebewoners.
+    the case is gehuwd.
+    the leeftijd is 35.
+    the leeftijd echtgenoot is 19.
+    q_rekengetal_a expects answers ["the rekengetal_a is 2"].
+
+scenario Bij_een_echtgenoot_van_18__19_of_20_jaar_geldt_lid_3__niet_lid_1 is, as stated in "sources/rr/participatiewet.test.yaml" at case 5:
+    the calculation date is 2025-01-01.
+    medebewoners_item_1 is a medebewoners_item.
+    medebewoners_item_1 is in medebewoners.
+    the case is gehuwd.
+    the leeftijd is 35.
+    the leeftijd echtgenoot is 19.
+    q_rekengetal_a expects answers ["the rekengetal_a is 2"].
+
+scenario Zonder_medebewoners_is_de_kostendelersnorm_niet_van_toepassing is, as stated in "sources/rr/participatiewet.test.yaml" at case 6:
+    the calculation date is 2025-01-01.
+    the leeftijd is 35.
+    q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 0"].
+    q_is_kostendelersnorm_van_toepassing expects answers [].
+
+scenario Medebewoners_onder_de_21_tellen_gewoon_mee is, as stated in "sources/rr/participatiewet.test.yaml" at case 7:
+    the calculation date is 2025-01-01.
+    medebewoners_item_1 is a medebewoners_item.
+    medebewoners_item_1 is in medebewoners.
+    medebewoners_item_2 is a medebewoners_item.
+    medebewoners_item_2 is in medebewoners.
+    the leeftijd is 35.
+    q_is_kostendelersnorm_van_toepassing expects answers ["the case is kostendelersnorm van toepassing"].
+    q_rekengetal_a expects answers ["the rekengetal_a is 3"].
+
+query q_aantal_kostendelende_medebewoners is:
+    the aantal kostendelende medebewoners is which number.
+
+query q_is_kostendelersnorm_van_toepassing is:
+    the case is kostendelersnorm van toepassing.
+
+query q_rekengetal_a is:
+    the rekengetal_a is which number.
+

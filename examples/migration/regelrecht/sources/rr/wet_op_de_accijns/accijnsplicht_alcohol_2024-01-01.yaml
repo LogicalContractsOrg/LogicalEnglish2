@@ -26,6 +26,7 @@ rules:
   kind: derived
   name: grens_bier_alcohol
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 0.5
@@ -33,6 +34,7 @@ rules:
   kind: derived
   name: grens_overig_alcohol
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 1.2
@@ -40,6 +42,7 @@ rules:
   kind: derived
   name: type_bier
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '"bier"'
@@ -47,6 +50,7 @@ rules:
   kind: derived
   name: type_overige_alcohol
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '"overige_alcohol"'
@@ -54,6 +58,7 @@ rules:
   kind: derived
   name: type_tussenproduct_mousserend
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '"tussenproduct_mousserend"'
@@ -61,6 +66,7 @@ rules:
   kind: derived
   name: type_tussenproduct_niet_mousserend
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '"tussenproduct_niet_mousserend"'
@@ -68,6 +74,7 @@ rules:
   kind: derived
   name: type_wijn_mousserend
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '"wijn_mousserend"'
@@ -75,6 +82,7 @@ rules:
   kind: derived
   name: type_wijn_niet_mousserend
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '"wijn_niet_mousserend"'
@@ -82,6 +90,7 @@ rules:
   kind: derived
   name: activiteit_opslag
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 5
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel5
   versions:
   - effective_from: 2024-01-01
     formula: '"opslag"'
@@ -89,6 +98,7 @@ rules:
   kind: derived
   name: activiteit_productie
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 5
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel5
   versions:
   - effective_from: 2024-01-01
     formula: '"productie"'
@@ -96,6 +106,7 @@ rules:
   kind: derived
   name: tarief_bier_klein_per_hl_per_procent
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 7
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: !!str 751
@@ -103,6 +114,7 @@ rules:
   kind: derived
   name: tarief_bier_minimum_per_hl
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 7
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: !!str 2613
@@ -110,6 +122,7 @@ rules:
   kind: derived
   name: tarief_bier_per_hl_per_procent
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 7
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: !!str 812
@@ -117,6 +130,7 @@ rules:
   kind: derived
   name: grens_wijn_alcohol
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 10
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel10
   versions:
   - effective_from: 2024-01-01
     formula: !!str 8.5
@@ -124,6 +138,7 @@ rules:
   kind: derived
   name: tarief_wijn_hoog_per_hl
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 10
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel10
   versions:
   - effective_from: 2024-01-01
     formula: !!str 9569
@@ -131,6 +146,7 @@ rules:
   kind: derived
   name: tarief_wijn_laag_per_hl
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 10
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel10
   versions:
   - effective_from: 2024-01-01
     formula: !!str 4795
@@ -138,6 +154,7 @@ rules:
   kind: derived
   name: grens_tussen_alcohol
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 11d
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel11d
   versions:
   - effective_from: 2024-01-01
     formula: !!str 15
@@ -145,6 +162,7 @@ rules:
   kind: derived
   name: tarief_tussen_hoog_per_hl
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 11d
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel11d
   versions:
   - effective_from: 2024-01-01
     formula: !!str 16180
@@ -152,6 +170,7 @@ rules:
   kind: derived
   name: tarief_tussen_laag_per_hl
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 11d
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel11d
   versions:
   - effective_from: 2024-01-01
     formula: !!str 11485
@@ -159,6 +178,7 @@ rules:
   kind: derived
   name: tarief_overige_per_hl_per_procent
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 13
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel13
   versions:
   - effective_from: 2024-01-01
     formula: !!str 1827
@@ -166,6 +186,7 @@ rules:
   kind: derived
   name: wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: ((type_product == type_bier or type_product == type_wijn_niet_mousserend
@@ -177,14 +198,16 @@ rules:
 - dtype: Judgment
   kind: derived
   name: is_accijnsgoed
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source: Wet op de accijns, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden
 - dtype: Text
   kind: derived
   name: accijnscategorie
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source: Wet op de accijns, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '(if (type_product == type_bier): "bier" elif (type_product == type_wijn_niet_mousserend
@@ -194,7 +217,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: tarief_per_hectoliter
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source: Wet op de accijns, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: '(if (type_product == type_bier): tarief_bier elif (type_product == type_wijn_niet_mousserend
@@ -205,7 +229,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: verschuldigde_accijns
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 1
+  source: Wet op de accijns, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel1
   versions:
   - effective_from: 2024-01-01
     formula: 'round((if (is_accijnsgoed == true): (tarief_per_hectoliter * hoeveelheid_hectoliter)
@@ -213,14 +238,16 @@ rules:
 - dtype: Judgment
   kind: derived
   name: agp_vergunning_vereist
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 5
+  source: Wet op de accijns, article 5
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel5
   versions:
   - effective_from: 2024-01-01
     formula: (activiteit == activiteit_productie or activiteit == activiteit_opslag)
 - dtype: Judgment
   kind: derived
   name: voldoet_aan_vergunningsplicht
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 5
+  source: Wet op de accijns, article 5
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel5
   versions:
   - effective_from: 2024-01-01
     formula: ((not (activiteit == activiteit_productie or activiteit == activiteit_opslag))
@@ -228,7 +255,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: tarief_bier
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 7
+  source: Wet op de accijns, article 7
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: 'round((if (is_kleine_brouwerij == true): max((tarief_bier_klein_per_hl_per_procent
@@ -237,7 +265,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: tarief_wijn
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 10
+  source: Wet op de accijns, article 10
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel10
   versions:
   - effective_from: 2024-01-01
     formula: '(if (alcoholpercentage <= grens_wijn_alcohol): tarief_wijn_laag_per_hl
@@ -245,7 +274,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: tarief_tussenproduct
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 11d
+  source: Wet op de accijns, article 11d
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel11d
   versions:
   - effective_from: 2024-01-01
     formula: '(if (alcoholpercentage <= grens_tussen_alcohol): tarief_tussen_laag_per_hl
@@ -253,7 +283,8 @@ rules:
 - dtype: Decimal
   kind: derived
   name: tarief_overige_alcohol
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 13
+  source: Wet op de accijns, article 13
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel13
   versions:
   - effective_from: 2024-01-01
     formula: round((tarief_overige_per_hl_per_procent * (floor(alcoholpercentage *
@@ -261,7 +292,8 @@ rules:
 - dtype: Judgment
   kind: derived
   name: heeft_agp_vergunning
-  source: wet_op_de_accijns/accijnsplicht_alcohol, article 39
+  source: Wet op de accijns, article 39
+  source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukIII_Afdeling1_Artikel39
   versions:
   - effective_from: 2024-01-01
     formula: heeft_agp_vergunning_register

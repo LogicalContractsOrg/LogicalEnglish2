@@ -20,6 +20,7 @@ rules:
   kind: derived
   name: ontvangt_kinderbijslag
   source: algemene_kinderbijslagwet, article 6
+  source_document: https://wetten.overheid.nl/BWBR0002368/2020-01-01#Artikel6
   versions:
   - effective_from: 2020-01-01
     formula: '(if (not absent(kinderen_data)): kinderen_data_ontvangt_kinderbijslag
@@ -28,6 +29,7 @@ rules:
   kind: derived
   name: aantal_kinderen
   source: algemene_kinderbijslagwet, article 6
+  source_document: https://wetten.overheid.nl/BWBR0002368/2020-01-01#Artikel6
   versions:
   - effective_from: 2020-01-01
     formula: '(if (not absent(kinderen_data)): kinderen_data_aantal_kinderen else:
@@ -36,6 +38,7 @@ rules:
   kind: derived
   name: kinderen_leeftijden
   source: algemene_kinderbijslagwet, article 6
+  source_document: https://wetten.overheid.nl/BWBR0002368/2020-01-01#Artikel6
   versions:
   - effective_from: 2020-01-01
     formula: regelrecht_list_untranslated(0)

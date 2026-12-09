@@ -1,4 +1,5 @@
 % wet_structuur_uitvoeringsorganisatie_werk_en_inkomen — a twin of the RegelRecht law wet_structuur_uitvoeringsorganisatie_werk_en_inkomen (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_structuur_uitvoeringsorganisatie_werk_en_inkomen/UWV-2024-01-01.yaml (sha256 d62fa609924d5da21669df99222fa744b93fa4647a1cd38f4b68c51bd26c7c8e).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -23,7 +24,7 @@ the knowledge base rr_wet_structuur_uitvoeringsorganisatie_werk_en_inkomen inclu
 
 
 % Bepalen verzekerde jaren 2025 — rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen
-the text of "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33" is at "sources/rr/wet_structuur_uitvoeringsorganisatie_werk_en_inkomen.yaml".
+the text of "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33" is at "https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33".
 
 rule dagen_per_jaar with provenance "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33":
 the dagen per jaar is a number N if
@@ -46,6 +47,7 @@ the uren per dag is a number N if
 %   | kind: derived
 %   | name: verzekerde_jaren
 %   | source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
+%   | source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
@@ -61,6 +63,7 @@ the uren per dag is a number N if
 %   | kind: derived
 %   | name: gewerkte_uren
 %   | source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
+%   | source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_expression_untranslated(0)

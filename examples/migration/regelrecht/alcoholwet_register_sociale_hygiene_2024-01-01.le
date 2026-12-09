@@ -1,4 +1,5 @@
 % alcoholwet_register_sociale_hygiene — a twin of the RegelRecht law alcoholwet/register_sociale_hygiene (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/alcoholwet/register_sociale_hygiene/SVH-2024-01-01.yaml (sha256 14270af3067bf071201fccc0d5dd73f75d1d19ed07c0c9dbd09d826b424fafec).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -26,28 +27,28 @@ the knowledge base rr_alcoholwet_register_sociale_hygiene includes:
 
 
 % Landelijk Register Sociale Hygiëne — rr:alcoholwet/register_sociale_hygiene
-the text of "alcoholwet/register_sociale_hygiene, article 8" is at "sources/rr/alcoholwet/register_sociale_hygiene.yaml".
+the text of "Alcoholwet, article 8" is at "https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8".
 
-rule alcoholwet_register_sociale_hygiene_is_geregistreerd with provenance "alcoholwet/register_sociale_hygiene, article 8":
+rule alcoholwet_register_sociale_hygiene_is_geregistreerd with provenance "Alcoholwet, article 8":
 the rule alcoholwet register sociale hygiene is geregistreerd holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the registratie is geregistreerd is a text T
     and it is not the case that T = 0.
 
-rule registratienummer with provenance "alcoholwet/register_sociale_hygiene, article 8":
+rule registratienummer with provenance "Alcoholwet, article 8":
 the registratienummer is a text if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the registratie registratienummer is the text.
 
-rule naam with provenance "alcoholwet/register_sociale_hygiene, article 8":
+rule naam with provenance "Alcoholwet, article 8":
 the naam is a text if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the registratie naam is the text.
 
-rule registratiedatum with provenance "alcoholwet/register_sociale_hygiene, article 8":
+rule registratiedatum with provenance "Alcoholwet, article 8":
 the registratiedatum is a date if
     the calculation date is a date D
     and 2024-01-01 <= D

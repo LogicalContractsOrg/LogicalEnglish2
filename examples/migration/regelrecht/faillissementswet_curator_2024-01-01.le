@@ -1,4 +1,5 @@
 % faillissementswet_curator — a twin of the RegelRecht law faillissementswet_curator (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/faillissementswet_curator/RECHTSPRAAK-2024-01-01.yaml (sha256 0d2920b09c643975f9a0c746626cd17e86d21a41101d50c4cf76dda3682067c6).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -29,7 +30,15 @@ the knowledge base rr_faillissementswet_curator includes:
 
 
 % Bepalen faillissementscurator en vertegenwoordigingsbevoegdheid curator boedel — rr:faillissementswet_curator
-the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissementswet_curator.yaml".
+the text of "Faillissementswet, article 193" is at "https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel193".
+
+the text of "Faillissementswet, article 68" is at "https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68".
+
+the text of "Faillissementswet, article 19" is at "https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel19".
+
+the text of "Faillissementswet, article 1" is at "https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel1".
+
+the text of "Faillissementswet, article 14" is at "https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel14".
 
 % RESIDUE r1 BEGIN: rr:faillissementswet_curator#actieve_faillissementen
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -39,7 +48,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: actieve_faillissementen
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 193
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel193
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
@@ -54,7 +64,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: faillissementswet_curator_voldoet_aan_voorwaarden
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 68
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -69,7 +80,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: faillissementswet_curator_heeft_delegaties
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 68
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -84,7 +96,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: faillissementswet_curator_subject_ids
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 19
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel19
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -99,7 +112,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: faillissementswet_curator_subject_names
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 68
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -114,7 +128,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: faillissementswet_curator_subject_types
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 1
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel1
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -129,7 +144,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: faillissementswet_curator_delegation_types
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 68
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -144,7 +160,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: faillissementswet_curator_permissions
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 68
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel68
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -159,7 +176,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: faillissementswet_curator_valid_from_dates
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 14
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel14
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -174,7 +192,8 @@ the text of "faillissementswet_curator, article 68" is at "sources/rr/faillissem
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: faillissementswet_curator_valid_until_dates
-%   | source: faillissementswet_curator, article 68
+%   | source: Faillissementswet, article 193
+%   | source_document: https://wetten.overheid.nl/BWBR0001860/2024-01-01#TiteldeelI_Artikel193
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

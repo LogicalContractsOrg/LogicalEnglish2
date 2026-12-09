@@ -11,6 +11,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2013
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 65
@@ -18,6 +19,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2014
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 65
@@ -25,6 +27,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2015
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 65
@@ -32,6 +35,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2016
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 65
@@ -39,6 +43,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2017
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 65
@@ -46,6 +51,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2018
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 66
@@ -53,6 +59,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2019
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 66
@@ -60,6 +67,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2020
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 66
@@ -67,6 +75,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2021
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 66
@@ -74,6 +83,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2022
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 66
@@ -81,6 +91,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2023
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 66
@@ -88,6 +99,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_2024
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 67
@@ -95,6 +107,7 @@ rules:
   kind: derived
   name: pensioenleeftijd_voor_2013
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: !!str 65
@@ -102,6 +115,7 @@ rules:
   kind: derived
   name: algemene_ouderdomswet_gegevens_pensioenleeftijd
   source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
   versions:
   - effective_from: 2020-01-01
     formula: '(if (year_of(period_start) < 2013): pensioenleeftijd_voor_2013 elif

@@ -1,4 +1,5 @@
 % participatiewet_bijstand — a twin of the RegelRecht law participatiewet/bijstand (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/participatiewet/bijstand/SZW-2023-01-01.yaml (sha256 201d41b69029346f897ceec0732224f19312de025619106ec1aed4c9e6c46aec).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -99,7 +100,13 @@ the knowledge base rr_participatiewet_bijstand includes:
 
 
 % Bepalen recht op bijstand landelijk — rr:participatiewet/bijstand
-the text of "participatiewet/bijstand, article 11" is at "sources/rr/participatiewet/bijstand.yaml".
+the text of "participatiewet/bijstand, article 11" is at "https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11".
+
+the text of "Participatiewet, article 11" is at "https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk2_Paragraaf2.2_Artikel11".
+
+the text of "Participatiewet, article 20" is at "https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk3_Paragraaf3.1_Artikel20".
+
+the text of "Participatiewet, article 22a" is at "https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk3_Paragraaf3.1_Artikel22a".
 
 the text of "participatiewet/bijstand, what it passes to a law it reads" is at "sources/rr/participatiewet/bijstand.yaml".
 
@@ -206,12 +213,12 @@ condition 1 of the rule participatiewet bijstand voldoet aan voorwaarden holds h
     it is not the case that the case is student
     or it is not the case that the rule ontvangt studiefinanciering holds.
 
-rule participatiewet_bijstand_is_gerechtigd with provenance "participatiewet/bijstand, article 11":
+rule participatiewet_bijstand_is_gerechtigd with provenance "Participatiewet, article 11":
 the rule participatiewet bijstand is gerechtigd holds if
     the calculation date is a date D
     and 2025-01-01 <= D.
 
-rule participatiewet_bijstand_basisbedrag with provenance "participatiewet/bijstand, article 11":
+rule participatiewet_bijstand_basisbedrag with provenance "Participatiewet, article 20":
 the participatiewet bijstand basisbedrag is a number if
     the calculation date is a date D
     and 2025-01-01 <= D
@@ -219,7 +226,7 @@ the participatiewet bijstand basisbedrag is a number if
         and the basisbedrag partners 21 plus is the number
         otherwise the basisbedrag alleenstaand 21 plus is the number.
 
-rule kostendelersnorm with provenance "participatiewet/bijstand, article 11":
+rule kostendelersnorm with provenance "Participatiewet, article 22a":
 the kostendelersnorm is a number if
     the calculation date is a date D
     and 2025-01-01 <= D

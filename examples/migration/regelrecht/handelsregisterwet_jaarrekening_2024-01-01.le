@@ -1,4 +1,5 @@
 % handelsregisterwet_jaarrekening — a twin of the RegelRecht law handelsregisterwet/jaarrekening (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/handelsregisterwet/jaarrekening/KVK-2024-01-01.yaml (sha256 aa3330377fb69ed4254aa18bc43fdbe822ec241623756850cef6119fb1d674c5).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -28,7 +29,9 @@ the knowledge base rr_handelsregisterwet_jaarrekening includes:
 
 
 % Handelsregisterwet - Jaarrekening Deponeringsplicht — rr:handelsregisterwet/jaarrekening
-the text of "handelsregisterwet/jaarrekening, article 394" is at "sources/rr/handelsregisterwet/jaarrekening.yaml".
+the text of "handelsregisterwet/jaarrekening, article 394" is at "https://wetten.overheid.nl/BWBR0003045/2024-01-01#Artikel394".
+
+the text of "Burgerlijk Wetboek Boek 2, article 394" is at "https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel9_Afdeling10_Artikel394".
 
 rule deponerings_termijn_maanden with provenance "handelsregisterwet/jaarrekening, article 394":
 the deponerings termijn maanden is a number N if
@@ -49,19 +52,19 @@ the rule handelsregisterwet jaarrekening voldoet aan voorwaarden holds if
     and the rechtsvorm is a text
     and the text is in ["BV", "NV", "COOPERATIE", "ONDERLINGE_WAARBORGMAATSCHAPPIJ", "STICHTING", "VERENIGING"].
 
-rule heeft_deponeringsplicht with provenance "handelsregisterwet/jaarrekening, article 394":
+rule heeft_deponeringsplicht with provenance "Burgerlijk Wetboek Boek 2, article 394":
 the rule heeft deponeringsplicht holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the rule handelsregisterwet jaarrekening voldoet aan voorwaarden holds.
 
-rule handelsregisterwet_jaarrekening_rapportage_methode with provenance "handelsregisterwet/jaarrekening, article 394":
+rule handelsregisterwet_jaarrekening_rapportage_methode with provenance "Burgerlijk Wetboek Boek 2, article 394":
 the handelsregisterwet jaarrekening rapportage methode is a text if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the handelsregisterwet jaarrekening rapportage methode is the text.
 
-rule handelsregisterwet_jaarrekening_volgende_deadline with provenance "handelsregisterwet/jaarrekening, article 394":
+rule handelsregisterwet_jaarrekening_volgende_deadline with provenance "Burgerlijk Wetboek Boek 2, article 394":
 the handelsregisterwet jaarrekening volgende deadline is a date if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -69,7 +72,7 @@ the handelsregisterwet jaarrekening volgende deadline is a date if
     and the deponerings termijn maanden is a number
     and the date is the number months after the third date.
 
-rule reden_vrijstelling with provenance "handelsregisterwet/jaarrekening, article 394":
+rule reden_vrijstelling with provenance "Burgerlijk Wetboek Boek 2, article 394":
 the reden vrijstelling is a text if
     the calculation date is a date D
     and 2024-01-01 <= D

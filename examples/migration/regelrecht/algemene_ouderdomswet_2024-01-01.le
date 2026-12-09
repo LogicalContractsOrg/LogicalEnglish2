@@ -1,4 +1,5 @@
 % algemene_ouderdomswet — a twin of the RegelRecht law algemene_ouderdomswet (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/algemene_ouderdomswet/SVB-2024-01-01.yaml (sha256 597a0a1c9bd7caea0bfdd01a625aea08cd97ab5dfd9d50ea3ff7a2b65da037a0).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -82,7 +83,13 @@ the knowledge base rr_algemene_ouderdomswet includes:
 
 
 % AOW-uitkering — rr:algemene_ouderdomswet
-the text of "algemene_ouderdomswet, article 7" is at "sources/rr/algemene_ouderdomswet.yaml".
+the text of "algemene_ouderdomswet, article 7" is at "https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7".
+
+the text of "Algemene Ouderdomswet, article 7" is at "https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel7".
+
+the text of "Algemene Ouderdomswet, article 9" is at "https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel9".
+
+the text of "Algemene Ouderdomswet, article 13" is at "https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel13".
 
 the text of "algemene_ouderdomswet, what it passes to a law it reads" is at "sources/rr/algemene_ouderdomswet.yaml".
 
@@ -133,13 +140,13 @@ the rule algemene ouderdomswet voldoet aan voorwaarden holds if
     and the verzekerde jaren is a number P
     and K + P > 0.
 
-rule algemene_ouderdomswet_is_gerechtigd with provenance "algemene_ouderdomswet, article 7":
+rule algemene_ouderdomswet_is_gerechtigd with provenance "Algemene Ouderdomswet, article 7":
 the rule algemene ouderdomswet is gerechtigd holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the rule algemene ouderdomswet voldoet aan voorwaarden holds.
 
-rule algemene_ouderdomswet_basisbedrag with provenance "algemene_ouderdomswet, article 7":
+rule algemene_ouderdomswet_basisbedrag with provenance "Algemene Ouderdomswet, article 9":
 the algemene ouderdomswet basisbedrag is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -147,7 +154,7 @@ the algemene ouderdomswet basisbedrag is a number if
         and the basisbedrag gedeeld is the number
         otherwise the basisbedrag alleenstaand is the number.
 
-rule opbouwpercentage with provenance "algemene_ouderdomswet, article 7":
+rule opbouwpercentage with provenance "Algemene Ouderdomswet, article 13":
 the opbouwpercentage is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -158,7 +165,7 @@ the opbouwpercentage is a number N if
     and the minimum of Q and P is a number R
     and N = R / P.
 
-rule pensioenbedrag with provenance "algemene_ouderdomswet, article 7":
+rule pensioenbedrag with provenance "Algemene Ouderdomswet, article 9":
 the pensioenbedrag is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D

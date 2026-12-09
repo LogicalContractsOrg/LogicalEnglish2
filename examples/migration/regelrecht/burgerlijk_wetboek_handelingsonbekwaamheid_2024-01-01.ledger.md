@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 2 |
-| approximated | 1 |
+| approximated | 2 |
 | residue | 11 |
-| **total** | 14 |
+| **total** | 15 |
 
 Fidelity: **2 of 2** source test expectation(s) reproduced (100%).
 
@@ -38,6 +38,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_valid_from_dates | derived | residue | residue block r10 with the rule's YAML | rs_burgerlijk_wetboek_handelingsonbekwaamheid_valid_from_dates |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_valid_until_dates | derived | residue | residue block r11 with the rule's YAML | rs_burgerlijk_wetboek_handelingsonbekwaamheid_valid_until_dates |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_in_curatele_als_curandus | input | encoded | input -> a fact the scenario states | rs_is_in_curatele_als_curandus |  |
+| article 381: iteratie over variabel aantal curatele-registraties (als curandus) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal curatele-registraties is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 

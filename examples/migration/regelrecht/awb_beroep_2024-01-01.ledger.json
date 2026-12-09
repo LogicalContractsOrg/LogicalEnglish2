@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":17,"residue":2},
+  "counts": {"approximated":1,"encoded":17,"residue":2},
   "entries": [
     {
       "element":"rr:awb/beroep#adres",
@@ -152,6 +152,14 @@
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
+    },
+    {
+      "element":"article 8:1: iteratie over variabel aantal gebeurtenissen voor beroepscheck",
+      "in_program":"",
+      "kind":"untranslatable",
+      "mapping":"what the law file's authors list as not encoded (untranslatables): the twin does not encode it either",
+      "note":"FOREACH niet beschikbaar in v0.5.1 schema; het aantal zaakgebeurtenissen is dynamisch en kan niet vooraf worden uitgerold",
+      "verdict":"approximated"
     }
   ],
   "fidelity": {

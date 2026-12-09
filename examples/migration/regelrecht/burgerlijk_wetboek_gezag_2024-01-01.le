@@ -1,4 +1,5 @@
 % burgerlijk_wetboek_gezag — a twin of the RegelRecht law burgerlijk_wetboek_gezag (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/burgerlijk_wetboek_gezag/RvIG-2024-01-01.yaml (sha256 e484de02694e78bc3c4aeb5360c175fc47c4e0f592b17f286ea6eaf05552ff11).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -31,7 +32,17 @@ the knowledge base rr_burgerlijk_wetboek_gezag includes:
 
 
 % Bepalen vertegenwoordigingsbevoegdheid minderjarigen — rr:burgerlijk_wetboek_gezag
-the text of "burgerlijk_wetboek_gezag, article 245" is at "sources/rr/burgerlijk_wetboek_gezag.yaml".
+the text of "burgerlijk_wetboek_gezag, article 245" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Artikel245".
+
+the text of "Burgerlijk Wetboek Boek 1, article 245" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245".
+
+the text of "Wet basisregistratie personen, article 2.9" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9".
+
+the text of "Wet basisregistratie personen, article 2.7" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7".
+
+the text of "Burgerlijk Wetboek Boek 1, article 233" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel233".
+
+the text of "Burgerlijk Wetboek Boek 1, article 235" is at "https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Afdeling2_Artikel235".
 
 rule burgerlijk_wetboek_gezag_meerderjarigheid_leeftijd with provenance "burgerlijk_wetboek_gezag, article 245":
 the burgerlijk wetboek gezag meerderjarigheid leeftijd is a number N if
@@ -55,7 +66,8 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: bevoegde_gezag_relaties
-%   | source: burgerlijk_wetboek_gezag, article 245
+%   | source: Burgerlijk Wetboek Boek 1, article 245
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
@@ -70,7 +82,8 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: burgerlijk_wetboek_gezag_heeft_delegaties
-%   | source: burgerlijk_wetboek_gezag, article 245
+%   | source: Burgerlijk Wetboek Boek 1, article 245
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -85,7 +98,8 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_gezag_subject_ids
-%   | source: burgerlijk_wetboek_gezag, article 245
+%   | source: Wet basisregistratie personen, article 2.9
+%   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -100,7 +114,8 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_gezag_subject_names
-%   | source: burgerlijk_wetboek_gezag, article 245
+%   | source: Wet basisregistratie personen, article 2.7
+%   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -115,7 +130,8 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_gezag_subject_types
-%   | source: burgerlijk_wetboek_gezag, article 245
+%   | source: Burgerlijk Wetboek Boek 1, article 233
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel233
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -130,7 +146,8 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_gezag_delegation_types
-%   | source: burgerlijk_wetboek_gezag, article 245
+%   | source: Burgerlijk Wetboek Boek 1, article 245
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -145,7 +162,8 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_gezag_permissions
-%   | source: burgerlijk_wetboek_gezag, article 245
+%   | source: Burgerlijk Wetboek Boek 1, article 235
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Afdeling2_Artikel235
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -160,7 +178,8 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_gezag_valid_from_dates
-%   | source: burgerlijk_wetboek_gezag, article 245
+%   | source: Wet basisregistratie personen, article 2.9
+%   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -175,7 +194,8 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_gezag_valid_until_dates
-%   | source: burgerlijk_wetboek_gezag, article 245
+%   | source: Burgerlijk Wetboek Boek 1, article 233
+%   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel233
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

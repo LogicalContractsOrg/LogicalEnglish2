@@ -8,6 +8,7 @@ rules:
   kind: derived
   name: burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden
   source: burgerlijk_wetboek_executeur, article 144
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Artikel144
   versions:
   - effective_from: 2024-01-01
     formula: (count_over(executeur_registraties_item, is_in_executeur_registraties)
@@ -15,63 +16,72 @@ rules:
 - dtype: Decimal
   kind: derived
   name: actief_executeurschap
-  source: burgerlijk_wetboek_executeur, article 144
+  source: Burgerlijk Wetboek Boek 4, article 149
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel149
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: burgerlijk_wetboek_executeur_heeft_delegaties
-  source: burgerlijk_wetboek_executeur, article 144
+  source: Burgerlijk Wetboek Boek 4, article 145
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel145
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_executeur_subject_ids
-  source: burgerlijk_wetboek_executeur, article 144
+  source: Burgerlijk Wetboek Boek 4, article 144
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_executeur_subject_names
-  source: burgerlijk_wetboek_executeur, article 144
+  source: Burgerlijk Wetboek Boek 4, article 144
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_executeur_subject_types
-  source: burgerlijk_wetboek_executeur, article 144
+  source: Burgerlijk Wetboek Boek 4, article 144
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_executeur_delegation_types
-  source: burgerlijk_wetboek_executeur, article 144
+  source: Burgerlijk Wetboek Boek 4, article 144
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_executeur_permissions
-  source: burgerlijk_wetboek_executeur, article 144
+  source: Burgerlijk Wetboek Boek 4, article 145
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel145
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_executeur_valid_from_dates
-  source: burgerlijk_wetboek_executeur, article 144
+  source: Burgerlijk Wetboek Boek 4, article 144
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
   name: burgerlijk_wetboek_executeur_valid_until_dates
-  source: burgerlijk_wetboek_executeur, article 144
+  source: Burgerlijk Wetboek Boek 4, article 149
+  source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel149
   versions:
   - effective_from: 2024-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

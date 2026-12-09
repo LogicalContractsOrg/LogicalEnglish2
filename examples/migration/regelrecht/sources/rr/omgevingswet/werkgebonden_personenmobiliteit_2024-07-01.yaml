@@ -14,6 +14,7 @@ rules:
   kind: derived
   name: werknemers_drempel
   source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
+  source_document: https://wetten.overheid.nl/BWBR0041330/2024-07-01#Artikel18.11
   versions:
   - effective_from: 2024-07-01
     formula: !!str 100
@@ -21,6 +22,7 @@ rules:
   kind: derived
   name: omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden
   source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
+  source_document: https://wetten.overheid.nl/BWBR0041330/2024-07-01#Artikel18.11
   versions:
   - effective_from: 2024-07-01
     formula: ((verstrekt_mobiliteitsvergoeding == true) and (aantal_werknemers >=
@@ -28,14 +30,16 @@ rules:
 - dtype: Judgment
   kind: derived
   name: rapportageverplichting
-  source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
+  source: Besluit activiteiten leefomgeving, article 18.11
+  source_document: https://wetten.overheid.nl/BWBR0041330/2024-07-01#Hoofdstuk18_Afdeling18.1_Paragraaf18.1.2_Artikel18.11
   versions:
   - effective_from: 2024-07-01
     formula: omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
   name: aantal_werknemers
-  source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
+  source: Besluit activiteiten leefomgeving, article 18.15
+  source_document: https://wetten.overheid.nl/BWBR0041330/2024-07-01#Hoofdstuk18_Afdeling18.1_Paragraaf18.1.2_Artikel18.15
   versions:
   - effective_from: 2024-07-01
     formula: aantal_werknemers

@@ -1,4 +1,5 @@
 % warenwet_haccp — a twin of the RegelRecht law warenwet/haccp (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/warenwet/haccp/NVWA-2024-01-01.yaml (sha256 208fe605001641c749e9dffc78f282c72d09acc1668a4dbaecd9c57b60cc2047).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -29,7 +30,13 @@ the knowledge base rr_warenwet_haccp includes:
 
 
 % HACCP Voedselveiligheid — rr:warenwet/haccp
-the text of "warenwet/haccp, article 2" is at "sources/rr/warenwet/haccp.yaml".
+the text of "warenwet/haccp, article 2" is at "https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel2".
+
+the text of "Warenwetbesluit hygiëne van levensmiddelen, article 2" is at "https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel2".
+
+the text of "Warenwetbesluit hygiëne van levensmiddelen, article 3" is at "https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel3".
+
+the text of "Warenwet, article 2" is at "https://wetten.overheid.nl/BWBR0001969/2024-01-01#HoofdstukII_Artikel2".
 
 rule warenwet_haccp_toezichthouder with provenance "warenwet/haccp, article 2":
 the warenwet haccp toezichthouder is a text if
@@ -131,30 +138,30 @@ the rule warenwet haccp voldoet aan voorwaarden holds if
             and NJ = 5630
         or the rule bereidt of serveert voedsel holds.
 
-rule is_levensmiddelenbedrijf with provenance "warenwet/haccp, article 2":
+rule is_levensmiddelenbedrijf with provenance "Warenwetbesluit hygiëne van levensmiddelen, article 2":
 the case is levensmiddelenbedrijf if
     the calculation date is a date D
     and 2024-01-01 <= D.
 
-rule heeft_haccp_verplichting with provenance "warenwet/haccp, article 2":
+rule heeft_haccp_verplichting with provenance "Warenwetbesluit hygiëne van levensmiddelen, article 2":
 the rule heeft haccp verplichting holds if
     the calculation date is a date D
     and 2024-01-01 <= D.
 
-rule warenwet_haccp_is_geregistreerd with provenance "warenwet/haccp, article 2":
+rule warenwet_haccp_is_geregistreerd with provenance "Warenwetbesluit hygiëne van levensmiddelen, article 2":
 the rule warenwet haccp is geregistreerd holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is geregistreerd nvwa.
 
-rule voldoet_aan_verplichting with provenance "warenwet/haccp, article 2":
+rule voldoet_aan_verplichting with provenance "Warenwetbesluit hygiëne van levensmiddelen, article 3":
 the rule voldoet aan verplichting holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is geregistreerd nvwa
     and the rule heeft haccp systeem holds.
 
-rule warenwet_haccp_toezichthouder with provenance "warenwet/haccp, article 2":
+rule warenwet_haccp_toezichthouder with provenance "Warenwet, article 2":
 the warenwet haccp toezichthouder is a text if
     the calculation date is a date D
     and 2024-01-01 <= D

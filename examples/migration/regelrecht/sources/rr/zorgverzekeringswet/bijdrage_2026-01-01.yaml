@@ -155,6 +155,7 @@ rules:
   kind: derived
   name: zorgverzekeringswet_bijdrage_maximum_bijdrage_inkomen
   source: zorgverzekeringswet/bijdrage, article 41
+  source_document: https://wetten.overheid.nl/BWBR0018450/2026-01-01#Artikel41
   versions:
   - effective_from: 2026-01-01
     formula: !!str 7541200
@@ -162,6 +163,7 @@ rules:
   kind: derived
   name: percentage_hoog
   source: zorgverzekeringswet/bijdrage, article 41
+  source_document: https://wetten.overheid.nl/BWBR0018450/2026-01-01#Artikel41
   versions:
   - effective_from: 2026-01-01
     formula: !!str 0.065
@@ -169,48 +171,55 @@ rules:
   kind: derived
   name: percentage_laag
   source: zorgverzekeringswet/bijdrage, article 41
+  source_document: https://wetten.overheid.nl/BWBR0018450/2026-01-01#Artikel41
   versions:
   - effective_from: 2026-01-01
     formula: !!str 0.0525
 - dtype: Judgment
   kind: derived
   name: zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden
-  source: zorgverzekeringswet/bijdrage, article 41
+  source: Zorgverzekeringswet, article 41
+  source_document: https://wetten.overheid.nl/BWBR0018450/2026-01-01#Artikel41
   versions:
   - effective_from: 2026-01-01
     formula: !!str true
 - dtype: Judgment
   kind: derived
   name: is_aow_gerechtigd
-  source: zorgverzekeringswet/bijdrage, article 41
+  source: Zorgverzekeringswet, article 43
+  source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.1_Artikel43
   versions:
   - effective_from: 2026-01-01
     formula: (wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
 - dtype: Text
   kind: derived
   name: bijdrage_type
-  source: zorgverzekeringswet/bijdrage, article 41
+  source: Zorgverzekeringswet, article 43
+  source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.1_Artikel43
   versions:
   - effective_from: 2026-01-01
     formula: '(if (is_aow_gerechtigd == true): "LAAG" else: "HOOG")'
 - dtype: Decimal
   kind: derived
   name: zorgverzekeringswet_bijdrage_bijdrage_inkomen
-  source: zorgverzekeringswet/bijdrage, article 41
+  source: Zorgverzekeringswet, article 43
+  source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.1_Artikel43
   versions:
   - effective_from: 2026-01-01
     formula: wet_inkomstenbelasting_box1_inkomen
 - dtype: Decimal
   kind: derived
   name: bijdrage_inkomen_begrensd
-  source: zorgverzekeringswet/bijdrage, article 41
+  source: Zorgverzekeringswet, article 43
+  source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.1_Artikel43
   versions:
   - effective_from: 2026-01-01
     formula: min(zorgverzekeringswet_bijdrage_bijdrage_inkomen, zorgverzekeringswet_bijdrage_maximum_bijdrage_inkomen)
 - dtype: Decimal
   kind: derived
   name: verschuldigde_bijdrage
-  source: zorgverzekeringswet/bijdrage, article 41
+  source: Zorgverzekeringswet, article 41
+  source_document: https://wetten.overheid.nl/BWBR0018450/2024-01-01#Hoofdstuk5_Paragraaf5.1_Artikel41
   versions:
   - effective_from: 2026-01-01
     formula: '(if (bijdrage_type == "HOOG"): (bijdrage_inkomen_begrensd * percentage_hoog)

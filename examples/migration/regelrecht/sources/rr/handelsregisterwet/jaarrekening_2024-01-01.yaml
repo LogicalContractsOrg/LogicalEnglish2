@@ -20,6 +20,7 @@ rules:
   kind: derived
   name: deponerings_termijn_maanden
   source: handelsregisterwet/jaarrekening, article 394
+  source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Artikel394
   versions:
   - effective_from: 2024-01-01
     formula: !!str 12
@@ -27,6 +28,7 @@ rules:
   kind: derived
   name: handelsregisterwet_jaarrekening_rapportage_methode
   source: handelsregisterwet/jaarrekening, article 394
+  source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Artikel394
   versions:
   - effective_from: 2024-01-01
     formula: '"SBR/XBRL via KVK (kvk.nl/deponeren)"'
@@ -34,6 +36,7 @@ rules:
   kind: derived
   name: handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden
   source: handelsregisterwet/jaarrekening, article 394
+  source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Artikel394
   versions:
   - effective_from: 2024-01-01
     formula: ((rechtsvorm == "BV" or rechtsvorm == "NV" or rechtsvorm == "COOPERATIE"
@@ -42,28 +45,32 @@ rules:
 - dtype: Judgment
   kind: derived
   name: heeft_deponeringsplicht
-  source: handelsregisterwet/jaarrekening, article 394
+  source: Burgerlijk Wetboek Boek 2, article 394
+  source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel9_Afdeling10_Artikel394
   versions:
   - effective_from: 2024-01-01
     formula: handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden
 - dtype: Text
   kind: derived
   name: handelsregisterwet_jaarrekening_rapportage_methode
-  source: handelsregisterwet/jaarrekening, article 394
+  source: Burgerlijk Wetboek Boek 2, article 394
+  source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel9_Afdeling10_Artikel394
   versions:
   - effective_from: 2024-01-01
     formula: handelsregisterwet_jaarrekening_rapportage_methode
 - dtype: Date
   kind: derived
   name: handelsregisterwet_jaarrekening_volgende_deadline
-  source: handelsregisterwet/jaarrekening, article 394
+  source: Burgerlijk Wetboek Boek 2, article 394
+  source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel9_Afdeling10_Artikel394
   versions:
   - effective_from: 2024-01-01
     formula: add_months(laatste_boekjaar_einde, deponerings_termijn_maanden)
 - dtype: Text
   kind: derived
   name: reden_vrijstelling
-  source: handelsregisterwet/jaarrekening, article 394
+  source: Burgerlijk Wetboek Boek 2, article 394
+  source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel9_Afdeling10_Artikel394
   versions:
   - effective_from: 2024-01-01
     formula: '(if (ontheffing_verleend == true): "Lid 5: ministeriële ontheffing verleend

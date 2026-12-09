@@ -1,4 +1,5 @@
 % archiefwet_openbaarheid — a twin of the RegelRecht law archiefwet/openbaarheid (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/archiefwet/NATIONAAL_ARCHIEF-openbaarheid-2024-01-01.yaml (sha256 7ba0f6e8481ee49312a47c58b8d30b36fd8951d5bf7c8a58bee9f8dd23e7b847).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -31,7 +32,9 @@ the knowledge base rr_archiefwet_openbaarheid includes:
 
 
 % Archiefwet - Openbaarheid archiefbescheiden — rr:archiefwet/openbaarheid
-the text of "archiefwet/openbaarheid, article 15" is at "sources/rr/archiefwet/openbaarheid.yaml".
+the text of "archiefwet/openbaarheid, article 15" is at "https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel15".
+
+the text of "Archiefwet 1995, article 15" is at "https://wetten.overheid.nl/BWBR0007376/2024-01-01#Hoofdstuk2_Artikel15".
 
 rule beperking_onevenredige_gevolgen with provenance "archiefwet/openbaarheid, article 15":
 the beperking onevenredige gevolgen is a text if
@@ -57,14 +60,14 @@ the maximale beperking jaren is a number N if
     and 2024-01-01 <= D
     and N = 75.
 
-rule is_openbaar_1 with provenance "archiefwet/openbaarheid, article 15":
+rule is_openbaar_1 with provenance "Archiefwet 1995, article 15":
 the case is openbaar if
     the calculation date is a date D
     and 2024-01-01 <= D
     and it is not the case that the beperking type is a text
     and the overbrengdatum is a second date.
 
-rule is_openbaar_2 with provenance "archiefwet/openbaarheid, article 15":
+rule is_openbaar_2 with provenance "Archiefwet 1995, article 15":
 the case is openbaar if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -79,7 +82,7 @@ the case is openbaar if
         and the beperking staatsbelang is a text K
         and T = K.
 
-rule is_openbaar_3 with provenance "archiefwet/openbaarheid, article 15":
+rule is_openbaar_3 with provenance "Archiefwet 1995, article 15":
 the case is openbaar if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -94,7 +97,7 @@ the case is openbaar if
     and T = K
     and it is not the case that the rule ministerraad besluit staatsbelang holds.
 
-rule is_openbaar_4 with provenance "archiefwet/openbaarheid, article 15":
+rule is_openbaar_4 with provenance "Archiefwet 1995, article 15":
 the case is openbaar if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -105,7 +108,7 @@ the case is openbaar if
     and the beperking termijn jaren is a number M
     and N // 12 >= M.
 
-rule beperking_reden with provenance "archiefwet/openbaarheid, article 15":
+rule beperking_reden with provenance "Archiefwet 1995, article 15":
 the beperking reden is a text if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -127,7 +130,7 @@ the beperking reden is a text if
         otherwise it is not the case that the case is openbaar
         and the text is equal to "Beperkt, reden onbekend".
 
-rule openbaar_vanaf_datum with provenance "archiefwet/openbaarheid, article 15":
+rule openbaar_vanaf_datum with provenance "Archiefwet 1995, article 15":
 the openbaar vanaf datum is a date if
     the calculation date is a date D
     and 2024-01-01 <= D

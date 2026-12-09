@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 24 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 0 |
-| **total** | 24 |
+| **total** | 25 |
 
 Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
 
@@ -46,6 +46,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet/leeftijdsbepaling#verhogingsdrempel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verhogingsdrempel |  |
 | rr:algemene_ouderdomswet/leeftijdsbepaling#verhouding_levensverwachting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verhouding_levensverwachting |  |
 | rr:algemene_ouderdomswet/leeftijdsbepaling#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
+| article 7a: P uit de formule van art. 7a lid 2 (de pensioengerechtigde leeftijd in het kalenderjaar voorafgaand aan het jaar van verhoging) als jaargebonden, per verhogingsronde vastgestelde waarde | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | Lid 3 koppelt elke verhoging aan een vijf jaar eerder vastgestelde Staatscourant-bekendmaking; dit corpus heeft geen tabel van pensioengerechtigde leeftijden per kalenderjaar na 2025 om P uit af te leiden. `pensioenleeftijd_voorafgaand_jaar` is daarom een vaste waarde (67, de bij tekst laatst vastgestelde leeftijd, lid 1 onder n), correct voor de eerste verhogingsronde (2026) maar niet voor rondes daarna. |
 
 ## Source tests
 

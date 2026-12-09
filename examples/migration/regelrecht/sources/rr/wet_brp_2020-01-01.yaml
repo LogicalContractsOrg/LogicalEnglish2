@@ -50,6 +50,7 @@ rules:
   kind: derived
   name: kind_max_leeftijd_combinatiekorting
   source: wet_brp, article 1.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1
   versions:
   - effective_from: 2020-01-01
     formula: !!str 12
@@ -57,6 +58,7 @@ rules:
   kind: derived
   name: geboortedatum
   source: wet_brp, article 1.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1
   versions:
   - effective_from: 2020-01-01
     formula: geboortedatum
@@ -64,6 +66,7 @@ rules:
   kind: derived
   name: partner_geboortedatum
   source: wet_brp, article 1.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1
   versions:
   - effective_from: 2020-01-01
     formula: partner_geboortedatum
@@ -71,6 +74,7 @@ rules:
   kind: derived
   name: partner_bsn
   source: wet_brp, article 1.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1
   versions:
   - effective_from: 2020-01-01
     formula: '(if (partnerschap_type == "HUWELIJK" or partnerschap_type == "GEREGISTREERD_PARTNERSCHAP"):
@@ -78,49 +82,56 @@ rules:
 - dtype: Decimal
   kind: derived
   name: wet_brp_leeftijd
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 1.6
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.6
   versions:
   - effective_from: 2020-01-01
     formula: whole_years(geboortedatum, referentiedatum)
 - dtype: Decimal
   kind: derived
   name: kinderen_bsns
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 2.9
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9
   versions:
   - effective_from: 2020-01-01
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: wet_brp_heeft_partner
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 1.7
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.7
   versions:
   - effective_from: 2020-01-01
     formula: (partnerschap_type == "HUWELIJK" or partnerschap_type == "GEREGISTREERD_PARTNERSCHAP")
 - dtype: Text
   kind: derived
   name: land_van_verblijf
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 2.7
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7
   versions:
   - effective_from: 2020-01-01
     formula: land_verblijf
 - dtype: Judgment
   kind: derived
   name: heeft_nederlandse_nationaliteit
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 2.7
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7
   versions:
   - effective_from: 2020-01-01
     formula: (nationaliteit == "NEDERLANDS")
 - dtype: Judgment
   kind: derived
   name: woont_in_nederland
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.10
   versions:
   - effective_from: 2020-01-01
     formula: (land_verblijf == "NEDERLAND")
 - dtype: Judgment
   kind: derived
   name: heeft_vast_adres
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.10
   versions:
   - effective_from: 2020-01-01
     formula: '(if (not absent(adres)): (adres_type == "WOONADRES") else: false)'
@@ -128,6 +139,7 @@ rules:
   kind: derived
   name: verblijfsadres
   source: wet_brp, article 1.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1
   versions:
   - effective_from: 2020-01-01
     formula: '(if (not absent(adres)): concat(adres_straat, " ", adres_huisnummer,
@@ -135,7 +147,8 @@ rules:
 - dtype: Text
   kind: derived
   name: woonsituatie
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 2.4
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.1_Artikel2.4
   versions:
   - effective_from: 2020-01-01
     formula: regelrecht_expression_untranslated(0)
@@ -143,6 +156,7 @@ rules:
   kind: derived
   name: huishoudgrootte
   source: wet_brp, article 1.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1
   versions:
   - effective_from: 2020-01-01
     formula: '(if (count_over(medebewoners_item, is_in_medebewoners) > 0): (1 + count_over(medebewoners_item,
@@ -151,6 +165,7 @@ rules:
   kind: derived
   name: postadres
   source: wet_brp, article 1.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1
   versions:
   - effective_from: 2020-01-01
     formula: '(if ((not absent(adres)) and (adres_type == "BRIEFADRES")): concat(adres_straat,
@@ -158,21 +173,24 @@ rules:
 - dtype: Text
   kind: derived
   name: woonplaats
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.10
   versions:
   - effective_from: 2020-01-01
     formula: '(if (not absent(adres)): adres_woonplaats)'
 - dtype: Decimal
   kind: derived
   name: huishoudleden
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 2.4
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.1_Artikel2.4
   versions:
   - effective_from: 2020-01-01
     formula: '(if (count_over(medebewoners_item, is_in_medebewoners) > 0): medebewoners)'
 - dtype: Decimal
   kind: derived
   name: kinderen
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 1.6
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.6
   versions:
   - effective_from: 2020-01-01
     formula: '(if (count_over(kinderen_gegevens_item, is_in_kinderen_gegevens) > 0):
@@ -180,7 +198,8 @@ rules:
 - dtype: Judgment
   kind: derived
   name: heeft_kinderen_onder_12
-  source: wet_brp, article 1.1
+  source: Wet basisregistratie personen, article 1.6
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.6
   versions:
   - effective_from: 2020-01-01
     formula: (count_over(kinderen_gegevens_item, is_in_kinderen_gegevens_0) > 0)

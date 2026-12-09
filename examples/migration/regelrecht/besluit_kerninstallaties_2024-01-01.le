@@ -1,4 +1,5 @@
 % besluit_kerninstallaties — a twin of the RegelRecht law besluit_kerninstallaties (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/besluit_kerninstallaties/ANVS-2024-01-01.yaml (sha256 584c66afa15c1edbb4a0d239d1a081c13fe0cff37d15561be1e1dba15c2dc785).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -30,7 +31,9 @@ the knowledge base rr_besluit_kerninstallaties includes:
 
 
 % Besluit kerninstallaties, splijtstoffen en ertsen — rr:besluit_kerninstallaties
-the text of "besluit_kerninstallaties, article 1" is at "sources/rr/besluit_kerninstallaties.yaml".
+the text of "besluit_kerninstallaties, article 1" is at "https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1".
+
+the text of "Kernenergiewet, article 15b" is at "https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b".
 
 rule minimaal_financiele_zekerheid with provenance "besluit_kerninstallaties, article 1":
 the minimaal financiele zekerheid is a number N if
@@ -51,7 +54,7 @@ the rule besluit kerninstallaties voldoet aan voorwaarden holds if
     and the financiele zekerheid bedrag is a number N
     and N >= 0.
 
-rule financiele_zekerheid_gesteld with provenance "besluit_kerninstallaties, article 1":
+rule financiele_zekerheid_gesteld with provenance "Kernenergiewet, article 15b":
 the rule financiele zekerheid gesteld holds if
     the calculation date is a date D
     and 2024-01-01 <= D

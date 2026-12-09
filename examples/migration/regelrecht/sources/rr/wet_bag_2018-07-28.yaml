@@ -16,28 +16,32 @@ rules:
 - dtype: Text
   kind: derived
   name: gebruiksdoel
-  source: wet_bag, article 1
+  source: Wet basisregistratie adressen en gebouwen, article 1
+  source_document: https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel1
   versions:
   - effective_from: 2018-07-28
     formula: verblijfsobject_gebruiksdoel
 - dtype: Decimal
   kind: derived
   name: oppervlakte
-  source: wet_bag, article 1
+  source: Wet basisregistratie adressen en gebouwen, article 1
+  source_document: https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel1
   versions:
   - effective_from: 2018-07-28
     formula: verblijfsobject_oppervlakte
 - dtype: Text
   kind: derived
   name: wet_bag_status
-  source: wet_bag, article 1
+  source: Wet basisregistratie adressen en gebouwen, article 1
+  source_document: https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel1
   versions:
   - effective_from: 2018-07-28
     formula: verblijfsobject_status
 - dtype: Judgment
   kind: derived
   name: is_woonfunctie
-  source: wet_bag, article 1
+  source: Wet basisregistratie adressen en gebouwen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel2
   versions:
   - effective_from: 2018-07-28
     formula: (verblijfsobject_gebruiksdoel == "woonfunctie")

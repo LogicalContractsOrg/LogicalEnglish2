@@ -1,4 +1,5 @@
 % penitentiaire_beginselenwet — a twin of the RegelRecht law penitentiaire_beginselenwet (valid from 2022-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/penitentiaire_beginselenwet/DJI-2022-01-01.yaml (sha256 3978b298bd4fbcba6248b84e66560f4b0738fcd4a83c757b59f65863d4f58dd1).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -21,9 +22,9 @@ the knowledge base rr_penitentiaire_beginselenwet includes:
 
 
 % Bepalen detentiestatus — rr:penitentiaire_beginselenwet
-the text of "penitentiaire_beginselenwet, article 2" is at "sources/rr/penitentiaire_beginselenwet.yaml".
+the text of "Penitentiaire beginselenwet, article 2" is at "https://wetten.overheid.nl/BWBR0009709/2024-01-01#HoofdstukI_Artikel2".
 
-rule is_gedetineerd_1 with provenance "penitentiaire_beginselenwet, article 2":
+rule is_gedetineerd_1 with provenance "Penitentiaire beginselenwet, article 2":
 the case is gedetineerd if
     the calculation date is a date D
     and 2022-01-01 <= D
@@ -32,7 +33,7 @@ the case is gedetineerd if
     and the status is a second text
     and the second text is equal to "INGESLOTEN".
 
-rule is_gedetineerd_2 with provenance "penitentiaire_beginselenwet, article 2":
+rule is_gedetineerd_2 with provenance "Penitentiaire beginselenwet, article 2":
 the case is gedetineerd if
     the calculation date is a date D
     and 2022-01-01 <= D
@@ -41,7 +42,7 @@ the case is gedetineerd if
     and the status is a second text
     and the second text is equal to "TIJDELIJK_AFWEZIG".
 
-rule is_gedetineerd_3 with provenance "penitentiaire_beginselenwet, article 2":
+rule is_gedetineerd_3 with provenance "Penitentiaire beginselenwet, article 2":
 the case is gedetineerd if
     the calculation date is a date D
     and 2022-01-01 <= D
@@ -50,7 +51,7 @@ the case is gedetineerd if
     and the status is a second text
     and the second text is equal to "INGESLOTEN".
 
-rule is_gedetineerd_4 with provenance "penitentiaire_beginselenwet, article 2":
+rule is_gedetineerd_4 with provenance "Penitentiaire beginselenwet, article 2":
 the case is gedetineerd if
     the calculation date is a date D
     and 2022-01-01 <= D

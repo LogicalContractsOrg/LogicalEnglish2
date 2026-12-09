@@ -71,6 +71,7 @@ rules:
   kind: derived
   name: hoog_bewoners_drempel
   source: wet_brp/laa, article 28a
+  source_document: https://wetten.overheid.nl/BWBR0034306/2023-05-15#Artikel28a
   versions:
   - effective_from: 2023-05-15
     formula: !!str 5
@@ -78,6 +79,7 @@ rules:
   kind: derived
   name: onderzoekstermijn_maanden
   source: wet_brp/laa, article 28a
+  source_document: https://wetten.overheid.nl/BWBR0034306/2023-05-15#Artikel28a
   versions:
   - effective_from: 2023-05-15
     formula: !!str 6
@@ -85,13 +87,15 @@ rules:
   kind: derived
   name: reactietermijn_weken
   source: wet_brp/laa, article 28a
+  source_document: https://wetten.overheid.nl/BWBR0034306/2023-05-15#Artikel28a
   versions:
   - effective_from: 2023-05-15
     formula: !!str 4
 - dtype: Judgment
   kind: derived
   name: genereer_signaal
-  source: wet_brp/laa, article 28a
+  source: Besluit basisregistratie personen, article 28f
+  source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.6_Artikel28f
   versions:
   - effective_from: 2023-05-15
     formula: ((wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres ==
@@ -101,7 +105,8 @@ rules:
 - dtype: Text
   kind: derived
   name: signaal_type
-  source: wet_brp/laa, article 28a
+  source: Besluit basisregistratie personen, article 28a
+  source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.6_Artikel28a
   versions:
   - effective_from: 2023-05-15
     formula: '(if ((wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres
@@ -111,14 +116,16 @@ rules:
 - dtype: Decimal
   kind: derived
   name: reactietermijn_weken
-  source: wet_brp/laa, article 28a
+  source: Besluit basisregistratie personen, article 28g
+  source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.6_Artikel28g
   versions:
   - effective_from: 2023-05-15
     formula: reactietermijn_weken
 - dtype: Decimal
   kind: derived
   name: onderzoekstermijn_maanden
-  source: wet_brp/laa, article 28a
+  source: Besluit basisregistratie personen, article 28g
+  source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.6_Artikel28g
   versions:
   - effective_from: 2023-05-15
     formula: onderzoekstermijn_maanden

@@ -1,4 +1,5 @@
 % handelsregisterwet — a twin of the RegelRecht law handelsregisterwet (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/handelsregisterwet/KVK-2024-01-01.yaml (sha256 1afd48768b1d3ccc4fa55ebb7775044d3424eafda767ac3d2396f3ebce4d92e0).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -30,11 +31,13 @@ the knowledge base rr_handelsregisterwet includes:
 
 
 % Bepalen ondernemerschap — rr:handelsregisterwet
-the text of "handelsregisterwet, article 2" is at "sources/rr/handelsregisterwet.yaml".
+the text of "Handelsregisterwet 2007, article 7" is at "https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk2_Artikel7".
+
+the text of "Handelsregisterwet 2007, article 9" is at "https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk2_Artikel9".
 
 the text of "handelsregisterwet" is at "sources/rr/handelsregisterwet.yaml".
 
-rule is_actieve_ondernemer_1 with provenance "handelsregisterwet, article 2":
+rule is_actieve_ondernemer_1 with provenance "Handelsregisterwet 2007, article 7":
 the case is actieve ondernemer if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -42,7 +45,7 @@ the case is actieve ondernemer if
         an inschrijvingen_item N is in inschrijvingen 3
     and M > 0.
 
-rule is_actieve_ondernemer_2 with provenance "handelsregisterwet, article 2":
+rule is_actieve_ondernemer_2 with provenance "Handelsregisterwet 2007, article 7":
 the case is actieve ondernemer if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -58,7 +61,8 @@ the case is actieve ondernemer if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: kvk_nummers_actieve_inschrijvingen
-%   | source: handelsregisterwet, article 2
+%   | source: Handelsregisterwet 2007, article 9
+%   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk2_Artikel9
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)

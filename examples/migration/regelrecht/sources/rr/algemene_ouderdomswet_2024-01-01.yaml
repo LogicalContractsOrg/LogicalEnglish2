@@ -159,6 +159,7 @@ rules:
   kind: derived
   name: basisbedrag_alleenstaand
   source: algemene_ouderdomswet, article 7
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: !!str 138000
@@ -166,6 +167,7 @@ rules:
   kind: derived
   name: basisbedrag_gedeeld
   source: algemene_ouderdomswet, article 7
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: !!str 95200
@@ -173,6 +175,7 @@ rules:
   kind: derived
   name: inkomensgrens_partner
   source: algemene_ouderdomswet, article 7
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: !!str 280000
@@ -180,6 +183,7 @@ rules:
   kind: derived
   name: jaren_voor_volledig_pensioen
   source: algemene_ouderdomswet, article 7
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: !!str 50
@@ -187,6 +191,7 @@ rules:
   kind: derived
   name: kortingsdeler
   source: algemene_ouderdomswet, article 7
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: !!str 50
@@ -194,6 +199,7 @@ rules:
   kind: derived
   name: partner_toeslag_maximum
   source: algemene_ouderdomswet, article 7
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: !!str 25800
@@ -203,6 +209,7 @@ rules:
   kind: derived
   name: algemene_ouderdomswet_voldoet_aan_voorwaarden
   source: algemene_ouderdomswet, article 7
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: ((wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
@@ -212,14 +219,16 @@ rules:
   dtype: Judgment
   kind: derived
   name: algemene_ouderdomswet_is_gerechtigd
-  source: algemene_ouderdomswet, article 7
+  source: Algemene Ouderdomswet, article 7
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel7
   versions:
   - effective_from: 2024-01-01
     formula: algemene_ouderdomswet_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
   name: algemene_ouderdomswet_basisbedrag
-  source: algemene_ouderdomswet, article 7
+  source: Algemene Ouderdomswet, article 9
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel9
   versions:
   - effective_from: 2024-01-01
     formula: '(if (wet_brp_heeft_partner == true): basisbedrag_gedeeld else: basisbedrag_alleenstaand)'
@@ -228,7 +237,8 @@ rules:
   dtype: Decimal
   kind: derived
   name: opbouwpercentage
-  source: algemene_ouderdomswet, article 7
+  source: Algemene Ouderdomswet, article 13
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel13
   versions:
   - effective_from: 2024-01-01
     formula: (min((woonperiodes + verzekerde_jaren), jaren_voor_volledig_pensioen)
@@ -238,7 +248,8 @@ rules:
   dtype: Decimal
   kind: derived
   name: pensioenbedrag
-  source: algemene_ouderdomswet, article 7
+  source: Algemene Ouderdomswet, article 9
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel9
   versions:
   - effective_from: 2024-01-01
     formula: 'round((algemene_ouderdomswet_basisbedrag * opbouwpercentage * (if (wet_brp_heeft_partner

@@ -1,4 +1,5 @@
 % omgevingswet_werkgebonden_personenmobiliteit — a twin of the RegelRecht law omgevingswet/werkgebonden_personenmobiliteit (valid from 2024-07-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/omgevingswet/werkgebonden_personenmobiliteit/RVO-2024-07-01.yaml (sha256 fbb3625cd2f93a22bda793e1702a4f9de4c1bb7042a63d46327d6c8ff1e1cec3).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -23,7 +24,11 @@ the knowledge base rr_omgevingswet_werkgebonden_personenmobiliteit includes:
 
 
 % WPM Rapportageverplichting — rr:omgevingswet/werkgebonden_personenmobiliteit
-the text of "omgevingswet/werkgebonden_personenmobiliteit, article 18.11" is at "sources/rr/omgevingswet/werkgebonden_personenmobiliteit.yaml".
+the text of "omgevingswet/werkgebonden_personenmobiliteit, article 18.11" is at "https://wetten.overheid.nl/BWBR0041330/2024-07-01#Artikel18.11".
+
+the text of "Besluit activiteiten leefomgeving, article 18.11" is at "https://wetten.overheid.nl/BWBR0041330/2024-07-01#Hoofdstuk18_Afdeling18.1_Paragraaf18.1.2_Artikel18.11".
+
+the text of "Besluit activiteiten leefomgeving, article 18.15" is at "https://wetten.overheid.nl/BWBR0041330/2024-07-01#Hoofdstuk18_Afdeling18.1_Paragraaf18.1.2_Artikel18.15".
 
 rule werknemers_drempel with provenance "omgevingswet/werkgebonden_personenmobiliteit, article 18.11":
 the werknemers drempel is a number N if
@@ -40,7 +45,7 @@ the rule omgevingswet werkgebonden personenmobiliteit voldoet aan voorwaarden ho
     and the werknemers drempel is a number M
     and N >= M.
 
-rule rapportageverplichting with provenance "omgevingswet/werkgebonden_personenmobiliteit, article 18.11":
+rule rapportageverplichting with provenance "Besluit activiteiten leefomgeving, article 18.11":
 the rule rapportageverplichting holds if
     the calculation date is a date D
     and 2024-07-01 <= D

@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 3 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 2 |
-| **total** | 5 |
+| **total** | 6 |
 
 Fidelity: 0 source test(s) translated to scenarios; not run.
 
@@ -27,6 +27,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren | derived | residue | residue block r1 with the rule's YAML | rs_verzekerde_jaren |  |
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#gewerkte_uren | derived | residue | residue block r2 with the rule's YAML | rs_gewerkte_uren |  |
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | rs_is_in_dienstverbandperiodes |  |
+| article 33: iteratie over variabel aantal dienstverband- en uitkeringsperiodes | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal periodes is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 

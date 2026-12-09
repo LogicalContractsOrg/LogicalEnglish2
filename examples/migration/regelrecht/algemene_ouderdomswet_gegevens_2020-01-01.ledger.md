@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 15 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 0 |
-| **total** | 15 |
+| **total** | 16 |
 
 Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
 
@@ -37,6 +37,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2024 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2024 |  |
 | rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_voor_2013 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_voor_2013 |  |
 | rr:algemene_ouderdomswet_gegevens#algemene_ouderdomswet_gegevens_pensioenleeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_ouderdomswet_gegevens_pensioenleeftijd |  |
+| article 7a: formule van lid 2 (V = (L - 18,26) - (P - 65)) voor het kalenderjaar van verhoging vanaf 2025 | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | P is de pensioengerechtigde leeftijd in het voorafgaande kalenderjaar, dus de uitkomst van diezelfde formule een jaar eerder. De tekst geeft geen getal voor P in enig jaar vanaf 2025 (in tegenstelling tot de tabel in lid 1 onder a t/m m, die tot en met 2024 wel vaste getallen geeft); zonder een jaarreeks van eerder vastgestelde P-waarden (het "landelijk vastgesteld gegeven" waarnaar Onze Minister via de Staatscourant verwijst, lid 2 slot) kan de cascade voor 2025 en later niet uit deze tekst worden afgeleid. Zie ook de leeftijdsbepaling-wet (algemene_ouderdomswet/leeftijdsbepaling/SVB-2024-01-01.yaml), die dezelfde formule voor 2026+ modelleert met een reeks vaste jaarwaarden (`verhoging_2013`..`verhoging_2025`) die evenmin uit déze wettekst blijken. |
 
 ## Source tests
 

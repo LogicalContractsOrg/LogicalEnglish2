@@ -167,6 +167,7 @@ rules:
   kind: derived
   name: basisbeurs_hbo_thuis
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 10300
@@ -174,6 +175,7 @@ rules:
   kind: derived
   name: basisbeurs_hbo_uit
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 28800
@@ -181,6 +183,7 @@ rules:
   kind: derived
   name: basisbeurs_mbo_thuis
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 10300
@@ -188,6 +191,7 @@ rules:
   kind: derived
   name: basisbeurs_mbo_uit
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 28800
@@ -195,6 +199,7 @@ rules:
   kind: derived
   name: basisbeurs_wo_thuis
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 10300
@@ -202,6 +207,7 @@ rules:
   kind: derived
   name: basisbeurs_wo_uit
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 28800
@@ -209,6 +215,7 @@ rules:
   kind: derived
   name: inkomen_grens_geen_beurs
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 7000000
@@ -216,6 +223,7 @@ rules:
   kind: derived
   name: inkomensdrempel_basis
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 3400000
@@ -223,6 +231,7 @@ rules:
   kind: derived
   name: max_aanvullende_beurs_hbo
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 41900
@@ -230,6 +239,7 @@ rules:
   kind: derived
   name: max_aanvullende_beurs_mbo
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 41900
@@ -237,6 +247,7 @@ rules:
   kind: derived
   name: max_aanvullende_beurs_wo
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 41900
@@ -244,6 +255,7 @@ rules:
   kind: derived
   name: verhoging_drempel_per_kind
   source: wet_studiefinanciering, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: !!str 350000
@@ -252,7 +264,8 @@ rules:
   dtype: Decimal
   kind: derived
   name: studiefinanciering
-  source: wet_studiefinanciering, article 3.1
+  source: Wet studiefinanciering 2000, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk3_Paragraaf3.1_Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: '(if (not absent(onderwijstype)): ((if (onderwijstype == "WO"): (if (woonsituatie
@@ -271,7 +284,8 @@ rules:
   dtype: Decimal
   kind: derived
   name: partner_studiefinanciering
-  source: wet_studiefinanciering, article 3.1
+  source: Wet studiefinanciering 2000, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk3_Paragraaf3.1_Artikel3.1
   versions:
   - effective_from: 2024-01-01
     formula: '(if (not absent(partner_onderwijstype)): ((if (partner_onderwijstype
@@ -291,7 +305,8 @@ rules:
 - dtype: Judgment
   kind: derived
   name: is_student
-  source: wet_studiefinanciering, article 3.1
+  source: Wet studiefinanciering 2000, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk2_Artikel2.1
   versions:
   - effective_from: 2024-01-01
     formula: (not absent(onderwijstype))
@@ -300,7 +315,8 @@ rules:
   dtype: Judgment
   kind: derived
   name: ontvangt_studiefinanciering
-  source: wet_studiefinanciering, article 3.1
+  source: Wet studiefinanciering 2000, article 2.2
+  source_document: https://wetten.overheid.nl/BWBR0011453/2024-01-01#Hoofdstuk2_Artikel2.2
   versions:
   - effective_from: 2024-01-01
     formula: (studiefinanciering > 0)

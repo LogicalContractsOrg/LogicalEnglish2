@@ -1,4 +1,5 @@
 % burgerlijk_wetboek_volmacht — a twin of the RegelRecht law burgerlijk_wetboek_volmacht (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/burgerlijk_wetboek_volmacht/NOTARIAAT-2024-01-01.yaml (sha256 03cbf35678b7d27d81919bdf5bd16c8d0aab02c1e6f5678bd17796cfa30b6e91).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -30,7 +31,15 @@ the knowledge base rr_burgerlijk_wetboek_volmacht includes:
 
 
 % Bepalen volmacht en vertegenwoordigingsbevoegdheid gevolmachtigde — rr:burgerlijk_wetboek_volmacht
-the text of "burgerlijk_wetboek_volmacht, article 60" is at "sources/rr/burgerlijk_wetboek_volmacht.yaml".
+the text of "burgerlijk_wetboek_volmacht, article 60" is at "https://wetten.overheid.nl/BWBR0005291/2024-01-01#Artikel60".
+
+the text of "Burgerlijk Wetboek Boek 3, article 72" is at "https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel72".
+
+the text of "Burgerlijk Wetboek Boek 3, article 60" is at "https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60".
+
+the text of "Burgerlijk Wetboek Boek 3, article 62" is at "https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel62".
+
+the text of "Burgerlijk Wetboek Boek 3, article 61" is at "https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel61".
 
 rule burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden with provenance "burgerlijk_wetboek_volmacht, article 60":
 the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
@@ -48,7 +57,8 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: actieve_volmachten
-%   | source: burgerlijk_wetboek_volmacht, article 60
+%   | source: Burgerlijk Wetboek Boek 3, article 72
+%   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel72
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
@@ -63,7 +73,8 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | dtype: Judgment
 %   | kind: derived
 %   | name: burgerlijk_wetboek_volmacht_heeft_delegaties
-%   | source: burgerlijk_wetboek_volmacht, article 60
+%   | source: Burgerlijk Wetboek Boek 3, article 60
+%   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -78,7 +89,8 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_volmacht_subject_ids
-%   | source: burgerlijk_wetboek_volmacht, article 60
+%   | source: Burgerlijk Wetboek Boek 3, article 60
+%   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -93,7 +105,8 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_volmacht_subject_names
-%   | source: burgerlijk_wetboek_volmacht, article 60
+%   | source: Burgerlijk Wetboek Boek 3, article 60
+%   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -108,7 +121,8 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_volmacht_subject_types
-%   | source: burgerlijk_wetboek_volmacht, article 60
+%   | source: Burgerlijk Wetboek Boek 3, article 60
+%   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -123,7 +137,8 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_volmacht_delegation_types
-%   | source: burgerlijk_wetboek_volmacht, article 60
+%   | source: Burgerlijk Wetboek Boek 3, article 62
+%   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel62
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -138,7 +153,8 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_volmacht_permissions
-%   | source: burgerlijk_wetboek_volmacht, article 60
+%   | source: Burgerlijk Wetboek Boek 3, article 62
+%   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel62
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -153,7 +169,8 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_volmacht_valid_from_dates
-%   | source: burgerlijk_wetboek_volmacht, article 60
+%   | source: Burgerlijk Wetboek Boek 3, article 61
+%   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel61
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -168,7 +185,8 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: burgerlijk_wetboek_volmacht_valid_until_dates
-%   | source: burgerlijk_wetboek_volmacht, article 60
+%   | source: Burgerlijk Wetboek Boek 3, article 72
+%   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel72
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)

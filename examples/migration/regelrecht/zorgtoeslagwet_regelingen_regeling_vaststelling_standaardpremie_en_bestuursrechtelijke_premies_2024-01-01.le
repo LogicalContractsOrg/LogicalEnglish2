@@ -1,4 +1,5 @@
 % zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies — a twin of the RegelRecht law zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/zorgtoeslagwet/regelingen/vaststelling_standaardpremie_2024_01_01.yaml (sha256 dcdefec722c761601af6248f3aa63082a39c4b1e954954eb1a7ef10c6ac7b07e).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -20,7 +21,9 @@ the knowledge base rr_zorgtoeslagwet_regelingen_regeling_vaststelling_standaardp
 
 
 % Vaststellen standaardpremie — rr:zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies
-the text of "zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies, article 1" is at "sources/rr/zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies.yaml".
+the text of "zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies, article 1" is at "https://wetten.overheid.nl/BWBR0049005/2024-01-01#Artikel1".
+
+the text of "Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2024, article 1" is at "https://wetten.overheid.nl/BWBR0049005/2024-01-01#Artikel1".
 
 rule standaardpremie_2024 with provenance "zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies, article 1":
 the standaardpremie 2024 is a number N if
@@ -29,7 +32,7 @@ the standaardpremie 2024 is a number N if
     and D <= 2024-12-31
     and N = 198700.
 
-rule zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie with provenance "zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies, article 1":
+rule zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie with provenance "Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2024, article 1":
 the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is a number if
     the calculation date is a date D
     and 2024-01-01 <= D

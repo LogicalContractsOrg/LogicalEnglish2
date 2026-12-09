@@ -14,6 +14,7 @@ rules:
   kind: derived
   name: is_verzekerd
   source: zorgverzekeringswet, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018450/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
     formula: ((polis_status == "ACTIEF" or polis_status == "GESCHORST_MET_TERUGWERKENDE_KRACHT")
@@ -22,6 +23,7 @@ rules:
   kind: derived
   name: zorgverzekeringswet_wet_naam
   source: zorgverzekeringswet, article 128
+  source_document: https://wetten.overheid.nl/BWBR0018450/2025-01-01#Artikel128
   versions:
   - effective_from: 2025-01-01
     formula: '"Zorgverzekeringswet"'

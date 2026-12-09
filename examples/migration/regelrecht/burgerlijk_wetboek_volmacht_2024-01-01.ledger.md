@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 3 |
-| approximated | 0 |
+| approximated | 1 |
 | residue | 9 |
-| **total** | 12 |
+| **total** | 13 |
 
 Fidelity: **10 of 10** source test expectation(s) reproduced (100%).
 
@@ -36,6 +36,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | rs_burgerlijk_wetboek_volmacht_valid_until_dates |  |
 | rr:burgerlijk_wetboek_volmacht#is_in_volmacht_registraties | input | encoded | input -> a fact the scenario states | rs_is_in_volmacht_registraties |  |
 | input volmacht_registraties_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_volmacht_registraties_item |  |
+| article 60: iteratie over variabel aantal volmacht-registraties | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal actieve volmachten is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 

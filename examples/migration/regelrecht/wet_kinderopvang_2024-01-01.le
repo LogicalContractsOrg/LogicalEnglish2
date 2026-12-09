@@ -1,4 +1,5 @@
 % wet_kinderopvang — a twin of the RegelRecht law wet_kinderopvang (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_kinderopvang/TOESLAGEN-2024-01-01.yaml (sha256 ff45e40f32c6254d2a3b7efff9e88cb538081ec7c2b771964f89c9ace96fcf89).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -90,7 +91,9 @@ the knowledge base rr_wet_kinderopvang includes:
 
 
 % Bepalen kinderopvangtoeslag — rr:wet_kinderopvang
-the text of "wet_kinderopvang, article 1.5" is at "sources/rr/wet_kinderopvang.yaml".
+the text of "wet_kinderopvang, article 1.5" is at "https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5".
+
+the text of "Wet kinderopvang, article 1.6" is at "https://wetten.overheid.nl/BWBR0017017/2024-12-11#Hoofdstuk1_Afdeling1_Paragraaf4_Artikel1.6".
 
 the text of "wet_kinderopvang, what it passes to a law it reads" is at "sources/rr/wet_kinderopvang.yaml".
 
@@ -242,7 +245,8 @@ the rule wet kinderopvang is gerechtigd holds if
 %   | dtype: Decimal
 %   | kind: derived
 %   | name: jaarbedrag
-%   | source: wet_kinderopvang, article 1.5
+%   | source: Wet kinderopvang, article 1.6
+%   | source_document: https://wetten.overheid.nl/BWBR0017017/2024-12-11#Hoofdstuk1_Afdeling1_Paragraaf4_Artikel1.6
 %   | versions:
 %   | - effective_from: 2024-01-01
 %   |   formula: regelrecht_expression_untranslated(0)

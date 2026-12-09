@@ -1,4 +1,5 @@
 % verordening_precariobelasting — a twin of the RegelRecht law verordening_precariobelasting (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/verordening_precariobelasting/gemeenten/GEMEENTE_ROTTERDAM-2024-01-01.yaml (sha256 9eef1cdd3a063a63821d038ed7dd8e1017d1ce1a3dc6b377bd251ed00aaa02a3).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -37,7 +38,13 @@ the knowledge base rr_verordening_precariobelasting includes:
 
 
 % Verordening Precariobelasting Rotterdam 2024 — rr:verordening_precariobelasting
-the text of "verordening_precariobelasting, article 2" is at "sources/rr/verordening_precariobelasting.yaml".
+the text of "verordening_precariobelasting, article 2" is at "https://lokaleregelgeving.overheid.nl/CVDR719500/1#artikel_2".
+
+the text of "Verordening precariobelasting Rotterdam 2024, article 2" is at "https://lokaleregelgeving.overheid.nl/CVDR719500/1".
+
+the text of "Verordening precario- en reclamebelasting Rotterdam 2024, article 5" is at "https://lokaleregelgeving.overheid.nl/CVDR704478/1".
+
+the text of "Verordening precariobelasting Rotterdam 2024, article 5" is at "https://lokaleregelgeving.overheid.nl/CVDR704478/1".
 
 rule precario_tarief_per_m2 with provenance "verordening_precariobelasting, article 2":
 the precario tarief per m2 is a number N if
@@ -59,19 +66,19 @@ the rule verordening precariobelasting voldoet aan voorwaarden holds if
     and the case is openbare weg
     and the rule heeft actieve vergunning holds.
 
-rule is_belastingplichtig with provenance "verordening_precariobelasting, article 2":
+rule is_belastingplichtig with provenance "Verordening precariobelasting Rotterdam 2024, article 2":
 the case is belastingplichtig if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the rule verordening precariobelasting voldoet aan voorwaarden holds.
 
-rule tarief_per_m2 with provenance "verordening_precariobelasting, article 2":
+rule tarief_per_m2 with provenance "Verordening precario- en reclamebelasting Rotterdam 2024, article 5":
 the tarief per m2 is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the precario tarief per m2 is the number.
 
-rule heffingsmaatstaf_m2 with provenance "verordening_precariobelasting, article 2":
+rule heffingsmaatstaf_m2 with provenance "Verordening precariobelasting Rotterdam 2024, article 5":
 the heffingsmaatstaf m2 is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -80,7 +87,7 @@ the heffingsmaatstaf m2 is a number N if
     and a number P = M - K
     and the maximum of P and 0 is N.
 
-rule belasting_per_jaar with provenance "verordening_precariobelasting, article 2":
+rule belasting_per_jaar with provenance "Verordening precariobelasting Rotterdam 2024, article 5":
 the belasting per jaar is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D

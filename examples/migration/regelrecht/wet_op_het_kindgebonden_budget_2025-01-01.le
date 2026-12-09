@@ -1,4 +1,5 @@
 % wet_op_het_kindgebonden_budget — a twin of the RegelRecht law wet_op_het_kindgebonden_budget (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_op_het_kindgebonden_budget/TOESLAGEN-2025-01-01.yaml (sha256 f8467cb5dde66c32a4208bf8bb456235c330dbd43c02b1d3b20efc91b44456eb).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -66,7 +67,9 @@ the knowledge base rr_wet_op_het_kindgebonden_budget includes:
 
 
 % Kindgebonden Budget — rr:wet_op_het_kindgebonden_budget
-the text of "wet_op_het_kindgebonden_budget, article 2" is at "sources/rr/wet_op_het_kindgebonden_budget.yaml".
+the text of "wet_op_het_kindgebonden_budget, article 2" is at "https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2".
+
+the text of "Wet op het kindgebonden budget, article 2" is at "https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2".
 
 the text of "wet_op_het_kindgebonden_budget, what it passes to a law it reads" is at "sources/rr/wet_op_het_kindgebonden_budget.yaml".
 
@@ -166,6 +169,7 @@ the rule wet op het kindgebonden budget voldoet aan voorwaarden holds if
 %   | kind: derived
 %   | name: leeftijdstoeslagen
 %   | source: wet_op_het_kindgebonden_budget, article 2
+%   | source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
 %   | versions:
 %   | - effective_from: 2025-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
@@ -181,13 +185,14 @@ the rule wet op het kindgebonden budget voldoet aan voorwaarden holds if
 %   | kind: derived
 %   | name: woonlandfactor
 %   | source: wet_op_het_kindgebonden_budget, article 2
+%   | source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
 %   | versions:
 %   | - effective_from: 2025-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r2 END
 
-rule alo_kop_bedrag with provenance "wet_op_het_kindgebonden_budget, article 2":
+rule alo_kop_bedrag with provenance "Wet op het kindgebonden budget, article 2":
 the alo kop bedrag is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
@@ -195,7 +200,7 @@ the alo kop bedrag is a number N if
         and it is not the case that the rule wet brp heeft partner holds
         otherwise N = 0.
 
-rule wet_op_het_kindgebonden_budget_heeft_partner with provenance "wet_op_het_kindgebonden_budget, article 2":
+rule wet_op_het_kindgebonden_budget_heeft_partner with provenance "Wet op het kindgebonden budget, article 2":
 the wet op het kindgebonden budget heeft partner is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D
@@ -203,7 +208,7 @@ the wet op het kindgebonden budget heeft partner is a number N if
         and N = 1
         otherwise N = 0.
 
-rule kindgebonden_budget_jaar with provenance "wet_op_het_kindgebonden_budget, article 2":
+rule kindgebonden_budget_jaar with provenance "Wet op het kindgebonden budget, article 2":
 the kindgebonden budget jaar is a number N if
     the calculation date is a date D
     and 2025-01-01 <= D

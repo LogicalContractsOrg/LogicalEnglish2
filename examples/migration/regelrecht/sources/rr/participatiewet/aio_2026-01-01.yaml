@@ -176,6 +176,7 @@ rules:
   kind: derived
   name: participatiewet_aio_maanden_per_jaar
   source: participatiewet/aio, article 47a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
   - effective_from: 2026-01-01
     formula: !!str 12
@@ -183,6 +184,7 @@ rules:
   kind: derived
   name: norm_alleenstaand
   source: participatiewet/aio, article 47a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
   - effective_from: 2026-01-01
     formula: !!str 121306
@@ -190,6 +192,7 @@ rules:
   kind: derived
   name: participatiewet_aio_norm_gehuwden
   source: participatiewet/aio, article 47a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
   - effective_from: 2026-01-01
     formula: !!str 164254
@@ -197,6 +200,7 @@ rules:
   kind: derived
   name: participatiewet_aio_vermogensgrens_alleenstaand
   source: participatiewet/aio, article 47a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
   - effective_from: 2026-01-01
     formula: !!str 800000
@@ -204,6 +208,7 @@ rules:
   kind: derived
   name: vermogensgrens_gehuwden
   source: participatiewet/aio, article 47a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
   - effective_from: 2026-01-01
     formula: !!str 1600000
@@ -211,6 +216,7 @@ rules:
   kind: derived
   name: participatiewet_aio_voldoet_aan_voorwaarden
   source: participatiewet/aio, article 47a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
   - effective_from: 2026-01-01
     formula: ((wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
@@ -220,14 +226,16 @@ rules:
 - dtype: Judgment
   kind: derived
   name: participatiewet_aio_is_gerechtigd
-  source: participatiewet/aio, article 47a
+  source: Participatiewet, article 47a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Hoofdstuk5_Paragraaf5.4_Artikel47a
   versions:
   - effective_from: 2026-01-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
   name: sociaal_minimum
-  source: participatiewet/aio, article 47a
+  source: Participatiewet, article 22
+  source_document: https://wetten.overheid.nl/BWBR0015703/2022-03-15#Hoofdstuk3_Paragraaf3.2_Artikel22
   versions:
   - effective_from: 2026-01-01
     formula: '(if (wet_brp_heeft_partner == true): participatiewet_aio_norm_gehuwden
@@ -237,7 +245,8 @@ rules:
   dtype: Decimal
   kind: derived
   name: totaal_inkomen
-  source: participatiewet/aio, article 47a
+  source: Participatiewet, article 32
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Hoofdstuk3_Paragraaf3.4_Artikel32
   versions:
   - effective_from: 2026-01-01
     formula: (pensioenbedrag + (wet_inkomstenbelasting_inkomen / participatiewet_aio_maanden_per_jaar))
@@ -246,7 +255,8 @@ rules:
   dtype: Decimal
   kind: derived
   name: aio_aanvulling
-  source: participatiewet/aio, article 47a
+  source: Participatiewet, article 47a
+  source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Hoofdstuk5_Paragraaf5.4_Artikel47a
   versions:
   - effective_from: 2026-01-01
     formula: max((sociaal_minimum - totaal_inkomen), 0)

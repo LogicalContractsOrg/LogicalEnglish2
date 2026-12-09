@@ -1,4 +1,5 @@
 % alcoholwet_vergunning — a twin of the RegelRecht law alcoholwet/vergunning (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/alcoholwet/vergunning/VWS-2024-01-01.yaml (sha256 1ce7afd899039361d34c4b2caaa69ffc216d00cfa2499e5070e75921a324800b).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -40,7 +41,13 @@ the knowledge base rr_alcoholwet_vergunning includes:
 
 
 % Alcoholwet vergunningseisen nationaal — rr:alcoholwet/vergunning
-the text of "alcoholwet/vergunning, article 8" is at "sources/rr/alcoholwet/vergunning.yaml".
+the text of "alcoholwet/vergunning, article 8" is at "https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel8".
+
+the text of "Alcoholwet, article 8" is at "https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8".
+
+the text of "Alcoholwet, article 10" is at "https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel10".
+
+the text of "Alcoholwet, article 27" is at "https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk3_Artikel27".
 
 rule minimale_leeftijd with provenance "alcoholwet/vergunning, article 8":
 the minimale leeftijd is a number N if
@@ -136,7 +143,7 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
     and the minimale vloeroppervlakte slijterij is a number R
     and Q >= R.
 
-rule voldoet_aan_leeftijdseis with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_leeftijdseis with provenance "Alcoholwet, article 8":
 the rule voldoet aan leeftijdseis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -144,25 +151,25 @@ the rule voldoet aan leeftijdseis holds if
     and the minimale leeftijd is a number M
     and N >= M.
 
-rule voldoet_aan_curatele_eis with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_curatele_eis with provenance "Alcoholwet, article 8":
 the rule voldoet aan curatele eis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and it is not the case that the case is onder curatele.
 
-rule voldoet_aan_levensgedrag_eis with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_levensgedrag_eis with provenance "Alcoholwet, article 8":
 the rule voldoet aan levensgedrag eis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and it is not the case that the case is van slecht levensgedrag.
 
-rule voldoet_aan_svh_eis_1 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_svh_eis_1 with provenance "Alcoholwet, article 8":
 the rule voldoet aan svh eis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is ingeschreven svh register.
 
-rule voldoet_aan_svh_eis_2 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_svh_eis_2 with provenance "Alcoholwet, article 8":
 the rule voldoet aan svh eis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -170,7 +177,7 @@ the rule voldoet aan svh eis holds if
     and it is not the case that the rule heeft bemoeienis bedrijfsvoering holds
     and the rule schriftelijke verklaring bevestigd holds.
 
-rule voldoet_aan_inrichtingseis_1 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_inrichtingseis_1 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -181,7 +188,7 @@ the rule voldoet aan inrichtingseis holds if
     and the minimale vloeroppervlakte horeca is a number K
     and M >= K.
 
-rule voldoet_aan_inrichtingseis_2 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_inrichtingseis_2 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -196,7 +203,7 @@ the rule voldoet aan inrichtingseis holds if
     and the minimale vloeroppervlakte slijterij is a number Q
     and P >= Q.
 
-rule voldoet_aan_inrichtingseis_3 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_inrichtingseis_3 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -217,7 +224,7 @@ the rule voldoet aan inrichtingseis holds if
         and the type slijtersbedrijf is a text S
         and R = S.
 
-rule voldoet_aan_inrichtingseis_4 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_inrichtingseis_4 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -238,7 +245,7 @@ the rule voldoet aan inrichtingseis holds if
         and the type slijtersbedrijf is a text S
         and R = S.
 
-rule voldoet_aan_inrichtingseis_5 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_inrichtingseis_5 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -253,7 +260,7 @@ the rule voldoet aan inrichtingseis holds if
     and the minimale vloeroppervlakte slijterij is a number Q
     and P >= Q.
 
-rule voldoet_aan_inrichtingseis_6 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_inrichtingseis_6 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -274,7 +281,7 @@ the rule voldoet aan inrichtingseis holds if
         and the type slijtersbedrijf is a text S
         and R = S.
 
-rule voldoet_aan_inrichtingseis_7 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_inrichtingseis_7 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -295,7 +302,7 @@ the rule voldoet aan inrichtingseis holds if
         and the type slijtersbedrijf is a text S
         and R = S.
 
-rule voldoet_aan_artikel_8 with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_artikel_8 with provenance "Alcoholwet, article 8":
 the rule voldoet aan artikel 8 holds if
     the calculation date is a date D
     and 2024-01-01 <= D
@@ -304,12 +311,12 @@ the rule voldoet aan artikel 8 holds if
     and N >= M
     and it is not the case that the case is onder curatele.
 
-rule voldoet_aan_nationale_eisen with provenance "alcoholwet/vergunning, article 8":
+rule voldoet_aan_nationale_eisen with provenance "Alcoholwet, article 27":
 the rule voldoet aan nationale eisen holds if
     the calculation date is a date D
     and 2024-01-01 <= D.
 
-rule weigeringsgrond_nationaal with provenance "alcoholwet/vergunning, article 8":
+rule weigeringsgrond_nationaal with provenance "Alcoholwet, article 27":
 the weigeringsgrond nationaal is a text if
     the calculation date is a date D
     and 2024-01-01 <= D

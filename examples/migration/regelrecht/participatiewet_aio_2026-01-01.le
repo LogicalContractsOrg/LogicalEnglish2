@@ -1,4 +1,5 @@
 % participatiewet_aio — a twin of the RegelRecht law participatiewet/aio (valid from 2026-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/participatiewet/aio/SVB-2026-01-01.yaml (sha256 1dd4d652d66438fad095c3c52fe1dd3f63ba228a69bd63b5723463d583b1b216).
 % Translated by LE2 migration/regelrecht.
 %
 % DISCLAIMER. This program was written by a translator from a program of another
@@ -80,7 +81,13 @@ the knowledge base rr_participatiewet_aio includes:
 
 
 % AIO-aanvulling — rr:participatiewet/aio
-the text of "participatiewet/aio, article 47a" is at "sources/rr/participatiewet/aio.yaml".
+the text of "participatiewet/aio, article 47a" is at "https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a".
+
+the text of "Participatiewet, article 47a" is at "https://wetten.overheid.nl/BWBR0015703/2024-01-01#Hoofdstuk5_Paragraaf5.4_Artikel47a".
+
+the text of "Participatiewet, article 22" is at "https://wetten.overheid.nl/BWBR0015703/2022-03-15#Hoofdstuk3_Paragraaf3.2_Artikel22".
+
+the text of "Participatiewet, article 32" is at "https://wetten.overheid.nl/BWBR0015703/2024-01-01#Hoofdstuk3_Paragraaf3.4_Artikel32".
 
 the text of "participatiewet/aio, what it passes to a law it reads" is at "sources/rr/participatiewet/aio.yaml".
 
@@ -138,12 +145,12 @@ the rule participatiewet aio voldoet aan voorwaarden holds if
     and the vermogensgrens gehuwden is a number P
     and K < P.
 
-rule participatiewet_aio_is_gerechtigd with provenance "participatiewet/aio, article 47a":
+rule participatiewet_aio_is_gerechtigd with provenance "Participatiewet, article 47a":
 the rule participatiewet aio is gerechtigd holds if
     the calculation date is a date D
     and 2026-01-01 <= D.
 
-rule sociaal_minimum with provenance "participatiewet/aio, article 47a":
+rule sociaal_minimum with provenance "Participatiewet, article 22":
 the sociaal minimum is a number if
     the calculation date is a date D
     and 2026-01-01 <= D
@@ -151,7 +158,7 @@ the sociaal minimum is a number if
         and the participatiewet aio norm gehuwden is the number
         otherwise the norm alleenstaand is the number.
 
-rule totaal_inkomen with provenance "participatiewet/aio, article 47a":
+rule totaal_inkomen with provenance "Participatiewet, article 32":
 the totaal inkomen is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D
@@ -160,7 +167,7 @@ the totaal inkomen is a number N if
     and the participatiewet aio maanden per jaar is a number P
     and N = M + K / P.
 
-rule aio_aanvulling with provenance "participatiewet/aio, article 47a":
+rule aio_aanvulling with provenance "Participatiewet, article 47a":
 the aio aanvulling is a number N if
     the calculation date is a date D
     and 2026-01-01 <= D

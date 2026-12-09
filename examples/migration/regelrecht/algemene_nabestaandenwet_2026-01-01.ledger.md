@@ -10,9 +10,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | Verdict | Source elements |
 |---|---|
 | encoded | 59 |
-| approximated | 2 |
+| approximated | 3 |
 | residue | 1 |
-| **total** | 62 |
+| **total** | 63 |
 
 Fidelity: **5 of 5** source test expectation(s) reproduced (100%).
 
@@ -86,6 +86,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_nabestaandenwet#inkomenskorting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomenskorting |  |
 | rr:algemene_nabestaandenwet#netto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_netto_uitkering |  |
 | rr:algemene_nabestaandenwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
+| article 14: "ongehuwd" en "niet tot het huishouden van een ander behoort" als eisen aan het kind (art. 14 lid 1 onder a) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De Wet BRP levert per kind alleen kind_bsn en geboortedatum (zie bindings.yaml "kinderen_gegevens"); er is geen bronveld voor de burgerlijke staat van een kind, en geen bronveld voor de vraag of een kind tot het huishouden van een ander (dan de nabestaande) behoort. De leeftijdstoets (AGE < 18) is wel gemodelleerd (output heeft_kind_onder_18). |
 
 ## Residue
 

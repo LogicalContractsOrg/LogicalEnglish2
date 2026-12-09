@@ -13,7 +13,8 @@ rules:
 - dtype: Judgment
   kind: derived
   name: is_gedetineerd
-  source: penitentiaire_beginselenwet, article 2
+  source: Penitentiaire beginselenwet, article 2
+  source_document: https://wetten.overheid.nl/BWBR0009709/2024-01-01#HoofdstukI_Artikel2
   versions:
   - effective_from: 2022-01-01
     formula: ((inrichting_type == "PENITENTIAIRE_INRICHTING" or inrichting_type ==

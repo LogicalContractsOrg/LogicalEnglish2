@@ -50,6 +50,7 @@ rules:
   kind: derived
   name: kernenergiewet_voldoet_aan_voorwaarden
   source: kernenergiewet, article 15
+  source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Artikel15
   versions:
   - effective_from: 2024-07-01
     formula: (activiteit_type == "transport" or activiteit_type == "bezit" or activiteit_type
@@ -58,28 +59,32 @@ rules:
 - dtype: Judgment
   kind: derived
   name: vergunning_vereist
-  source: kernenergiewet, article 15
+  source: Kernenergiewet, article 15
+  source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15
   versions:
   - effective_from: 2024-07-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
   name: weigeringsgronden
-  source: kernenergiewet, article 15
+  source: Kernenergiewet, article 15b
+  source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
   versions:
   - effective_from: 2024-07-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: vergunning_toegestaan
-  source: kernenergiewet, article 15
+  source: Kernenergiewet, article 15b
+  source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
   versions:
   - effective_from: 2024-07-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Judgment
   kind: derived
   name: verouderde_technologie_te_beoordelen
-  source: kernenergiewet, article 15
+  source: Kernenergiewet, article 15b
+  source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
   versions:
   - effective_from: 2024-07-01
     formula: ((activiteit_type == "inrichting_oprichten") and (is_nieuwe_installatie
