@@ -199,4 +199,26 @@ test(file_open_a_law_with_its_scenarios, [condition(have_corpus)]) :-
     le_kbs:runTestsFor(LE, test_file(_, Results)), length(Results, 20),
     forall(member(X, Results), X = pass(_, _)).
 
+%   A twin that includes other twins is refused by the exporter (it would
+%   write the included laws' values as parameters), and File ▸ Export's
+%   check says so (guru review, recommendation 5).
+test(export_refuses_a_twin_that_includes_others) :-
+    le2_paths:twins_dir(regelrecht, D),
+    atomic_list_concat([D, '/kieswet_2024-01-01.le'], F),
+    tmp_file(rrx, Out),
+    catch(( export_file(F, le_program, Out), R = exported ), error(rr_export_refused(Ps), _), R = refused(Ps)),
+    R = refused(Ps), member(problem(includes, _), Ps),
+    read_file_to_string(F, Text, []), le_kbs:load_text(Text, F, KB),
+    check_regelrecht(KB, [], Problems), Problems = [_|_].
+
+%   ROUND, CEIL and FLOOR keep their precision (guru review,
+%   recommendation 9): 2 decimals, and -2 (eurocents to whole euros).
+test(rounding_keeps_its_precision) :-
+    b_setval(rr_field_type, none),
+    rr_reader:expr(_{operation: "ROUND", value: 34.666, precision: 2}, E1), rr_twin:formula(E1, T1),
+    T1 == "(round(34.666 * 100) / 100)",
+    rr_reader:expr(_{operation: "CEIL", value: 197251, precision: -2}, E2), rr_twin:formula(E2, T2),
+    T2 == "(ceil(197251 / 100) * 100)",
+    rr_reader:expr(_{operation: "ROUND", value: 3.5}, E3), rr_twin:formula(E3, T3), T3 == "round(3.5)".
+
 :- end_tests(regelrecht).

@@ -9,8 +9,8 @@
         (boolean → Judgment, string → Text, date → Date, number → Decimal);
       - an output and its action → a derived rule whose formula is the
         action's expression (`IF` → `if … elif …`, comparisons, `AND`,
-        `OR`, `NOT`, arithmetic, `MIN`, `MAX`, `ROUND` to a unit, `FLOOR`,
-        `CEIL`, `IN`); a definition → a derived rule with a constant;
+        `OR`, `NOT`, arithmetic, `MIN`, `MAX`, `ROUND`, `FLOOR` and
+        `CEIL` with their precision, `IN`); a definition → a derived rule with a constant;
       - an input whose `source` is another output of the same law → that
         output, read by its name;
       - an open term with a default (`open_terms: … default: actions:`) →
@@ -497,6 +497,13 @@ f(date_diff(F0, T0, U), T) :- !,
     ;   format(string(M), "a difference of dates in ~w", [U]), throw(rr_twin_unsupported(M))
     ).
 f(op('ROUND', [E]), T) :- !, f(E, TE), format(atom(T), "round(~w)", [TE]).
+%   With a precision P: P decimals (P > 0), or to a multiple of 10^-P
+%   (P < 0: eurocents to whole euros is -2).
+f(op(Op, [E, lit(P)]), T) :- memberchk(Op-Fn, ['ROUND'-round, 'FLOOR'-floor, 'CEIL'-ceil]), integer(P), !,
+    f(E, TE),
+    (   P > 0 -> M is 10^P, format(atom(T), "(~w(~w * ~w) / ~w)", [Fn, TE, M, M])
+    ;   M is 10^(-P), format(atom(T), "(~w(~w / ~w) * ~w)", [Fn, TE, M, M])
+    ).
 %   FOREACH over a list input: its members are individuals of a type of
 %   their own (`kinderen_gegevens_item`), each a member by a yes-or-no input
 %   (`is_in_kinderen_gegevens`), its fields inputs of that type; the

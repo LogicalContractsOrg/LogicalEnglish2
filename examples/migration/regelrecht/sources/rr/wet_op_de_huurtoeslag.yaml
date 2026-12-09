@@ -354,14 +354,15 @@ rules:
       + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen) else: wet_inkomstenbelasting_toetsingsinkomen_inkomen)
       <= (if (wet_brp_heeft_partner == true): minimum_inkomensijkpunt_partners else:
       minimum_inkomensijkpunt_alleenstaande)): normhuur_bij_minimum_inkomen else:
-      ceil((normhuur_bij_minimum_inkomen + ((((if (wet_brp_heeft_partner == true):
+      (ceil((normhuur_bij_minimum_inkomen + ((((if (wet_brp_heeft_partner == true):
       (wet_inkomstenbelasting_toetsingsinkomen_inkomen + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen)
       else: wet_inkomstenbelasting_toetsingsinkomen_inkomen) - (if (wet_brp_heeft_partner
       == true): minimum_inkomensijkpunt_partners else: minimum_inkomensijkpunt_alleenstaande))
       / ((if (wet_brp_heeft_partner == true): referentie_inkomensijkpunt_partners
       else: referentie_inkomensijkpunt_alleenstaande) - (if (wet_brp_heeft_partner
       == true): minimum_inkomensijkpunt_partners else: minimum_inkomensijkpunt_alleenstaande)))
-      * (normhuur_bij_referentie_inkomen - normhuur_bij_minimum_inkomen)))))'
+      * (normhuur_bij_referentie_inkomen - normhuur_bij_minimum_inkomen))) / 100)
+      * 100))'
 - dtype: Decimal
   kind: derived
   name: subsidiebedrag

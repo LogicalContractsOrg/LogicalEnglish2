@@ -508,12 +508,12 @@ the tarief bier is a number N if
         and the tarief bier klein per hl per procent is a number M
         and the alcoholpercentage is a number K
         and the tarief bier minimum per hl is a number P
-        and a number Q = M * floor(K)
+        and a number Q = M * (floor(K * 10) / 10)
         and the maximum of Q and P is a number R
         otherwise the tarief bier per hl per procent is a number S
         and the alcoholpercentage is a number T
         and the tarief bier minimum per hl is a number U
-        and a number V = S * floor(T)
+        and a number V = S * (floor(T * 10) / 10)
         and the maximum of V and U is a number R
     and N = round(R).
 
@@ -543,7 +543,7 @@ the tarief overige alcohol is a number N if
     and 2024-01-01 <= D
     and the tarief overige per hl per procent is a number M
     and the alcoholpercentage is a number K
-    and N = round(M * floor(K)).
+    and N = round(M * (floor(K * 10) / 10)).
 
 rule heeft_agp_vergunning with provenance "wet_op_de_accijns/accijnsplicht_alcohol, article 39":
 the rule heeft agp vergunning holds if

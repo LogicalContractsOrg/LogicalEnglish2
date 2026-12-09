@@ -127,7 +127,13 @@ export_regelrecht(KB, LawId, Yaml, Feature) :-
                  \+ template_kind(F, Templates, table), \+ template_kind(F, Templates, dtable) ), Inputs),
     retractall(attr_(_)), forall(member(F, Attrs), assertz(attr_(F))),
     retractall(rule_(_, _)), forall(member(H-B, Rules), assertz(rule_(H, B))),
-    step(refusals, refusals(Templates, Rules, Scenarios, Problems)),
+    step(refusals, refusals(Templates, Rules, Scenarios, Problems0)),
+    include_refusals(Header, PI),
+    findall(problem(F, "a query asks for it, but no rule concludes it here: it would be written as a parameter (the rules that conclude it are not in this program)"),
+            ( member(F, Inputs), \+ ( rr_name(F, N), memberchk(N-_, Defs0) ),
+              rr_query_(G), compound_or_atom_functor(G, F) ), PQ0),
+    sort(PQ0, PQ),
+    append([PI, PQ, Problems0], Problems),
     (   Problems \== [] -> throw(error(rr_export_refused(Problems), _)) ; true ),
     step(params, maplist(param_entry(Rules, Scenarios, Templates), Inputs, Params)),
     retractall(ptype_(_, _)), forall(member(param(N, Ty), Params), assertz(ptype_(N, Ty))),
@@ -202,6 +208,25 @@ member_read(F, Rules) :-
 aggregate_goal(count([each, var(_, P)], Goal, [var(_, N)]), P, Goal, N, count).
 aggregate_goal(sum([each, var(_, V)], Goal, [var(_, N)]), V, Goal, N, sum).
 kind(F, K) :- kind_(F, K), !.
+
+%   include_refusals(+Header, -Problems): a program that includes another
+%   program (a twin of a law it reads) is not written back yet: the law
+%   would need the included law as a law of its own, read through
+%   `source: regulation` (README, "Next"). An LE2 library (lib/temporal.le,
+%   lib/text.le, ...) is not such a program: its functions are written
+%   inline.
+include_refusals(Header, Problems) :-
+    (   memberchk(includes(Incs), Header) -> true ; Incs = [] ),
+    findall(problem(includes, M),
+            ( member(I0, Incs), format(atom(I), "~w", [I0]), \+ le2_library(I),
+              format(string(M), "it includes ~w, another program; a law that reads another law is not written back yet (write each law on its own, read by `source: regulation`)", [I]) ),
+            Problems).
+
+le2_library(I) :-
+    file_base_name(I, B), file_name_extension(Base, _, B),
+    memberchk(Base, [temporal, text, lists, maths, rounding, deontic, feel, l4_daydate, lomo]).
+
+compound_or_atom_functor(G, F) :- ( atom(G) -> G == F ; compound(G), functor(G, F, _) ).
 
 refusals(Templates, Rules, Problems) :-
     refusals(Templates, Rules, [], Problems).

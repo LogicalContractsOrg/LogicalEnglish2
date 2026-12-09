@@ -232,8 +232,8 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: 'round((if (is_kleine_brouwerij == true): max((tarief_bier_klein_per_hl_per_procent
-      * floor(alcoholpercentage)), tarief_bier_minimum_per_hl) else: max((tarief_bier_per_hl_per_procent
-      * floor(alcoholpercentage)), tarief_bier_minimum_per_hl)))'
+      * (floor(alcoholpercentage * 10) / 10)), tarief_bier_minimum_per_hl) else: max((tarief_bier_per_hl_per_procent
+      * (floor(alcoholpercentage * 10) / 10)), tarief_bier_minimum_per_hl)))'
 - dtype: Decimal
   kind: derived
   name: tarief_wijn
@@ -256,7 +256,8 @@ rules:
   source: wet_op_de_accijns/accijnsplicht_alcohol, article 13
   versions:
   - effective_from: 2024-01-01
-    formula: round((tarief_overige_per_hl_per_procent * floor(alcoholpercentage)))
+    formula: round((tarief_overige_per_hl_per_procent * (floor(alcoholpercentage *
+      10) / 10)))
 - dtype: Judgment
   kind: derived
   name: heeft_agp_vergunning

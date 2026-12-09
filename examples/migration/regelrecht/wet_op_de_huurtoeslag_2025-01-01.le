@@ -497,7 +497,7 @@ the basishuur is a number N if
             and the minimum inkomensijkpunt partners is a number X
             otherwise the minimum inkomensijkpunt alleenstaande is a number X
         and the normhuur bij referentie inkomen is a number Y
-        and N = ceiling(R + (U - V) / (W - X) * (Y - R)).
+        and N = ceiling((R + (U - V) / (W - X) * (Y - R)) / 100) * 100.
 
 rule subsidiebedrag with provenance "wet_op_de_huurtoeslag, article 1":
 the subsidiebedrag is a number N if

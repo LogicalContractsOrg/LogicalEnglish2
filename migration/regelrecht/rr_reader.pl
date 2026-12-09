@@ -136,6 +136,13 @@ op_expr('DATE_DIFF', D, date_diff(F, T, U)) :- !,
     ( get_dict(from, D, F0) -> expr(F0, F) ; F = lit(null) ),
     ( get_dict(to, D, T0) -> expr(T0, T) ; T = lit(null) ),
     ( get_dict(in, D, U) -> true ; U = days ).
+%   ROUND, CEIL and FLOOR keep their precision (RFC-023: decimals in the
+%   value's own unit; negative: to tens, hundreds, ...) as a second operand.
+op_expr(Op, D, op(Op, [E, lit(P)])) :-
+    memberchk(Op, ['ROUND', 'CEIL', 'FLOOR']),
+    get_dict(precision, D, P), integer(P), P =\= 0,
+    get_dict(value, D, V), !,
+    expr(V, E).
 op_expr(Op, D, op(Op, Es)) :-
     (   get_dict(values, D, Vs), is_list(Vs) -> true
     ;   get_dict(conditions, D, Vs), is_list(Vs) -> true
