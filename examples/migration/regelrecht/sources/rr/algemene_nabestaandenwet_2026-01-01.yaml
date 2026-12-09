@@ -195,7 +195,9 @@ rules:
   versions:
   - effective_from: 2026-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
-- dtype: Judgment
+- approximated: it reads residue (heeft_kind_onder_18), which the translation does
+    not write
+  dtype: Judgment
   kind: derived
   name: algemene_nabestaandenwet_voldoet_aan_voorwaarden
   source: algemene_nabestaandenwet, article 14
@@ -204,7 +206,9 @@ rules:
     formula: ((partner_verzekerd == true) and (not absent(overlijdensdatum_partner))
       and (wet_brp_leeftijd < algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
       and ((heeft_kind_onder_18 == true) or (ao_percentage >= ao_drempel)))
-- dtype: Judgment
+- approximated: it reads residue (heeft_kind_onder_18), which the translation does
+    not write
+  dtype: Judgment
   kind: derived
   name: algemene_nabestaandenwet_is_gerechtigd
   source: algemene_nabestaandenwet, article 14

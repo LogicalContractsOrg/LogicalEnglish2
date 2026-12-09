@@ -9,14 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 9 |
-| approximated | 0 |
+| encoded | 8 |
+| approximated | 1 |
 | residue | 2 |
 | **total** | 11 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
-**10 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**10 further expectation(s) are pending** (it reads residue (dosislimiet_overschreden), which the translation does not write; waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -34,7 +34,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_bevolking | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verwachte_dosis_bevolking |  |
 | rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten | derived | residue | residue block r1 with the rule's YAML | rs_overschreden_limieten |  |
 | rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden | derived | residue | residue block r2 with the rule's YAML | rs_dosislimiet_overschreden |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_vergunning_toegestaan_straling |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling | derived | approximated | derived judgment -> a rule concluding a sentence | rs_vergunning_toegestaan_straling | it reads residue (dosislimiet_overschreden), which the translation does not write |
 
 ## Residue
 

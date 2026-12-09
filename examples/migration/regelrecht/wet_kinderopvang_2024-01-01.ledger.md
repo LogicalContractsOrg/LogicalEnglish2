@@ -9,8 +9,8 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 69 |
-| approximated | 0 |
+| encoded | 67 |
+| approximated | 2 |
 | residue | 1 |
 | **total** | 70 |
 
@@ -85,8 +85,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#percentage_1 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_percentage_1 |  |
 | rr:wet_kinderopvang#percentage_2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_percentage_2 |  |
 | rr:wet_kinderopvang#percentage_3 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_percentage_3 |  |
-| rr:wet_kinderopvang#wet_kinderopvang_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wet_kinderopvang_voldoet_aan_voorwaarden |  |
-| rr:wet_kinderopvang#wet_kinderopvang_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wet_kinderopvang_is_gerechtigd |  |
+| rr:wet_kinderopvang#wet_kinderopvang_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | rs_wet_kinderopvang_voldoet_aan_voorwaarden | it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:wet_kinderopvang#wet_kinderopvang_is_gerechtigd | derived | approximated | derived judgment -> a rule concluding a sentence | rs_wet_kinderopvang_is_gerechtigd | it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:wet_kinderopvang#jaarbedrag | derived | residue | residue block r1 with the rule's YAML | rs_jaarbedrag |  |
 | rr:wet_kinderopvang#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | rr:wet_kinderopvang#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |

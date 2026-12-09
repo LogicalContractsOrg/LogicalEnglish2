@@ -210,9 +210,16 @@ scenario Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvul
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     the woonperiodes is 50.
+    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
+    % q_aio_aanvulling expects answers ["the aio aanvulling is 0"].
     q_participatiewet_aio_is_gerechtigd expects answers ["the rule participatiewet aio is gerechtigd holds"].
     q_participatiewet_aio_voldoet_aan_voorwaarden expects answers ["the rule participatiewet aio voldoet aan voorwaarden holds"].
     q_sociaal_minimum expects answers ["the sociaal minimum is 121306"].
+    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
+    % q_totaal_inkomen expects answers ["the totaal inkomen is 138000"].
+
+query q_aio_aanvulling is:
+    the aio aanvulling is which number.
 
 query q_participatiewet_aio_is_gerechtigd is:
     the rule participatiewet aio is gerechtigd holds.
@@ -222,4 +229,7 @@ query q_participatiewet_aio_voldoet_aan_voorwaarden is:
 
 query q_sociaal_minimum is:
     the sociaal minimum is which number.
+
+query q_totaal_inkomen is:
+    the totaal inkomen is which number.
 

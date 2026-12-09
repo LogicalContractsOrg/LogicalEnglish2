@@ -95,7 +95,7 @@ import_regelrecht(Input, OutDir0, imported(LEFile, Notes)) :-
 file_law(F, law(Id, VF, F)) :-
     read_law(F, law(Meta, _)),
     get_dict(id, Meta, Id0), atom_string(Id, Id0),
-    ( get_dict(valid_from, Meta, VF0) -> format(string(VF), "~w", [VF0]) ; VF = "1900-01-01" ).
+    law_valid_from(F, Meta, VF).
 
 %   The law no other law of the upload reads (the latest version of it);
 %   the first file when every one is read by another.

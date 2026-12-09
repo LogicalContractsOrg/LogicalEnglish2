@@ -105,7 +105,7 @@ scenario Effectieve_dosis_overschrijdt_algemene_limiet___1_mSv_jaar_ is, as stat
     the verwachte dosis jaar is 1.5.
     % pending — waits for residue r2:
     % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
-    % pending — waits for residue r2:
+    % pending — it reads residue (dosislimiet_overschreden), which the translation does not write:
     % q_vergunning_toegestaan_straling expects answers [].
 
 scenario Dosis_buiten_locatie_overschrijdt_limiet___0_1_mSv_jaar_ is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 2:
@@ -115,7 +115,7 @@ scenario Dosis_buiten_locatie_overschrijdt_limiet___0_1_mSv_jaar_ is, as stated 
     the verwachte dosis jaar is 0.8.
     % pending — waits for residue r2:
     % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
-    % pending — waits for residue r2:
+    % pending — it reads residue (dosislimiet_overschreden), which the translation does not write:
     % q_vergunning_toegestaan_straling expects answers [].
 
 scenario Huiddosis_overschrijdt_limiet___50_mSv_jaar_ is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 3:
@@ -125,7 +125,7 @@ scenario Huiddosis_overschrijdt_limiet___50_mSv_jaar_ is, as stated in "sources/
     the verwachte dosis jaar is 0.7.
     % pending — waits for residue r2:
     % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
-    % pending — waits for residue r2:
+    % pending — it reads residue (dosislimiet_overschreden), which the translation does not write:
     % q_vergunning_toegestaan_straling expects answers [].
 
 scenario Meerdere_dosislimieten_overschreden is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 4:
@@ -135,7 +135,7 @@ scenario Meerdere_dosislimieten_overschreden is, as stated in "sources/rr/beslui
     the verwachte dosis jaar is 2.5.
     % pending — waits for residue r2:
     % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
-    % pending — waits for residue r2:
+    % pending — it reads residue (dosislimiet_overschreden), which the translation does not write:
     % q_vergunning_toegestaan_straling expects answers [].
 
 scenario Hoge_algemene_dosis_met_alleen_algemene_waarde_opgegeven is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 5:
@@ -143,7 +143,7 @@ scenario Hoge_algemene_dosis_met_alleen_algemene_waarde_opgegeven is, as stated 
     the verwachte dosis jaar is 1.2.
     % pending — waits for residue r2:
     % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].
-    % pending — waits for residue r2:
+    % pending — it reads residue (dosislimiet_overschreden), which the translation does not write:
     % q_vergunning_toegestaan_straling expects answers [].
 
 query q_dosislimiet_overschreden is:

@@ -9,12 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 65 |
-| approximated | 0 |
+| encoded | 62 |
+| approximated | 3 |
 | residue | 0 |
 | **total** | 65 |
 
 Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
+
+**2 further expectation(s) are pending** (it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -59,7 +61,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_partner_vervreemdingsvoordelen |  |
 | rr:participatiewet/aio#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
 | rr:participatiewet/aio#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
-| rr:participatiewet/aio#pensioenbedrag | input | encoded | input -> a fact the scenario states | rs_pensioenbedrag |  |
+| rr:participatiewet/aio#pensioenbedrag | input | approximated | input -> a fact the scenario states | rs_pensioenbedrag | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:participatiewet/aio#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
 | rr:participatiewet/aio#reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_reguliere_voordelen |  |
 | rr:participatiewet/aio#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_resultaat_overige_werkzaamheden |  |
@@ -84,8 +86,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#participatiewet_aio_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_voldoet_aan_voorwaarden |  |
 | rr:participatiewet/aio#participatiewet_aio_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_is_gerechtigd |  |
 | rr:participatiewet/aio#sociaal_minimum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_sociaal_minimum |  |
-| rr:participatiewet/aio#totaal_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_totaal_inkomen |  |
-| rr:participatiewet/aio#aio_aanvulling | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_aio_aanvulling |  |
+| rr:participatiewet/aio#totaal_inkomen | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_totaal_inkomen | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:participatiewet/aio#aio_aanvulling | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_aio_aanvulling | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:participatiewet/aio#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 
 ## Source tests

@@ -15,7 +15,7 @@ rules:
   name: is_verzekerd
   source: zorgverzekeringswet, article 2
   versions:
-  - effective_from: 1900-01-01
+  - effective_from: 2025-01-01
     formula: ((polis_status == "ACTIEF" or polis_status == "GESCHORST_MET_TERUGWERKENDE_KRACHT")
       or (verdragsinschrijving == true))
 - dtype: Text
@@ -23,5 +23,5 @@ rules:
   name: zorgverzekeringswet_wet_naam
   source: zorgverzekeringswet, article 128
   versions:
-  - effective_from: 1900-01-01
+  - effective_from: 2025-01-01
     formula: '"Zorgverzekeringswet"'

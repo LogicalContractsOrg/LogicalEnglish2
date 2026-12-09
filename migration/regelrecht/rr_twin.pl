@@ -58,7 +58,7 @@
 :- use_module('../rulespec/rulespec_twin').
 
 :- dynamic lib_/2, upload_law_/3, missing_law_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
-:- thread_local extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
+:- thread_local residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
 
 %   The state of one lowering, over the law and the laws it cites:
 %     gname_(Law, Name, Global)  a name of Law (a parameter, a data input, a
@@ -81,15 +81,17 @@
 %   same templates. Throws rr_twin_refused(Reason) for a law the lowering
 %   cannot write.
 lower_law(LawFile, Id, Module, Tests) :-
+    law_corpus(LawFile, C), nb_setval(rr_corpus, C),
     direct_cited(LawFile, RFs),
     forall(member(RF, RFs), ensure_lib(RF)),
+    nb_setval(rr_corpus, C),                    % (again: a cited law's lowering set it)
     lower_one(LawFile, RFs, Id, Module, Tests).
 
 %   direct_cited(+File, -Files): the laws its inputs read, each the version
 %   in force at the law's own date (or its latest one).
 direct_cited(F, RFs) :-
     read_law(F, law(Meta, _)),
-    ( get_dict(valid_from, Meta, VF0) -> format(string(VF), "~w", [VF0]) ; VF = "1900-01-01" ),
+    law_valid_from(F, Meta, VF),
     findall(RF, cited_of(F, VF, RF), RFs0),
     sort(RFs0, RFs).
 
@@ -104,10 +106,25 @@ cited_of(F, VF, RF) :-
 cited_file(R, Date, F) :-
     (   findall(VF-F0, ( upload_law_(R, VF, F0), VF @=< Date ), C1), C1 \== [] -> max_member(_-F, C1)
     ;   findall(VF-F0, upload_law_(R, VF, F0), C2), C2 \== [] -> max_member(_-F, C2)
+    ;   nb_current(rr_corpus, C), C \== none, same_corpus_law(R, C, Date, F) -> true
+    ;   nb_current(rr_corpus, C), C \== none, same_corpus_law(R, C, "9999-12-31", F) -> true
+    ;   nb_current(rr_corpus, C), C \== none -> ( missing_law_(R) -> true ; assertz(missing_law_(R)) ), fail
     ;   catch(corpus_law_file(R, Date, F), _, fail) -> true
     ;   catch(corpus_law_file(R, "9999-12-31", F), _, fail) -> true
     ;   ( missing_law_(R) -> true ; assertz(missing_law_(R)) ), fail
     ).
+
+%   The two corpora of the pinned commit are two test corpora, which
+%   RegelRecht's engine never loads together: corpus/regulation (central)
+%   and corpus/demo/regulation (demo). A law reads, and is versioned,
+%   within its own corpus only (rr_corpus: the corpus of the law being
+%   built; none in an upload).
+law_corpus(F, C) :- ( sub_atom(F, _, _, _, '/corpus/demo/') -> C = demo ; sub_atom(F, _, _, _, '/corpus/regulation/') -> C = central ; C = none ).
+
+same_corpus_law(R, C, Date, F) :-
+    catch(rr_oracle:law_index_ready, _, fail),
+    findall(VF-F0, ( rr_oracle:law_index(R, VF, F0), law_corpus(F0, C), VF @=< Date ), Cs), Cs \== [],
+    max_member(_-F, Cs).
 
 %   ensure_lib(+File): the law of File lowered on its own (once).
 ensure_lib(F) :- lib_(F, _), !.
@@ -130,7 +147,7 @@ ensure_lib(F) :-
 snapshot(F, Id, Module, Tests, lib(LawId, VF, Names, Types, Tris, Fields, Inputs-Deps-Residue, Id, Module, Tests)) :-
     findall(G-Rs, dep_(G, Rs), Deps), findall(G, residue_out_(G), Residue),
     atom_concat('rr:', LawId, Id),
-    read_law(F, law(Meta, _)), ( get_dict(valid_from, Meta, VF0) -> format(atom(VF), "~w", [VF0]) ; VF = '1900-01-01' ),
+    read_law(F, law(Meta, _)), law_valid_from(F, Meta, VF1), atom_string(VF, VF1),
     findall(N-G-K, ( gname_(LawId, N, G), kind_(G, K) ), Names),
     findall(G-T, ( member(_-G-_, Names), dtype_(G, T) ), Types0),
     findall(R, ( member(R, Module.rules), get_dict(kind, R, input) ), InRs),
@@ -146,12 +163,13 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     read_law(LawFile, law(Meta, Arts)),
     get_dict(id, Meta, LawId0), atom_string(LawId, LawId0),
     atom_concat('rr:', LawId, Id),
-    ( get_dict(valid_from, Meta, VF0) -> format(string(VF), "~w", [VF0]) ; VF = "1900-01-01" ),
+    law_valid_from(LawFile, Meta, VF),
+    law_until(LawId, VF, Until), nb_setval(rr_until, Until),
     ( get_dict(name, Meta, Nm0), \+ sub_atom(Nm0, 0, 1, _, '#') -> format(string(Title), "~w", [Nm0]) ; format(string(Title), "~w", [LawId]) ),
     retractall(gname_(_, _, _)), retractall(alias_(_, _, _)), retractall(kind_(_, _)), retractall(dtype_(_, _)),
     retractall(tri_(_)), retractall(list_def_(_, _, _)), retractall(input_of_(_, _)), retractall(module_name_(_)), retractall(overr_(_, _)), retractall(cited_file_(_)), retractall(field_input_(_, _, _)), retractall(presence_(_)),
     retractall(bridge_(_, _, _)), retractall(strip_(_)), retractall(include_(_)),
-    retractall(dep_(_, _)), retractall(residue_out_(_)),
+    retractall(dep_(_, _)), retractall(residue_out_(_)), retractall(residue_in_(_, _)),
     retractall(extra_rule_(_)), retractall(list_ent_(_, _, _)), retractall(item_field_(_, _, _, _)),
     nb_setval(rr_item, none),
     findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs),
@@ -170,10 +188,10 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
                  out_rule(LawId, A, Out, E, VF, R) ), Derived),
     %  what it passes to a law it reads: a rule of its own (`referentiedatum`
     %  is the calculation date)
-    findall(_{name: PG, kind: derived, dtype: T, source: Src, versions: [_{effective_from: VF, formula: F}]},
+    findall(_{name: PG, kind: derived, dtype: T, source: Src, versions: [V]},
             ( bridge_(_, PG, X), ( dtype_(PG, T) -> true ; T = "Decimal" ),
               format(string(Src), "~w, what it passes to a law it reads", [LawId]),
-              atom_string(X, F) ), Bridges),
+              atom_string(X, F), version(VF, F, V) ), Bridges),
     findall(PG, bridge_(_, PG, _), Bridged),
     findall(R, ( input_of_(LawId, N), \+ alias_(LawId, N, _), gname_(LawId, N, G), memberchk(G, Read), dtype_(G, T), T \= bad(_),
                  \+ memberchk(G, Bridged), R0 = _{name: G, kind: input, dtype: T}, R = G-R0 ), IRs0),
@@ -200,7 +218,14 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     Module = _{format: "rulespec/v1",
                module: _{title: Title, summary: "A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl); the laws it reads are twins of their own, which it includes."},
                rules: Rules},
-    law_tests(LawFile, LawId, [LawId], Id, Cases, LeftOut).
+    law_tests(LawFile, LawId, [LawId], Id, Cases0, LeftOut),
+    %  only the scenarios whose calculation date this version is in force at
+    %  (the others are the tests of another version of the law)
+    include(in_span(VF, Until), Cases0, Cases).
+
+in_span(VF, Until, Case) :-
+    format(string(D), "~w", [Case.period.start]),
+    D @>= VF, ( Until == none -> true ; D @=< Until ).
 
 named_in(Ns, R) :- get_dict(name, R, N), memberchk(N, Ns).
 
@@ -224,6 +249,9 @@ cited_names(RF, Direct) :-
         forall(member(G-BF-T, Fields), ( field_input_(G, _, _) -> true ; assertz(field_input_(G, BF, T)) )),
         forall(member(G-Rs, Deps), assertz(dep_(G, Rs))),
         forall(member(G, Residue), assertz(residue_out_(G))),
+        atomic_list_concat(RPs, '/', R), atomic_list_concat(RPs, '_', RSlug),
+        forall(( member(G, Residue), memberchk(_-G-_, Names), \+ residue_in_(G, _) ),
+               ( format(atom(Tw), "~w_~w", [RSlug, VF]), assertz(residue_in_(G, Tw)) )),
         forall(cited_of(RF, VF, RF2), cited_names(RF2, false))
     ).
 
@@ -437,9 +465,36 @@ residue_formula(Why0, F) :-
     atomic_list_concat(Ws, '_', Op),
     format(string(F), "regelrecht_~w_untranslated(0)", [Op]).
 
+%   version(+VF, +Formula, -Version): a rule's one version, in force from
+%   the law's valid_from up to the day before the next version of the same
+%   law (law_until/3), so that a twin answers only for its own dates.
+version(VF, F, V) :-
+    (   nb_current(rr_until, U), U \== none
+    ->  V = _{effective_from: VF, effective_to: U, formula: F}
+    ;   V = _{effective_from: VF, formula: F}
+    ).
+
+%   law_until(+LawId, +VF, -Until): the last day before the next version
+%   of the law (in the upload, or in the pinned corpus), or none.
+law_until(LawId, VF, Until) :-
+    findall(V, ( upload_law_(LawId, V0, _), format(string(V), "~w", [V0]), V @> VF ), Vs1),
+    ( nb_current(rr_corpus, C) -> true ; C = none ),
+    findall(V, ( catch(rr_oracle:law_index_ready, _, fail), rr_oracle:law_index(LawId, V0, F0), law_corpus(F0, C),
+                 format(string(V), "~w", [V0]), V @> VF ), Vs2),
+    append(Vs1, Vs2, Vs),
+    (   Vs == [] -> Until = none
+    ;   min_member(Next, Vs), day_before(Next, Until)
+    ).
+
+day_before(D, B) :-
+    split_string(D, "-", "", [Y0, M0, D0]), maplist(number_string, [Y, M, Dd], [Y0, M0, D0]),
+    date_time_stamp(date(Y, M, Dd, 0, 0, 0, 0, -, -), S0), S is S0 - 43200,
+    format_time(string(B), "%Y-%m-%d", S).
+
 rule_dict(N, T, A, LawId, VF, F, R) :-
     format(string(Src), "~w, article ~w", [LawId, A]),
-    R0 = _{name: N, kind: derived, dtype: T, source: Src, versions: [_{effective_from: VF, formula: F}]},
+    version(VF, F, V),
+    R0 = _{name: N, kind: derived, dtype: T, source: Src, versions: [V]},
     (   gname_(LawId, O, N), overr_(LawId, O) -> R = R0.put(overridable, true) ; R = R0 ).
 
 %!  formula(+Expr, -Text) is det.
@@ -724,9 +779,8 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
     Case = _{name: Name, period: _{start: Date}, input: In, output: Out}.
 
 %   taint_set(-Set): the values that are residue, or read one, in this twin
-%   or a twin it
-%   includes. An expectation of a value that reads residue of an included
-%   twin is set aside (the twin builder pends only on its own residue).
+%   or a twin it includes, at any depth (build/5 writes their expectations
+%   pending).
 taint_set(Set) :-
     findall(G, residue_out_(G), S0), sort(S0, S1),
     findall(G-Rs, dep_(G, Rs), Deps),
@@ -818,54 +872,58 @@ twin_file(F) :-
         )
     ).
 
-%   build(+File, +Id, +Module, +Cases, +Left): the twin; then, an expectation
-%   that fails and reads residue of a twin it includes (tainted/1) is set
-%   aside and the twin built again (the twin builder pends an expectation
-%   only on its own residue).
-build(F, Id, Module, Cases, Left) :-
+%   build(+File, +Id, +Module, +Cases, +Left): the twin. Residue
+%   propagates: a value that is residue, or reads residue at any depth (in
+%   this twin or in a twin it includes, taint_set/1), has its expectations
+%   written pending whether they pass or fail (a pass would rest on what is
+%   not translated), and its rule is `approximated` in the ledger with a
+%   note naming the residue it reads. No scenario is removed.
+build(F, Id, Module0, Cases, Left) :-
+    taint_set(Tainted),
+    findall(G-Why, ( member(G, Tainted), \+ residue_out_(G), residue_roots(G, Roots0), Roots0 \== [],
+                     maplist([X, Y]>>( residue_in_(X, T) -> format(atom(Y), "~w of the twin ~w", [X, T]) ; Y = X ), Roots0, Roots),
+                     atomic_list_concat(Roots, ', ', RT),
+                     format(atom(Why), "it reads residue (~w), which the translation does not write", [RT]) ), Pending),
+    get_dict(rules, Module0, Rules0),
+    maplist(mark_approximated(Pending), Rules0, Rules),
+    Module = Module0.put(rules, Rules),
+    nb_setval(rr_pending, Pending),
     build_once(F, Id, Module, Cases, _, Report),
-    (   Report = report(_, _, _, fidelity(_, _, _, Rows)),      % (the build's own test run: one row each)
-        taint_set(Tainted),
-        findall(S-G, ( member(row(S, Q, fail, _), Rows),
-                       atom_concat(q_, G, Q), \+ residue_out_(G), ord_memberchk(G, Tainted) ), Aside),
-        Aside \== []
-    ->  length(Aside, NA),
-        set_aside(Cases, Id, Aside, Cases1),
-        build_once(F, Id, Module, Cases1, _, Report1),
-        report(Report1, Left, NA)
-    ;   report(Report, Left, 0)
+    length(Pending, NP),
+    report(Report, Left, NP).
+
+mark_approximated(Pending, R0, R) :-
+    (   get_dict(name, R0, N0), atom_string(N, N0), memberchk(N-Why, Pending), \+ get_dict(approximated, R0, _)
+    ->  R = R0.put(approximated, Why)
+    ;   R = R0
     ).
 
-set_aside(Cases0, Id, Aside, Cases) :-
-    foldl(aside_case(Id, Aside), Cases0, [], RCases), reverse(RCases, Cases).
-
-aside_case(Id, Aside, C0, Acc, Acc1) :-
-    get_dict(name, C0, N0), atom_string(N1, N0), rulespec_twin:case_name(N1, S),
-    get_dict(output, C0, Out0), dict_pairs(Out0, T, Ps0),
-    exclude(aside_key(Id, S, Aside), Ps0, Ps),
-    (   Ps == [] -> Acc1 = Acc
-    ;   dict_pairs(Out, T, Ps), Acc1 = [C0.put(output, Out)|Acc]
+%   residue_roots(+G, -Roots): the residue values G reads, at any depth.
+residue_roots(G, Roots) :-
+    findall(R, residue_reach(G, [G], R), Rs0), sort(Rs0, Roots).
+residue_reach(G, Seen, R) :-
+    dep_(G, Ds), member(D, Ds), \+ memberchk(D, Seen),
+    (   residue_out_(D) -> R = D
+    ;   residue_reach(D, [D|Seen], R)
     ).
-
-aside_key(Id, S, Aside, K-_) :- member(S-G, Aside), format(atom(K1), "~w#~w", [Id, G]), K1 == K, !.
 
 report(report(LE, Issues, Counts, Fid), Left, NA) :-
     include([issue(error, _, _)]>>true, Issues, Errs), length(Errs, NE),
     ( Fid = fidelity(Pa, Fa, U, _) -> true ; Pa = '-', Fa = '-', U = '-' ),
-    format("~w  ~w  tests ~w pass ~w fail ~w error  ~w writer error(s); ~w expectation(s) of no value left out; ~w set aside (residue of an included twin)~n",
+    format("~w  ~w  tests ~w pass ~w fail ~w error  ~w writer error(s); ~w expectation(s) of no value left out; ~w value(s) pending on residue~n",
            [LE, Counts, Pa, Fa, U, NE, Left, NA]),
     forall(member(E, Errs), ( print(E), nl )).
 
 build_once(F, Id, Module, Cases, LE, report(LE, Issues, Counts, Fid)) :-
     read_law(F, law(Meta, _)),
     atom_concat('rr:', LawId, Id),
-    ( get_dict(valid_from, Meta, VF0) -> format(atom(VF), "~w", [VF0]) ; VF = '1900-01-01' ),
+    law_valid_from(F, Meta, VF1), atom_string(VF, VF1),
     atomic_list_concat(Parts, '/', LawId), atomic_list_concat(Parts, '_', Slug),
     %  all the twins side by side (a twin includes another by its name: LE
     %  takes a local resource only below the including file's folder)
     out_dir(Dir),
-    atomic_list_concat([Dir, '/sources/rr/', LawId, '.yaml'], ModFile),         % where the twin's citations look
-    atomic_list_concat([Dir, '/sources/rr/', LawId, '.test.yaml'], TestFile),
+    atomic_list_concat([Dir, '/sources/rr/', LawId, '_', VF, '.yaml'], ModFile),         % where the twin's citations look
+    atomic_list_concat([Dir, '/sources/rr/', LawId, '_', VF, '.test.yaml'], TestFile),
     file_directory_name(ModFile, SrcRR), make_directory_path(SrcRR),
     write_yaml(ModFile, Module), write_yaml(TestFile, Cases),
     copy_originals(F, LawId, Dir),
@@ -879,7 +937,8 @@ build_once(F, Id, Module, Cases, LE, report(LE, Issues, Counts, Fid)) :-
     format(atom(Base), "~w_~w", [Slug, VF]),
     format(string(Header), "~w — a twin of the RegelRecht law ~w (valid from ~w; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.~nTranslated by LE2 migration/regelrecht.", [Slug, LawId, VF]),
     with_upload([Id-ModFile], [],
-                ( module_migration(Id, [oracle_runs(Run), header(Header), language(en), subject(none), judgment_subject('the case')], M0),
+                ( ( nb_current(rr_pending, PO) -> true ; PO = [] ),
+                  module_migration(Id, [oracle_runs(Run), header(Header), language(en), subject(none), judgment_subject('the case'), pending_outputs(PO)], M0),
                   findall(SF, ( strip_(G), rulespec_twin:functor_of(G, SF) ), SFs) )),
     relabel(M0, M1),
     %  a shared library a formula used (lib/temporal): one copy beside the twins

@@ -9,8 +9,8 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 85 |
-| approximated | 0 |
+| encoded | 83 |
+| approximated | 2 |
 | residue | 0 |
 | **total** | 85 |
 
@@ -53,7 +53,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:participatiewet/bijstand#onderwijstype | input | encoded | input -> a fact the scenario states | rs_onderwijstype |  |
 | rr:participatiewet/bijstand#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
-| rr:participatiewet/bijstand#ontvangt_studiefinanciering | input | encoded | input -> a fact the scenario states | rs_ontvangt_studiefinanciering |  |
+| rr:participatiewet/bijstand#ontvangt_studiefinanciering | input | approximated | input -> a fact the scenario states | rs_ontvangt_studiefinanciering | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:participatiewet/bijstand#partner_aantal_studerend_gezin | input | encoded | input -> a fact the scenario states | rs_partner_aantal_studerend_gezin |  |
 | rr:participatiewet/bijstand#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
 | rr:participatiewet/bijstand#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
@@ -100,7 +100,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#participatiewet_bijstand_minimum_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_minimum_leeftijd |  |
 | rr:participatiewet/bijstand#participatiewet_bijstand_vermogensgrens_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_vermogensgrens_alleenstaand |  |
 | rr:participatiewet/bijstand#participatiewet_bijstand_vermogensgrens_partner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_vermogensgrens_partner |  |
-| rr:participatiewet/bijstand#participatiewet_bijstand_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_voldoet_aan_voorwaarden |  |
+| rr:participatiewet/bijstand#participatiewet_bijstand_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | rs_participatiewet_bijstand_voldoet_aan_voorwaarden | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:participatiewet/bijstand#participatiewet_bijstand_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_is_gerechtigd |  |
 | rr:participatiewet/bijstand#participatiewet_bijstand_basisbedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_bijstand_basisbedrag |  |
 | rr:participatiewet/bijstand#kostendelersnorm | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_kostendelersnorm |  |

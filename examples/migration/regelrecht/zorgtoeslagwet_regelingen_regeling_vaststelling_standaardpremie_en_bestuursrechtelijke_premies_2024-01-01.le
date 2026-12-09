@@ -26,11 +26,13 @@ rule standaardpremie_2024 with provenance "zorgtoeslagwet/regelingen/regeling_va
 the standaardpremie 2024 is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
+    and D <= 2024-12-31
     and N = 198700.
 
 rule zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie with provenance "zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies, article 1":
 the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie is a number if
     the calculation date is a date D
     and 2024-01-01 <= D
+    and D <= 2024-12-31
     and the standaardpremie 2024 is the number.
 

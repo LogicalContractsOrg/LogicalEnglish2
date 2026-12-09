@@ -24,6 +24,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|---|---|
 | rr:zorgverzekeringswet#polis_status | input | encoded | input -> a fact the scenario states | rs_polis_status |  |
 | rr:zorgverzekeringswet#verdragsinschrijving | input | encoded | input -> a fact the scenario states | rs_verdragsinschrijving |  |
-| rr:zorgverzekeringswet#is_verzekerd | derived | encoded | derived judgment -> a rule concluding a sentence | rs_is_verzekerd |  |
-| rr:zorgverzekeringswet#zorgverzekeringswet_wet_naam | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_zorgverzekeringswet_wet_naam |  |
+| rr:zorgverzekeringswet#is_verzekerd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_verzekerd |  |
+| rr:zorgverzekeringswet#zorgverzekeringswet_wet_naam | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zorgverzekeringswet_wet_naam |  |
 

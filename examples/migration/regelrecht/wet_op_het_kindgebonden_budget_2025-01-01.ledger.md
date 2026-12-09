@@ -9,8 +9,8 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 46 |
-| approximated | 0 |
+| encoded | 45 |
+| approximated | 1 |
 | residue | 2 |
 | **total** | 48 |
 
@@ -64,7 +64,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_het_kindgebonden_budget#woonlandfactor | derived | residue | residue block r2 with the rule's YAML | rs_woonlandfactor |  |
 | rr:wet_op_het_kindgebonden_budget#alo_kop_bedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_alo_kop_bedrag |  |
 | rr:wet_op_het_kindgebonden_budget#wet_op_het_kindgebonden_budget_heeft_partner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_op_het_kindgebonden_budget_heeft_partner |  |
-| rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_kindgebonden_budget_jaar |  |
+| rr:wet_op_het_kindgebonden_budget#kindgebonden_budget_jaar | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_kindgebonden_budget_jaar | it reads residue (leeftijdstoeslagen, woonlandfactor), which the translation does not write |
 | rr:wet_op_het_kindgebonden_budget#woonlandpercentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_woonlandpercentage |  |
 | rr:wet_op_het_kindgebonden_budget#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | rr:wet_op_het_kindgebonden_budget#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |

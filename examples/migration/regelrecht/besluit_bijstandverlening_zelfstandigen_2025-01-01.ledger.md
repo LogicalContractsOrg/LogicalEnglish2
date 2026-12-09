@@ -9,8 +9,8 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 119 |
-| approximated | 0 |
+| encoded | 118 |
+| approximated | 1 |
 | residue | 0 |
 | **total** | 119 |
 
@@ -72,7 +72,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:besluit_bijstandverlening_zelfstandigen#onderwijstype | input | encoded | input -> a fact the scenario states | rs_onderwijstype |  |
 | rr:besluit_bijstandverlening_zelfstandigen#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
-| rr:besluit_bijstandverlening_zelfstandigen#ontvangt_studiefinanciering | input | encoded | input -> a fact the scenario states | rs_ontvangt_studiefinanciering |  |
+| rr:besluit_bijstandverlening_zelfstandigen#ontvangt_studiefinanciering | input | approximated | input -> a fact the scenario states | rs_ontvangt_studiefinanciering | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:besluit_bijstandverlening_zelfstandigen#participatiewet_bijstand_basisbedrag | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_basisbedrag |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_aantal_studerend_gezin | input | encoded | input -> a fact the scenario states | rs_partner_aantal_studerend_gezin |  |
 | rr:besluit_bijstandverlening_zelfstandigen#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |

@@ -2,11 +2,8 @@ format: rulespec/v1
 module:
   summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
     the laws it reads are twins of their own, which it includes.
-  title: Bepalen kinderopvangtoeslag
+  title: AIO-aanvulling
 rules:
-- dtype: Text
-  kind: input
-  name: aanvraag_soort_opvang
 - dtype: Text
   kind: input
   name: adres
@@ -31,9 +28,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: beleggingen
-- dtype: Judgment
+- dtype: Text
   kind: input
-  name: binnen_aanloopperiode
+  name: bsn
 - dtype: Decimal
   kind: input
   name: buitenlands_inkomen
@@ -43,15 +40,9 @@ rules:
 - dtype: Date
   kind: input
   name: geboortedatum
-- dtype: Decimal
-  kind: input
-  name: gewerkte_uren
 - dtype: Judgment
   kind: input
   name: heeft_kinderen_onder_12
-- dtype: Judgment
-  kind: input
-  name: is_geregistreerd
 - dtype: Judgment
   entity: dienstverbandperiodes_item
   kind: input
@@ -128,6 +119,11 @@ rules:
 - dtype: Text
   kind: input
   name: partnerschap_type
+- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
+    which the translation does not write
+  dtype: Decimal
+  kind: input
+  name: pensioenbedrag
 - dtype: Decimal
   kind: input
   name: persoonsgebonden_aftrek
@@ -151,10 +147,10 @@ rules:
   name: vervreemdingsvoordelen
 - dtype: Decimal
   kind: input
-  name: verwachte_partner_uren
+  name: verwachting_65
 - dtype: Decimal
   kind: input
-  name: verwachting_65
+  name: verzekerde_jaren
 - dtype: Judgment
   kind: input
   name: wet_brp_heeft_partner
@@ -166,123 +162,98 @@ rules:
   name: wet_inkomstenbelasting_inkomen
 - dtype: Decimal
   kind: input
+  name: wet_inkomstenbelasting_partner_inkomen
+- dtype: Decimal
+  kind: input
+  name: wet_inkomstenbelasting_vermogen
+- dtype: Decimal
+  kind: input
   name: winst_uit_onderneming
 - dtype: Decimal
-  kind: derived
-  name: inkomensdrempel_1
-  source: wet_kinderopvang, article 1.5
-  versions:
-  - effective_from: 2024-01-01
-    formula: !!str 3500000
+  kind: input
+  name: woonperiodes
 - dtype: Decimal
   kind: derived
-  name: inkomensdrempel_2
-  source: wet_kinderopvang, article 1.5
+  name: participatiewet_aio_maanden_per_jaar
+  source: participatiewet/aio, article 47a
   versions:
-  - effective_from: 2024-01-01
-    formula: !!str 7000000
+  - effective_from: 2026-01-01
+    formula: !!str 12
 - dtype: Decimal
   kind: derived
-  name: max_hours_per_year
-  source: wet_kinderopvang, article 1.5
+  name: norm_alleenstaand
+  source: participatiewet/aio, article 47a
   versions:
-  - effective_from: 2024-01-01
-    formula: !!str 2760
+  - effective_from: 2026-01-01
+    formula: !!str 121306
 - dtype: Decimal
   kind: derived
-  name: max_uurtarief_bso
-  source: wet_kinderopvang, article 1.5
+  name: participatiewet_aio_norm_gehuwden
+  source: participatiewet/aio, article 47a
   versions:
-  - effective_from: 2024-01-01
-    formula: !!str 766
+  - effective_from: 2026-01-01
+    formula: !!str 164254
 - dtype: Decimal
   kind: derived
-  name: max_uurtarief_dagopvang
-  source: wet_kinderopvang, article 1.5
+  name: participatiewet_aio_vermogensgrens_alleenstaand
+  source: participatiewet/aio, article 47a
   versions:
-  - effective_from: 2024-01-01
-    formula: !!str 902
+  - effective_from: 2026-01-01
+    formula: !!str 800000
 - dtype: Decimal
   kind: derived
-  name: min_hours_partner
-  source: wet_kinderopvang, article 1.5
+  name: vermogensgrens_gehuwden
+  source: participatiewet/aio, article 47a
   versions:
-  - effective_from: 2024-01-01
-    formula: !!str 1040
-- dtype: Decimal
-  kind: derived
-  name: min_hours_per_week
-  source: wet_kinderopvang, article 1.5
-  versions:
-  - effective_from: 2024-01-01
-    formula: !!str 20
-- dtype: Decimal
-  kind: derived
-  name: percentage_1
-  source: wet_kinderopvang, article 1.5
-  versions:
-  - effective_from: 2024-01-01
-    formula: !!str 0.96
-- dtype: Decimal
-  kind: derived
-  name: percentage_2
-  source: wet_kinderopvang, article 1.5
-  versions:
-  - effective_from: 2024-01-01
-    formula: !!str 0.8
-- dtype: Decimal
-  kind: derived
-  name: percentage_3
-  source: wet_kinderopvang, article 1.5
-  versions:
-  - effective_from: 2024-01-01
-    formula: !!str 0.33
+  - effective_from: 2026-01-01
+    formula: !!str 1600000
 - dtype: Judgment
   kind: derived
-  name: wet_kinderopvang_voldoet_aan_voorwaarden
-  source: wet_kinderopvang, article 1.5
+  name: participatiewet_aio_voldoet_aan_voorwaarden
+  source: participatiewet/aio, article 47a
   versions:
-  - effective_from: 2024-01-01
-    formula: ((is_geregistreerd == true) and (not ((aanvraag_soort_opvang == "OUDERPARTICIPATIECRECHE")
-      and (binnen_aanloopperiode == true))) and (absent(partner_bsn) or (((gewerkte_uren
-      >= min_hours_partner)) or (verwachte_partner_uren >= min_hours_per_week))) and
-      (gewerkte_uren > 0))
+  - effective_from: 2026-01-01
+    formula: ((wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
+      and (((wet_brp_heeft_partner == false) and (wet_inkomstenbelasting_vermogen
+      < participatiewet_aio_vermogensgrens_alleenstaand)) or ((wet_brp_heeft_partner
+      == true) and (wet_inkomstenbelasting_vermogen < vermogensgrens_gehuwden))))
 - dtype: Judgment
   kind: derived
-  name: wet_kinderopvang_is_gerechtigd
-  source: wet_kinderopvang, article 1.5
+  name: participatiewet_aio_is_gerechtigd
+  source: participatiewet/aio, article 47a
   versions:
-  - effective_from: 2024-01-01
-    formula: wet_kinderopvang_voldoet_aan_voorwaarden
+  - effective_from: 2026-01-01
+    formula: !!str true
 - dtype: Decimal
   kind: derived
-  name: jaarbedrag
-  source: wet_kinderopvang, article 1.5
+  name: sociaal_minimum
+  source: participatiewet/aio, article 47a
   versions:
-  - effective_from: 2024-01-01
-    formula: regelrecht_expression_untranslated(0)
+  - effective_from: 2026-01-01
+    formula: '(if (wet_brp_heeft_partner == true): participatiewet_aio_norm_gehuwden
+      else: norm_alleenstaand)'
+- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
+    which the translation does not write
+  dtype: Decimal
+  kind: derived
+  name: totaal_inkomen
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: (pensioenbedrag + (wet_inkomstenbelasting_inkomen / participatiewet_aio_maanden_per_jaar))
+- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
+    which the translation does not write
+  dtype: Decimal
+  kind: derived
+  name: aio_aanvulling
+  source: participatiewet/aio, article 47a
+  versions:
+  - effective_from: 2026-01-01
+    formula: max((sociaal_minimum - totaal_inkomen), 0)
 - dtype: Date
   kind: derived
   name: referentiedatum
-  source: wet_kinderopvang, what it passes to a law it reads
+  source: participatiewet/aio, what it passes to a law it reads
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 2026-01-01
     formula: period_start
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: wet_kinderopvang, what it passes to a law it reads
-  versions:
-  - effective_from: 2024-01-01
-    formula: partner_bsn
-- dtype: Text
-  kind: derived
-  name: bsn
-  source: wet_kinderopvang, what it passes to a law it reads
-  versions:
-  - effective_from: 2024-01-01
-    formula: partner_bsn
-- dtype: Judgment
-  entity: aangegeven_uren_item
-  kind: input
-  name: is_in_aangegeven_uren

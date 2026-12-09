@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":71,"residue":1},
+  "counts": {"approximated":1,"encoded":70,"residue":1},
   "entries": [
     {
       "element":"rr:zorgtoeslagwet#adres",
@@ -557,9 +557,9 @@
       "element":"rr:zorgtoeslagwet#hoogte_toeslag",
       "in_program":"rs_hoogte_toeslag",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write",
+      "verdict":"approximated"
     },
     {
       "element":"rr:zorgtoeslagwet#referentiedatum",
@@ -588,5 +588,5 @@
     "translator":"LE2 migration/regelrecht"
   },
   "pending_expectations":0,
-  "source_tests":14
+  "source_tests":9
 }

@@ -9,14 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 3 |
-| approximated | 0 |
+| encoded | 2 |
+| approximated | 1 |
 | residue | 11 |
 | **total** | 14 |
 
 Fidelity: **2 of 2** source test expectation(s) reproduced (100%).
 
-**10 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**10 further expectation(s) are pending** (it reads residue (is_onder_curatele), which the translation does not write; waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -26,7 +26,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|---|---|
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_actieve_curatele | derived | residue | residue block r1 with the rule's YAML | rs_burgerlijk_wetboek_handelingsonbekwaamheid_actieve_curatele |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele | derived | residue | residue block r2 with the rule's YAML | rs_is_onder_curatele |  |
-| rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_handelingsonbekwaam | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_handelingsonbekwaam |  |
+| rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_handelingsonbekwaam | derived | approximated | derived judgment -> a rule concluding a sentence | rs_is_handelingsonbekwaam | it reads residue (is_onder_curatele), which the translation does not write |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#curator_bsn | derived | residue | residue block r3 with the rule's YAML | rs_curator_bsn |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_base_permissions | derived | residue | residue block r4 with the rule's YAML | rs_burgerlijk_wetboek_handelingsonbekwaamheid_base_permissions |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties |  |

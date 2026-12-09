@@ -25,7 +25,7 @@
     The parts of a file the first pass does not translate (`procedure`,
     `projection`, `hooks`, unknown keys) go to `residue`, by name.
 */
-:- module(rr_reader, [read_law/2, law_files/1, op_census/2]).
+:- module(rr_reader, [read_law/2, law_files/1, op_census/2, law_valid_from/3]).
 
 :- use_module(library(yaml)).
 :- use_module(library(apply)).
@@ -195,3 +195,18 @@ sub_op(foreach(O, _, B, _), Op) :- ( Op = 'FOREACH' ; sub_op(O, Op) ; sub_op(B, 
 sub_op(filtered(F, B), Op) :- ( sub_op(F, Op) ; sub_op(B, Op) ).
 sub_op(date_diff(F, T, _), Op) :- ( Op = 'DATE_DIFF' ; sub_op(F, Op) ; sub_op(T, Op) ).
 sub_op(other(O, _), Op) :- O \== dict, atom_concat('kept:', O, Op).
+
+%!  law_valid_from(+File, +Meta, -VF:string) is det.
+%   The law's `valid_from`; when the file has none, the date its name ends
+%   with (the central corpus names a version by its date,
+%   `wet/zorgverzekeringswet/2025-01-01.yaml`, as RegelRecht's loader reads
+%   it); else "1900-01-01".
+law_valid_from(F, Meta, VF) :-
+    (   get_dict(valid_from, Meta, VF0) -> format(string(VF), "~w", [VF0])
+    ;   file_base_name(F, B), file_name_extension(Base, _, B), atom_length(Base, L), L >= 10,
+        L0 is L - 10, sub_atom(Base, L0, 10, 0, D), atom_string(D, DS),
+        split_string(DS, "-", "", [Y, M, Dd]), maplist([X]>>number_string(_, X), [Y, M, Dd]),
+        string_length(Y, 4)
+    ->  VF = DS
+    ;   VF = "1900-01-01"
+    ).

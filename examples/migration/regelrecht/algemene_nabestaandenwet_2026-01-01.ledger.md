@@ -9,14 +9,14 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 61 |
-| approximated | 0 |
+| encoded | 59 |
+| approximated | 2 |
 | residue | 1 |
 | **total** | 62 |
 
 Fidelity: **5 of 5** source test expectation(s) reproduced (100%).
 
-**10 further expectation(s) are pending** (waits for residue r1): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**10 further expectation(s) are pending** (it reads residue (heeft_kind_onder_18), which the translation does not write; waits for residue r1): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -80,8 +80,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_nabestaandenwet#algemene_nabestaandenwet_maanden_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_nabestaandenwet_maanden_per_jaar |  |
 | rr:algemene_nabestaandenwet#vrijlating_maandelijks | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vrijlating_maandelijks |  |
 | rr:algemene_nabestaandenwet#heeft_kind_onder_18 | derived | residue | residue block r1 with the rule's YAML | rs_heeft_kind_onder_18 |  |
-| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_algemene_nabestaandenwet_voldoet_aan_voorwaarden |  |
-| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_algemene_nabestaandenwet_is_gerechtigd |  |
+| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | rs_algemene_nabestaandenwet_voldoet_aan_voorwaarden | it reads residue (heeft_kind_onder_18), which the translation does not write |
+| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_is_gerechtigd | derived | approximated | derived judgment -> a rule concluding a sentence | rs_algemene_nabestaandenwet_is_gerechtigd | it reads residue (heeft_kind_onder_18), which the translation does not write |
 | rr:algemene_nabestaandenwet#bruto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bruto_uitkering |  |
 | rr:algemene_nabestaandenwet#inkomenskorting | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomenskorting |  |
 | rr:algemene_nabestaandenwet#netto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_netto_uitkering |  |

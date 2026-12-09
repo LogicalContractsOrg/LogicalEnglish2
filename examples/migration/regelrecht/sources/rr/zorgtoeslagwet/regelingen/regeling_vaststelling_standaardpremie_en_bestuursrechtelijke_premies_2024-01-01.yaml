@@ -1,0 +1,24 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Vaststellen standaardpremie
+rules:
+- dtype: Decimal
+  kind: derived
+  name: standaardpremie_2024
+  source: zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies,
+    article 1
+  versions:
+  - effective_from: 2024-01-01
+    effective_to: 2024-12-31
+    formula: !!str 198700
+- dtype: Decimal
+  kind: derived
+  name: zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie
+  source: zorgtoeslagwet/regelingen/regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies,
+    article 1
+  versions:
+  - effective_from: 2024-01-01
+    effective_to: 2024-12-31
+    formula: standaardpremie_2024

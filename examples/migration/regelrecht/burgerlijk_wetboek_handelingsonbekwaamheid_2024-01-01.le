@@ -214,14 +214,14 @@ scenario Persoon_onder_curatele_is_handelingsonbekwaam is, as stated in "sources
     the calculation date is 2025-03-01.
     curatele_als_curandus_item_1 is a curatele_als_curandus_item.
     curatele_als_curandus_item_1 is in curatele als curandus.
-    % pending — waits for residue r2:
+    % pending — it reads residue (is_onder_curatele), which the translation does not write:
     % q_is_handelingsonbekwaam expects answers ["the case is handelingsonbekwaam"].
     % pending — waits for residue r2:
     % q_is_onder_curatele expects answers ["the case is onder curatele"].
 
 scenario Persoon_zonder_curatele_is_handelingsbekwaam is, as stated in "sources/rr/burgerlijk_wetboek_handelingsonbekwaamheid.test.yaml" at case 2:
     the calculation date is 2025-03-01.
-    % pending — waits for residue r2:
+    % pending — it reads residue (is_onder_curatele), which the translation does not write:
     % q_is_handelingsonbekwaam expects answers [].
     % pending — waits for residue r2:
     % q_is_onder_curatele expects answers [].
@@ -230,7 +230,7 @@ scenario Beeindigde_curatele___persoon_is_weer_handelingsbekwaam is, as stated i
     the calculation date is 2025-03-01.
     curatele_als_curandus_item_1 is a curatele_als_curandus_item.
     curatele_als_curandus_item_1 is in curatele als curandus.
-    % pending — waits for residue r2:
+    % pending — it reads residue (is_onder_curatele), which the translation does not write:
     % q_is_handelingsonbekwaam expects answers [].
     % pending — waits for residue r2:
     % q_is_onder_curatele expects answers [].
@@ -239,7 +239,7 @@ scenario Curatele_met_einddatum_in_verleden___persoon_is_weer_handelingsbekwaam 
     the calculation date is 2025-03-01.
     curatele_als_curandus_item_1 is a curatele_als_curandus_item.
     curatele_als_curandus_item_1 is in curatele als curandus.
-    % pending — waits for residue r2:
+    % pending — it reads residue (is_onder_curatele), which the translation does not write:
     % q_is_handelingsonbekwaam expects answers [].
     % pending — waits for residue r2:
     % q_is_onder_curatele expects answers [].
@@ -248,7 +248,7 @@ scenario Curatele_met_toekomstige_einddatum___nog_handelingsonbekwaam is, as sta
     the calculation date is 2025-03-01.
     curatele_als_curandus_item_1 is a curatele_als_curandus_item.
     curatele_als_curandus_item_1 is in curatele als curandus.
-    % pending — waits for residue r2:
+    % pending — it reads residue (is_onder_curatele), which the translation does not write:
     % q_is_handelingsonbekwaam expects answers ["the case is handelingsonbekwaam"].
     % pending — waits for residue r2:
     % q_is_onder_curatele expects answers ["the case is onder curatele"].

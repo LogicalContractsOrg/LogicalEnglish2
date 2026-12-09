@@ -196,7 +196,9 @@ rules:
   versions:
   - effective_from: 2025-01-01
     formula: wet_brp_heeft_partner
-- dtype: Decimal
+- approximated: it reads residue (leeftijdstoeslagen, woonlandfactor), which the translation
+    does not write
+  dtype: Decimal
   kind: derived
   name: kindgebonden_budget_jaar
   source: wet_op_het_kindgebonden_budget, article 2

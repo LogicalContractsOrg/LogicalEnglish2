@@ -32,23 +32,27 @@ rule regeling_standaardpremie_standaardpremie with provenance "regeling_standaar
 the regeling standaardpremie standaardpremie is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
+    and D <= 2024-12-31
     and N = 198700.
 
 rule regeling_standaardpremie_berekeningsjaar with provenance "regeling_standaardpremie, article 1":
 the regeling standaardpremie berekeningsjaar is a number N if
     the calculation date is a date D
     and 2024-01-01 <= D
+    and D <= 2024-12-31
     and N = 2024.
 
 rule datum_inwerkingtreding with provenance "regeling_standaardpremie, article 3":
 the datum inwerkingtreding is a text T if
     the calculation date is a date D
     and 2024-01-01 <= D
+    and D <= 2024-12-31
     and T = 2024-01-01.
 
 rule regeling_standaardpremie_wet_naam with provenance "regeling_standaardpremie, article 4":
 the regeling standaardpremie wet naam is a text if
     the calculation date is a date D
     and 2024-01-01 <= D
+    and D <= 2024-12-31
     and the text is equal to "Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2024".
 

@@ -9,8 +9,8 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 71 |
-| approximated | 0 |
+| encoded | 68 |
+| approximated | 3 |
 | residue | 0 |
 | **total** | 71 |
 
@@ -86,10 +86,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_studiefinanciering#max_aanvullende_beurs_mbo | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_max_aanvullende_beurs_mbo |  |
 | rr:wet_studiefinanciering#max_aanvullende_beurs_wo | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_max_aanvullende_beurs_wo |  |
 | rr:wet_studiefinanciering#verhoging_drempel_per_kind | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verhoging_drempel_per_kind |  |
-| rr:wet_studiefinanciering#studiefinanciering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_studiefinanciering |  |
-| rr:wet_studiefinanciering#partner_studiefinanciering | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_studiefinanciering |  |
+| rr:wet_studiefinanciering#studiefinanciering | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_studiefinanciering | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
+| rr:wet_studiefinanciering#partner_studiefinanciering | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_partner_studiefinanciering | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:wet_studiefinanciering#is_student | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_student |  |
-| rr:wet_studiefinanciering#ontvangt_studiefinanciering | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_ontvangt_studiefinanciering |  |
+| rr:wet_studiefinanciering#ontvangt_studiefinanciering | derived | approximated | derived judgment -> a rule concluding a sentence | rs_ontvangt_studiefinanciering | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:wet_studiefinanciering#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | rr:wet_studiefinanciering#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 | rr:wet_studiefinanciering#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |

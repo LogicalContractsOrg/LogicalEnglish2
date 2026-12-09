@@ -9,8 +9,8 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 71 |
-| approximated | 0 |
+| encoded | 70 |
+| approximated | 1 |
 | residue | 1 |
 | **total** | 72 |
 
@@ -91,7 +91,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#vermogensgrens_toeslagpartner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vermogensgrens_toeslagpartner |  |
 | rr:zorgtoeslagwet#zorgtoeslagwet_voldoet_aan_voorwaarden | derived | residue | residue block r1 with the rule's YAML | rs_zorgtoeslagwet_voldoet_aan_voorwaarden |  |
 | rr:zorgtoeslagwet#is_verzekerde_zorgtoeslag | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_verzekerde_zorgtoeslag |  |
-| rr:zorgtoeslagwet#hoogte_toeslag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_hoogte_toeslag |  |
+| rr:zorgtoeslagwet#hoogte_toeslag | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_hoogte_toeslag | it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write |
 | rr:zorgtoeslagwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | rr:zorgtoeslagwet#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 

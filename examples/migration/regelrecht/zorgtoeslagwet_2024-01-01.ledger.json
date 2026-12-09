@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":75,"residue":1},
+  "counts": {"approximated":1,"encoded":74,"residue":1},
   "entries": [
     {
       "element":"rr:zorgtoeslagwet#adres",
@@ -597,9 +597,9 @@
       "element":"rr:zorgtoeslagwet#hoogte_toeslag",
       "in_program":"rs_hoogte_toeslag",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
-      "note":"",
-      "verdict":"encoded"
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write",
+      "verdict":"approximated"
     },
     {
       "element":"rr:zorgtoeslagwet#referentiedatum",
@@ -613,7 +613,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":4,
+    "passed":2,
     "tests": [
       {
 	"detail":"",
@@ -626,18 +626,6 @@
 	"query":"q_is_verzekerde_zorgtoeslag",
 	"result":"pass",
 	"scenario":"Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag"
-      },
-      {
-	"detail":"",
-	"query":"q_is_verzekerde_zorgtoeslag",
-	"result":"pass",
-	"scenario":"Alleenstaande_met_laag_inkomen_heeft_recht_op_zorgtoeslag_2"
-      },
-      {
-	"detail":"",
-	"query":"q_is_verzekerde_zorgtoeslag",
-	"result":"pass",
-	"scenario":"Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag_2"
       }
     ]
   },
@@ -649,6 +637,6 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending_expectations":14,
-  "source_tests":14
+  "pending_expectations":5,
+  "source_tests":5
 }

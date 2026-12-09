@@ -247,7 +247,9 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: !!str 350000
-- dtype: Decimal
+- approximated: it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which
+    the translation does not write
+  dtype: Decimal
   kind: derived
   name: studiefinanciering
   source: wet_studiefinanciering, article 3.1
@@ -264,7 +266,9 @@ rules:
       + wet_inkomstenbelasting_inkomen) - inkomensdrempel_basis - (aantal_studerend_gezin
       * verhoging_drempel_per_kind)) / (inkomen_grens_geen_beurs - inkomensdrempel_basis))))
       else: 0)) else: 0)'
-- dtype: Decimal
+- approximated: it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which
+    the translation does not write
+  dtype: Decimal
   kind: derived
   name: partner_studiefinanciering
   source: wet_studiefinanciering, article 3.1
@@ -291,7 +295,9 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: (not absent(onderwijstype))
-- dtype: Judgment
+- approximated: it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which
+    the translation does not write
+  dtype: Judgment
   kind: derived
   name: ontvangt_studiefinanciering
   source: wet_studiefinanciering, article 3.1

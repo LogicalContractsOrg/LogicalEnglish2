@@ -88,6 +88,10 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     option(language(Lang), Options, en), nb_setval(rs_lang, Lang),
     option(subject(Subj), Options, default), nb_setval(rs_subject, Subj),
     option(judgment_subject(JS), Options, none), nb_setval(rs_judgment_subject, JS),
+    %  pending_outputs([Name-Why, ...]): outputs whose expectations are
+    %  written pending whatever the run says (they read residue of a twin
+    %  this one includes: a pass would rest on what is not translated)
+    option(pending_outputs(PO), Options, []), nb_setval(rs_pending_outputs, PO),
     %  What a rule itself asserts, written as an integrity constraint: off
     %  unless the build asks for it (see must_items/3 for the measurement
     %  that decided the default).
@@ -2454,7 +2458,9 @@ expectation(K, V, X, Status, Exp) :-
     (   residue_rule(N, _) -> Exp0 = expects(Q, Answers)
     ;   Exp0 = expects(Q, Answers)
     ),
-    (   Status == pass -> Exp = Exp0
+    (   nb_current(rs_pending_outputs, PO), memberchk(N-PW, PO)
+    ->  format(atom(Why), '~w', [PW]), Exp = pending(Why, Exp0)
+    ;   Status == pass -> Exp = Exp0
     ;   Status == unknown -> Exp = Exp0
     ;   Status = why(pass, _) -> Exp = Exp0
     ;   Status = why(_, W) -> format(atom(Why), '~w', [W]), Exp = pending(Why, Exp0)

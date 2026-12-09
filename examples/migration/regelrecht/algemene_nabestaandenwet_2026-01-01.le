@@ -224,9 +224,9 @@ scenario Nabestaande_met_kind_onder_18_jaar_zonder_inkomen is, as stated in "sou
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — waits for residue r1:
+    % pending — it reads residue (heeft_kind_onder_18), which the translation does not write:
     % q_algemene_nabestaandenwet_is_gerechtigd expects answers ["the rule algemene nabestaandenwet is gerechtigd holds"].
-    % pending — waits for residue r1:
+    % pending — it reads residue (heeft_kind_onder_18), which the translation does not write:
     % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers ["the rule algemene nabestaandenwet voldoet aan voorwaarden holds"].
     % pending — waits for residue r1:
     % q_heeft_kind_onder_18 expects answers ["the rule heeft kind onder 18 holds"].
@@ -269,9 +269,9 @@ scenario Nabestaande_met_arbeidsongeschiktheid_45__of_meer is, as stated in "sou
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — waits for residue r1:
+    % pending — it reads residue (heeft_kind_onder_18), which the translation does not write:
     % q_algemene_nabestaandenwet_is_gerechtigd expects answers ["the rule algemene nabestaandenwet is gerechtigd holds"].
-    % pending — waits for residue r1:
+    % pending — it reads residue (heeft_kind_onder_18), which the translation does not write:
     % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers ["the rule algemene nabestaandenwet voldoet aan voorwaarden holds"].
     q_netto_uitkering expects answers ["the netto uitkering is 146500"].
 
@@ -314,9 +314,9 @@ scenario Nabestaande_met_inkomen_boven_vrijlating is, as stated in "sources/rr/a
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — waits for residue r1:
+    % pending — it reads residue (heeft_kind_onder_18), which the translation does not write:
     % q_algemene_nabestaandenwet_is_gerechtigd expects answers ["the rule algemene nabestaandenwet is gerechtigd holds"].
-    % pending — waits for residue r1:
+    % pending — it reads residue (heeft_kind_onder_18), which the translation does not write:
     % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers ["the rule algemene nabestaandenwet voldoet aan voorwaarden holds"].
     q_inkomenskorting expects answers ["the inkomenskorting is 123000"].
     q_netto_uitkering expects answers ["the netto uitkering is 23500"].
@@ -357,7 +357,7 @@ scenario Nabestaande_zonder_kinderen_en_zonder_arbeidsongeschiktheid is, as stat
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — waits for residue r1:
+    % pending — it reads residue (heeft_kind_onder_18), which the translation does not write:
     % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers [].
 
 scenario Nabestaande_van_niet_verzekerde_partner is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 5:
@@ -395,7 +395,7 @@ scenario Nabestaande_van_niet_verzekerde_partner is, as stated in "sources/rr/al
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — waits for residue r1:
+    % pending — it reads residue (heeft_kind_onder_18), which the translation does not write:
     % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers [].
 
 scenario Nabestaande_die_AOW_leeftijd_heeft_bereikt is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 6:
@@ -434,7 +434,7 @@ scenario Nabestaande_die_AOW_leeftijd_heeft_bereikt is, as stated in "sources/rr
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — waits for residue r1:
+    % pending — it reads residue (heeft_kind_onder_18), which the translation does not write:
     % q_algemene_nabestaandenwet_voldoet_aan_voorwaarden expects answers [].
 
 query q_algemene_nabestaandenwet_is_gerechtigd is:

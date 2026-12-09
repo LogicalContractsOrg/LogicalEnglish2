@@ -9,8 +9,8 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 63 |
-| approximated | 0 |
+| encoded | 59 |
+| approximated | 4 |
 | residue | 0 |
 | **total** | 63 |
 
@@ -77,11 +77,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#jaren_voor_volledig_pensioen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_jaren_voor_volledig_pensioen |  |
 | rr:algemene_ouderdomswet#kortingsdeler | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_kortingsdeler |  |
 | rr:algemene_ouderdomswet#partner_toeslag_maximum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_toeslag_maximum |  |
-| rr:algemene_ouderdomswet#algemene_ouderdomswet_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_algemene_ouderdomswet_voldoet_aan_voorwaarden |  |
-| rr:algemene_ouderdomswet#algemene_ouderdomswet_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_algemene_ouderdomswet_is_gerechtigd |  |
+| rr:algemene_ouderdomswet#algemene_ouderdomswet_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | rs_algemene_ouderdomswet_voldoet_aan_voorwaarden | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:algemene_ouderdomswet#algemene_ouderdomswet_is_gerechtigd | derived | approximated | derived judgment -> a rule concluding a sentence | rs_algemene_ouderdomswet_is_gerechtigd | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:algemene_ouderdomswet#algemene_ouderdomswet_basisbedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_ouderdomswet_basisbedrag |  |
-| rr:algemene_ouderdomswet#opbouwpercentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_opbouwpercentage |  |
-| rr:algemene_ouderdomswet#pensioenbedrag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenbedrag |  |
+| rr:algemene_ouderdomswet#opbouwpercentage | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_opbouwpercentage | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:algemene_ouderdomswet#pensioenbedrag | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_pensioenbedrag | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:algemene_ouderdomswet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
 | rr:algemene_ouderdomswet#bsn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bsn |  |
 | rr:algemene_ouderdomswet#geboortedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_geboortedatum |  |

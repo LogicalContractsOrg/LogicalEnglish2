@@ -9,8 +9,8 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 96 |
-| approximated | 0 |
+| encoded | 95 |
+| approximated | 1 |
 | residue | 0 |
 | **total** | 96 |
 
@@ -63,7 +63,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
 | rr:participatiewet/bijstand/amsterdam#onderwijstype | input | encoded | input -> a fact the scenario states | rs_onderwijstype |  |
 | rr:participatiewet/bijstand/amsterdam#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
-| rr:participatiewet/bijstand/amsterdam#ontvangt_studiefinanciering | input | encoded | input -> a fact the scenario states | rs_ontvangt_studiefinanciering |  |
+| rr:participatiewet/bijstand/amsterdam#ontvangt_studiefinanciering | input | approximated | input -> a fact the scenario states | rs_ontvangt_studiefinanciering | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_basisbedrag | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_basisbedrag |  |
 | rr:participatiewet/bijstand/amsterdam#participatiewet_bijstand_is_gerechtigd | input | encoded | input -> a fact the scenario states | rs_participatiewet_bijstand_is_gerechtigd |  |
 | rr:participatiewet/bijstand/amsterdam#partner_aantal_studerend_gezin | input | encoded | input -> a fact the scenario states | rs_partner_aantal_studerend_gezin |  |

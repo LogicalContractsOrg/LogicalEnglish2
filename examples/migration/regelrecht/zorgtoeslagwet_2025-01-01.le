@@ -223,44 +223,29 @@ the bsn is a text if
     and the partner bsn is the text.
 
 scenario Persoon_onder_18_heeft_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 1:
-    the calculation date is 2024-02-01.
+    the calculation date is 2025-02-01.
 
 scenario Persoon_boven_18_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 2:
-    the calculation date is 2024-02-01.
+    the calculation date is 2025-02-01.
 
 scenario Alleenstaande_met_laag_inkomen_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 3:
-    the calculation date is 2024-02-01.
-
-scenario Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 4:
-    the calculation date is 2024-02-01.
-
-scenario Alleenstaande_met_vermogen_boven_de_grens_heeft_geen_aanspraak_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 5:
-    the calculation date is 2024-02-01.
-
-scenario Persoon_onder_18_heeft_geen_recht_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 6:
     the calculation date is 2025-02-01.
 
-scenario Persoon_boven_18_heeft_recht_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 7:
+scenario Partner_die_geen_verzekerde_is_geeft_de_helft_van_de_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 4:
     the calculation date is 2025-02-01.
 
-scenario Alleenstaande_met_laag_inkomen_heeft_recht_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 8:
+scenario Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 5:
     the calculation date is 2025-02-01.
 
-scenario Partner_die_geen_verzekerde_is_geeft_de_helft_van_de_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 9:
+scenario Alleenstaande_met_vermogen_boven_de_grens_heeft_geen_aanspraak_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 6:
     the calculation date is 2025-02-01.
 
-scenario Persoon_met_studiefinanciering_heeft_recht_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 10:
+scenario Wie_in_de_maand_van_de_rekendatum_18_wordt__telt_pas_de_maand_erna_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 7:
     the calculation date is 2025-02-01.
 
-scenario Alleenstaande_met_vermogen_boven_de_grens_heeft_geen_aanspraak_op_zorgtoeslag_2 is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 11:
+scenario Wie_in_de_maand_voor_de_rekendatum_18_werd__telt_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 8:
     the calculation date is 2025-02-01.
 
-scenario Wie_in_de_maand_van_de_rekendatum_18_wordt__telt_pas_de_maand_erna_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 12:
-    the calculation date is 2025-02-01.
-
-scenario Wie_in_de_maand_voor_de_rekendatum_18_werd__telt_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 13:
-    the calculation date is 2025-02-01.
-
-scenario Over_de_jaargrens__wie_in_december_18_werd__telt_in_januari_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 14:
+scenario Over_de_jaargrens__wie_in_december_18_werd__telt_in_januari_mee is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 9:
     the calculation date is 2025-01-01.
 

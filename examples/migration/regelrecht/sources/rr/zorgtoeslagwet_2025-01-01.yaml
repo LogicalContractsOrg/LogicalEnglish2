@@ -258,7 +258,9 @@ rules:
   versions:
   - effective_from: 2025-01-01
     formula: is_verzekerde
-- dtype: Decimal
+- approximated: it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the
+    translation does not write
+  dtype: Decimal
   kind: derived
   name: hoogte_toeslag
   source: zorgtoeslagwet, article 2

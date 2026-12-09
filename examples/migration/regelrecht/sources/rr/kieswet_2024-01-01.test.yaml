@@ -48,6 +48,23 @@
     rr:kieswet#individuals.medebewoners_item: []
     rr:kieswet#individuals.stemrecht_uitsluitingen_item:
     - rr:kieswet#input.is_in_stemrecht_uitsluitingen: true
+    - rr:kieswet#input.is_in_stemrecht_uitsluitingen: true
+    rr:kieswet#input.bsn: 999993653
+    rr:kieswet#input.geboortedatum: 1990-01-01
+    rr:kieswet#input.land_verblijf: NLD
+    rr:kieswet#input.nationaliteit: NEDERLANDS
+    rr:kieswet#input.partner_geboortedatum:
+    rr:kieswet#input.verkiezingsdatum: 2025-10-29
+  name: Persoon met uitsluiting kiesrecht mag niet stemmen
+  output:
+    rr:kieswet#kieswet_voldoet_aan_voorwaarden: false
+  period:
+    start: 2025-03-15
+- input:
+    rr:kieswet#individuals.kinderen_gegevens_item: []
+    rr:kieswet#individuals.medebewoners_item: []
+    rr:kieswet#individuals.stemrecht_uitsluitingen_item:
+    - rr:kieswet#input.is_in_stemrecht_uitsluitingen: true
     rr:kieswet#input.bsn: 999993653
     rr:kieswet#input.geboortedatum: 1990-01-01
     rr:kieswet#input.land_verblijf: NLD

@@ -197,7 +197,9 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: !!str 25800
-- dtype: Judgment
+- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
+    which the translation does not write
+  dtype: Judgment
   kind: derived
   name: algemene_ouderdomswet_voldoet_aan_voorwaarden
   source: algemene_ouderdomswet, article 7
@@ -205,7 +207,9 @@ rules:
   - effective_from: 2024-01-01
     formula: ((wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
       and ((woonperiodes + verzekerde_jaren) > 0))
-- dtype: Judgment
+- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
+    which the translation does not write
+  dtype: Judgment
   kind: derived
   name: algemene_ouderdomswet_is_gerechtigd
   source: algemene_ouderdomswet, article 7
@@ -219,7 +223,9 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: '(if (wet_brp_heeft_partner == true): basisbedrag_gedeeld else: basisbedrag_alleenstaand)'
-- dtype: Decimal
+- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
+    which the translation does not write
+  dtype: Decimal
   kind: derived
   name: opbouwpercentage
   source: algemene_ouderdomswet, article 7
@@ -227,7 +233,9 @@ rules:
   - effective_from: 2024-01-01
     formula: (min((woonperiodes + verzekerde_jaren), jaren_voor_volledig_pensioen)
       / jaren_voor_volledig_pensioen)
-- dtype: Decimal
+- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
+    which the translation does not write
+  dtype: Decimal
   kind: derived
   name: pensioenbedrag
   source: algemene_ouderdomswet, article 7

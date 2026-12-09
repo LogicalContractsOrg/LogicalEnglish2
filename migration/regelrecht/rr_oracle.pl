@@ -167,8 +167,11 @@ corpus_law_file(Id0, Date, F) :-
 law_index_ready :- law_index_built, !.
 law_index_ready :-
     law_files(Fs),
-    forall(( member(F, Fs), read_file_to_string(F, Y, []), law_header(Y, Id, VF) ),
-           assertz(law_index(Id, VF, F))),
+    forall(( member(F, Fs), read_file_to_string(F, Y, []), law_header(Y, Id, VF0) ),
+           (   VF0 == "0000", rr_reader:law_valid_from(F, _{}, VF1), VF1 \== "1900-01-01"
+           ->  assertz(law_index(Id, VF1, F))          % (the version date in the file's name)
+           ;   assertz(law_index(Id, VF0, F))
+           )),
     assertz(law_index_built).
 
 %   $id and valid_from from the top-level lines of a law's YAML.
