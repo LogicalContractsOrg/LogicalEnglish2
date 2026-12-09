@@ -32,7 +32,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:warenwet/haccp#is_levensmiddelenbedrijf | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_levensmiddelenbedrijf |  |
 | rr:warenwet/haccp#heeft_haccp_verplichting | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_heeft_haccp_verplichting |  |
 | rr:warenwet/haccp#warenwet_haccp_is_geregistreerd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_warenwet_haccp_is_geregistreerd |  |
-| rr:warenwet/haccp#heeft_haccp_systeem | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_heeft_haccp_systeem |  |
+| rr:warenwet/haccp#heeft_haccp_systeem | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_heeft_haccp_systeem |  |
 | rr:warenwet/haccp#voldoet_aan_verplichting | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_verplichting |  |
 | rr:warenwet/haccp#type_haccp_systeem | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_haccp_systeem |  |
 | rr:warenwet/haccp#warenwet_haccp_toezichthouder | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_warenwet_haccp_toezichthouder |  |
@@ -53,3 +53,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Kledingwinkel___geen_levensmiddelenbedrijf | q_warenwet_haccp_voldoet_aan_voorwaarden | pass |  |
 | IT_bedrijf___geen_levensmiddelenbedrijf | q_warenwet_haccp_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 21 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 11 (11 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| not written: an output the twin does not compute, or a scenario with no expectation it can state | 1 |
+| taken: checked or pending | 11 |
+| not taken: a step the reader does not take | 9 |

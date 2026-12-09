@@ -153,3 +153,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_partner_box3_inkomen | pass |  |
 | Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_wet_inkomstenbelasting_partner_inkomen | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 17 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 17 (17 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 17 |

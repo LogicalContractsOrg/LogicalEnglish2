@@ -59,3 +59,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Art__9_leest_de_categorie_via_art__7_zonder_losse_parameter | q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage | pass |  |
 | Rechtstreeks_meegegeven_gedragscategorie_overschrijft_de_afleiding_via_art__7 | q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 15 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 12 (12 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 12 |
+| not taken: is absent (no expectation of no answer yet) | 3 |

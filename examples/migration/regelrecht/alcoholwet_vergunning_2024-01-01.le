@@ -14,12 +14,12 @@ the target language is: prolog.
 
 the templates are:
     the calculation date is *a date*; scenario element.
-    the rule heeft bemoeienis bedrijfsvoering holds; scenario element.
-    the case is ingeschreven svh register; scenario element.
-    the case is onder curatele; scenario element.
-    the case is van slecht levensgedrag; scenario element.
+    the heeft bemoeienis bedrijfsvoering is *a text*; scenario element.
+    the is ingeschreven svh register is *a text*; scenario element.
+    the is onder curatele is *a text*; scenario element.
+    the is van slecht levensgedrag is *a text*; scenario element.
     the leeftijd leidinggevende is *a number*; scenario element.
-    the rule schriftelijke verklaring bevestigd holds; scenario element.
+    the schriftelijke verklaring bevestigd is *a text*; scenario element.
     the type bedrijf is *a text*; scenario element.
     the vloeroppervlakte is *a number*; scenario element.
     the minimale leeftijd is *a number*.
@@ -86,15 +86,14 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
     and the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and it is not the case that the case is onder curatele
-    and it is not the case that
-        the type bedrijf is a text T
-        and the type horecabedrijf is a text K
-        and T = K
-    and it is not the case that
-        the type bedrijf is a text P
-        and the type slijtersbedrijf is a text Q
-        and P = Q.
+    and the is onder curatele is a text
+    and the text is equal to "no"
+    and the type bedrijf is a text T
+    and the type horecabedrijf is a text K
+    and it is not the case that T = K
+    and the type bedrijf is a text P
+    and the type slijtersbedrijf is a text Q
+    and it is not the case that P = Q.
 
 rule alcoholwet_vergunning_voldoet_aan_voorwaarden_2 with provenance "alcoholwet/vergunning, article 8":
 the rule alcoholwet vergunning voldoet aan voorwaarden holds if
@@ -103,11 +102,11 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
     and the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and it is not the case that the case is onder curatele
-    and it is not the case that
-        the type bedrijf is a text T
-        and the type horecabedrijf is a text K
-        and T = K
+    and the is onder curatele is a text
+    and the text is equal to "no"
+    and the type bedrijf is a text T
+    and the type horecabedrijf is a text K
+    and it is not the case that T = K
     and the vloeroppervlakte is a number P
     and the minimale vloeroppervlakte slijterij is a number Q
     and P >= Q.
@@ -119,14 +118,14 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
     and the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and it is not the case that the case is onder curatele
+    and the is onder curatele is a text
+    and the text is equal to "no"
     and the vloeroppervlakte is a number K
     and the minimale vloeroppervlakte horeca is a number P
     and K >= P
-    and it is not the case that
-        the type bedrijf is a text T
-        and the type slijtersbedrijf is a text Q
-        and T = Q.
+    and the type bedrijf is a text T
+    and the type slijtersbedrijf is a text Q
+    and it is not the case that T = Q.
 
 rule alcoholwet_vergunning_voldoet_aan_voorwaarden_4 with provenance "alcoholwet/vergunning, article 8":
 the rule alcoholwet vergunning voldoet aan voorwaarden holds if
@@ -135,7 +134,8 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
     and the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and it is not the case that the case is onder curatele
+    and the is onder curatele is a text
+    and the text is equal to "no"
     and the vloeroppervlakte is a number K
     and the minimale vloeroppervlakte horeca is a number P
     and K >= P
@@ -155,27 +155,34 @@ rule voldoet_aan_curatele_eis with provenance "Alcoholwet, article 8":
 the rule voldoet aan curatele eis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and it is not the case that the case is onder curatele.
+    and the is onder curatele is a text
+    and the text is equal to "no".
 
 rule voldoet_aan_levensgedrag_eis with provenance "Alcoholwet, article 8":
 the rule voldoet aan levensgedrag eis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and it is not the case that the case is van slecht levensgedrag.
+    and the is van slecht levensgedrag is a text
+    and the text is equal to "no".
 
 rule voldoet_aan_svh_eis_1 with provenance "Alcoholwet, article 8":
 the rule voldoet aan svh eis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the case is ingeschreven svh register.
+    and the is ingeschreven svh register is a text
+    and the text is equal to "yes".
 
 rule voldoet_aan_svh_eis_2 with provenance "Alcoholwet, article 8":
 the rule voldoet aan svh eis holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and it is not the case that the case is ingeschreven svh register
-    and it is not the case that the rule heeft bemoeienis bedrijfsvoering holds
-    and the rule schriftelijke verklaring bevestigd holds.
+    and it is not the case that
+        the is ingeschreven svh register is a text
+        and the text is equal to "yes"
+    and the heeft bemoeienis bedrijfsvoering is a second text
+    and the second text is equal to "no"
+    and the schriftelijke verklaring bevestigd is a third text
+    and the third text is equal to "yes".
 
 rule voldoet_aan_inrichtingseis_1 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
@@ -215,14 +222,12 @@ the rule voldoet aan inrichtingseis holds if
         the type bedrijf is a text M
         and the type slijtersbedrijf is a text K
         and M = K
-    and it is not the case that
-        the type bedrijf is a text P
-        and the type horecabedrijf is a text Q
-        and P = Q
-    and it is not the case that
-        the type bedrijf is a text R
-        and the type slijtersbedrijf is a text S
-        and R = S.
+    and the type bedrijf is a text P
+    and the type horecabedrijf is a text Q
+    and it is not the case that P = Q
+    and the type bedrijf is a text R
+    and the type slijtersbedrijf is a text S
+    and it is not the case that R = S.
 
 rule voldoet_aan_inrichtingseis_4 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
@@ -236,14 +241,12 @@ the rule voldoet aan inrichtingseis holds if
         the vloeroppervlakte is a number M
         and the minimale vloeroppervlakte slijterij is a number K
         and M >= K
-    and it is not the case that
-        the type bedrijf is a text P
-        and the type horecabedrijf is a text Q
-        and P = Q
-    and it is not the case that
-        the type bedrijf is a text R
-        and the type slijtersbedrijf is a text S
-        and R = S.
+    and the type bedrijf is a text P
+    and the type horecabedrijf is a text Q
+    and it is not the case that P = Q
+    and the type bedrijf is a text R
+    and the type slijtersbedrijf is a text S
+    and it is not the case that R = S.
 
 rule voldoet_aan_inrichtingseis_5 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
@@ -272,14 +275,12 @@ the rule voldoet aan inrichtingseis holds if
         the type bedrijf is a text T
         and the type slijtersbedrijf is a text K
         and T = K
-    and it is not the case that
-        the type bedrijf is a text P
-        and the type horecabedrijf is a text Q
-        and P = Q
-    and it is not the case that
-        the type bedrijf is a text R
-        and the type slijtersbedrijf is a text S
-        and R = S.
+    and the type bedrijf is a text P
+    and the type horecabedrijf is a text Q
+    and it is not the case that P = Q
+    and the type bedrijf is a text R
+    and the type slijtersbedrijf is a text S
+    and it is not the case that R = S.
 
 rule voldoet_aan_inrichtingseis_7 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
@@ -293,14 +294,12 @@ the rule voldoet aan inrichtingseis holds if
         the vloeroppervlakte is a number K
         and the minimale vloeroppervlakte slijterij is a number P
         and K >= P
-    and it is not the case that
-        the type bedrijf is a text T
-        and the type horecabedrijf is a text Q
-        and T = Q
-    and it is not the case that
-        the type bedrijf is a text R
-        and the type slijtersbedrijf is a text S
-        and R = S.
+    and the type bedrijf is a text T
+    and the type horecabedrijf is a text Q
+    and it is not the case that T = Q
+    and the type bedrijf is a text R
+    and the type slijtersbedrijf is a text S
+    and it is not the case that R = S.
 
 rule voldoet_aan_artikel_8 with provenance "Alcoholwet, article 8":
 the rule voldoet aan artikel 8 holds if
@@ -309,7 +308,8 @@ the rule voldoet aan artikel 8 holds if
     and the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and it is not the case that the case is onder curatele.
+    and the is onder curatele is a text
+    and the text is equal to "no".
 
 rule voldoet_aan_nationale_eisen with provenance "Alcoholwet, article 27":
 the rule voldoet aan nationale eisen holds if
@@ -324,7 +324,8 @@ the weigeringsgrond nationaal is a text if
         and the minimale leeftijd is a number M
         and N < M
         and the text is equal to "Leidinggevende heeft de leeftijd van 21 jaar niet bereikt (artikel 8 lid 1 onder a)"
-        otherwise the case is onder curatele
+        otherwise the is onder curatele is a second text
+        and the second text is equal to "yes"
         and the text is equal to "Leidinggevende staat onder curatele (artikel 8 lid 1 onder c)"
         otherwise the type bedrijf is a text T
         and the type horecabedrijf is a text K
@@ -344,32 +345,48 @@ the weigeringsgrond nationaal is a text if
 
 scenario Ingeschreven_in_het_Register_sociale_hygiëne__artikel_8_lid_3_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 1:
     the calculation date is 2024-06-01.
-    the case is ingeschreven svh register.
+    the heeft bemoeienis bedrijfsvoering is "absent".
+    the is ingeschreven svh register is "yes".
+    the is onder curatele is "no".
+    the is van slecht levensgedrag is "no".
     the leeftijd leidinggevende is 30.
+    the schriftelijke verklaring bevestigd is "absent".
     the type bedrijf is "horecabedrijf".
     the vloeroppervlakte is 50.
     q_voldoet_aan_svh_eis expects answers ["the rule voldoet aan svh eis holds"].
 
 scenario Niet_ingeschreven__maar_uitzondering_lid_4_van_toepassing is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 2:
     the calculation date is 2024-06-01.
+    the heeft bemoeienis bedrijfsvoering is "no".
+    the is ingeschreven svh register is "no".
+    the is onder curatele is "no".
+    the is van slecht levensgedrag is "no".
     the leeftijd leidinggevende is 30.
-    the rule schriftelijke verklaring bevestigd holds.
+    the schriftelijke verklaring bevestigd is "yes".
     the type bedrijf is "horecabedrijf".
     the vloeroppervlakte is 50.
     q_voldoet_aan_svh_eis expects answers ["the rule voldoet aan svh eis holds"].
 
 scenario Niet_ingeschreven_en_wel_bemoeienis_met_de_bedrijfsvoering__uitzondering_geldt_niet_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 3:
     the calculation date is 2024-06-01.
-    the rule heeft bemoeienis bedrijfsvoering holds.
+    the heeft bemoeienis bedrijfsvoering is "yes".
+    the is ingeschreven svh register is "no".
+    the is onder curatele is "no".
+    the is van slecht levensgedrag is "no".
     the leeftijd leidinggevende is 30.
-    the rule schriftelijke verklaring bevestigd holds.
+    the schriftelijke verklaring bevestigd is "yes".
     the type bedrijf is "horecabedrijf".
     the vloeroppervlakte is 50.
     q_voldoet_aan_svh_eis expects answers [].
 
 scenario Niet_ingeschreven__geen_schriftelijke_verklaring__uitzondering_geldt_niet_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 4:
     the calculation date is 2024-06-01.
+    the heeft bemoeienis bedrijfsvoering is "no".
+    the is ingeschreven svh register is "no".
+    the is onder curatele is "no".
+    the is van slecht levensgedrag is "no".
     the leeftijd leidinggevende is 30.
+    the schriftelijke verklaring bevestigd is "no".
     the type bedrijf is "horecabedrijf".
     the vloeroppervlakte is 50.
     q_voldoet_aan_svh_eis expects answers [].

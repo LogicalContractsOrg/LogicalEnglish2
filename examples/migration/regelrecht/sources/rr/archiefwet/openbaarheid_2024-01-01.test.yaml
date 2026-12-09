@@ -1,5 +1,7 @@
 - input:
     rr:archiefwet/openbaarheid#input.aanmaakdatum: 2000-01-01
+    rr:archiefwet/openbaarheid#input.minister_of_gs_besluit_anders: absent
+    rr:archiefwet/openbaarheid#input.ministerraad_besluit_staatsbelang: absent
     rr:archiefwet/openbaarheid#input.overbrengdatum: 2020-01-01
   name: Overgebracht document zonder beperking is openbaar
   output:
@@ -10,6 +12,8 @@
     rr:archiefwet/openbaarheid#input.aanmaakdatum: 2000-01-01
     rr:archiefwet/openbaarheid#input.beperking_termijn_jaren: 75
     rr:archiefwet/openbaarheid#input.beperking_type: PRIVACY
+    rr:archiefwet/openbaarheid#input.minister_of_gs_besluit_anders: absent
+    rr:archiefwet/openbaarheid#input.ministerraad_besluit_staatsbelang: absent
     rr:archiefwet/openbaarheid#input.overbrengdatum: 2020-01-01
   name: Document met privacybeperking wordt openbaar na 75 jaar
   output:
@@ -20,7 +24,8 @@
     rr:archiefwet/openbaarheid#input.aanmaakdatum: 2000-01-01
     rr:archiefwet/openbaarheid#input.beperking_termijn_jaren: 75
     rr:archiefwet/openbaarheid#input.beperking_type: STAATSBELANG
-    rr:archiefwet/openbaarheid#input.ministerraad_besluit_staatsbelang: false
+    rr:archiefwet/openbaarheid#input.minister_of_gs_besluit_anders: absent
+    rr:archiefwet/openbaarheid#input.ministerraad_besluit_staatsbelang: no
     rr:archiefwet/openbaarheid#input.overbrengdatum: 2020-01-01
   name: Document met staatsbelang beperking zonder ministerraadsbesluit wordt openbaar
     na 75 jaar
@@ -32,6 +37,8 @@
     rr:archiefwet/openbaarheid#input.aanmaakdatum: 2000-01-01
     rr:archiefwet/openbaarheid#input.beperking_termijn_jaren: 10
     rr:archiefwet/openbaarheid#input.beperking_type: ONEVENREDIGE_GEVOLGEN
+    rr:archiefwet/openbaarheid#input.minister_of_gs_besluit_anders: absent
+    rr:archiefwet/openbaarheid#input.ministerraad_besluit_staatsbelang: absent
     rr:archiefwet/openbaarheid#input.overbrengdatum: 2020-01-01
   name: Document met korte beperking wordt openbaar na termijn
   output:

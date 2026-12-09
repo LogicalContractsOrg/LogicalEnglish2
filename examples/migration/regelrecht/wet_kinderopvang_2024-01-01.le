@@ -28,7 +28,7 @@ the templates are:
     the adres woonplaats is *a text*; scenario element.
     the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number*; scenario element.
     the beleggingen is *a number*; scenario element.
-    the rule binnen aanloopperiode holds; scenario element.
+    the binnen aanloopperiode is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
     the eigen woning is *a number*; scenario element.
     the geboortedatum is *a date*; scenario element.
@@ -162,9 +162,8 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is geregistreerd
-    and it is not the case that
-        the aanvraag soort opvang is a text
-        and the text is equal to "OUDERPARTICIPATIECRECHE"
+    and the aanvraag soort opvang is a text
+    and the text is not equal to "OUDERPARTICIPATIECRECHE"
     and it is not the case that the partner bsn is a second text
     and the gewerkte uren is a number N
     and N > 0.
@@ -174,9 +173,8 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is geregistreerd
-    and it is not the case that
-        the aanvraag soort opvang is a text
-        and the text is equal to "OUDERPARTICIPATIECRECHE"
+    and the aanvraag soort opvang is a text
+    and the text is not equal to "OUDERPARTICIPATIECRECHE"
     and the gewerkte uren is a number N
     and the min hours partner is a number M
     and N >= M
@@ -188,9 +186,8 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is geregistreerd
-    and it is not the case that
-        the aanvraag soort opvang is a text
-        and the text is equal to "OUDERPARTICIPATIECRECHE"
+    and the aanvraag soort opvang is a text
+    and the text is not equal to "OUDERPARTICIPATIECRECHE"
     and the verwachte partner uren is a number N
     and the min hours per week is a number M
     and N >= M
@@ -202,8 +199,9 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is geregistreerd
-    and it is not the case that the rule binnen aanloopperiode holds
-    and it is not the case that the partner bsn is a text
+    and the binnen aanloopperiode is a text
+    and the text is not equal to "yes"
+    and it is not the case that the partner bsn is a second text
     and the gewerkte uren is a number N
     and N > 0.
 
@@ -212,7 +210,8 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is geregistreerd
-    and it is not the case that the rule binnen aanloopperiode holds
+    and the binnen aanloopperiode is a text
+    and the text is not equal to "yes"
     and the gewerkte uren is a number N
     and the min hours partner is a number M
     and N >= M
@@ -224,7 +223,8 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the case is geregistreerd
-    and it is not the case that the rule binnen aanloopperiode holds
+    and the binnen aanloopperiode is a text
+    and the text is not equal to "yes"
     and the verwachte partner uren is a number N
     and the min hours per week is a number M
     and N >= M

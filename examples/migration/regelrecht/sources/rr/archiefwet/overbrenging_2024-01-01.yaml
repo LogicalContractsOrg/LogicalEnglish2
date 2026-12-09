@@ -10,13 +10,13 @@ rules:
 - dtype: Date
   kind: input
   name: machtiging_datum
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: opschortingsmachtiging
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: veelvuldig_gebruik
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: voor_vernietiging
 - dtype: Decimal
@@ -50,10 +50,10 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Hoofdstuk2_Artikel12
   versions:
   - effective_from: 2024-01-01
-    formula: ((voor_vernietiging == false) and (whole_years(aanmaakdatum, period_start)
-      >= minimale_leeftijd_jaren) and ((not ((opschortingsmachtiging == true) and
-      (whole_years(machtiging_datum, period_start) < maximale_termijn_machtiging_jaren)))
-      or (not (veelvuldig_gebruik == true))))
+    formula: ((voor_vernietiging == "no") and (whole_years(aanmaakdatum, period_start)
+      >= minimale_leeftijd_jaren) and (((opschortingsmachtiging != "yes") or absent(machtiging_datum)
+      or (whole_years(machtiging_datum, period_start) >= maximale_termijn_machtiging_jaren))
+      or (veelvuldig_gebruik != "yes")))
 - dtype: Date
   kind: derived
   name: uiterste_overbrengdatum

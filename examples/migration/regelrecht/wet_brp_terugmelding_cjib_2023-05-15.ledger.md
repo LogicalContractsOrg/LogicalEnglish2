@@ -30,3 +30,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_brp/terugmelding/cjib#wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres |  |
 | rr:wet_brp/terugmelding/cjib#wet_brp_terugmelding_cjib_twijfel_reden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_brp_terugmelding_cjib_twijfel_reden |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 0 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|

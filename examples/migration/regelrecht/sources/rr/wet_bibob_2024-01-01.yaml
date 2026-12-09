@@ -7,16 +7,16 @@ rules:
 - dtype: Text
   kind: input
   name: advies_mate_van_gevaar
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: advies_uitgebracht
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: financieringsrisico
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: relatie_tot_strafbare_feiten
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: voorschriften_geadviseerd
 - dtype: Text
@@ -43,7 +43,7 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: '"mindere_mate"'
-- dtype: Judgment
+- dtype: Text
   kind: derived
   name: advies_uitgebracht
   source: Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article
@@ -51,7 +51,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf3_Artikel9
   versions:
   - effective_from: 2024-01-01
-    formula: advies_uitgebracht
+    formula: (advies_uitgebracht == "yes")
 - dtype: Text
   kind: derived
   name: mate_van_gevaar
@@ -60,7 +60,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
-    formula: '(if (advies_uitgebracht == true): advies_mate_van_gevaar)'
+    formula: '(if (advies_uitgebracht == "yes"): advies_mate_van_gevaar)'
 - dtype: Judgment
   kind: derived
   name: weigering_mogelijk
@@ -69,7 +69,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
-    formula: ((advies_uitgebracht == true) and (advies_mate_van_gevaar == mate_ernstig_gevaar))
+    formula: ((advies_uitgebracht == "yes") and (advies_mate_van_gevaar == mate_ernstig_gevaar))
 - dtype: Judgment
   kind: derived
   name: voorschriften_mogelijk
@@ -78,9 +78,9 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
-    formula: ((advies_uitgebracht == true) and ((advies_mate_van_gevaar == mate_mindere_mate)
+    formula: ((advies_uitgebracht == "yes") and ((advies_mate_van_gevaar == mate_mindere_mate)
       or ((advies_mate_van_gevaar == mate_ernstig_gevaar) and (voorschriften_geadviseerd
-      == true))))
+      == "yes"))))
 - dtype: Judgment
   kind: derived
   name: verlening_geadviseerd
@@ -89,8 +89,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
-    formula: ((advies_uitgebracht == false) or (advies_mate_van_gevaar == mate_geen_gevaar))
-- dtype: Judgment
+    formula: ((advies_uitgebracht == "no") or (advies_mate_van_gevaar == mate_geen_gevaar))
+- dtype: Text
   kind: derived
   name: financieringsrisico
   source: Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article
@@ -98,7 +98,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
-    formula: financieringsrisico
+    formula: (financieringsrisico == "yes")
 - dtype: Judgment
   kind: derived
   name: relatie_strafbare_feiten
@@ -107,4 +107,4 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
   - effective_from: 2024-01-01
-    formula: relatie_tot_strafbare_feiten
+    formula: (relatie_tot_strafbare_feiten == "yes")

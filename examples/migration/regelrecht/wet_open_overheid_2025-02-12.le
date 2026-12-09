@@ -15,21 +15,21 @@ the target language is: prolog.
 the templates are:
     the calculation date is *a date*; scenario element.
     the rule bedrijfsgegevens ernstig geschaad holds; scenario element.
-    the rule belang openbaarheid weegt zwaarder holds; scenario element.
+    the belang openbaarheid weegt zwaarder is *a text*; scenario element.
     the rule betreft emissies holds; scenario element.
-    the rule betrokkene heeft toestemming holds; scenario element.
+    the betrokkene heeft toestemming is *a text*; scenario element.
     the rule bevat bijzondere persoonsgegevens holds; scenario element.
     the rule bevat identificatienummers holds; scenario element.
     the rule bevat vertrouwelijke bedrijfsgegevens holds; scenario element.
     the rule heeft derde belanghebbende holds; scenario element.
     the informatie datum is *a date*; scenario element.
-    the case is milieu informatie; scenario element.
+    the is milieu informatie is *a text*; scenario element.
     the case is verdaagd; scenario element.
-    the rule milieu belang openbaarheid weegt op holds; scenario element.
+    the milieu belang openbaarheid weegt op is *a text*; scenario element.
     the rule onevenredige benadeling ander belang holds; scenario element.
     the opschorting dagen is *a number*; scenario element.
     the peildatum is *a date*; scenario element.
-    the rule persoonsgegevens kennelijk openbaar gemaakt holds; scenario element.
+    the persoonsgegevens kennelijk openbaar gemaakt is *a text*; scenario element.
     the rule raakt beveiliging personen holds; scenario element.
     the rule raakt concurrentiegevoelige gegevens holds; scenario element.
     the rule raakt economische belangen holds; scenario element.
@@ -41,7 +41,7 @@ the templates are:
     the rule raakt opsporing vervolging holds; scenario element.
     the rule raakt persoonlijke levenssfeer holds; scenario element.
     the rule raakt veiligheid staat holds; scenario element.
-    the rule verstrekking geen inbreuk levenssfeer holds; scenario element.
+    the verstrekking geen inbreuk levenssfeer is *a text*; scenario element.
     the verzoek ontvangst datum is *a date*; scenario element.
     the wet open overheid wet naam is *a number*.
     the wet open overheid bevoegd gezag is *a number*.
@@ -126,50 +126,69 @@ rule heeft_absolute_weigeringsgrond_1 with provenance "wet_open_overheid, articl
 the rule heeft absolute weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
-    and it is not the case that the case is milieu informatie
+    and it is not the case that
+        the is milieu informatie is a text
+        and the text is equal to "yes"
     and the rule raakt eenheid kroon holds.
 
 rule heeft_absolute_weigeringsgrond_2 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
-    and it is not the case that the case is milieu informatie
+    and it is not the case that
+        the is milieu informatie is a text
+        and the text is equal to "yes"
     and the rule raakt veiligheid staat holds.
 
 rule heeft_absolute_weigeringsgrond_3 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
-    and it is not the case that the case is milieu informatie
-    and the case is milieu informatie
+    and it is not the case that
+        the is milieu informatie is a text
+        and the text is equal to "yes"
+    and the is milieu informatie is a second text
+    and the second text is equal to "yes"
     and the rule bevat vertrouwelijke bedrijfsgegevens holds
     and the rule bedrijfsgegevens ernstig geschaad holds
-    and it is not the case that the rule milieu belang openbaarheid weegt op holds.
+    and the milieu belang openbaarheid weegt op is a third text
+    and the third text is not equal to "yes".
 
 rule heeft_absolute_weigeringsgrond_4 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
-    and it is not the case that the case is milieu informatie
-    and it is not the case that the case is milieu informatie
+    and it is not the case that
+        the is milieu informatie is a text
+        and the text is equal to "yes"
+    and it is not the case that
+        the is milieu informatie is a second text
+        and the second text is equal to "yes"
     and the rule bevat vertrouwelijke bedrijfsgegevens holds.
 
 rule heeft_absolute_weigeringsgrond_5 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
-    and it is not the case that the case is milieu informatie
+    and it is not the case that
+        the is milieu informatie is a text
+        and the text is equal to "yes"
     and the rule bevat bijzondere persoonsgegevens holds
-    and it is not the case that the rule betrokkene heeft toestemming holds
-    and it is not the case that the rule persoonsgegevens kennelijk openbaar gemaakt holds.
+    and the betrokkene heeft toestemming is a second text
+    and the second text is not equal to "yes"
+    and the persoonsgegevens kennelijk openbaar gemaakt is a third text
+    and the third text is not equal to "yes".
 
 rule heeft_absolute_weigeringsgrond_6 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
-    and it is not the case that the case is milieu informatie
+    and it is not the case that
+        the is milieu informatie is a text
+        and the text is equal to "yes"
     and the rule bevat identificatienummers holds
-    and it is not the case that the rule verstrekking geen inbreuk levenssfeer holds.
+    and the verstrekking geen inbreuk levenssfeer is a second text
+    and the second text is not equal to "yes".
 
 rule heeft_absolute_weigeringsgrond_7 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
@@ -190,17 +209,21 @@ the rule heeft absolute weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
     and it is not the case that the rule betreft emissies holds
-    and the case is milieu informatie
+    and the is milieu informatie is a text
+    and the text is equal to "yes"
     and the rule bevat vertrouwelijke bedrijfsgegevens holds
     and the rule bedrijfsgegevens ernstig geschaad holds
-    and it is not the case that the rule milieu belang openbaarheid weegt op holds.
+    and the milieu belang openbaarheid weegt op is a second text
+    and the second text is not equal to "yes".
 
 rule heeft_absolute_weigeringsgrond_10 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
     and it is not the case that the rule betreft emissies holds
-    and it is not the case that the case is milieu informatie
+    and it is not the case that
+        the is milieu informatie is a text
+        and the text is equal to "yes"
     and the rule bevat vertrouwelijke bedrijfsgegevens holds.
 
 rule heeft_absolute_weigeringsgrond_11 with provenance "wet_open_overheid, article 5.1":
@@ -209,8 +232,10 @@ the rule heeft absolute weigeringsgrond holds if
     and 2025-02-12 <= D
     and it is not the case that the rule betreft emissies holds
     and the rule bevat bijzondere persoonsgegevens holds
-    and it is not the case that the rule betrokkene heeft toestemming holds
-    and it is not the case that the rule persoonsgegevens kennelijk openbaar gemaakt holds.
+    and the betrokkene heeft toestemming is a text
+    and the text is not equal to "yes"
+    and the persoonsgegevens kennelijk openbaar gemaakt is a second text
+    and the second text is not equal to "yes".
 
 rule heeft_absolute_weigeringsgrond_12 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
@@ -218,16 +243,19 @@ the rule heeft absolute weigeringsgrond holds if
     and 2025-02-12 <= D
     and it is not the case that the rule betreft emissies holds
     and the rule bevat identificatienummers holds
-    and it is not the case that the rule verstrekking geen inbreuk levenssfeer holds.
+    and the verstrekking geen inbreuk levenssfeer is a text
+    and the text is not equal to "yes".
 
 rule heeft_relatieve_weigeringsgrond with provenance "wet_open_overheid, article 5.1":
 the rule heeft relatieve weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
     and it is not the case that
-        the case is milieu informatie
+        the is milieu informatie is a text
+        and the text is equal to "yes"
         and the rule betreft emissies holds
-    and it is not the case that the rule belang openbaarheid weegt zwaarder holds
+    and the belang openbaarheid weegt zwaarder is a second text
+    and the second text is not equal to "yes"
     and the rule raakt internationale betrekkingen holds
         or the rule raakt economische belangen holds
         or the rule raakt opsporing vervolging holds
@@ -242,7 +270,8 @@ rule heeft_lid5_weigeringsgrond with provenance "wet_open_overheid, article 5.1"
 the rule heeft lid5 weigeringsgrond holds if
     the calculation date is a date D
     and 2025-02-12 <= D
-    and it is not the case that the case is milieu informatie
+    and the is milieu informatie is a text
+    and the text is not equal to "yes"
     and the rule onevenredige benadeling ander belang holds.
 
 rule openbaarmaking_toegestaan with provenance "wet_open_overheid, article 5.1":
@@ -271,48 +300,77 @@ the rule verzwaarde motiveringsplicht holds if
 
 scenario Lid_5_blocks_disclosure_for_non_environmental_info_with_disproportionate_harm is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 1:
     the calculation date is 2025-03-01.
+    the belang openbaarheid weegt zwaarder is "no".
+    the betrokkene heeft toestemming is "no".
+    the is milieu informatie is "no".
+    the milieu belang openbaarheid weegt op is "no".
     the rule onevenredige benadeling ander belang holds.
+    the persoonsgegevens kennelijk openbaar gemaakt is "no".
+    the verstrekking geen inbreuk levenssfeer is "no".
     q_heeft_lid5_weigeringsgrond expects answers ["the rule heeft lid5 weigeringsgrond holds"].
     q_openbaarmaking_toegestaan expects answers [].
 
 scenario Lid_5_does_not_apply_to_environmental_information is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 2:
     the calculation date is 2025-03-01.
-    the case is milieu informatie.
+    the belang openbaarheid weegt zwaarder is "no".
+    the betrokkene heeft toestemming is "no".
+    the is milieu informatie is "yes".
+    the milieu belang openbaarheid weegt op is "no".
     the rule onevenredige benadeling ander belang holds.
+    the persoonsgegevens kennelijk openbaar gemaakt is "no".
+    the verstrekking geen inbreuk levenssfeer is "no".
     q_heeft_lid5_weigeringsgrond expects answers [].
     q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
 
 scenario Lid_6_blocks_milieu_informatie_with_confidential_business_data_seriously_harmed is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 3:
     the calculation date is 2025-03-01.
     the rule bedrijfsgegevens ernstig geschaad holds.
+    the belang openbaarheid weegt zwaarder is "no".
+    the betrokkene heeft toestemming is "no".
     the rule bevat vertrouwelijke bedrijfsgegevens holds.
-    the case is milieu informatie.
+    the is milieu informatie is "yes".
+    the milieu belang openbaarheid weegt op is "no".
+    the persoonsgegevens kennelijk openbaar gemaakt is "no".
+    the verstrekking geen inbreuk levenssfeer is "no".
     q_heeft_absolute_weigeringsgrond expects answers ["the rule heeft absolute weigeringsgrond holds"].
     q_openbaarmaking_toegestaan expects answers [].
 
 scenario Lid_6_allows_milieu_informatie_when_public_interest_outweighs_business_harm is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 4:
     the calculation date is 2025-03-01.
     the rule bedrijfsgegevens ernstig geschaad holds.
+    the belang openbaarheid weegt zwaarder is "no".
+    the betrokkene heeft toestemming is "no".
     the rule bevat vertrouwelijke bedrijfsgegevens holds.
-    the case is milieu informatie.
-    the rule milieu belang openbaarheid weegt op holds.
+    the is milieu informatie is "yes".
+    the milieu belang openbaarheid weegt op is "yes".
+    the persoonsgegevens kennelijk openbaar gemaakt is "no".
+    the verstrekking geen inbreuk levenssfeer is "no".
     q_heeft_absolute_weigeringsgrond expects answers [].
     q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
 
 scenario Milieu_informatie_with_business_data_not_seriously_harmed_is_disclosed is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 5:
     the calculation date is 2025-03-01.
+    the belang openbaarheid weegt zwaarder is "no".
+    the betrokkene heeft toestemming is "no".
     the rule bevat vertrouwelijke bedrijfsgegevens holds.
-    the case is milieu informatie.
+    the is milieu informatie is "yes".
+    the milieu belang openbaarheid weegt op is "no".
+    the persoonsgegevens kennelijk openbaar gemaakt is "no".
+    the verstrekking geen inbreuk levenssfeer is "no".
     q_heeft_absolute_weigeringsgrond expects answers [].
     q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
 
 scenario Lid_7___emissies_override_all_refusal_grounds is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 6:
     the calculation date is 2025-03-01.
     the rule bedrijfsgegevens ernstig geschaad holds.
+    the belang openbaarheid weegt zwaarder is "no".
     the rule betreft emissies holds.
+    the betrokkene heeft toestemming is "no".
     the rule bevat vertrouwelijke bedrijfsgegevens holds.
-    the case is milieu informatie.
+    the is milieu informatie is "yes".
+    the milieu belang openbaarheid weegt op is "no".
     the rule onevenredige benadeling ander belang holds.
+    the persoonsgegevens kennelijk openbaar gemaakt is "no".
     the rule raakt beveiliging personen holds.
     the rule raakt concurrentiegevoelige gegevens holds.
     the rule raakt economische belangen holds.
@@ -324,6 +382,7 @@ scenario Lid_7___emissies_override_all_refusal_grounds is, as stated in "sources
     the rule raakt opsporing vervolging holds.
     the rule raakt persoonlijke levenssfeer holds.
     the rule raakt veiligheid staat holds.
+    the verstrekking geen inbreuk levenssfeer is "no".
     q_heeft_absolute_weigeringsgrond expects answers [].
     q_heeft_relatieve_weigeringsgrond expects answers [].
     q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].

@@ -99,3 +99,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig | q_participatiewet_aio_voldoet_aan_voorwaarden | pass |  |
 | Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig | q_sociaal_minimum | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 5 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 3 (3 pass, 0 fail) and keeps 2 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 5 |

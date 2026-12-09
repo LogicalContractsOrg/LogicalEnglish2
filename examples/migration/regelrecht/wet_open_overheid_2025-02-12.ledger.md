@@ -90,3 +90,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Art_5_3___exactly_5_years_old_does_NOT_trigger_enhanced_motivation | q_verzwaarde_motiveringsplicht | pass |  |
 | Art_5_3___over_5_years_old_triggers_enhanced_motivation | q_verzwaarde_motiveringsplicht | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 16 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 16 (16 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 16 |

@@ -44,3 +44,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_ouder_is_dan_tien_jaar | q_moet_overgebracht_worden | pass |  |
 | Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_geen_verleningsdatum_heeft | q_moet_overgebracht_worden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 24 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 6 |
+| not taken: a When on another law | 7 |
+| not taken: a step the reader does not take | 11 |

@@ -59,3 +59,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Mentor_met_mix_van_actief_en_beeindigd_mentorschap | q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden | pass |  |
 | Mentorschap_met_einddatum_in_de_toekomst_is_nog_actief | q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 12 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 4 (4 pass, 0 fail) and keeps 4 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 8 |
+| not taken: a step the reader does not take | 4 |

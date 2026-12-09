@@ -7,7 +7,7 @@ rules:
 - dtype: Decimal
   kind: input
   name: aantal_onbestelbaar
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: onbestelbaar_retour
 - dtype: Decimal
@@ -41,7 +41,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0033715/2023-05-15#Hoofdstuk2_Paragraaf2.5_Artikel2.34
   versions:
   - effective_from: 2023-05-15
-    formula: (onbestelbaar_retour == true)
+    formula: (onbestelbaar_retour == "yes")
 - dtype: Text
   kind: derived
   name: wet_brp_terugmelding_cjib_twijfel_reden
@@ -50,4 +50,4 @@ rules:
   versions:
   - effective_from: 2023-05-15
     formula: '(if (aantal_onbestelbaar >= obr_drempel_herhaald): twijfel_obr_herhaald
-      elif (onbestelbaar_retour == true): twijfel_obr_enkel)'
+      elif (onbestelbaar_retour == "yes"): twijfel_obr_enkel)'

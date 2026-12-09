@@ -14,7 +14,7 @@ the target language is: prolog.
 
 the templates are:
     the calculation date is *a date*; scenario element.
-    the rule heeft pensioengerechtigde leeftijd bereikt holds; scenario element.
+    the heeft pensioengerechtigde leeftijd bereikt is *a text*; scenario element.
     the case is alleenstaande; scenario element.
     the case is gehuwd; scenario element.
     the leeftijd is *a number*; scenario element.
@@ -92,7 +92,8 @@ the rule voldoet aan voorwaarden artikel 21 holds if
     and 2022-04-01 <= D
     and the leeftijd is a number N
     and N >= 21
-    and it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
+    and the heeft pensioengerechtigde leeftijd bereikt is a text
+    and the text is equal to "no".
 
 rule normbedrag_artikel_21 with provenance "participatiewet, article 21":
 the normbedrag artikel 21 is a number if
@@ -174,6 +175,7 @@ scenario Een_alleenstaande_van_21_of_ouder_met_drie_medebewoners is, as stated i
     medebewoners_item_2 is in medebewoners.
     medebewoners_item_3 is a medebewoners_item.
     medebewoners_item_3 is in medebewoners.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     the leeftijd is 35.
     q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 3"].
     q_is_kostendelersnorm_van_toepassing expects answers ["the case is kostendelersnorm van toepassing"].
@@ -185,6 +187,7 @@ scenario Een_belanghebbende_jonger_dan_21_valt_buiten_dit_artikel is, as stated 
     medebewoners_item_1 is in medebewoners.
     medebewoners_item_2 is a medebewoners_item.
     medebewoners_item_2 is in medebewoners.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     the leeftijd is 19.
     q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 2"].
     q_is_kostendelersnorm_van_toepassing expects answers [].
@@ -193,6 +196,7 @@ scenario Een_echtgenoot_van_21_of_ouder_telt_mee_in_A is, as stated in "sources/
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     the case is gehuwd.
     the leeftijd is 35.
     the leeftijd echtgenoot is 33.
@@ -202,6 +206,7 @@ scenario Een_echtgenoot_jonger_dan_21_telt_niet_mee_in_A is, as stated in "sourc
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     the case is gehuwd.
     the leeftijd is 35.
     the leeftijd echtgenoot is 19.
@@ -211,6 +216,7 @@ scenario Bij_een_echtgenoot_van_18__19_of_20_jaar_geldt_lid_3__niet_lid_1 is, as
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     the case is gehuwd.
     the leeftijd is 35.
     the leeftijd echtgenoot is 19.
@@ -218,6 +224,7 @@ scenario Bij_een_echtgenoot_van_18__19_of_20_jaar_geldt_lid_3__niet_lid_1 is, as
 
 scenario Zonder_medebewoners_is_de_kostendelersnorm_niet_van_toepassing is, as stated in "sources/rr/participatiewet.test.yaml" at case 6:
     the calculation date is 2025-01-01.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     the leeftijd is 35.
     q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 0"].
     q_is_kostendelersnorm_van_toepassing expects answers [].
@@ -228,6 +235,7 @@ scenario Medebewoners_onder_de_21_tellen_gewoon_mee is, as stated in "sources/rr
     medebewoners_item_1 is in medebewoners.
     medebewoners_item_2 is a medebewoners_item.
     medebewoners_item_2 is in medebewoners.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     the leeftijd is 35.
     q_is_kostendelersnorm_van_toepassing expects answers ["the case is kostendelersnorm van toepassing"].
     q_rekengetal_a expects answers ["the rekengetal_a is 3"].

@@ -4,7 +4,7 @@ module:
     the laws it reads are twins of their own, which it includes.
   title: Participatiewet
 rules:
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: heeft_pensioengerechtigde_leeftijd_bereikt
 - dtype: Judgment
@@ -75,7 +75,7 @@ rules:
   versions:
   - effective_from: 2022-04-01
     formula: ((leeftijd >= 21) and (heeft_pensioengerechtigde_leeftijd_bereikt ==
-      false))
+      "no"))
 - dtype: Decimal
   kind: derived
   name: normbedrag_artikel_21

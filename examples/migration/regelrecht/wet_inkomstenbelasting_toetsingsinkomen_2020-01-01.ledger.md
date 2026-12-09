@@ -78,3 +78,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_toetsingsinkomen_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_toetsingsinkomen_inkomen |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 17 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| not taken: a When on another law | 17 |

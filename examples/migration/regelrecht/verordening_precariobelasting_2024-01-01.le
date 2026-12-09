@@ -18,8 +18,8 @@ the knowledge base rr_verordening_precariobelasting includes these resources:
 the templates are:
     the calculation date is *a date*; scenario element.
     the rule heeft actieve vergunning holds; scenario element.
-    the rule heeft terras holds; scenario element.
-    the case is openbare weg; scenario element.
+    the heeft terras is *a text*; scenario element.
+    the is openbare weg is *a text*; scenario element.
     the organisatie gegevens aantal werknemers is *a number*; scenario element.
     the organisatie gegevens datum aanvang is *a date*; scenario element.
     the organisatie gegevens rechtsvorm is *a text*; scenario element.
@@ -62,8 +62,10 @@ rule verordening_precariobelasting_voldoet_aan_voorwaarden with provenance "vero
 the rule verordening precariobelasting voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the rule heeft terras holds
-    and the case is openbare weg
+    and the heeft terras is a text
+    and the text is equal to "yes"
+    and the is openbare weg is a second text
+    and the second text is equal to "yes"
     and the rule heeft actieve vergunning holds.
 
 rule is_belastingplichtig with provenance "Verordening precariobelasting Rotterdam 2024, article 2":
@@ -98,8 +100,8 @@ the belasting per jaar is a number N if
 scenario Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ is, as stated in "sources/rr/verordening_precariobelasting.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the rule heeft actieve vergunning holds.
-    the rule heeft terras holds.
-    the case is openbare weg.
+    the heeft terras is "yes".
+    the is openbare weg is "yes".
     the organisatie gegevens aantal werknemers is 0.
     the organisatie gegevens rechtsvorm is "VOF".
     the organisatie gegevens status is "Actief".
@@ -114,8 +116,8 @@ scenario Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ is, as st
 scenario Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_ is, as stated in "sources/rr/verordening_precariobelasting.test.yaml" at case 2:
     the calculation date is 2024-06-01.
     the rule heeft actieve vergunning holds.
-    the rule heeft terras holds.
-    the case is openbare weg.
+    the heeft terras is "yes".
+    the is openbare weg is "yes".
     the organisatie gegevens aantal werknemers is 0.
     the organisatie gegevens rechtsvorm is "VOF".
     the organisatie gegevens status is "Actief".
@@ -129,8 +131,8 @@ scenario Belastingplichtig___terras_precies_50_m___op_vrijstellingsdrempel_ is, 
 scenario Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_ is, as stated in "sources/rr/verordening_precariobelasting.test.yaml" at case 3:
     the calculation date is 2024-06-01.
     the rule heeft actieve vergunning holds.
-    the rule heeft terras holds.
-    the case is openbare weg.
+    the heeft terras is "yes".
+    the is openbare weg is "yes".
     the organisatie gegevens aantal werknemers is 0.
     the organisatie gegevens rechtsvorm is "VOF".
     the organisatie gegevens status is "Actief".
@@ -144,7 +146,8 @@ scenario Belastingplichtig___klein_terras_20_m___onder_vrijstellingsdrempel_ is,
 scenario Niet_belastingplichtig___geen_terras is, as stated in "sources/rr/verordening_precariobelasting.test.yaml" at case 4:
     the calculation date is 2024-06-01.
     the rule heeft actieve vergunning holds.
-    the case is openbare weg.
+    the heeft terras is "no".
+    the is openbare weg is "yes".
     the organisatie gegevens aantal werknemers is 0.
     the organisatie gegevens rechtsvorm is "VOF".
     the organisatie gegevens status is "Actief".
@@ -154,8 +157,8 @@ scenario Niet_belastingplichtig___geen_terras is, as stated in "sources/rr/veror
 
 scenario Niet_belastingplichtig___geen_actieve_terrasvergunning is, as stated in "sources/rr/verordening_precariobelasting.test.yaml" at case 5:
     the calculation date is 2024-06-01.
-    the rule heeft terras holds.
-    the case is openbare weg.
+    the heeft terras is "yes".
+    the is openbare weg is "yes".
     the organisatie gegevens aantal werknemers is 0.
     the organisatie gegevens rechtsvorm is "VOF".
     the organisatie gegevens status is "Actief".
@@ -166,7 +169,8 @@ scenario Niet_belastingplichtig___geen_actieve_terrasvergunning is, as stated in
 scenario Niet_belastingplichtig___locatie_niet_op_openbare_weg is, as stated in "sources/rr/verordening_precariobelasting.test.yaml" at case 6:
     the calculation date is 2024-06-01.
     the rule heeft actieve vergunning holds.
-    the rule heeft terras holds.
+    the heeft terras is "yes".
+    the is openbare weg is "no".
     the organisatie gegevens aantal werknemers is 0.
     the organisatie gegevens rechtsvorm is "VOF".
     the organisatie gegevens status is "Actief".

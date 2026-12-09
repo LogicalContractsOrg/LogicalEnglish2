@@ -54,7 +54,7 @@ the templates are:
     the partner spaargeld is *a number*; scenario element.
     the partner uitkeringen en pensioenen is *a number*; scenario element.
     the partner vervreemdingsvoordelen is *a number*; scenario element.
-    the rule partner verzekerd holds; scenario element.
+    the partner verzekerd is *a text*; scenario element.
     the partner winst uit onderneming is *a number*; scenario element.
     the partnerschap type is *a text*; scenario element.
     the persoonsgebonden aftrek is *a number*; scenario element.
@@ -136,7 +136,8 @@ rule algemene_nabestaandenwet_voldoet_aan_voorwaarden_1 with provenance "algemen
 the rule algemene nabestaandenwet voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2026-01-01 <= D
-    and the rule partner verzekerd holds
+    and the partner verzekerd is a text
+    and the text is equal to "yes"
     and the overlijdensdatum partner is a second date
     and the wet brp leeftijd is a number N
     and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
@@ -147,7 +148,8 @@ rule algemene_nabestaandenwet_voldoet_aan_voorwaarden_2 with provenance "algemen
 the rule algemene nabestaandenwet voldoet aan voorwaarden holds if
     the calculation date is a date D
     and 2026-01-01 <= D
-    and the rule partner verzekerd holds
+    and the partner verzekerd is a text
+    and the text is equal to "yes"
     and the overlijdensdatum partner is a second date
     and the wet brp leeftijd is a number N
     and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
@@ -221,7 +223,7 @@ scenario Nabestaande_met_kind_onder_18_jaar_zonder_inkomen is, as stated in "sou
     the partner spaargeld is 0.
     the partner uitkeringen en pensioenen is 0.
     the partner vervreemdingsvoordelen is 0.
-    the rule partner verzekerd holds.
+    the partner verzekerd is "yes".
     the partner winst uit onderneming is 0.
     the persoonsgebonden aftrek is 0.
     the reguliere voordelen is 0.
@@ -266,7 +268,7 @@ scenario Nabestaande_met_arbeidsongeschiktheid_45__of_meer is, as stated in "sou
     the partner spaargeld is 0.
     the partner uitkeringen en pensioenen is 0.
     the partner vervreemdingsvoordelen is 0.
-    the rule partner verzekerd holds.
+    the partner verzekerd is "yes".
     the partner winst uit onderneming is 0.
     the persoonsgebonden aftrek is 0.
     the reguliere voordelen is 0.
@@ -311,7 +313,7 @@ scenario Nabestaande_met_inkomen_boven_vrijlating is, as stated in "sources/rr/a
     the partner spaargeld is 0.
     the partner uitkeringen en pensioenen is 0.
     the partner vervreemdingsvoordelen is 0.
-    the rule partner verzekerd holds.
+    the partner verzekerd is "yes".
     the partner winst uit onderneming is 0.
     the persoonsgebonden aftrek is 0.
     the reguliere voordelen is 0.
@@ -354,7 +356,7 @@ scenario Nabestaande_zonder_kinderen_en_zonder_arbeidsongeschiktheid is, as stat
     the partner spaargeld is 0.
     the partner uitkeringen en pensioenen is 0.
     the partner vervreemdingsvoordelen is 0.
-    the rule partner verzekerd holds.
+    the partner verzekerd is "yes".
     the partner winst uit onderneming is 0.
     the persoonsgebonden aftrek is 0.
     the reguliere voordelen is 0.
@@ -393,6 +395,7 @@ scenario Nabestaande_van_niet_verzekerde_partner is, as stated in "sources/rr/al
     the partner spaargeld is 0.
     the partner uitkeringen en pensioenen is 0.
     the partner vervreemdingsvoordelen is 0.
+    the partner verzekerd is "no".
     the partner winst uit onderneming is 0.
     the persoonsgebonden aftrek is 0.
     the reguliere voordelen is 0.
@@ -431,7 +434,7 @@ scenario Nabestaande_die_AOW_leeftijd_heeft_bereikt is, as stated in "sources/rr
     the partner spaargeld is 0.
     the partner uitkeringen en pensioenen is 0.
     the partner vervreemdingsvoordelen is 0.
-    the rule partner verzekerd holds.
+    the partner verzekerd is "yes".
     the partner winst uit onderneming is 0.
     the persoonsgebonden aftrek is 0.
     the reguliere voordelen is 0.

@@ -98,3 +98,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Deeltijd_werkloosheid__minimaal_5_uur_minder_ | q_heeft_recht_op_ww | pass |  |
 | Deeltijd_werkloosheid__minimaal_5_uur_minder_ | q_ww_duur_maanden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 11 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 11 (11 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 11 |

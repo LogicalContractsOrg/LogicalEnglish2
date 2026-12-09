@@ -59,20 +59,18 @@ the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
     the calculation date is a date D
     and 2023-05-15 <= D
     and the toeslag adres is a text
-    and it is not the case that
-        the adres postcode is a text T
-        and the toeslag adres postcode is a text N
-        and T = N.
+    and the adres postcode is a text T
+    and the toeslag adres postcode is a text N
+    and it is not the case that T = N.
 
 rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_3 with provenance "Wet basisregistratie personen, article 2.34":
 the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
     the calculation date is a date D
     and 2023-05-15 <= D
     and the toeslag adres is a text
-    and it is not the case that
-        the adres huisnummer is a text T
-        and the toeslag adres huisnummer is a text N
-        and T = N.
+    and the adres huisnummer is a text T
+    and the toeslag adres huisnummer is a text N
+    and it is not the case that T = N.
 
 rule wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres_4 with provenance "Wet basisregistratie personen, article 2.34":
 the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds if
@@ -90,16 +88,14 @@ the wet brp terugmelding toeslagen twijfel reden is a text if
     and the wet brp terugmelding toeslagen twijfel adres afwijking is the text
         and it is not the case that the toeslag adres is a second text
         otherwise the toeslag adres is a third text
-        and it is not the case that
-            the adres postcode is a text T
-            and the toeslag adres postcode is a text N
-            and T = N
+        and the adres postcode is a text T
+        and the toeslag adres postcode is a text N
+        and it is not the case that T = N
         and the wet brp terugmelding toeslagen twijfel adres afwijking is the text
         otherwise the toeslag adres is a third text
-        and it is not the case that
-            the adres huisnummer is a text M
-            and the toeslag adres huisnummer is a text K
-            and M = K
+        and the adres huisnummer is a text M
+        and the toeslag adres huisnummer is a text K
+        and it is not the case that M = K
         and the wet brp terugmelding toeslagen twijfel adres afwijking is the text
         otherwise the toeslagen onderzoek is a text P
         and it is not the case that

@@ -88,3 +88,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|
 | Persoon_zonder_inkomen_is_toch_bijdrageplichtig__art__41_onvoorwaardelijk_ | q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 12 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 1 (1 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 1 |
+| not taken: a step the reader does not take | 11 |

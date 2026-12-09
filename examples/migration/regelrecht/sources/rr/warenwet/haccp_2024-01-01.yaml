@@ -7,10 +7,10 @@ rules:
 - dtype: Judgment
   kind: input
   name: bereidt_of_serveert_voedsel
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: heeft_haccp_systeem
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: is_geregistreerd_nvwa
 - dtype: Text
@@ -69,15 +69,15 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel2
   versions:
   - effective_from: 2024-01-01
-    formula: is_geregistreerd_nvwa
-- dtype: Judgment
+    formula: (is_geregistreerd_nvwa == "yes")
+- dtype: Text
   kind: derived
   name: heeft_haccp_systeem
   source: Warenwetbesluit hygiëne van levensmiddelen, article 3
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel3
   versions:
   - effective_from: 2024-01-01
-    formula: heeft_haccp_systeem
+    formula: (heeft_haccp_systeem == "yes")
 - dtype: Judgment
   kind: derived
   name: voldoet_aan_verplichting
@@ -85,7 +85,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel3
   versions:
   - effective_from: 2024-01-01
-    formula: ((is_geregistreerd_nvwa == true) and (heeft_haccp_systeem == true))
+    formula: ((is_geregistreerd_nvwa == "yes") and (heeft_haccp_systeem == "yes"))
 - dtype: Text
   kind: derived
   name: type_haccp_systeem

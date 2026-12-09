@@ -61,3 +61,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Grootverbruiker_zonder_woonfunctie_boven_de_elektriciteitsdrempel_heeft_energiebesparings__en_informatieplicht | q_omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden | pass |  |
 | Woonfunctie_op_het_BAG_adres_is_uitgezonderd_van_de_energiebesparingsplicht | q_omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 5 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 5 (5 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 5 |

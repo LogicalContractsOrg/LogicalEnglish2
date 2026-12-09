@@ -17,8 +17,8 @@ the templates are:
     the aanmaakdatum is *a date*; scenario element.
     the beperking termijn jaren is *a number*; scenario element.
     the beperking type is *a text*; scenario element.
-    the rule minister of gs besluit anders holds; scenario element.
-    the rule ministerraad besluit staatsbelang holds; scenario element.
+    the minister of gs besluit anders is *a text*; scenario element.
+    the ministerraad besluit staatsbelang is *a text*; scenario element.
     the overbrengdatum is *a date*; scenario element.
     the beperking onevenredige gevolgen is *a text*.
     the beperking privacy is *a text*.
@@ -76,11 +76,11 @@ the case is openbaar if
     and the third date is a number N months after the second date
     and the maximale beperking jaren is a number M
     and N // 12 >= M
-    and it is not the case that the rule minister of gs besluit anders holds
-    and it is not the case that
-        the beperking type is a text T
-        and the beperking staatsbelang is a text K
-        and T = K.
+    and the minister of gs besluit anders is a text
+    and the text is not equal to "yes"
+    and the beperking type is a text T
+    and the beperking staatsbelang is a text K
+    and it is not the case that T = K.
 
 rule is_openbaar_3 with provenance "Archiefwet 1995, article 15":
 the case is openbaar if
@@ -91,11 +91,13 @@ the case is openbaar if
     and the third date is a number N months after the second date
     and the maximale beperking jaren is a number M
     and N // 12 >= M
-    and it is not the case that the rule minister of gs besluit anders holds
+    and the minister of gs besluit anders is a text
+    and the text is not equal to "yes"
     and the beperking type is a text T
     and the beperking staatsbelang is a text K
     and T = K
-    and it is not the case that the rule ministerraad besluit staatsbelang holds.
+    and the ministerraad besluit staatsbelang is a fourth text
+    and the fourth text is equal to "no".
 
 rule is_openbaar_4 with provenance "Archiefwet 1995, article 15":
 the case is openbaar if
@@ -142,6 +144,8 @@ the openbaar vanaf datum is a date if
 scenario Overgebracht_document_zonder_beperking_is_openbaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
+    the minister of gs besluit anders is "absent".
+    the ministerraad besluit staatsbelang is "absent".
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
@@ -150,6 +154,8 @@ scenario Document_met_privacybeperking_wordt_openbaar_na_75_jaar is, as stated i
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 75.
     the beperking type is "PRIVACY".
+    the minister of gs besluit anders is "absent".
+    the ministerraad besluit staatsbelang is "absent".
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
@@ -158,6 +164,8 @@ scenario Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_o
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 75.
     the beperking type is "STAATSBELANG".
+    the minister of gs besluit anders is "absent".
+    the ministerraad besluit staatsbelang is "no".
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
@@ -166,6 +174,8 @@ scenario Document_met_korte_beperking_wordt_openbaar_na_termijn is, as stated in
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 10.
     the beperking type is "ONEVENREDIGE_GEVOLGEN".
+    the minister of gs besluit anders is "absent".
+    the ministerraad besluit staatsbelang is "absent".
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 

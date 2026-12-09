@@ -4,22 +4,22 @@ module:
     the laws it reads are twins of their own, which it includes.
   title: Alcoholwet vergunningseisen nationaal
 rules:
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: heeft_bemoeienis_bedrijfsvoering
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: is_ingeschreven_svh_register
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: is_onder_curatele
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: is_van_slecht_levensgedrag
 - dtype: Decimal
   kind: input
   name: leeftijd_leidinggevende
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: schriftelijke_verklaring_bevestigd
 - dtype: Text
@@ -76,9 +76,8 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: ((leeftijd_leidinggevende >= minimale_leeftijd) and (is_onder_curatele
-      == false) and ((not (type_bedrijf == type_horecabedrijf)) or (vloeroppervlakte
-      >= minimale_vloeroppervlakte_horeca)) and ((not (type_bedrijf == type_slijtersbedrijf))
-      or (vloeroppervlakte >= minimale_vloeroppervlakte_slijterij)))
+      == "no") and ((type_bedrijf != type_horecabedrijf) or (vloeroppervlakte >= minimale_vloeroppervlakte_horeca))
+      and ((type_bedrijf != type_slijtersbedrijf) or (vloeroppervlakte >= minimale_vloeroppervlakte_slijterij)))
 - dtype: Judgment
   kind: derived
   name: voldoet_aan_leeftijdseis
@@ -94,7 +93,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8
   versions:
   - effective_from: 2024-01-01
-    formula: (is_onder_curatele == false)
+    formula: (is_onder_curatele == "no")
 - dtype: Judgment
   kind: derived
   name: voldoet_aan_levensgedrag_eis
@@ -102,7 +101,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8
   versions:
   - effective_from: 2024-01-01
-    formula: '(if (is_van_slecht_levensgedrag == false): true else: false)'
+    formula: '(if (is_van_slecht_levensgedrag == "no"): true else: false)'
 - dtype: Judgment
   kind: derived
   name: voldoet_aan_svh_eis
@@ -110,8 +109,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8
   versions:
   - effective_from: 2024-01-01
-    formula: '(if (is_ingeschreven_svh_register == true): true elif ((heeft_bemoeienis_bedrijfsvoering
-      == false) and (schriftelijke_verklaring_bevestigd == true)): true else: false)'
+    formula: '(if (is_ingeschreven_svh_register == "yes"): true elif ((heeft_bemoeienis_bedrijfsvoering
+      == "no") and (schriftelijke_verklaring_bevestigd == "yes")): true else: false)'
 - dtype: Judgment
   kind: derived
   name: voldoet_aan_inrichtingseis
@@ -121,8 +120,8 @@ rules:
   - effective_from: 2024-01-01
     formula: '(if ((type_bedrijf == type_horecabedrijf) and (vloeroppervlakte >= minimale_vloeroppervlakte_horeca)):
       true elif ((type_bedrijf == type_slijtersbedrijf) and (vloeroppervlakte >= minimale_vloeroppervlakte_slijterij)):
-      true elif ((not (type_bedrijf == type_horecabedrijf)) and (not (type_bedrijf
-      == type_slijtersbedrijf))): true else: false)'
+      true elif ((type_bedrijf != type_horecabedrijf) and (type_bedrijf != type_slijtersbedrijf)):
+      true else: false)'
 - dtype: Judgment
   kind: derived
   name: voldoet_aan_artikel_8
@@ -131,7 +130,7 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: ((leeftijd_leidinggevende >= minimale_leeftijd) and (is_onder_curatele
-      == false))
+      == "no"))
 - dtype: Judgment
   kind: derived
   name: voldoet_aan_nationale_eisen
@@ -149,7 +148,7 @@ rules:
   - effective_from: 2024-01-01
     formula: '(if (leeftijd_leidinggevende < minimale_leeftijd): "Leidinggevende heeft
       de leeftijd van 21 jaar niet bereikt (artikel 8 lid 1 onder a)" elif (is_onder_curatele
-      == true): "Leidinggevende staat onder curatele (artikel 8 lid 1 onder c)" elif
+      == "yes"): "Leidinggevende staat onder curatele (artikel 8 lid 1 onder c)" elif
       ((type_bedrijf == type_horecabedrijf) and (vloeroppervlakte < minimale_vloeroppervlakte_horeca)):
       "Horecalokaliteit heeft minder dan 35 m² vloeroppervlakte (artikel 10 lid 2)"
       elif ((type_bedrijf == type_slijtersbedrijf) and (vloeroppervlakte < minimale_vloeroppervlakte_slijterij)):

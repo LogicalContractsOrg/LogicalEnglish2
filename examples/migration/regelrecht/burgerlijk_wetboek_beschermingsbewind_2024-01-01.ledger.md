@@ -64,3 +64,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Bewind_ingegaan_voor_peildatum_is_actief | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
 | Bewind_met_einddatum_na_peildatum_is_nog_actief | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 21 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 9 (9 pass, 0 fail) and keeps 8 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 17 |
+| not taken: a step the reader does not take | 4 |

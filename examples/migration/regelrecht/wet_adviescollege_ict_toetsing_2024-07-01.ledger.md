@@ -50,3 +50,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht | q_adviesplicht | pass |  |
 | Complex_ICT_project_ZBO_met_hoge_kosten_valt_onder_adviesplicht | q_project_kosten | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 16 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 16 (16 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 16 |

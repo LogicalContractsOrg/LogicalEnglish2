@@ -22,7 +22,7 @@ the templates are:
     the rule heeft niet meegewerkt plan van aanpak holds; scenario element.
     the rule heeft niet naar vermogen arbeid getracht te verkrijgen holds; scenario element.
     the rule heeft niet tijdig geregistreerd uwv holds; scenario element.
-    the rule heeft pensioengerechtigde leeftijd bereikt holds; scenario element.
+    the heeft pensioengerechtigde leeftijd bereikt is *a text*; scenario element.
     the rule heeft tegenprestatie niet verricht holds; scenario element.
     the case is alleenstaande; scenario element.
     the case is gehuwd; scenario element.
@@ -103,6 +103,7 @@ the afstemmingsverordening participatiewet diemen duur maanden is a number if
 scenario Niet_tijdig_geregistreerd_bij_UWV_geeft_categorie_1 is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the rule heeft niet tijdig geregistreerd uwv holds.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     q_afstemmingsverordening_participatiewet_diemen_duur_maanden expects answers ["the afstemmingsverordening participatiewet diemen duur maanden is 1"].
     q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage expects answers ["the afstemmingsverordening participatiewet diemen verlaging percentage is 5"].
     q_gedragscategorie expects answers ["the gedragscategorie is 1"].
@@ -110,17 +111,20 @@ scenario Niet_tijdig_geregistreerd_bij_UWV_geeft_categorie_1 is, as stated in "s
 scenario Niet_meewerken_aan_het_plan_van_aanpak_geeft_categorie_2 is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 2:
     the calculation date is 2024-06-01.
     the rule heeft niet meegewerkt plan van aanpak holds.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage expects answers ["the afstemmingsverordening participatiewet diemen verlaging percentage is 30"].
     q_gedragscategorie expects answers ["the gedragscategorie is 2"].
 
 scenario Tegenprestatie_niet_verricht_geeft_ook_categorie_2 is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 3:
     the calculation date is 2024-06-01.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     the rule heeft tegenprestatie niet verricht holds.
     q_gedragscategorie expects answers ["the gedragscategorie is 2"].
 
 scenario Niet_naar_vermogen_arbeid_getracht_te_verkrijgen_geeft_categorie_3 is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 4:
     the calculation date is 2024-06-01.
     the rule heeft niet naar vermogen arbeid getracht te verkrijgen holds.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage expects answers ["the afstemmingsverordening participatiewet diemen verlaging percentage is 100"].
     q_gedragscategorie expects answers ["the gedragscategorie is 3"].
 
@@ -128,17 +132,20 @@ scenario Samenloop_van_categorie_1_en_categorie_3_geeft_de_zwaarste_categorie is
     the calculation date is 2024-06-01.
     the rule heeft niet naar vermogen arbeid getracht te verkrijgen holds.
     the rule heeft niet tijdig geregistreerd uwv holds.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     q_gedragscategorie expects answers ["the gedragscategorie is 3"].
 
 scenario Art__9_leest_de_categorie_via_art__7_zonder_losse_parameter is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 6:
     the calculation date is 2024-06-01.
     the rule heeft niet meegewerkt plan van aanpak holds.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     q_afstemmingsverordening_participatiewet_diemen_duur_maanden expects answers ["the afstemmingsverordening participatiewet diemen duur maanden is 1"].
     q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage expects answers ["the afstemmingsverordening participatiewet diemen verlaging percentage is 30"].
 
 scenario Rechtstreeks_meegegeven_gedragscategorie_overschrijft_de_afleiding_via_art__7 is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 7:
     the calculation date is 2024-06-01.
     the gedragscategorie given is 2.
+    the heeft pensioengerechtigde leeftijd bereikt is "absent".
     q_afstemmingsverordening_participatiewet_diemen_verlaging_percentage expects answers ["the afstemmingsverordening participatiewet diemen verlaging percentage is 30"].
 
 query q_afstemmingsverordening_participatiewet_diemen_duur_maanden is:

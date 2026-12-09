@@ -58,7 +58,7 @@
 :- use_module('../rulespec/rulespec_twin').
 
 :- dynamic lib_/2, upload_law_/3, missing_law_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
-:- thread_local residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
+:- thread_local optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
 
 %   The state of one lowering, over the law and the laws it cites:
 %     gname_(Law, Name, Global)  a name of Law (a parameter, a data input, a
@@ -154,7 +154,7 @@ snapshot(F, Id, Module, Tests, lib(LawId, VF, Names, Types, Tris, Fields, Inputs
     findall(G-R, ( member(R, InRs), get_dict(name, R, G0), atom_string(G, G0) ), Inputs),       % (whole: an entity too)
     findall(G-T, ( member(G-R, Inputs), get_dict(dtype, R, T) ), ITypes),
     append(Types0, ITypes, Types),
-    findall(G, tri_(G), Tris0), findall(pres(G), presence_(G), Pres),
+    findall(G, tri_(G), Tris00), findall(opt(G), optional_(G), Opts), append(Tris00, Opts, Tris0), findall(pres(G), presence_(G), Pres),
     findall(list(G, E, M), list_ent_(G, E, M), Lists), findall(item(E, Fd, FG, T), item_field_(E, Fd, FG, T), Items),
     append([Tris0, Pres, Lists, Items], Tris),
     findall(G-BF-T, field_input_(G, BF, T), Fields).
@@ -168,7 +168,7 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     law_citations(LawFile, LawId, Arts),
     ( get_dict(name, Meta, Nm0), \+ sub_atom(Nm0, 0, 1, _, '#') -> format(string(Title), "~w", [Nm0]) ; format(string(Title), "~w", [LawId]) ),
     retractall(gname_(_, _, _)), retractall(alias_(_, _, _)), retractall(kind_(_, _)), retractall(dtype_(_, _)),
-    retractall(tri_(_)), retractall(list_def_(_, _, _)), retractall(input_of_(_, _)), retractall(module_name_(_)), retractall(overr_(_, _)), retractall(cited_file_(_)), retractall(field_input_(_, _, _)), retractall(presence_(_)),
+    retractall(tri_(_)), retractall(optional_(_)), retractall(list_def_(_, _, _)), retractall(input_of_(_, _)), retractall(module_name_(_)), retractall(overr_(_, _)), retractall(cited_file_(_)), retractall(field_input_(_, _, _)), retractall(presence_(_)),
     retractall(bridge_(_, _, _)), retractall(strip_(_)), retractall(include_(_)),
     retractall(dep_(_, _)), retractall(residue_out_(_)), retractall(residue_in_(_, _)),
     retractall(extra_rule_(_)), retractall(list_ent_(_, _, _)), retractall(item_field_(_, _, _, _)),
@@ -244,6 +244,7 @@ cited_names(RF, Direct) :-
         forall(member(N-G-K, Names), cited_name(R, N, G, K)),
         forall(member(G-T, Types), ( dtype_(G, _) -> true ; assertz(dtype_(G, T)) )),
         forall(member(X, Tris), ( X = pres(G) -> ( presence_(G) -> true ; assertz(presence_(G)) )
+                                 ; X = opt(G) -> ( optional_(G) -> true ; assertz(optional_(G)) )
                                  ; X = list(G, E, M) -> ( list_ent_(G, E, M) -> true ; assertz(list_ent_(G, E, M)) )
                                  ; X = item(E, F, FG, T) -> ( item_field_(E, F, FG, _) -> true ; assertz(item_field_(E, F, FG, T)) )
                                  ; tri_(X) -> true ; assertz(tri_(X)) )),
@@ -416,11 +417,29 @@ pass_parameter(L, R, P0, X0) :-
 
 %   A yes-or-no input the law tests for absence has three values: a text,
 %   "yes" or "no" (the twin builder's yes-or-no is stated when true).
+%   So does (guru review, recommendation 3: unknown is not no) a yes-or-no
+%   input the law compares with false or negates, and one the law declares
+%   `nullable`: "no" must be stated, and an input not given gives no answer
+%   either way (RegelRecht's unknown), not a "no" by negation as failure.
 law_tri(law(L, _, _, AMRs)) :-
-    forall(( law_actions(AMRs, Acts), member(_-_-E, Acts), sub_term(cmp(Op, ref(N0), lit(null)), E),
-             memberchk(Op, ['EQUALS', 'NOT_EQUALS']), atom_string(N, N0),
+    forall(( law_actions(AMRs, Acts), member(_-_-E, Acts), tri_use(E, N0), atom_string(N, N0),
              resolve(L, N, G), kind_(G, input), dtype_(G, "Judgment"), \+ tri_(G) ),
-           ( assertz(tri_(G)), retractall(dtype_(G, _)), assertz(dtype_(G, "Text")) )).
+           ( assertz(tri_(G)), retractall(dtype_(G, _)), assertz(dtype_(G, "Text")) )),
+    forall(( member(_-MR, AMRs), ( member(P, MR.parameters) ; member(P, MR.inputs) ), is_dict(P),
+             get_dict(nullable, P, true), \+ get_dict(required, P, false), get_dict(name, P, N0), atom_string(N, N0),
+             resolve(L, N, G), kind_(G, input), dtype_(G, "Judgment"), \+ tri_(G) ),
+           ( assertz(tri_(G)), retractall(dtype_(G, _)), assertz(dtype_(G, "Text")) )),
+    %  an input that is not required: a case that does not give it gives
+    %  null (absent), not unknown
+    forall(( member(_-MR, AMRs), ( member(P, MR.parameters) ; member(P, MR.inputs) ), is_dict(P),
+             get_dict(required, P, false), get_dict(name, P, N0), atom_string(N, N0),
+             resolve(L, N, G), tri_(G), \+ optional_(G) ),
+           assertz(optional_(G))).
+
+tri_use(E, N) :- sub_term(cmp(Op, ref(N), lit(null)), E), memberchk(Op, ['EQUALS', 'NOT_EQUALS']).
+tri_use(E, N) :- sub_term(cmp(Op, ref(N), lit(B)), E), memberchk(Op-B, ['EQUALS'-false, 'NOT_EQUALS'-true]).
+tri_use(E, N) :- sub_term(op('NOT', [X]), E), sub_term(ref(N), X), \+ sub_atom(N, _, _, _, '.').
+
 
 %   resolve(+Law, +Name, -Global): what a `$name` of Law reads.
 resolve(L, N, G) :-
@@ -540,6 +559,8 @@ f(lit(V), T) :- !, lit_text(V, T).
 f(ref(N0), T) :- ref_name(N0, G), tri_(G), !, format(atom(T), "(~w == \"yes\")", [G]).
 f(ref(N0), T) :- !, ref_name(N0, T).
 f(if(Cases, Default), T) :- !, if_text(Cases, Default, T).
+f(cmp(Op, ref(N0), lit(null)), T) :- memberchk(Op-O, ['EQUALS'-'==', 'NOT_EQUALS'-'!=']), ref_tri(N0), !,   % (a null the case states)
+    ref_name(N0, G), format(atom(T), "(~w ~w \"absent\")", [G, O]).
 f(cmp('EQUALS', ref(N), lit(null)), T) :- !, presence_name(N, TN), format(atom(T), "absent(~w)", [TN]).
 f(cmp('NOT_EQUALS', ref(N), lit(null)), T) :- !, presence_name(N, TN), format(atom(T), "(not absent(~w))", [TN]).
 f(cmp(Op, S, lit(null)), _) :- memberchk(Op, ['EQUALS', 'NOT_EQUALS']), !,
@@ -552,6 +573,9 @@ f(cmp('IN', S, op('LIST', Vs)), T) :- !,
     atomic_list_concat(Xs, ' or ', J), format(atom(T), "(~w)", [J]).
 f(cmp(Op, S, ref(D0)), T) :- memberchk(Op, ['IN', 'NOT_IN']), atom_string(D, D0), b_getval(rr_law, L), list_def_(L, D, Vs), !,
     maplist([V, lit(V)]>>true, Vs, Ls), f(cmp(Op, S, op('LIST', Ls)), T).
+f(cmp('NOT_IN', S, op('LIST', Vs)), T) :- !,                  % (still needs the value: unknown is not "not in")
+    f(S, TS), maplist({TS}/[V, X]>>( f(V, TV), format(atom(X), "~w != ~w", [TS, TV]) ), Vs, Xs),
+    atomic_list_concat(Xs, ' and ', J), format(atom(T), "(~w)", [J]).
 f(cmp('NOT_IN', S, L), T) :- !, f(cmp('IN', S, L), T0), format(atom(T), "(not ~w)", [T0]).
 f(cmp(Op, S, V), T) :- !,
     (   cmp_op(Op, O) -> true ; format(string(M), "the comparison ~w", [Op]), throw(rr_twin_unsupported(M)) ),
@@ -566,6 +590,13 @@ f(op('NOT', [cmp('EQUALS', ref(N), lit(null))]), T) :- !,      % a presence test
 f(op('AND', Es), T) :- !, exclude(redundant_presence(Es), Es, Es1),
     ( Es1 == [] -> T = true ; maplist(f, Es1, Ts), atomic_list_concat(Ts, ' and ', J), format(atom(T), "(~w)", [J]) ).
 f(op('OR', Es), T) :- !, maplist(f, Es, Ts), atomic_list_concat(Ts, ' or ', J), format(atom(T), "(~w)", [J]).
+%   NOT is pushed down to what it negates (guru review, recommendation 3):
+%   a comparison is turned round, so that it still needs its value (an
+%   unknown gives no answer, as RFC-036's NOT of unknown is unknown); a
+%   yes-or-no of three values is tested for a stated "no"; NOT of AND and
+%   of OR by De Morgan. What is left (a value the twin computes) is LE's
+%   negation as failure.
+f(op('NOT', [E]), T) :- not_pushed(E, E1), !, f(E1, T).
 f(op('NOT', [E]), T) :- !, f(E, T0), format(atom(T), "(not ~w)", [T0]).
 f(op('ADD', Es), T) :- member(lit(V), Es), \+ number(V), V \== null, !,   % texts joined
     b_getval(rr_field_type, FT0), b_setval(rr_field_type, "Text"),
@@ -635,6 +666,21 @@ f(op(Op, [E]), T) :- memberchk(Op-Fn, ['FLOOR'-floor, 'CEIL'-ceil, 'ABS'-abs]), 
 f(E, _) :-
     ( E = op(Op, _) -> true ; E = other(Op, _) -> true ; functor(E, Op, _) ),
     format(string(M), "the operation ~w", [Op]), throw(rr_twin_unsupported(M)).
+
+not_pushed(op('NOT', [E]), E).
+not_pushed(op('OR', Es), op('AND', Ns)) :- maplist([X, op('NOT', [X])]>>true, Es, Ns).
+not_pushed(op('AND', Es), op('OR', Ns)) :-          % (a presence test is not redundant here: its NOT is "absent")
+    maplist([X, op('NOT', [X])]>>true, Es, Ns).
+not_pushed(ref(N0), cmp('NOT_EQUALS', ref(N0), lit(true))) :- \+ nb_current(rr_item, item(_, _, _)), ref_tri(N0).
+not_pushed(cmp(Op, ref(N0), lit(B)), cmp(Op1, ref(N0), lit(B))) :-      % (stated, and not that one: "absent" too)
+    memberchk(B, [true, false]), memberchk(Op-Op1, ['EQUALS'-'NOT_EQUALS', 'NOT_EQUALS'-'EQUALS']), ref_tri(N0).
+not_pushed(cmp(Op, S, V), cmp(Op1, S, V)) :-
+    V \= lit(null), V \= lit(true), V \= lit(false),
+    memberchk(Op-Op1, ['EQUALS'-'NOT_EQUALS', 'NOT_EQUALS'-'EQUALS', 'GREATER_THAN'-'LESS_THAN_OR_EQUAL',
+                       'LESS_THAN_OR_EQUAL'-'GREATER_THAN', 'LESS_THAN'-'GREATER_THAN_OR_EQUAL',
+                       'GREATER_THAN_OR_EQUAL'-'LESS_THAN', 'IN'-'NOT_IN', 'NOT_IN'-'IN']).
+
+ref_tri(N0) :- atom_string(N, N0), \+ sub_atom(N, _, _, _, '.'), b_getval(rr_law, L), resolve(L, N, G), tri_(G).   % (no side effect: ref_name/2 retypes)
 
 redundant_presence(Es, op('NOT', [cmp('EQUALS', ref(N), lit(null))])) :-
     member(E, Es), E \= op('NOT', [cmp('EQUALS', _, lit(null))]), sub_term(ref(N1), E), N1 == N, !.
@@ -792,17 +838,20 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
     findall(FG-FV, ( member(P-V0, All0), json_cell(V0), catch(atom_json_dict(V0, JD, []), _, fail), is_dict(JD),
                      field_input_(FG, G0-F, _), declared_input(P, G0), get_dict(F, JD, FV) ), Fields),
     append(All0, Fields, All),
-    findall(K-V, ( member(P-V10, All), V10 \== null,
+    findall(K-V, ( member(P-V10, All),
                    ( field_input_(P, _, _) -> G = P ; declared_input(P, G) ), module_name_(G),
+                   ( V10 == null -> tri_(G) ; true ),          % (a null stated: "absent", for a yes-or-no of three values)
                    ( json_cell(V10) -> presence_(G), V1 = "present" ; V1 = V10 ),
-                   ( tri_(G) -> ( V1 == true -> V = "yes" ; V1 == false -> V = "no" ; V = V1 ) ; V = V1 ),
+                   ( tri_(G) -> ( V1 == true -> V = "yes" ; V1 == false -> V = "no" ; V1 == null -> V = "absent" ; V = V1 ) ; V = V1 ),
                    format(atom(K), "~w#input.~w", [Id, G]) ), Ins0),
     findall(K-Items, ( member(P-V0, All), json_cell(V0), atom_string(PA, P),
                        declared_list(PA, G, Ent, Member),
                        catch(atom_json_dict(V0, JL, []), _, fail), is_list(JL),
                        format(atom(K), "~w#individuals.~w", [Id, Ent]),
                        maplist(member_record(Id, Ent, Member), JL, Items) ), Lists),
-    append(Ins0, Lists, Ins1),
+    findall(K-"absent", ( optional_(G), module_name_(G), format(atom(K), "~w#input.~w", [Id, G]),
+                          \+ memberchk(K-_, Ins0) ), Absent),         % (sort/4 keeps the first: the stated value)
+    append([Ins0, Lists, Absent], Ins1),
     sort(1, @<, Ins1, Ins),
     expects(Steps, LawId, Id, Outs0, Left),
     Outs0 \== [],
@@ -927,9 +976,63 @@ build(F, Id, Module0, Cases, Left) :-
     maplist(mark_approximated(Pending), Rules0, Rules),
     Module = Module0.put(rules, Rules),
     nb_setval(rr_pending, Pending),
-    build_once(F, Id, Module, Cases, _, Report),
+    build_once(F, Id, Module, Cases, LE, Report),
     length(Pending, NP),
-    report(Report, Left, NP).
+    report(Report, Left, NP),
+    catch(coverage(F, LE, Report), E, print_message(error, E)).
+
+%   coverage(+LawFile, +LEFile, +Report): every expectation (`Then output
+%   ...`) of the law's feature files, counted once (guru review,
+%   recommendation 8): taken and checked (passing or failing), pending, of
+%   absent or unknown (no expectation of no answer yet), and not taken,
+%   with the reason; appended to the ledger and printed as a `coverage`
+%   line (the README's totals add these lines up).
+coverage(F, LE, report(_, _, _, Fid)) :-
+    read_law(F, law(Meta, _)), get_dict(id, Meta, LawId0), atom_string(LawId, LawId0),
+    law_valid_from(F, Meta, VF), ( nb_current(rr_until, Until) -> true ; Until = none ),
+    file_directory_name(F, Dir), atomic_list_concat([Dir, '/scenarios'], SD),
+    (   exists_directory(SD) -> directory_files(SD, Es) ; Es = [] ),
+    findall(FF, ( member(E, Es), file_name_extension(_, feature, E), atomic_list_concat([SD, '/', E], FF) ), Fs0), sort(Fs0, Fs),
+    findall(Why, ( member(FF, Fs), catch(feature_file(FF, feature(_, B, Scs)), _, fail), member(scenario(_, _, St), Scs),
+                   append(B, St, All), member(expect(_, V), All), expectation_class(All, V, LawId, VF, Until, Why) ), Ws),
+    length(Ws, Total),
+    msort(Ws, Ws1), clumped(Ws1, Cl0),
+    ( Fid = fidelity(Pa, Fa, _, _) -> true ; Pa = 0, Fa = 0 ),
+    read_file_to_string(LE, Text, []),
+    aggregate_all(count, sub_string(Text, _, _, _, "% pending"), Pend),
+    (   selectchk('taken (checked or pending)'-Tk, Cl0, Cl1)
+    ->  NW is max(0, Tk - Pa - Fa - Pend), W1 is Tk - NW,
+        Cl2 = ['taken: checked or pending'-W1|Cl1],
+        ( NW > 0 -> Cl = ['not written: an output the twin does not compute, or a scenario with no expectation it can state'-NW|Cl2] ; Cl = Cl2 )
+    ;   Cl = Cl0
+    ),
+    format(atom(Line), "coverage ~w: ~w expectation(s) in the law's feature files; checked ~w (pass ~w, fail ~w), pending ~w; ~w",
+           [LE, Total, Pa, Pa, Fa, Pend, Cl]),
+    writeln(Line),
+    file_name_extension(Base, _, LE), atom_concat(Base, '.ledger.md', LM),
+    (   exists_file(LM)
+    ->  setup_call_cleanup(open(LM, append, S, [encoding(utf8)]),
+            ( format(S, "~n## Coverage of the law's feature files~n~n", []),
+              format(S, "The law's feature files state ~w expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks ~w (~w pass, ~w fail) and keeps ~w as pending comments.~n~n| what became of an expectation | count |~n|---|---|~n", [Total, Pa, Pa, Fa, Pend]),
+              forall(member(W-N, Cl), format(S, "| ~w | ~w |~n", [W, N])) ),
+            close(S))
+    ;   true
+    ).
+
+expectation_class(Steps, V, LawId, VF, Until, Why) :-
+    (   member(findings(_), Steps) -> Why = 'not taken: a findings step'
+    ;   member(fails, Steps) -> Why = 'not taken: the execution fails'
+    ;   member(step(_, _), Steps) -> Why = 'not taken: a step the reader does not take'
+    ;   member(eval(_, L0), Steps), atom_string(L, L0), L \== LawId -> Why = 'not taken: a When on another law'
+    ;   \+ member(eval(_, _), Steps) -> Why = 'not taken: no When'
+    ;   ( findall(D, member(date(D), Steps), Ds), last(Ds, D0) -> format(string(Dt), "~w", [D0]) ; Dt = "2025-01-01" ),
+        \+ ( Dt @>= VF, ( Until == none -> true ; Dt @=< Until ) )
+    ->  Why = 'another version of the law (its calculation date)'
+    ;   V == null -> Why = 'not taken: is absent (no expectation of no answer yet)'
+    ;   V == unknown -> Why = 'not taken: is unknown (no expectation of no answer yet)'
+    ;   V = step(_) -> Why = 'not taken: a value the reader does not take'
+    ;   Why = 'taken (checked or pending)'
+    ).
 
 mark_approximated(Pending, R0, R) :-
     (   get_dict(name, R0, N0), atom_string(N, N0), memberchk(N-Why, Pending), \+ get_dict(approximated, R0, _)

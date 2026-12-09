@@ -66,3 +66,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Medebewoners_onder_de_21_tellen_gewoon_mee | q_is_kostendelersnorm_van_toepassing | pass |  |
 | Medebewoners_onder_de_21_tellen_gewoon_mee | q_rekengetal_a | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 34 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 12 (12 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| not written: an output the twin does not compute, or a scenario with no expectation it can state | 22 |
+| taken: checked or pending | 12 |

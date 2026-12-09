@@ -15,10 +15,10 @@ the target language is: prolog.
 the templates are:
     the calculation date is *a date*; scenario element.
     the advies mate van gevaar is *a text*; scenario element.
-    the rule advies uitgebracht holds; scenario element.
-    the rule financieringsrisico holds; scenario element.
-    the rule relatie tot strafbare feiten holds; scenario element.
-    the rule voorschriften geadviseerd holds; scenario element.
+    the advies uitgebracht is *a text*; scenario element.
+    the financieringsrisico is *a text*; scenario element.
+    the relatie tot strafbare feiten is *a text*; scenario element.
+    the voorschriften geadviseerd is *a text*; scenario element.
     the mate ernstig gevaar is *a text*.
     the mate geen gevaar is *a text*.
     the mate mindere mate is *a text*.
@@ -60,14 +60,16 @@ rule mate_van_gevaar with provenance "Wet bevordering integriteitsbeoordelingen 
 the mate van gevaar is a text if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the rule advies uitgebracht holds
+    and the advies uitgebracht is a second text
+    and the second text is equal to "yes"
     and the advies mate van gevaar is the text.
 
 rule weigering_mogelijk with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the rule weigering mogelijk holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the rule advies uitgebracht holds
+    and the advies uitgebracht is a text
+    and the text is equal to "yes"
     and the advies mate van gevaar is a text T
     and the mate ernstig gevaar is a text N
     and T = N.
@@ -76,7 +78,8 @@ rule voorschriften_mogelijk_1 with provenance "Wet bevordering integriteitsbeoor
 the rule voorschriften mogelijk holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the rule advies uitgebracht holds
+    and the advies uitgebracht is a text
+    and the text is equal to "yes"
     and the advies mate van gevaar is a text T
     and the mate mindere mate is a text N
     and T = N.
@@ -85,17 +88,20 @@ rule voorschriften_mogelijk_2 with provenance "Wet bevordering integriteitsbeoor
 the rule voorschriften mogelijk holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the rule advies uitgebracht holds
+    and the advies uitgebracht is a text
+    and the text is equal to "yes"
     and the advies mate van gevaar is a text T
     and the mate ernstig gevaar is a text N
     and T = N
-    and the rule voorschriften geadviseerd holds.
+    and the voorschriften geadviseerd is a fourth text
+    and the fourth text is equal to "yes".
 
 rule verlening_geadviseerd_1 with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the rule verlening geadviseerd holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and it is not the case that the rule advies uitgebracht holds.
+    and the advies uitgebracht is a text
+    and the text is equal to "no".
 
 rule verlening_geadviseerd_2 with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the rule verlening geadviseerd holds if
@@ -109,10 +115,15 @@ rule relatie_strafbare_feiten with provenance "Wet bevordering integriteitsbeoor
 the rule relatie strafbare feiten holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and the rule relatie tot strafbare feiten holds.
+    and the relatie tot strafbare feiten is a text
+    and the text is equal to "yes".
 
 scenario Geen_Bibob_advies_aangevraagd___verlening_niet_belemmerd is, as stated in "sources/rr/wet_bibob.test.yaml" at case 1:
     the calculation date is 2024-06-01.
+    the advies uitgebracht is "no".
+    the financieringsrisico is "no".
+    the relatie tot strafbare feiten is "no".
+    the voorschriften geadviseerd is "no".
     q_verlening_geadviseerd expects answers ["the rule verlening geadviseerd holds"].
     q_voorschriften_mogelijk expects answers [].
     q_weigering_mogelijk expects answers [].

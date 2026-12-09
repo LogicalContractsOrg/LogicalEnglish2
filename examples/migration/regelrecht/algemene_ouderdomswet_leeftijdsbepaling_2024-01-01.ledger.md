@@ -56,3 +56,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Formule_lid_2_geeft_geen_verhoging_als_V_kleiner_is_dan_0_25 | q_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | pass |  |
 | Formule_lid_2_geeft_een_verhoging_van_drie_maanden_als_V_minstens_0_25_is | q_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 3 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 3 (3 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 3 |

@@ -55,3 +55,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source test | Query | Result | Detail |
 |---|---|---|---|
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 18 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 12 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 12 |
+| not taken: a step the reader does not take | 6 |

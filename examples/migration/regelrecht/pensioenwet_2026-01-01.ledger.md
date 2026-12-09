@@ -76,3 +76,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Vervroegd_pensioen_bij_lagere_pensioenleeftijd | q_pensioenwet_pensioenleeftijd | pass |  |
 | Vervroegd_pensioen_bij_lagere_pensioenleeftijd | q_pensioenwet_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 15 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 14 (14 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| not written: an output the twin does not compute, or a scenario with no expectation it can state | 1 |
+| taken: checked or pending | 14 |

@@ -30,7 +30,7 @@ rules:
   - effective_from: 2024-07-01
     formula: ((totale_kosten >= kosten_drempel) and (organisatie_type == "MINISTERIE"
       or organisatie_type == "ZBO" or organisatie_type == "POLITIE" or organisatie_type
-      == "RECHTERLIJKE_MACHT") and (not (project_type == "WAPENSYSTEEM")))
+      == "RECHTERLIJKE_MACHT") and (project_type != "WAPENSYSTEEM"))
 - dtype: Decimal
   kind: derived
   name: project_kosten

@@ -135,3 +135,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Persoon_met_medische_ontheffing_krijgt_bijstand_zonder_re_integratieverplichting | q_uitkeringsbedrag | pass |  |
 | ZZP_er_met_voldoende_inkomen_krijgt_geen_bijstand | q_participatiewet_bijstand_amsterdam_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 11 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 11 (11 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 11 |

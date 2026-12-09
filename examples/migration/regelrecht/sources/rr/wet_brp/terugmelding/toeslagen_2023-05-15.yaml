@@ -48,8 +48,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0033715/2023-05-15#Hoofdstuk2_Paragraaf2.5_Artikel2.34
   versions:
   - effective_from: 2023-05-15
-    formula: '((if absent(toeslag_adres): true else: ((not (adres_postcode == toeslag_adres_postcode))
-      or (not (adres_huisnummer == toeslag_adres_huisnummer)))) or (if absent(toeslagen_onderzoek):
+    formula: '((if absent(toeslag_adres): true else: ((adres_postcode != toeslag_adres_postcode)
+      or (adres_huisnummer != toeslag_adres_huisnummer))) or (if absent(toeslagen_onderzoek):
       false else: (toeslagen_onderzoek_adres_geverifieerd == false)))'
 - dtype: Text
   kind: derived
@@ -58,7 +58,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.5_Artikel28
   versions:
   - effective_from: 2023-05-15
-    formula: '(if (if absent(toeslag_adres): true else: ((not (adres_postcode == toeslag_adres_postcode))
-      or (not (adres_huisnummer == toeslag_adres_huisnummer)))): wet_brp_terugmelding_toeslagen_twijfel_adres_afwijking
+    formula: '(if (if absent(toeslag_adres): true else: ((adres_postcode != toeslag_adres_postcode)
+      or (adres_huisnummer != toeslag_adres_huisnummer))): wet_brp_terugmelding_toeslagen_twijfel_adres_afwijking
       elif (if absent(toeslagen_onderzoek): false else: (toeslagen_onderzoek_adres_geverifieerd
       == false)): twijfel_onderzoek)'

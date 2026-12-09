@@ -31,7 +31,7 @@ rules:
 - dtype: Decimal
   kind: input
   name: beleggingen
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: binnen_aanloopperiode
 - dtype: Decimal
@@ -256,8 +256,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0017017/2024-01-01#Artikel1.5
   versions:
   - effective_from: 2024-01-01
-    formula: ((is_geregistreerd == true) and (not ((aanvraag_soort_opvang == "OUDERPARTICIPATIECRECHE")
-      and (binnen_aanloopperiode == true))) and (absent(partner_bsn) or (((gewerkte_uren
+    formula: ((is_geregistreerd == true) and ((aanvraag_soort_opvang != "OUDERPARTICIPATIECRECHE")
+      or (binnen_aanloopperiode != "yes")) and (absent(partner_bsn) or (((gewerkte_uren
       >= min_hours_partner)) or (verwachte_partner_uren >= min_hours_per_week))) and
       (gewerkte_uren > 0))
 - approximated: it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),

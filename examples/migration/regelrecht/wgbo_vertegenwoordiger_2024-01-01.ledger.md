@@ -71,3 +71,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Grootouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_kleinkind__art__7_465_lid_3_BW_ | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Kleinkind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_grootouder__art__7_465_lid_3_BW_ | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 33 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 14 (14 pass, 0 fail) and keeps 13 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 27 |
+| not taken: a step the reader does not take | 6 |

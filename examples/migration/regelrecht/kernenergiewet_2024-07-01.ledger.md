@@ -61,3 +61,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Geen_beoordeling_verouderde_technologie_zonder_technologiebeschrijving | q_verouderde_technologie_te_beoordelen | pass |  |
 | Meerdere_weigeringsgronden_tegelijk__hoge_dosis_en_geen_financiële_zekerheid_ | q_vergunning_vereist | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 16 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 4 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 10 |
+| not taken: a step the reader does not take | 6 |

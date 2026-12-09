@@ -193,7 +193,7 @@ rules:
       or type_product == type_wijn_mousserend or type_product == type_tussenproduct_niet_mousserend
       or type_product == type_tussenproduct_mousserend or type_product == type_overige_alcohol)
       and (((type_product == type_bier) and (alcoholpercentage > grens_bier_alcohol))
-      or ((not (type_product == type_bier)) and (alcoholpercentage > grens_overig_alcohol)))
+      or ((type_product != type_bier) and (alcoholpercentage > grens_overig_alcohol)))
       and (hoeveelheid_hectoliter > 0))
 - dtype: Judgment
   kind: derived
@@ -250,7 +250,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukI_Artikel5
   versions:
   - effective_from: 2024-01-01
-    formula: ((not (activiteit == activiteit_productie or activiteit == activiteit_opslag))
+    formula: ((activiteit != activiteit_productie and activiteit != activiteit_opslag)
       or (heeft_agp_vergunning == true))
 - dtype: Decimal
   kind: derived

@@ -7,13 +7,13 @@ rules:
 - dtype: Judgment
   kind: input
   name: bedrijfsgegevens_ernstig_geschaad
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: belang_openbaarheid_weegt_zwaarder
 - dtype: Judgment
   kind: input
   name: betreft_emissies
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: betrokkene_heeft_toestemming
 - dtype: Judgment
@@ -31,13 +31,13 @@ rules:
 - dtype: Date
   kind: input
   name: informatie_datum
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: is_milieu_informatie
 - dtype: Judgment
   kind: input
   name: is_verdaagd
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: milieu_belang_openbaarheid_weegt_op
 - dtype: Judgment
@@ -49,7 +49,7 @@ rules:
 - dtype: Date
   kind: input
   name: peildatum
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: persoonsgegevens_kennelijk_openbaar_gemaakt
 - dtype: Judgment
@@ -85,7 +85,7 @@ rules:
 - dtype: Judgment
   kind: input
   name: raakt_veiligheid_staat
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: verstrekking_geen_inbreuk_levenssfeer
 - dtype: Date
@@ -138,13 +138,13 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
   - effective_from: 2025-02-12
-    formula: '(if (is_milieu_informatie and betreft_emissies): false else: (raakt_eenheid_kroon
-      or raakt_veiligheid_staat or (if is_milieu_informatie: (bevat_vertrouwelijke_bedrijfsgegevens
-      and bedrijfsgegevens_ernstig_geschaad and (not milieu_belang_openbaarheid_weegt_op))
-      else: bevat_vertrouwelijke_bedrijfsgegevens) or (bevat_bijzondere_persoonsgegevens
-      and (not ((betrokkene_heeft_toestemming == true) or (persoonsgegevens_kennelijk_openbaar_gemaakt
-      == true)))) or (bevat_identificatienummers and (not (verstrekking_geen_inbreuk_levenssfeer
-      == true)))))'
+    formula: '(if ((is_milieu_informatie == "yes") and betreft_emissies): false else:
+      (raakt_eenheid_kroon or raakt_veiligheid_staat or (if (is_milieu_informatie
+      == "yes"): (bevat_vertrouwelijke_bedrijfsgegevens and bedrijfsgegevens_ernstig_geschaad
+      and (milieu_belang_openbaarheid_weegt_op != "yes")) else: bevat_vertrouwelijke_bedrijfsgegevens)
+      or (bevat_bijzondere_persoonsgegevens and ((betrokkene_heeft_toestemming !=
+      "yes") and (persoonsgegevens_kennelijk_openbaar_gemaakt != "yes"))) or (bevat_identificatienummers
+      and (verstrekking_geen_inbreuk_levenssfeer != "yes"))))'
 - dtype: Judgment
   kind: derived
   name: heeft_relatieve_weigeringsgrond
@@ -152,10 +152,11 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
   - effective_from: 2025-02-12
-    formula: '(if (is_milieu_informatie and betreft_emissies): false else: ((not belang_openbaarheid_weegt_zwaarder)
-      and (raakt_internationale_betrekkingen or raakt_economische_belangen or raakt_opsporing_vervolging
-      or raakt_inspectie_toezicht or raakt_persoonlijke_levenssfeer or raakt_concurrentiegevoelige_gegevens
-      or raakt_milieubescherming or raakt_beveiliging_personen or raakt_goed_functioneren_staat)))'
+    formula: '(if ((is_milieu_informatie == "yes") and betreft_emissies): false else:
+      ((belang_openbaarheid_weegt_zwaarder != "yes") and (raakt_internationale_betrekkingen
+      or raakt_economische_belangen or raakt_opsporing_vervolging or raakt_inspectie_toezicht
+      or raakt_persoonlijke_levenssfeer or raakt_concurrentiegevoelige_gegevens or
+      raakt_milieubescherming or raakt_beveiliging_personen or raakt_goed_functioneren_staat)))'
 - dtype: Judgment
   kind: derived
   name: heeft_lid5_weigeringsgrond
@@ -163,7 +164,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
   - effective_from: 2025-02-12
-    formula: ((not is_milieu_informatie) and onevenredige_benadeling_ander_belang)
+    formula: ((is_milieu_informatie != "yes") and onevenredige_benadeling_ander_belang)
 - dtype: Judgment
   kind: derived
   name: openbaarmaking_toegestaan

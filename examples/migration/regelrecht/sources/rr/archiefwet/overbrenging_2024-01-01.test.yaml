@@ -1,6 +1,8 @@
 - input:
     rr:archiefwet/overbrenging#input.aanmaakdatum: 2005-01-01
-    rr:archiefwet/overbrenging#input.voor_vernietiging: false
+    rr:archiefwet/overbrenging#input.opschortingsmachtiging: absent
+    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: absent
+    rr:archiefwet/overbrenging#input.voor_vernietiging: no
   name: Document van 19 jaar oud hoeft nog niet overgebracht te worden
   output:
     rr:archiefwet/overbrenging#moet_overgebracht_worden: false
@@ -8,7 +10,9 @@
     start: 2024-06-01
 - input:
     rr:archiefwet/overbrenging#input.aanmaakdatum: 2000-01-01
-    rr:archiefwet/overbrenging#input.voor_vernietiging: true
+    rr:archiefwet/overbrenging#input.opschortingsmachtiging: absent
+    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: absent
+    rr:archiefwet/overbrenging#input.voor_vernietiging: yes
   name: Document voor vernietiging wordt niet overgebracht
   output:
     rr:archiefwet/overbrenging#moet_overgebracht_worden: false
@@ -17,9 +21,9 @@
 - input:
     rr:archiefwet/overbrenging#input.aanmaakdatum: 2000-01-01
     rr:archiefwet/overbrenging#input.machtiging_datum: 2020-01-01
-    rr:archiefwet/overbrenging#input.opschortingsmachtiging: true
-    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: true
-    rr:archiefwet/overbrenging#input.voor_vernietiging: false
+    rr:archiefwet/overbrenging#input.opschortingsmachtiging: yes
+    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: yes
+    rr:archiefwet/overbrenging#input.voor_vernietiging: no
   name: Overbrenging kan opgeschort worden bij veelvuldig gebruik met machtiging binnen
     de termijn
   output:
@@ -28,9 +32,9 @@
     start: 2024-06-01
 - input:
     rr:archiefwet/overbrenging#input.aanmaakdatum: 2000-01-01
-    rr:archiefwet/overbrenging#input.opschortingsmachtiging: false
-    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: true
-    rr:archiefwet/overbrenging#input.voor_vernietiging: false
+    rr:archiefwet/overbrenging#input.opschortingsmachtiging: no
+    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: yes
+    rr:archiefwet/overbrenging#input.voor_vernietiging: no
   name: Overbrenging kan niet opgeschort worden zonder machtiging
   output:
     rr:archiefwet/overbrenging#moet_overgebracht_worden: true
@@ -39,9 +43,9 @@
 - input:
     rr:archiefwet/overbrenging#input.aanmaakdatum: 2000-01-01
     rr:archiefwet/overbrenging#input.machtiging_datum: 2013-01-01
-    rr:archiefwet/overbrenging#input.opschortingsmachtiging: true
-    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: true
-    rr:archiefwet/overbrenging#input.voor_vernietiging: false
+    rr:archiefwet/overbrenging#input.opschortingsmachtiging: yes
+    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: yes
+    rr:archiefwet/overbrenging#input.voor_vernietiging: no
   name: Overbrenging kan niet opgeschort worden als de machtiging ouder is dan tien
     jaar
   output:
@@ -50,9 +54,9 @@
     start: 2024-06-01
 - input:
     rr:archiefwet/overbrenging#input.aanmaakdatum: 2000-01-01
-    rr:archiefwet/overbrenging#input.opschortingsmachtiging: true
-    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: true
-    rr:archiefwet/overbrenging#input.voor_vernietiging: false
+    rr:archiefwet/overbrenging#input.opschortingsmachtiging: yes
+    rr:archiefwet/overbrenging#input.veelvuldig_gebruik: yes
+    rr:archiefwet/overbrenging#input.voor_vernietiging: no
   name: Overbrenging kan niet opgeschort worden als de machtiging geen verleningsdatum
     heeft
   output:

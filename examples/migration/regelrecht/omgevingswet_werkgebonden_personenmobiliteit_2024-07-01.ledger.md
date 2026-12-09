@@ -38,3 +38,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Organisatie_met_99_werknemers_is_niet_verplicht_te_rapporteren | q_omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden | pass |  |
 | Organisatie_zonder_mobiliteitsvergoeding_hoeft_niet_te_rapporteren | q_omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 17 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 4 (4 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| not written: an output the twin does not compute, or a scenario with no expectation it can state | 1 |
+| taken: checked or pending | 4 |
+| not taken: a When on another law | 12 |

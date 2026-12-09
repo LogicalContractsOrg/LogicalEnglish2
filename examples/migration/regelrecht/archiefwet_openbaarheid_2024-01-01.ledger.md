@@ -45,3 +45,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_openbaar_na_75_jaar | q_is_openbaar | pass |  |
 | Document_met_korte_beperking_wordt_openbaar_na_termijn | q_is_openbaar | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 24 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 4 (4 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 4 |
+| not taken: a When on another law | 9 |
+| not taken: a step the reader does not take | 11 |

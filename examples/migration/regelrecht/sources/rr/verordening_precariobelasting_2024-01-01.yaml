@@ -7,10 +7,10 @@ rules:
 - dtype: Judgment
   kind: input
   name: heeft_actieve_vergunning
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: heeft_terras
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: is_openbare_weg
 - dtype: Decimal
@@ -54,7 +54,7 @@ rules:
   source_document: https://lokaleregelgeving.overheid.nl/CVDR719500/1#artikel_2
   versions:
   - effective_from: 2024-01-01
-    formula: ((heeft_terras == true) and (is_openbare_weg == true) and (heeft_actieve_vergunning
+    formula: ((heeft_terras == "yes") and (is_openbare_weg == "yes") and (heeft_actieve_vergunning
       == true))
 - dtype: Judgment
   kind: derived

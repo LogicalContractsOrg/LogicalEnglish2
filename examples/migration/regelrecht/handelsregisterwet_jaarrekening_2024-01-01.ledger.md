@@ -41,3 +41,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Eenmanszaak_heeft_geen_deponeringsplicht | q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden | pass |  |
 | Eenmanszaak_heeft_geen_deponeringsplicht | q_heeft_deponeringsplicht | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 5 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 2 (2 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 2 |
+| not taken: a step the reader does not take | 2 |
+| not taken: is unknown (no expectation of no answer yet) | 1 |

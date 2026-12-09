@@ -46,9 +46,8 @@ the rule adviesplicht holds if
     and N >= M
     and the organisatie type is a text
     and the text is in ["MINISTERIE", "ZBO", "POLITIE", "RECHTERLIJKE_MACHT"]
-    and it is not the case that
-        the project type is a second text
-        and the second text is equal to "WAPENSYSTEEM".
+    and the project type is a second text
+    and the second text is not equal to "WAPENSYSTEEM".
 
 rule project_kosten with provenance "Wet Adviescollege ICT-toetsing, article 1":
 the project kosten is a number if

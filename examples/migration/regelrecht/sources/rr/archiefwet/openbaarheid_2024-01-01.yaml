@@ -13,10 +13,10 @@ rules:
 - dtype: Text
   kind: input
   name: beperking_type
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: minister_of_gs_besluit_anders
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: ministerraad_besluit_staatsbelang
 - dtype: Date
@@ -62,9 +62,9 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: ((absent(beperking_type) and (not absent(overbrengdatum))) or ((whole_years(aanmaakdatum,
-      period_start) >= maximale_beperking_jaren) and (not (minister_of_gs_besluit_anders
-      == true)) and ((not (beperking_type == beperking_staatsbelang)) or ((beperking_type
-      == beperking_staatsbelang) and (ministerraad_besluit_staatsbelang == false))))
+      period_start) >= maximale_beperking_jaren) and (minister_of_gs_besluit_anders
+      != "yes") and ((beperking_type != beperking_staatsbelang) or ((beperking_type
+      == beperking_staatsbelang) and (ministerraad_besluit_staatsbelang == "no"))))
       or ((not absent(overbrengdatum)) and (whole_years(overbrengdatum, period_start)
       >= beperking_termijn_jaren)))
 - dtype: Text

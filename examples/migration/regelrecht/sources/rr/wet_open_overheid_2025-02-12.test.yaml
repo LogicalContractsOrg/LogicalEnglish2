@@ -1,15 +1,15 @@
 - input:
     rr:wet_open_overheid#input.bedrijfsgegevens_ernstig_geschaad: false
-    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: false
+    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: no
     rr:wet_open_overheid#input.betreft_emissies: false
-    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: false
+    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: no
     rr:wet_open_overheid#input.bevat_bijzondere_persoonsgegevens: false
     rr:wet_open_overheid#input.bevat_identificatienummers: false
     rr:wet_open_overheid#input.bevat_vertrouwelijke_bedrijfsgegevens: false
-    rr:wet_open_overheid#input.is_milieu_informatie: false
-    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: false
+    rr:wet_open_overheid#input.is_milieu_informatie: no
+    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: no
     rr:wet_open_overheid#input.onevenredige_benadeling_ander_belang: true
-    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: false
+    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: no
     rr:wet_open_overheid#input.raakt_beveiliging_personen: false
     rr:wet_open_overheid#input.raakt_concurrentiegevoelige_gegevens: false
     rr:wet_open_overheid#input.raakt_economische_belangen: false
@@ -21,7 +21,7 @@
     rr:wet_open_overheid#input.raakt_opsporing_vervolging: false
     rr:wet_open_overheid#input.raakt_persoonlijke_levenssfeer: false
     rr:wet_open_overheid#input.raakt_veiligheid_staat: false
-    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: false
+    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: no
   name: Lid 5 blocks disclosure for non-environmental info with disproportionate harm
   output:
     rr:wet_open_overheid#heeft_lid5_weigeringsgrond: true
@@ -30,16 +30,16 @@
     start: 2025-03-01
 - input:
     rr:wet_open_overheid#input.bedrijfsgegevens_ernstig_geschaad: false
-    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: false
+    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: no
     rr:wet_open_overheid#input.betreft_emissies: false
-    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: false
+    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: no
     rr:wet_open_overheid#input.bevat_bijzondere_persoonsgegevens: false
     rr:wet_open_overheid#input.bevat_identificatienummers: false
     rr:wet_open_overheid#input.bevat_vertrouwelijke_bedrijfsgegevens: false
-    rr:wet_open_overheid#input.is_milieu_informatie: true
-    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: false
+    rr:wet_open_overheid#input.is_milieu_informatie: yes
+    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: no
     rr:wet_open_overheid#input.onevenredige_benadeling_ander_belang: true
-    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: false
+    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: no
     rr:wet_open_overheid#input.raakt_beveiliging_personen: false
     rr:wet_open_overheid#input.raakt_concurrentiegevoelige_gegevens: false
     rr:wet_open_overheid#input.raakt_economische_belangen: false
@@ -51,7 +51,7 @@
     rr:wet_open_overheid#input.raakt_opsporing_vervolging: false
     rr:wet_open_overheid#input.raakt_persoonlijke_levenssfeer: false
     rr:wet_open_overheid#input.raakt_veiligheid_staat: false
-    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: false
+    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: no
   name: Lid 5 does not apply to environmental information
   output:
     rr:wet_open_overheid#heeft_lid5_weigeringsgrond: false
@@ -60,16 +60,16 @@
     start: 2025-03-01
 - input:
     rr:wet_open_overheid#input.bedrijfsgegevens_ernstig_geschaad: true
-    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: false
+    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: no
     rr:wet_open_overheid#input.betreft_emissies: false
-    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: false
+    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: no
     rr:wet_open_overheid#input.bevat_bijzondere_persoonsgegevens: false
     rr:wet_open_overheid#input.bevat_identificatienummers: false
     rr:wet_open_overheid#input.bevat_vertrouwelijke_bedrijfsgegevens: true
-    rr:wet_open_overheid#input.is_milieu_informatie: true
-    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: false
+    rr:wet_open_overheid#input.is_milieu_informatie: yes
+    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: no
     rr:wet_open_overheid#input.onevenredige_benadeling_ander_belang: false
-    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: false
+    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: no
     rr:wet_open_overheid#input.raakt_beveiliging_personen: false
     rr:wet_open_overheid#input.raakt_concurrentiegevoelige_gegevens: false
     rr:wet_open_overheid#input.raakt_economische_belangen: false
@@ -81,7 +81,7 @@
     rr:wet_open_overheid#input.raakt_opsporing_vervolging: false
     rr:wet_open_overheid#input.raakt_persoonlijke_levenssfeer: false
     rr:wet_open_overheid#input.raakt_veiligheid_staat: false
-    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: false
+    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: no
   name: Lid 6 blocks milieu-informatie with confidential business data seriously harmed
   output:
     rr:wet_open_overheid#heeft_absolute_weigeringsgrond: true
@@ -90,16 +90,16 @@
     start: 2025-03-01
 - input:
     rr:wet_open_overheid#input.bedrijfsgegevens_ernstig_geschaad: true
-    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: false
+    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: no
     rr:wet_open_overheid#input.betreft_emissies: false
-    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: false
+    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: no
     rr:wet_open_overheid#input.bevat_bijzondere_persoonsgegevens: false
     rr:wet_open_overheid#input.bevat_identificatienummers: false
     rr:wet_open_overheid#input.bevat_vertrouwelijke_bedrijfsgegevens: true
-    rr:wet_open_overheid#input.is_milieu_informatie: true
-    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: true
+    rr:wet_open_overheid#input.is_milieu_informatie: yes
+    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: yes
     rr:wet_open_overheid#input.onevenredige_benadeling_ander_belang: false
-    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: false
+    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: no
     rr:wet_open_overheid#input.raakt_beveiliging_personen: false
     rr:wet_open_overheid#input.raakt_concurrentiegevoelige_gegevens: false
     rr:wet_open_overheid#input.raakt_economische_belangen: false
@@ -111,7 +111,7 @@
     rr:wet_open_overheid#input.raakt_opsporing_vervolging: false
     rr:wet_open_overheid#input.raakt_persoonlijke_levenssfeer: false
     rr:wet_open_overheid#input.raakt_veiligheid_staat: false
-    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: false
+    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: no
   name: Lid 6 allows milieu-informatie when public interest outweighs business harm
   output:
     rr:wet_open_overheid#heeft_absolute_weigeringsgrond: false
@@ -120,16 +120,16 @@
     start: 2025-03-01
 - input:
     rr:wet_open_overheid#input.bedrijfsgegevens_ernstig_geschaad: false
-    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: false
+    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: no
     rr:wet_open_overheid#input.betreft_emissies: false
-    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: false
+    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: no
     rr:wet_open_overheid#input.bevat_bijzondere_persoonsgegevens: false
     rr:wet_open_overheid#input.bevat_identificatienummers: false
     rr:wet_open_overheid#input.bevat_vertrouwelijke_bedrijfsgegevens: true
-    rr:wet_open_overheid#input.is_milieu_informatie: true
-    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: false
+    rr:wet_open_overheid#input.is_milieu_informatie: yes
+    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: no
     rr:wet_open_overheid#input.onevenredige_benadeling_ander_belang: false
-    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: false
+    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: no
     rr:wet_open_overheid#input.raakt_beveiliging_personen: false
     rr:wet_open_overheid#input.raakt_concurrentiegevoelige_gegevens: false
     rr:wet_open_overheid#input.raakt_economische_belangen: false
@@ -141,7 +141,7 @@
     rr:wet_open_overheid#input.raakt_opsporing_vervolging: false
     rr:wet_open_overheid#input.raakt_persoonlijke_levenssfeer: false
     rr:wet_open_overheid#input.raakt_veiligheid_staat: false
-    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: false
+    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: no
   name: Milieu-informatie with business data not seriously harmed is disclosed
   output:
     rr:wet_open_overheid#heeft_absolute_weigeringsgrond: false
@@ -150,16 +150,16 @@
     start: 2025-03-01
 - input:
     rr:wet_open_overheid#input.bedrijfsgegevens_ernstig_geschaad: true
-    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: false
+    rr:wet_open_overheid#input.belang_openbaarheid_weegt_zwaarder: no
     rr:wet_open_overheid#input.betreft_emissies: true
-    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: false
+    rr:wet_open_overheid#input.betrokkene_heeft_toestemming: no
     rr:wet_open_overheid#input.bevat_bijzondere_persoonsgegevens: false
     rr:wet_open_overheid#input.bevat_identificatienummers: false
     rr:wet_open_overheid#input.bevat_vertrouwelijke_bedrijfsgegevens: true
-    rr:wet_open_overheid#input.is_milieu_informatie: true
-    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: false
+    rr:wet_open_overheid#input.is_milieu_informatie: yes
+    rr:wet_open_overheid#input.milieu_belang_openbaarheid_weegt_op: no
     rr:wet_open_overheid#input.onevenredige_benadeling_ander_belang: true
-    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: false
+    rr:wet_open_overheid#input.persoonsgegevens_kennelijk_openbaar_gemaakt: no
     rr:wet_open_overheid#input.raakt_beveiliging_personen: true
     rr:wet_open_overheid#input.raakt_concurrentiegevoelige_gegevens: true
     rr:wet_open_overheid#input.raakt_economische_belangen: true
@@ -171,7 +171,7 @@
     rr:wet_open_overheid#input.raakt_opsporing_vervolging: true
     rr:wet_open_overheid#input.raakt_persoonlijke_levenssfeer: true
     rr:wet_open_overheid#input.raakt_veiligheid_staat: true
-    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: false
+    rr:wet_open_overheid#input.verstrekking_geen_inbreuk_levenssfeer: no
   name: Lid 7 — emissies override all refusal grounds
   output:
     rr:wet_open_overheid#heeft_absolute_weigeringsgrond: false

@@ -47,3 +47,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Pensioengerechtigde_leeftijd_in_2024_volgt_uit_de_tabel_van_lid_1_onder_m | q_algemene_ouderdomswet_gegevens_pensioenleeftijd | pass |  |
 | Pensioengerechtigde_leeftijd_in_2025_volgt_uit_het_register__lid_1_onder_n__untranslatable_ | q_algemene_ouderdomswet_gegevens_pensioenleeftijd | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 3 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 3 (3 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 3 |

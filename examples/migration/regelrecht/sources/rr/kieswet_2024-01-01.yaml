@@ -80,7 +80,7 @@ rules:
 - dtype: Date
   kind: input
   name: verkiezingsdatum
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: werkzaam_in_nederlandse_openbare_dienst
 - dtype: Decimal
@@ -113,8 +113,8 @@ rules:
   versions:
   - effective_from: 2024-01-01
     formula: ((land_van_verblijf == "ARUBA" or land_van_verblijf == "CURACAO" or land_van_verblijf
-      == "SINT_MAARTEN") and (not (((ingezetenschapsduur_jaren >= 10)) or (werkzaam_in_nederlandse_openbare_dienst
-      == true))))
+      == "SINT_MAARTEN") and ((absent(ingezetenschapsduur_jaren) or (ingezetenschapsduur_jaren
+      < 10)) and (werkzaam_in_nederlandse_openbare_dienst != "yes")))
 - approximated: it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01),
     which the translation does not write
   dtype: Judgment

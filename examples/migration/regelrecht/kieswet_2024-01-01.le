@@ -40,7 +40,7 @@ the templates are:
     the partnerschap type is *a text*; scenario element.
     the status is *a text*; scenario element.
     the verkiezingsdatum is *a date*; scenario element.
-    the rule werkzaam in nederlandse openbare dienst holds; scenario element.
+    the werkzaam in nederlandse openbare dienst is *a text*; scenario element.
     the kieswet minimum leeftijd is *a number*.
     the rule kieswet voldoet aan voorwaarden holds.
     the rule uitzondering caribisch nederland van toepassing holds.
@@ -73,16 +73,26 @@ the rule kieswet voldoet aan voorwaarden holds if
     and N >= M
     and it is not the case that the rule heeft stemrecht uitsluiting holds.
 
-rule uitzondering_caribisch_nederland_van_toepassing with provenance "Kieswet, article B1":
+rule uitzondering_caribisch_nederland_van_toepassing_1 with provenance "Kieswet, article B1":
 the rule uitzondering caribisch nederland van toepassing holds if
     the calculation date is a date D
     and 2024-01-01 <= D
     and the land van verblijf is a text
     and the text is in ["ARUBA", "CURACAO", "SINT_MAARTEN"]
-    and it is not the case that
-        the ingezetenschapsduur jaren is a number N
-        and N >= 10
-    and it is not the case that the rule werkzaam in nederlandse openbare dienst holds.
+    and it is not the case that the ingezetenschapsduur jaren is a number
+    and the werkzaam in nederlandse openbare dienst is a second text
+    and the second text is not equal to "yes".
+
+rule uitzondering_caribisch_nederland_van_toepassing_2 with provenance "Kieswet, article B1":
+the rule uitzondering caribisch nederland van toepassing holds if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and the land van verblijf is a text
+    and the text is in ["ARUBA", "CURACAO", "SINT_MAARTEN"]
+    and the ingezetenschapsduur jaren is a number N
+    and N < 10
+    and the werkzaam in nederlandse openbare dienst is a second text
+    and the second text is not equal to "yes".
 
 rule heeft_stemrecht with provenance "Kieswet, article B1":
 the rule heeft stemrecht holds if
@@ -172,6 +182,7 @@ scenario Persoon_woonachtig_in_Aruba_zonder_tien_jaar_ingezetenschap_of_openbare
     the nationaliteit is "NEDERLANDS".
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
+    the werkzaam in nederlandse openbare dienst is "no".
     % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
     % q_heeft_stemrecht expects answers [].
 
@@ -184,6 +195,7 @@ scenario Persoon_woonachtig_in_Curacao_met_tien_jaar_ingezetenschap_mag_wel_stem
     the nationaliteit is "NEDERLANDS".
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
+    the werkzaam in nederlandse openbare dienst is "no".
     % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
     % q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
 
@@ -196,7 +208,7 @@ scenario Persoon_werkzaam_in_Nederlandse_openbare_dienst_op_Sint_Maarten_mag_wel
     the nationaliteit is "NEDERLANDS".
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
-    the rule werkzaam in nederlandse openbare dienst holds.
+    the werkzaam in nederlandse openbare dienst is "yes".
     % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
     % q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
 

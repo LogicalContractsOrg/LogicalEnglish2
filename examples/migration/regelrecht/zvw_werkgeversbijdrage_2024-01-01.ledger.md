@@ -53,3 +53,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Berekening_met_decimalen_in_bruto_loon | q_zvw_werkgeversbijdrage | pass |  |
 | Berekening_met_decimalen_in_bruto_loon | q_zvw_werkgeversbijdrage_bijdrage_inkomen | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 20 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 20 (20 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 20 |

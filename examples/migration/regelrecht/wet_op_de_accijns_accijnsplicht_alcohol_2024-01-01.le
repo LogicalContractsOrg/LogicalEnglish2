@@ -226,10 +226,9 @@ the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds i
     and the type product is a text T
     and the type bier is a text N
     and T = N
-    and it is not the case that
-        the type product is a text M
-        and the type bier is a text K
-        and M = K
+    and the type product is a text M
+    and the type bier is a text K
+    and it is not the case that M = K
     and the alcoholpercentage is a number P
     and the grens overig alcohol is a number Q
     and P > Q
@@ -259,10 +258,9 @@ the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds i
     and the type product is a text T
     and the type wijn niet mousserend is a text N
     and T = N
-    and it is not the case that
-        the type product is a text M
-        and the type bier is a text K
-        and M = K
+    and the type product is a text M
+    and the type bier is a text K
+    and it is not the case that M = K
     and the alcoholpercentage is a number P
     and the grens overig alcohol is a number Q
     and P > Q
@@ -292,10 +290,9 @@ the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds i
     and the type product is a text T
     and the type wijn mousserend is a text N
     and T = N
-    and it is not the case that
-        the type product is a text M
-        and the type bier is a text K
-        and M = K
+    and the type product is a text M
+    and the type bier is a text K
+    and it is not the case that M = K
     and the alcoholpercentage is a number P
     and the grens overig alcohol is a number Q
     and P > Q
@@ -325,10 +322,9 @@ the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds i
     and the type product is a text T
     and the type tussenproduct niet mousserend is a text N
     and T = N
-    and it is not the case that
-        the type product is a text M
-        and the type bier is a text K
-        and M = K
+    and the type product is a text M
+    and the type bier is a text K
+    and it is not the case that M = K
     and the alcoholpercentage is a number P
     and the grens overig alcohol is a number Q
     and P > Q
@@ -358,10 +354,9 @@ the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds i
     and the type product is a text T
     and the type tussenproduct mousserend is a text N
     and T = N
-    and it is not the case that
-        the type product is a text M
-        and the type bier is a text K
-        and M = K
+    and the type product is a text M
+    and the type bier is a text K
+    and it is not the case that M = K
     and the alcoholpercentage is a number P
     and the grens overig alcohol is a number Q
     and P > Q
@@ -391,10 +386,9 @@ the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds i
     and the type product is a text T
     and the type overige alcohol is a text N
     and T = N
-    and it is not the case that
-        the type product is a text M
-        and the type bier is a text K
-        and M = K
+    and the type product is a text M
+    and the type bier is a text K
+    and it is not the case that M = K
     and the alcoholpercentage is a number P
     and the grens overig alcohol is a number Q
     and P > Q
@@ -498,14 +492,12 @@ rule voldoet_aan_vergunningsplicht_1 with provenance "Wet op de accijns, article
 the rule voldoet aan vergunningsplicht holds if
     the calculation date is a date D
     and 2024-01-01 <= D
-    and it is not the case that
-        the activiteit is a text T
-        and the activiteit productie is a text N
-        and T = N
-    and it is not the case that
-        the activiteit is a text M
-        and the activiteit opslag is a text K
-        and M = K.
+    and the activiteit is a text T
+    and the activiteit productie is a text N
+    and it is not the case that T = N
+    and the activiteit is a text M
+    and the activiteit opslag is a text K
+    and it is not the case that M = K.
 
 rule voldoet_aan_vergunningsplicht_2 with provenance "Wet op de accijns, article 5":
 the rule voldoet aan vergunningsplicht holds if

@@ -27,8 +27,8 @@ the templates are:
     the belasting adres is *a text*; scenario element.
     the belasting adres huisnummer is *a text*; scenario element.
     the belasting adres postcode is *a text*; scenario element.
-    the rule langdurig afwezig holds; scenario element.
-    the rule onbestelbaar retour holds; scenario element.
+    the langdurig afwezig is *a text*; scenario element.
+    the onbestelbaar retour is *a text*; scenario element.
     the toeslag adres is *a text*; scenario element.
     the toeslag adres huisnummer is *a text*; scenario element.
     the toeslag adres postcode is *a text*; scenario element.
@@ -133,6 +133,8 @@ scenario Normaal_adres_zonder_meldingen_of_profielen___geen_signaal is, as state
     the belasting adres is "present".
     the belasting adres huisnummer is "15".
     the belasting adres postcode is "7890IJ".
+    the langdurig afwezig is "absent".
+    the onbestelbaar retour is "absent".
     the toeslag adres is "present".
     the toeslag adres huisnummer is "15".
     the toeslag adres postcode is "7890IJ".
@@ -147,6 +149,8 @@ scenario Hoog_aantal_bewoners_maar_met_woonfunctie___geen_signaal is, as stated 
     the belasting adres is "present".
     the belasting adres huisnummer is "200".
     the belasting adres postcode is "2345KL".
+    the langdurig afwezig is "absent".
+    the onbestelbaar retour is "absent".
     the toeslag adres is "present".
     the toeslag adres huisnummer is "200".
     the toeslag adres postcode is "2345KL".
@@ -163,6 +167,8 @@ scenario Adres_zonder_woonfunctie_maar_met_laag_aantal_bewoners___geen_signaal i
     the belasting adres is "present".
     the belasting adres huisnummer is "50".
     the belasting adres postcode is "6789MN".
+    the langdurig afwezig is "absent".
+    the onbestelbaar retour is "absent".
     the toeslag adres is "present".
     the toeslag adres huisnummer is "50".
     the toeslag adres postcode is "6789MN".

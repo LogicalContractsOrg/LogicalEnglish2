@@ -61,3 +61,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Handelingsonbekwame_heeft_SELF_delegatie_met_alleen_leesrecht | q_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties | pass |  |
 | Handelingsbekwame_heeft_SELF_delegatie_met_volledige_rechten | q_burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 12 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 2 (2 pass, 0 fail) and keeps 10 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 12 |

@@ -65,3 +65,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
 | Volmacht_geldig_vanaf_ingangsdatum_wordt_correct_geregistreerd | q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 22 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 10 (10 pass, 0 fail) and keeps 8 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 18 |
+| not taken: a step the reader does not take | 4 |

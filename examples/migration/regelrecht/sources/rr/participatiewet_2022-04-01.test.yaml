@@ -3,6 +3,7 @@
     - rr:participatiewet#input.is_in_medebewoners: true
     - rr:participatiewet#input.is_in_medebewoners: true
     - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
     rr:participatiewet#input.is_gehuwd: false
     rr:participatiewet#input.leeftijd: 35
   name: Een alleenstaande van 21 of ouder met drie medebewoners
@@ -16,6 +17,7 @@
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
     - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
     rr:participatiewet#input.is_gehuwd: false
     rr:participatiewet#input.leeftijd: 19
   name: Een belanghebbende jonger dan 21 valt buiten dit artikel
@@ -27,6 +29,7 @@
 - input:
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
     rr:participatiewet#input.is_gehuwd: true
     rr:participatiewet#input.leeftijd: 35
     rr:participatiewet#input.leeftijd_echtgenoot: 33
@@ -38,6 +41,7 @@
 - input:
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
     rr:participatiewet#input.is_gehuwd: true
     rr:participatiewet#input.leeftijd: 35
     rr:participatiewet#input.leeftijd_echtgenoot: 19
@@ -49,6 +53,7 @@
 - input:
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
     rr:participatiewet#input.is_gehuwd: true
     rr:participatiewet#input.leeftijd: 35
     rr:participatiewet#input.leeftijd_echtgenoot: 19
@@ -59,6 +64,7 @@
     start: 2025-01-01
 - input:
     rr:participatiewet#individuals.medebewoners_item: []
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
     rr:participatiewet#input.is_gehuwd: false
     rr:participatiewet#input.leeftijd: 35
   name: Zonder medebewoners is de kostendelersnorm niet van toepassing
@@ -71,6 +77,7 @@
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
     - rr:participatiewet#input.is_in_medebewoners: true
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
     rr:participatiewet#input.is_gehuwd: false
     rr:participatiewet#input.leeftijd: 35
   name: Medebewoners onder de 21 tellen gewoon mee

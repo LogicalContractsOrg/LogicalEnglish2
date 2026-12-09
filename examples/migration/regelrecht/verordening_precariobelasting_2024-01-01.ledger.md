@@ -60,3 +60,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Niet_belastingplichtig___geen_actieve_terrasvergunning | q_verordening_precariobelasting_voldoet_aan_voorwaarden | pass |  |
 | Niet_belastingplichtig___locatie_niet_op_openbare_weg | q_verordening_precariobelasting_voldoet_aan_voorwaarden | pass |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 16 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 16 (16 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 16 |

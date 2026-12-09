@@ -115,7 +115,7 @@ rules:
 - dtype: Decimal
   kind: input
   name: partner_vervreemdingsvoordelen
-- dtype: Judgment
+- dtype: Text
   kind: input
   name: partner_verzekerd
 - dtype: Decimal
@@ -209,7 +209,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14
   versions:
   - effective_from: 2026-01-01
-    formula: ((partner_verzekerd == true) and (not absent(overlijdensdatum_partner))
+    formula: ((partner_verzekerd == "yes") and (not absent(overlijdensdatum_partner))
       and (wet_brp_leeftijd < algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
       and ((heeft_kind_onder_18 == true) or (ao_percentage >= ao_drempel)))
 - approximated: it reads residue (heeft_kind_onder_18), which the translation does

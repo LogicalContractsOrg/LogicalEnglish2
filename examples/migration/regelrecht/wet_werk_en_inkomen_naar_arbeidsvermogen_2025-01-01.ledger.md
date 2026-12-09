@@ -25,3 +25,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_werk_en_inkomen_naar_arbeidsvermogen#wia_uitkering_status_status | input | encoded | input -> a fact the scenario states | rs_wia_uitkering_status_status |  |
 | rr:wet_werk_en_inkomen_naar_arbeidsvermogen#heeft_wia_uitkering | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_heeft_wia_uitkering |  |
 
+
+## Coverage of the law's feature files
+
+The law's feature files state 0 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|

@@ -15,7 +15,7 @@ the target language is: prolog.
 the templates are:
     the calculation date is *a date*; scenario element.
     the aantal onbestelbaar is *a number*; scenario element.
-    the rule onbestelbaar retour holds; scenario element.
+    the onbestelbaar retour is *a text*; scenario element.
     the obr drempel herhaald is *a number*.
     the twijfel obr enkel is *a text*.
     the twijfel obr herhaald is *a text*.
@@ -54,7 +54,8 @@ rule wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres with provenance "Wet b
 the rule wet brp terugmelding cjib heeft gerede twijfel adres holds if
     the calculation date is a date D
     and 2023-05-15 <= D
-    and the rule onbestelbaar retour holds.
+    and the onbestelbaar retour is a text
+    and the text is equal to "yes".
 
 rule wet_brp_terugmelding_cjib_twijfel_reden with provenance "Besluit basisregistratie personen, article 28":
 the wet brp terugmelding cjib twijfel reden is a text if
@@ -64,6 +65,7 @@ the wet brp terugmelding cjib twijfel reden is a text if
         and the obr drempel herhaald is a number M
         and N >= M
         and the twijfel obr herhaald is the text
-        otherwise the rule onbestelbaar retour holds
+        otherwise the onbestelbaar retour is a second text
+        and the second text is equal to "yes"
         and the twijfel obr enkel is the text.
 

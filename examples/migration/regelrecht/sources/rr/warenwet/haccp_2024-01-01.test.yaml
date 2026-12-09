@@ -1,7 +1,7 @@
 - input:
     rr:warenwet/haccp#input.bereidt_of_serveert_voedsel: true
-    rr:warenwet/haccp#input.heeft_haccp_systeem: false
-    rr:warenwet/haccp#input.is_geregistreerd_nvwa: true
+    rr:warenwet/haccp#input.heeft_haccp_systeem: no
+    rr:warenwet/haccp#input.is_geregistreerd_nvwa: yes
     rr:warenwet/haccp#input.sbi_code: !!str 56101
   name: Restaurant (SBI 56101) zonder HACCP-systeem - voldoet niet
   output:
@@ -13,8 +13,8 @@
     start: 2024-06-01
 - input:
     rr:warenwet/haccp#input.bereidt_of_serveert_voedsel: true
-    rr:warenwet/haccp#input.heeft_haccp_systeem: false
-    rr:warenwet/haccp#input.is_geregistreerd_nvwa: false
+    rr:warenwet/haccp#input.heeft_haccp_systeem: no
+    rr:warenwet/haccp#input.is_geregistreerd_nvwa: no
     rr:warenwet/haccp#input.sbi_code: !!str 8230
   name: Bedrijf met niet-voedings SBI maar serveert wel voedsel - verplichting geldt
   output:
@@ -27,6 +27,8 @@
     start: 2024-06-01
 - input:
     rr:warenwet/haccp#input.bereidt_of_serveert_voedsel: false
+    rr:warenwet/haccp#input.heeft_haccp_systeem: absent
+    rr:warenwet/haccp#input.is_geregistreerd_nvwa: absent
     rr:warenwet/haccp#input.sbi_code: !!str 4771
   name: Kledingwinkel - geen levensmiddelenbedrijf
   output:
@@ -35,6 +37,8 @@
     start: 2024-06-01
 - input:
     rr:warenwet/haccp#input.bereidt_of_serveert_voedsel: false
+    rr:warenwet/haccp#input.heeft_haccp_systeem: absent
+    rr:warenwet/haccp#input.is_geregistreerd_nvwa: absent
     rr:warenwet/haccp#input.sbi_code: !!str 6201
   name: IT-bedrijf - geen levensmiddelenbedrijf
   output:
