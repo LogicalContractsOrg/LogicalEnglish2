@@ -339,4 +339,11 @@ These were found while building the translator; each is worked around here.
   patterns of a ruleset (`X!Y`) are lib/lists' `followed by` sentences,
   not residue (`test_epilog.pl`, `list_patterns_followed_by`): the Examples
   page's `lists`, `sets` and `nlp` can have twins now (not yet built).
+- **10 December 2026** (MigrationsRenewalPlan, review 1 E1). A function
+  definition `f(X) := E` is a relation with the value as its last place,
+  and a call inside `evaluate` is a condition before the expression that
+  uses the value; `floor`, `ceiling`, `round`, `abs` and `sqrt` are LE
+  arithmetic. sophia and badsophia have no residue now (their game,
+  `solution`, was residue) and end where EpilogJS ends. Test
+  `function_definitions_are_relations`.
 

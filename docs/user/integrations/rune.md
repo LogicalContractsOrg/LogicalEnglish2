@@ -385,7 +385,7 @@ The table follows the order of a Rune model.
 | `reporting rule R from T` | a rule that concludes `the <r> of *a t* is *a value*`, marked `memorable` so that each value is worked out once per query | |
 | `eligibility rule` | a sentence about the input, `*a trade* is reportable`, and a query that each scenario expects to hold | |
 | `report ... with type`, `[ruleReference]` | one rule per field, `the <body> <corpus> field <field> of an instruction is a value`, with a query per field | The rule follows Rune's `RuleReferenceService`: an outer `[ruleReference for x -> y R]` wins over the attribute's own. A field with `[ruleReference empty]` gets no rule and is not reported |
-| `[docReference]` of a regulator's corpus | the field rule's citation: `rule <label> with provenance "<document, place>", confer "<provision>":` | See [Citations](#citations) |
+| `[docReference]` of a regulator's corpus | the field rule's citation: `rule <label> with provenance <document> at "<place>", confer "<provision>":` | See [Citations](#citations) |
 | `[docReference ISDA ...]` | a comment above the rule, `Industry reading, <source, date>: "<provision>"` | Any `[docReference]` whose body name begins with `ISDA` is taken as the industry's reading; the first other one is the citation. LE keeps one document per rule |
 | `filter`, `extract`, `then` | conditions on each element, with the implicit `item` bound; the result, `the list of each V such that ...` | |
 | `only-element`, `first`, `last`, `distinct`, `count`, `sum`, `max`, `sort` | the list, then an operation of the library: `the only element of *a list* is *a value*` | |
@@ -414,14 +414,15 @@ line added; it is not a file of the repository):
 
 ```
 % reporting rule miniature.reporting.TradeIdentifier: Trade identifier
-rule reporting_trade_identifier with provenance "MiniRegulator Mini Reporting Rules, section 4",
+rule reporting_trade_identifier with provenance MiniRegulator Mini Reporting Rules at "section 4",
         confer "The report shall identify the trade by its identifier.":
 the trade identifier of a trade is a value if
     the trade id of the trade is the value.
 ```
 
-The document is the body and the corpus's display name, followed by each
-segment of the reference (`dataElement` is written "data element"). The
+The document is the body and the corpus's display name. The place in it,
+after `at`, is the segments of the reference (`dataElement` is written
+"data element"), so all the rules of one regulation cite one document. The
 editor shows the citation beside the rule and in every explanation that uses
 it, so that a field's value can be followed back to the passage of the
 regulation.

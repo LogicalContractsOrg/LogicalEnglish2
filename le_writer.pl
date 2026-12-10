@@ -416,7 +416,13 @@ one_query_([I|Is0], Seen, [I|Is]) :- one_query_(Is0, Seen, Is).
 library_functions(Header, Items0, Items) :-
     (   memberchk(library_functions(false), Header)
     ->  Items = Items0
-    ;   library_function_texts(Texts),
+    ;   %  only the functions of the libraries the program includes: a
+        %  template of the same words in another resource (the Rune twins'
+        %  own `rune.le` has `the text of *a value*`, a template there) is
+        %  not lib/text's function
+        ( memberchk(includes(Incs), Header) -> true ; Incs = [] ),
+        library_function_texts(Texts0),
+        findall(K, ( member(Lib-K, Texts0), memberchk(Lib, Incs) ), Texts),
         maplist(library_function_item(Texts), Items0, Items)
     ).
 
@@ -448,15 +454,17 @@ template_key(Text, Key) :-
 
 %!  library_function_texts(-Keys) is det.
 %
-%   The template keys of the functions that lib/*.le declare: the lines of
-%   each `the functions are:` section, up to the blank line that ends it.
+%   Library-Key pairs: the template keys of the functions that lib/*.le
+%   declare (the lines of each `the functions are:` section, up to the blank
+%   line that ends it), each with its library's name.
 library_function_texts(Keys) :-
     library_function_texts_cache(Keys), !.
 library_function_texts(Keys) :-
     writer_dir(Dir),
     atomic_list_concat([Dir, '/lib/*.le'], Pattern),
     expand_file_name(Pattern, Files),
-    findall(K, ( member(F, Files), library_file_function(F, K) ), Ks0),
+    findall(Lib-K, ( member(F, Files), file_base_name(F, B), file_name_extension(Lib, _, B),
+                     library_file_function(F, K) ), Ks0),
     sort(Ks0, Keys),
     assertz(library_function_texts_cache(Keys)).
 

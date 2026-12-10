@@ -13,7 +13,7 @@ view definition is a rule and each view has a query. A file with operation
 definitions, a game in particular, becomes a program in *LE for LPS*, the form
 of Logical English that runs over time, in which each operation rule is a
 causal law. The translation goes one way only: nothing writes Epilog back.
-Functional terms, function definitions and list patterns are not translated;
+Functional terms are not translated;
 [What is not translated](#what-is-not-translated) says what you get instead.
 
 ## Contents
@@ -286,7 +286,9 @@ The table follows the vocabulary of the Epilog site.
 | `countofall(X, φ, N)`, and `evaluate(countofall(X, φ), N)` | an aggregate: `N is the count of each X such that …` | Both forms; the function form only as the whole expression of `evaluate` |
 | `mutex(X1,…,Xn)` | each pair of the arguments `is not equal to` | |
 | `symless(X,Y)`, `symleq(X,Y)` | dropped | See [Differences in meaning](#differences-in-meaning) |
-| `setofall`, a functional term, `f(X) := …`, a list pattern `X!L` | a residue block | See [What is not translated](#what-is-not-translated) |
+| `f(X) := E` | a relation with the value as its last place, `*a thing* f *a second thing*`, defined by `E`; a call inside `evaluate` is a condition before the expression that uses its value | `floor`, `ceiling`, `round`, `abs` and `sqrt` are Logical English arithmetic |
+| a list pattern `X!L` | lib/lists' sentence, `the list is an item followed by a second list`, and the program includes `lists` | |
+| `setofall`, a functional term | a residue block | See [What is not translated](#what-is-not-translated) |
 | a view | a query, `which thing is …` | |
 
 ### The wording
@@ -432,9 +434,7 @@ Assistant's residue mode (see [the assistants](../guide/assistants.md#the-contra
 | Epilog | Residue block | Why |
 |---|---|---|
 | a sentence with a functional term in an argument (`and(p,q)`, `goodmove(move(U,V,X,Y))`, `init(location(cell(a,1), piece(white,rook,1)))`) | `functional_term_K` | An argument of a Logical English sentence holds a constant, not a term. The game relations `init`, `base`, `action` and `legal` are the exception: their argument is a sentence, which the translator unwraps |
-| a function definition `f(X) := …` | `function_definition_K` | Logical English has no user-defined functions in expressions |
-| a sentence whose `evaluate` calls another function (one defined with `:=`, `rem`, `floor`, …, or an aggregate inside a larger expression) | `function_call_K` | Only `plus`, `times`, `minus`, `quotient`, `max` and `min`, and `countofall` as the whole expression, are translated |
-| a clause that takes a list apart (`mem(X,X!Y)`) | `list_pattern_K` | |
+| a sentence whose `evaluate` calls a built-in function that Logical English arithmetic does not have (`remainder`, …, or an aggregate inside a larger expression) | `function_call_K` | `plus`, `times`, `minus`, `quotient`, `max`, `min`, `floor`, `ceiling`, `round`, `abs`, `sqrt`, the functions the program defines with `:=`, and `countofall` as the whole expression, are translated |
 | `setofall(X, φ, L)`, and `evaluate(setofall(X, φ), L)` | `aggregate_K` | Logical English's `the list of each … such that` keeps duplicates and the order of finding, where `setofall` gives a set |
 | a move whose operations call operations more than five levels deep, or call themselves | `deep_operations_K` | The block holds the Epilog rules of the operation concerned. The effects reached through calls deeper than five have no causal law, and the ledger marks the move *approximated* |
 | a state fact of `init` that holds a functional term | `init_terms_1` | |

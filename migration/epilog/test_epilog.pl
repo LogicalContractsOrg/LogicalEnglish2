@@ -163,15 +163,19 @@ test(functional_terms_are_residue, [setup(tmp_dir(D)), cleanup(delete_directory_
     assertion(sub_string(Note, _, _, _, "2 residue")),
     le_kbs:load_text(Text, D, _).
 
-%   A function definition and the sentences that call it: residue blocks.
-test(function_definitions_are_residue, [setup(tmp_dir(D)), cleanup(delete_directory_and_contents(D))]) :-
-    open_epilog(epilog, "num(1)\ndouble(X) := times(X,2)\nbig(X,Y) :- num(X) & evaluate(plus(double(X),1),Y)\nsmall(X) :- num(X)\n", D, Text, Note),
-    assertion(sub_string(Text, _, _, _, "% RESIDUE function_definition_1 BEGIN")),
-    assertion(sub_string(Text, _, _, _, "% RESIDUE function_call_1 BEGIN")),
-    assertion(\+ sub_string(Text, _, _, _, "double(_")),
-    residue_count(Text, 2),
-    assertion(sub_string(Note, _, _, _, "2 residue")),
-    le_kbs:load_text(Text, D, _).
+%   A function definition is a relation with the value as its last place,
+%   and a call is a condition before the expression that uses the value
+%   (MigrationsRenewalPlan, review 1 E1; residue until 10 December 2026).
+test(function_definitions_are_relations, [setup(tmp_dir(D)), cleanup(delete_directory_and_contents(D))]) :-
+    open_epilog(epilog, "num(1)\nnum(4)\ndouble(X) := times(X,2)\nhalf(X) := floor(quotient(X,2))\nbig(X,Y) :- num(X) & evaluate(plus(double(X),half(X)),Y)\n", D, Text0, Note),
+    residue_count(Text0, 0),
+    assertion(sub_string(Note, _, _, _, "0 residue")),
+    once(sub_string(Text0, B, _, _, "query big is:")), sub_string(Text0, 0, B, _, Front), sub_string(Text0, B, _, 0, Back),
+    atomics_to_string([Front, "scenario s is:\n    big expects answers [\"1 is the big of 2\", \"4 is the big of 10\"].\n\n", Back], Text),
+    directory_file_path(D, 'fn.le', LE),
+    setup_call_cleanup(open(LE, write, S), write(S, Text), close(S)),
+    le_kbs:runTestsFor(LE, test_file(_, Rs)),
+    assertion(Rs = [pass(_, _)]).
 
 %   mutex compares its own arguments (findall/3 once copied them, so the
 %   inequalities were over fresh variables); countofall as a function inside

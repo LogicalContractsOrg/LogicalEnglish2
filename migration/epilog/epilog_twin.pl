@@ -129,7 +129,26 @@ arith(E, A, Pre) :- compound(E), E =.. [F|Args], memberchk(F-Op, [plus-(+), time
     ( F == minus, As = [_] -> A = -(A0) ; A = A1 ), Pre = Pre0.
 arith(E, M, Pre) :- compound(E), E =.. [F, X, Y], memberchk(F, [max, min]), !,
     arith(X, XA, P1), arith(Y, YA, P2), M =.. [F, XA, YA], append(P1, P2, Pre).
+%   floor, ceiling, round, abs, sqrt: LE's arithmetic has them (language.md §7)
+arith(E, M, Pre) :- compound(E), E =.. [F, X], memberchk(F-PF, [floor-floor, ceiling-ceiling, round-round, abs-abs, sqrt-sqrt]), !,
+    arith(X, XA, Pre), M =.. [PF, XA].
+%   a function the program defines with `:=` (MigrationsRenewalPlan, review
+%   1 E1): a relation with the value as its last place, called before the
+%   expression that uses its value
+arith(E, V, Pre) :- compound(E), E =.. [F|Args], length(Args, N),
+    nb_current(epilog_defined_functions, Fs), memberchk(F/N, Fs), !,
+    maplist(arith_value, Args, Vs, Pres), append(Pres, Pre0),
+    append(Vs, [V], CallArgs), Call =.. [F|CallArgs],
+    append(Pre0, [Call], Pre).
 arith(E, E, []).
+
+%   An argument of a call: a value (a variable or a number), its expression
+%   computed first.
+arith_value(E, V, Pre) :-
+    arith(E, A, Pre0),
+    (   ( var(A) ; number(A) ) -> V = A, Pre = Pre0
+    ;   append(Pre0, [V is A], Pre)
+    ).
 
 op_fold([], _, A, A).
 op_fold([X|Xs], Op, Acc, A) :- T =.. [Op, Acc, X], op_fold(Xs, Op, T, A).
@@ -155,6 +174,9 @@ clause_of(rule(H, Bs), (H1 :- B)) :- !,
     %  max and min in an evaluation: two clauses (LE has no max in expressions)
     unmax(Gs1, Gs), list_conj(Gs, B).
 clause_of(fact(F), F1) :- lists_of(F, F0), wrap_nullary(F0, F1).
+clause_of(definition(H, E), (H1 :- B)) :-
+    H =.. [F|Xs], append(Xs, [R], Ys), H1 =.. [F|Ys],
+    builtin_goal(evaluate(E, R), G), conj_list(G, Gs), list_conj(Gs, B).
 
 symbol_order(L) :- compound(L), functor(L, F, 2), memberchk(F, [symless, symleq]).
 
@@ -207,7 +229,7 @@ lists_of(T, T).
 %   Such a sentence is not translated but kept as a residue block. In a
 %   game (Game == true) the GDL wrappers (`init(cell(1,1,b))`,
 %   `legal(mark(M,N))`, ...) hold a literal, not a term.
-unsupported_sentence(_, _, definition(H, _), definition(F/N)) :- !, functor(H, F, N).
+unsupported_sentence(_, Ss, definition(_, E), Why) :- !, expr_unsupported(Ss, E, Why).
 unsupported_sentence(G, Ss, rule(H, Bs), Why) :- !,
     ( head_unsupported(G, Ss, H, Why) -> true ; member(B, Bs), lit_unsupported(G, Ss, B, Why) ), !.
 unsupported_sentence(G, Ss, fact(F), Why) :- !, head_unsupported(G, Ss, F, Why).
@@ -244,11 +266,11 @@ functional_arg(A, functional(A)).
 expr_unsupported(_, E, _) :- \+ compound(E), !, fail.
 expr_unsupported(Ss, E, Why) :-
     E =.. [F|As], length(As, N),
-    (   ( memberchk(F, [plus, times, minus, quotient]) ; N =:= 2, memberchk(F, [max, min]) )
+    (   ( memberchk(F, [plus, times, minus, quotient]) ; N =:= 2, memberchk(F, [max, min])
+        ; N =:= 1, memberchk(F, [floor, ceiling, round, abs, sqrt])
+        ; member(definition(D, _)-_, Ss), functor(D, F, N) )
     ->  member(A, As), expr_unsupported(Ss, A, Why), !
-    ;   (   member(definition(D, _)-_, Ss), functor(D, F, N) -> Why = function(F/N, defined)
-        ;   Why = function(F/N, builtin)
-        )
+    ;   Why = function(F/N, builtin)
     ).
 
 why_text(definition(F/N), function_definition, Title, Note) :-
@@ -267,6 +289,11 @@ why_text(function(F/N, builtin), function_call, Title, Note) :-
 why_text(aggregate(F/N), aggregate, Title, Note) :-
     format(string(Title), "a sentence with the aggregate ~w/~w", [F, N]),
     Note = "setofall builds a list of answers, which this translator does not map".
+
+%   The functions the program defines with `:=`, for arith/3.
+defined_functions(Ss) :-
+    findall(F/N, ( member(definition(D, _)-_, Ss), functor(D, F, N) ), Fs),
+    nb_setval(epilog_defined_functions, Fs).
 
 %!  residue_items(+Game, +Sentences, -Kept, -Residues) is det.
 %
@@ -435,6 +462,7 @@ theory_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     ),
     %  what LE cannot say (functional terms, functions): residue blocks
     append(RS, DS0, All0),
+    defined_functions(All0),
     residue_items(false, RS, RSKept, RRes),
     residue_items(false, DS0, DS, DRes),
     append(RRes, DRes, Res0),
@@ -626,6 +654,7 @@ game_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, []))
     maplist(undot_sentence, SsAll0, SsAll1),
     maplist(aggregate_functions, SsAll1, SsAll),
     %  what LE cannot say (functional terms, functions): residue blocks
+    defined_functions(SsAll),
     residue_items(true, SsAll, Ss00, Res0),
     maplist(gdl_rename, Ss00, Ss0),
     type_relations(Ss0, Types),
@@ -742,7 +771,7 @@ prolog_init(Ss, EF, Init) :-
     ->  variant_sha1(Ss, H), atom_concat(epilog_eval_, H, M),
         %  every relation of the program prefixed (a relation named like a
         %  Prolog built-in, skirmish's number/1, is the program's own)
-        findall(C, ( member(S1-_, Ss), \+ S1 = handler(_, _, _), \+ S1 = definition(_, _), eval_clause(S1, C0),
+        findall(C, ( member(S1-_, Ss), \+ S1 = handler(_, _, _), eval_clause(S1, C0),
                      eval_rename(C0, C) ), Cs),
         findall(PI, ( member(C, Cs), ( clause_pi(C, PI) ; C = (_ :- B), eval_goal_pi(B, PI) ) ), PIs0), sort(PIs0, PIs),
         forall(member(PI, PIs), dynamic(M:PI)),
@@ -755,6 +784,7 @@ prolog_init(Ss, EF, Init) :-
 
 eval_clause(rule(H, Bs), (H1 :- B)) :- !, lists_of(H, H1), maplist(lists_of, Bs, Bs1), maplist(body_goal, Bs1, Gs), list_conj(Gs, B).
 eval_clause(fact(F), F1) :- lists_of(F, F1).
+eval_clause(definition(H, E), C) :- clause_of(definition(H, E), C).
 
 eval_rename((H :- B), (H1 :- B1)) :- !, eval_rel(H, H1), eval_body(B, B1).
 eval_rename(H, H1) :- eval_rel(H, H1).

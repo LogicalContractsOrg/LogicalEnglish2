@@ -712,3 +712,12 @@ rule of each twin's main file back and runs the result (the figures are in
 *How it is checked*).
 
 **The CDM on its own.** `cdm_build.pl`: the twin of `cdm.product.qualification` (172 definitions, 1 approximated), its scenarios the economic terms of the products of DRR's test pack, checked against the CDM's own Java (`CdmQualifyOracle.java`): 22,000 of 22,000 answers agree (100 functions on each of 220 products; `runs/cdm_product_qualification.txt`). Each scenario names its economic terms (`the economic terms of the instruction is economic_terms_27`) and each query starts from them: a qualification that counts the payouts of its economic terms names them nowhere else, so that the query answered for none in particular, and held when a swaption's underlying swap qualified.
+- **10 December 2026** (MigrationsRenewalPlan, review 4 R1). A field
+  rule cites the regulation as its document and the reference's segments
+  as the place in it (`with provenance CFTC Margin at "appendix 1, data
+  element 13, field Counterparty 1 (reporting counterparty)", confer …`):
+  the rules of one regulation cite one document, where 4,468 rules cited
+  1,672 "documents". The industry readings stay comments; the documents'
+  addresses (`is published at`) are still to be written by hand. The 28
+  private twins rebuilt, with LE2's wave A and B writer.
+

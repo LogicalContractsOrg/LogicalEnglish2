@@ -1595,10 +1595,14 @@ doc_trailers(D, P) :-
     ( get_dict('$order', D, Order) -> true ; dict_keys(D, Order) ),
     findall(T, ( member(K, Order), get_dict(K, D, V), \+ memberchk(K, [source, provision, '$order', for, in, '_extra']),
                  locator_word(K, KW), format(atom(T), '~w ~w', [KW, V]) ), Ts),
-    ( Ts == [] -> Doc = Doc0 ; atomic_list_concat(Ts, ', ', Loc), format(atom(Doc), '~w, ~w', [Doc0, Loc]) ),
-    (   get_dict(provision, D, Pr), Pr \== '' -> clean_quote(Pr, Q), P = [as_stated_in(Doc), confer(Q)]
-    ;   P = [as_stated_in(Doc)]
-    ).
+    %  the regulation is the document, the place in it the locator
+    %  (MigrationsRenewalPlan, review 4 R1: until 10 December 2026 the place
+    %  was joined to the name, and 4,468 rules cited 1,672 "documents")
+    ( Ts == [] -> LocP = [] ; atomic_list_concat(Ts, ', ', Loc), LocP = [at(Loc)] ),
+    (   get_dict(provision, D, Pr), Pr \== '' -> clean_quote(Pr, Q), QP = [confer(Q)]
+    ;   QP = []
+    ),
+    append([[as_stated_in(Doc0)], LocP, QP], P).
 
 dict_keys(D, Ks) :- dict_pairs(D, _, Ps), pairs_keys(Ps, Ks).
 
