@@ -218,6 +218,8 @@ program whose `is a` facts name labels with parentheses). On 8 December 2026,
 (the three of `test_lrml.pl`) and the miniature: all the same. `main/0` over
 the present folders (about 300 programs) did not finish in 25 minutes,
 because it reports only at the end; run it per file, or with a longer limit.
+On 10 December 2026 the whole run took about 15 minutes: 292 programs, 108
+the same, 6 different, 178 skipped (refused by the exporter), 0 errors.
 
 **The check before the text.** The exporter refuses a program with anything
 LegalRuleML cannot state faithfully, listing each with its line
@@ -348,3 +350,11 @@ has anything besides declarations.
   defeat marked in the ledger, and the export's prefixes, association keys,
   fact templates and scenario keys made to fit the compact XSD
   (`test_lrml.pl`: 26 of 26 before, 30 of 30 after).
+- **10 December 2026** (MigrationsRenewalPlan, review 1 L1 and L2). A
+  rule's provenance has the anchor of its source's IRI as the place in the
+  document (`rule ps1 with provenance ls1 at param43:`), and the source's
+  paraphrase as `because`. An Association that a Context applies, whose
+  own targets are keys the document does not define (ex5's `atom1`..`atom3`
+  inside `ps1`), applies to the Context's scope: ex5's `ps1` is cited now.
+  Expectations as before.
+

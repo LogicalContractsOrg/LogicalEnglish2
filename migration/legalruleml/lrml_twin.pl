@@ -560,9 +560,20 @@ rule_options(Model, S, Para, Opts) :-
     statement_sources(Model, S, Srcs),
     findall(DN, ( member(source(K, _), Srcs), source_doc_name(K, DN) ), DNs),
     forall(member(missing(K), Srcs), note(missing_source(S, K))),
-    ( DNs = [D|_] -> O1 = [provenance([as_stated_in(D)])] ; O1 = [] ),
-    ( Para \== '' -> O2 = [comment(Para)] ; O2 = [] ),
-    append(O1, O2, Opts).
+    %  the document, the anchor of its IRI as the place in it, and the
+    %  source's paraphrase as the reason (review 1, L1 and L2); a rule with
+    %  no source keeps its paraphrase as a comment
+    (   DNs = [D|_]
+    ->  once(member(source(K1, Iri), Srcs)), source_doc_name(K1, D),
+        (   atom(Iri), sub_atom(Iri, B, 1, _, '#'), B1 is B + 1, sub_atom(Iri, B1, _, 0, Anchor), Anchor \== ''
+        ->  LocP = [at(Anchor)] ; LocP = []
+        ),
+        ( Para \== '' -> WhyP = [because(Para)] ; WhyP = [] ),
+        append([[as_stated_in(D)], LocP, WhyP], P),
+        Opts = [provenance(P)]
+    ;   Para \== '' -> Opts = [comment(Para)]
+    ;   Opts = []
+    ).
 
 %   The reparations no rule concludes: their penalty on the violation alone.
 free_reparation_rules(Model, RK, Acc0, Acc) :-
@@ -992,6 +1003,9 @@ ledger(Model, info(Sigs, _, Notes, Entries), Outcomes, Ledger) :-
               format(string(E), "~w -> ~w", [AK, T]),
               (   memberchk(T, Keys)
               ->  V = approximated, M = 'an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried'
+              ;   member(assoc(_, CTs, CPs), Is), CTs \== [], memberchk(associations(AK), CPs),
+                  forall(member(T2, Ts), expand_targets(Model, T2, []))
+              ->  V = approximated, M = 'an Association whose targets the document does not define, applied by a Context: its properties apply to the rules of the Context''s scope'
               ;   V = residue, M = 'an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing'
               ) ), L11),
     findall(entry(E, K, V, M, W, none), ( member(N, Notes), note_entry(N, E, K, V, M, W) ), L9a),

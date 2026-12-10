@@ -2,15 +2,15 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex5-section29new-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-07
+Date: 2026-12-10
 
 ## Summary
 
 | Verdict | Source elements |
 |---|---|
 | encoded | 13 |
-| approximated | 0 |
-| residue | 4 |
+| approximated | 4 |
+| residue | 0 |
 | **total** | 17 |
 
 Fidelity: **24 of 24** source test expectation(s) reproduced (100%).
@@ -34,17 +34,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Reparation reparation_1 (pen2 for ps1) | reparation | encoded | Reparation -> the penalty's chain of obligations on the violation | reparation_1 |  |
 | Reparation assoc1 (pen1 for ps1) | reparation | encoded | Reparation -> the penalty's chain of obligations on the violation | assoc1 |  |
 | source ls1 | source | encoded | LegalSource -> a document; the rules it is associated with cite it (with provenance) | ls1 |  |
-| ascs0 -> atom1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | atom1 |  |
-| ascs0 -> atom2 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | atom2 |  |
-| ascs0 -> atom3 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | atom3 |  |
-| ascs1 -> oblig1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | oblig1 |  |
-
-## Residue
-
-- **ascs0 -> atom1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: atom1. 
-- **ascs0 -> atom2** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: atom2. 
-- **ascs0 -> atom3** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: atom3. 
-- **ascs1 -> oblig1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: oblig1. 
+| ascs0 -> atom1 | context | approximated | an Association whose targets the document does not define, applied by a Context: its properties apply to the rules of the Context's scope | atom1 |  |
+| ascs0 -> atom2 | context | approximated | an Association whose targets the document does not define, applied by a Context: its properties apply to the rules of the Context's scope | atom2 |  |
+| ascs0 -> atom3 | context | approximated | an Association whose targets the document does not define, applied by a Context: its properties apply to the rules of the Context's scope | atom3 |  |
+| ascs1 -> oblig1 | context | approximated | an Association whose targets the document does not define, applied by a Context: its properties apply to the rules of the Context's scope | oblig1 |  |
 
 ## Source tests
 

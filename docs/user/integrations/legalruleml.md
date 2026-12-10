@@ -106,7 +106,7 @@ omitted). The two scenarios were written for this example, and the answers
 they expect are SPINdle's (see
 [How the translation was checked](#how-the-translation-was-checked)):
 
-<!-- from: examples/migration/legalruleml/miniature/section29.le lines 16-73 -->
+<!-- from: examples/migration/legalruleml/miniature/section29.le lines 16-72 -->
 ```le
 the target language is: prolog.
 
@@ -124,14 +124,14 @@ the text of the source document is at "sources/section29.lrml".
 
 ls1 is published at "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43".
 
-% A person must not engage in a credit activity.
-rule ps1 with provenance ls1:
+rule ps1 with provenance ls1 at param43,
+        because "A person must not engage in a credit activity.":
 a party is forbidden that the party engages in a credit activity if
     the party is a person
     and it is not the case that the party holds a credit licence.
 
-% A person who holds a licence may engage in a credit activity.
-rule ps2 with provenance ls1:
+rule ps2 with provenance ls1 at param43,
+        because "A person who holds a licence may engage in a credit activity.":
 a party is permitted that the party engages in a credit activity if
     the party holds a credit licence.
 
@@ -273,7 +273,7 @@ The table follows the elements of the specification.
 | `lrml:OverrideStatement`, `lrml:Override` | an exception on the `under` rule: the `over` rule's conditions do not hold | |
 | `lrml:LegalSources`, `lrml:LegalSource` | a document: `ls1 is published at "http://…"` | |
 | `lrml:LegalReferences`, `lrml:LegalReference` | a document named by `refersTo`, published at its `refID` | `refIDSystemName` and `refIDSystemSource` are not kept |
-| `lrml:Association`, `lrml:Context` with `lrml:appliesSource` | `with provenance ls1` on the rules of its targets | An association with an atom or a deontic formula inside a rule is not kept |
+| `lrml:Association`, `lrml:Context` with `lrml:appliesSource` | `with provenance ls1` on the rules of its targets | An association with an atom or a deontic formula inside a rule is not kept. The anchor of the source's IRI is the place in the document (`with provenance ls1 at param43`) |
 | `lrml:TemporalCharacteristics` | conditions on *the relevant date*: on or after the start, before the end | A scenario states the relevant date |
 | `lrml:Alternatives` | each alternative's rules have the condition `the interpretation adopted is <alternative>` | A scenario says which interpretation it adopts |
 | `lrml:Paraphrase` | a comment above the rule | |
@@ -457,9 +457,9 @@ relevant date, and nothing more.
 ## What is not translated
 
 No element of the published twins is left as a *residue block*. The
-ledgers' residue entries, 47 in all, record references to keys that the
+ledgers' residue entries, 43 in all, record references to keys that the
 documents do not define, and the twin leaves those references out: an
-`lrml:Association` or `lrml:Context` whose target is missing (39), an
+`lrml:Association` or `lrml:Context` whose target is missing (35), an
 `lrml:Override` or `lrml:Reparation` that names a missing rule, penalty or
 statement (5), and three parts that depend on such a reference. Most of
 these are in ex10 and ex12. ex12's contexts, for instance, name rule keys
@@ -472,7 +472,10 @@ Other elements are translated with a change, which the ledger marks
 - a relation worded from its IRI (25 in the published twins);
 - the `lrml:Association` of an atom or a deontic formula inside a rule,
   which is not kept, because Logical English cites a source for a whole rule
-  (10);
+  (9);
+- an `lrml:Association` whose targets the document does not define, which
+  an `lrml:Context` applies: its source goes to the rules of the Context's
+  scope, as in ex5, where `ps1` cites `ls1 at param43` (4);
 - a source that an `lrml:Association` names and the document does not list (6);
 - an `lrml:Violation` of a statement that the document does not contain,
   such as ex3's `ps0`, which becomes a fact for the scenarios to state (3);

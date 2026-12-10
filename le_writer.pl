@@ -3401,8 +3401,14 @@ rule_provenance_text(Parts, T) :-
     ),
     (   memberchk(confer(Q), Parts)
     ->  render_string(Q, QT), kw(confer, K),
-        format(atom(T), '~w,~n        ~w ~w', [T0, K, QT])
-    ;   T = T0
+        format(atom(T1), '~w,~n        ~w ~w', [T0, K, QT])
+    ;   T1 = T0
+    ),
+    %  the reason (a source's paraphrase: review 1, L2)
+    (   memberchk(because(R), Parts)
+    ->  render_string(R, RT), kw(because, BK),
+        format(atom(T), '~w,~n        ~w ~w', [T1, BK, RT])
+    ;   T = T1
     ).
 rule_provenance_text(Parts, T) :-
     trailer_text(Parts, T).

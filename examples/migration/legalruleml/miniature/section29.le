@@ -29,14 +29,14 @@ the text of the source document is at "sources/section29.lrml".
 
 ls1 is published at "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43".
 
-% A person must not engage in a credit activity.
-rule ps1 with provenance ls1:
+rule ps1 with provenance ls1 at param43,
+        because "A person must not engage in a credit activity.":
 a party is forbidden that the party engages in a credit activity if
     the party is a person
     and it is not the case that the party holds a credit licence.
 
-% A person who holds a licence may engage in a credit activity.
-rule ps2 with provenance ls1:
+rule ps2 with provenance ls1 at param43,
+        because "A person who holds a licence may engage in a credit activity.":
 a party is permitted that the party engages in a credit activity if
     the party holds a credit licence.
 

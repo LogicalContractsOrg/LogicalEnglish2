@@ -212,10 +212,15 @@ top_item('PenaltyStatement', E, [penalty(K, Suborder)]) :-
     ( key(E, K) -> true ; K = penalty ),
     children(E, Cs),
     findall(D, ( member(C, Cs), formula(C, F), ( F = suborder(L) -> member(D, L) ; D = F ) ), Suborder).
-top_item(N, E, [statement(K, Kind, RK, Rule)]) :-
+top_item(N, E, [statement(K, Kind, RK, Rule)|Inner]) :-
     memberchk(N-Kind, ['ConstitutiveStatement'-constitutive, 'PrescriptiveStatement'-prescriptive,
                        'FactualStatement'-factual]), !,
     ( key(E, K) -> true ; anonymous_key(statement_, K) ),
+    %  the keys of the elements inside it (`atom1`): an Association that
+    %  applies a source to one of them applies it to the statement
+    %  (MigrationsRenewalPlan, review 1 L1)
+    findall(inner_key(IK, K), ( sub_element(E, IE), IE \== E, key(IE, IK) ), Inner0),
+    sort(Inner0, Inner),
     children(E, Cs),
     (   member(R, Cs), name_is(R, 'Rule')
     ->  ( key(R, RK) -> true ; RK = none ),
@@ -399,6 +404,7 @@ expand_targets(M, K0, Seen, Keys) :-
     (   memberchk(K0, Seen) -> Keys = []
     ;   model_statement(M, K0, S) -> Keys = [S]
     ;   memberchk(penalty(K0, _), Is) -> Keys = [K0]
+    ;   memberchk(inner_key(K0, S), Is) -> Keys = [S]
     ;   memberchk(group(K0, Ms), Is)
     ->  foldl({M, K0, Seen}/[Mk, A0, A]>>( expand_targets(M, Mk, [K0|Seen], Ks), append(A0, Ks, A) ), Ms, [], Keys)
     ;   Keys = []
@@ -414,9 +420,20 @@ statement_props(M, K, Props) :-
     M = model(Is),
     findall(P, ( member(assoc(_, Ts, Ps), Is), Ts \== [],
                  member(T, Ts), expand_targets(M, T, Ks), memberchk(K, Ks),
-                 ( member(P, Ps) ; member(associations(G), Ps), untargeted_prop(M, G, P) ),
+                 ( member(P, Ps) ; member(associations(G), Ps), untargeted_prop(M, G, P)
+                 ; member(associations(A), Ps), unresolved_prop(M, A, P) ),
                  \+ P = associations(_) ), Props0),
     list_to_set(Props0, Props).
+
+%   An Association that a Context applies, whose own targets are keys the
+%   document does not define (ex5's `atom1`..`atom3`, inside `ps1`, unkeyed
+%   in the normal form): its properties go to the Context's scope (review 1,
+%   L1).
+unresolved_prop(M, A, P) :-
+    M = model(Is),
+    memberchk(assoc(A, Ts, Ps), Is), Ts \== [],
+    forall(member(T, Ts), expand_targets(M, T, [])),
+    member(P, Ps), \+ P = associations(_).
 
 untargeted_prop(model(Is), G, P) :-
     (   memberchk(group(G, As), Is) -> member(A, As) ; A = G ),

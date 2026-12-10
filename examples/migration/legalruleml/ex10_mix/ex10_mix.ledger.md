@@ -2,16 +2,16 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex10-mix-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-07
+Date: 2026-12-10
 
 ## Summary
 
 | Verdict | Source elements |
 |---|---|
 | encoded | 14 |
-| approximated | 5 |
+| approximated | 4 |
 | residue | 21 |
-| **total** | 40 |
+| **total** | 39 |
 
 Fidelity: 0 source test(s) translated to scenarios; not run.
 
@@ -55,7 +55,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | association_8 -> nev1 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | nev1 |  |
 | association_8 -> nev2 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | nev2 |  |
 | association_9 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule1 |  |
-| association_9 -> atom1 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | atom1 |  |
 | association_9 -> body1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | body1 |  |
 | association_11 -> ps3 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | ps3 |  |
 | ruleContext1 -> stmt1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | stmt1 |  |

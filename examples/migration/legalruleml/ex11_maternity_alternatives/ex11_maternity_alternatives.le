@@ -38,7 +38,7 @@ ex_ref1 is published at "http://example.org#ref1".
 % authority pc: http://example.org/authority#prosecutorOffice
 % authority abit: http://example.org/authority#associationBar-Italy
 % jurisdiction it: http://example.org/jurisdiction#italy
-rule literal with provenance ex_ref1:
+rule literal with provenance ex_ref1 at ref1:
 a party is obliged that the maternity benefit is an amount in a year Y if
     a year N = Y - 2
     and an income is earned in N
