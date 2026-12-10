@@ -102,14 +102,14 @@ model. The rules of the twin that gave the fine and the answer are these:
 
 <!-- from: examples/migration/dmn/clients/traffic_violation/traffic_violation.le lines 39-43 -->
 ```le
-rule fine_2 with provenance the model at decision Fine rule 1:
+rule fine_2 with provenance the model at "decision Fine, rule 1":
 the points of the fine is 3 if
     the type of the violation is "speed"
     and the actual speed of the violation - the speed limit of the violation >= 10
     and the actual speed of the violation - the speed limit of the violation < 30.
 ```
 
-<!-- from: examples/migration/dmn/clients/traffic_violation/traffic_violation.le lines 71-83 -->
+<!-- from: examples/migration/dmn/clients/traffic_violation/traffic_violation.le lines 71-81 -->
 ```le
 rule should_the_driver_be_suspended_1 with provenance the model at decision Should the driver be suspended?:
 the total points of the should the driver be suspended is a value V if
@@ -121,9 +121,7 @@ the should the driver be suspended is "Yes" if
 
 rule should_the_driver_be_suspended_3 with provenance the model at decision Should the driver be suspended?:
 the should the driver be suspended is "No" if
-    it is not the case that
-        the total points of the should the driver be suspended is a value V
-        and V >= 20.
+    it is not the case that the total points of the should the driver be suspended >= 20.
 ```
 
 The same request sent to `/kogito/Traffic%20Violation/dmnresult?explain=true`

@@ -126,6 +126,7 @@ the knowledge base r5_1_age_check includes:
 
 the text of the_rulemap is at "sources/age-check.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Antragsteller volljährig holds for a case if
     the Alter des Antragstellers of the case is a number N
     and N >= 18.
@@ -315,17 +316,20 @@ a root with the operator `NOT_OR` over three leaves, each of which reads
 }
 ```
 
-<!-- from: examples/migration/ruml/tests/3_6_evaluation_not_or_three_queried_children/3_6_evaluation_not_or_three_queried_children.le lines 36-46 -->
+<!-- from: examples/migration/ruml/tests/3_6_evaluation_not_or_three_queried_children/3_6_evaluation_not_or_three_queried_children.le lines 37-50 -->
 ```le
 one of the conditions of root is met for a case if
     One holds for the case.
 
+rule node_1 with provenance the_rulemap at node 1:
 one of the conditions of root is met for a case if
     Two holds for the case.
 
+rule node_1 with provenance the_rulemap at node 1:
 one of the conditions of root is met for a case if
     Three holds for the case.
 
+rule node_1 with provenance the_rulemap at node 1:
 root holds for a case if
     it is not the case that one of the conditions of root is met for the case.
 ```
@@ -358,7 +362,7 @@ has a status from the data alone. In the specification's example
 `DELEGATED` and the expression `$count($children[status = "true"]) >= 2` over
 three leaves:
 
-<!-- from: examples/migration/ruml/spec/4_14_haertefall/4_14_haertefall.le lines 47-70 -->
+<!-- from: examples/migration/ruml/spec/4_14_haertefall/4_14_haertefall.le lines 48-72 -->
 ```le
 child 1 of Härtefall liegt vor counts for a case if
     Pflegegrad mindestens 3 holds for the case.
@@ -370,6 +374,7 @@ child 3 of Härtefall liegt vor counts for a case if
     Alleinlebend holds for the case.
 
 % Mindestens zwei der drei Härtefallmerkmale müssen vorliegen
+rule node_2 with provenance the_rulemap at node 2:
 Härtefall liegt vor holds for a case if
     Härtefall liegt vor is decided for the case
     and a number M is the count of each N such that
@@ -404,12 +409,13 @@ after the last. In the specification's example `node-capabilities.ruml`
 (4.3), the leaf *Antragsteller volljährig* has a `ruml:query` (`dp_age >=
 18`) and then a `ruml:ai-query`:
 
-<!-- from: examples/migration/ruml/spec/4_3_node_capabilities/4_3_node_capabilities.le lines 47-53 -->
+<!-- from: examples/migration/ruml/spec/4_3_node_capabilities/4_3_node_capabilities.le lines 50-57 -->
 ```le
 Antragsteller volljährig holds for a case if
     the Alter of the case is a number N
     and N >= 18.
 
+rule node_3 with provenance the_rulemap at node 3:
 Antragsteller volljährig holds for a case if
     it is not the case that the Alter of the case is a number
     and Antragsteller volljährig is judged to hold for the case.

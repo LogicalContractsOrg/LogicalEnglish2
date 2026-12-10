@@ -69,7 +69,7 @@ The model's test file has one test case: a *Monthly Salary* of 10000
 expects a *Yearly Salary* of 120000. The twin, without its first ten lines
 (a header comment and a disclaimer):
 
-<!-- from: examples/migration/dmn/tck/0002_input_data_number/0002_input_data_number.le lines 11-31 -->
+<!-- from: examples/migration/dmn/tck/0002_input_data_number/0002_input_data_number.le lines 11-30 -->
 ```le
 the target language is: prolog.
 
@@ -85,7 +85,7 @@ rule yearly_salary_1 with provenance the model at decision Yearly Salary:
 the yearly salary is a number N if
     N = 12 * the monthly salary.
 
-scenario t001 is, as stated in "0002-input-data-number-test-01.xml" at test case 001 Testing valid input:
+scenario t001 is, as stated in "0002-input-data-number-test-01.xml" at "test case 001 (Testing valid input)":
     the monthly salary is 10000.
     q_d_yearly_salary expects answers ["the yearly salary is 120000"].
 
@@ -138,7 +138,7 @@ of hit policy UNIQUE. As a modeller shows it (the 135 lines of XML are in
 
 The twin, without its first ten lines:
 
-<!-- from: examples/migration/dmn/tck/0004_simpletable_u/0004_simpletable_u.le lines 11-63 -->
+<!-- from: examples/migration/dmn/tck/0004_simpletable_u/0004_simpletable_u.le lines 11-64 -->
 ```le
 the target language is: prolog.
 
@@ -152,7 +152,7 @@ the functions are:
 the templates are:
     the approval status for *a number* and *a text* and *a truth value* is *a value* under table approval_status.
 
-the table approval_status is, with unique match:
+the table approval_status is, with unique match, with provenance the model at decision Approval Status:
     age   | risk category     | is_affordable | value
     >= 18 | "Medium" or "Low" | true          | "Approved"
     < 18  | "Medium" or "Low" | true          | "Declined"
@@ -163,7 +163,8 @@ the knowledge base n0004_simpletable_u includes:
 
 the text of the_model is at "sources/0004-simpletable-U.dmn".
 
-the risk category or null is the risk category, as stated in the model at decision Approval Status.
+rule approval_status_1 with provenance the model at decision Approval Status:
+the risk category or null is the risk category.
 
 rule approval_status_2 with provenance the model at decision Approval Status:
 the risk category or null is null if

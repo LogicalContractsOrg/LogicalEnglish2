@@ -385,7 +385,7 @@ is_a_parent_of(mary, john).
 
 and its twin (header omitted):
 
-<!-- from: examples/migration/scasp/family_le/family_le.le lines 13-34 -->
+<!-- from: examples/migration/scasp/family_le/family_le.le lines 13-33 -->
 ```le
 the target language is: prolog.
 
