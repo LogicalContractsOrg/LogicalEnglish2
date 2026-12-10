@@ -5,7 +5,7 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-09 23:35:25 UTC
+Generated:  2026-12-10 03:42:42 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
@@ -13,9 +13,9 @@ Test Summary:
 -------------
 Files processed: 1021
 Total tests:     12356
-Passed:          12355
+Passed:          12356
 Failed:          0
-Errors/Timeouts: 1
+Errors/Timeouts: 0
 -------------
 
 Detailed File Summary:
@@ -872,7 +872,7 @@ Detailed File Summary:
   [PASS] examples/migration/catala/prestations_familiales/prestations_familiales.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/section_121/section_121.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/apl_foyer/apl_foyer.le: 14 Pass, 0 Fail, 0 Error
-  [FAIL] examples/migration/catala/apl_locatif/apl_locatif.le: 48 Pass, 0 Fail, 1 Error
+  [PASS] examples/migration/catala/apl_locatif/apl_locatif.le: 49 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/al_locatif/al_locatif.le: 5 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/catala/eligibilite_apl/eligibilite_apl.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/bmaf/bmaf.le: 6 Pass, 0 Fail, 0 Error
