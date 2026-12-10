@@ -264,7 +264,9 @@ test(a_defaults) :-
     assertion(\+ sub_string(T, _, _, _, "is a thing")),
     assertion(\+ sub_string(T, _, _, _, "is 0.")),
     twin_file(erc20, F), test_solidity:laws_of_file(F, Laws), length(Laws, N),
-    assertion(N =:= 18).
+    %  16 since 10 December 2026: transferFrom's constraints that differed
+    %  only by the unlimited-allowance branch are one (review 5, S3)
+    assertion(N =:= 16).
 
 %   (b) MyToken is what it adds to erc20 and pausable (whose files are beside
 %   it), and flattened it is the contract's whole translation.

@@ -1191,7 +1191,8 @@ entry_items(Contract, e(Fn, Paths, _), Items) :-
     %  assistant
     findall(What-Src, member(path(_, _, revert(unsupported(What, Src)), _), Paths), Unsup0),
     list_to_set(Unsup0, Unsup),
-    exclude(unsupported_path, Paths, Paths1),
+    exclude(unsupported_path, Paths, Paths10),
+    merge_paths(Paths10, Paths1),
     findall(I, ( member(path(Cs, _, revert(R), _), Paths1),
                  constraint_item(Contract, Base, Cs, R, I0), with_elements(Base, I0, I) ), Cons0),
     dedupe_variants(Cons0, Cons1),
@@ -1207,6 +1208,55 @@ entry_items(Contract, e(Fn, Paths, _), Items) :-
     append([[comment(Head)], Res, Cons, Laws], Items).
 
 unsupported_path(path(_, _, revert(unsupported(_, _)), _)).
+
+%!  merge_paths(+Paths0, -Paths) is det.
+%
+%   Two revert paths with the same reason, `X ++ [c] ++ G ++ Y` and
+%   `X ++ [not c] ++ Y`, are one, `X ++ Y`, when each guard g of G fails only
+%   into a revert of its own (a revert path is exactly `X ++ [c] ++ <the
+%   guards before g> ++ [not g]`): the branch on c does not matter, and where a
+%   guard fails the action is forbidden anyway (MigrationsRenewalPlan,
+%   review 5 S3: OpenZeppelin's `_spendAllowance` doubled every constraint
+%   of `transferFrom`). Repeated until no two paths merge. Success paths
+%   are left as they are (their writes differ by branch).
+merge_paths(Paths0, Paths) :-
+    (   nth0(I1, Paths0, P1), P1 = path(_, _, revert(R), _), R \= unsupported(_, _),
+        nth0(I2, Paths0, P2), I2 \== I1, P2 = path(_, _, revert(R2), _), R2 == R,
+        merged_path(P1, P2, Paths0, P)
+    ->  %  the merged path where the first of the two was
+        I is min(I1, I2),
+        findall(Q, ( nth0(K, Paths0, Q0), keep_at(K, I, I1, I2, Q0, P, Q) ), Paths1),
+        merge_paths(Paths1, Paths)
+    ;   Paths = Paths0
+    ).
+
+keep_at(K, I, _, _, _, P, P) :- K == I, !.
+keep_at(K, _, I1, I2, Q, _, Q) :- K \== I1, K \== I2.
+
+merged_path(path(Cs1, Ws, O, Es), path(Cs2, _, _, _), All, path(Cs, Ws, O, Es)) :-
+    append(X, [C|Rest1], Cs1),
+    append(X2, [NC|Y2], Cs2), X2 == X,
+    complementary(C, NC), !,
+    append(G, Y1, Rest1), Y1 == Y2, !,
+    guards_revert(G, X, [C], All),
+    append(X, Y2, Cs).
+
+guards_revert([], _, _, _).
+guards_revert([Gd|Gs], X, Before, All) :-
+    append(X, Before, Pre),
+    %  a revert path that is exactly the prefix and the guard's negation:
+    %  every action that fails the guard there is forbidden
+    once(( member(path(Cs, _, revert(R), _), All), R \= unsupported(_, _),
+           append(Pre2, [NG], Cs), Pre2 == Pre, complementary(Gd, NG) )),
+    append(Before, [Gd], Before1),
+    guards_revert(Gs, X, Before1, All).
+
+complementary(cond(C1, _), cond(C2, _)) :- !, complementary(C1, C2).
+complementary(C1, C2) :-
+    negate(C1, N0), simplify(N0, N),
+    (   N == C2 -> true
+    ;   negate(C2, M0), simplify(M0, M), M == C1
+    ).
 
 %   A law or constraint about an element of a list (a loop's key, or a
 %   `require` in a loop) says first that it is one: `and an account is in the

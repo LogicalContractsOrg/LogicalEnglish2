@@ -417,4 +417,13 @@ source offsets of `borrow`.
   again (`twin_text/3` adds it; the earlier rebuild did not). Every twin
   reproduces its source test expectations; the two USDC replays agree with
   the chain (215 of 215, 849 of 849); `test_solidity.pl` 49 of 49.
+- **10 December 2026** (MigrationsRenewalPlan, review 5 S3). Two revert
+  paths with the same reason, one through a branch and one through its
+  negation, are one constraint without the branch, when each check that
+  only the longer path makes fails into a revert of its own
+  (`merge_paths/2` in `sol_front.pl`). `transferFrom`'s constraints: erc20
+  7 → 5; fiat_token's blacklist pairs were not merged (the second check is
+  the revert itself, not a guard). Laws are left as they are (their writes
+  differ by branch). Tests 49 of 49 (the law count of erc20 is 16, was 18);
+  LPS2's gate 40 of 40.
 
