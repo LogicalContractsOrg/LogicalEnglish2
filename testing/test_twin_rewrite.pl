@@ -216,6 +216,26 @@ test(list_pattern_is_followed_by) :-
 
 :- end_tests(list_patterns).
 
+:- begin_tests(head_phrases).
+
+%   A phrase goes into a conclusion only when its inputs are known there:
+%   LE asks a conclusion's functions before the body, so an input that a
+%   condition binds is still open (`the d is the double of a thing T if T =
+%   3` raised an instantiation error). Found on 10 December 2026, when a
+%   variable of another check in the same clause hid the test.
+test(input_bound_by_the_body_stays_in_the_body) :-
+    le_write(program([kb(hp)], [
+        function(d, "the d is *a value*", []),
+        function(times, "the product of *a number* by *a factor* is *a value*", []),
+        rule(times(X, F, Y), Y is X * F, []),
+        rule(d(V), and(le_assign(N, 3), times(N, 2, V)), []),
+        scenario(one, [expects(q, [d(6)])], []),
+        query(q, d(_))
+    ]), Text, _),
+    assertion(\+ sub_string(Text, _, _, _, "the d is the product of")).
+
+:- end_tests(head_phrases).
+
 :- begin_tests(writer_keeps_label).
 
 %   A rule whose only conditions ask functions for the value of its

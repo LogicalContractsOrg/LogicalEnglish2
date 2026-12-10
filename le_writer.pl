@@ -1577,7 +1577,7 @@ compact_pass(Ctx, Head, Before, Forbid, [C|Cs], Dropped) :-
             %  operator: `the area of circle for 10 * 10000000` reads the
             %  input as `10 * 10000000` (an L4 twin's query: a stray `*`);
             %  `the price of the cup * 2` reads as meant
-            (   C =.. [_|CArgs], append(Ins, [_], CArgs), member(I, Ins), nonvar(I)
+            (   C =.. [_|CArgs], append(CIns, [_], CArgs), member(CI, CIns), nonvar(CI)
             ->  forall(( member(U, [Head|Cs]), sub_var(V, U) ), \+ ends_left_operand(V, U))
             ;   true
             )
@@ -1635,16 +1635,6 @@ closed_use(_, _, U) :- comparison_goal(U, _, _, _), !.
 closed_use(_, _, U) :- assign_goal(U, _, _), !.
 closed_use(_, _, U) :- arith_expr(U), !.
 
-ends_left_operand(V, U) :-
-    sub_term(T, U), compound(T), T =.. [Op, L, _],
-    memberchk(Op, [+, -, *, /, mod, //, **, ^]),
-    rightmost_leaf(L, X), X == V, !.
-
-rightmost_leaf(T, X) :-
-    (   compound(T), T =.. [Op, _, R], memberchk(Op, [+, -, *, /, mod, //, **, ^])
-    ->  rightmost_leaf(R, X)
-    ;   X = T
-    ).
 %   in a sentence, where the word after the place is not `and` or `or`: a
 %   template's own words close the place (`*a date* is *a number* months
 %   after *a date*`), a connective does not
@@ -1660,6 +1650,18 @@ closed_use(ctx(Dicts, _, _), V, U) :-
           append(_, [P1, W|_], WV1), P1 == P, connective_word(W) ).
 
 connective_word(W) :- atom(W), ( kw(and, W) ; kw(or, W) ), !.
+
+%   V ends the left operand of an arithmetic operator in U.
+ends_left_operand(V, U) :-
+    sub_term(T, U), compound(T), T =.. [Op, L, _],
+    memberchk(Op, [+, -, *, /, mod, //, **, ^]),
+    rightmost_leaf(L, X), X == V, !.
+
+rightmost_leaf(T, X) :-
+    (   compound(T), T =.. [Op, _, R], memberchk(Op, [+, -, *, /, mod, //, **, ^])
+    ->  rightmost_leaf(R, X)
+    ;   X = T
+    ).
 
 %   The function's words end with an input place, filled by a variable that
 %   the clause also uses in arithmetic or a comparison (so the writer names
