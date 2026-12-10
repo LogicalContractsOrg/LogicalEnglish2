@@ -55,8 +55,16 @@ test(clp_comparisons) :-
     scasp_ir("big(X) :- size(X, S), S #> 10.\nsize(a, 20).\n", program(_, Items)),
     assertion(( member(rule(big(_), B, _), Items), sub_term(le_gt(_, 10), B) )).
 
-test(list_patterns_are_residue) :-
-    scasp_ir("first([H|_], H).\n", program(_, Items)),
+%   A list pattern: lib/lists' sentence for a Prolog target (since 10
+%   December 2026, MigrationsRenewalPlan review 1 S1); residue for an
+%   s(CASP) target, which does not read lists.pl.
+test(list_patterns_are_lists_sentences) :-
+    scasp_ir("first([H|_], H).\n", program(H0, Items)),
+    assertion(memberchk(includes([lists]), H0)),
+    assertion(( member(rule(first(L, X), B, _), Items), sub_term(l_followed_by(L1, X1, _), B), L1 == L, X1 == X )).
+
+test(list_patterns_are_residue_for_scasp) :-
+    scasp_ir("#abducible p(X).\nfirst([H|_], H).\n", program(_, Items)),
     assertion(( member(residue(_, O), Items), memberchk(title(_), O) )).
 
 test(typed_placeholders_name_places) :-
