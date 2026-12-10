@@ -288,7 +288,7 @@ rule documents, the functions, entities, and the tests.
 | `not` | `it is not the case that …` | approximated |
 | a value conclusion, `the fee = the price * 0.07` | arithmetic on the values: `the price is a price P and F = P * 7 / 100` | decimal constants as fractions |
 | `otherwise <value>` | an `otherwise` alternative | |
-| a rule table whose cells are all attribute = constant | an LE decision table, in which the first matching row gives the value (`with first match`); the last row, `otherwise`, is a row whose cells are `any`, which match every value | see [Rule tables](#rule-tables) |
+| a rule table whose cells are all attribute = constant | an LE decision table, in which the first matching row gives the value (`with first match`); the last row, `otherwise`, is a row whose cells are `any`, which match every value. A table with several conclusion columns is one LE table with those columns last, and a rule for each conclusion | see [Rule tables](#rule-tables) |
 | a rule table with conditions or expressions in its cells | a chain of `otherwise` alternatives, in the order of the rows | |
 | a citation before a line (`[s 6]`) | a comment above the rule: `% cites: s 6; s 9` | |
 | `AddDays`, `AddMonths`, `AddYears`, `DayDifference`, `MonthDifference`, `YearDifference` | the `temporal` library, copied beside the twin: `a later date L is 3 calendar months after the date` | |

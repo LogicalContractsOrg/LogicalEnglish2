@@ -1746,6 +1746,7 @@ known_in_head(X, Head) :- nonvar(X), X = '$function'(_, Ins), !,
 %   (a calculation is not known in a conclusion: a head does not calculate,
 %   and a rounding of `(the doel - the huidige) * 1000` written there was a
 %   term, not a number - a DMN twin lost its two expectations so)
+known_in_head(X, Head) :- is_list(X), !, forall(member(E, X), known_in_head(E, Head)).
 known_in_head(X, _) :- nonvar(X), !, ( atomic(X) ; X = date(_, _, _) ).
 known_in_head(X, Head) :- sub_var(X, Head).
 
@@ -4195,7 +4196,11 @@ prolog_to_ir_(Terms0, Options, program(Header, Items)) :-
         ListsT = [template(l_followed_by, "*a list* is *an item* followed by *a second list*", [included])]
     ;   IncH = [], ListsT = []
     ),
-    append([[kb(Name), target(Target)], LangH, IncH,
+    %  a relation worded `... is *a value*` is a function (review 1, S2),
+    %  unless the caller says otherwise
+    option(functions(FnOpt), Options, auto),
+    ( FnOpt == auto -> FnH = [functions(auto)] ; FnH = [] ),
+    append([[kb(Name), target(Target)], LangH, IncH, FnH,
             [comment("Translated from Prolog by le_writer:prolog_to_ir/3.")]], Header),
     append([Templates, ListsT, Clauses, Denials, SourceQueries, Queries], Items).
 

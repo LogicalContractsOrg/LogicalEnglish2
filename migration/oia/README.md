@@ -527,4 +527,11 @@ mapping), and the figures were checked again (above).
   confer "…"`; LE2's writer had dropped the paragraph). The 15 private twins
   and the miniature rebuilt: 953 of 953, and 10 of 10; the adapter's mapping
   files are unchanged (the template words are the same).
+- **10 December 2026** (wave B, review 2 O3). A rule table with several
+  conclusion columns is one LE table, the conclusions as its last columns
+  (`table filing_status_and_taxpayers_date_of_birth_table for *a customer
+  id* gives *a filing status* with *a taxpayer's date of birth*`), and a
+  rule per conclusion (`dtable_multi/6`). A row uncertain in some
+  conclusions but not all keeps a table per column. DCTAD 609 → 486 lines.
+  953 of 953.
 

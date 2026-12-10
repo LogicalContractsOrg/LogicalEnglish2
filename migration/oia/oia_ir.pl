@@ -1664,7 +1664,16 @@ event_templates(Items) :-
 %   Several conclusion columns give several rules: `<label>_<column>`.
 table_items(Types, Label, Prov, CCols, Concls, Items) :-
     length(Concls, NC),
-    (   decision_table_shape(CCols, Concls)
+    (   NC > 1, decision_table_shape(CCols, Concls),
+        %  a row uncertain in some conclusions but not all would change the
+        %  others' first match if it were left out
+        Concls = [concl(_, Vs1)|_],
+        forall(nth1(R, Vs1, _),
+               ( forall(member(concl(_, Vs), Concls), nth1(R, Vs, uncertain_value))
+               ; \+ ( member(concl(_, Vs), Concls), nth1(R, Vs, uncertain_value) ) ))
+    ->  %  one table, the conclusions as its last columns (review 2, O3)
+        dtable_multi(Types, Label, Prov, CCols, Concls, Items)
+    ;   decision_table_shape(CCols, Concls)
     ->  findall(Is, ( nth1(I, Concls, Concl), col_label(NC, Label, I, L),
                       ( NC =:= 1 -> format(atom(TName), '~w_1', [L]) ; TName = L ),
                       dtable_items(Types, L, TName, Prov, CCols, Concl, Is) ), Iss),
@@ -1710,6 +1719,54 @@ dtable_items(Types, Label, TName0, Prov, CCols, concl(K, Vals), [Table|Rules]) :
     append([[row], Hs, [OutH]], Header),
     Table = table(TName, [policy(first), provenance(Prov)], Header, Rows),
     findall(R, instance_rule(dtable_rule(Label, Prov, InKeys, TF, K), R), Rules).
+
+%!  dtable_multi(+Types, +Label, +Prov, +CCols, +Concls, -Items) is det.
+%
+%   A rule table with several conclusion columns: one table whose last
+%   columns are the conclusions, and a rule per conclusion that looks the
+%   row up and reads its column (`table T for *a* with *b* gives *c* with
+%   *d*`). As DMN's multi-output tables are written.
+dtable_multi(Types, Label, Prov, CCols, Concls, [Table|Rules]) :-
+    findall(HK, member(col(att(HK), _), CCols), InKeys),
+    maplist(heading_noun(Types), InKeys, InNouns),
+    findall(K, member(concl(K, _), Concls), OutKeys),
+    maplist(heading_noun(Types), OutKeys, OutNouns),
+    format(atom(TName0), '~w', [Label]),
+    %  named after its conclusions: `filing_status_and_taxpayers_date_of_birth_table`
+    (   OutNouns = [N1, N2] -> format(atom(TN), '~w and ~w', [N1, N2])
+    ;   OutNouns = [N1|_], format(atom(TN), '~w and more', [N1])
+    ),
+    table_name(TN, TName0, TName),
+    append(InNouns, OutNouns, AllNouns),
+    distinct_nouns(AllNouns, AllSlots),
+    length(InNouns, NIn), length(InSlots, NIn), append(InSlots, OutSlots, AllSlots),
+    atomic_list_concat(InSlots, '* with *', InS),
+    atomic_list_concat(OutSlots, '* with *', OutS),
+    format(atom(TText), 'table ~w for *~w* gives *~w*', [TName, InS, OutS]),
+    format(atom(TF), 't_~w', [TName]),
+    assertz(tpl(TName, TF, table, TText)),
+    Concls = [concl(_, Vals1)|_],
+    findall([RowId|Cells],
+            ( nth1(R, Vals1, V1), V1 \== uncertain_value,
+              format(atom(RowId), 'r~w', [R]),
+              findall(C, ( member(col(_, Cs), CCols), nth1(R, Cs, Cell), table_cell(Cell, C) ), InCells),
+              findall(O, ( member(concl(_, Vs), Concls), nth1(R, Vs, V), const(V, O) ), OutCells),
+              append(InCells, OutCells, Cells) ),
+            Rows),
+    maplist(slot_word, AllSlots, Hs),
+    Header = [row|Hs],
+    Table = table(TName, [policy(first), provenance(Prov)], Header, Rows),
+    length(OutKeys, NOut),
+    findall(R, ( nth1(I, OutKeys, K), col_label(NOut, Label, I, L),
+                 instance_rule(dtable_multi_rule(L, Prov, InKeys, TF, NOut, I, K), R) ), Rules).
+
+dtable_multi_rule(Label, Prov, InKeys, TF, NOut, I, K, rule(H, B, [label(Label), provenance(Prov)])) :-
+    length(InKeys, NIn), length(Vars, NIn),
+    maplist(val_goal, InKeys, Vars, InGoals),
+    length(Outs, NOut), nth1(I, Outs, X),
+    append(Vars, Outs, TArgs), TG =.. [TF|TArgs],
+    val_goal(K, X, H),
+    append(InGoals, [TG], BGs), conj(BGs, B).
 
 dtable_rule(Label, Prov, InKeys, TF, K, rule(H, B, [label(Label), provenance(Prov)])) :-
     length(InKeys, NIn), length(Vars, NIn),
