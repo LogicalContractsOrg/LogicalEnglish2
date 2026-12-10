@@ -12,10 +12,12 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     a is *a number*.
     the b is *a number*.
     the c is *a number*.
+
+the templates are:
     L4's answer at line 9 is reproduced.
     L4's answer at line 13 is reproduced.
 
@@ -32,8 +34,7 @@ the c is 2.
 L4's answer at line 9 is reproduced if
     a is a number N
     and the b is a number M
-    and the c is a number K
-    and a thing T = N - M - K
+    and a thing T = N - M - the c
     and T * 1000000000 >= 4999999999
     and T * 1000000000 <= 5000000001.
 

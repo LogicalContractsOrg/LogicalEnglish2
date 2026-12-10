@@ -15,7 +15,7 @@ the target language is: prolog.
 the knowledge base means_example includes these resources:
     lists.
 
-the templates are:
+the functions are:
     the greeting is *a text*.
     the answer is *a number*.
     the double for *a number* is *a second number*.
@@ -29,6 +29,8 @@ the templates are:
     the pi is *a number*.
     the inner result is *a number*.
     the base value is *a number*.
+
+the templates are:
     L4's answer at line 10 is reproduced.
     L4's answer at line 20 is reproduced.
     L4's answer at line 21 is reproduced.
@@ -84,8 +86,7 @@ the sum an items is a number N if
     [] is equal to the items
     and N is equal to 0
     otherwise the items is an item M followed by a list
-    and the sum the list is a number K
-    and N = M + K.
+    and N = M + the sum the list.
 
 L4's answer at line 10 is reproduced if
     the answer is a number N

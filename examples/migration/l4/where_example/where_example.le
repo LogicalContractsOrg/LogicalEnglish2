@@ -15,7 +15,7 @@ the target language is: prolog.
 the knowledge base where_example includes these resources:
     lists.
 
-the templates are:
+the functions are:
     the area of circle for *a radius* is *a number*.
     the sum times difference for *a number* with *a second number* is *a third number*.
     the quadratic discriminant for *a number* with *a second number* with *a third number* is *a fourth number*.
@@ -37,6 +37,8 @@ the templates are:
     the dy squared for *a number* with *a second number* is *a third number*.
     the square root for *a value* is *a second value*.
     the rest sum for *a tail* is *a number*.
+
+the templates are:
     L4's answer at line 11 is reproduced.
     L4's answer at line 22 is reproduced.
     L4's answer at line 35 is reproduced.
@@ -62,9 +64,7 @@ the diff value for a number N with a number M is a number K if
     K = N - M.
 
 the sum times difference for a number with a second number is a number N if
-    the sum value for the number with the second number is a number M
-    and the diff value for the number with the second number is a number K
-    and N = M * K.
+    N = the sum value for the number with the second number * the diff value for the number with the second number.
 
 the b squared for a number N is a number M if
     M = N * N.
@@ -73,25 +73,19 @@ the four a c for a number N with a number M is a number K if
     K = 4 * N * M.
 
 the quadratic discriminant for a number with a second number with a third number is a number N if
-    the b squared for the second number is a number M
-    and the four a c for the number with the third number is a number K
-    and N = M - K.
+    N = the b squared for the second number - the four a c for the number with the third number.
 
 the inner is 42.
 
-the middle is a value if
-    the inner is the value.
+the middle is the inner.
 
-the outer is a value if
-    the middle is the value.
+the outer is the middle.
 
 the square of a value V is a number N if
     N = V * V.
 
 the sum of squares for a number with a second number is a number N if
-    the square of the number is a number M
-    and the square of the second number is a number K
-    and N = M + K.
+    N = the square of the number + the square of the second number.
 
 the delta x for a number N with a number M is a number K if
     K = M - N.
@@ -100,14 +94,10 @@ the delta y for a number N with a number M is a number K if
     K = M - N.
 
 the dx squared for a number with a second number is a number N if
-    the delta x for the number with the second number is a number M
-    and the delta x for the number with the second number is a number K
-    and N = M * K.
+    N = the delta x for the number with the second number * the delta x for the number with the second number.
 
 the dy squared for a number with a second number is a number N if
-    the delta y for the number with the second number is a number M
-    and the delta y for the number with the second number is a number K
-    and N = M * K.
+    N = the delta y for the number with the second number * the delta y for the number with the second number.
 
 % RESIDUE r1 BEGIN: square root
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -118,20 +108,16 @@ the dy squared for a number with a second number is a number N if
 % RESIDUE r1 END
 
 the distance between points for a number with a second number with a third number with a fourth number is a value if
-    the dx squared for the number with the third number is a number N
-    and the dy squared for the second number with the fourth number is a number M
-    and a value V = N + M
+    a value V = the dx squared for the number with the third number + the dy squared for the second number with the fourth number
     and the square root for V is the value.
 
-the rest sum for a tail is a number if
-    the sum of list using where for the tail is the number.
+the rest sum for a tail is the sum of list using where for the tail.
 
 the sum of list using where for a list is a number N if
     [] is equal to the list
     and N is equal to 0
     otherwise the list is an item M followed by a second list
-    and the rest sum for the second list is a number K
-    and N = M + K.
+    and N = M + the rest sum for the second list.
 
 L4's answer at line 11 is reproduced if
     the area of circle for 10 is a number N

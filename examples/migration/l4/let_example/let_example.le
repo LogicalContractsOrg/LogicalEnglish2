@@ -15,8 +15,6 @@ the target language is: prolog.
 the functions are:
     the x of *a point* is *a number*.
     the y of *a point* is *a number*.
-
-the templates are:
     the result with single binding is *a number*.
     the sum of two values is *a number*.
     the sum of three values is *a number*.
@@ -52,6 +50,8 @@ the templates are:
     the shifted point is *a value*.
     the all numbers is *a list*.
     the discriminant for *a number* with *a second number* with *a third number* is *a fourth number*.
+
+the templates are:
     L4's answer at line 9 is reproduced.
     L4's answer at line 19 is reproduced.
     L4's answer at line 30 is reproduced.
@@ -78,8 +78,7 @@ the y is 10.
 
 the sum of two values is a number N if
     the x in sum of two values is a number M
-    and the y is a number K
-    and N = M + K.
+    and N = M + the y.
 
 the x in sum of three values is 5.
 
@@ -90,8 +89,7 @@ the z is 15.
 the sum of three values is a number N if
     the x in sum of three values is a number M
     and the y in sum of three values is a number K
-    and the z is a number P
-    and N = M + K + P.
+    and N = M + K + the z.
 
 the initial value is 5.
 
@@ -103,8 +101,7 @@ the final value is a number N if
     the doubled value is a number M
     and N = M + 3.
 
-the calculated result using forward references is a value if
-    the final value is the value.
+the calculated result using forward references is the final value.
 
 a is 1.
 
@@ -121,8 +118,7 @@ the sum using various binding keywords is a number N if
     and the b is a number K
     and the c is a number P
     and the d is a number Q
-    and the e is a number R
-    and N = M + K + P + Q + R.
+    and N = M + K + P + Q + the e.
 
 the val is 42.
 
@@ -130,8 +126,7 @@ the result is a number N if
     the val is a number M
     and N = M + 8.
 
-the using equals for binding is a value if
-    the result is the value.
+the using equals for binding is the result.
 
 the step one is 10.
 
@@ -143,8 +138,7 @@ the step three is a number N if
     the step two is a number M
     and N = M + 5.
 
-the nested let expressions is a value if
-    the step three is the value.
+the nested let expressions is the step three.
 
 the previous factorial for a number N is a second number if
     a number M = N - 1
@@ -172,19 +166,16 @@ the factorial of a number N is a number M if
 %   |     `shifted point` IS Point WITH x IS `the origin`'s x PLUS 10, y IS `the origin`'s y PLUS 20
 % RESIDUE r2 END
 
-the shifted point example is a value if
-    the shifted point is the value.
+the shifted point example is the shifted point.
 
 the all numbers is [1, 2, 3, 4, 5].
 
-the list of numbers example is a value if
-    the all numbers is the value.
+the list of numbers example is the all numbers.
 
 the discriminant for a number N with a number M with a number K is a number P if
     P = M * M - 4 * N * K.
 
-the quadratic discriminant for a number with a second number with a third number is a value if
-    the discriminant for the number with the second number with the third number is the value.
+the quadratic discriminant for a number with a second number with a third number is the discriminant for the number with the second number with the third number.
 
 L4's answer at line 9 is reproduced if
     the result with single binding is a number N

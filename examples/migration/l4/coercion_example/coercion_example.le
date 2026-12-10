@@ -185,28 +185,34 @@ the text of the source program is at "sources/coercion-example.l4".
 % RESIDUE r17 END
 
 L4's answer at line 23 is reproduced if
-    the parsed good * 100000000 >= -1250000001
-    and the parsed good * 100000000 <= -1249999999.
+    the parsed good is a value V
+    and V * 100000000 >= -1250000001
+    and V * 100000000 <= -1249999999.
 
 L4's answer at line 26 is reproduced if
-    the parsed sci * 1000000 >= 1199999999
-    and the parsed sci * 1000000 <= 1200000001.
+    the parsed sci is a value V
+    and V * 1000000 >= 1199999999
+    and V * 1000000 <= 1200000001.
 
 L4's answer at line 46 is reproduced if
-    the trunc whole * 100000000 >= 1199999999
-    and the trunc whole * 100000000 <= 1200000001.
+    the trunc whole is a value V
+    and V * 100000000 >= 1199999999
+    and V * 100000000 <= 1200000001.
 
 L4's answer at line 49 is reproduced if
-    the trunc decimals * 100000000 >= 1297999999
-    and the trunc decimals * 100000000 <= 1298000001.
+    the trunc decimals is a value V
+    and V * 100000000 >= 1297999999
+    and V * 100000000 <= 1298000001.
 
 L4's answer at line 52 is reproduced if
-    the trunc negative digits * 10000000 >= 1199999999
-    and the trunc negative digits * 10000000 <= 1200000001.
+    the trunc negative digits is a value V
+    and V * 10000000 >= 1199999999
+    and V * 10000000 <= 1200000001.
 
 L4's answer at line 55 is reproduced if
-    the trunc negative number * 10000000 >= -1234000001
-    and the trunc negative number * 10000000 <= -1233999999.
+    the trunc negative number is a value V
+    and V * 10000000 >= -1234000001
+    and V * 10000000 <= -1233999999.
 
 scenario line_6 is, as stated in the source program at line 6:
     % pending — waits for residue r1:

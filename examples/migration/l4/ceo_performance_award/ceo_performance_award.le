@@ -184,7 +184,8 @@ the required market cap for tranche for a tranche number T is a number N if
     and the trillion for 2 is N
     otherwise T >= 2
     and T <= 10
-    and N = the trillion for 2 + (T - 1) * the billion for 500
+    and the trillion for 2 is a number M
+    and N = M + (T - 1) * the billion for 500
     otherwise 11 is equal to T
     and the trillion for 7.5 is N
     otherwise 12 is equal to T
@@ -396,7 +397,8 @@ forfeiture applies for an award state if
 section offset amount calculations is:
 
 the offset amount for tranche for a tranche number is a number N if
-    N = the reference stock price * the shares per tranche.
+    the reference stock price is a number M
+    and N = M * the shares per tranche.
 
 section holding period requirements is:
 
@@ -606,7 +608,8 @@ the current date of example_award_state_active is the grant date.
 the current date of example_award_state_terminated is the years after for 2 with the grant date.
 
 the earned dates of example_award_state_terminated is a list if
-    a number N = the grant date + 500
+    the grant date is a value V
+    and a number N = V + 500
     and the date of day number N is a date
     and the list is equal to [the years after for 1 with the grant date, the date].
 
@@ -629,24 +632,29 @@ the earned dates of example_award_state_with_earned_tranche is a list if
     the list is equal to [the fifth anniversary].
 
 L4's answer at line 665 is reproduced if
-    the required market cap for tranche for 1 * 1 >= 1999999999999
-    and the required market cap for tranche for 1 * 1 <= 2000000000001.
+    the required market cap for tranche for 1 is a number N
+    and N * 1 >= 1999999999999
+    and N * 1 <= 2000000000001.
 
 L4's answer at line 666 is reproduced if
-    the required market cap for tranche for 5 * 1 >= 3999999999999
-    and the required market cap for tranche for 5 * 1 <= 4000000000001.
+    the required market cap for tranche for 5 is a number N
+    and N * 1 >= 3999999999999
+    and N * 1 <= 4000000000001.
 
 L4's answer at line 667 is reproduced if
-    the required market cap for tranche for 11 * 1 >= 7499999999999
-    and the required market cap for tranche for 11 * 1 <= 7500000000001.
+    the required market cap for tranche for 11 is a number N
+    and N * 1 >= 7499999999999
+    and N * 1 <= 7500000000001.
 
 L4's answer at line 668 is reproduced if
-    the required market cap for tranche for 12 * 1 >= 8499999999999
-    and the required market cap for tranche for 12 * 1 <= 8500000000001.
+    the required market cap for tranche for 12 is a number N
+    and N * 1 >= 8499999999999
+    and N * 1 <= 8500000000001.
 
 L4's answer at line 669 is reproduced if
-    the offset amount for tranche for 1 * 1 >= 11797383406
-    and the offset amount for tranche for 1 * 1 <= 11797383408.
+    the offset amount for tranche for 1 is a number N
+    and N * 1 >= 11797383406
+    and N * 1 <= 11797383408.
 
 the name of elon_musk is "Elon Reeve Musk".
 

@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — decide-example.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-09
+Date: 2026-12-10
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary

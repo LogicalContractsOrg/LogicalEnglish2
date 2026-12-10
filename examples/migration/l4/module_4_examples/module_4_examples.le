@@ -17,25 +17,14 @@ the functions are:
     the age of *a person* is *a number*.
     the citizenship of *a person* is *a text*.
     the annual income of *a person* is *a number*.
-
-the templates are:
-    *a person* has criminal record.
-    the person is an adult for *an age*.
-    the person is eligible to vote for *an age* with *a boolean*.
-    *an age* qualifies for senior discount.
-    the person is a student for *an age* with *a boolean*.
-    *an income* qualifies for exemption.
     the tax bracket for *an income* is *a text*.
     the income category for *an income* is *a text*.
     the tax owed for *a gross income* with *a tax rate* is *a number*.
     the income tax owed for *an income* is *a number*.
     the net income for *a gross income* with *an expenses* is *a number*.
-    *an applicant* is eligible for benefit.
     the taxpayers bracket for *a taxpayer* is *a text*.
-    the loan is approved for *an income* with *a credit score* with *a loan amount*.
     the annual premium for *an insured age* with *a coverage amount* with *a boolean* is *a number*.
     the late payment penalty for *a principal amount* with *a days overdue* is *a number*.
-    *a years as tenant* qualifies for lease renewal for *a late payments* with *a current rent* with *a market rent*.
     the standard deduction is *a number*.
     the taxable income for *a gross income* is *a number*.
     the tax on first bracket for *an income* is *a number*.
@@ -47,6 +36,20 @@ the templates are:
     the standard deduction for *a gross income* is *a number*.
     the calculated deduction for *a gross income* is *a number*.
     the total deductions for *an expenses* with *a gross income* is *a number*.
+    the base premium for *a coverage amount* is *a number*.
+    the age factor for *an insured age* is *a number*.
+    the smoking factor for *a boolean* is *a number*.
+
+the templates are:
+    *a person* has criminal record.
+    the person is an adult for *an age*.
+    the person is eligible to vote for *an age* with *a boolean*.
+    *an age* qualifies for senior discount.
+    the person is a student for *an age* with *a boolean*.
+    *an income* qualifies for exemption.
+    *an applicant* is eligible for benefit.
+    the loan is approved for *an income* with *a credit score* with *a loan amount*.
+    *a years as tenant* qualifies for lease renewal for *a late payments* with *a current rent* with *a market rent*.
     *an applicant* is a qualifying resident.
     *an applicant* is of age.
     *an applicant* meets income threshold.
@@ -54,9 +57,6 @@ the templates are:
     income requirement is met for *an income* with *a loan amount*.
     credit score is sufficient for *a credit score*.
     debt to income ratio is acceptable for *an income* with *a loan amount*.
-    the base premium for *a coverage amount* is *a number*.
-    the age factor for *an insured age* is *a number*.
-    the smoking factor for *a boolean* is *a number*.
     tenant is in good standing for *a late payments* with *a years as tenant*.
     rent is at market rate for *a current rent* with *a market rent*.
     L4's answer at line 279 is reproduced.
@@ -106,27 +106,21 @@ the income category for an income N is a text if
 the standard deduction is 12000.
 
 the taxable income for a gross income G is a number N if
-    the standard deduction is a number M
-    and G > M
-    and the standard deduction is a number K
-    and N = G - K
+    G > the standard deduction
+    and N = G - the standard deduction
     otherwise N is equal to 0.
 
 the tax owed for a gross income with a tax rate T is a number N if
-    the taxable income for the gross income is a number M
-    and N = M * T.
+    N = the taxable income for the gross income * T.
 
 the tax on first bracket for an income is a number N if
-    the amount in first bracket for the income is a value V
-    and N = V * 0.1.
+    N = the amount in first bracket for the income * 0.1.
 
 the tax on second bracket for an income is a number N if
-    the amount in second bracket for the income is a number M
-    and N = M * 0.2.
+    N = the amount in second bracket for the income * 0.2.
 
 the tax on third bracket for an income is a number N if
-    the amount in third bracket for the income is a number M
-    and N = M * 0.3.
+    N = the amount in third bracket for the income * 0.3.
 
 the amount in first bracket for an income N is a value if
     N <= 10000
@@ -146,10 +140,7 @@ the amount in third bracket for an income N is a number M if
     otherwise M = N - 50000.
 
 the income tax owed for an income is a number N if
-    the tax on first bracket for the income is a number M
-    and the tax on second bracket for the income is a number K
-    and the tax on third bracket for the income is a number P
-    and N = M + K + P.
+    N = the tax on first bracket for the income + the tax on second bracket for the income + the tax on third bracket for the income.
 
 the standard deduction for a gross income is a number if
     the calculated deduction for the gross income is a number N
@@ -161,8 +152,7 @@ the calculated deduction for a gross income G is a number N if
     N = G * 0.1.
 
 the total deductions for an expenses E with a gross income is a number N if
-    the standard deduction for the gross income is a number M
-    and N = M + E.
+    N = the standard deduction for the gross income + E.
 
 the net income for a gross income G with an expenses is a number N if
     the total deductions for the expenses with G is a number M
@@ -229,10 +219,7 @@ the smoking factor for a boolean is a number if
     otherwise the number is equal to 1.0.
 
 the annual premium for an insured age with a coverage amount with a boolean is a number N if
-    the base premium for the coverage amount is a number M
-    and the age factor for the insured age is a number K
-    and the smoking factor for the boolean is a number P
-    and N = M * K * P.
+    N = the base premium for the coverage amount * the age factor for the insured age * the smoking factor for the boolean.
 
 the late payment penalty for a principal amount P with a days overdue D is a number N if
     D <= 0

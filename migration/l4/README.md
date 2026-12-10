@@ -398,6 +398,13 @@ fetched, not committed.
   `prolog` goal left (12 before). Not done yet: the other library sentences
   in place of residue (CONCAT, TOSTRING, sqrt, TRUNC), literal `MEANS` as
   constants.
+- **10 December 2026** (MigrationsRenewalPlan, review 4 L2). The rules
+  twins rebuilt after two fixes of LE2's writer, so that `functions(auto)`
+  holds where its guard had kept the long form: a phrase whose input is a
+  number is not written before an operator (`the area of circle for 10 *
+  10000000` read `10 * 10000000` as the input), and a function without
+  inputs is not the left operand of an operator (`N = the pi * R * R`
+  misreads; a limit of the grammar). 620 of 620 expectations pass.
 
 ## Known defects
 

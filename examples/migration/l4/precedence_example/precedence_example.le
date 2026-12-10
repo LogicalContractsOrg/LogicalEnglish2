@@ -32,12 +32,16 @@ the y is 4.
 the z is 5.
 
 L4's answer at line 9 is reproduced if
-    a thing T = the x + the y * the z
+    the x is a number N
+    and the y is a number M
+    and a thing T = N + M * the z
     and T * 100000000 >= 2299999999
     and T * 100000000 <= 2300000001.
 
 L4's answer at line 13 is reproduced if
-    a thing T = (the x + the y) * the z
+    the x is a number N
+    and the y is a number M
+    and a thing T = (N + M) * the z
     and T * 100000000 >= 3499999999
     and T * 100000000 <= 3500000001.
 
