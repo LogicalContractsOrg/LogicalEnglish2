@@ -1573,6 +1573,11 @@ compact_pass(Ctx, Head, Before, Forbid, [C|Cs], Dropped) :-
         %  assignment, arithmetic.
         (   ends_with_place(Ctx, C)
         ->  forall(( member(U, [Head|Cs]), sub_var(V, U) ), closed_use(Ctx, V, U)),
+            %  and not where the word after it is one of its own words: `the
+            %  power of the power of 3 to 4 to 5` reads `the power of 3 to (4
+            %  to 5)` (a DMN TCK twin)
+            \+ ( member(U, [Head|Cs]), sub_var(V, U), next_word_after(Ctx, V, U, W),
+                 template_word_of(Ctx, C, W) ),
             %  and, when an input is a number or a name, not before an
             %  operator: `the area of circle for 10 * 10000000` reads the
             %  input as `10 * 10000000` (an L4 twin's query: a stray `*`);
@@ -1650,6 +1655,21 @@ closed_use(ctx(Dicts, _, _), V, U) :-
           append(_, [P1, W|_], WV1), P1 == P, connective_word(W) ).
 
 connective_word(W) :- atom(W), ( kw(and, W) ; kw(or, W) ), !.
+
+%   The word of U's template that follows the place V fills.
+next_word_after(ctx(Dicts, _, _), V, U, W) :-
+    callable(U), functor(U, F, N), lookup_td(Dicts, F, N, TD),
+    TD = td(_, _, WV, _, _, _, _),
+    copy_term(WV, WV1), template_fa_vars(WV1, FAVars),
+    U =.. [_|Args],
+    nth1(K, Args, A), A == V, nth1(K, FAVars, P),
+    append(_, [P1, W|_], WV1), P1 == P, atom(W), !.
+
+%   W is one of the words of C's template.
+template_word_of(ctx(Dicts, _, _), C, W) :-
+    functor(C, F, N), lookup_td(Dicts, F, N, TD),
+    TD = td(_, _, WV, _, _, _, _),
+    member(X, WV), atom(X), X == W, !.
 
 %   V ends the left operand of an arithmetic operator in U.
 ends_left_operand(V, U) :-

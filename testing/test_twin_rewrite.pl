@@ -234,6 +234,20 @@ test(input_bound_by_the_body_stays_in_the_body) :-
     ]), Text, _),
     assertion(\+ sub_string(Text, _, _, _, "the d is the product of")).
 
+%   A phrase that ends with an input place is not nested where the next
+%   word is one of its own: `the power of the power of 3 to 4 to 5` reads
+%   `the power of 3 to (4 to 5)` (a DMN TCK twin, 10 December 2026).
+test(no_nesting_before_its_own_word) :-
+    le_write(program([kb(pw)], [
+        function(d, "the d is *a value*", []),
+        function(pw, "the power of *a number* to *an exponent* is *a value*", []),
+        rule(pw(X, E, Y), Y is X ** E, []),
+        rule(d(V), and(pw(3, 2, R), pw(R, 2, V)), []),
+        scenario(one, [expects(q, [d(81)])], []),
+        query(q, d(_))
+    ]), Text, _),
+    assertion(\+ sub_string(Text, _, _, _, "the power of the power of")).
+
 :- end_tests(head_phrases).
 
 :- begin_tests(writer_keeps_label).
