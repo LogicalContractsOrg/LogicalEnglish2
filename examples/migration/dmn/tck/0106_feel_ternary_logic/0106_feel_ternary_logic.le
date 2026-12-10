@@ -46,51 +46,51 @@ the decision or is false if
     the value is false
     and the b is false.
 
-scenario t001 is, as stated in "0106-feel-ternary-logic-test-01.xml" at test case 001 Tests ternary logic for true true:
+scenario t001 is, as stated in "0106-feel-ternary-logic-test-01.xml" at "test case 001 (Tests ternary logic for true, true)":
     the value is true.
     the b is true.
     q_d_decision_and expects answers ["the decision and is true"].
     q_d_decision_or expects answers ["the decision or is true"].
 
-scenario t002 is, as stated in "0106-feel-ternary-logic-test-01.xml" at test case 002 Tests ternary logic for false true:
+scenario t002 is, as stated in "0106-feel-ternary-logic-test-01.xml" at "test case 002 (Tests ternary logic for false, true)":
     the value is false.
     the b is true.
     q_d_decision_and expects answers ["the decision and is false"].
     q_d_decision_or expects answers ["the decision or is true"].
 
-scenario t003 is, as stated in "0106-feel-ternary-logic-test-01.xml" at test case 003 Tests ternary logic for null true:
+scenario t003 is, as stated in "0106-feel-ternary-logic-test-01.xml" at "test case 003 (Tests ternary logic for null, true)":
     the b is true.
     q_d_decision_and expects answers [].
     q_d_decision_or expects answers ["the decision or is true"].
 
-scenario t004 is, as stated in "0106-feel-ternary-logic-test-01.xml" at test case 004 Tests ternary logic for true false:
+scenario t004 is, as stated in "0106-feel-ternary-logic-test-01.xml" at "test case 004 (Tests ternary logic for true, false)":
     the value is true.
     the b is false.
     q_d_decision_and expects answers ["the decision and is false"].
     q_d_decision_or expects answers ["the decision or is true"].
 
-scenario t005 is, as stated in "0106-feel-ternary-logic-test-01.xml" at test case 005 Tests ternary logic for false false:
+scenario t005 is, as stated in "0106-feel-ternary-logic-test-01.xml" at "test case 005 (Tests ternary logic for false, false)":
     the value is false.
     the b is false.
     q_d_decision_and expects answers ["the decision and is false"].
     q_d_decision_or expects answers ["the decision or is false"].
 
-scenario t006 is, as stated in "0106-feel-ternary-logic-test-01.xml" at test case 006 Tests ternary logic for null false:
+scenario t006 is, as stated in "0106-feel-ternary-logic-test-01.xml" at "test case 006 (Tests ternary logic for null, false)":
     the b is false.
     q_d_decision_and expects answers ["the decision and is false"].
     q_d_decision_or expects answers [].
 
-scenario t007 is, as stated in "0106-feel-ternary-logic-test-01.xml" at test case 007 Tests ternary logic for true null:
+scenario t007 is, as stated in "0106-feel-ternary-logic-test-01.xml" at "test case 007 (Tests ternary logic for true, null)":
     the value is true.
     q_d_decision_and expects answers [].
     q_d_decision_or expects answers ["the decision or is true"].
 
-scenario t008 is, as stated in "0106-feel-ternary-logic-test-01.xml" at test case 008 Tests ternary logic for false null:
+scenario t008 is, as stated in "0106-feel-ternary-logic-test-01.xml" at "test case 008 (Tests ternary logic for false, null)":
     the value is false.
     q_d_decision_and expects answers ["the decision and is false"].
     q_d_decision_or expects answers [].
 
-scenario t009 is, as stated in "0106-feel-ternary-logic-test-01.xml" at test case 009 Tests ternary logic for null null:
+scenario t009 is, as stated in "0106-feel-ternary-logic-test-01.xml" at "test case 009 (Tests ternary logic for null, null)":
     q_d_decision_and expects answers [].
     q_d_decision_or expects answers [].
 

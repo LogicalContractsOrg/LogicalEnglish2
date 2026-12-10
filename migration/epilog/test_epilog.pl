@@ -185,12 +185,20 @@ test(mutex_and_aggregate_functions, [setup(tmp_dir(D)), cleanup(delete_directory
     assertion(sub_string(Note, _, _, _, "0 residue")),
     le_kbs:load_text(Text, D, _).
 
-%   The reader's list-pattern residue blocks are counted and show the Epilog.
-test(list_patterns_counted, [setup(tmp_dir(D)), cleanup(delete_directory_and_contents(D))]) :-
-    open_epilog(epilog, "mem(X,X!Y)\nmem(X,Y!Z) :- mem(X,Z)\nappend(nil,Y,Y)\nappend(X!Y,Z,X!W) :- append(Y,Z,W)\n", D, Text, Note),
-    residue_count(Text, 3),
-    assertion(sub_string(Text, _, _, _, "| mem(X,Y!Z) :- mem(X,Z)")),
-    assertion(sub_string(Note, _, _, _, "3 residue")).
+%   List patterns are lib/lists' `L is X followed by T` (MigrationsRenewalPlan
+%   §8, review 1 S1; until 9 December 2026 they were residue blocks), and
+%   the twin runs them.
+test(list_patterns_followed_by, [setup(tmp_dir(D)), cleanup(delete_directory_and_contents(D))]) :-
+    open_epilog(epilog, "mem(X,X!Y)\nmem(X,Y!Z) :- mem(X,Z)\nappend(nil,Y,Y)\nappend(X!Y,Z,X!W) :- append(Y,Z,W)\n", D, Text0, Note),
+    residue_count(Text0, 0),
+    assertion(sub_string(Text0, _, _, _, "the second thing is an item followed by a list\n    and the thing is the mem of the list.")),
+    assertion(sub_string(Note, _, _, _, "0 residue")),
+    once(sub_string(Text0, B, _, _, "query append is:")), sub_string(Text0, 0, B, _, Front), sub_string(Text0, B, _, 0, Back),
+    atomics_to_string([Front, "scenario s is:\n    a expects answers [\"[a] append [b] with [a, b]\"].\n    m expects answers [\"b is the mem of [a, b]\"].\n\nquery a is:\n    [a] append [b] with which thing.\n\nquery m is:\n    b is the mem of [a, b].\n\n", Back], Text),
+    directory_file_path(D, 'lp.le', LE),
+    setup_call_cleanup(open(LE, write, S), write(S, Text), close(S)),
+    le_kbs:runTestsFor(LE, test_file(_, Rs)),
+    assertion(Rs = [pass(_, _), pass(_, _)]).
 
 %   A ruleset's max: two cases, which give Epilog's answers; no build.pl in
 %   the header of a program File > Open made.

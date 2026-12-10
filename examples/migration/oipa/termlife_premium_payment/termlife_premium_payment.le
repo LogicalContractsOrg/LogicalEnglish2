@@ -33,6 +33,14 @@ the functions are:
 the templates are:
     *an activity* is a premium payment.
     *an activity* fails the check *a code*.
+    the months per mode for *a value* is *a number* under table months_per_mode.
+
+the table months_per_mode is, with first match, with provenance "PremiumPayment/Transaction.xml" at MathVariable MonthsPerModeMV:
+    billing mode of the policy before activity* | months per mode
+    "12"                                        | 1
+    "04"                                        | 3
+    "02"                                        | 6
+    any                                         | 12
 
 the knowledge base termlife_premium_payment includes:
 
@@ -53,14 +61,7 @@ the modes paid of an activity is an amount N if
 rule months_per_mode with provenance "PremiumPayment/Transaction.xml" at MathVariable MonthsPerModeMV:
 the months per mode of an activity is a number N if
     the billing mode of the policy before the activity is a value
-    and the value is equal to "12"
-    and N = 1
-    otherwise the billing mode of the policy before the activity is a second value
-    and the second value is equal to "04"
-    and N = 3
-    otherwise the billing mode of the policy before the activity is a third value
-    and the third value is equal to "02"
-    and N = 6
+    and the months per mode for the value is N under table months_per_mode
     otherwise the activity is a premium payment
     and N = 12.
 

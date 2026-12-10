@@ -359,7 +359,7 @@ transaction processes.
 | `FUNCTION` `MonthsAdd` | `… months after …`, in calendar months | |
 | `FUNCTION` `TruncateNumber`, `MinOf`, `MaxOf`, `AbsOf` | `truncate`, the minimum, the maximum, `abs` | |
 | `IIF` | an `otherwise` cascade: the first value under the `EXPRESSION`, otherwise the second | |
-| `MathIF` that assigns a MathVariable again | one `otherwise` cascade for that MathVariable, the latest assignment first | nested MathIFs join their conditions; any other element inside a MathIF is residue |
+| `MathIF` that assigns a MathVariable again | one `otherwise` cascade for that MathVariable, the latest assignment first; when the MathIFs test one field against constants and assign constants (three or more), a decision table with first match, `the modal factor for the value is N under table modal_factor` | nested MathIFs join their conditions; any other element inside a MathIF is residue |
 | `RATE` | a decision table loaded from a CSV file beside the twin, `with unique match`; the `DEFAULT` is the last line of the cascade | |
 | `LOG="Yes"` | a query for that value; the first is the result of the view | |
 | `SQL`, `MULTIFIELD`, `OBJECT`, `COLLECTION`, `SEGMENTFIELD`, a `MathLoop` | a residue block | |

@@ -34,10 +34,10 @@ the templates are:
     the enrollments of the situation are listed.
     the relationships of the situation include *a type* with *a person id* with *a related person id*.
     the relationships of the situation are listed.
-    condition 1 of the tax freeze income service result is holds.
-    condition 2 of the tax freeze income service result is holds.
-    condition 3 of the tax freeze income service result is holds.
-    condition 4 of the tax freeze income service result is holds.
+    condition 1 of the tax freeze income service result holds.
+    condition 2 of the tax freeze income service result holds.
+    condition 3 of the tax freeze income service result holds.
+    condition 4 of the tax freeze income service result holds.
 
 the knowledge base low_income_tax_freeze includes:
 
@@ -104,18 +104,15 @@ rule tax_freeze_income_service_1 with provenance the model at decision TaxFreeze
 the tax freeze income service result is true if
     it is not the case that
         it is not the case that the applicant and spouse income of the situation is a number
-        or the applicant and spouse income of the situation is a number N
-            and N < 0
-            or condition 1 of the tax freeze income service result is holds
-    and the applicant and spouse income of the situation is a number M
+        or the applicant and spouse income of the situation < 0
+            or condition 1 of the tax freeze income service result holds
     and it is not the case that
         the relationships of the situation include a type with a person id with a related person id
-        and the primary person id of the situation is a text
-        and the person id is equal to the text
+        and the person id is equal to the primary person id of the situation
         and the type is equal to "spouse"
-    and M <= 33500.
+    and the applicant and spouse income of the situation <= 33500.
 
-condition 1 of the tax freeze income service result is holds if
+condition 1 of the tax freeze income service result holds if
     it is not the case that the relationships of the situation are listed
     or it is not the case that the primary person id of the situation is a text.
 
@@ -123,17 +120,14 @@ rule tax_freeze_income_service_2 with provenance the model at decision TaxFreeze
 the tax freeze income service result is true if
     it is not the case that
         it is not the case that the applicant and spouse income of the situation is a number
-        or the applicant and spouse income of the situation is a number N
-            and N < 0
-            or condition 2 of the tax freeze income service result is holds
-    and the applicant and spouse income of the situation is a number M
+        or the applicant and spouse income of the situation < 0
+            or condition 2 of the tax freeze income service result holds
     and the relationships of the situation include a type with a person id with a related person id
-        and the primary person id of the situation is a text
-        and the person id is equal to the text
+        and the person id is equal to the primary person id of the situation
         and the type is equal to "spouse"
-    and M <= 41500.
+    and the applicant and spouse income of the situation <= 41500.
 
-condition 2 of the tax freeze income service result is holds if
+condition 2 of the tax freeze income service result holds if
     it is not the case that the relationships of the situation are listed
     or it is not the case that the primary person id of the situation is a text.
 
@@ -141,18 +135,15 @@ rule tax_freeze_income_service_3 with provenance the model at decision TaxFreeze
 the tax freeze income service result is false if
     it is not the case that
         it is not the case that the applicant and spouse income of the situation is a number
-        or the applicant and spouse income of the situation is a number N
-            and N < 0
-            or condition 3 of the tax freeze income service result is holds
-    and the applicant and spouse income of the situation is a number M
+        or the applicant and spouse income of the situation < 0
+            or condition 3 of the tax freeze income service result holds
     and it is not the case that
         the relationships of the situation include a type with a person id with a related person id
-        and the primary person id of the situation is a text
-        and the person id is equal to the text
+        and the person id is equal to the primary person id of the situation
         and the type is equal to "spouse"
-    and M > 33500.
+    and the applicant and spouse income of the situation > 33500.
 
-condition 3 of the tax freeze income service result is holds if
+condition 3 of the tax freeze income service result holds if
     it is not the case that the relationships of the situation are listed
     or it is not the case that the primary person id of the situation is a text.
 
@@ -160,17 +151,14 @@ rule tax_freeze_income_service_4 with provenance the model at decision TaxFreeze
 the tax freeze income service result is false if
     it is not the case that
         it is not the case that the applicant and spouse income of the situation is a number
-        or the applicant and spouse income of the situation is a number N
-            and N < 0
-            or condition 4 of the tax freeze income service result is holds
-    and the applicant and spouse income of the situation is a number M
+        or the applicant and spouse income of the situation < 0
+            or condition 4 of the tax freeze income service result holds
     and the relationships of the situation include a type with a person id with a related person id
-        and the primary person id of the situation is a text
-        and the person id is equal to the text
+        and the person id is equal to the primary person id of the situation
         and the type is equal to "spouse"
-    and M > 41500.
+    and the applicant and spouse income of the situation > 41500.
 
-condition 4 of the tax freeze income service result is holds if
+condition 4 of the tax freeze income service result holds if
     it is not the case that the relationships of the situation are listed
     or it is not the case that the primary person id of the situation is a text.
 
@@ -201,11 +189,14 @@ the not already enrolled of the checks is false if
     and the person id is equal to the primary person id of the situation
     and the benefit is equal to "PhlLowIncomeTaxFreeze".
 
-the owner occupant of the checks is the owner occupant service result, as stated in the model at decision checks.
+rule checks_3 with provenance the model at decision checks:
+the owner occupant of the checks is the owner occupant service result.
 
-the lives in philadelphia pa of the checks is the lives in philadelphia pa service result, as stated in the model at decision checks.
+rule checks_4 with provenance the model at decision checks:
+the lives in philadelphia pa of the checks is the lives in philadelphia pa service result.
 
-the meets income requirement of the checks is the tax freeze income service result, as stated in the model at decision checks.
+rule checks_5 with provenance the model at decision checks:
+the meets income requirement of the checks is the tax freeze income service result.
 
 % END of inlined logic (decision checks).
 rule is_eligible_1 with provenance the model at decision isEligible:

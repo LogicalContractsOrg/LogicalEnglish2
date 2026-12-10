@@ -50,7 +50,7 @@ the functions are:
 the templates are:
     the jaar gebonden budget for *a number* is *a second number* with *a third number* under table jaar_gebonden_budget.
 
-the table jaar_gebonden_budget is, with unique match:
+the table jaar_gebonden_budget is, with unique match, with provenance the model at decision Jaar Gebonden Budget:
     date aanvraag datum year | plafond eigenaren | plafond huurders
     2026                     | 437500            | 437500
     2027                     | 437500            | 437500
@@ -59,320 +59,161 @@ the knowledge base rechtenhoogtesubsidiethuisbatterij includes:
 
 the text of the_model is at "sources/RechtEnHoogteSubsidieThuisbatterij.dmn".
 
-rule behaalbare_hoogte_subsidie_1 with provenance the model at decision Behaalbare Hoogte Subsidie rule 1:
+rule behaalbare_hoogte_subsidie_1 with provenance the model at "decision Behaalbare Hoogte Subsidie, rule 1":
 the behaalbare hoogte subsidie is the bereken basis hoogte subsidie if
     the bereken basis hoogte subsidie <= the bereken beschikbaar subsidie plafond.
 
-rule behaalbare_hoogte_subsidie_2 with provenance the model at decision Behaalbare Hoogte Subsidie rule 2:
+rule behaalbare_hoogte_subsidie_2 with provenance the model at "decision Behaalbare Hoogte Subsidie, rule 2":
 the behaalbare hoogte subsidie is the bereken beschikbaar subsidie plafond if
     the bereken basis hoogte subsidie > the bereken beschikbaar subsidie plafond.
 
-rule bereken_basis_hoogte_subsidie_1 with provenance the model at decision Bereken Basis Hoogte Subsidie rule 1:
+rule bereken_basis_hoogte_subsidie_1 with provenance the model at "decision Bereken Basis Hoogte Subsidie, rule 1":
 the bereken basis hoogte subsidie is the subsidie maximum of the subsidie constanten thuisbatterij if
     the gemaakte kosten two >= the minimale noodzakelijke kosten of the subsidie constanten thuisbatterij / the subsidie percentage of the subsidie constanten thuisbatterij
     and the subsidie percentage of the subsidie constanten thuisbatterij * the gemaakte kosten two > the subsidie maximum of the subsidie constanten thuisbatterij.
 
-rule bereken_basis_hoogte_subsidie_2 with provenance the model at decision Bereken Basis Hoogte Subsidie rule 1:
-the bereken basis hoogte subsidie is a number N if
-    the gemaakte kosten two is a number M
-    and the minimale noodzakelijke kosten of the subsidie constanten thuisbatterij is a number K
-    and the subsidie percentage of the subsidie constanten thuisbatterij is a number P
-    and M >= K / P
-    and it is not the case that
-        the subsidie percentage of the subsidie constanten thuisbatterij is a number Q
-        and the gemaakte kosten two is a number R
-        and the subsidie maximum of the subsidie constanten thuisbatterij is a number S
-        and Q * R > S
-    and the subsidie minimum of the subsidie constanten thuisbatterij is N
-    and P * M < N.
+rule bereken_basis_hoogte_subsidie_2 with provenance the model at "decision Bereken Basis Hoogte Subsidie, rule 1":
+the bereken basis hoogte subsidie is the subsidie minimum of the subsidie constanten thuisbatterij if
+    the gemaakte kosten two >= the minimale noodzakelijke kosten of the subsidie constanten thuisbatterij / the subsidie percentage of the subsidie constanten thuisbatterij
+    and it is not the case that the subsidie percentage of the subsidie constanten thuisbatterij * the gemaakte kosten two > the subsidie maximum of the subsidie constanten thuisbatterij
+    and the subsidie percentage of the subsidie constanten thuisbatterij * the gemaakte kosten two < the subsidie minimum of the subsidie constanten thuisbatterij.
 
-rule bereken_basis_hoogte_subsidie_3 with provenance the model at decision Bereken Basis Hoogte Subsidie rule 1:
+rule bereken_basis_hoogte_subsidie_3 with provenance the model at "decision Bereken Basis Hoogte Subsidie, rule 1":
 the bereken basis hoogte subsidie is a number N if
-    the gemaakte kosten two is a number M
-    and the minimale noodzakelijke kosten of the subsidie constanten thuisbatterij is a number K
-    and the subsidie percentage of the subsidie constanten thuisbatterij is a number P
-    and M >= K / P
-    and it is not the case that
-        the subsidie percentage of the subsidie constanten thuisbatterij is a number Q
-        and the gemaakte kosten two is a number R
-        and the subsidie maximum of the subsidie constanten thuisbatterij is a number S
-        and Q * R > S
-    and it is not the case that
-        the subsidie percentage of the subsidie constanten thuisbatterij is a number T
-        and the gemaakte kosten two is a number U
-        and the subsidie minimum of the subsidie constanten thuisbatterij is a number V
-        and T * U < V
-    and N = P * M.
+    the gemaakte kosten two >= the minimale noodzakelijke kosten of the subsidie constanten thuisbatterij / the subsidie percentage of the subsidie constanten thuisbatterij
+    and it is not the case that the subsidie percentage of the subsidie constanten thuisbatterij * the gemaakte kosten two > the subsidie maximum of the subsidie constanten thuisbatterij
+    and it is not the case that the subsidie percentage of the subsidie constanten thuisbatterij * the gemaakte kosten two < the subsidie minimum of the subsidie constanten thuisbatterij
+    and N = the subsidie percentage of the subsidie constanten thuisbatterij * the gemaakte kosten two.
 
-rule bereken_basis_hoogte_subsidie_4 with provenance the model at decision Bereken Basis Hoogte Subsidie rule 2:
+rule bereken_basis_hoogte_subsidie_4 with provenance the model at "decision Bereken Basis Hoogte Subsidie, rule 2":
 the bereken basis hoogte subsidie is 0 if
     the gemaakte kosten two < the minimale noodzakelijke kosten of the subsidie constanten thuisbatterij / the subsidie percentage of the subsidie constanten thuisbatterij.
 
 rule bereken_beschikbaar_subsidie_plafond_1 with provenance the model at decision Bereken Beschikbaar Subsidie Plafond:
 the bereken beschikbaar subsidie plafond is a number N if
-    the aanvraag datum is a text
-    and the date written as the text is a date D
-    and D >= 2026-01-12
-    and the date written as the text is a date M
-    and M <= 2026-09-30
+    the date written as the aanvraag datum >= 2026-01-12
+    and the date written as the aanvraag datum <= 2026-09-30
     and the aanvrager type is "eigenaar"
-    and the plafond eigenaren of the jaar gebonden budget is a number K
-    and the reeds gesubsidieerd eigenaren two is a number P
-    and K - P > 0
-    and N = K - P
-    otherwise the aanvraag datum is a second text
-    and the date written as the second text is a date Q
-    and Q >= 2026-01-12
-    and the date written as the second text is a date R
-    and R <= 2026-09-30
+    and the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
+    and N = the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two
+    otherwise the date written as the aanvraag datum >= 2026-01-12
+    and the date written as the aanvraag datum <= 2026-09-30
     and the aanvrager type is "eigenaar"
-    and it is not the case that
-        the plafond eigenaren of the jaar gebonden budget is a number S
-        and the reeds gesubsidieerd eigenaren two is a number T
-        and S - T > 0
+    and it is not the case that the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
+    and N is equal to 0
+    otherwise it is not the case that the aanvraag datum is a text
+    and the date written as the aanvraag datum >= 2026-01-12
+    and the date written as the aanvraag datum <= 2026-09-30
+    and the aanvrager type is "eigenaar"
+    and the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
+    and N = the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two
+    otherwise it is not the case that the aanvraag datum is a second text
+    and the date written as the aanvraag datum >= 2026-01-12
+    and the date written as the aanvraag datum <= 2026-09-30
+    and the aanvrager type is "eigenaar"
+    and it is not the case that the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
+    and N is equal to 0
+    otherwise the date written as the aanvraag datum >= 2026-01-12
+    and the date written as the aanvraag datum <= 2026-09-30
+    and the aanvrager type is "huurder"
+    and the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
+    and N = the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two
+    otherwise the date written as the aanvraag datum >= 2026-01-12
+    and the date written as the aanvraag datum <= 2026-09-30
+    and the aanvrager type is "huurder"
+    and it is not the case that the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
     otherwise it is not the case that the aanvraag datum is a third text
-    and the aanvraag datum is a fourth text
-    and the date written as the fourth text is a date U
-    and U >= 2026-01-12
-    and the date written as the fourth text is a date V
-    and V <= 2026-09-30
-    and the aanvrager type is "eigenaar"
-    and the plafond eigenaren of the jaar gebonden budget is a number W
-    and the reeds gesubsidieerd eigenaren two is a number X
-    and W - X > 0
-    and N = W - X
+    and the date written as the aanvraag datum >= 2026-01-12
+    and the date written as the aanvraag datum <= 2026-09-30
+    and the aanvrager type is "huurder"
+    and the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
+    and N = the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two
+    otherwise it is not the case that the aanvraag datum is a fourth text
+    and the date written as the aanvraag datum >= 2026-01-12
+    and the date written as the aanvraag datum <= 2026-09-30
+    and the aanvrager type is "huurder"
+    and it is not the case that the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
+    and N is equal to 0
+    otherwise the date written as the aanvraag datum >= 2026-10-01
+    and the date written as the aanvraag datum <= 2026-12-31
+    and the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
+    and N = the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two
+    otherwise the date written as the aanvraag datum >= 2026-10-01
+    and the date written as the aanvraag datum <= 2026-12-31
+    and it is not the case that the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
+    and N is equal to 0
     otherwise it is not the case that the aanvraag datum is a fifth text
-    and the aanvraag datum is a sixth text
-    and the date written as the sixth text is a date Y
-    and Y >= 2026-01-12
-    and the date written as the sixth text is a date Z
-    and Z <= 2026-09-30
+    and the date written as the aanvraag datum >= 2026-10-01
+    and the date written as the aanvraag datum <= 2026-12-31
+    and the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
+    and N = the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two
+    otherwise it is not the case that the aanvraag datum is a sixth text
+    and the date written as the aanvraag datum >= 2026-10-01
+    and the date written as the aanvraag datum <= 2026-12-31
+    and it is not the case that the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
+    and N is equal to 0
+    otherwise 2027-01-01 <= the date written as the aanvraag datum
+    and the date written as the aanvraag datum <= 2027-09-30
     and the aanvrager type is "eigenaar"
-    and it is not the case that
-        the plafond eigenaren of the jaar gebonden budget is a number B
-        and the reeds gesubsidieerd eigenaren two is a number C
-        and B - C > 0
-    and N is equal to 0
-    otherwise the aanvraag datum is a text E
-    and the date written as E is a date F
-    and F >= 2026-01-12
-    and the date written as E is a date G
-    and G <= 2026-09-30
-    and the aanvrager type is "huurder"
-    and the plafond huurders of the jaar gebonden budget is a number H
-    and the reeds gesubsidieerd huurders two is a number J
-    and H - J > 0
-    and N = H - J
-    otherwise the aanvraag datum is a text L
-    and the date written as L is a date NN
-    and NN >= 2026-01-12
-    and the date written as L is a date NM
-    and NM <= 2026-09-30
-    and the aanvrager type is "huurder"
-    and it is not the case that
-        the plafond huurders of the jaar gebonden budget is a number NK
-        and the reeds gesubsidieerd huurders two is a number NP
-        and NK - NP > 0
-    and N is equal to 0
-    otherwise it is not the case that the aanvraag datum is a text NQ
-    and the aanvraag datum is a text NR
-    and the date written as NR is a date NS
-    and NS >= 2026-01-12
-    and the date written as NR is a date NT
-    and NT <= 2026-09-30
-    and the aanvrager type is "huurder"
-    and the plafond huurders of the jaar gebonden budget is a number NU
-    and the reeds gesubsidieerd huurders two is a number NV
-    and NU - NV > 0
-    and N = NU - NV
-    otherwise it is not the case that the aanvraag datum is a text NW
-    and the aanvraag datum is a text NX
-    and the date written as NX is a date NY
-    and NY >= 2026-01-12
-    and the date written as NX is a date NZ
-    and NZ <= 2026-09-30
-    and the aanvrager type is "huurder"
-    and it is not the case that
-        the plafond huurders of the jaar gebonden budget is a number NB
-        and the reeds gesubsidieerd huurders two is a number NC
-        and NB - NC > 0
-    and N is equal to 0
-    otherwise the aanvraag datum is a text ND
-    and the date written as ND is a date NE
-    and NE >= 2026-10-01
-    and the date written as ND is a date NF
-    and NF <= 2026-12-31
-    and the plafond eigenaren of the jaar gebonden budget is a number NG
-    and the plafond huurders of the jaar gebonden budget is a number NH
-    and the reeds gesubsidieerd eigenaren two is a number NJ
-    and the reeds gesubsidieerd huurders two is a number NL
-    and NG + NH - NJ - NL > 0
-    and N = NG + NH - NJ - NL
-    otherwise the aanvraag datum is a text MN
-    and the date written as MN is a date MM
-    and MM >= 2026-10-01
-    and the date written as MN is a date MK
-    and MK <= 2026-12-31
-    and it is not the case that
-        the plafond eigenaren of the jaar gebonden budget is a number MP
-        and the plafond huurders of the jaar gebonden budget is a number MQ
-        and the reeds gesubsidieerd eigenaren two is a number MR
-        and the reeds gesubsidieerd huurders two is a number MS
-        and MP + MQ - MR - MS > 0
-    and N is equal to 0
-    otherwise it is not the case that the aanvraag datum is a text MT
-    and the aanvraag datum is a text MU
-    and the date written as MU is a date MV
-    and MV >= 2026-10-01
-    and the date written as MU is a date MW
-    and MW <= 2026-12-31
-    and the plafond eigenaren of the jaar gebonden budget is a number MX
-    and the plafond huurders of the jaar gebonden budget is a number MY
-    and the reeds gesubsidieerd eigenaren two is a number MZ
-    and the reeds gesubsidieerd huurders two is a number MB
-    and MX + MY - MZ - MB > 0
-    and N = MX + MY - MZ - MB
-    otherwise it is not the case that the aanvraag datum is a text MC
-    and the aanvraag datum is a text MD
-    and the date written as MD is a date ME
-    and ME >= 2026-10-01
-    and the date written as MD is a date MF
-    and MF <= 2026-12-31
-    and it is not the case that
-        the plafond eigenaren of the jaar gebonden budget is a number MG
-        and the plafond huurders of the jaar gebonden budget is a number MH
-        and the reeds gesubsidieerd eigenaren two is a number MJ
-        and the reeds gesubsidieerd huurders two is a number ML
-        and MG + MH - MJ - ML > 0
-    and N is equal to 0
-    otherwise the aanvraag datum is a text KN
-    and the date written as KN is a date KM
-    and 2027-01-01 <= KM
-    and the date written as KN is a date KK
-    and KK <= 2027-09-30
+    and the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
+    and N = the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two
+    otherwise 2027-01-01 <= the date written as the aanvraag datum
+    and the date written as the aanvraag datum <= 2027-09-30
     and the aanvrager type is "eigenaar"
-    and the plafond eigenaren of the jaar gebonden budget is a number KP
-    and the reeds gesubsidieerd eigenaren two is a number KQ
-    and KP - KQ > 0
-    and N = KP - KQ
-    otherwise the aanvraag datum is a text KR
-    and the date written as KR is a date KS
-    and 2027-01-01 <= KS
-    and the date written as KR is a date KT
-    and KT <= 2027-09-30
+    and it is not the case that the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
+    and N is equal to 0
+    otherwise it is not the case that the aanvraag datum is a text T
+    and 2027-01-01 <= the date written as the aanvraag datum
+    and the date written as the aanvraag datum <= 2027-09-30
     and the aanvrager type is "eigenaar"
-    and it is not the case that
-        the plafond eigenaren of the jaar gebonden budget is a number KU
-        and the reeds gesubsidieerd eigenaren two is a number KV
-        and KU - KV > 0
-    and N is equal to 0
-    otherwise it is not the case that the aanvraag datum is a text KW
-    and the aanvraag datum is a text KX
-    and the date written as KX is a date KY
-    and 2027-01-01 <= KY
-    and the date written as KX is a date KZ
-    and KZ <= 2027-09-30
+    and the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
+    and N = the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two
+    otherwise it is not the case that the aanvraag datum is a text M
+    and 2027-01-01 <= the date written as the aanvraag datum
+    and the date written as the aanvraag datum <= 2027-09-30
     and the aanvrager type is "eigenaar"
-    and the plafond eigenaren of the jaar gebonden budget is a number KB
-    and the reeds gesubsidieerd eigenaren two is a number KC
-    and KB - KC > 0
-    and N = KB - KC
-    otherwise it is not the case that the aanvraag datum is a text KD
-    and the aanvraag datum is a text KE
-    and the date written as KE is a date KF
-    and 2027-01-01 <= KF
-    and the date written as KE is a date KG
-    and KG <= 2027-09-30
-    and the aanvrager type is "eigenaar"
-    and it is not the case that
-        the plafond eigenaren of the jaar gebonden budget is a number KH
-        and the reeds gesubsidieerd eigenaren two is a number KJ
-        and KH - KJ > 0
+    and it is not the case that the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
     and N is equal to 0
-    otherwise the aanvraag datum is a text KL
-    and the date written as KL is a date PN
-    and PN >= 2027-01-01
-    and the date written as KL is a date PM
-    and PM <= 2027-09-30
+    otherwise the date written as the aanvraag datum >= 2027-01-01
+    and the date written as the aanvraag datum <= 2027-09-30
     and the aanvrager type is "huurder"
-    and the plafond huurders of the jaar gebonden budget is a number PK
-    and the reeds gesubsidieerd huurders two is a number PP
-    and PK - PP > 0
-    and N = PK - PP
-    otherwise the aanvraag datum is a text PQ
-    and the date written as PQ is a date PR
-    and PR >= 2027-01-01
-    and the date written as PQ is a date PS
-    and PS <= 2027-09-30
+    and the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
+    and N = the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two
+    otherwise the date written as the aanvraag datum >= 2027-01-01
+    and the date written as the aanvraag datum <= 2027-09-30
     and the aanvrager type is "huurder"
-    and it is not the case that
-        the plafond huurders of the jaar gebonden budget is a number PT
-        and the reeds gesubsidieerd huurders two is a number PU
-        and PT - PU > 0
+    and it is not the case that the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
-    otherwise it is not the case that the aanvraag datum is a text PV
-    and the aanvraag datum is a text PW
-    and the date written as PW is a date PX
-    and PX >= 2027-01-01
-    and the date written as PW is a date PY
-    and PY <= 2027-09-30
+    otherwise it is not the case that the aanvraag datum is a text K
+    and the date written as the aanvraag datum >= 2027-01-01
+    and the date written as the aanvraag datum <= 2027-09-30
     and the aanvrager type is "huurder"
-    and the plafond huurders of the jaar gebonden budget is a number PZ
-    and the reeds gesubsidieerd huurders two is a number PB
-    and PZ - PB > 0
-    and N = PZ - PB
-    otherwise it is not the case that the aanvraag datum is a text PC
-    and the aanvraag datum is a text PD
-    and the date written as PD is a date PE
-    and PE >= 2027-01-01
-    and the date written as PD is a date PF
-    and PF <= 2027-09-30
+    and the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
+    and N = the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two
+    otherwise it is not the case that the aanvraag datum is a text P
+    and the date written as the aanvraag datum >= 2027-01-01
+    and the date written as the aanvraag datum <= 2027-09-30
     and the aanvrager type is "huurder"
-    and it is not the case that
-        the plafond huurders of the jaar gebonden budget is a number PG
-        and the reeds gesubsidieerd huurders two is a number PH
-        and PG - PH > 0
+    and it is not the case that the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
-    otherwise the aanvraag datum is a text PJ
-    and the date written as PJ is a date PL
-    and PL >= 2027-10-01
-    and the date written as PJ is a date QN
-    and QN <= 2027-12-31
-    and the reeds gesubsidieerd eigenaren two is a number QM
-    and the reeds gesubsidieerd huurders two is a number QK
-    and 1000000 - QM - QK > 0
-    and N = 1000000 - QM - QK
-    otherwise the aanvraag datum is a text QP
-    and the date written as QP is a date QQ
-    and QQ >= 2027-10-01
-    and the date written as QP is a date QR
-    and QR <= 2027-12-31
-    and it is not the case that
-        the reeds gesubsidieerd eigenaren two is a number QS
-        and the reeds gesubsidieerd huurders two is a number QT
-        and 1000000 - QS - QT > 0
+    otherwise the date written as the aanvraag datum >= 2027-10-01
+    and the date written as the aanvraag datum <= 2027-12-31
+    and 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
+    and N = 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two
+    otherwise the date written as the aanvraag datum >= 2027-10-01
+    and the date written as the aanvraag datum <= 2027-12-31
+    and it is not the case that 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
-    otherwise it is not the case that the aanvraag datum is a text QU
-    and the aanvraag datum is a text QV
-    and the date written as QV is a date QW
-    and QW >= 2027-10-01
-    and the date written as QV is a date QX
-    and QX <= 2027-12-31
-    and the reeds gesubsidieerd eigenaren two is a number QY
-    and the reeds gesubsidieerd huurders two is a number QZ
-    and 1000000 - QY - QZ > 0
-    and N = 1000000 - QY - QZ
-    otherwise it is not the case that the aanvraag datum is a text QB
-    and the aanvraag datum is a text QC
-    and the date written as QC is a date QD
-    and QD >= 2027-10-01
-    and the date written as QC is a date QE
-    and QE <= 2027-12-31
-    and it is not the case that
-        the reeds gesubsidieerd eigenaren two is a number QF
-        and the reeds gesubsidieerd huurders two is a number QG
-        and 1000000 - QF - QG > 0
+    otherwise it is not the case that the aanvraag datum is a text Q
+    and the date written as the aanvraag datum >= 2027-10-01
+    and the date written as the aanvraag datum <= 2027-12-31
+    and 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
+    and N = 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two
+    otherwise it is not the case that the aanvraag datum is a text R
+    and the date written as the aanvraag datum >= 2027-10-01
+    and the date written as the aanvraag datum <= 2027-12-31
+    and it is not the case that 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
     otherwise N is equal to 0.
 
@@ -386,15 +227,11 @@ the minimale noodzakelijke kosten of the subsidie constanten thuisbatterij is 75
 
 rule jaar_gebonden_budget_1 with provenance the model at decision Jaar Gebonden Budget:
 the plafond eigenaren of the jaar gebonden budget is a number if
-    the date written as the aanvraag datum is a date
-    and the year of the date is a second number
-    and the jaar gebonden budget for the second number is the number with a third number under table jaar_gebonden_budget.
+    the jaar gebonden budget for the year of the date written as the aanvraag datum is the number with a second number under table jaar_gebonden_budget.
 
 rule jaar_gebonden_budget_2 with provenance the model at decision Jaar Gebonden Budget:
 the plafond huurders of the jaar gebonden budget is a number if
-    the date written as the aanvraag datum is a date
-    and the year of the date is a second number
-    and the jaar gebonden budget for the second number is a third number with the number under table jaar_gebonden_budget.
+    the jaar gebonden budget for the year of the date written as the aanvraag datum is a second number with the number under table jaar_gebonden_budget.
 
 rule recht_op_subsidie_thuisbatterij_1 with provenance the model at decision Recht op subsidie thuisbatterij:
 the recht op subsidie of the recht op subsidie thuisbatterij is a truth value if
@@ -478,7 +315,7 @@ the reden of the recht op subsidie thuisbatterij is a text if
     and the text is equal to "Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar"
     otherwise the text is equal to "Niet alle voorwaarden zijn vervuld".
 
-scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g001 row 1 of Bereken Basis Hoogte Subsidie:
+scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g001 (row 1 of Bereken Basis Hoogte Subsidie)":
     the aanvraag datum is "2026-10-01".
     the aanvrager failliet is false.
     the aanvrager type is "huurder".
@@ -493,13 +330,13 @@ scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Woning ligt niet in Flevoland"].
 
-scenario g002 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g002 row 2 of Bereken Basis Hoogte Subsidie:
+scenario g002 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g002 (row 2 of Bereken Basis Hoogte Subsidie)":
     the gemaakte kosten two is 0.
     q_d_behaalbare_hoogte_subsidie expects answers ["the behaalbare hoogte subsidie is 0"].
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Niet alle voorwaarden zijn vervuld"].
 
-scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g003 row 1 of Bereken Beschikbaar Subsidie Plafond:
+scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g003 (row 1 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "2026-01-12".
     the aanvrager failliet is true.
     the aanvrager type is "eigenaar".
@@ -514,7 +351,7 @@ scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager is failliet"].
 
-scenario g004 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g004 row 2 of Bereken Beschikbaar Subsidie Plafond:
+scenario g004 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g004 (row 2 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "anders".
     the aanvrager type is "huurder".
     the reeds gesubsidieerd eigenaren two is 1.
@@ -523,7 +360,7 @@ scenario g004 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Niet alle voorwaarden zijn vervuld"].
 
-scenario g005 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g005 row 3 of Bereken Beschikbaar Subsidie Plafond:
+scenario g005 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g005 (row 3 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "2026-10-01".
     the aanvrager failliet is false.
     the aanvrager type is "eigenaar".
@@ -538,7 +375,7 @@ scenario g005 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager staat niet op de energierekening"].
 
-scenario g006 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g006 row 4 of Bereken Beschikbaar Subsidie Plafond:
+scenario g006 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g006 (row 4 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "anders".
     the aanvrager type is "eigenaar".
     the reeds gesubsidieerd eigenaren two is 1.
@@ -547,7 +384,7 @@ scenario g006 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Niet alle voorwaarden zijn vervuld"].
 
-scenario g007 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g007 row 5 of Bereken Beschikbaar Subsidie Plafond:
+scenario g007 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g007 (row 5 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "2027-01-01".
     the aanvrager failliet is false.
     the aanvrager type is "huurder".
@@ -562,7 +399,7 @@ scenario g007 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager is geen eigenaar of huurder"].
 
-scenario g008 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g008 row 6 of Bereken Beschikbaar Subsidie Plafond:
+scenario g008 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g008 (row 6 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "2027-01-01".
     the aanvrager type is "anders".
     the reeds gesubsidieerd eigenaren two is 0.
@@ -571,7 +408,7 @@ scenario g008 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Niet alle voorwaarden zijn vervuld"].
 
-scenario g009 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g009 row 7 of Bereken Beschikbaar Subsidie Plafond:
+scenario g009 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g009 (row 7 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "2027-10-01".
     the aanvrager failliet is false.
     the aanvrager type is "huurder".
@@ -586,7 +423,7 @@ scenario g009 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager is geen eigenaar of huurder"].
 
-scenario g010 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g010 row 8 of Bereken Beschikbaar Subsidie Plafond:
+scenario g010 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g010 (row 8 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "2026-01-12".
     the aanvrager type is "anders".
     the reeds gesubsidieerd eigenaren two is 0.
@@ -595,7 +432,7 @@ scenario g010 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Niet alle voorwaarden zijn vervuld"].
 
-scenario g011 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g011 row 9 of Bereken Beschikbaar Subsidie Plafond:
+scenario g011 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g011 (row 9 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "2026-01-12".
     the aanvrager failliet is true.
     the aanvrager type is "anders".
@@ -610,7 +447,7 @@ scenario g011 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager is failliet"].
 
-scenario g012 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g012 row 10 of Bereken Beschikbaar Subsidie Plafond:
+scenario g012 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g012 (row 10 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "2026-01-12".
     the aanvrager type is "anders".
     the reeds gesubsidieerd eigenaren two is 0.
@@ -619,7 +456,7 @@ scenario g012 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Niet alle voorwaarden zijn vervuld"].
 
-scenario g013 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g013 row 11 of Bereken Beschikbaar Subsidie Plafond:
+scenario g013 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g013 (row 11 of Bereken Beschikbaar Subsidie Plafond)":
     the aanvraag datum is "2026-01-12".
     the aanvrager failliet is false.
     the aanvrager type is "anders".
@@ -634,7 +471,7 @@ scenario g013 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Woning ligt niet in Flevoland"].
 
-scenario g014 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g014 row 1 of Recht op subsidie thuisbatterij:
+scenario g014 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g014 (row 1 of Recht op subsidie thuisbatterij)":
     the aanvrager failliet is true.
     the provincie woning two is "Flevoland".
     the rekening naam komt overeen is false.
@@ -644,7 +481,7 @@ scenario g014 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager is failliet"].
 
-scenario g015 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g015 row 2 of Recht op subsidie thuisbatterij:
+scenario g015 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g015 (row 2 of Recht op subsidie thuisbatterij)":
     the aanvraag datum is "anders".
     the aanvrager failliet is false.
     the aanvrager type is "eigenaar".
@@ -659,7 +496,7 @@ scenario g015 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Woning ligt niet in Flevoland"].
 
-scenario g016 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g016 row 3 of Recht op subsidie thuisbatterij:
+scenario g016 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g016 (row 3 of Recht op subsidie thuisbatterij)":
     the aanvrager failliet is false.
     the provincie woning two is "Flevoland".
     the rekening naam komt overeen is false.
@@ -669,7 +506,7 @@ scenario g016 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager is geen eigenaar of huurder"].
 
-scenario g017 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g017 row 4 of Recht op subsidie thuisbatterij:
+scenario g017 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g017 (row 4 of Recht op subsidie thuisbatterij)":
     the aanvraag datum is "2027-12-31".
     the aanvrager failliet is false.
     the aanvrager type is "eigenaar".
@@ -684,7 +521,7 @@ scenario g017 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Huurder heeft geen toestemming van eigenaar"].
 
-scenario g018 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g018 row 5 of Recht op subsidie thuisbatterij:
+scenario g018 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g018 (row 5 of Recht op subsidie thuisbatterij)":
     the aanvrager failliet is false.
     the provincie woning two is "Flevoland".
     the rekening naam komt overeen is false.
@@ -694,7 +531,7 @@ scenario g018 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is false"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager staat niet op de energierekening"].
 
-scenario g019 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g019 row 6 of Recht op subsidie thuisbatterij:
+scenario g019 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g019 (row 6 of Recht op subsidie thuisbatterij)":
     the aanvraag datum is "anders".
     the aanvrager failliet is false.
     the aanvrager type is "anders".
@@ -709,7 +546,7 @@ scenario g019 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is true"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager heeft recht op subsidie"].
 
-scenario g020 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g020 row 7 of Recht op subsidie thuisbatterij:
+scenario g020 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g020 (row 7 of Recht op subsidie thuisbatterij)":
     the aanvrager failliet is false.
     the provincie woning two is "Flevoland".
     the rekening naam komt overeen is true.
@@ -719,7 +556,7 @@ scenario g020 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_recht_op_subsidie_of_the_recht_op_subsidie_thuisbatterij expects answers ["the recht op subsidie of the recht op subsidie thuisbatterij is true"].
     q_d_reden_of_the_recht_op_subsidie_thuisbatterij expects answers ["the reden of the recht op subsidie thuisbatterij is Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar"].
 
-scenario g021 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g021 row 8 of Recht op subsidie thuisbatterij:
+scenario g021 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g021 (row 8 of Recht op subsidie thuisbatterij)":
     the aanvraag datum is "2026-12-31".
     the aanvrager failliet is false.
     the aanvrager type is "eigenaar".

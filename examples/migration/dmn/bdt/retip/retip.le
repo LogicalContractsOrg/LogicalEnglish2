@@ -129,8 +129,7 @@ the primary person meets age of the applicant or spouse min age service is true 
     the primary person id of the situation is a text
     and it is not the case that today is a date
     and the people of the situation include an id with a second date
-        and the primary person id of the situation is a second text
-        and the id is equal to the second text
+        and the id is equal to the primary person id of the situation
     and -1 >= 65.
 
 rule applicant_or_spouse_min_age_service_3 with provenance the model at decision ApplicantOrSpouseMinAgeService:
@@ -145,11 +144,10 @@ the primary person meets age of the applicant or spouse min age service is true 
             and the second id is equal to the text
         or it is not the case that today is a third date
     and today is the third date
-    and the number of whole years from the date to the third date is a number N
     and the people of the situation include a third id with a fourth date
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N >= 65.
+    and the number of whole years from the date to the third date >= 65.
 
 rule applicant_or_spouse_min_age_service_4 with provenance the model at decision ApplicantOrSpouseMinAgeService:
 the primary person meets age of the applicant or spouse min age service is false if
@@ -168,8 +166,7 @@ the primary person meets age of the applicant or spouse min age service is false
     the primary person id of the situation is a text
     and it is not the case that today is a date
     and the people of the situation include an id with a second date
-        and the primary person id of the situation is a second text
-        and the id is equal to the second text
+        and the id is equal to the primary person id of the situation
     and -1 < 65.
 
 rule applicant_or_spouse_min_age_service_6 with provenance the model at decision ApplicantOrSpouseMinAgeService:
@@ -184,11 +181,10 @@ the primary person meets age of the applicant or spouse min age service is false
             and the second id is equal to the text
         or it is not the case that today is a third date
     and today is the third date
-    and the number of whole years from the date to the third date is a number N
     and the people of the situation include a third id with a fourth date
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N < 65.
+    and the number of whole years from the date to the third date < 65.
 
 rule applicant_or_spouse_min_age_service_7 with provenance the model at decision ApplicantOrSpouseMinAgeService:
 the spouse id of the applicant or spouse min age service is a value if
@@ -196,8 +192,7 @@ the spouse id of the applicant or spouse min age service is a value if
         it is not the case that the relationships of the situation are listed
         or it is not the case that the primary person id of the situation is a text
     and the relationships of the situation include a type with a person id with the value
-    and the primary person id of the situation is a second text
-    and the person id is equal to the second text
+    and the person id is equal to the primary person id of the situation
     and the type is equal to "spouse".
 
 rule applicant_or_spouse_min_age_service_8 with provenance the model at decision ApplicantOrSpouseMinAgeService:
@@ -232,8 +227,7 @@ the spouse meets age of the applicant or spouse min age service is true if
     and the spouse lives in household of the simple checks of the situation is true
     and it is not the case that today is a date
     and the people of the situation include an id with a second date
-        and the spouse id of the applicant or spouse min age service is a second value
-        and the id is equal to the second value
+        and the id is equal to the spouse id of the applicant or spouse min age service
     and -1 >= 65.
 
 rule applicant_or_spouse_min_age_service_11 with provenance the model at decision ApplicantOrSpouseMinAgeService:
@@ -252,11 +246,10 @@ the spouse meets age of the applicant or spouse min age service is true if
             and the second id is equal to the value
         or it is not the case that today is a third date
     and today is the third date
-    and the number of whole years from the date to the third date is a number N
     and the people of the situation include a third id with a fourth date
         and the spouse id of the applicant or spouse min age service is the value
         and the third id is equal to the value
-    and N >= 65.
+    and the number of whole years from the date to the third date >= 65.
 
 rule applicant_or_spouse_min_age_service_12 with provenance the model at decision ApplicantOrSpouseMinAgeService:
 the spouse meets age of the applicant or spouse min age service is false if
@@ -289,8 +282,7 @@ the spouse meets age of the applicant or spouse min age service is false if
     and the spouse id of the applicant or spouse min age service is a value
     and it is not the case that today is a date
     and the people of the situation include an id with a second date
-        and the spouse id of the applicant or spouse min age service is a second value
-        and the id is equal to the second value
+        and the id is equal to the spouse id of the applicant or spouse min age service
     and -1 < 65.
 
 rule applicant_or_spouse_min_age_service_15 with provenance the model at decision ApplicantOrSpouseMinAgeService:
@@ -308,11 +300,10 @@ the spouse meets age of the applicant or spouse min age service is false if
             and the second id is equal to the value
         or it is not the case that today is a third date
     and today is the third date
-    and the number of whole years from the date to the third date is a number N
     and the people of the situation include a third id with a fourth date
         and the spouse id of the applicant or spouse min age service is the value
         and the third id is equal to the value
-    and N < 65.
+    and the number of whole years from the date to the third date < 65.
 
 rule applicant_or_spouse_min_age_service_16 with provenance the model at decision ApplicantOrSpouseMinAgeService:
 the applicant or spouse min age service result is true if
@@ -348,15 +339,13 @@ the retip income service result is true if
         the household size of the situation is M
         and M < 1
         or the household size of the situation is M
-            and the count of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000] is a number K
-            and M > K
+            and M > the count of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000]
             or the household size of the situation is M
                 and the household size of the situation is M
                 and it is not the case that M = floor(M)
     and the household income of the situation is N
     and the household size of the situation is M
-    and the item at position M of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000] is a value V
-    and N < V.
+    and N < the item at position M of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000].
 
 rule retip_income_service_2 with provenance the model at decision RetipIncomeService:
 the retip income service result is false if
@@ -369,15 +358,13 @@ the retip income service result is false if
         the household size of the situation is M
         and M < 1
         or the household size of the situation is M
-            and the count of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000] is a number K
-            and M > K
+            and M > the count of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000]
             or the household size of the situation is M
                 and the household size of the situation is M
                 and it is not the case that M = floor(M)
     and the household income of the situation is N
     and the household size of the situation is M
-    and the item at position M of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000] is a value V
-    and N >= V.
+    and N >= the item at position M of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000].
 
 % END of inlined logic (service RetipIncomeService).
 % BEGIN of inlined logic: the function of the decision service
@@ -428,11 +415,14 @@ the not already enrolled of the checks is false if
     and the person id is equal to the primary person id of the situation
     and the benefit is equal to "PhlRetip".
 
-the owner occupant of the checks is the owner occupant service result, as stated in the model at decision checks.
+rule checks_3 with provenance the model at decision checks:
+the owner occupant of the checks is the owner occupant service result.
 
-the lives in philadelphia pa of the checks is the lives in philadelphia pa service result, as stated in the model at decision checks.
+rule checks_4 with provenance the model at decision checks:
+the lives in philadelphia pa of the checks is the lives in philadelphia pa service result.
 
-the meets age or income requirement of the checks is the retip age or income requirement service result, as stated in the model at decision checks.
+rule checks_5 with provenance the model at decision checks:
+the meets age or income requirement of the checks is the retip age or income requirement service result.
 
 % END of inlined logic (decision checks).
 rule is_eligible_1 with provenance the model at decision isEligible:

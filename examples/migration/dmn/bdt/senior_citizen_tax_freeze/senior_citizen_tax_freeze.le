@@ -116,11 +116,9 @@ rule sctf_age_requirement_service_3 with provenance the model at decision SctfAg
 the primary person65 plus this year of the sctf age requirement service is true if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include an id with a third date
-        and the primary person id of the situation is a text
-        and the id is equal to the text
+        and the id is equal to the primary person id of the situation
     and -1 >= 65.
 
 rule sctf_age_requirement_service_4 with provenance the model at decision SctfAgeRequirementService:
@@ -140,11 +138,10 @@ the primary person65 plus this year of the sctf age requirement service is true 
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a third id with a fifth date
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N >= 65.
+    and the number of whole years from the date to the fourth date >= 65.
 
 rule sctf_age_requirement_service_5 with provenance the model at decision SctfAgeRequirementService:
 the primary person65 plus this year of the sctf age requirement service is false if
@@ -161,11 +158,9 @@ rule sctf_age_requirement_service_6 with provenance the model at decision SctfAg
 the primary person65 plus this year of the sctf age requirement service is false if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include an id with a third date
-        and the primary person id of the situation is a text
-        and the id is equal to the text
+        and the id is equal to the primary person id of the situation
     and -1 < 65.
 
 rule sctf_age_requirement_service_7 with provenance the model at decision SctfAgeRequirementService:
@@ -185,11 +180,10 @@ the primary person65 plus this year of the sctf age requirement service is false
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a third id with a fifth date
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N < 65.
+    and the number of whole years from the date to the fourth date < 65.
 
 rule sctf_age_requirement_service_8 with provenance the model at decision SctfAgeRequirementService:
 the primary person50 plus this year of the sctf age requirement service is true if
@@ -206,11 +200,9 @@ rule sctf_age_requirement_service_9 with provenance the model at decision SctfAg
 the primary person50 plus this year of the sctf age requirement service is true if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include an id with a third date
-        and the primary person id of the situation is a text
-        and the id is equal to the text
+        and the id is equal to the primary person id of the situation
     and -1 >= 50.
 
 rule sctf_age_requirement_service_10 with provenance the model at decision SctfAgeRequirementService:
@@ -230,11 +222,10 @@ the primary person50 plus this year of the sctf age requirement service is true 
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a third id with a fifth date
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N >= 50.
+    and the number of whole years from the date to the fourth date >= 50.
 
 rule sctf_age_requirement_service_11 with provenance the model at decision SctfAgeRequirementService:
 the primary person50 plus this year of the sctf age requirement service is false if
@@ -251,11 +242,9 @@ rule sctf_age_requirement_service_12 with provenance the model at decision SctfA
 the primary person50 plus this year of the sctf age requirement service is false if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include an id with a third date
-        and the primary person id of the situation is a text
-        and the id is equal to the text
+        and the id is equal to the primary person id of the situation
     and -1 < 50.
 
 rule sctf_age_requirement_service_13 with provenance the model at decision SctfAgeRequirementService:
@@ -275,11 +264,10 @@ the primary person50 plus this year of the sctf age requirement service is false
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a third id with a fifth date
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N < 50.
+    and the number of whole years from the date to the fourth date < 50.
 
 rule sctf_age_requirement_service_14 with provenance the model at decision SctfAgeRequirementService:
 the spouse65 plus this year of the sctf age requirement service is true if
@@ -296,11 +284,9 @@ rule sctf_age_requirement_service_15 with provenance the model at decision SctfA
 the spouse65 plus this year of the sctf age requirement service is true if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include an id with a third date
-        and the spouse id of the sctf age requirement service is a value
-        and the id is equal to the value
+        and the id is equal to the spouse id of the sctf age requirement service
     and -1 >= 65.
 
 rule sctf_age_requirement_service_16 with provenance the model at decision SctfAgeRequirementService:
@@ -320,11 +306,10 @@ the spouse65 plus this year of the sctf age requirement service is true if
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a third id with a fifth date
         and the spouse id of the sctf age requirement service is the value
         and the third id is equal to the value
-    and N >= 65.
+    and the number of whole years from the date to the fourth date >= 65.
 
 rule sctf_age_requirement_service_17 with provenance the model at decision SctfAgeRequirementService:
 the spouse65 plus this year of the sctf age requirement service is false if
@@ -341,11 +326,9 @@ rule sctf_age_requirement_service_18 with provenance the model at decision SctfA
 the spouse65 plus this year of the sctf age requirement service is false if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include an id with a third date
-        and the spouse id of the sctf age requirement service is a value
-        and the id is equal to the value
+        and the id is equal to the spouse id of the sctf age requirement service
     and -1 < 65.
 
 rule sctf_age_requirement_service_19 with provenance the model at decision SctfAgeRequirementService:
@@ -365,13 +348,13 @@ the spouse65 plus this year of the sctf age requirement service is false if
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a third id with a fifth date
         and the spouse id of the sctf age requirement service is the value
         and the third id is equal to the value
-    and N < 65.
+    and the number of whole years from the date to the fourth date < 65.
 
-the late spouse was at least65 of the sctf age requirement service is the late spouse was at least65 of the simple checks of the situation, as stated in the model at decision SctfAgeRequirementService.
+rule sctf_age_requirement_service_20 with provenance the model at decision SctfAgeRequirementService:
+the late spouse was at least65 of the sctf age requirement service is the late spouse was at least65 of the simple checks of the situation.
 
 rule sctf_age_requirement_service_21 with provenance the model at decision SctfAgeRequirementService:
 the sctf age requirement service result is true if
@@ -445,11 +428,14 @@ the not already on senior citizen tax freeze of the checks is false if
     and the person id is equal to the primary person id of the situation
     and the benefit is equal to "PhlSeniorCitizenTaxFreeze".
 
-the owner occupant of the checks is the owner occupant service result, as stated in the model at decision checks.
+rule checks_3 with provenance the model at decision checks:
+the owner occupant of the checks is the owner occupant service result.
 
-the lives in philadelphia pa of the checks is the lives in philadelphia pa service result, as stated in the model at decision checks.
+rule checks_4 with provenance the model at decision checks:
+the lives in philadelphia pa of the checks is the lives in philadelphia pa service result.
 
-the meets age requirement of the checks is the sctf age requirement service result, as stated in the model at decision checks.
+rule checks_5 with provenance the model at decision checks:
+the meets age requirement of the checks is the sctf age requirement service result.
 
 % END of inlined logic (decision checks).
 rule is_eligible_1 with provenance the model at decision isEligible:
@@ -504,14 +490,14 @@ scenario Age_Req_null_with_only_client_DOB is, as stated in the Bruno requests o
     q_d_is_eligible expects answers [].
     q_d_meets_age_requirement_of_the_checks expects answers [].
 
-scenario Age_Req_true_with_only_client_DOB___65 is, as stated in the Bruno requests of PhlSeniorCitizenTaxFreeze at test case Age Req true with only client DOB 65:
+scenario Age_Req_true_with_only_client_DOB___65 is, as stated in the Bruno requests of PhlSeniorCitizenTaxFreeze at "test case Age Req true with only client DOB > 65":
     the people of the situation are listed.
     the people of the situation include "p1" with 1950-09-01.
     the primary person id of the situation is "p1".
     q_d_is_eligible expects answers [].
     q_d_meets_age_requirement_of_the_checks expects answers ["the meets age requirement of the checks is true"].
 
-scenario Eligible__late_spouse_was_65__ is, as stated in the Bruno requests of PhlSeniorCitizenTaxFreeze at test case Eligible late spouse was 65:
+scenario Eligible__late_spouse_was_65__ is, as stated in the Bruno requests of PhlSeniorCitizenTaxFreeze at "test case Eligible (late spouse was 65+)":
     the enrollments of the situation are listed.
     the enrollments of the situation include "p1" with "PhlHomesteadExemption".
     the people of the situation are listed.
@@ -537,7 +523,7 @@ scenario Eligible is, as stated in the Bruno requests of PhlSeniorCitizenTaxFree
     the owner occupant of the simple checks of the situation is true.
     q_d_is_eligible expects answers ["the is_eligible is true"].
 
-scenario Ineligible__late_spouse_was_65__ is, as stated in the Bruno requests of PhlSeniorCitizenTaxFreeze at test case Ineligible late spouse was 65:
+scenario Ineligible__late_spouse_was_65__ is, as stated in the Bruno requests of PhlSeniorCitizenTaxFreeze at "test case Ineligible (late spouse was 65+)":
     the enrollments of the situation are listed.
     the enrollments of the situation include "p1" with "PhlHomesteadExemption".
     the people of the situation are listed.

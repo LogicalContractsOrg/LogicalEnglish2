@@ -26,15 +26,15 @@ rule decision_not_2 with provenance the model at decision DecisionNot:
 the decision not is false if
     the value is true.
 
-scenario t001 is, as stated in "0107-feel-ternary-logic-not-test-01.xml" at test case 001 Tests ternary logic for true:
+scenario t001 is, as stated in "0107-feel-ternary-logic-not-test-01.xml" at "test case 001 (Tests ternary logic for true)":
     the value is true.
     q_d_decision_not expects answers ["the decision not is false"].
 
-scenario t002 is, as stated in "0107-feel-ternary-logic-not-test-01.xml" at test case 002 Tests ternary logic for false:
+scenario t002 is, as stated in "0107-feel-ternary-logic-not-test-01.xml" at "test case 002 (Tests ternary logic for false)":
     the value is false.
     q_d_decision_not expects answers ["the decision not is true"].
 
-scenario t003 is, as stated in "0107-feel-ternary-logic-not-test-01.xml" at test case 003 Tests ternary logic for null:
+scenario t003 is, as stated in "0107-feel-ternary-logic-not-test-01.xml" at "test case 003 (Tests ternary logic for null)":
     q_d_decision_not expects answers [].
 
 query q_d_decision_not is:

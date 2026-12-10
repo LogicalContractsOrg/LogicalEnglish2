@@ -27,7 +27,7 @@ the templates are:
     the beverages for *a text* and *a truth value* is *a second text* under table beverages.
     the dish for *a text* and *a number* is *a second text* under table dish.
 
-the table beverages is, with all matches:
+the table beverages is, with all matches, with provenance the model at decision Beverages:
     desired dish                                                          | guests with children | beverages
     "Spareribs"                                                           | any                  | "Aecht Schlenkerla Rauchbier"
     "Stew"                                                                | any                  | "Guiness"
@@ -36,7 +36,7 @@ the table beverages is, with all matches:
     any                                                                   | true                 | "Apple Juice"
     any                                                                   | any                  | "Water"
 
-the table dish is, with unique match:
+the table dish is, with unique match, with provenance the model at decision Dish:
     season                         | guest count   | desired dish
     "Fall"                         | <= 8          | "Spareribs"
     "Winter"                       | <= 8          | "Roastbeef"
@@ -49,13 +49,15 @@ the knowledge base dinnerdecisions includes:
 
 the text of the_model is at "sources/dinnerDecisions.dmn".
 
-the dish or null is the dish, as stated in the model at decision Beverages.
+rule beverages_1 with provenance the model at decision Beverages:
+the dish or null is the dish.
 
 rule beverages_2 with provenance the model at decision Beverages:
 the dish or null is null if
     it is not the case that the dish is a text.
 
-the guests with children two or null is the guests with children two, as stated in the model at decision Beverages.
+rule beverages_3 with provenance the model at decision Beverages:
+the guests with children two or null is the guests with children two.
 
 rule beverages_4 with provenance the model at decision Beverages:
 the guests with children two or null is null if
@@ -69,42 +71,42 @@ rule dish_1 with provenance the model at decision Dish:
 the dish is a text if
     the dish for the season two and the guest count is the text under table dish.
 
-scenario spring_6 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at test case spring_6 spring six guests children:
+scenario spring_6 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at "test case spring_6 (spring, six guests, children)":
     the guest count is 6.
     the guests with children two is true.
     the season two is "Spring".
     q_d_rel_beverages expects answers ["the beverages include Apple Juice", "the beverages include Pinot Noir", "the beverages include Water"].
     q_d_dish expects answers ["the dish is Steak"].
 
-scenario spring_3 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at test case spring_3 spring three guests no children:
+scenario spring_3 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at "test case spring_3 (spring, three guests, no children)":
     the guest count is 3.
     the guests with children two is false.
     the season two is "Spring".
     q_d_rel_beverages expects answers ["the beverages include Pinot Noir", "the beverages include Water"].
     q_d_dish expects answers ["the dish is Dry Aged Gourmet Steak"].
 
-scenario fall_8 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at test case fall_8 fall eight guests:
+scenario fall_8 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at "test case fall_8 (fall, eight guests)":
     the guest count is 8.
     the guests with children two is false.
     the season two is "Fall".
     q_d_rel_beverages expects answers ["the beverages include Aecht Schlenkerla Rauchbier", "the beverages include Water"].
     q_d_dish expects answers ["the dish is Spareribs"].
 
-scenario winter_12 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at test case winter_12 winter twelve guests children:
+scenario winter_12 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at "test case winter_12 (winter, twelve guests, children)":
     the guest count is 12.
     the guests with children two is true.
     the season two is "Winter".
     q_d_rel_beverages expects answers ["the beverages include Apple Juice", "the beverages include Guiness", "the beverages include Water"].
     q_d_dish expects answers ["the dish is Stew"].
 
-scenario winter_2 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at test case winter_2 winter two guests:
+scenario winter_2 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at "test case winter_2 (winter, two guests)":
     the guest count is 2.
     the guests with children two is false.
     the season two is "Winter".
     q_d_rel_beverages expects answers ["the beverages include Bordeaux", "the beverages include Water"].
     q_d_dish expects answers ["the dish is Roastbeef"].
 
-scenario summer_20 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at test case summer_20 summer twenty guests children:
+scenario summer_20 is, as stated in "the oracle, Camunda 7.23's DMN engine, on the cases of clients/" at "test case summer_20 (summer, twenty guests, children)":
     the guest count is 20.
     the guests with children two is true.
     the season two is "Summer".

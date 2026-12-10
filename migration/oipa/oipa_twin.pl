@@ -142,7 +142,7 @@ transaction_migration(PlanDir, T, Steps, migration(Meta, program(Header, Items),
     %  (a VALUE set once is written in place: no constants section)
     append([Templates, Docs, PlanFacts, Tables, KRs, MVRules, CheckRules, SpawnRules, CopyRules, Queries, [View]], Items),
     format(string(C0), "The Logical English twin of the OIPA transaction ~w of the plan ~w, written by the OIPA translator~nfrom its XML configuration (kept in sources/).~nEach rule cites the MathVariable it states; the expected values in the scenarios are~ncomputed by an independent interpreter of OIPA math (oipa_eval.py), not by this program.", [TN, Plan]),
-    Header = [kb(Name), target(prolog), comment(C0), includes([temporal])],
+    Header = [kb(Name), target(prolog), comment(C0), includes([temporal]), ladder_tables(true)],
     findall(test(SN, none, none, Facts, Expects),
             ( member(L-S, Steps), atom_string(TN, S.transaction),
               scenario_of(L, S, Syms, Checks, Spawns, Copies, SN, Facts, Expects) ), Tests),

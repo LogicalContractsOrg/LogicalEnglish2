@@ -152,7 +152,8 @@ le_write(IR, Text) :-
 le_write(program(Header, Items0), Text, Issues) :-
     %  in the program's language: the copula of "... is *a value*" is its
     option(language(Lang0), Header, en),
-    le_i18n:with_le_language(Lang0, le_writer:auto_functions(Header, Items0, Items00)),
+    le_i18n:with_le_language(Lang0, le_writer:ladder_tables(Header, Items0, ItemsL)),
+    le_i18n:with_le_language(Lang0, le_writer:auto_functions(Header, ItemsL, Items00)),
     library_functions(Header, Items00, Items1),
     one_query_per_name(Items1, Items),
     setup_call_cleanup(
@@ -160,6 +161,198 @@ le_write(program(Header, Items0), Text, Issues) :-
         ( write_program(Header, Items, Text),
           collect_issues(Issues) ),
         erase(Ref)).
+
+%!  ladder_tables(+Header, +Items0, -Items) is det.
+%
+%   With ladder_tables(true) in the header: a rule whose body is an
+%   `otherwise` ladder on one field — each alternative the same conditions,
+%   then the field's value tested against a constant, then the conclusion's
+%   value a constant; the last alternative perhaps the value alone — is
+%   written as a decision table (first match, the key and the value as
+%   columns) and one rule that reads the field and looks the value up
+%   (MigrationsRenewalPlan §8, wave B; review 2, P1). The `else` stays an
+%   `otherwise` of that rule, for a field with no value. Three alternatives
+%   at least; other rules are left as they are.
+ladder_tables(Header, Items0, Items) :-
+    (   memberchk(ladder_tables(true), Header)
+    ->  ir_dicts(program(Header, Items0), Dicts),
+        foldl(ladder_item(Dicts), Items0, Itemss, 1, _),
+        append(Itemss, Items)
+    ;   Items = Items0
+    ).
+
+ladder_item(Dicts, rule(H, Body, Opts), Out, K0, K) :-
+    compound(H), Body = otherwise(Alts), is_list(Alts),
+    H =.. [HF|HArgs], last(HArgs, V), var(V),
+    catch(ladder_parts(Alts, V, Common, Fields, Rows, Else), _, fail),
+    length(HArgs, HN), lookup_td(Dicts, HF, HN, HTD), td_text(HTD, HText),
+    quantity_head_words(HText, QWords, ValSlot),
+    maplist(field_column(Dicts), Fields, Heads, Slots),
+    sort(Slots, SS), length(SS, NS), length(Slots, NS),    % the places tell apart
+    !,
+    (   memberchk(label(L), Opts) -> TName0 = L ; format(atom(TName0), '~w_table', [HF]) ),
+    format(atom(TName), '~w', [TName0]),
+    format(atom(TF), '~w_by_table', [HF]),
+    writer_word(ladder_for, For), writer_word(ladder_under_table, Under),
+    kw(and, And), kw(marker_is, Is),
+    format(atom(AndSep), ' ~w ', [And]), atomic_list_concat(Slots, AndSep, PlacesT),
+    head_article(HText, Art),
+    format(string(TText0), "~w ~w ~w ~w ~w ~w ~w ~w", [Art, QWords, For, PlacesT, Is, ValSlot, Under, TName]),
+    normalize_space(string(TText), TText0),
+    ( memberchk(provenance(P), Opts) -> TOpts = [policy(first), provenance(P)] ; TOpts = [policy(first)] ),
+    length(Fields, NFs), length(KVs, NFs),
+    maplist([f(F, Ins), KV1, G]>>( append(Ins, [KV1], As), G =.. [F|As] ), Fields, KVs, Reads),
+    append(KVs, [V], TArgs), TG =.. [TF|TArgs],
+    append([Common, Reads, [TG]], BodyL), conj_of(BodyL, Body0),
+    (   Else == none -> NewBody = Body0 ; NewBody = otherwise([Body0, Else]) ),
+    append(Heads, [QWords], Columns),
+    Out = [template(TF, TText, []), table(TName, TOpts, Columns, Rows), rule(H, NewBody, Opts)],
+    K is K0 + 1.
+ladder_item(_, I, [I], K, K).
+
+%   A field's column heading (its words) and its place in the table's
+%   template (its value's place: "*a date*").
+field_column(Dicts, f(F, Ins), Head, Slot) :-
+    length(Ins, NI), N is NI + 1,
+    lookup_td(Dicts, F, N, TD), td_text(TD, Text),
+    quantity_head_words(Text, Head, Slot).
+
+td_text(td(_, _, _, _, _, _, Text), Text).
+
+%   The article a template opens with ("the", "le", ...), or ''.
+head_article(Text, Art) :-
+    format(atom(T), '~w', [Text]),
+    atomic_list_concat([W|_], ' ', T),
+    (   memberchk(W, [the, le, la, les, o, a, el, der, die, das, il, lo]) -> Art = W ; Art = '' ).
+
+%   (quantity_head_words/3 below gives the words without it)
+
+conj_of([G], G) :- !.
+conj_of([G|Gs], and(G, R)) :- conj_of(Gs, R).
+
+%   "the modal factor of *an activity* is *a number*": the words before the
+%   first place ("modal factor"), and the value's place ("*a number*").
+quantity_head_words(Text0, Words, Slot) :-
+    format(atom(Text), '~w', [Text0]),
+    kw(marker_is, Is), atomic_list_concat([' ', Is, ' '], Sep),
+    atomic_list_concat(Parts, Sep, Text), Parts = [_, _|_],
+    last(Parts, Slot), sub_atom(Slot, 0, 1, _, '*'),
+    Parts = [P1|_],
+    atomic_list_concat(Ws0, ' ', P1),
+    (   append(Ws1, [Prep, Pl|_], Ws0), sub_atom(Pl, 0, 1, _, '*'),
+        memberchk(Prep, [of, for, on, at, in, de, du, des, do, da, del, von, di, 'd\'']) -> true
+    ;   Ws1 = Ws0
+    ),
+    exclude([W]>>sub_atom(W, 0, 1, _, '*'), Ws1, Ws2),
+    ( Ws2 = [Art|Ws3], memberchk(Art, [the, le, la, les, o, a, el, der, die, das, il, lo]) -> true ; Ws3 = Ws2 ),
+    Ws3 \== [],
+    atomic_list_concat(Ws3, ' ', Words).
+
+%!  ladder_parts(+Alts, +V, -Common, -Fields, -Rows, -Else) is semidet.
+%
+%   The alternatives of a ladder: the conditions every one has (Common), the
+%   fields every one reads and tests (Fields, f(Functor, OtherPlaces)), a row
+%   of cells per alternative and its value, and the `else` (or none). An
+%   alternative is Common, then reads of the fields each with tests of the
+%   value read (a constant in the read; `= C`, `is in [...]`, comparisons),
+%   then V given a constant. Three alternatives at least.
+ladder_parts(Alts, V, Common, Fields, Rows, Else) :-
+    maplist(body_conjuncts, Alts, Lists),
+    append(AltLists, [LastL], Lists),
+    (   ladder_alt(LastL, V, _, _, _)
+    ->  Keyed = Lists, ElseRow = none, Else = none
+    ;   append(_, [EA], LastL), constant_value(EA, V, EV),
+        Keyed = AltLists, ElseRow = EV, conj_of(LastL, Else)
+    ),
+    Keyed = [A1|_], length(Keyed, NA), NA >= 3,
+    ladder_alt(A1, V, Common, Fields, _),
+    Fields \== [],
+    maplist(ladder_row(V, Common, Fields), Keyed, KRows),
+    length(Fields, NF),
+    (   ElseRow == none -> Rows = KRows
+    ;   length(Anys, NF), maplist(=(any), Anys), append(Anys, [ElseRow], ERow),
+        append(KRows, [ERow], Rows)
+    ).
+
+ladder_row(V, Common, Fields, L, Row) :-
+    ladder_alt(L, V, C, Fs, Cells-Val),
+    C == Common, Fs == Fields,
+    append(Cells, [Val], Row).
+
+%   One alternative: Common, then the reads and their tests, then V = Val.
+%   Fields in the order of their first read; a field read twice (a date
+%   tested on two sides) is one column with both tests.
+ladder_alt(L, V, Common, Fields, Cells-Val) :-
+    append(Front, [Asg], L), constant_value(Asg, V, Val),
+    append(Common, Rest, Front),
+    \+ ( member(G, Common), ladder_read(G, _, _, _) ),
+    Rest \== [],
+    ladder_reads(Rest, [], Reads),
+    Reads \== [],
+    reads_fields(Reads, [], Fields),
+    maplist(field_cell(Reads), Fields, Cells), !.
+
+%   The fields read, in order, each once (no findall/3: it would copy the
+%   variables of the other places, and the rows compare them with ==).
+reads_fields([], Acc, Fields) :- reverse(Acc, Fields).
+reads_fields([r(F, Ins, _)|Rs], Acc, Fields) :-
+    (   member(f(F1, Ins1), Acc), F1 == F, Ins1 == Ins
+    ->  reads_fields(Rs, Acc, Fields)
+    ;   reads_fields(Rs, [f(F, Ins)|Acc], Fields)
+    ).
+
+%   r(F, Ins, Tests): each read of a field, and the tests of its value.
+ladder_reads([], Acc, Reads) :- reverse(Acc, Reads).
+ladder_reads([G|Gs], Acc, Reads) :-
+    ladder_read(G, F, Ins, X), !,
+    (   atomic(X) -> Tests = [(=)-X], Gs1 = Gs
+    ;   var(X), take_tests(Gs, X, Tests, Gs1), Tests \== [],
+        \+ ( member(G2, Gs1), sub_var(X, G2) )
+    ),
+    ladder_reads(Gs1, [r(F, Ins, Tests)|Acc], Reads).
+
+ladder_read(G, F, Ins, X) :-
+    compound(G), \+ ladder_test(G, _, _), \+ assign_goal(G, _, _),
+    \+ control_structure(G), G \= prolog(_), G \= le_type_check(_, _),
+    G =.. [F|Args], Args \== [], append(Ins, [X], Args),
+    ( var(X) ; atomic(X) ).
+
+take_tests([G|Gs], X, [T|Ts], Rest) :- ladder_test(G, Y, T), Y == X, !, take_tests(Gs, X, Ts, Rest).
+take_tests(Gs, _, [], Gs).
+
+%   A test of a value against a constant, as a cell's part.
+ladder_test(X >= C, X, (>=)-C) :- ground(C).
+ladder_test(X =< C, X, (=<)-C) :- ground(C).
+ladder_test(X > C, X, (>)-C) :- ground(C).
+ladder_test(X < C, X, (<)-C) :- ground(C).
+ladder_test(le_ge(X, C), X, (>=)-C) :- ground(C).
+ladder_test(le_le(X, C), X, (=<)-C) :- ground(C).
+ladder_test(le_gt(X, C), X, (>)-C) :- ground(C).
+ladder_test(le_lt(X, C), X, (<)-C) :- ground(C).
+ladder_test(X = C, X, (=)-C) :- var(X), atomic(C).
+ladder_test(le_equal_to(X, C), X, (=)-C) :- atomic(C).
+ladder_test(X == C, X, (=)-C) :- atomic(C).
+ladder_test(le_is_in(X, L), X, in-L) :- is_list(L), ground(L).
+ladder_test(member(X, L), X, in-L) :- is_list(L), ground(L).
+
+%   A field's cell in one alternative: its tests, from every read of it.
+field_cell(Reads, f(F, Ins), Cell) :-
+    findall(T, ( member(r(F1, Ins1, Ts), Reads), F1 == F, Ins1 == Ins, member(T, Ts) ), Tests),
+    Tests \== [],
+    tests_cell(Tests, Cell).
+
+tests_cell([(=)-C], C) :- !.
+tests_cell([in-L], or_list(L)) :- !.
+tests_cell(Tests, cond(E)) :-
+    \+ memberchk(in-_, Tests), \+ memberchk((=)-_, Tests),
+    tests_expr(Tests, E).
+
+tests_expr([T], T) :- !.
+tests_expr([T|Ts], and(T, E)) :- tests_expr(Ts, E).
+
+constant_value(G, V, Val) :-
+    (   G = (V1 = Val) ; G = le_assign(V1, Val) ; G = (V1 is Val) ; G = le_equal_to(V1, Val) ),
+    V1 == V, atomic(Val), !.
 
 %!  auto_functions(+Header, +Items0, -Items) is det.
 %
@@ -230,8 +423,19 @@ library_functions(Header, Items0, Items) :-
 library_function_item(Texts, template(F, Text, Adds), function(F, Text, Adds)) :-
     memberchk(included, Adds),
     template_key(Text, Key),
-    memberchk(Key, Texts), !.
+    memberchk(Key, Texts),
+    readable_as_operand(Key), !.
+
 library_function_item(_, I, I).
+
+%   A function without inputs is read inside another phrase only when its
+%   phrase is a definite name (`the current date`): `the year of today` read
+%   `today` as a name, and a DMN twin's rules for "false" fired so.
+readable_as_operand(Key) :-
+    (   sub_string(Key, B, _, _, " is "), sub_string(Key, 0, B, _, Phrase) -> true ; Phrase = Key ),
+    (   sub_string(Phrase, _, _, _, "*") -> true
+    ;   sub_string(Phrase, 0, _, _, "the ")
+    ).
 
 %   The words of a template, as one key: spaces normalised, no final full stop.
 template_key(Text, Key) :-
@@ -1539,7 +1743,10 @@ value_in_arithmetic(V, T) :-
 %   the head or one of the earlier conditions mentions.
 known_in_head(X, Head) :- nonvar(X), X = '$function'(_, Ins), !,
     forall(member(I, Ins), known_in_head(I, Head)).
-known_in_head(X, _) :- nonvar(X), !, ground(X).
+%   (a calculation is not known in a conclusion: a head does not calculate,
+%   and a rounding of `(the doel - the huidige) * 1000` written there was a
+%   term, not a number - a DMN twin lost its two expectations so)
+known_in_head(X, _) :- nonvar(X), !, ( atomic(X) ; X = date(_, _, _) ).
 known_in_head(X, Head) :- sub_var(X, Head).
 
 known_here(X, _, _) :- nonvar(X), !.
@@ -3662,6 +3869,7 @@ table_row_cells(RowId, Cells, Columns, Row) :-
     ( NC =:= NCs + 1 -> Row = [RowId|Cs] ; Row = Cs ).
 
 ir_cell(any, any) :- !.
+ir_cell(oneof(L), or_list(L)) :- !.
 ir_cell(val(V), C) :- !, ( V = or_list(_) -> C = V ; C = V ).
 ir_cell(test(E), cond(C)) :- !, ir_test(E, C).
 ir_cell(C, raw(C)).
@@ -3961,22 +4169,83 @@ prolog_to_ir_(Terms0, Options, program(Header, Items)) :-
     %  a relation the program defines is its own, even when Prolog has a
     %  built-in of that name (Epilog's index/1, system:index/1)
     b_setval(le_writer_defined, Preds),
+    denials(Terms, OppMap, Denials),
+    (   ( Abducibles \== [] ; Negated \== [] ; Denials \== [] ) -> Target0 = scasp ; Target0 = prolog ),
+    %  a clause that takes a list apart: lib/lists' sentence (`*a list* is
+    %  *an item* followed by *a second list*`) for a Prolog target; residue
+    %  for s(CASP), which does not read lists.pl (MigrationsRenewalPlan §8,
+    %  review 1 S1)
     findall(Item, ( member(C-Bs, Terms), prolog_clause_item(C, Item0),
                     (   partial_list_clause(C)
-                    ->  list_pattern_residue(C, Bs, Item)
+                    ->  (   Target0 == prolog, list_pattern_clause(C, Item1)
+                        ->  negations_to_opposites(Item1, OppMap, Item)
+                        ;   list_pattern_residue(C, Bs, Item)
+                        )
                     ;   negations_to_opposites(Item0, OppMap, Item)
                     ) ), Clauses0),
     b_setval(le_writer_defined, []),
     number_residues(Clauses0, 1, Clauses),
-    denials(Terms, OppMap, Denials),
     source_queries(Terms, OppMap, SourceQueries),
     option(queries(Qs), Options, []),
     findall(query(QN, QG), member(QN-QG, Qs), Queries),
-    (   ( Abducibles \== [] ; Negated \== [] ; Denials \== [] ) -> Target = scasp ; Target = prolog ),
+    Target = Target0,
     (   option(language(Lang), Options) -> LangH = [language(Lang)] ; LangH = [] ),
-    append([[kb(Name), target(Target)], LangH,
+    (   sub_term(S, Clauses), nonvar(S), S = l_followed_by(_, _, _)
+    ->  IncH = [includes([lists])],
+        ListsT = [template(l_followed_by, "*a list* is *an item* followed by *a second list*", [included])]
+    ;   IncH = [], ListsT = []
+    ),
+    append([[kb(Name), target(Target)], LangH, IncH,
             [comment("Translated from Prolog by le_writer:prolog_to_ir/3.")]], Header),
-    append([Templates, Clauses, Denials, SourceQueries, Queries], Items).
+    append([Templates, ListsT, Clauses, Denials, SourceQueries, Queries], Items).
+
+%!  list_pattern_clause(+Clause, -Item) is semidet.
+%
+%   A clause whose places hold list patterns (`[H|T]`) with a fresh variable
+%   in each such place and lib/lists' sentence `L is H followed by T` before
+%   the goals. `[A, B|T]` is two such sentences.
+list_pattern_clause(C, Item) :-
+    copy_term(C, C1),
+    (   C1 = (H0 :- B0) -> true ; H0 = C1, B0 = true ),
+    H0 =.. [F|HArgs0],
+    maplist(unpattern, HArgs0, HArgs, HPats0), append(HPats0, HPats),
+    H =.. [F|HArgs],
+    conj_list_of(B0, Gs0),
+    maplist(unpattern_goal, Gs0, Gss), append(Gss, Gs1),
+    %  the sentences come first: lib/lists' `L is X followed by T` is
+    %  `L = [X|T]`, which is what Prolog's head unification does, whether
+    %  the clause takes the list apart or builds it
+    append(HPats, Gs1, Gs),
+    \+ ( sub_term(T, Gs), nonvar(T), T = [_|Tl], \+ is_list(Tl) ),
+    \+ ( sub_term(T, H), nonvar(T), T = [_|Tl2], \+ is_list(Tl2) ),
+    (   Gs == [] -> Item = fact(H, [])
+    ;   list_to_and(Gs, B), Item = rule(H, B, [])
+    ).
+
+%   A place's term with its patterns out: the variable, and the sentences.
+unpattern(A, A, []) :- \+ partial_list(A), !.
+unpattern([X|T0], L, [l_followed_by(L, X, T)|Ps]) :-
+    unpattern(T0, T, Ps).
+
+partial_list(T) :- nonvar(T), T = [_|Tl], \+ is_list(Tl).
+
+%   A body goal with patterns in its places: the sentences before it (the
+%   unification that Prolog does when it calls the goal).
+unpattern_goal(G0, Gs) :-
+    (   compound(G0), \+ control_term(G0)
+    ->  G0 =.. [GF|As0], maplist(unpattern, As0, As, Pss), append(Pss, Ps),
+        G =.. [GF|As],
+        append(Ps, [G], Gs)
+    ;   Gs = [G0]
+    ).
+
+control_term(G) :- functor(G, F, _), memberchk(F, [',', ';', '->', \+, not, findall, forall, aggregate_all]).
+
+conj_list_of(true, []) :- !.
+conj_list_of((A, B), Gs) :- !, conj_list_of(A, As), conj_list_of(B, Bs), append(As, Bs, Gs).
+conj_list_of(G, [G]).
+
+list_to_and([G|Gs], B) :- foldl([X, A0, and(A0, X)]>>true, Gs, G, B).
 
 %   LE has no list patterns (a list's head and tail, `[H|T]`): such a
 %   clause is a residue block, with its text, for a person or the assistant.

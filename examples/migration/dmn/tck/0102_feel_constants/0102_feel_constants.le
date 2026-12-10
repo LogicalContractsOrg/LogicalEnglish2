@@ -28,16 +28,16 @@ the decision3 is "横綱".
 
 the decision4 is "thisIsSomeLongStringThatMustBeProcessedSoHopefullyThisTestPassWithItAndIMustWriteSomethingMoreSoItIsLongerAndLongerAndLongerAndLongerAndLongerTillItIsReallyLong".
 
-scenario t001 is, as stated in "0102-feel-constants-test-01.xml" at test case 001 Tests FEEL string constants:
+scenario t001 is, as stated in "0102-feel-constants-test-01.xml" at "test case 001 (Tests FEEL string constants)":
     q_d_decision1 expects answers ["the decision1 is foo bar"].
 
-scenario t002 is, as stated in "0102-feel-constants-test-01.xml" at test case 002 Tests FEEL unicode string constant:
+scenario t002 is, as stated in "0102-feel-constants-test-01.xml" at "test case 002 (Tests FEEL unicode string constant)":
     q_d_decision2 expects answers ["the decision2 is šomeÚnicodeŠtriňg"].
 
-scenario t003 is, as stated in "0102-feel-constants-test-01.xml" at test case 003 Tests FEEL unicode string constant:
+scenario t003 is, as stated in "0102-feel-constants-test-01.xml" at "test case 003 (Tests FEEL unicode string constant)":
     q_d_decision3 expects answers ["the decision3 is 横綱"].
 
-scenario t004 is, as stated in "0102-feel-constants-test-01.xml" at test case 004 Tests FEEL long string constant:
+scenario t004 is, as stated in "0102-feel-constants-test-01.xml" at "test case 004 (Tests FEEL long string constant)":
     q_d_decision4 expects answers ["the decision4 is thisIsSomeLongStringThatMustBeProcessedSoHopefullyThisTestPassWithItAndIMustWriteSomethingMoreSoItIsLongerAndLongerAndLongerAndLongerAndLongerTillItIsReallyLong"].
 
 query q_d_decision1 is:

@@ -111,7 +111,8 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
                [Title, Id, Nm1])
     ),
     ( Lang == en -> Header000 = [kb(KB), comment(C1)] ; Header000 = [kb(KB), comment(C1), language(Lang)] ),
-    ( option(functions(auto), Options) -> append(Header000, [functions(auto)], Header00) ; Header00 = Header000 ),
+    findall(H, ( member(H, [functions(auto), ladder_tables(true)]), option(H, Options) ), Opt),
+    append(Header000, Opt, Header00),
     %  the rules first: they say which period relations the formulas ask for,
     %  and the templates must declare those (Phase 3b′, item 1)
     maplist(module_items(Options), Modules, MItemss), append(MItemss, MItems),

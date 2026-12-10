@@ -25,7 +25,7 @@ rule employment_status_statement_1 with provenance the model at decision Employm
 the employment status statement is a text if
     the joining of ["You are ", the employment status] is the text.
 
-scenario t001 is, as stated in "0003-input-data-string-allowed-values-test-01.xml" at test case 001 Testing valid input:
+scenario t001 is, as stated in "0003-input-data-string-allowed-values-test-01.xml" at "test case 001 (Testing valid input)":
     the employment status is "EMPLOYED".
     q_d_employment_status_statement expects answers ["the employment status statement is You are EMPLOYED"].
 

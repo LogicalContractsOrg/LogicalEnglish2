@@ -22,7 +22,7 @@ rule yearly_salary_1 with provenance the model at decision Yearly Salary:
 the yearly salary is a number N if
     N = 12 * the monthly salary.
 
-scenario t001 is, as stated in "0002-input-data-number-test-01.xml" at test case 001 Testing valid input:
+scenario t001 is, as stated in "0002-input-data-number-test-01.xml" at "test case 001 (Testing valid input)":
     the monthly salary is 10000.
     q_d_yearly_salary expects answers ["the yearly salary is 120000"].
 

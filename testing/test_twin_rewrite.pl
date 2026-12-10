@@ -152,7 +152,69 @@ test(phrase_twice_in_a_conjunction_is_one_goal) :-
     findall(x, ( sub_term(G, BodyM), nonvar(G), G = the_employee_discount_is(_) ), CallsM),
     assertion(length(CallsM, 2)).
 
+%   A function's phrase in a one-line negation is asked inside the negation:
+%   where it has no value, the negation holds (it was asked before the body,
+%   and the rule failed).
+test(phrase_in_a_one_line_negation) :-
+    Text = "the target language is: prolog.
+
+the functions are:
+    the plafond is *a number*.
+    the reeds is *a number*.
+    the result is *a number*.
+
+the knowledge base neg includes:
+
+the result is a number N if
+    it is not the case that the plafond - the reeds > 0
+    and N is equal to 0.
+
+scenario one is:
+    q expects answers [\"the result is 0\"].
+
+scenario two is:
+    the plafond is 5.
+    the reeds is 1.
+    q expects answers [].
+
+query q is:
+    the result is which number.
+",
+    tmp_file(neg, Base), atom_concat(Base, '.le', F),
+    setup_call_cleanup(open(F, write, S, [encoding(utf8)]), write(S, Text), close(S)),
+    le_kbs:runTestsFor(F, test_file(_, Results)),
+    delete_file(F),
+    aggregate_all(count, member(pass(_, _), Results), Passed),
+    assertion(Passed == 2).
+
 :- end_tests(function_phrases).
+
+:- begin_tests(list_patterns).
+
+%   A Prolog clause that takes a list apart, read for a Prolog target, is
+%   lib/lists' sentence (review 1, S1), and the result runs both ways.
+test(list_pattern_is_followed_by) :-
+    tmp_file(lp, Dir), make_directory(Dir),
+    atom_concat(Dir, '/src.pl', Src),
+    setup_call_cleanup(open(Src, write, S),
+        format(S, "concat([], L, L).~nconcat([H|T], L, [H|R]) :- concat(T, L, R).~n", []),
+        close(S)),
+    le_writer:prolog_file_to_ir(Src, [kb(lp)], IR),
+    IR = program(Header, _),
+    assertion(memberchk(includes([lists]), Header)),
+    le_writer:le_write(IR, Text, _),
+    assertion(sub_string(Text, _, _, _, "followed by")),
+    \+ sub_string(Text, _, _, _, "RESIDUE"),
+    le_migration:copy_library(lists, Dir),
+    atom_concat(Dir, '/lp.le', F),
+    setup_call_cleanup(open(F, write, O, [encoding(utf8)]),
+        format(O, "~w~nscenario one is:~n    q expects answers [\"[a] concat [b] with [a, b]\"].~n~nquery q is:~n    [a] concat [b] with which thing.~n", [Text]),
+        close(O)),
+    le_kbs:runTestsFor(F, test_file(_, Results)),
+    delete_directory_and_contents(Dir),
+    assertion(Results = [pass(_, _)]).
+
+:- end_tests(list_patterns).
 
 :- begin_tests(writer_keeps_label).
 
@@ -216,3 +278,23 @@ test(function_shaped_templates_become_functions) :-
     assertion(sub_string(Text, _, _, _, "the price of the cup > 10")).
 
 :- end_tests(functions_auto).
+
+:- begin_tests(ladder_tables).
+
+%   ladder_tables(true): an otherwise ladder on one field with constants is a
+%   decision table and one rule (MigrationsRenewalPlan §8, wave B).
+test(ladder_becomes_a_table) :-
+    IR = program([kb(t), target(prolog), ladder_tables(true)],
+        [ template(mode, "the billing mode of *an activity* is *a value*", []),
+          template(factor, "the modal factor of *an activity* is *a number*", []),
+          rule(factor(A, N), otherwise([ and(and(mode(A, X1), le_equal_to(X1, "12")), N = 0.0875),
+                                         and(and(mode(A, X2), le_equal_to(X2, "04")), N = 0.26),
+                                         and(and(mode(A, X3), le_equal_to(X3, "02")), N = 0.51),
+                                         N = 1 ]),
+               [label(modal_factor)]) ]),
+    le_writer:le_write(IR, Text, _),
+    assertion(sub_string(Text, _, _, _, "the table modal_factor is, with first match:")),
+    assertion(sub_string(Text, _, _, _, "the modal factor for the value is the number under table modal_factor")),
+    assertion(sub_string(Text, _, _, _, "otherwise the number is equal to 1")).
+
+:- end_tests(ladder_tables).

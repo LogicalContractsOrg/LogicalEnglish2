@@ -64,11 +64,9 @@ rule check_result_3 with provenance the model at decision checkResult:
 the primary person65 plus this year of the check result is true if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include a third date with an id
-        and the primary person id of the situation is a text
-        and the id is equal to the text
+        and the id is equal to the primary person id of the situation
     and -1 >= 65.
 
 rule check_result_4 with provenance the model at decision checkResult:
@@ -88,11 +86,10 @@ the primary person65 plus this year of the check result is true if
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a fifth date with a third id
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N >= 65.
+    and the number of whole years from the date to the fourth date >= 65.
 
 rule check_result_5 with provenance the model at decision checkResult:
 the primary person65 plus this year of the check result is false if
@@ -109,11 +106,9 @@ rule check_result_6 with provenance the model at decision checkResult:
 the primary person65 plus this year of the check result is false if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include a third date with an id
-        and the primary person id of the situation is a text
-        and the id is equal to the text
+        and the id is equal to the primary person id of the situation
     and -1 < 65.
 
 rule check_result_7 with provenance the model at decision checkResult:
@@ -133,11 +128,10 @@ the primary person65 plus this year of the check result is false if
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a fifth date with a third id
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N < 65.
+    and the number of whole years from the date to the fourth date < 65.
 
 rule check_result_8 with provenance the model at decision checkResult:
 the primary person50 plus this year of the check result is true if
@@ -154,11 +148,9 @@ rule check_result_9 with provenance the model at decision checkResult:
 the primary person50 plus this year of the check result is true if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include a third date with an id
-        and the primary person id of the situation is a text
-        and the id is equal to the text
+        and the id is equal to the primary person id of the situation
     and -1 >= 50.
 
 rule check_result_10 with provenance the model at decision checkResult:
@@ -178,11 +170,10 @@ the primary person50 plus this year of the check result is true if
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a fifth date with a third id
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N >= 50.
+    and the number of whole years from the date to the fourth date >= 50.
 
 rule check_result_11 with provenance the model at decision checkResult:
 the primary person50 plus this year of the check result is false if
@@ -199,11 +190,9 @@ rule check_result_12 with provenance the model at decision checkResult:
 the primary person50 plus this year of the check result is false if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include a third date with an id
-        and the primary person id of the situation is a text
-        and the id is equal to the text
+        and the id is equal to the primary person id of the situation
     and -1 < 50.
 
 rule check_result_13 with provenance the model at decision checkResult:
@@ -223,11 +212,10 @@ the primary person50 plus this year of the check result is false if
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a fifth date with a third id
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and N < 50.
+    and the number of whole years from the date to the fourth date < 50.
 
 rule check_result_14 with provenance the model at decision checkResult:
 the spouse65 plus this year of the check result is true if
@@ -244,11 +232,9 @@ rule check_result_15 with provenance the model at decision checkResult:
 the spouse65 plus this year of the check result is true if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include a third date with an id
-        and the spouse id of the check result is a value
-        and the id is equal to the value
+        and the id is equal to the spouse id of the check result
     and -1 >= 65.
 
 rule check_result_16 with provenance the model at decision checkResult:
@@ -268,11 +254,10 @@ the spouse65 plus this year of the check result is true if
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a fifth date with a third id
         and the spouse id of the check result is the value
         and the third id is equal to the value
-    and N >= 65.
+    and the number of whole years from the date to the fourth date >= 65.
 
 rule check_result_17 with provenance the model at decision checkResult:
 the spouse65 plus this year of the check result is false if
@@ -289,11 +274,9 @@ rule check_result_18 with provenance the model at decision checkResult:
 the spouse65 plus this year of the check result is false if
     it is not the case that
         today is a date
-        and the year of the date is a number
-        and the date of year the number month 12 day 31 is a second date
+        and the date of year the year of the date month 12 day 31 is a second date
     and the people of the situation include a third date with an id
-        and the spouse id of the check result is a value
-        and the id is equal to the value
+        and the id is equal to the spouse id of the check result
     and -1 < 65.
 
 rule check_result_19 with provenance the model at decision checkResult:
@@ -313,13 +296,13 @@ the spouse65 plus this year of the check result is false if
     and today is the third date
     and the year of the third date is the number
     and the date of year the number month 12 day 31 is the fourth date
-    and the number of whole years from the date to the fourth date is a number N
     and the people of the situation include a fifth date with a third id
         and the spouse id of the check result is the value
         and the third id is equal to the value
-    and N < 65.
+    and the number of whole years from the date to the fourth date < 65.
 
-the late spouse was at least65 of the check result is the late spouse was at least65 of the simple checks of the situation, as stated in the model at decision checkResult.
+rule check_result_20 with provenance the model at decision checkResult:
+the late spouse was at least65 of the check result is the late spouse was at least65 of the simple checks of the situation.
 
 rule check_result_21 with provenance the model at decision checkResult:
 the check result is true if

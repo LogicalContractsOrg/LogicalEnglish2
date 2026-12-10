@@ -40,15 +40,13 @@ the check result is true if
         the household size of the situation is M
         and M < 1
         or the household size of the situation is M
-            and the count of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000] is a number K
-            and M > K
+            and M > the count of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000]
             or the household size of the situation is M
                 and the household size of the situation is M
                 and it is not the case that M = floor(M)
     and the household income of the situation is N
     and the household size of the situation is M
-    and the item at position M of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000] is a value V
-    and N < V.
+    and N < the item at position M of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000].
 
 rule check_result_2 with provenance the model at decision checkResult:
 the check result is false if
@@ -61,15 +59,13 @@ the check result is false if
         the household size of the situation is M
         and M < 1
         or the household size of the situation is M
-            and the count of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000] is a number K
-            and M > K
+            and M > the count of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000]
             or the household size of the situation is M
                 and the household size of the situation is M
                 and it is not the case that M = floor(M)
     and the household income of the situation is N
     and the household size of the situation is M
-    and the item at position M of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000] is a value V
-    and N >= V.
+    and N >= the item at position M of the list [42950, 49100, 55250, 61350, 66300, 71200, 76100, 81000].
 
 % END of inlined logic (decision checkResult).
 scenario Fail is, as stated in the Bruno requests of RetipIncome at test case Fail:
@@ -181,7 +177,7 @@ scenario Unknown_or_unsupported_size_0 is, as stated in the Bruno requests of Re
     the household size of the situation is 0.
     q_d_check_result expects answers [].
 
-scenario Unknown_or_unsupported_size_1_5 is, as stated in the Bruno requests of RetipIncome at test case Unknown or unsupported size 1 5:
+scenario Unknown_or_unsupported_size_1_5 is, as stated in the Bruno requests of RetipIncome at "test case Unknown or unsupported size 1.5":
     the household income of the situation is 10000.
     the household size of the situation is 1.5.
     q_d_check_result expects answers [].

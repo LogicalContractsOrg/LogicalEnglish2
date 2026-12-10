@@ -54,18 +54,15 @@ the primary person meets age of the check result is true if
     and the people of the situation include a second id with a second date
         and the primary person id of the situation is the second text
         and the second id is equal to the second text
-    and the min age of the parameters is a number N
-    and -1 >= N.
+    and -1 >= the min age of the parameters.
 
 rule check_result_2 with provenance the model at decision checkResult:
 the primary person meets age of the check result is true if
     the primary person id of the situation is a text
     and it is not the case that today is a date
     and the people of the situation include an id with a second date
-        and the primary person id of the situation is a second text
-        and the id is equal to the second text
-    and the min age of the parameters is a number N
-    and -1 >= N.
+        and the id is equal to the primary person id of the situation
+    and -1 >= the min age of the parameters.
 
 rule check_result_3 with provenance the model at decision checkResult:
 the primary person meets age of the check result is true if
@@ -79,12 +76,10 @@ the primary person meets age of the check result is true if
             and the second id is equal to the text
         or it is not the case that today is a third date
     and today is the third date
-    and the number of whole years from the date to the third date is a number N
     and the people of the situation include a third id with a fourth date
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and the min age of the parameters is a number M
-    and N >= M.
+    and the number of whole years from the date to the third date >= the min age of the parameters.
 
 rule check_result_4 with provenance the model at decision checkResult:
 the primary person meets age of the check result is false if
@@ -96,18 +91,15 @@ the primary person meets age of the check result is false if
     and the people of the situation include a second id with a second date
         and the primary person id of the situation is the second text
         and the second id is equal to the second text
-    and the min age of the parameters is a number N
-    and -1 < N.
+    and -1 < the min age of the parameters.
 
 rule check_result_5 with provenance the model at decision checkResult:
 the primary person meets age of the check result is false if
     the primary person id of the situation is a text
     and it is not the case that today is a date
     and the people of the situation include an id with a second date
-        and the primary person id of the situation is a second text
-        and the id is equal to the second text
-    and the min age of the parameters is a number N
-    and -1 < N.
+        and the id is equal to the primary person id of the situation
+    and -1 < the min age of the parameters.
 
 rule check_result_6 with provenance the model at decision checkResult:
 the primary person meets age of the check result is false if
@@ -121,12 +113,10 @@ the primary person meets age of the check result is false if
             and the second id is equal to the text
         or it is not the case that today is a third date
     and today is the third date
-    and the number of whole years from the date to the third date is a number N
     and the people of the situation include a third id with a fourth date
         and the primary person id of the situation is the text
         and the third id is equal to the text
-    and the min age of the parameters is a number M
-    and N < M.
+    and the number of whole years from the date to the third date < the min age of the parameters.
 
 rule check_result_7 with provenance the model at decision checkResult:
 the spouse id of the check result is a value if
@@ -134,8 +124,7 @@ the spouse id of the check result is a value if
         it is not the case that the relationships of the situation are listed
         or it is not the case that the primary person id of the situation is a text
     and the relationships of the situation include a type with a person id with the value
-    and the primary person id of the situation is a second text
-    and the person id is equal to the second text
+    and the person id is equal to the primary person id of the situation
     and the type is equal to "spouse".
 
 rule check_result_8 with provenance the model at decision checkResult:
@@ -159,8 +148,7 @@ the spouse meets age of the check result is true if
     and the people of the situation include a second id with a second date
         and the spouse id of the check result is the second value
         and the second id is equal to the second value
-    and the min age of the parameters is a number N
-    and -1 >= N.
+    and -1 >= the min age of the parameters.
 
 rule check_result_10 with provenance the model at decision checkResult:
 the spouse meets age of the check result is true if
@@ -171,10 +159,8 @@ the spouse meets age of the check result is true if
     and the spouse lives in household of the simple checks of the situation is true
     and it is not the case that today is a date
     and the people of the situation include an id with a second date
-        and the spouse id of the check result is a second value
-        and the id is equal to the second value
-    and the min age of the parameters is a number N
-    and -1 >= N.
+        and the id is equal to the spouse id of the check result
+    and -1 >= the min age of the parameters.
 
 rule check_result_11 with provenance the model at decision checkResult:
 the spouse meets age of the check result is true if
@@ -192,12 +178,10 @@ the spouse meets age of the check result is true if
             and the second id is equal to the value
         or it is not the case that today is a third date
     and today is the third date
-    and the number of whole years from the date to the third date is a number N
     and the people of the situation include a third id with a fourth date
         and the spouse id of the check result is the value
         and the third id is equal to the value
-    and the min age of the parameters is a number M
-    and N >= M.
+    and the number of whole years from the date to the third date >= the min age of the parameters.
 
 rule check_result_12 with provenance the model at decision checkResult:
 the spouse meets age of the check result is false if
@@ -220,8 +204,7 @@ the spouse meets age of the check result is false if
     and the people of the situation include a second id with a second date
         and the spouse id of the check result is the second value
         and the second id is equal to the second value
-    and the min age of the parameters is a number N
-    and -1 < N.
+    and -1 < the min age of the parameters.
 
 rule check_result_14 with provenance the model at decision checkResult:
 the spouse meets age of the check result is false if
@@ -231,10 +214,8 @@ the spouse meets age of the check result is false if
     and the spouse id of the check result is a value
     and it is not the case that today is a date
     and the people of the situation include an id with a second date
-        and the spouse id of the check result is a second value
-        and the id is equal to the second value
-    and the min age of the parameters is a number N
-    and -1 < N.
+        and the id is equal to the spouse id of the check result
+    and -1 < the min age of the parameters.
 
 rule check_result_15 with provenance the model at decision checkResult:
 the spouse meets age of the check result is false if
@@ -251,12 +232,10 @@ the spouse meets age of the check result is false if
             and the second id is equal to the value
         or it is not the case that today is a third date
     and today is the third date
-    and the number of whole years from the date to the third date is a number N
     and the people of the situation include a third id with a fourth date
         and the spouse id of the check result is the value
         and the third id is equal to the value
-    and the min age of the parameters is a number M
-    and N < M.
+    and the number of whole years from the date to the third date < the min age of the parameters.
 
 rule check_result_16 with provenance the model at decision checkResult:
 the check result is true if

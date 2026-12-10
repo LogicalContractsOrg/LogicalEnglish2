@@ -209,6 +209,10 @@ The twins are published under the same licence.
   date of the activity of someone born on the issue date of the policy`. A
   function nested in the value of a conclusion is asked first now (LE2's
   grammar), which this shape needed. 103 of 103.
+- **9 December 2026, later** (wave B). MathIFs that test one field against
+  constants and assign constants are a decision table (LE2's writer, header
+  `ladder_tables(true)`): `termlife_issue`'s modal factor is a table of its
+  billing modes. 103 of 103.
 
 ## Not done
 

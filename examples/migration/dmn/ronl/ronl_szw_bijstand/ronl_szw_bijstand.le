@@ -37,7 +37,7 @@ the templates are:
     the szw bijstandsnorm bedragen for *a text* and *a second text* is *a number* under table szw_bijstandsnorm_bedragen.
     the szw bijstandsnormtype for *a truth value* and *a second truth value* and *a third truth value* and *a fourth truth value* and *a fifth truth value* and *a sixth truth value* and *a seventh truth value* and *an eighth truth value* is *a text* under table szw_bijstandsnormtype.
 
-the table szw_bijstandsnorm_bedragen is, with unique match:
+the table szw_bijstandsnorm_bedragen is, with unique match, with provenance the model at decision SZW Bijstandsnorm Bedragen:
     bijstandsnorm termijn | bijstandsnorm type | bijstands norm
     "2e helft 2024"       | "M"                | 1308.45
     "2e helft 2024"       | "MK"               | 1308.45
@@ -130,7 +130,7 @@ the table szw_bijstandsnorm_bedragen is, with unique match:
     "2e helft 2026"       | "OO"               | 2176.1
     "2e helft 2026"       | "OOK"              | 2176.1
 
-the table szw_bijstandsnormtype is, with unique match:
+the table szw_bijstandsnormtype is, with unique match, with provenance the model at decision SZW Bijstandsnormtype:
     aanvrager alleenstaand | aanvrager heeft kinderen | aanvrager is181920 | aanvrager is_tenminste21 | aanvrager heeft aow leeftijd | partner is181920 | partner is_tenminste21 | partner heeft aow leeftijd | bijstandsnorm type
     true                   | false                    | false              | true                     | false                        | any              | any                    | any                        | "M"
     true                   | true                     | false              | true                     | false                        | any              | any                    | any                        | "MK"
@@ -155,15 +155,15 @@ the knowledge base ronl_szw_bijstand includes:
 
 the text of the_model is at "sources/RONL_SZW_Bijstand.dmn".
 
-rule szw_bijstandsnorm_informatie_1 with provenance the model at decision SZW Bijstandsnorm Informatie rule 1:
+rule szw_bijstandsnorm_informatie_1 with provenance the model at "decision SZW Bijstandsnorm Informatie, rule 1":
 the bijstands norm of the szw bijstandsnorm informatie is the szw bijstandsnorm bedragen if
     true is equal to true.
 
-rule szw_bijstandsnorm_informatie_2 with provenance the model at decision SZW Bijstandsnorm Informatie rule 1:
+rule szw_bijstandsnorm_informatie_2 with provenance the model at "decision SZW Bijstandsnorm Informatie, rule 1":
 the bijstandsnorm type of the szw bijstandsnorm informatie is the szw bijstandsnormtype if
     true is equal to true.
 
-rule szw_bijstandsnorm_informatie_3 with provenance the model at decision SZW Bijstandsnorm Informatie rule 1:
+rule szw_bijstandsnorm_informatie_3 with provenance the model at "decision SZW Bijstandsnorm Informatie, rule 1":
 the bijstandsnorm termijn of the szw bijstandsnorm informatie is the szw bijstandsnormtermijn if
     true is equal to true.
 
@@ -171,19 +171,22 @@ rule szw_bijstandsnorm_bedragen_1 with provenance the model at decision SZW Bijs
 the szw bijstandsnorm bedragen is a number if
     the szw bijstandsnorm bedragen for the szw bijstandsnormtermijn and the szw bijstandsnormtype is the number under table szw_bijstandsnorm_bedragen.
 
-the partner is181920 or null is the partner is181920, as stated in the model at decision SZW Bijstandsnormtype.
+rule szw_bijstandsnormtype_1 with provenance the model at decision SZW Bijstandsnormtype:
+the partner is181920 or null is the partner is181920.
 
 rule szw_bijstandsnormtype_2 with provenance the model at decision SZW Bijstandsnormtype:
 the partner is181920 or null is null if
     it is not the case that the partner is181920 is a value.
 
-the partner is_tenminste21 or null is the partner is_tenminste21, as stated in the model at decision SZW Bijstandsnormtype.
+rule szw_bijstandsnormtype_3 with provenance the model at decision SZW Bijstandsnormtype:
+the partner is_tenminste21 or null is the partner is_tenminste21.
 
 rule szw_bijstandsnormtype_4 with provenance the model at decision SZW Bijstandsnormtype:
 the partner is_tenminste21 or null is null if
     it is not the case that the partner is_tenminste21 is a value.
 
-the partner heeft aow leeftijd or null is the partner heeft aow leeftijd, as stated in the model at decision SZW Bijstandsnormtype.
+rule szw_bijstandsnormtype_5 with provenance the model at decision SZW Bijstandsnormtype:
+the partner heeft aow leeftijd or null is the partner heeft aow leeftijd.
 
 rule szw_bijstandsnormtype_6 with provenance the model at decision SZW Bijstandsnormtype:
 the partner heeft aow leeftijd or null is null if
@@ -193,87 +196,62 @@ rule szw_bijstandsnormtype_7 with provenance the model at decision SZW Bijstands
 the szw bijstandsnormtype is a text if
     the szw bijstandsnormtype for the aanvrager alleenstaand and the aanvrager heeft kinderen and the aanvrager is181920 and the aanvrager is_tenminste21 and the aanvrager heeft aow leeftijd and the partner is181920 or null and the partner is_tenminste21 or null and the partner heeft aow leeftijd or null is the text under table szw_bijstandsnormtype.
 
-rule szw_bijstandsnormtermijn_1 with provenance the model at decision SZW Bijstandsnormtermijn rule 1:
+rule szw_bijstandsnormtermijn_1 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 1":
 the szw bijstandsnormtermijn is "2e helft 2024" if
-    the date written as the dag van aanvraag is a date D
-    and 2024-07-01 <= D
-    and the date written as the dag van aanvraag is a date N
-    and N <= 2024-12-31.
+    2024-07-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2024-12-31.
 
-rule szw_bijstandsnormtermijn_2 with provenance the model at decision SZW Bijstandsnormtermijn rule 1:
+rule szw_bijstandsnormtermijn_2 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 1":
 the szw bijstandsnormtermijn is "2e helft 2024" if
     it is not the case that the dag van aanvraag is a value
-    and the dag van aanvraag is a second value
-    and the date written as the second value is a date D
-    and 2024-07-01 <= D
-    and the date written as the second value is a date N
-    and N <= 2024-12-31.
+    and 2024-07-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2024-12-31.
 
-rule szw_bijstandsnormtermijn_3 with provenance the model at decision SZW Bijstandsnormtermijn rule 2:
+rule szw_bijstandsnormtermijn_3 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 2":
 the szw bijstandsnormtermijn is "1e helft 2025" if
-    the date written as the dag van aanvraag is a date D
-    and 2025-01-01 <= D
-    and the date written as the dag van aanvraag is a date N
-    and N <= 2025-06-30.
+    2025-01-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2025-06-30.
 
-rule szw_bijstandsnormtermijn_4 with provenance the model at decision SZW Bijstandsnormtermijn rule 2:
+rule szw_bijstandsnormtermijn_4 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 2":
 the szw bijstandsnormtermijn is "1e helft 2025" if
     it is not the case that the dag van aanvraag is a value
-    and the dag van aanvraag is a second value
-    and the date written as the second value is a date D
-    and 2025-01-01 <= D
-    and the date written as the second value is a date N
-    and N <= 2025-06-30.
+    and 2025-01-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2025-06-30.
 
-rule szw_bijstandsnormtermijn_5 with provenance the model at decision SZW Bijstandsnormtermijn rule 3:
+rule szw_bijstandsnormtermijn_5 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 3":
 the szw bijstandsnormtermijn is "2e helft 2025" if
-    the date written as the dag van aanvraag is a date D
-    and 2025-07-01 <= D
-    and the date written as the dag van aanvraag is a date N
-    and N <= 2025-12-31.
+    2025-07-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2025-12-31.
 
-rule szw_bijstandsnormtermijn_6 with provenance the model at decision SZW Bijstandsnormtermijn rule 3:
+rule szw_bijstandsnormtermijn_6 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 3":
 the szw bijstandsnormtermijn is "2e helft 2025" if
     it is not the case that the dag van aanvraag is a value
-    and the dag van aanvraag is a second value
-    and the date written as the second value is a date D
-    and 2025-07-01 <= D
-    and the date written as the second value is a date N
-    and N <= 2025-12-31.
+    and 2025-07-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2025-12-31.
 
-rule szw_bijstandsnormtermijn_7 with provenance the model at decision SZW Bijstandsnormtermijn rule 4:
+rule szw_bijstandsnormtermijn_7 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 4":
 the szw bijstandsnormtermijn is "1e helft 2026" if
-    the date written as the dag van aanvraag is a date D
-    and 2026-01-01 <= D
-    and the date written as the dag van aanvraag is a date N
-    and N <= 2026-06-30.
+    2026-01-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2026-06-30.
 
-rule szw_bijstandsnormtermijn_8 with provenance the model at decision SZW Bijstandsnormtermijn rule 4:
+rule szw_bijstandsnormtermijn_8 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 4":
 the szw bijstandsnormtermijn is "1e helft 2026" if
     it is not the case that the dag van aanvraag is a value
-    and the dag van aanvraag is a second value
-    and the date written as the second value is a date D
-    and 2026-01-01 <= D
-    and the date written as the second value is a date N
-    and N <= 2026-06-30.
+    and 2026-01-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2026-06-30.
 
-rule szw_bijstandsnormtermijn_9 with provenance the model at decision SZW Bijstandsnormtermijn rule 5:
+rule szw_bijstandsnormtermijn_9 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 5":
 the szw bijstandsnormtermijn is "2e helft 2026" if
-    the date written as the dag van aanvraag is a date D
-    and 2026-07-01 <= D
-    and the date written as the dag van aanvraag is a date N
-    and N <= 2026-12-31.
+    2026-07-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2026-12-31.
 
-rule szw_bijstandsnormtermijn_10 with provenance the model at decision SZW Bijstandsnormtermijn rule 5:
+rule szw_bijstandsnormtermijn_10 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 5":
 the szw bijstandsnormtermijn is "2e helft 2026" if
     it is not the case that the dag van aanvraag is a value
-    and the dag van aanvraag is a second value
-    and the date written as the second value is a date D
-    and 2026-07-01 <= D
-    and the date written as the second value is a date N
-    and N <= 2026-12-31.
+    and 2026-07-01 <= the date written as the dag van aanvraag
+    and the date written as the dag van aanvraag <= 2026-12-31.
 
-scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g001 row 1 of SZW Bijstandsnormtype:
+scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g001 (row 1 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is true.
     the aanvrager heeft aow leeftijd is false.
     the aanvrager heeft kinderen is false.
@@ -287,7 +265,7 @@ scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 2e helft 2024"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is M"].
 
-scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g003 row 3 of SZW Bijstandsnormtype:
+scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g003 (row 3 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is false.
     the aanvrager heeft aow leeftijd is false.
     the aanvrager heeft kinderen is false.
@@ -301,7 +279,7 @@ scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 2e helft 2024"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is MM"].
 
-scenario g005 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g005 row 5 of SZW Bijstandsnormtype:
+scenario g005 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g005 (row 5 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is false.
     the aanvrager heeft aow leeftijd is false.
     the aanvrager heeft kinderen is false.
@@ -315,7 +293,7 @@ scenario g005 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 2e helft 2024"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is MO"].
 
-scenario g007 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g007 row 7 of SZW Bijstandsnormtype:
+scenario g007 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g007 (row 7 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is false.
     the aanvrager heeft aow leeftijd is false.
     the aanvrager heeft kinderen is false.
@@ -329,7 +307,7 @@ scenario g007 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 2e helft 2025"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is MJ"].
 
-scenario g009 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g009 row 9 of SZW Bijstandsnormtype:
+scenario g009 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g009 (row 9 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is true.
     the aanvrager heeft aow leeftijd is false.
     the aanvrager heeft kinderen is false.
@@ -343,7 +321,7 @@ scenario g009 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 1e helft 2025"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is J"].
 
-scenario g011 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g011 row 11 of SZW Bijstandsnormtype:
+scenario g011 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g011 (row 11 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is false.
     the aanvrager heeft aow leeftijd is false.
     the aanvrager heeft kinderen is false.
@@ -357,7 +335,7 @@ scenario g011 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 1e helft 2026"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is JJ"].
 
-scenario g013 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g013 row 13 of SZW Bijstandsnormtype:
+scenario g013 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g013 (row 13 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is false.
     the aanvrager heeft aow leeftijd is false.
     the aanvrager heeft kinderen is false.
@@ -371,7 +349,7 @@ scenario g013 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 1e helft 2026"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is JO"].
 
-scenario g015 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g015 row 15 of SZW Bijstandsnormtype:
+scenario g015 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g015 (row 15 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is true.
     the aanvrager heeft aow leeftijd is true.
     the aanvrager heeft kinderen is false.
@@ -385,7 +363,7 @@ scenario g015 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 1e helft 2026"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is O"].
 
-scenario g017 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g017 row 17 of SZW Bijstandsnormtype:
+scenario g017 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g017 (row 17 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is false.
     the aanvrager heeft aow leeftijd is true.
     the aanvrager heeft kinderen is false.
@@ -399,7 +377,7 @@ scenario g017 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 2e helft 2025"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is OO"].
 
-scenario g019 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g019 row 1 of SZW Bijstandsnormtermijn:
+scenario g019 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g019 (row 1 of SZW Bijstandsnormtermijn)":
     the aanvrager alleenstaand is true.
     the aanvrager heeft aow leeftijd is false.
     the aanvrager heeft kinderen is true.
@@ -413,13 +391,13 @@ scenario g019 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 2e helft 2024"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm type of the szw bijstandsnorm informatie is JK"].
 
-scenario g020 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g020 row 2 of SZW Bijstandsnormtermijn:
+scenario g020 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g020 (row 2 of SZW Bijstandsnormtermijn)":
     the dag van aanvraag is "2026-06-30".
     q_d_bijstands_norm_of_the_szw_bijstandsnorm_informatie expects answers [].
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 1e helft 2026"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers [].
 
-scenario g021 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g021 row 3 of SZW Bijstandsnormtermijn:
+scenario g021 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g021 (row 3 of SZW Bijstandsnormtermijn)":
     the aanvrager alleenstaand is false.
     the aanvrager heeft aow leeftijd is true.
     the aanvrager heeft kinderen is false.
@@ -433,13 +411,13 @@ scenario g021 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 2e helft 2025"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers [].
 
-scenario g022 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g022 row 4 of SZW Bijstandsnormtermijn:
+scenario g022 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g022 (row 4 of SZW Bijstandsnormtermijn)":
     the dag van aanvraag is "2025-06-30".
     q_d_bijstands_norm_of_the_szw_bijstandsnorm_informatie expects answers [].
     q_d_bijstandsnorm_termijn_of_the_szw_bijstandsnorm_informatie expects answers ["the bijstandsnorm termijn of the szw bijstandsnorm informatie is 1e helft 2025"].
     q_d_bijstandsnorm_type_of_the_szw_bijstandsnorm_informatie expects answers [].
 
-scenario g023 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g023 row 5 of SZW Bijstandsnormtermijn:
+scenario g023 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g023 (row 5 of SZW Bijstandsnormtermijn)":
     the aanvrager alleenstaand is true.
     the aanvrager heeft aow leeftijd is false.
     the aanvrager heeft kinderen is true.

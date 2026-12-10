@@ -48,51 +48,51 @@ the knowledge base ronl_svb_leeftijden includes:
 
 the text of the_model is at "sources/RONL_SVB_Leeftijden.dmn".
 
-rule svb_leeftijds_informatie_1 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_1 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the aanvrager is_jonger dan18 of the svb leeftijds informatie is the aanvrager is_jonger dan18 of the svb leeftijdsgrenzen if
     true is equal to true.
 
-rule svb_leeftijds_informatie_2 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_2 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the aanvrager is181920 of the svb leeftijds informatie is the aanvrager is181920 of the svb leeftijdsgrenzen if
     true is equal to true.
 
-rule svb_leeftijds_informatie_3 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_3 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the aanvrager is_tenminste21 of the svb leeftijds informatie is the aanvrager is_tenminste21 of the svb leeftijdsgrenzen if
     true is equal to true.
 
-rule svb_leeftijds_informatie_4 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_4 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the aanvrager heeft aow leeftijd of the svb leeftijds informatie is the aanvrager heeft aow leeftijd of the svb leeftijdsgrenzen if
     true is equal to true.
 
-rule svb_leeftijds_informatie_5 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_5 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the partner is_jonger dan18 of the svb leeftijds informatie is the partner is_jonger dan18 of the svb leeftijdsgrenzen if
     true is equal to true.
 
-rule svb_leeftijds_informatie_6 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_6 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the partner is181920 of the svb leeftijds informatie is the partner is181920 of the svb leeftijdsgrenzen if
     true is equal to true.
 
-rule svb_leeftijds_informatie_7 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_7 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the partner is_tenminste21 of the svb leeftijds informatie is the partner is_tenminste21 of the svb leeftijdsgrenzen if
     true is equal to true.
 
-rule svb_leeftijds_informatie_8 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_8 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the partner heeft aow leeftijd of the svb leeftijds informatie is the partner heeft aow leeftijd of the svb leeftijdsgrenzen if
     true is equal to true.
 
-rule svb_leeftijds_informatie_9 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_9 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the leeftijd aanvrager of the svb leeftijds informatie is the leeftijd aanvrager of the svb bereken leeftijden if
     true is equal to true.
 
-rule svb_leeftijds_informatie_10 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_10 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the leeftijd partner of the svb leeftijds informatie is the leeftijd partner of the svb bereken leeftijden if
     true is equal to true.
 
-rule svb_leeftijds_informatie_11 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_11 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the aow datum aanvrager of the svb leeftijds informatie is the aow datum aanvrager of the svb bereken leeftijden if
     true is equal to true.
 
-rule svb_leeftijds_informatie_12 with provenance the model at decision SVB Leeftijds Informatie rule 1:
+rule svb_leeftijds_informatie_12 with provenance the model at "decision SVB Leeftijds Informatie, rule 1":
 the aow datum partner of the svb leeftijds informatie is the aow datum partner of the svb bereken leeftijden if
     true is equal to true.
 
@@ -100,293 +100,221 @@ rule svb_leeftijdsgrenzen_1 with provenance the model at decision SVB Leeftijdsg
 the aanvrager is_jonger dan18 of the svb leeftijdsgrenzen is a truth value if
     the leeftijd partner of the svb bereken leeftijden is a number
     and the aow datum partner of the svb bereken leeftijden is a text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number N
-    and N < 18
+    and the leeftijd aanvrager of the svb bereken leeftijden < 18
     and the truth value is equal to true
-    otherwise the leeftijd partner of the svb bereken leeftijden is a third number
+    otherwise the leeftijd partner of the svb bereken leeftijden is a second number
     and the aow datum partner of the svb bereken leeftijden is a second text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number M
-    and M >= 18
+    and the leeftijd aanvrager of the svb bereken leeftijden >= 18
     and the truth value is equal to false
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a fifth number
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a third number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a third text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number K
-    and K < 18
+    and the leeftijd aanvrager of the svb bereken leeftijden < 18
     and the truth value is equal to true
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a number P
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a fourth number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a fourth text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number Q
-    and Q >= 18
+    and the leeftijd aanvrager of the svb bereken leeftijden >= 18
     and the truth value is equal to false.
 
 rule svb_leeftijdsgrenzen_2 with provenance the model at decision SVB Leeftijdsgrenzen:
 the aanvrager is181920 of the svb leeftijdsgrenzen is a truth value if
     the leeftijd partner of the svb bereken leeftijden is a number
     and the aow datum partner of the svb bereken leeftijden is a text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number N
-    and 18 <= N
-    and N < 21
+    and 18 <= the leeftijd aanvrager of the svb bereken leeftijden
+    and the leeftijd aanvrager of the svb bereken leeftijden < 21
     and the truth value is equal to true
-    otherwise the leeftijd partner of the svb bereken leeftijden is a third number
+    otherwise the leeftijd partner of the svb bereken leeftijden is a second number
     and the aow datum partner of the svb bereken leeftijden is a second text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number M
-    and 18 > M
+    and 18 > the leeftijd aanvrager of the svb bereken leeftijden
     and the truth value is equal to false
-    otherwise the leeftijd partner of the svb bereken leeftijden is a fifth number
+    otherwise the leeftijd partner of the svb bereken leeftijden is a third number
     and the aow datum partner of the svb bereken leeftijden is a third text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number K
-    and K >= 21
+    and the leeftijd aanvrager of the svb bereken leeftijden >= 21
     and the truth value is equal to false
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a number P
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a fourth number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a fourth text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number Q
-    and 18 <= Q
-    and Q < 21
+    and 18 <= the leeftijd aanvrager of the svb bereken leeftijden
+    and the leeftijd aanvrager of the svb bereken leeftijden < 21
     and the truth value is equal to true
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a number R
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a fifth number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a fifth text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number S
-    and 18 > S
+    and 18 > the leeftijd aanvrager of the svb bereken leeftijden
     and the truth value is equal to false
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a number T
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a sixth number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a sixth text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number U
-    and U >= 21
+    and the leeftijd aanvrager of the svb bereken leeftijden >= 21
     and the truth value is equal to false.
 
 rule svb_leeftijdsgrenzen_3 with provenance the model at decision SVB Leeftijdsgrenzen:
 the aanvrager is_tenminste21 of the svb leeftijdsgrenzen is a truth value if
     the leeftijd partner of the svb bereken leeftijden is a number
     and the aow datum partner of the svb bereken leeftijden is a text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number N
-    and N >= 21
+    and the leeftijd aanvrager of the svb bereken leeftijden >= 21
     and the truth value is equal to true
-    otherwise the leeftijd partner of the svb bereken leeftijden is a third number
+    otherwise the leeftijd partner of the svb bereken leeftijden is a second number
     and the aow datum partner of the svb bereken leeftijden is a second text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number M
-    and M < 21
+    and the leeftijd aanvrager of the svb bereken leeftijden < 21
     and the truth value is equal to false
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a fifth number
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a third number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a third text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number K
-    and K >= 21
+    and the leeftijd aanvrager of the svb bereken leeftijden >= 21
     and the truth value is equal to true
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a number P
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a fourth number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a fourth text
-    and the leeftijd aanvrager of the svb bereken leeftijden is a number Q
-    and Q < 21
+    and the leeftijd aanvrager of the svb bereken leeftijden < 21
     and the truth value is equal to false.
 
 rule svb_leeftijdsgrenzen_4 with provenance the model at decision SVB Leeftijdsgrenzen:
 the aanvrager heeft aow leeftijd of the svb leeftijdsgrenzen is a truth value if
     the leeftijd partner of the svb bereken leeftijden is a number
     and the aow datum partner of the svb bereken leeftijden is a text
-    and the dag van aanvraag is a value
-    and the date written as the value is a date D
-    and the aow datum aanvrager of the svb bereken leeftijden is a second text
-    and the date written as the second text is a date N
-    and D >= N
+    and the date written as the dag van aanvraag >= the date written as the aow datum aanvrager of the svb bereken leeftijden
     and the truth value is equal to true
     otherwise the leeftijd partner of the svb bereken leeftijden is a second number
-    and the aow datum partner of the svb bereken leeftijden is a third text
-    and the dag van aanvraag is a second value
-    and the date written as the second value is a date M
-    and the aow datum aanvrager of the svb bereken leeftijden is a fourth text
-    and the date written as the fourth text is a date K
-    and M < K
+    and the aow datum partner of the svb bereken leeftijden is a second text
+    and the date written as the dag van aanvraag < the date written as the aow datum aanvrager of the svb bereken leeftijden
     and the truth value is equal to false
     otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a third number
-    and it is not the case that the aow datum partner of the svb bereken leeftijden is a fifth text
-    and the dag van aanvraag is a third value
-    and the date written as the third value is a date P
-    and the aow datum aanvrager of the svb bereken leeftijden is a sixth text
-    and the date written as the sixth text is a date Q
-    and P >= Q
+    and it is not the case that the aow datum partner of the svb bereken leeftijden is a third text
+    and the date written as the dag van aanvraag >= the date written as the aow datum aanvrager of the svb bereken leeftijden
     and the truth value is equal to true
     otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a fourth number
-    and it is not the case that the aow datum partner of the svb bereken leeftijden is a text T
-    and the dag van aanvraag is a fourth value
-    and the date written as the fourth value is a date R
-    and the aow datum aanvrager of the svb bereken leeftijden is a text S
-    and the date written as S is a date U
-    and R < U
+    and it is not the case that the aow datum partner of the svb bereken leeftijden is a fourth text
+    and the date written as the dag van aanvraag < the date written as the aow datum aanvrager of the svb bereken leeftijden
     and the truth value is equal to false.
 
 rule svb_leeftijdsgrenzen_5 with provenance the model at decision SVB Leeftijdsgrenzen:
 the partner is_jonger dan18 of the svb leeftijdsgrenzen is a truth value if
-    the leeftijd partner of the svb bereken leeftijden is a number N
-    and the aow datum partner of the svb bereken leeftijden is a text
-    and N < 18
+    the aow datum partner of the svb bereken leeftijden is a text
+    and the leeftijd partner of the svb bereken leeftijden < 18
     and the truth value is equal to true
-    otherwise the leeftijd partner of the svb bereken leeftijden is a number M
-    and the aow datum partner of the svb bereken leeftijden is a second text
-    and M >= 18
+    otherwise the aow datum partner of the svb bereken leeftijden is a second text
+    and the leeftijd partner of the svb bereken leeftijden >= 18
     and the truth value is equal to false
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a third number
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a third text
     and the truth value is equal to false.
 
 rule svb_leeftijdsgrenzen_6 with provenance the model at decision SVB Leeftijdsgrenzen:
 the partner is181920 of the svb leeftijdsgrenzen is a truth value if
-    the leeftijd partner of the svb bereken leeftijden is a number N
-    and the aow datum partner of the svb bereken leeftijden is a text
-    and 18 <= N
-    and N < 21
+    the aow datum partner of the svb bereken leeftijden is a text
+    and 18 <= the leeftijd partner of the svb bereken leeftijden
+    and the leeftijd partner of the svb bereken leeftijden < 21
     and the truth value is equal to true
-    otherwise the leeftijd partner of the svb bereken leeftijden is a number M
-    and the aow datum partner of the svb bereken leeftijden is a second text
-    and 18 > M
+    otherwise the aow datum partner of the svb bereken leeftijden is a second text
+    and 18 > the leeftijd partner of the svb bereken leeftijden
     and the truth value is equal to false
-    otherwise the leeftijd partner of the svb bereken leeftijden is a number K
-    and the aow datum partner of the svb bereken leeftijden is a third text
-    and K >= 21
+    otherwise the aow datum partner of the svb bereken leeftijden is a third text
+    and the leeftijd partner of the svb bereken leeftijden >= 21
     and the truth value is equal to false
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a fourth number
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a fourth text
     and the truth value is equal to false.
 
 rule svb_leeftijdsgrenzen_7 with provenance the model at decision SVB Leeftijdsgrenzen:
 the partner is_tenminste21 of the svb leeftijdsgrenzen is a truth value if
-    the leeftijd partner of the svb bereken leeftijden is a number N
-    and the aow datum partner of the svb bereken leeftijden is a text
-    and N >= 21
+    the aow datum partner of the svb bereken leeftijden is a text
+    and the leeftijd partner of the svb bereken leeftijden >= 21
     and the truth value is equal to true
-    otherwise the leeftijd partner of the svb bereken leeftijden is a number M
-    and the aow datum partner of the svb bereken leeftijden is a second text
-    and M < 21
+    otherwise the aow datum partner of the svb bereken leeftijden is a second text
+    and the leeftijd partner of the svb bereken leeftijden < 21
     and the truth value is equal to false
-    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a third number
+    otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a number
     and it is not the case that the aow datum partner of the svb bereken leeftijden is a third text
     and the truth value is equal to false.
 
 rule svb_leeftijdsgrenzen_8 with provenance the model at decision SVB Leeftijdsgrenzen:
 the partner heeft aow leeftijd of the svb leeftijdsgrenzen is a truth value if
     the leeftijd partner of the svb bereken leeftijden is a number
-    and the aow datum partner of the svb bereken leeftijden is a text
-    and the dag van aanvraag is a value
-    and the date written as the value is a date D
-    and the date written as the text is a date N
-    and D >= N
+    and the date written as the dag van aanvraag >= the date written as the aow datum partner of the svb bereken leeftijden
     and the truth value is equal to true
     otherwise the leeftijd partner of the svb bereken leeftijden is a second number
-    and the aow datum partner of the svb bereken leeftijden is a second text
-    and the dag van aanvraag is a second value
-    and the date written as the second value is a date M
-    and the date written as the second text is a date K
-    and M < K
+    and the date written as the dag van aanvraag < the date written as the aow datum partner of the svb bereken leeftijden
     and the truth value is equal to false
     otherwise it is not the case that the leeftijd partner of the svb bereken leeftijden is a third number
-    and it is not the case that the aow datum partner of the svb bereken leeftijden is a third text
+    and it is not the case that the aow datum partner of the svb bereken leeftijden is a text
     and the truth value is equal to false.
 
-rule svb_bereken_leeftijden_1 with provenance the model at decision SVB Bereken Leeftijden rule 1:
-the leeftijd aanvrager of the svb bereken leeftijden is a number if
-    the geboortedatum partner is a value
-    and the date written as the geboortedatum aanvrager is a date
-    and the date written as the dag van aanvraag is a second date
-    and the number of whole years from the date to the second date is the number.
+rule svb_bereken_leeftijden_1 with provenance the model at "decision SVB Bereken Leeftijden, rule 1":
+the leeftijd aanvrager of the svb bereken leeftijden is the number of whole years from the date written as the geboortedatum aanvrager to the date written as the dag van aanvraag if
+    the geboortedatum partner is a value.
 
-rule svb_bereken_leeftijden_2 with provenance the model at decision SVB Bereken Leeftijden rule 1:
+rule svb_bereken_leeftijden_2 with provenance the model at "decision SVB Bereken Leeftijden, rule 1":
 the aow datum aanvrager of the svb bereken leeftijden is a text if
     the geboortedatum partner is a value
-    and the date written as the geboortedatum aanvrager is a date
-    and the text is the svb aow leeftijd calendar months after the date.
+    and the text is the svb aow leeftijd calendar months after the date written as the geboortedatum aanvrager.
 
-rule svb_bereken_leeftijden_3 with provenance the model at decision SVB Bereken Leeftijden rule 1:
-the leeftijd partner of the svb bereken leeftijden is a number if
-    the date written as the geboortedatum partner is a date
-    and the date written as the dag van aanvraag is a second date
-    and the number of whole years from the date to the second date is the number.
+rule svb_bereken_leeftijden_3 with provenance the model at "decision SVB Bereken Leeftijden, rule 1":
+the leeftijd partner of the svb bereken leeftijden is the number of whole years from the date written as the geboortedatum partner to the date written as the dag van aanvraag.
 
-rule svb_bereken_leeftijden_4 with provenance the model at decision SVB Bereken Leeftijden rule 1:
+rule svb_bereken_leeftijden_4 with provenance the model at "decision SVB Bereken Leeftijden, rule 1":
 the aow datum partner of the svb bereken leeftijden is a text if
-    the date written as the geboortedatum partner is a date
-    and the text is the svb aow leeftijd calendar months after the date.
+    the text is the svb aow leeftijd calendar months after the date written as the geboortedatum partner.
 
-rule svb_bereken_leeftijden_5 with provenance the model at decision SVB Bereken Leeftijden rule 2:
-the leeftijd aanvrager of the svb bereken leeftijden is a number if
-    it is not the case that the geboortedatum partner is a value
-    and the geboortedatum aanvrager is a second value
-    and the date written as the second value is a date
-    and the dag van aanvraag is a third value
-    and the date written as the third value is a second date
-    and the number of whole years from the date to the second date is the number.
+rule svb_bereken_leeftijden_5 with provenance the model at "decision SVB Bereken Leeftijden, rule 2":
+the leeftijd aanvrager of the svb bereken leeftijden is the number of whole years from the date written as the geboortedatum aanvrager to the date written as the dag van aanvraag if
+    it is not the case that the geboortedatum partner is a value.
 
-rule svb_bereken_leeftijden_6 with provenance the model at decision SVB Bereken Leeftijden rule 2:
+rule svb_bereken_leeftijden_6 with provenance the model at "decision SVB Bereken Leeftijden, rule 2":
 the aow datum aanvrager of the svb bereken leeftijden is a text if
     it is not the case that the geboortedatum partner is a value
-    and the geboortedatum aanvrager is a second value
-    and the date written as the second value is a date
-    and the svb aow leeftijd is a number
-    and the text is the number calendar months after the date.
+    and the text is the svb aow leeftijd calendar months after the date written as the geboortedatum aanvrager.
 
-rule svb_aow_leeftijd_1 with provenance the model at decision SVB AOW leeftijd rule 1:
+rule svb_aow_leeftijd_1 with provenance the model at "decision SVB AOW leeftijd, rule 1":
 the svb aow leeftijd is 796 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2020.
 
-rule svb_aow_leeftijd_2 with provenance the model at decision SVB AOW leeftijd rule 2:
+rule svb_aow_leeftijd_2 with provenance the model at "decision SVB AOW leeftijd, rule 2":
 the svb aow leeftijd is 799 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2021.
 
-rule svb_aow_leeftijd_3 with provenance the model at decision SVB AOW leeftijd rule 3:
+rule svb_aow_leeftijd_3 with provenance the model at "decision SVB AOW leeftijd, rule 3":
 the svb aow leeftijd is 799 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2022.
 
-rule svb_aow_leeftijd_4 with provenance the model at decision SVB AOW leeftijd rule 4:
+rule svb_aow_leeftijd_4 with provenance the model at "decision SVB AOW leeftijd, rule 4":
 the svb aow leeftijd is 802 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2023.
 
-rule svb_aow_leeftijd_5 with provenance the model at decision SVB AOW leeftijd rule 5:
+rule svb_aow_leeftijd_5 with provenance the model at "decision SVB AOW leeftijd, rule 5":
 the svb aow leeftijd is 804 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2024.
 
-rule svb_aow_leeftijd_6 with provenance the model at decision SVB AOW leeftijd rule 6:
+rule svb_aow_leeftijd_6 with provenance the model at "decision SVB AOW leeftijd, rule 6":
 the svb aow leeftijd is 804 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2025.
 
-rule svb_aow_leeftijd_7 with provenance the model at decision SVB AOW leeftijd rule 7:
+rule svb_aow_leeftijd_7 with provenance the model at "decision SVB AOW leeftijd, rule 7":
 the svb aow leeftijd is 804 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2026.
 
-rule svb_aow_leeftijd_8 with provenance the model at decision SVB AOW leeftijd rule 8:
+rule svb_aow_leeftijd_8 with provenance the model at "decision SVB AOW leeftijd, rule 8":
 the svb aow leeftijd is 807 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2027.
 
-rule svb_aow_leeftijd_9 with provenance the model at decision SVB AOW leeftijd rule 9:
+rule svb_aow_leeftijd_9 with provenance the model at "decision SVB AOW leeftijd, rule 9":
 the svb aow leeftijd is 807 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2028.
 
-rule svb_aow_leeftijd_10 with provenance the model at decision SVB AOW leeftijd rule 10:
+rule svb_aow_leeftijd_10 with provenance the model at "decision SVB AOW leeftijd, rule 10":
 the svb aow leeftijd is 807 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2029.
 
-rule svb_aow_leeftijd_11 with provenance the model at decision SVB AOW leeftijd rule 11:
+rule svb_aow_leeftijd_11 with provenance the model at "decision SVB AOW leeftijd, rule 11":
 the svb aow leeftijd is 807 if
-    the date written as the dag van aanvraag is a date
-    and the year of the date is a number
+    the year of the date written as the dag van aanvraag is a number
     and the number is equal to 2030.
 
-scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g001 row 1 of SVB Leeftijdsgrenzen:
+scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g001 (row 1 of SVB Leeftijdsgrenzen)":
     q_d_aow_datum_aanvrager_of_the_svb_leeftijds_informatie expects answers [].
     q_d_aow_datum_partner_of_the_svb_leeftijds_informatie expects answers [].
     q_d_aanvrager_heeft_aow_leeftijd_of_the_svb_leeftijds_informatie expects answers [].
@@ -400,7 +328,7 @@ scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_partner_is_jonger_dan18_of_the_svb_leeftijds_informatie expects answers ["the partner is_jonger dan18 of the svb leeftijds informatie is false"].
     q_d_partner_is_tenminste21_of_the_svb_leeftijds_informatie expects answers ["the partner is_tenminste21 of the svb leeftijds informatie is false"].
 
-scenario g002 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g002 row 2 of SVB Leeftijdsgrenzen:
+scenario g002 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g002 (row 2 of SVB Leeftijdsgrenzen)":
     q_d_aow_datum_aanvrager_of_the_svb_leeftijds_informatie expects answers [].
     q_d_aow_datum_partner_of_the_svb_leeftijds_informatie expects answers [].
     q_d_aanvrager_heeft_aow_leeftijd_of_the_svb_leeftijds_informatie expects answers [].
@@ -414,7 +342,7 @@ scenario g002 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_partner_is_jonger_dan18_of_the_svb_leeftijds_informatie expects answers ["the partner is_jonger dan18 of the svb leeftijds informatie is false"].
     q_d_partner_is_tenminste21_of_the_svb_leeftijds_informatie expects answers ["the partner is_tenminste21 of the svb leeftijds informatie is false"].
 
-scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g003 row 1 of SVB Bereken Leeftijden:
+scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g003 (row 1 of SVB Bereken Leeftijden)":
     q_d_aow_datum_aanvrager_of_the_svb_leeftijds_informatie expects answers [].
     q_d_aow_datum_partner_of_the_svb_leeftijds_informatie expects answers [].
     q_d_aanvrager_heeft_aow_leeftijd_of_the_svb_leeftijds_informatie expects answers [].
@@ -428,7 +356,7 @@ scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_partner_is_jonger_dan18_of_the_svb_leeftijds_informatie expects answers ["the partner is_jonger dan18 of the svb leeftijds informatie is false"].
     q_d_partner_is_tenminste21_of_the_svb_leeftijds_informatie expects answers ["the partner is_tenminste21 of the svb leeftijds informatie is false"].
 
-scenario g004 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g004 row 2 of SVB Bereken Leeftijden:
+scenario g004 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g004 (row 2 of SVB Bereken Leeftijden)":
     q_d_aow_datum_aanvrager_of_the_svb_leeftijds_informatie expects answers [].
     q_d_aow_datum_partner_of_the_svb_leeftijds_informatie expects answers [].
     q_d_aanvrager_heeft_aow_leeftijd_of_the_svb_leeftijds_informatie expects answers [].

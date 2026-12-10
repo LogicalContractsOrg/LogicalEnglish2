@@ -80,7 +80,7 @@ test(tables_and_three_values, [setup(tmp_dir(Dir)), cleanup(delete_directory_and
     assertion(Fid = fidelity(7, 0, 0, _)),
     atomic_list_concat([Dir, '/m.le'], LE), read_file_to_string(LE, Text, []),
     %  the table is an LE table, its `-` read through `… or null`
-    assertion(sub_string(Text, _, _, _, "the table discount is, with first match:")),
+    assertion(sub_string(Text, _, _, _, "the table discount is, with first match, with provenance the model at decision Discount:")),
     assertion(sub_string(Text, _, _, _, "the member or null")),
     %  FEEL's and over a null: true, false, or no answer
     assertion(sub_string(Text, _, _, _, "the adult member is false if")).

@@ -5750,10 +5750,23 @@ parse_node(Tokens, Children, Templates, VMIn, VMOut, Logic) :-
             % that open with "and"/"or" continue the conjunction after it, as
             % they do after any literal ("then it is not the case that A
             % \n    and B", a causal law's effects).
-            parse_literal(GoalTokens, Templates, VMIn, VM1, GoalLit, NafInstance),
+            parse_literal(GoalTokens, Templates, VMIn, VM10, GoalLit, NafInstance),
             tokens_range(GoalTokens, GStart, GEnd),
             maybe_record_synonym_use(Templates, GoalLit, NafInstance, GStart, GEnd),
-            Logic0 = not(le_at(GoalLit, GStart, GEnd)),
+            %  The goals the literal adds (a function's or a constant's, which
+            %  bind the values it reads) belong INSIDE the negation: placed
+            %  before the rule's body, they made the rule fail where a value
+            %  is missing, which the negation must take as "not so"
+            %  (MigrationsRenewalPlan §8, found on a DMN twin: `it is not the
+            %  case that the plafond - the reeds > 0`).
+            collect_literal_extra_goals(VM10, VMIn, NafExtra),
+            length(NafExtra, NNaf),
+            remove_leading_extra_goals(VM10, NNaf, VM1),
+            partition(is_global_extra_goal(Templates), NafExtra, NafGlobals0, NafOthers),
+            inputs_first(NafGlobals0, NafGlobals),
+            append([NafGlobals, [le_at(GoalLit, GStart, GEnd)], NafOthers], NafGoals),
+            list_to_conj(NafGoals, NafBody),
+            Logic0 = not(NafBody),
             tokens_range(Tokens, Start, End),
             fold_nodes(le_at(Logic0, Start, End), Children, Templates, VM1, VMOut, Logic)
         ; is_not_the_case(Tokens) ->

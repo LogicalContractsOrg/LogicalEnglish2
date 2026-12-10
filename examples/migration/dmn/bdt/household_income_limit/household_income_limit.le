@@ -25,16 +25,12 @@ the household income limit is true if
     it is not the case that
         it is not the case that the household income is a number
         or it is not the case that the income limit of the parameters is a second number
-    and the household income is a number N
-    and the income limit of the parameters is a number M
-    and N <= M.
+    and the household income <= the income limit of the parameters.
 
 rule household_income_limit_2 with provenance the model at decision Household income limit:
 the household income limit is false if
     it is not the case that
         it is not the case that the household income is a number
         or it is not the case that the income limit of the parameters is a second number
-    and the household income is a number N
-    and the income limit of the parameters is a number M
-    and N > M.
+    and the household income > the income limit of the parameters.
 

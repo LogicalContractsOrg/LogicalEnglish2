@@ -40,9 +40,17 @@ the templates are:
     *an activity* is an issue.
     *an activity* fails the check *a code*.
     the term premium rate for issue age *a issue age* and gender *a gender* and tobacco *a tobacco* is *a rate* under table term_premium.
+    the modal factor for *a value* is *a number* under table modal_factor.
 
 the table term_premium is loaded from term_premium.csv, with unique match:
     issue age | gender | tobacco | rate
+
+the table modal_factor is, with first match, with provenance "Issue/Transaction.xml" at MathVariable ModalFactorMV:
+    billing mode | modal factor
+    "12"         | 0.0875
+    "04"         | 0.26
+    "02"         | 0.51
+    any          | 1
 
 the knowledge base termlife_issue includes:
 
@@ -74,14 +82,7 @@ the annual premium of an activity is an amount N if
 rule modal_factor with provenance "Issue/Transaction.xml" at MathVariable ModalFactorMV:
 the modal factor of an activity is a number N if
     the billing mode of the activity is a value
-    and the value is equal to "12"
-    and N = 0.0875
-    otherwise the billing mode of the activity is a second value
-    and the second value is equal to "04"
-    and N = 0.26
-    otherwise the billing mode of the activity is a third value
-    and the third value is equal to "02"
-    and N = 0.51
+    and the modal factor for the value is N under table modal_factor
     otherwise the activity is an issue
     and N = 1.
 

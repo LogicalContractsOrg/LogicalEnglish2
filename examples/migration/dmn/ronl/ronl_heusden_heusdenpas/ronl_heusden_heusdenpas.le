@@ -38,7 +38,7 @@ the functions are:
 the templates are:
     the ronl heusdenpas automatisch for *a truth value* and *a second truth value* and *a third truth value* and *a fourth truth value* is *a fifth truth value* under table ronl_heusdenpas_automatisch.
 
-the table ronl_heusdenpas_automatisch is, with first match:
+the table ronl_heusdenpas_automatisch is, with first match, with provenance the model at decision RONL Heusdenpas Automatisch:
     aanvrager uitkering baanbrekers | aanvrager voedselbankpas den bosch | aanvrager kwijtschelding gemeentelijke belastingen | aanvrager schuldhulptraject kredietbank nederland | automatische toekenning heusdenpas
     true                            | any                                | any                                                | any                                               | true
     any                             | true                               | any                                                | any                                               | true
@@ -50,9 +50,11 @@ the knowledge base ronl_heusden_heusdenpas includes:
 
 the text of the_model is at "sources/RONL_Heusden_Heusdenpas.dmn".
 
-the aanmerking heusden pas of the ronl heusdenpas eindresultaat is the ronl heusdenpas hoofd aanvraag, as stated in the model at decision RONL Heusdenpas Eindresultaat rule 1.
+rule ronl_heusdenpas_eindresultaat_1 with provenance the model at "decision RONL Heusdenpas Eindresultaat, rule 1":
+the aanmerking heusden pas of the ronl heusdenpas eindresultaat is the ronl heusdenpas hoofd aanvraag.
 
-the aanmerking kind pakket of the ronl heusdenpas eindresultaat is the ronl heusdenpas kindpakket, as stated in the model at decision RONL Heusdenpas Eindresultaat rule 1.
+rule ronl_heusdenpas_eindresultaat_2 with provenance the model at "decision RONL Heusdenpas Eindresultaat, rule 1":
+the aanmerking kind pakket of the ronl heusdenpas eindresultaat is the ronl heusdenpas kindpakket.
 
 rule ronl_heusdenpas_hoofd_aanvraag_1 with provenance the model at decision RONL Heusdenpas Hoofd Aanvraag:
 the ronl heusdenpas hoofd aanvraag is a truth value if
@@ -63,30 +65,22 @@ the ronl heusdenpas hoofd aanvraag is a truth value if
     and the truth value is equal to true
     otherwise the ronl heusdenpas knockoffs is false
     and the ronl heusdenpas automatisch is false
-    and the maandelijks bruto inkomen aanvrager is a value V
-    and the bijstands norm is a value N
-    and V <= 1.1 * N
+    and the maandelijks bruto inkomen aanvrager <= 1.1 * the bijstands norm
     and true is equal to true
     and the truth value is equal to true
     otherwise the ronl heusdenpas knockoffs is false
     and the ronl heusdenpas automatisch is false
-    and the maandelijks bruto inkomen aanvrager is a value M
-    and the bijstands norm is a value K
-    and M > 1.1 * K
+    and the maandelijks bruto inkomen aanvrager > 1.1 * the bijstands norm
     and false is equal to true
     and the truth value is equal to true
     otherwise the ronl heusdenpas knockoffs is false
     and the ronl heusdenpas automatisch is false
-    and the maandelijks bruto inkomen aanvrager is a value P
-    and the bijstands norm is a value Q
-    and P <= 1.1 * Q
+    and the maandelijks bruto inkomen aanvrager <= 1.1 * the bijstands norm
     and true is equal to false
     and the truth value is equal to false
     otherwise the ronl heusdenpas knockoffs is false
     and the ronl heusdenpas automatisch is false
-    and the maandelijks bruto inkomen aanvrager is a value R
-    and the bijstands norm is a value S
-    and R > 1.1 * S
+    and the maandelijks bruto inkomen aanvrager > 1.1 * the bijstands norm
     and false is equal to false
     and the truth value is equal to false.
 
@@ -96,50 +90,46 @@ the ronl heusdenpas kindpakket is a truth value if
     and the truth value is equal to false
     otherwise the aanvrager heeft kind4 tm17 is false
     and the truth value is equal to false
-    otherwise the maandelijks bruto inkomen aanvrager is a value V
-    and the bijstands norm is a value N
-    and V <= 1.2 * N
+    otherwise the maandelijks bruto inkomen aanvrager <= 1.2 * the bijstands norm
     and true is equal to false
     and the truth value is equal to false
-    otherwise the maandelijks bruto inkomen aanvrager is a value M
-    and the bijstands norm is a value K
-    and M > 1.2 * K
+    otherwise the maandelijks bruto inkomen aanvrager > 1.2 * the bijstands norm
     and false is equal to false
     and the truth value is equal to false
     otherwise the aanvrager inwoner heusden is true
     and the aanvrager heeft kind4 tm17 is true
-    and the maandelijks bruto inkomen aanvrager is a value P
-    and the bijstands norm is a value Q
-    and P <= 1.2 * Q
+    and the maandelijks bruto inkomen aanvrager <= 1.2 * the bijstands norm
     and true is equal to true
     and the truth value is equal to true
     otherwise the aanvrager inwoner heusden is true
     and the aanvrager heeft kind4 tm17 is true
-    and the maandelijks bruto inkomen aanvrager is a value R
-    and the bijstands norm is a value S
-    and R > 1.2 * S
+    and the maandelijks bruto inkomen aanvrager > 1.2 * the bijstands norm
     and false is equal to true
     and the truth value is equal to true.
 
-the aanvrager uitkering baanbrekers or null is the aanvrager uitkering baanbrekers, as stated in the model at decision RONL Heusdenpas Automatisch.
+rule ronl_heusdenpas_automatisch_1 with provenance the model at decision RONL Heusdenpas Automatisch:
+the aanvrager uitkering baanbrekers or null is the aanvrager uitkering baanbrekers.
 
 rule ronl_heusdenpas_automatisch_2 with provenance the model at decision RONL Heusdenpas Automatisch:
 the aanvrager uitkering baanbrekers or null is null if
     it is not the case that the aanvrager uitkering baanbrekers is a value.
 
-the aanvrager voedselbankpas den bosch or null is the aanvrager voedselbankpas den bosch, as stated in the model at decision RONL Heusdenpas Automatisch.
+rule ronl_heusdenpas_automatisch_3 with provenance the model at decision RONL Heusdenpas Automatisch:
+the aanvrager voedselbankpas den bosch or null is the aanvrager voedselbankpas den bosch.
 
 rule ronl_heusdenpas_automatisch_4 with provenance the model at decision RONL Heusdenpas Automatisch:
 the aanvrager voedselbankpas den bosch or null is null if
     it is not the case that the aanvrager voedselbankpas den bosch is a value.
 
-the aanvrager kwijtschelding gemeentelijke belastingen or null is the aanvrager kwijtschelding gemeentelijke belastingen, as stated in the model at decision RONL Heusdenpas Automatisch.
+rule ronl_heusdenpas_automatisch_5 with provenance the model at decision RONL Heusdenpas Automatisch:
+the aanvrager kwijtschelding gemeentelijke belastingen or null is the aanvrager kwijtschelding gemeentelijke belastingen.
 
 rule ronl_heusdenpas_automatisch_6 with provenance the model at decision RONL Heusdenpas Automatisch:
 the aanvrager kwijtschelding gemeentelijke belastingen or null is null if
     it is not the case that the aanvrager kwijtschelding gemeentelijke belastingen is a value.
 
-the aanvrager schuldhulptraject kredietbank nederland or null is the aanvrager schuldhulptraject kredietbank nederland, as stated in the model at decision RONL Heusdenpas Automatisch.
+rule ronl_heusdenpas_automatisch_7 with provenance the model at decision RONL Heusdenpas Automatisch:
+the aanvrager schuldhulptraject kredietbank nederland or null is the aanvrager schuldhulptraject kredietbank nederland.
 
 rule ronl_heusdenpas_automatisch_8 with provenance the model at decision RONL Heusdenpas Automatisch:
 the aanvrager schuldhulptraject kredietbank nederland or null is null if
@@ -198,7 +188,7 @@ the ronl heusdenpas knockoffs is a truth value if
     and false is equal to false
     and the truth value is equal to false.
 
-scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g001 row 1 of RONL Heusdenpas Kindpakket:
+scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g001 (row 1 of RONL Heusdenpas Kindpakket)":
     the aanvrager aanmerking studie financiering is false.
     the aanvrager dit kalenderjaar al aangevraagd is false.
     the aanvrager heeft kind4 tm17 is false.
@@ -210,13 +200,13 @@ scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking kind pakket of the ronl heusdenpas eindresultaat is false"].
 
-scenario g002 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g002 row 2 of RONL Heusdenpas Kindpakket:
+scenario g002 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g002 (row 2 of RONL Heusdenpas Kindpakket)":
     the aanvrager heeft kind4 tm17 is false.
     the aanvrager inwoner heusden is false.
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking kind pakket of the ronl heusdenpas eindresultaat is false"].
 
-scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g003 row 3 of RONL Heusdenpas Kindpakket:
+scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g003 (row 3 of RONL Heusdenpas Kindpakket)":
     the aanvrager aanmerking studie financiering is true.
     the aanvrager dit kalenderjaar al aangevraagd is true.
     the aanvrager heeft kind4 tm17 is false.
@@ -228,13 +218,13 @@ scenario g003 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking kind pakket of the ronl heusdenpas eindresultaat is false"].
 
-scenario g004 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g004 row 4 of RONL Heusdenpas Kindpakket:
+scenario g004 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g004 (row 4 of RONL Heusdenpas Kindpakket)":
     the aanvrager heeft kind4 tm17 is true.
     the aanvrager inwoner heusden is true.
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers [].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers [].
 
-scenario g005 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g005 row 1 of RONL Heusdenpas Automatisch:
+scenario g005 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g005 (row 1 of RONL Heusdenpas Automatisch)":
     the aanvrager aanmerking studie financiering is true.
     the aanvrager dit kalenderjaar al aangevraagd is false.
     the aanvrager heeft kind4 tm17 is true.
@@ -246,7 +236,7 @@ scenario g005 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking kind pakket of the ronl heusdenpas eindresultaat is false"].
 
-scenario g006 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g006 row 2 of RONL Heusdenpas Automatisch:
+scenario g006 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g006 (row 2 of RONL Heusdenpas Automatisch)":
     the aanvrager kwijtschelding gemeentelijke belastingen is false.
     the aanvrager schuldhulptraject kredietbank nederland is false.
     the aanvrager uitkering baanbrekers is false.
@@ -254,7 +244,7 @@ scenario g006 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers [].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers [].
 
-scenario g007 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g007 row 3 of RONL Heusdenpas Automatisch:
+scenario g007 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g007 (row 3 of RONL Heusdenpas Automatisch)":
     the aanvrager aanmerking studie financiering is true.
     the aanvrager dit kalenderjaar al aangevraagd is true.
     the aanvrager heeft kind4 tm17 is false.
@@ -266,7 +256,7 @@ scenario g007 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking kind pakket of the ronl heusdenpas eindresultaat is false"].
 
-scenario g008 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g008 row 4 of RONL Heusdenpas Automatisch:
+scenario g008 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g008 (row 4 of RONL Heusdenpas Automatisch)":
     the aanvrager kwijtschelding gemeentelijke belastingen is false.
     the aanvrager schuldhulptraject kredietbank nederland is true.
     the aanvrager uitkering baanbrekers is false.
@@ -274,7 +264,7 @@ scenario g008 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers [].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers [].
 
-scenario g009 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g009 row 5 of RONL Heusdenpas Automatisch:
+scenario g009 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g009 (row 5 of RONL Heusdenpas Automatisch)":
     the aanvrager aanmerking studie financiering is true.
     the aanvrager dit kalenderjaar al aangevraagd is true.
     the aanvrager heeft kind4 tm17 is true.
@@ -286,14 +276,14 @@ scenario g009 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers [].
 
-scenario g010 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g010 row 1 of RONL Heusdenpas Knockoffs:
+scenario g010 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g010 (row 1 of RONL Heusdenpas Knockoffs)":
     the aanvrager aanmerking studie financiering is false.
     the aanvrager dit kalenderjaar al aangevraagd is false.
     the aanvrager inwoner heusden is false.
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking kind pakket of the ronl heusdenpas eindresultaat is false"].
 
-scenario g011 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g011 row 2 of RONL Heusdenpas Knockoffs:
+scenario g011 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g011 (row 2 of RONL Heusdenpas Knockoffs)":
     the aanvrager aanmerking studie financiering is false.
     the aanvrager dit kalenderjaar al aangevraagd is true.
     the aanvrager heeft kind4 tm17 is false.
@@ -305,14 +295,14 @@ scenario g011 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking kind pakket of the ronl heusdenpas eindresultaat is false"].
 
-scenario g012 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g012 row 3 of RONL Heusdenpas Knockoffs:
+scenario g012 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g012 (row 3 of RONL Heusdenpas Knockoffs)":
     the aanvrager aanmerking studie financiering is true.
     the aanvrager dit kalenderjaar al aangevraagd is false.
     the aanvrager inwoner heusden is false.
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking kind pakket of the ronl heusdenpas eindresultaat is false"].
 
-scenario g013 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g013 row 4 of RONL Heusdenpas Knockoffs:
+scenario g013 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g013 (row 4 of RONL Heusdenpas Knockoffs)":
     the aanvrager aanmerking studie financiering is false.
     the aanvrager dit kalenderjaar al aangevraagd is false.
     the aanvrager heeft kind4 tm17 is false.
@@ -324,7 +314,7 @@ scenario g013 is, as stated in "the oracle, Camunda 7.23's DMN engine, on genera
     q_d_aanmerking_heusden_pas_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking heusden pas of the ronl heusdenpas eindresultaat is false"].
     q_d_aanmerking_kind_pakket_of_the_ronl_heusdenpas_eindresultaat expects answers ["the aanmerking kind pakket of the ronl heusdenpas eindresultaat is false"].
 
-scenario g014 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at test case g014 row 5 of RONL Heusdenpas Knockoffs:
+scenario g014 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g014 (row 5 of RONL Heusdenpas Knockoffs)":
     the aanvrager aanmerking studie financiering is false.
     the aanvrager dit kalenderjaar al aangevraagd is false.
     the aanvrager inwoner heusden is true.

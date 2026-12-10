@@ -755,13 +755,85 @@ materialize(Ctx, V, Alts, Else, q(F, Type)) :-
     (   Else == none -> Goals = AltGoals
     ;   value_assign(RC, Else, Out, EG), append(AltGoals, [EG], Goals)
     ),
-    cascade_body(Goals, Body),
     rule_label(File, V, K, Label),
-    emit(rule(Head, Body, [label(Label), provenance([as_stated_in(File)])])),
+    (   ladder_table(Goals, Out, Common, KeyGoal, Rows, ElseGoals)
+    ->  %  an `elsif` chain that tests one field against constants and gives
+        %  constants: a decision table, first match, and one rule that reads
+        %  the field and looks it up (wave B of MigrationsRenewalPlan §8;
+        %  review 2, S2)
+        atom_concat(F, '_by_key', TF),
+        quantity_words(Text, Text0Words, NounSlot),
+        format(atom(TText), 'the ~w for *a key* is ~w under table ~w', [Text0Words, NounSlot, Label]),
+        declare(TF, TText, []),
+        emit(table(Label, [policy(first), provenance([as_stated_in(File)])], [key, value], Rows)),
+        TG =.. [TF, KeyVar, Out],
+        KeyGoal = KG-KeyVar,
+        append(Common, [KG, TG], BodyL), conj([BodyL], Body0),
+        %  the `else` also where the field has no value (as the cascade gave)
+        (   ElseGoals == none -> Body = Body0
+        ;   conj([ElseGoals], EB), Body = otherwise([Body0, EB])
+        ),
+        emit(rule(Head, Body, [label(Label), provenance([as_stated_in(File)])])),
+        Mapping = 'if/elsif/else or case on one field, constants only: a decision table (first match) and the rule that reads it'
+    ;   cascade_body(Goals, Body),
+        emit(rule(Head, Body, [label(Label), provenance([as_stated_in(File)])])),
+        Mapping = 'if/elsif/else or case: a quantity defined by an otherwise cascade (first matching branch)'
+    ),
     format(atom(In), '~w (~w)', [Text, Label]),
-    ledger(File, 'branch merge', encoded,
-           'if/elsif/else or case: a quantity defined by an otherwise cascade (first matching branch)',
-           In, none).
+    ledger(File, 'branch merge', encoded, Mapping, In, none).
+
+%   The words of a quantity's template before "is", and its value's slot:
+%   "the medical payments claims multiplier for *a location* is *a number*"
+%   gives "medical payments claims multiplier" and "*a number*".
+quantity_words(Text, Words, Slot) :-
+    atomic_list_concat(Parts, ' is ', Text), Parts = [_, _|_],
+    last(Parts, Slot0), atom_string(Slot0, SlotS),
+    ( sub_string(SlotS, 0, 1, _, "*") -> Slot = Slot0 ; fail ),
+    Parts = [P1|_],
+    atomic_list_concat(Ws0, ' ', P1),
+    exclude([W]>>sub_atom(W, 0, 1, _, '*'), Ws0, Ws1),
+    ( Ws1 = [the|Ws2] -> true ; Ws2 = Ws1 ),
+    %  up to its first place's preposition ("for *a location*")
+    (   append(Ws3, [Prep|_], Ws2), memberchk(Prep, [for, of, on, at, in]) -> Ws = Ws3 ; Ws = Ws2 ),
+    Ws \== [],
+    atomic_list_concat(Ws, ' ', Words).
+
+%!  ladder_table(+Goals, +Out, -Common, -KeyGoal, -Rows) is semidet.
+%
+%   Goals are the alternatives of a cascade (the last may be the `else`).
+%   Each alternative is the same conditions (Common), then one goal of one
+%   field with a constant in its last place, then Out given a constant; the
+%   `else` gives Out a constant. At least three alternatives, keys distinct.
+%   KeyGoal is the field's goal with a fresh last place, paired with it.
+ladder_table(Goals, Out, Common, KG-KeyVar, Rows, ElseGoals) :-
+    maplist(flat_conj, Goals, Lists),
+    append(AltLists, [LastL], Lists),
+    (   ladder_alt(LastL, Out, _, _, _)
+    ->  Alts = Lists, ElseRow = [], ElseGoals = none
+    ;   append(_, [EAsg], LastL), constant_assign(EAsg, Out, EV),
+        ElseRow = [[any, EV]], Alts = AltLists, ElseGoals = LastL
+    ),
+    Alts = [A1|_], length(Alts, NA), NA >= 3,
+    ladder_alt(A1, Out, Common, FG1, _),
+    FG1 =.. [FF|FArgs1], append(FInit1, [_], FArgs1),
+    maplist(ladder_row(Out, Common, FF, FInit1), Alts, KeyRows),
+    findall(Kx, member([Kx, _], KeyRows), Ks), sort(Ks, KsS), length(KsS, NK), NK =:= NA,
+    append(KeyRows, ElseRow, Rows),
+    append(FInit1, [KeyVar], FArgs), KG =.. [FF|FArgs].
+
+ladder_row(Out, Common, FF, FInit, L, [Key, V]) :-
+    ladder_alt(L, Out, C, FG, V),
+    C == Common,
+    FG =.. [FF|FArgs], append(FI, [Key], FArgs), FI == FInit,
+    atomic(Key).
+
+ladder_alt(L, Out, Common, FG, V) :-
+    append(Common, [FG, Asg], L),
+    compound(FG), \+ functor(FG, is, 2), \+ functor(FG, =, 2),
+    constant_assign(Asg, Out, V).
+
+constant_assign(Out1 is V, Out, V) :- Out1 == Out, atomic(V), !.
+constant_assign(Out1 = V, Out, V) :- Out1 == Out, atomic(V), !.
 
 %   An otherwise cascade, with the goals every alternative computes the same
 %   way (the previous step's value, the fields they all read) computed once,

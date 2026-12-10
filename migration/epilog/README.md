@@ -335,4 +335,8 @@ These were found while building the translator; each is worked around here.
   consecutive facts of one relation on consecutive lines: the 73 game twins
   lost about 2,500 blank lines. The twins rebuilt; the rulesets' tests pass
   (21 of 21).
+- **10 December 2026** (MigrationsRenewalPlan §8, review 1 S1). The list
+  patterns of a ruleset (`X!Y`) are lib/lists' `followed by` sentences,
+  not residue (`test_epilog.pl`, `list_patterns_followed_by`): the Examples
+  page's `lists`, `sets` and `nlp` can have twins now (not yet built).
 

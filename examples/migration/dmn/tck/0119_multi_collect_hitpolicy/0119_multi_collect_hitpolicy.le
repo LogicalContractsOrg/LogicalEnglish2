@@ -22,7 +22,7 @@ the templates are:
     the approval status are listed.
     the approval status for *a number* and *a text* and *a truth value* is *a second text* with *a third text* under table approval_status.
 
-the table approval_status is, with all matches:
+the table approval_status is, with all matches, with provenance the model at decision Approval Status:
     age   | risk category     | is_affordable | approved declined | rate
     >= 18 | "Medium" or "Low" | true          | "Approved"        | "Basic"
     < 18  | any               | any           | "Declined"        | "Standard"
@@ -32,13 +32,15 @@ the knowledge base n0119_multi_collect_hitpolicy includes:
 
 the text of the_model is at "sources/0119-multi-collect-hitpolicy.dmn".
 
-the risk category or null is the risk category, as stated in the model at decision Approval Status.
+rule approval_status_1 with provenance the model at decision Approval Status:
+the risk category or null is the risk category.
 
 rule approval_status_2 with provenance the model at decision Approval Status:
 the risk category or null is null if
     it is not the case that the risk category is a text.
 
-the is_affordable or null is the is_affordable, as stated in the model at decision Approval Status.
+rule approval_status_3 with provenance the model at decision Approval Status:
+the is_affordable or null is the is_affordable.
 
 rule approval_status_4 with provenance the model at decision Approval Status:
 the is_affordable or null is null if

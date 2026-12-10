@@ -20,7 +20,7 @@ the functions are:
 the templates are:
     the approval status for *a number* and *a text* and *a truth value* is *a value* under table approval_status.
 
-the table approval_status is, with unique match:
+the table approval_status is, with unique match, with provenance the model at decision Approval Status:
     age   | risk category     | is_affordable | value
     >= 18 | "Medium" or "Low" | true          | "Approved"
     < 18  | "Medium" or "Low" | true          | "Declined"
@@ -31,7 +31,8 @@ the knowledge base n0004_simpletable_u includes:
 
 the text of the_model is at "sources/0004-simpletable-U.dmn".
 
-the risk category or null is the risk category, as stated in the model at decision Approval Status.
+rule approval_status_1 with provenance the model at decision Approval Status:
+the risk category or null is the risk category.
 
 rule approval_status_2 with provenance the model at decision Approval Status:
 the risk category or null is null if

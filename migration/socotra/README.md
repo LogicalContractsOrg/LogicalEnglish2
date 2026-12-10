@@ -287,4 +287,11 @@ written in Socotra's format, under Apache-2.0 with a disclaimer.
   no other field of the scope has that title and it holds no word that LE
   reserves (`register_title/3`, `field_words/3`). The 17 private twins
   rebuilt: 992 of 992.
+- **9 December 2026, later** (wave B). An `if/elsif/else` (or a `case`) that
+  tests one field against constants and gives constants, three branches or
+  more, is a decision table (first match) and one rule that reads the field
+  and looks the value up (`ladder_table/6`); the `else` stays an `otherwise`
+  of that rule, for a field with no value. About 15 ladders of the private
+  twins became tables (`the medical payments claims multiplier for the
+  claims past five years of the policy is N under table …`). 992 of 992.
 

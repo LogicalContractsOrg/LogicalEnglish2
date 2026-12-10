@@ -146,11 +146,14 @@ the not already on homestead of the checks is false if
     and the person id is equal to the primary person id of the situation
     and the benefit is equal to "PhlHomesteadExemption".
 
-the no ten year tax abatement of the checks is the no ten year tax abatement service result, as stated in the model at decision checks.
+rule checks_3 with provenance the model at decision checks:
+the no ten year tax abatement of the checks is the no ten year tax abatement service result.
 
-the owner occupant of the checks is the owner occupant service result, as stated in the model at decision checks.
+rule checks_4 with provenance the model at decision checks:
+the owner occupant of the checks is the owner occupant service result.
 
-the lives in philadelphia pa of the checks is the lives in philadelphia pa service result, as stated in the model at decision checks.
+rule checks_5 with provenance the model at decision checks:
+the lives in philadelphia pa of the checks is the lives in philadelphia pa service result.
 
 % END of inlined logic (decision checks).
 rule is_eligible_1 with provenance the model at decision isEligible:

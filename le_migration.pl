@@ -663,6 +663,14 @@ write_migration(Migration0, Dir, Base, Options, report(LEFile, Issues, Counts, F
     migration_pending(Migration0, Migration),
     make_directory_path(Dir),
     atomic_list_concat([Dir, '/', Base, '.le'], LEFile),
+    %  a shipped library the program includes is copied beside it (a
+    %  translator that already copies it loses nothing)
+    (   Migration = migration(_, program(H, _), _, _), memberchk(includes(Libs), H)
+    ->  forall(( member(L, Libs), atom(L), lib_dir(LD),
+                 atomic_list_concat([LD, '/', L, '.le'], LF), exists_file(LF) ),
+               copy_library(L, Dir))
+    ;   true
+    ),
     write_texts(Migration, Dir, Base, LEFile, Options, Issues),
     Migration = migration(_, _, Ledger, Tests),
     ledger_counts(Ledger, Counts),

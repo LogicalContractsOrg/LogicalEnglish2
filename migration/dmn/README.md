@@ -314,3 +314,12 @@ Traps met on the way, for whoever changes the code:
   OAuth route wraps the signed token in one (`adapter_sign_in_jwt/3`).
 - Drools answers STTR's COLLECT decisions with `[]` only with its type check
   off (`--no-typecheck`), as Kogito runs.
+- **10 December 2026** (wave B). The public collections rebuilt: BDT 195
+  of 195, RONL 399 of 399, TCK 138 of 138, clients 33 of 33. Each table
+  cites the model at its decision. The rebuild found three defects of the
+  writer and the grammar, fixed in LE2's core: a function phrase in a
+  one-line negation (its goals were placed outside the negation), a
+  calculation in a conclusion (written as a term), and `today` as an
+  operand (a function without inputs whose phrase is not a definite name
+  stays a template).
+

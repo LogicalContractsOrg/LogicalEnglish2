@@ -217,3 +217,12 @@ elements (before, the verifier reported each one undefined); the twins were
 rebuilt. November 2026: the translator was published in `migration/scasp/`;
 `abdbirds` was edited by hand for conditional negation (above). 8 December
 2026: a program that is not stratified declares `scasp`; `family` rebuilt.
+- **10 December 2026** (MigrationsRenewalPlan §8, review 1 S1). A clause
+  that takes a list apart (`[H|T]`) is no longer residue for a Prolog
+  target: each pattern is lib/lists' sentence `the list is an item
+  followed by a rest`, before the goals (it is `L = [H|T]`, the head
+  unification of Prolog), and the twin includes `lists`, copied beside it
+  by `write_migration`. For the `scasp` target the clause stays residue
+  (s(CASP) does not read `lists.pl`). The twin `list` waits for a rebuild
+  on a machine with `library(scasp)`.
+

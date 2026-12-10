@@ -46,10 +46,8 @@ the person enrolled in benefit service result is false if
     and the benefit of the parameters is a second text
     and it is not the case that
         the enrollments of the situation include a person id with a benefit
-        and the person id of the parameters is a third text
-        and the person id is equal to the third text
-        and the benefit of the parameters is a fourth text
-        and the benefit is equal to the fourth text.
+        and the person id is equal to the person id of the parameters
+        and the benefit is equal to the benefit of the parameters.
 
 % END of inlined logic (service PersonEnrolledInBenefitService).
 rule check_result_1 with provenance the model at decision checkResult:

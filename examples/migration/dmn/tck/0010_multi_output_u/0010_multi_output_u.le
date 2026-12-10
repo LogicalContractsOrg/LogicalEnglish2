@@ -21,7 +21,7 @@ the functions are:
 the templates are:
     the approval for *a number* and *a text* and *a truth value* is *a second text* with *a third text* under table approval.
 
-the table approval is, with unique match:
+the table approval is, with unique match, with provenance the model at decision Approval:
     age   | risk category     | is_affordable | status     | rate
     >= 18 | "Low"             | true          | "Approved" | "Best"
     >= 18 | "Medium"          | true          | "Approved" | "Standard"
@@ -33,7 +33,8 @@ the knowledge base n0010_multi_output_u includes:
 
 the text of the_model is at "sources/0010-multi-output-U.dmn".
 
-the risk category or null is the risk category, as stated in the model at decision Approval.
+rule approval_1 with provenance the model at decision Approval:
+the risk category or null is the risk category.
 
 rule approval_2 with provenance the model at decision Approval:
 the risk category or null is null if
@@ -41,18 +42,12 @@ the risk category or null is null if
 
 rule approval_3 with provenance the model at decision Approval:
 the status of the approval is a text if
-    the age is a number
-    and the risk category or null is a second text
-    and the is_affordable is a truth value
-    and the approval for the number and the second text and the truth value is the text with a third text under table approval
+    the approval for the age and the risk category or null and the is_affordable is the text with a second text under table approval
     otherwise the text is equal to "Declined".
 
 rule approval_4 with provenance the model at decision Approval:
 the rate of the approval is a text if
-    the age is a number
-    and the risk category or null is a second text
-    and the is_affordable is a truth value
-    and the approval for the number and the second text and the truth value is a third text with the text under table approval
+    the approval for the age and the risk category or null and the is_affordable is a second text with the text under table approval
     otherwise the text is equal to "Standard".
 
 scenario t001 is, as stated in "0010-multi-output-U-test-01.xml" at test case 001:

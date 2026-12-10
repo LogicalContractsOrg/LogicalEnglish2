@@ -29,7 +29,7 @@ the knowledge base dakisolatie_berekening_final includes:
 
 the text of the_model is at "sources/dakisolatie-berekening-final.dmn".
 
-rule bereken_isolatie_opties_1 with provenance the model at decision Bereken Isolatie Opties rule 1:
+rule bereken_isolatie_opties_1 with provenance the model at "decision Bereken Isolatie Opties, rule 1":
 the bereken isolatie opties include a delta r D with an extra dikte mm with a materiaal kosten with an installatie kosten with a totale kosten with 249 with a netto kosten with 80 with a terugverdientijd with "" if
     the huidige r waarde >= 0
     and the dak oppervlakte m2 > 0
@@ -43,7 +43,7 @@ the bereken isolatie opties include a delta r D with an extra dikte mm with a ma
     and the rounding of ((the doel r waarde - the huidige r waarde) * the lambda w mk * the dak oppervlakte m2 * the materiaal cost per m3 + the dak oppervlakte m2 * the install cost per m2 per_100mm * ((the doel r waarde - the huidige r waarde) * the lambda w mk * 10) - 249) / 80 to 1 decimals half even is the terugverdientijd
     and D = the doel r waarde - the huidige r waarde.
 
-rule bereken_isolatie_opties_2 with provenance the model at decision Bereken Isolatie Opties rule 2:
+rule bereken_isolatie_opties_2 with provenance the model at "decision Bereken Isolatie Opties, rule 2":
 the bereken isolatie opties include a delta r D with an extra dikte mm with a materiaal kosten with an installatie kosten with a totale kosten with 1552 with a netto kosten with 320 with a terugverdientijd with "" if
     the huidige r waarde >= 0
     and the dak oppervlakte m2 > 0
@@ -57,7 +57,7 @@ the bereken isolatie opties include a delta r D with an extra dikte mm with a ma
     and the rounding of ((the doel r waarde - the huidige r waarde) * the lambda w mk * the dak oppervlakte m2 * the materiaal cost per m3 + the dak oppervlakte m2 * the install cost per m2 per_100mm * ((the doel r waarde - the huidige r waarde) * the lambda w mk * 10) - 1552) / 320 to 1 decimals half even is the terugverdientijd
     and D = the doel r waarde - the huidige r waarde.
 
-rule bereken_isolatie_opties_3 with provenance the model at decision Bereken Isolatie Opties rule 3:
+rule bereken_isolatie_opties_3 with provenance the model at "decision Bereken Isolatie Opties, rule 3":
 the bereken isolatie opties include a delta r D with an extra dikte mm with a materiaal kosten with an installatie kosten with a totale kosten with 2185 with a netto kosten with 640 with a terugverdientijd with "Aanbevolen: R-waarde 6.0 m²K/W (gemarkeerd in groen) biedt de beste balans tussen investering, subsidie en terugverdientijd." if
     the huidige r waarde >= 0
     and the dak oppervlakte m2 > 0
@@ -71,7 +71,7 @@ the bereken isolatie opties include a delta r D with an extra dikte mm with a ma
     and the rounding of ((the doel r waarde - the huidige r waarde) * the lambda w mk * the dak oppervlakte m2 * the materiaal cost per m3 + the dak oppervlakte m2 * the install cost per m2 per_100mm * ((the doel r waarde - the huidige r waarde) * the lambda w mk * 10) - 2185) / 640 to 1 decimals half even is the terugverdientijd
     and D = the doel r waarde - the huidige r waarde.
 
-rule bereken_isolatie_opties_4 with provenance the model at decision Bereken Isolatie Opties rule 4:
+rule bereken_isolatie_opties_4 with provenance the model at "decision Bereken Isolatie Opties, rule 4":
 the bereken isolatie opties include a delta r D with an extra dikte mm with a materiaal kosten with an installatie kosten with a totale kosten with 3604 with a netto kosten with 780 with a terugverdientijd with "" if
     the huidige r waarde >= 0
     and the dak oppervlakte m2 > 0
@@ -85,7 +85,7 @@ the bereken isolatie opties include a delta r D with an extra dikte mm with a ma
     and the rounding of ((the doel r waarde - the huidige r waarde) * the lambda w mk * the dak oppervlakte m2 * the materiaal cost per m3 + the dak oppervlakte m2 * the install cost per m2 per_100mm * ((the doel r waarde - the huidige r waarde) * the lambda w mk * 10) - 3604) / 780 to 1 decimals half even is the terugverdientijd
     and D = the doel r waarde - the huidige r waarde.
 
-scenario g001 is, as stated in "the oracle, Drools 10.2.0, on generated cases" at test case g001 row 1 of Bereken Isolatie Opties:
+scenario g001 is, as stated in "the oracle, Drools 10.2.0, on generated cases" at "test case g001 (row 1 of Bereken Isolatie Opties)":
     the huidige r waarde is 0.
     the dak oppervlakte m2 is 1.
     the lambda w mk is 0.
@@ -94,7 +94,7 @@ scenario g001 is, as stated in "the oracle, Drools 10.2.0, on generated cases" a
     the doel r waarde is 3.
     q_d_rel_bereken_isolatie_opties expects answers ["the bereken isolatie opties include 3 with 0 with 0 with 0 with 0 with 249 with -249 with 80 with -3.1 with"].
 
-scenario g003 is, as stated in "the oracle, Drools 10.2.0, on generated cases" at test case g003 row 3 of Bereken Isolatie Opties:
+scenario g003 is, as stated in "the oracle, Drools 10.2.0, on generated cases" at "test case g003 (row 3 of Bereken Isolatie Opties)":
     the huidige r waarde is 0.
     the dak oppervlakte m2 is 1.
     the lambda w mk is 0.

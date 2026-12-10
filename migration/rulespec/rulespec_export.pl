@@ -245,6 +245,8 @@ row_parts(F, A, Cells, H, C, O) :-
     (   OutCell = val(V) -> O = le_assign(Out, V) ; O = true ).
 
 cell_condition(any, _, Cs, Cs) :- !.
+cell_condition(val(or_list(L)), X, Cs, [le_is_in(X, L)|Cs]) :- !.
+cell_condition(oneof(L), X, Cs, [le_is_in(X, L)|Cs]) :- !.
 cell_condition(val(V), X, Cs, [le_assign(X, V)|Cs]) :- !.
 cell_condition(test(E), X, Cs, [G|Cs]) :- !, test_goal(E, X, G).
 cell_condition(_, _, Cs, Cs).
