@@ -1,6 +1,6 @@
-country_template: 26 pass, 0 fail, 0 error of 26
-eitc: 28 pass, 0 fail, 0 error of 28
-ctc: 32 pass, 0 fail, 0 error of 32
-snap: refused (1 problem(s)): [problem(none,"it reads homeless, a value of Person, in a rule of spm_unit: OpenFisca reads another entity's value only through its members or roles")]
-universal_credit: 103 pass, 0 fail, 0 error of 103
-child_benefit: 2 pass, 0 fail, 0 error of 2
+country_template: 32 pass, 0 fail, 0 error of 32
+eitc: 38 pass, 4 fail, 0 error of 42  [Two_children_one_of_them_meet_EITC_identification_requirements: eitc_child_count: [2.] differs from 1.0 with an absolute margin [1.] > 0.01]
+ctc: 46 pass, 1 fail, 0 error of 47  [Must_qualify_for_CTC: ctc_child_individual_maximum_arpa: [3000.] differs from 0.0 with an absolute margin [3000.] > 0.01]
+snap: refused (5 problem(s)): [problem(predicate(the_snap_earned_income_of_is/2),"snap_earned_income: a value no condition gives"),problem(predicate(the_snap_excess_medical_expense_deduction_of_is/2),"snap_excess_medical_expense_deduction: a value no condition gives"),problem(predicate(the_snap_excess_shelter_expense_deduction_of_is/2),"snap_excess_shelter_expense_deduction: it reads snap_expense_counted_share of something other than its subject (_6814006*(_6814012/12)+_6814002-_6814018*_6814020, _6814006), outside an aggregate over a relation"),problem(predicate(the_snap_gross_test_income_of_is/2),"snap_gross_test_income: a value no condition gives"),problem(predicate(the_snap_max_allotment_of_is/2),"snap_max_allotment: a condition the OpenFisca export has no form for: the_snap_max_allotment_given_of_is(A,B)")]
+universal_credit: refused (3 problem(s)): [problem(predicate(the_uc_assessable_capital_of_is/2),"uc_assessable_capital: a value no condition gives"),problem(predicate(the_uc_deduction_combination_of_is/2),"uc_deduction_combination: a condition the OpenFisca export has no form for: the_uc_deduction_combination_given_of_is(A,B)"),problem(predicate(the_uc_latent_deduction_rate_of_is/2),"uc_latent_deduction_rate: a condition the OpenFisca export has no form for: the_uc_latent_deduction_rate_given_of_is(A,B)")]
+child_benefit: 4 pass, 0 fail, 0 error of 4

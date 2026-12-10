@@ -298,9 +298,12 @@ strip_at(T, T) :- \+ compound(T), !.
 strip_at(T, T1) :- T =.. [F|As], maplist(strip_at, As, Bs), T1 =.. [F|Bs].
 
 %   The nouns of the things the program decides about: the place of each
-%   one-place yes-or-no template (`*an applicant* is eligible`).
+%   one-place yes-or-no template (`*an applicant* is eligible`). A function
+%   is never one: its phrase (`the threshold for *a key*`) has a value, and
+%   taking its key for a subject made a table of constants (CTC's ARPA
+%   thresholds by filing status) a subject's data, which the export refused.
 subject_nouns(Ts, Nouns) :-
-    findall(P, ( member(T, Ts), ( T = template(_, Text, _) ; T = function(_, Text, _) ),
+    findall(P, ( member(T, Ts), T = template(_, Text, _),
                  template_parts(Text, Words, [P]), value_place(Words, [P], At), At == none ), Ns),
     sort(Ns, Nouns).
 
