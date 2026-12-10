@@ -94,8 +94,7 @@ section parties is:
 section repayment terms is:
 
 the monthly interest rate is a number N if
-    the interest rate per annum is a number M
-    and N = M / 12.
+    N = the interest rate per annum / 12.
 
 the compound factor is a number if
     a base B = 1 + the monthly interest rate
@@ -209,9 +208,8 @@ a money is money at least equal within error for a second money if
 % RESIDUE r4 END
 
 L4's answer at line 171 is reproduced if
-    the monthly interest rate is a number N
-    and N * 1000000000 >= 12499999
-    and N * 1000000000 <= 12500001.
+    the monthly interest rate * 1000000000 >= 12499999
+    and the monthly interest rate * 1000000000 <= 12500001.
 
 the interest rate of late_payment_penalty is 0.05.
 

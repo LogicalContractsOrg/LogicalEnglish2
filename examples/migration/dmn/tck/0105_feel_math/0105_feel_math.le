@@ -109,7 +109,8 @@ the decision20 is a number N if
 
 rule decision21_1 with provenance the model at decision Decision21:
 the decision21 is a number N if
-    N = 5 + the power of 2 to 5 + 3.
+    the power of 2 to 5 is a result R
+    and N = 5 + R + 3.
 
 rule decision22_1 with provenance the model at decision Decision22:
 the decision22 is a number N if

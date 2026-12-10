@@ -397,8 +397,7 @@ forfeiture applies for an award state if
 section offset amount calculations is:
 
 the offset amount for tranche for a tranche number is a number N if
-    the reference stock price is a number M
-    and N = M * the shares per tranche.
+    N = the reference stock price * the shares per tranche.
 
 section holding period requirements is:
 
@@ -414,7 +413,9 @@ section date tracking functions is:
 a tranche is earned for an award state if
     number in the tranche for the earned tranches of the award state.
 
-the get earn date for a tranche for an award state is the get date at the get the tranche of the earned tranches of the award state for 0 for the earned dates of the award state.
+the get earn date for a tranche for an award state is a date if
+    the get the tranche of the earned tranches of the award state for 0 is a number
+    and the get date at the number for the earned dates of the award state is the date.
 
 the get an index of a tranche for a tranche list T is a number if
     [] is equal to the tranche
@@ -608,8 +609,7 @@ the current date of example_award_state_active is the grant date.
 the current date of example_award_state_terminated is the years after for 2 with the grant date.
 
 the earned dates of example_award_state_terminated is a list if
-    the grant date is a value V
-    and a number N = V + 500
+    a number N = the grant date + 500
     and the date of day number N is a date
     and the list is equal to [the years after for 1 with the grant date, the date].
 

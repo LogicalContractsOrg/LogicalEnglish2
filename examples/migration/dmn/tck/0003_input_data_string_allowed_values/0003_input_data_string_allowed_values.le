@@ -22,8 +22,7 @@ the knowledge base n0003_input_data_string_allowed_values includes:
 the text of the_model is at "sources/0003-input-data-string-allowed-values.dmn".
 
 rule employment_status_statement_1 with provenance the model at decision Employment Status Statement:
-the employment status statement is a text if
-    the joining of ["You are ", the employment status] is the text.
+the employment status statement is the joining of ["You are ", the employment status].
 
 scenario t001 is, as stated in "0003-input-data-string-allowed-values-test-01.xml" at "test case 001 (Testing valid input)":
     the employment status is "EMPLOYED".

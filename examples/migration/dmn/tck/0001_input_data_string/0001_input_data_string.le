@@ -22,8 +22,7 @@ the knowledge base n0001_input_data_string includes:
 the text of the_model is at "sources/0001-input-data-string.dmn".
 
 rule greeting_message_1 with provenance the model at decision Greeting Message:
-the greeting message is a text if
-    the joining of ["Hello ", the full name] is the text.
+the greeting message is the joining of ["Hello ", the full name].
 
 scenario t001 is, as stated in "0001-input-data-string-test-01.xml" at "test case 001 (Testing valid input)":
     the full name is "John Doe".

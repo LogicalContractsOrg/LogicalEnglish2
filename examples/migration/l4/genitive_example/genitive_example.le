@@ -31,14 +31,12 @@ the applicant age using genitive is the age of the_applicant.
 the applicant age using THE OF is the age of the_applicant.
 
 L4's answer at line 18 is reproduced if
-    the applicant age using genitive is a value V
-    and V * 100000000 >= 2999999999
-    and V * 100000000 <= 3000000001.
+    the applicant age using genitive * 100000000 >= 2999999999
+    and the applicant age using genitive * 100000000 <= 3000000001.
 
 L4's answer at line 19 is reproduced if
-    the applicant age using THE OF is a value V
-    and V * 100000000 >= 2999999999
-    and V * 100000000 <= 3000000001.
+    the applicant age using THE OF * 100000000 >= 2999999999
+    and the applicant age using THE OF * 100000000 <= 3000000001.
 
 the full name of the_applicant is "John Doe".
 

@@ -1578,21 +1578,21 @@ compact_pass(Ctx, Head, Before, Forbid, [C|Cs], Dropped) :-
             %  to 5)` (a DMN TCK twin)
             \+ ( member(U, [Head|Cs]), sub_var(V, U), next_word_after(Ctx, V, U, W),
                  template_word_of(Ctx, C, W) ),
-            %  and, when an input is a number or a name, not before an
+            %  and, when an input is a number, not before an
             %  operator: `the area of circle for 10 * 10000000` reads the
             %  input as `10 * 10000000` (an L4 twin's query: a stray `*`);
             %  `the price of the cup * 2` reads as meant
-            (   C =.. [_|CArgs], append(CIns, [_], CArgs), member(CI, CIns), nonvar(CI)
+            (   C =.. [_|CArgs], append(CIns, [_], CArgs), member(CI, CIns), number(CI)
             ->  forall(( member(U, [Head|Cs]), sub_var(V, U) ), \+ ends_left_operand(V, U))
             ;   true
             )
         ;   true
         ),
-        %  a function without inputs (`the pi`) is not read as the left
-        %  operand of an operator: `N = the pi * R * R` misreads, `N = R * R
-        %  * the pi` does not (an L4 twin; a grammar limit, MigrationsRenewalPlan
-        %  PROGRESS.md)
-        (   C =.. [_, _]
+        %  a function without inputs whose phrase is two words (`the pi`) is
+        %  not the left operand of an operator: `N = the pi * R * R`
+        %  misreads, `N = R * R * the pi` does not (an L4 twin; a grammar
+        %  limit, MigrationsRenewalPlan PROGRESS.md)
+        (   C =.. [_, _], two_word_phrase(Ctx, C)
         ->  forall(( member(U, [Head|Cs]), sub_var(V, U) ), \+ ends_left_operand(V, U))
         ;   true
         ),
@@ -1665,11 +1665,18 @@ next_word_after(ctx(Dicts, _, _), V, U, W) :-
     nth1(K, Args, A), A == V, nth1(K, FAVars, P),
     append(_, [P1, W|_], WV1), P1 == P, atom(W), !.
 
-%   W is one of the words of C's template.
+%   A function whose phrase is two words (`the pi`): `the pi * R` is
+%   misread, `the pi * 2` and `the value of pi * R` are not.
+two_word_phrase(ctx(Dicts, _, _), C) :-
+    functor(C, F, N), lookup_td(Dicts, F, N, TD),
+    function_td_prefix(TD, Prefix, _),
+    length(Prefix, 2).
+
+%   W is one of the words of C's phrase (its template before `is`).
 template_word_of(ctx(Dicts, _, _), C, W) :-
     functor(C, F, N), lookup_td(Dicts, F, N, TD),
-    TD = td(_, _, WV, _, _, _, _),
-    member(X, WV), atom(X), X == W, !.
+    function_td_prefix(TD, Prefix, _),
+    member(X, Prefix), atom(X), X == W, !.
 
 %   V ends the left operand of an arithmetic operator in U.
 ends_left_operand(V, U) :-
