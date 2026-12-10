@@ -23,7 +23,7 @@ the templates are:
     Voraussetzung 3 holds for *a case*.
     child *a number* of Voraussetzungen erfüllt oder fingiert counts for *a case*.
     Voraussetzungen erfüllt oder fingiert is decided for *a case*.
-    condition 1 of Voraussetzungen erfüllt oder fingiert holds for holds for *a case*.
+    condition 1 of Voraussetzungen erfüllt oder fingiert holds for *a case*.
     Voraussetzungen erfüllt oder fingiert would hold for *a case*; unknown.
     Voraussetzung 1 is decided for *a case*.
     Voraussetzung 2 is decided for *a case*.
@@ -49,13 +49,14 @@ child 3 of Voraussetzungen erfüllt oder fingiert counts for a case if
     Voraussetzung 3 holds for the case.
 
 % Ab 65 Jahren gelten die Voraussetzungen als erfüllt; sonst müssen alle drei erfüllt sein
+rule node_1 with provenance the_rulemap at node 1:
 Voraussetzungen erfüllt oder fingiert holds for a case if
     Voraussetzungen erfüllt oder fingiert is decided for the case
     and the Alter of the case is a number N
         and N >= 65
-        or condition 1 of Voraussetzungen erfüllt oder fingiert holds for holds for the case.
+        or condition 1 of Voraussetzungen erfüllt oder fingiert holds for the case.
 
-condition 1 of Voraussetzungen erfüllt oder fingiert holds for holds for a case if
+condition 1 of Voraussetzungen erfüllt oder fingiert holds for a case if
     a number M is the count of each N such that
         child a number N of Voraussetzungen erfüllt oder fingiert counts for the case
     and M is equal to 3.
@@ -69,6 +70,7 @@ Voraussetzungen erfüllt oder fingiert is decided for a case if
     and Voraussetzung 2 is decided for the case
     and Voraussetzung 3 is decided for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Voraussetzung 1 holds for a case if
     the answer to Voraussetzung 1 for the case is true.
 
@@ -80,6 +82,7 @@ Voraussetzung 1 holds for a case if
 Voraussetzung 1 is decided for a case if
     the answer to Voraussetzung 1 for the case is a truth value.
 
+rule node_3 with provenance the_rulemap at node 3:
 Voraussetzung 2 holds for a case if
     the answer to Voraussetzung 2 for the case is true.
 
@@ -91,6 +94,7 @@ Voraussetzung 2 holds for a case if
 Voraussetzung 2 is decided for a case if
     the answer to Voraussetzung 2 for the case is a truth value.
 
+rule node_4 with provenance the_rulemap at node 4:
 Voraussetzung 3 holds for a case if
     the answer to Voraussetzung 3 for the case is true.
 

@@ -66,6 +66,7 @@
 :- use_module(ruml_names).
 :- use_module(ruml_cases, [read_datapoints/2]).
 
+:- dynamic rulemap_document/1.
 :- dynamic out/1.            % IR items, in order
 :- dynamic ledger/1.         % ledger entries
 :- dynamic sym/3.            % Kind, Key, functor-and-text: node, would, decided, aux, judged, count, dp, has, field
@@ -91,6 +92,7 @@ model_migration(Doc, Options, migration(Meta, program(Header, Items), Ledger, Te
     j(Md, title, Title0, ""), ( Title0 == "" -> nodes_root_label(Doc, Title) ; Title = Title0 ),
     option(program(Program), Options, twin),
     option(document(DocName), Options, 'the rulemap'),
+    retractall(rulemap_document(_)), assertz(rulemap_document(DocName)),
     texts_and_documents(Doc, Options),
     declare_datapoints(Doc),
     nodes(Doc, Ns),
@@ -351,7 +353,20 @@ translate_node_(Doc, K, N) :-
     ;   translate_parent(Doc, K, N, Op, Cs)
     ).
 
-rule_opts(K, Opts) :- ( node_doc(K, O) -> Opts = O ; Opts = [] ).
+%   A node with no text reference cites the rulemap at the node
+%   (MigrationsRenewalPlan, review 3 U3): View Original Text and the
+%   explanations reach its JSON. Its rules are labelled `node_<K>`.
+rule_opts(K, Opts) :-
+    (   node_doc(K, O) -> Opts = O
+    ;   rulemap_document(_)
+    ->  %  the build names the rulemap's own text `the_rulemap`
+        %  (ruml_build:with_sources/5)
+        D = the_rulemap,
+        format(atom(Label), 'node_~w', [K]),
+        format(atom(Loc), 'node ~w', [K]),
+        Opts = [label(Label), provenance([as_stated_in(D), at(Loc)])]
+    ;   Opts = []
+    ).
 
 %   --- parents ---
 translate_parent(_, K, _, Op, Cs) :-

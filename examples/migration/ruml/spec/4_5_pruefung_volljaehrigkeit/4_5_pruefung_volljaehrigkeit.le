@@ -28,10 +28,12 @@ the knowledge base r4_5_pruefung_volljaehrigkeit includes:
 
 the text of the_rulemap is at "sources/pruefung-volljaehrigkeit.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Geschäftsfähigkeit holds for a case if
     Volljährigkeit holds for the case
     and Keine Entmündigung holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Volljährigkeit holds for a case if
     the Alter of the case is a number N
     and N >= 18.
@@ -41,6 +43,7 @@ Volljährigkeit holds for a case if
     it is not the case that the Alter of the case is a number
     and Volljährigkeit would hold for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Keine Entmündigung holds for a case if
     the Geschäftsfähig of the case is true.
 

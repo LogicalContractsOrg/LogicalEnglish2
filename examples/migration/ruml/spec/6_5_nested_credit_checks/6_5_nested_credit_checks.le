@@ -34,28 +34,35 @@ the knowledge base r6_5_nested_credit_checks includes:
 
 the text of the_rulemap is at "sources/nested-credit-checks.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Root holds for a case if
     Hauptprüfung holds for the case
     and Alternative holds for the case
     and Schnellprüfung holds for the case.
 
+rule node_10 with provenance the_rulemap at node 10:
 Hauptprüfung holds for a case if
     Identitätsprüfung holds for the case
     and Bonitätsprüfung holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Alternative holds for a case if
     Hauptprüfung holds for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Schnellprüfung holds for a case if
     Bonitätsprüfung holds for the case.
 
+rule node_11 with provenance the_rulemap at node 11:
 Identitätsprüfung holds for a case if
     the Identität geprüft of the case is true.
 
+rule node_20 with provenance the_rulemap at node 20:
 Bonitätsprüfung holds for a case if
     Einkommensprüfung holds for the case
     and Schufa Prüfung holds for the case.
 
+rule node_21 with provenance the_rulemap at node 21:
 Einkommensprüfung holds for a case if
     the Einkommen of the case is a number N
     and N > 30000.
@@ -65,6 +72,7 @@ Einkommensprüfung holds for a case if
     it is not the case that the Einkommen of the case is a number
     and Einkommensprüfung would hold for the case.
 
+rule node_22 with provenance the_rulemap at node 22:
 Schufa Prüfung holds for a case if
     the Schufa Score of the case is a number N
     and N >= 600.

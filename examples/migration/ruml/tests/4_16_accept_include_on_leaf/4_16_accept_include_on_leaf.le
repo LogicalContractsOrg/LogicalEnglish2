@@ -30,6 +30,7 @@ the knowledge base r4_16_accept_include_on_leaf includes:
 
 the text of the_rulemap is at "sources/accept-include-on-leaf.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Gesellschaft wirksam gegründet holds for a case if
     Gesellschaftsvertrag notariell beurkundet holds for the case
     and Stammkapital mind 25000 € holds for the case
@@ -43,6 +44,7 @@ Gesellschaftsvertrag notariell beurkundet holds for a case if
 Stammkapital mind 25000 € holds for a case if
     Stammkapital mind 25000 € would hold for the case.
 
+rule node_4 with provenance the_rulemap at node 4:
 Eintragung ins Handelsregister holds for a case if
     the answer to Eintragung ins Handelsregister for the case is true.
 

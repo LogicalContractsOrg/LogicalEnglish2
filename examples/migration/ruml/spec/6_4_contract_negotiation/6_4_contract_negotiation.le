@@ -33,16 +33,20 @@ the knowledge base r6_4_contract_negotiation includes:
 
 the text of the_rulemap is at "sources/contract-negotiation.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Vertragsabschluss holds for a case if
     Vertragsfähigkeit geprüft holds for the case
     and Verhandlungsrunde holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Vertragsfähigkeit geprüft holds for a case if
     the Vertragsfähigkeit of the case is true.
 
+rule node_4 with provenance the_rulemap at node 4:
 Verhandlungsrunde holds for a case if
     Angebot angenommen holds for the case.
 
+rule node_4 with provenance the_rulemap at node 4:
 Verhandlungsrunde holds for a case if
     Verhandlung abgebrochen holds for the case.
 
@@ -59,11 +63,13 @@ Verhandlungsrunde is decided for a case if
     Verhandlung abgebrochen is decided for the case
     and Verhandlung abgebrochen holds for the case.
 
+rule node_5 with provenance the_rulemap at node 5:
 Angebot angenommen holds for a case if
     the Angebot angenommen of the case is true.
 
 Angebot angenommen is decided for a case.
 
+rule node_6 with provenance the_rulemap at node 6:
 Verhandlung abgebrochen holds for a case if
     the Verhandlung abgebrochen of the case is true.
 

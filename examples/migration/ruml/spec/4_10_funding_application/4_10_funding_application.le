@@ -29,10 +29,12 @@ the knowledge base r4_10_funding_application includes:
 
 the text of the_rulemap is at "sources/funding-application.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Förderantrag holds for a case if
     Einkommensgrenze holds for the case
     and Dokumentenprüfung holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Einkommensgrenze holds for a case if
     the Jahreseinkommen of the case is a number N
     and N < 50000.
@@ -42,6 +44,7 @@ Einkommensgrenze holds for a case if
     it is not the case that the Jahreseinkommen of the case is a number
     and Einkommensgrenze would hold for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Dokumentenprüfung holds for a case if
     the Unterlagen vollständig of the case is true.
 

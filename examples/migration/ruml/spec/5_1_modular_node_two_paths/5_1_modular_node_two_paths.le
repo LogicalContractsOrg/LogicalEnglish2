@@ -27,10 +27,12 @@ the knowledge base r5_1_modular_node_two_paths includes:
 
 the text of the_rulemap is at "sources/modular-node-two-paths.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Kreditvergabe holds for a case if
     Bonitätsprüfung holds for the case
     and Alternative Prüfungen holds for the case.
 
+rule node_8 with provenance the_rulemap at node 8:
 Bonitätsprüfung holds for a case if
     the answer to Bonitätsprüfung for the case is true.
 
@@ -39,6 +41,7 @@ Bonitätsprüfung holds for a case if
     it is not the case that the answer to Bonitätsprüfung for the case is a truth value
     and Bonitätsprüfung would hold for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Alternative Prüfungen holds for a case if
     Bonitätsprüfung holds for the case.
 

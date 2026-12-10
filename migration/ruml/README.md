@@ -276,3 +276,10 @@ companion in Logical English for LPS that would carry `ruml:actions`
 publisher, which waits for them. The open points above have not been sent to
 the publisher yet. On 7 December 2026 the example suite reproduced every
 expectation again; the documentation was rewritten on 8 December 2026.
+- **10 December 2026** (MigrationsRenewalPlan, review 3 U3). Every node
+  without a text reference cites the rulemap at the node (`rule node_2
+  with provenance the_rulemap at node 2:`), so View Original Text and the
+  explanations reach its JSON; before, 13 rules of about 470 were labelled.
+  Both collections as before (1,442 and 2,066 tests pass); the way back 80
+  of 80 twins the same.
+

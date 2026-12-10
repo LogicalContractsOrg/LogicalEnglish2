@@ -34,11 +34,13 @@ the knowledge base r5_1_foerderantrag includes:
 
 the text of the_rulemap is at "sources/foerderantrag.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Fördervoraussetzungen holds for a case if
     Antragsteller volljährig holds for the case
     and Einkommensprüfung holds for the case
     and Wohnsitz in Bayern holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Antragsteller volljährig holds for a case if
     the Alter des Antragstellers of the case is a number N
     and N >= 18.
@@ -48,15 +50,19 @@ Antragsteller volljährig holds for a case if
     it is not the case that the Alter des Antragstellers of the case is a number
     and Antragsteller volljährig would hold for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Einkommensprüfung holds for a case if
     Einkommen unter Grenze holds for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Einkommensprüfung holds for a case if
     Härtefall anerkannt holds for the case.
 
+rule node_6 with provenance the_rulemap at node 6:
 Wohnsitz in Bayern holds for a case if
     the Bundesland des Wohnsitzes of the case is "BY".
 
+rule node_4 with provenance the_rulemap at node 4:
 Einkommen unter Grenze holds for a case if
     the Jahreseinkommen of the case is a number N
     and N <= 40000.
@@ -66,6 +72,7 @@ Einkommen unter Grenze holds for a case if
     it is not the case that the Jahreseinkommen of the case is a number
     and Einkommen unter Grenze would hold for the case.
 
+rule node_5 with provenance the_rulemap at node 5:
 Härtefall anerkannt holds for a case if
     the Härtefall anerkannt of the case is true.
 

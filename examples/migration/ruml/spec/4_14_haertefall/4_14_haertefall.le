@@ -40,6 +40,7 @@ the knowledge base r4_14_haertefall includes:
 
 the text of the_rulemap is at "sources/haertefall.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Härtefallleistung holds for a case if
     Härtefall liegt vor holds for the case
     and Wohnsitz im Land holds for the case.
@@ -54,6 +55,7 @@ child 3 of Härtefall liegt vor counts for a case if
     Alleinlebend holds for the case.
 
 % Mindestens zwei der drei Härtefallmerkmale müssen vorliegen
+rule node_2 with provenance the_rulemap at node 2:
 Härtefall liegt vor holds for a case if
     Härtefall liegt vor is decided for the case
     and a number M is the count of each N such that
@@ -69,9 +71,11 @@ Härtefall liegt vor is decided for a case if
     and Eigenanteil über 800 eur is decided for the case
     and Alleinlebend is decided for the case.
 
+rule node_7 with provenance the_rulemap at node 7:
 Wohnsitz im Land holds for a case if
     the Wohnsitz im Land of the case is true.
 
+rule node_3 with provenance the_rulemap at node 3:
 Pflegegrad mindestens 3 holds for a case if
     the Pflegegrad of the case is a number N
     and N >= 3.
@@ -84,6 +88,7 @@ Pflegegrad mindestens 3 holds for a case if
 Pflegegrad mindestens 3 is decided for a case if
     the Pflegegrad of the case is a number.
 
+rule node_4 with provenance the_rulemap at node 4:
 Eigenanteil über 800 eur holds for a case if
     the Monatlicher Eigenanteil of the case is a number N
     and N > 800.
@@ -96,6 +101,7 @@ Eigenanteil über 800 eur holds for a case if
 Eigenanteil über 800 eur is decided for a case if
     the Monatlicher Eigenanteil of the case is a number.
 
+rule node_5 with provenance the_rulemap at node 5:
 Alleinlebend holds for a case if
     the Alleinlebend of the case is true.
 

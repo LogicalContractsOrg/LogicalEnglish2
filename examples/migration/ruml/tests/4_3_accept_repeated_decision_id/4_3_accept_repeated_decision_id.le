@@ -26,10 +26,12 @@ the knowledge base r4_3_accept_repeated_decision_id includes:
 
 the text of the_rulemap is at "sources/accept-repeated-decision-id.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Volljährigkeit nachgewiesen holds for a case if
     the Alter of the case is a number N
     and N >= 18.
 
+rule node_1 with provenance the_rulemap at node 1:
 Volljährigkeit nachgewiesen holds for a case if
     it is not the case that the Alter of the case is a number
     and the Geburtsjahr of the case is a number N

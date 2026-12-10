@@ -47,6 +47,7 @@ child 3 of Höchstens eine Voraussetzung fehlt counts for a case if
     it is not the case that Voraussetzung 3 holds for the case.
 
 % Höchstens eine der drei Voraussetzungen darf fehlen
+rule node_1 with provenance the_rulemap at node 1:
 Höchstens eine Voraussetzung fehlt holds for a case if
     Höchstens eine Voraussetzung fehlt is decided for the case
     and a number M is the count of each N such that
@@ -62,6 +63,7 @@ Höchstens eine Voraussetzung fehlt is decided for a case if
     and Voraussetzung 2 is decided for the case
     and Voraussetzung 3 is decided for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Voraussetzung 1 holds for a case if
     the answer to Voraussetzung 1 for the case is true.
 
@@ -73,6 +75,7 @@ Voraussetzung 1 holds for a case if
 Voraussetzung 1 is decided for a case if
     the answer to Voraussetzung 1 for the case is a truth value.
 
+rule node_3 with provenance the_rulemap at node 3:
 Voraussetzung 2 holds for a case if
     the answer to Voraussetzung 2 for the case is true.
 
@@ -84,6 +87,7 @@ Voraussetzung 2 holds for a case if
 Voraussetzung 2 is decided for a case if
     the answer to Voraussetzung 2 for the case is a truth value.
 
+rule node_4 with provenance the_rulemap at node 4:
 Voraussetzung 3 holds for a case if
     the answer to Voraussetzung 3 for the case is true.
 

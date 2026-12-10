@@ -29,10 +29,12 @@ the text of the_rulemap is at "sources/hardship-case.ruml".
 
 guidelines is published at "https://www.example.gov/haertefall-richtlinien.pdf".
 
+rule node_1 with provenance the_rulemap at node 1:
 Härtefall anerkennen holds for a case if
     Einkommensgrenze unterschritten holds for the case
     and Begründung plausibel holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Einkommensgrenze unterschritten holds for a case if
     the Jahreseinkommen of the case is a number N
     and N < 25000.
@@ -42,6 +44,7 @@ Einkommensgrenze unterschritten holds for a case if
     it is not the case that the Jahreseinkommen of the case is a number
     and Einkommensgrenze unterschritten would hold for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Begründung plausibel holds for a case if
     Begründung plausibel is judged to hold for the case.
 

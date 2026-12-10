@@ -43,23 +43,29 @@ the knowledge base r3_7_credit_approval includes:
 
 the text of the_rulemap is at "sources/credit-approval.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Approve credit holds for a case if
     Income verification holds for the case
     and No negative indicators holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Income verification holds for a case if
     High income holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Income verification holds for a case if
     Medium income collateral holds for the case.
 
+rule node_7 with provenance the_rulemap at node 7:
 the conditions of No negative indicators are met for a case if
     Insolvency present holds for the case
     and Negative schufa entry holds for the case.
 
+rule node_7 with provenance the_rulemap at node 7:
 No negative indicators holds for a case if
     it is not the case that the conditions of No negative indicators are met for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 High income holds for a case if
     the answer to High income for the case is true.
 
@@ -68,10 +74,12 @@ High income holds for a case if
     it is not the case that the answer to High income for the case is a truth value
     and High income would hold for the case.
 
+rule node_4 with provenance the_rulemap at node 4:
 Medium income collateral holds for a case if
     Medium income holds for the case
     and Collateral available holds for the case.
 
+rule node_8 with provenance the_rulemap at node 8:
 Insolvency present holds for a case if
     the answer to Insolvency present for the case is true.
 
@@ -80,6 +88,7 @@ Insolvency present holds for a case if
     it is not the case that the answer to Insolvency present for the case is a truth value
     and Insolvency present would hold for the case.
 
+rule node_9 with provenance the_rulemap at node 9:
 Negative schufa entry holds for a case if
     the answer to Negative schufa entry for the case is true.
 
@@ -88,6 +97,7 @@ Negative schufa entry holds for a case if
     it is not the case that the answer to Negative schufa entry for the case is a truth value
     and Negative schufa entry would hold for the case.
 
+rule node_5 with provenance the_rulemap at node 5:
 Medium income holds for a case if
     the answer to Medium income for the case is true.
 
@@ -96,6 +106,7 @@ Medium income holds for a case if
     it is not the case that the answer to Medium income for the case is a truth value
     and Medium income would hold for the case.
 
+rule node_6 with provenance the_rulemap at node 6:
 Collateral available holds for a case if
     the answer to Collateral available for the case is true.
 

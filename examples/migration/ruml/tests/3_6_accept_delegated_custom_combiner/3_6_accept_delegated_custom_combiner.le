@@ -34,6 +34,7 @@ the knowledge base r3_6_accept_delegated_custom_combiner includes:
 the text of the_rulemap is at "sources/accept-delegated-custom-combiner.ruml".
 
 % Status des ersten Kindes
+rule node_1 with provenance the_rulemap at node 1:
 Gesamtbewertung holds for a case if
     Gesamtbewertung is decided for the case
     and Modul 1 holds for the case.
@@ -46,6 +47,7 @@ Gesamtbewertung is decided for a case if
     Modul 1 is decided for the case
     and Modul 2 is decided for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Modul 1 holds for a case if
     the answer to Modul 1 for the case is true.
 
@@ -57,6 +59,7 @@ Modul 1 holds for a case if
 Modul 1 is decided for a case if
     the answer to Modul 1 for the case is a truth value.
 
+rule node_3 with provenance the_rulemap at node 3:
 Modul 2 holds for a case if
     the answer to Modul 2 for the case is true.
 

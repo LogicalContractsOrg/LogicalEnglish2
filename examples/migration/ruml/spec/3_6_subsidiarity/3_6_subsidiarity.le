@@ -33,6 +33,7 @@ the knowledge base r3_6_subsidiarity includes:
 the text of the_rulemap is at "sources/subsidiarity.ruml".
 
 % Der Auffangtatbestand greift nur, wenn der vorrangige Tatbestand nicht greift
+rule node_1 with provenance the_rulemap at node 1:
 Auffangtatbestand greift holds for a case if
     Auffangtatbestand greift is decided for the case
     and it is not the case that Vorrangiger Tatbestand holds for the case
@@ -46,6 +47,7 @@ Auffangtatbestand greift is decided for a case if
     Vorrangiger Tatbestand is decided for the case
     and Auffangtatbestand is decided for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Vorrangiger Tatbestand holds for a case if
     the answer to Vorrangiger Tatbestand for the case is true.
 
@@ -57,6 +59,7 @@ Vorrangiger Tatbestand holds for a case if
 Vorrangiger Tatbestand is decided for a case if
     the answer to Vorrangiger Tatbestand for the case is a truth value.
 
+rule node_3 with provenance the_rulemap at node 3:
 Auffangtatbestand holds for a case if
     the answer to Auffangtatbestand for the case is true.
 

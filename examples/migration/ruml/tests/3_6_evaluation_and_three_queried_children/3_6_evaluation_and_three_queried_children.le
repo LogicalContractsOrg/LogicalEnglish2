@@ -32,12 +32,14 @@ the knowledge base r3_6_evaluation_and_three_queried_children includes:
 
 the text of the_rulemap is at "sources/evaluation-and-three-queried-children.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 root holds for a case if
     One holds for the case
     and Two holds for the case
     and Three holds for the case.
 
 % 'yes' is true, 'no' is false, 'unknown' yields no result and thus status undefined
+rule node_2 with provenance the_rulemap at node 2:
 One holds for a case if
     the Answer 1 of the case is "yes".
 
@@ -48,6 +50,7 @@ One holds for a case if
     and One would hold for the case.
 
 % 'yes' is true, 'no' is false, 'unknown' yields no result and thus status undefined
+rule node_3 with provenance the_rulemap at node 3:
 Two holds for a case if
     the Answer 2 of the case is "yes".
 
@@ -58,6 +61,7 @@ Two holds for a case if
     and Two would hold for the case.
 
 % 'yes' is true, 'no' is false, 'unknown' yields no result and thus status undefined
+rule node_4 with provenance the_rulemap at node 4:
 Three holds for a case if
     the Answer 3 of the case is "yes".
 

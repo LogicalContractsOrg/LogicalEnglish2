@@ -29,10 +29,12 @@ the knowledge base r3_6_accept_delegated_operator_on_leaf_in_draft includes:
 
 the text of the_rulemap is at "sources/accept-delegated-operator-on-leaf-in-draft.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Application holds for a case if
     Applicant is_of age holds for the case
     and Signature is_present holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Applicant is_of age holds for a case if
     the answer to Applicant is_of age for the case is true.
 
@@ -44,6 +46,7 @@ Applicant is_of age holds for a case if
 Applicant is_of age is decided for a case if
     the answer to Applicant is_of age for the case is a truth value.
 
+rule node_3 with provenance the_rulemap at node 3:
 Signature is_present holds for a case if
     the answer to Signature is_present for the case is true.
 

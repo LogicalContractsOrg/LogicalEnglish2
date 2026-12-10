@@ -40,6 +40,7 @@ the text of the_rulemap is at "sources/hardship-with-text-and-action.ruml".
 
 sgb xii 90 is published at "https://www.gesetze-im-internet.de/sgb_12/__90.html".
 
+rule node_1 with provenance the_rulemap at node 1:
 Härtefallleistung holds for a case if
     Härtefall liegt vor holds for the case.
 
@@ -69,6 +70,7 @@ Härtefall liegt vor is decided for a case if
     and Eigenanteil über 800 eur is decided for the case
     and Alleinlebend is decided for the case.
 
+rule node_4 with provenance the_rulemap at node 4:
 Pflegegrad mindestens 3 holds for a case if
     the answer to Pflegegrad mindestens 3 for the case is true.
 
@@ -80,6 +82,7 @@ Pflegegrad mindestens 3 holds for a case if
 Pflegegrad mindestens 3 is decided for a case if
     the answer to Pflegegrad mindestens 3 for the case is a truth value.
 
+rule node_5 with provenance the_rulemap at node 5:
 Eigenanteil über 800 eur holds for a case if
     the answer to Eigenanteil über 800 eur for the case is true.
 
@@ -91,6 +94,7 @@ Eigenanteil über 800 eur holds for a case if
 Eigenanteil über 800 eur is decided for a case if
     the answer to Eigenanteil über 800 eur for the case is a truth value.
 
+rule node_6 with provenance the_rulemap at node 6:
 Alleinlebend holds for a case if
     the answer to Alleinlebend for the case is true.
 

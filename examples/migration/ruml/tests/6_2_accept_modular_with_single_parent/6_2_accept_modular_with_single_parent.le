@@ -31,16 +31,20 @@ the knowledge base r6_2_accept_modular_with_single_parent includes:
 
 the text of the_rulemap is at "sources/accept-modular-with-single-parent.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Antrag holds for a case if
     Antrag_a holds for the case
     and Antrag_b holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Antrag_a holds for a case if
     Nur einmal referenziert holds for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Antrag_b holds for a case if
     Einfach referenziert holds for the case.
 
+rule node_5 with provenance the_rulemap at node 5:
 Nur einmal referenziert holds for a case if
     the answer to Nur einmal referenziert for the case is true.
 
@@ -49,6 +53,7 @@ Nur einmal referenziert holds for a case if
     it is not the case that the answer to Nur einmal referenziert for the case is a truth value
     and Nur einmal referenziert would hold for the case.
 
+rule node_6 with provenance the_rulemap at node 6:
 Einfach referenziert holds for a case if
     the answer to Einfach referenziert for the case is true.
 

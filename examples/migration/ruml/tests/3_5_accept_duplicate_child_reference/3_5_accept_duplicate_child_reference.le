@@ -26,12 +26,15 @@ the knowledge base r3_5_accept_duplicate_child_reference includes:
 
 the text of the_rulemap is at "sources/accept-duplicate-child-reference.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Antrag holds for a case if
     Unterschrift liegt vor holds for the case.
 
+rule node_1 with provenance the_rulemap at node 1:
 Antrag holds for a case if
     Unterschrift liegt vor holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Unterschrift liegt vor holds for a case if
     the answer to Unterschrift liegt vor for the case is true.
 

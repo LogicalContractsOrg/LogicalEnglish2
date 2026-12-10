@@ -29,10 +29,12 @@ the knowledge base r3_4_credit_worthiness_check includes:
 
 the text of the_rulemap is at "sources/credit-worthiness-check.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Credit worthiness check holds for a case if
     Income verification holds for the case
     and Credit score check holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Income verification holds for a case if
     the answer to Income verification for the case is true.
 
@@ -41,6 +43,7 @@ Income verification holds for a case if
     it is not the case that the answer to Income verification for the case is a truth value
     and Income verification would hold for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Credit score check holds for a case if
     the answer to Credit score check for the case is true.
 

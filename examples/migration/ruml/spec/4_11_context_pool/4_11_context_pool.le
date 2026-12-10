@@ -33,9 +33,11 @@ estg 32a is published at "https://www.gesetze-im-internet.de/estg/__32a.html".
 
 guidelines is published at "https://www.example.gov/haertefall-richtlinien.pdf".
 
+rule node_1 with provenance the_rulemap at node 1:
 Härtefall anerkennen holds for a case if
     Einkommensgrenze unterschritten holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Einkommensgrenze unterschritten holds for a case if
     the answer to Einkommensgrenze unterschritten for the case is true.
 

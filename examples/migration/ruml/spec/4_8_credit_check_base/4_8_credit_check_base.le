@@ -36,6 +36,7 @@ Kreditprüfung holds for a case if
     Einkommen ausreichend holds for the case
     and Bonität ausreichend holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Einkommen ausreichend holds for a case if
     the answer to Einkommen ausreichend for the case is true.
 
@@ -44,6 +45,7 @@ Einkommen ausreichend holds for a case if
     it is not the case that the answer to Einkommen ausreichend for the case is a truth value
     and Einkommen ausreichend would hold for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Bonität ausreichend holds for a case if
     the Bonitätsscore of the case is a number N
     and N >= 600.

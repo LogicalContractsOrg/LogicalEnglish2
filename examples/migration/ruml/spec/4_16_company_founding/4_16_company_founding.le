@@ -30,6 +30,7 @@ the knowledge base r4_16_company_founding includes:
 
 the text of the_rulemap is at "sources/company-founding.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Company validly founded holds for a case if
     Articles of association notarised holds for the case
     and Share capital at least eur 25000 holds for the case
@@ -43,6 +44,7 @@ Articles of association notarised holds for a case if
 Share capital at least eur 25000 holds for a case if
     Share capital at least eur 25000 would hold for the case.
 
+rule node_4 with provenance the_rulemap at node 4:
 Entered in the commercial register holds for a case if
     the answer to Entered in the commercial register for the case is true.
 

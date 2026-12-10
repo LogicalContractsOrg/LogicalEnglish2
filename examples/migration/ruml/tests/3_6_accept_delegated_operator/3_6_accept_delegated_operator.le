@@ -48,6 +48,7 @@ child 3 of Mindestens zwei Merkmale erfüllt counts for a case if
     Merkmal 3 holds for the case.
 
 % Mindestens zwei der drei Merkmale müssen erfüllt sein
+rule node_1 with provenance the_rulemap at node 1:
 Mindestens zwei Merkmale erfüllt holds for a case if
     Mindestens zwei Merkmale erfüllt is decided for the case
     and a number M is the count of each N such that
@@ -63,6 +64,7 @@ Mindestens zwei Merkmale erfüllt is decided for a case if
     and Merkmal 2 is decided for the case
     and Merkmal 3 is decided for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Merkmal 1 holds for a case if
     the answer to Merkmal 1 for the case is true.
 
@@ -74,6 +76,7 @@ Merkmal 1 holds for a case if
 Merkmal 1 is decided for a case if
     the answer to Merkmal 1 for the case is a truth value.
 
+rule node_3 with provenance the_rulemap at node 3:
 Merkmal 2 holds for a case if
     the answer to Merkmal 2 for the case is true.
 
@@ -85,6 +88,7 @@ Merkmal 2 holds for a case if
 Merkmal 2 is decided for a case if
     the answer to Merkmal 2 for the case is a truth value.
 
+rule node_4 with provenance the_rulemap at node 4:
 Merkmal 3 holds for a case if
     the answer to Merkmal 3 for the case is true.
 

@@ -56,6 +56,7 @@ child 3 of Stichprobe ausgewählt counts for a case if
 Stichprobe ausgewählt holds for a case if
     Stichprobe ausgewählt would hold for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Merkmal 1 holds for a case if
     the answer to Merkmal 1 for the case is true.
 
@@ -67,6 +68,7 @@ Merkmal 1 holds for a case if
 Merkmal 1 is decided for a case if
     the answer to Merkmal 1 for the case is a truth value.
 
+rule node_3 with provenance the_rulemap at node 3:
 Merkmal 2 holds for a case if
     the answer to Merkmal 2 for the case is true.
 
@@ -78,6 +80,7 @@ Merkmal 2 holds for a case if
 Merkmal 2 is decided for a case if
     the answer to Merkmal 2 for the case is a truth value.
 
+rule node_4 with provenance the_rulemap at node 4:
 Merkmal 3 holds for a case if
     the answer to Merkmal 3 for the case is true.
 
@@ -124,9 +127,9 @@ scenario generated_3 is, as stated in "accept-delegated-nondeterministic-express
     the answer to Merkmal 2 for case 1 is true.
     the answer to Merkmal 3 for case 1 is true.
     % pending — waits for residue r_6 (node 1):
-    % node_1 expects answers [].
+    % node_1 expects answers ["Stichprobe ausgewählt holds for case 1"] and any unknowns.
     % pending — waits for residue r_6 (node 1):
-    % not_node_1 expects answers ["it is not the case that Stichprobe ausgewählt holds for case 1"].
+    % not_node_1 expects answers [].
     node_2 expects answers [].
     not_node_2 expects answers ["it is not the case that Merkmal 1 holds for case 1"].
     node_3 expects answers ["Merkmal 2 holds for case 1"] and any unknowns.

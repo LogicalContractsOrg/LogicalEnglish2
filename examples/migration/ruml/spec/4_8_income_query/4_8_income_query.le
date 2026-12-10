@@ -25,6 +25,7 @@ the knowledge base r4_8_income_query includes:
 
 the text of the_rulemap is at "sources/income-query.ruml".
 
+rule node_1 with provenance the_rulemap at node 1:
 Einkommen ausreichend holds for a case if
     the Jahreseinkommen of the case is a number N
     and N > 50000.

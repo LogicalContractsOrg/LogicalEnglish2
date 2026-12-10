@@ -30,13 +30,16 @@ bgb 823 is published at "/akn/de/act/1896-08-18/bgb#sec_823__subsec_1".
 
 guidelines is published at "https://www.example.gov/haertefall-richtlinien.pdf".
 
+rule node_1 with provenance the_rulemap at node 1:
 Härtefall anerkennen holds for a case if
     Begründung laut Gutachten plausibel holds for the case
     and Begründung plausibel holds for the case.
 
+rule node_2 with provenance the_rulemap at node 2:
 Begründung laut Gutachten plausibel holds for a case if
     Begründung laut Gutachten plausibel is judged to hold for the case.
 
+rule node_3 with provenance the_rulemap at node 3:
 Begründung plausibel holds for a case if
     Begründung plausibel is judged to hold for the case.
 

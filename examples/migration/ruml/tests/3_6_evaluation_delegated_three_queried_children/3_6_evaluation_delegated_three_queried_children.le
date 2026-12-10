@@ -48,6 +48,7 @@ child 3 of root counts for a case if
     Three holds for the case.
 
 % Two or more are true
+rule node_1 with provenance the_rulemap at node 1:
 root holds for a case if
     root is decided for the case
     and a number M is the count of each N such that
@@ -64,6 +65,7 @@ root is decided for a case if
     and Three is decided for the case.
 
 % 'yes' is true, 'no' is false, 'unknown' yields no result and thus status undefined
+rule node_2 with provenance the_rulemap at node 2:
 One holds for a case if
     the Answer 1 of the case is "yes".
 
@@ -79,6 +81,7 @@ One is decided for a case if
         and it is not the case that the Answer 1 of the case is "no".
 
 % 'yes' is true, 'no' is false, 'unknown' yields no result and thus status undefined
+rule node_3 with provenance the_rulemap at node 3:
 Two holds for a case if
     the Answer 2 of the case is "yes".
 
@@ -94,6 +97,7 @@ Two is decided for a case if
         and it is not the case that the Answer 2 of the case is "no".
 
 % 'yes' is true, 'no' is false, 'unknown' yields no result and thus status undefined
+rule node_4 with provenance the_rulemap at node 4:
 Three holds for a case if
     the Answer 3 of the case is "yes".
 
