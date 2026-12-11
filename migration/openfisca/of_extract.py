@@ -4032,6 +4032,11 @@ def default_literal(var):
     None where there is none to write, or where not stating the value already
     means the default (a Boolean: a judgment no case states does not hold)."""
     dv = default_value(var)
+    if dv is None and var.value_type is str and isinstance(var.default_value, str) and var.default_value:
+        #  a text whose default is not empty (openfisca-france's `nationalite`,
+        #  'FR'): without it, a case that states no nationality met no
+        #  nationality condition, and no one was eligible for the PPA
+        dv = var.default_value
     if dv is None or isinstance(dv, bool):
         return None
     if isinstance(dv, (int, float)):

@@ -2747,10 +2747,18 @@ check_function_application(Parts, Templates, Value, VMIn, VMOut, AllowVars, Dept
     (   Leads == any -> true
     ;   parts_lead_word(Parts, W), memberchk(W, Leads)
     ),
+    %  A phrase binds tighter than arithmetic: in `the share of the unit *
+    %  (the cost of the unit / 12) + 1` the share is of the unit, not of the
+    %  whole calculation; `the double of (the fee + 1)` takes a bracketed one.
+    %  Tested before any template is matched: the reader of a calculation
+    %  asks about every span of it (an income-tax twin's long formulas spent
+    %  most of their parse matching spans with operators against functions).
+    \+ top_level_operator(Parts, 0),
     %  Not a complete instance of anything: `the price … is 30` is a literal,
     %  not the value of a function.
     \+ match_template(Parts, Templates, VMIn, _, _, AllowVars, Depth),
-    member(Dict, Templates), function_dict(Dict),
+    function_candidates(Templates, Parts, Cands),
+    member(_-Dict, Cands),
     copy_term(Dict, dict(FunctorArgs, _, WV, _, _, _, _, _, _, _)),
     function_prefix(WV, Prefix, ValueVar),
     match_instance_to_template(Parts, Prefix, VMIn, VM1, Templates, AllowVars, Depth),
@@ -2772,6 +2780,29 @@ check_function_application(Parts, Templates, Value, VMIn, VMOut, AllowVars, Dept
         inner_goals_first(VMIn, VM1, Inner, VM2),
         append(Inner, [function_app(Goal)-ValueVar, extra_goal(Goal) | VM2], VMOut)
     ).
+
+%   The functions whose phrase may begin the value Parts: those that begin
+%   with its first word (articles aside), and those that begin with a place,
+%   in the order of the templates (the first that matches is the reading).
+%   Indexed once per template list: an income-tax twin declares 4,600
+%   functions, and each operand of its long sums was matched against all of
+%   them (most of the 520 s its program took to parse).
+function_candidates(Templates, Parts, Cands) :-
+    (   catch(b_getval(le_function_index, fidx(Cached, Assoc0, Any0)), _, fail),
+        Cached == Templates
+    ->  Assoc = Assoc0, Any = Any0
+    ;   findall(L-(I-D), ( nth1(I, Templates, D), function_dict(D),
+                           copy_term(D, dict(_, _, WV, _, _, _, _, _, _, _)),
+                           function_prefix(WV, Prefix, _),
+                           lead_of_prefix(Prefix, L) ), LIDs),
+        findall(ID, member(any-ID, LIDs), Any),
+        exclude([K-_]>>(K == any), LIDs, Keyed),
+        keysort(Keyed, Sorted), group_pairs_by_key(Sorted, Groups),
+        list_to_assoc(Groups, Assoc),
+        b_setval(le_function_index, fidx(Templates, Assoc, Any))
+    ),
+    (   parts_lead_word(Parts, W), get_assoc(W, Assoc, ByWord) -> true ; ByWord = [] ),
+    ord_union(ByWord, Any, Cands).
 
 %   The first words of the declared functions' phrases (articles aside),
 %   once per template list; `any` when a phrase begins with a place.
@@ -2870,8 +2901,9 @@ function_arithmetic(Parts, Templates, Expr, VMIn, VMOut, AllowVars) :-
     top_level_operator(Parts, 0),
     parse_expression(Parts, VMIn, VMOut, Templates, Expr, AllowVars),
     \+ number(Expr), \+ var(Expr),
+    %  (a function read earlier in the rule is asked again: an extra goal)
     once(( member(E, VMOut), \+ memberchk_eq(E, VMIn),
-           ( E = function_app(_)-_ ; E = global_template(_)-_ ) )).
+           ( E = function_app(_)-_ ; E = global_template(_)-_ ; E = extra_goal(_) ) )).
 
 memberchk_eq(X, [Y|Ys]) :- ( X == Y -> true ; memberchk_eq(X, Ys) ).
 

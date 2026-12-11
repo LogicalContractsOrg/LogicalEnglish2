@@ -46,15 +46,125 @@ the functions are:
     the snap gross income limit 165 percent fpl alaska of *a household* is *an amount*.
     the snap gross income limit 165 percent fpl hawaii of *a household* is *an amount*.
     the household size of *a household* is *a number*; scenario element.
-    the snap net income limit 100 percent fpl 48 states dc table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap net income limit 100 percent fpl alaska table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap net income limit 100 percent fpl hawaii table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap gross income limit 130 percent fpl 48 states dc table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap gross income limit 130 percent fpl alaska table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap gross income limit 130 percent fpl hawaii table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap gross income limit 165 percent fpl 48 states dc table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap gross income limit 165 percent fpl alaska table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap gross income limit 165 percent fpl hawaii table for *a household size* from *a first date* to *a last date* is *an amount*.
+
+the templates are:
+    the snap net income limit 100 percent fpl 48 states dc table for *a household size* on *a date* is *an amount* under table snap_net_income_limit_100_percent_fpl_48_states_dc_table.
+    the snap net income limit 100 percent fpl alaska table for *a household size* on *a date* is *an amount* under table snap_net_income_limit_100_percent_fpl_alaska_table.
+    the snap net income limit 100 percent fpl hawaii table for *a household size* on *a date* is *an amount* under table snap_net_income_limit_100_percent_fpl_hawaii_table.
+    the snap gross income limit 130 percent fpl 48 states dc table for *a household size* on *a date* is *an amount* under table snap_gross_income_limit_130_percent_fpl_48_states_dc_table.
+    the snap gross income limit 130 percent fpl alaska table for *a household size* on *a date* is *an amount* under table snap_gross_income_limit_130_percent_fpl_alaska_table.
+    the snap gross income limit 130 percent fpl hawaii table for *a household size* on *a date* is *an amount* under table snap_gross_income_limit_130_percent_fpl_hawaii_table.
+    the snap gross income limit 165 percent fpl 48 states dc table for *a household size* on *a date* is *an amount* under table snap_gross_income_limit_165_percent_fpl_48_states_dc_table.
+    the snap gross income limit 165 percent fpl alaska table for *a household size* on *a date* is *an amount* under table snap_gross_income_limit_165_percent_fpl_alaska_table.
+    the snap gross income limit 165 percent fpl hawaii table for *a household size* on *a date* is *an amount* under table snap_gross_income_limit_165_percent_fpl_hawaii_table.
+
+the table snap_net_income_limit_100_percent_fpl_48_states_dc_table is, with first match, with provenance "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column",
+        confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493":
+    household size | in force                        | amount
+    1              | >= 2023-10-01 and <= 2024-09-30 | 1215
+    2              | >= 2023-10-01 and <= 2024-09-30 | 1644
+    3              | >= 2023-10-01 and <= 2024-09-30 | 2072
+    4              | >= 2023-10-01 and <= 2024-09-30 | 2500
+    5              | >= 2023-10-01 and <= 2024-09-30 | 2929
+    6              | >= 2023-10-01 and <= 2024-09-30 | 3357
+    7              | >= 2023-10-01 and <= 2024-09-30 | 3785
+    8              | >= 2023-10-01 and <= 2024-09-30 | 4214
+
+the table snap_net_income_limit_100_percent_fpl_alaska_table is, with first match, with provenance "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Alaska column",
+        confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493":
+    household size | in force                        | amount
+    1              | >= 2023-10-01 and <= 2024-09-30 | 1518
+    2              | >= 2023-10-01 and <= 2024-09-30 | 2054
+    3              | >= 2023-10-01 and <= 2024-09-30 | 2590
+    4              | >= 2023-10-01 and <= 2024-09-30 | 3125
+    5              | >= 2023-10-01 and <= 2024-09-30 | 3661
+    6              | >= 2023-10-01 and <= 2024-09-30 | 4197
+    7              | >= 2023-10-01 and <= 2024-09-30 | 4733
+    8              | >= 2023-10-01 and <= 2024-09-30 | 5269
+
+the table snap_net_income_limit_100_percent_fpl_hawaii_table is, with first match, with provenance "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Hawaii column",
+        confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493":
+    household size | in force                        | amount
+    1              | >= 2023-10-01 and <= 2024-09-30 | 1398
+    2              | >= 2023-10-01 and <= 2024-09-30 | 1890
+    3              | >= 2023-10-01 and <= 2024-09-30 | 2383
+    4              | >= 2023-10-01 and <= 2024-09-30 | 2875
+    5              | >= 2023-10-01 and <= 2024-09-30 | 3368
+    6              | >= 2023-10-01 and <= 2024-09-30 | 3860
+    7              | >= 2023-10-01 and <= 2024-09-30 | 4353
+    8              | >= 2023-10-01 and <= 2024-09-30 | 4845
+
+the table snap_gross_income_limit_130_percent_fpl_48_states_dc_table is, with first match, with provenance "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column",
+        confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641":
+    household size | in force                        | amount
+    1              | >= 2023-10-01 and <= 2024-09-30 | 1580
+    2              | >= 2023-10-01 and <= 2024-09-30 | 2137
+    3              | >= 2023-10-01 and <= 2024-09-30 | 2694
+    4              | >= 2023-10-01 and <= 2024-09-30 | 3250
+    5              | >= 2023-10-01 and <= 2024-09-30 | 3807
+    6              | >= 2023-10-01 and <= 2024-09-30 | 4364
+    7              | >= 2023-10-01 and <= 2024-09-30 | 4921
+    8              | >= 2023-10-01 and <= 2024-09-30 | 5478
+
+the table snap_gross_income_limit_130_percent_fpl_alaska_table is, with first match, with provenance "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Alaska column",
+        confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641":
+    household size | in force                        | amount
+    1              | >= 2023-10-01 and <= 2024-09-30 | 1973
+    2              | >= 2023-10-01 and <= 2024-09-30 | 2670
+    3              | >= 2023-10-01 and <= 2024-09-30 | 3366
+    4              | >= 2023-10-01 and <= 2024-09-30 | 4063
+    5              | >= 2023-10-01 and <= 2024-09-30 | 4760
+    6              | >= 2023-10-01 and <= 2024-09-30 | 5456
+    7              | >= 2023-10-01 and <= 2024-09-30 | 6153
+    8              | >= 2023-10-01 and <= 2024-09-30 | 6849
+
+the table snap_gross_income_limit_130_percent_fpl_hawaii_table is, with first match, with provenance "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Hawaii column",
+        confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641":
+    household size | in force                        | amount
+    1              | >= 2023-10-01 and <= 2024-09-30 | 1817
+    2              | >= 2023-10-01 and <= 2024-09-30 | 2457
+    3              | >= 2023-10-01 and <= 2024-09-30 | 3098
+    4              | >= 2023-10-01 and <= 2024-09-30 | 3738
+    5              | >= 2023-10-01 and <= 2024-09-30 | 4378
+    6              | >= 2023-10-01 and <= 2024-09-30 | 5018
+    7              | >= 2023-10-01 and <= 2024-09-30 | 5659
+    8              | >= 2023-10-01 and <= 2024-09-30 | 6299
+
+the table snap_gross_income_limit_165_percent_fpl_48_states_dc_table is, with first match, with provenance "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column",
+        confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813":
+    household size | in force                        | amount
+    1              | >= 2023-10-01 and <= 2024-09-30 | 2005
+    2              | >= 2023-10-01 and <= 2024-09-30 | 2712
+    3              | >= 2023-10-01 and <= 2024-09-30 | 3419
+    4              | >= 2023-10-01 and <= 2024-09-30 | 4125
+    5              | >= 2023-10-01 and <= 2024-09-30 | 4832
+    6              | >= 2023-10-01 and <= 2024-09-30 | 5539
+    7              | >= 2023-10-01 and <= 2024-09-30 | 6246
+    8              | >= 2023-10-01 and <= 2024-09-30 | 6952
+
+the table snap_gross_income_limit_165_percent_fpl_alaska_table is, with first match, with provenance "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Alaska column",
+        confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813":
+    household size | in force                        | amount
+    1              | >= 2023-10-01 and <= 2024-09-30 | 2504
+    2              | >= 2023-10-01 and <= 2024-09-30 | 3388
+    3              | >= 2023-10-01 and <= 2024-09-30 | 4273
+    4              | >= 2023-10-01 and <= 2024-09-30 | 5157
+    5              | >= 2023-10-01 and <= 2024-09-30 | 6041
+    6              | >= 2023-10-01 and <= 2024-09-30 | 6925
+    7              | >= 2023-10-01 and <= 2024-09-30 | 7809
+    8              | >= 2023-10-01 and <= 2024-09-30 | 8693
+
+the table snap_gross_income_limit_165_percent_fpl_hawaii_table is, with first match, with provenance "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Hawaii column",
+        confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813":
+    household size | in force                        | amount
+    1              | >= 2023-10-01 and <= 2024-09-30 | 2306
+    2              | >= 2023-10-01 and <= 2024-09-30 | 3119
+    3              | >= 2023-10-01 and <= 2024-09-30 | 3932
+    4              | >= 2023-10-01 and <= 2024-09-30 | 4744
+    5              | >= 2023-10-01 and <= 2024-09-30 | 5557
+    6              | >= 2023-10-01 and <= 2024-09-30 | 6369
+    7              | >= 2023-10-01 and <= 2024-09-30 | 7182
+    8              | >= 2023-10-01 and <= 2024-09-30 | 7995
 
 the knowledge base us_policies_usda_snap_fy_2024_cola_income_eligibility_standards includes:
 
@@ -110,20 +220,9 @@ the contiguous states count is 48 if
     2023-10-01 <= the calculation date
     and the calculation date <= 2024-09-30.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap net income limit 100 percent fpl 48 states dc table for a household size is an amount if
-    the snap net income limit 100 percent fpl 48 states dc table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap net income limit 100 percent fpl 48 states dc table for 1 from 2023-10-01 to 2024-09-30 is 1215, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl 48 states dc table for 2 from 2023-10-01 to 2024-09-30 is 1644, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl 48 states dc table for 3 from 2023-10-01 to 2024-09-30 is 2072, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl 48 states dc table for 4 from 2023-10-01 to 2024-09-30 is 2500, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl 48 states dc table for 5 from 2023-10-01 to 2024-09-30 is 2929, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl 48 states dc table for 6 from 2023-10-01 to 2024-09-30 is 3357, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl 48 states dc table for 7 from 2023-10-01 to 2024-09-30 is 3785, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl 48 states dc table for 8 from 2023-10-01 to 2024-09-30 is 4214, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
+    the snap net income limit 100 percent fpl 48 states dc table for the household size on the calculation date is the amount under table snap_net_income_limit_100_percent_fpl_48_states_dc_table.
 
 rule snap_net_income_limit_100_percent_fpl_48_states_dc_additional_member with provenance "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), each additional person, 48 States, DC, Guam, Virgin Islands column",
         confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493":
@@ -131,20 +230,9 @@ the snap net income limit 100 percent fpl 48 states dc additional member is 429 
     2023-10-01 <= the calculation date
     and the calculation date <= 2024-09-30.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap net income limit 100 percent fpl alaska table for a household size is an amount if
-    the snap net income limit 100 percent fpl alaska table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap net income limit 100 percent fpl alaska table for 1 from 2023-10-01 to 2024-09-30 is 1518, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl alaska table for 2 from 2023-10-01 to 2024-09-30 is 2054, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl alaska table for 3 from 2023-10-01 to 2024-09-30 is 2590, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl alaska table for 4 from 2023-10-01 to 2024-09-30 is 3125, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl alaska table for 5 from 2023-10-01 to 2024-09-30 is 3661, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl alaska table for 6 from 2023-10-01 to 2024-09-30 is 4197, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl alaska table for 7 from 2023-10-01 to 2024-09-30 is 4733, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl alaska table for 8 from 2023-10-01 to 2024-09-30 is 5269, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
+    the snap net income limit 100 percent fpl alaska table for the household size on the calculation date is the amount under table snap_net_income_limit_100_percent_fpl_alaska_table.
 
 rule snap_net_income_limit_100_percent_fpl_alaska_additional_member with provenance "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), each additional person, Alaska column",
         confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493":
@@ -152,20 +240,9 @@ the snap net income limit 100 percent fpl alaska additional member is 536 if
     2023-10-01 <= the calculation date
     and the calculation date <= 2024-09-30.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap net income limit 100 percent fpl hawaii table for a household size is an amount if
-    the snap net income limit 100 percent fpl hawaii table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap net income limit 100 percent fpl hawaii table for 1 from 2023-10-01 to 2024-09-30 is 1398, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl hawaii table for 2 from 2023-10-01 to 2024-09-30 is 1890, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl hawaii table for 3 from 2023-10-01 to 2024-09-30 is 2383, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl hawaii table for 4 from 2023-10-01 to 2024-09-30 is 2875, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl hawaii table for 5 from 2023-10-01 to 2024-09-30 is 3368, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl hawaii table for 6 from 2023-10-01 to 2024-09-30 is 3860, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl hawaii table for 7 from 2023-10-01 to 2024-09-30 is 4353, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
-the snap net income limit 100 percent fpl hawaii table for 8 from 2023-10-01 to 2024-09-30 is 4845, as stated in "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493".
+    the snap net income limit 100 percent fpl hawaii table for the household size on the calculation date is the amount under table snap_net_income_limit_100_percent_fpl_hawaii_table.
 
 rule snap_net_income_limit_100_percent_fpl_hawaii_additional_member with provenance "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), each additional person, Hawaii column",
         confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,215 $1,518 $1,398 2 $1,644 $2,054 $1,890 3 $2,072 $2,590 $2,383 4 $2,500 $3,125 $2,875 5 $2,929 $3,661 $3,368 6 $3,357 $4,197 $3,860 7 $3,785 $4,733 $4,353 8 $4,214 $5,269 $4,845 Each additional person $429 $536 $493":
@@ -173,20 +250,9 @@ the snap net income limit 100 percent fpl hawaii additional member is 493 if
     2023-10-01 <= the calculation date
     and the calculation date <= 2024-09-30.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap gross income limit 130 percent fpl 48 states dc table for a household size is an amount if
-    the snap gross income limit 130 percent fpl 48 states dc table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap gross income limit 130 percent fpl 48 states dc table for 1 from 2023-10-01 to 2024-09-30 is 1580, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl 48 states dc table for 2 from 2023-10-01 to 2024-09-30 is 2137, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl 48 states dc table for 3 from 2023-10-01 to 2024-09-30 is 2694, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl 48 states dc table for 4 from 2023-10-01 to 2024-09-30 is 3250, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl 48 states dc table for 5 from 2023-10-01 to 2024-09-30 is 3807, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl 48 states dc table for 6 from 2023-10-01 to 2024-09-30 is 4364, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl 48 states dc table for 7 from 2023-10-01 to 2024-09-30 is 4921, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl 48 states dc table for 8 from 2023-10-01 to 2024-09-30 is 5478, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
+    the snap gross income limit 130 percent fpl 48 states dc table for the household size on the calculation date is the amount under table snap_gross_income_limit_130_percent_fpl_48_states_dc_table.
 
 rule snap_gross_income_limit_130_percent_fpl_48_states_dc_additional_member with provenance "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), each additional person, 48 States, DC, Guam, Virgin Islands column",
         confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641":
@@ -194,20 +260,9 @@ the snap gross income limit 130 percent fpl 48 states dc additional member is 55
     2023-10-01 <= the calculation date
     and the calculation date <= 2024-09-30.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap gross income limit 130 percent fpl alaska table for a household size is an amount if
-    the snap gross income limit 130 percent fpl alaska table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap gross income limit 130 percent fpl alaska table for 1 from 2023-10-01 to 2024-09-30 is 1973, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl alaska table for 2 from 2023-10-01 to 2024-09-30 is 2670, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl alaska table for 3 from 2023-10-01 to 2024-09-30 is 3366, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl alaska table for 4 from 2023-10-01 to 2024-09-30 is 4063, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl alaska table for 5 from 2023-10-01 to 2024-09-30 is 4760, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl alaska table for 6 from 2023-10-01 to 2024-09-30 is 5456, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl alaska table for 7 from 2023-10-01 to 2024-09-30 is 6153, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl alaska table for 8 from 2023-10-01 to 2024-09-30 is 6849, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
+    the snap gross income limit 130 percent fpl alaska table for the household size on the calculation date is the amount under table snap_gross_income_limit_130_percent_fpl_alaska_table.
 
 rule snap_gross_income_limit_130_percent_fpl_alaska_additional_member with provenance "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), each additional person, Alaska column",
         confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641":
@@ -215,20 +270,9 @@ the snap gross income limit 130 percent fpl alaska additional member is 697 if
     2023-10-01 <= the calculation date
     and the calculation date <= 2024-09-30.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap gross income limit 130 percent fpl hawaii table for a household size is an amount if
-    the snap gross income limit 130 percent fpl hawaii table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap gross income limit 130 percent fpl hawaii table for 1 from 2023-10-01 to 2024-09-30 is 1817, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl hawaii table for 2 from 2023-10-01 to 2024-09-30 is 2457, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl hawaii table for 3 from 2023-10-01 to 2024-09-30 is 3098, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl hawaii table for 4 from 2023-10-01 to 2024-09-30 is 3738, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl hawaii table for 5 from 2023-10-01 to 2024-09-30 is 4378, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl hawaii table for 6 from 2023-10-01 to 2024-09-30 is 5018, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl hawaii table for 7 from 2023-10-01 to 2024-09-30 is 5659, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
-the snap gross income limit 130 percent fpl hawaii table for 8 from 2023-10-01 to 2024-09-30 is 6299, as stated in "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641".
+    the snap gross income limit 130 percent fpl hawaii table for the household size on the calculation date is the amount under table snap_gross_income_limit_130_percent_fpl_hawaii_table.
 
 rule snap_gross_income_limit_130_percent_fpl_hawaii_additional_member with provenance "Gross Monthly Income Eligibility Standards (130 Percent of Poverty Level), each additional person, Hawaii column",
         confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $1,580 $1,973 $1,817 2 $2,137 $2,670 $2,457 3 $2,694 $3,366 $3,098 4 $3,250 $4,063 $3,738 5 $3,807 $4,760 $4,378 6 $4,364 $5,456 $5,018 7 $4,921 $6,153 $5,659 8 $5,478 $6,849 $6,299 Each additional person $557 $697 $641":
@@ -236,20 +280,9 @@ the snap gross income limit 130 percent fpl hawaii additional member is 641 if
     2023-10-01 <= the calculation date
     and the calculation date <= 2024-09-30.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap gross income limit 165 percent fpl 48 states dc table for a household size is an amount if
-    the snap gross income limit 165 percent fpl 48 states dc table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap gross income limit 165 percent fpl 48 states dc table for 1 from 2023-10-01 to 2024-09-30 is 2005, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl 48 states dc table for 2 from 2023-10-01 to 2024-09-30 is 2712, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl 48 states dc table for 3 from 2023-10-01 to 2024-09-30 is 3419, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl 48 states dc table for 4 from 2023-10-01 to 2024-09-30 is 4125, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl 48 states dc table for 5 from 2023-10-01 to 2024-09-30 is 4832, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl 48 states dc table for 6 from 2023-10-01 to 2024-09-30 is 5539, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl 48 states dc table for 7 from 2023-10-01 to 2024-09-30 is 6246, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl 48 states dc table for 8 from 2023-10-01 to 2024-09-30 is 6952, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), 48 States, DC, Guam, Virgin Islands column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
+    the snap gross income limit 165 percent fpl 48 states dc table for the household size on the calculation date is the amount under table snap_gross_income_limit_165_percent_fpl_48_states_dc_table.
 
 rule snap_gross_income_limit_165_percent_fpl_48_states_dc_additional_member with provenance "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), each additional person, 48 States, DC, Guam, Virgin Islands column",
         confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813":
@@ -257,20 +290,9 @@ the snap gross income limit 165 percent fpl 48 states dc additional member is 70
     2023-10-01 <= the calculation date
     and the calculation date <= 2024-09-30.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap gross income limit 165 percent fpl alaska table for a household size is an amount if
-    the snap gross income limit 165 percent fpl alaska table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap gross income limit 165 percent fpl alaska table for 1 from 2023-10-01 to 2024-09-30 is 2504, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl alaska table for 2 from 2023-10-01 to 2024-09-30 is 3388, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl alaska table for 3 from 2023-10-01 to 2024-09-30 is 4273, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl alaska table for 4 from 2023-10-01 to 2024-09-30 is 5157, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl alaska table for 5 from 2023-10-01 to 2024-09-30 is 6041, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl alaska table for 6 from 2023-10-01 to 2024-09-30 is 6925, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl alaska table for 7 from 2023-10-01 to 2024-09-30 is 7809, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl alaska table for 8 from 2023-10-01 to 2024-09-30 is 8693, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Alaska column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
+    the snap gross income limit 165 percent fpl alaska table for the household size on the calculation date is the amount under table snap_gross_income_limit_165_percent_fpl_alaska_table.
 
 rule snap_gross_income_limit_165_percent_fpl_alaska_additional_member with provenance "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), each additional person, Alaska column",
         confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813":
@@ -278,20 +300,9 @@ the snap gross income limit 165 percent fpl alaska additional member is 885 if
     2023-10-01 <= the calculation date
     and the calculation date <= 2024-09-30.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap gross income limit 165 percent fpl hawaii table for a household size is an amount if
-    the snap gross income limit 165 percent fpl hawaii table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap gross income limit 165 percent fpl hawaii table for 1 from 2023-10-01 to 2024-09-30 is 2306, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl hawaii table for 2 from 2023-10-01 to 2024-09-30 is 3119, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl hawaii table for 3 from 2023-10-01 to 2024-09-30 is 3932, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl hawaii table for 4 from 2023-10-01 to 2024-09-30 is 4744, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl hawaii table for 5 from 2023-10-01 to 2024-09-30 is 5557, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl hawaii table for 6 from 2023-10-01 to 2024-09-30 is 6369, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl hawaii table for 7 from 2023-10-01 to 2024-09-30 is 7182, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
-the snap gross income limit 165 percent fpl hawaii table for 8 from 2023-10-01 to 2024-09-30 is 7995, as stated in "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), Hawaii column", confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813".
+    the snap gross income limit 165 percent fpl hawaii table for the household size on the calculation date is the amount under table snap_gross_income_limit_165_percent_fpl_hawaii_table.
 
 rule snap_gross_income_limit_165_percent_fpl_hawaii_additional_member with provenance "Gross Monthly Income Eligibility Standards for Households Where Elderly Disabled Are a Separate Household (165 Percent of Poverty Level), each additional person, Hawaii column",
         confer "Household Size 48 States, DC, Guam, Virgin Islands Alaska Hawaii 1 $2,005 $2,504 $2,306 2 $2,712 $3,388 $3,119 3 $3,419 $4,273 $3,932 4 $4,125 $5,157 $4,744 5 $4,832 $6,041 $5,557 6 $5,539 $6,925 $6,369 7 $6,246 $7,809 $7,182 8 $6952 $8,693 $7,995 Each additional person $707 $885 $813":

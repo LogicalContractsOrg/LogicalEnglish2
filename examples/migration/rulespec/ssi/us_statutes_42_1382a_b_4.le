@@ -12,7 +12,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the annual earned income initial exclusion limit is *an amount*.
     the earned income remainder exclusion rate is *a rate*.
     the blind branch earned income excluded of *a person* is *an amount*.
@@ -21,13 +21,15 @@ the templates are:
     the disabled branch earned income excluded of *a person* is *an amount*.
     the disabled branch self support plan other income excluded of *a person* is *an amount*.
     the age sixty five branch earned income excluded of *a person* is *an amount*.
-    the individual or spouse of *a person* satisfies blind branch status condition; scenario element.
     the earned income not excluded by preceding paragraphs of *a person* is *an amount*; scenario element.
     the expenses reasonably attributable to earning income of *a person* is *an amount*; scenario element.
-    the individual of *a person* has commissioner approved plan for achieving self support; scenario element.
     the other income amount necessary for fulfillment of self support plan of *a person* is *an amount*; scenario element.
-    the individual or spouse of *a person* satisfies disabled not blind branch status condition; scenario element.
     the disability work expense amount necessary and within commissioner limits of *a person* is *an amount*; scenario element.
+
+the templates are:
+    the individual or spouse of *a person* satisfies blind branch status condition; scenario element.
+    the individual of *a person* has commissioner approved plan for achieving self support; scenario element.
+    the individual or spouse of *a person* satisfies disabled not blind branch status condition; scenario element.
     the individual or spouse of *a person* has attained age sixty five and is not included under subparagraph_a or b; scenario element.
 
 the knowledge base us_statutes_42_1382a_b_4 includes:
@@ -46,14 +48,11 @@ rule blind_branch_earned_income_excluded with provenance "42 USC 1382a(b)(4)" at
         confer "if such individual (or such spouse) is blind":
 the blind branch earned income excluded of a person is an amount N if
     the individual or spouse of the person satisfies blind branch status condition
-    and the earned income not excluded by preceding paragraphs of the person is an amount M
-    and the annual earned income initial exclusion limit is an amount K
-    and the earned income remainder exclusion rate is a rate R
-    and the maximum of 0 and M is a number P
-    and the minimum of P and K is a number Q
-    and a number S = M - K
-    and the maximum of 0 and S is a number T
-    and N = Q + R * T
+    and the maximum of 0 and the earned income not excluded by preceding paragraphs of the person is a number M
+    and the minimum of M and the annual earned income initial exclusion limit is a number K
+    and a number P = the earned income not excluded by preceding paragraphs of the person - the annual earned income initial exclusion limit
+    and the maximum of 0 and P is a number Q
+    and N = K + the earned income remainder exclusion rate * Q
     otherwise the person is a person
     and N = 0.
 
@@ -61,8 +60,7 @@ rule blind_branch_earning_expenses_excluded with provenance "42 USC 1382a(b)(4)"
         confer "if such individual (or such spouse) is blind":
 the blind branch earning expenses excluded of a person is an amount N if
     the individual or spouse of the person satisfies blind branch status condition
-    and the expenses reasonably attributable to earning income of the person is an amount M
-    and the maximum of 0 and M is N
+    and the maximum of 0 and the expenses reasonably attributable to earning income of the person is N
     otherwise the person is a person
     and N = 0.
 
@@ -71,8 +69,7 @@ rule blind_branch_self_support_plan_other_income_excluded with provenance "42 US
 the blind branch self support plan other income excluded of a person is an amount N if
     the individual or spouse of the person satisfies blind branch status condition
     and the individual of the person has commissioner approved plan for achieving self support
-    and the other income amount necessary for fulfillment of self support plan of the person is an amount M
-    and the maximum of 0 and M is N
+    and the maximum of 0 and the other income amount necessary for fulfillment of self support plan of the person is N
     otherwise the person is a person
     and N = 0.
 
@@ -80,19 +77,15 @@ rule disabled_branch_earned_income_excluded with provenance "42 USC 1382a(b)(4)"
         confer "if such individual (or such spouse) is disabled but not blind":
 the disabled branch earned income excluded of a person is an amount N if
     the individual or spouse of the person satisfies disabled not blind branch status condition
-    and the earned income not excluded by preceding paragraphs of the person is an amount M
-    and the annual earned income initial exclusion limit is an amount K
-    and the disability work expense amount necessary and within commissioner limits of the person is an amount P
-    and the earned income remainder exclusion rate is a rate R
-    and the maximum of 0 and M is a number Q
-    and the minimum of Q and K is a number S
-    and a number T = M - S
+    and the maximum of 0 and the earned income not excluded by preceding paragraphs of the person is a number M
+    and the minimum of M and the annual earned income initial exclusion limit is a number K
+    and a number P = the earned income not excluded by preceding paragraphs of the person - K
+    and the maximum of 0 and P is a number Q
+    and the maximum of 0 and the disability work expense amount necessary and within commissioner limits of the person is a number R
+    and the minimum of Q and R is a number S
+    and a number T = the earned income not excluded by preceding paragraphs of the person - K - S
     and the maximum of 0 and T is a number U
-    and the maximum of 0 and P is a number V
-    and the minimum of U and V is a number W
-    and a number X = M - S - W
-    and the maximum of 0 and X is a number Y
-    and N = S + W + R * Y
+    and N = K + S + the earned income remainder exclusion rate * U
     otherwise the person is a person
     and N = 0.
 
@@ -101,8 +94,7 @@ rule disabled_branch_self_support_plan_other_income_excluded with provenance "42
 the disabled branch self support plan other income excluded of a person is an amount N if
     the individual or spouse of the person satisfies disabled not blind branch status condition
     and the individual of the person has commissioner approved plan for achieving self support
-    and the other income amount necessary for fulfillment of self support plan of the person is an amount M
-    and the maximum of 0 and M is N
+    and the maximum of 0 and the other income amount necessary for fulfillment of self support plan of the person is N
     otherwise the person is a person
     and N = 0.
 
@@ -110,14 +102,11 @@ rule age_sixty_five_branch_earned_income_excluded with provenance "42 USC 1382a(
         confer "has attained age 65 and is not included under subparagraph (A) or (B)":
 the age sixty five branch earned income excluded of a person is an amount N if
     the individual or spouse of the person has attained age sixty five and is not included under subparagraph_a or b
-    and the earned income not excluded by preceding paragraphs of the person is an amount M
-    and the annual earned income initial exclusion limit is an amount K
-    and the earned income remainder exclusion rate is a rate R
-    and the maximum of 0 and M is a number P
-    and the minimum of P and K is a number Q
-    and a number S = M - K
-    and the maximum of 0 and S is a number T
-    and N = Q + R * T
+    and the maximum of 0 and the earned income not excluded by preceding paragraphs of the person is a number M
+    and the minimum of M and the annual earned income initial exclusion limit is a number K
+    and a number P = the earned income not excluded by preceding paragraphs of the person - the annual earned income initial exclusion limit
+    and the maximum of 0 and P is a number Q
+    and N = K + the earned income remainder exclusion rate * Q
     otherwise the person is a person
     and N = 0.
 

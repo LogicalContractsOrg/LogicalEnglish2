@@ -80,4 +80,113 @@ test(runs_on_openfisca_core, [condition(( venv, twin_built(openfisca, country_te
     read_string(O, _, S), close(O),
     sub_string(S, _, _, _, " 0 fail, 0 error").
 
+%   A case's group values go to the group of their variable's entity (a
+%   Universal Credit case gives the household's savings beside the benefit
+%   unit's values), and a judgment the rules derive that a case states is an
+%   input that sets it (a partner's limited capability for work): before,
+%   OpenFisca refused 35 of the 167 cases and 9 failed.
+test(case_values_go_to_their_entity) :-
+    T = "the target language is: prolog.
+
+the templates are:
+    *a person* is a member of *a benunit*.
+    *a person* is a member of *a household*.
+    the savings of *a household* is *an amount*.
+    *a person* is disabled.
+    *a person* is limited.
+    *a benunit* is eligible.
+
+the knowledge base care includes:
+
+a person is limited if
+    the person is disabled.
+
+a benunit is eligible if
+    the benunit is a benunit
+    and a number N is the count of each P such that
+        a person P is a member of the benunit
+        and P is limited
+    and N > 0.
+
+scenario one is:
+    benunit_1 is a benunit.
+    the savings of benunit_1 is 100.
+    person_1 is a person.
+    person_1 is a member of benunit_1.
+    person_1 is limited.
+    q expects answers [\"benunit_1 is eligible\"].
+
+query q is:
+    which benunit is eligible.
+",
+    le_kbs:load_text(T, KB),
+    openfisca_module(KB, _, Tests),
+    assertion(sub_string(Tests, _, _, _, "      p1:\n        limited: true")),
+    assertion(sub_string(Tests, _, _, _, "    households:\n      g1:\n        members: [p1]\n        savings: 100")),
+    assertion(\+ sub_string(Tests, _, _, _, "    benunits:\n      g1:\n        members: [p1]\n        savings")).
+
+%   A value a case may give, after the date guards of a rule in force for a
+%   period, is still the rule's given value (a PolicyEngine-US twin's
+%   snap_max_allotment was refused for it); a value another variable gives
+%   in words is a text, and the largest of the members' texts is the first
+%   member's (numpy has no maximum of words).
+test(given_after_date_guards_and_text_values) :-
+    T = "the target language is: prolog.
+
+the functions are:
+    the calculation date is *a date*; scenario element.
+
+the templates are:
+    *a person* is a member of *a household*.
+    the allotment of *a household* is *an amount*.
+    the allotment given of *a household* is *an amount*; scenario element.
+    the region of *a household* is *a text*.
+    the member region of *a person* is *an amount*.
+    the main region of *a household* is *a text*.
+
+the knowledge base snapish includes:
+
+the member region of a person is an amount N if
+    the person is a member of a household
+    and the region of the household is N.
+
+the allotment of a household is an amount N if
+    1900-01-01 <= the calculation date
+    and the calculation date <= 2026-09-30
+    and the allotment given of the household is N
+        otherwise the household is a household
+        and N = 10.
+
+the main region of a household is a text T if
+    the household is a household
+    and T is the maximum of each K such that
+        a person is a member of the household
+        and the member region of the person is an amount K.
+
+the allotment of a household is an amount N if
+    2026-10-01 <= the calculation date
+    and the allotment given of the household is N
+        otherwise the household is a household
+        and N = 20.
+
+scenario one is:
+    the calculation date is 2025-01-01.
+    household_1 is a household.
+    the region of household_1 is \"CONTIGUOUS_US\".
+    person_1 is a person.
+    person_1 is a member of household_1.
+    q expects answers [\"the allotment of household_1 is 10\"].
+    r expects answers [\"the main region of household_1 is CONTIGUOUS_US\"].
+
+query r is:
+    the main region of which household is which text.
+
+query q is:
+    the allotment of which household is which amount.
+",
+    le_kbs:load_text(T, KB),
+    openfisca_module(KB, M, _),
+    assertion(sub_string(M, _, _, _, "class member_region(Variable):\n    value_type = str")),
+    assertion(sub_string(M, _, _, _, "household.value_from_first_person(household.members('member_region', period))")).
+
 :- end_tests(openfisca_export).

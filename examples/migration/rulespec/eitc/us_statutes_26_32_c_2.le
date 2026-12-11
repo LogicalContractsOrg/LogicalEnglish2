@@ -58,30 +58,30 @@ the amount excluded from gross income by reason of section 112 of a tax unit is 
         and the tax unit is served in combat zone during month
         and the active service compensation as enlisted member excluding pensions and retirement pay of the tax unit is an amount M
         otherwise the tax unit is member below grade of commissioned officer in armed forces
-        and the tax unit is hospitalized resulting from combat zone wounds disease or injury
-        and the months beginning after combatant activities termination of the tax unit <= the hospitalization after combat zone termination limit years
-        and it is not the case that the tax unit is vietnam combat zone hospitalization month after january 1978
-        and the active service compensation as enlisted member excluding pensions and retirement pay of the tax unit is an amount M
-        otherwise an amount M = 0
+            and the tax unit is hospitalized resulting from combat zone wounds disease or injury
+            and the months beginning after combatant activities termination of the tax unit <= the hospitalization after combat zone termination limit years
+            and it is not the case that the tax unit is vietnam combat zone hospitalization month after january 1978
+            and the active service compensation as enlisted member excluding pensions and retirement pay of the tax unit is M
+        otherwise M = 0
     and the tax unit is commissioned officer in armed forces excluding commissioned warrant officer
         and the tax unit is served in combat zone during month
         and the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit is an amount K
         and the minimum of K and the maximum enlisted amount for commissioned officer months of the tax unit is a number P
         otherwise the tax unit is commissioned officer in armed forces excluding commissioned warrant officer
-        and the tax unit is hospitalized resulting from combat zone wounds disease or injury
-        and the months beginning after combatant activities termination of the tax unit <= the hospitalization after combat zone termination limit years
-        and it is not the case that the tax unit is vietnam combat zone hospitalization month after january 1978
-        and the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit is an amount K
-        and the maximum enlisted amount for commissioned officer months of the tax unit is the maximum enlisted amount for commissioned officer months of the tax unit
-        and the minimum of K and the maximum enlisted amount for commissioned officer months of the tax unit is a number P
-        otherwise a number P = 0
+            and the tax unit is hospitalized resulting from combat zone wounds disease or injury
+            and the months beginning after combatant activities termination of the tax unit <= the hospitalization after combat zone termination limit years
+            and it is not the case that the tax unit is vietnam combat zone hospitalization month after january 1978
+            and the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit is K
+            and the maximum enlisted amount for commissioned officer months of the tax unit is the maximum enlisted amount for commissioned officer months of the tax unit
+            and the minimum of K and the maximum enlisted amount for commissioned officer months of the tax unit is P
+        otherwise P = 0
     and the tax unit is armed forces member in missing status during vietnam conflict as result of conflict
         and it is not the case that the tax unit is officially absent from post of duty without authority
         and the armed forces missing status active service compensation of the tax unit is an amount Q
-        otherwise an amount Q = 0
+        otherwise Q = 0
     and the tax unit is civilian employee in missing status during vietnam conflict as result of conflict
         and the civilian employee missing status active service compensation of the tax unit is an amount R
-        otherwise an amount R = 0
+        otherwise R = 0
     and N = M + P + Q + R.
 
 
@@ -100,7 +100,7 @@ rule earned_income with provenance "26 USC 32(c)(2)" at "(A), 26 USC 32(c)(2)(B)
 the earned income of a tax unit is an amount N if
     the taxpayer of the tax unit elects to treat section 112 excluded amounts as earned income
         and the amount excluded from gross income by reason of section 112 of the tax unit is an amount M
-        otherwise an amount M = 0
+        otherwise M = 0
     and N = the earned income before section 112 election of the tax unit + M.
 
 scenario employee_compensation_plus_self_employment_earnings is, as stated in "sources/us/statutes/26/32/c/2.test.yaml" at case 1:

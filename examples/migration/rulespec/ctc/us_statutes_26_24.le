@@ -179,7 +179,7 @@ the ctc phase out threshold under subsection h of a tax unit is an amount if
         and C = 1
         and the ctc joint phase out threshold under subsection h is the amount
         otherwise the tax unit is a tax_unit
-        and the ctc other phase out threshold under subsection h is the amount.
+            and the ctc other phase out threshold under subsection h is the amount.
 
 rule ctc_maximum_before_phase_out_under_subsection_h with provenance "26 USC 24(h)" at "(2), 24(h)(4)":
 the ctc maximum before phase out under subsection h of a tax unit is an amount N if
@@ -302,9 +302,9 @@ the ctc phaseout threshold base of a tax unit is an amount if
     and the ctc phaseout joint threshold of the tax unit applies
         and the ctc joint threshold base is the amount
         otherwise the ctc phaseout separate threshold of the tax unit applies
-        and the ctc separate threshold base is the amount
+            and the ctc separate threshold base is the amount
         otherwise the tax unit is a tax_unit
-        and the ctc unmarried threshold base is the amount.
+            and the ctc unmarried threshold base is the amount.
 
 rule ctc_phaseout_threshold with provenance "26 USC 24" at "(b)(2), 24(h)(3)":
 the ctc phaseout threshold of a tax unit is an amount if
@@ -319,7 +319,7 @@ the ctc maximum before phaseout of a tax unit is an amount N if
     and the tax unit is ctc subsection h special rules apply
         and the ctc maximum before phase out under subsection h of the tax unit is N
         otherwise the ctc qualifying children count of the tax unit is a number M
-        and N = M * the ctc child amount base.
+            and N = M * the ctc child amount base.
 
 rule ctc_phaseout_amount with provenance "26 USC 24" at "(b)(1)":
 the ctc phaseout amount of a tax unit is an amount N if
@@ -337,7 +337,7 @@ the ctc before advance payments of a tax unit is an amount N if
         and a number M = the ctc maximum before phaseout of the tax unit - the ctc phaseout amount of the tax unit
         and the maximum of 0 and M is N
         otherwise the tax unit is a tax_unit
-        and N = 0.
+            and N = 0.
 
 rule ctc_after_advance_payments with provenance "26 USC 24" at "(j)(1)":
 the ctc after advance payments of a tax unit is an amount N if

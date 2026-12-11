@@ -106,11 +106,11 @@ the individual income considered for household eligibility and allotment of a pe
     and the person is individual ineligible for snap participation due to residence or status
         and the person is state exercises income pro rata share option
             and the income pro rata share of the person is a rate R
-            otherwise a rate R = 0
+            otherwise R = 0
         and a number M = the individual income of the person - R
         and the maximum of 0 and M is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule individual_financial_resources_considered_for_household_eligibility_and_allotment with provenance "7 U.S.C. 2015(f)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
@@ -119,7 +119,7 @@ the individual financial resources considered for household eligibility and allo
     and the person is individual ineligible for snap participation due to residence or status
         and the maximum of 0 and the individual financial resources of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 scenario negative_resources_are_clamped_at_zero is, as stated in "sources/us/statutes/7/2015/f.test.yaml" at case 1:
     person_1 is a person.

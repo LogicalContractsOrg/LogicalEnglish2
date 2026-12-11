@@ -160,8 +160,10 @@ analyse(KB, MId, Rules, Cases, Options) :-
     %  a decision table is the family of rules it stands for (step 2.8 of
     %  MigrationsRenewalPlan §8): until December 2026 a program with a table
     %  could not be exported to RuleSpec, OpenFisca or Catala at all
-    table_rules(KB, TRs),
-    append(Items1, TRs, Items2),
+    retractall(dated_table_(_, _)),
+    table_rules(KB, Items1, TRs),
+    append(Items1, TRs, Items2a),
+    dated_lookups(Items2a, Items2),
     distribute_tables(Items2, Items),
     include([I]>>( I = template(_, _, _) ; I = function(_, _, _) ), Items, Ts),
     findall(rule(H, B, O), member(rule(H, B, O), Items), Rs),
@@ -178,25 +180,78 @@ analyse(KB, MId, Rules, Cases, Options) :-
     findall(Q-G, member(query(Q, G), Items), Qs),
     maplist(case_out(MId, Ts, Qs), Ss, Cases).
 
-%!  table_rules(+KB, -Rules) is det.
+%!  table_rules(+KB, +Items, -Rules) is det.
 %
 %   Each global decision table of KB as one rule of its template: the rows
 %   as the alternatives of an `otherwise` chain (first match, and unique
 %   match, where the order cannot change an answer), or as one rule per row
 %   (all matches). A row's input cell is a value of the head, a condition
 %   on the place, or nothing (`any`); its last cell is the output.
-:- dynamic from_table_/1.
+:- dynamic from_table_/1, dated_table_/2.
 
-table_rules(KB, Rules) :-
+table_rules(KB, Items, Rules) :-
     retractall(from_table_(_)),
     forall(( current_predicate(KB:le_table/6), KB:le_table(K, _, F/_, _, _, _), atom(K) ),
            assertz(from_table_(F))),
     findall(R, ( current_predicate(KB:le_table/6),
                  KB:le_table(Key, Policy, F/A, _, _, _),
                  atom(Key),                                  % not a scenario's table
-                 table_rule(KB, Key, Policy, F, A, R) ),
+                 table_rule(KB, Items, Key, Policy, F, A, R) ),
             Rules0),
     append(Rules0, Rules).
+
+%   A table of a parameter's dated versions (the twin builder's, since 11
+%   December 2026: a key, an "in force" column of dates, the value): the
+%   dated rows the exporter read before, `<table>_dated(Key, From, To,
+%   Value)`, which become the parameter's versions (rule_out/7); the rule
+%   that looks the table up on the calculation date reads them
+%   (dated_lookups/2).
+table_rule(KB, Items, Key, _, F, 3, Facts) :-
+    findall(I-Cells, ( current_predicate(KB:le_table_row/6),
+                       KB:le_table_row(Key, I, _, Cells, _, _) ), Rows0),
+    keysort(Rows0, Rows1), pairs_values(Rows1, Rows),
+    Rows \== [],
+    atom_concat(F, '_dated', DF),
+    (   member(table(Key, TOpts, _, _), Items), memberchk(provenance(P), TOpts) -> Opts = [provenance(P)] ; Opts = [] ),
+    maplist(in_force_fact(DF, Opts), Rows, Facts), !,
+    assertz(dated_table_(F, DF)).
+table_rule(KB, _, Key, Policy, F, A, Rules) :-
+    table_rule(KB, Key, Policy, F, A, Rules).
+
+in_force_fact(DF, Opts, [val(I), test(T), val(V)], fact(H, Opts)) :-
+    in_force_dates(T, From, To),
+    H =.. [DF, I, From, To, V].
+
+in_force_dates(cmp(>=, D0), From, date(9999, 12, 31)) :- !, date_cell(D0, From).
+in_force_dates(and(cmp(>=, D0), cmp(Op, D1)), From, To) :-
+    memberchk(Op, [=<, <=]), date_cell(D0, From), date_cell(D1, To).
+
+date_cell(date(Y, M, D), date(Y, M, D)) :- !.
+date_cell(A, date(Y, M, D)) :-
+    ( atom(A) ; string(A) ),
+    split_string(A, "-", "", [YS, MS, DS]),
+    number_string(Y, YS), number_string(M, MS), number_string(D, DS).
+
+%   The look-up of such a table on a date, `the X for K on D is V under
+%   table T`, as the rule of a dated table reads its rows.
+dated_lookups(Items0, Items) :-
+    (   dated_table_(_, _)
+    ->  exclude(dated_table_template, Items0, Items1),
+        maplist(dated_lookup, Items1, Items)
+    ;   Items = Items0
+    ).
+
+dated_table_template(template(F, _, _)) :- dated_table_(F, _).
+
+dated_lookup(T0, T) :- var(T0), !, T = T0.
+dated_lookup(T0, T) :-
+    compound(T0), T0 =.. [F, K, D, V], dated_table_(F, DF), !,
+    G =.. [DF, K, From, To, V],
+    T = and(and(G, le_le(From, D)), le_le(D, To)).
+dated_lookup(T0, T) :-
+    compound(T0), !,
+    T0 =.. [F|As0], maplist(dated_lookup, As0, As), T =.. [F|As].
+dated_lookup(T, T).
 
 table_rule(KB, Key, Policy, F, A, Rules) :-
     findall(I-Cells, ( current_predicate(KB:le_table_row/6),
@@ -363,12 +418,19 @@ given_only(DF, GF) :-
     Bs \== [],
     forall(member(B, Bs), ( compound(B), functor(B, GF, _) )).
 
-%   A rule's alternatives without the given value first.
+%   A rule's alternatives without the given value first. The alternatives
+%   may come after conditions of the rule's own (the date guards of a
+%   rule in force for a period: a PolicyEngine-US twin's snap_max_allotment).
 strip_given(H-B0-O, H-B-O) :-
-    (   B0 = or(A, and(not(_), Rest)), compound(A), functor(A, GF, _), given_t(GF, Name, _)
-    ->  B = Rest, assert_once_(overridden(Name))
+    (   strip_given_body(B0, B1, Name) -> B = B1, assert_once_(overridden(Name))
     ;   B = B0
     ).
+
+strip_given_body(or(A, and(not(_), Rest)), Rest, Name) :-
+    compound(A), functor(A, GF, _), given_t(GF, Name, _), !.
+strip_given_body(and(G, B0), and(G, B), Name) :-
+    \+ ( compound(G), functor(G, GF, _), given_t(GF, _, _) ),
+    strip_given_body(B0, B, Name).
 assert_once_(F) :- ( call(F) -> true ; assertz(F) ).
 
 mark_overridable(rs(N, derived, A, Vs), rs(N, derived, [overridable-true|A], Vs)) :- overridden(N), !.
@@ -1338,7 +1400,7 @@ case_out(MId, Ts, Qs, case(N, Lines), case(N, Period, Inputs, Outputs)) :-
                    t_(FF, Ar, derived(scalar, _), _), arg(Ar, F, V0), nonvar(V0), yaml_value(V0, V),
                    name_(FF, Name), format(atom(K), '~w#input.~w', [MId, Name]) ), InD),
     %  (the value a case gives in place of a rule's: the rule's value it sets)
-    findall(K-V, ( member(F, Fs), given_input(MId, Subject, F, K, V) ), InG),
+    findall(K-V, ( member(F, Fs), ( given_input(MId, Subject, F, K, V) ; stated_judgment(MId, Subject, F, K, V) ) ), InG),
     append([In00, InD, InG], In0),
     relation_inputs(MId, Subject, Fs, RIn),
     false_inputs(MId, In0, Fs, Subject, FIn),
@@ -1368,6 +1430,17 @@ given_input(MId, Subject, F, Key, V) :-
     compound(F), functor(F, GF, Ar), given_t(GF, Name, E),
     ( E == none -> true ; Ar >= 2, arg(1, F, S), S == Subject ),
     arg(Ar, F, V0), yaml_value(V0, V), format(atom(Key), '~w#input.~w', [MId, Name]).
+
+%   A judgment the rules derive that a case states of its subject (or of a
+%   member): an input that sets it, for a target whose engine takes one in
+%   place of the formula (OpenFisca: of_export.pl sets rs_export_stated).
+%   Left out, the case loses the fact (Universal Credit's reg. 32 cases
+%   state a partner's limited capability for work).
+stated_judgment(MId, S, F, Key, true) :-
+    nb_current(rs_export_stated, input),
+    compound(F), functor(F, FF, 1), t_(FF, 1, derived(judgment, _), _),
+    arg(1, F, S0), S0 == S,
+    name_(FF, Name), format(atom(Key), '~w#input.~w', [MId, Name]).
 
 yaml_value(date(Y, M, D), A) :- !, iso(Y, M, D, A).
 yaml_value(V, V).
@@ -1402,7 +1475,7 @@ subject_entity(Fs, S, E) :-
     ).
 
 member_inputs(MId, Y, ME, Fs, Item) :-
-    findall(K-V, ( member(F, Fs), ( fact_input(MId, Y, F, K, V) ; given_input(MId, Y, F, K, V) ) ), Ps0),
+    findall(K-V, ( member(F, Fs), ( fact_input(MId, Y, F, K, V) ; given_input(MId, Y, F, K, V) ; stated_judgment(MId, Y, F, K, V) ) ), Ps0),
     findall(K-false, ( t_(F, 1, input(judgment, E), _), E \== none, ( var(ME) ; E == ME ), name_(F, Name),
                        format(atom(K), '~w#input.~w', [MId, Name]), \+ memberchk(K-_, Ps0) ), Fls),
     append(Ps0, Fls, Ps), Item = Ps.

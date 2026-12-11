@@ -2218,13 +2218,36 @@ apply_step(or-R, Acc, or(Acc, R)).
 %   Steps = [op_2-R_2, ..., op_n-R_n].
 left_spine(B, Leaf, Steps) :-
     left_spine_(B, Leaf, [], Steps).
+%   An `otherwise` cascade is gone down into only where nothing but more
+%   alternatives follows it: in a list of sibling lines `otherwise` parts
+%   the alternatives and `and` joins within one, so `A otherwise B` followed
+%   by `and C` would read as `A otherwise (B and C)`. Such a cascade stays
+%   one condition, which needs lines of its own (core_single/4, the hoisting
+%   pass). (A translator's cascade, `otherwise([A, B, …])`, likewise.)
 left_spine_(B, Leaf, Acc, Steps) :-
+    only_otherwise_steps(Acc),
     otherwise_pattern(B, A, Alt), !,
     left_spine_(A, Leaf, [otherwise-Alt|Acc], Steps).
+left_spine_(otherwise([A|Alts]), Leaf, Acc, Steps) :-
+    Alts \== [], only_otherwise_steps(Acc), !,
+    otherwise_steps(Alts, OSteps),
+    append(OSteps, Acc, Acc1),
+    left_spine_(A, Leaf, Acc1, Steps).
+%   (nor as the `or` it is made of: written so, its guard's negation was
+%   moved after the alternative's own condition, which then bound the
+%   guard's variable)
+left_spine_(B, B, Acc, Acc) :-
+    ( B = otherwise([_, _|_]) ; otherwise_pattern(B, _, _) ), !.
 left_spine_(B, Leaf, Acc, Steps) :-
     binary_conn(B, Op, L, R), !,
     left_spine_(L, Leaf, [Op-R|Acc], Steps).
 left_spine_(Leaf, Leaf, Steps, Steps).
+
+only_otherwise_steps([]).
+only_otherwise_steps([otherwise-_|Ss]) :- only_otherwise_steps(Ss).
+
+otherwise_steps([], []).
+otherwise_steps([X|Xs], [otherwise-X|Ys]) :- otherwise_steps(Xs, Ys).
 
 step_node(Ctx, St, otherwise-Alt, Node) :- !,
     %  `otherwise` is a sibling-level connective, and a child list is a
@@ -2368,6 +2391,7 @@ needs_lines(not(_)).
 needs_lines(forall(_, _)).
 needs_lines(agg(_, _, _, _)).
 needs_lines(according_to(_, _)).
+needs_lines(otherwise(_)).              % a cascade with conditions after it (left_spine_/4)
 
 %!  probe_blocks(+Ctx, +Head, +Body, +Hints, -Groups) is det.
 %

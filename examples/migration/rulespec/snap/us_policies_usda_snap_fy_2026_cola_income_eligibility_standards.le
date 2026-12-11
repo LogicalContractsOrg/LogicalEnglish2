@@ -24,9 +24,44 @@ the functions are:
     the snap gross income limit 165 percent fpl 48 states dc additional member is *an amount*.
     the snap gross income limit 165 percent fpl 48 states dc of *a household* is *an amount*.
     the household size of *a household* is *a number*; scenario element.
-    the snap net income limit 100 percent fpl 48 states dc table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap gross income limit 130 percent fpl 48 states dc table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap gross income limit 165 percent fpl 48 states dc table for *a household size* from *a first date* to *a last date* is *an amount*.
+
+the templates are:
+    the snap net income limit 100 percent fpl 48 states dc table for *a household size* on *a date* is *an amount* under table snap_net_income_limit_100_percent_fpl_48_states_dc_table.
+    the snap gross income limit 130 percent fpl 48 states dc table for *a household size* on *a date* is *an amount* under table snap_gross_income_limit_130_percent_fpl_48_states_dc_table.
+    the snap gross income limit 165 percent fpl 48 states dc table for *a household size* on *a date* is *an amount* under table snap_gross_income_limit_165_percent_fpl_48_states_dc_table.
+
+the table snap_net_income_limit_100_percent_fpl_48_states_dc_table is, with first match, with provenance "USDA SNAP FY 2026 income eligibility standards":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 1305
+    2              | >= 2025-10-01 | 1763
+    3              | >= 2025-10-01 | 2221
+    4              | >= 2025-10-01 | 2680
+    5              | >= 2025-10-01 | 3138
+    6              | >= 2025-10-01 | 3596
+    7              | >= 2025-10-01 | 4055
+    8              | >= 2025-10-01 | 4513
+
+the table snap_gross_income_limit_130_percent_fpl_48_states_dc_table is, with first match, with provenance "USDA SNAP FY 2026 income eligibility standards":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 1696
+    2              | >= 2025-10-01 | 2292
+    3              | >= 2025-10-01 | 2888
+    4              | >= 2025-10-01 | 3483
+    5              | >= 2025-10-01 | 4079
+    6              | >= 2025-10-01 | 4675
+    7              | >= 2025-10-01 | 5271
+    8              | >= 2025-10-01 | 5867
+
+the table snap_gross_income_limit_165_percent_fpl_48_states_dc_table is, with first match, with provenance "USDA SNAP FY 2026 income eligibility standards":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 2152
+    2              | >= 2025-10-01 | 2909
+    3              | >= 2025-10-01 | 3665
+    4              | >= 2025-10-01 | 4421
+    5              | >= 2025-10-01 | 5177
+    6              | >= 2025-10-01 | 5934
+    7              | >= 2025-10-01 | 6690
+    8              | >= 2025-10-01 | 7446
 
 the knowledge base us_policies_usda_snap_fy_2026_cola_income_eligibility_standards includes:
 
@@ -34,20 +69,9 @@ the knowledge base us_policies_usda_snap_fy_2026_cola_income_eligibility_standar
 % us:policies/usda/snap/fy-2026-cola/income-eligibility-standards
 the text of "USDA SNAP FY 2026 income eligibility standards" is at "sources/us/policies/usda/snap/fy-2026-cola/income-eligibility-standards.yaml".
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap net income limit 100 percent fpl 48 states dc table for a household size is an amount if
-    the snap net income limit 100 percent fpl 48 states dc table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap net income limit 100 percent fpl 48 states dc table for 1 from 2025-10-01 to 9999-12-31 is 1305, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap net income limit 100 percent fpl 48 states dc table for 2 from 2025-10-01 to 9999-12-31 is 1763, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap net income limit 100 percent fpl 48 states dc table for 3 from 2025-10-01 to 9999-12-31 is 2221, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap net income limit 100 percent fpl 48 states dc table for 4 from 2025-10-01 to 9999-12-31 is 2680, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap net income limit 100 percent fpl 48 states dc table for 5 from 2025-10-01 to 9999-12-31 is 3138, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap net income limit 100 percent fpl 48 states dc table for 6 from 2025-10-01 to 9999-12-31 is 3596, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap net income limit 100 percent fpl 48 states dc table for 7 from 2025-10-01 to 9999-12-31 is 4055, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap net income limit 100 percent fpl 48 states dc table for 8 from 2025-10-01 to 9999-12-31 is 4513, as stated in "USDA SNAP FY 2026 income eligibility standards".
+    the snap net income limit 100 percent fpl 48 states dc table for the household size on the calculation date is the amount under table snap_net_income_limit_100_percent_fpl_48_states_dc_table.
 
 rule snap_net_income_limit_100_percent_fpl_48_states_dc_additional_member with provenance "USDA SNAP FY 2026 income eligibility standards":
 the snap net income limit 100 percent fpl 48 states dc additional member is 459 if
@@ -64,20 +88,9 @@ the snap net income limit 100 percent fpl 48 states dc of a household is an amou
     and the maximum of R and 0 is a number S
     and N = Q + S * the snap net income limit 100 percent fpl 48 states dc additional member.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap gross income limit 130 percent fpl 48 states dc table for a household size is an amount if
-    the snap gross income limit 130 percent fpl 48 states dc table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap gross income limit 130 percent fpl 48 states dc table for 1 from 2025-10-01 to 9999-12-31 is 1696, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 130 percent fpl 48 states dc table for 2 from 2025-10-01 to 9999-12-31 is 2292, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 130 percent fpl 48 states dc table for 3 from 2025-10-01 to 9999-12-31 is 2888, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 130 percent fpl 48 states dc table for 4 from 2025-10-01 to 9999-12-31 is 3483, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 130 percent fpl 48 states dc table for 5 from 2025-10-01 to 9999-12-31 is 4079, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 130 percent fpl 48 states dc table for 6 from 2025-10-01 to 9999-12-31 is 4675, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 130 percent fpl 48 states dc table for 7 from 2025-10-01 to 9999-12-31 is 5271, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 130 percent fpl 48 states dc table for 8 from 2025-10-01 to 9999-12-31 is 5867, as stated in "USDA SNAP FY 2026 income eligibility standards".
+    the snap gross income limit 130 percent fpl 48 states dc table for the household size on the calculation date is the amount under table snap_gross_income_limit_130_percent_fpl_48_states_dc_table.
 
 rule snap_gross_income_limit_130_percent_fpl_48_states_dc_additional_member with provenance "USDA SNAP FY 2026 income eligibility standards":
 the snap gross income limit 130 percent fpl 48 states dc additional member is 596 if
@@ -94,20 +107,9 @@ the snap gross income limit 130 percent fpl 48 states dc of a household is an am
     and the maximum of R and 0 is a number S
     and N = Q + S * the snap gross income limit 130 percent fpl 48 states dc additional member.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap gross income limit 165 percent fpl 48 states dc table for a household size is an amount if
-    the snap gross income limit 165 percent fpl 48 states dc table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap gross income limit 165 percent fpl 48 states dc table for 1 from 2025-10-01 to 9999-12-31 is 2152, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 165 percent fpl 48 states dc table for 2 from 2025-10-01 to 9999-12-31 is 2909, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 165 percent fpl 48 states dc table for 3 from 2025-10-01 to 9999-12-31 is 3665, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 165 percent fpl 48 states dc table for 4 from 2025-10-01 to 9999-12-31 is 4421, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 165 percent fpl 48 states dc table for 5 from 2025-10-01 to 9999-12-31 is 5177, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 165 percent fpl 48 states dc table for 6 from 2025-10-01 to 9999-12-31 is 5934, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 165 percent fpl 48 states dc table for 7 from 2025-10-01 to 9999-12-31 is 6690, as stated in "USDA SNAP FY 2026 income eligibility standards".
-the snap gross income limit 165 percent fpl 48 states dc table for 8 from 2025-10-01 to 9999-12-31 is 7446, as stated in "USDA SNAP FY 2026 income eligibility standards".
+    the snap gross income limit 165 percent fpl 48 states dc table for the household size on the calculation date is the amount under table snap_gross_income_limit_165_percent_fpl_48_states_dc_table.
 
 rule snap_gross_income_limit_165_percent_fpl_48_states_dc_additional_member with provenance "USDA SNAP FY 2026 income eligibility standards":
 the snap gross income limit 165 percent fpl 48 states dc additional member is 757 if

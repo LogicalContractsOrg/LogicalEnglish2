@@ -47,7 +47,7 @@ the irregular income excluded from snap income of a household is an amount N if
         and the irregular income amount in certification period of the household is an amount M
         and the minimum of M and the irregular income quarter cap is N
         otherwise the household is a household
-        and N = 0.
+            and N = 0.
 
 rule student_child_income_age_limit with provenance "7 USC 2014(d)" at "(7)",
         confer "17 years of age or younger":
@@ -63,7 +63,7 @@ the student child earned income excluded from snap income of a person is an amou
         and the person age of the person <= the student child income age limit
         and the child earned income amount of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 scenario irregular_income_exclusion_caps_at_quarter_limit is, as stated in "sources/us/statutes/7/2014/d.test.yaml" at case 1:
     household_1 is a household.

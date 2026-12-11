@@ -215,7 +215,7 @@ language and the test file.
 |---|---|---|
 | a module and its `imports` | one program; each imported module's rules under a comment naming its provision, imports first | rule names lose their module qualifier: see [Differences in meaning](#differences-in-meaning) |
 | `kind: parameter`, a number | a fact, or one rule per dated version: `the snap earned income deduction rate is 0.2 if the calculation date is …` | see [Parameters and dated versions](#parameters-and-dated-versions) |
-| `kind: parameter` with `indexed_by` and `values` | one fact per row, `the snap maximum allotment table for 3 is 785`; with dated versions, one fact per row and version, and a rule that reads the row in force | a formula's `table[expr]` is a condition on the row at that index |
+| `kind: parameter` with `indexed_by` and `values` | one fact per row, `the snap maximum allotment table for 3 is 785`; with dated versions, a decision table with an `in force` column and a rule that looks up the row in force on the calculation date | a formula's `table[expr]` is a condition on the row at that index |
 | `kind: parameter` whose formula is an expression (`1 / 2`) | a rule | the engine also lowers such a parameter as a derived value |
 | `kind: derived`, a value | a rule concluding `the <name> of *a household* is *an amount*` | the noun from `entity`; the value's type from `dtype`: `Money` an amount, `Rate` a rate, a count a number |
 | `kind: derived`, `dtype: Judgment` | a rule concluding a sentence: `*a household* is snap eligible`, `the snap net income of *a household* exceeds poverty line` | the words are the name's words: a verb in the name (`is`, `has`, `exceeds`, …) starts the predicate, and no article is added |
@@ -251,7 +251,7 @@ explanations are shorter without it; the cost is stated under [Differences
 in meaning](#differences-in-meaning). The Medicaid twin has such a fact,
 from a version whose `effective_from` is `'0001-01-01'`:
 
-<!-- from: examples/migration/rulespec/medicaid/us_policies_medicaid_magi_household_income_pipeline.le lines 460-460 -->
+<!-- from: examples/migration/rulespec/medicaid/us_policies_medicaid_magi_household_income_pipeline.le lines 448-448 -->
 ```le
 the state plan child age threshold is 19, as stated in "42 CFR 435.603(f)(3)(iv)(A)", confer "Age 19".
 ```
@@ -267,6 +267,34 @@ rule snap_minimum_allotment_rate with provenance "7 USC 2017(a)",
 the snap minimum allotment rate is 0.08 if
     2008-10-01 <= the calculation date.
 ```
+
+A parameter with `indexed_by` whose values have dated versions is a
+decision table (first match) with a column `in force`: each row is a key
+and a version, and the cell states the version's dates. One rule looks the
+table up on the calculation date. The FY 2026 maximum allotments have one
+version, from 1 October 2025:
+
+<!-- from: examples/migration/rulespec/snap/us_policies_usda_snap_fy_2026_cola_maximum_allotments.le lines 44-53 -->
+```le
+the table snap_maximum_allotment_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 298
+    2              | >= 2025-10-01 | 546
+    3              | >= 2025-10-01 | 785
+    4              | >= 2025-10-01 | 994
+    5              | >= 2025-10-01 | 1183
+    6              | >= 2025-10-01 | 1421
+    7              | >= 2025-10-01 | 1571
+    8              | >= 2025-10-01 | 1789
+```
+
+<!-- from: examples/migration/rulespec/snap/us_policies_usda_snap_fy_2026_cola_maximum_allotments.le lines 128-129 -->
+```le
+the snap maximum allotment table for a household size is an amount if
+    the snap maximum allotment table for the household size on the calculation date is the amount under table snap_maximum_allotment_table.
+```
+
+The export reads such a table back as the parameter's versions.
 
 ### Derived rules
 

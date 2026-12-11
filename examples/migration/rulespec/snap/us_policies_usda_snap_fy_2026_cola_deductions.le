@@ -31,16 +31,61 @@ the functions are:
     the snap asset limit other households is *an amount*.
     the snap asset limit of *a household* is *an amount*.
     the household size of *a household* is *a number*; scenario element.
-    the snap standard deduction 48 states dc table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap standard deduction alaska table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap standard deduction guam table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap standard deduction hawaii table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap standard deduction virgin islands table for *a household size* from *a first date* to *a last date* is *an amount*.
 
 the templates are:
     *a person* is a member of *a household*; scenario element.
     the snap household of *a household* has elderly or disabled member.
     the snap member of *a person* is elderly or disabled; scenario element.
+    the snap standard deduction 48 states dc table for *a household size* on *a date* is *an amount* under table snap_standard_deduction_48_states_dc_table.
+    the snap standard deduction alaska table for *a household size* on *a date* is *an amount* under table snap_standard_deduction_alaska_table.
+    the snap standard deduction guam table for *a household size* on *a date* is *an amount* under table snap_standard_deduction_guam_table.
+    the snap standard deduction hawaii table for *a household size* on *a date* is *an amount* under table snap_standard_deduction_hawaii_table.
+    the snap standard deduction virgin islands table for *a household size* on *a date* is *an amount* under table snap_standard_deduction_virgin_islands_table.
+
+the table snap_standard_deduction_48_states_dc_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 209
+    2              | >= 2025-10-01 | 209
+    3              | >= 2025-10-01 | 209
+    4              | >= 2025-10-01 | 223
+    5              | >= 2025-10-01 | 261
+    6              | >= 2025-10-01 | 299
+
+the table snap_standard_deduction_alaska_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 358
+    2              | >= 2025-10-01 | 358
+    3              | >= 2025-10-01 | 358
+    4              | >= 2025-10-01 | 358
+    5              | >= 2025-10-01 | 358
+    6              | >= 2025-10-01 | 374
+
+the table snap_standard_deduction_guam_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 420
+    2              | >= 2025-10-01 | 420
+    3              | >= 2025-10-01 | 420
+    4              | >= 2025-10-01 | 445
+    5              | >= 2025-10-01 | 522
+    6              | >= 2025-10-01 | 598
+
+the table snap_standard_deduction_hawaii_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 295
+    2              | >= 2025-10-01 | 295
+    3              | >= 2025-10-01 | 295
+    4              | >= 2025-10-01 | 295
+    5              | >= 2025-10-01 | 300
+    6              | >= 2025-10-01 | 344
+
+the table snap_standard_deduction_virgin_islands_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 184
+    2              | >= 2025-10-01 | 184
+    3              | >= 2025-10-01 | 185
+    4              | >= 2025-10-01 | 223
+    5              | >= 2025-10-01 | 261
+    6              | >= 2025-10-01 | 299
 
 the knowledge base us_policies_usda_snap_fy_2026_cola_deductions includes:
 
@@ -64,18 +109,9 @@ the snap household of a household has elderly or disabled member if
 % us:policies/usda/snap/fy-2026-cola/deductions
 the text of "USDA SNAP FY 2026 maximum allotments and deductions" is at "sources/us/policies/usda/snap/fy-2026-cola/deductions.yaml".
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap standard deduction 48 states dc table for a household size is an amount if
-    the snap standard deduction 48 states dc table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap standard deduction 48 states dc table for 1 from 2025-10-01 to 9999-12-31 is 209, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction 48 states dc table for 2 from 2025-10-01 to 9999-12-31 is 209, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction 48 states dc table for 3 from 2025-10-01 to 9999-12-31 is 209, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction 48 states dc table for 4 from 2025-10-01 to 9999-12-31 is 223, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction 48 states dc table for 5 from 2025-10-01 to 9999-12-31 is 261, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction 48 states dc table for 6 from 2025-10-01 to 9999-12-31 is 299, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
+    the snap standard deduction 48 states dc table for the household size on the calculation date is the amount under table snap_standard_deduction_48_states_dc_table.
 
 rule snap_standard_deduction_48_states_dc with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap standard deduction 48 states dc of a household is an amount if
@@ -92,57 +128,21 @@ rule snap_maximum_excess_shelter_deduction_48_states_dc with provenance "USDA SN
 the snap maximum excess shelter deduction 48 states dc is 744 if
     2025-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap standard deduction alaska table for a household size is an amount if
-    the snap standard deduction alaska table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
+    the snap standard deduction alaska table for the household size on the calculation date is the amount under table snap_standard_deduction_alaska_table.
 
-the snap standard deduction alaska table for 1 from 2025-10-01 to 9999-12-31 is 358, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction alaska table for 2 from 2025-10-01 to 9999-12-31 is 358, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction alaska table for 3 from 2025-10-01 to 9999-12-31 is 358, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction alaska table for 4 from 2025-10-01 to 9999-12-31 is 358, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction alaska table for 5 from 2025-10-01 to 9999-12-31 is 358, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction alaska table for 6 from 2025-10-01 to 9999-12-31 is 374, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap standard deduction guam table for a household size is an amount if
-    the snap standard deduction guam table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
+    the snap standard deduction guam table for the household size on the calculation date is the amount under table snap_standard_deduction_guam_table.
 
-the snap standard deduction guam table for 1 from 2025-10-01 to 9999-12-31 is 420, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction guam table for 2 from 2025-10-01 to 9999-12-31 is 420, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction guam table for 3 from 2025-10-01 to 9999-12-31 is 420, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction guam table for 4 from 2025-10-01 to 9999-12-31 is 445, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction guam table for 5 from 2025-10-01 to 9999-12-31 is 522, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction guam table for 6 from 2025-10-01 to 9999-12-31 is 598, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap standard deduction hawaii table for a household size is an amount if
-    the snap standard deduction hawaii table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
+    the snap standard deduction hawaii table for the household size on the calculation date is the amount under table snap_standard_deduction_hawaii_table.
 
-the snap standard deduction hawaii table for 1 from 2025-10-01 to 9999-12-31 is 295, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction hawaii table for 2 from 2025-10-01 to 9999-12-31 is 295, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction hawaii table for 3 from 2025-10-01 to 9999-12-31 is 295, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction hawaii table for 4 from 2025-10-01 to 9999-12-31 is 295, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction hawaii table for 5 from 2025-10-01 to 9999-12-31 is 300, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction hawaii table for 6 from 2025-10-01 to 9999-12-31 is 344, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap standard deduction virgin islands table for a household size is an amount if
-    the snap standard deduction virgin islands table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap standard deduction virgin islands table for 1 from 2025-10-01 to 9999-12-31 is 184, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction virgin islands table for 2 from 2025-10-01 to 9999-12-31 is 184, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction virgin islands table for 3 from 2025-10-01 to 9999-12-31 is 185, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction virgin islands table for 4 from 2025-10-01 to 9999-12-31 is 223, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction virgin islands table for 5 from 2025-10-01 to 9999-12-31 is 261, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap standard deduction virgin islands table for 6 from 2025-10-01 to 9999-12-31 is 299, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
+    the snap standard deduction virgin islands table for the household size on the calculation date is the amount under table snap_standard_deduction_virgin_islands_table.
 
 rule snap_maximum_excess_shelter_deduction_alaska with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum excess shelter deduction alaska is 1189 if
@@ -178,7 +178,7 @@ the snap asset limit of a household is an amount if
     and the snap household of the household has elderly or disabled member
         and the snap asset limit elderly or disabled member is the amount
         otherwise the household is a household
-        and the snap asset limit other households is the amount.
+            and the snap asset limit other households is the amount.
 
 scenario standard_deduction_for_one_person_household is, as stated in "sources/us/policies/usda/snap/fy-2026-cola/deductions.test.yaml" at case 1:
     household_1 is a household.

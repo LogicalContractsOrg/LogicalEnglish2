@@ -31,13 +31,92 @@ the functions are:
     the snap maximum allotment virgin islands table for *a household size* is *an amount*.
     the snap maximum allotment virgin islands additional member is *an amount*.
     the household size of *a household* is *a number*; scenario element.
-    the snap maximum allotment table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment alaska urban table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment alaska rural 1 table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment alaska rural 2 table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment guam table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment hawaii table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment virgin islands table for *a household size* from *a first date* to *a last date* is *an amount*.
+
+the templates are:
+    the snap maximum allotment table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_table.
+    the snap maximum allotment alaska urban table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_alaska_urban_table.
+    the snap maximum allotment alaska rural 1 table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_alaska_rural_1_table.
+    the snap maximum allotment alaska rural 2 table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_alaska_rural_2_table.
+    the snap maximum allotment guam table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_guam_table.
+    the snap maximum allotment hawaii table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_hawaii_table.
+    the snap maximum allotment virgin islands table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_virgin_islands_table.
+
+the table snap_maximum_allotment_table is, with first match, with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
+    household size | in force      | amount
+    1              | >= 2023-10-01 | 291
+    2              | >= 2023-10-01 | 535
+    3              | >= 2023-10-01 | 766
+    4              | >= 2023-10-01 | 973
+    5              | >= 2023-10-01 | 1155
+    6              | >= 2023-10-01 | 1386
+    7              | >= 2023-10-01 | 1532
+    8              | >= 2023-10-01 | 1751
+
+the table snap_maximum_allotment_alaska_urban_table is, with first match, with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
+    household size | in force      | amount
+    1              | >= 2023-10-01 | 374
+    2              | >= 2023-10-01 | 686
+    3              | >= 2023-10-01 | 983
+    4              | >= 2023-10-01 | 1248
+    5              | >= 2023-10-01 | 1482
+    6              | >= 2023-10-01 | 1778
+    7              | >= 2023-10-01 | 1966
+    8              | >= 2023-10-01 | 2246
+
+the table snap_maximum_allotment_alaska_rural_1_table is, with first match, with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
+    household size | in force      | amount
+    1              | >= 2023-10-01 | 477
+    2              | >= 2023-10-01 | 875
+    3              | >= 2023-10-01 | 1253
+    4              | >= 2023-10-01 | 1591
+    5              | >= 2023-10-01 | 1890
+    6              | >= 2023-10-01 | 2268
+    7              | >= 2023-10-01 | 2506
+    8              | >= 2023-10-01 | 2865
+
+the table snap_maximum_allotment_alaska_rural_2_table is, with first match, with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
+    household size | in force      | amount
+    1              | >= 2023-10-01 | 581
+    2              | >= 2023-10-01 | 1065
+    3              | >= 2023-10-01 | 1525
+    4              | >= 2023-10-01 | 1937
+    5              | >= 2023-10-01 | 2300
+    6              | >= 2023-10-01 | 2760
+    7              | >= 2023-10-01 | 3051
+    8              | >= 2023-10-01 | 3487
+
+the table snap_maximum_allotment_guam_table is, with first match, with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
+    household size | in force      | amount
+    1              | >= 2023-10-01 | 430
+    2              | >= 2023-10-01 | 788
+    3              | >= 2023-10-01 | 1129
+    4              | >= 2023-10-01 | 1434
+    5              | >= 2023-10-01 | 1703
+    6              | >= 2023-10-01 | 2044
+    7              | >= 2023-10-01 | 2259
+    8              | >= 2023-10-01 | 2581
+
+the table snap_maximum_allotment_hawaii_table is, with first match, with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
+    household size | in force      | amount
+    1              | >= 2023-10-01 | 527
+    2              | >= 2023-10-01 | 967
+    3              | >= 2023-10-01 | 1385
+    4              | >= 2023-10-01 | 1759
+    5              | >= 2023-10-01 | 2088
+    6              | >= 2023-10-01 | 2506
+    7              | >= 2023-10-01 | 2770
+    8              | >= 2023-10-01 | 3166
+
+the table snap_maximum_allotment_virgin_islands_table is, with first match, with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
+    household size | in force      | amount
+    1              | >= 2023-10-01 | 375
+    2              | >= 2023-10-01 | 688
+    3              | >= 2023-10-01 | 985
+    4              | >= 2023-10-01 | 1251
+    5              | >= 2023-10-01 | 1485
+    6              | >= 2023-10-01 | 1782
+    7              | >= 2023-10-01 | 1970
+    8              | >= 2023-10-01 | 2252
 
 the knowledge base us_policies_usda_snap_fy_2024_cola_maximum_allotments includes:
 
@@ -45,20 +124,9 @@ the knowledge base us_policies_usda_snap_fy_2024_cola_maximum_allotments include
 % us:policies/usda/snap/fy-2024-cola/maximum-allotments
 the text of "USDA SNAP FY 2024 cost-of-living adjustments" is at "sources/us/policies/usda/snap/fy-2024-cola/maximum-allotments.yaml".
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment table for a household size is an amount if
-    the snap maximum allotment table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment table for 1 from 2023-10-01 to 9999-12-31 is 291, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment table for 2 from 2023-10-01 to 9999-12-31 is 535, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment table for 3 from 2023-10-01 to 9999-12-31 is 766, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment table for 4 from 2023-10-01 to 9999-12-31 is 973, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment table for 5 from 2023-10-01 to 9999-12-31 is 1155, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment table for 6 from 2023-10-01 to 9999-12-31 is 1386, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment table for 7 from 2023-10-01 to 9999-12-31 is 1532, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment table for 8 from 2023-10-01 to 9999-12-31 is 1751, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
+    the snap maximum allotment table for the household size on the calculation date is the amount under table snap_maximum_allotment_table.
 
 rule snap_maximum_allotment_additional_member with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum allotment additional member is 219 if
@@ -80,115 +148,49 @@ the snap one person thrifty food plan cost of a household is the snap maximum al
     2023-10-01 <= the calculation date
     and the household is a household.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment alaska urban table for a household size is an amount if
-    the snap maximum allotment alaska urban table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment alaska urban table for 1 from 2023-10-01 to 9999-12-31 is 374, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska urban table for 2 from 2023-10-01 to 9999-12-31 is 686, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska urban table for 3 from 2023-10-01 to 9999-12-31 is 983, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska urban table for 4 from 2023-10-01 to 9999-12-31 is 1248, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska urban table for 5 from 2023-10-01 to 9999-12-31 is 1482, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska urban table for 6 from 2023-10-01 to 9999-12-31 is 1778, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska urban table for 7 from 2023-10-01 to 9999-12-31 is 1966, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska urban table for 8 from 2023-10-01 to 9999-12-31 is 2246, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
+    the snap maximum allotment alaska urban table for the household size on the calculation date is the amount under table snap_maximum_allotment_alaska_urban_table.
 
 rule snap_maximum_allotment_alaska_urban_additional_member with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum allotment alaska urban additional member is 281 if
     2023-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment alaska rural 1 table for a household size is an amount if
-    the snap maximum allotment alaska rural 1 table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment alaska rural 1 table for 1 from 2023-10-01 to 9999-12-31 is 477, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 1 table for 2 from 2023-10-01 to 9999-12-31 is 875, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 1 table for 3 from 2023-10-01 to 9999-12-31 is 1253, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 1 table for 4 from 2023-10-01 to 9999-12-31 is 1591, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 1 table for 5 from 2023-10-01 to 9999-12-31 is 1890, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 1 table for 6 from 2023-10-01 to 9999-12-31 is 2268, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 1 table for 7 from 2023-10-01 to 9999-12-31 is 2506, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 1 table for 8 from 2023-10-01 to 9999-12-31 is 2865, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
+    the snap maximum allotment alaska rural 1 table for the household size on the calculation date is the amount under table snap_maximum_allotment_alaska_rural_1_table.
 
 rule snap_maximum_allotment_alaska_rural_1_additional_member with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum allotment alaska rural 1 additional member is 358 if
     2023-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment alaska rural 2 table for a household size is an amount if
-    the snap maximum allotment alaska rural 2 table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment alaska rural 2 table for 1 from 2023-10-01 to 9999-12-31 is 581, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 2 table for 2 from 2023-10-01 to 9999-12-31 is 1065, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 2 table for 3 from 2023-10-01 to 9999-12-31 is 1525, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 2 table for 4 from 2023-10-01 to 9999-12-31 is 1937, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 2 table for 5 from 2023-10-01 to 9999-12-31 is 2300, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 2 table for 6 from 2023-10-01 to 9999-12-31 is 2760, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 2 table for 7 from 2023-10-01 to 9999-12-31 is 3051, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment alaska rural 2 table for 8 from 2023-10-01 to 9999-12-31 is 3487, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
+    the snap maximum allotment alaska rural 2 table for the household size on the calculation date is the amount under table snap_maximum_allotment_alaska_rural_2_table.
 
 rule snap_maximum_allotment_alaska_rural_2_additional_member with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum allotment alaska rural 2 additional member is 436 if
     2023-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment guam table for a household size is an amount if
-    the snap maximum allotment guam table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment guam table for 1 from 2023-10-01 to 9999-12-31 is 430, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment guam table for 2 from 2023-10-01 to 9999-12-31 is 788, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment guam table for 3 from 2023-10-01 to 9999-12-31 is 1129, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment guam table for 4 from 2023-10-01 to 9999-12-31 is 1434, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment guam table for 5 from 2023-10-01 to 9999-12-31 is 1703, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment guam table for 6 from 2023-10-01 to 9999-12-31 is 2044, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment guam table for 7 from 2023-10-01 to 9999-12-31 is 2259, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment guam table for 8 from 2023-10-01 to 9999-12-31 is 2581, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
+    the snap maximum allotment guam table for the household size on the calculation date is the amount under table snap_maximum_allotment_guam_table.
 
 rule snap_maximum_allotment_guam_additional_member with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum allotment guam additional member is 323 if
     2023-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment hawaii table for a household size is an amount if
-    the snap maximum allotment hawaii table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment hawaii table for 1 from 2023-10-01 to 9999-12-31 is 527, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment hawaii table for 2 from 2023-10-01 to 9999-12-31 is 967, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment hawaii table for 3 from 2023-10-01 to 9999-12-31 is 1385, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment hawaii table for 4 from 2023-10-01 to 9999-12-31 is 1759, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment hawaii table for 5 from 2023-10-01 to 9999-12-31 is 2088, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment hawaii table for 6 from 2023-10-01 to 9999-12-31 is 2506, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment hawaii table for 7 from 2023-10-01 to 9999-12-31 is 2770, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment hawaii table for 8 from 2023-10-01 to 9999-12-31 is 3166, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
+    the snap maximum allotment hawaii table for the household size on the calculation date is the amount under table snap_maximum_allotment_hawaii_table.
 
 rule snap_maximum_allotment_hawaii_additional_member with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum allotment hawaii additional member is 396 if
     2023-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment virgin islands table for a household size is an amount if
-    the snap maximum allotment virgin islands table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment virgin islands table for 1 from 2023-10-01 to 9999-12-31 is 375, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment virgin islands table for 2 from 2023-10-01 to 9999-12-31 is 688, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment virgin islands table for 3 from 2023-10-01 to 9999-12-31 is 985, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment virgin islands table for 4 from 2023-10-01 to 9999-12-31 is 1251, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment virgin islands table for 5 from 2023-10-01 to 9999-12-31 is 1485, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment virgin islands table for 6 from 2023-10-01 to 9999-12-31 is 1782, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment virgin islands table for 7 from 2023-10-01 to 9999-12-31 is 1970, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
-the snap maximum allotment virgin islands table for 8 from 2023-10-01 to 9999-12-31 is 2252, as stated in "USDA SNAP FY 2024 cost-of-living adjustments".
+    the snap maximum allotment virgin islands table for the household size on the calculation date is the amount under table snap_maximum_allotment_virgin_islands_table.
 
 rule snap_maximum_allotment_virgin_islands_additional_member with provenance "USDA SNAP FY 2024 cost-of-living adjustments":
 the snap maximum allotment virgin islands additional member is 282 if

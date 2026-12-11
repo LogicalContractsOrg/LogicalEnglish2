@@ -772,6 +772,11 @@ value_text(N, E, T, Text) :-
         format(string(Text), "the ~w of *~w ~w* is *~w ~w*", [W, A, Noun, VA, VN])
     ).
 
+table_text(N, _By, T, Text) :-
+    nb_current(rs_lang, fr), !,
+    words_of(N, Ws), atomic_list_concat(Ws, ' ', W), Ws = [First|_], fr_definite(First, DA),
+    fr_value_noun(T, VN), fr_indefinite(VN, VA),
+    format(string(Text), "~w ~w pour *une clé* est *~w ~w*", [DA, W, VA, VN]).
 table_text(N, By, T, Text) :-
     words_of(N, Ws), atomic_list_concat(Ws, ' ', W),
     words_of(By, BWs0), place_words(BWs0, BWs), atomic_list_concat(BWs, ' ', B), article(B, BA),
@@ -791,12 +796,6 @@ loaded_table_text(N, _By, T, Text) :-
 
 %   The columns of such a table, as the reader's CSV file heads them.
 loaded_table_columns(Cols) :- ( nb_current(rs_lang, fr) -> Cols = [code, valeur] ; Cols = [code, value] ).
-
-dated_text(N, By, T, Text) :-
-    words_of(N, Ws), atomic_list_concat(Ws, ' ', W),
-    words_of(By, BWs0), place_words(BWs0, BWs), atomic_list_concat(BWs, ' ', B), article(B, BA),
-    value_noun(T, VN), article(VN, VA),
-    format(string(Text), "the ~w for *~w ~w* from *a first date* to *a last date* is *~w ~w*", [W, BA, B, VA, VN]).
 
 %   In a French twin, the reader's own names — `member_of_<group>`,
 %   `is_<role>_in_<group>` (of_extract.py) — are written in French too, so
@@ -858,7 +857,8 @@ templates(Items) :-
     findall(T, ( member(N-K-I, Syms), template_item(N, K, I, T) ), Items00),
     findall(template(DF, Text, []),
             ( member(N-parameter(by(B))-info(_, R, _, T), Syms), R \== none, guarded(R),
-              dated_functor(N, DF), dated_text(N, B, T, Text) ), Dated),
+              \+ get_dict(table_file, R, _),
+              in_force_functor(N, DF), in_force_text(N, B, T, Text) ), Dated),
     append(Items00, Dated, Items0),
     (   uses_calculation_date
     ->  ( nb_current(rs_lang, fr)
@@ -1234,26 +1234,64 @@ statute_address(Doc, Url) :-
 parameter_items(N, parameter(by(_)), R, [table(N, [loaded_from(File), policy(first), comment(C)], Cols, [])]) :-
     get_dict(table_file, R, File0), !,
     atom_string(File, File0), get_dict(source, R, C), loaded_table_columns(Cols).
-parameter_items(N, parameter(by(_)), R, [Rule|Facts]) :-
+%   A table with dated versions (MigrationsRenewalPlan §8, wave B, R1): one
+%   decision table of first match, a row per key and version with the
+%   version's dates as an "in force" column, and one rule that reads the
+%   row in force on the calculation date. (Until 11 December 2026: one fact
+%   per row and version, each with its first and last day, 9999-12-31 for
+%   an open end, and a rule that compared the dates.)
+parameter_items(N, parameter(by(B)), R, [Rule, table(N, TOpts, Cols, Rows)]) :-
     guarded(R), !,
     rule_versions(R, Vs), provenance(R, P),
     version_spans(Vs, Spans),
-    dated_functor(N, DF),
-    findall(fact(L, [provenance(P)]),
+    in_force_functor(N, TF),
+    findall(KI-From-[KI, Cell, X],
             ( member(V-Guard, Spans), span_dates(Guard, From, To),
-              get_dict(values, V, Vals), dict_pairs(Vals, _, Rows), member(K-X0, Rows),
-              index_value(K, KI), cell_value(X0, X), L =.. [DF, KI, From, To, X] ),
-            Facts),
+              get_dict(values, V, Vals), dict_pairs(Vals, _, KXs), member(K-X0, KXs),
+              index_value(K, KI), cell_value(X0, X), in_force_cell(From, To, Cell) ),
+            Keyed),
+    msort(Keyed, Sorted), pairs_values_(Sorted, Rows),
+    ( sym(N, _, info(_, _, _, VT)) -> true ; VT = none ),
+    in_force_columns(B, VT, Cols),
+    ( P == [] -> TOpts = [policy(first)] ; TOpts = [policy(first), provenance(P)] ),
     lit(N, [K1, X1], Head),
-    G =.. [DF, K1, F1, T1, X1],
-    Rule = rule(Head, and(and(and(rs_calculation_date(D), G), le_le(F1, D)), le_le(D, T1)),
-                [comment("The row in force on the calculation date, of the table's dated versions below.")]).
+    TG =.. [TF, K1, D, X1],
+    ( nb_current(rs_lang, fr) -> C = "La ligne en vigueur à la date de calcul, de la table ci-dessous." ; C = "The row in force on the calculation date, of the table below." ),
+    Rule = rule(Head, and(rs_calculation_date(D), TG), [comment(C)]).
+
 parameter_items(N, parameter(Ix), R, Items) :-
     rule_versions(R, Vs), provenance(R, P),
     version_spans(Vs, Spans),
     findall(I, ( member(V-Guard, Spans), parameter_version(N, Ix, V, Guard, P, I) ), Items0),
     (   Items0 == [] -> residue_items(N, R, 'a parameter without a value this translator reads', Items) ; Items = Items0 ).
 
+pairs_values_([], []).
+pairs_values_([_-_-V|Ps], [V|Vs]) :- pairs_values_(Ps, Vs).
+
+in_force_cell(From, date(9999, 12, 31), cond((>=)-From)) :- !.
+in_force_cell(From, To, cond(and((>=)-From, (=<)-To))).
+
+in_force_functor(N, F) :- atomic_list_concat([rs_, N, '_in_force'], F).
+
+in_force_columns(By, T, [BCol, IF, VCol]) :-
+    (   nb_current(rs_lang, fr)
+    ->  BCol = 'clé', IF = 'en vigueur', fr_value_noun(T, VCol)
+    ;   words_of(By, BWs0), place_words(BWs0, BWs), atomic_list_concat(BWs, ' ', BCol),
+        IF = 'in force', value_noun(T, VCol)
+    ).
+
+%   The template of such a table: the parameter's words, its key and the
+%   date, under the table's name.
+in_force_text(N, _By, T, Text) :-
+    nb_current(rs_lang, fr), !,
+    words_of(N, Ws), atomic_list_concat(Ws, ' ', W), Ws = [First|_], fr_definite(First, DA),
+    fr_value_noun(T, VN), fr_indefinite(VN, VA),
+    format(string(Text), "~w ~w pour *une clé* à *une date* est *~w ~w* selon la table ~w", [DA, W, VA, VN, N]).
+in_force_text(N, By, T, Text) :-
+    words_of(N, Ws), atomic_list_concat(Ws, ' ', W),
+    words_of(By, BWs0), place_words(BWs0, BWs), atomic_list_concat(BWs, ' ', B), article(B, BA),
+    value_noun(T, VN), article(VN, VA),
+    format(string(Text), "the ~w for *~w ~w* on *a date* is *~w ~w* under table ~w", [W, BA, B, VA, VN, N]).
 parameter_version(N, none, V, Guard, P, Item) :-
     get_dict(formula, V, F), catch(parse_formula(F, T), _, fail),
     (   T = num(X) -> true ; T = neg(num(X0)), X is -X0 ),
@@ -1644,6 +1682,11 @@ scalar(id(N), Ctx, V, G0, G) :- !, read_value(N, Ctx, V, G0, G).
 %   openfisca-france adds two of them together and reads the sum as a
 %   condition (`(not majeur) + handicap`).
 scalar(not(A), Ctx, V, G0, G) :- !, scalar(if(not(A), num(1), num(0)), Ctx, V, G0, G).
+%   A condition used as a number (Python's True is 1): `min(1, a or b)` in
+%   openfisca-france's housing allowance
+scalar(T, Ctx, V, G0, G) :-
+    ( T = and(_, _) ; T = or(_, _) ; T = cmp(_, _, _) ), !,
+    scalar(if(T, num(1), num(0)), Ctx, V, G0, G).
 scalar(call(at_period, [id(N), PE]), Ctx, V, G0, G) :-
     sym(N, K, _), ( K = derived(judgment) ; K = input(judgment) ), !,
     scalar(if(call(at_period, [id(N), PE]), num(1), num(0)), Ctx, V, G0, G).
@@ -1968,6 +2011,11 @@ jbody(match(S, Arms, D), Ctx, B) :- !,           % a yes-or-no match: its cascad
 jbody(nomatch, _, fail) :- !.
 jbody(index(T, K), Ctx, B) :- !,                 % a yes-or-no table: 1 or 0
     jbody(cmp(\=, index(T, K), num(0)), Ctx, B).
+%   A number a function gives, used as a condition (`not sum(member_of_famille.x)`
+%   in openfisca-france's ppa_forfait_logement): it holds when it is not zero.
+jbody(call(F, As), Ctx, B) :-
+    memberchk(F, [sum, min, max, abs, round, floor, ceil, count_where, sum_where]), !,
+    jbody(cmp(\=, call(F, As), num(0)), Ctx, B).
 jbody(T, _, _) :-
     throw(rs_residue(format("a condition this translator does not read: ~q", [T]))).
 

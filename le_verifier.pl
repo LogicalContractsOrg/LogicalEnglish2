@@ -41,6 +41,7 @@ verify(KB, Options, Issues) :-
     nb_setval(le_body_functors, none),         % likewise (template_used/3)
     nb_setval(le_template_used, none),
     nb_setval(le_view_functors, none),         % likewise (template_used/3)
+    nb_setval(le_used_template_labels, none),  % likewise (shadowing_templates/3)
     %  the budget is this verification's: a test run after it (runTestsFor,
     %  in the same thread) has none
     setup_call_cleanup(
@@ -1192,16 +1193,27 @@ unused_template_fix(KB, Label, Fix) :-
 shadowing_templates(KB, Label, Labels) :-
     template_prefix(Label, Prefix),
     Prefix \== "",
+    used_template_labels(KB, Used),
     findall(Len-Other,
-            ( le_kbs:template_of(KB, OF, OA, _, Other),
+            ( member(Other, Used),
               Other \== Label,
-              template_used(KB, OF, OA),
               sub_string(Other, 0, _, _, Prefix),
               string_length(Other, Len) ),
             Pairs),
     sort(Pairs, Sorted),
     findall(L, member(_-L, Sorted), Labels),
     Labels \== [].
+
+%   The labels of the templates the program uses, once per verification:
+%   asked for each unused template, the search of every template was
+%   quadratic (a twin of 4,600 functions, most unused in a part loaded
+%   alone, took six minutes).
+used_template_labels(KB, Labels) :-
+    (   nb_current(le_used_template_labels, KB-L0), L0 \== none
+    ->  Labels = L0
+    ;   findall(Other, ( le_kbs:template_of(KB, OF, OA, _, Other), template_used(KB, OF, OA) ), Labels),
+        nb_setval(le_used_template_labels, KB-Labels)
+    ).
 
 % What a template commits to before its SECOND argument place — the words a
 % longer template has to repeat to shadow it.

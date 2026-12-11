@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2012/j.yaml, sources/us/policies/usda/snap/fy-2026-cola/deductions.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-09
+Date: 2026-12-11
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary

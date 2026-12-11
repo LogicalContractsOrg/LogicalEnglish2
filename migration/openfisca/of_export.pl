@@ -62,7 +62,9 @@ openfisca_module(KB, Text, Tests) :-
     openfisca_module(KB, [], Text, Tests).
 
 openfisca_module(KB, Options, Text, Tests) :-
-    rulespec_export:analyse(KB, 'of:program', Rules, Cases, Options),
+    setup_call_cleanup(nb_setval(rs_export_stated, input),
+                       rulespec_export:analyse(KB, 'of:program', Rules, Cases, Options),
+                       nb_setval(rs_export_stated, none)),
     findall(problem(W, M), rulespec_export:problem_(W, M), Problems0),
     retarget_problems("the OpenFisca export", Problems0, Problems),
     (   Problems \== [] -> throw(error(of_export_refused(Problems), _)) ; true ),
@@ -162,6 +164,22 @@ input_text(N, Kind, E) :-
     ( Kind == judgment -> T = bool ; date_input(N) -> T = 'datetime.date' ; text_input(N) -> T = str ; T = float ),
     format("~nclass ~w(Variable):~n    value_type = ~w~n    entity = ~w~n    definition_period = MONTH~n    label = '~w'~n", [N, T, Ent, N]).
 
+%   A variable whose values are words: an input the cases give in words,
+%   or a value whose every formula is such a variable's value (a
+%   PolicyEngine-US twin's `member part of …` of a household's state code,
+%   which the reader typed as an amount).
+text_var(N, D) :-
+    D < 8,
+    (   text_input(N) -> true
+    ;   b_getval(of_rules, Rules), member(rs(N, derived, Attrs, Vs), Rules)
+    ->  (   memberchk(dtype-dtype(V), Attrs), memberchk(V, [text, code, "text", "code"]) -> true
+        ;   Vs \== [], D1 is D + 1, forall(member(version(_, _, F), Vs), text_formula(F, D1))
+        )
+    ).
+
+text_formula(field(_, M), D) :- text_var(M, D).
+text_formula(ref(M), D) :- text_var(M, D).
+
 %   A refusal found while writing a variable is placed on its rule (or its
 %   template's rules), so that a partial export can leave them out. The
 %   comment above the class names the lines it came from: a Variable's own
@@ -175,6 +193,7 @@ derived_text_(N, Attrs, Vs) :-
     (   memberchk(dtype-'Judgment', Attrs) -> T = bool
     ;   date_input(N) -> T = 'datetime.date'                               % (a case gives it as a date)
     ;   memberchk(dtype-dtype(V), Attrs), memberchk(V, [text, code, "text", "code"]) -> T = str      % (a value in words)
+    ;   Vs \== [], forall(member(version(_, _, F), Vs), text_formula(F, 0)) -> T = str     % (a text another variable gives)
     ;   T = float
     ),
     ( provenance_text(N, PT) -> format("~n# ~s", [PT]) ; true ),
@@ -290,6 +309,10 @@ py(rank(R, K, P), A, S) :- !,
     format(string(S), "_rank(~w, '~w', ~w('~w', period), ~s)", [A, G, A, K, PS]).
 py(count_where(_, P), A, S) :- !, format(string(S), "~w.sum(~w.members('~w', period))", [A, A, P]).
 py(sum(_, F), A, S) :- !, format(string(S), "~w.sum(~w.members('~w', period))", [A, A, F]).
+py(extreme(_, _, F), A, S) :- text_var(F, 0), !,
+    %  (numpy has no maximum of words: the twin's maximum of a value its
+    %  members share, a household's state code, is the first member's)
+    format(string(S), "~w.value_from_first_person(~w.members('~w', period))", [A, A, F]).
 py(extreme(Op, _, F), A, S) :- !, format(string(S), "~w.~w(~w.members('~w', period))", [A, Op, A, F]).
 py(date(D), _, S) :- !, format(string(S), "'~w'", [D]).          % (compared with str(period.start))
 py(sum_where(_, F, P), A, S) :- !, format(string(S), "~w.sum(~w.members('~w', period) * ~w.members('~w', period))", [A, A, F, A, P]).
@@ -324,8 +347,7 @@ case_text(case(N, Period0, In, Out), Groups) :-
         findall(K-V, ( member(_-[It|_], Rels), member(K0-V, It), local_key(K0, K), \+ memberchk(K-_, Own) ), First0),
         sort(First0, First), append(Own, First, Mine),
         forall(member(K-V, Mine), format("    ~w: ~w~n", [K, V]))
-    ;   ekey(QE, QK),
-        (   Rels = [_-Items|_] -> length(Items, NM) ; Items = [], NM = 1 ),
+    ;   (   Rels = [_-Items|_] -> length(Items, NM) ; Items = [], NM = 1 ),
         format("    persons:~n"),
         forall(between(1, NM, I), ( format("      p~w:~n", [I]),
                                      ( nth1(I, Items, It) -> true ; It = [] ),
@@ -334,14 +356,26 @@ case_text(case(N, Period0, In, Out), Groups) :-
                                      append(PIt0, Extra, PIt),
                                      ( PIt == [] -> format("        {}~n") ; true ),
                                      forall(member(K-V, PIt), format("        ~w: ~w~n", [K, V])) )),
-        format("    ~ws:~n      g1:~n        members: [", [QK]),
-        forall(between(1, NM, I), ( I > 1 -> format(", p~w", [I]) ; format("p~w", [I]) )),
-        format("]~n"),
-        forall(member(K-V, Own), format("        ~w: ~w~n", [K, V]))
+        %  one group of each entity the program names, all the persons in
+        %  it; a group's input goes to the group of its variable's entity
+        %  (a case may give the household's savings beside the benefit
+        %  unit's values: OpenFisca refuses a variable in the wrong entity)
+        sort([QE|Groups], Gs),
+        forall(member(G, Gs),
+               ( ekey(G, GK),
+                 findall(K-V, ( member(K-V, Own), input_group(K, QE, Gs, G) ), GOwn),
+                 format("    ~ws:~n      g1:~n        members: [", [GK]),
+                 forall(between(1, NM, I), ( I > 1 -> format(", p~w", [I]) ; format("p~w", [I]) )),
+                 format("]~n"),
+                 forall(member(K-V, GOwn), format("        ~w: ~w~n", [K, V])) ))
     ),
-    _ = Groups,
     format("  output:~n"),
     forall(( member(K0-V0, Out), local_key(K0, K), \+ parameter_name(K) ), ( out_value(V0, V), format("    ~w: ~w~n", [K, V]) )).
+
+%   The group a case's input of a group belongs to: its variable's entity
+%   when the program names it, otherwise the group the case asks about.
+input_group(K, QE, Gs, G) :-
+    ( name_entity(K, E), memberchk(E, Gs) -> G = E ; G = QE ).
 
 %   A parameter is not a variable of OpenFisca: no test asks for it.
 parameter_name(K) :- rulespec_export:name_(F, K), rulespec_export:t_(F, _, Sh, _), memberchk(Sh, [parameter, table(_)]), !.

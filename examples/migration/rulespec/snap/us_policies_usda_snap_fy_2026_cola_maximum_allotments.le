@@ -31,13 +31,92 @@ the functions are:
     the snap maximum allotment virgin islands table for *a household size* is *an amount*.
     the snap maximum allotment virgin islands additional member is *an amount*.
     the household size of *a household* is *a number*; scenario element.
-    the snap maximum allotment table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment alaska urban table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment alaska rural 1 table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment alaska rural 2 table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment guam table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment hawaii table for *a household size* from *a first date* to *a last date* is *an amount*.
-    the snap maximum allotment virgin islands table for *a household size* from *a first date* to *a last date* is *an amount*.
+
+the templates are:
+    the snap maximum allotment table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_table.
+    the snap maximum allotment alaska urban table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_alaska_urban_table.
+    the snap maximum allotment alaska rural 1 table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_alaska_rural_1_table.
+    the snap maximum allotment alaska rural 2 table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_alaska_rural_2_table.
+    the snap maximum allotment guam table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_guam_table.
+    the snap maximum allotment hawaii table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_hawaii_table.
+    the snap maximum allotment virgin islands table for *a household size* on *a date* is *an amount* under table snap_maximum_allotment_virgin_islands_table.
+
+the table snap_maximum_allotment_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 298
+    2              | >= 2025-10-01 | 546
+    3              | >= 2025-10-01 | 785
+    4              | >= 2025-10-01 | 994
+    5              | >= 2025-10-01 | 1183
+    6              | >= 2025-10-01 | 1421
+    7              | >= 2025-10-01 | 1571
+    8              | >= 2025-10-01 | 1789
+
+the table snap_maximum_allotment_alaska_urban_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 385
+    2              | >= 2025-10-01 | 707
+    3              | >= 2025-10-01 | 1015
+    4              | >= 2025-10-01 | 1285
+    5              | >= 2025-10-01 | 1529
+    6              | >= 2025-10-01 | 1838
+    7              | >= 2025-10-01 | 2031
+    8              | >= 2025-10-01 | 2314
+
+the table snap_maximum_allotment_alaska_rural_1_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 491
+    2              | >= 2025-10-01 | 901
+    3              | >= 2025-10-01 | 1295
+    4              | >= 2025-10-01 | 1639
+    5              | >= 2025-10-01 | 1950
+    6              | >= 2025-10-01 | 2344
+    7              | >= 2025-10-01 | 2590
+    8              | >= 2025-10-01 | 2950
+
+the table snap_maximum_allotment_alaska_rural_2_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 598
+    2              | >= 2025-10-01 | 1097
+    3              | >= 2025-10-01 | 1576
+    4              | >= 2025-10-01 | 1995
+    5              | >= 2025-10-01 | 2374
+    6              | >= 2025-10-01 | 2853
+    7              | >= 2025-10-01 | 3152
+    8              | >= 2025-10-01 | 3591
+
+the table snap_maximum_allotment_guam_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 439
+    2              | >= 2025-10-01 | 806
+    3              | >= 2025-10-01 | 1157
+    4              | >= 2025-10-01 | 1465
+    5              | >= 2025-10-01 | 1743
+    6              | >= 2025-10-01 | 2095
+    7              | >= 2025-10-01 | 2315
+    8              | >= 2025-10-01 | 2637
+
+the table snap_maximum_allotment_hawaii_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 506
+    2              | >= 2025-10-01 | 929
+    3              | >= 2025-10-01 | 1334
+    4              | >= 2025-10-01 | 1689
+    5              | >= 2025-10-01 | 2010
+    6              | >= 2025-10-01 | 2415
+    7              | >= 2025-10-01 | 2668
+    8              | >= 2025-10-01 | 3040
+
+the table snap_maximum_allotment_virgin_islands_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+    household size | in force      | amount
+    1              | >= 2025-10-01 | 383
+    2              | >= 2025-10-01 | 703
+    3              | >= 2025-10-01 | 1009
+    4              | >= 2025-10-01 | 1278
+    5              | >= 2025-10-01 | 1521
+    6              | >= 2025-10-01 | 1827
+    7              | >= 2025-10-01 | 2019
+    8              | >= 2025-10-01 | 2300
 
 the knowledge base us_policies_usda_snap_fy_2026_cola_maximum_allotments includes:
 
@@ -45,20 +124,9 @@ the knowledge base us_policies_usda_snap_fy_2026_cola_maximum_allotments include
 % us:policies/usda/snap/fy-2026-cola/maximum-allotments
 the text of "USDA SNAP FY 2026 maximum allotments and deductions" is at "sources/us/policies/usda/snap/fy-2026-cola/maximum-allotments.yaml".
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment table for a household size is an amount if
-    the snap maximum allotment table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment table for 1 from 2025-10-01 to 9999-12-31 is 298, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment table for 2 from 2025-10-01 to 9999-12-31 is 546, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment table for 3 from 2025-10-01 to 9999-12-31 is 785, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment table for 4 from 2025-10-01 to 9999-12-31 is 994, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment table for 5 from 2025-10-01 to 9999-12-31 is 1183, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment table for 6 from 2025-10-01 to 9999-12-31 is 1421, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment table for 7 from 2025-10-01 to 9999-12-31 is 1571, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment table for 8 from 2025-10-01 to 9999-12-31 is 1789, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
+    the snap maximum allotment table for the household size on the calculation date is the amount under table snap_maximum_allotment_table.
 
 rule snap_maximum_allotment_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment additional member is 218 if
@@ -80,115 +148,49 @@ the snap one person thrifty food plan cost of a household is the snap maximum al
     2025-10-01 <= the calculation date
     and the household is a household.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment alaska urban table for a household size is an amount if
-    the snap maximum allotment alaska urban table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment alaska urban table for 1 from 2025-10-01 to 9999-12-31 is 385, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska urban table for 2 from 2025-10-01 to 9999-12-31 is 707, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska urban table for 3 from 2025-10-01 to 9999-12-31 is 1015, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska urban table for 4 from 2025-10-01 to 9999-12-31 is 1285, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska urban table for 5 from 2025-10-01 to 9999-12-31 is 1529, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska urban table for 6 from 2025-10-01 to 9999-12-31 is 1838, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska urban table for 7 from 2025-10-01 to 9999-12-31 is 2031, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska urban table for 8 from 2025-10-01 to 9999-12-31 is 2314, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
+    the snap maximum allotment alaska urban table for the household size on the calculation date is the amount under table snap_maximum_allotment_alaska_urban_table.
 
 rule snap_maximum_allotment_alaska_urban_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment alaska urban additional member is 282 if
     2025-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment alaska rural 1 table for a household size is an amount if
-    the snap maximum allotment alaska rural 1 table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment alaska rural 1 table for 1 from 2025-10-01 to 9999-12-31 is 491, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 1 table for 2 from 2025-10-01 to 9999-12-31 is 901, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 1 table for 3 from 2025-10-01 to 9999-12-31 is 1295, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 1 table for 4 from 2025-10-01 to 9999-12-31 is 1639, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 1 table for 5 from 2025-10-01 to 9999-12-31 is 1950, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 1 table for 6 from 2025-10-01 to 9999-12-31 is 2344, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 1 table for 7 from 2025-10-01 to 9999-12-31 is 2590, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 1 table for 8 from 2025-10-01 to 9999-12-31 is 2950, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
+    the snap maximum allotment alaska rural 1 table for the household size on the calculation date is the amount under table snap_maximum_allotment_alaska_rural_1_table.
 
 rule snap_maximum_allotment_alaska_rural_1_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment alaska rural 1 additional member is 360 if
     2025-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment alaska rural 2 table for a household size is an amount if
-    the snap maximum allotment alaska rural 2 table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment alaska rural 2 table for 1 from 2025-10-01 to 9999-12-31 is 598, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 2 table for 2 from 2025-10-01 to 9999-12-31 is 1097, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 2 table for 3 from 2025-10-01 to 9999-12-31 is 1576, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 2 table for 4 from 2025-10-01 to 9999-12-31 is 1995, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 2 table for 5 from 2025-10-01 to 9999-12-31 is 2374, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 2 table for 6 from 2025-10-01 to 9999-12-31 is 2853, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 2 table for 7 from 2025-10-01 to 9999-12-31 is 3152, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment alaska rural 2 table for 8 from 2025-10-01 to 9999-12-31 is 3591, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
+    the snap maximum allotment alaska rural 2 table for the household size on the calculation date is the amount under table snap_maximum_allotment_alaska_rural_2_table.
 
 rule snap_maximum_allotment_alaska_rural_2_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment alaska rural 2 additional member is 438 if
     2025-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment guam table for a household size is an amount if
-    the snap maximum allotment guam table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment guam table for 1 from 2025-10-01 to 9999-12-31 is 439, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment guam table for 2 from 2025-10-01 to 9999-12-31 is 806, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment guam table for 3 from 2025-10-01 to 9999-12-31 is 1157, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment guam table for 4 from 2025-10-01 to 9999-12-31 is 1465, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment guam table for 5 from 2025-10-01 to 9999-12-31 is 1743, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment guam table for 6 from 2025-10-01 to 9999-12-31 is 2095, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment guam table for 7 from 2025-10-01 to 9999-12-31 is 2315, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment guam table for 8 from 2025-10-01 to 9999-12-31 is 2637, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
+    the snap maximum allotment guam table for the household size on the calculation date is the amount under table snap_maximum_allotment_guam_table.
 
 rule snap_maximum_allotment_guam_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment guam additional member is 322 if
     2025-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment hawaii table for a household size is an amount if
-    the snap maximum allotment hawaii table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment hawaii table for 1 from 2025-10-01 to 9999-12-31 is 506, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment hawaii table for 2 from 2025-10-01 to 9999-12-31 is 929, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment hawaii table for 3 from 2025-10-01 to 9999-12-31 is 1334, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment hawaii table for 4 from 2025-10-01 to 9999-12-31 is 1689, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment hawaii table for 5 from 2025-10-01 to 9999-12-31 is 2010, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment hawaii table for 6 from 2025-10-01 to 9999-12-31 is 2415, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment hawaii table for 7 from 2025-10-01 to 9999-12-31 is 2668, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment hawaii table for 8 from 2025-10-01 to 9999-12-31 is 3040, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
+    the snap maximum allotment hawaii table for the household size on the calculation date is the amount under table snap_maximum_allotment_hawaii_table.
 
 rule snap_maximum_allotment_hawaii_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment hawaii additional member is 371 if
     2025-10-01 <= the calculation date.
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the snap maximum allotment virgin islands table for a household size is an amount if
-    the snap maximum allotment virgin islands table for the household size from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the snap maximum allotment virgin islands table for 1 from 2025-10-01 to 9999-12-31 is 383, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment virgin islands table for 2 from 2025-10-01 to 9999-12-31 is 703, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment virgin islands table for 3 from 2025-10-01 to 9999-12-31 is 1009, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment virgin islands table for 4 from 2025-10-01 to 9999-12-31 is 1278, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment virgin islands table for 5 from 2025-10-01 to 9999-12-31 is 1521, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment virgin islands table for 6 from 2025-10-01 to 9999-12-31 is 1827, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment virgin islands table for 7 from 2025-10-01 to 9999-12-31 is 2019, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
-the snap maximum allotment virgin islands table for 8 from 2025-10-01 to 9999-12-31 is 2300, as stated in "USDA SNAP FY 2026 maximum allotments and deductions".
+    the snap maximum allotment virgin islands table for the household size on the calculation date is the amount under table snap_maximum_allotment_virgin_islands_table.
 
 rule snap_maximum_allotment_virgin_islands_additional_member with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment virgin islands additional member is 281 if

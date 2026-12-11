@@ -291,11 +291,11 @@ the inmate reporting payment to institution of a person is an amount N if
     and the days after inmate entry when information furnished of the person <= the timely inmate reporting deadline days
         and the timely inmate reporting payment amount is an amount M
         otherwise the days after inmate entry when information furnished of the person <= the later inmate reporting deadline days
-        and the later inmate reporting payment amount is an amount M
-        otherwise an amount M = 0
+            and the later inmate reporting payment amount is M
+        otherwise M = 0
     and the person is commissioner also required to pay institution under section 402 x 3 B for same individual
         and the duplicate reporting payment reduction rate is a rate R
-        otherwise a rate R = 1
+        otherwise R = 1
     and N = M * R.
 
 scenario public_institution_inmate_is_ineligible_absent_exceptions is, as stated in "sources/us/statutes/42/1382/e/1.test.yaml" at case 1:

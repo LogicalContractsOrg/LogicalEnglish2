@@ -330,6 +330,36 @@ test(aggregate_first_group_becomes_a_rule) :-
     text_results(Text, Results),
     assertion(all_pass(Results)).
 
+%   An `otherwise` cascade followed by more conditions, in an alternative of
+%   another cascade: as sibling lines, `A otherwise B` and then `and C` read
+%   as `A otherwise (B and C)`, which skipped C for every case of A (the
+%   writer did so, an OpenFisca income-tax rule and the round trip of a
+%   program read from its text). The cascade is a unit there: in the
+%   translators' list form the group becomes a rule of its own; in the form
+%   read from text it is written as `or` with its guard.
+test(cascade_followed_by_conditions_keeps_its_meaning) :-
+    Ts = [template(unemployed, "*a person* is unemployed", [undefined]),
+          template(low, "the low minimum is *a number*", [undefined]),
+          template(high, "the high minimum is *a number*", [undefined]),
+          template(salary, "the salary of *a person* is *a number*", [undefined]),
+          template(allowance, "the allowance of *a person* is *a number*", [])],
+    Ss = [scenario(s, [fact(low(10)), fact(high(20)), fact(unemployed(ann)), fact(salary(ann, 100)), fact(salary(bob, 100)),
+                       expects(q, [allowance(ann, 110), allowance(bob, 120)])], []),
+          query(q, allowance(_, _))],
+    List = and(salary(P, S), otherwise([and(otherwise([and(unemployed(P), low(M)), high(M)]), N = S + M), N = 0])),
+    append(Ts, [rule(allowance(P, N), List, [])|Ss], Items1),
+    le_write(program([kb(a)], Items1), Text1, Issues1),
+    assertion(Issues1 == []),
+    assertion(\+ sub_string(Text1, _, _, _, "all of")),
+    text_results(Text1, Results1),
+    assertion(all_pass(Results1)),
+    Or = and(salary(P2, S2), otherwise([and(or(and(unemployed(P2), low(M2)), and(not(and(unemployed(P2), low(M2))), high(M2))), N2 = S2 + M2), N2 = 0])),
+    append(Ts, [rule(allowance(P2, N2), Or, [])|Ss], Items2),
+    le_write(program([kb(a)], Items2), Text2, Issues2),
+    assertion(Issues2 == []),
+    text_results(Text2, Results2),
+    assertion(all_pass(Results2)).
+
 %   The same group in a program that has the extensions: the block stays,
 %   with the remark that it needs them.
 test(aggregate_first_group_keeps_the_block_with_extensions) :-

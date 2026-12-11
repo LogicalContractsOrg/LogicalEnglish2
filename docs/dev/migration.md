@@ -733,12 +733,19 @@ line of its own to open with is written under one of its plain conditions.
 An `otherwise` cascade nested under a connective is written under the first
 condition of its first alternative (a line that opens with `otherwise`
 starts a new alternative of the block it is in, so the guard is the whole
-alternative; language.md §17.2). A group whose first condition is a
-negation block, a universal or an aggregate is written under the first plain
-condition that can be moved in front of it: one whose variables shared with
-the conditions it jumps over are bound by then (`core_single/4`). Only when
-there is no such condition is the group written as an `all of` / `either`
-block of `le_extensions.pl`, and the writer reports it (`needs_extensions`).
+alternative; language.md §17.2), but only where nothing except more
+alternatives follows it: as sibling lines, `A otherwise B` and then `and C`
+read as `A otherwise (B and C)`. A cascade with conditions after it is one
+condition that needs lines of its own (`left_spine_/4`; until 11 December
+2026 the writer flattened it, and C was skipped whenever A held). A group
+whose first condition is a negation block, a universal, an aggregate or
+such a cascade is written under the first plain condition that can be
+moved in front of it: one whose variables shared with the conditions it
+jumps over are bound by then (`core_single/4`). Where there is no such
+condition, the group becomes a rule of its own (`condition 1 of … holds
+for …`, `hoist_blocks/4`); with `extensions(true)` it is an `all of` /
+`either` block of `le_extensions.pl`, and the writer reports it
+(`needs_extensions`).
 
 **Variables** are named after the type of the template place each one first
 fills (`a person`, `a second person`, `the person`). A variable that takes

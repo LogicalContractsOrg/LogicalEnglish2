@@ -1877,3 +1877,46 @@ None of the private twins was rebuilt with these changes.
 `testing/run_tests.sh migration openfisca rulespec` after them: both suites
 pass (OpenFisca 5 of 5, RuleSpec 20 of 20; `medicaid_household_twin`, which
 failed in the first round's runs before and after, passed this time).
+
+### 11 December 2026: the way back of Universal Credit and SNAP, and RSA's prime d'activité
+
+- **The way back** (`of_export.pl`, `rulespec_export.pl`). A case's value
+  of a group goes to the group of its variable's entity: a Universal
+  Credit case gives the household's `savings` beside the benefit unit's
+  values, and OpenFisca refused the variable in the wrong entity
+  (`SituationParsingError`, 35 cases). A judgment that the rules derive
+  and that a case states (a partner's limited capability for work) is an
+  input that sets it; it was left out, and 6 childcare cases failed. A
+  value a case may give is read after the date guards of a rule in force
+  for a period (SNAP's maximum allotment was refused for it). A variable
+  whose formulas are a text variable's value is a text, and the largest
+  of the members' texts is the first member's (numpy has no maximum of
+  words). Universal Credit: **164 of 167** on openfisca-core (123 pass,
+  9 fail, 35 errors before); the 3 left are households of several
+  benefit units, which a case of one subject cannot state. SNAP: **382
+  pass, 20 fail, 17 errors of 419** (refused before): the 382 are exactly
+  the twin's own 382 of 439; the 17 errors are cases with no state code,
+  whose tables OpenFisca looks up with the empty code.
+- **The reader** (`rulespec_twin.pl`, `of_extract.py`). A number that a
+  function gives, used as a condition (`not sum(member_of_famille.x)`),
+  holds when it is not zero, and a condition used as a number is 1 or 0
+  (`min(1, a or b)`): both were residue (RSA 11 blocks → 8,
+  `ppa_forfait_logement` and `rsa_forfait_logement` among them). A text
+  input whose default is not empty has its default as a rule
+  (`nationalite`, `'FR'`): without it, no case met a nationality
+  condition, and no one was eligible for the prime d'activité.
+- **RSA rebuilt: 116 of 117** expectations (90 of 115 the night before;
+  the 25 that failed were all the PPA's). Left: `rsa_base_ressources` of
+  one case gives two values (199.12, the expected one, and 597.36).
+- **Dated tables** (MigrationsRenewalPlan, R1): a parameter by a key with
+  dated versions is now a decision table with an "in force" column, which
+  the exporters read back as the versions. The OpenFisca and PolicyEngine
+  twins that have such parameters (`aides_logement`, `ctc`, `snap`,
+  `universal_credit`) change on their next build.
+- **`impot_revenu`** was built again with the fresh extraction (a 4 MB
+  program, its cases in 3 files), but its test run stopped at the load
+  limit (520 s): the program alone took 520 s to parse. A value's function
+  phrase is now matched only against the functions that begin with its
+  first word (LE2 `le_grammar.pl`, `function_candidates/3`): 120 s. The
+  build after that change was stopped for lack of memory, so the committed
+  twin is still the one of October.

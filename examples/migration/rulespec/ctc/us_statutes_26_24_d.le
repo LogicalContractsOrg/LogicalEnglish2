@@ -143,14 +143,6 @@ the functions are:
     the aggregate subpart c credits with increased 26a limit of *a tax unit* is *a value*; scenario element.
     the aggregate subpart c credits without subsection of *a tax unit* is *a value*; scenario element.
     the ctc credit without subsection and 26a limit of *a tax unit* is *an amount*; scenario element.
-    the eitc earned income amounts for *a child count* from *a first date* to *a last date* is *an amount*.
-    the eitc maximum credit amounts for *a child count* from *a first date* to *a last date* is *an amount*.
-    the eitc threshold phaseout amounts joint for *a child count* from *a first date* to *a last date* is *an amount*.
-    the eitc completed phaseout amounts joint for *a child count* from *a first date* to *a last date* is *an amount*.
-    the eitc threshold phaseout amounts other for *a child count* from *a first date* to *a last date* is *an amount*.
-    the eitc completed phaseout amounts other for *a child count* from *a first date* to *a last date* is *an amount*.
-    the eitc phase in rates for *a child count* from *a first date* to *a last date* is *a rate*.
-    the eitc phase out rates for *a child count* from *a first date* to *a last date* is *a rate*.
 
 the templates are:
     *a person* is qualifying child relationship.
@@ -250,6 +242,72 @@ the templates are:
     the taxpayer of *a tax unit* includes required social security number on return; scenario element.
     the spouse of *a tax unit* includes required social security number on return; scenario element.
     *a tax unit* elects foreign earned income exclusion under 911; scenario element.
+    the eitc earned income amounts for *a child count* on *a date* is *an amount* under table eitc_earned_income_amounts.
+    the eitc maximum credit amounts for *a child count* on *a date* is *an amount* under table eitc_maximum_credit_amounts.
+    the eitc threshold phaseout amounts joint for *a child count* on *a date* is *an amount* under table eitc_threshold_phaseout_amounts_joint.
+    the eitc completed phaseout amounts joint for *a child count* on *a date* is *an amount* under table eitc_completed_phaseout_amounts_joint.
+    the eitc threshold phaseout amounts other for *a child count* on *a date* is *an amount* under table eitc_threshold_phaseout_amounts_other.
+    the eitc completed phaseout amounts other for *a child count* on *a date* is *an amount* under table eitc_completed_phaseout_amounts_other.
+    the eitc phase in rates for *a child count* on *a date* is *a rate* under table eitc_phase_in_rates.
+    the eitc phase out rates for *a child count* on *a date* is *a rate* under table eitc_phase_out_rates.
+
+the table eitc_earned_income_amounts is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
+    child count | in force      | amount
+    0           | >= 2026-01-01 | 8680
+    1           | >= 2026-01-01 | 13020
+    2           | >= 2026-01-01 | 18290
+    3           | >= 2026-01-01 | 18290
+
+the table eitc_maximum_credit_amounts is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
+    child count | in force      | amount
+    0           | >= 2026-01-01 | 664
+    1           | >= 2026-01-01 | 4427
+    2           | >= 2026-01-01 | 7316
+    3           | >= 2026-01-01 | 8231
+
+the table eitc_threshold_phaseout_amounts_joint is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
+    child count | in force      | amount
+    0           | >= 2026-01-01 | 18140
+    1           | >= 2026-01-01 | 31160
+    2           | >= 2026-01-01 | 31160
+    3           | >= 2026-01-01 | 31160
+
+the table eitc_completed_phaseout_amounts_joint is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
+    child count | in force      | amount
+    0           | >= 2026-01-01 | 26820
+    1           | >= 2026-01-01 | 58863
+    2           | >= 2026-01-01 | 65899
+    3           | >= 2026-01-01 | 70244
+
+the table eitc_threshold_phaseout_amounts_other is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
+    child count | in force      | amount
+    0           | >= 2026-01-01 | 10860
+    1           | >= 2026-01-01 | 23890
+    2           | >= 2026-01-01 | 23890
+    3           | >= 2026-01-01 | 23890
+
+the table eitc_completed_phaseout_amounts_other is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
+    child count | in force      | amount
+    0           | >= 2026-01-01 | 19540
+    1           | >= 2026-01-01 | 51593
+    2           | >= 2026-01-01 | 58629
+    3           | >= 2026-01-01 | 62974
+
+the table eitc_phase_in_rates is, with first match, with provenance "26 USC 32" at "(b)(1)",
+        confer "credit percentage and phaseout percentage table":
+    child count | in force      | rate
+    0           | >= 2026-01-01 | 0.0765
+    1           | >= 2026-01-01 | 0.34
+    2           | >= 2026-01-01 | 0.4
+    3           | >= 2026-01-01 | 0.45
+
+the table eitc_phase_out_rates is, with first match, with provenance "26 USC 32" at "(b)(1)",
+        confer "credit percentage and phaseout percentage table":
+    child count | in force      | rate
+    0           | >= 2026-01-01 | 0.0765
+    1           | >= 2026-01-01 | 0.1598
+    2           | >= 2026-01-01 | 0.2106
+    3           | >= 2026-01-01 | 0.2106
 
 the knowledge base us_statutes_26_24_d includes:
 
@@ -268,30 +326,30 @@ the amount excluded from gross income by reason of section 112 of a tax unit is 
         and the tax unit is served in combat zone during month
         and the active service compensation as enlisted member excluding pensions and retirement pay of the tax unit is an amount M
         otherwise the tax unit is member below grade of commissioned officer in armed forces
-        and the tax unit is hospitalized resulting from combat zone wounds disease or injury
-        and the months beginning after combatant activities termination of the tax unit <= the hospitalization after combat zone termination limit years
-        and it is not the case that the tax unit is vietnam combat zone hospitalization month after january 1978
-        and the active service compensation as enlisted member excluding pensions and retirement pay of the tax unit is an amount M
-        otherwise an amount M = 0
+            and the tax unit is hospitalized resulting from combat zone wounds disease or injury
+            and the months beginning after combatant activities termination of the tax unit <= the hospitalization after combat zone termination limit years
+            and it is not the case that the tax unit is vietnam combat zone hospitalization month after january 1978
+            and the active service compensation as enlisted member excluding pensions and retirement pay of the tax unit is M
+        otherwise M = 0
     and the tax unit is commissioned officer in armed forces excluding commissioned warrant officer
         and the tax unit is served in combat zone during month
         and the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit is an amount K
         and the minimum of K and the maximum enlisted amount for commissioned officer months of the tax unit is a number P
         otherwise the tax unit is commissioned officer in armed forces excluding commissioned warrant officer
-        and the tax unit is hospitalized resulting from combat zone wounds disease or injury
-        and the months beginning after combatant activities termination of the tax unit <= the hospitalization after combat zone termination limit years
-        and it is not the case that the tax unit is vietnam combat zone hospitalization month after january 1978
-        and the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit is an amount K
-        and the maximum enlisted amount for commissioned officer months of the tax unit is the maximum enlisted amount for commissioned officer months of the tax unit
-        and the minimum of K and the maximum enlisted amount for commissioned officer months of the tax unit is a number P
-        otherwise a number P = 0
+            and the tax unit is hospitalized resulting from combat zone wounds disease or injury
+            and the months beginning after combatant activities termination of the tax unit <= the hospitalization after combat zone termination limit years
+            and it is not the case that the tax unit is vietnam combat zone hospitalization month after january 1978
+            and the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit is K
+            and the maximum enlisted amount for commissioned officer months of the tax unit is the maximum enlisted amount for commissioned officer months of the tax unit
+            and the minimum of K and the maximum enlisted amount for commissioned officer months of the tax unit is P
+        otherwise P = 0
     and the tax unit is armed forces member in missing status during vietnam conflict as result of conflict
         and it is not the case that the tax unit is officially absent from post of duty without authority
         and the armed forces missing status active service compensation of the tax unit is an amount Q
-        otherwise an amount Q = 0
+        otherwise Q = 0
     and the tax unit is civilian employee in missing status during vietnam conflict as result of conflict
         and the civilian employee missing status active service compensation of the tax unit is an amount R
-        otherwise an amount R = 0
+        otherwise R = 0
     and N = M + P + Q + R.
 
 
@@ -310,7 +368,7 @@ rule earned_income with provenance "26 USC 32(c)(2)" at "(A), 26 USC 32(c)(2)(B)
 the earned income of a tax unit is an amount N if
     the taxpayer of the tax unit elects to treat section 112 excluded amounts as earned income
         and the amount excluded from gross income by reason of section 112 of the tax unit is an amount M
-        otherwise an amount M = 0
+        otherwise M = 0
     and N = the earned income before section 112 election of the tax unit + M.
 
 
@@ -444,7 +502,7 @@ the foreign earned income excluded from gross income of a person is an amount N 
         and the person is election made for foreign earned income
         and the maximum of 0 and the foreign earned income of individual of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule housing_cost_amount_excluded_from_gross_income with provenance "26 USC 911(a)" at "(2)":
 the housing cost amount excluded from gross income of a person is an amount N if
@@ -453,7 +511,7 @@ the housing cost amount excluded from gross income of a person is an amount N if
         and the person is election made for housing cost amount
         and the maximum of 0 and the housing cost amount of individual of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule section_911_amount_excluded_from_gross_income with provenance "26 USC 911(a)":
 the section 911 amount excluded from gross income of a person is an amount N if
@@ -638,7 +696,7 @@ the exemption amount of a tax unit is an amount if
     and the tax unit is taxable year begins after exemption amount zero start
         and the post 2017 exemption amount is the amount
         otherwise the tax unit is a tax_unit
-        and the statutory exemption amount base is the amount.
+            and the statutory exemption amount base is the amount.
 
 rule exemption_individual_eligible_1 with provenance "26 USC 151" at "(b), 151(e)",
         confer "An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse ... has no gross income and is not the dependent of another taxpayer.":
@@ -669,7 +727,7 @@ the section 151 exemption deduction of a tax unit is an amount N if
             and it is not the case that K is exemption individual eligible
         and N = the exemption amount of the tax unit * (M - Q)
         otherwise the tax unit is a tax_unit
-        and N = 0.
+            and N = 0.
 
 rule senior_deduction_qualified_individual_1 with provenance "26 USC 151" at "(d)(5)(C)(ii), 151(d)(5)(C)(iv)",
         confer "the term “qualified individual” means— (I) the taxpayer, if the taxpayer has attained age 65 before the close of the taxable year, and (II) in the case of a joint return, the taxpayer’s spouse, if such spouse has attained age 65 before the close of the taxable year.":
@@ -703,7 +761,7 @@ the senior deduction phaseout threshold of a tax unit is an amount if
         and C = 1
         and the senior deduction phaseout threshold joint is the amount
         otherwise the tax unit is a tax_unit
-        and the senior deduction phaseout threshold other is the amount.
+            and the senior deduction phaseout threshold other is the amount.
 
 rule senior_deduction_amount_per_qualified_individual with provenance "26 USC 151" at "(d)(5)(C)(i), 151(d)(5)(C)(iii)(I)",
         confer "the $6,000 amount in clause (i) shall be reduced (but not below zero) by 6 percent of so much of the taxpayer’s modified adjusted gross income as exceeds $75,000 ($150,000 in the case of a joint return)":
@@ -743,7 +801,7 @@ the senior deduction of a tax unit is an amount N if
             and it is not the case that the senior deduction of K qualified individual
         and N = the senior deduction amount per qualified individual of the tax unit * (M - Q)
         otherwise the tax unit is a tax_unit
-        and N = 0.
+            and N = 0.
 
 
 % 26 U.S.C. 7703 — us:statutes/26/7703
@@ -819,71 +877,29 @@ the text of "Rev. Proc. 2025-32 section 3.06(1)" is at "sources/us/policies/irs/
 
 the text of "Rev. Proc. 2025-32 section 3.06(2)" is at "sources/us/policies/irs/rev-proc-2025-32/earned-income-credit.yaml".
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the eitc earned income amounts for a child count is an amount if
-    the eitc earned income amounts for the child count from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
+    the eitc earned income amounts for the child count on the calculation date is the amount under table eitc_earned_income_amounts.
 
-the eitc earned income amounts for 0 from 2026-01-01 to 9999-12-31 is 8680, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc earned income amounts for 1 from 2026-01-01 to 9999-12-31 is 13020, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc earned income amounts for 2 from 2026-01-01 to 9999-12-31 is 18290, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc earned income amounts for 3 from 2026-01-01 to 9999-12-31 is 18290, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the eitc maximum credit amounts for a child count is an amount if
-    the eitc maximum credit amounts for the child count from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
+    the eitc maximum credit amounts for the child count on the calculation date is the amount under table eitc_maximum_credit_amounts.
 
-the eitc maximum credit amounts for 0 from 2026-01-01 to 9999-12-31 is 664, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc maximum credit amounts for 1 from 2026-01-01 to 9999-12-31 is 4427, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc maximum credit amounts for 2 from 2026-01-01 to 9999-12-31 is 7316, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc maximum credit amounts for 3 from 2026-01-01 to 9999-12-31 is 8231, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the eitc threshold phaseout amounts joint for a child count is an amount if
-    the eitc threshold phaseout amounts joint for the child count from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
+    the eitc threshold phaseout amounts joint for the child count on the calculation date is the amount under table eitc_threshold_phaseout_amounts_joint.
 
-the eitc threshold phaseout amounts joint for 0 from 2026-01-01 to 9999-12-31 is 18140, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc threshold phaseout amounts joint for 1 from 2026-01-01 to 9999-12-31 is 31160, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc threshold phaseout amounts joint for 2 from 2026-01-01 to 9999-12-31 is 31160, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc threshold phaseout amounts joint for 3 from 2026-01-01 to 9999-12-31 is 31160, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the eitc completed phaseout amounts joint for a child count is an amount if
-    the eitc completed phaseout amounts joint for the child count from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
+    the eitc completed phaseout amounts joint for the child count on the calculation date is the amount under table eitc_completed_phaseout_amounts_joint.
 
-the eitc completed phaseout amounts joint for 0 from 2026-01-01 to 9999-12-31 is 26820, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc completed phaseout amounts joint for 1 from 2026-01-01 to 9999-12-31 is 58863, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc completed phaseout amounts joint for 2 from 2026-01-01 to 9999-12-31 is 65899, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc completed phaseout amounts joint for 3 from 2026-01-01 to 9999-12-31 is 70244, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the eitc threshold phaseout amounts other for a child count is an amount if
-    the eitc threshold phaseout amounts other for the child count from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
+    the eitc threshold phaseout amounts other for the child count on the calculation date is the amount under table eitc_threshold_phaseout_amounts_other.
 
-the eitc threshold phaseout amounts other for 0 from 2026-01-01 to 9999-12-31 is 10860, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc threshold phaseout amounts other for 1 from 2026-01-01 to 9999-12-31 is 23890, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc threshold phaseout amounts other for 2 from 2026-01-01 to 9999-12-31 is 23890, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc threshold phaseout amounts other for 3 from 2026-01-01 to 9999-12-31 is 23890, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the eitc completed phaseout amounts other for a child count is an amount if
-    the eitc completed phaseout amounts other for the child count from a date D to a date N is the amount
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the eitc completed phaseout amounts other for 0 from 2026-01-01 to 9999-12-31 is 19540, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc completed phaseout amounts other for 1 from 2026-01-01 to 9999-12-31 is 51593, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc completed phaseout amounts other for 2 from 2026-01-01 to 9999-12-31 is 58629, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
-the eitc completed phaseout amounts other for 3 from 2026-01-01 to 9999-12-31 is 62974, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+    the eitc completed phaseout amounts other for the child count on the calculation date is the amount under table eitc_completed_phaseout_amounts_other.
 
 rule eitc_maximum_investment_income with provenance "Rev. Proc. 2025-32 section 3.06(2)":
 the eitc maximum investment income is 12200 if
@@ -894,27 +910,13 @@ the eitc maximum investment income is 12200 if
 "26 USC 32" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section32".
 the text of "26 USC 32" is at "sources/us/statutes/26/32.yaml".
 
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the eitc phase in rates for a child count is a rate if
-    the eitc phase in rates for the child count from a date D to a date N is the rate
-    and D <= the calculation date
-    and the calculation date <= N.
+    the eitc phase in rates for the child count on the calculation date is the rate under table eitc_phase_in_rates.
 
-the eitc phase in rates for 0 from 2026-01-01 to 9999-12-31 is 0.0765, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
-the eitc phase in rates for 1 from 2026-01-01 to 9999-12-31 is 0.34, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
-the eitc phase in rates for 2 from 2026-01-01 to 9999-12-31 is 0.4, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
-the eitc phase in rates for 3 from 2026-01-01 to 9999-12-31 is 0.45, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
-
-% The row in force on the calculation date, of the table's dated versions below.
+% The row in force on the calculation date, of the table below.
 the eitc phase out rates for a child count is a rate if
-    the eitc phase out rates for the child count from a date D to a date N is the rate
-    and D <= the calculation date
-    and the calculation date <= N.
-
-the eitc phase out rates for 0 from 2026-01-01 to 9999-12-31 is 0.0765, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
-the eitc phase out rates for 1 from 2026-01-01 to 9999-12-31 is 0.1598, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
-the eitc phase out rates for 2 from 2026-01-01 to 9999-12-31 is 0.2106, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
-the eitc phase out rates for 3 from 2026-01-01 to 9999-12-31 is 0.2106, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
+    the eitc phase out rates for the child count on the calculation date is the rate under table eitc_phase_out_rates.
 
 rule eitc_childless_minimum_age with provenance "26 USC 32" at "(c)(1)(A)(ii)(II)":
 the eitc childless minimum age is 25 if
@@ -976,14 +978,14 @@ the eitc phase in rate of a tax unit is a rate if
         and N = 0
         and the eitc phase in rates for 0 is the rate
         otherwise the eitc capped child count of the tax unit is a number M
-        and M = 1
-        and the eitc phase in rates for 1 is the rate
+            and M = 1
+            and the eitc phase in rates for 1 is the rate
         otherwise the eitc capped child count of the tax unit is a number K
-        and K = 2
-        and the eitc phase in rates for 2 is the rate
+            and K = 2
+            and the eitc phase in rates for 2 is the rate
         otherwise the eitc capped child count of the tax unit is a number P
-        and P = 3
-        and the eitc phase in rates for 3 is the rate.
+            and P = 3
+            and the eitc phase in rates for 3 is the rate.
 
 rule eitc_phase_out_rate with provenance "26 USC 32" at "(b)(1)",
         confer "credit percentage and phaseout percentage table":
@@ -993,14 +995,14 @@ the eitc phase out rate of a tax unit is a rate if
         and N = 0
         and the eitc phase out rates for 0 is the rate
         otherwise the eitc capped child count of the tax unit is a number M
-        and M = 1
-        and the eitc phase out rates for 1 is the rate
+            and M = 1
+            and the eitc phase out rates for 1 is the rate
         otherwise the eitc capped child count of the tax unit is a number K
-        and K = 2
-        and the eitc phase out rates for 2 is the rate
+            and K = 2
+            and the eitc phase out rates for 2 is the rate
         otherwise the eitc capped child count of the tax unit is a number P
-        and P = 3
-        and the eitc phase out rates for 3 is the rate.
+            and P = 3
+            and the eitc phase out rates for 3 is the rate.
 
 rule eitc_earned_income_amount with provenance "26 USC 32" at "(b)(2), 32(j)",
         confer "dollar amounts in subsections (b)(2) and (i)(1) shall be increased":
@@ -1010,14 +1012,14 @@ the eitc earned income amount of a tax unit is an amount if
         and N = 0
         and the eitc earned income amounts for 0 is the amount
         otherwise the eitc capped child count of the tax unit is a number M
-        and M = 1
-        and the eitc earned income amounts for 1 is the amount
+            and M = 1
+            and the eitc earned income amounts for 1 is the amount
         otherwise the eitc capped child count of the tax unit is a number K
-        and K = 2
-        and the eitc earned income amounts for 2 is the amount
+            and K = 2
+            and the eitc earned income amounts for 2 is the amount
         otherwise the eitc capped child count of the tax unit is a number P
-        and P = 3
-        and the eitc earned income amounts for 3 is the amount.
+            and P = 3
+            and the eitc earned income amounts for 3 is the amount.
 
 rule eitc_maximum with provenance "26 USC 32" at "(a)(2)(A), 32(b)(1), 32(b)(2)",
         confer "credit percentage of the earned income amount":
@@ -1027,14 +1029,14 @@ the eitc maximum of a tax unit is an amount if
         and N = 0
         and the eitc maximum credit amounts for 0 is the amount
         otherwise the eitc capped child count of the tax unit is a number M
-        and M = 1
-        and the eitc maximum credit amounts for 1 is the amount
+            and M = 1
+            and the eitc maximum credit amounts for 1 is the amount
         otherwise the eitc capped child count of the tax unit is a number K
-        and K = 2
-        and the eitc maximum credit amounts for 2 is the amount
+            and K = 2
+            and the eitc maximum credit amounts for 2 is the amount
         otherwise the eitc capped child count of the tax unit is a number P
-        and P = 3
-        and the eitc maximum credit amounts for 3 is the amount.
+            and P = 3
+            and the eitc maximum credit amounts for 3 is the amount.
 
 rule eitc_phase_out_start with provenance "26 USC 32" at "(b)(2), 32(j)",
         confer "phaseout amount determined under subparagraph (A) shall be increased by $5,000":
@@ -1044,30 +1046,30 @@ the eitc phase out start of a tax unit is an amount if
         and C = 1
         and the eitc capped child count of the tax unit = 0
         and the eitc threshold phaseout amounts joint for 0 is the amount
-        otherwise the filing status of the tax unit is a code C
-        and C = 1
-        and the eitc capped child count of the tax unit = 1
-        and the eitc threshold phaseout amounts joint for 1 is the amount
-        otherwise the filing status of the tax unit is a code C
-        and C = 1
-        and the eitc capped child count of the tax unit = 2
-        and the eitc threshold phaseout amounts joint for 2 is the amount
-        otherwise the filing status of the tax unit is a code C
-        and C = 1
-        and the eitc capped child count of the tax unit = 3
-        and the eitc threshold phaseout amounts joint for 3 is the amount
+        otherwise the filing status of the tax unit is C
+            and C = 1
+            and the eitc capped child count of the tax unit = 1
+            and the eitc threshold phaseout amounts joint for 1 is the amount
+        otherwise the filing status of the tax unit is C
+            and C = 1
+            and the eitc capped child count of the tax unit = 2
+            and the eitc threshold phaseout amounts joint for 2 is the amount
+        otherwise the filing status of the tax unit is C
+            and C = 1
+            and the eitc capped child count of the tax unit = 3
+            and the eitc threshold phaseout amounts joint for 3 is the amount
         otherwise the eitc capped child count of the tax unit is a number N
-        and N = 0
-        and the eitc threshold phaseout amounts other for 0 is the amount
+            and N = 0
+            and the eitc threshold phaseout amounts other for 0 is the amount
         otherwise the eitc capped child count of the tax unit is a number M
-        and M = 1
-        and the eitc threshold phaseout amounts other for 1 is the amount
+            and M = 1
+            and the eitc threshold phaseout amounts other for 1 is the amount
         otherwise the eitc capped child count of the tax unit is a number K
-        and K = 2
-        and the eitc threshold phaseout amounts other for 2 is the amount
+            and K = 2
+            and the eitc threshold phaseout amounts other for 2 is the amount
         otherwise the eitc capped child count of the tax unit is a number P
-        and P = 3
-        and the eitc threshold phaseout amounts other for 3 is the amount.
+            and P = 3
+            and the eitc threshold phaseout amounts other for 3 is the amount.
 
 rule eitc_phase_out_income with provenance "26 USC 32" at "(a)(2)(B)",
         confer "adjusted gross income (or, if greater, the earned income)":
@@ -1084,9 +1086,9 @@ the eitc phased in of a tax unit is an amount N if
         and M >= the eitc earned income amount of the tax unit
         and the eitc maximum of the tax unit is N
         otherwise the eitc phase in rate of the tax unit is a rate R
-        and the maximum of 0 and the earned income of the tax unit is a number K
-        and the minimum of K and the eitc earned income amount of the tax unit is a number P
-        and N = R * P.
+            and the maximum of 0 and the earned income of the tax unit is a number K
+            and the minimum of K and the eitc earned income amount of the tax unit is a number P
+            and N = R * P.
 
 rule eitc_reduction with provenance "26 USC 32" at "(a)(2)(B)",
         confer "phaseout percentage of so much of the adjusted gross income (or, if greater, the earned income) of the taxpayer":
@@ -1167,7 +1169,7 @@ the eitc of a tax unit is an amount N if
     and the tax unit is eitc allowed
         and the eitc before eligibility of the tax unit is N
         otherwise the tax unit is a tax_unit
-        and N = 0.
+            and N = 0.
 
 
 % 26 U.S.C. 24(d) — us:statutes/26/24/d
@@ -1220,7 +1222,7 @@ the ctc social security excess of a tax unit is an amount N if
         and a number K = the ctc social security tax of the tax unit - the eitc of the tax unit
         and the maximum of 0 and K is N
         otherwise the tax unit is a tax_unit
-        and N = 0.
+            and N = 0.
 
 rule ctc_refundable_limitation_increase_amount with provenance "26 USC 24(d)" at "(1)(B)",
         confer "refundable child tax credit amount for the taxable year":
@@ -1258,7 +1260,7 @@ the refundable ctc of a tax unit is an amount N if
         and the minimum of K and the ctc refundable tax increase of the tax unit is a number P
         and the minimum of M and P is N
         otherwise the tax unit is a tax_unit
-        and N = 0.
+            and N = 0.
 
 rule non_refundable_ctc with provenance "26 USC 24(d)" at "(1)",
         confer "refundable child tax credit amount for the taxable year":

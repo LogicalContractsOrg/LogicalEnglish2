@@ -12,18 +12,87 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
-    *a payment* is payment excluded from magi based income.
     the magi based income of *a payment* is *an amount*.
-    *a person* is household member income excluded.
     the household member counted magi based income of *a person* is *an amount*.
     the state option available cash support included of *a person* is *an amount*.
-    *an individual* is related to *a household_member* by member of individuals household; scenario element.
     the fpl five percentage point disregard rate is *a rate*.
     the fpl five percentage point disregard amount of *a person* is *an amount*.
     the state plan child age threshold is *a number*.
     the state plan full time student age threshold is *a number*.
+    the fpl threshold for alternative household income method is *a rate*.
+    the adult group minimum age is *a number*.
+    the adult group maximum age is *a number*.
+    the adult group income limit fpl ratio is *a rate*.
+    the dependent child default age threshold is *a number*.
+    the dependent child age threshold of *a person* is *a number*.
+    the required contribution annual to monthly divisor is *a number*.
+    the required monthly contribution of *a tax unit* is *an amount*.
+    the premium assistance amount of *a tax unit* is *an amount*.
+    the premium assistance credit amount of *a tax unit* is *an amount*.
+    the household row current month counted magi of *a person* is *an amount*.
+    the household row projected annual counted magi of *a person* is *an amount*.
+    the internal current month cash support included of *a person* is *an amount*.
+    the internal projected annual cash support included of *a person* is *an amount*.
+    the internal current month household pre disregard magi of *a person* is *an amount*.
+    the internal projected annual household pre disregard magi of *a person* is *an amount*.
+    the internal current month relation orientation witness of *a person* is *an amount*.
+    the internal current month federal poverty level amount of *a person* is *an amount*.
+    the internal selected budget period household income as fraction of fpl of *a person* is *a rate*.
+    the internal household income after five percentage point subtraction as fraction of fpl of *a person* is *a rate*.
+    the internal household eligibility comparison income as fraction of fpl of *a person* is *a rate*.
+    the medicaid current month cash support included of *a person* is *an amount*.
+    the medicaid projected annual cash support included of *a person* is *an amount*.
+    the medicaid current month household pre disregard magi of *a person* is *an amount*.
+    the medicaid projected annual household pre disregard magi of *a person* is *an amount*.
+    the medicaid current month federal poverty level amount of *a person* is *an amount*.
+    the medicaid projected annual federal poverty level amount of *a person* is *an amount*.
+    the medicaid current month five percentage point disregard amount of *a person* is *an amount*.
+    the medicaid projected annual five percentage point disregard amount of *a person* is *an amount*.
+    the medicaid selected budget period household income as fraction of fpl of *a person* is *a rate*.
+    the medicaid household income after five percentage point subtraction as fraction of fpl of *a person* is *a rate*.
+    the medicaid household eligibility comparison income as fraction of fpl of *a person* is *a rate*.
+    the medicaid current month household eligibility comparison income of *a person* is *an amount*.
+    the medicaid projected annual household eligibility comparison income of *a person* is *an amount*.
+    the adult group applicant comparison income as fraction of fpl of *a person* is *a rate*.
+    the medicaid section 435 119 higher age minimum is *a number*.
+    the medicaid section 435 119 higher age maximum is *a number*.
+    the medicaid section 435 119 dependent child age threshold of *a person* is *a number*.
+    the payment amount of *a payment* is *an amount*; scenario element.
+    the actually available cash support provided by claiming taxpayer of *a person* is *an amount*; scenario element.
+    the federal poverty level for applicable family size of *a person* is *a number*; scenario element.
+    the person age of *a person* is *a number*; scenario element.
+    the household income under 26 cfr 1 36b 1 e as fpl ratio of *a person* is *a rate*; scenario element.
+    the state elected 435 222 higher age of *a person* is *a number*; scenario element.
+    the household income as fraction of fpl of *a person* is *a rate*; scenario element.
+    the household income for taxable year of *a tax unit* is *a number*; scenario element.
+    the applicable percentage for taxable year of *a tax unit* is *a number*; scenario element.
+    the monthly premiums for exchange qualified health plans covering taxpayer spouse or dependents of *a tax unit* is *a value*; scenario element.
+    the adjusted monthly premium for applicable second lowest cost silver plan of *a tax unit* is *an amount*; scenario element.
+    the premium assistance amount determined for coverage month of *a coverage month* is *a number*; scenario element.
+    the medicaid applicant age of *a person* is *a number*; scenario element.
+    the household row candidate age of *a person* is *a number*; scenario element.
+    the household row applicant age of *a person* is *a number*; scenario element.
+    the household row current month magi based income of *a person* is *an amount*; scenario element.
+    the household row projected annual magi based income of *a person* is *an amount*; scenario element.
+    the applicable family size of *a person* is *a number*; scenario element.
+    the annual federal poverty level for applicable family size of *a person* is *a number*; scenario element.
+    the authoritative fpl lookup family size of *a person* is *a number*; scenario element.
+    the authoritative fpl lookup annual guideline amount of *a person* is *an amount*; scenario element.
+    the highest applicable magi income standard fpl ratio of *a person* is *a rate*; scenario element.
+    the state plan parent or caretaker income standard fpl ratio of *a person* is *a rate*; scenario element.
+    the medicaid state elected 435 222 higher age of *a person* is *a number*; scenario element.
+    the medicaid youngest dependent child living with applicant age of *a person* is *a number*; scenario element.
+    the cash support provided by applicant to other candidate of *a person* is *an amount*; scenario element.
+    the medicaid current month actually available cash support of *a person* is *an amount*; scenario element.
+    the medicaid projected annual actually available cash support of *a person* is *an amount*; scenario element.
+    the medicaid household income under 26 cfr 1 36b 1 e as fpl ratio of *a person* is *a rate*; scenario element.
+
+the templates are:
+    *a payment* is payment excluded from magi based income.
+    *a person* is household member income excluded.
+    *an individual* is related to *a household_member* by member of individuals household; scenario element.
     *a person* is under state plan age.
     the tax dependent exception of *a person* uses non filer household rules.
     *a person* is non filer household rules apply.
@@ -36,21 +105,11 @@ the templates are:
     *a person* is current beneficiary current monthly budget period available.
     *a person* is current beneficiary projected annual budget period available.
     *a person* is reasonably predictable future change budget adjustment available.
-    the fpl threshold for alternative household income method is *a rate*.
     *a person* is alternative household income method required for medicaid financial eligibility.
-    the adult group minimum age is *a number*.
-    the adult group maximum age is *a number*.
-    the adult group income limit fpl ratio is *a rate*.
-    the dependent child default age threshold is *a number*.
-    the dependent child age threshold of *a person* is *a number*.
     *a person* is adult group age eligible.
     *a person* is parent or caretaker relative blocked by dependent child.
     *a person* is adult group eligible.
     *a tax unit* is related to *a coverage month* by coverage months; scenario element.
-    the required contribution annual to monthly divisor is *a number*.
-    the required monthly contribution of *a tax unit* is *an amount*.
-    the premium assistance amount of *a tax unit* is *an amount*.
-    the premium assistance credit amount of *a tax unit* is *an amount*.
     *a person* is medicaid applicant under state plan age.
     *a person* is household row candidate under state plan age.
     *a person* is household row applicant under state plan age.
@@ -59,8 +118,6 @@ the templates are:
     *a person* is household row paragraph f 5 fallback member.
     *a person* is household row internal medicaid household member.
     *a person* is household row magi excluded from this applicant household.
-    the household row current month counted magi of *a person* is *an amount*.
-    the household row projected annual counted magi of *a person* is *an amount*.
     *a person* is household row inputs valid.
     *a person* is medicaid household member for applicant.
     the household row of *a person* is valid applicant member.
@@ -74,42 +131,16 @@ the templates are:
     *a person* is medicaid budget period contract valid.
     *a person* is medicaid scalar contract valid.
     *a person* is medicaid cash support contract valid for selected basis.
-    the internal current month cash support included of *a person* is *an amount*.
-    the internal projected annual cash support included of *a person* is *an amount*.
-    the internal current month household pre disregard magi of *a person* is *an amount*.
-    the internal projected annual household pre disregard magi of *a person* is *an amount*.
-    the internal current month relation orientation witness of *a person* is *an amount*.
-    the internal current month federal poverty level amount of *a person* is *an amount*.
-    the internal selected budget period household income as fraction of fpl of *a person* is *a rate*.
-    the internal household income after five percentage point subtraction as fraction of fpl of *a person* is *a rate*.
     *a person* is internal five percentage point disregard changes overall magi eligibility.
-    the internal household eligibility comparison income as fraction of fpl of *a person* is *a rate*.
     *a person* is internal eligible under highest applicable magi income standard.
     *a person* is paragraph i alternative household income method required.
     *a person* is paragraph j magi based methods do not apply.
     the paragraph k special methodology of *a person* applies.
     *a person* is paragraph c routes to paragraph d household income.
     *a person* is medicaid magi household runtime inputs valid.
-    the medicaid current month cash support included of *a person* is *an amount*.
-    the medicaid projected annual cash support included of *a person* is *an amount*.
-    the medicaid current month household pre disregard magi of *a person* is *an amount*.
-    the medicaid projected annual household pre disregard magi of *a person* is *an amount*.
-    the medicaid current month federal poverty level amount of *a person* is *an amount*.
-    the medicaid projected annual federal poverty level amount of *a person* is *an amount*.
-    the medicaid current month five percentage point disregard amount of *a person* is *an amount*.
-    the medicaid projected annual five percentage point disregard amount of *a person* is *an amount*.
-    the medicaid selected budget period household income as fraction of fpl of *a person* is *a rate*.
-    the medicaid household income after five percentage point subtraction as fraction of fpl of *a person* is *a rate*.
     *a person* is five percentage point disregard changes overall magi eligibility.
-    the medicaid household eligibility comparison income as fraction of fpl of *a person* is *a rate*.
-    the medicaid current month household eligibility comparison income of *a person* is *an amount*.
-    the medicaid projected annual household eligibility comparison income of *a person* is *an amount*.
     *a person* is eligible under highest applicable magi income standard.
-    the adult group applicant comparison income as fraction of fpl of *a person* is *a rate*.
     *a person* is parent or caretaker applicant income at or below state plan standard.
-    the medicaid section 435 119 higher age minimum is *a number*.
-    the medicaid section 435 119 higher age maximum is *a number*.
-    the medicaid section 435 119 dependent child age threshold of *a person* is *a number*.
     the medicaid applicant of *a person* lives with dependent child under state selected age.
     *a person* is medicaid adult group eligible.
     *a person* is medicaid parent or caretaker relative eligible.
@@ -128,15 +159,11 @@ the templates are:
     *a payment* is income under section 36B d 2 B methodologies; scenario element.
     *a payment* received as lump sum; scenario element.
     the lump sum of *a payment* received in current month; scenario element.
-    the payment amount of *a payment* is *an amount*; scenario element.
     *a person* is included in household of natural adopted or step parent; scenario element.
     *a person* is expected required to file return under_6012_a 1; scenario element.
     *a person* is tax dependent described in paragraph f 2 i; scenario element.
     the state option of *a person* includes actually available cash support; scenario element.
     the cash support of *a person* exceeds nominal amount; scenario element.
-    the actually available cash support provided by claiming taxpayer of *a person* is *an amount*; scenario element.
-    the federal poverty level for applicable family size of *a person* is *a number*; scenario element.
-    the person age of *a person* is *a number*; scenario element.
     the state plan of *a person* elects full time student age 21; scenario element.
     *a person* is full time student; scenario element.
     the tax dependent of *a person* is not spouse or child of claiming taxpayer; scenario element.
@@ -170,9 +197,7 @@ the templates are:
     *a person* is other clear indicia evidence future income or family size change; scenario element.
     *a person* is future income or family size change verified under income and eligibility verification requirements; scenario element.
     *a person* is household income under this section results in medicaid financial ineligibility; scenario element.
-    the household income under 26 cfr 1 36b 1 e as fpl ratio of *a person* is *a rate*; scenario element.
     *a person* is state elected 435 222 higher age as of march 23 2010; scenario element.
-    the state elected 435 222 higher age of *a person* is *a number*; scenario element.
     *a person* is parent or caretaker relative; scenario element.
     *a person* lives with dependent child under age threshold; scenario element.
     *a person* is dependent child receiving medicaid; scenario element.
@@ -181,21 +206,12 @@ the templates are:
     *a person* is pregnant; scenario element.
     *a person* is person entitled to or enrolled in medicare part_a or b; scenario element.
     *a person* is person eligible and enrolled for mandatory medicaid under subpart b; scenario element.
-    the household income as fraction of fpl of *a person* is *a rate*; scenario element.
-    the household income for taxable year of *a tax unit* is *a number*; scenario element.
-    the applicable percentage for taxable year of *a tax unit* is *a number*; scenario element.
-    the monthly premiums for exchange qualified health plans covering taxpayer spouse or dependents of *a tax unit* is *a value*; scenario element.
-    the adjusted monthly premium for applicable second lowest cost silver plan of *a tax unit* is *an amount*; scenario element.
-    the premium assistance amount determined for coverage month of *a coverage month* is *a number*; scenario element.
     the medicaid household age state election of *a person* is known; scenario element.
-    the medicaid applicant age of *a person* is *a number*; scenario element.
     the medicaid state plan of *a person* elects full time student age 21; scenario element.
     the medicaid applicant of *a person* is full time student; scenario element.
     the household row age state election of *a person* is known; scenario element.
-    the household row candidate age of *a person* is *a number*; scenario element.
     the household row state plan of *a person* elects full time student age 21; scenario element.
     the household row candidate of *a person* is full time student; scenario element.
-    the household row applicant age of *a person* is *a number*; scenario element.
     the household row applicant of *a person* is full time student; scenario element.
     *a person* is household row applicant expects_to file federal tax return; scenario element.
     *a person* is household row applicant expects_to be claimed as tax dependent; scenario element.
@@ -215,8 +231,6 @@ the templates are:
     the household row candidate of *a person* is in household of natural adopted or step parent; scenario element.
     *a person* is household row candidate expected required to file return under_6012_a 1; scenario element.
     the household row candidate of *a person* is described in paragraph f 2 i; scenario element.
-    the household row current month magi based income of *a person* is *an amount*; scenario element.
-    the household row projected annual magi based income of *a person* is *an amount*; scenario element.
     the household row magi based income streams of *a person* are complete; scenario element.
     *a person* is medicaid applicant expects_to file federal tax return; scenario element.
     *a person* is medicaid applicant expects_to be claimed as tax dependent; scenario element.
@@ -226,10 +240,6 @@ the templates are:
     the medicaid household relation candidates of *a person* are complete and unique; scenario element.
     the medicaid budget status classification of *a person* is resolved; scenario element.
     the medicaid state plan budget period election of *a person* is known; scenario element.
-    the applicable family size of *a person* is *a number*; scenario element.
-    the annual federal poverty level for applicable family size of *a person* is *a number*; scenario element.
-    the authoritative fpl lookup family size of *a person* is *a number*; scenario element.
-    the authoritative fpl lookup annual guideline amount of *a person* is *an amount*; scenario element.
     *a person* is applicable family size fpl year region and budget correspondence attested; scenario element.
     the medicaid paragraph b family size computation of *a person* is complete; scenario element.
     the medicaid paragraph b family size state elections of *a person* are known; scenario element.
@@ -237,26 +247,18 @@ the templates are:
     the medicaid state of *a person* elects count other pregnant household member as two; scenario element.
     the medicaid state of *a person* elects count other pregnant household member as self plus expected children; scenario element.
     *a person* is highest applicable magi standard selection complete and unadjusted; scenario element.
-    the highest applicable magi income standard fpl ratio of *a person* is *a rate*; scenario element.
-    the state plan parent or caretaker income standard fpl ratio of *a person* is *a rate*; scenario element.
     the medicaid paragraph h 3 state method election of *a person* is known; scenario element.
     the medicaid agency of *a person* elects paragraph h 3 future change method; scenario element.
     the medicaid paragraph h 3 future change facts of *a person* are resolved; scenario element.
     *a person* is medicaid selected income and family size include elected verified paragraph h 3 adjustment; scenario element.
     the medicaid section 435 119 c 2 state election of *a person* is known; scenario element.
     *a person* is medicaid state elected 435 222 higher age as of march 23 2010; scenario element.
-    the medicaid state elected 435 222 higher age of *a person* is *a number*; scenario element.
     the medicaid applicant of *a person* has dependent child living with them; scenario element.
-    the medicaid youngest dependent child living with applicant age of *a person* is *a number*; scenario element.
-    the cash support provided by applicant to other candidate of *a person* is *an amount*; scenario element.
     the medicaid cash support state election of *a person* is known; scenario element.
     the medicaid state option of *a person* includes actually available cash support; scenario element.
     the medicaid cash support nominal amount determination of *a person* is resolved; scenario element.
-    the medicaid current month actually available cash support of *a person* is *an amount*; scenario element.
-    the medicaid projected annual actually available cash support of *a person* is *an amount*; scenario element.
     the medicaid cash support of *a person* exceeds nominal amount; scenario element.
     the medicaid paragraph i alternative income facts of *a person* are resolved; scenario element.
-    the medicaid household income under 26 cfr 1 36b 1 e as fpl ratio of *a person* is *a rate*; scenario element.
     the medicaid eligibility of *a person* does not require agency income determination; scenario element.
     the age of *a person* is condition of medicaid eligibility; scenario element.
     the medicaid eligibility of *a person* is being determined on basis of blindness or disability; scenario element.
@@ -299,74 +301,64 @@ the text of "42 CFR 435.603(e)" is at "sources/us/regulations/42-cfr/435/603/e.y
 
 rule payment_excluded_from_magi_based_income_1 with provenance "42 CFR 435.603(e)":
 a payment is payment excluded from magi based income if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the payment is scholarship award or fellowship grant used for education purposes
     and it is not the case that the payment is scholarship award or fellowship grant used for living expenses.
 
 rule payment_excluded_from_magi_based_income_2 with provenance "42 CFR 435.603(e)":
 a payment is payment excluded from magi based income if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the payment is distribution from alaska native corporation or settlement trust.
 
 rule payment_excluded_from_magi_based_income_3 with provenance "42 CFR 435.603(e)":
 a payment is payment excluded from magi based income if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the payment is distribution from trust or restricted property under secretary of interior supervision.
 
 rule payment_excluded_from_magi_based_income_4 with provenance "42 CFR 435.603(e)":
 a payment is payment excluded from magi based income if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the payment is payment from rights in trust or restricted land.
 
 rule payment_excluded_from_magi_based_income_5 with provenance "42 CFR 435.603(e)":
 a payment is payment excluded from magi based income if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the payment is payment from federally protected off reservation natural resource rights.
 
 rule payment_excluded_from_magi_based_income_6 with provenance "42 CFR 435.603(e)":
 a payment is payment excluded from magi based income if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the payment is distribution from natural resource real property interest on or near reservation.
 
 rule payment_excluded_from_magi_based_income_7 with provenance "42 CFR 435.603(e)":
 a payment is payment excluded from magi based income if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the payment is distribution from exercise of federally protected real property rights.
 
 rule payment_excluded_from_magi_based_income_8 with provenance "42 CFR 435.603(e)":
 a payment is payment excluded from magi based income if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the payment is payment from cultural religious traditional or subsistence item or right.
 
 rule payment_excluded_from_magi_based_income_9 with provenance "42 CFR 435.603(e)":
 a payment is payment excluded from magi based income if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the payment is student financial assistance under bureau of indian affairs education program.
 
 rule magi_based_income with provenance "42 CFR 435.603(e)",
         confer "An amount received as a lump sum is counted as income only in the month received.":
 the magi based income of a payment is an amount N if
-    the calculation date is a date M
-    and 2014-01-01 <= M
+    2014-01-01 <= the calculation date
     and the payment is income under section 36 B d 2 B methodologies
         and it is not the case that the payment is payment excluded from magi based income
         and it is not the case that the payment received as lump sum
         and the payment amount of the payment is N
         otherwise the payment is income under section 36 B d 2 B methodologies
-        and it is not the case that the payment is payment excluded from magi based income
-        and the lump sum of the payment received in current month
-        and the payment amount of the payment is N
+            and it is not the case that the payment is payment excluded from magi based income
+            and the lump sum of the payment received in current month
+            and the payment amount of the payment is N
         otherwise the payment is a payment
-        and N = 0.
+            and N = 0.
 
 
 % us:regulations/42-cfr/435/603/d
@@ -416,17 +408,13 @@ the state option available cash support included of a person is an amount N if
 rule fpl_five_percentage_point_disregard_rate with provenance "42 CFR 435.603(d)(4)",
         confer "5 percentage points of the Federal poverty level":
 the fpl five percentage point disregard rate is 0.05 if
-    the calculation date is a date D
-    and 2014-01-01 <= D.
+    2014-01-01 <= the calculation date.
 
 rule fpl_five_percentage_point_disregard_amount with provenance "42 CFR 435.603(d)(4)",
         confer "an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size":
 the fpl five percentage point disregard amount of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the federal poverty level for applicable family size of the person is a number M
-    and the fpl five percentage point disregard rate is a rate R
-    and N = M * R.
+    2014-01-01 <= the calculation date
+    and N = the federal poverty level for applicable family size of the person * the fpl five percentage point disregard rate.
 
 
 % us:regulations/42-cfr/435/603/f
@@ -463,17 +451,13 @@ the state plan full time student age threshold is 21, as stated in "42 CFR 435.6
 
 rule under_state_plan_age_1 with provenance "42 CFR 435.603(f)(3)(iv)":
 a person is under state plan age if
-    the person age of the person is a number N
-    and the state plan child age threshold is a number M
-    and N < M.
+    the person age of the person < the state plan child age threshold.
 
 rule under_state_plan_age_2 with provenance "42 CFR 435.603(f)(3)(iv)":
 a person is under state plan age if
     the state plan of the person elects full time student age 21
     and the person is full time student
-    and the person age of the person is a number N
-    and the state plan full time student age threshold is a number M
-    and N < M.
+    and the person age of the person < the state plan full time student age threshold.
 
 rule tax_dependent_exception_uses_non_filer_household_rules_1 with provenance "42 CFR 435.603(f)(2)(i)-(iii)":
 the tax dependent exception of a person uses non filer household rules if
@@ -585,36 +569,31 @@ the text of "42 CFR 435.603(h)(3)" is at "sources/us/regulations/42-cfr/435/603/
 
 rule current_monthly_budget_period_required_for_applicant_or_new_enrollee_1 with provenance "42 CFR 435.603(h)":
 a person is current monthly budget period required for applicant or new enrollee if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the individual of the person is applicant for medicaid.
 
 rule current_monthly_budget_period_required_for_applicant_or_new_enrollee_2 with provenance "42 CFR 435.603(h)":
 a person is current monthly budget period required for applicant or new enrollee if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the individual not receiving medicaid benefits when eligibility of the person is determined.
 
 rule current_beneficiary_current_monthly_budget_period_available with provenance "42 CFR 435.603(h)(2)":
 a person is current beneficiary current monthly budget period available if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the individual of the person is current medicaid beneficiary
     and the person is individual determined financially eligible using magi based methods
     and the state plan of the person elects current monthly household income and family size budget period.
 
 rule current_beneficiary_projected_annual_budget_period_available with provenance "42 CFR 435.603(h)(2)":
 a person is current beneficiary projected annual budget period available if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the individual of the person is current medicaid beneficiary
     and the person is individual determined financially eligible using magi based methods
     and the state plan of the person elects projected annual household income and family size budget period for remainder of current calendar year.
 
 rule reasonably_predictable_future_change_budget_adjustment_available_1 with provenance "42 CFR 435.603(h)(3)":
 a person is reasonably predictable future change budget adjustment available if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is eligibility determined under paragraph h 1 or h 2
     and the person is agency adopts reasonable prorated future change method
     and the person is signed employment contract evidences future change
@@ -622,8 +601,7 @@ a person is reasonably predictable future change budget adjustment available if
 
 rule reasonably_predictable_future_change_budget_adjustment_available_2 with provenance "42 CFR 435.603(h)(3)":
 a person is reasonably predictable future change budget adjustment available if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is eligibility determined under paragraph h 1 or h 2
     and the person is agency adopts reasonable prorated future change method
     and the person is clear history evidences predictable income fluctuations
@@ -631,8 +609,7 @@ a person is reasonably predictable future change budget adjustment available if
 
 rule reasonably_predictable_future_change_budget_adjustment_available_3 with provenance "42 CFR 435.603(h)(3)":
 a person is reasonably predictable future change budget adjustment available if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is eligibility determined under paragraph h 1 or h 2
     and the person is agency adopts reasonable prorated future change method
     and the person is other clear indicia evidence future income or family size change
@@ -646,17 +623,13 @@ the text of "42 CFR 435.603(i)" is at "sources/us/regulations/42-cfr/435/603/i.y
 rule fpl_threshold_for_alternative_household_income_method with provenance "42 CFR 435.603(i)",
         confer "below 100 percent FPL":
 the fpl threshold for alternative household income method is 1 if
-    the calculation date is a date D
-    and 2014-01-01 <= D.
+    2014-01-01 <= the calculation date.
 
 rule alternative_household_income_method_required_for_medicaid_financial_eligibility with provenance "42 CFR 435.603(i)":
 a person is alternative household income method required for medicaid financial eligibility if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household income under this section results in medicaid financial ineligibility
-    and the household income under 26 cfr 1 36 b 1 e as fpl ratio of the person is a rate R
-    and the fpl threshold for alternative household income method is a rate N
-    and R < N.
+    and the household income under 26 cfr 1 36 b 1 e as fpl ratio of the person < the fpl threshold for alternative household income method.
 
 
 % us:regulations/42-cfr/435/119
@@ -678,54 +651,43 @@ the text of "42 CFR 435.119(b)" is at "sources/us/regulations/42-cfr/435/119.yam
 rule adult_group_minimum_age with provenance "42 CFR 435.119(b)(1)",
         confer "Are age 19 or older and under age 65":
 the adult group minimum age is 19 if
-    the calculation date is a date D
-    and 2014-01-01 <= D.
+    2014-01-01 <= the calculation date.
 
 rule adult_group_maximum_age with provenance "42 CFR 435.119(b)(1)",
         confer "Are age 19 or older and under age 65":
 the adult group maximum age is 65 if
-    the calculation date is a date D
-    and 2014-01-01 <= D.
+    2014-01-01 <= the calculation date.
 
 rule adult_group_income_limit_fpl_ratio with provenance "42 CFR 435.119(b)(5)",
         confer "Have household income that is at or below 133 percent FPL for the applicable family size":
 the adult group income limit fpl ratio is 1.33 if
-    the calculation date is a date D
-    and 2014-01-01 <= D.
+    2014-01-01 <= the calculation date.
 
 rule dependent_child_default_age_threshold with provenance "42 CFR 435.119(c)(2)",
         confer "the age specified is under age 19":
 the dependent child default age threshold is 19 if
-    the calculation date is a date D
-    and 2014-01-01 <= D.
+    2014-01-01 <= the calculation date.
 
 rule dependent_child_age_threshold with provenance "42 CFR 435.119(c)(2)",
         confer "unless the State had elected as of March 23, 2010 to provide Medicaid to individuals under age 20 or 21 under § 435.222 of this part, in which case the age specified is such higher age":
 the dependent child age threshold of a person is a number if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is state elected 435 222 higher age as of march 23 2010
         and the state elected 435 222 higher age of the person is the number
         otherwise the person is a person
-        and the dependent child default age threshold is the number.
+            and the dependent child default age threshold is the number.
 
 rule adult_group_age_eligible with provenance "42 CFR 435.119(b)(1)",
         confer "Are age 19 or older and under age 65":
 a person is adult group age eligible if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the person age of the person is a number N
-    and the adult group minimum age is a number M
-    and N >= M
-    and the person age of the person is a number K
-    and the adult group maximum age is a number P
-    and K < P.
+    2014-01-01 <= the calculation date
+    and the person age of the person >= the adult group minimum age
+    and the person age of the person < the adult group maximum age.
 
 rule parent_or_caretaker_relative_blocked_by_dependent_child with provenance "42 CFR 435.119(c)(1)",
         confer "A State may not provide Medicaid under this section to a parent or other caretaker relative living with a dependent child if the child is under the age specified in paragraph (c)(2) of this section, unless such child is receiving benefits under Medicaid, the Children's Health Insurance Program under subchapter D of this chapter, or otherwise is enrolled in minimum essential coverage as defined in § 435.4 of this part.":
 a person is parent or caretaker relative blocked by dependent child if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is parent or caretaker relative
     and the person lives with dependent child under age threshold
     and it is not the case that the person is dependent child receiving medicaid
@@ -735,15 +697,12 @@ a person is parent or caretaker relative blocked by dependent child if
 rule adult_group_eligible with provenance "42 CFR 435.119(b)",
         confer "Effective January 1, 2014, the agency must provide Medicaid to individuals who: (1) Are age 19 or older and under age 65; (2) Are not pregnant; (3) Are not entitled to or enrolled for Medicare benefits under part A or B of title XVIII of the Act; (4) Are not otherwise eligible for and enrolled for mandatory coverage under a State's Medicaid State plan in accordance with subpart B of this part; and (5) Have household income that is at or below 133 percent FPL for the applicable family size.":
 a person is adult group eligible if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is adult group age eligible
     and it is not the case that the person is pregnant
     and it is not the case that the person is person entitled to or enrolled in medicare part_a or b
     and it is not the case that the person is person eligible and enrolled for mandatory medicaid under subpart b
-    and the household income as fraction of fpl of the person is a rate R
-    and the adult group income limit fpl ratio is a rate N
-    and R <= N
+    and the household income as fraction of fpl of the person <= the adult group income limit fpl ratio
     and it is not the case that the person is parent or caretaker relative blocked by dependent child.
 
 
@@ -758,21 +717,15 @@ the required contribution annual to monthly divisor is 12, as stated in "26 USC 
 rule required_monthly_contribution with provenance "26 USC 36B(b)" at "(2)(B)(ii)",
         confer "1/12 of the product":
 the required monthly contribution of a tax unit is an amount N if
-    the household income for taxable year of the tax unit is a number M
-    and the required contribution annual to monthly divisor is a number K
-    and the applicable percentage for taxable year of the tax unit is a number P
-    and N = M / K * P.
+    N = the household income for taxable year of the tax unit / the required contribution annual to monthly divisor * the applicable percentage for taxable year of the tax unit.
 
 rule premium_assistance_amount with provenance "26 USC 36B(b)" at "(2)",
         confer "lesser of":
 the premium assistance amount of a tax unit is an amount N if
-    the monthly premiums for exchange qualified health plans covering taxpayer spouse or dependents of the tax unit is a value V
-    and the adjusted monthly premium for applicable second lowest cost silver plan of the tax unit is an amount M
-    and the required monthly contribution of the tax unit is an amount K
-    and the maximum of 0 and V is a number P
-    and a number Q = M - K
-    and the maximum of 0 and Q is a number R
-    and the minimum of P and R is N.
+    the maximum of 0 and the monthly premiums for exchange qualified health plans covering taxpayer spouse or dependents of the tax unit is a number M
+    and a number K = the adjusted monthly premium for applicable second lowest cost silver plan of the tax unit - the required monthly contribution of the tax unit
+    and the maximum of 0 and K is a number P
+    and the minimum of M and P is N.
 
 rule premium_assistance_credit_amount with provenance "paragraph (1)",
         confer "sum of the premium assistance amounts":
@@ -972,129 +925,101 @@ the text of "42 CFR 435.110(b), locally recomposed with actual State-plan standa
 
 rule medicaid_household_member_of_applicant with provenance "42 CFR 435.603(d)(1), executable member-first applicant traversal":
 a person is related to a second person by medicaid household member of applicant if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is related to the second person by medicaid household candidate row for applicant.
 
 rule medicaid_applicant_under_state_plan_age_1 with provenance "42 CFR 435.603(f)(3)(iv), resolved State-plan age election":
 a person is medicaid applicant under state plan age if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid household age state election of the person is known
-    and the medicaid applicant age of the person is a number N
-    and the state plan child age threshold is a number M
-    and N < M.
+    and the medicaid applicant age of the person < the state plan child age threshold.
 
 rule medicaid_applicant_under_state_plan_age_2 with provenance "42 CFR 435.603(f)(3)(iv), resolved State-plan age election":
 a person is medicaid applicant under state plan age if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid household age state election of the person is known
     and the medicaid state plan of the person elects full time student age 21
     and the medicaid applicant of the person is full time student
-    and the medicaid applicant age of the person is a number N
-    and the state plan full time student age threshold is a number M
-    and N < M.
+    and the medicaid applicant age of the person < the state plan full time student age threshold.
 
 rule household_row_candidate_under_state_plan_age_1 with provenance "42 CFR 435.603(f)(3)(iv), candidate age under resolved State election":
 a person is household row candidate under state plan age if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row age state election of the person is known
-    and the household row candidate age of the person is a number N
-    and the state plan child age threshold is a number M
-    and N < M.
+    and the household row candidate age of the person < the state plan child age threshold.
 
 rule household_row_candidate_under_state_plan_age_2 with provenance "42 CFR 435.603(f)(3)(iv), candidate age under resolved State election":
 a person is household row candidate under state plan age if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row age state election of the person is known
     and the household row state plan of the person elects full time student age 21
     and the household row candidate of the person is full time student
-    and the household row candidate age of the person is a number N
-    and the state plan full time student age threshold is a number M
-    and N < M.
+    and the household row candidate age of the person < the state plan full time student age threshold.
 
 rule household_row_applicant_under_state_plan_age_1 with provenance "42 CFR 435.603(f)(3)(iv), applicant age copied onto relation row":
 a person is household row applicant under state plan age if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row age state election of the person is known
-    and the household row applicant age of the person is a number N
-    and the state plan child age threshold is a number M
-    and N < M.
+    and the household row applicant age of the person < the state plan child age threshold.
 
 rule household_row_applicant_under_state_plan_age_2 with provenance "42 CFR 435.603(f)(3)(iv), applicant age copied onto relation row":
 a person is household row applicant under state plan age if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row age state election of the person is known
     and the household row state plan of the person elects full time student age 21
     and the household row applicant of the person is full time student
-    and the household row applicant age of the person is a number N
-    and the state plan full time student age threshold is a number M
-    and N < M.
+    and the household row applicant age of the person < the state plan full time student age threshold.
 
 rule household_row_applicant_uses_non_filer_household_rules_1 with provenance "42 CFR 435.603(f)(2)-(3)":
 the household row applicant of a person uses non filer household rules if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is a person
     and it is not the case that the person is household row applicant expects_to file federal tax return
     and it is not the case that the person is household row applicant expects_to be claimed as tax dependent.
 
 rule household_row_applicant_uses_non_filer_household_rules_2 with provenance "42 CFR 435.603(f)(2)-(3)":
 the household row applicant of a person uses non filer household rules if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row applicant of the person is described in paragraph f 2 i.
 
 rule household_row_applicant_uses_non_filer_household_rules_3 with provenance "42 CFR 435.603(f)(2)-(3)":
 the household row applicant of a person uses non filer household rules if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row applicant of the person is described in paragraph f 2 ii.
 
 rule household_row_applicant_uses_non_filer_household_rules_4 with provenance "42 CFR 435.603(f)(2)-(3)":
 the household row applicant of a person uses non filer household rules if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row applicant of the person is described in paragraph f 2 iii.
 
 rule household_row_matches_paragraph_f_3_relationship_body_1 with provenance "42 CFR 435.603(f)(3)(i)-(iii)":
 a person is household row matches paragraph f 3 relationship body if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row candidate of the person is the applicant.
 
 rule household_row_matches_paragraph_f_3_relationship_body_2 with provenance "42 CFR 435.603(f)(3)(i)-(iii)":
 a person is household row matches paragraph f 3 relationship body if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row candidate of the person lives with applicant
     and the household row candidate of the person is applicants spouse.
 
 rule household_row_matches_paragraph_f_3_relationship_body_3 with provenance "42 CFR 435.603(f)(3)(i)-(iii)":
 a person is household row matches paragraph f 3 relationship body if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row candidate of the person lives with applicant
     and the household row candidate of the person is applicants child
     and the person is household row candidate under state plan age.
 
 rule household_row_matches_paragraph_f_3_relationship_body_4 with provenance "42 CFR 435.603(f)(3)(i)-(iii)":
 a person is household row matches paragraph f 3 relationship body if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row applicant under state plan age
     and the household row candidate of the person lives with applicant
     and the household row candidate of the person is applicants parent.
 
 rule household_row_matches_paragraph_f_3_relationship_body_5 with provenance "42 CFR 435.603(f)(3)(i)-(iii)":
 a person is household row matches paragraph f 3 relationship body if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row applicant under state plan age
     and the household row candidate of the person lives with applicant
     and the household row candidate of the person is applicants sibling
@@ -1103,8 +1028,7 @@ a person is household row matches paragraph f 3 relationship body if
 rule household_row_paragraph_f_5_fallback_member with provenance "42 CFR 435.603(f)(5), mandatory fallback to paragraph (f)(3)",
         confer "the inclusion of such individual in the household of the taxpayer is determined in accordance with paragraph (f)(3) of this section.":
 a person is household row paragraph f 5 fallback member if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row applicant expects_to file federal tax return
     and it is not the case that the person is household row applicant expects_to be claimed as tax dependent
     and it is not the case that the household row candidate of the person is the applicant
@@ -1115,16 +1039,14 @@ a person is household row paragraph f 5 fallback member if
 
 rule household_row_internal_medicaid_household_member_1 with provenance "42 CFR 435.603(f)(1)-(5)":
 a person is household row internal medicaid household member if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row applicant expects_to file federal tax return
     and it is not the case that the person is household row applicant expects_to be claimed as tax dependent
     and the household row candidate of the person is the applicant.
 
 rule household_row_internal_medicaid_household_member_2 with provenance "42 CFR 435.603(f)(1)-(5)":
 a person is household row internal medicaid household member if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row applicant expects_to file federal tax return
     and it is not the case that the person is household row applicant expects_to be claimed as tax dependent
     and the person is household row applicant expects_to claim candidate as tax dependent
@@ -1133,43 +1055,37 @@ a person is household row internal medicaid household member if
 
 rule household_row_internal_medicaid_household_member_3 with provenance "42 CFR 435.603(f)(1)-(5)":
 a person is household row internal medicaid household member if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row applicant expects_to be claimed as tax dependent
     and it is not the case that the household row applicant of the person uses non filer household rules
     and the household row candidate of the person is in household of taxpayer claiming applicant.
 
 rule household_row_internal_medicaid_household_member_4 with provenance "42 CFR 435.603(f)(1)-(5)":
 a person is household row internal medicaid household member if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row applicant of the person uses non filer household rules
     and the person is household row matches paragraph f 3 relationship body.
 
 rule household_row_internal_medicaid_household_member_5 with provenance "42 CFR 435.603(f)(1)-(5)":
 a person is household row internal medicaid household member if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row candidate of the person is applicants spouse
     and the household row candidate of the person lives with applicant.
 
 rule household_row_internal_medicaid_household_member_6 with provenance "42 CFR 435.603(f)(1)-(5)":
 a person is household row internal medicaid household member if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row paragraph f 5 fallback member.
 
 rule household_row_magi_excluded_from_this_applicant_household_1 with provenance "42 CFR 435.603(d)(2), applicant-scoped child and dependent exclusions":
 a person is household row magi excluded from this applicant household if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row candidate of the person is in household of natural adopted or step parent
     and it is not the case that the person is household row candidate expected required to file return under_6012_a 1.
 
 rule household_row_magi_excluded_from_this_applicant_household_2 with provenance "42 CFR 435.603(d)(2), applicant-scoped child and dependent exclusions":
 a person is household row magi excluded from this applicant household if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row applicant expects_to file federal tax return
     and it is not the case that the person is household row applicant expects_to be claimed as tax dependent
     and it is not the case that the household row candidate of the person is the applicant
@@ -1179,30 +1095,25 @@ a person is household row magi excluded from this applicant household if
 
 rule household_row_current_month_counted_magi with provenance "42 CFR 435.603(d)(1)-(2) and (e), current-month counted member MAGI":
 the household row current month counted magi of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row magi excluded from this applicant household
         and N = 0
         otherwise the household row current month magi based income of the person is N.
 
 rule household_row_projected_annual_counted_magi with provenance "42 CFR 435.603(d)(1)-(2) and (h)(2), projected-annual counted member MAGI":
 the household row projected annual counted magi of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row magi excluded from this applicant household
         and N = 0
         otherwise the household row projected annual magi based income of the person is N.
 
 rule household_row_inputs_valid with provenance "42 CFR 435.603(d) and (f), structurally valid applicant/member row":
 a person is household row inputs valid if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the household row age state election of the person is known
     and the household row magi based income streams of the person are complete
-    and the household row applicant age of the person is a number N
-    and N >= 0
-    and the household row candidate age of the person is a number M
-    and M >= 0
+    and the household row applicant age of the person >= 0
+    and the household row candidate age of the person >= 0
     and the person is household row applicant expects_to file federal tax return
         and it is not the case that the person is household row applicant expects_to be claimed as tax dependent
         or it is not the case that the person is household row applicant expects_to claim candidate as tax dependent
@@ -1224,9 +1135,7 @@ a person is household row inputs valid if
         or it is not the case that
             the household row applicant of the person is described in paragraph f 2 ii
             or the household row applicant of the person is described in paragraph f 2 iii
-    and the household row candidate age of the person is a number K
-        and the household row applicant age of the person is a number P
-        and K = P
+    and the household row candidate age of the person = the household row applicant age of the person
         and it is not the case that the person is household row applicant expects_to claim candidate as tax dependent
         and the household row candidate of the person is described in paragraph f 2 i
             and the household row applicant of the person is described in paragraph f 2 i
@@ -1258,23 +1167,20 @@ condition 11 of condition 2 holds for a person if
 
 rule medicaid_household_member_for_applicant with provenance "42 CFR 435.603(f)(1)-(5), row-level fail-closed membership result":
 a person is medicaid household member for applicant if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row inputs valid
     and the person is household row internal medicaid household member.
 
 rule household_row_is_valid_applicant_member with provenance "42 CFR 435.603(f)(1)-(4), valid self membership":
 the household row of a person is valid applicant member if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is household row inputs valid
     and the household row candidate of the person is the applicant
     and the person is household row internal medicaid household member.
 
 rule medicaid_household_relation_has_exactly_one_applicant_row with provenance "42 CFR 435.603(f), every applicant household includes the individual":
 the medicaid household relation of a person has exactly one applicant row if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is a person
     and a number N is the count of each P such that
         a person P is related to the person by medicaid household member of applicant
@@ -1291,8 +1197,7 @@ the medicaid household relation of a person has exactly one applicant row if
 
 rule medicaid_household_relation_rows_valid with provenance "42 CFR 435.603(d) and (f), every supplied candidate row is valid":
 a person is medicaid household relation rows valid if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is a person
     and a number N is the count of each P such that
         a person P is related to the person by medicaid household member of applicant
@@ -1308,8 +1213,7 @@ a person is medicaid household relation rows valid if
 
 rule medicaid_household_relation_applicant_facts_consistent with provenance "42 CFR 435.603(f), one applicant classification across all candidate rows":
 a person is medicaid household relation applicant facts consistent if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is a person
     and the person is medicaid applicant expects_to file federal tax return
         and a number N is the count of each P such that
@@ -1337,86 +1241,84 @@ a person is medicaid household relation applicant facts consistent if
         and a number C is the count of each B such that
             a person B is related to the person by medicaid household member of applicant
             and it is not the case that the household row applicant of B is described in paragraph f 2 i
-        and a number G is the count of each E such that
-            a person E is related to the person by medicaid household member of applicant
-        and Z - C = G
+        and a number E is the count of each D such that
+            a person D is related to the person by medicaid household member of applicant
+        and Z - C = E
         or condition 5 holds for the person
     and the medicaid applicant of the person is described in paragraph f 2 ii
-        and a number J is the count of each H such that
-            a person H is related to the person by medicaid household member of applicant
-        and a number NN is the count of each L such that
-            a person L is related to the person by medicaid household member of applicant
-            and it is not the case that the household row applicant of L is described in paragraph f 2 ii
-        and a number NK is the count of each NM such that
-            a person NM is related to the person by medicaid household member of applicant
-        and J - NN = NK
+        and a number H is the count of each G such that
+            a person G is related to the person by medicaid household member of applicant
+        and a number L is the count of each J such that
+            a person J is related to the person by medicaid household member of applicant
+            and it is not the case that the household row applicant of J is described in paragraph f 2 ii
+        and a number NM is the count of each NN such that
+            a person NN is related to the person by medicaid household member of applicant
+        and H - L = NM
         or condition 6 holds for the person
     and the medicaid applicant of the person is described in paragraph f 2 iii
-        and a number NQ is the count of each NP such that
-            a person NP is related to the person by medicaid household member of applicant
-        and a number NS is the count of each NR such that
-            a person NR is related to the person by medicaid household member of applicant
-            and it is not the case that the household row applicant of NR is described in paragraph f 2 iii
-        and a number NU is the count of each NT such that
-            a person NT is related to the person by medicaid household member of applicant
-        and NQ - NS = NU
+        and a number NP is the count of each NK such that
+            a person NK is related to the person by medicaid household member of applicant
+        and a number NR is the count of each NQ such that
+            a person NQ is related to the person by medicaid household member of applicant
+            and it is not the case that the household row applicant of NQ is described in paragraph f 2 iii
+        and a number NT is the count of each NS such that
+            a person NS is related to the person by medicaid household member of applicant
+        and NP - NR = NT
         or condition 7 holds for the person
     and the person is medicaid applicant under state plan age
-        and a number NW is the count of each NV such that
-            a person NV is related to the person by medicaid household member of applicant
-        and a number NY is the count of each NX such that
-            a person NX is related to the person by medicaid household member of applicant
-            and it is not the case that NX is household row applicant under state plan age
-        and a number NB is the count of each NZ such that
-            a person NZ is related to the person by medicaid household member of applicant
-        and NW - NY = NB
+        and a number NV is the count of each NU such that
+            a person NU is related to the person by medicaid household member of applicant
+        and a number NX is the count of each NW such that
+            a person NW is related to the person by medicaid household member of applicant
+            and it is not the case that NW is household row applicant under state plan age
+        and a number NZ is the count of each NY such that
+            a person NY is related to the person by medicaid household member of applicant
+        and NV - NX = NZ
         or condition 8 holds for the person
-    and a number ND is the count of each NC such that
-        a person NC is related to the person by medicaid household member of applicant
-    and a number NF is the count of each NE such that
-        a person NE is related to the person by medicaid household member of applicant
-        and it is not the case that the household row age state election of NE is known
-    and a number NH is the count of each NG such that
-        a person NG is related to the person by medicaid household member of applicant
-    and ND - NF = NH
+    and a number NC is the count of each NB such that
+        a person NB is related to the person by medicaid household member of applicant
+    and a number NE is the count of each ND such that
+        a person ND is related to the person by medicaid household member of applicant
+        and it is not the case that the household row age state election of ND is known
+    and a number NG is the count of each NF such that
+        a person NF is related to the person by medicaid household member of applicant
+    and NC - NE = NG
     and the medicaid state plan of the person elects full time student age 21
-        and a number NL is the count of each NJ such that
-            a person NJ is related to the person by medicaid household member of applicant
-        and a number MM is the count of each MN such that
-            a person MN is related to the person by medicaid household member of applicant
-            and it is not the case that the household row state plan of MN elects full time student age 21
-        and a number MP is the count of each MK such that
-            a person MK is related to the person by medicaid household member of applicant
-        and NL - MM = MP
+        and a number NJ is the count of each NH such that
+            a person NH is related to the person by medicaid household member of applicant
+        and a number MN is the count of each NL such that
+            a person NL is related to the person by medicaid household member of applicant
+            and it is not the case that the household row state plan of NL elects full time student age 21
+        and a number MK is the count of each MM such that
+            a person MM is related to the person by medicaid household member of applicant
+        and NJ - MN = MK
         or condition 9 holds for the person
-    and a number MS is the sum of each MQ such that
-        a person MR is related to the person by medicaid household member of applicant
-        and the household row applicant age of MR is a number MQ
-    and a number MV is the sum of each MT such that
-        a person MU is related to the person by medicaid household member of applicant
-        and the household row applicant age of MU is a number MT
-        and it is not the case that the household row candidate of MU is the applicant
-    and the medicaid applicant age of the person is a number MW
+    and a number MR is the sum of each MP such that
+        a person MQ is related to the person by medicaid household member of applicant
+        and the household row applicant age of MQ is a number MP
+    and a number MU is the sum of each MS such that
+        a person MT is related to the person by medicaid household member of applicant
+        and the household row applicant age of MT is a number MS
+        and it is not the case that the household row candidate of MT is the applicant
+    and a number MW is the count of each MV such that
+        a person MV is related to the person by medicaid household member of applicant
     and a number MY is the count of each MX such that
         a person MX is related to the person by medicaid household member of applicant
-    and a number MB is the count of each MZ such that
-        a person MZ is related to the person by medicaid household member of applicant
-        and it is not the case that the household row candidate of MZ is the applicant
-    and MS - MV = MW * (MY - MB)
-    and a number ME is the sum of each MC such that
-        a person MD is related to the person by medicaid household member of applicant
-        and the household row candidate age of MD is a number MC
-    and a number MH is the sum of each MF such that
+        and it is not the case that the household row candidate of MX is the applicant
+    and MR - MU = the medicaid applicant age of the person * (MW - MY)
+    and a number MC is the sum of each MZ such that
+        a person MB is related to the person by medicaid household member of applicant
+        and the household row candidate age of MB is a number MZ
+    and a number MF is the sum of each MD such that
+        a person ME is related to the person by medicaid household member of applicant
+        and the household row candidate age of ME is a number MD
+        and it is not the case that the household row candidate of ME is the applicant
+    and a number MH is the count of each MG such that
         a person MG is related to the person by medicaid household member of applicant
-        and the household row candidate age of MG is a number MF
-        and it is not the case that the household row candidate of MG is the applicant
-    and the medicaid applicant age of the person is a number MJ
-    and a number KN is the count of each ML such that
-        a person ML is related to the person by medicaid household member of applicant
-    and a number KK is the count of each KM such that
-        a person KM is related to the person by medicaid household member of applicant
-        and it is not the case that the household row candidate of KM is the applicant
-    and ME - MH = MJ * (KN - KK).
+    and a number ML is the count of each MJ such that
+        a person MJ is related to the person by medicaid household member of applicant
+        and it is not the case that the household row candidate of MJ is the applicant
+    and MC - MF = the medicaid applicant age of the person * (MH - ML).
 
 condition 3 holds for a person if
     it is not the case that the person is medicaid applicant expects_to file federal tax return
@@ -1483,8 +1385,7 @@ condition 9 holds for a person if
 
 rule medicaid_household_relation_contract_valid with provenance "42 CFR 435.603(d) and (f), complete unique applicant/member relation":
 a person is medicaid household relation contract valid if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid household relation candidates of the person are complete and unique
     and the medicaid household relation of the person has exactly one applicant row
     and the person is medicaid household relation rows valid
@@ -1492,16 +1393,14 @@ a person is medicaid household relation contract valid if
 
 rule medicaid_budget_status_contract_valid_1 with provenance "42 CFR 435.603(h)(1)-(2), coherent applicant or beneficiary status":
 a person is medicaid budget status contract valid if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid budget status classification of the person is resolved
     and the person is current monthly budget period required for applicant or new enrollee
     and it is not the case that the individual of the person is current medicaid beneficiary.
 
 rule medicaid_budget_status_contract_valid_2 with provenance "42 CFR 435.603(h)(1)-(2), coherent applicant or beneficiary status":
 a person is medicaid budget status contract valid if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid budget status classification of the person is resolved
     and it is not the case that the person is current monthly budget period required for applicant or new enrollee
     and the individual of the person is current medicaid beneficiary
@@ -1510,15 +1409,13 @@ a person is medicaid budget status contract valid if
 rule medicaid_current_month_budget_basis_selected_1 with provenance "42 CFR 435.603(h)(1)-(2), mandatory or elected current-month basis",
         confer "Financial eligibility for Medicaid for applicants, and other individuals not receiving Medicaid benefits":
 a person is medicaid current month budget basis selected if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is current monthly budget period required for applicant or new enrollee.
 
 rule medicaid_current_month_budget_basis_selected_2 with provenance "42 CFR 435.603(h)(1)-(2), mandatory or elected current-month basis",
         confer "Financial eligibility for Medicaid for applicants, and other individuals not receiving Medicaid benefits":
 a person is medicaid current month budget basis selected if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid state plan budget period election of the person is known
     and the state plan of the person elects current monthly household income and family size budget period
     and it is not the case that the state plan of the person elects projected annual household income and family size budget period for remainder of current calendar year
@@ -1527,8 +1424,7 @@ a person is medicaid current month budget basis selected if
 rule medicaid_projected_annual_budget_basis_selected with provenance "42 CFR 435.603(h)(2), resolved State-elected projected-annual basis",
         confer "For individuals who have been determined financially-eligible for Medicaid using the MAGI-based methods set forth in this section":
 a person is medicaid projected annual budget basis selected if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and it is not the case that the person is current monthly budget period required for applicant or new enrollee
     and the medicaid state plan budget period election of the person is known
     and the state plan of the person elects projected annual household income and family size budget period for remainder of current calendar year
@@ -1537,16 +1433,14 @@ a person is medicaid projected annual budget basis selected if
 
 rule medicaid_budget_period_contract_valid_1 with provenance "42 CFR 435.603(h), exactly one legally available budget basis":
 a person is medicaid budget period contract valid if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid budget status contract valid
     and the person is medicaid current month budget basis selected
     and it is not the case that the person is medicaid projected annual budget basis selected.
 
 rule medicaid_budget_period_contract_valid_2 with provenance "42 CFR 435.603(h), exactly one legally available budget basis":
 a person is medicaid budget period contract valid if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid budget status contract valid
     and the person is medicaid projected annual budget basis selected
     and it is not the case that the person is medicaid current month budget basis selected.
@@ -1554,24 +1448,14 @@ a person is medicaid budget period contract valid if
 rule medicaid_scalar_contract_valid with provenance "42 CFR 435.603(b), (d), and (f), resolved scalar boundaries",
         confer "Federal poverty level for the applicable family size":
 a person is medicaid scalar contract valid if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the medicaid applicant age of the person is a number N
-    and N >= 0
-    and the applicable family size of the person is a number M
-    and M > 0
-    and the annual federal poverty level for applicable family size of the person is a number K
-    and K > 0
-    and the authoritative fpl lookup family size of the person is a number P
-    and P > 0
-    and the authoritative fpl lookup annual guideline amount of the person is an amount Q
-    and Q > 0
-    and the authoritative fpl lookup family size of the person is a number R
-    and the applicable family size of the person is a number S
-    and R = S
-    and the authoritative fpl lookup annual guideline amount of the person is an amount T
-    and the annual federal poverty level for applicable family size of the person is a number U
-    and T = U
+    2014-01-01 <= the calculation date
+    and the medicaid applicant age of the person >= 0
+    and the applicable family size of the person > 0
+    and the annual federal poverty level for applicable family size of the person > 0
+    and the authoritative fpl lookup family size of the person > 0
+    and the authoritative fpl lookup annual guideline amount of the person > 0
+    and the authoritative fpl lookup family size of the person = the applicable family size of the person
+    and the authoritative fpl lookup annual guideline amount of the person = the annual federal poverty level for applicable family size of the person
     and the person is applicable family size fpl year region and budget correspondence attested
     and the medicaid paragraph b family size computation of the person is complete
     and the medicaid paragraph b family size state elections of the person are known
@@ -1585,10 +1469,8 @@ a person is medicaid scalar contract valid if
             and it is not the case that the medicaid state of the person elects count other pregnant household member as one
             and it is not the case that the medicaid state of the person elects count other pregnant household member as two
     and the person is highest applicable magi standard selection complete and unadjusted
-    and the highest applicable magi income standard fpl ratio of the person is a rate V
-    and V >= 0
-    and the state plan parent or caretaker income standard fpl ratio of the person is a rate W
-    and W >= 0
+    and the highest applicable magi income standard fpl ratio of the person >= 0
+    and the state plan parent or caretaker income standard fpl ratio of the person >= 0
     and the medicaid household age state election of the person is known
     and the person is medicaid applicant expects_to be claimed as tax dependent
         or it is not the case that
@@ -1610,18 +1492,12 @@ a person is medicaid scalar contract valid if
         and the person is medicaid selected income and family size include elected verified paragraph h 3 adjustment
         or condition 10 holds for the person
     and the medicaid section 435 119 c 2 state election of the person is known
-    and the medicaid state elected 435 222 higher age of the person is a number X
-        and the medicaid section 435 119 higher age minimum is a number Y
-        and X >= Y
-        and the medicaid state elected 435 222 higher age of the person is a number Z
-        and the medicaid section 435 119 higher age maximum is a number E
-        and Z <= E
+    and the medicaid state elected 435 222 higher age of the person >= the medicaid section 435 119 higher age minimum
+        and the medicaid state elected 435 222 higher age of the person <= the medicaid section 435 119 higher age maximum
         or it is not the case that the person is medicaid state elected 435 222 higher age as of march 23 2010
-    and the medicaid youngest dependent child living with applicant age of the person is a number G
-        and G >= 0
+    and the medicaid youngest dependent child living with applicant age of the person >= 0
         or it is not the case that the medicaid applicant of the person has dependent child living with them
-    and the cash support provided by applicant to other candidate of the person is an amount J
-    and J >= 0.
+    and the cash support provided by applicant to other candidate of the person >= 0.
 
 condition 10 holds for a person if
     it is not the case that the medicaid agency of the person elects paragraph h 3 future change method
@@ -1630,103 +1506,84 @@ condition 10 holds for a person if
 rule medicaid_cash_support_contract_valid_for_selected_basis_1 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
         confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is a person
     and it is not the case that the medicaid applicant of the person is described in paragraph f 2 i.
 
 rule medicaid_cash_support_contract_valid_for_selected_basis_2 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
         confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid cash support state election of the person is known
     and it is not the case that the medicaid state option of the person includes actually available cash support.
 
 rule medicaid_cash_support_contract_valid_for_selected_basis_3 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
         confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid cash support state election of the person is known
     and the medicaid cash support nominal amount determination of the person is resolved
     and the person is medicaid current month budget basis selected
-    and the medicaid current month actually available cash support of the person is an amount N
-    and N >= 0
+    and the medicaid current month actually available cash support of the person >= 0
     and it is not the case that the medicaid cash support of the person exceeds nominal amount.
 
 rule medicaid_cash_support_contract_valid_for_selected_basis_4 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
         confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid cash support state election of the person is known
     and the medicaid cash support nominal amount determination of the person is resolved
     and the person is medicaid current month budget basis selected
-    and the medicaid current month actually available cash support of the person is an amount N
-    and N >= 0
+    and the medicaid current month actually available cash support of the person >= 0
     and the person is medicaid current month budget basis selected
-    and the medicaid current month actually available cash support of the person is an amount M
-    and M > 0.
+    and the medicaid current month actually available cash support of the person > 0.
 
 rule medicaid_cash_support_contract_valid_for_selected_basis_5 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
         confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid cash support state election of the person is known
     and the medicaid cash support nominal amount determination of the person is resolved
     and the person is medicaid current month budget basis selected
-    and the medicaid current month actually available cash support of the person is an amount N
-    and N >= 0
+    and the medicaid current month actually available cash support of the person >= 0
     and the person is medicaid projected annual budget basis selected
-    and the medicaid projected annual actually available cash support of the person is an amount M
-    and M > 0.
+    and the medicaid projected annual actually available cash support of the person > 0.
 
 rule medicaid_cash_support_contract_valid_for_selected_basis_6 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
         confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid cash support state election of the person is known
     and the medicaid cash support nominal amount determination of the person is resolved
     and the person is medicaid projected annual budget basis selected
-    and the medicaid projected annual actually available cash support of the person is an amount N
-    and N >= 0
+    and the medicaid projected annual actually available cash support of the person >= 0
     and it is not the case that the medicaid cash support of the person exceeds nominal amount.
 
 rule medicaid_cash_support_contract_valid_for_selected_basis_7 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
         confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid cash support state election of the person is known
     and the medicaid cash support nominal amount determination of the person is resolved
     and the person is medicaid projected annual budget basis selected
-    and the medicaid projected annual actually available cash support of the person is an amount N
-    and N >= 0
+    and the medicaid projected annual actually available cash support of the person >= 0
     and the person is medicaid current month budget basis selected
-    and the medicaid current month actually available cash support of the person is an amount M
-    and M > 0.
+    and the medicaid current month actually available cash support of the person > 0.
 
 rule medicaid_cash_support_contract_valid_for_selected_basis_8 with provenance "42 CFR 435.603(d)(3), resolved applicant-scoped State election",
         confer "may, at State option, also include actually available cash support, exceeding nominal amounts":
 a person is medicaid cash support contract valid for selected basis if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid cash support state election of the person is known
     and the medicaid cash support nominal amount determination of the person is resolved
     and the person is medicaid projected annual budget basis selected
-    and the medicaid projected annual actually available cash support of the person is an amount N
-    and N >= 0
+    and the medicaid projected annual actually available cash support of the person >= 0
     and the person is medicaid projected annual budget basis selected
-    and the medicaid projected annual actually available cash support of the person is an amount M
-    and M > 0.
+    and the medicaid projected annual actually available cash support of the person > 0.
 
 rule internal_current_month_cash_support_included with provenance "42 CFR 435.603(d)(3), current-month applicant-scoped optional support":
 the internal current month cash support included of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid applicant of the person is described in paragraph f 2 i
         and the medicaid cash support state election of the person is known
         and the medicaid state option of the person includes actually available cash support
@@ -1734,26 +1591,25 @@ the internal current month cash support included of a person is an amount N if
         and the medicaid cash support of the person exceeds nominal amount
         and the medicaid current month actually available cash support of the person is N
         otherwise the medicaid applicant of the person is described in paragraph f 2 i
-        and the medicaid cash support state election of the person is known
-        and the medicaid state option of the person includes actually available cash support
-        and the medicaid cash support nominal amount determination of the person is resolved
-        and N = 0
+            and the medicaid cash support state election of the person is known
+            and the medicaid state option of the person includes actually available cash support
+            and the medicaid cash support nominal amount determination of the person is resolved
+            and N = 0
         otherwise the medicaid applicant of the person is described in paragraph f 2 i
-        and the medicaid cash support state election of the person is known
-        and the medicaid state option of the person includes actually available cash support
-        and N = 0
+            and the medicaid cash support state election of the person is known
+            and the medicaid state option of the person includes actually available cash support
+            and N = 0
         otherwise the medicaid applicant of the person is described in paragraph f 2 i
-        and the medicaid cash support state election of the person is known
-        and N = 0
+            and the medicaid cash support state election of the person is known
+            and N = 0
         otherwise the medicaid applicant of the person is described in paragraph f 2 i
-        and N = 0
+            and N = 0
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule internal_projected_annual_cash_support_included with provenance "42 CFR 435.603(d)(3), projected-annual applicant-scoped optional support":
 the internal projected annual cash support included of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid applicant of the person is described in paragraph f 2 i
         and the medicaid cash support state election of the person is known
         and the medicaid state option of the person includes actually available cash support
@@ -1761,27 +1617,26 @@ the internal projected annual cash support included of a person is an amount N i
         and the medicaid cash support of the person exceeds nominal amount
         and the medicaid projected annual actually available cash support of the person is N
         otherwise the medicaid applicant of the person is described in paragraph f 2 i
-        and the medicaid cash support state election of the person is known
-        and the medicaid state option of the person includes actually available cash support
-        and the medicaid cash support nominal amount determination of the person is resolved
-        and N = 0
+            and the medicaid cash support state election of the person is known
+            and the medicaid state option of the person includes actually available cash support
+            and the medicaid cash support nominal amount determination of the person is resolved
+            and N = 0
         otherwise the medicaid applicant of the person is described in paragraph f 2 i
-        and the medicaid cash support state election of the person is known
-        and the medicaid state option of the person includes actually available cash support
-        and N = 0
+            and the medicaid cash support state election of the person is known
+            and the medicaid state option of the person includes actually available cash support
+            and N = 0
         otherwise the medicaid applicant of the person is described in paragraph f 2 i
-        and the medicaid cash support state election of the person is known
-        and N = 0
+            and the medicaid cash support state election of the person is known
+            and N = 0
         otherwise the medicaid applicant of the person is described in paragraph f 2 i
-        and N = 0
+            and N = 0
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule internal_current_month_household_pre_disregard_magi with provenance "42 CFR 435.603(d)(1)-(3), current-month applicant household sum",
         confer "the sum of the MAGI-based income, as defined in paragraph (e) of this section, of every individual included in the individual's household":
 the internal current month household pre disregard magi of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is a person
     and a number K is the sum of each M such that
         a second person is related to the person by medicaid household member of applicant
@@ -1790,13 +1645,11 @@ the internal current month household pre disregard magi of a person is an amount
         a third person is related to the person by medicaid household member of applicant
         and the household row current month counted magi of the third person is an amount P
         and it is not the case that the third person is household row internal medicaid household member
-    and the internal current month cash support included of the person is an amount R
-    and N = K - Q + R.
+    and N = K - Q + the internal current month cash support included of the person.
 
 rule internal_projected_annual_household_pre_disregard_magi with provenance "42 CFR 435.603(d)(1)-(3) and (h)(2), projected-annual applicant household sum":
 the internal projected annual household pre disregard magi of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is a person
     and a number K is the sum of each M such that
         a second person is related to the person by medicaid household member of applicant
@@ -1805,14 +1658,12 @@ the internal projected annual household pre disregard magi of a person is an amo
         a third person is related to the person by medicaid household member of applicant
         and the household row projected annual counted magi of the third person is an amount P
         and it is not the case that the third person is household row internal medicaid household member
-    and the internal projected annual cash support included of the person is an amount R
-    and N = K - Q + R.
+    and N = K - Q + the internal projected annual cash support included of the person.
 
 rule internal_current_month_relation_orientation_witness with provenance "42 CFR 435.603(d)(1), private executable relation-orientation witness",
         confer "every individual included in the individual's household":
 the internal current month relation orientation witness of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is a person
         and a number M is the count of each P such that
             a person P is related to the person by medicaid household member of applicant
@@ -1829,130 +1680,97 @@ the internal current month relation orientation witness of a person is an amount
 
 rule internal_current_month_federal_poverty_level_amount with provenance "42 CFR 435.603(h)(1), annual FPL converted to current-month scale":
 the internal current month federal poverty level amount of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the annual federal poverty level for applicable family size of the person is a number M
-    and the required contribution annual to monthly divisor is a number K
-    and N = M / K.
+    2014-01-01 <= the calculation date
+    and N = the annual federal poverty level for applicable family size of the person / the required contribution annual to monthly divisor.
 
 rule internal_selected_budget_period_household_income_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4) and (h), period-specific income/FPL ratio":
 the internal selected budget period household income as fraction of fpl of a person is a rate R if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid current month budget basis selected
-        and the internal current month household pre disregard magi of the person is an amount N
-        and the internal current month federal poverty level amount of the person is an amount M
-        and R = N / M
-        otherwise the internal projected annual household pre disregard magi of the person is an amount K
-        and the annual federal poverty level for applicable family size of the person is a number P
-        and R = K / P.
+        and R = the internal current month household pre disregard magi of the person / the internal current month federal poverty level amount of the person
+        otherwise the internal projected annual household pre disregard magi of the person is an amount N
+            and R = N / the annual federal poverty level for applicable family size of the person.
 
 rule internal_household_income_after_five_percentage_point_subtraction_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4), mechanical five-point ratio candidate",
         confer "a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level":
 the internal household income after five percentage point subtraction as fraction of fpl of a person is a rate R if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the internal selected budget period household income as fraction of fpl of the person is a rate N
-    and the fpl five percentage point disregard rate is a rate M
-    and R = N - M.
+    2014-01-01 <= the calculation date
+    and R = the internal selected budget period household income as fraction of fpl of the person - the fpl five percentage point disregard rate.
 
 rule internal_five_percentage_point_disregard_changes_overall_magi_eligibility with provenance "42 CFR 435.603(d)(4), highest-standard-only eligibility backstop",
         confer "only to determine the eligibility of an individual for medical assistance under the eligibility group with the highest income standard using MAGI-based methodologies":
 a person is internal five percentage point disregard changes overall magi eligibility if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the internal selected budget period household income as fraction of fpl of the person is a rate R
-    and the highest applicable magi income standard fpl ratio of the person is a rate N
-    and R > N
-    and the internal household income after five percentage point subtraction as fraction of fpl of the person is a rate M
-    and the highest applicable magi income standard fpl ratio of the person is a rate K
-    and M <= K.
+    2014-01-01 <= the calculation date
+    and the internal selected budget period household income as fraction of fpl of the person > the highest applicable magi income standard fpl ratio of the person
+    and the internal household income after five percentage point subtraction as fraction of fpl of the person <= the highest applicable magi income standard fpl ratio of the person.
 
 rule internal_household_eligibility_comparison_income_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4), selected highest-standard comparison ratio":
 the internal household eligibility comparison income as fraction of fpl of a person is a rate if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is internal five percentage point disregard changes overall magi eligibility
         and the internal household income after five percentage point subtraction as fraction of fpl of the person is the rate
         otherwise the internal selected budget period household income as fraction of fpl of the person is the rate.
 
 rule internal_eligible_under_highest_applicable_magi_income_standard with provenance "42 CFR 435.603(d)(4), ordinary paragraph-(d) highest-standard result":
 a person is internal eligible under highest applicable magi income standard if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the internal household eligibility comparison income as fraction of fpl of the person is a rate R
-    and the highest applicable magi income standard fpl ratio of the person is a rate N
-    and R <= N.
+    2014-01-01 <= the calculation date
+    and the internal household eligibility comparison income as fraction of fpl of the person <= the highest applicable magi income standard fpl ratio of the person.
 
 rule paragraph_i_alternative_household_income_method_required with provenance "42 CFR 435.603(i), alternative method trigger after ordinary denial":
 a person is paragraph i alternative household income method required if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid paragraph i alternative income facts of the person are resolved
     and it is not the case that the person is internal eligible under highest applicable magi income standard
-    and the medicaid household income under 26 cfr 1 36 b 1 e as fpl ratio of the person is a rate R
-    and the fpl threshold for alternative household income method is a rate N
-    and R < N.
+    and the medicaid household income under 26 cfr 1 36 b 1 e as fpl ratio of the person < the fpl threshold for alternative household income method.
 
 rule paragraph_j_magi_based_methods_do_not_apply_1 with provenance "42 CFR 435.603(j), non-MAGI eligibility groups":
 a person is paragraph j magi based methods do not apply if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid eligibility of the person does not require agency income determination.
 
 rule paragraph_j_magi_based_methods_do_not_apply_2 with provenance "42 CFR 435.603(j), non-MAGI eligibility groups":
 a person is paragraph j magi based methods do not apply if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the medicaid applicant age of the person is a number N
-    and the adult group maximum age is a number M
-    and N >= M
+    2014-01-01 <= the calculation date
+    and the medicaid applicant age of the person >= the adult group maximum age
     and the age of the person is condition of medicaid eligibility.
 
 rule paragraph_j_magi_based_methods_do_not_apply_3 with provenance "42 CFR 435.603(j), non-MAGI eligibility groups":
 a person is paragraph j magi based methods do not apply if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid eligibility of the person is being determined on basis of blindness or disability.
 
 rule paragraph_j_magi_based_methods_do_not_apply_4 with provenance "42 CFR 435.603(j), non-MAGI eligibility groups":
 a person is paragraph j magi based methods do not apply if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid long term care services and supports eligibility evaluation.
 
 rule paragraph_j_magi_based_methods_do_not_apply_5 with provenance "42 CFR 435.603(j), non-MAGI eligibility groups":
 a person is paragraph j magi based methods do not apply if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid medicare cost sharing assistance eligibility evaluation.
 
 rule paragraph_j_magi_based_methods_do_not_apply_6 with provenance "42 CFR 435.603(j), non-MAGI eligibility groups":
 a person is paragraph j magi based methods do not apply if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid medically needy coverage eligibility evaluation.
 
 rule paragraph_k_special_methodology_applies_1 with provenance "42 CFR 435.603(k), resolved section 435.214 State options":
 the paragraph k special methodology of a person applies if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid eligibility being determined under section 435 214
     and the medicaid section 435 214 state option elections of the person are known
     and the medicaid agency of the person uses section 435 214 individual only household option.
 
 rule paragraph_k_special_methodology_applies_2 with provenance "42 CFR 435.603(k), resolved section 435.214 State options":
 the paragraph k special methodology of a person applies if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid eligibility being determined under section 435 214
     and the medicaid section 435 214 state option elections of the person are known
     and the medicaid agency of the person uses section 435 214 count only individual magi option.
 
 rule paragraph_k_special_methodology_applies_3 with provenance "42 CFR 435.603(k), resolved section 435.214 State options":
 the paragraph k special methodology of a person applies if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid eligibility being determined under section 435 214
     and the medicaid section 435 214 state option elections of the person are known
     and the medicaid agency of the person uses section 435 214 family size increase option.
@@ -1960,8 +1778,7 @@ the paragraph k special methodology of a person applies if
 rule paragraph_c_routes_to_paragraph_d_household_income_1 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)",
         confer "Except as specified in paragraph (i), (j), and (k)":
 a person is paragraph c routes to paragraph d household income if
-    the calculation date is a date N
-    and 2014-01-01 <= N
+    2014-01-01 <= the calculation date
     and the medicaid paragraph c exception classification of the person is resolved
     and the medicaid financial eligibility of the person is being determined
     and it is not the case that the person is paragraph j magi based methods do not apply
@@ -1971,8 +1788,7 @@ a person is paragraph c routes to paragraph d household income if
 rule paragraph_c_routes_to_paragraph_d_household_income_2 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)",
         confer "Except as specified in paragraph (i), (j), and (k)":
 a person is paragraph c routes to paragraph d household income if
-    the calculation date is a date N
-    and 2014-01-01 <= N
+    2014-01-01 <= the calculation date
     and the medicaid paragraph c exception classification of the person is resolved
     and the medicaid financial eligibility of the person is being determined
     and it is not the case that the person is paragraph j magi based methods do not apply
@@ -1983,8 +1799,7 @@ a person is paragraph c routes to paragraph d household income if
 rule paragraph_c_routes_to_paragraph_d_household_income_3 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)",
         confer "Except as specified in paragraph (i), (j), and (k)":
 a person is paragraph c routes to paragraph d household income if
-    the calculation date is a date N
-    and 2014-01-01 <= N
+    2014-01-01 <= the calculation date
     and the medicaid paragraph c exception classification of the person is resolved
     and the medicaid financial eligibility of the person is being determined
     and it is not the case that the person is paragraph j magi based methods do not apply
@@ -1995,8 +1810,7 @@ a person is paragraph c routes to paragraph d household income if
 rule paragraph_c_routes_to_paragraph_d_household_income_4 with provenance "42 CFR 435.603(c), exception router for paragraphs (i), (j), and (k)",
         confer "Except as specified in paragraph (i), (j), and (k)":
 a person is paragraph c routes to paragraph d household income if
-    the calculation date is a date N
-    and 2014-01-01 <= N
+    2014-01-01 <= the calculation date
     and the medicaid paragraph c exception classification of the person is resolved
     and the medicaid financial eligibility of the person is being determined
     and it is not the case that the person is paragraph j magi based methods do not apply
@@ -2007,8 +1821,7 @@ a person is paragraph c routes to paragraph d household income if
 
 rule medicaid_magi_household_runtime_inputs_valid with provenance "42 CFR 435.603(b)-(k), fail-closed public computation contract":
 a person is medicaid magi household runtime inputs valid if
-    the calculation date is a date N
-    and 2014-01-01 <= N
+    2014-01-01 <= the calculation date
     and the person is medicaid scalar contract valid
     and the person is medicaid household relation contract valid
     and the person is medicaid budget period contract valid
@@ -2017,323 +1830,248 @@ a person is medicaid magi household runtime inputs valid if
 
 rule medicaid_current_month_cash_support_included with provenance "42 CFR 435.603(d)(3), fail-closed current-month optional support":
 the medicaid current month cash support included of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid current month budget basis selected
         and the internal current month cash support included of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule medicaid_projected_annual_cash_support_included with provenance "42 CFR 435.603(d)(3), fail-closed projected-annual optional support":
 the medicaid projected annual cash support included of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid projected annual budget basis selected
         and the internal projected annual cash support included of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule medicaid_current_month_household_pre_disregard_magi with provenance "42 CFR 435.603(d)(1)-(3) and (h)(1), fail-closed current-month income":
 the medicaid current month household pre disregard magi of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid current month budget basis selected
         and the internal current month household pre disregard magi of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule medicaid_projected_annual_household_pre_disregard_magi with provenance "42 CFR 435.603(d)(1)-(3) and (h)(2), fail-closed annual income":
 the medicaid projected annual household pre disregard magi of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid projected annual budget basis selected
         and the internal projected annual household pre disregard magi of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule medicaid_current_month_federal_poverty_level_amount with provenance "42 CFR 435.603(d)(4) and (h)(1), fail-closed monthly FPL amount":
 the medicaid current month federal poverty level amount of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid current month budget basis selected
         and the internal current month federal poverty level amount of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule medicaid_projected_annual_federal_poverty_level_amount with provenance "42 CFR 435.603(d)(4) and (h)(2), fail-closed annual FPL amount":
 the medicaid projected annual federal poverty level amount of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid projected annual budget basis selected
         and the annual federal poverty level for applicable family size of the person is N
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule medicaid_current_month_five_percentage_point_disregard_amount with provenance "42 CFR 435.603(d)(4), fail-closed current-month five-point amount":
 the medicaid current month five percentage point disregard amount of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid current month budget basis selected
-        and the internal current month federal poverty level amount of the person is an amount M
-        and the fpl five percentage point disregard rate is a rate R
-        and N = M * R
+        and N = the internal current month federal poverty level amount of the person * the fpl five percentage point disregard rate
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule medicaid_projected_annual_five_percentage_point_disregard_amount with provenance "42 CFR 435.603(d)(4), fail-closed projected-annual five-point amount":
 the medicaid projected annual five percentage point disregard amount of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid projected annual budget basis selected
-        and the annual federal poverty level for applicable family size of the person is a number M
-        and the fpl five percentage point disregard rate is a rate R
-        and N = M * R
+        and N = the annual federal poverty level for applicable family size of the person * the fpl five percentage point disregard rate
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule medicaid_selected_budget_period_household_income_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4) and (h), fail-closed selected-basis raw ratio":
 the medicaid selected budget period household income as fraction of fpl of a person is a rate R if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the internal selected budget period household income as fraction of fpl of the person is R
         otherwise the person is a person
-        and R = 0.
+            and R = 0.
 
 rule medicaid_household_income_after_five_percentage_point_subtraction_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4), fail-closed mechanical five-point candidate":
 the medicaid household income after five percentage point subtraction as fraction of fpl of a person is a rate R if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the internal household income after five percentage point subtraction as fraction of fpl of the person is R
         otherwise the person is a person
-        and R = 0.
+            and R = 0.
 
 rule five_percentage_point_disregard_changes_overall_magi_eligibility with provenance "42 CFR 435.603(d)(4), fail-closed highest-standard backstop":
 a person is five percentage point disregard changes overall magi eligibility if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
     and the person is internal five percentage point disregard changes overall magi eligibility.
 
 rule medicaid_household_eligibility_comparison_income_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4), fail-closed selected comparison ratio":
 the medicaid household eligibility comparison income as fraction of fpl of a person is a rate R if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the internal household eligibility comparison income as fraction of fpl of the person is R
         otherwise the person is a person
-        and R = 0.
+            and R = 0.
 
 rule medicaid_current_month_household_eligibility_comparison_income with provenance "42 CFR 435.603(d)(4), fail-closed current-month comparison amount":
 the medicaid current month household eligibility comparison income of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid current month budget basis selected
-        and the internal household eligibility comparison income as fraction of fpl of the person is a rate R
-        and the internal current month federal poverty level amount of the person is an amount M
-        and N = R * M
+        and N = the internal household eligibility comparison income as fraction of fpl of the person * the internal current month federal poverty level amount of the person
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule medicaid_projected_annual_household_eligibility_comparison_income with provenance "42 CFR 435.603(d)(4), fail-closed projected-annual comparison amount":
 the medicaid projected annual household eligibility comparison income of a person is an amount N if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
         and the person is medicaid projected annual budget basis selected
-        and the internal household eligibility comparison income as fraction of fpl of the person is a rate R
-        and the annual federal poverty level for applicable family size of the person is a number M
-        and N = R * M
+        and N = the internal household eligibility comparison income as fraction of fpl of the person * the annual federal poverty level for applicable family size of the person
         otherwise the person is a person
-        and N = 0.
+            and N = 0.
 
 rule eligible_under_highest_applicable_magi_income_standard with provenance "42 CFR 435.603(c)-(d), fail-closed overall ordinary MAGI result":
 a person is eligible under highest applicable magi income standard if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
     and the person is internal eligible under highest applicable magi income standard.
 
 rule adult_group_applicant_comparison_income_as_fraction_of_fpl with provenance "42 CFR 435.603(d)(4) and 435.119(b)(5), adult consumer bridge",
         confer "individuals who:":
 the adult group applicant comparison income as fraction of fpl of a person is a rate if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the adult group income limit fpl ratio is a rate R
-        and the highest applicable magi income standard fpl ratio of the person is a rate N
-        and R = N
+    2014-01-01 <= the calculation date
+    and the highest applicable magi income standard fpl ratio of the person is a rate R
+        and the adult group income limit fpl ratio = R
         and the internal household eligibility comparison income as fraction of fpl of the person is the rate
         otherwise the internal selected budget period household income as fraction of fpl of the person is the rate.
 
 rule parent_or_caretaker_applicant_income_at_or_below_state_plan_standard_1 with provenance "42 CFR 435.110(b) and 435.603(d)(4), actual State-plan standard":
 a person is parent or caretaker applicant income at or below state plan standard if
-    the calculation date is a date D
-    and 2014-01-01 <= D
-    and the state plan parent or caretaker income standard fpl ratio of the person is a rate R
-    and the highest applicable magi income standard fpl ratio of the person is a rate N
-    and R = N
-    and the internal household eligibility comparison income as fraction of fpl of the person is a rate M
-    and the state plan parent or caretaker income standard fpl ratio of the person is a rate K
-    and M <= K.
+    2014-01-01 <= the calculation date
+    and the state plan parent or caretaker income standard fpl ratio of the person = the highest applicable magi income standard fpl ratio of the person
+    and the internal household eligibility comparison income as fraction of fpl of the person <= the state plan parent or caretaker income standard fpl ratio of the person.
 
 rule parent_or_caretaker_applicant_income_at_or_below_state_plan_standard_2 with provenance "42 CFR 435.110(b) and 435.603(d)(4), actual State-plan standard":
 a person is parent or caretaker applicant income at or below state plan standard if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the state plan parent or caretaker income standard fpl ratio of the person is a rate R
     and the highest applicable magi income standard fpl ratio of the person is a rate N
     and it is not the case that R = N
-    and the internal selected budget period household income as fraction of fpl of the person is a rate M
-    and the state plan parent or caretaker income standard fpl ratio of the person is a rate K
-    and M <= K.
+    and the internal selected budget period household income as fraction of fpl of the person <= the state plan parent or caretaker income standard fpl ratio of the person.
 
 rule medicaid_section_435_119_higher_age_minimum with provenance "42 CFR 435.119(c)(2), lower allowed elected higher age",
         confer "under age 20 or 21":
 the medicaid section 435 119 higher age minimum is 20 if
-    the calculation date is a date D
-    and 2014-01-01 <= D.
+    2014-01-01 <= the calculation date.
 
 rule medicaid_section_435_119_higher_age_maximum with provenance "42 CFR 435.119(c)(2), upper allowed elected higher age",
         confer "under age 20 or 21":
 the medicaid section 435 119 higher age maximum is 21 if
-    the calculation date is a date D
-    and 2014-01-01 <= D.
+    2014-01-01 <= the calculation date.
 
 rule medicaid_section_435_119_dependent_child_age_threshold with provenance "42 CFR 435.119(c)(2), resolved State-elected dependent-child age",
         confer "unless the State had elected as of March 23, 2010 to provide Medicaid to individuals under age 20 or 21":
 the medicaid section 435 119 dependent child age threshold of a person is a number if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid state elected 435 222 higher age as of march 23 2010
         and the medicaid state elected 435 222 higher age of the person is the number
         otherwise the person is a person
-        and the dependent child default age threshold is the number.
+            and the dependent child default age threshold is the number.
 
 rule medicaid_applicant_lives_with_dependent_child_under_state_selected_age with provenance "42 CFR 435.119(c)(1)-(2), derived dependent-child condition",
         confer "living with a dependent child if the child is under the age specified in paragraph (c)(2)":
 the medicaid applicant of a person lives with dependent child under state selected age if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the medicaid applicant of the person has dependent child living with them
-    and the medicaid youngest dependent child living with applicant age of the person is a number N
-    and the medicaid section 435 119 dependent child age threshold of the person is a number M
-    and N < M.
+    and the medicaid youngest dependent child living with applicant age of the person < the medicaid section 435 119 dependent child age threshold of the person.
 
 rule medicaid_adult_group_eligible_1 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
         confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
-    and the medicaid applicant age of the person is a number N
-    and the adult group minimum age is a number M
-    and N >= M
-    and the medicaid applicant age of the person is a number K
-    and the adult group maximum age is a number P
-    and K < P
+    and the medicaid applicant age of the person >= the adult group minimum age
+    and the medicaid applicant age of the person < the adult group maximum age
     and it is not the case that the medicaid applicant of the person is pregnant
     and it is not the case that the medicaid applicant of the person is entitled to or enrolled in medicare part_a or b
     and it is not the case that the medicaid applicant of the person is eligible and enrolled for mandatory medicaid
-    and the adult group applicant comparison income as fraction of fpl of the person is a rate R
-    and the adult group income limit fpl ratio is a rate Q
-    and R <= Q
+    and the adult group applicant comparison income as fraction of fpl of the person <= the adult group income limit fpl ratio
     and it is not the case that the medicaid applicant of the person is parent or caretaker relative.
 
 rule medicaid_adult_group_eligible_2 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
         confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
-    and the medicaid applicant age of the person is a number N
-    and the adult group minimum age is a number M
-    and N >= M
-    and the medicaid applicant age of the person is a number K
-    and the adult group maximum age is a number P
-    and K < P
+    and the medicaid applicant age of the person >= the adult group minimum age
+    and the medicaid applicant age of the person < the adult group maximum age
     and it is not the case that the medicaid applicant of the person is pregnant
     and it is not the case that the medicaid applicant of the person is entitled to or enrolled in medicare part_a or b
     and it is not the case that the medicaid applicant of the person is eligible and enrolled for mandatory medicaid
-    and the adult group applicant comparison income as fraction of fpl of the person is a rate R
-    and the adult group income limit fpl ratio is a rate Q
-    and R <= Q
+    and the adult group applicant comparison income as fraction of fpl of the person <= the adult group income limit fpl ratio
     and it is not the case that the medicaid applicant of the person lives with dependent child under state selected age.
 
 rule medicaid_adult_group_eligible_3 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
         confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
-    and the medicaid applicant age of the person is a number N
-    and the adult group minimum age is a number M
-    and N >= M
-    and the medicaid applicant age of the person is a number K
-    and the adult group maximum age is a number P
-    and K < P
+    and the medicaid applicant age of the person >= the adult group minimum age
+    and the medicaid applicant age of the person < the adult group maximum age
     and it is not the case that the medicaid applicant of the person is pregnant
     and it is not the case that the medicaid applicant of the person is entitled to or enrolled in medicare part_a or b
     and it is not the case that the medicaid applicant of the person is eligible and enrolled for mandatory medicaid
-    and the adult group applicant comparison income as fraction of fpl of the person is a rate R
-    and the adult group income limit fpl ratio is a rate Q
-    and R <= Q
+    and the adult group applicant comparison income as fraction of fpl of the person <= the adult group income limit fpl ratio
     and the medicaid dependent child of the person receives medicaid.
 
 rule medicaid_adult_group_eligible_4 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
         confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
-    and the medicaid applicant age of the person is a number N
-    and the adult group minimum age is a number M
-    and N >= M
-    and the medicaid applicant age of the person is a number K
-    and the adult group maximum age is a number P
-    and K < P
+    and the medicaid applicant age of the person >= the adult group minimum age
+    and the medicaid applicant age of the person < the adult group maximum age
     and it is not the case that the medicaid applicant of the person is pregnant
     and it is not the case that the medicaid applicant of the person is entitled to or enrolled in medicare part_a or b
     and it is not the case that the medicaid applicant of the person is eligible and enrolled for mandatory medicaid
-    and the adult group applicant comparison income as fraction of fpl of the person is a rate R
-    and the adult group income limit fpl ratio is a rate Q
-    and R <= Q
+    and the adult group applicant comparison income as fraction of fpl of the person <= the adult group income limit fpl ratio
     and the medicaid dependent child of the person receives chip.
 
 rule medicaid_adult_group_eligible_5 with provenance "42 CFR 435.119(b), locally recomposed with unique pipeline inputs",
         confer "Are age 19 or older and under age 65":
 a person is medicaid adult group eligible if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
-    and the medicaid applicant age of the person is a number N
-    and the adult group minimum age is a number M
-    and N >= M
-    and the medicaid applicant age of the person is a number K
-    and the adult group maximum age is a number P
-    and K < P
+    and the medicaid applicant age of the person >= the adult group minimum age
+    and the medicaid applicant age of the person < the adult group maximum age
     and it is not the case that the medicaid applicant of the person is pregnant
     and it is not the case that the medicaid applicant of the person is entitled to or enrolled in medicare part_a or b
     and it is not the case that the medicaid applicant of the person is eligible and enrolled for mandatory medicaid
-    and the adult group applicant comparison income as fraction of fpl of the person is a rate R
-    and the adult group income limit fpl ratio is a rate Q
-    and R <= Q
+    and the adult group applicant comparison income as fraction of fpl of the person <= the adult group income limit fpl ratio
     and the medicaid dependent child of the person has minimum essential coverage.
 
 rule medicaid_parent_or_caretaker_relative_eligible_1 with provenance "42 CFR 435.110(b), locally recomposed with actual State-plan standard",
         confer "The agency must provide Medicaid to parents and other caretaker relatives":
 a person is medicaid parent or caretaker relative eligible if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
     and the medicaid applicant of the person is parent or caretaker relative
     and the person is parent or caretaker applicant income at or below state plan standard.
@@ -2341,8 +2079,7 @@ a person is medicaid parent or caretaker relative eligible if
 rule medicaid_parent_or_caretaker_relative_eligible_2 with provenance "42 CFR 435.110(b), locally recomposed with actual State-plan standard",
         confer "The agency must provide Medicaid to parents and other caretaker relatives":
 a person is medicaid parent or caretaker relative eligible if
-    the calculation date is a date D
-    and 2014-01-01 <= D
+    2014-01-01 <= the calculation date
     and the person is medicaid magi household runtime inputs valid
     and the medicaid applicant of the person is spouse of parent or caretaker relative living with them
     and the person is parent or caretaker applicant income at or below state plan standard.

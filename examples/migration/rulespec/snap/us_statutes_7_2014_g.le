@@ -12,7 +12,7 @@
 
 the target language is: prolog.
 
-the templates are:
+the functions are:
     the calculation date is *a date*; scenario element.
     the snap household resource limit base amount is *an amount*.
     the snap household resource limit base amount with elderly or disabled member is *an amount*.
@@ -20,11 +20,14 @@ the templates are:
     the statutory household resource limit base amount of *a household* is *an amount*.
     the next annual household resource limit amount of *a household* is *an amount*.
     the licensed vehicle resource fair market value threshold is *an amount*.
-    *an asset* is vehicle excluded from financial resources under vehicle exceptions.
     the licensed vehicle countable resource amount under default rule of *an asset* is *an amount*.
-    *a household* includes elderly or disabled member; scenario element.
     the prior unrounded household resource limit amount of *a household* is *an amount*; scenario element.
     the consumer price index change for 12 month period ending preceding june of *a household* is *a number*; scenario element.
+    the asset fair market value of *an asset* is *an amount*; scenario element.
+
+the templates are:
+    *an asset* is vehicle excluded from financial resources under vehicle exceptions.
+    *a household* includes elderly or disabled member; scenario element.
     *an asset* is vehicle used to produce earned income; scenario element.
     *an asset* is vehicle necessary for transport of physically disabled household member; scenario element.
     *an asset* is vehicle depended on to carry household fuel or water; scenario element.
@@ -32,7 +35,6 @@ the templates are:
     *an asset* is licensed vehicle; scenario element.
     *an asset* is used for household transportation or to obtain or continue employment; scenario element.
     *an asset* is state vehicle allowance standards apply in lieu of default vehicle rule; scenario element.
-    the asset fair market value of *an asset* is *an amount*; scenario element.
 
 the knowledge base us_statutes_7_2014_g includes:
 
@@ -44,86 +46,69 @@ the text of "7 USC 2014(g)" is at "sources/us/statutes/7/2014/g.yaml".
 rule snap_household_resource_limit_base_amount with provenance "7 USC 2014(g)" at "(1)(A)",
         confer "resources exceed $2,000":
 the snap household resource limit base amount is 2000 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule snap_household_resource_limit_base_amount_with_elderly_or_disabled_member with provenance "7 USC 2014(g)" at "(1)(A)",
         confer "includes an elderly or disabled member, if its resources exceed $3,000":
 the snap household resource limit base amount with elderly or disabled member is 3000 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule allowable_financial_resources_rounding_increment with provenance "7 USC 2014(g)" at "(1)(B)(i)",
         confer "rounded down to the nearest $250 increment":
 the allowable financial resources rounding increment is 250 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule statutory_household_resource_limit_base_amount with provenance "7 USC 2014(g)" at "(1)(A)",
         confer "resources exceed $2,000 ... includes an elderly or disabled member ... exceed $3,000":
 the statutory household resource limit base amount of a household is an amount if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the household includes elderly or disabled member
         and the snap household resource limit base amount with elderly or disabled member is the amount
         otherwise the household is a household
-        and the snap household resource limit base amount is the amount.
+            and the snap household resource limit base amount is the amount.
 
 rule next_annual_household_resource_limit_amount with provenance "7 USC 2014(g)" at "(1)(B)",
         confer "Beginning on October 1, 2008":
 the next annual household resource limit amount of a household is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
-    and the prior unrounded household resource limit amount of the household is an amount M
-    and the consumer price index change for 12 month period ending preceding june of the household is a number K
-    and the allowable financial resources rounding increment is an amount P
-    and N = floor(M * (1 + K) / P) * P.
+    2008-10-01 <= the calculation date
+    and N = floor(the prior unrounded household resource limit amount of the household * (1 + the consumer price index change for 12 month period ending preceding june of the household) / the allowable financial resources rounding increment) * the allowable financial resources rounding increment.
 
 rule licensed_vehicle_resource_fair_market_value_threshold with provenance "7 USC 2014(g)" at "(2)(B)(iv)",
         confer "fair market value of the vehicle exceeds $4,650":
 the licensed vehicle resource fair market value threshold is 4650 if
-    the calculation date is a date D
-    and 2008-10-01 <= D.
+    2008-10-01 <= the calculation date.
 
 rule vehicle_excluded_from_financial_resources_under_vehicle_exceptions_1 with provenance "7 USC 2014(g)" at "(2)(C)",
         confer "used to produce earned income":
 an asset is vehicle excluded from financial resources under vehicle exceptions if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the asset is vehicle used to produce earned income.
 
 rule vehicle_excluded_from_financial_resources_under_vehicle_exceptions_2 with provenance "7 USC 2014(g)" at "(2)(C)",
         confer "used to produce earned income":
 an asset is vehicle excluded from financial resources under vehicle exceptions if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the asset is vehicle necessary for transport of physically disabled household member.
 
 rule vehicle_excluded_from_financial_resources_under_vehicle_exceptions_3 with provenance "7 USC 2014(g)" at "(2)(C)",
         confer "used to produce earned income":
 an asset is vehicle excluded from financial resources under vehicle exceptions if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the asset is vehicle depended on to carry household fuel or water
     and the vehicle of the asset provides household primary source of fuel or water.
 
 rule licensed_vehicle_countable_resource_amount_under_default_rule with provenance "7 USC 2014(g)" at "(2)(B)(iv); 7 USC 2014(g)(2)(C); 7 USC 2014(g)(2)(D)",
         confer "any licensed vehicle that is used for household transportation or to obtain or continue employment to the extent that the fair market value of the vehicle exceeds $4,650":
 the licensed vehicle countable resource amount under default rule of an asset is an amount N if
-    the calculation date is a date D
-    and 2008-10-01 <= D
+    2008-10-01 <= the calculation date
     and the asset is licensed vehicle
         and the asset is used for household transportation or to obtain or continue employment
         and it is not the case that the asset is vehicle excluded from financial resources under vehicle exceptions
         and it is not the case that the asset is state vehicle allowance standards apply in lieu of default vehicle rule
-        and the asset fair market value of the asset is an amount M
-        and the licensed vehicle resource fair market value threshold is an amount K
-        and M > K
-        and the asset fair market value of the asset is an amount P
-        and the licensed vehicle resource fair market value threshold is an amount Q
-        and N = P - Q
+        and the asset fair market value of the asset > the licensed vehicle resource fair market value threshold
+        and N = the asset fair market value of the asset - the licensed vehicle resource fair market value threshold
         otherwise the asset is an asset
-        and N = 0.
+            and N = 0.
 
 scenario household_resource_limit_with_elderly_member_and_annual_adjustment is, as stated in "sources/us/statutes/7/2014/g.test.yaml" at case 1:
     household_1 is a household.

@@ -145,6 +145,60 @@ test(an_import_that_is_not_there_becomes_inputs) :-
     sub_string(Text, _, _, _, "the base of *a person* is"),
     delete_directory_and_contents(D).
 
+%   A number a function gives, used as a condition, holds when it is not
+%   zero (Python's rule): `not sum(member_of_famille.x)` in openfisca-france's
+%   ppa_forfait_logement was residue, and with it the whole PPA.
+test(a_function_value_as_a_condition) :-
+    tmp_file(rs, D), make_directory_path(D),
+    atomic_list_concat([D, '/m.yaml'], F),
+    setup_call_cleanup(open(F, write, O),
+        format(O, "format: rulespec/v1~nrules:~n  - name: rent~n    kind: input~n    entity: Person~n    dtype: Money~n  - name: fees~n    kind: input~n    entity: Person~n    dtype: Money~n  - name: owes_nothing~n    kind: derived~n    entity: Person~n    dtype: Judgment~n    versions:~n      - effective_from: '2020-01-01'~n        formula: not max(rent, fees)~n", []),
+        close(O)),
+    atomic_list_concat([D, '/out'], Out),
+    import_rulespec(F, Out, imported(LE, _)),
+    read_file_to_string(LE, Text, []),
+    assertion(\+ sub_string(Text, _, _, _, "RESIDUE")),
+    assertion(sub_string(Text, _, _, _, "owes nothing if")),
+    assertion(sub_string(Text, _, _, _, "the maximum of N and M is a number K")),
+    delete_directory_and_contents(D).
+
+%   A condition used as a number is 1 or 0 (Python's True is 1):
+%   `min(1, a or b)` in openfisca-france's housing allowance was residue.
+test(a_condition_as_a_number) :-
+    tmp_file(rs, D), make_directory_path(D),
+    atomic_list_concat([D, '/m.yaml'], F),
+    setup_call_cleanup(open(F, write, O),
+        format(O, "format: rulespec/v1~nrules:~n  - name: rent~n    kind: input~n    entity: Person~n    dtype: Money~n  - name: share~n    kind: derived~n    entity: Person~n    dtype: Money~n    versions:~n      - effective_from: '2020-01-01'~n        formula: min(1, rent > 100)~n", []),
+        close(O)),
+    atomic_list_concat([D, '/out'], Out),
+    import_rulespec(F, Out, imported(LE, _)),
+    read_file_to_string(LE, Text, []),
+    assertion(\+ sub_string(Text, _, _, _, "RESIDUE")),
+    assertion(sub_string(Text, _, _, _, "the share of a person is")),
+    delete_directory_and_contents(D).
+
+%   A parameter by a key with dated versions is a table with an "in force"
+%   column, and one rule that looks the table up on the calculation date
+%   (MigrationsRenewalPlan, R1); the export reads it back as the versions.
+test(dated_versions_are_a_table_and_come_back) :-
+    tmp_file(rs, D), make_directory_path(D),
+    atomic_list_concat([D, '/m.yaml'], F),
+    setup_call_cleanup(open(F, write, O),
+        format(O, "format: rulespec/v1~nrules:~n  - name: allotment_table~n    kind: parameter~n    dtype: Money~n    indexed_by: household_size~n    versions:~n      - effective_from: '2024-10-01'~n        values:~n          1: 292~n          2: 536~n      - effective_from: '2025-10-01'~n        values:~n          1: 298~n          2: 546~n", []),
+        close(O)),
+    atomic_list_concat([D, '/out'], Out),
+    import_rulespec(F, Out, imported(LE, _)),
+    read_file_to_string(LE, Text, []),
+    assertion(sub_string(Text, _, _, _, "household size | in force")),
+    assertion(sub_string(Text, _, _, _, ">= 2024-10-01 and <= 2025-09-30 | 292")),
+    assertion(sub_string(Text, _, _, _, "| >= 2025-10-01 ")),
+    assertion(\+ sub_string(Text, _, _, _, "9999")),
+    file_directory_name(LE, LD), le_kbs:load_text(Text, LD, KB),
+    export_rulespec(KB, [text(Text)], exported(_, Y, _, _)),
+    assertion(sub_string(Y, _, _, _, "effective_from: '2024-10-01'")),
+    assertion(sub_string(Y, _, _, _, "effective_from: '2025-10-01'")),
+    delete_directory_and_contents(D).
+
 %   A derived relation (the engine's docs/rulespec.md example of a SNAP
 %   unit, with a filter of two alternatives): test_fixtures/, whose three
 %   cases Axiom's engine passed (1 December 2026, rulespec_oracle.py with

@@ -194,6 +194,37 @@ a person pays the fee if the value of the fee is a fee and the fee > 1.
     assertion(\+ issue(KB, defines_global_removed)),
     assertion(KB:le_constant('the fee', the_value_of_the_fee_is/1)).
 
+%  A phrase binds tighter than arithmetic, in every alternative: in a later
+%  alternative of `otherwise`, where the phrases of the calculation were
+%  already read, `the share of the unit * (the cost of the unit / 12) + 1`
+%  was the share of the whole calculation (a PolicyEngine-US twin's SNAP
+%  shelter deduction lost its second alternative so).
+test(a_phrase_binds_tighter_than_arithmetic_in_a_later_alternative) :-
+    le_kbs:load_text("the target language is: prolog.
+
+the templates are:
+    the share of *a unit* is *an amount*.
+    the cost of *a unit* is *an amount*.
+    the total of *a unit* is *an amount*.
+    *a unit* is special.
+
+the functions are:
+    the share of *a unit* is *an amount*.
+    the cost of *a unit* is *an amount*.
+
+the knowledge base shares includes:
+
+the total of a unit is an amount N if
+    the unit is special
+        and a number U = the share of the unit * (the cost of the unit / 12) + 1
+        and N = U
+        otherwise a number Z = the share of the unit * (the cost of the unit / 12) + 1
+        and N = Z + 100.
+", KB),
+    rule(KB, the_total_of_is, 2, the_total_of_is(Unit, _), Body),
+    assertion(once(( sub_term(G, Body), compound(G), G = the_share_of_is(_, _) ))),
+    assertion(forall(( sub_term(G, Body), compound(G), G = the_share_of_is(A, _) ), A == Unit)).
+
 :- end_tests(functions).
 
 %  A constant is weaker than a variable of the rule: once a rule introduces a
