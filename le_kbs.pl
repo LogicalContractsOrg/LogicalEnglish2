@@ -954,7 +954,12 @@ fetch_resources(Sections0, MergedSections, M) :-
         ->  fetch_all_wanted(Wanted, M, IncludedSections)            % nested
         ;   setup_call_cleanup(
                 ( assertz(le_include_depth(0)),
-                  retractall(le_include_seen(_)) ),
+                  retractall(le_include_seen(_)),
+                  %  the document itself, when it is a file (parse_le_file/3)
+                  (   nb_current(le_top_document, Top), Top \== none
+                  ->  assertz(le_include_seen(Top))
+                  ;   true
+                  ) ),
                 fetch_all_wanted(Wanted, M, IncludedSections),
                 ( retractall(le_include_depth(_)),
                   retractall(le_include_seen(_)) ))
@@ -1496,7 +1501,16 @@ parse_resource_text(Text, Id, Keep, M, FilteredMergedSections) :-
             le_grammar:record_line_starts(Tokens),
             phrase(le_grammar:doc(Sections), Tokens),
             le_grammar:restore_line_starts(SavedStarts))
-    ->  fetch_resources(Sections, MergedSections, M),
+    ->  %  a resource included for its rules does not read the files of its
+        %  own "includes these scenarios:": their scenarios would be dropped
+        %  below, and reading them marked them as seen, so that a program
+        %  whose scenarios are in several files, each including the program
+        %  (le_migration's cases_files), got the scenarios of the first only
+        (   Keep == cases
+        ->  Sections1 = Sections
+        ;   exclude([S]>>functor(S, scenario_resources, 4), Sections, Sections1)
+        ),
+        fetch_resources(Sections1, MergedSections, M),
         (   Keep == cases
         ->  FilteredMergedSections = MergedSections
         ;   exclude(is_scenario_or_query, MergedSections, FilteredMergedSections)

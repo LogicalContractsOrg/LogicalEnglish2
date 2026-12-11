@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/prestations_familiales.yaml
 Translator: LE2 migration/catala
-Date: 2026-12-09
+Date: 2026-12-11
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary

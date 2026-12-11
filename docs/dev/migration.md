@@ -590,6 +590,18 @@ refuses in the same way, with the same reply:
 | LPS → LE (a document) | `le_lps_write.pl` | `le_lps_check/3`; with `residue(true)` (a translator into LE) it writes a comment instead |
 | An LPS program in the older `.lps` syntax → LE | `le_lps_write.pl`, `le_lps_from_internal/4` | the templates are made from the relations' own names and tied back with `; known as`; everything the LE form cannot say comes back as an issue. LPS2's `src/syntax/lps_to_le.pl` reads the `.lps` file and calls it |
 
+**What the RuleSpec, OpenFisca and Catala exporters read of the writer's
+own forms** (`migration/rulespec/rulespec_export.pl`, which all three share).
+A decision table is the family of rules it stands for (`table_rules/2`); a
+lookup in a table of first match whose rows have conditions (the writer's
+`ladder_tables(true)`) becomes, in the rule that looks it up, the `otherwise`
+chain of the rows, each alternative with the rule's other conditions
+(`distribute_tables/2`); a rule the writer made of a group it could not write
+in core LE (`condition 1 of … holds for …`, `hoist_blocks/4`) is unfolded
+where it is used (`unfold_groups/3`, the words from `writer_words.csv` in the
+program's language); a value whose every rule only reads its given value is
+an input (`given_only/2`).
+
 Some conversions are not covered, for these reasons. LE → Prolog is LE's own
 compilation, not a translation. The Mermaid export is a diagram of the
 program, not a program. Deploy as WASM bundles the same LPS program with its
@@ -826,7 +838,7 @@ Tests  = [test(Id, Document, Locator, Facts, Expectations), ...]
 | `ledger_markdown(+Migration, +Fidelity, -Markdown)`, `ledger_dict(+Migration, +Fidelity, -Dict)` | The ledger as Markdown, and as a dict ready for JSON |
 | `ledger_counts(+Ledger, -Counts)` | `counts(Encoded, Approximated, Residue)` |
 | `migration_fidelity(+LEFile, +Tests, -Fidelity)` | Runs the written program's tests (`runTestsFor/2`, in a thread with its own stacks) and reports each source test as reproduced or not |
-| `write_migration(+Migration, +Dir, +Base, +Options, -Report)` | The same. With `cases_file(true)`, the scenarios and queries go to `Base_cases.le`, which includes `Base`; `Base.le` includes the scenarios of that file (language.md §14.3). Not the default |
+| `write_migration(+Migration, +Dir, +Base, +Options, -Report)` | The same. With `cases_file(true)`, the scenarios and queries go to `Base_cases.le`, which includes `Base`; `Base.le` includes the scenarios of that file (language.md §14.3). Not the default. With `cases_files(MaxBytes)`, a program longer than MaxBytes characters is written so with its scenarios in as many files as make each about MaxBytes (`Base_cases_1.le`, …, the queries in the first); a shorter one stays one file. The OpenFisca builder uses 3,000,000: the RSA twin's 15 MB in one file overflowed the parser. The test run's load limit grows with the size of the program and its files of the cases (100 seconds a megabyte) |
 | `copy_library(+Name, +Dir)` | Copies `lib/<Name>.le`, and `lib/<Name>.pl` if there is one, beside a twin. `migration/library_copies.pl` (`check`, `refresh`) finds and refreshes the copies of the published twins that differ from `lib/`, and `testing/test_library_copies.pl` fails when one does |
 
 ### 6.1 Source tests as scenarios

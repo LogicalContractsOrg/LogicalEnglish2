@@ -101,7 +101,10 @@ build(P) :-
                 module_migration(Id, [oracle_runs(Run), header(Header), language(Lang), functions(auto)], Migration0)),
     relabel(Migration0, Pkg, Migration1),
     live_cases(Migration1, Migration),
-    write_migration(Migration, Dir, P, report(LE, Issues, Counts, Fid)),
+    %  a twin longer than 3 million characters has its scenarios in files of
+    %  their own, which it includes (RSA: 15 MB in one file overflowed the
+    %  parser): le_migration's cases_files/1
+    write_migration(Migration, Dir, P, [cases_files(3000000)], report(LE, Issues, Counts, Fid)),
     include(issue_of(error), Issues, Errs), length(Errs, NE),
     include(issue_of(warning), Issues, Warns), length(Warns, NW),
     ( Fid = fidelity(Pa, Fa, U, _) -> true ; Pa = '-', Fa = '-', U = '-' ),

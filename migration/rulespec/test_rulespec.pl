@@ -257,4 +257,60 @@ the allotment of a household is an amount if
     assertion(sub_string(Y, _, _, _, "indexed_by: size")),
     assertion(sub_string(Y, _, _, _, "2: 546")).
 
+%   A table of first match whose rows have conditions on two inputs (the
+%   writer's ladder_tables(true), a Catala definition by date and residence):
+%   the rule that looks it up becomes the chain of its rows
+%   (distribute_tables/2); it was refused as a relation of three places.
+test(a_table_with_conditions_becomes_a_chain) :-
+    T = "the target language is: prolog.
+
+the functions are:
+    the current date is *a date*; scenario element.
+    the residence is *a code*; scenario element.
+    the hourly wage is *an amount*.
+
+the templates are:
+    the wage for *a date* and *a code* is *an amount* under table wages.
+
+the knowledge base smic includes:
+
+the table wages is, with first match:
+    current date | residence  | wage
+    < 2020-01-01 | \"Mayotte\" | 7.57
+    < 2020-01-01 | any        | 10.03
+    any          | any        | 10.15
+
+the hourly wage is an amount if
+    the wage for the current date and the residence is the amount under table wages.
+",
+    le_kbs:load_text(T, KB),
+    check_rulespec(KB, [text(T)], Problems),
+    assertion(Problems == []),
+    export_rulespec(KB, [text(T)], exported(_, Y, _, _)),
+    assertion(sub_string(Y, _, _, _, "10.15")).
+
+%   A rule the writer made of a group it could not write in core LE
+%   (hoist_blocks/4) is unfolded where it is used (unfold_groups/3); as a
+%   relation it gave a value no condition gives (a PolicyEngine-UK twin).
+test(the_writers_group_rule_is_unfolded) :-
+    T = "the target language is: prolog.
+
+the templates are:
+    the capital of *a household* is *an amount*.
+    the reported capital of *a household* is *an amount*.
+    condition 1 of the capital holds for *a household* and *a thing*.
+
+the knowledge base cap includes:
+
+the capital of a household is an amount N if
+    condition 1 of the capital holds for the household and N.
+
+condition 1 of the capital holds for a household and a thing T if
+    the reported capital of the household is an amount M
+    and T = M * 2.
+",
+    le_kbs:load_text(T, KB),
+    check_rulespec(KB, [text(T)], Problems),
+    assertion(Problems == []).
+
 :- end_tests(rulespec_export).

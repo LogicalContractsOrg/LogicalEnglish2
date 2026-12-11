@@ -148,9 +148,11 @@ analyse(KB, MId, Rules, Cases, Options) :-
     retractall(t_(_, _, _, _)), retractall(name_(_, _)), retractall(problem_(_, _)),
     retractall(src_(_, _, _, _, _)), retractall(also_(_, _)), retractall(prog_(_, _)),
     (   memberchk(text(Doc), Options), ( string(Doc) ; atom(Doc) )
-    ->  le_writer:kb_to_ir(KB, [text(Doc)], program(_, Items0))
-    ;   le_writer:kb_to_ir(KB, program(_, Items0))
+    ->  le_writer:kb_to_ir(KB, [text(Doc)], program(Header, Items00))
+    ;   le_writer:kb_to_ir(KB, program(Header, Items00))
     ),
+    ( memberchk(language(Lang), Header) -> true ; Lang = en ),
+    unfold_groups(Lang, Items00, Items0),
     forall(( member(It, Items0), ( It = rule(H, _, O) ; It = fact(H, O) ), compound_or_atom(H),
              is_list(O), memberchk(source(L, S, E), O), integer(L) ),
            ( functor(H, F, N), assertz(src_(F, N, L, S, E)) )),
@@ -159,7 +161,8 @@ analyse(KB, MId, Rules, Cases, Options) :-
     %  MigrationsRenewalPlan §8): until December 2026 a program with a table
     %  could not be exported to RuleSpec, OpenFisca or Catala at all
     table_rules(KB, TRs),
-    append(Items1, TRs, Items),
+    append(Items1, TRs, Items2),
+    distribute_tables(Items2, Items),
     include([I]>>( I = template(_, _, _) ; I = function(_, _, _) ), Items, Ts),
     findall(rule(H, B, O), member(rule(H, B, O), Items), Rs),
     findall(fact(H, O), ( member(fact(H, O), Items), \+ functor(H, le_text_at, _), \+ functor(H, le_published_at, _) ), Fs),
@@ -219,6 +222,71 @@ table_rule(KB, Key, Policy, F, A, Rules) :-
 
 alt_of(H, H1-CO, CO) :- H = H1.
 
+%!  distribute_tables(+Items0, -Items) is det.
+%
+%   A table of first match whose rows have conditions (the writer's
+%   ladder_tables(true): a Catala definition by date and residence) is a
+%   relation of the value and its inputs, which RuleSpec, OpenFisca and
+%   Catala do not have (a lookup keyed by one input, at most, and only of
+%   equal keys). A rule that looks it up, `Pre and the table for A and B is
+%   V and Post`, becomes the `otherwise` chain of the table's rows, each
+%   alternative `Pre and the row's conditions on A and B and V = the row's
+%   value and Post`: the shape each alternative reading its own fields has,
+%   which the exporter reads. The table's rule and template go.
+distribute_tables(Items0, Items) :-
+    findall(F/A-H-Alts, ( member(rule(H, Body, Opts), Items0), memberchk(label(L), Opts),
+                          atom(L), sub_atom(L, 0, _, _, table_),
+                          compound(H), functor(H, F, A),
+                          %  one input: only rows that compare ranges (a
+                          %  date from … to …); a table of equal keys stays
+                          %  the lookup the exporter writes as an indexed
+                          %  parameter
+                          ( A > 2 -> true ; A =:= 2, range_condition(Body) ),
+                          chain_alternatives(Body, Alts) ), Tabs),
+    (   Tabs == []
+    ->  Items = Items0
+    ;   findall(F/A, member(F/A-_-_, Tabs), TFs),
+        exclude(table_item(TFs), Items0, Items1),
+        maplist(distribute_item(Tabs), Items1, Items)
+    ).
+
+range_condition(Body) :-
+    sub_term(G, Body), compound(G), functor(G, F, 2),
+    memberchk(F, [le_gt, le_ge, le_lt, le_le, le_not_equal_to]), !.
+
+table_item(TFs, rule(H, _, Opts)) :- compound(H), functor(H, F, A), memberchk(F/A, TFs),
+    memberchk(label(L), Opts), atom(L), sub_atom(L, 0, _, _, table_), !.
+table_item(TFs, template(F, _, _)) :- memberchk(F/_, TFs).
+
+%   The alternatives of a chain as chain/2 builds it, each Conditions-Output.
+chain_alternatives(or(B1, and(not(C), B2)), [C-O|Rest]) :- !,
+    conj2_parts(B1, C, O), chain_alternatives(B2, Rest).
+chain_alternatives(B, [C-O]) :- conj2_parts_last(B, C, O).
+
+conj2_parts(B, C, O) :- ( B = and(C0, O0), C0 == C -> O = O0 ; C == true -> O = B ; O = B ).
+conj2_parts_last(and(C, O), C, O) :- O = le_assign(_, _), !.
+conj2_parts_last(O, true, O).
+
+distribute_item(Tabs, rule(H0, B0, O0), rule(H0, B, O0)) :-
+    body_conjuncts_rs(B0, Cs),
+    append(Pre, [T|Post], Cs), compound(T), functor(T, F, A),
+    memberchk(F/A-_-_, Tabs), !,
+    member(F/A-TH-TAlts, Tabs), !,
+    copy_term(TH-TAlts, TH1-Alts1), TH1 = T,
+    conj(Pre, PreB), conj(Post, PostB),
+    alts_with(PreB, PostB, Alts1, PAlts),
+    chain(PAlts, B).
+distribute_item(_, I, I).
+
+%   (no findall: the alternatives keep the rule's own variables)
+alts_with(_, _, [], []).
+alts_with(PreB, PostB, [C-O|As], [Ci-Oi|Ps]) :-
+    conj2(PreB, C, Ci), conj2(O, PostB, Oi),
+    alts_with(PreB, PostB, As, Ps).
+
+body_conjuncts_rs(and(A, B), Cs) :- !, body_conjuncts_rs(A, As), body_conjuncts_rs(B, Bs), append(As, Bs, Cs).
+body_conjuncts_rs(G, [G]).
+
 %   The alternatives as LE compiles an `otherwise` chain: or(A, and(not(the
 %   conditions of A), the rest)).
 chain([C-O], B) :- !, conj2(C, O, B).
@@ -273,13 +341,27 @@ conj([G|Gs], and(G, B)) :- conj(Gs, B).
 :- dynamic given_t/3, overridden/1.
 given_inputs :-
     retractall(given_t(_, _, _)), retractall(overridden(_)),
-    findall(GF-GN0-E-Base,
+    findall(GF-GN0-E-Base-DF,
             ( t_(GF, GN0, input(scalar, E), _),
               member(G, ['_given_', '_donné_']), sub_atom(GF, Bf, _, Af, G),
               sub_atom(GF, 0, Bf, _, Pre), sub_atom(GF, _, Af, 0, Post), atomic_list_concat([Pre, '_', Post], DF),
               t_(DF, _, derived(scalar, _), _), name_(DF, Base) ), Gs),
-    forall(member(GF-GN0-E-Base, Gs),
-           ( assertz(given_t(GF, Base, E)), retract(t_(GF, GN0, input(scalar, E), _)) )).
+    forall(member(GF-GN0-E-Base-DF, Gs),
+           ( assertz(given_t(GF, Base, E)), retract(t_(GF, GN0, input(scalar, E), _)),
+             %  a value whose every rule only reads the given value (its
+             %  formula is residue: a PolicyEngine-UK twin's
+             %  uc_deduction_combination) is an input of its own, which the
+             %  cases' given values fill
+             (   given_only(DF, GF), retract(t_(DF, DN, derived(scalar, E2), DI))
+             ->  assertz(t_(DF, DN, input(scalar, E2), DI))
+             ;   true
+             ) )).
+
+given_only(DF, GF) :-
+    prog_(Rs, _),
+    findall(B, ( member(rule(H, B, _), Rs), functor(H, DF, _) ), Bs),
+    Bs \== [],
+    forall(member(B, Bs), ( compound(B), functor(B, GF, _) )).
 
 %   A rule's alternatives without the given value first.
 strip_given(H-B0-O, H-B-O) :-
@@ -296,6 +378,65 @@ strip_at(V, V) :- var(V), !.
 strip_at(le_at(G, _, _), G1) :- !, strip_at(G, G1).
 strip_at(T, T) :- \+ compound(T), !.
 strip_at(T, T1) :- T =.. [F|As], maplist(strip_at, As, Bs), T1 =.. [F|Bs].
+
+%!  unfold_groups(+Lang, +Items0, -Items) is det.
+%
+%   The rules the writer made of a group it could not write in core LE
+%   (le_writer:hoist_blocks/4, `condition 1 of the uc assessable capital
+%   holds for *a benunit* and *a thing*`) are put back where they are used:
+%   each use becomes the group's body (the bodies of its rules joined by
+%   `or`), and the helper's template and rules go. To the exporter the
+%   helper was a relation that gives a value no condition gives (a
+%   PolicyEngine-UK twin's uc_assessable_capital was refused so).
+unfold_groups(Lang, Items0, Items) :-
+    findall(F/N, ( member(template(F, Text, _), Items0), group_helper_text(Lang, Text),
+                   template_parts(Text, _, Ps), length(Ps, N) ), GFs),
+    (   GFs == []
+    ->  Items = Items0
+    ;   include(group_rule(GFs), Items0, GRs),
+        exclude(group_item(GFs), Items0, Rest),
+        maplist(unfold_item(GFs, GRs), Rest, Items)
+    ).
+
+group_rule(GFs, rule(H, _, _)) :-
+    compound_or_atom(H), functor(H, F, N), memberchk(F/N, GFs).
+
+group_item(GFs, rule(H, _, _)) :- !, compound_or_atom(H), functor(H, F, _), memberchk(F/_, GFs).
+group_item(GFs, template(F, _, _)) :- memberchk(F/_, GFs).
+
+group_helper_text(Lang, Text) :-
+    member(Key, [group_rule_named, group_rule]),
+    ( le_writer:writer_word(Key, Lang, Pat) -> true ; le_writer:writer_word(Key, en, Pat) ),
+    atomic_list_concat([Pre|_], '{1}', Pat), Pre \== '',
+    atom_string(TextA, Text), atom_concat(Pre, After, TextA),
+    atom_codes(After, Cs), Cs = [C|_], code_type(C, digit), !.
+
+unfold_item(GFs, GRs, rule(H, B0, O), rule(H, B, O)) :- !, unfold_body(GFs, GRs, 0, B0, B).
+unfold_item(_, _, I, I).
+
+unfold_body(_, _, _, B, B) :- var(B), !.
+unfold_body(GFs, GRs, D, B, U) :-
+    compound(B), functor(B, F, N), memberchk(F/N, GFs), D < 6, !,
+    D1 is D + 1,
+    group_alternatives(GRs, B, F, N, Alts0),
+    maplist(unfold_body(GFs, GRs, D1), Alts0, Alts),
+    (   Alts = [A1|As] -> foldl([A, Acc, or(Acc, A)]>>true, As, A1, U)
+    ;   U = fail
+    ).
+unfold_body(GFs, GRs, D, B, U) :-
+    compound(B), !,
+    B =.. [F|As], maplist(unfold_body(GFs, GRs, D), As, Us), U =.. [F|Us].
+unfold_body(_, _, _, B, B).
+
+%   The bodies of the group's rules, each with its head made the use (no
+%   findall: the use's variables are the rule's own).
+group_alternatives([], _, _, _, []).
+group_alternatives([rule(H0, B0, _)|Rs], Use, F, N, Alts) :-
+    (   functor(H0, F, N)
+    ->  copy_term(H0-B0, H1-B1), H1 = Use, Alts = [B1|Alts1]
+    ;   Alts = Alts1
+    ),
+    group_alternatives(Rs, Use, F, N, Alts1).
 
 %   The nouns of the things the program decides about: the place of each
 %   one-place yes-or-no template (`*an applicant* is eligible`). A function

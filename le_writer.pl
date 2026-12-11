@@ -1454,7 +1454,14 @@ compact_scope(Ctx, Scope, Known, Body0, Body, Dropped) :-
         term_variables(Known, KVs),
         HeadT = '$scope'(KVs), Forbid = [Out|Structs]
     ),
-    (   compact_pass(Ctx, HeadT, Known, Forbid, Cs, Dropped), Dropped \== []
+    %  (a nested scope's start is marked in what comes before, and a
+    %  structure it begins with is kept aside: heads_its_group/3)
+    (   Scope = nested(_)
+    ->  Before0 = ['$scope_start'|Known],
+        ( Cs = [F0|_], \+ plain_conjunct(F0) -> b_setval(le_scope_first, s(F0)) ; b_setval(le_scope_first, none) )
+    ;   Before0 = Known, b_setval(le_scope_first, none)
+    ),
+    (   compact_pass(Ctx, HeadT, Before0, Forbid, Cs, Dropped), Dropped \== []
     %  The conditions that are left keep the shape they had: a body is
     %  rewritten in place, not flattened and rebuilt, so a clause the writer
     %  did not change comes back out of the reader exactly as it went in.
@@ -1558,6 +1565,15 @@ member_eq(X, [Y|Ys]) :- ( X == Y -> true ; member_eq(X, Ys) ).
 compact_pass(_, _, _, _, [], []).
 compact_pass(Ctx, Head, Before, Forbid, [C|Cs], Dropped) :-
     (   plain_conjunct(C),
+        %  a nested group must open with a plain condition: core LE writes a
+        %  group whose first line is a structure (an `otherwise`, a negation)
+        %  only as an `all of` block of the extensions. Where the scope
+        %  begins with a structure, the writer puts in front of it a
+        %  condition that shares no variable with it; the last such
+        %  condition is not dropped (an OpenFisca-France twin,
+        %  cotisations_sociales: `la catégorie … sinon N = 0` lost the
+        %  parameter that headed it)
+        \+ heads_its_group(Ctx, C, Before),
         function_value_goal(Ctx, C, V, Inputs, Marker),
         %  not used in a structure of this level, or outside this scope
         \+ sub_var(V, Forbid),
@@ -1630,6 +1646,20 @@ compact_pass(Ctx, Head, Before, Forbid, [C|Cs], Dropped) :-
         compact_pass(Ctx, Head, Before, Forbid, Cs, Rest)
     ;   compact_pass(Ctx, Head, [C|Before], Forbid, Cs, Dropped)
     ).
+
+%   C is the only condition left that can head a nested group which begins
+%   with a structure (compact_pass/6): it shares no variable with the
+%   structure, and no such condition of the scope has been kept before it.
+heads_its_group(ctx(_, Ext, _), C, Before) :-
+    Ext \== true,
+    nb_current(le_scope_first, s(F0)),
+    append(KeptHere, ['$scope_start'|_], Before), !,
+    \+ shares_var(C, F0),
+    \+ ( member(K, KeptHere), plain_conjunct(K), \+ shares_var(K, F0) ).
+
+shares_var(A, B) :-
+    term_variables(A, As), term_variables(B, Bs),
+    member(X, As), member(Y, Bs), X == Y, !.
 
 ends_with_place(ctx(Dicts, _, _), C) :-
     functor(C, F, N), lookup_td(Dicts, F, N, TD),

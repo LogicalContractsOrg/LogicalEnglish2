@@ -63,6 +63,13 @@ les modèles sont:
     le type aide est *un code*; élément de scénario.
     la zone est *un code*; élément de scénario.
     la condition âgées ou handicap adultes hébergées onéreux particuliers est remplie; élément de scénario.
+    le montant minimal aide d823 16 pour *une date* et *un code* est *un montant* selon la table montant_minimal_aide_d823_16.
+
+la table montant_minimal_aide_d823_16 est, avec première correspondance, avec pour source "Article 12 | LEGIARTI000039160749":
+    date courante | type aide                     | montant minimal aide d823 16
+    >= 2019-10-01 | "AidePersonnaliséeLogement"   | 0
+    >= 2019-10-01 | "AllocationLogementFamiliale" | 10
+    >= 2019-10-01 | "AllocationLogementSociale"   | 10
 
 la base de connaissances cat_apl_locatif comprend:
 
@@ -1740,22 +1747,10 @@ le montant forfaitaire d823 16 est un montant M si
     et M = 5.
 
 règle montant_minimal_aide_d823_16 avec pour source "Article 12 | LEGIARTI000039160749":
-le montant minimal aide d823 16 est un montant M si
-    la date courante est une date D
-    et D >= 2019-10-01
+le montant minimal aide d823 16 est un montant si
+    la date courante est une date
     et le type aide est un code
-    et le code est égal à "AidePersonnaliséeLogement"
-    et M = 0
-    sinon la date courante est une date D
-    et D >= 2019-10-01
-    et le type aide est un deuxième code
-    et le deuxième code est égal à "AllocationLogementFamiliale"
-    et M = 10
-    sinon la date courante est une date D
-    et D >= 2019-10-01
-    et le type aide est un troisième code
-    et le troisième code est égal à "AllocationLogementSociale"
-    et M = 10.
+        et le montant minimal aide d823 16 pour la date et le code est le montant selon la table montant_minimal_aide_d823_16.
 
 règle multiplicateur_majoration_charges_d823_16 avec pour source "Article 9 | LEGIARTI000052233864; Article 9 | LEGIARTI000048109307 [archive]; Article 9 | LEGIARTI000046206211 [archive]; Article 9 | LEGIARTI000044137426 [archive]; Article 9 | LEGIARTI000042378444 [archive]; Article 9 | LEGIARTI000050286639 [archive]":
 le multiplicateur majoration charges d823 16 est un nombre si

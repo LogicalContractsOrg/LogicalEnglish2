@@ -267,6 +267,41 @@ les modèles sont:
     la condition 1 de la condition condition logement prêt est remplie.
     la condition 2 de la condition éligibilité commune condition logement mode occupation est remplie.
     la condition 3 de la condition 2 de la condition éligibilité commune condition logement mode occupation est remplie.
+    l'éligibilité commune plafond individuel l815 9 sécu pour *une date* est *un montant* selon la table éligibilité_commune_plafond_individuel_l815_9_sécu.
+    l'éligibilité commune prestations familiales smic brut horaire pour *une date* et *un code* est *un montant* selon la table éligibilité_commune_prestations_familiales_smic_brut_horaire.
+
+la table éligibilité_commune_plafond_individuel_l815_9_sécu est, avec première correspondance, avec pour source "Article D815-1 | LEGIARTI000036760292; Circulaire de la CNAV 2023-3 du 09/01/2022",
+        confer "Revalorisation à compter du 1er janvier 2023\"; Circulaire de la CNAV 2022-3 du 11/01/2022 \"Revalorisation à compter du 1er janvier 2022\"; Circulaire de la CNAV 2021-1 du 11/01/2021 \"Revalorisation à compter du 1er janvier 2021":
+    éligibilité commune date courante | éligibilité commune plafond individuel l815 9 sécu
+    >= 2018-04-01 et < 2019-01-01     | 9998,4
+    >= 2019-01-01 et < 2020-01-01     | 10418,4
+    >= 2020-01-01 et < 2021-01-01     | 10838,4
+    >= 2023-01-01                     | 11533,02
+    >= 2022-01-01 et < 2023-01-01     | 11001,44
+    >= 2021-01-01 et < 2022-01-01     | 10881,75
+
+la table éligibilité_commune_prestations_familiales_smic_brut_horaire est, avec première correspondance, avec pour source "Article 1 | JORFARTI000037833214; Article 1 | LEGIARTI000039640195; Article 1 | JORFARTI000042677367; Article 1  | JORFARTI000044546655; Article 2 | JORFARTI000045602327; Article 2 | JORFARTI000046113526; Article 1 | JORFARTI000046780051; Article 2 | JORFARTI000047495827; Article 1 | JORFARTI000048604684; Article 1 | JORFARTI000050392696":
+    éligibilité commune prestations familiales smic date courante | éligibilité commune prestations familiales smic résidence                                                                               | éligibilité commune prestations familiales smic brut horaire
+    >= 2019-01-01 et <= 2019-12-31                                | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 10,03
+    >= 2019-01-01 et <= 2019-12-31                                | "Mayotte"                                                                                                                               | 7,57
+    >= 2020-01-01 et <= 2020-12-31                                | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 10,15
+    >= 2020-01-01 et <= 2020-12-31                                | "Mayotte"                                                                                                                               | 7,66
+    >= 2021-01-01 et <= 2021-12-31                                | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 10,25
+    >= 2021-01-01 et <= 2021-12-31                                | "Mayotte"                                                                                                                               | 7,74
+    >= 2022-01-01 et <= 2022-04-30                                | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 10,57
+    >= 2022-01-01 et <= 2022-04-30                                | "Mayotte"                                                                                                                               | 7,98
+    >= 2022-05-01 et <= 2022-07-31                                | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 10,85
+    >= 2022-05-01 et <= 2022-07-31                                | "Mayotte"                                                                                                                               | 8,19
+    >= 2022-08-01 et <= 2022-12-31                                | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 11,07
+    >= 2022-08-01 et <= 2022-12-31                                | "Mayotte"                                                                                                                               | 8,35
+    >= 2023-01-01 et < 2023-05-01                                 | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 11,27
+    >= 2023-01-01 et < 2023-05-01                                 | "Mayotte"                                                                                                                               | 8,51
+    >= 2023-05-01 et < 2024-01-01                                 | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 11,52
+    >= 2023-05-01 et < 2024-01-01                                 | "Mayotte"                                                                                                                               | 8,7
+    >= 2024-01-01 et < 2024-11-01                                 | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 11,65
+    >= 2024-01-01 et < 2024-11-01                                 | "Mayotte"                                                                                                                               | 8,8
+    >= 2024-11-01                                                 | "Métropole" ou "Guadeloupe" ou "Guyane" ou "Martinique" ou "LaRéunion" ou "SaintBarthélemy" ou "SaintMartin" ou "SaintPierreEtMiquelon" | 11,88
+    >= 2024-01-01                                                 | "Mayotte"                                                                                                                               | 8,98
 
 la base de connaissances cat_eligibilite_apl comprend:
 
@@ -1192,24 +1227,8 @@ l'éligibilité commune ouverture droits retraite âge ouverture droit est un no
 
 règle éligibilité_commune_plafond_individuel_l815_9_sécu avec pour source "Article D815-1 | LEGIARTI000036760292; Circulaire de la CNAV 2023-3 du 09/01/2022",
         confer "Revalorisation à compter du 1er janvier 2023\"; Circulaire de la CNAV 2022-3 du 11/01/2022 \"Revalorisation à compter du 1er janvier 2022\"; Circulaire de la CNAV 2021-1 du 11/01/2021 \"Revalorisation à compter du 1er janvier 2021":
-l'éligibilité commune plafond individuel l815 9 sécu est un montant M si
-    l'éligibilité commune date courante >= 2018-04-01
-    et l'éligibilité commune date courante < 2019-01-01
-    et M = 9998,4
-    sinon l'éligibilité commune date courante >= 2019-01-01
-    et l'éligibilité commune date courante < 2020-01-01
-    et M = 10418,4
-    sinon l'éligibilité commune date courante >= 2020-01-01
-    et l'éligibilité commune date courante < 2021-01-01
-    et M = 10838,4
-    sinon l'éligibilité commune date courante >= 2023-01-01
-    et M = 11533,02
-    sinon l'éligibilité commune date courante >= 2022-01-01
-    et l'éligibilité commune date courante < 2023-01-01
-    et M = 11001,44
-    sinon l'éligibilité commune date courante >= 2021-01-01
-    et l'éligibilité commune date courante < 2022-01-01
-    et M = 10881,75.
+l'éligibilité commune plafond individuel l815 9 sécu est un montant si
+    l'éligibilité commune plafond individuel l815 9 sécu pour l'éligibilité commune date courante est le montant selon la table éligibilité_commune_plafond_individuel_l815_9_sécu.
 
 règle éligibilité_commune_prestations_familiales_conditions_hors_âge avec pour source "Article L512-3 | LEGIARTI000041979743":
 un enfant prestations familiales remplit la condition éligibilité commune prestations familiales conditions hors âge si
@@ -1259,105 +1278,8 @@ règle éligibilité_commune_prestations_familiales_résidence avec pour source 
 l'éligibilité commune prestations familiales résidence est l'éligibilité commune ménage résidence.
 
 règle éligibilité_commune_prestations_familiales_smic_brut_horaire avec pour source "Article 1 | JORFARTI000037833214; Article 1 | LEGIARTI000039640195; Article 1 | JORFARTI000042677367; Article 1  | JORFARTI000044546655; Article 2 | JORFARTI000045602327; Article 2 | JORFARTI000046113526; Article 1 | JORFARTI000046780051; Article 2 | JORFARTI000047495827; Article 1 | JORFARTI000048604684; Article 1 | JORFARTI000050392696":
-l'éligibilité commune prestations familiales smic brut horaire est un montant M si
-    l'éligibilité commune prestations familiales smic date courante >= 2019-01-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2019-12-31
-    et l'éligibilité commune prestations familiales smic résidence est un code
-    et le code est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 10,03
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2019-01-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2019-12-31
-    et l'éligibilité commune prestations familiales smic résidence est un deuxième code
-    et le deuxième code est égal à "Mayotte"
-    et M = 7,57
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2020-01-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2020-12-31
-    et l'éligibilité commune prestations familiales smic résidence est un troisième code
-    et le troisième code est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 10,15
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2020-01-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2020-12-31
-    et l'éligibilité commune prestations familiales smic résidence est un quatrième code
-    et le quatrième code est égal à "Mayotte"
-    et M = 7,66
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2021-01-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2021-12-31
-    et l'éligibilité commune prestations familiales smic résidence est un cinquième code
-    et le cinquième code est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 10,25
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2021-01-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2021-12-31
-    et l'éligibilité commune prestations familiales smic résidence est un sixième code
-    et le sixième code est égal à "Mayotte"
-    et M = 7,74
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2022-01-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2022-04-30
-    et l'éligibilité commune prestations familiales smic résidence est un code C
-    et C est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 10,57
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2022-01-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2022-04-30
-    et l'éligibilité commune prestations familiales smic résidence est un code N
-    et N est égal à "Mayotte"
-    et M = 7,98
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2022-05-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2022-07-31
-    et l'éligibilité commune prestations familiales smic résidence est un code K
-    et K est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 10,85
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2022-05-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2022-07-31
-    et l'éligibilité commune prestations familiales smic résidence est un code P
-    et P est égal à "Mayotte"
-    et M = 8,19
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2022-08-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2022-12-31
-    et l'éligibilité commune prestations familiales smic résidence est un code Q
-    et Q est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 11,07
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2022-08-01
-    et l'éligibilité commune prestations familiales smic date courante <= 2022-12-31
-    et l'éligibilité commune prestations familiales smic résidence est un code R
-    et R est égal à "Mayotte"
-    et M = 8,35
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2023-01-01
-    et l'éligibilité commune prestations familiales smic date courante < 2023-05-01
-    et l'éligibilité commune prestations familiales smic résidence est un code S
-    et S est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 11,27
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2023-01-01
-    et l'éligibilité commune prestations familiales smic date courante < 2023-05-01
-    et l'éligibilité commune prestations familiales smic résidence est un code T
-    et T est égal à "Mayotte"
-    et M = 8,51
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2023-05-01
-    et l'éligibilité commune prestations familiales smic date courante < 2024-01-01
-    et l'éligibilité commune prestations familiales smic résidence est un code U
-    et U est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 11,52
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2023-05-01
-    et l'éligibilité commune prestations familiales smic date courante < 2024-01-01
-    et l'éligibilité commune prestations familiales smic résidence est un code V
-    et V est égal à "Mayotte"
-    et M = 8,7
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2024-01-01
-    et l'éligibilité commune prestations familiales smic date courante < 2024-11-01
-    et l'éligibilité commune prestations familiales smic résidence est un code W
-    et W est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 11,65
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2024-01-01
-    et l'éligibilité commune prestations familiales smic date courante < 2024-11-01
-    et l'éligibilité commune prestations familiales smic résidence est un code X
-    et X est égal à "Mayotte"
-    et M = 8,8
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2024-11-01
-    et l'éligibilité commune prestations familiales smic résidence est un code Y
-    et Y est dans ["Métropole", "Guadeloupe", "Guyane", "Martinique", "LaRéunion", "SaintBarthélemy", "SaintMartin", "SaintPierreEtMiquelon"]
-    et M = 11,88
-    sinon l'éligibilité commune prestations familiales smic date courante >= 2024-01-01
-    et l'éligibilité commune prestations familiales smic résidence est un code Z
-    et Z est égal à "Mayotte"
-    et M = 8,98.
+l'éligibilité commune prestations familiales smic brut horaire est un montant si
+    l'éligibilité commune prestations familiales smic brut horaire pour l'éligibilité commune prestations familiales smic date courante et l'éligibilité commune prestations familiales smic résidence est le montant selon la table éligibilité_commune_prestations_familiales_smic_brut_horaire.
 
 règle éligibilité_commune_prestations_familiales_smic_date_courante avec pour source "Prologue : prestations familiales":
 l'éligibilité commune prestations familiales smic date courante est l'éligibilité commune prestations familiales date courante.

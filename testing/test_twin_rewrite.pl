@@ -296,6 +296,42 @@ test(cases_in_a_second_file) :-
     assertion(sub_string(Cases, _, _, _, "includes these resources")),
     delete_directory_and_contents(Dir).
 
+%   cases_files(MaxBytes): a program longer than MaxBytes has its scenarios
+%   in several files of the cases, the queries in the first; a shorter one
+%   is one file. Files of an earlier, larger build are removed.
+test(cases_in_several_files) :-
+    tmp_file(cases, Dir), make_directory(Dir),
+    numlist(1, 12, Ns),
+    findall(test(Id, none, none, [res(P)], [expects(q, [elig(P)])]),
+            ( member(N, Ns), format(atom(Id), 'case~w', [N]), format(atom(P), 'person~w', [N]) ), Tests),
+    M = migration([program(t), source('the test')],
+                  program([kb(t), target(prolog)],
+                          [ template(res, "*a person* is resident"),
+                            template(elig, "*a person* is eligible"),
+                            rule(elig(X), res(X), []),
+                            query(q, elig(_)) ]),
+                  [], Tests),
+    atom_concat(Dir, '/t_cases_9.le', Stale),
+    setup_call_cleanup(open(Stale, write, S), write(S, "stale"), close(S)),
+    le_migration:write_migration(M, Dir, t, [cases_files(600)], report(F, _, _, Fidelity)),
+    assertion(Fidelity = fidelity(12, 0, 0, _)),
+    assertion(\+ exists_file(Stale)),
+    read_file_to_string(F, Main, []),
+    assertion(\+ sub_string(Main, _, _, _, "scenario ")),
+    assertion(sub_string(Main, _, _, _, "t_cases_2")),
+    atom_concat(Dir, '/t_cases_1.le', C1), read_file_to_string(C1, T1, []),
+    assertion(sub_string(T1, _, _, _, "query q")),
+    atom_concat(Dir, '/t_cases_2.le', C2), read_file_to_string(C2, T2, []),
+    assertion(\+ sub_string(T2, _, _, _, "query q")),
+    assertion(sub_string(T2, _, _, _, "scenario ")),
+    %  a short program: one file
+    tmp_file(cases, Dir2), make_directory(Dir2),
+    le_migration:write_migration(M, Dir2, t, [cases_files(1000000)], report(F2, _, _, _)),
+    read_file_to_string(F2, Main2, []),
+    assertion(sub_string(Main2, _, _, _, "scenario case1")),
+    delete_directory_and_contents(Dir),
+    delete_directory_and_contents(Dir2).
+
 :- end_tests(cases_file).
 
 :- begin_tests(functions_auto).

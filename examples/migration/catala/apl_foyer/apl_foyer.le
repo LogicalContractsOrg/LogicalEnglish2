@@ -282,7 +282,8 @@ le coefficient prise en charge d832 25 formule est un nombre N si
     sinon les ressources ménage arrondies - round(le coefficient r d832 25 * le n nombre parts d832 25 * 100) / 100 < 0
         et une chose C = 0
         sinon une chose C = les ressources ménage arrondies - round(le coefficient r d832 25 * le n nombre parts d832 25 * 100) / 100
-    et N = 0,95 - C / (round(le coefficient multiplicateur d832 25 * le n nombre parts d832 25 * 100) / 100).
+    et le coefficient multiplicateur d832 25 est un montant M
+    et N = 0,95 - C / (round(M * le n nombre parts d832 25 * 100) / 100).
 
 règle coefficient_r_d832_25 avec pour source "Article 30 | LEGIARTI000039160785":
 le coefficient r d832 25 est un montant M si

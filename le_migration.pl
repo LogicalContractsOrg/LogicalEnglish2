@@ -133,13 +133,42 @@ migration_text(Migration0, Text, Issues) :-
     le_write(program(Header, Items), Text, Issues).
 
 write_texts(Migration, Dir, Base, LEFile, Options, Issues) :-
+    remove_case_files(Dir, Base),
     (   option(cases_file(true), Options)
-    ->  migration_texts_split(Migration, Base, Text, CasesText, Issues),
-        atomic_list_concat([Dir, '/', Base, '_cases.le'], CasesFile),
-        write_text(CasesFile, CasesText)
-    ;   migration_text(Migration, Text, Issues)
-    ),
-    write_text(LEFile, Text).
+    ->  write_split(Migration, Dir, Base, LEFile, 1, Issues)
+    ;   option(cases_files(Max), Options), integer(Max), Max > 0
+    ->  migration_text(Migration, Text, Issues0),
+        string_length(Text, Len),
+        (   Len =< Max
+        ->  write_text(LEFile, Text), Issues = Issues0
+        ;   K is max(2, ceiling(Len / Max)),
+            print_message(informational, format("~w: ~w characters, the scenarios in ~w files of the cases", [Base, Len, K])),
+            write_split(Migration, Dir, Base, LEFile, K, Issues)
+        )
+    ;   migration_text(Migration, Text, Issues),
+        write_text(LEFile, Text)
+    ).
+
+%   The program in LEFile, its scenarios and queries in K files of the
+%   cases (one: <Base>_cases.le; more: <Base>_cases_1.le, ...).
+write_split(Migration, Dir, Base, LEFile, K, Issues) :-
+    migration_texts_split(Migration, Base, K, Text, CaseTexts, Issues),
+    write_text(LEFile, Text),
+    forall(member(CB-CT, CaseTexts),
+           ( atomic_list_concat([Dir, '/', CB, '.le'], CF), write_text(CF, CT) )).
+
+%   The files of the cases an earlier build wrote: a build with fewer
+%   files must not leave the others behind (the program would not include
+%   them, but a reader would find them).
+remove_case_files(Dir, Base) :-
+    atomic_list_concat([Base, '_cases'], Prefix),
+    (   exists_directory(Dir)
+    ->  forall(( directory_files(Dir, Fs), member(F, Fs),
+                 file_name_extension(Stem, le, F), atom_concat(Prefix, Rest, Stem),
+                 ( Rest == '' ; atom_concat('_', N, Rest), atom_number(N, I), integer(I) ) ),
+               ( atomic_list_concat([Dir, '/', F], P), delete_file(P) ))
+    ;   true
+    ).
 
 %   functions(auto) in the program's header (le_writer:auto_functions/3):
 %   when the short form passes fewer source tests than the long one, the
@@ -157,7 +186,13 @@ auto_functions_guard(Migration, Dir, Base, LEFile, Options, Tests, Fidelity0, Fi
         (   fidelity_passed(Fidelity1, P1), P1 > P0
         ->  copy_file(LongFile, LEFile), Fidelity = Fidelity1,
             print_message(informational, format("~w: the long form passes ~w source tests, the short ~w: the long form is kept", [Base, P1, P0]))
-        ;   Fidelity = Fidelity0
+        ;   Fidelity = Fidelity0,
+            %  the long form wrote its own files of the cases, under the
+            %  same names: the short form's are written again
+            (   ( option(cases_file(true), Options) ; option(cases_files(_), Options) )
+            ->  write_texts(Migration, Dir, Base, LEFile, Options, _)
+            ;   true
+            )
         ),
         delete_file(LongFile)
     ;   Fidelity = Fidelity0
@@ -166,33 +201,71 @@ auto_functions_guard(Migration, Dir, Base, LEFile, Options, Tests, Fidelity0, Fi
 fidelity_passed(fidelity(P, _, _, _), P).
 fidelity_total(fidelity(P, F, E, _), T) :- T is P + F + E.
 
-%!  migration_texts_split(+Migration, +Base, -Text, -CasesText, -Issues) is det.
+%!  migration_texts_split(+Migration, +Base, +K, -Text, -CaseTexts, -Issues) is det.
 %
-%   The program without its scenarios and queries, and the file that has
-%   them (write_migration/5, cases_file(true)).
-migration_texts_split(Migration, Base, Text, CasesText, Issues) :-
+%   The program without its scenarios and queries, and the K files that
+%   have them, as CaseBase-Text pairs (write_migration/5: cases_file(true)
+%   is one file, <Base>_cases; cases_files(MaxBytes) more, <Base>_cases_1,
+%   ..., the queries in the first). Each file of the cases includes the
+%   program; the program includes the scenarios of each.
+migration_texts_split(Migration0, Base, K, Text, CaseTexts, Issues) :-
+    migration_pending(Migration0, Migration),
     Migration = migration(_Meta, program(Header0, Items0), _Ledger, Tests),
     source_tests_scenarios(Tests, Scenarios),
     append(Items0, Scenarios, Items),
     partition(case_item, Items, Cases, Rules),
-    atom_concat(Base, '_cases', CasesBase),
+    partition(query_item, Cases, Queries, Scens),
+    atom_concat(Base, '_cases', CasesBase0),
+    (   K =< 1
+    ->  Chunks = [Cases], Bases = [CasesBase0]
+    ;   chunks(Scens, K, Chunks0),
+        Chunks0 = [C1|Cs], append(Queries, C1, Q1), Chunks = [Q1|Cs],
+        length(Chunks, NC),
+        findall(B, ( between(1, NC, N), format(atom(B), '~w_~w', [CasesBase0, N]) ), Bases)
+    ),
     (   Cases == []
     ->  Header1 = Header0
     ;   ( selectchk(scenarios(S0), Header0, H0) -> true ; S0 = [], H0 = Header0 ),
-        append(S0, [CasesBase], S1),
+        append(S0, Bases, S1),
         append(H0, [scenarios(S1)], Header1)
     ),
     with_disclaimer(Header1, Header),
     le_write(program(Header, Rules), Text, Issues1),
-    %  the cases file: the program's words (not written again) and its cases
+    %  each file of the cases: the program's words (not written again) and its cases
     include(declaration_item, Items, Decls0),
     maplist(as_included, Decls0, Decls),
     findall(H, ( member(H, Header0), cases_header_item(H) ), CH0),
-    ( memberchk(kb(K), Header0) -> atom_concat(K, '_cases', CK) ; CK = CasesBase ),
+    foldl(case_text(Header0, CH0, Base, Decls), Bases, Chunks, CaseTexts, Issues1, Issues).
+
+case_text(Header0, CH0, Base, Decls, CB, Chunk, CB-CT, Is0, Is) :-
+    (   memberchk(kb(KB), Header0)
+    ->  atom_concat(Base, Suffix, CB), atom_concat(KB, Suffix, CK)
+    ;   CK = CB
+    ),
     append([[kb(CK)], CH0, [includes([Base]), library_functions(false)]], CHeader),
-    append(Decls, Cases, CasesItems),
-    le_write(program(CHeader, CasesItems), CasesText, Issues2),
-    append(Issues1, Issues2, Issues).
+    append(Decls, Chunk, CasesItems),
+    le_write(program(CHeader, CasesItems), CT, Is1),
+    append(Is0, Is1, Is).
+
+query_item(query(_, _)).
+
+%   Items in K groups of about the same size (the size of each item's term),
+%   in their order.
+chunks(Items, K, Chunks) :-
+    maplist([I, W-I]>>( term_size(I, W0) -> W = W0 ; W = 1 ), Items, WIs),
+    foldl([W-_, S0, S]>>(S is S0 + W), WIs, 0, Total),
+    Target is Total / K,
+    chunk_(WIs, Target, 0, [], Chunks0),
+    exclude(==([]), Chunks0, Chunks).
+
+chunk_([], _, _, Acc, [Chunk]) :- reverse(Acc, Chunk).
+chunk_([W-I|WIs], Target, S0, Acc, Chunks) :-
+    S is S0 + W,
+    (   Acc \== [], S > Target
+    ->  reverse(Acc, Chunk), Chunks = [Chunk|Chunks1],
+        chunk_(WIs, Target, W, [I], Chunks1)
+    ;   chunk_(WIs, Target, S, [I|Acc], Chunks)
+    ).
 
 case_item(scenario(_, _, _)).
 case_item(scenario(_, _)).
@@ -613,13 +686,36 @@ migration_fidelity(File, Tests, fidelity(P, F, E, Rows)) :-
 %   own: the caller holds the whole migration (its rules, ledger and tests)
 %   on its stacks, and the twin of a tax code (85,000 lines) ran out of
 %   stack while it was being read for its tests, which then counted none.
+%   Its load may take as long as its size needs: 300 seconds, or 100 per
+%   megabyte of the program and its files of the cases (write_migration/5's
+%   cases_files: RSA's 15 MB of scenarios take some 15 minutes to read).
 tests_of_file(File, Results) :-
-    thread_create(( le_kbs:runTestsFor(File, test_file(_, Rs)) -> thread_exit(results(Rs)) ; thread_exit(none) ),
+    load_seconds_for(File, Secs),
+    thread_create(( set_load_seconds(Secs),
+                    ( le_kbs:runTestsFor(File, test_file(_, Rs)) -> thread_exit(results(Rs)) ; thread_exit(none) ) ),
                   Id, []),
     thread_join(Id, Status),
     (   Status = exited(results(Results)) -> true
     ;   Status = exception(Ex) -> throw(Ex)
     ;   Results = []
+    ).
+
+load_seconds_for(File, Secs) :-
+    file_directory_name(File, Dir), file_base_name(File, B),
+    atomic_list_concat([Base|_], '.', B),          % (the long form's rsa.le.long too)
+    atom_concat(Base, '_cases', Prefix),
+    findall(Sz, ( ( F = File
+                  ; directory_files(Dir, Fs), member(F0, Fs), atom_concat(Prefix, _, F0),
+                    file_name_extension(_, le, F0), atomic_list_concat([Dir, '/', F0], F) ),
+                  exists_file(F), size_file(F, Sz) ), Szs),
+    sum_list(Szs, Bytes),
+    ( current_prolog_flag(le_test_load_seconds, S0), number(S0) -> true ; S0 = 300 ),
+    Secs is max(S0, ceiling(Bytes / 1000000 * 100)).
+
+set_load_seconds(Secs) :-
+    (   current_prolog_flag(le_test_load_seconds, _)
+    ->  set_prolog_flag(le_test_load_seconds, Secs)
+    ;   create_prolog_flag(le_test_load_seconds, Secs, [type(integer)])
     ).
 
 result_of_tests(Names, R) :-
@@ -659,6 +755,12 @@ write_migration(Migration0, Dir, Base, Report) :-
 %   that file (`includes these scenarios:`, language.md §14.3). A reader who
 %   opens the twin sees its rules; the tests still run with the program
 %   (MigrationsRenewalPlan §8, step 2.3). Not the default.
+%   With cases_files(MaxBytes), a program whose text is longer than
+%   MaxBytes characters is written so, its scenarios in as many files of
+%   the cases as make each about MaxBytes (<Base>_cases_1.le, ...): no file
+%   is too large to parse (the RSA twin of OpenFisca-France, 15 MB, overflowed
+%   the tokenizer as one file). A shorter program is one file, as without
+%   the option.
 write_migration(Migration0, Dir, Base, Options, report(LEFile, Issues, Counts, Fidelity)) :-
     migration_pending(Migration0, Migration),
     make_directory_path(Dir),

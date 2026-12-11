@@ -87,6 +87,13 @@ les modèles sont:
     la condition logement est chambre est remplie; élément de scénario.
     la condition logement meublé d842 2 est remplie; élément de scénario.
     la condition âgées ou handicap adultes hébergées onéreux particuliers est remplie; élément de scénario.
+    le calcul apl locatif montant minimal aide d823 16 pour *une date* et *un code* est *un montant* selon la table calcul_apl_locatif_montant_minimal_aide_d823_16.
+
+la table calcul_apl_locatif_montant_minimal_aide_d823_16 est, avec première correspondance, avec pour source "Article 12 | LEGIARTI000039160749":
+    calcul apl locatif date courante | calcul apl locatif type aide  | calcul apl locatif montant minimal aide d823 16
+    >= 2019-10-01                    | "AidePersonnaliséeLogement"   | 0
+    >= 2019-10-01                    | "AllocationLogementFamiliale" | 10
+    >= 2019-10-01                    | "AllocationLogementSociale"   | 10
 
 la base de connaissances cat_al_locatif comprend:
 
@@ -1516,21 +1523,8 @@ le calcul apl locatif montant forfaitaire d823 16 est un montant M si
     et M = 5.
 
 règle calcul_apl_locatif_montant_minimal_aide_d823_16 avec pour source "Article 12 | LEGIARTI000039160749":
-le calcul apl locatif montant minimal aide d823 16 est un montant M si
-    le calcul apl locatif date courante >= 2019-10-01
-    et le calcul apl locatif type aide est un code
-    et le code est égal à "AidePersonnaliséeLogement"
-    et M = 0
-    sinon le calcul apl locatif date courante est le calcul apl locatif date courante
-    et le calcul apl locatif date courante >= 2019-10-01
-    et le calcul apl locatif type aide est un deuxième code
-    et le deuxième code est égal à "AllocationLogementFamiliale"
-    et M = 10
-    sinon le calcul apl locatif date courante est le calcul apl locatif date courante
-    et le calcul apl locatif date courante >= 2019-10-01
-    et le calcul apl locatif type aide est un troisième code
-    et le troisième code est égal à "AllocationLogementSociale"
-    et M = 10.
+le calcul apl locatif montant minimal aide d823 16 est un montant si
+    le calcul apl locatif montant minimal aide d823 16 pour le calcul apl locatif date courante et le calcul apl locatif type aide est le montant selon la table calcul_apl_locatif_montant_minimal_aide_d823_16.
 
 règle calcul_apl_locatif_multiplicateur_majoration_charges_d823_16 avec pour source "Article 9 | LEGIARTI000052233864; Article 9 | LEGIARTI000048109307 [archive]; Article 9 | LEGIARTI000046206211 [archive]; Article 9 | LEGIARTI000044137426 [archive]; Article 9 | LEGIARTI000042378444 [archive]; Article 9 | LEGIARTI000050286639 [archive]":
 le calcul apl locatif multiplicateur majoration charges d823 16 est un nombre si

@@ -220,6 +220,7 @@ the French twins, which use the keywords of Français Logique (`si`, `et`,
 | a variable of type `boolean` | a sentence that holds or not: `the case is property` | |
 | `definition x under condition c consequence equals e` | one part of x's rule: the conditions c, then `N = e` | |
 | several definitions of one variable, `label` and `exception` | one rule, its parts joined by `otherwise` | See [Exceptions](#exceptions) |
+| several definitions of one variable whose conditions compare the same inputs with constants (a value by date and by residence) | a decision table of first match (`la table brut_horaire est, avec première correspondance`) and one rule that looks the value up in it | `smic`: 399 lines became 207. The way back to Catala reads the table as the definitions again |
 | `if … then … else`, `match … with pattern` | `otherwise` | |
 | an enumeration without content | a text: `the discount type is "Property"`; `x = A or x = B` becomes `… is in ["A", "B"]` | |
 | a structure, an enumeration whose cases carry a value | one fact per leaf, named after the fields and cases that lead to it | See [Structures and enumerations](#structures-and-enumerations) |

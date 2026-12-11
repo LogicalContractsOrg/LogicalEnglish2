@@ -114,7 +114,15 @@ with_allow_commas(Val, DCGGoal, StateIn, StateOut) :-
 %   Tokenizes and parses a Logical English file.
 parse_le_file(FilePath, Doc, M) :-
     read_file_to_string(FilePath, Text, []),
-    parse_le_text(Text, Doc, M).
+    %  the document's own file, which its includes must not read again: a
+    %  file of its scenarios that includes it (le_migration's cases_files)
+    %  read the whole program a second time (le_kbs:fetch_resources/3)
+    absolute_file_name(FilePath, Abs),
+    (   nb_current(le_top_document, Saved) -> true ; Saved = none ),
+    setup_call_cleanup(
+        nb_setval(le_top_document, Abs),
+        parse_le_text(Text, Doc, M),
+        nb_setval(le_top_document, Saved)).
 
 parse_le_text(Text, Doc, M) :-
     tokenize_for_language(Text, Tokens),
@@ -2730,6 +2738,15 @@ check_function_application(Parts, Templates, Value, VMIn, VMOut, AllowVars, Dept
     %  Cheapest test first: this runs for every value of every sentence, and a
     %  program that declares no function must pay almost nothing for it.
     once(( member(D0, Templates), function_dict(D0) )),
+    %  Then the words: an application begins (articles aside) with the first
+    %  word of its function's phrase. Most values of a sentence begin with no
+    %  function's word, and matching them against every template first cost
+    %  a third of the load of a twin whose scenarios are 200,000 facts
+    %  (OpenFisca's RSA, which declares functions)
+    function_lead_words(Templates, Leads),
+    (   Leads == any -> true
+    ;   parts_lead_word(Parts, W), memberchk(W, Leads)
+    ),
     %  Not a complete instance of anything: `the price … is 30` is a literal,
     %  not the value of a function.
     \+ match_template(Parts, Templates, VMIn, _, _, AllowVars, Depth),
@@ -2754,6 +2771,37 @@ check_function_application(Parts, Templates, Value, VMIn, VMOut, AllowVars, Dept
     ;   Value = ValueVar,
         inner_goals_first(VMIn, VM1, Inner, VM2),
         append(Inner, [function_app(Goal)-ValueVar, extra_goal(Goal) | VM2], VMOut)
+    ).
+
+%   The first words of the declared functions' phrases (articles aside),
+%   once per template list; `any` when a phrase begins with a place.
+function_lead_words(Templates, Leads) :-
+    (   catch(b_getval(le_function_leads, leads(Cached, L0)), _, fail),
+        Cached == Templates
+    ->  Leads = L0
+    ;   findall(L, ( member(D, Templates), function_dict(D),
+                     copy_term(D, dict(_, _, WV, _, _, _, _, _, _, _)),
+                     function_prefix(WV, Prefix, _),
+                     lead_of_prefix(Prefix, L) ), Ls),
+        (   memberchk(any, Ls) -> Leads = any ; sort(Ls, Leads) ),
+        b_setval(le_function_leads, leads(Templates, Leads))
+    ).
+
+lead_of_prefix([], any).
+lead_of_prefix([T|Ts], L) :-
+    (   var(T) -> L = any
+    ;   atom(T), is_ignorable(T) -> lead_of_prefix(Ts, L)
+    ;   atom(T) -> L = T
+    ;   L = any
+    ).
+
+%   The first word of a value that is not ignorable; fails where the value
+%   begins with something else (a number, a text), which no function's word
+%   matches.
+parts_lead_word([P|Ps], W) :-
+    (   extract_simple_word(P, W0), atom(W0)
+    ->  (   is_ignorable(W0), Ps \== [] -> parts_lead_word(Ps, W) ; W = W0 )
+    ;   fail
     ).
 
 %!  inner_goals_first(+VMIn, +VM1, -Inner, -VM2) is det.
