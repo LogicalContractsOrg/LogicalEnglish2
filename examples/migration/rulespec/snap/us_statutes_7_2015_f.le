@@ -52,74 +52,68 @@ the text of "7 U.S.C. 2015(f)" is at "sources/us/statutes/7/2015/f.yaml".
 rule qualifying_immigration_or_nationality_status_for_snap_participation_1 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is qualifying immigration or nationality status for snap participation if
-    2025-07-04 <= the calculation date
-    and the citizenship or nationality of the person qualifies for snap participation.
+    the citizenship or nationality of the person qualifies for snap participation.
 
 rule qualifying_immigration_or_nationality_status_for_snap_participation_2 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is qualifying immigration or nationality status for snap participation if
-    2025-07-04 <= the calculation date
-    and the person is alien lawfully admitted for permanent residence as immigrant.
+    the person is alien lawfully admitted for permanent residence as immigrant.
 
 rule qualifying_immigration_or_nationality_status_for_snap_participation_3 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is qualifying immigration or nationality status for snap participation if
-    2025-07-04 <= the calculation date
-    and the person has been granted status of cuban and haitian entrant.
+    the person has been granted status of cuban and haitian entrant.
 
 rule qualifying_immigration_or_nationality_status_for_snap_participation_4 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is qualifying immigration or nationality status for snap participation if
-    2025-07-04 <= the calculation date
-    and the person lawfully of the person resides in united states in accordance with compact of free association.
+    the person lawfully of the person resides in united states in accordance with compact of free association.
 
 rule citizenship_or_nationality_qualifies_for_snap_participation_1 with provenance "7 U.S.C. 2015(f)(2)(A)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 the citizenship or nationality of a person qualifies for snap participation if
-    2025-07-04 <= the calculation date
-    and the person is citizen of united states.
+    the person is citizen of united states.
 
 rule citizenship_or_nationality_qualifies_for_snap_participation_2 with provenance "7 U.S.C. 2015(f)(2)(A)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 the citizenship or nationality of a person qualifies for snap participation if
-    2025-07-04 <= the calculation date
-    and the person is national of united states.
+    the person is national of united states.
 
 rule individual_ineligible_for_snap_participation_due_to_residence_or_status_1 with provenance "7 U.S.C. 2015(f)(1)-(2)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is individual ineligible for snap participation due to residence or status if
-    2025-07-04 <= the calculation date
-    and the person is member of household otherwise eligible to participate under this section
+    the person is member of household otherwise eligible to participate under this section
     and it is not the case that the person is resident of united states.
 
 rule individual_ineligible_for_snap_participation_due_to_residence_or_status_2 with provenance "7 U.S.C. 2015(f)(1)-(2)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is individual ineligible for snap participation due to residence or status if
-    2025-07-04 <= the calculation date
-    and the person is member of household otherwise eligible to participate under this section
+    the person is member of household otherwise eligible to participate under this section
     and it is not the case that the person is qualifying immigration or nationality status for snap participation.
 
 rule individual_income_considered_for_household_eligibility_and_allotment with provenance "7 U.S.C. 2015(f)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 the individual income considered for household eligibility and allotment of a person is an amount N if
-    2025-07-04 <= the calculation date
-    and the person is individual ineligible for snap participation due to residence or status
-        and the person is state exercises income pro rata share option
-            and the income pro rata share of the person is a rate R
-            otherwise R = 0
-        and a number M = the individual income of the person - R
-        and the maximum of 0 and M is N
-        otherwise the person is a person
-            and N = 0.
+    the person is individual ineligible for snap participation due to residence or status
+    and the person is state exercises income pro rata share option
+        and the income pro rata share of the person is a rate R
+        otherwise R = 0
+    and a number M = the individual income of the person - R
+    and the maximum of 0 and M is N
+    otherwise the person is a person
+    and N = 0.
 
 rule individual_financial_resources_considered_for_household_eligibility_and_allotment with provenance "7 U.S.C. 2015(f)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 the individual financial resources considered for household eligibility and allotment of a person is an amount N if
-    2025-07-04 <= the calculation date
-    and the person is individual ineligible for snap participation due to residence or status
-        and the maximum of 0 and the individual financial resources of the person is N
-        otherwise the person is a person
-            and N = 0.
+    the person is individual ineligible for snap participation due to residence or status
+    and the maximum of 0 and the individual financial resources of the person is N
+    otherwise the person is a person
+    and N = 0.
+
+% Every rule of the twin applies from 2025-07-04: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date < 2025-07-04.
 
 scenario negative_resources_are_clamped_at_zero is, as stated in "sources/us/statutes/7/2015/f.test.yaml" at case 1:
     person_1 is a person.

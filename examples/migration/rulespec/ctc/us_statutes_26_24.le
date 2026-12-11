@@ -94,66 +94,48 @@ the knowledge base us_statutes_26_24 includes:
 "26 USC 24(h)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24".
 the text of "26 USC 24(h)" is at "sources/us/statutes/26/24/h.yaml".
 
-rule ctc_child_amount_under_subsection_h with provenance "26 USC 24(h)" at "(2)":
-the ctc child amount under subsection h is 2200 if
-    2018-01-01 <= the calculation date.
+the ctc child amount under subsection h is 2200, as stated in "26 USC 24(h)" at "(2)".
 
-rule ctc_joint_phase_out_threshold_under_subsection_h with provenance "26 USC 24(h)" at "(3)":
-the ctc joint phase out threshold under subsection h is 400000 if
-    2018-01-01 <= the calculation date.
+the ctc joint phase out threshold under subsection h is 400000, as stated in "26 USC 24(h)" at "(3)".
 
-rule ctc_other_phase_out_threshold_under_subsection_h with provenance "26 USC 24(h)" at "(3)":
-the ctc other phase out threshold under subsection h is 200000 if
-    2018-01-01 <= the calculation date.
+the ctc other phase out threshold under subsection h is 200000, as stated in "26 USC 24(h)" at "(3)".
 
-rule ctc_other_dependent_amount_under_subsection_h with provenance "26 USC 24(h)" at "(4)(A)":
-the ctc other dependent amount under subsection h is 500 if
-    2018-01-01 <= the calculation date.
+the ctc other dependent amount under subsection h is 500, as stated in "26 USC 24(h)" at "(4)(A)".
 
-rule ctc_refundable_per_child_cap_under_subsection_h with provenance "26 USC 24(h)" at "(5)":
-the ctc refundable per child cap under subsection h is 1400 if
-    2018-01-01 <= the calculation date.
+the ctc refundable per child cap under subsection h is 1400, as stated in "26 USC 24(h)" at "(5)".
 
-rule ctc_refundable_phase_in_threshold_under_subsection_h with provenance "26 USC 24(h)" at "(6)":
-the ctc refundable phase in threshold under subsection h is 2500 if
-    2018-01-01 <= the calculation date.
+the ctc refundable phase in threshold under subsection h is 2500, as stated in "26 USC 24(h)" at "(6)".
 
 rule ctc_child_ssn_requirement_satisfied_under_subsection_h with provenance "26 USC 24(h)" at "(7)":
 a person is ctc child ssn requirement satisfied under subsection h if
-    2018-01-01 <= the calculation date
-    and the person is taxpayer or spouse ssn included on return
+    the person is taxpayer or spouse ssn included on return
     and the person is qualifying child ssn included on return
     and the taxpayer or spouse ssn of the person is valid for subsection h
     and the qualifying child ssn of the person is valid for subsection h.
 
 rule ctc_child_credit_disallowed_by_ssn_requirement_under_subsection_h with provenance "26 USC 24(h)" at "(7)":
 a person is ctc child credit disallowed by ssn requirement under subsection h if
-    2018-01-01 <= the calculation date
-    and the ctc child of the person satisfies subsection c
+    the ctc child of the person satisfies subsection c
     and it is not the case that the person is ctc child ssn requirement satisfied under subsection h.
 
 rule ctc_qualifying_child_under_subsection_h with provenance "26 USC 24(h)" at "(7)":
 a person is ctc qualifying child under subsection h if
-    2018-01-01 <= the calculation date
-    and the ctc child of the person satisfies subsection c
+    the ctc child of the person satisfies subsection c
     and the person is ctc child ssn requirement satisfied under subsection h.
 
 rule ctc_other_dependent_under_subsection_h_1 with provenance "26 USC 24(h)" at "(4)":
 a person is ctc other dependent under subsection h if
-    2018-01-01 <= the calculation date
-    and the ctc person of the person satisfies dependency rules
+    the ctc person of the person satisfies dependency rules
     and it is not the case that the ctc child of the person satisfies subsection c
     and it is not the case that the person is noncitizen exception to other dependent credit under subsection h.
 
 rule ctc_other_dependent_under_subsection_h_2 with provenance "26 USC 24(h)" at "(4)":
 a person is ctc other dependent under subsection h if
-    2018-01-01 <= the calculation date
-    and the person is ctc child credit disallowed by ssn requirement under subsection h.
+    the person is ctc child credit disallowed by ssn requirement under subsection h.
 
 rule ctc_qualifying_children_under_subsection_h with provenance "26 USC 24(h)" at "(2), 24(h)(7)":
 the ctc qualifying children under subsection h of a tax unit is a number N if
-    2018-01-01 <= the calculation date
-    and the tax unit is a tax_unit
+    the tax unit is a tax_unit
     and a number M is the count of each P such that
         a person P is a dependent of the tax unit
     and a number Q is the count of each K such that
@@ -163,8 +145,7 @@ the ctc qualifying children under subsection h of a tax unit is a number N if
 
 rule ctc_other_dependents_under_subsection_h with provenance "26 USC 24(h)" at "(4)":
 the ctc other dependents under subsection h of a tax unit is a number N if
-    2018-01-01 <= the calculation date
-    and the tax unit is a tax_unit
+    the tax unit is a tax_unit
     and a number M is the count of each P such that
         a person P is a dependent of the tax unit
     and a number Q is the count of each K such that
@@ -174,92 +155,65 @@ the ctc other dependents under subsection h of a tax unit is a number N if
 
 rule ctc_phase_out_threshold_under_subsection_h with provenance "26 USC 24(h)" at "(3)":
 the ctc phase out threshold under subsection h of a tax unit is an amount if
-    2018-01-01 <= the calculation date
-    and the filing status of the tax unit is a code C
-        and C = 1
-        and the ctc joint phase out threshold under subsection h is the amount
-        otherwise the tax unit is a tax_unit
-            and the ctc other phase out threshold under subsection h is the amount.
+    the filing status of the tax unit is a code C
+    and C = 1
+    and the ctc joint phase out threshold under subsection h is the amount
+    otherwise the tax unit is a tax_unit
+    and the ctc other phase out threshold under subsection h is the amount.
 
 rule ctc_maximum_before_phase_out_under_subsection_h with provenance "26 USC 24(h)" at "(2), 24(h)(4)":
 the ctc maximum before phase out under subsection h of a tax unit is an amount N if
-    2018-01-01 <= the calculation date
-    and N = the ctc qualifying children under subsection h of the tax unit * the ctc child amount under subsection h + the ctc other dependents under subsection h of the tax unit * the ctc other dependent amount under subsection h.
+    N = the ctc qualifying children under subsection h of the tax unit * the ctc child amount under subsection h + the ctc other dependents under subsection h of the tax unit * the ctc other dependent amount under subsection h.
 
 rule ctc_refundable_maximum_under_subsection_h with provenance "26 USC 24(h)" at "(5)":
 the ctc refundable maximum under subsection h of a tax unit is an amount N if
-    2018-01-01 <= the calculation date
-    and N = the ctc qualifying children under subsection h of the tax unit * the ctc refundable per child cap under subsection h.
+    N = the ctc qualifying children under subsection h of the tax unit * the ctc refundable per child cap under subsection h.
 
 
 % 26 U.S.C. 24 — us:statutes/26/24
 "26 USC 24" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24".
 the text of "26 USC 24" is at "sources/us/statutes/26/24.yaml".
 
-rule ctc_child_amount_base with provenance "26 USC 24" at "(a)":
-the ctc child amount base is 1000 if
-    2018-01-01 <= the calculation date.
+the ctc child amount base is 1000, as stated in "26 USC 24" at "(a)".
 
-rule ctc_phaseout_reduction_per_increment with provenance "26 USC 24" at "(b)(1)":
-the ctc phaseout reduction per increment is 50 if
-    2018-01-01 <= the calculation date.
+the ctc phaseout reduction per increment is 50, as stated in "26 USC 24" at "(b)(1)".
 
-rule ctc_phaseout_increment with provenance "26 USC 24" at "(b)(1)":
-the ctc phaseout increment is 1000 if
-    2018-01-01 <= the calculation date.
+the ctc phaseout increment is 1000, as stated in "26 USC 24" at "(b)(1)".
 
-rule ctc_joint_threshold_base with provenance "26 USC 24" at "(b)(2)(A)":
-the ctc joint threshold base is 110000 if
-    2018-01-01 <= the calculation date.
+the ctc joint threshold base is 110000, as stated in "26 USC 24" at "(b)(2)(A)".
 
-rule ctc_unmarried_threshold_base with provenance "26 USC 24" at "(b)(2)(B)":
-the ctc unmarried threshold base is 75000 if
-    2018-01-01 <= the calculation date.
+the ctc unmarried threshold base is 75000, as stated in "26 USC 24" at "(b)(2)(B)".
 
-rule ctc_separate_threshold_base with provenance "26 USC 24" at "(b)(2)(C)":
-the ctc separate threshold base is 55000 if
-    2018-01-01 <= the calculation date.
+the ctc separate threshold base is 55000, as stated in "26 USC 24" at "(b)(2)(C)".
 
-rule ctc_child_age_ceiling_exclusive with provenance "26 USC 24" at "(c)(1)":
-the ctc child age ceiling exclusive is 17 if
-    2018-01-01 <= the calculation date.
+the ctc child age ceiling exclusive is 17, as stated in "26 USC 24" at "(c)(1)".
 
-rule ctc_full_taxable_year_months with provenance "26 USC 24" at "(f)":
-the ctc full taxable year months is 12 if
-    2018-01-01 <= the calculation date.
+the ctc full taxable year months is 12, as stated in "26 USC 24" at "(f)".
 
-rule ctc_fraud_disallowance_years with provenance "26 USC 24" at "(g)(1)(B)(i)":
-the ctc fraud disallowance years is 10 if
-    2018-01-01 <= the calculation date.
+the ctc fraud disallowance years is 10, as stated in "26 USC 24" at "(g)(1)(B)(i)".
 
-rule ctc_reckless_disallowance_years with provenance "26 USC 24" at "(g)(1)(B)(ii)":
-the ctc reckless disallowance years is 2 if
-    2018-01-01 <= the calculation date.
+the ctc reckless disallowance years is 2, as stated in "26 USC 24" at "(g)(1)(B)(ii)".
 
 rule ctc_modified_adjusted_gross_income with provenance "26 USC 24" at "(b)(1)":
 the ctc modified adjusted gross income of a tax unit is an amount N if
-    2018-01-01 <= the calculation date
-    and N = the adjusted gross income of the tax unit + the ctc foreign earned income exclusion adjustment of the tax unit + the ctc possession income exclusion adjustment of the tax unit + the ctc puerto rico income exclusion adjustment of the tax unit.
+    N = the adjusted gross income of the tax unit + the ctc foreign earned income exclusion adjustment of the tax unit + the ctc possession income exclusion adjustment of the tax unit + the ctc puerto rico income exclusion adjustment of the tax unit.
 
 rule ctc_qualifying_child with provenance "26 USC 24" at "(c)":
 a person is ctc qualifying child if
-    2018-01-01 <= the calculation date
-    and the ctc child of the person satisfies dependency rules
+    the ctc child of the person satisfies dependency rules
     and the age of the person < the ctc child age ceiling exclusive
     and the person is ctc child deduction allowed
     and it is not the case that the certain noncitizen exception of the person applies.
 
 rule ctc_child_identification_requirement_satisfied with provenance "26 USC 24" at "(e)(1)":
 a person is ctc child identification requirement satisfied if
-    2018-01-01 <= the calculation date
-    and the person is qualifying child name included on return
+    the person is qualifying child name included on return
     and the person is qualifying child tin included on return
     and the person is qualifying child tin issued on or before return due date.
 
 rule ctc_qualifying_children_count with provenance "26 USC 24" at "(a), (c), (e)(1)":
 the ctc qualifying children count of a tax unit is a number N if
-    2018-01-01 <= the calculation date
-    and the tax unit is a tax_unit
+    the tax unit is a tax_unit
     and a number M is the count of each P such that
         a person P is a ctc qualifying child of the tax unit
     and a number Q is the count of each K such that
@@ -274,76 +228,70 @@ the ctc qualifying children count of a tax unit is a number N if
 
 rule ctc_taxpayer_identification_requirement_satisfied with provenance "26 USC 24" at "(e)(2)":
 a tax unit is ctc taxpayer identification requirement satisfied if
-    2018-01-01 <= the calculation date
-    and the tax unit is a tax_unit
+    the tax unit is a tax_unit
     and it is not the case that the tax unit is taxpayer identification number issued after return due date.
 
 rule ctc_full_taxable_year_requirement_satisfied_1 with provenance "26 USC 24" at "(f)":
 a tax unit is ctc full taxable year requirement satisfied if
-    2018-01-01 <= the calculation date
-    and the taxable year months of the tax unit >= the ctc full taxable year months.
+    the taxable year months of the tax unit >= the ctc full taxable year months.
 
 rule ctc_full_taxable_year_requirement_satisfied_2 with provenance "26 USC 24" at "(f)":
 a tax unit is ctc full taxable year requirement satisfied if
-    2018-01-01 <= the calculation date
-    and the tax unit is taxable year closed by reason of taxpayer death.
+    the tax unit is taxable year closed by reason of taxpayer death.
 
 rule ctc_prior_claim_restriction_satisfied with provenance "26 USC 24" at "(g)":
 a tax unit is ctc prior claim restriction satisfied if
-    2018-01-01 <= the calculation date
-    and the tax unit is a tax_unit
+    the tax unit is a tax_unit
     and it is not the case that the ctc fraud disallowance period of the tax unit applies
     and it is not the case that the ctc reckless or intentional disregard disallowance period of the tax unit applies
     and it is not the case that the tax unit is prior deficiency denial without required eligibility information.
 
 rule ctc_phaseout_threshold_base with provenance "26 USC 24" at "(b)(2)":
 the ctc phaseout threshold base of a tax unit is an amount if
-    2018-01-01 <= the calculation date
-    and the ctc phaseout joint threshold of the tax unit applies
-        and the ctc joint threshold base is the amount
-        otherwise the ctc phaseout separate threshold of the tax unit applies
-            and the ctc separate threshold base is the amount
-        otherwise the tax unit is a tax_unit
-            and the ctc unmarried threshold base is the amount.
+    the ctc phaseout joint threshold of the tax unit applies
+    and the ctc joint threshold base is the amount
+    otherwise the ctc phaseout separate threshold of the tax unit applies
+    and the ctc separate threshold base is the amount
+    otherwise the tax unit is a tax_unit
+    and the ctc unmarried threshold base is the amount.
 
 rule ctc_phaseout_threshold with provenance "26 USC 24" at "(b)(2), 24(h)(3)":
 the ctc phaseout threshold of a tax unit is an amount if
-    2018-01-01 <= the calculation date
-    and the tax unit is ctc subsection h special rules apply
-        and the ctc phase out threshold under subsection h of the tax unit is the amount
-        otherwise the ctc phaseout threshold base of the tax unit is the amount.
+    the tax unit is ctc subsection h special rules apply
+    and the ctc phase out threshold under subsection h of the tax unit is the amount
+    otherwise the ctc phaseout threshold base of the tax unit is the amount.
 
 rule ctc_maximum_before_phaseout with provenance "26 USC 24" at "(a), 24(h)(2), 24(h)(4)":
 the ctc maximum before phaseout of a tax unit is an amount N if
-    2018-01-01 <= the calculation date
-    and the tax unit is ctc subsection h special rules apply
-        and the ctc maximum before phase out under subsection h of the tax unit is N
-        otherwise the ctc qualifying children count of the tax unit is a number M
-            and N = M * the ctc child amount base.
+    the tax unit is ctc subsection h special rules apply
+    and the ctc maximum before phase out under subsection h of the tax unit is N
+    otherwise the ctc qualifying children count of the tax unit is a number M
+    and N = M * the ctc child amount base.
 
 rule ctc_phaseout_amount with provenance "26 USC 24" at "(b)(1)":
 the ctc phaseout amount of a tax unit is an amount N if
-    2018-01-01 <= the calculation date
-    and a number M = the ctc modified adjusted gross income of the tax unit - the ctc phaseout threshold of the tax unit
+    a number M = the ctc modified adjusted gross income of the tax unit - the ctc phaseout threshold of the tax unit
     and the maximum of 0 and M is a number K
     and N = the ctc phaseout reduction per increment * ceiling(K / the ctc phaseout increment).
 
 rule ctc_before_advance_payments with provenance "26 USC 24" at "(a), 24(b), 24(e), 24(f), 24(g), 24(h)":
 the ctc before advance payments of a tax unit is an amount N if
-    2018-01-01 <= the calculation date
-    and the tax unit is ctc taxpayer identification requirement satisfied
-        and the tax unit is ctc full taxable year requirement satisfied
-        and the tax unit is ctc prior claim restriction satisfied
-        and a number M = the ctc maximum before phaseout of the tax unit - the ctc phaseout amount of the tax unit
-        and the maximum of 0 and M is N
-        otherwise the tax unit is a tax_unit
-            and N = 0.
+    the tax unit is ctc taxpayer identification requirement satisfied
+    and the tax unit is ctc full taxable year requirement satisfied
+    and the tax unit is ctc prior claim restriction satisfied
+    and a number M = the ctc maximum before phaseout of the tax unit - the ctc phaseout amount of the tax unit
+    and the maximum of 0 and M is N
+    otherwise the tax unit is a tax_unit
+    and N = 0.
 
 rule ctc_after_advance_payments with provenance "26 USC 24" at "(j)(1)":
 the ctc after advance payments of a tax unit is an amount N if
-    2018-01-01 <= the calculation date
-    and a number M = the ctc before advance payments of the tax unit - the ctc advance payments received of the tax unit
+    a number M = the ctc before advance payments of the tax unit - the ctc advance payments received of the tax unit
     and the maximum of 0 and M is N.
+
+% Every rule of the twin applies from 2018-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date < 2018-01-01.
 
 scenario qualifying_child_person_positive_and_identification is, as stated in "sources/us/statutes/26/24.test.yaml" at case 1:
     person_1 is a person.

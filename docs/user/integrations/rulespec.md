@@ -87,7 +87,7 @@ Its test file has one case:
 The twin, without its first twelve lines (a header comment and a
 disclaimer):
 
-<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2_b.le lines 13-37 -->
+<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2_b.le lines 13-38 -->
 ```le
 the target language is: prolog.
 
@@ -102,10 +102,11 @@ the knowledge base us_statutes_7_2014_e_2_b includes:
 "7 USC 2014(e)(2)(B)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(e)(2)(B)" is at "sources/us/statutes/7/2014/e/2/B.yaml".
 
-rule snap_earned_income_deduction_rate with provenance "7 USC 2014(e)(2)(B)",
-        confer "20 percent of all earned income":
-the snap earned income deduction rate is 0.2 if
-    2008-10-01 <= the calculation date.
+the snap earned income deduction rate is 0.2, as stated in "7 USC 2014(e)(2)(B)", confer "20 percent of all earned income".
+
+% Every rule of the twin applies from 2008-10-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date < 2008-10-01.
 
 scenario earned_income_deduction_rate_is_twenty_percent is, as stated in "sources/us/statutes/7/2014/e/2/B.test.yaml" at case 1:
     household_1 is a household.
@@ -123,13 +124,13 @@ What the translator made of each part:
    `dtype`, `Rate`, the type of the value's place. The template has the
    form `... is *a value*`, so it is declared as a *function* (`the
    functions are:`, language reference §2.4): a rule can then write the value
-   where it uses it, `2008-10-01 <= the calculation date`, without a
-   condition that only names it. `the calculation date` is a function of
-   every twin that has dated versions, and the scenarios state it.
-2. The parameter's only version starts on 1 October 2008, so its value is a
-   rule, labelled with the rule's `name`, that holds when the calculation
-   date is on or after that day (see [Parameters and dated
-   versions](#parameters-and-dated-versions)). The rule cites the `source`
+   where it uses it, without a condition that only names it. `the
+   calculation date` is a function of every twin that has dated versions,
+   and the scenarios state it.
+2. The parameter's only version starts on 1 October 2008, as every rule of
+   the module does, so its value is a fact, and one constraint (`it must not
+   be true that …`) refuses a case dated before that day (see [Parameters
+   and dated versions](#parameters-and-dated-versions)). The fact cites the `source`
    field, with the proof's `excerpt` as the quoted words (`confer`), which
    the editor highlights in the module's original; `the text of "7 USC
    2014(e)(2)(B)"` points at that original in `sources/`, and `is published
@@ -223,6 +224,7 @@ language and the test file.
 | the names a formula reads | the rule's conditions, each name read once: `the snap net income of the household is an amount N` | |
 | `+ - * /`, `max`, `min`, `floor`, `ceil` | LE arithmetic, `the maximum of A and B is N`, `floor()`, `ceiling()` | |
 | `if … else …`, `elif` | a cascade of `otherwise`; inside arithmetic, a cascade of its own that binds the value | |
+| `match x:` whose every arm is `k => t[k]`, for exactly the keys of the table `t` | the look-up of the table at `x`: `the eitc phase in rate of a tax unit is the eitc phase in rates for the eitc capped child count of the tax unit` | |
 | `match x:` with `_ =>` | the same cascade, comparing `x` with each pattern | without `_`, the cascade has no last branch: see [Differences in meaning](#differences-in-meaning) |
 | `and`, `or`, `not` in judgment position | conditions in disjunctive normal form: each alternative a rule of its own (`rule …_1`, `…_2`), each `not` pushed inward to a comparison or a sentence | a formula whose normal form would have more than 12 alternatives is written as one rule, with its `or` and `not` kept nested inside it |
 | `exactly_one(a, b, c)` | the alternatives written out: `a` and not `b` and not `c`, and so on | |
@@ -242,21 +244,28 @@ language and the test file.
 Every version of a rule is a rule of the twin, guarded by the calculation
 date: on or after its `effective_from`, and before the next version's
 `effective_from` or, when the version has one, on or before its inclusive
-`effective_to`. A rule with a single version, open at its end, that starts
-before 1 January 2000 has no guard, so a parameter of that kind is a plain
-fact. The translator drops the guard because no test case of the corpus in
-scope is dated before such a start (the unguarded versions of the published
-twins start in 1974, 1975, 1990 or `'0001-01-01'`), and the rules and their
-explanations are shorter without it; the cost is stated under [Differences
-in meaning](#differences-in-meaning). The Medicaid twin has such a fact,
+`effective_to`. Two kinds of rule have no guard:
+
+- A rule with a single version, open at its end, that starts before
+  1 January 2000. No test case of the corpus in scope is dated before such
+  a start (the unguarded versions of the published twins start in 1974,
+  1975, 1990 or `'0001-01-01'`); the cost is stated under [Differences in
+  meaning](#differences-in-meaning).
+- Every rule of a twin whose dated rules all have one open version with the
+  same start. The twin states that start once, as a constraint: a case
+  dated earlier is refused, with the reason, as the engine refuses it
+  (`us_statutes_7_2014_e_2_b` above, from 1 October 2008).
+
+A parameter of either kind is a plain fact. The Medicaid twin has one,
 from a version whose `effective_from` is `'0001-01-01'`:
 
-<!-- from: examples/migration/rulespec/medicaid/us_policies_medicaid_magi_household_income_pipeline.le lines 448-448 -->
+<!-- from: examples/migration/rulespec/medicaid/us_policies_medicaid_magi_household_income_pipeline.le lines 434-434 -->
 ```le
 the state plan child age threshold is 19, as stated in "42 CFR 435.603(f)(3)(iv)(A)", confer "Age 19".
 ```
 
-The parameters of `us:statutes/7/2017/a` start on 1 October 2008, and their
+The parameters of `us:statutes/7/2017/a` start on 1 October 2008, while
+other rules of its twin start later, so each keeps its guard; their
 `source` fields quote the statute (`source: 7 USC 2017(a), "8 percent"`), so
 each is a labelled rule with a `confer`:
 
@@ -271,27 +280,27 @@ the snap minimum allotment rate is 0.08 if
 A parameter with `indexed_by` whose values have dated versions is a
 decision table (first match) with a column `in force`: each row is a key
 and a version, and the cell states the version's dates. One rule looks the
-table up on the calculation date. The FY 2026 maximum allotments have one
-version, from 1 October 2025:
+table up on the calculation date. The FY 2026 standard deductions of the 48
+states are such a table (a twin whose other rules start on other days):
 
-<!-- from: examples/migration/rulespec/snap/us_policies_usda_snap_fy_2026_cola_maximum_allotments.le lines 44-53 -->
+<!-- from: examples/migration/rulespec/snap/us_policies_usda_snap_fy_2026_cola_deductions.le lines 44-53 -->
 ```le
-the table snap_maximum_allotment_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
+
+the table snap_standard_deduction_48_states_dc_table is, with first match, with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
     household size | in force      | amount
-    1              | >= 2025-10-01 | 298
-    2              | >= 2025-10-01 | 546
-    3              | >= 2025-10-01 | 785
-    4              | >= 2025-10-01 | 994
-    5              | >= 2025-10-01 | 1183
-    6              | >= 2025-10-01 | 1421
-    7              | >= 2025-10-01 | 1571
-    8              | >= 2025-10-01 | 1789
+    1              | >= 2025-10-01 | 209
+    2              | >= 2025-10-01 | 209
+    3              | >= 2025-10-01 | 209
+    4              | >= 2025-10-01 | 223
+    5              | >= 2025-10-01 | 261
+    6              | >= 2025-10-01 | 299
+
 ```
 
-<!-- from: examples/migration/rulespec/snap/us_policies_usda_snap_fy_2026_cola_maximum_allotments.le lines 128-129 -->
+<!-- from: examples/migration/rulespec/snap/us_policies_usda_snap_fy_2026_cola_deductions.le lines 113-114 -->
 ```le
-the snap maximum allotment table for a household size is an amount if
-    the snap maximum allotment table for the household size on the calculation date is the amount under table snap_maximum_allotment_table.
+the snap standard deduction 48 states dc table for a household size is an amount if
+    the snap standard deduction 48 states dc table for the household size on the calculation date is the amount under table snap_standard_deduction_48_states_dc_table.
 ```
 
 The export reads such a table back as the parameter's versions.
@@ -323,18 +332,16 @@ In the twin, the two names that no rule declares,
 are inputs of the household, and each formula is the last condition of its
 rule:
 
-<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2.le lines 40-49 -->
+<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2.le lines 37-44 -->
 ```le
 rule snap_earned_income_subject_to_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income subject to deduction of a household is an amount N if
-    2008-10-01 <= the calculation date
-    and a number M = the snap countable earned income of the household - the work supplementation earned income of the household
+    a number M = the snap countable earned income of the household - the work supplementation earned income of the household
     and the maximum of 0 and M is N.
 
 rule snap_earned_income_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income deduction of a household is an amount N if
-    2008-10-01 <= the calculation date
-    and N = the snap earned income subject to deduction of the household * the snap earned income deduction rate.
+    N = the snap earned income subject to deduction of the household * the snap earned income deduction rate.
 ```
 
 ### Derived relations
@@ -465,9 +472,10 @@ not holding:
   "Conditionals are lazy"), as the twin's `otherwise` does.
 - **A date before the first version.** The engine fails a row that reaches a
   rule before its commencement (`MissingDerivedFormulaVersion`); the twin
-  gives no answer. A rule without a guard (one open version, starting
-  before 2000) answers in the twin for a calculation date before its start,
-  where the engine fails.
+  gives no answer. A rule without a guard because it starts before 2000
+  answers in the twin for a calculation date before its start, where the
+  engine fails. Where every rule of a twin starts on one day, the twin's
+  constraint refuses an earlier case, as the engine does.
 - **`match` without `_`.** The engine fails with a `no_match` error that
   names the subject; the twin gives no answer.
 - **Module qualifiers.** The engine compiles a module and its imports into
@@ -536,7 +544,9 @@ ids.
 - A rule's conditions become its formula; several rules for one value or
   sentence become `or`; an `otherwise` cascade becomes `if … else`, or a
   `match` when it compares one value with constants and has no last branch;
-  the calculation-date guards become dated versions.
+  the calculation-date guards become dated versions, a table with an `in
+  force` column a parameter's dated versions, and the twin's constraint on
+  the calculation date the start of every version that has none.
 - The scenarios become test cases; a sentence that a scenario does not
   state is `false`, and a pending answer, being a comment, is not written.
 
@@ -597,7 +607,7 @@ one per test case.
 | The translator's parse of each formula against the engine's own lowering of it, on the 44 modules of SNAP, the Child Tax Credit, the Earned Income Tax Credit and Supplemental Security Income in scope | 351 of 351 formulas the same |
 | The engine on the twins' test files | 210 of 214 test cases reproduced |
 | The twins on the expected answers of the reproduced test cases | 788 of 788 agree; 22 pending |
-| The twins written back and run on the engine | 38 of 40 twins pass all their test cases; 2 refused |
+| The twins written back and run on the engine | 41 of 41 modules pass all their test cases (12 December 2026) |
 
 The 22 pending answers are in 4 test cases that the runner does not
 reproduce on the engine:
@@ -612,13 +622,15 @@ reproduce on the engine:
   (`annual_f2i_elected_support_uses_annual_stream`), where the engine's
   outputs differ from those the test file expects.
 
-The two refused twins are `us_statutes_26_24_d` and `us_statutes_26_32`:
-both include the Earned Income Tax Credit module, which concludes the
-phase-out start (`eitc_phase_out_start`) only under conditions, with no `otherwise`. The 39
-twins of SNAP, the Child Tax Credit, the Earned Income Tax Credit and
-Supplemental Security Income were checked in October 2026; the Medicaid
-twin, 315 of 315 expected answers, and its export, 43 of 43 test cases on
-the engine, on 1 December 2026.
+Until 12 December 2026 two twins were refused, `us_statutes_26_24_d` and
+`us_statutes_26_32`: the Earned Income Tax Credit module concluded the
+phase-out start only under date guards, with no `otherwise`. Its rules all
+start on 1 January 2026, so the twin now states that start once, and the
+export reads it back as each version's start. The 39 twins of SNAP, the
+Child Tax Credit, the Earned Income Tax Credit and Supplemental Security
+Income were checked in October 2026; the Medicaid twin, 315 of 315 expected
+answers, and its export, 43 of 43 test cases on the engine, on 1 December
+2026.
 
 The translator's README gives the scripts, the per-twin table and the
 record of the work:

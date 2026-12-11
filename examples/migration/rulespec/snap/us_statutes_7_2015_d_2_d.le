@@ -29,9 +29,12 @@ the text of "7 U.S.C. 2015(d)(2)(D)" is at "sources/us/statutes/7/2015/d/2/D.yam
 
 rule treatment_and_rehabilitation_program_participation_exemption_applies with provenance "7 U.S.C. 2015(d)(2)(D)":
 the treatment and rehabilitation program participation exemption of a person applies if
-    2008-10-01 <= the calculation date
-    and the person is person otherwise required to comply with paragraph 1 requirements
+    the person is person otherwise required to comply with paragraph 1 requirements
     and the person is regular participant in drug addiction or alcoholic treatment and rehabilitation program.
+
+% Every rule of the twin applies from 2008-10-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date < 2008-10-01.
 
 scenario regular_participant_in_treatment_and_rehabilitation_program_exemption_applies is, as stated in "sources/us/statutes/7/2015/d/2/D.test.yaml" at case 1:
     person_1 is a person.

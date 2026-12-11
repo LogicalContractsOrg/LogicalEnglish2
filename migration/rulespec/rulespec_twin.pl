@@ -101,6 +101,7 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     option(constraints(Cns), Options, false), nb_setval(rs_constraints, Cns),
     module_closure(Id, Modules),
     symbols(Modules),
+    nb_setval(rs_common_start, unknown),
     accents(Lang, Modules),
     module_twin_name(Id, KB),
     read_module(Id, module(_, Root)),
@@ -119,7 +120,8 @@ module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Te
     templates(TItems),
     tests(Id, Options, Tests),
     queries(QItems),
-    coverage_constraints(Root, CItems),
+    coverage_constraints(Root, CItems0),
+    start_constraint(SItems), append(SItems, CItems0, CItems),
     %  the shared libraries a formula used (lib/temporal's year of a date):
     %  their templates, which the library declares, and the include
     findall(T, ( rs_lib_used(L), lib_template(L, T) ), LItems),
@@ -980,8 +982,46 @@ word_noun(W, rate) :- memberchk(W, [fraction, rate, percent, percentage, share, 
 word_noun(W, date) :- memberchk(W, [date]).
 word_noun(W, code) :- memberchk(W, [status, code, type, kind, category, state, region, area]).
 
+%!  common_start(?Start) is semidet.
+%
+%   The day every dated rule of the twin starts on (MigrationsRenewalPlan,
+%   R5): each rule with versions has one, open at its end, and those that
+%   start in 2000 or later all start on Start. Their guards (`and Start <=
+%   the calculation date`, 727 lines in the RuleSpec twins) are then one
+%   constraint of the twin, which refuses a case dated earlier, with the
+%   reason, instead of leaving it unanswered (start_constraint/1).
+%   Computed once per build.
+common_start(S) :-
+    (   nb_current(rs_common_start, C), C \== unknown
+    ->  C = start(S)
+    ;   (   findall(From, ( sym(_, K, info(_, R, _, _)), K \= input(_), R \== none,
+                            \+ get_dict(table_file, R, _),
+                            rule_versions(R, Vs), Vs \== [],
+                            ( Vs = [V], \+ ( get_dict(effective_to, V, To), To \== null )
+                            ->  version_from(V, From)
+                            ;   From = several ) ), Fs0),
+            \+ memberchk(several, Fs0),
+            exclude([F]>>(F @< '2000-01-01'), Fs0, Fs1), sort(Fs1, [S0])
+        ->  C = start(S0)
+        ;   C = none
+        ),
+        nb_setval(rs_common_start, C),
+        C = start(S)
+    ).
+
+start_constraint(Items) :-
+    (   common_start(S), date_term(S, DS)
+    ->  (   nb_current(rs_lang, fr)
+        ->  format(string(Cm), "Chaque règle du jumeau s'applique à partir du ~w : un cas daté d'avant est refusé.", [S])
+        ;   format(string(Cm), "Every rule of the twin applies from ~w: a case dated earlier is refused, not answered.", [S])
+        ),
+        Items = [constraint(and(rs_calculation_date(D), le_lt(D, DS)), [comment(Cm)])]
+    ;   Items = []
+    ).
+
 uses_calculation_date :-
-    (   uses(period_start, _, _) -> true
+    (   common_start(_) -> true
+    ;   uses(period_start, _, _) -> true
     ;   sym(_, K, info(_, R, _, _)), K \= input(_), R \== none, guarded(R)
     ).
 
@@ -1324,6 +1364,9 @@ cell_value(X, V) :- ( atom_number(X, V) -> true ; string(X), number_string(V, X)
 version_spans([V], [V-true]) :-
     \+ ( get_dict(effective_to, V, To), To \== null ),
     version_from(V, From), From @< '2000-01-01', !.        % in force long before any test
+version_spans([V], [V-true]) :-                            % the twin's one start: its constraint says it
+    \+ ( get_dict(effective_to, V, To), To \== null ),
+    version_from(V, From), common_start(From), !.
 version_spans(Vs, Spans) :-
     maplist([V, From-V]>>version_from(V, From), Vs, Ps0), msort(Ps0, Ps),
     spans(Ps, Spans).
@@ -1563,10 +1606,26 @@ alternatives(if(C, T, E), Ctx, Alts) :- !,
     alternatives(E, Ctx, EA),
     append(TAs, EA, Alts).
 alternatives(nomatch, _, []) :- !.
+alternatives(match(S, Arms, D), Ctx, Alts) :- lookup_match(S, Arms, D, L), !,
+    alternatives(L, Ctx, Alts).
 alternatives(match(S, Arms, D), Ctx, Alts) :- !,
     match_if(S, Arms, D, If), alternatives(If, Ctx, Alts).
 alternatives(T, Ctx, [alt(G, X)]) :-
     scalar(T, Ctx, X, Gs, []), conj(Gs, G).
+
+%   A `match` that is a lookup (MigrationsRenewalPlan, R4): no default, and
+%   every arm `k => T[k]` for exactly the keys of the table T, so that the
+%   match has a value where the table has one: `T[x]`, a look-up of the
+%   table at the matched value, not a cascade of one alternative per key.
+lookup_match(S, Arms, none, index(T, S)) :-
+    Arms = [_-index(T, _)|_], atom(T),
+    forall(member(P-V, Arms), ( V = index(T1, K1), T1 == T, K1 == P, P = num(_) )),
+    findall(K, member(num(K)-_, Arms), AKs0), msort(AKs0, AKs),
+    sym(T, parameter(by(_)), info(_, R, _, _)), R \== none,
+    rule_versions(R, Vs),
+    forall(member(V, Vs), ( get_dict(values, V, Vals), dict_pairs(Vals, _, KXs),
+                            findall(K, ( member(K0-_, KXs), index_value(K0, K) ), TKs0),
+                            msort(TKs0, TKs), TKs == AKs )).
 
 match_if(_, [], none, nomatch) :- !.      % no `_` arm: no value, as the engine has none
 match_if(_, [], D, D) :- !.
@@ -1853,6 +1912,8 @@ scalar(call(F, _), _, _, _, _) :- !,
 scalar(if(C, T, E), Ctx, V, [otherwise(Bodies)|G], G) :- !,
     alternatives(if(C, T, E), Ctx, Alts),
     assign_all(Alts, V, Bodies).
+scalar(match(S, Arms, D), Ctx, V, G0, G) :- lookup_match(S, Arms, D, L), !,
+    scalar(L, Ctx, V, G0, G).
 scalar(match(S, Arms, D), Ctx, V, G0, G) :- !,
     match_if(S, Arms, D, If), scalar(If, Ctx, V, G0, G).
 %   A yes-or-no expression used as a number (Python's True and False are 1
@@ -2135,7 +2196,14 @@ or_fold([X|Xs], A, R) :- or_fold(Xs, or(A, X), R).
 queries(Items) :-
     findall(N, wanted_output(N), Ns0), sort(Ns0, Ns),
     findall(query(Q, G), ( member(N, Ns), query_name(N, Q), once(query_goal(N, G)) ), Items0),
-    sort(Items0, Items).
+    %  one query per name: each goal has fresh variables, so sort/2 kept
+    %  every copy (146 names written twice or more in the RuleSpec twins)
+    one_query_each(Items0, [], Items).
+
+one_query_each([], _, []).
+one_query_each([query(Q, G)|Qs], Seen, Out) :-
+    (   memberchk(Q, Seen) -> Out = Out1 ; Out = [query(Q, G)|Out1] ),
+    one_query_each(Qs, [Q|Seen], Out1).
 
 :- dynamic wanted_output/1.
 

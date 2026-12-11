@@ -172,13 +172,35 @@ analyse(KB, MId, Rules, Cases, Options) :-
     subject_nouns(Ts, SNs), b_setval(rs_subject_nouns, SNs),
     forall(member(T, Ts), classify(T, Rs, Fs)),
     given_inputs,
-    rules_out(Rs, Fs, Rules0),
+    rules_out(Rs, Fs, Rules00),
+    (   start_constraint(Items, Start) -> maplist(start_from(Start), Rules00, Rules0) ; Rules0 = Rules00 ),
     one_problem_per_clause,
     maplist(mark_overridable, Rules0, Rules),
     findall(_, member(scenario(_, _, _), Items), _),
     findall(case(N, Lines), member(scenario(N, Lines, _), Items), Ss),
     findall(Q-G, member(query(Q, G), Items), Qs),
     maplist(case_out(MId, Ts, Qs), Ss, Cases).
+
+%   The twin builder's constraint that every rule applies from one day
+%   (rulespec_twin:start_constraint/1, R5: `it must not be true that the
+%   calculation date is a date D and D < 2026-01-01`): the start of every
+%   version that has no start of its own.
+start_constraint(Items, Start) :-
+    member(constraint(B, _), Items),
+    B = and(G, le_lt(D, date(Y, M, Dd))),
+    compound(G), G =.. [F, D1], D1 == D,
+    ( sub_atom(F, _, _, _, calculation_date) ; sub_atom(F, _, _, _, date_de_calcul) ), !,
+    iso(Y, M, Dd, Start).
+
+start_from(S, rs(N, K, A, Vs0), rs(N, K, A, Vs)) :-
+    %  only a rule with no date of its own (a rule that has dated versions
+    %  keeps them: OpenFisca's `covers` constraint has the same shape)
+    forall(member(V, Vs0), V = version('1900-01-01', _, _)), !,
+    maplist(version_start(S), Vs0, Vs).
+start_from(_, R, R).
+
+version_start(S, version('1900-01-01', To, F), version(S, To, F)) :- !.
+version_start(_, V, V).
 
 %!  table_rules(+KB, +Items, -Rules) is det.
 %

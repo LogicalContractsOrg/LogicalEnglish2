@@ -321,3 +321,25 @@ implies that the Axiom Foundation endorses it or the twins.
   body lines, 19%; every test passes; each query declared once; the way
   back, 39 exported and reproduced by the engine, 2 refused, as before.
 
+
+### 11–12 December 2026: dated tables, lookups, one start (MigrationsRenewalPlan R1, R4, R5)
+
+- **R1.** A parameter by a key with dated versions is a first-match decision
+  table with an `in force` column, and one rule that looks it up on the
+  calculation date; the 316 facts with a `9999-12-31` end are gone. The
+  export reads such a table back as the versions (`rulespec_export.pl`,
+  `table_rule/7`, `dated_lookups/2`).
+- **R4.** A `match` without a default whose every arm is `k => t[k]`, for
+  exactly the keys of `t`, is the look-up `t[x]` (`lookup_match/4`): the
+  EITC's phase-in and phase-out rates are one line each.
+- **R5.** When every dated rule of a twin has one open version and they all
+  start on one day (from 2000 on), the guards go and one constraint refuses
+  an earlier case (`common_start/1`, `start_constraint/1`); the export
+  reads the constraint as the start of every version that has none. Date
+  guards in the twins: 104 lines are left, in modules with several starts.
+- The 40 twins rebuilt: every test passes. The way back on the engine:
+  **41 of 41** modules pass all their test cases (39, and 2 refused,
+  before: `us_statutes_26_24_d` and `us_statutes_26_32`, whose EITC module
+  concluded the phase-out start only under date guards).
+- Tests: `dated_versions_are_a_table_and_come_back`,
+  `a_match_lookup_and_one_start`.

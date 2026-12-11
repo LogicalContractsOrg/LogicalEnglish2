@@ -199,6 +199,30 @@ test(dated_versions_are_a_table_and_come_back) :-
     assertion(sub_string(Y, _, _, _, "effective_from: '2025-10-01'")),
     delete_directory_and_contents(D).
 
+%   A `match` whose every arm reads a table at its own key is the look-up
+%   of the table (R4); rules that all start on one day have no date guard,
+%   and one constraint refuses a case dated earlier (R5), which the export
+%   reads back as each version's start.
+test(a_match_lookup_and_one_start) :-
+    tmp_file(rs, D), make_directory_path(D),
+    atomic_list_concat([D, '/m.yaml'], F),
+    setup_call_cleanup(open(F, write, O),
+        format(O, "format: rulespec/v1~nrules:~n  - name: rates~n    kind: parameter~n    dtype: Rate~n    indexed_by: child_count~n    versions:~n      - effective_from: '2026-01-01'~n        values:~n          0: 0.1~n          1: 0.3~n  - name: children~n    kind: input~n    entity: TaxUnit~n    dtype: Integer~n  - name: rate~n    kind: derived~n    entity: TaxUnit~n    dtype: Rate~n    versions:~n      - effective_from: '2026-01-01'~n        formula: |-~n          match children:~n              0 => rates[0]~n              1 => rates[1]~n", []),
+        close(O)),
+    Id = 'upload:r45',
+    with_upload([Id-F], [], module_migration(Id, [functions(auto)], M)),
+    atomic_list_concat([D, '/out'], Out), make_directory_path(Out),
+    write_migration(M, Out, r45, report(LE, _, _, _)),
+    read_file_to_string(LE, Text, []),
+    assertion(sub_string(Text, _, _, _, "is the rates for the children of the tax unit.")),
+    assertion(\+ sub_string(Text, _, _, _, "<= the calculation date")),
+    assertion(sub_string(Text, _, _, _, "the calculation date < 2026-01-01")),
+    le_kbs:load_text(Text, Out, KB),
+    export_rulespec(KB, [text(Text)], exported(_, Y, _, _)),
+    assertion(\+ sub_string(Y, _, _, _, "1900-01-01")),
+    assertion(sub_string(Y, _, _, _, "effective_from: '2026-01-01'")),
+    delete_directory_and_contents(D).
+
 %   A derived relation (the engine's docs/rulespec.md example of a SNAP
 %   unit, with a filter of two alternatives): test_fixtures/, whose three
 %   cases Axiom's engine passed (1 December 2026, rulespec_oracle.py with

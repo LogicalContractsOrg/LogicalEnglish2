@@ -22,7 +22,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2012/m/4#individual_or_group_shall_not_constitute_household | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_individual_or_group_shall_not_constitute_household |  |
+| us:statutes/7/2012/m/4#individual_or_group_shall_not_constitute_household | derived | encoded | derived judgment -> a rule concluding a sentence | rs_individual_or_group_shall_not_constitute_household |  |
 | input individual_or_group_resides_in_institution | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_or_group_resides_in_institution |  |
 | input individual_or_group_resides_in_boarding_house | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_or_group_resides_in_boarding_house |  |
 | input individual_or_group_lives_with_others | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_or_group_lives_with_others |  |

@@ -34,36 +34,32 @@ the knowledge base us_statutes_7_2014_d includes:
 "7 USC 2014(d)" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2014".
 the text of "7 USC 2014(d)" is at "sources/us/statutes/7/2014/d.yaml".
 
-rule irregular_income_quarter_cap with provenance "7 USC 2014(d)" at "(2)",
-        confer "but not in excess of $30 in a quarter":
-the irregular income quarter cap is 30 if
-    2008-10-01 <= the calculation date.
+the irregular income quarter cap is 30, as stated in "7 USC 2014(d)" at "(2)", confer "but not in excess of $30 in a quarter".
 
 rule irregular_income_excluded_from_snap_income with provenance "7 USC 2014(d)" at "(2)",
         confer "any income in the certification period which is received too infrequently or irregularly to be reasonably anticipated, but not in excess of $30 in a quarter":
 the irregular income excluded from snap income of a household is an amount N if
-    2008-10-01 <= the calculation date
-    and the income of the household received too infrequently or irregularly to be reasonably anticipated
-        and the irregular income amount in certification period of the household is an amount M
-        and the minimum of M and the irregular income quarter cap is N
-        otherwise the household is a household
-            and N = 0.
+    the income of the household received too infrequently or irregularly to be reasonably anticipated
+    and the irregular income amount in certification period of the household is an amount M
+    and the minimum of M and the irregular income quarter cap is N
+    otherwise the household is a household
+    and N = 0.
 
-rule student_child_income_age_limit with provenance "7 USC 2014(d)" at "(7)",
-        confer "17 years of age or younger":
-the student child income age limit is 17 if
-    2008-10-01 <= the calculation date.
+the student child income age limit is 17, as stated in "7 USC 2014(d)" at "(7)", confer "17 years of age or younger".
 
 rule student_child_earned_income_excluded_from_snap_income with provenance "7 USC 2014(d)" at "(7)",
         confer "income earned by a child who is a member of the household, who is an elementary or secondary school student, and who is 17 years of age or younger":
 the student child earned income excluded from snap income of a person is an amount N if
-    2008-10-01 <= the calculation date
-    and the person is child member of household
-        and the person is elementary or secondary school student
-        and the person age of the person <= the student child income age limit
-        and the child earned income amount of the person is N
-        otherwise the person is a person
-            and N = 0.
+    the person is child member of household
+    and the person is elementary or secondary school student
+    and the person age of the person <= the student child income age limit
+    and the child earned income amount of the person is N
+    otherwise the person is a person
+    and N = 0.
+
+% Every rule of the twin applies from 2008-10-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date < 2008-10-01.
 
 scenario irregular_income_exclusion_caps_at_quarter_limit is, as stated in "sources/us/statutes/7/2014/d.test.yaml" at case 1:
     household_1 is a household.

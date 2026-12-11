@@ -22,8 +22,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2015/d/2/A#title_iv_or_unemployment_work_registration_compliance_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_title_iv_or_unemployment_work_registration_compliance_exemption_applies |  |
-| us:statutes/7/2015/d/2/A#subject_work_requirement_noncompliance_treated_as_paragraph_1_failure | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_subject_work_requirement_noncompliance_treated_as_paragraph_1_failure |  |
+| us:statutes/7/2015/d/2/A#title_iv_or_unemployment_work_registration_compliance_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence | rs_title_iv_or_unemployment_work_registration_compliance_exemption_applies |  |
+| us:statutes/7/2015/d/2/A#subject_work_requirement_noncompliance_treated_as_paragraph_1_failure | derived | encoded | derived judgment -> a rule concluding a sentence | rs_subject_work_requirement_noncompliance_treated_as_paragraph_1_failure |  |
 | input person_otherwise_required_to_comply_with_paragraph_1_requirements | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_otherwise_required_to_comply_with_paragraph_1_requirements |  |
 | input currently_subject_to_title_iv_work_registration_requirement | input | encoded | a name no rule defines -> a fact the scenario states | rs_currently_subject_to_title_iv_work_registration_requirement |  |
 | input complying_with_title_iv_work_registration_requirement | input | encoded | a name no rule defines -> a fact the scenario states | rs_complying_with_title_iv_work_registration_requirement |  |

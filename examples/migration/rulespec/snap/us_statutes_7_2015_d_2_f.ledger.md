@@ -22,9 +22,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2015/d/2/F#youth_exemption_lower_age_years | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_youth_exemption_lower_age_years |  |
-| us:statutes/7/2015/d/2/F#youth_exemption_upper_age_years | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_youth_exemption_upper_age_years |  |
-| us:statutes/7/2015/d/2/F#youth_work_requirement_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_youth_work_requirement_exemption_applies |  |
+| us:statutes/7/2015/d/2/F#youth_exemption_lower_age_years | parameter | encoded | parameter -> a fact, cited | rs_youth_exemption_lower_age_years |  |
+| us:statutes/7/2015/d/2/F#youth_exemption_upper_age_years | parameter | encoded | parameter -> a fact, cited | rs_youth_exemption_upper_age_years |  |
+| us:statutes/7/2015/d/2/F#youth_work_requirement_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence | rs_youth_work_requirement_exemption_applies |  |
 | input person_otherwise_required_to_comply_with_paragraph_1_requirements | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_otherwise_required_to_comply_with_paragraph_1_requirements |  |
 | input person_age_years | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_age_years |  |
 | input person_is_snap_household_head | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_snap_household_head |  |

@@ -218,72 +218,6 @@ the templates are:
     *a tax unit* is prior deficiency denial without required eligibility information; scenario element.
     the taxpayer of *a tax unit* includes required social security number on return; scenario element.
     the spouse of *a tax unit* includes required social security number on return; scenario element.
-    the eitc earned income amounts for *a child count* on *a date* is *an amount* under table eitc_earned_income_amounts.
-    the eitc maximum credit amounts for *a child count* on *a date* is *an amount* under table eitc_maximum_credit_amounts.
-    the eitc threshold phaseout amounts joint for *a child count* on *a date* is *an amount* under table eitc_threshold_phaseout_amounts_joint.
-    the eitc completed phaseout amounts joint for *a child count* on *a date* is *an amount* under table eitc_completed_phaseout_amounts_joint.
-    the eitc threshold phaseout amounts other for *a child count* on *a date* is *an amount* under table eitc_threshold_phaseout_amounts_other.
-    the eitc completed phaseout amounts other for *a child count* on *a date* is *an amount* under table eitc_completed_phaseout_amounts_other.
-    the eitc phase in rates for *a child count* on *a date* is *a rate* under table eitc_phase_in_rates.
-    the eitc phase out rates for *a child count* on *a date* is *a rate* under table eitc_phase_out_rates.
-
-the table eitc_earned_income_amounts is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
-    child count | in force      | amount
-    0           | >= 2026-01-01 | 8680
-    1           | >= 2026-01-01 | 13020
-    2           | >= 2026-01-01 | 18290
-    3           | >= 2026-01-01 | 18290
-
-the table eitc_maximum_credit_amounts is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
-    child count | in force      | amount
-    0           | >= 2026-01-01 | 664
-    1           | >= 2026-01-01 | 4427
-    2           | >= 2026-01-01 | 7316
-    3           | >= 2026-01-01 | 8231
-
-the table eitc_threshold_phaseout_amounts_joint is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
-    child count | in force      | amount
-    0           | >= 2026-01-01 | 18140
-    1           | >= 2026-01-01 | 31160
-    2           | >= 2026-01-01 | 31160
-    3           | >= 2026-01-01 | 31160
-
-the table eitc_completed_phaseout_amounts_joint is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
-    child count | in force      | amount
-    0           | >= 2026-01-01 | 26820
-    1           | >= 2026-01-01 | 58863
-    2           | >= 2026-01-01 | 65899
-    3           | >= 2026-01-01 | 70244
-
-the table eitc_threshold_phaseout_amounts_other is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
-    child count | in force      | amount
-    0           | >= 2026-01-01 | 10860
-    1           | >= 2026-01-01 | 23890
-    2           | >= 2026-01-01 | 23890
-    3           | >= 2026-01-01 | 23890
-
-the table eitc_completed_phaseout_amounts_other is, with first match, with provenance "Rev. Proc. 2025-32 section 3.06(1)":
-    child count | in force      | amount
-    0           | >= 2026-01-01 | 19540
-    1           | >= 2026-01-01 | 51593
-    2           | >= 2026-01-01 | 58629
-    3           | >= 2026-01-01 | 62974
-
-the table eitc_phase_in_rates is, with first match, with provenance "26 USC 32" at "(b)(1)",
-        confer "credit percentage and phaseout percentage table":
-    child count | in force      | rate
-    0           | >= 2026-01-01 | 0.0765
-    1           | >= 2026-01-01 | 0.34
-    2           | >= 2026-01-01 | 0.4
-    3           | >= 2026-01-01 | 0.45
-
-the table eitc_phase_out_rates is, with first match, with provenance "26 USC 32" at "(b)(1)",
-        confer "credit percentage and phaseout percentage table":
-    child count | in force      | rate
-    0           | >= 2026-01-01 | 0.0765
-    1           | >= 2026-01-01 | 0.1598
-    2           | >= 2026-01-01 | 0.2106
-    3           | >= 2026-01-01 | 0.2106
 
 the knowledge base us_statutes_26_32 includes:
 
@@ -473,30 +407,26 @@ the text of "26 USC 911(a)" is at "sources/us/statutes/26/911/a.yaml".
 
 rule foreign_earned_income_excluded_from_gross_income with provenance "26 USC 911(a)" at "(1)":
 the foreign earned income excluded from gross income of a person is an amount N if
-    2026-01-01 <= the calculation date
-    and the individual of the person is qualified individual
-        and the person is election made for foreign earned income
-        and the maximum of 0 and the foreign earned income of individual of the person is N
-        otherwise the person is a person
-            and N = 0.
+    the individual of the person is qualified individual
+    and the person is election made for foreign earned income
+    and the maximum of 0 and the foreign earned income of individual of the person is N
+    otherwise the person is a person
+    and N = 0.
 
 rule housing_cost_amount_excluded_from_gross_income with provenance "26 USC 911(a)" at "(2)":
 the housing cost amount excluded from gross income of a person is an amount N if
-    2026-01-01 <= the calculation date
-    and the individual of the person is qualified individual
-        and the person is election made for housing cost amount
-        and the maximum of 0 and the housing cost amount of individual of the person is N
-        otherwise the person is a person
-            and N = 0.
+    the individual of the person is qualified individual
+    and the person is election made for housing cost amount
+    and the maximum of 0 and the housing cost amount of individual of the person is N
+    otherwise the person is a person
+    and N = 0.
 
 rule section_911_amount_excluded_from_gross_income with provenance "26 USC 911(a)":
 the section 911 amount excluded from gross income of a person is an amount N if
-    2026-01-01 <= the calculation date
-    and N = the foreign earned income excluded from gross income of the person + the housing cost amount excluded from gross income of the person.
+    N = the foreign earned income excluded from gross income of the person + the housing cost amount excluded from gross income of the person.
 
 rule section_911_amount_exempt_from_taxation with provenance "26 USC 911(a)":
-the section 911 amount exempt from taxation of a person is the section 911 amount excluded from gross income of the person if
-    2026-01-01 <= the calculation date.
+the section 911 amount exempt from taxation of a person is the section 911 amount excluded from gross income of the person.
 
 
 % 26 U.S.C. 931 — us:statutes/26/931
@@ -610,82 +540,46 @@ the section 933 disallowed credits of a tax unit is an amount N if
 "26 USC 151" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section151".
 the text of "26 USC 151" is at "sources/us/statutes/26/151.yaml".
 
-rule statutory_exemption_amount_base with provenance "26 USC 151" at "(d)(1)",
-        confer "the term “exemption amount” means $2,000":
-the statutory exemption amount base is 2000 if
-    2026-01-01 <= the calculation date.
+the statutory exemption amount base is 2000, as stated in "26 USC 151" at "(d)(1)", confer "the term “exemption amount” means $2,000".
 
-rule exemption_phaseout_rate_per_increment with provenance "26 USC 151" at "(d)(3)(B)",
-        confer "the term “applicable percentage” means 2 percentage points for each $2,500 (or fraction thereof)":
-the exemption phaseout rate per increment is 0.02 if
-    2026-01-01 <= the calculation date.
+the exemption phaseout rate per increment is 0.02, as stated in "26 USC 151" at "(d)(3)(B)", confer "the term “applicable percentage” means 2 percentage points for each $2,500 (or fraction thereof)".
 
-rule exemption_phaseout_increment with provenance "26 USC 151" at "(d)(3)(B)",
-        confer "for each $2,500 (or fraction thereof)":
-the exemption phaseout increment is 2500 if
-    2026-01-01 <= the calculation date.
+the exemption phaseout increment is 2500, as stated in "26 USC 151" at "(d)(3)(B)", confer "for each $2,500 (or fraction thereof)".
 
-rule exemption_phaseout_increment_separate with provenance "26 USC 151" at "(d)(3)(B)",
-        confer "In the case of a married individual filing a separate return, the preceding sentence shall be applied by substituting “$1,250” for “$2,500”.":
-the exemption phaseout increment separate is 1250 if
-    2026-01-01 <= the calculation date.
+the exemption phaseout increment separate is 1250, as stated in "26 USC 151" at "(d)(3)(B)", confer "In the case of a married individual filing a separate return, the preceding sentence shall be applied by substituting “$1,250” for “$2,500”.".
 
-rule exemption_phaseout_maximum_percentage with provenance "26 USC 151" at "(d)(3)(B)",
-        confer "In no event shall the applicable percentage exceed 100 percent.":
-the exemption phaseout maximum percentage is 1 if
-    2026-01-01 <= the calculation date.
+the exemption phaseout maximum percentage is 1, as stated in "26 USC 151" at "(d)(3)(B)", confer "In no event shall the applicable percentage exceed 100 percent.".
 
-rule post_2017_exemption_amount with provenance "26 USC 151" at "(d)(5)(A)",
-        confer "In the case of a taxable year beginning after December 31, 2017 — (A) Exemption amount The term “exemption amount” means zero.":
-the post 2017 exemption amount is 0 if
-    2026-01-01 <= the calculation date.
+the post 2017 exemption amount is 0, as stated in "26 USC 151" at "(d)(5)(A)", confer "In the case of a taxable year beginning after December 31, 2017 — (A) Exemption amount The term “exemption amount” means zero.".
 
-rule senior_deduction_base_amount with provenance "26 USC 151" at "(d)(5)(C)(i)",
-        confer "there shall be allowed a deduction in an amount equal to $6,000 for each qualified individual":
-the senior deduction base amount is 6000 if
-    2026-01-01 <= the calculation date.
+the senior deduction base amount is 6000, as stated in "26 USC 151" at "(d)(5)(C)(i)", confer "there shall be allowed a deduction in an amount equal to $6,000 for each qualified individual".
 
-rule senior_deduction_age_threshold with provenance "26 USC 151" at "(d)(5)(C)(ii)",
-        confer "has attained age 65 before the close of the taxable year":
-the senior deduction age threshold is 65 if
-    2026-01-01 <= the calculation date.
+the senior deduction age threshold is 65, as stated in "26 USC 151" at "(d)(5)(C)(ii)", confer "has attained age 65 before the close of the taxable year".
 
-rule senior_deduction_phaseout_rate with provenance "26 USC 151" at "(d)(5)(C)(iii)(I)",
-        confer "shall be reduced (but not below zero) by 6 percent":
-the senior deduction phaseout rate is 0.06 if
-    2026-01-01 <= the calculation date.
+the senior deduction phaseout rate is 0.06, as stated in "26 USC 151" at "(d)(5)(C)(iii)(I)", confer "shall be reduced (but not below zero) by 6 percent".
 
-rule senior_deduction_phaseout_threshold_other with provenance "26 USC 151" at "(d)(5)(C)(iii)(I)",
-        confer "exceeds $75,000 ($150,000 in the case of a joint return)":
-the senior deduction phaseout threshold other is 75000 if
-    2026-01-01 <= the calculation date.
+the senior deduction phaseout threshold other is 75000, as stated in "26 USC 151" at "(d)(5)(C)(iii)(I)", confer "exceeds $75,000 ($150,000 in the case of a joint return)".
 
-rule senior_deduction_phaseout_threshold_joint with provenance "26 USC 151" at "(d)(5)(C)(iii)(I)",
-        confer "$150,000 in the case of a joint return":
-the senior deduction phaseout threshold joint is 150000 if
-    2026-01-01 <= the calculation date.
+the senior deduction phaseout threshold joint is 150000, as stated in "26 USC 151" at "(d)(5)(C)(iii)(I)", confer "$150,000 in the case of a joint return".
 
 rule exemption_amount with provenance "26 USC 151" at "(d)(1), 151(d)(5)(A)",
         confer "Except as otherwise provided in this subsection, the term “exemption amount” means $2,000.":
 the exemption amount of a tax unit is an amount if
-    2026-01-01 <= the calculation date
-    and the tax unit is taxable year begins after exemption amount zero start
-        and the post 2017 exemption amount is the amount
-        otherwise the tax unit is a tax_unit
-            and the statutory exemption amount base is the amount.
+    the tax unit is taxable year begins after exemption amount zero start
+    and the post 2017 exemption amount is the amount
+    otherwise the tax unit is a tax_unit
+    and the statutory exemption amount base is the amount.
 
 rule exemption_individual_eligible_1 with provenance "26 USC 151" at "(b), 151(e)",
         confer "An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse ... has no gross income and is not the dependent of another taxpayer.":
 a person is exemption individual eligible if
-    2026-01-01 <= the calculation date
-    and the person is tin included on return claiming exemption
+    the person is tin included on return claiming exemption
     and the person is taxpayer.
 
 rule exemption_individual_eligible_2 with provenance "26 USC 151" at "(b), 151(e)",
         confer "An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse ... has no gross income and is not the dependent of another taxpayer.":
 a person is exemption individual eligible if
-    2026-01-01 <= the calculation date
-    and the person is tin included on return claiming exemption
+    the person is tin included on return claiming exemption
     and the person is spouse of taxpayer
     and it is not the case that the filing status of the person = 1
     and the spouse of the person has no gross income for calendar year
@@ -694,30 +588,27 @@ a person is exemption individual eligible if
 rule section_151_exemption_deduction with provenance "26 USC 151" at "(a), 151(b), 151(c), 151(d)(5)(A), 151(e)",
         confer "the exemptions provided by this section shall be allowed as deductions in computing taxable income":
 the section 151 exemption deduction of a tax unit is an amount N if
-    2026-01-01 <= the calculation date
-    and the taxpayer of the tax unit is individual
-        and a number M is the count of each P such that
-            a person P is a exemption individual of the tax unit
-        and a number Q is the count of each K such that
-            a person K is a exemption individual of the tax unit
-            and it is not the case that K is exemption individual eligible
-        and N = the exemption amount of the tax unit * (M - Q)
-        otherwise the tax unit is a tax_unit
-            and N = 0.
+    the taxpayer of the tax unit is individual
+    and a number M is the count of each P such that
+        a person P is a exemption individual of the tax unit
+    and a number Q is the count of each K such that
+        a person K is a exemption individual of the tax unit
+        and it is not the case that K is exemption individual eligible
+    and N = the exemption amount of the tax unit * (M - Q)
+    otherwise the tax unit is a tax_unit
+    and N = 0.
 
 rule senior_deduction_qualified_individual_1 with provenance "26 USC 151" at "(d)(5)(C)(ii), 151(d)(5)(C)(iv)",
         confer "the term “qualified individual” means— (I) the taxpayer, if the taxpayer has attained age 65 before the close of the taxable year, and (II) in the case of a joint return, the taxpayer’s spouse, if such spouse has attained age 65 before the close of the taxable year.":
 the senior deduction of a person qualified individual if
-    2026-01-01 <= the calculation date
-    and the person qualified individual social security number included on return
+    the person qualified individual social security number included on return
     and the age of the person >= the senior deduction age threshold
     and the person is taxpayer.
 
 rule senior_deduction_qualified_individual_2 with provenance "26 USC 151" at "(d)(5)(C)(ii), 151(d)(5)(C)(iv)",
         confer "the term “qualified individual” means— (I) the taxpayer, if the taxpayer has attained age 65 before the close of the taxable year, and (II) in the case of a joint return, the taxpayer’s spouse, if such spouse has attained age 65 before the close of the taxable year.":
 the senior deduction of a person qualified individual if
-    2026-01-01 <= the calculation date
-    and the person qualified individual social security number included on return
+    the person qualified individual social security number included on return
     and the age of the person >= the senior deduction age threshold
     and the person is spouse of taxpayer
     and the filing status of the person = 1.
@@ -725,25 +616,22 @@ the senior deduction of a person qualified individual if
 rule senior_deduction_modified_adjusted_gross_income with provenance "26 USC 151" at "(d)(5)(C)(iii)(II)",
         confer "modified adjusted gross income means the adjusted gross income for the taxable year increased by any amount excluded from gross income under section 911, 931, or 933.":
 the senior deduction modified adjusted gross income of a tax unit is an amount N if
-    2026-01-01 <= the calculation date
-    and a number M = the adjusted gross income of the tax unit + the section 911 amount excluded from gross income of the tax unit + the amount excluded from gross income under section 931 of the tax unit + the income excluded from gross income under section 933 of the tax unit
+    a number M = the adjusted gross income of the tax unit + the section 911 amount excluded from gross income of the tax unit + the amount excluded from gross income under section 931 of the tax unit + the income excluded from gross income under section 933 of the tax unit
     and the maximum of 0 and M is N.
 
 rule senior_deduction_phaseout_threshold with provenance "26 USC 151" at "(d)(5)(C)(iii)(I)",
         confer "exceeds $75,000 ($150,000 in the case of a joint return)":
 the senior deduction phaseout threshold of a tax unit is an amount if
-    2026-01-01 <= the calculation date
-    and the filing status of the tax unit is a code C
-        and C = 1
-        and the senior deduction phaseout threshold joint is the amount
-        otherwise the tax unit is a tax_unit
-            and the senior deduction phaseout threshold other is the amount.
+    the filing status of the tax unit is a code C
+    and C = 1
+    and the senior deduction phaseout threshold joint is the amount
+    otherwise the tax unit is a tax_unit
+    and the senior deduction phaseout threshold other is the amount.
 
 rule senior_deduction_amount_per_qualified_individual with provenance "26 USC 151" at "(d)(5)(C)(i), 151(d)(5)(C)(iii)(I)",
         confer "the $6,000 amount in clause (i) shall be reduced (but not below zero) by 6 percent of so much of the taxpayer’s modified adjusted gross income as exceeds $75,000 ($150,000 in the case of a joint return)":
 the senior deduction amount per qualified individual of a tax unit is an amount N if
-    2026-01-01 <= the calculation date
-    and a number M = the senior deduction modified adjusted gross income of the tax unit - the senior deduction phaseout threshold of the tax unit
+    a number M = the senior deduction modified adjusted gross income of the tax unit - the senior deduction phaseout threshold of the tax unit
     and the maximum of 0 and M is a number K
     and a number P = the senior deduction base amount - the senior deduction phaseout rate * K
     and the maximum of 0 and P is N.
@@ -751,8 +639,7 @@ the senior deduction amount per qualified individual of a tax unit is an amount 
 rule senior_deduction_eligible_1 with provenance "26 USC 151" at "(d)(5)(C)(i), 151(d)(5)(C)(v)",
         confer "In the case of a taxable year beginning before January 1, 2029":
 a tax unit is senior deduction eligible if
-    2026-01-01 <= the calculation date
-    and the taxpayer of the tax unit is individual
+    the taxpayer of the tax unit is individual
     and the tax unit is taxable year begins before senior deduction termination
     and it is not the case that the filing status of the tax unit = 1
     and it is not the case that the filing status of the tax unit = 2.
@@ -760,24 +647,22 @@ a tax unit is senior deduction eligible if
 rule senior_deduction_eligible_2 with provenance "26 USC 151" at "(d)(5)(C)(i), 151(d)(5)(C)(v)",
         confer "In the case of a taxable year beginning before January 1, 2029":
 a tax unit is senior deduction eligible if
-    2026-01-01 <= the calculation date
-    and the taxpayer of the tax unit is individual
+    the taxpayer of the tax unit is individual
     and the tax unit is taxable year begins before senior deduction termination
     and the filing status of the tax unit = 1.
 
 rule senior_deduction with provenance "26 USC 151" at "(d)(5)(C)",
         confer "there shall be allowed a deduction in an amount equal to $6,000 for each qualified individual with respect to the taxpayer":
 the senior deduction of a tax unit is an amount N if
-    2026-01-01 <= the calculation date
-    and the tax unit is senior deduction eligible
-        and a number M is the count of each P such that
-            a person P is a senior deduction individual of the tax unit
-        and a number Q is the count of each K such that
-            a person K is a senior deduction individual of the tax unit
-            and it is not the case that the senior deduction of K qualified individual
-        and N = the senior deduction amount per qualified individual of the tax unit * (M - Q)
-        otherwise the tax unit is a tax_unit
-            and N = 0.
+    the tax unit is senior deduction eligible
+    and a number M is the count of each P such that
+        a person P is a senior deduction individual of the tax unit
+    and a number Q is the count of each K such that
+        a person K is a senior deduction individual of the tax unit
+        and it is not the case that the senior deduction of K qualified individual
+    and N = the senior deduction amount per qualified individual of the tax unit * (M - Q)
+    otherwise the tax unit is a tax_unit
+    and N = 0.
 
 
 % 26 U.S.C. 7703 — us:statutes/26/7703
@@ -785,51 +670,42 @@ the senior deduction of a tax unit is an amount N if
 the text of "26 USC 7703" is at "sources/us/statutes/26/7703.yaml".
 
 the child principal abode fraction threshold is a rate R if
-    2026-01-01 <= the calculation date
-    and R = 1 / 2.
+    R = 1 / 2.
 
 the household cost fraction threshold is a rate R if
-    2026-01-01 <= the calculation date
-    and R = 1 / 2.
+    R = 1 / 2.
 
-rule spouse_absence_period_months with provenance "26 USC 7703" at "(b)(3)":
-the spouse absence period months is 6 if
-    2026-01-01 <= the calculation date.
+the spouse absence period months is 6, as stated in "26 USC 7703" at "(b)(3)".
 
 rule taxpayer_married_under_general_rule_1 with provenance "26 USC 7703" at "(a)":
 a tax unit is taxpayer married under general rule if
-    2026-01-01 <= the calculation date
-    and the tax unit is spouse dies during taxable year
+    the tax unit is spouse dies during taxable year
     and the tax unit is taxpayer married at time of spouse death
     and it is not the case that the tax unit is legally separated under decree of divorce or separate maintenance.
 
 rule taxpayer_married_under_general_rule_2 with provenance "26 USC 7703" at "(a)":
 a tax unit is taxpayer married under general rule if
-    2026-01-01 <= the calculation date
-    and it is not the case that the tax unit is spouse dies during taxable year
+    it is not the case that the tax unit is spouse dies during taxable year
     and the tax unit is taxpayer married at close of taxable year
     and it is not the case that the tax unit is legally separated under decree of divorce or separate maintenance.
 
 rule living_apart_child_has_required_abode_and_deduction_1 with provenance "26 USC 7703" at "(b)(1)":
 the living apart child of a person has required abode and deduction if
-    2026-01-01 <= the calculation date
-    and the person is child within federal tax child definition
+    the person is child within federal tax child definition
     and the taxpayer household of the person is child principal place of abode
     and the child principal abode fraction of taxable year of the person > the child principal abode fraction threshold
     and the person is exemption individual eligible.
 
 rule living_apart_child_has_required_abode_and_deduction_2 with provenance "26 USC 7703" at "(b)(1)":
 the living apart child of a person has required abode and deduction if
-    2026-01-01 <= the calculation date
-    and the person is child within federal tax child definition
+    the person is child within federal tax child definition
     and the taxpayer household of the person is child principal place of abode
     and the child principal abode fraction of taxable year of the person > the child principal abode fraction threshold
     and the person would be entitled to child deduction but for parent release rule.
 
 rule taxpayer_not_considered_married_when_living_apart with provenance "26 USC 7703" at "(b)":
 a tax unit is taxpayer not considered married when living apart if
-    2026-01-01 <= the calculation date
-    and the tax unit is taxpayer married under general rule
+    the tax unit is taxpayer married under general rule
     and the taxpayer of the tax unit files separate return
     and the tax unit is taxpayer maintains household as home
     and a number N is the count of each P such that
@@ -843,8 +719,7 @@ a tax unit is taxpayer not considered married when living apart if
 
 rule taxpayer_considered_married_after_living_apart_rule with provenance "26 USC 7703" at "(a), (b)":
 a tax unit is taxpayer considered married after living apart rule if
-    2026-01-01 <= the calculation date
-    and the tax unit is taxpayer married under general rule
+    the tax unit is taxpayer married under general rule
     and it is not the case that the tax unit is taxpayer not considered married when living apart.
 
 
@@ -853,59 +728,60 @@ the text of "Rev. Proc. 2025-32 section 3.06(1)" is at "sources/us/policies/irs/
 
 the text of "Rev. Proc. 2025-32 section 3.06(2)" is at "sources/us/policies/irs/rev-proc-2025-32/earned-income-credit.yaml".
 
-% The row in force on the calculation date, of the table below.
-the eitc earned income amounts for a child count is an amount if
-    the eitc earned income amounts for the child count on the calculation date is the amount under table eitc_earned_income_amounts.
+the eitc earned income amounts for 0 is 8680, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc earned income amounts for 1 is 13020, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc earned income amounts for 2 is 18290, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc earned income amounts for 3 is 18290, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
 
-% The row in force on the calculation date, of the table below.
-the eitc maximum credit amounts for a child count is an amount if
-    the eitc maximum credit amounts for the child count on the calculation date is the amount under table eitc_maximum_credit_amounts.
+the eitc maximum credit amounts for 0 is 664, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc maximum credit amounts for 1 is 4427, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc maximum credit amounts for 2 is 7316, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc maximum credit amounts for 3 is 8231, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
 
-% The row in force on the calculation date, of the table below.
-the eitc threshold phaseout amounts joint for a child count is an amount if
-    the eitc threshold phaseout amounts joint for the child count on the calculation date is the amount under table eitc_threshold_phaseout_amounts_joint.
+the eitc threshold phaseout amounts joint for 0 is 18140, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc threshold phaseout amounts joint for 1 is 31160, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc threshold phaseout amounts joint for 2 is 31160, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc threshold phaseout amounts joint for 3 is 31160, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
 
-% The row in force on the calculation date, of the table below.
-the eitc completed phaseout amounts joint for a child count is an amount if
-    the eitc completed phaseout amounts joint for the child count on the calculation date is the amount under table eitc_completed_phaseout_amounts_joint.
+the eitc completed phaseout amounts joint for 0 is 26820, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc completed phaseout amounts joint for 1 is 58863, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc completed phaseout amounts joint for 2 is 65899, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc completed phaseout amounts joint for 3 is 70244, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
 
-% The row in force on the calculation date, of the table below.
-the eitc threshold phaseout amounts other for a child count is an amount if
-    the eitc threshold phaseout amounts other for the child count on the calculation date is the amount under table eitc_threshold_phaseout_amounts_other.
+the eitc threshold phaseout amounts other for 0 is 10860, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc threshold phaseout amounts other for 1 is 23890, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc threshold phaseout amounts other for 2 is 23890, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc threshold phaseout amounts other for 3 is 23890, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
 
-% The row in force on the calculation date, of the table below.
-the eitc completed phaseout amounts other for a child count is an amount if
-    the eitc completed phaseout amounts other for the child count on the calculation date is the amount under table eitc_completed_phaseout_amounts_other.
+the eitc completed phaseout amounts other for 0 is 19540, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc completed phaseout amounts other for 1 is 51593, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc completed phaseout amounts other for 2 is 58629, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
+the eitc completed phaseout amounts other for 3 is 62974, as stated in "Rev. Proc. 2025-32 section 3.06(1)".
 
-rule eitc_maximum_investment_income with provenance "Rev. Proc. 2025-32 section 3.06(2)":
-the eitc maximum investment income is 12200 if
-    2026-01-01 <= the calculation date.
+the eitc maximum investment income is 12200, as stated in "Rev. Proc. 2025-32 section 3.06(2)".
 
 
 % 26 U.S.C. 32 — us:statutes/26/32
 "26 USC 32" is published at "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section32".
 the text of "26 USC 32" is at "sources/us/statutes/26/32.yaml".
 
-% The row in force on the calculation date, of the table below.
-the eitc phase in rates for a child count is a rate if
-    the eitc phase in rates for the child count on the calculation date is the rate under table eitc_phase_in_rates.
+the eitc phase in rates for 0 is 0.0765, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
+the eitc phase in rates for 1 is 0.34, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
+the eitc phase in rates for 2 is 0.4, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
+the eitc phase in rates for 3 is 0.45, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
 
-% The row in force on the calculation date, of the table below.
-the eitc phase out rates for a child count is a rate if
-    the eitc phase out rates for the child count on the calculation date is the rate under table eitc_phase_out_rates.
+the eitc phase out rates for 0 is 0.0765, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
+the eitc phase out rates for 1 is 0.1598, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
+the eitc phase out rates for 2 is 0.2106, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
+the eitc phase out rates for 3 is 0.2106, as stated in "26 USC 32" at "(b)(1)", confer "credit percentage and phaseout percentage table".
 
-rule eitc_childless_minimum_age with provenance "26 USC 32" at "(c)(1)(A)(ii)(II)":
-the eitc childless minimum age is 25 if
-    2026-01-01 <= the calculation date.
+the eitc childless minimum age is 25, as stated in "26 USC 32" at "(c)(1)(A)(ii)(II)".
 
-rule eitc_childless_age_ceiling_exclusive with provenance "26 USC 32" at "(c)(1)(A)(ii)(II)":
-the eitc childless age ceiling exclusive is 65 if
-    2026-01-01 <= the calculation date.
+the eitc childless age ceiling exclusive is 65, as stated in "26 USC 32" at "(c)(1)(A)(ii)(II)".
 
 rule eitc_qualifying_child_base with provenance "26 USC 32" at "(c)(3), 26 USC 152(c)":
 a person is eitc qualifying child base if
-    2026-01-01 <= the calculation date
-    and the person is qualifying child relationship
+    the person is qualifying child relationship
     and the individual principal place of abode with taxpayer fraction of the person > the abode fraction threshold
     and the person is age requirements met
     and it is not the case that the person is individual filed joint return with spouse other than only for claim of refund
@@ -913,16 +789,14 @@ a person is eitc qualifying child base if
 
 rule eitc_qualifying_child_1 with provenance "26 USC 32" at "(c)(3)":
 a person is eitc qualifying child if
-    2026-01-01 <= the calculation date
-    and the person is eitc qualifying child base
+    the person is eitc qualifying child base
     and the qualifying child principal place of abode of the person is in united states
     and the person is qualifying child name age and tin included on return
     and it is not the case that the qualifying child marital status of the person requires section 151 entitlement.
 
 rule eitc_qualifying_child_2 with provenance "26 USC 32" at "(c)(3)":
 a person is eitc qualifying child if
-    2026-01-01 <= the calculation date
-    and the person is eitc qualifying child base
+    the person is eitc qualifying child base
     and the qualifying child principal place of abode of the person is in united states
     and the person is qualifying child name age and tin included on return
     and the taxpayer entitled to section 151 deduction for child or of the person would be but for section 152 e.
@@ -930,8 +804,7 @@ a person is eitc qualifying child if
 rule eitc_child_count with provenance "26 USC 32" at "(b)(1), 32(c)(3)",
         confer "credit percentage and phaseout percentage table":
 the eitc child count of a tax unit is a number N if
-    2026-01-01 <= the calculation date
-    and the tax unit is a tax_unit
+    the tax unit is a tax_unit
     and a number M is the count of each P such that
         a person P is a qualifying child of the tax unit
     and a number Q is the count of each K such that
@@ -942,158 +815,75 @@ the eitc child count of a tax unit is a number N if
 rule eitc_capped_child_count with provenance "26 USC 32" at "(b)(1)",
         confer "credit percentage and phaseout percentage table":
 the eitc capped child count of a tax unit is a number N if
-    2026-01-01 <= the calculation date
-    and the eitc child count of the tax unit is a number M
+    the eitc child count of the tax unit is a number M
     and the minimum of M and 3 is N.
 
 rule eitc_phase_in_rate with provenance "26 USC 32" at "(b)(1)",
         confer "credit percentage and phaseout percentage table":
-the eitc phase in rate of a tax unit is a rate if
-    2026-01-01 <= the calculation date
-    and the eitc capped child count of the tax unit is a number N
-        and N = 0
-        and the eitc phase in rates for 0 is the rate
-        otherwise the eitc capped child count of the tax unit is a number M
-            and M = 1
-            and the eitc phase in rates for 1 is the rate
-        otherwise the eitc capped child count of the tax unit is a number K
-            and K = 2
-            and the eitc phase in rates for 2 is the rate
-        otherwise the eitc capped child count of the tax unit is a number P
-            and P = 3
-            and the eitc phase in rates for 3 is the rate.
+the eitc phase in rate of a tax unit is the eitc phase in rates for the eitc capped child count of the tax unit.
 
 rule eitc_phase_out_rate with provenance "26 USC 32" at "(b)(1)",
         confer "credit percentage and phaseout percentage table":
-the eitc phase out rate of a tax unit is a rate if
-    2026-01-01 <= the calculation date
-    and the eitc capped child count of the tax unit is a number N
-        and N = 0
-        and the eitc phase out rates for 0 is the rate
-        otherwise the eitc capped child count of the tax unit is a number M
-            and M = 1
-            and the eitc phase out rates for 1 is the rate
-        otherwise the eitc capped child count of the tax unit is a number K
-            and K = 2
-            and the eitc phase out rates for 2 is the rate
-        otherwise the eitc capped child count of the tax unit is a number P
-            and P = 3
-            and the eitc phase out rates for 3 is the rate.
+the eitc phase out rate of a tax unit is the eitc phase out rates for the eitc capped child count of the tax unit.
 
 rule eitc_earned_income_amount with provenance "26 USC 32" at "(b)(2), 32(j)",
         confer "dollar amounts in subsections (b)(2) and (i)(1) shall be increased":
-the eitc earned income amount of a tax unit is an amount if
-    2026-01-01 <= the calculation date
-    and the eitc capped child count of the tax unit is a number N
-        and N = 0
-        and the eitc earned income amounts for 0 is the amount
-        otherwise the eitc capped child count of the tax unit is a number M
-            and M = 1
-            and the eitc earned income amounts for 1 is the amount
-        otherwise the eitc capped child count of the tax unit is a number K
-            and K = 2
-            and the eitc earned income amounts for 2 is the amount
-        otherwise the eitc capped child count of the tax unit is a number P
-            and P = 3
-            and the eitc earned income amounts for 3 is the amount.
+the eitc earned income amount of a tax unit is the eitc earned income amounts for the eitc capped child count of the tax unit.
 
 rule eitc_maximum with provenance "26 USC 32" at "(a)(2)(A), 32(b)(1), 32(b)(2)",
         confer "credit percentage of the earned income amount":
-the eitc maximum of a tax unit is an amount if
-    2026-01-01 <= the calculation date
-    and the eitc capped child count of the tax unit is a number N
-        and N = 0
-        and the eitc maximum credit amounts for 0 is the amount
-        otherwise the eitc capped child count of the tax unit is a number M
-            and M = 1
-            and the eitc maximum credit amounts for 1 is the amount
-        otherwise the eitc capped child count of the tax unit is a number K
-            and K = 2
-            and the eitc maximum credit amounts for 2 is the amount
-        otherwise the eitc capped child count of the tax unit is a number P
-            and P = 3
-            and the eitc maximum credit amounts for 3 is the amount.
+the eitc maximum of a tax unit is the eitc maximum credit amounts for the eitc capped child count of the tax unit.
 
 rule eitc_phase_out_start with provenance "26 USC 32" at "(b)(2), 32(j)",
         confer "phaseout amount determined under subparagraph (A) shall be increased by $5,000":
 the eitc phase out start of a tax unit is an amount if
-    2026-01-01 <= the calculation date
-    and the filing status of the tax unit is a code C
-        and C = 1
-        and the eitc capped child count of the tax unit = 0
-        and the eitc threshold phaseout amounts joint for 0 is the amount
-        otherwise the filing status of the tax unit is C
-            and C = 1
-            and the eitc capped child count of the tax unit = 1
-            and the eitc threshold phaseout amounts joint for 1 is the amount
-        otherwise the filing status of the tax unit is C
-            and C = 1
-            and the eitc capped child count of the tax unit = 2
-            and the eitc threshold phaseout amounts joint for 2 is the amount
-        otherwise the filing status of the tax unit is C
-            and C = 1
-            and the eitc capped child count of the tax unit = 3
-            and the eitc threshold phaseout amounts joint for 3 is the amount
-        otherwise the eitc capped child count of the tax unit is a number N
-            and N = 0
-            and the eitc threshold phaseout amounts other for 0 is the amount
-        otherwise the eitc capped child count of the tax unit is a number M
-            and M = 1
-            and the eitc threshold phaseout amounts other for 1 is the amount
-        otherwise the eitc capped child count of the tax unit is a number K
-            and K = 2
-            and the eitc threshold phaseout amounts other for 2 is the amount
-        otherwise the eitc capped child count of the tax unit is a number P
-            and P = 3
-            and the eitc threshold phaseout amounts other for 3 is the amount.
+    the filing status of the tax unit is a code C
+    and C = 1
+    and the eitc threshold phaseout amounts joint for the eitc capped child count of the tax unit is the amount
+    otherwise the eitc capped child count of the tax unit is a number
+    and the eitc threshold phaseout amounts other for the number is the amount.
 
 rule eitc_phase_out_income with provenance "26 USC 32" at "(a)(2)(B)",
         confer "adjusted gross income (or, if greater, the earned income)":
 the eitc phase out income of a tax unit is an amount N if
-    2026-01-01 <= the calculation date
-    and the adjusted gross income of the tax unit is an amount M
+    the adjusted gross income of the tax unit is an amount M
     and the maximum of M and the earned income of the tax unit is N.
 
 rule eitc_phased_in with provenance "26 USC 32" at "(a)(1)",
         confer "credit percentage of so much of the taxpayer’s earned income for the taxable year as does not exceed the earned income amount":
 the eitc phased in of a tax unit is an amount N if
-    2026-01-01 <= the calculation date
-    and the earned income of the tax unit is an amount M
-        and M >= the eitc earned income amount of the tax unit
-        and the eitc maximum of the tax unit is N
-        otherwise the eitc phase in rate of the tax unit is a rate R
-            and the maximum of 0 and the earned income of the tax unit is a number K
-            and the minimum of K and the eitc earned income amount of the tax unit is a number P
-            and N = R * P.
+    the earned income of the tax unit is an amount M
+    and M >= the eitc earned income amount of the tax unit
+    and the eitc maximum of the tax unit is N
+    otherwise the eitc phase in rate of the tax unit is a rate R
+    and the maximum of 0 and the earned income of the tax unit is a number K
+    and the minimum of K and the eitc earned income amount of the tax unit is a number P
+    and N = R * P.
 
 rule eitc_reduction with provenance "26 USC 32" at "(a)(2)(B)",
         confer "phaseout percentage of so much of the adjusted gross income (or, if greater, the earned income) of the taxpayer":
 the eitc reduction of a tax unit is an amount N if
-    2026-01-01 <= the calculation date
-    and a number M = the eitc phase out income of the tax unit - the eitc phase out start of the tax unit
+    a number M = the eitc phase out income of the tax unit - the eitc phase out start of the tax unit
     and the maximum of 0 and M is a number K
     and N = the eitc phase out rate of the tax unit * K.
 
 rule eitc_before_eligibility with provenance "26 USC 32" at "(a)",
         confer "shall not exceed the excess (if any) of the credit percentage of the earned income amount, over the phaseout percentage":
 the eitc before eligibility of a tax unit is an amount N if
-    2026-01-01 <= the calculation date
-    and the eitc phased in of the tax unit is an amount M
+    the eitc phased in of the tax unit is an amount M
     and a number K = the eitc maximum of the tax unit - the eitc reduction of the tax unit
     and the minimum of M and K is a number P
     and the maximum of 0 and P is N.
 
 rule eitc_childless_age_eligible with provenance "26 USC 32" at "(c)(1)(A)(ii)(II)":
 a person is eitc childless age eligible if
-    2026-01-01 <= the calculation date
-    and the age of the person >= the eitc childless minimum age
+    the age of the person >= the eitc childless minimum age
     and the age of the person < the eitc childless age ceiling exclusive.
 
 rule eitc_demographic_eligible with provenance "26 USC 32" at "(c)(1)(A)-(D), 32(d), 32(e), 32(k)",
         confer "eligible individual with a qualifying child for the taxable year":
 a tax unit is eitc demographic eligible if
-    2026-01-01 <= the calculation date
-    and the eitc child count of the tax unit is a number N
+    the eitc child count of the tax unit is a number N
         and N > 0
         or the tax unit is childless taxpayer principal place of abode in united states more than half year
             and the tax unit is childless taxpayer or spouse age eligible for eitc
@@ -1113,39 +903,38 @@ a tax unit is eitc demographic eligible if
 rule eitc_identification_requirements_satisfied_1 with provenance "26 USC 32" at "(c)(1)(E), 26 USC 32(m)",
         confer "No credit shall be allowed under this section":
 a tax unit is eitc identification requirements satisfied if
-    2026-01-01 <= the calculation date
-    and the taxpayer of the tax unit includes required social security number on return
+    the taxpayer of the tax unit includes required social security number on return
     and it is not the case that the tax unit is taxpayer married under general rule.
 
 rule eitc_identification_requirements_satisfied_2 with provenance "26 USC 32" at "(c)(1)(E), 26 USC 32(m)",
         confer "No credit shall be allowed under this section":
 a tax unit is eitc identification requirements satisfied if
-    2026-01-01 <= the calculation date
-    and the taxpayer of the tax unit includes required social security number on return
+    the taxpayer of the tax unit includes required social security number on return
     and the spouse of the tax unit includes required social security number on return.
 
 rule eitc_investment_income_eligible with provenance "26 USC 32" at "(i), 32(j)",
         confer "No credit shall be allowed under subsection (a) for the taxable year":
 a tax unit is eitc investment income eligible if
-    2026-01-01 <= the calculation date
-    and the eitc relevant investment income of the tax unit <= the eitc maximum investment income.
+    the eitc relevant investment income of the tax unit <= the eitc maximum investment income.
 
 rule eitc_allowed with provenance "26 USC 32" at "(a), 32(c)(1)(E), 32(i), 32(k)",
         confer "there shall be allowed as a credit against the tax imposed by this subtitle for the taxable year":
 a tax unit is eitc allowed if
-    2026-01-01 <= the calculation date
-    and the tax unit is eitc demographic eligible
+    the tax unit is eitc demographic eligible
     and the tax unit is eitc identification requirements satisfied
     and the tax unit is eitc investment income eligible.
 
 rule eitc with provenance "26 USC 32" at "(a), 32(c)(1)(E), 32(i), 32(k)",
         confer "there shall be allowed as a credit":
 the eitc of a tax unit is an amount N if
-    2026-01-01 <= the calculation date
-    and the tax unit is eitc allowed
-        and the eitc before eligibility of the tax unit is N
-        otherwise the tax unit is a tax_unit
-            and N = 0.
+    the tax unit is eitc allowed
+    and the eitc before eligibility of the tax unit is N
+    otherwise the tax unit is a tax_unit
+    and N = 0.
+
+% Every rule of the twin applies from 2026-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date < 2026-01-01.
 
 scenario one_child_phase_in_and_allowed is, as stated in "sources/us/statutes/26/32.test.yaml" at case 1:
     tax_unit_1 is a tax_unit.

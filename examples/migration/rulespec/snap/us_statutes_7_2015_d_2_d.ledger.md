@@ -22,7 +22,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2015/d/2/D#treatment_and_rehabilitation_program_participation_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_treatment_and_rehabilitation_program_participation_exemption_applies |  |
+| us:statutes/7/2015/d/2/D#treatment_and_rehabilitation_program_participation_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence | rs_treatment_and_rehabilitation_program_participation_exemption_applies |  |
 | input person_otherwise_required_to_comply_with_paragraph_1_requirements | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_otherwise_required_to_comply_with_paragraph_1_requirements |  |
 | input person_is_regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program |  |
 
