@@ -125,6 +125,47 @@ query q is:
     assertion(sub_string(Tests, _, _, _, "    households:\n      g1:\n        members: [p1]\n        savings: 100")),
     assertion(\+ sub_string(Tests, _, _, _, "    benunits:\n      g1:\n        members: [p1]\n        savings")).
 
+%   A case about a benefit unit that states a value of its household (the
+%   SNAP cases' state code) gives it to the household's group.
+test(another_groups_value_comes_with_the_case) :-
+    T = "the target language is: prolog.
+
+the templates are:
+    *a person* is a member of *a benunit*.
+    *a person* is a member of *a household*.
+    the region of *a household* is *a text*.
+    *a person* is northern.
+    *a benunit* is eligible.
+
+the knowledge base care includes:
+
+a person is northern if
+    the person is a member of a household
+    and the region of the household is \"north\".
+
+a benunit is eligible if
+    the benunit is a benunit
+    and a number N is the count of each P such that
+        a person P is a member of the benunit
+        and P is northern
+    and N > 0.
+
+scenario one is:
+    benunit_1 is a benunit.
+    household_1 is a household.
+    the region of household_1 is \"north\".
+    person_1 is a person.
+    person_1 is a member of benunit_1.
+    person_1 is a member of household_1.
+    q expects answers [\"benunit_1 is eligible\"].
+
+query q is:
+    which benunit is eligible.
+",
+    le_kbs:load_text(T, KB),
+    openfisca_module(KB, _, Tests),
+    assertion(sub_string(Tests, _, _, _, "    households:\n      g1:\n        members: [p1]\n        region: north")).
+
 %   A value a case may give, after the date guards of a rule in force for a
 %   period, is still the rule's given value (a PolicyEngine-US twin's
 %   snap_max_allotment was refused for it); a value another variable gives

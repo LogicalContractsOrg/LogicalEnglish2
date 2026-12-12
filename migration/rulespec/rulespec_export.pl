@@ -1423,7 +1423,8 @@ case_out(MId, Ts, Qs, case(N, Lines), case(N, Period, Inputs, Outputs)) :-
                    name_(FF, Name), format(atom(K), '~w#input.~w', [MId, Name]) ), InD),
     %  (the value a case gives in place of a rule's: the rule's value it sets)
     findall(K-V, ( member(F, Fs), ( given_input(MId, Subject, F, K, V) ; stated_judgment(MId, Subject, F, K, V) ) ), InG),
-    append([In00, InD, InG], In0),
+    group_inputs(MId, Subject, Fs, In00, InO),
+    append([In00, InD, InG, InO], In0),
     relation_inputs(MId, Subject, Fs, RIn),
     false_inputs(MId, In0, Fs, Subject, FIn),
     append([In0, RIn, FIn], Inputs),
@@ -1463,6 +1464,23 @@ stated_judgment(MId, S, F, Key, true) :-
     compound(F), functor(F, FF, 1), t_(FF, 1, derived(judgment, _), _),
     arg(1, F, S0), S0 == S,
     name_(FF, Name), format(atom(Key), '~w#input.~w', [MId, Name]).
+
+%   The inputs of the case's other groups (OpenFisca: the household's
+%   state code in a case about a SNAP unit), when the case has one thing of
+%   that kind and it is not one of the subject's members: of_export.pl puts
+%   each in the group of its variable's entity. Left out, OpenFisca reads
+%   the household's text as '' and a table looked up with it has no row
+%   (17 SNAP cases).
+group_inputs(MId, Subject, Fs, In, GIn) :-
+    (   nb_current(rs_export_stated, input), Subject \== none
+    ->  findall(K-V, ( member(is_a(G, T), Fs), G \== Subject,
+                       \+ ( member(is_a(G2, T), Fs), G2 \== G ),
+                       \+ ( member(F, Fs), functor(F, RF, 2), t_(RF, 2, relation(_, _), _), F =.. [_, A, B],
+                             ( A == G, B == Subject ; B == G, A == Subject ) ),
+                       member(F, Fs), fact_input(MId, G, F, K, V), \+ memberchk(K-_, In) ), GIn0),
+        sort(GIn0, GIn)
+    ;   GIn = []
+    ).
 
 yaml_value(date(Y, M, D), A) :- !, iso(Y, M, D, A).
 yaml_value(V, V).
