@@ -1920,3 +1920,32 @@ failed in the first round's runs before and after, passed this time).
   first word (LE2 `le_grammar.pl`, `function_candidates/3`): 120 s. The
   build after that change was stopped for lack of memory, so the committed
   twin is still the one of October.
+
+### 12 December 2026: RSA whole, SNAP's way back without errors, the twins rebuilt
+
+- **RSA: 117 of 117.** The query asks for any family. `rsa_base_ressources`
+  read the family's benefits first, so the builder took the family as
+  named and wrote no `la famille est une famille`; the writer folds those
+  values into the final calculation, after the sum of the members'
+  contributions, so the sum ran over every group the child belongs to
+  (family, tax household, dwelling: three groups, 3 × 199.12). A value of
+  the subject read only for the calculation no longer counts as naming it
+  (`rulespec_twin.pl`, `aggregate_first/2`, `folded_value/3`).
+- **The way back of SNAP: 395 of 419, no errors** (382 pass, 20 fail,
+  17 errors before). The 17 errors were not cases without a state code:
+  each case states its household's `state_code_str` and `state_group_str`,
+  but the export read the case around the SNAP unit and left the
+  household's own values out, so OpenFisca read `''` and the tables
+  looked up with it had no row. The inputs of a group that is the case's
+  only one of its kind, and not a member of the subject, now come with the
+  case (`rulespec_export.pl`, `group_inputs/5`). Of the 17, 13 pass; the
+  other 4 fail as they fail in the twin (child support stated for a year,
+  read for a month).
+- **Rebuilt**: `impot_revenu` 2,290 of 2,302 (the build alone takes more
+  than 8 hours; built before the RSA fix), `aides_logement` 50 of 50,
+  `ctc` 56 of 57, `snap` 388 of 439 (382 before: its dated tables answer
+  six net-income cases), `universal_credit` 220 of 222, and the other
+  twins with the current writer (results unchanged). Test cases that
+  pass on openfisca-core after the way back (`runs/roundtrip.txt`):
+  country template 32 of 32, EITC 39 of 42, CTC 46 of 47, SNAP 395 of
+  419, Universal Credit 164 of 167, Child Benefit 4 of 4.
