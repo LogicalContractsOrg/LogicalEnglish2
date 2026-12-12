@@ -429,6 +429,16 @@ test(provenance_views_scoped) :- roundtrips('examples/regulatory/eu261_integrati
 test(and_or_precedence) :- roundtrips('testing/fixtures/le/and_or_precedence.le').
 test(aggregates) :- roundtrips('examples/moreExamples/domains/tax/sbpp_0.le').
 test(portuguese) :- roundtrips('examples/pt/desconhecidos.le').
+%   A program read back keeps its views and services (B7).
+test(views_and_services) :-
+    le_kbs:load('examples/regulatory/semantic_match.le', KB1, [skip_tests]),
+    le_writer:kb_to_ir(KB1, program(H, _)),
+    assertion(memberchk(services([service(matcher, 'stub:matcher', 'semantic matcher')]), H)),
+    le_kbs:load('examples/migration/blawx/covid_test/covid_test.le', KB2, [skip_tests]),
+    le_writer:kb_to_ir(KB2, program(_, Items)),
+    memberchk(view('the act', Ss), Items),
+    assertion(memberchk('the title is "Covid Test Rule, as Blawx encodes it".', Ss)),
+    assertion(memberchk('the result can be flipped.', Ss)).
 test(numbering, [condition(current_module(le_extensions))]) :-
     roundtrips('examples/moreExamples/language/extensions/numbering_test.le').
 

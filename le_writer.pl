@@ -3863,14 +3863,47 @@ kb_to_ir_(KB, program(Header, Items)) :-
     findall(R, ( current_predicate(KB:le_included_scenarios/3), KB:le_included_scenarios(R, _, _) ), Ss0),
     list_to_set(Ss0, Ss),
     ( Ss == [] -> IncS = [] ; IncS = [scenarios(Ss)] ),
-    append([[kb(Name), target(Target)], Lang, PR, Inc, IncS], Header),
+    %  the services it includes (`includes these services:`, B7)
+    findall(service(SN, SA, SK), ( current_predicate(KB:le_service/3), KB:le_service(SN, SA, SK) ), Svs0),
+    list_to_set(Svs0, Svs),
+    ( Svs == [] -> IncSv = [] ; IncSv = [services(Svs)] ),
+    append([[kb(Name), target(Target)], Lang, PR, Inc, IncS, IncSv], Header),
     kb_templates(KB, Templates),
     kb_constants(KB, Constants),
     kb_tables(KB, Tables),
     kb_clauses(KB, Clauses),
     kb_scenarios(KB, Scenarios),
     kb_queries(KB, Queries),
-    append([Templates, Constants, Tables, Clauses, Scenarios, Queries], Items).
+    kb_views(KB, Views),
+    append([Templates, Constants, Tables, Clauses, Scenarios, Queries, Views], Items).
+
+%   The views (language.md §17.10), each sentence rebuilt from its words
+%   (B7: until 13 December 2026 a program read back lost its views).
+kb_views(KB, Items) :-
+    findall(view(Name, Texts),
+            ( current_predicate(KB:le_view_source/4), KB:le_view_source(Name, Sentences, S, _),
+              own_range(S),
+              findall(T, ( member(sentence(Toks, _, _), Sentences), view_sentence_text(Toks, T) ), Texts) ),
+            Items0),
+    list_to_set(Items0, Items).
+
+view_sentence_text(Toks, Text) :-
+    foldl(view_token, Toks, ''-none, Text0-_),
+    atom_concat(Text0, '.', Text).
+
+view_token(Tok, Acc0-Prev, Acc-Kind) :-
+    (   Tok = word(W, _) -> format(atom(T), '~w', [W]), Kind = word
+    ;   Tok = number(N, _) -> format(atom(T), '~w', [N]), Kind = word
+    ;   Tok = doubleQuoteString(Q, _) -> format(atom(T), '"~w"', [Q]), Kind = word
+    ;   Tok = punctuation(P, _) -> T = P, ( memberchk(P, [',', ':', ';', ')']) -> Kind = attach ; Kind = word )
+    ;   format(atom(T), '~w', [Tok]), Kind = word
+    ),
+    (   Acc0 == '' -> Acc = T
+    ;   Kind == attach -> atom_concat(Acc0, T, Acc)
+    ;   Prev == open -> atom_concat(Acc0, T, Acc)
+    ;   atomic_list_concat([Acc0, ' ', T], Acc)
+    ),
+    true.
 
 %   The named constants (`the constants are:`), each with the value its fact
 %   states; their templates and facts are the section's, not written again.
