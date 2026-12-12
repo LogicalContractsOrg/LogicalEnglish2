@@ -20,8 +20,8 @@ the target language is: prolog.
 
 the templates are:
     *a person* is a person; scenario element.
-    *a person* was born on *a time*; scenario element.
-    *a person* died on *a time*; scenario element.
+    *a person* was born on *a moment*; scenario element.
+    *a person* died on *a moment*; scenario element.
 
 the knowledge base life_act includes:
 
@@ -64,11 +64,11 @@ the text of the Blawx project is at "sources/life_act.yaml".
 
 scenario when_did_bob_live is, as stated in the Blawx project at test when_did_bob_live:
     bob is a person.
-    bob was born on 946710000.
-    bob died on 1577862000.
+    bob was born on "2000-01-01T00:00".
+    bob died on "2020-01-01T00:00".
 
 scenario when_is_bob_not_alive is, as stated in the Blawx project at test when_is_bob_not_alive:
     bob is a person.
-    bob was born on 946710000.
-    bob died on 1577862000.
+    bob was born on "2000-01-01T00:00".
+    bob died on "2020-01-01T00:00".
 

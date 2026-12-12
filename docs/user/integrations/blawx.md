@@ -214,8 +214,8 @@ The table follows what Blawx generates for a project, in s(CASP).
 | `#abducible P(…)` in a test (the test's assumptions) | nothing in the scenario; the test's expected answer is pending | See [What is not translated](#what-is-not-translated) |
 | a constraint, `false :- Body` | an integrity constraint, `it must not be true that …` | A case whose facts break it answers nothing, as in Blawx |
 | comparisons of numbers, dates and durations | comparisons | |
-| `date_add` | arithmetic on seconds | See [Dates](#dates) |
-| a date, a datetime, a duration | a number of seconds since 1970, as Blawx stores it | See [Dates](#dates) |
+| `date_add` | a sentence of the `temporal` library: `… is the period "P30D" after …` | See [Dates](#dates) |
+| a date, a datetime, a duration | a date (`2000-01-01`), a moment (`"2000-01-01T00:00"`), a length of time (`"P30D"`, `"PT72H"`) | See [Dates](#dates) |
 | `blawx_today`, `blawx_now` | a fact of the day the twin was written | Marked *approximated* in the ledger |
 | `blawx_as_of`, `blawx_during`, `blawx_not_interrupted` for each predicate | nothing | No project reads them; the ledger counts them |
 | a test: its facts and its `?-` query | a scenario and a query, which expect Blawx's answer | |
@@ -265,13 +265,21 @@ reasoner. A project with a cycle of defeats would need
 
 ### Dates
 
-Blawx stores a date as the number of seconds since 1970, and the twins keep
-that number. A date block becomes that number in the author's browser, at
-local midnight (`scasp_generator.js`), and a date the reasoner writes uses
-the server's time zone, which Blawx 1.6.22-alpha's settings set to `MST`. The
-example projects were written in Mountain time, so 1 January 2000 is
-946710000, 07:00 UTC; a date written elsewhere has another number.
-`date_add` becomes arithmetic on those numbers. In the Net Thirty Act ("The payment due
+Blawx stores a date as the number of seconds since 1970. A date block becomes
+that number in the author's browser, at local midnight
+(`scasp_generator.js`), and a date the reasoner writes uses the server's time
+zone, which Blawx 1.6.22-alpha's settings set to `MST`. The example projects
+were written in Mountain time, so 1 January 2000 is 946710000, 07:00 UTC.
+
+The twins write these numbers as Logical English writes dates. A date is a
+date (`2000-01-01`). A date with a time of day is a *moment* of the
+`temporal` library, written in Blawx's zone, UTC-7, as the author typed it
+(`"2000-01-01T00:00"`). A length of time is written in the ISO 8601 form,
+in days from one week up (`"P30D"`) and in hours below (`"PT72H"`). Until
+12 December 2026 the twins kept the numbers.
+
+`date_add` becomes a sentence of the `temporal` library, which the twin
+includes and copies beside itself. In the Net Thirty Act ("The payment due
 date of an invoice is 30 days after the date the invoice is issued"), Blawx
 generates:
 
@@ -284,19 +292,22 @@ date_add(PD_date,time(0),Payment_date).
 
 and the twin writes:
 
-<!-- from: examples/migration/blawx/net30/net30.le lines 33-39 -->
+<!-- from: examples/migration/blawx/net30/net30.le lines 36-42 -->
 ```le
 rule section_1 with provenance the Net Thirty Act at section 1,
         confer "The payment due date of an invoice is 30 days after the date the invoice is issued.":
-the payment due date of an invoice is a time T if
+the payment due date of an invoice is a date if
     the invoice is an invoice
-    and the invoice date of the invoice is a time N
-    and a thing M = N + 2592000
-    and T = M - 0.
+    and the invoice date of the invoice is a second date
+    and a later date is the period "P30D" after the second date
+    and the date is equal to the later date.
 ```
 
-Each `date_add` became an assignment, in the direction its known values
-allow: the second one is solved for `PD_date`, so it becomes a subtraction.
+The second `date_add` adds the time 0 to a date, so it is an equality. The
+Covid Test Rule adds an unknown length of time to the moment of the test and
+then compares that length with 72 hours. The twin compares the moments
+instead: `a later moment is the period "PT72H" after the moment the second
+moment and the moment is not later than the moment the later moment`.
 
 ### Cases written from the rules
 

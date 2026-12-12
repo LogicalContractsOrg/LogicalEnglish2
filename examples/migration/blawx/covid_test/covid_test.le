@@ -18,6 +18,9 @@
 
 the target language is: prolog.
 
+the knowledge base covid_test includes these resources:
+    temporal.
+
 the templates are:
     *a test result* is a test result.
     *a person* is permitted to board *a flight*.
@@ -26,9 +29,9 @@ the templates are:
     *a test* is a test; scenario element.
     *a person* has a ticket for *a flight*; scenario element.
     *a person* took a covid test *a test*; scenario element.
-    *a flight* is scheduled to depart at *a time*; scenario element.
+    *a flight* is scheduled to depart at *a moment*; scenario element.
     the result of *a test* was *a test result*; scenario element.
-    *a test* was administered at *a time*; scenario element.
+    *a test* was administered at *a moment*; scenario element.
 
 the knowledge base covid_test includes:
 
@@ -48,11 +51,11 @@ a person is permitted to board a flight if
     and a test is a test
     and the person has a ticket for the flight
     and the person took a covid test the test
-    and the flight is scheduled to depart at a time T
+    and the flight is scheduled to depart at a moment
     and the result of the test was negative
-    and the test was administered at a time N
-    and a number M = T - N
-    and M <= 259200.
+    and the test was administered at a second moment
+    and a later moment is the period "PT72H" after the moment the second moment
+    and the moment is not later than the moment the later moment.
 
 scenario can_fly is, as stated in the Blawx project at test can_fly:
     % This test is for use in the scenario editor.
@@ -65,8 +68,8 @@ scenario good_test is, as stated in the Blawx project at test good_test:
     bob has a ticket for flight_to_hawaii.
     bob took a covid test bobs_test.
     the result of bobs_test was negative.
-    bobs_test was administered at 946710000.
-    flight_to_hawaii is scheduled to depart at 946796400.
+    bobs_test was administered at "2000-01-01T00:00".
+    flight_to_hawaii is scheduled to depart at "2000-01-02T00:00".
     good_test expects answers ["bob is permitted to board flight_to_hawaii"].
 
 scenario old_test is, as stated in the Blawx project at test old_test:
@@ -98,9 +101,9 @@ the view the act is:
         a test is a test,
         a person has a ticket for a flight,
         a person took a covid test a test,
-        a flight is scheduled to depart at a time,
+        a flight is scheduled to depart at a moment,
         the result of a test was a test result,
-        a test was administered at a time.
+        a test was administered at a moment.
     the result is the answer to query can_fly.
     the result shows its reasons.
     the result shows its citations.

@@ -87,8 +87,10 @@ The twins run in LE2's core example suite (`testing/run_tests.sh le`).
 | `#abducible p(...)` in a section | `; unknown` (the writer's form of `; assumable`) |
 | `false :- Body` | an integrity constraint, `it must not be true that …` (`docs/user/reference/language.md` §3.3): as in s(CASP), a case whose facts meet it is inconsistent and answers nothing. Until 15 September 2026 it was a query `denial_1` that every scenario expected to have no answer |
 | `blawx_diseq`, `blawx_comparison`, `date_compare`, `duration_compare`, `#>=` … | comparisons |
-| `date_add(A, D, B)` | an assignment in the direction the bound variables allow (`M = T - N`) |
-| `date(T)`, `datetime(T)`, `duration(T)` | the number T: seconds since 1970, as Blawx stores them |
+| `date_add(A, duration(K), B)` | `lib/temporal`'s `B is the period "P30D" after A` (a date) or `… after the moment A` (a moment); `… before …` when B is known and A is not |
+| `date_add(A, D, B)` with D unknown, then `duration_compare(D, lte, duration(K))` | `C is the period "PT72H" after the moment A and B is not later than the moment C` (`lt`: `is before`; `gte`, `gt`: their negations) |
+| `date_add(A, time(0), B)` | `A is equal to B` |
+| `date(T)`, `datetime(T)`, `duration(T)` | T is seconds since 1970, as Blawx stores them: a date is an LE date (`2000-01-01`), a date and time a moment of `lib/temporal` in Blawx's zone, UTC-7 (`"2000-01-01T00:00"`), a length of time the ISO form (`"P30D"`, `"PT72H"`; in days from a week). Until 12 December 2026 the twins wrote the numbers |
 | `blawx_today`, `blawx_now` | a fact of the day the twin was built (the oracle uses the same clock), approximated |
 | `blawx_as_of`, `blawx_during`, `blawx_not_interrupted` per predicate | left out (the temporal boilerplate; nothing in a project reads it; the ledger counts it) |
 | `blawx_becomes`, `blawx_initially`, `blawx_ultimately` and their rules | one residue block per section: a value events change is an LPS fluent, or `lib/temporal`'s periods |

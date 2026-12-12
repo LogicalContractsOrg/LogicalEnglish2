@@ -2,7 +2,7 @@
 
 Source: Covid Test Rule — sources/covid_test.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: Blawx: MIT
 
 ## Summary
@@ -29,9 +29,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | test/1 | category, attribute or relationship | encoded | its #pred wording -> a template | *a test* is a test |  |
 | ticketed_for/2 | category, attribute or relationship | encoded | its #pred wording -> a template | *a person* has a ticket for *a flight* |  |
 | subject/2 | category, attribute or relationship | encoded | its #pred wording -> a template | *a person* took a covid test *a test* |  |
-| scheduled_departure/2 | category, attribute or relationship | encoded | its #pred wording -> a template | *a flight* is scheduled to depart at *a time* |  |
+| scheduled_departure/2 | category, attribute or relationship | encoded | its #pred wording -> a template | *a flight* is scheduled to depart at *a moment* |  |
 | result/2 | category, attribute or relationship | encoded | its #pred wording -> a template | the result of *a test* was *a test result* |  |
-| administered_at/2 | category, attribute or relationship | encoded | its #pred wording -> a template | *a test* was administered at *a time* |  |
+| administered_at/2 | category, attribute or relationship | encoded | its #pred wording -> a template | *a test* was administered at *a moment* |  |
 | test_result(positive) | fact | encoded | a fact of the section, citing it | test_result(positive) |  |
 | test_result(negative) | fact | encoded | a fact of the section, citing it | test_result(negative) |  |
 | according_to(sec_1_section, may_board, ...) :- ... | rule | encoded | a rule of the section, citing it | section_1 |  |

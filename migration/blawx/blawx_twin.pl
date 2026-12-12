@@ -136,7 +136,8 @@ project_migration(File, Id, Opts, migration(Meta, program(Header, Items), Ledger
     findall(F/N, member(abducible(F/N), Decls), Abds),
     input_preds(Clauses, Preds, Inputs),
     Ctx = ctx(Doc, Preds, Scoped, Defeats, Defeasible, Negs, Abds, Inputs),
-    templates(Ctx, Templates, TLedger),
+    b_setval(blawx_decls, Decls), nb_setval(blawx_temporal, []),
+    templates(Ctx, Templates0, TLedger),
     rules(Ctx, Clauses, RuleItems, RLedger),
     denials(Ctx, Clauses, DenialItems, DLedger),
     clock_items(Ctx, Clauses, ClockItems, CLedger),
@@ -160,7 +161,11 @@ project_migration(File, Id, Opts, migration(Meta, program(Header, Items), Ledger
     ;   Views = []                         % nothing to ask: no screen
     ),
     header_comment(Title, RDName, FB, Sections, Opts, Header0),
-    Header = [kb(Id), comment(Header0)],
+    %  a rule that adds a length of time to a date says it with lib/temporal
+    nb_getval(blawx_temporal, TUsed0), sort(TUsed0, TUsed),
+    findall(template(TF, TT, [included]), ( member(TF, TUsed), temporal_template(TF, TT) ), TTs),
+    append(Templates0, TTs, Templates),
+    ( TUsed == [] -> Header = [kb(Id), comment(Header0)] ; Header = [kb(Id), comment(Header0), includes([temporal])] ),
     append([Templates, Docs, ClockItems, [comment("The Act, section by section.")], RuleItems,
             DenialItems, Queries, CQueries, Views], Items),
     boilerplate_ledger(Sections, BLedger),
@@ -435,12 +440,12 @@ place_types(Decls, F/N, Ts) :- memberchk(attr(F, Cat, T), Decls), !,
     type_name(Cat, CT), ( T == boolean -> N =:= 1, Ts = [CT] ; type_name(T, TT), Ts = [CT, TT] ).
 place_types(Decls, F/N, Ts) :- member(rel(F, Ts0), Decls), length(Ts0, N), !, maplist(type_name, Ts0, Ts).
 place_types(_, blawx_applies/2, [provision, thing]) :- !.
-place_types(_, blawx_today/1, [time]) :- !.
-place_types(_, blawx_now/1, [time]) :- !.
+place_types(_, blawx_today/1, [date]) :- !.
+place_types(_, blawx_now/1, [moment]) :- !.
 place_types(_, _/N, Ts) :- length(Ts, N), maplist(=(thing), Ts).
 
 type_name(T, N) :-
-    (   memberchk(T-N0, [number-number, date-time, datetime-time, time-time, duration-duration,
+    (   memberchk(T-N0, [number-number, date-date, datetime-moment, time-time, duration-duration,
                           true_false-thing, list-list, boolean-thing]) -> N = N0
     ;   atomic_list_concat(Ws, '_', T), atomic_list_concat(Ws, ' ', N)
     ).
@@ -540,8 +545,8 @@ possessive(S0, S) :-
     ).
 
 %   Blawx's clock (dates.py): the twin fixes it (clock_date/1).
-clock_wording(blawx_today/1, "the date today is *a time*").
-clock_wording(blawx_now/1, "the time now is *a time*").
+clock_wording(blawx_today/1, "the date today is *a date*").
+clock_wording(blawx_now/1, "the time now is *a moment*").
 
 naive_wording(F, Types, Text) :-
     atomic_list_concat(Ws, '_', F), atomic_list_concat(Ws, ' ', FW),
@@ -996,9 +1001,16 @@ literal_ir(Ctx, H, Lit) :-
     text_args(Perm, Args1, Args),
     Lit =.. [IRF|Args].
 
-%   date(T), datetime(T), duration(T), time(T): the number T (seconds).
+%   date(T), datetime(T), duration(T): T seconds since 1970 (UTC), as
+%   Blawx stores them, written as LE writes them (review 1, B1): a date as
+%   a date, a date and time as a moment ("2000-01-01T00:00", lib/temporal,
+%   in Blawx's zone),
+%   a length of time in the ISO form ("P30D", "PT72H"). time(T): the number.
 unwrap(V, V) :- var(V), !.
-unwrap(T, V) :- compound(T), T =.. [W, V0], memberchk(W, [date, datetime, duration, time]), number(V0), !, V = V0.
+unwrap(date(S), D) :- number(S), !, seconds_date(S, D).
+unwrap(datetime(S), M) :- number(S), !, seconds_moment(S, M).
+unwrap(duration(S), D) :- number(S), !, iso_duration(S, D).
+unwrap(T, V) :- compound(T), T =.. [W, V0], memberchk(W, [time]), number(V0), !, V = V0.
 unwrap(T, S) :- compound(T), T =.. [W|Ns], memberchk(W, [date, datetime]), length(Ns, L), L >= 3, !,
     %  a date written datetime(Y, M, D, h, m, s): no number to Blawx's date
     %  predicates (they fail on it); the twin keeps it as text
@@ -1006,6 +1018,53 @@ unwrap(T, S) :- compound(T), T =.. [W|Ns], memberchk(W, [date, datetime]), lengt
 unwrap(T, C) :- atom(T), sub_atom(T, _, _, 0, '_section'), sub_atom(T, 0, 4, _, 'sec_'), !, section_constant(T, C).
 unwrap(root_section, the_act) :- !.
 unwrap(T, T).
+
+seconds_date(S, date(Y, M, D)) :-
+    stamp_date_time(S, date(Y, M, D, _, _, _, _, _, _), 'UTC').
+%   A moment in Blawx's own zone (TIME_ZONE = 'MST' in blawx/settings.py,
+%   UTC-7 all year), as its author typed it: 946710000 is 2000-01-01T00:00.
+seconds_moment(S, Text) :-
+    L is S - 25200, stamp_date_time(L, DT, 'UTC'), format_time(string(Text), '%FT%H:%M', DT).
+iso_duration(S, D) :-
+    integer(S), S >= 0,
+    %  (in days from a week: the Act's "72 hours" stays hours)
+    (   S mod 86400 =:= 0, S >= 604800 -> N is S // 86400, format(string(D), "P~dD", [N])
+    ;   S mod 3600 =:= 0 -> N is S // 3600, format(string(D), "PT~dH", [N])
+    ;   S mod 60 =:= 0 -> N is S // 60, format(string(D), "PT~dM", [N])
+    ;   format(string(D), "PT~dS", [S])
+    ), !.
+
+%   lib/temporal's templates the twin may use (IR functor, words).
+temporal_template(temporal_date_after, "*a later date* is the period *a duration* after *a date*").
+temporal_template(temporal_date_before, "*an earlier date* is the period *a duration* before *a date*").
+temporal_template(temporal_moment_after, "*a later moment* is the period *a duration* after the moment *a moment*").
+temporal_template(temporal_moment_before, "*a moment* is before the moment *a second moment*").
+temporal_template(temporal_moment_not_later, "*a moment* is not later than the moment *a second moment*").
+
+uses_temporal(F) :- nb_getval(blawx_temporal, L), nb_setval(blawx_temporal, [F|L]).
+
+%   The type of variable X by the places it fills in the goals Gs (date,
+%   moment, ...), else unknown.
+var_type(X, Gs, T) :-
+    catch(b_getval(blawx_decls, Decls), _, fail),
+    member(G, Gs), compound(G), G =.. [F|Args], length(Args, N),
+    nth1(I, Args, A), A == X,
+    place_types(Decls, F/N, Ts), nth1(I, Ts, T), memberchk(T, [date, moment]), !.
+var_type(_, _, unknown).
+
+%   Blawx's `date_add(X, D, Z)` with D unknown, followed by a comparison of
+%   D with a length of time (the covid test: the test is at most 72 hours
+%   before the flight), is a comparison of Z with the moment D after X:
+%   blawx_within(X, Op, Duration, Z).
+fuse_dates(Gs0, Gs) :-
+    (   append(Pre, [date_add(X, D, Z)|Post], Gs0), var(D),
+        append(Mid, [duration_compare(D1, Op, duration(K))|Post2], Post), D1 == D,
+        \+ ( member(G, Mid), term_variables(G, Vs), member(V, Vs), V == D ),
+        \+ ( member(G, Post2), term_variables(G, Vs), member(V, Vs), V == D )
+    ->  append([Pre, [blawx_within(X, Op, K, Z)], Mid, Post2], Gs1),
+        fuse_dates(Gs1, Gs)
+    ;   Gs = Gs0
+    ).
 
 		 /*******************************
 		 *            BODIES            *
@@ -1016,10 +1075,13 @@ unwrap(T, T).
 %   Throws residue(Why) for what the twin does not say (findall, Blawx's
 %   list aggregates, predicates Blawx's reasoner does not define).
 translate_body(Ctx, B, IR) :-
-    conj_list(B, Gs0),
+    conj_list(B, Gs00),
+    fuse_dates(Gs00, Gs0),
+    b_setval(blawx_body, Gs0),
     schedule(Gs0, Gs),
     foldl(goal_ir(Ctx), Gs, []-[], _-IRs0),
-    reverse(IRs0, IRs1), exclude(==(true), IRs1, IRs),
+    reverse(IRs0, IRs1), exclude(==(true), IRs1, IRs2),
+    foldl([G, A0, A]>>( and_items(G, Is), append(A0, Is, A) ), IRs2, [], IRs),
     left_and(IRs, IR).
 
 %   s(CASP) reads a comparison as a constraint, wherever it stands; LE tests
@@ -1048,6 +1110,9 @@ conj_list(V, [V]) :- var(V), !.
 conj_list((A, B), L) :- !, conj_list(A, LA), conj_list(B, LB), append(LA, LB, L).
 conj_list(G, [G]).
 
+and_items(and(A, B), Is) :- !, and_items(A, IA), and_items(B, IB), append(IA, IB, Is).
+and_items(G, [G]).
+
 left_and([], true) :- !.
 left_and([G|Gs], IR) :- foldl([X, A, and(A, X)]>>true, Gs, G, IR).
 
@@ -1072,6 +1137,29 @@ goal_ir1(Ctx, G, _, Lit) :- compound(G), G =.. [K, S, P0|Args], memberchk(K, [ho
 goal_ir1(_, blawx_diseq(X, Y), _, le_not_equal_to(X1, Y1)) :- !, unwrap(X, X1), unwrap(Y, Y1).
 goal_ir1(_, G, _, IR) :- G =.. [K, X, Op, Y], memberchk(K, [blawx_comparison, date_compare, duration_compare]), !,
     unwrap(X, X1), unwrap(Y, Y1), comparison(Op, X1, Y1, IR).
+goal_ir1(_, blawx_within(X, Op, K, Z), _, and(Later, Cmp)) :- !,
+    iso_duration(K, Dur), uses_temporal(temporal_moment_after),
+    Later = temporal_moment_after(Z2, Dur, X),
+    (   Op == lte -> uses_temporal(temporal_moment_not_later), Cmp = temporal_moment_not_later(Z, Z2)
+    ;   Op == lt -> uses_temporal(temporal_moment_before), Cmp = temporal_moment_before(Z, Z2)
+    ;   Op == gte -> uses_temporal(temporal_moment_before), Cmp = not(temporal_moment_before(Z, Z2))
+    ;   Op == gt -> uses_temporal(temporal_moment_not_later), Cmp = not(temporal_moment_not_later(Z, Z2))
+    ;   Op == eq -> Cmp = le_equal_to(Z, Z2)
+    ).
+%   a length of time added to a date or a moment: lib/temporal
+goal_ir1(_, date_add(X, duration(K), Z), Bound, IR) :- number(K), !,
+    iso_duration(K, Dur),
+    b_getval(blawx_body, Gs), var_type(X, Gs, TX), var_type(Z, Gs, TZ),
+    (   var(Z), \+ bound_var(Z, Bound)
+    ->  ( ( TX == date ; TX == unknown, TZ == date ) -> F = temporal_date_after ; F = temporal_moment_after ),
+        IR =.. [F, Z, Dur, X]
+    ;   var(X), \+ bound_var(X, Bound), ( TX == date ; TZ == date )
+    ->  F = temporal_date_before, IR =.. [F, X, Dur, Z]
+    ;   throw(residue("a length of time taken from a moment, which lib/temporal does not say"))
+    ),
+    uses_temporal(F).
+%   a date and the time 0 of its day: the same date
+goal_ir1(_, date_add(X, time(0), Z), _, le_equal_to(X1, Z1)) :- !, unwrap(X, X1), unwrap(Z, Z1).
 goal_ir1(_, date_add(X, D, Z), Bound, IR) :- !,
     unwrap(X, X1), unwrap(D, D1), unwrap(Z, Z1),
     (   var(Z1), \+ bound_var(Z1, Bound) -> IR = le_assign(Z1, X1 + D1)
@@ -1408,7 +1496,7 @@ clock_items(Ctx, Clauses, Items, Ledger) :-
     list_to_set(Fs0, Fs),
     (   Fs == [] -> Items = [], Ledger = []
     ;   clock_date(D), oracle_clock(Secs),
-        findall(fact(L, []), ( member(F, Fs), literal_ir(Ctx, t(F, Secs), L0), L = L0 ), Facts0),
+        findall(fact(L, []), ( member(F, Fs), ( F == blawx_today -> V = date(Secs) ; V = datetime(Secs) ), literal_ir(Ctx, t(F, V), L0), L = L0 ), Facts0),
         format(string(C), "Blawx's clock, fixed at ~w (00:00 UTC, ~w seconds since 1970), the day the twin was built.", [D, Secs]),
         Items = [comment(C)|Facts0],
         format(string(E), "blawx_now / blawx_today (~w)", [D]),

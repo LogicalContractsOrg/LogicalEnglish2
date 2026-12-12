@@ -72,6 +72,19 @@ test(wording) :-
     twin_file(covid_test, F2), read_file_to_string(F2, S2, []),
     assertion(sub_string(S2, _, _, _, "the person took a covid test the test")).
 
+%   Blawx's dates, moments and lengths of time (seconds since 1970) are
+%   written as LE dates, lib/temporal moments and ISO lengths (B1).
+test(dates_as_dates) :-
+    blawx_twin:unwrap(date(946710000), D), assertion(D == date(2000, 1, 1)),
+    blawx_twin:unwrap(datetime(946710000), M), assertion(M == "2000-01-01T00:00"),
+    blawx_twin:unwrap(duration(259200), H), assertion(H == "PT72H"),
+    blawx_twin:unwrap(duration(2592000), P), assertion(P == "P30D"),
+    twin_file(net30, F1), read_file_to_string(F1, S1, []),
+    assertion(sub_string(S1, _, _, _, "a later date is the period \"P30D\" after the second date")),
+    assertion(sub_string(S1, _, _, _, "the payment due date of test is 2000-01-31")),
+    twin_file(covid_test, F2), read_file_to_string(F2, S2, []),
+    assertion(sub_string(S2, _, _, _, "and the moment is not later than the moment the later moment")).
+
 %   Every twin loads, and its Blawx tests and generated cases pass.
 test(twins_pass) :-
     forall(member(Id, [beard_tax, bird, covid_test, life_act, list_demo, logical_constraints, mortality,

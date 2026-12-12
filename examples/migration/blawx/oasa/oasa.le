@@ -23,12 +23,12 @@ the templates are:
     *a person* is a person; scenario element.
     *a person* was a pensioner on July 1 1977; scenario element.
     *a person* meets the residence requirements of section 3_1_b_i.
-    *a person* was born on *a time*; scenario element.
+    *a person* was born on *a date*; scenario element.
     as of July 1977 *a person* resided in Canada; scenario element.
     as of July 1977 *a person* possessed a valid immigration visa; scenario element.
     as of July 1977 *a person* had resided in Canada after 18 years of age; scenario element.
     *a person* meets the age requirement of section 3_1_b_ii.
-    the date today is *a time*.
+    the date today is *a date*.
     *a person* qualifies under s3_1_b.
     *a person* meets the residence duration requirement of section 3_1_b_iii.
     *a person* qualifies under s3_1_c.
@@ -63,7 +63,7 @@ the text of the Old Age Security Act is at "sources/oasa.md".
 the text of the Blawx project is at "sources/oasa.yaml".
 
 % Blawx's clock, fixed at 2026-09-14 (00:00 UTC, 1789344000 seconds since 1970), the day the twin was built.
-the date today is 1789344000.
+the date today is 2026-09-14.
 
 % The Act, section by section.
 rule section_3_1_a with provenance the Old Age Security Act at "section 3(1)(a)",
@@ -475,7 +475,7 @@ the view the act is:
     the facts about "the case" are
         a person is a person,
         a person was a pensioner on July 1 1977,
-        a person was born on a time,
+        a person was born on a date,
         as of July 1977 a person resided in Canada,
         as of July 1977 a person possessed a valid immigration visa,
         as of July 1977 a person had resided in Canada after 18 years of age,
