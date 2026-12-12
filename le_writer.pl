@@ -2706,7 +2706,10 @@ simplify_body(Agg, agg(Op, E, G1, R)) :-
     simplify_body(G, G1).
 simplify_body(T, S) :-
     compound(T), T =.. [F|Args], memberchk(F, [and, or, not, forall, according_to, agg]), !,
-    maplist(simplify_body, Args, Args1), S =.. [F|Args1].
+    maplist(simplify_body, Args, Args1), S0 =.. [F|Args1],
+    %  a conjunct that simplified to `true` (two named constants read side
+    %  by side: and(and(true, true), X)) is dropped
+    (   S0 = and(A, B), ( A == true ; B == true ) -> simplify_body(S0, S) ; S = S0 ).
 simplify_body(otherwise(L), otherwise(L1)) :- !, maplist(simplify_body, L, L1).
 simplify_body(X = Y, le_equal_to(X, Y)) :- !.
 simplify_body(X \= Y, le_not_equal_to(X, Y)) :- !.

@@ -1491,7 +1491,7 @@ assemble(GIs, Items) :-
 decl_item(event, F, T, event(F, T, [])).
 decl_item(fluent, F, T, fluent(F, T, [])).
 decl_item(template, F, T, template(F, T, [])).
-decl_item(function, F, T, template(F, T, [])).
+decl_item(function, F, T, function(F, T)).
 
 %   RAND/ROR (Machine.hs, RBinOp2): a law that ends a part also ends the
 %   contract when that decides it — and: a breach, or a fulfilment when the
@@ -1550,7 +1550,12 @@ twin_migration(twin(Id, Title, items(Voc, Facts, Rules, Comp, Laws, _), Traces, 
     option(results(Results), Options, []),
     format(string(HC),
 "~w~n~nThe Logical English (for LPS) twin of the contracts of an L4 file (~w), written~nby the L4 translator (the design notes l4.md, step 3). Each obligation, permission or~nprohibition is a fluent that holds while it is open; the events are L4's, with the day~nL4 gives them as their last place. As L4's evaluator does, a missed deadline is~nnoticed when something next happens, and that event does not count towards what~nfollows. Each #TRACE of the file is a scenario; the comment above it is L4's result.", [Title, Src]),
-    maplist(decl_ir, Voc, VocIR),
+    %  the values the document defines (review 4, L3): a literal one is a
+    %  constant (`the interest rate per annum is 0.15.`), any other a rule
+    %  that the writer can write short, its template a function
+    value_items(Voc, Rules, Consts, RuleIR, ConstFs),
+    exclude(constant_decl(ConstFs), Voc, Voc1),
+    maplist(decl_ir, Voc1, VocIR),
     findall(lps(L), ( member(law(_, law(Tr, Conds, Es)), Laws), member(E, Es), law_term(E, Tr, Conds, L) ), LawIR0),
     law_comments(Laws, LawIR0, LawIR),
     maplist(fact_ir, Facts, FactIR),
@@ -1559,13 +1564,47 @@ twin_migration(twin(Id, Title, items(Voc, Facts, Rules, Comp, Laws, _), Traces, 
     findall(scenario(Name, Lines, []), member(sc(Name, _, Lines), Scens), ScenIR),
     findall(comment(C), ( member(refused(F, W), Refused), format(string(C), "Not translated: the contract ~w (~w).", [F, W]) ), RefIR),
     format(atom(SrcDoc), 'the L4 source ~w', [Src]), atom_concat('sources/', Src, SrcPath),
-    append([[document(SrcDoc, [text(SrcPath)])], RefIR, FactIR, Rules, Comp, LawIR, ScenIR], Items0),
+    append([Consts, [document(SrcDoc, [text(SrcPath)])], RefIR, FactIR, RuleIR, Comp, LawIR, ScenIR], Items0),
     append(VocIR, Items0, Items),
     Header = [kb(Id), target(lps), setting(max_time, MaxT), comment(HC)],
     get_time(Now), format_time(atom(Date), '%Y-%m-%d', Now),
     Meta = [program(Id), source('an L4 file (smucclaw/l4-ide)'), artifacts([Src]), translator('the L4 translator'), date(Date)],
     ledger(Laws, Traces, Refused, Ledger),
     Migration = migration(Meta, program(Header, Items), Ledger, []).
+
+%   value_items(+Voc, +Rules, -Constants, -RuleItems, -ConstantFunctors)
+value_items(Voc, Rules, Consts, RuleIR, ConstFs) :-
+    findall(constant(F, Name, V),
+            ( member(lps(l_timeless(H, [])), Rules), H =.. [F, V], ( number(V) ; string(V) ),
+              \+ ( member(lps(l_timeless(H2, _)), Rules), H2 \== H, functor(H2, F, 1) ),
+              member(function(F, T), Voc), constant_name(T, Name) ),
+            Consts),
+    findall(F, member(constant(F, _, _), Consts), ConstFs),
+    findall(I, ( member(R, Rules), value_rule_item(R, ConstFs, I) ), RuleIR).
+
+value_rule_item(lps(l_timeless(H, G0)), ConstFs, I) :- !,
+    functor(H, F, _),
+    goal_list(G0, G1), exclude(==(true), G1, G),
+    (   memberchk(F, ConstFs) -> fail
+    ;   G == [] -> I = fact(H, [])
+    ;   G = [First|Gs], left_conj(Gs, First, B), I = rule(H, B, [])
+    ).
+value_rule_item(R, _, R).
+
+goal_list(G, L) :- is_list(G), !, maplist(goal_list, G, Ls), append(Ls, L).
+goal_list((A, B), L) :- !, goal_list(A, LA), goal_list(B, LB), append(LA, LB, L).
+goal_list(and(A, B), L) :- !, goal_list(A, LA), goal_list(B, LB), append(LA, LB, L).
+goal_list(G, [G]).
+
+left_conj([], B, B).
+left_conj([G|Gs], A, B) :- left_conj(Gs, and(A, G), B).
+
+constant_decl(ConstFs, function(F, _)) :- memberchk(F, ConstFs).
+
+%   `the value of interest rate per annum is *a value*` -> `interest rate per annum`
+constant_name(T, Name) :-
+    atom_concat('the value of ', R, T), atom_concat(Name, ' is *a value*', R),
+    \+ sub_atom(Name, _, _, _, '*').
 
 decl_ir(event(F, T, _), event(F, T, [known_as(F)])).
 decl_ir(fluent(F, T, _), fluent(F, T, [known_as(F)])).

@@ -120,7 +120,9 @@ voc_item(fluent(F, T, _), template(F, T, [])).
 %   The values the contract computes (`the value of … is *a value*`) are
 %   asked again and again over a history: worked out once (memorable).
 voc_item(template(F, T, _), template(F, T, A)) :- ( sub_atom(F, 0, 9, _, value_of_) -> A = [memorable] ; A = [] ).
-voc_item(function(F, T), function(F, T, [])).
+%   (a value the contracts twin declares a function: here as before, a
+%   memorable template)
+voc_item(function(F, T), template(F, T, A)) :- !, ( sub_atom(F, 0, 9, _, value_of_) -> A = [memorable] ; A = [] ).
 
 conj([], true) :- !.
 conj([G], G1) :- !, goal_ir(G, G1).

@@ -2,7 +2,7 @@
 
 Source: an L4 file (smucclaw/l4-ide) — promissory-note.l4
 Translator: the L4 translator
-Date: 2026-09-30
+Date: 2026-12-12
 
 ## Summary
 
@@ -24,6 +24,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Payment Obligations, obligation 1 | obligation | encoded | an obligation -> when it starts, its deadline and the events that meet it; four rules: met, missed, pending, ends | Payment Obligations |  |
 | Payment Obligations, obligation 2 | obligation | encoded | an obligation -> when it starts, its deadline and the events that meet it; four rules: met, missed, pending, ends | Payment Obligations |  |
 | Payment Obligations, obligation 3 | obligation | encoded | an obligation -> when it starts, its deadline and the events that meet it; four rules: met, missed, pending, ends | Payment Obligations |  |
-| #TRACE (`Payment Obligations` OF `Total Repayment Amount`) (line 179) | trace | encoded | a #TRACE -> a scenario (its events as facts, each on its day) | trace_179 | no expectation: longer than the test runner's time limit (the LE for LPS twin runs it) |
+| #TRACE (`Payment Obligations` OF `Total Repayment Amount`) (line 179) | trace | encoded | a #TRACE -> a scenario (its events as facts, each on its day) | trace_179 |  |
 | #TRACE (`Payment Obligations` OF `Total Repayment Amount`) (line 195) | trace | encoded | a #TRACE -> a scenario (its events as facts, each on its day) | trace_195 |  |
 

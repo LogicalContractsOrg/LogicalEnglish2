@@ -511,7 +511,7 @@ scenario trace_179 is:
     the_borrower does pay monthly installment to with recipient the_lender and amount currency "USD" and amount value 2256.46 on day 739953.
     the_borrower does pay monthly installment to with recipient the_lender and amount currency "USD" and amount value 2256.46 on day 739984.
     the_borrower does pay monthly installment to with recipient the_lender and amount currency "USD" and amount value 2256.46 on day 740015.
-    % no expectation: this history is longer than the test runner's time limit allows the view to read (the LE for LPS twin in LPS2 runs it, and agrees with L4)
+    fulfilled expects answers ["the contract is fulfilled"].
 
 scenario trace_195 is:
     % #TRACE (`Payment Obligations` OF `Total Repayment Amount`) (line 195) of the L4 source

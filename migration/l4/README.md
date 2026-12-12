@@ -288,15 +288,24 @@ elements: 1,236 encoded, 383 approximated, 159 residue (67 definitions, 49
 tests whose expression or answer has no LE form, and 43 contracts, which the
 contracts twins translate).
 
-**The contracts** (`l4_contracts_build.pl`, `runs/contracts/gate.txt`, 24
-November 2026). Each scenario is run by LPS2 and its final state compared
+**The contracts** (`l4_contracts_build.pl`, `runs/contracts/gate.txt`, 12
+December 2026). Each scenario is run by LPS2 and its final state compared
 with L4's result for the trace: fulfilled, the breach (who, why, which
 deadline), or the obligations still open; an open obligation's deadline is
 checked by asking L4 again, with the clock read on the twin's deadline (the
-obligation must still be open) and just after it (it must not). **95 traces
-in 16 files: 87 agree with L4, 0 differ, 8 not translated.** The history
-views: **235 expectations pass, 0 fail** (again in LE2's example suite of 7
-December 2026).
+obligation must still be open) and just after it (it must not). **94 traces
+in 15 files: 87 agree with L4, 0 differ, 7 not translated** (the file
+`ny-environmental-7.3.l4`, unpublished, is no longer built). The history
+views: **236 expectations pass, 0 fail**.
+
+The values a contract file defines (review 4 of the migrations' renewal, L3,
+12 December 2026): a value whose definition is a literal (`Interest Rate Per
+Annum MEANS 0.15`) is a line of `the constants are:`, and every other one a
+rule that LE2's writer writes, its template a function, so its uses are
+short (`V = interest rate per annum / months in a year`). Until then they
+were LPS timeless clauses, with `if .` after a literal. The laws' conditions
+are still written step by step: compacting them is the LPS writer's work
+(C3).
 
 ## What is not translated
 
@@ -306,10 +315,9 @@ December 2026).
   `FOLLOWED BY`, JSON and web builtins (`FETCH`, `POST`, `ENV`). Each is a
   residue block with the source lines, never dropped; the tests that need it
   are pending.
-- In the contracts, 8 traces (`refused/2` of `contract_twin/3`, each kept as
+- In the contracts, 7 traces (`refused/2` of `contract_twin/3`, each kept as
   an empty scenario with its reason):
-  - 4, in `ceo_performance_award` (lines 702, 736, 739) and
-    `ny_environmental_7_3` (line 119): "a function applied to fewer or more
+  - 3, in `ceo_performance_award` (lines 702, 736, 739): "a function applied to fewer or more
     inputs than it takes". The function is one that L4's `daydate` library
     defines several times with different numbers of inputs (`Date` with one
     input or three; `March` as the number 3 or as a function of a day and a
