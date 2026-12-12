@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/handelsregisterwet.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,22 +22,22 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:handelsregisterwet#is_actieve_ondernemer | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_actieve_ondernemer |  |
-| rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen | derived | residue | residue block r1 with the rule's YAML | rs_kvk_nummers_actieve_inschrijvingen |  |
-| rr:handelsregisterwet#is_in_inschrijvingen | input | encoded | input -> a fact the scenario states | rs_is_in_inschrijvingen |  |
-| rr:handelsregisterwet#inschrijvingen_rechtsvorm | input | encoded | input -> a fact the scenario states | rs_inschrijvingen_rechtsvorm |  |
-| rr:handelsregisterwet#inschrijvingen_status | input | encoded | input -> a fact the scenario states | rs_inschrijvingen_status |  |
-| rr:handelsregisterwet#is_in_inschrijvingen_3 | derived | encoded | derived judgment -> a rule concluding a sentence | rs_is_in_inschrijvingen_3 |  |
-| rr:handelsregisterwet#is_in_posities | input | encoded | input -> a fact the scenario states | rs_is_in_posities |  |
-| rr:handelsregisterwet#posities_functie | input | encoded | input -> a fact the scenario states | rs_posities_functie |  |
-| rr:handelsregisterwet#posities_status | input | encoded | input -> a fact the scenario states | rs_posities_status |  |
-| rr:handelsregisterwet#is_in_posities_4 | derived | encoded | derived judgment -> a rule concluding a sentence | rs_is_in_posities_4 |  |
-| input inschrijvingen_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_inschrijvingen_item |  |
-| input posities_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_posities_item |  |
+| rr:handelsregisterwet#is_actieve_ondernemer | derived | encoded | derived judgment -> a rule concluding a sentence | the case is actieve ondernemer |  |
+| rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen | derived | residue | residue block r1 with the rule's YAML | the kvk nummers actieve inschrijvingen is *a number* |  |
+| rr:handelsregisterwet#is_in_inschrijvingen | input | encoded | input -> a fact the scenario states | *an inschrijvingen_item* is in inschrijvingen |  |
+| rr:handelsregisterwet#inschrijvingen_rechtsvorm | input | encoded | input -> a fact the scenario states | the inschrijvingen rechtsvorm of *an inschrijvingen_item* is *a text* |  |
+| rr:handelsregisterwet#inschrijvingen_status | input | encoded | input -> a fact the scenario states | the inschrijvingen status of *an inschrijvingen_item* is *a text* |  |
+| rr:handelsregisterwet#is_in_inschrijvingen_3 | derived | encoded | derived judgment -> a rule concluding a sentence | *an inschrijvingen_item* is in inschrijvingen 3 |  |
+| rr:handelsregisterwet#is_in_posities | input | encoded | input -> a fact the scenario states | *a posities_item* is in posities |  |
+| rr:handelsregisterwet#posities_functie | input | encoded | input -> a fact the scenario states | the posities functie of *a posities_item* is *a text* |  |
+| rr:handelsregisterwet#posities_status | input | encoded | input -> a fact the scenario states | the posities status of *a posities_item* is *a text* |  |
+| rr:handelsregisterwet#is_in_posities_4 | derived | encoded | derived judgment -> a rule concluding a sentence | *a posities_item* is in posities 4 |  |
+| input inschrijvingen_item | input | encoded | a name no rule defines -> a fact the scenario states | the inschrijvingen item is *a value* |  |
+| input posities_item | input | encoded | a name no rule defines -> a fact the scenario states | the posities item is *a value* |  |
 
 ## Residue
 
-- **rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen** (derived) — residue block r1 with the rule's YAML; in the program: rs_kvk_nummers_actieve_inschrijvingen. 
+- **rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen** (derived) — residue block r1 with the rule's YAML; in the program: the kvk nummers actieve inschrijvingen is *a number*. 
 
 
 ## Coverage of the law's feature files

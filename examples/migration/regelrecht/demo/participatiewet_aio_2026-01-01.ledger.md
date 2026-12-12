@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/participatiewet/aio.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -24,73 +24,73 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:participatiewet/aio#adres | input | encoded | input -> a fact the scenario states | rs_adres |  |
-| rr:participatiewet/aio#adres_huisnummer | input | encoded | input -> a fact the scenario states | rs_adres_huisnummer |  |
-| rr:participatiewet/aio#adres_postcode | input | encoded | input -> a fact the scenario states | rs_adres_postcode |  |
-| rr:participatiewet/aio#adres_straat | input | encoded | input -> a fact the scenario states | rs_adres_straat |  |
-| rr:participatiewet/aio#adres_type | input | encoded | input -> a fact the scenario states | rs_adres_type |  |
-| rr:participatiewet/aio#adres_woonplaats | input | encoded | input -> a fact the scenario states | rs_adres_woonplaats |  |
-| rr:participatiewet/aio#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
-| rr:participatiewet/aio#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
-| rr:participatiewet/aio#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
-| rr:participatiewet/aio#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
-| rr:participatiewet/aio#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
-| rr:participatiewet/aio#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
-| rr:participatiewet/aio#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
-| rr:participatiewet/aio#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | rs_is_in_dienstverbandperiodes |  |
-| rr:participatiewet/aio#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
-| rr:participatiewet/aio#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
-| rr:participatiewet/aio#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
-| rr:participatiewet/aio#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
-| rr:participatiewet/aio#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
-| rr:participatiewet/aio#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
-| rr:participatiewet/aio#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
-| rr:participatiewet/aio#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
-| rr:participatiewet/aio#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
-| rr:participatiewet/aio#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
-| rr:participatiewet/aio#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
-| rr:participatiewet/aio#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
-| rr:participatiewet/aio#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
-| rr:participatiewet/aio#partner_leeftijd | input | encoded | input -> a fact the scenario states | rs_partner_leeftijd |  |
-| rr:participatiewet/aio#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
-| rr:participatiewet/aio#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
-| rr:participatiewet/aio#partner_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_partner_pensioenleeftijd |  |
-| rr:participatiewet/aio#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
-| rr:participatiewet/aio#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_partner_resultaat_overige_werkzaamheden |  |
-| rr:participatiewet/aio#partner_schulden | input | encoded | input -> a fact the scenario states | rs_partner_schulden |  |
-| rr:participatiewet/aio#partner_spaargeld | input | encoded | input -> a fact the scenario states | rs_partner_spaargeld |  |
-| rr:participatiewet/aio#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_partner_uitkeringen_en_pensioenen |  |
-| rr:participatiewet/aio#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_partner_vervreemdingsvoordelen |  |
-| rr:participatiewet/aio#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
-| rr:participatiewet/aio#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
-| rr:participatiewet/aio#pensioenbedrag_in_eurocent | input | approximated | input -> a fact the scenario states | rs_pensioenbedrag_in_eurocent | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
-| rr:participatiewet/aio#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
-| rr:participatiewet/aio#reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_reguliere_voordelen |  |
-| rr:participatiewet/aio#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_resultaat_overige_werkzaamheden |  |
-| rr:participatiewet/aio#schulden | input | encoded | input -> a fact the scenario states | rs_schulden |  |
-| rr:participatiewet/aio#spaargeld | input | encoded | input -> a fact the scenario states | rs_spaargeld |  |
-| rr:participatiewet/aio#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_uitkeringen_en_pensioenen |  |
-| rr:participatiewet/aio#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_vervreemdingsvoordelen |  |
-| rr:participatiewet/aio#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
-| rr:participatiewet/aio#verzekerde_jaren | input | encoded | input -> a fact the scenario states | rs_verzekerde_jaren |  |
-| rr:participatiewet/aio#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
-| rr:participatiewet/aio#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:participatiewet/aio#wet_inkomstenbelasting_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
-| rr:participatiewet/aio#wet_inkomstenbelasting_partner_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_partner_inkomen_in_eurocent |  |
-| rr:participatiewet/aio#wet_inkomstenbelasting_vermogen_in_eurocent | input | encoded | input -> a fact the scenario states | rs_wet_inkomstenbelasting_vermogen_in_eurocent |  |
-| rr:participatiewet/aio#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
-| rr:participatiewet/aio#woonperiodes | input | encoded | input -> a fact the scenario states | rs_woonperiodes |  |
-| rr:participatiewet/aio#participatiewet_aio_maanden_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_maanden_per_jaar |  |
-| rr:participatiewet/aio#norm_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_norm_alleenstaand |  |
-| rr:participatiewet/aio#participatiewet_aio_norm_gehuwden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_norm_gehuwden |  |
-| rr:participatiewet/aio#participatiewet_aio_vermogensgrens_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_vermogensgrens_alleenstaand |  |
-| rr:participatiewet/aio#vermogensgrens_gehuwden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vermogensgrens_gehuwden |  |
-| rr:participatiewet/aio#participatiewet_aio_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_voldoet_aan_voorwaarden |  |
-| rr:participatiewet/aio#participatiewet_aio_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_participatiewet_aio_is_gerechtigd |  |
-| rr:participatiewet/aio#sociaal_minimum_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_sociaal_minimum_in_eurocent |  |
-| rr:participatiewet/aio#totaal_inkomen_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_totaal_inkomen_in_eurocent | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
-| rr:participatiewet/aio#aio_aanvulling_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_aio_aanvulling_in_eurocent | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
-| rr:participatiewet/aio#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
+| rr:participatiewet/aio#adres | input | encoded | input -> a fact the scenario states | the adres is *a text* |  |
+| rr:participatiewet/aio#adres_huisnummer | input | encoded | input -> a fact the scenario states | the adres huisnummer is *a text* |  |
+| rr:participatiewet/aio#adres_postcode | input | encoded | input -> a fact the scenario states | the adres postcode is *a text* |  |
+| rr:participatiewet/aio#adres_straat | input | encoded | input -> a fact the scenario states | the adres straat is *a text* |  |
+| rr:participatiewet/aio#adres_type | input | encoded | input -> a fact the scenario states | the adres type is *a text* |  |
+| rr:participatiewet/aio#adres_woonplaats | input | encoded | input -> a fact the scenario states | the adres woonplaats is *a text* |  |
+| rr:participatiewet/aio#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number* |  |
+| rr:participatiewet/aio#beleggingen | input | encoded | input -> a fact the scenario states | the beleggingen is *a number* |  |
+| rr:participatiewet/aio#bsn | input | encoded | input -> a fact the scenario states | the bsn is *a text* |  |
+| rr:participatiewet/aio#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the buitenlands inkomen is *a number* |  |
+| rr:participatiewet/aio#eigen_woning | input | encoded | input -> a fact the scenario states | the eigen woning is *a number* |  |
+| rr:participatiewet/aio#geboortedatum | input | encoded | input -> a fact the scenario states | the geboortedatum is *a date* |  |
+| rr:participatiewet/aio#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | the rule heeft kinderen onder 12 holds |  |
+| rr:participatiewet/aio#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | *a dienstverbandperiodes_item* is in dienstverbandperiodes |  |
+| rr:participatiewet/aio#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | *a kinderen_gegevens_item* is in kinderen gegevens |  |
+| rr:participatiewet/aio#is_in_medebewoners | input | encoded | input -> a fact the scenario states | *a medebewoners_item* is in medebewoners |  |
+| rr:participatiewet/aio#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date* |  |
+| rr:participatiewet/aio#land_verblijf | input | encoded | input -> a fact the scenario states | the land verblijf is *a text* |  |
+| rr:participatiewet/aio#levensverwachting_65 | input | encoded | input -> a fact the scenario states | the levensverwachting 65 is *a number* |  |
+| rr:participatiewet/aio#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the loon uit dienstbetrekking is *a number* |  |
+| rr:participatiewet/aio#nationaliteit | input | encoded | input -> a fact the scenario states | the nationaliteit is *a text* |  |
+| rr:participatiewet/aio#onroerend_goed | input | encoded | input -> a fact the scenario states | the onroerend goed is *a number* |  |
+| rr:participatiewet/aio#partner_beleggingen | input | encoded | input -> a fact the scenario states | the partner beleggingen is *a number* |  |
+| rr:participatiewet/aio#partner_bsn | input | encoded | input -> a fact the scenario states | the partner bsn is *a text* |  |
+| rr:participatiewet/aio#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the partner buitenlands inkomen is *a number* |  |
+| rr:participatiewet/aio#partner_eigen_woning | input | encoded | input -> a fact the scenario states | the partner eigen woning is *a number* |  |
+| rr:participatiewet/aio#partner_geboortedatum | input | encoded | input -> a fact the scenario states | the partner geboortedatum is *a date* |  |
+| rr:participatiewet/aio#partner_leeftijd | input | encoded | input -> a fact the scenario states | the partner leeftijd is *a number* |  |
+| rr:participatiewet/aio#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the partner loon uit dienstbetrekking is *a number* |  |
+| rr:participatiewet/aio#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | the partner onroerend goed is *a number* |  |
+| rr:participatiewet/aio#partner_pensioenleeftijd | input | encoded | input -> a fact the scenario states | the partner pensioenleeftijd is *a number* |  |
+| rr:participatiewet/aio#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | the partner reguliere voordelen is *a number* |  |
+| rr:participatiewet/aio#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the partner resultaat overige werkzaamheden is *a number* |  |
+| rr:participatiewet/aio#partner_schulden | input | encoded | input -> a fact the scenario states | the partner schulden is *a number* |  |
+| rr:participatiewet/aio#partner_spaargeld | input | encoded | input -> a fact the scenario states | the partner spaargeld is *a number* |  |
+| rr:participatiewet/aio#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the partner uitkeringen en pensioenen is *a number* |  |
+| rr:participatiewet/aio#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the partner vervreemdingsvoordelen is *a number* |  |
+| rr:participatiewet/aio#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the partner winst uit onderneming is *a number* |  |
+| rr:participatiewet/aio#partnerschap_type | input | encoded | input -> a fact the scenario states | the partnerschap type is *a text* |  |
+| rr:participatiewet/aio#pensioenbedrag_in_eurocent | input | approximated | input -> a fact the scenario states | the pensioenbedrag in eurocent is *a number* | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:participatiewet/aio#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | the persoonsgebonden aftrek is *a number* |  |
+| rr:participatiewet/aio#reguliere_voordelen | input | encoded | input -> a fact the scenario states | the reguliere voordelen is *a number* |  |
+| rr:participatiewet/aio#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the resultaat overige werkzaamheden is *a number* |  |
+| rr:participatiewet/aio#schulden | input | encoded | input -> a fact the scenario states | the schulden is *a number* |  |
+| rr:participatiewet/aio#spaargeld | input | encoded | input -> a fact the scenario states | the spaargeld is *a number* |  |
+| rr:participatiewet/aio#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the uitkeringen en pensioenen is *a number* |  |
+| rr:participatiewet/aio#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen is *a number* |  |
+| rr:participatiewet/aio#verwachting_65 | input | encoded | input -> a fact the scenario states | the verwachting 65 is *a number* |  |
+| rr:participatiewet/aio#verzekerde_jaren | input | encoded | input -> a fact the scenario states | the verzekerde jaren is *a number* |  |
+| rr:participatiewet/aio#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | the rule wet brp heeft partner holds |  |
+| rr:participatiewet/aio#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | the wet brp leeftijd is *a number* |  |
+| rr:participatiewet/aio#wet_inkomstenbelasting_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting inkomen in eurocent is *a number* |  |
+| rr:participatiewet/aio#wet_inkomstenbelasting_partner_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting partner inkomen in eurocent is *a number* |  |
+| rr:participatiewet/aio#wet_inkomstenbelasting_vermogen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting vermogen in eurocent is *a number* |  |
+| rr:participatiewet/aio#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the winst uit onderneming is *a number* |  |
+| rr:participatiewet/aio#woonperiodes | input | encoded | input -> a fact the scenario states | the woonperiodes is *a number* |  |
+| rr:participatiewet/aio#participatiewet_aio_maanden_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions | the participatiewet aio maanden per jaar is *a number* |  |
+| rr:participatiewet/aio#norm_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions | the norm alleenstaand is *a number* |  |
+| rr:participatiewet/aio#participatiewet_aio_norm_gehuwden | derived | encoded | derived value -> a rule, the formula's names as conditions | the participatiewet aio norm gehuwden is *a number* |  |
+| rr:participatiewet/aio#participatiewet_aio_vermogensgrens_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions | the participatiewet aio vermogensgrens alleenstaand is *a number* |  |
+| rr:participatiewet/aio#vermogensgrens_gehuwden | derived | encoded | derived value -> a rule, the formula's names as conditions | the vermogensgrens gehuwden is *a number* |  |
+| rr:participatiewet/aio#participatiewet_aio_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule participatiewet aio voldoet aan voorwaarden holds |  |
+| rr:participatiewet/aio#participatiewet_aio_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence | the rule participatiewet aio is gerechtigd holds |  |
+| rr:participatiewet/aio#sociaal_minimum_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the sociaal minimum in eurocent is *a number* |  |
+| rr:participatiewet/aio#totaal_inkomen_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | the totaal inkomen in eurocent is *a number* | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:participatiewet/aio#aio_aanvulling_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | the aio aanvulling in eurocent is *a number* | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:participatiewet/aio#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
 | article 47a: inkomensvrijlating art. 33 lid 5 op het inkomen van een AOW- of Anw-gerechtigde bij de AIO-berekening | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De tekst van art. 33 Participatiewet staat niet in dit bestand en niet in corpus/regulation, dus de hoogte van de vrijlating volgt niet uit een wettekst in de corpus. |
 
 ## Source tests

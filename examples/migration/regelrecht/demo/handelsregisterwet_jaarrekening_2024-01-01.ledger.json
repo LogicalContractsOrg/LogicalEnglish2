@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:handelsregisterwet/jaarrekening#afm_toezending_gedaan",
-      "in_program":"rs_afm_toezending_gedaan",
+      "in_program":"the rule afm toezending gedaan holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#laatste_boekjaar_einde",
-      "in_program":"rs_laatste_boekjaar_einde",
+      "in_program":"the laatste boekjaar einde is *a date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#ontheffing_verleend",
-      "in_program":"rs_ontheffing_verleend",
+      "in_program":"the rule ontheffing verleend holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#rechtsvorm",
-      "in_program":"rs_rechtsvorm",
+      "in_program":"the rechtsvorm is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,57 +35,57 @@
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#deponerings_termijn_maanden",
-      "in_program":"rs_deponerings_termijn_maanden",
+      "in_program":"the deponerings termijn maanden is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#handelsregisterwet_jaarrekening_rapportage_methode",
-      "in_program":"rs_handelsregisterwet_jaarrekening_rapportage_methode",
+      "in_program":"the handelsregisterwet jaarrekening rapportage methode is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden",
-      "in_program":"rs_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden",
+      "in_program":"the rule handelsregisterwet jaarrekening voldoet aan voorwaarden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#heeft_deponeringsplicht",
-      "in_program":"rs_heeft_deponeringsplicht",
+      "in_program":"the rule heeft deponeringsplicht holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#handelsregisterwet_jaarrekening_rapportage_methode",
-      "in_program":"rs_handelsregisterwet_jaarrekening_rapportage_methode",
+      "in_program":"the handelsregisterwet jaarrekening rapportage methode is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#handelsregisterwet_jaarrekening_volgende_deadline",
-      "in_program":"rs_handelsregisterwet_jaarrekening_volgende_deadline",
+      "in_program":"the handelsregisterwet jaarrekening volgende deadline is *a date*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/jaarrekening#reden_vrijstelling",
-      "in_program":"rs_reden_vrijstelling",
+      "in_program":"the reden vrijstelling is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -111,12 +111,19 @@
   },
   "meta": {
     "artifacts": ["sources/rr/handelsregisterwet/jaarrekening.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_handelsregisterwet_jaarrekening",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [
+    {
+      "query":"q_reden_vrijstelling",
+      "reason":"RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed",
+      "scenario":"Geen_ontheffings__of_AFM_register___reden_vrijstelling_onbekend"
+    }
+  ],
   "pending_expectations":1,
   "source_tests":2
 }

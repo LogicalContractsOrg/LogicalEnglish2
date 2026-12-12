@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/burgerlijk_wetboek_gezag.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -24,32 +24,32 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_meerderjarigheid_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_burgerlijk_wetboek_gezag_meerderjarigheid_leeftijd |  |
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_burgerlijk_wetboek_gezag_voldoet_aan_voorwaarden |  |
-| rr:burgerlijk_wetboek_gezag#bevoegde_gezag_relaties | derived | residue | residue block r1 with the rule's YAML | rs_bevoegde_gezag_relaties |  |
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties | derived | residue | residue block r2 with the rule's YAML | rs_burgerlijk_wetboek_gezag_heeft_delegaties |  |
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_ids | derived | residue | residue block r3 with the rule's YAML | rs_burgerlijk_wetboek_gezag_subject_ids |  |
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_names | derived | residue | residue block r4 with the rule's YAML | rs_burgerlijk_wetboek_gezag_subject_names |  |
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_types | derived | residue | residue block r5 with the rule's YAML | rs_burgerlijk_wetboek_gezag_subject_types |  |
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_delegation_types | derived | residue | residue block r6 with the rule's YAML | rs_burgerlijk_wetboek_gezag_delegation_types |  |
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_permissions | derived | residue | residue block r7 with the rule's YAML | rs_burgerlijk_wetboek_gezag_permissions |  |
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_from_dates | derived | residue | residue block r8 with the rule's YAML | rs_burgerlijk_wetboek_gezag_valid_from_dates |  |
-| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | rs_burgerlijk_wetboek_gezag_valid_until_dates |  |
-| rr:burgerlijk_wetboek_gezag#is_in_gezag_relaties | input | encoded | input -> a fact the scenario states | rs_is_in_gezag_relaties |  |
-| input gezag_relaties_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_gezag_relaties_item |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_meerderjarigheid_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions | the burgerlijk wetboek gezag meerderjarigheid leeftijd is *a number* |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds |  |
+| rr:burgerlijk_wetboek_gezag#bevoegde_gezag_relaties | derived | residue | residue block r1 with the rule's YAML | the bevoegde gezag relaties is *a number* |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties | derived | residue | residue block r2 with the rule's YAML | the rule burgerlijk wetboek gezag heeft delegaties holds |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_ids | derived | residue | residue block r3 with the rule's YAML | the burgerlijk wetboek gezag subject ids is *a number* |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_names | derived | residue | residue block r4 with the rule's YAML | the burgerlijk wetboek gezag subject names is *a number* |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_types | derived | residue | residue block r5 with the rule's YAML | the burgerlijk wetboek gezag subject types is *a number* |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_delegation_types | derived | residue | residue block r6 with the rule's YAML | the burgerlijk wetboek gezag delegation types is *a number* |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_permissions | derived | residue | residue block r7 with the rule's YAML | the burgerlijk wetboek gezag permissions is *a number* |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_from_dates | derived | residue | residue block r8 with the rule's YAML | the burgerlijk wetboek gezag valid from dates is *a number* |  |
+| rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | the burgerlijk wetboek gezag valid until dates is *a number* |  |
+| rr:burgerlijk_wetboek_gezag#is_in_gezag_relaties | input | encoded | input -> a fact the scenario states | *a gezag_relaties_item* is in gezag relaties |  |
+| input gezag_relaties_item | input | encoded | a name no rule defines -> a fact the scenario states | the gezag relaties item is *a value* |  |
 | article 245: iteratie over variabel aantal gezagsrelaties | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal gezagsrelaties per persoon is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 
-- **rr:burgerlijk_wetboek_gezag#bevoegde_gezag_relaties** (derived) — residue block r1 with the rule's YAML; in the program: rs_bevoegde_gezag_relaties. 
-- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties** (derived) — residue block r2 with the rule's YAML; in the program: rs_burgerlijk_wetboek_gezag_heeft_delegaties. 
-- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_ids** (derived) — residue block r3 with the rule's YAML; in the program: rs_burgerlijk_wetboek_gezag_subject_ids. 
-- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_names** (derived) — residue block r4 with the rule's YAML; in the program: rs_burgerlijk_wetboek_gezag_subject_names. 
-- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_types** (derived) — residue block r5 with the rule's YAML; in the program: rs_burgerlijk_wetboek_gezag_subject_types. 
-- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_delegation_types** (derived) — residue block r6 with the rule's YAML; in the program: rs_burgerlijk_wetboek_gezag_delegation_types. 
-- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_permissions** (derived) — residue block r7 with the rule's YAML; in the program: rs_burgerlijk_wetboek_gezag_permissions. 
-- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_from_dates** (derived) — residue block r8 with the rule's YAML; in the program: rs_burgerlijk_wetboek_gezag_valid_from_dates. 
-- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_until_dates** (derived) — residue block r9 with the rule's YAML; in the program: rs_burgerlijk_wetboek_gezag_valid_until_dates. 
+- **rr:burgerlijk_wetboek_gezag#bevoegde_gezag_relaties** (derived) — residue block r1 with the rule's YAML; in the program: the bevoegde gezag relaties is *a number*. 
+- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties** (derived) — residue block r2 with the rule's YAML; in the program: the rule burgerlijk wetboek gezag heeft delegaties holds. 
+- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_ids** (derived) — residue block r3 with the rule's YAML; in the program: the burgerlijk wetboek gezag subject ids is *a number*. 
+- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_names** (derived) — residue block r4 with the rule's YAML; in the program: the burgerlijk wetboek gezag subject names is *a number*. 
+- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_types** (derived) — residue block r5 with the rule's YAML; in the program: the burgerlijk wetboek gezag subject types is *a number*. 
+- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_delegation_types** (derived) — residue block r6 with the rule's YAML; in the program: the burgerlijk wetboek gezag delegation types is *a number*. 
+- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_permissions** (derived) — residue block r7 with the rule's YAML; in the program: the burgerlijk wetboek gezag permissions is *a number*. 
+- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_from_dates** (derived) — residue block r8 with the rule's YAML; in the program: the burgerlijk wetboek gezag valid from dates is *a number*. 
+- **rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_until_dates** (derived) — residue block r9 with the rule's YAML; in the program: the burgerlijk wetboek gezag valid until dates is *a number*. 
 
 ## Source tests
 

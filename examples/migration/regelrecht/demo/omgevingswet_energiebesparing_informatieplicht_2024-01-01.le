@@ -62,119 +62,88 @@ the text of "omgevingswet/energiebesparing/informatieplicht, what it passes to a
 
 rule drempel_elektriciteit_kwh with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
 the drempel elektriciteit kwh is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 50000.
+    N = 50000.
 
 rule drempel_gas_m3 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
 the drempel gas m3 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 25000.
+    N = 25000.
 
 rule drempel_onderzoek_elektriciteit_kwh with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
 the drempel onderzoek elektriciteit kwh is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 10000000.
+    N = 10000000.
 
 rule drempel_onderzoek_gas_m3 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
 the drempel onderzoek gas m3 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 170000.
+    N = 170000.
 
 rule rapportage_frequentie_jaren with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
 the rapportage frequentie jaren is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 4.
+    N = 4.
 
 rule omgevingswet_energiebesparing_informatieplicht_rapportage_methode with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
 the omgevingswet energiebesparing informatieplicht rapportage methode is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the text is equal to "RVO eLoket (mijn.rvo.nl) met eHerkenning niveau 2+".
+    the text is equal to "RVO eLoket (mijn.rvo.nl) met eHerkenning niveau 2+".
 
 rule omgevingswet_energiebesparing_informatieplicht_volgende_deadline with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
 the omgevingswet energiebesparing informatieplicht volgende deadline is a text T if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and T = 2027-12-01.
+    T = 2027-12-01.
 
 rule omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden_1 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
 the rule omgevingswet energiebesparing informatieplicht voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and it is not the case that the case is woonfunctie
+    it is not the case that the case is woonfunctie
     and the elektriciteit kwh is a number N
     and the drempel elektriciteit kwh is a number M
     and N >= M.
 
 rule omgevingswet_energiebesparing_informatieplicht_voldoet_aan_voorwaarden_2 with provenance "omgevingswet/energiebesparing/informatieplicht, article 5.15d":
 the rule omgevingswet energiebesparing informatieplicht voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and it is not the case that the case is woonfunctie
+    it is not the case that the case is woonfunctie
     and the gasverbruik m3 is a number N
     and the drempel gas m3 is a number M
     and N >= M.
 
 rule heeft_energiebesparingsplicht with provenance "Besluit activiteiten leefomgeving, article 5.15":
-the rule heeft energiebesparingsplicht holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D.
+the rule heeft energiebesparingsplicht holds.
 
 rule heeft_informatieplicht with provenance "Besluit activiteiten leefomgeving, article 5.15d":
-the rule heeft informatieplicht holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D.
+the rule heeft informatieplicht holds.
 
 rule heeft_onderzoeksplicht_1 with provenance "Besluit activiteiten leefomgeving, article 5.15a":
 the rule heeft onderzoeksplicht holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the elektriciteit kwh is a number N
+    the elektriciteit kwh is a number N
     and the drempel onderzoek elektriciteit kwh is a number M
     and N >= M.
 
 rule heeft_onderzoeksplicht_2 with provenance "Besluit activiteiten leefomgeving, article 5.15a":
 the rule heeft onderzoeksplicht holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the gasverbruik m3 is a number N
+    the gasverbruik m3 is a number N
     and the drempel onderzoek gas m3 is a number M
     and N >= M.
 
 rule rapportage_frequentie_jaren with provenance "Besluit activiteiten leefomgeving, article 5.15d":
 the rapportage frequentie jaren is a number if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rapportage frequentie jaren is the number.
+    the rapportage frequentie jaren is the number.
 
 rule volgende_rapportage_deadline with provenance "Besluit activiteiten leefomgeving, article 5.15d":
 the volgende rapportage deadline is a date if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the omgevingswet energiebesparing informatieplicht volgende deadline is the date.
+    the omgevingswet energiebesparing informatieplicht volgende deadline is the date.
 
 rule omgevingswet_energiebesparing_informatieplicht_rapportage_methode with provenance "Besluit activiteiten leefomgeving, article 5.15d":
 the omgevingswet energiebesparing informatieplicht rapportage methode is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the omgevingswet energiebesparing informatieplicht rapportage methode is the text.
+    the omgevingswet energiebesparing informatieplicht rapportage methode is the text.
 
 rule omgevingswet_energiebesparing_informatieplicht_bevoegd_gezag with provenance "Omgevingswet, article 5.1":
 the omgevingswet energiebesparing informatieplicht bevoegd gezag is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the text is equal to "gemeente".
+    the text is equal to "gemeente".
 
 rule adres with provenance "omgevingswet/energiebesparing/informatieplicht, what it passes to a law it reads":
 the adres is a text if
+    the vestigingsadres is the text.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the vestigingsadres is the text.
+    and D < 2024-01-01.
 
 scenario Grootverbruiker_zonder_woonfunctie_boven_de_elektriciteitsdrempel_heeft_energiebesparings__en_informatieplicht is, as stated in "sources/rr/omgevingswet/energiebesparing/informatieplicht.test.yaml" at case 1:
     the calculation date is 2024-01-01.

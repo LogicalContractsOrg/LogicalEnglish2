@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/penitentiaire_beginselenwet.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,9 +22,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:penitentiaire_beginselenwet#inrichting_type | input | encoded | input -> a fact the scenario states | rs_inrichting_type |  |
-| rr:penitentiaire_beginselenwet#status | input | encoded | input -> a fact the scenario states | rs_status |  |
-| rr:penitentiaire_beginselenwet#is_gedetineerd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_gedetineerd |  |
+| rr:penitentiaire_beginselenwet#inrichting_type | input | encoded | input -> a fact the scenario states | the inrichting type is *a text* |  |
+| rr:penitentiaire_beginselenwet#status | input | encoded | input -> a fact the scenario states | the status is *a text* |  |
+| rr:penitentiaire_beginselenwet#is_gedetineerd | derived | encoded | derived judgment -> a rule concluding a sentence | the case is gedetineerd |  |
 
 
 ## Coverage of the law's feature files

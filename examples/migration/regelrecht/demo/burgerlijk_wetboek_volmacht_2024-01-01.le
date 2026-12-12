@@ -44,9 +44,7 @@ the text of "Burgerlijk Wetboek Boek 3, article 61" is at "https://wetten.overhe
 
 rule burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden with provenance "burgerlijk_wetboek_volmacht, article 60":
 the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and a number N is the count of each V such that
+    a number N is the count of each V such that
         a volmacht_registraties_item V is in volmacht registraties
     and N > 0.
 
@@ -193,6 +191,11 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Gevolmachtigde_heeft_actieve_algemene_volmacht is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 1:
     the calculation date is 2025-03-01.

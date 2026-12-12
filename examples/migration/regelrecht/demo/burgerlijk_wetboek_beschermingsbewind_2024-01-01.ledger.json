@@ -3,15 +3,15 @@
   "entries": [
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden",
-      "in_program":"rs_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden",
+      "in_program":"the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#actief_bewind",
-      "in_program":"rs_actief_bewind",
+      "in_program":"the actief bewind is *a number*",
       "kind":"derived",
       "mapping":"residue block r1 with the rule's YAML",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
-      "in_program":"rs_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "in_program":"the rule burgerlijk wetboek beschermingsbewind heeft delegaties holds",
       "kind":"derived",
       "mapping":"residue block r2 with the rule's YAML",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_ids",
-      "in_program":"rs_burgerlijk_wetboek_beschermingsbewind_subject_ids",
+      "in_program":"the burgerlijk wetboek beschermingsbewind subject ids is *a number*",
       "kind":"derived",
       "mapping":"residue block r3 with the rule's YAML",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_names",
-      "in_program":"rs_burgerlijk_wetboek_beschermingsbewind_subject_names",
+      "in_program":"the burgerlijk wetboek beschermingsbewind subject names is *a number*",
       "kind":"derived",
       "mapping":"residue block r4 with the rule's YAML",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_subject_types",
-      "in_program":"rs_burgerlijk_wetboek_beschermingsbewind_subject_types",
+      "in_program":"the burgerlijk wetboek beschermingsbewind subject types is *a number*",
       "kind":"derived",
       "mapping":"residue block r5 with the rule's YAML",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_delegation_types",
-      "in_program":"rs_burgerlijk_wetboek_beschermingsbewind_delegation_types",
+      "in_program":"the burgerlijk wetboek beschermingsbewind delegation types is *a number*",
       "kind":"derived",
       "mapping":"residue block r6 with the rule's YAML",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_permissions",
-      "in_program":"rs_burgerlijk_wetboek_beschermingsbewind_permissions",
+      "in_program":"the burgerlijk wetboek beschermingsbewind permissions is *a number*",
       "kind":"derived",
       "mapping":"residue block r7 with the rule's YAML",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_from_dates",
-      "in_program":"rs_burgerlijk_wetboek_beschermingsbewind_valid_from_dates",
+      "in_program":"the burgerlijk wetboek beschermingsbewind valid from dates is *a number*",
       "kind":"derived",
       "mapping":"residue block r8 with the rule's YAML",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#burgerlijk_wetboek_beschermingsbewind_valid_until_dates",
-      "in_program":"rs_burgerlijk_wetboek_beschermingsbewind_valid_until_dates",
+      "in_program":"the burgerlijk wetboek beschermingsbewind valid until dates is *a number*",
       "kind":"derived",
       "mapping":"residue block r9 with the rule's YAML",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_beschermingsbewind#is_in_bewind_registraties",
-      "in_program":"rs_is_in_bewind_registraties",
+      "in_program":"*a bewind_registraties_item* is in bewind registraties",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"input bewind_registraties_item",
-      "in_program":"rs_bewind_registraties_item",
+      "in_program":"the bewind registraties item is *a value*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -169,12 +169,54 @@
   },
   "meta": {
     "artifacts": ["sources/rr/burgerlijk_wetboek_beschermingsbewind.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_burgerlijk_wetboek_beschermingsbewind",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bewindvoerder_heeft_actief_volledig_bewind_voor_rechthebbende"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bewindvoerder_met_meerdere_rechthebbenden"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bewind_met_toekomstige_einddatum_is_nog_actief"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Gedeeltelijk_bewind___beperkt_tot_specifieke_goederen"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Combinatie_van_actief_en_beeindigd_bewind"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bewindvoerder_krijgt_volledige_rechten_voor_financiele_zaken__Art__1_441_BW_"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bewind_ingegaan_voor_peildatum_is_actief"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bewind_met_einddatum_na_peildatum_is_nog_actief"
+    }
+  ],
   "pending_expectations":8,
   "source_tests":9
 }

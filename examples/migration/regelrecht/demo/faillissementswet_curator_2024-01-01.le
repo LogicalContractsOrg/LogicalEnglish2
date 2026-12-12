@@ -201,6 +201,11 @@ the text of "Faillissementswet, article 14" is at "https://wetten.overheid.nl/BW
 %   | 
 % RESIDUE r10 END
 
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
+
 scenario Curator_heeft_actief_faillissement_natuurlijk_persoon is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 1:
     the calculation date is 2025-03-01.
     faillissement_registraties_item_1 is a faillissement_registraties_item.

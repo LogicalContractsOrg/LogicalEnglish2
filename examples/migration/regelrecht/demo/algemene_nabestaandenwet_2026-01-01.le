@@ -95,27 +95,19 @@ the text of "algemene_nabestaandenwet, what it passes to a law it reads" is at "
 
 rule ao_drempel with provenance "algemene_nabestaandenwet, article 14":
 the ao drempel is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and N = 45.
+    N = 45.
 
 rule bruto_uitkering with provenance "algemene_nabestaandenwet, article 14":
 the bruto uitkering is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and N = 146500.
+    N = 146500.
 
 rule algemene_nabestaandenwet_maanden_per_jaar with provenance "algemene_nabestaandenwet, article 14":
 the algemene nabestaandenwet maanden per jaar is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and N = 12.
+    N = 12.
 
 rule vrijlating_maandelijks with provenance "algemene_nabestaandenwet, article 14":
 the vrijlating maandelijks is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and N = 77000.
+    N = 77000.
 
 % RESIDUE r1 BEGIN: rr:algemene_nabestaandenwet#heeft_kind_onder_18
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -135,11 +127,9 @@ the vrijlating maandelijks is a number N if
 
 rule algemene_nabestaandenwet_voldoet_aan_voorwaarden_1 with provenance "algemene_nabestaandenwet, article 14":
 the rule algemene nabestaandenwet voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the partner verzekerd is a text
+    the partner verzekerd is a text
     and the text is equal to "yes"
-    and the overlijdensdatum partner is a second date
+    and the overlijdensdatum partner is a date
     and the wet brp leeftijd is a number N
     and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
     and N < M
@@ -147,11 +137,9 @@ the rule algemene nabestaandenwet voldoet aan voorwaarden holds if
 
 rule algemene_nabestaandenwet_voldoet_aan_voorwaarden_2 with provenance "algemene_nabestaandenwet, article 14":
 the rule algemene nabestaandenwet voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the partner verzekerd is a text
+    the partner verzekerd is a text
     and the text is equal to "yes"
-    and the overlijdensdatum partner is a second date
+    and the overlijdensdatum partner is a date
     and the wet brp leeftijd is a number N
     and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
     and N < M
@@ -161,21 +149,15 @@ the rule algemene nabestaandenwet voldoet aan voorwaarden holds if
 
 rule algemene_nabestaandenwet_is_gerechtigd with provenance "Algemene nabestaandenwet, article 14":
 the rule algemene nabestaandenwet is gerechtigd holds if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the rule algemene nabestaandenwet voldoet aan voorwaarden holds.
+    the rule algemene nabestaandenwet voldoet aan voorwaarden holds.
 
 rule bruto_uitkering with provenance "Algemene nabestaandenwet, article 17":
 the bruto uitkering is a number if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the bruto uitkering is the number.
+    the bruto uitkering is the number.
 
 rule inkomenskorting_in_eurocent with provenance "Algemene nabestaandenwet, article 18":
 the inkomenskorting in eurocent is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the wet inkomstenbelasting inkomen in eurocent is a number M
+    the wet inkomstenbelasting inkomen in eurocent is a number M
     and the algemene nabestaandenwet maanden per jaar is a number K
     and the vrijlating maandelijks is a number P
     and a number Q = M / K - P
@@ -183,18 +165,19 @@ the inkomenskorting in eurocent is a number N if
 
 rule netto_uitkering_in_eurocent with provenance "Algemene nabestaandenwet, article 18":
 the netto uitkering in eurocent is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the bruto uitkering is a number M
+    the bruto uitkering is a number M
     and the inkomenskorting in eurocent is a number K
     and a number P = M - K
     and the maximum of P and 0 is N.
 
 rule referentiedatum with provenance "algemene_nabestaandenwet, what it passes to a law it reads":
 the referentiedatum is a date if
+    the calculation date is the date.
+
+% Every rule of the twin applies from 2026-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2026-01-01 <= D
-    and the calculation date is the date.
+    and D < 2026-01-01.
 
 scenario Nabestaande_met_kind_onder_18_jaar_zonder_inkomen is, as stated in "sources/rr/algemene_nabestaandenwet.test.yaml" at case 1:
     the calculation date is 2026-07-01.

@@ -163,69 +163,47 @@ the text of "besluit_bijstandverlening_zelfstandigen, what it passes to a law it
 
 rule bedrijfskapitaal_beginnend with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the bedrijfskapitaal beginnend is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 4665600.
+    N = 4665600.
 
 rule bedrijfskapitaal_gevestigd with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the bedrijfskapitaal gevestigd is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 25342000.
+    N = 25342000.
 
 rule bedrijfskapitaal_ouder with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the bedrijfskapitaal ouder is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 1267100.
+    N = 1267100.
 
 rule geboren_voor_datum with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the geboren voor datum is a text T if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and T = 1960-01-01.
+    T = 1960-01-01.
 
 rule max_duur_beeindigend with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the max duur beeindigend is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 12.
+    N = 12.
 
 rule max_duur_beginnend with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the max duur beginnend is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 36.
+    N = 36.
 
 rule max_duur_gevestigd with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the max duur gevestigd is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 12.
+    N = 12.
 
 rule max_duur_ouder with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the max duur ouder is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 0.
+    N = 0.
 
 rule type_lening_rente with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the type lening rente is a text if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the text is equal to "LENING_RENTE".
+    the text is equal to "LENING_RENTE".
 
 rule type_om_niet with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the type om niet is a text if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the text is equal to "OM_NIET".
+    the text is equal to "OM_NIET".
 
 rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_1 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the bbz aanvraag is a text
+    the bbz aanvraag is a text
     and the case is actieve ondernemer
     and the bbz aanvraag type zelfstandige is a second text
     and the second text is equal to "GEVESTIGD"
@@ -234,9 +212,7 @@ the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds i
 
 rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_2 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the bbz aanvraag is a text
+    the bbz aanvraag is a text
     and the case is actieve ondernemer
     and the bbz aanvraag type zelfstandige is a second text
     and the second text is equal to "BEGINNEND"
@@ -246,9 +222,7 @@ the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds i
 
 rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_3 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the bbz aanvraag is a text
+    the bbz aanvraag is a text
     and the case is actieve ondernemer
     and the bbz aanvraag type zelfstandige is a second text
     and the second text is equal to "BEGINNEND"
@@ -259,95 +233,82 @@ the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds i
 
 rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_4 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the bbz aanvraag is a text
+    the bbz aanvraag is a text
     and the case is actieve ondernemer
     and the bbz aanvraag type zelfstandige is a second text
     and the second text is equal to "OUDER"
-    and the geboortedatum is a date N
+    and the geboortedatum is a date D
     and the geboren voor datum is a text T
-    and N < T
+    and D < T
     and it is not the case that
-        the bbz aanvraag bedrijf levensvatbaar is a text M
-        and it is not the case that M = 0
-    and the bbz aanvraag jaren ondernemerschap is a number K
-    and K >= 10.
+        the bbz aanvraag bedrijf levensvatbaar is a text N
+        and it is not the case that N = 0
+    and the bbz aanvraag jaren ondernemerschap is a number M
+    and M >= 10.
 
 rule besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden_5 with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the bbz aanvraag is a text
+    the bbz aanvraag is a text
     and the case is actieve ondernemer
     and the bbz aanvraag type zelfstandige is a second text
     and the second text is equal to "BEEINDIGEND"
     and the bbz aanvraag beeindigingsdatum is a third text.
 
 rule besluit_bijstandverlening_zelfstandigen_is_gerechtigd with provenance "Besluit bijstandverlening zelfstandigen 2004, article 2":
-the rule besluit bijstandverlening zelfstandigen is gerechtigd holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D.
+the rule besluit bijstandverlening zelfstandigen is gerechtigd holds.
 
 rule categorie_zelfstandige with provenance "Besluit bijstandverlening zelfstandigen 2004, article 2":
 the categorie zelfstandige is a text if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the bbz aanvraag type zelfstandige is the text.
+    the bbz aanvraag type zelfstandige is the text.
 
 rule algemene_bijstand_bedrag_in_eurocent with provenance "Besluit bijstandverlening zelfstandigen 2004, article 10":
 the algemene bijstand bedrag in eurocent is a number if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the participatiewet bijstand basisbedrag in eurocent is the number.
+    the participatiewet bijstand basisbedrag in eurocent is the number.
 
 rule max_duur_maanden with provenance "Besluit bijstandverlening zelfstandigen 2004, article 18":
 the max duur maanden is a number if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the bbz aanvraag type zelfstandige is a text
-        and the text is equal to "GEVESTIGD"
-        and the max duur gevestigd is the number
-        otherwise the bbz aanvraag type zelfstandige is a second text
-        and the second text is equal to "BEGINNEND"
-        and the max duur beginnend is the number
-        otherwise the bbz aanvraag type zelfstandige is a third text
-        and the third text is equal to "OUDER"
-        and the max duur ouder is the number
-        otherwise the max duur beeindigend is the number.
+    the bbz aanvraag type zelfstandige is a text
+    and the text is equal to "GEVESTIGD"
+    and the max duur gevestigd is the number
+    otherwise the bbz aanvraag type zelfstandige is a second text
+    and the second text is equal to "BEGINNEND"
+    and the max duur beginnend is the number
+    otherwise the bbz aanvraag type zelfstandige is a third text
+    and the third text is equal to "OUDER"
+    and the max duur ouder is the number
+    otherwise the max duur beeindigend is the number.
 
 rule bedrijfskapitaal_max_in_eurocent with provenance "Besluit bijstandverlening zelfstandigen 2004, article 20":
 the bedrijfskapitaal max in eurocent is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the bbz aanvraag type zelfstandige is a text
-        and the text is equal to "GEVESTIGD"
-        and the bedrijfskapitaal gevestigd is N
-        otherwise the bbz aanvraag type zelfstandige is a second text
-        and the second text is equal to "BEGINNEND"
-        and the bedrijfskapitaal beginnend is N
-        otherwise the bbz aanvraag type zelfstandige is a third text
-        and the third text is equal to "OUDER"
-        and the bedrijfskapitaal ouder is N
-        otherwise N = 0.
+    the bbz aanvraag type zelfstandige is a text
+    and the text is equal to "GEVESTIGD"
+    and the bedrijfskapitaal gevestigd is N
+    otherwise the bbz aanvraag type zelfstandige is a second text
+    and the second text is equal to "BEGINNEND"
+    and the bedrijfskapitaal beginnend is N
+    otherwise the bbz aanvraag type zelfstandige is a third text
+    and the third text is equal to "OUDER"
+    and the bedrijfskapitaal ouder is N
+    otherwise N = 0.
 
 rule bedrijfskapitaal_type with provenance "Besluit bijstandverlening zelfstandigen 2004, article 14":
 the bedrijfskapitaal type is a text if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the bbz aanvraag type zelfstandige is a second text
-        and the second text is equal to "OUDER"
-        and the type om niet is the text
-        otherwise the bbz aanvraag type zelfstandige is a third text
-        and the third text is equal to "BEEINDIGEND"
-        and the text is equal to "GEEN"
-        otherwise the type lening rente is the text.
+    the bbz aanvraag type zelfstandige is a second text
+    and the second text is equal to "OUDER"
+    and the type om niet is the text
+    otherwise the bbz aanvraag type zelfstandige is a third text
+    and the third text is equal to "BEEINDIGEND"
+    and the text is equal to "GEEN"
+    otherwise the type lening rente is the text.
 
 rule referentiedatum with provenance "besluit_bijstandverlening_zelfstandigen, what it passes to a law it reads":
 the referentiedatum is a date if
+    the calculation date is the date.
+
+% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2025-01-01 <= D
-    and the calculation date is the date.
+    and D < 2025-01-01.
 
 scenario Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 1:
     the calculation date is 2025-03-01.

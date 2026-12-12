@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_brp/laa.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,34 +22,34 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wet_brp/laa#aantal_bewoners | input | encoded | input -> a fact the scenario states | rs_aantal_bewoners |  |
-| rr:wet_brp/laa#aantal_onbestelbaar | input | encoded | input -> a fact the scenario states | rs_aantal_onbestelbaar |  |
-| rr:wet_brp/laa#adres_huisnummer | input | encoded | input -> a fact the scenario states | rs_adres_huisnummer |  |
-| rr:wet_brp/laa#adres_postcode | input | encoded | input -> a fact the scenario states | rs_adres_postcode |  |
-| rr:wet_brp/laa#belasting_adres | input | encoded | input -> a fact the scenario states | rs_belasting_adres |  |
-| rr:wet_brp/laa#belasting_adres_huisnummer | input | encoded | input -> a fact the scenario states | rs_belasting_adres_huisnummer |  |
-| rr:wet_brp/laa#belasting_adres_postcode | input | encoded | input -> a fact the scenario states | rs_belasting_adres_postcode |  |
-| rr:wet_brp/laa#is_woonfunctie | input | encoded | input -> a fact the scenario states | rs_is_woonfunctie |  |
-| rr:wet_brp/laa#langdurig_afwezig | input | encoded | input -> a fact the scenario states | rs_langdurig_afwezig |  |
-| rr:wet_brp/laa#onbestelbaar_retour | input | encoded | input -> a fact the scenario states | rs_onbestelbaar_retour |  |
-| rr:wet_brp/laa#toeslag_adres | input | encoded | input -> a fact the scenario states | rs_toeslag_adres |  |
-| rr:wet_brp/laa#toeslag_adres_huisnummer | input | encoded | input -> a fact the scenario states | rs_toeslag_adres_huisnummer |  |
-| rr:wet_brp/laa#toeslag_adres_postcode | input | encoded | input -> a fact the scenario states | rs_toeslag_adres_postcode |  |
-| rr:wet_brp/laa#toeslagen_onderzoek | input | encoded | input -> a fact the scenario states | rs_toeslagen_onderzoek |  |
-| rr:wet_brp/laa#toeslagen_onderzoek_adres_geverifieerd | input | encoded | input -> a fact the scenario states | rs_toeslagen_onderzoek_adres_geverifieerd |  |
-| rr:wet_brp/laa#verblijfsobject_gebruiksdoel | input | encoded | input -> a fact the scenario states | rs_verblijfsobject_gebruiksdoel |  |
-| rr:wet_brp/laa#verblijfsobject_oppervlakte | input | encoded | input -> a fact the scenario states | rs_verblijfsobject_oppervlakte |  |
-| rr:wet_brp/laa#verblijfsobject_status | input | encoded | input -> a fact the scenario states | rs_verblijfsobject_status |  |
-| rr:wet_brp/laa#wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres | input | encoded | input -> a fact the scenario states | rs_wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres |  |
-| rr:wet_brp/laa#wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres | input | encoded | input -> a fact the scenario states | rs_wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres |  |
-| rr:wet_brp/laa#wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres | input | encoded | input -> a fact the scenario states | rs_wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres |  |
-| rr:wet_brp/laa#hoog_bewoners_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_hoog_bewoners_drempel |  |
-| rr:wet_brp/laa#onderzoekstermijn_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_onderzoekstermijn_maanden |  |
-| rr:wet_brp/laa#reactietermijn_weken | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_reactietermijn_weken |  |
-| rr:wet_brp/laa#genereer_signaal | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_genereer_signaal |  |
-| rr:wet_brp/laa#signaal_type | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_signaal_type |  |
-| rr:wet_brp/laa#reactietermijn_weken | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_reactietermijn_weken |  |
-| rr:wet_brp/laa#onderzoekstermijn_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_onderzoekstermijn_maanden |  |
+| rr:wet_brp/laa#aantal_bewoners | input | encoded | input -> a fact the scenario states | the aantal bewoners is *a number* |  |
+| rr:wet_brp/laa#aantal_onbestelbaar | input | encoded | input -> a fact the scenario states | the aantal onbestelbaar is *a number* |  |
+| rr:wet_brp/laa#adres_huisnummer | input | encoded | input -> a fact the scenario states | the adres huisnummer is *a text* |  |
+| rr:wet_brp/laa#adres_postcode | input | encoded | input -> a fact the scenario states | the adres postcode is *a text* |  |
+| rr:wet_brp/laa#belasting_adres | input | encoded | input -> a fact the scenario states | the belasting adres is *a text* |  |
+| rr:wet_brp/laa#belasting_adres_huisnummer | input | encoded | input -> a fact the scenario states | the belasting adres huisnummer is *a text* |  |
+| rr:wet_brp/laa#belasting_adres_postcode | input | encoded | input -> a fact the scenario states | the belasting adres postcode is *a text* |  |
+| rr:wet_brp/laa#is_woonfunctie | input | encoded | input -> a fact the scenario states | the case is woonfunctie |  |
+| rr:wet_brp/laa#langdurig_afwezig | input | encoded | input -> a fact the scenario states | the langdurig afwezig is *a text* |  |
+| rr:wet_brp/laa#onbestelbaar_retour | input | encoded | input -> a fact the scenario states | the onbestelbaar retour is *a text* |  |
+| rr:wet_brp/laa#toeslag_adres | input | encoded | input -> a fact the scenario states | the toeslag adres is *a text* |  |
+| rr:wet_brp/laa#toeslag_adres_huisnummer | input | encoded | input -> a fact the scenario states | the toeslag adres huisnummer is *a text* |  |
+| rr:wet_brp/laa#toeslag_adres_postcode | input | encoded | input -> a fact the scenario states | the toeslag adres postcode is *a text* |  |
+| rr:wet_brp/laa#toeslagen_onderzoek | input | encoded | input -> a fact the scenario states | the toeslagen onderzoek is *a text* |  |
+| rr:wet_brp/laa#toeslagen_onderzoek_adres_geverifieerd | input | encoded | input -> a fact the scenario states | the toeslagen onderzoek adres geverifieerd is *a text* |  |
+| rr:wet_brp/laa#verblijfsobject_gebruiksdoel | input | encoded | input -> a fact the scenario states | the verblijfsobject gebruiksdoel is *a text* |  |
+| rr:wet_brp/laa#verblijfsobject_oppervlakte | input | encoded | input -> a fact the scenario states | the verblijfsobject oppervlakte is *a number* |  |
+| rr:wet_brp/laa#verblijfsobject_status | input | encoded | input -> a fact the scenario states | the verblijfsobject status is *a text* |  |
+| rr:wet_brp/laa#wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres | input | encoded | input -> a fact the scenario states | the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds |  |
+| rr:wet_brp/laa#wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres | input | encoded | input -> a fact the scenario states | the rule wet brp terugmelding cjib heeft gerede twijfel adres holds |  |
+| rr:wet_brp/laa#wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres | input | encoded | input -> a fact the scenario states | the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds |  |
+| rr:wet_brp/laa#hoog_bewoners_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions | the hoog bewoners drempel is *a number* |  |
+| rr:wet_brp/laa#onderzoekstermijn_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions | the onderzoekstermijn maanden is *a number* |  |
+| rr:wet_brp/laa#reactietermijn_weken | derived | encoded | derived value -> a rule, the formula's names as conditions | the reactietermijn weken is *a number* |  |
+| rr:wet_brp/laa#genereer_signaal | derived | encoded | derived judgment -> a rule concluding a sentence | the rule genereer signaal holds |  |
+| rr:wet_brp/laa#signaal_type | derived | encoded | derived value -> a rule, the formula's names as conditions | the signaal type is *a text* |  |
+| rr:wet_brp/laa#reactietermijn_weken | derived | encoded | derived value -> a rule, the formula's names as conditions | the reactietermijn weken is *a number* |  |
+| rr:wet_brp/laa#onderzoekstermijn_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions | the onderzoekstermijn maanden is *a number* |  |
 
 ## Source tests
 

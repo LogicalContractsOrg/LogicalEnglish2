@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:zvw/werkgeversbijdrage#bruto_loon",
-      "in_program":"rs_bruto_loon",
+      "in_program":"the bruto loon is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,33 +11,33 @@
     },
     {
       "element":"rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_maximum_bijdrage_inkomen",
-      "in_program":"rs_zvw_werkgeversbijdrage_maximum_bijdrage_inkomen",
+      "in_program":"the zvw werkgeversbijdrage maximum bijdrage inkomen is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:zvw/werkgeversbijdrage#zvw_percentage",
-      "in_program":"rs_zvw_percentage",
+      "in_program":"the zvw percentage is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
-      "in_program":"rs_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent",
+      "in_program":"the zvw werkgeversbijdrage bijdrage inkomen in eurocent is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_in_eurocent",
-      "in_program":"rs_zvw_werkgeversbijdrage_in_eurocent",
+      "in_program":"the zvw werkgeversbijdrage in eurocent is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -171,12 +171,13 @@
   },
   "meta": {
     "artifacts": ["sources/rr/zvw/werkgeversbijdrage.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_zvw_werkgeversbijdrage",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":10
 }

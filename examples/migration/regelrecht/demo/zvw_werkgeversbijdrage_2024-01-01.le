@@ -33,32 +33,29 @@ the text of "Zorgverzekeringswet, article 42" is at "https://wetten.overheid.nl/
 
 rule zvw_werkgeversbijdrage_maximum_bijdrage_inkomen with provenance "zvw/werkgeversbijdrage, article 42":
 the zvw werkgeversbijdrage maximum bijdrage inkomen is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 7162800.
+    N = 7162800.
 
 rule zvw_percentage with provenance "zvw/werkgeversbijdrage, article 42":
 the zvw percentage is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 6.57.
+    N = 6.57.
 
 rule zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent with provenance "Zorgverzekeringswet, article 43":
 the zvw werkgeversbijdrage bijdrage inkomen in eurocent is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the bruto loon is a number M
+    the bruto loon is a number M
     and the zvw werkgeversbijdrage maximum bijdrage inkomen is a number K
     and a number P = M * 100
     and the minimum of P and K is N.
 
 rule zvw_werkgeversbijdrage_in_eurocent with provenance "Zorgverzekeringswet, article 42":
 the zvw werkgeversbijdrage in eurocent is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the zvw werkgeversbijdrage bijdrage inkomen in eurocent is a number M
+    the zvw werkgeversbijdrage bijdrage inkomen in eurocent is a number M
     and the zvw percentage is a number K
     and N = round(M * (K / 100)).
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Werknemer_met_modaal_inkomen___volledige_berekening is, as stated in "sources/rr/zvw/werkgeversbijdrage.test.yaml" at case 1:
     the calculation date is 2024-06-01.

@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/archiefwet/openbaarheid.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,19 +22,19 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:archiefwet/openbaarheid#aanmaakdatum | input | encoded | input -> a fact the scenario states | rs_aanmaakdatum |  |
-| rr:archiefwet/openbaarheid#beperking_termijn_jaren | input | encoded | input -> a fact the scenario states | rs_beperking_termijn_jaren |  |
-| rr:archiefwet/openbaarheid#beperking_type | input | encoded | input -> a fact the scenario states | rs_beperking_type |  |
-| rr:archiefwet/openbaarheid#minister_of_gs_besluit_anders | input | encoded | input -> a fact the scenario states | rs_minister_of_gs_besluit_anders |  |
-| rr:archiefwet/openbaarheid#ministerraad_besluit_staatsbelang | input | encoded | input -> a fact the scenario states | rs_ministerraad_besluit_staatsbelang |  |
-| rr:archiefwet/openbaarheid#overbrengdatum | input | encoded | input -> a fact the scenario states | rs_overbrengdatum |  |
-| rr:archiefwet/openbaarheid#beperking_onevenredige_gevolgen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_beperking_onevenredige_gevolgen |  |
-| rr:archiefwet/openbaarheid#beperking_privacy | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_beperking_privacy |  |
-| rr:archiefwet/openbaarheid#beperking_staatsbelang | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_beperking_staatsbelang |  |
-| rr:archiefwet/openbaarheid#maximale_beperking_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_maximale_beperking_jaren |  |
-| rr:archiefwet/openbaarheid#is_openbaar | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_openbaar |  |
-| rr:archiefwet/openbaarheid#beperking_reden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_beperking_reden |  |
-| rr:archiefwet/openbaarheid#openbaar_vanaf_datum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_openbaar_vanaf_datum |  |
+| rr:archiefwet/openbaarheid#aanmaakdatum | input | encoded | input -> a fact the scenario states | the aanmaakdatum is *a date* |  |
+| rr:archiefwet/openbaarheid#beperking_termijn_jaren | input | encoded | input -> a fact the scenario states | the beperking termijn jaren is *a number* |  |
+| rr:archiefwet/openbaarheid#beperking_type | input | encoded | input -> a fact the scenario states | the beperking type is *a text* |  |
+| rr:archiefwet/openbaarheid#minister_of_gs_besluit_anders | input | encoded | input -> a fact the scenario states | the minister of gs besluit anders is *a text* |  |
+| rr:archiefwet/openbaarheid#ministerraad_besluit_staatsbelang | input | encoded | input -> a fact the scenario states | the ministerraad besluit staatsbelang is *a text* |  |
+| rr:archiefwet/openbaarheid#overbrengdatum | input | encoded | input -> a fact the scenario states | the overbrengdatum is *a date* |  |
+| rr:archiefwet/openbaarheid#beperking_onevenredige_gevolgen | derived | encoded | derived value -> a rule, the formula's names as conditions | the beperking onevenredige gevolgen is *a text* |  |
+| rr:archiefwet/openbaarheid#beperking_privacy | derived | encoded | derived value -> a rule, the formula's names as conditions | the beperking privacy is *a text* |  |
+| rr:archiefwet/openbaarheid#beperking_staatsbelang | derived | encoded | derived value -> a rule, the formula's names as conditions | the beperking staatsbelang is *a text* |  |
+| rr:archiefwet/openbaarheid#maximale_beperking_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions | the maximale beperking jaren is *a number* |  |
+| rr:archiefwet/openbaarheid#is_openbaar | derived | encoded | derived judgment -> a rule concluding a sentence | the case is openbaar |  |
+| rr:archiefwet/openbaarheid#beperking_reden | derived | encoded | derived value -> a rule, the formula's names as conditions | the beperking reden is *a text* |  |
+| rr:archiefwet/openbaarheid#openbaar_vanaf_datum | derived | encoded | derived value -> a rule, the formula's names as conditions | the openbaar vanaf datum is *a date* |  |
 
 ## Source tests
 

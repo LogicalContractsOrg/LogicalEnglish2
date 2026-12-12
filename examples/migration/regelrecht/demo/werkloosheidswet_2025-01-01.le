@@ -89,63 +89,43 @@ the text of "werkloosheidswet, what it passes to a law it reads" is at "sources/
 
 rule maximum_dagloon with provenance "werkloosheidswet, article 16":
 the maximum dagloon is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 29067.
+    N = 29067.
 
 rule maximum_duur_maanden with provenance "werkloosheidswet, article 16":
 the maximum duur maanden is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 24.
+    N = 24.
 
 rule minimum_duur_maanden with provenance "werkloosheidswet, article 16":
 the minimum duur maanden is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 3.
+    N = 3.
 
 rule minimum_gewerkte_weken with provenance "werkloosheidswet, article 16":
 the minimum gewerkte weken is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 26.
+    N = 26.
 
 rule werkloosheidswet_minimum_leeftijd with provenance "werkloosheidswet, article 16":
 the werkloosheidswet minimum leeftijd is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 18.
+    N = 18.
 
 rule minimum_urenvermindering with provenance "werkloosheidswet, article 16":
 the minimum urenvermindering is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 5.
+    N = 5.
 
 rule percentage_eerste_2_maanden with provenance "werkloosheidswet, article 16":
 the percentage eerste 2 maanden is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 0.75.
+    N = 0.75.
 
 rule werkdagen_per_jaar with provenance "werkloosheidswet, article 16":
 the werkdagen per jaar is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 261.
+    N = 261.
 
 rule werkdagen_per_maand with provenance "werkloosheidswet, article 16":
 the werkdagen per maand is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 21.75.
+    N = 21.75.
 
 rule werkloosheidswet_voldoet_aan_voorwaarden_1 with provenance "werkloosheidswet, article 16":
 the rule werkloosheidswet voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the wet brp leeftijd is a number N
+    the wet brp leeftijd is a number N
     and the werkloosheidswet minimum leeftijd is a number M
     and N >= M
     and the wet brp leeftijd is a number K
@@ -166,9 +146,7 @@ the rule werkloosheidswet voldoet aan voorwaarden holds if
 
 rule werkloosheidswet_voldoet_aan_voorwaarden_2 with provenance "werkloosheidswet, article 16":
 the rule werkloosheidswet voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the wet brp leeftijd is a number N
+    the wet brp leeftijd is a number N
     and the werkloosheidswet minimum leeftijd is a number M
     and N >= M
     and the wet brp leeftijd is a number K
@@ -190,15 +168,11 @@ the rule werkloosheidswet voldoet aan voorwaarden holds if
 
 rule heeft_recht_op_ww with provenance "Werkloosheidswet, article 16":
 the rule heeft recht op ww holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the rule werkloosheidswet voldoet aan voorwaarden holds.
+    the rule werkloosheidswet voldoet aan voorwaarden holds.
 
 rule ww_dagloon_in_eurocent with provenance "Werkloosheidswet, article 1b":
 the ww dagloon in eurocent is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the jaarloon is a number M
+    the jaarloon is a number M
     and the werkdagen per jaar is a number K
     and the maximum dagloon is a number P
     and a number Q = M / K
@@ -206,22 +180,18 @@ the ww dagloon in eurocent is a number N if
 
 rule ww_uitkering_per_maand_in_eurocent with provenance "Werkloosheidswet, article 47":
 the ww uitkering per maand in eurocent is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the ww dagloon in eurocent is a number M
+    the ww dagloon in eurocent is a number M
     and the percentage eerste 2 maanden is a number K
     and the werkdagen per maand is a number P
     and N = round(M * K * P).
 
 rule ww_duur_maanden with provenance "Werkloosheidswet, article 42":
 the ww duur maanden is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the arbeidsverleden jaren is a number M
+    the arbeidsverleden jaren is a number M
         and M <= 10
         and the arbeidsverleden jaren is a number K
         otherwise the arbeidsverleden jaren is a number P
-        and a number K = 10 + (P - 10) * 0.5
+            and K = 10 + (P - 10) * 0.5
     and the minimum duur maanden is a number Q
     and the maximum duur maanden is a number R
     and the maximum of K and Q is a number S
@@ -230,9 +200,12 @@ the ww duur maanden is a number N if
 
 rule referentiedatum with provenance "werkloosheidswet, what it passes to a law it reads":
 the referentiedatum is a date if
+    the calculation date is the date.
+
+% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2025-01-01 <= D
-    and the calculation date is the date.
+    and D < 2025-01-01.
 
 scenario Werknemer_met_voldoende_arbeidsverleden_krijgt_WW is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 1:
     the calculation date is 2025-02-01.

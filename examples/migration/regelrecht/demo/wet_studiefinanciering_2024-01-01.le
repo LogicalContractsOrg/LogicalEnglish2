@@ -107,210 +107,181 @@ the text of "wet_studiefinanciering, what it passes to a law it reads" is at "so
 
 rule basisbeurs_hbo_thuis with provenance "wet_studiefinanciering, article 3.1":
 the basisbeurs hbo thuis is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 10300.
+    N = 10300.
 
 rule basisbeurs_hbo_uit with provenance "wet_studiefinanciering, article 3.1":
 the basisbeurs hbo uit is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 28800.
+    N = 28800.
 
 rule basisbeurs_mbo_thuis with provenance "wet_studiefinanciering, article 3.1":
 the basisbeurs mbo thuis is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 10300.
+    N = 10300.
 
 rule basisbeurs_mbo_uit with provenance "wet_studiefinanciering, article 3.1":
 the basisbeurs mbo uit is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 28800.
+    N = 28800.
 
 rule basisbeurs_wo_thuis with provenance "wet_studiefinanciering, article 3.1":
 the basisbeurs wo thuis is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 10300.
+    N = 10300.
 
 rule basisbeurs_wo_uit with provenance "wet_studiefinanciering, article 3.1":
 the basisbeurs wo uit is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 28800.
+    N = 28800.
 
 rule inkomen_grens_geen_beurs with provenance "wet_studiefinanciering, article 3.1":
 the inkomen grens geen beurs is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 7000000.
+    N = 7000000.
 
 rule inkomensdrempel_basis with provenance "wet_studiefinanciering, article 3.1":
 the inkomensdrempel basis is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 3400000.
+    N = 3400000.
 
 rule max_aanvullende_beurs_hbo with provenance "wet_studiefinanciering, article 3.1":
 the max aanvullende beurs hbo is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 41900.
+    N = 41900.
 
 rule max_aanvullende_beurs_mbo with provenance "wet_studiefinanciering, article 3.1":
 the max aanvullende beurs mbo is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 41900.
+    N = 41900.
 
 rule max_aanvullende_beurs_wo with provenance "wet_studiefinanciering, article 3.1":
 the max aanvullende beurs wo is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 41900.
+    N = 41900.
 
 rule verhoging_drempel_per_kind with provenance "wet_studiefinanciering, article 3.1":
 the verhoging drempel per kind is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 350000.
+    N = 350000.
 
 rule studiefinanciering_in_eurocent with provenance "Wet studiefinanciering 2000, article 3.1":
 the studiefinanciering in eurocent is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the onderwijstype is a text
-        and the onderwijstype is a second text
+    the onderwijstype is a text
+    and the onderwijstype is a second text
+        and the second text is equal to "WO"
+        and the woonsituatie is a third text
+        and the third text is equal to "UIT"
+        and the basisbeurs wo uit is a number M
+        otherwise the onderwijstype is the second text
             and the second text is equal to "WO"
-            and the woonsituatie is a third text
-            and the third text is equal to "UIT"
-            and the basisbeurs wo uit is a number M
-            otherwise the onderwijstype is a second text
-            and the second text is equal to "WO"
-            and the basisbeurs wo thuis is a number M
-            otherwise the onderwijstype is a fourth text
+            and the basisbeurs wo thuis is M
+        otherwise the onderwijstype is a fourth text
             and the fourth text is equal to "HBO"
             and the woonsituatie is a fifth text
             and the fifth text is equal to "UIT"
-            and the basisbeurs hbo uit is a number M
-            otherwise the onderwijstype is a fourth text
+            and the basisbeurs hbo uit is M
+        otherwise the onderwijstype is the fourth text
             and the fourth text is equal to "HBO"
-            and the basisbeurs hbo thuis is a number M
-            otherwise the onderwijstype is a sixth text
+            and the basisbeurs hbo thuis is M
+        otherwise the onderwijstype is a sixth text
             and the sixth text is equal to "MBO"
             and the woonsituatie is a text T
             and T is equal to "UIT"
-            and the basisbeurs mbo uit is a number M
-            otherwise the onderwijstype is a sixth text
+            and the basisbeurs mbo uit is M
+        otherwise the onderwijstype is the sixth text
             and the sixth text is equal to "MBO"
-            and the basisbeurs mbo thuis is a number M
-            otherwise a number M = 0
-        and the wet inkomstenbelasting inkomen in eurocent is a number K
-            and the inkomen grens geen beurs is a number P
-            and K + K < P
-            and the onderwijstype is a text Q
-                and Q is equal to "WO"
-                and the max aanvullende beurs wo is a number R
-                otherwise the onderwijstype is a text S
+            and the basisbeurs mbo thuis is M
+        otherwise M = 0
+    and the wet inkomstenbelasting inkomen in eurocent is a number K
+        and the inkomen grens geen beurs is a number P
+        and K + K < P
+        and the onderwijstype is a text Q
+            and Q is equal to "WO"
+            and the max aanvullende beurs wo is a number R
+            otherwise the onderwijstype is a text S
                 and S is equal to "HBO"
-                and the max aanvullende beurs hbo is a number R
-                otherwise the onderwijstype is a text U
+                and the max aanvullende beurs hbo is R
+            otherwise the onderwijstype is a text U
                 and U is equal to "MBO"
-                and the max aanvullende beurs mbo is a number R
-                otherwise a number R = 0
-            and the wet inkomstenbelasting inkomen in eurocent is a number V
-            and the inkomensdrempel basis is a number W
-            and the aantal studerend gezin is a number X
-            and the verhoging drempel per kind is a number Y
-            and the inkomen grens geen beurs is a number Z
-            and a thing B = R * (1 - (V + V - W - X * Y) / (Z - W))
-            otherwise a thing B = 0
-        and N = M + B
-        otherwise N = 0.
+                and the max aanvullende beurs mbo is R
+            otherwise R = 0
+        and the wet inkomstenbelasting inkomen in eurocent is a number V
+        and the inkomensdrempel basis is a number W
+        and the aantal studerend gezin is a number X
+        and the verhoging drempel per kind is a number Y
+        and the inkomen grens geen beurs is a number Z
+        and a thing B = R * (1 - (V + V - W - X * Y) / (Z - W))
+        otherwise B = 0
+    and N = M + B
+    otherwise N = 0.
 
 rule partner_studiefinanciering_in_eurocent with provenance "Wet studiefinanciering 2000, article 3.1":
 the partner studiefinanciering in eurocent is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the partner onderwijstype is a text
-        and the partner onderwijstype is a second text
+    the partner onderwijstype is a text
+    and the partner onderwijstype is a second text
+        and the second text is equal to "WO"
+        and the partner woonsituatie is a third text
+        and the third text is equal to "UIT"
+        and the basisbeurs wo uit is a number M
+        otherwise the partner onderwijstype is the second text
             and the second text is equal to "WO"
-            and the partner woonsituatie is a third text
-            and the third text is equal to "UIT"
-            and the basisbeurs wo uit is a number M
-            otherwise the partner onderwijstype is a second text
-            and the second text is equal to "WO"
-            and the basisbeurs wo thuis is a number M
-            otherwise the partner onderwijstype is a fourth text
+            and the basisbeurs wo thuis is M
+        otherwise the partner onderwijstype is a fourth text
             and the fourth text is equal to "HBO"
             and the partner woonsituatie is a fifth text
             and the fifth text is equal to "UIT"
-            and the basisbeurs hbo uit is a number M
-            otherwise the partner onderwijstype is a fourth text
+            and the basisbeurs hbo uit is M
+        otherwise the partner onderwijstype is the fourth text
             and the fourth text is equal to "HBO"
-            and the basisbeurs hbo thuis is a number M
-            otherwise the partner onderwijstype is a sixth text
+            and the basisbeurs hbo thuis is M
+        otherwise the partner onderwijstype is a sixth text
             and the sixth text is equal to "MBO"
             and the partner woonsituatie is a text T
             and T is equal to "UIT"
-            and the basisbeurs mbo uit is a number M
-            otherwise the partner onderwijstype is a sixth text
+            and the basisbeurs mbo uit is M
+        otherwise the partner onderwijstype is the sixth text
             and the sixth text is equal to "MBO"
-            and the basisbeurs mbo thuis is a number M
-            otherwise a number M = 0
-        and the inkomen grens geen beurs is a number Q
-            and a number K = 0
-                and it is not the case that the partner ouder1 inkomen is a third number
-                otherwise the partner ouder1 inkomen is a number K
-            and a number P = 0
-                and it is not the case that the partner ouder2 inkomen is a fifth number
-                otherwise the partner ouder2 inkomen is a number P
-            and K + P < Q
-            and the partner onderwijstype is a text R
-                and R is equal to "WO"
-                and the max aanvullende beurs wo is a number S
-                otherwise the partner onderwijstype is a text U
+            and the basisbeurs mbo thuis is M
+        otherwise M = 0
+    and the inkomen grens geen beurs is a number Q
+        and a number K = 0
+            and it is not the case that the partner ouder1 inkomen is a third number
+            otherwise the partner ouder1 inkomen is a number K
+        and a number P = 0
+            and it is not the case that the partner ouder2 inkomen is a fifth number
+            otherwise the partner ouder2 inkomen is a number P
+        and K + P < Q
+        and the partner onderwijstype is a text R
+            and R is equal to "WO"
+            and the max aanvullende beurs wo is a number S
+            otherwise the partner onderwijstype is a text U
                 and U is equal to "HBO"
-                and the max aanvullende beurs hbo is a number S
-                otherwise the partner onderwijstype is a text V
+                and the max aanvullende beurs hbo is S
+            otherwise the partner onderwijstype is a text V
                 and V is equal to "MBO"
-                and the max aanvullende beurs mbo is a number S
-                otherwise a number S = 0
-            and a number X = 0
-                and it is not the case that the partner ouder1 inkomen is a number W
-                otherwise the partner ouder1 inkomen is a number X
-            and a number Z = 0
-                and it is not the case that the partner ouder2 inkomen is a number Y
-                otherwise the partner ouder2 inkomen is a number Z
-            and the inkomensdrempel basis is a number B
-            and a number E = 0
-                and it is not the case that the partner aantal studerend gezin is a number C
-                otherwise the partner aantal studerend gezin is a number E
-            and the verhoging drempel per kind is a number F
-            and the inkomen grens geen beurs is a number G
-            and a thing H = S * (1 - (X + Z - B - E * F) / (G - B))
-            otherwise a thing H = 0
-        and N = M + H
-        otherwise N = 0.
+                and the max aanvullende beurs mbo is S
+            otherwise S = 0
+        and a number X = 0
+            and it is not the case that the partner ouder1 inkomen is a number W
+            otherwise the partner ouder1 inkomen is a number X
+        and a number Z = 0
+            and it is not the case that the partner ouder2 inkomen is a number Y
+            otherwise the partner ouder2 inkomen is a number Z
+        and the inkomensdrempel basis is a number B
+        and a number D = 0
+            and it is not the case that the partner aantal studerend gezin is a number C
+            otherwise the partner aantal studerend gezin is a number D
+        and the verhoging drempel per kind is a number E
+        and the inkomen grens geen beurs is a number F
+        and a thing G = S * (1 - (X + Z - B - D * E) / (F - B))
+        otherwise a thing G = 0
+    and N = M + G
+    otherwise N = 0.
 
 rule is_student with provenance "Wet studiefinanciering 2000, article 2.1":
 the case is student if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the onderwijstype is a text.
+    the onderwijstype is a text.
 
 rule ontvangt_studiefinanciering with provenance "Wet studiefinanciering 2000, article 2.2":
 the rule ontvangt studiefinanciering holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the studiefinanciering in eurocent is a number N
+    the studiefinanciering in eurocent is a number N
     and N > 0.
 
 rule referentiedatum with provenance "wet_studiefinanciering, what it passes to a law it reads":
 the referentiedatum is a date if
+    the calculation date is the date.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the calculation date is the date.
+    and D < 2024-01-01.
 

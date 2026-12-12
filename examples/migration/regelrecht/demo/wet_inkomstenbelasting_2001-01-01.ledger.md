@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_inkomstenbelasting.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,114 +22,114 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wet_inkomstenbelasting#adres | input | encoded | input -> a fact the scenario states | rs_adres |  |
-| rr:wet_inkomstenbelasting#adres_huisnummer | input | encoded | input -> a fact the scenario states | rs_adres_huisnummer |  |
-| rr:wet_inkomstenbelasting#adres_postcode | input | encoded | input -> a fact the scenario states | rs_adres_postcode |  |
-| rr:wet_inkomstenbelasting#adres_straat | input | encoded | input -> a fact the scenario states | rs_adres_straat |  |
-| rr:wet_inkomstenbelasting#adres_type | input | encoded | input -> a fact the scenario states | rs_adres_type |  |
-| rr:wet_inkomstenbelasting#adres_woonplaats | input | encoded | input -> a fact the scenario states | rs_adres_woonplaats |  |
-| rr:wet_inkomstenbelasting#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd |  |
-| rr:wet_inkomstenbelasting#beleggingen | input | encoded | input -> a fact the scenario states | rs_beleggingen |  |
-| rr:wet_inkomstenbelasting#bsn | input | encoded | input -> a fact the scenario states | rs_bsn |  |
-| rr:wet_inkomstenbelasting#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_buitenlands_inkomen |  |
-| rr:wet_inkomstenbelasting#eigen_woning | input | encoded | input -> a fact the scenario states | rs_eigen_woning |  |
-| rr:wet_inkomstenbelasting#geboortedatum | input | encoded | input -> a fact the scenario states | rs_geboortedatum |  |
-| rr:wet_inkomstenbelasting#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | rs_heeft_kinderen_onder_12 |  |
-| rr:wet_inkomstenbelasting#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | rs_is_in_kinderen_gegevens |  |
-| rr:wet_inkomstenbelasting#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
-| rr:wet_inkomstenbelasting#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | rs_kinderen_gegevens_geboortedatum |  |
-| rr:wet_inkomstenbelasting#land_verblijf | input | encoded | input -> a fact the scenario states | rs_land_verblijf |  |
-| rr:wet_inkomstenbelasting#levensverwachting_65 | input | encoded | input -> a fact the scenario states | rs_levensverwachting_65 |  |
-| rr:wet_inkomstenbelasting#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_loon_uit_dienstbetrekking |  |
-| rr:wet_inkomstenbelasting#nationaliteit | input | encoded | input -> a fact the scenario states | rs_nationaliteit |  |
-| rr:wet_inkomstenbelasting#onroerend_goed | input | encoded | input -> a fact the scenario states | rs_onroerend_goed |  |
-| rr:wet_inkomstenbelasting#partner_beleggingen | input | encoded | input -> a fact the scenario states | rs_partner_beleggingen |  |
-| rr:wet_inkomstenbelasting#partner_bsn | input | encoded | input -> a fact the scenario states | rs_partner_bsn |  |
-| rr:wet_inkomstenbelasting#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | rs_partner_buitenlands_inkomen |  |
-| rr:wet_inkomstenbelasting#partner_eigen_woning | input | encoded | input -> a fact the scenario states | rs_partner_eigen_woning |  |
-| rr:wet_inkomstenbelasting#partner_geboortedatum | input | encoded | input -> a fact the scenario states | rs_partner_geboortedatum |  |
-| rr:wet_inkomstenbelasting#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | rs_partner_loon_uit_dienstbetrekking |  |
-| rr:wet_inkomstenbelasting#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | rs_partner_onroerend_goed |  |
-| rr:wet_inkomstenbelasting#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_partner_reguliere_voordelen |  |
-| rr:wet_inkomstenbelasting#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_partner_resultaat_overige_werkzaamheden |  |
-| rr:wet_inkomstenbelasting#partner_schulden | input | encoded | input -> a fact the scenario states | rs_partner_schulden |  |
-| rr:wet_inkomstenbelasting#partner_spaargeld | input | encoded | input -> a fact the scenario states | rs_partner_spaargeld |  |
-| rr:wet_inkomstenbelasting#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_partner_uitkeringen_en_pensioenen |  |
-| rr:wet_inkomstenbelasting#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_partner_vervreemdingsvoordelen |  |
-| rr:wet_inkomstenbelasting#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_partner_winst_uit_onderneming |  |
-| rr:wet_inkomstenbelasting#partnerschap_type | input | encoded | input -> a fact the scenario states | rs_partnerschap_type |  |
-| rr:wet_inkomstenbelasting#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | rs_persoonsgebonden_aftrek |  |
-| rr:wet_inkomstenbelasting#reguliere_voordelen | input | encoded | input -> a fact the scenario states | rs_reguliere_voordelen |  |
-| rr:wet_inkomstenbelasting#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | rs_resultaat_overige_werkzaamheden |  |
-| rr:wet_inkomstenbelasting#schulden | input | encoded | input -> a fact the scenario states | rs_schulden |  |
-| rr:wet_inkomstenbelasting#spaargeld | input | encoded | input -> a fact the scenario states | rs_spaargeld |  |
-| rr:wet_inkomstenbelasting#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | rs_uitkeringen_en_pensioenen |  |
-| rr:wet_inkomstenbelasting#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | rs_vervreemdingsvoordelen |  |
-| rr:wet_inkomstenbelasting#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
-| rr:wet_inkomstenbelasting#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | rs_wet_brp_heeft_partner |  |
-| rr:wet_inkomstenbelasting#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | rs_wet_brp_leeftijd |  |
-| rr:wet_inkomstenbelasting#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | rs_winst_uit_onderneming |  |
-| rr:wet_inkomstenbelasting#algemene_heffingskorting_afbouw | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_heffingskorting_afbouw |  |
-| rr:wet_inkomstenbelasting#algemene_heffingskorting_afbouw_aow | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_heffingskorting_afbouw_aow |  |
-| rr:wet_inkomstenbelasting#algemene_heffingskorting_afbouw_start | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_heffingskorting_afbouw_start |  |
-| rr:wet_inkomstenbelasting#algemene_heffingskorting_max | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_heffingskorting_max |  |
-| rr:wet_inkomstenbelasting#algemene_heffingskorting_max_aow | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_heffingskorting_max_aow |  |
-| rr:wet_inkomstenbelasting#algemene_heffingskorting_nulpunt | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_heffingskorting_nulpunt |  |
-| rr:wet_inkomstenbelasting#arbeidskorting_afbouw | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_arbeidskorting_afbouw |  |
-| rr:wet_inkomstenbelasting#arbeidskorting_afbouw_aow | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_arbeidskorting_afbouw_aow |  |
-| rr:wet_inkomstenbelasting#arbeidskorting_afbouw_start | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_arbeidskorting_afbouw_start |  |
-| rr:wet_inkomstenbelasting#arbeidskorting_max | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_arbeidskorting_max |  |
-| rr:wet_inkomstenbelasting#arbeidskorting_max_aow | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_arbeidskorting_max_aow |  |
-| rr:wet_inkomstenbelasting#arbeidskorting_nulpunt | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_arbeidskorting_nulpunt |  |
-| rr:wet_inkomstenbelasting#box1_schijf1_grens | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_schijf1_grens |  |
-| rr:wet_inkomstenbelasting#box1_tarief1 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_tarief1 |  |
-| rr:wet_inkomstenbelasting#box1_tarief1_aow | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_tarief1_aow |  |
-| rr:wet_inkomstenbelasting#box1_tarief2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_tarief2 |  |
-| rr:wet_inkomstenbelasting#box1_tarief2_aow | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_tarief2_aow |  |
-| rr:wet_inkomstenbelasting#box2_schijf1_grens | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box2_schijf1_grens |  |
-| rr:wet_inkomstenbelasting#box2_tarief1 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box2_tarief1 |  |
-| rr:wet_inkomstenbelasting#box2_tarief2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box2_tarief2 |  |
-| rr:wet_inkomstenbelasting#box3_belastingtarief | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_belastingtarief |  |
-| rr:wet_inkomstenbelasting#box3_forfaitair_rendement | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_forfaitair_rendement |  |
-| rr:wet_inkomstenbelasting#box3_heffingsvrije_voet_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_heffingsvrije_voet_alleenstaand |  |
-| rr:wet_inkomstenbelasting#box3_heffingsvrije_voet_partners | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_heffingsvrije_voet_partners |  |
-| rr:wet_inkomstenbelasting#box3_rendement | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_rendement |  |
-| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_basis | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting_basis |  |
-| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_max | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting_max |  |
-| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_min_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting_min_inkomen |  |
-| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting_percentage |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_box1_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_box2_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#box3_bezittingen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_bezittingen |  |
-| rr:wet_inkomstenbelasting#box3_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#belastbaar_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_belastbaar_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#box1_inkomen_na_aftrek | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_inkomen_na_aftrek |  |
-| rr:wet_inkomstenbelasting#resterende_aftrek_na_box1 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_resterende_aftrek_na_box1 |  |
-| rr:wet_inkomstenbelasting#box3_inkomen_na_aftrek | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_inkomen_na_aftrek |  |
-| rr:wet_inkomstenbelasting#resterende_aftrek_na_box3 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_resterende_aftrek_na_box3 |  |
-| rr:wet_inkomstenbelasting#box2_inkomen_na_aftrek | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box2_inkomen_na_aftrek |  |
-| rr:wet_inkomstenbelasting#is_aow_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_is_aow_leeftijd |  |
-| rr:wet_inkomstenbelasting#box1_belasting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box1_belasting_in_eurocent |  |
-| rr:wet_inkomstenbelasting#box2_belasting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box2_belasting_in_eurocent |  |
-| rr:wet_inkomstenbelasting#box3_belasting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_box3_belasting_in_eurocent |  |
-| rr:wet_inkomstenbelasting#algemene_heffingskorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_heffingskorting_in_eurocent |  |
-| rr:wet_inkomstenbelasting#arbeidskorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_arbeidskorting_in_eurocent |  |
-| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_inkomensafhankelijke_combinatiekorting_in_eurocent |  |
-| rr:wet_inkomstenbelasting#totale_heffingskortingen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_totale_heffingskortingen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#totale_belastingschuld_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_totale_belastingschuld_in_eurocent |  |
-| rr:wet_inkomstenbelasting#buitenlands_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_buitenlands_inkomen |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_vermogen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_vermogen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#partner_box1_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_box1_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#partner_box2_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_box2_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#partner_box3_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_box3_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#partner_buitenlands_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_partner_buitenlands_inkomen |  |
-| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_partner_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_inkomstenbelasting_partner_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#gezamenlijk_vermogen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_gezamenlijk_vermogen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#bezittingen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bezittingen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#bedrijfsinkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bedrijfsinkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#maandelijks_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_maandelijks_inkomen_in_eurocent |  |
-| rr:wet_inkomstenbelasting#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_referentiedatum |  |
+| rr:wet_inkomstenbelasting#adres | input | encoded | input -> a fact the scenario states | the adres is *a text* |  |
+| rr:wet_inkomstenbelasting#adres_huisnummer | input | encoded | input -> a fact the scenario states | the adres huisnummer is *a text* |  |
+| rr:wet_inkomstenbelasting#adres_postcode | input | encoded | input -> a fact the scenario states | the adres postcode is *a text* |  |
+| rr:wet_inkomstenbelasting#adres_straat | input | encoded | input -> a fact the scenario states | the adres straat is *a text* |  |
+| rr:wet_inkomstenbelasting#adres_type | input | encoded | input -> a fact the scenario states | the adres type is *a text* |  |
+| rr:wet_inkomstenbelasting#adres_woonplaats | input | encoded | input -> a fact the scenario states | the adres woonplaats is *a text* |  |
+| rr:wet_inkomstenbelasting#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number* |  |
+| rr:wet_inkomstenbelasting#beleggingen | input | encoded | input -> a fact the scenario states | the beleggingen is *a number* |  |
+| rr:wet_inkomstenbelasting#bsn | input | encoded | input -> a fact the scenario states | the bsn is *a text* |  |
+| rr:wet_inkomstenbelasting#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the buitenlands inkomen is *a number* |  |
+| rr:wet_inkomstenbelasting#eigen_woning | input | encoded | input -> a fact the scenario states | the eigen woning is *a number* |  |
+| rr:wet_inkomstenbelasting#geboortedatum | input | encoded | input -> a fact the scenario states | the geboortedatum is *a date* |  |
+| rr:wet_inkomstenbelasting#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | the rule heeft kinderen onder 12 holds |  |
+| rr:wet_inkomstenbelasting#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | *a kinderen_gegevens_item* is in kinderen gegevens |  |
+| rr:wet_inkomstenbelasting#is_in_medebewoners | input | encoded | input -> a fact the scenario states | *a medebewoners_item* is in medebewoners |  |
+| rr:wet_inkomstenbelasting#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date* |  |
+| rr:wet_inkomstenbelasting#land_verblijf | input | encoded | input -> a fact the scenario states | the land verblijf is *a text* |  |
+| rr:wet_inkomstenbelasting#levensverwachting_65 | input | encoded | input -> a fact the scenario states | the levensverwachting 65 is *a number* |  |
+| rr:wet_inkomstenbelasting#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the loon uit dienstbetrekking is *a number* |  |
+| rr:wet_inkomstenbelasting#nationaliteit | input | encoded | input -> a fact the scenario states | the nationaliteit is *a text* |  |
+| rr:wet_inkomstenbelasting#onroerend_goed | input | encoded | input -> a fact the scenario states | the onroerend goed is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_beleggingen | input | encoded | input -> a fact the scenario states | the partner beleggingen is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_bsn | input | encoded | input -> a fact the scenario states | the partner bsn is *a text* |  |
+| rr:wet_inkomstenbelasting#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the partner buitenlands inkomen is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_eigen_woning | input | encoded | input -> a fact the scenario states | the partner eigen woning is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_geboortedatum | input | encoded | input -> a fact the scenario states | the partner geboortedatum is *a date* |  |
+| rr:wet_inkomstenbelasting#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the partner loon uit dienstbetrekking is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | the partner onroerend goed is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | the partner reguliere voordelen is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the partner resultaat overige werkzaamheden is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_schulden | input | encoded | input -> a fact the scenario states | the partner schulden is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_spaargeld | input | encoded | input -> a fact the scenario states | the partner spaargeld is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the partner uitkeringen en pensioenen is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the partner vervreemdingsvoordelen is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the partner winst uit onderneming is *a number* |  |
+| rr:wet_inkomstenbelasting#partnerschap_type | input | encoded | input -> a fact the scenario states | the partnerschap type is *a text* |  |
+| rr:wet_inkomstenbelasting#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | the persoonsgebonden aftrek is *a number* |  |
+| rr:wet_inkomstenbelasting#reguliere_voordelen | input | encoded | input -> a fact the scenario states | the reguliere voordelen is *a number* |  |
+| rr:wet_inkomstenbelasting#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the resultaat overige werkzaamheden is *a number* |  |
+| rr:wet_inkomstenbelasting#schulden | input | encoded | input -> a fact the scenario states | the schulden is *a number* |  |
+| rr:wet_inkomstenbelasting#spaargeld | input | encoded | input -> a fact the scenario states | the spaargeld is *a number* |  |
+| rr:wet_inkomstenbelasting#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the uitkeringen en pensioenen is *a number* |  |
+| rr:wet_inkomstenbelasting#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen is *a number* |  |
+| rr:wet_inkomstenbelasting#verwachting_65 | input | encoded | input -> a fact the scenario states | the verwachting 65 is *a number* |  |
+| rr:wet_inkomstenbelasting#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | the rule wet brp heeft partner holds |  |
+| rr:wet_inkomstenbelasting#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | the wet brp leeftijd is *a number* |  |
+| rr:wet_inkomstenbelasting#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the winst uit onderneming is *a number* |  |
+| rr:wet_inkomstenbelasting#algemene_heffingskorting_afbouw | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene heffingskorting afbouw is *a number* |  |
+| rr:wet_inkomstenbelasting#algemene_heffingskorting_afbouw_aow | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene heffingskorting afbouw aow is *a number* |  |
+| rr:wet_inkomstenbelasting#algemene_heffingskorting_afbouw_start | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene heffingskorting afbouw start is *a number* |  |
+| rr:wet_inkomstenbelasting#algemene_heffingskorting_max | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene heffingskorting max is *a number* |  |
+| rr:wet_inkomstenbelasting#algemene_heffingskorting_max_aow | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene heffingskorting max aow is *a number* |  |
+| rr:wet_inkomstenbelasting#algemene_heffingskorting_nulpunt | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene heffingskorting nulpunt is *a number* |  |
+| rr:wet_inkomstenbelasting#arbeidskorting_afbouw | derived | encoded | derived value -> a rule, the formula's names as conditions | the arbeidskorting afbouw is *a number* |  |
+| rr:wet_inkomstenbelasting#arbeidskorting_afbouw_aow | derived | encoded | derived value -> a rule, the formula's names as conditions | the arbeidskorting afbouw aow is *a number* |  |
+| rr:wet_inkomstenbelasting#arbeidskorting_afbouw_start | derived | encoded | derived value -> a rule, the formula's names as conditions | the arbeidskorting afbouw start is *a number* |  |
+| rr:wet_inkomstenbelasting#arbeidskorting_max | derived | encoded | derived value -> a rule, the formula's names as conditions | the arbeidskorting max is *a number* |  |
+| rr:wet_inkomstenbelasting#arbeidskorting_max_aow | derived | encoded | derived value -> a rule, the formula's names as conditions | the arbeidskorting max aow is *a number* |  |
+| rr:wet_inkomstenbelasting#arbeidskorting_nulpunt | derived | encoded | derived value -> a rule, the formula's names as conditions | the arbeidskorting nulpunt is *a number* |  |
+| rr:wet_inkomstenbelasting#box1_schijf1_grens | derived | encoded | derived value -> a rule, the formula's names as conditions | the box1 schijf1 grens is *a number* |  |
+| rr:wet_inkomstenbelasting#box1_tarief1 | derived | encoded | derived value -> a rule, the formula's names as conditions | the box1 tarief1 is *a number* |  |
+| rr:wet_inkomstenbelasting#box1_tarief1_aow | derived | encoded | derived value -> a rule, the formula's names as conditions | the box1 tarief1 aow is *a number* |  |
+| rr:wet_inkomstenbelasting#box1_tarief2 | derived | encoded | derived value -> a rule, the formula's names as conditions | the box1 tarief2 is *a number* |  |
+| rr:wet_inkomstenbelasting#box1_tarief2_aow | derived | encoded | derived value -> a rule, the formula's names as conditions | the box1 tarief2 aow is *a number* |  |
+| rr:wet_inkomstenbelasting#box2_schijf1_grens | derived | encoded | derived value -> a rule, the formula's names as conditions | the box2 schijf1 grens is *a number* |  |
+| rr:wet_inkomstenbelasting#box2_tarief1 | derived | encoded | derived value -> a rule, the formula's names as conditions | the box2 tarief1 is *a number* |  |
+| rr:wet_inkomstenbelasting#box2_tarief2 | derived | encoded | derived value -> a rule, the formula's names as conditions | the box2 tarief2 is *a number* |  |
+| rr:wet_inkomstenbelasting#box3_belastingtarief | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 belastingtarief is *a number* |  |
+| rr:wet_inkomstenbelasting#box3_forfaitair_rendement | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 forfaitair rendement is *a number* |  |
+| rr:wet_inkomstenbelasting#box3_heffingsvrije_voet_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 heffingsvrije voet alleenstaand is *a number* |  |
+| rr:wet_inkomstenbelasting#box3_heffingsvrije_voet_partners | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 heffingsvrije voet partners is *a number* |  |
+| rr:wet_inkomstenbelasting#box3_rendement | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 rendement is *a number* |  |
+| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_basis | derived | encoded | derived value -> a rule, the formula's names as conditions | the inkomensafhankelijke combinatiekorting basis is *a number* |  |
+| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_max | derived | encoded | derived value -> a rule, the formula's names as conditions | the inkomensafhankelijke combinatiekorting max is *a number* |  |
+| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_min_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions | the inkomensafhankelijke combinatiekorting min inkomen is *a number* |  |
+| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions | the inkomensafhankelijke combinatiekorting percentage is *a number* |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box1_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting box1 inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_box2_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting box2 inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#box3_bezittingen | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 bezittingen is *a number* |  |
+| rr:wet_inkomstenbelasting#box3_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#belastbaar_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the belastbaar inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#box1_inkomen_na_aftrek | derived | encoded | derived value -> a rule, the formula's names as conditions | the box1 inkomen na aftrek is *a number* |  |
+| rr:wet_inkomstenbelasting#resterende_aftrek_na_box1 | derived | encoded | derived value -> a rule, the formula's names as conditions | the resterende aftrek na box1 is *a number* |  |
+| rr:wet_inkomstenbelasting#box3_inkomen_na_aftrek | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 inkomen na aftrek is *a number* |  |
+| rr:wet_inkomstenbelasting#resterende_aftrek_na_box3 | derived | encoded | derived value -> a rule, the formula's names as conditions | the resterende aftrek na box3 is *a number* |  |
+| rr:wet_inkomstenbelasting#box2_inkomen_na_aftrek | derived | encoded | derived value -> a rule, the formula's names as conditions | the box2 inkomen na aftrek is *a number* |  |
+| rr:wet_inkomstenbelasting#is_aow_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions | the is aow leeftijd is *a number* |  |
+| rr:wet_inkomstenbelasting#box1_belasting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the box1 belasting in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#box2_belasting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the box2 belasting in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#box3_belasting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 belasting in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#algemene_heffingskorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene heffingskorting in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#arbeidskorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the arbeidskorting in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#inkomensafhankelijke_combinatiekorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the inkomensafhankelijke combinatiekorting in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#totale_heffingskortingen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the totale heffingskortingen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#totale_belastingschuld_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the totale belastingschuld in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#buitenlands_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions | the buitenlands inkomen is *a number* |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_vermogen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting vermogen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_box1_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the partner box1 inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_box2_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the partner box2 inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_box3_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the partner box3 inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#partner_buitenlands_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions | the partner buitenlands inkomen is *a number* |  |
+| rr:wet_inkomstenbelasting#wet_inkomstenbelasting_partner_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting partner inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#gezamenlijk_vermogen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the gezamenlijk vermogen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#bezittingen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the bezittingen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#bedrijfsinkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the bedrijfsinkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#maandelijks_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the maandelijks inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
 
 ## Source tests
 

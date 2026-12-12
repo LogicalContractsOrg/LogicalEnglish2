@@ -102,69 +102,47 @@ the text of "wet_kinderopvang, what it passes to a law it reads" is at "sources/
 
 rule inkomensdrempel_1 with provenance "wet_kinderopvang, article 1.5":
 the inkomensdrempel 1 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 3500000.
+    N = 3500000.
 
 rule inkomensdrempel_2 with provenance "wet_kinderopvang, article 1.5":
 the inkomensdrempel 2 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 7000000.
+    N = 7000000.
 
 rule max_hours_per_year with provenance "wet_kinderopvang, article 1.5":
 the max hours per year is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 2760.
+    N = 2760.
 
 rule max_uurtarief_bso with provenance "wet_kinderopvang, article 1.5":
 the max uurtarief bso is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 766.
+    N = 766.
 
 rule max_uurtarief_dagopvang with provenance "wet_kinderopvang, article 1.5":
 the max uurtarief dagopvang is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 902.
+    N = 902.
 
 rule min_hours_partner with provenance "wet_kinderopvang, article 1.5":
 the min hours partner is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 1040.
+    N = 1040.
 
 rule min_hours_per_week with provenance "wet_kinderopvang, article 1.5":
 the min hours per week is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 20.
+    N = 20.
 
 rule percentage_1 with provenance "wet_kinderopvang, article 1.5":
 the percentage 1 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 0.96.
+    N = 0.96.
 
 rule percentage_2 with provenance "wet_kinderopvang, article 1.5":
 the percentage 2 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 0.8.
+    N = 0.8.
 
 rule percentage_3 with provenance "wet_kinderopvang, article 1.5":
 the percentage 3 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 0.33.
+    N = 0.33.
 
 rule wet_kinderopvang_voldoet_aan_voorwaarden_1 with provenance "wet_kinderopvang, article 1.5":
 the rule wet kinderopvang voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the case is geregistreerd
+    the case is geregistreerd
     and the aanvraag soort opvang is a text
     and the text is not equal to "OUDERPARTICIPATIECRECHE"
     and it is not the case that the partner bsn is a second text
@@ -173,9 +151,7 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
 
 rule wet_kinderopvang_voldoet_aan_voorwaarden_2 with provenance "wet_kinderopvang, article 1.5":
 the rule wet kinderopvang voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the case is geregistreerd
+    the case is geregistreerd
     and the aanvraag soort opvang is a text
     and the text is not equal to "OUDERPARTICIPATIECRECHE"
     and the partner gewerkte uren is a number N
@@ -186,9 +162,7 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
 
 rule wet_kinderopvang_voldoet_aan_voorwaarden_3 with provenance "wet_kinderopvang, article 1.5":
 the rule wet kinderopvang voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the case is geregistreerd
+    the case is geregistreerd
     and the aanvraag soort opvang is a text
     and the text is not equal to "OUDERPARTICIPATIECRECHE"
     and the verwachte partner uren is a number N
@@ -199,9 +173,7 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
 
 rule wet_kinderopvang_voldoet_aan_voorwaarden_4 with provenance "wet_kinderopvang, article 1.5":
 the rule wet kinderopvang voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the case is geregistreerd
+    the case is geregistreerd
     and the binnen aanloopperiode is a text
     and the text is not equal to "yes"
     and it is not the case that the partner bsn is a second text
@@ -210,9 +182,7 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
 
 rule wet_kinderopvang_voldoet_aan_voorwaarden_5 with provenance "wet_kinderopvang, article 1.5":
 the rule wet kinderopvang voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the case is geregistreerd
+    the case is geregistreerd
     and the binnen aanloopperiode is a text
     and the text is not equal to "yes"
     and the partner gewerkte uren is a number N
@@ -223,9 +193,7 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
 
 rule wet_kinderopvang_voldoet_aan_voorwaarden_6 with provenance "wet_kinderopvang, article 1.5":
 the rule wet kinderopvang voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the case is geregistreerd
+    the case is geregistreerd
     and the binnen aanloopperiode is a text
     and the text is not equal to "yes"
     and the verwachte partner uren is a number N
@@ -236,9 +204,7 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
 
 rule wet_kinderopvang_is_gerechtigd with provenance "wet_kinderopvang, article 1.5":
 the rule wet kinderopvang is gerechtigd holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule wet kinderopvang voldoet aan voorwaarden holds.
+    the rule wet kinderopvang voldoet aan voorwaarden holds.
 
 % RESIDUE r1 BEGIN: rr:wet_kinderopvang#jaarbedrag_in_eurocent
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -258,9 +224,12 @@ the rule wet kinderopvang is gerechtigd holds if
 
 rule referentiedatum with provenance "wet_kinderopvang, what it passes to a law it reads":
 the referentiedatum is a date if
+    the calculation date is the date.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the calculation date is the date.
+    and D < 2024-01-01.
 
 scenario Alleenstaande_ouder_met_jonge_kinderen_heeft_recht_op_kinderopvangtoeslag is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 1:
     the calculation date is 2025-01-15.

@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:archiefwet/overbrenging#aanmaakdatum",
-      "in_program":"rs_aanmaakdatum",
+      "in_program":"the aanmaakdatum is *a date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:archiefwet/overbrenging#machtiging_datum",
-      "in_program":"rs_machtiging_datum",
+      "in_program":"the machtiging datum is *a date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:archiefwet/overbrenging#opschortingsmachtiging",
-      "in_program":"rs_opschortingsmachtiging",
+      "in_program":"the opschortingsmachtiging is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:archiefwet/overbrenging#veelvuldig_gebruik",
-      "in_program":"rs_veelvuldig_gebruik",
+      "in_program":"the veelvuldig gebruik is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:archiefwet/overbrenging#voor_vernietiging",
-      "in_program":"rs_voor_vernietiging",
+      "in_program":"the voor vernietiging is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -43,41 +43,41 @@
     },
     {
       "element":"rr:archiefwet/overbrenging#maximale_termijn_machtiging_jaren",
-      "in_program":"rs_maximale_termijn_machtiging_jaren",
+      "in_program":"the maximale termijn machtiging jaren is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:archiefwet/overbrenging#minimale_leeftijd_jaren",
-      "in_program":"rs_minimale_leeftijd_jaren",
+      "in_program":"the minimale leeftijd jaren is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:archiefwet/overbrenging#uiterste_leeftijd_jaren",
-      "in_program":"rs_uiterste_leeftijd_jaren",
+      "in_program":"the uiterste leeftijd jaren is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:archiefwet/overbrenging#moet_overgebracht_worden",
-      "in_program":"rs_moet_overgebracht_worden",
+      "in_program":"the rule moet overgebracht worden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:archiefwet/overbrenging#uiterste_overbrengdatum",
-      "in_program":"rs_uiterste_overbrengdatum",
+      "in_program":"the uiterste overbrengdatum is *a date*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -127,12 +127,13 @@
   },
   "meta": {
     "artifacts": ["sources/rr/archiefwet/overbrenging.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_archiefwet_overbrenging",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":6
 }

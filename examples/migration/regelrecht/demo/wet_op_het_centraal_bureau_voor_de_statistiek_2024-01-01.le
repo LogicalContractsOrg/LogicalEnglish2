@@ -26,7 +26,10 @@ the text of "wet_op_het_centraal_bureau_voor_de_statistiek, article 3" is at "ht
 
 rule levensverwachting_65 with provenance "wet_op_het_centraal_bureau_voor_de_statistiek, article 3":
 the levensverwachting 65 is a number if
+    the verwachting 65 is the number.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the verwachting 65 is the number.
+    and D < 2024-01-01.
 

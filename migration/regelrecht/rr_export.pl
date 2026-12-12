@@ -106,7 +106,8 @@ export_regelrecht(KB, LawId0, Yaml, Feature) :-
     ( meta_('$id', MId) -> atom_string(LawId, MId) ; LawId = LawId0 ),     % (the law's own $id, when the twin says it)
     le_writer:kb_to_ir(KB, program(Header, Items0)),
     strip_version_guards(Items0, Items),
-    findall(F-T, member(template(F, T, _), Items), Templates),
+    %  (a template under `the functions are:` is one too)
+    findall(F-T, ( member(template(F, T, _), Items) ; member(function(F, T, _), Items) ; member(function(F, T), Items) ), Templates),
     retractall(tmpl_(_, _)), forall(member(F-T, Templates), assertz(tmpl_(F, T))),
     retractall(lang_(_)), ( memberchk(language(L0), Header) -> assertz(lang_(L0)) ; assertz(lang_(en)) ),
     retractall(rr_query_(_)), forall(member(query(_, QG0), Items), assertz(rr_query_(QG0))),
@@ -836,7 +837,9 @@ dtable_read(F, Ins, Bs, if(Cases, Default)) :-
     %  the inputs present, in each case: the IF is an output of its own, and
     %  the type checker asks for it before a comparison (N4); LE reads the
     %  table only with its inputs known, so nothing changes
-    findall(op('NOT', [cmp('EQUALS', ref(R), lit(null))]), ( member(ref(R), IEs), \+ def_(R) ), Present),
+    %  (an input inside a calculation too: `MIN($household_size, 6)`)
+    findall(R, ( sub_term(ref(R), IEs), \+ def_(R) ), Rs0), list_to_set(Rs0, Rs),
+    findall(op('NOT', [cmp('EQUALS', ref(R), lit(null))]), member(R, Rs), Present),
     findall(W-lit(V), ( member(Row0, Rows), ( Named == true -> Row0 = [_|Row] ; Row = Row0 ),
                         append(Cells, [V0], Row), dtable_value(V0, V),
                         maplist(cell_cond, Cells, IEs, Ws1), exclude(==(lit(true)), Ws1, Ws2),
@@ -1100,11 +1103,105 @@ article_url(A, Num, U) :-
 %   `D <= <valid_to>`) loses the guard; the calculation date goes too when
 %   nothing else reads it.
 strip_version_guards(Items0, Items) :-
-    (   meta_(valid_from, VF0) -> date_of(VF0, VF) ; VF = none ),
+    (   meta_(valid_from, VF0) -> date_of(VF0, VF)
+    ;   inferred_valid_from(Items0, VF)
+    ->  %  no law version given: the latest date from which the twin's
+        %  guards hold (a RuleSpec twin's `2023-10-01 <= the calculation
+        %  date`), which every earlier guard is implied by (13 December 2026)
+        VF = date(Y, M, D), format(atom(VFA), '~w-~|~`0t~d~2+-~|~`0t~d~2+', [Y, M, D]),
+        assertz(meta_(valid_from, VFA))
+    ;   VF = none
+    ),
     (   meta_(valid_to, VT0) -> date_of(VT0, VT) ; VT = none ),
     (   VF == none, VT == none -> Items = Items0
-    ;   maplist(strip_rule(VF, VT), Items0, Items)
+    ;   ( VF \== none -> undate_tables(VF, Items0, Items1) ; Items1 = Items0 ),
+        maplist(strip_rule(VF, VT), Items1, Items2),
+        %  a rule whose only conditions were the version's dates is a fact
+        maplist([I0, I]>>( I0 = rule(H, B, O), B == true -> I = fact(H, O) ; I = I0 ), Items2, Items)
     ).
+
+%   undate_tables(+VF, +Items0, -Items): a table of a parameter's dated
+%   versions (a key, an "in force" column of dates, the value: the RuleSpec
+%   twin builder's since 11 December 2026) is, for one law version, its rows
+%   in force on the law's valid_from, without the dates; its look-up
+%   `the X for *a k* on *a date* is *a v* under table T` loses the date.
+undate_tables(VF, Items0, Items) :-
+    findall(TN-keep(Rows), ( member(table(TN, _, [_, _, _], Rows0), Items0),
+                             Rows0 \== [], forall(member([_, C, _], Rows0), date_cell_cond(C)),
+                             findall([K, V], ( member([K, C, V], Rows0), in_force_on(C, VF) ), Rows) ), Dated),
+    (   Dated == [] -> Items = Items0
+    ;   findall(F-F2, ( member(template(F, T, _), Items0), member(TN-_, Dated),
+                        atom_concat(' under table ', TN, Suffix), sub_atom(T, _, _, 0, Suffix),
+                        sub_atom(T, _, _, _, ' on *a date* is '),
+                        atom_concat(F, '_on_valid_from', F2) ), Renames),
+        maplist(undate_item(Dated, Renames), Items0, Items1),
+        %  the rule that only looks the table up on the calculation date (`the
+        %  X table for a k is a v if the X table for the k on the calculation
+        %  date is the v under table T`) is the look-up itself
+        findall(W-F2, ( member(rule(H, B, _), Items1), functor(H, W, 2),
+                        strip_at_all(B, B1), conj_goals(B1, Gs),
+                        select(L, Gs, Rest), compound(L), functor(L, F2, 2), memberchk(_-F2, Renames),
+                        forall(member(R, Rest), R = the_calculation_date_is(_)) ), Wrappers),
+        exclude(wrapper_item(Wrappers), Items1, Items2),
+        maplist(undate_item([], Wrappers), Items2, Items)
+    ).
+
+wrapper_item(Ws, rule(H, _, _)) :- functor(H, W, 2), memberchk(W-_, Ws).
+wrapper_item(Ws, template(W, _, _)) :- memberchk(W-_, Ws).
+wrapper_item(Ws, function(W, _, _)) :- memberchk(W-_, Ws).
+wrapper_item(Ws, function(W, _)) :- memberchk(W-_, Ws).
+
+strip_at_all(V, V) :- var(V), !.
+strip_at_all(le_at(G, _, _), S) :- !, strip_at_all(G, S).
+strip_at_all(G, S) :- compound(G), !, G =.. [F|As], maplist(strip_at_all, As, Bs), S =.. [F|Bs].
+strip_at_all(G, G).
+
+conj_goals(V, [V]) :- var(V), !.
+conj_goals(and(A, B), Gs) :- !, conj_goals(A, GA), conj_goals(B, GB), append(GA, GB, Gs).
+conj_goals(G, [G]).
+
+date_cell_cond(cond(E)) :- date_cond(E).
+date_cond(_-date(_, _, _)) :- !.
+date_cond(and(A, B)) :- date_cond(A), date_cond(B).
+
+in_force_on(cond(E), VF) :- in_force_e(E, VF).
+in_force_e(and(A, B), VF) :- !, in_force_e(A, VF), in_force_e(B, VF).
+in_force_e(Op-Dt, VF) :-
+    date_key(VF, KV), date_key(Dt, KD),
+    (   memberchk(Op, [>=]) -> KV @>= KD
+    ;   memberchk(Op, [>]) -> KV @> KD
+    ;   memberchk(Op, [=<, <=]) -> KV @=< KD
+    ;   memberchk(Op, [<]) -> KV @< KD
+    ).
+date_key(date(Y, M, D), Y-M-D).
+
+undate_item(Dated, _, table(TN, O, [C1, _, C3], _), table(TN, O, [C1, C3], Rows)) :-
+    memberchk(TN-keep(Rows), Dated), !.
+undate_item(_, Renames, template(F, T0, A), template(F2, T, A)) :-
+    memberchk(F-F2, Renames), !,
+    atomic_list_concat(Parts, ' on *a date* is ', T0), atomic_list_concat(Parts, ' is ', T).
+undate_item(_, Renames, rule(H, B0, O), rule(H, B, O)) :- !, undate_goal(Renames, B0, B).
+undate_item(_, _, I, I).
+
+undate_goal(_, V, V) :- var(V), !.
+undate_goal(Rs, G0, G) :-
+    compound(G0), G0 =.. [F, K, _, V], memberchk(F-F2, Rs), !, G =.. [F2, K, V].
+undate_goal(Rs, G0, G) :-
+    compound(G0), G0 =.. [F, K, V], memberchk(F-F2, Rs), !, G =.. [F2, K, V].
+undate_goal(Rs, G0, G) :-
+    compound(G0), !, G0 =.. [F|As0], maplist(undate_goal(Rs), As0, As), G =.. [F|As].
+undate_goal(_, G, G).
+
+date_le(date(Y1, M1, D1), date(Y2, M2, D2)) :- ( Y1-M1-D1 ) @=< ( Y2-M2-D2 ).
+
+%   The lower bounds of the calculation date in the rules' guards, the
+%   latest of them; fails when there is none or a guard has an upper bound.
+inferred_valid_from(Items, VF) :-
+    findall(Dt, ( member(rule(_, B, _), Items), sub_term(G, B), compound(G),
+                  G = le_le(Dt, X), var(X), Dt = date(_, _, _) ), Dts),
+    Dts \== [],
+    \+ ( member(rule(_, B, _), Items), sub_term(G, B), compound(G), G = le_le(X, date(_, _, _)), var(X) ),
+    max_member(VF, Dts).
 
 date_of(S, date(Y, M, D)) :- split_string(S, "-", "", [Y0, M0, D0]), maplist(number_string, [Y, M, D], [Y0, M0, D0]).
 
@@ -1134,7 +1231,7 @@ strip_goal(VF, VT, Ds, G0, G) :-
     ;   G = G0
     ).
 
-guard(VF, _, Ds, le_le(Dt, D)) :- VF \== none, Dt == VF, var(D), member(D1, Ds), D1 == D, !.
+guard(VF, _, Ds, le_le(Dt, D)) :- VF \== none, date_le(Dt, VF), var(D), member(D1, Ds), D1 == D, !.
 guard(_, VT, Ds, le_le(D, Dt)) :- VT \== none, Dt == VT, var(D), member(D1, Ds), D1 == D, !.
 
 strip_cd(D, G0, G) :-

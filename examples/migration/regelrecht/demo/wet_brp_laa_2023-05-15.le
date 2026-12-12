@@ -58,72 +58,57 @@ the text of "Besluit basisregistratie personen, article 28g" is at "https://wett
 
 rule hoog_bewoners_drempel with provenance "wet_brp/laa, article 28a":
 the hoog bewoners drempel is a number N if
-    the calculation date is a date D
-    and 2023-05-15 <= D
-    and N = 5.
+    N = 5.
 
 rule onderzoekstermijn_maanden with provenance "wet_brp/laa, article 28a":
 the onderzoekstermijn maanden is a number N if
-    the calculation date is a date D
-    and 2023-05-15 <= D
-    and N = 6.
+    N = 6.
 
 rule reactietermijn_weken with provenance "wet_brp/laa, article 28a":
 the reactietermijn weken is a number N if
-    the calculation date is a date D
-    and 2023-05-15 <= D
-    and N = 4.
+    N = 4.
 
 rule genereer_signaal_1 with provenance "Besluit basisregistratie personen, article 28f":
 the rule genereer signaal holds if
-    the calculation date is a date D
-    and 2023-05-15 <= D
-    and the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds.
+    the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds.
 
 rule genereer_signaal_2 with provenance "Besluit basisregistratie personen, article 28f":
 the rule genereer signaal holds if
-    the calculation date is a date D
-    and 2023-05-15 <= D
-    and the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds.
+    the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds.
 
 rule genereer_signaal_3 with provenance "Besluit basisregistratie personen, article 28f":
 the rule genereer signaal holds if
-    the calculation date is a date D
-    and 2023-05-15 <= D
-    and the rule wet brp terugmelding cjib heeft gerede twijfel adres holds.
+    the rule wet brp terugmelding cjib heeft gerede twijfel adres holds.
 
 rule genereer_signaal_4 with provenance "Besluit basisregistratie personen, article 28f":
 the rule genereer signaal holds if
-    the calculation date is a date D
-    and 2023-05-15 <= D
-    and the aantal bewoners is a number N
+    the aantal bewoners is a number N
     and the hoog bewoners drempel is a number M
     and N > M
     and it is not the case that the case is woonfunctie.
 
 rule signaal_type with provenance "Besluit basisregistratie personen, article 28a":
 the signaal type is a text if
-    the calculation date is a date D
-    and 2023-05-15 <= D
-    and the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds
-        and the text is equal to "MELDING"
-        otherwise the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds
-        and the text is equal to "MELDING"
-        otherwise the rule wet brp terugmelding cjib heeft gerede twijfel adres holds
-        and the text is equal to "MELDING"
-        otherwise the text is equal to "PROFIEL".
+    the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds
+    and the text is equal to "MELDING"
+    otherwise the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds
+    and the text is equal to "MELDING"
+    otherwise the rule wet brp terugmelding cjib heeft gerede twijfel adres holds
+    and the text is equal to "MELDING"
+    otherwise the text is equal to "PROFIEL".
 
 rule reactietermijn_weken with provenance "Besluit basisregistratie personen, article 28g":
 the reactietermijn weken is a number if
-    the calculation date is a date D
-    and 2023-05-15 <= D
-    and the reactietermijn weken is the number.
+    the reactietermijn weken is the number.
 
 rule onderzoekstermijn_maanden with provenance "Besluit basisregistratie personen, article 28g":
 the onderzoekstermijn maanden is a number if
+    the onderzoekstermijn maanden is the number.
+
+% Every rule of the twin applies from 2023-05-15: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2023-05-15 <= D
-    and the onderzoekstermijn maanden is the number.
+    and D < 2023-05-15.
 
 scenario Normaal_adres_zonder_meldingen_of_profielen___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 1:
     the calculation date is 2025-03-01.

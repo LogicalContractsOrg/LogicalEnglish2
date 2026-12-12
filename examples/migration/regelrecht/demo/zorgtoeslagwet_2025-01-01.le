@@ -100,57 +100,39 @@ the text of "zorgtoeslagwet, what it passes to a law it reads" is at "sources/rr
 
 rule afbouwpercentage_boven_drempel with provenance "zorgtoeslagwet, article 2":
 the afbouwpercentage boven drempel is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 0.137.
+    N = 0.137.
 
 rule afbouwpercentage_minimum with provenance "zorgtoeslagwet, article 2":
 the afbouwpercentage minimum is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 0.137.
+    N = 0.137.
 
 rule zorgtoeslagwet_drempelinkomen_alleenstaande with provenance "zorgtoeslagwet, article 2":
 the zorgtoeslagwet drempelinkomen alleenstaande is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 3971900.
+    N = 3971900.
 
 rule drempelinkomen_toeslagpartner with provenance "zorgtoeslagwet, article 2":
 the drempelinkomen toeslagpartner is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 5020600.
+    N = 5020600.
 
 rule zorgtoeslagwet_minimum_leeftijd with provenance "zorgtoeslagwet, article 2":
 the zorgtoeslagwet minimum leeftijd is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 18.
+    N = 18.
 
 rule percentage_drempelinkomen_alleenstaand with provenance "zorgtoeslagwet, article 2":
 the percentage drempelinkomen alleenstaand is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 0.01896.
+    N = 0.01896.
 
 rule percentage_drempelinkomen_met_partner with provenance "zorgtoeslagwet, article 2":
 the percentage drempelinkomen met partner is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 0.04273.
+    N = 0.04273.
 
 rule zorgtoeslagwet_vermogensgrens_alleenstaande with provenance "zorgtoeslagwet, article 2":
 the zorgtoeslagwet vermogensgrens alleenstaande is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 14189600.
+    N = 14189600.
 
 rule vermogensgrens_toeslagpartner with provenance "zorgtoeslagwet, article 2":
 the vermogensgrens toeslagpartner is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and N = 17942900.
+    N = 17942900.
 
 % RESIDUE r1 BEGIN: rr:zorgtoeslagwet#zorgtoeslagwet_voldoet_aan_voorwaarden
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -170,15 +152,11 @@ the vermogensgrens toeslagpartner is a number N if
 
 rule is_verzekerde_zorgtoeslag with provenance "zorgtoeslagwet, article 2":
 the case is verzekerde zorgtoeslag if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the case is verzekerde.
+    the case is verzekerde.
 
 rule hoogte_toeslag_in_eurocent with provenance "Zorgtoeslagwet, article 2":
 the hoogte toeslag in eurocent is a number N if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the rule zorgtoeslagwet voldoet aan voorwaarden holds
+    the rule zorgtoeslagwet voldoet aan voorwaarden holds
     and the rule wet brp heeft partner holds
         and the wet inkomstenbelasting inkomen in eurocent is a number M
         and the wet inkomstenbelasting partner inkomen in eurocent is a number K
@@ -186,42 +164,45 @@ the hoogte toeslag in eurocent is a number N if
         and M + K > P
         and a thing T = 0
         otherwise the rule wet brp heeft partner holds
-        and the partner is verzekerde is a text
-        and the text is equal to "no"
-        and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number Q
-        and the percentage drempelinkomen met partner is a number R
-        and the wet inkomstenbelasting inkomen in eurocent is a number S
-        and the wet inkomstenbelasting partner inkomen in eurocent is a number U
-        and the drempelinkomen toeslagpartner is a number V
-        and a number W = S + U
-        and the minimum of W and V is a number X
-        and a thing T = 0.5 * (Q * 2 - (R * X + 0))
+            and the partner is verzekerde is a text
+            and the text is equal to "no"
+            and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number Q
+            and the percentage drempelinkomen met partner is a number R
+            and the wet inkomstenbelasting inkomen in eurocent is a number S
+            and the wet inkomstenbelasting partner inkomen in eurocent is a number U
+            and the drempelinkomen toeslagpartner is a number V
+            and a number W = S + U
+            and the minimum of W and V is a number X
+            and T = 0.5 * (Q * 2 - (R * X + 0))
         otherwise the rule wet brp heeft partner holds
-        and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number Y
-        and the percentage drempelinkomen met partner is a number Z
-        and the wet inkomstenbelasting inkomen in eurocent is a number B
-        and the wet inkomstenbelasting partner inkomen in eurocent is a number C
-        and the drempelinkomen toeslagpartner is a number E
-        and a number F = B + C
-        and the minimum of F and E is a number G
-        and a thing T = Y * 2 - (Z * G + 0)
-        otherwise the wet inkomstenbelasting inkomen in eurocent is a number H
-        and the zorgtoeslagwet drempelinkomen alleenstaande is a number J
-        and H > J
-        and a thing T = 0
-        otherwise the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number L
-        and the percentage drempelinkomen alleenstaand is a number NN
-        and the wet inkomstenbelasting inkomen in eurocent is a number NM
-        and the zorgtoeslagwet drempelinkomen alleenstaande is a number NK
-        and the minimum of NM and NK is a number NP
-        and a thing T = L - (NN * NP + 0)
+            and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number Y
+            and the percentage drempelinkomen met partner is a number Z
+            and the wet inkomstenbelasting inkomen in eurocent is a number B
+            and the wet inkomstenbelasting partner inkomen in eurocent is a number C
+            and the drempelinkomen toeslagpartner is a number D
+            and a number E = B + C
+            and the minimum of E and D is a number F
+            and T = Y * 2 - (Z * F + 0)
+        otherwise the wet inkomstenbelasting inkomen in eurocent is a number G
+            and the zorgtoeslagwet drempelinkomen alleenstaande is a number H
+            and G > H
+            and T = 0
+        otherwise the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number J
+            and the percentage drempelinkomen alleenstaand is a number L
+            and the wet inkomstenbelasting inkomen in eurocent is a number NN
+            and the zorgtoeslagwet drempelinkomen alleenstaande is a number NM
+            and the minimum of NN and NM is a number NK
+            and T = J - (L * NK + 0)
     and N = round(T).
 
 rule referentiedatum with provenance "zorgtoeslagwet, what it passes to a law it reads":
 the referentiedatum is a date if
+    the calculation date is the date.
+
+% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2025-01-01 <= D
-    and the calculation date is the date.
+    and D < 2025-01-01.
 
 scenario Persoon_onder_18_heeft_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 1:
     the calculation date is 2025-02-01.

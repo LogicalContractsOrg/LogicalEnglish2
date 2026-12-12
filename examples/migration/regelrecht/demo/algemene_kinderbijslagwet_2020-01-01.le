@@ -31,19 +31,15 @@ the text of "algemene_kinderbijslagwet, article 6" is at "https://wetten.overhei
 
 rule ontvangt_kinderbijslag with provenance "algemene_kinderbijslagwet, article 6":
 the rule ontvangt kinderbijslag holds if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the kinderen data is a text
+    the kinderen data is a text
     and the kinderen data ontvangt kinderbijslag is a text T
     and it is not the case that T = 0.
 
 rule aantal_kinderen with provenance "algemene_kinderbijslagwet, article 6":
 the aantal kinderen is a number N if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the kinderen data is a text
-        and the kinderen data aantal kinderen is N
-        otherwise N = 0.
+    the kinderen data is a text
+    and the kinderen data aantal kinderen is N
+    otherwise N = 0.
 
 % RESIDUE r1 BEGIN: rr:algemene_kinderbijslagwet#kinderen_leeftijden
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -60,4 +56,9 @@ the aantal kinderen is a number N if
 %   |   formula: regelrecht_list_untranslated(0)
 %   | 
 % RESIDUE r1 END
+
+% Every rule of the twin applies from 2020-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2020-01-01.
 

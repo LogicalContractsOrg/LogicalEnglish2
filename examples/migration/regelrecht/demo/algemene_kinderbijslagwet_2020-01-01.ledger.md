@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/algemene_kinderbijslagwet.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,17 +22,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:algemene_kinderbijslagwet#kinderen_data | input | encoded | input -> a fact the scenario states | rs_kinderen_data |  |
-| rr:algemene_kinderbijslagwet#kinderen_data_aantal_kinderen | input | encoded | input -> a fact the scenario states | rs_kinderen_data_aantal_kinderen |  |
-| rr:algemene_kinderbijslagwet#kinderen_data_kinderen_leeftijden | input | encoded | input -> a fact the scenario states | rs_kinderen_data_kinderen_leeftijden |  |
-| rr:algemene_kinderbijslagwet#kinderen_data_ontvangt_kinderbijslag | input | encoded | input -> a fact the scenario states | rs_kinderen_data_ontvangt_kinderbijslag |  |
-| rr:algemene_kinderbijslagwet#ontvangt_kinderbijslag | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_ontvangt_kinderbijslag |  |
-| rr:algemene_kinderbijslagwet#aantal_kinderen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_aantal_kinderen |  |
-| rr:algemene_kinderbijslagwet#kinderen_leeftijden | derived | residue | residue block r1 with the rule's YAML | rs_kinderen_leeftijden |  |
+| rr:algemene_kinderbijslagwet#kinderen_data | input | encoded | input -> a fact the scenario states | the kinderen data is *a text* |  |
+| rr:algemene_kinderbijslagwet#kinderen_data_aantal_kinderen | input | encoded | input -> a fact the scenario states | the kinderen data aantal kinderen is *a number* |  |
+| rr:algemene_kinderbijslagwet#kinderen_data_kinderen_leeftijden | input | encoded | input -> a fact the scenario states | the kinderen data kinderen leeftijden is *a text* |  |
+| rr:algemene_kinderbijslagwet#kinderen_data_ontvangt_kinderbijslag | input | encoded | input -> a fact the scenario states | the kinderen data ontvangt kinderbijslag is *a text* |  |
+| rr:algemene_kinderbijslagwet#ontvangt_kinderbijslag | derived | encoded | derived judgment -> a rule concluding a sentence | the rule ontvangt kinderbijslag holds |  |
+| rr:algemene_kinderbijslagwet#aantal_kinderen | derived | encoded | derived value -> a rule, the formula's names as conditions | the aantal kinderen is *a number* |  |
+| rr:algemene_kinderbijslagwet#kinderen_leeftijden | derived | residue | residue block r1 with the rule's YAML | the kinderen leeftijden is *a number* |  |
 
 ## Residue
 
-- **rr:algemene_kinderbijslagwet#kinderen_leeftijden** (derived) — residue block r1 with the rule's YAML; in the program: rs_kinderen_leeftijden. 
+- **rr:algemene_kinderbijslagwet#kinderen_leeftijden** (derived) — residue block r1 with the rule's YAML; in the program: the kinderen leeftijden is *a number*. 
 
 
 ## Coverage of the law's feature files

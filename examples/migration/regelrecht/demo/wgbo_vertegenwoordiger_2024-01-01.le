@@ -38,9 +38,7 @@ the text of "Burgerlijk Wetboek Boek 7, article 465" is at "https://wetten.overh
 
 rule wgbo_vertegenwoordiger_voldoet_aan_voorwaarden with provenance "wgbo_vertegenwoordiger, article 465":
 the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and a number N is the count of each F such that
+    a number N is the count of each F such that
         a familie_relaties_item F is in familie relaties
     and N > 0.
 
@@ -187,6 +185,11 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Echtgenoot_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 1:
     the calculation date is 2025-03-01.

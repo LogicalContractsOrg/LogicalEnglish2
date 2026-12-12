@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_werk_en_inkomen_naar_arbeidsvermogen.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,8 +22,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wet_werk_en_inkomen_naar_arbeidsvermogen#wia_uitkering_status_status | input | encoded | input -> a fact the scenario states | rs_wia_uitkering_status_status |  |
-| rr:wet_werk_en_inkomen_naar_arbeidsvermogen#heeft_wia_uitkering | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_heeft_wia_uitkering |  |
+| rr:wet_werk_en_inkomen_naar_arbeidsvermogen#wia_uitkering_status_status | input | encoded | input -> a fact the scenario states | the wia uitkering status status is *a text* |  |
+| rr:wet_werk_en_inkomen_naar_arbeidsvermogen#heeft_wia_uitkering | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft wia uitkering holds |  |
 
 
 ## Coverage of the law's feature files

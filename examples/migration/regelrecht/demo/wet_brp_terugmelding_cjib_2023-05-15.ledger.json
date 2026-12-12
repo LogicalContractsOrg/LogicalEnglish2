@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:wet_brp/terugmelding/cjib#aantal_onbestelbaar",
-      "in_program":"rs_aantal_onbestelbaar",
+      "in_program":"the aantal onbestelbaar is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:wet_brp/terugmelding/cjib#onbestelbaar_retour",
-      "in_program":"rs_onbestelbaar_retour",
+      "in_program":"the onbestelbaar retour is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,41 +19,41 @@
     },
     {
       "element":"rr:wet_brp/terugmelding/cjib#obr_drempel_herhaald",
-      "in_program":"rs_obr_drempel_herhaald",
+      "in_program":"the obr drempel herhaald is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp/terugmelding/cjib#twijfel_obr_enkel",
-      "in_program":"rs_twijfel_obr_enkel",
+      "in_program":"the twijfel obr enkel is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp/terugmelding/cjib#twijfel_obr_herhaald",
-      "in_program":"rs_twijfel_obr_herhaald",
+      "in_program":"the twijfel obr herhaald is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp/terugmelding/cjib#wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres",
-      "in_program":"rs_wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres",
+      "in_program":"the rule wet brp terugmelding cjib heeft gerede twijfel adres holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp/terugmelding/cjib#wet_brp_terugmelding_cjib_twijfel_reden",
-      "in_program":"rs_wet_brp_terugmelding_cjib_twijfel_reden",
+      "in_program":"the wet brp terugmelding cjib twijfel reden is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -61,12 +61,13 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/rr/wet_brp/terugmelding/cjib.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_wet_brp_terugmelding_cjib",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":0
 }

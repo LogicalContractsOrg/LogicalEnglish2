@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:wet_adviescollege_ict_toetsing#organisatie_type",
-      "in_program":"rs_organisatie_type",
+      "in_program":"the organisatie type is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:wet_adviescollege_ict_toetsing#project_type",
-      "in_program":"rs_project_type",
+      "in_program":"the project type is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:wet_adviescollege_ict_toetsing#totale_kosten",
-      "in_program":"rs_totale_kosten",
+      "in_program":"the totale kosten is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,25 +27,25 @@
     },
     {
       "element":"rr:wet_adviescollege_ict_toetsing#kosten_drempel",
-      "in_program":"rs_kosten_drempel",
+      "in_program":"the kosten drempel is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_adviescollege_ict_toetsing#adviesplicht",
-      "in_program":"rs_adviesplicht",
+      "in_program":"the rule adviesplicht holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_adviescollege_ict_toetsing#project_kosten_in_eurocent",
-      "in_program":"rs_project_kosten_in_eurocent",
+      "in_program":"the project kosten in eurocent is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -155,12 +155,13 @@
   },
   "meta": {
     "artifacts": ["sources/rr/wet_adviescollege_ict_toetsing.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_wet_adviescollege_ict_toetsing",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":8
 }

@@ -38,59 +38,48 @@ the text of "Kernenergiewet, article 15b" is at "https://wetten.overheid.nl/BWBR
 
 rule minimaal_financiele_zekerheid with provenance "besluit_kerninstallaties, article 1":
 the minimaal financiele zekerheid is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 100000000.
+    N = 100000000.
 
 rule minimum_aantal_deskundigen with provenance "besluit_kerninstallaties, article 1":
 the minimum aantal deskundigen is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 1.
+    N = 1.
 
 rule besluit_kerninstallaties_voldoet_aan_voorwaarden with provenance "besluit_kerninstallaties, article 1":
 the rule besluit kerninstallaties voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the financiele zekerheid bedrag is a number N
+    the financiele zekerheid bedrag is a number N
     and N >= 0.
 
 rule financiele_zekerheid_gesteld with provenance "Kernenergiewet, article 15b":
 the rule financiele zekerheid gesteld holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the financiele zekerheid bedrag is a number N
+    the financiele zekerheid bedrag is a number N
     and the minimaal financiele zekerheid is a number M
     and N >= M.
 
 rule beveiligingsplan_voldoet with provenance "besluit_kerninstallaties, article 1":
 the rule beveiligingsplan voldoet holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule heeft beveiligingsplan holds.
+    the rule heeft beveiligingsplan holds.
 
 rule noodplan_voldoet with provenance "besluit_kerninstallaties, article 1":
 the rule noodplan voldoet holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule heeft noodplan holds.
+    the rule heeft noodplan holds.
 
 rule deskundigheid_voldoende with provenance "besluit_kerninstallaties, article 1":
 the rule deskundigheid voldoende holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the aantal deskundigen is a number N
+    the aantal deskundigen is a number N
     and the minimum aantal deskundigen is a number M
     and N >= M.
 
 rule administratieve_eisen_voldaan with provenance "besluit_kerninstallaties, article 1":
 the rule administratieve eisen voldaan holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule financiele zekerheid gesteld holds
+    the rule financiele zekerheid gesteld holds
     and the rule beveiligingsplan voldoet holds
     and the rule noodplan voldoet holds
     and the rule deskundigheid voldoende holds.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Alle_administratieve_eisen_voldaan is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 1:
     the calculation date is 2024-07-01.

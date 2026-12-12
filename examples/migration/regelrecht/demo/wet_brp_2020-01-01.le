@@ -56,7 +56,6 @@ the templates are:
     the medebewoners is *a value*; scenario element.
     the kinderen gegevens item is *a value*; scenario element.
     the kinderen gegevens is *a value*; scenario element.
-    condition 1 of the huishoudgrootte is holds for *a number*.
 
 the knowledge base rr_wet_brp includes:
 
@@ -80,17 +79,13 @@ the text of "wet_brp" is at "sources/rr/wet_brp.yaml".
 
 rule kind_max_leeftijd_combinatiekorting with provenance "wet_brp, article 1.1":
 the kind max leeftijd combinatiekorting is a number N if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and N = 12.
+    N = 12.
 
 rule wet_brp_leeftijd with provenance "Wet basisregistratie personen, article 1.6":
 the wet brp leeftijd is a number N if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the geboortedatum is a second date
-    and the referentiedatum is a third date
-    and the third date is a number M months after the second date
+    the geboortedatum is a date
+    and the referentiedatum is a second date
+    and the second date is a number M months after the date
     and N = M // 12.
 
 % RESIDUE r1 BEGIN: rr:wet_brp#kinderen_bsns
@@ -111,51 +106,37 @@ the wet brp leeftijd is a number N if
 
 rule wet_brp_heeft_partner_1 with provenance "Wet basisregistratie personen, article 1.7":
 the rule wet brp heeft partner holds if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the partnerschap type is a text
+    the partnerschap type is a text
     and the text is equal to "HUWELIJK".
 
 rule wet_brp_heeft_partner_2 with provenance "Wet basisregistratie personen, article 1.7":
 the rule wet brp heeft partner holds if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the partnerschap type is a text
+    the partnerschap type is a text
     and the text is equal to "GEREGISTREERD_PARTNERSCHAP".
 
 rule land_van_verblijf with provenance "Wet basisregistratie personen, article 2.7":
 the land van verblijf is a text if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the land verblijf is the text.
+    the land verblijf is the text.
 
 rule heeft_nederlandse_nationaliteit with provenance "Wet basisregistratie personen, article 2.7":
 the rule heeft nederlandse nationaliteit holds if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the nationaliteit is a text
+    the nationaliteit is a text
     and the text is equal to "NEDERLANDS".
 
 rule woont_in_nederland with provenance "Wet basisregistratie personen, article 2.1":
 the rule woont in nederland holds if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the land verblijf is a text
+    the land verblijf is a text
     and the text is equal to "NEDERLAND".
 
 rule heeft_vast_adres with provenance "Wet basisregistratie personen, article 2.1":
 the rule heeft vast adres holds if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the adres is a text
+    the adres is a text
     and the adres type is a second text
     and the second text is equal to "WOONADRES".
 
 rule verblijfsadres with provenance "wet_brp, article 1.1":
 the verblijfsadres is a text if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the adres is a second text
+    the adres is a second text
     and the adres straat is a third text
     and the adres huisnummer is a fourth text
     and the adres postcode is a fifth text
@@ -179,12 +160,7 @@ the verblijfsadres is a text if
 % RESIDUE r2 END
 
 rule huishoudgrootte with provenance "wet_brp, article 1.1":
-the huishoudgrootte is a number if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and condition 1 of the huishoudgrootte is holds for the number.
-
-condition 1 of the huishoudgrootte is holds for a number N if
+the huishoudgrootte is a number N if
     a number K is the count of each M such that
         a medebewoners_item M is in medebewoners
     and K > 0
@@ -195,9 +171,7 @@ condition 1 of the huishoudgrootte is holds for a number N if
 
 rule postadres with provenance "wet_brp, article 1.1":
 the postadres is a text if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the adres is a second text
+    the adres is a second text
     and the adres type is a third text
     and the third text is equal to "BRIEFADRES"
     and the adres straat is a fourth text
@@ -208,34 +182,26 @@ the postadres is a text if
 
 rule woonplaats with provenance "Wet basisregistratie personen, article 2.1":
 the woonplaats is a text if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the adres is a second text
+    the adres is a second text
     and the adres woonplaats is the text.
 
 rule huishoudleden with provenance "Wet basisregistratie personen, article 2.4":
 the huishoudleden is a number if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and a number N is the count of each M such that
+    a number N is the count of each M such that
         a medebewoners_item M is in medebewoners
     and N > 0
     and the medebewoners is the number.
 
 rule kinderen with provenance "Wet basisregistratie personen, article 1.6":
 the kinderen is a number if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and a number N is the count of each K such that
+    a number N is the count of each K such that
         a kinderen_gegevens_item K is in kinderen gegevens
     and N > 0
     and the kinderen gegevens is the number.
 
 rule heeft_kinderen_onder_12 with provenance "Wet basisregistratie personen, article 1.6":
 the rule heeft kinderen onder 12 holds if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and a number N is the count of each K such that
+    a number N is the count of each K such that
         a kinderen_gegevens_item K is in kinderen gegevens 0
     and N > 0.
 
@@ -247,4 +213,9 @@ a kinderen_gegevens_item is in kinderen gegevens 0 if
     and the second date is a number N months after the date
     and the kind max leeftijd combinatiekorting is a number M
     and N // 12 < M.
+
+% Every rule of the twin applies from 2020-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2020-01-01.
 

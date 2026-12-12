@@ -36,52 +36,43 @@ the text of "Burgerlijk Wetboek Boek 2, article 394" is at "https://wetten.overh
 
 rule deponerings_termijn_maanden with provenance "handelsregisterwet/jaarrekening, article 394":
 the deponerings termijn maanden is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 12.
+    N = 12.
 
 rule handelsregisterwet_jaarrekening_rapportage_methode with provenance "handelsregisterwet/jaarrekening, article 394":
 the handelsregisterwet jaarrekening rapportage methode is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the text is equal to "SBR/XBRL via KVK (kvk.nl/deponeren)".
+    the text is equal to "SBR/XBRL via KVK (kvk.nl/deponeren)".
 
 rule handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden with provenance "handelsregisterwet/jaarrekening, article 394":
 the rule handelsregisterwet jaarrekening voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rechtsvorm is a text
+    the rechtsvorm is a text
     and the text is in ["BV", "NV", "COOPERATIE", "ONDERLINGE_WAARBORGMAATSCHAPPIJ", "STICHTING", "VERENIGING"].
 
 rule heeft_deponeringsplicht with provenance "Burgerlijk Wetboek Boek 2, article 394":
 the rule heeft deponeringsplicht holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule handelsregisterwet jaarrekening voldoet aan voorwaarden holds.
+    the rule handelsregisterwet jaarrekening voldoet aan voorwaarden holds.
 
 rule handelsregisterwet_jaarrekening_rapportage_methode with provenance "Burgerlijk Wetboek Boek 2, article 394":
 the handelsregisterwet jaarrekening rapportage methode is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the handelsregisterwet jaarrekening rapportage methode is the text.
+    the handelsregisterwet jaarrekening rapportage methode is the text.
 
 rule handelsregisterwet_jaarrekening_volgende_deadline with provenance "Burgerlijk Wetboek Boek 2, article 394":
 the handelsregisterwet jaarrekening volgende deadline is a date if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the laatste boekjaar einde is a third date
+    the laatste boekjaar einde is a second date
     and the deponerings termijn maanden is a number
-    and the date is the number months after the third date.
+    and the date is the number months after the second date.
 
 rule reden_vrijstelling with provenance "Burgerlijk Wetboek Boek 2, article 394":
 the reden vrijstelling is a text if
+    the rule ontheffing verleend holds
+    and the text is equal to "Lid 5: ministeriële ontheffing verleend (art. 58/101/210 BW2)"
+    otherwise the rule afm toezending gedaan holds
+    and the text is equal to "Lid 8: toezending aan AFM op grond van art. 5:25o Wft"
+    otherwise the text is equal to "".
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule ontheffing verleend holds
-        and the text is equal to "Lid 5: ministeriële ontheffing verleend (art. 58/101/210 BW2)"
-        otherwise the rule afm toezending gedaan holds
-        and the text is equal to "Lid 8: toezending aan AFM op grond van art. 5:25o Wft"
-        otherwise the text is equal to "".
+    and D < 2024-01-01.
 
 scenario Eenmanszaak_heeft_geen_deponeringsplicht is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 1:
     the calculation date is 2024-06-01.

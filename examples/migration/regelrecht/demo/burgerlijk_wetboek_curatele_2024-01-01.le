@@ -48,9 +48,7 @@ the text of "Burgerlijk Wetboek Boek 1, article 379" is at "https://wetten.overh
 
 rule burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden with provenance "burgerlijk_wetboek_curatele, article 378":
 the rule burgerlijk wetboek curatele voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and a number N is the count of each C such that
+    a number N is the count of each C such that
         a curatele_registraties_item C is in curatele registraties
     and N > 0.
 
@@ -197,6 +195,11 @@ the rule burgerlijk wetboek curatele voldoet aan voorwaarden holds if
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Curator_heeft_actieve_curatele_voor_curandus is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 1:
     the calculation date is 2025-03-01.

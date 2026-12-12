@@ -34,31 +34,26 @@ the text of "handelsregisterwet/bedrijfsgegevens, article 14" is at "https://wet
 
 rule handelsregisterwet_bedrijfsgegevens_aantal_werknemers with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
 the handelsregisterwet bedrijfsgegevens aantal werknemers is a number if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the organisatie gegevens aantal werknemers is the number.
+    the organisatie gegevens aantal werknemers is the number.
 
 rule handelsregisterwet_bedrijfsgegevens_status with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
 the handelsregisterwet bedrijfsgegevens status is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the organisatie gegevens status is the text.
+    the organisatie gegevens status is the text.
 
 rule rechtsvorm with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
 the rechtsvorm is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the organisatie gegevens rechtsvorm is the text.
+    the organisatie gegevens rechtsvorm is the text.
 
 rule datum_aanvang with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
 the datum aanvang is a date if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the organisatie gegevens datum aanvang is the date.
+    the organisatie gegevens datum aanvang is the date.
 
 rule vestigingsadres with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
 the vestigingsadres is a text if
+    the organisatie gegevens vestigingsadres is the text.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the organisatie gegevens vestigingsadres is the text.
+    and D < 2024-01-01.
 

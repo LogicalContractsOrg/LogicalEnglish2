@@ -34,31 +34,26 @@ the text of "uwv_werkgegevens, article 54" is at "https://wetten.overheid.nl/BWB
 
 rule gemiddeld_uren_per_week with provenance "uwv_werkgegevens, article 54":
 the gemiddeld uren per week is a number if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the werkgegevens gemiddeld uren per week is the number.
+    the werkgegevens gemiddeld uren per week is the number.
 
 rule huidige_uren_per_week with provenance "uwv_werkgegevens, article 54":
 the huidige uren per week is a number if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the werkgegevens huidige uren per week is the number.
+    the werkgegevens huidige uren per week is the number.
 
 rule gewerkte_weken_36 with provenance "uwv_werkgegevens, article 54":
 the gewerkte weken 36 is a number if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the werkgegevens gewerkte weken 36 is the number.
+    the werkgegevens gewerkte weken 36 is the number.
 
 rule arbeidsverleden_jaren with provenance "uwv_werkgegevens, article 54":
 the arbeidsverleden jaren is a number if
-    the calculation date is a date D
-    and 2020-01-01 <= D
-    and the werkgegevens arbeidsverleden jaren is the number.
+    the werkgegevens arbeidsverleden jaren is the number.
 
 rule jaarloon with provenance "uwv_werkgegevens, article 54":
 the jaarloon is a number if
+    the werkgegevens jaarloon is the number.
+
+% Every rule of the twin applies from 2020-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2020-01-01 <= D
-    and the werkgegevens jaarloon is the number.
+    and D < 2020-01-01.
 

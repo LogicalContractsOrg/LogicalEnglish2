@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#adres_huisnummer",
-      "in_program":"rs_adres_huisnummer",
+      "in_program":"the adres huisnummer is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#adres_postcode",
-      "in_program":"rs_adres_postcode",
+      "in_program":"the adres postcode is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#belasting_adres",
-      "in_program":"rs_belasting_adres",
+      "in_program":"the belasting adres is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#belasting_adres_huisnummer",
-      "in_program":"rs_belasting_adres_huisnummer",
+      "in_program":"the belasting adres huisnummer is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#belasting_adres_postcode",
-      "in_program":"rs_belasting_adres_postcode",
+      "in_program":"the belasting adres postcode is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#langdurig_afwezig",
-      "in_program":"rs_langdurig_afwezig",
+      "in_program":"the langdurig afwezig is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -51,33 +51,33 @@
     },
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#wet_brp_terugmelding_belastingdienst_twijfel_adres_afwijking",
-      "in_program":"rs_wet_brp_terugmelding_belastingdienst_twijfel_adres_afwijking",
+      "in_program":"the wet brp terugmelding belastingdienst twijfel adres afwijking is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#twijfel_langdurig_afwezig",
-      "in_program":"rs_twijfel_langdurig_afwezig",
+      "in_program":"the twijfel langdurig afwezig is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres",
-      "in_program":"rs_wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres",
+      "in_program":"the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_brp/terugmelding/belastingdienst#wet_brp_terugmelding_belastingdienst_twijfel_reden",
-      "in_program":"rs_wet_brp_terugmelding_belastingdienst_twijfel_reden",
+      "in_program":"the wet brp terugmelding belastingdienst twijfel reden is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -85,12 +85,13 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/rr/wet_brp/terugmelding/belastingdienst.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_wet_brp_terugmelding_belastingdienst",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":0
 }

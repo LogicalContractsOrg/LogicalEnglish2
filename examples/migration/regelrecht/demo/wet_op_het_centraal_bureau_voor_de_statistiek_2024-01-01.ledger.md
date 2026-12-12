@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_op_het_centraal_bureau_voor_de_statistiek.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,8 +22,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wet_op_het_centraal_bureau_voor_de_statistiek#verwachting_65 | input | encoded | input -> a fact the scenario states | rs_verwachting_65 |  |
-| rr:wet_op_het_centraal_bureau_voor_de_statistiek#levensverwachting_65 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_levensverwachting_65 |  |
+| rr:wet_op_het_centraal_bureau_voor_de_statistiek#verwachting_65 | input | encoded | input -> a fact the scenario states | the verwachting 65 is *a number* |  |
+| rr:wet_op_het_centraal_bureau_voor_de_statistiek#levensverwachting_65 | derived | encoded | derived value -> a rule, the formula's names as conditions | the levensverwachting 65 is *a number* |  |
 
 
 ## Coverage of the law's feature files

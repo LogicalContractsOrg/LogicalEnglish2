@@ -3,15 +3,15 @@
   "entries": [
     {
       "element":"rr:handelsregisterwet#is_actieve_ondernemer",
-      "in_program":"rs_is_actieve_ondernemer",
+      "in_program":"the case is actieve ondernemer",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen",
-      "in_program":"rs_kvk_nummers_actieve_inschrijvingen",
+      "in_program":"the kvk nummers actieve inschrijvingen is *a number*",
       "kind":"derived",
       "mapping":"residue block r1 with the rule's YAML",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:handelsregisterwet#is_in_inschrijvingen",
-      "in_program":"rs_is_in_inschrijvingen",
+      "in_program":"*an inschrijvingen_item* is in inschrijvingen",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:handelsregisterwet#inschrijvingen_rechtsvorm",
-      "in_program":"rs_inschrijvingen_rechtsvorm",
+      "in_program":"the inschrijvingen rechtsvorm of *an inschrijvingen_item* is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:handelsregisterwet#inschrijvingen_status",
-      "in_program":"rs_inschrijvingen_status",
+      "in_program":"the inschrijvingen status of *an inschrijvingen_item* is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"rr:handelsregisterwet#is_in_inschrijvingen_3",
-      "in_program":"rs_is_in_inschrijvingen_3",
+      "in_program":"*an inschrijvingen_item* is in inschrijvingen 3",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"rr:handelsregisterwet#is_in_posities",
-      "in_program":"rs_is_in_posities",
+      "in_program":"*a posities_item* is in posities",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"rr:handelsregisterwet#posities_functie",
-      "in_program":"rs_posities_functie",
+      "in_program":"the posities functie of *a posities_item* is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"rr:handelsregisterwet#posities_status",
-      "in_program":"rs_posities_status",
+      "in_program":"the posities status of *a posities_item* is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"rr:handelsregisterwet#is_in_posities_4",
-      "in_program":"rs_is_in_posities_4",
+      "in_program":"*a posities_item* is in posities 4",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"input inschrijvingen_item",
-      "in_program":"rs_inschrijvingen_item",
+      "in_program":"the inschrijvingen item is *a value*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"input posities_item",
-      "in_program":"rs_posities_item",
+      "in_program":"the posities item is *a value*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -101,12 +101,13 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/rr/handelsregisterwet.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_handelsregisterwet",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":0
 }

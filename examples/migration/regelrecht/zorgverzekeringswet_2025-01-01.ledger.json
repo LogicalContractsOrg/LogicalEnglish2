@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:zorgverzekeringswet#polis_status",
-      "in_program":"rs_polis_status",
+      "in_program":"the polis status is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:zorgverzekeringswet#verdragsinschrijving",
-      "in_program":"rs_verdragsinschrijving",
+      "in_program":"the rule verdragsinschrijving holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,17 +19,17 @@
     },
     {
       "element":"rr:zorgverzekeringswet#is_verzekerd",
-      "in_program":"rs_is_verzekerd",
+      "in_program":"the case is verzekerd",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:zorgverzekeringswet#zorgverzekeringswet_wet_naam",
-      "in_program":"rs_zorgverzekeringswet_wet_naam",
+      "in_program":"the zorgverzekeringswet wet naam is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -37,12 +37,13 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/rr/zorgverzekeringswet.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_zorgverzekeringswet",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":0
 }

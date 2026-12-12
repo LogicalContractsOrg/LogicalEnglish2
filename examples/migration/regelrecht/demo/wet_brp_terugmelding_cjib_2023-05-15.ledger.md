@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_brp/terugmelding/cjib.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,13 +22,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wet_brp/terugmelding/cjib#aantal_onbestelbaar | input | encoded | input -> a fact the scenario states | rs_aantal_onbestelbaar |  |
-| rr:wet_brp/terugmelding/cjib#onbestelbaar_retour | input | encoded | input -> a fact the scenario states | rs_onbestelbaar_retour |  |
-| rr:wet_brp/terugmelding/cjib#obr_drempel_herhaald | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_obr_drempel_herhaald |  |
-| rr:wet_brp/terugmelding/cjib#twijfel_obr_enkel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_twijfel_obr_enkel |  |
-| rr:wet_brp/terugmelding/cjib#twijfel_obr_herhaald | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_twijfel_obr_herhaald |  |
-| rr:wet_brp/terugmelding/cjib#wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres |  |
-| rr:wet_brp/terugmelding/cjib#wet_brp_terugmelding_cjib_twijfel_reden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_brp_terugmelding_cjib_twijfel_reden |  |
+| rr:wet_brp/terugmelding/cjib#aantal_onbestelbaar | input | encoded | input -> a fact the scenario states | the aantal onbestelbaar is *a number* |  |
+| rr:wet_brp/terugmelding/cjib#onbestelbaar_retour | input | encoded | input -> a fact the scenario states | the onbestelbaar retour is *a text* |  |
+| rr:wet_brp/terugmelding/cjib#obr_drempel_herhaald | derived | encoded | derived value -> a rule, the formula's names as conditions | the obr drempel herhaald is *a number* |  |
+| rr:wet_brp/terugmelding/cjib#twijfel_obr_enkel | derived | encoded | derived value -> a rule, the formula's names as conditions | the twijfel obr enkel is *a text* |  |
+| rr:wet_brp/terugmelding/cjib#twijfel_obr_herhaald | derived | encoded | derived value -> a rule, the formula's names as conditions | the twijfel obr herhaald is *a text* |  |
+| rr:wet_brp/terugmelding/cjib#wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres | derived | encoded | derived judgment -> a rule concluding a sentence | the rule wet brp terugmelding cjib heeft gerede twijfel adres holds |  |
+| rr:wet_brp/terugmelding/cjib#wet_brp_terugmelding_cjib_twijfel_reden | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet brp terugmelding cjib twijfel reden is *a text* |  |
 
 
 ## Coverage of the law's feature files

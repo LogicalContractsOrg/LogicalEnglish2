@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wetboek_van_strafrecht.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,13 +22,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting | derived | residue | residue block r1 with the rule's YAML | rs_heeft_stemrecht_uitsluiting |  |
-| rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen | input | encoded | input -> a fact the scenario states | rs_is_in_stemrecht_uitsluitingen |  |
+| rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting | derived | residue | residue block r1 with the rule's YAML | the rule heeft stemrecht uitsluiting holds |  |
+| rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen | input | encoded | input -> a fact the scenario states | *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen |  |
 | article 28: iteratie over variabel aantal stemrecht-uitsluitingen | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal uitsluitingen is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 
-- **rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting** (derived) — residue block r1 with the rule's YAML; in the program: rs_heeft_stemrecht_uitsluiting. 
+- **rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting** (derived) — residue block r1 with the rule's YAML; in the program: the rule heeft stemrecht uitsluiting holds. 
 
 
 ## Coverage of the law's feature files

@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:wet_bibob#advies_mate_van_gevaar",
-      "in_program":"rs_advies_mate_van_gevaar",
+      "in_program":"the advies mate van gevaar is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:wet_bibob#advies_uitgebracht",
-      "in_program":"rs_advies_uitgebracht",
+      "in_program":"the advies uitgebracht is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:wet_bibob#financieringsrisico",
-      "in_program":"rs_financieringsrisico",
+      "in_program":"the financieringsrisico is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:wet_bibob#relatie_tot_strafbare_feiten",
-      "in_program":"rs_relatie_tot_strafbare_feiten",
+      "in_program":"the relatie tot strafbare feiten is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:wet_bibob#voorschriften_geadviseerd",
-      "in_program":"rs_voorschriften_geadviseerd",
+      "in_program":"the voorschriften geadviseerd is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -43,81 +43,81 @@
     },
     {
       "element":"rr:wet_bibob#mate_ernstig_gevaar",
-      "in_program":"rs_mate_ernstig_gevaar",
+      "in_program":"the mate ernstig gevaar is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_bibob#mate_geen_gevaar",
-      "in_program":"rs_mate_geen_gevaar",
+      "in_program":"the mate geen gevaar is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_bibob#mate_mindere_mate",
-      "in_program":"rs_mate_mindere_mate",
+      "in_program":"the mate mindere mate is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_bibob#advies_uitgebracht",
-      "in_program":"rs_advies_uitgebracht",
+      "in_program":"the advies uitgebracht is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_bibob#mate_van_gevaar",
-      "in_program":"rs_mate_van_gevaar",
+      "in_program":"the mate van gevaar is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_bibob#weigering_mogelijk",
-      "in_program":"rs_weigering_mogelijk",
+      "in_program":"the rule weigering mogelijk holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_bibob#voorschriften_mogelijk",
-      "in_program":"rs_voorschriften_mogelijk",
+      "in_program":"the rule voorschriften mogelijk holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_bibob#verlening_geadviseerd",
-      "in_program":"rs_verlening_geadviseerd",
+      "in_program":"the rule verlening geadviseerd holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_bibob#financieringsrisico",
-      "in_program":"rs_financieringsrisico",
+      "in_program":"the financieringsrisico is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:wet_bibob#relatie_strafbare_feiten",
-      "in_program":"rs_relatie_strafbare_feiten",
+      "in_program":"the rule relatie strafbare feiten holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     }
@@ -149,12 +149,13 @@
   },
   "meta": {
     "artifacts": ["sources/rr/wet_bibob.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_wet_bibob",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":1
 }

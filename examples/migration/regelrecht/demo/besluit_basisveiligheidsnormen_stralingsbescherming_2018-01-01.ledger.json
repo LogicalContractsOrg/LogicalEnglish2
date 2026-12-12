@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_buiten_locatie",
-      "in_program":"rs_dosis_buiten_locatie",
+      "in_program":"the dosis buiten locatie is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_huid",
-      "in_program":"rs_verwachte_dosis_huid",
+      "in_program":"the verwachte dosis huid is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_jaar",
-      "in_program":"rs_verwachte_dosis_jaar",
+      "in_program":"the verwachte dosis jaar is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,47 +27,47 @@
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_limiet_bevolking_algemeen",
-      "in_program":"rs_dosis_limiet_bevolking_algemeen",
+      "in_program":"the dosis limiet bevolking algemeen is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_limiet_bevolking_buiten_locatie",
-      "in_program":"rs_dosis_limiet_bevolking_buiten_locatie",
+      "in_program":"the dosis limiet bevolking buiten locatie is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_limiet_huid",
-      "in_program":"rs_dosis_limiet_huid",
+      "in_program":"the dosis limiet huid is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#besluit_basisveiligheidsnormen_stralingsbescherming_voldoet_aan_voorwaarden",
-      "in_program":"rs_besluit_basisveiligheidsnormen_stralingsbescherming_voldoet_aan_voorwaarden",
+      "in_program":"the rule besluit basisveiligheidsnormen stralingsbescherming voldoet aan voorwaarden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_bevolking",
-      "in_program":"rs_verwachte_dosis_bevolking",
+      "in_program":"the verwachte dosis bevolking is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten",
-      "in_program":"rs_overschreden_limieten",
+      "in_program":"the overschreden limieten is *a number*",
       "kind":"derived",
       "mapping":"residue block r1 with the rule's YAML",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden",
-      "in_program":"rs_dosislimiet_overschreden",
+      "in_program":"the rule dosislimiet overschreden holds",
       "kind":"derived",
       "mapping":"residue block r2 with the rule's YAML",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling",
-      "in_program":"rs_vergunning_toegestaan_straling",
+      "in_program":"the rule vergunning toegestaan straling holds",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"it reads residue (dosislimiet_overschreden), which the translation does not write",
@@ -93,12 +93,64 @@
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
   "meta": {
     "artifacts": ["sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_besluit_basisveiligheidsnormen_stralingsbescherming",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [
+    {
+      "query":"q_dosislimiet_overschreden",
+      "reason":"waits for residue r2",
+      "scenario":"Effectieve_dosis_overschrijdt_algemene_limiet___1_mSv_jaar_"
+    },
+    {
+      "query":"q_vergunning_toegestaan_straling",
+      "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
+      "scenario":"Effectieve_dosis_overschrijdt_algemene_limiet___1_mSv_jaar_"
+    },
+    {
+      "query":"q_dosislimiet_overschreden",
+      "reason":"waits for residue r2",
+      "scenario":"Dosis_buiten_locatie_overschrijdt_limiet___0_1_mSv_jaar_"
+    },
+    {
+      "query":"q_vergunning_toegestaan_straling",
+      "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
+      "scenario":"Dosis_buiten_locatie_overschrijdt_limiet___0_1_mSv_jaar_"
+    },
+    {
+      "query":"q_dosislimiet_overschreden",
+      "reason":"waits for residue r2",
+      "scenario":"Huiddosis_overschrijdt_limiet___50_mSv_jaar_"
+    },
+    {
+      "query":"q_vergunning_toegestaan_straling",
+      "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
+      "scenario":"Huiddosis_overschrijdt_limiet___50_mSv_jaar_"
+    },
+    {
+      "query":"q_dosislimiet_overschreden",
+      "reason":"waits for residue r2",
+      "scenario":"Meerdere_dosislimieten_overschreden"
+    },
+    {
+      "query":"q_vergunning_toegestaan_straling",
+      "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
+      "scenario":"Meerdere_dosislimieten_overschreden"
+    },
+    {
+      "query":"q_dosislimiet_overschreden",
+      "reason":"waits for residue r2",
+      "scenario":"Hoge_algemene_dosis_met_alleen_algemene_waarde_opgegeven"
+    },
+    {
+      "query":"q_vergunning_toegestaan_straling",
+      "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
+      "scenario":"Hoge_algemene_dosis_met_alleen_algemene_waarde_opgegeven"
+    }
+  ],
   "pending_expectations":10,
   "source_tests":5
 }

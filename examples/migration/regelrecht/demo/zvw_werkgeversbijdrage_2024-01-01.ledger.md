@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/zvw/werkgeversbijdrage.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,11 +22,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:zvw/werkgeversbijdrage#bruto_loon | input | encoded | input -> a fact the scenario states | rs_bruto_loon |  |
-| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_maximum_bijdrage_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_werkgeversbijdrage_maximum_bijdrage_inkomen |  |
-| rr:zvw/werkgeversbijdrage#zvw_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_percentage |  |
-| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent |  |
-| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zvw_werkgeversbijdrage_in_eurocent |  |
+| rr:zvw/werkgeversbijdrage#bruto_loon | input | encoded | input -> a fact the scenario states | the bruto loon is *a number* |  |
+| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_maximum_bijdrage_inkomen | derived | encoded | derived value -> a rule, the formula's names as conditions | the zvw werkgeversbijdrage maximum bijdrage inkomen is *a number* |  |
+| rr:zvw/werkgeversbijdrage#zvw_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions | the zvw percentage is *a number* |  |
+| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_bijdrage_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the zvw werkgeversbijdrage bijdrage inkomen in eurocent is *a number* |  |
+| rr:zvw/werkgeversbijdrage#zvw_werkgeversbijdrage_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the zvw werkgeversbijdrage in eurocent is *a number* |  |
 
 ## Source tests
 

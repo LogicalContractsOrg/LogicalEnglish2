@@ -3,23 +3,23 @@
   "entries": [
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_meerderjarigheid_leeftijd",
-      "in_program":"rs_burgerlijk_wetboek_gezag_meerderjarigheid_leeftijd",
+      "in_program":"the burgerlijk wetboek gezag meerderjarigheid leeftijd is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_voldoet_aan_voorwaarden",
-      "in_program":"rs_burgerlijk_wetboek_gezag_voldoet_aan_voorwaarden",
+      "in_program":"the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#bevoegde_gezag_relaties",
-      "in_program":"rs_bevoegde_gezag_relaties",
+      "in_program":"the bevoegde gezag relaties is *a number*",
       "kind":"derived",
       "mapping":"residue block r1 with the rule's YAML",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties",
-      "in_program":"rs_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "in_program":"the rule burgerlijk wetboek gezag heeft delegaties holds",
       "kind":"derived",
       "mapping":"residue block r2 with the rule's YAML",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_ids",
-      "in_program":"rs_burgerlijk_wetboek_gezag_subject_ids",
+      "in_program":"the burgerlijk wetboek gezag subject ids is *a number*",
       "kind":"derived",
       "mapping":"residue block r3 with the rule's YAML",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_names",
-      "in_program":"rs_burgerlijk_wetboek_gezag_subject_names",
+      "in_program":"the burgerlijk wetboek gezag subject names is *a number*",
       "kind":"derived",
       "mapping":"residue block r4 with the rule's YAML",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_types",
-      "in_program":"rs_burgerlijk_wetboek_gezag_subject_types",
+      "in_program":"the burgerlijk wetboek gezag subject types is *a number*",
       "kind":"derived",
       "mapping":"residue block r5 with the rule's YAML",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_delegation_types",
-      "in_program":"rs_burgerlijk_wetboek_gezag_delegation_types",
+      "in_program":"the burgerlijk wetboek gezag delegation types is *a number*",
       "kind":"derived",
       "mapping":"residue block r6 with the rule's YAML",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_permissions",
-      "in_program":"rs_burgerlijk_wetboek_gezag_permissions",
+      "in_program":"the burgerlijk wetboek gezag permissions is *a number*",
       "kind":"derived",
       "mapping":"residue block r7 with the rule's YAML",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_from_dates",
-      "in_program":"rs_burgerlijk_wetboek_gezag_valid_from_dates",
+      "in_program":"the burgerlijk wetboek gezag valid from dates is *a number*",
       "kind":"derived",
       "mapping":"residue block r8 with the rule's YAML",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_valid_until_dates",
-      "in_program":"rs_burgerlijk_wetboek_gezag_valid_until_dates",
+      "in_program":"the burgerlijk wetboek gezag valid until dates is *a number*",
       "kind":"derived",
       "mapping":"residue block r9 with the rule's YAML",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_gezag#is_in_gezag_relaties",
-      "in_program":"rs_is_in_gezag_relaties",
+      "in_program":"*a gezag_relaties_item* is in gezag relaties",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -99,7 +99,7 @@
     },
     {
       "element":"input gezag_relaties_item",
-      "in_program":"rs_gezag_relaties_item",
+      "in_program":"the gezag relaties item is *a value*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -117,12 +117,59 @@
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
   "meta": {
     "artifacts": ["sources/rr/burgerlijk_wetboek_gezag.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_burgerlijk_wetboek_gezag",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [
+    {
+      "query":"q_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Ouder_met_ouderlijk_gezag_heeft_delegatie"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Persoon_zonder_gezagsrelaties_heeft_geen_delegaties"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Ouder_met_meerdere_kinderen_heeft_meerdere_delegaties"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Voogd_heeft_delegatie"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Gezamenlijk_gezag___ouder_heeft_delegatie"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Inactief_gezag_wordt_niet_meegenomen"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Beeindigd_gezag_wordt_niet_meegenomen"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Mix_van_minderjarige_en_meerderjarige_kinderen"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_gezag_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Kind_met_handlichting___ouder_heeft_beperkte_rechten"
+    }
+  ],
   "pending_expectations":9,
   "source_tests":9
 }

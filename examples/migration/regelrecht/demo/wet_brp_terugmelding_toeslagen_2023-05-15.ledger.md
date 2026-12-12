@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_brp/terugmelding/toeslagen.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,17 +22,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wet_brp/terugmelding/toeslagen#adres_huisnummer | input | encoded | input -> a fact the scenario states | rs_adres_huisnummer |  |
-| rr:wet_brp/terugmelding/toeslagen#adres_postcode | input | encoded | input -> a fact the scenario states | rs_adres_postcode |  |
-| rr:wet_brp/terugmelding/toeslagen#toeslag_adres | input | encoded | input -> a fact the scenario states | rs_toeslag_adres |  |
-| rr:wet_brp/terugmelding/toeslagen#toeslag_adres_huisnummer | input | encoded | input -> a fact the scenario states | rs_toeslag_adres_huisnummer |  |
-| rr:wet_brp/terugmelding/toeslagen#toeslag_adres_postcode | input | encoded | input -> a fact the scenario states | rs_toeslag_adres_postcode |  |
-| rr:wet_brp/terugmelding/toeslagen#toeslagen_onderzoek | input | encoded | input -> a fact the scenario states | rs_toeslagen_onderzoek |  |
-| rr:wet_brp/terugmelding/toeslagen#toeslagen_onderzoek_adres_geverifieerd | input | encoded | input -> a fact the scenario states | rs_toeslagen_onderzoek_adres_geverifieerd |  |
-| rr:wet_brp/terugmelding/toeslagen#wet_brp_terugmelding_toeslagen_twijfel_adres_afwijking | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_brp_terugmelding_toeslagen_twijfel_adres_afwijking |  |
-| rr:wet_brp/terugmelding/toeslagen#twijfel_onderzoek | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_twijfel_onderzoek |  |
-| rr:wet_brp/terugmelding/toeslagen#wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres |  |
-| rr:wet_brp/terugmelding/toeslagen#wet_brp_terugmelding_toeslagen_twijfel_reden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_wet_brp_terugmelding_toeslagen_twijfel_reden |  |
+| rr:wet_brp/terugmelding/toeslagen#adres_huisnummer | input | encoded | input -> a fact the scenario states | the adres huisnummer is *a text* |  |
+| rr:wet_brp/terugmelding/toeslagen#adres_postcode | input | encoded | input -> a fact the scenario states | the adres postcode is *a text* |  |
+| rr:wet_brp/terugmelding/toeslagen#toeslag_adres | input | encoded | input -> a fact the scenario states | the toeslag adres is *a text* |  |
+| rr:wet_brp/terugmelding/toeslagen#toeslag_adres_huisnummer | input | encoded | input -> a fact the scenario states | the toeslag adres huisnummer is *a text* |  |
+| rr:wet_brp/terugmelding/toeslagen#toeslag_adres_postcode | input | encoded | input -> a fact the scenario states | the toeslag adres postcode is *a text* |  |
+| rr:wet_brp/terugmelding/toeslagen#toeslagen_onderzoek | input | encoded | input -> a fact the scenario states | the toeslagen onderzoek is *a text* |  |
+| rr:wet_brp/terugmelding/toeslagen#toeslagen_onderzoek_adres_geverifieerd | input | encoded | input -> a fact the scenario states | the toeslagen onderzoek adres geverifieerd is *a text* |  |
+| rr:wet_brp/terugmelding/toeslagen#wet_brp_terugmelding_toeslagen_twijfel_adres_afwijking | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet brp terugmelding toeslagen twijfel adres afwijking is *a text* |  |
+| rr:wet_brp/terugmelding/toeslagen#twijfel_onderzoek | derived | encoded | derived value -> a rule, the formula's names as conditions | the twijfel onderzoek is *a text* |  |
+| rr:wet_brp/terugmelding/toeslagen#wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres | derived | encoded | derived judgment -> a rule concluding a sentence | the rule wet brp terugmelding toeslagen heeft gerede twijfel adres holds |  |
+| rr:wet_brp/terugmelding/toeslagen#wet_brp_terugmelding_toeslagen_twijfel_reden | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet brp terugmelding toeslagen twijfel reden is *a text* |  |
 
 
 ## Coverage of the law's feature files

@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:wet_werk_en_inkomen_naar_arbeidsvermogen#wia_uitkering_status_status",
-      "in_program":"rs_wia_uitkering_status_status",
+      "in_program":"the wia uitkering status status is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,9 +11,9 @@
     },
     {
       "element":"rr:wet_werk_en_inkomen_naar_arbeidsvermogen#heeft_wia_uitkering",
-      "in_program":"rs_heeft_wia_uitkering",
+      "in_program":"the rule heeft wia uitkering holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     }
@@ -21,12 +21,13 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/rr/wet_werk_en_inkomen_naar_arbeidsvermogen.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_wet_werk_en_inkomen_naar_arbeidsvermogen",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":0
 }

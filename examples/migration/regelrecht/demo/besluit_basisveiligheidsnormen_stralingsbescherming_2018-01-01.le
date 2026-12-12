@@ -37,34 +37,24 @@ the text of "Besluit basisveiligheidsnormen stralingsbescherming, article 3.7" i
 
 rule dosis_limiet_bevolking_algemeen with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
 the dosis limiet bevolking algemeen is a number N if
-    the calculation date is a date D
-    and 2018-01-01 <= D
-    and N = 1.0.
+    N = 1.0.
 
 rule dosis_limiet_bevolking_buiten_locatie with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
 the dosis limiet bevolking buiten locatie is a number N if
-    the calculation date is a date D
-    and 2018-01-01 <= D
-    and N = 0.1.
+    N = 0.1.
 
 rule dosis_limiet_huid with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
 the dosis limiet huid is a number N if
-    the calculation date is a date D
-    and 2018-01-01 <= D
-    and N = 50.0.
+    N = 50.0.
 
 rule besluit_basisveiligheidsnormen_stralingsbescherming_voldoet_aan_voorwaarden with provenance "besluit_basisveiligheidsnormen_stralingsbescherming, article 3.7":
 the rule besluit basisveiligheidsnormen stralingsbescherming voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2018-01-01 <= D
-    and the verwachte dosis jaar is a number N
+    the verwachte dosis jaar is a number N
     and N >= 0.
 
 rule verwachte_dosis_bevolking with provenance "Besluit basisveiligheidsnormen stralingsbescherming, article 3.7":
 the verwachte dosis bevolking is a number if
-    the calculation date is a date D
-    and 2018-01-01 <= D
-    and the verwachte dosis jaar is the number.
+    the verwachte dosis jaar is the number.
 
 % RESIDUE r1 BEGIN: rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -100,9 +90,12 @@ the verwachte dosis bevolking is a number if
 
 rule vergunning_toegestaan_straling with provenance "Besluit basisveiligheidsnormen stralingsbescherming, article 3.7":
 the rule vergunning toegestaan straling holds if
+    it is not the case that the rule dosislimiet overschreden holds.
+
+% Every rule of the twin applies from 2018-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2018-01-01 <= D
-    and it is not the case that the rule dosislimiet overschreden holds.
+    and D < 2018-01-01.
 
 scenario Effectieve_dosis_overschrijdt_algemene_limiet___1_mSv_jaar_ is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 1:
     the calculation date is 2024-07-01.

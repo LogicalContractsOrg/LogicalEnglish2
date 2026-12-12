@@ -74,23 +74,17 @@ the text of "wet_open_overheid, article 8.2" is at "https://wetten.overheid.nl/B
 
 rule wet_open_overheid_wet_naam with provenance "wet_open_overheid, article 2.1":
 the wet open overheid wet naam is a number if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and the number is equal to "Wet open overheid".
+    the number is equal to "Wet open overheid".
 
 rule wet_open_overheid_bevoegd_gezag with provenance "wet_open_overheid, article 2.1":
 the wet open overheid bevoegd gezag is a number if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and the number is equal to "Minister van Binnenlandse Zaken en Koninkrijksrelaties".
+    the number is equal to "Minister van Binnenlandse Zaken en Koninkrijksrelaties".
 
 rule beslistermijn_weken with provenance "wet_open_overheid, article 4.4":
 the beslistermijn weken is a number N if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and the case is verdaagd
-        and N = 6
-        otherwise N = 4.
+    the case is verdaagd
+    and N = 6
+    otherwise N = 4.
 
 % RESIDUE r1 BEGIN: rr:wet_open_overheid#wet_open_overheid_uiterste_beslisdatum
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -126,27 +120,21 @@ the beslistermijn weken is a number N if
 
 rule heeft_absolute_weigeringsgrond_1 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that
+    it is not the case that
         the is milieu informatie is a text
         and the text is equal to "yes"
     and the rule raakt eenheid kroon holds.
 
 rule heeft_absolute_weigeringsgrond_2 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that
+    it is not the case that
         the is milieu informatie is a text
         and the text is equal to "yes"
     and the rule raakt veiligheid staat holds.
 
 rule heeft_absolute_weigeringsgrond_3 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that
+    it is not the case that
         the is milieu informatie is a text
         and the text is equal to "yes"
     and the is milieu informatie is a second text
@@ -158,9 +146,7 @@ the rule heeft absolute weigeringsgrond holds if
 
 rule heeft_absolute_weigeringsgrond_4 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that
+    it is not the case that
         the is milieu informatie is a text
         and the text is equal to "yes"
     and it is not the case that
@@ -170,9 +156,7 @@ the rule heeft absolute weigeringsgrond holds if
 
 rule heeft_absolute_weigeringsgrond_5 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that
+    it is not the case that
         the is milieu informatie is a text
         and the text is equal to "yes"
     and the rule bevat bijzondere persoonsgegevens holds
@@ -183,9 +167,7 @@ the rule heeft absolute weigeringsgrond holds if
 
 rule heeft_absolute_weigeringsgrond_6 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that
+    it is not the case that
         the is milieu informatie is a text
         and the text is equal to "yes"
     and the rule bevat identificatienummers holds
@@ -194,23 +176,17 @@ the rule heeft absolute weigeringsgrond holds if
 
 rule heeft_absolute_weigeringsgrond_7 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that the rule betreft emissies holds
+    it is not the case that the rule betreft emissies holds
     and the rule raakt eenheid kroon holds.
 
 rule heeft_absolute_weigeringsgrond_8 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that the rule betreft emissies holds
+    it is not the case that the rule betreft emissies holds
     and the rule raakt veiligheid staat holds.
 
 rule heeft_absolute_weigeringsgrond_9 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that the rule betreft emissies holds
+    it is not the case that the rule betreft emissies holds
     and the is milieu informatie is a text
     and the text is equal to "yes"
     and the rule bevat vertrouwelijke bedrijfsgegevens holds
@@ -220,9 +196,7 @@ the rule heeft absolute weigeringsgrond holds if
 
 rule heeft_absolute_weigeringsgrond_10 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that the rule betreft emissies holds
+    it is not the case that the rule betreft emissies holds
     and it is not the case that
         the is milieu informatie is a text
         and the text is equal to "yes"
@@ -230,9 +204,7 @@ the rule heeft absolute weigeringsgrond holds if
 
 rule heeft_absolute_weigeringsgrond_11 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that the rule betreft emissies holds
+    it is not the case that the rule betreft emissies holds
     and the rule bevat bijzondere persoonsgegevens holds
     and the betrokkene heeft toestemming is a text
     and the text is not equal to "yes"
@@ -241,18 +213,14 @@ the rule heeft absolute weigeringsgrond holds if
 
 rule heeft_absolute_weigeringsgrond_12 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that the rule betreft emissies holds
+    it is not the case that the rule betreft emissies holds
     and the rule bevat identificatienummers holds
     and the verstrekking geen inbreuk levenssfeer is a text
     and the text is not equal to "yes".
 
 rule heeft_relatieve_weigeringsgrond with provenance "wet_open_overheid, article 5.1":
 the rule heeft relatieve weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that
+    it is not the case that
         the is milieu informatie is a text
         and the text is equal to "yes"
         and the rule betreft emissies holds
@@ -270,48 +238,41 @@ the rule heeft relatieve weigeringsgrond holds if
 
 rule heeft_lid5_weigeringsgrond with provenance "wet_open_overheid, article 5.1":
 the rule heeft lid5 weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and the is milieu informatie is a text
+    the is milieu informatie is a text
     and the text is not equal to "yes"
     and the rule onevenredige benadeling ander belang holds.
 
 rule openbaarmaking_toegestaan with provenance "wet_open_overheid, article 5.1":
 the rule openbaarmaking toegestaan holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that the rule heeft absolute weigeringsgrond holds
+    it is not the case that the rule heeft absolute weigeringsgrond holds
     and it is not the case that the rule heeft relatieve weigeringsgrond holds
     and the rule not heeft lid5 weigeringsgrond holds.
 
 rule informatie_leeftijd_jaren with provenance "wet_open_overheid, article 5.3":
 the informatie leeftijd jaren is a number N if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and the informatie datum is a second date
-    and the peildatum is a third date
-    and the third date is a number M months after the second date
+    the informatie datum is a date
+    and the peildatum is a second date
+    and the second date is a number M months after the date
     and N = M // 12.
 
 rule verzwaarde_motiveringsplicht with provenance "wet_open_overheid, article 5.3":
 the rule verzwaarde motiveringsplicht holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and the informatie leeftijd jaren is a number N
+    the informatie leeftijd jaren is a number N
     and N > 5.
 
 rule not_heeft_lid5_weigeringsgrond_1 with provenance "wet_open_overheid, article 5.1":
 the rule not heeft lid5 weigeringsgrond holds if
-    the calculation date is a date D
-    and 2025-02-12 <= D
-    and the is milieu informatie is a text
+    the is milieu informatie is a text
     and the text is equal to "yes".
 
 rule not_heeft_lid5_weigeringsgrond_2 with provenance "wet_open_overheid, article 5.1":
 the rule not heeft lid5 weigeringsgrond holds if
+    it is not the case that the rule onevenredige benadeling ander belang holds.
+
+% Every rule of the twin applies from 2025-02-12: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2025-02-12 <= D
-    and it is not the case that the rule onevenredige benadeling ander belang holds.
+    and D < 2025-02-12.
 
 scenario Lid_5_blocks_disclosure_for_non_environmental_info_with_disproportionate_harm is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 1:
     the calculation date is 2025-03-01.

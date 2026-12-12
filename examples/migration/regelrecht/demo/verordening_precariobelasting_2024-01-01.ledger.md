@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/verordening_precariobelasting.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,22 +22,22 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:verordening_precariobelasting#heeft_actieve_vergunning | input | encoded | input -> a fact the scenario states | rs_heeft_actieve_vergunning |  |
-| rr:verordening_precariobelasting#heeft_terras | input | encoded | input -> a fact the scenario states | rs_heeft_terras |  |
-| rr:verordening_precariobelasting#is_openbare_weg | input | encoded | input -> a fact the scenario states | rs_is_openbare_weg |  |
-| rr:verordening_precariobelasting#organisatie_gegevens_aantal_werknemers | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_aantal_werknemers |  |
-| rr:verordening_precariobelasting#organisatie_gegevens_datum_aanvang | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_datum_aanvang |  |
-| rr:verordening_precariobelasting#organisatie_gegevens_rechtsvorm | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_rechtsvorm |  |
-| rr:verordening_precariobelasting#organisatie_gegevens_status | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_status |  |
-| rr:verordening_precariobelasting#organisatie_gegevens_vestigingsadres | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_vestigingsadres |  |
-| rr:verordening_precariobelasting#vergunde_oppervlakte | input | encoded | input -> a fact the scenario states | rs_vergunde_oppervlakte |  |
-| rr:verordening_precariobelasting#precario_tarief_per_m2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_precario_tarief_per_m2 |  |
-| rr:verordening_precariobelasting#vrijstellingsdrempel_m2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vrijstellingsdrempel_m2 |  |
-| rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_verordening_precariobelasting_voldoet_aan_voorwaarden |  |
-| rr:verordening_precariobelasting#is_belastingplichtig | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_belastingplichtig |  |
-| rr:verordening_precariobelasting#tarief_per_m2_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_per_m2_in_eurocent |  |
-| rr:verordening_precariobelasting#heffingsmaatstaf_m2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_heffingsmaatstaf_m2 |  |
-| rr:verordening_precariobelasting#belasting_per_jaar_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_belasting_per_jaar_in_eurocent |  |
+| rr:verordening_precariobelasting#heeft_actieve_vergunning | input | encoded | input -> a fact the scenario states | the rule heeft actieve vergunning holds |  |
+| rr:verordening_precariobelasting#heeft_terras | input | encoded | input -> a fact the scenario states | the heeft terras is *a text* |  |
+| rr:verordening_precariobelasting#is_openbare_weg | input | encoded | input -> a fact the scenario states | the is openbare weg is *a text* |  |
+| rr:verordening_precariobelasting#organisatie_gegevens_aantal_werknemers | input | encoded | input -> a fact the scenario states | the organisatie gegevens aantal werknemers is *a number* |  |
+| rr:verordening_precariobelasting#organisatie_gegevens_datum_aanvang | input | encoded | input -> a fact the scenario states | the organisatie gegevens datum aanvang is *a date* |  |
+| rr:verordening_precariobelasting#organisatie_gegevens_rechtsvorm | input | encoded | input -> a fact the scenario states | the organisatie gegevens rechtsvorm is *a text* |  |
+| rr:verordening_precariobelasting#organisatie_gegevens_status | input | encoded | input -> a fact the scenario states | the organisatie gegevens status is *a text* |  |
+| rr:verordening_precariobelasting#organisatie_gegevens_vestigingsadres | input | encoded | input -> a fact the scenario states | the organisatie gegevens vestigingsadres is *a text* |  |
+| rr:verordening_precariobelasting#vergunde_oppervlakte | input | encoded | input -> a fact the scenario states | the vergunde oppervlakte is *a number* |  |
+| rr:verordening_precariobelasting#precario_tarief_per_m2 | derived | encoded | derived value -> a rule, the formula's names as conditions | the precario tarief per m2 is *a number* |  |
+| rr:verordening_precariobelasting#vrijstellingsdrempel_m2 | derived | encoded | derived value -> a rule, the formula's names as conditions | the vrijstellingsdrempel m2 is *a number* |  |
+| rr:verordening_precariobelasting#verordening_precariobelasting_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule verordening precariobelasting voldoet aan voorwaarden holds |  |
+| rr:verordening_precariobelasting#is_belastingplichtig | derived | encoded | derived judgment -> a rule concluding a sentence | the case is belastingplichtig |  |
+| rr:verordening_precariobelasting#tarief_per_m2_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief per m2 in eurocent is *a number* |  |
+| rr:verordening_precariobelasting#heffingsmaatstaf_m2 | derived | encoded | derived value -> a rule, the formula's names as conditions | the heffingsmaatstaf m2 is *a number* |  |
+| rr:verordening_precariobelasting#belasting_per_jaar_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the belasting per jaar in eurocent is *a number* |  |
 
 ## Source tests
 

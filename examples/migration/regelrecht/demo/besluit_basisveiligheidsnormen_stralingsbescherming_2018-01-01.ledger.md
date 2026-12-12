@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -24,22 +24,22 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_buiten_locatie | input | encoded | input -> a fact the scenario states | rs_dosis_buiten_locatie |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_huid | input | encoded | input -> a fact the scenario states | rs_verwachte_dosis_huid |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_jaar | input | encoded | input -> a fact the scenario states | rs_verwachte_dosis_jaar |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_limiet_bevolking_algemeen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_dosis_limiet_bevolking_algemeen |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_limiet_bevolking_buiten_locatie | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_dosis_limiet_bevolking_buiten_locatie |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_limiet_huid | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_dosis_limiet_huid |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#besluit_basisveiligheidsnormen_stralingsbescherming_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_besluit_basisveiligheidsnormen_stralingsbescherming_voldoet_aan_voorwaarden |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_bevolking | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verwachte_dosis_bevolking |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten | derived | residue | residue block r1 with the rule's YAML | rs_overschreden_limieten |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden | derived | residue | residue block r2 with the rule's YAML | rs_dosislimiet_overschreden |  |
-| rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling | derived | approximated | derived judgment -> a rule concluding a sentence | rs_vergunning_toegestaan_straling | it reads residue (dosislimiet_overschreden), which the translation does not write |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_buiten_locatie | input | encoded | input -> a fact the scenario states | the dosis buiten locatie is *a number* |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_huid | input | encoded | input -> a fact the scenario states | the verwachte dosis huid is *a number* |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_jaar | input | encoded | input -> a fact the scenario states | the verwachte dosis jaar is *a number* |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_limiet_bevolking_algemeen | derived | encoded | derived value -> a rule, the formula's names as conditions | the dosis limiet bevolking algemeen is *a number* |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_limiet_bevolking_buiten_locatie | derived | encoded | derived value -> a rule, the formula's names as conditions | the dosis limiet bevolking buiten locatie is *a number* |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosis_limiet_huid | derived | encoded | derived value -> a rule, the formula's names as conditions | the dosis limiet huid is *a number* |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#besluit_basisveiligheidsnormen_stralingsbescherming_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule besluit basisveiligheidsnormen stralingsbescherming voldoet aan voorwaarden holds |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#verwachte_dosis_bevolking | derived | encoded | derived value -> a rule, the formula's names as conditions | the verwachte dosis bevolking is *a number* |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten | derived | residue | residue block r1 with the rule's YAML | the overschreden limieten is *a number* |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden | derived | residue | residue block r2 with the rule's YAML | the rule dosislimiet overschreden holds |  |
+| rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling | derived | approximated | derived judgment -> a rule concluding a sentence | the rule vergunning toegestaan straling holds | it reads residue (dosislimiet_overschreden), which the translation does not write |
 
 ## Residue
 
-- **rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten** (derived) — residue block r1 with the rule's YAML; in the program: rs_overschreden_limieten. 
-- **rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden** (derived) — residue block r2 with the rule's YAML; in the program: rs_dosislimiet_overschreden. 
+- **rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten** (derived) — residue block r1 with the rule's YAML; in the program: the overschreden limieten is *a number*. 
+- **rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden** (derived) — residue block r2 with the rule's YAML; in the program: the rule dosislimiet overschreden holds. 
 
 ## Source tests
 

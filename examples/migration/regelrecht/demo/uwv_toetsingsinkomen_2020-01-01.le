@@ -26,7 +26,10 @@ the text of "uwv_toetsingsinkomen, article 54" is at "https://wetten.overheid.nl
 
 rule uwv_toetsingsinkomen_toetsingsinkomen with provenance "uwv_toetsingsinkomen, article 54":
 the uwv toetsingsinkomen toetsingsinkomen is a number if
+    the inkomensgegevens toetsingsinkomen is the number.
+
+% Every rule of the twin applies from 2020-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2020-01-01 <= D
-    and the inkomensgegevens toetsingsinkomen is the number.
+    and D < 2020-01-01.
 

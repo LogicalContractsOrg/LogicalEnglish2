@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_forensische_zorg.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,9 +22,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wet_forensische_zorg#juridische_titel | input | encoded | input -> a fact the scenario states | rs_juridische_titel |  |
-| rr:wet_forensische_zorg#zorgtype | input | encoded | input -> a fact the scenario states | rs_zorgtype |  |
-| rr:wet_forensische_zorg#is_forensisch | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_forensisch |  |
+| rr:wet_forensische_zorg#juridische_titel | input | encoded | input -> a fact the scenario states | the juridische titel is *a text* |  |
+| rr:wet_forensische_zorg#zorgtype | input | encoded | input -> a fact the scenario states | the zorgtype is *a text* |  |
+| rr:wet_forensische_zorg#is_forensisch | derived | encoded | derived judgment -> a rule concluding a sentence | the case is forensisch |  |
 
 
 ## Coverage of the law's feature files

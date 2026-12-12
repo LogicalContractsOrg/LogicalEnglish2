@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/besluit_kerninstallaties.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,18 +22,18 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:besluit_kerninstallaties#aantal_deskundigen | input | encoded | input -> a fact the scenario states | rs_aantal_deskundigen |  |
-| rr:besluit_kerninstallaties#financiele_zekerheid_bedrag | input | encoded | input -> a fact the scenario states | rs_financiele_zekerheid_bedrag |  |
-| rr:besluit_kerninstallaties#heeft_beveiligingsplan | input | encoded | input -> a fact the scenario states | rs_heeft_beveiligingsplan |  |
-| rr:besluit_kerninstallaties#heeft_noodplan | input | encoded | input -> a fact the scenario states | rs_heeft_noodplan |  |
-| rr:besluit_kerninstallaties#minimaal_financiele_zekerheid | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimaal_financiele_zekerheid |  |
-| rr:besluit_kerninstallaties#minimum_aantal_deskundigen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimum_aantal_deskundigen |  |
-| rr:besluit_kerninstallaties#besluit_kerninstallaties_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_besluit_kerninstallaties_voldoet_aan_voorwaarden |  |
-| rr:besluit_kerninstallaties#financiele_zekerheid_gesteld | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_financiele_zekerheid_gesteld |  |
-| rr:besluit_kerninstallaties#beveiligingsplan_voldoet | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_beveiligingsplan_voldoet |  |
-| rr:besluit_kerninstallaties#noodplan_voldoet | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_noodplan_voldoet |  |
-| rr:besluit_kerninstallaties#deskundigheid_voldoende | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_deskundigheid_voldoende |  |
-| rr:besluit_kerninstallaties#administratieve_eisen_voldaan | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_administratieve_eisen_voldaan |  |
+| rr:besluit_kerninstallaties#aantal_deskundigen | input | encoded | input -> a fact the scenario states | the aantal deskundigen is *a number* |  |
+| rr:besluit_kerninstallaties#financiele_zekerheid_bedrag | input | encoded | input -> a fact the scenario states | the financiele zekerheid bedrag is *a number* |  |
+| rr:besluit_kerninstallaties#heeft_beveiligingsplan | input | encoded | input -> a fact the scenario states | the rule heeft beveiligingsplan holds |  |
+| rr:besluit_kerninstallaties#heeft_noodplan | input | encoded | input -> a fact the scenario states | the rule heeft noodplan holds |  |
+| rr:besluit_kerninstallaties#minimaal_financiele_zekerheid | derived | encoded | derived value -> a rule, the formula's names as conditions | the minimaal financiele zekerheid is *a number* |  |
+| rr:besluit_kerninstallaties#minimum_aantal_deskundigen | derived | encoded | derived value -> a rule, the formula's names as conditions | the minimum aantal deskundigen is *a number* |  |
+| rr:besluit_kerninstallaties#besluit_kerninstallaties_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule besluit kerninstallaties voldoet aan voorwaarden holds |  |
+| rr:besluit_kerninstallaties#financiele_zekerheid_gesteld | derived | encoded | derived judgment -> a rule concluding a sentence | the rule financiele zekerheid gesteld holds |  |
+| rr:besluit_kerninstallaties#beveiligingsplan_voldoet | derived | encoded | derived judgment -> a rule concluding a sentence | the rule beveiligingsplan voldoet holds |  |
+| rr:besluit_kerninstallaties#noodplan_voldoet | derived | encoded | derived judgment -> a rule concluding a sentence | the rule noodplan voldoet holds |  |
+| rr:besluit_kerninstallaties#deskundigheid_voldoende | derived | encoded | derived judgment -> a rule concluding a sentence | the rule deskundigheid voldoende holds |  |
+| rr:besluit_kerninstallaties#administratieve_eisen_voldaan | derived | encoded | derived judgment -> a rule concluding a sentence | the rule administratieve eisen voldaan holds |  |
 
 ## Source tests
 

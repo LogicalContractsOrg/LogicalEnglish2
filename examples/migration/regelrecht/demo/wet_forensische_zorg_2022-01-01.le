@@ -27,10 +27,13 @@ the text of "Wet forensische zorg, article 2.1" is at "https://wetten.overheid.n
 
 rule is_forensisch with provenance "Wet forensische zorg, article 2.1":
 the case is forensisch if
-    the calculation date is a date D
-    and 2022-01-01 <= D
-    and the zorgtype is a text
+    the zorgtype is a text
     and the text is in ["GGZ", "VERSLAVINGSZORG", "VG_ZORG"]
     and the juridische titel is a second text
     and the second text is in ["VOORWAARDELIJKE_VEROORDELING", "TBS", "PIJ_MAATREGEL", "ISD_MAATREGEL", "VOORWAARDELIJKE_INVRIJHEIDSTELLING", "OVERPLAATSING", "ZORGMACHTIGING", "VOORLOPIGE_HECHTENIS"].
+
+% Every rule of the twin applies from 2022-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2022-01-01.
 

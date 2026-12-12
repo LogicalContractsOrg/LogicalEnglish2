@@ -27,37 +27,34 @@ the text of "Penitentiaire beginselenwet, article 2" is at "https://wetten.overh
 
 rule is_gedetineerd_1 with provenance "Penitentiaire beginselenwet, article 2":
 the case is gedetineerd if
-    the calculation date is a date D
-    and 2022-01-01 <= D
-    and the inrichting type is a text
+    the inrichting type is a text
     and the text is equal to "PENITENTIAIRE_INRICHTING"
     and the status is a second text
     and the second text is equal to "INGESLOTEN".
 
 rule is_gedetineerd_2 with provenance "Penitentiaire beginselenwet, article 2":
 the case is gedetineerd if
-    the calculation date is a date D
-    and 2022-01-01 <= D
-    and the inrichting type is a text
+    the inrichting type is a text
     and the text is equal to "PENITENTIAIRE_INRICHTING"
     and the status is a second text
     and the second text is equal to "TIJDELIJK_AFWEZIG".
 
 rule is_gedetineerd_3 with provenance "Penitentiaire beginselenwet, article 2":
 the case is gedetineerd if
-    the calculation date is a date D
-    and 2022-01-01 <= D
-    and the inrichting type is a text
+    the inrichting type is a text
     and the text is equal to "HUIS_VAN_BEWARING"
     and the status is a second text
     and the second text is equal to "INGESLOTEN".
 
 rule is_gedetineerd_4 with provenance "Penitentiaire beginselenwet, article 2":
 the case is gedetineerd if
-    the calculation date is a date D
-    and 2022-01-01 <= D
-    and the inrichting type is a text
+    the inrichting type is a text
     and the text is equal to "HUIS_VAN_BEWARING"
     and the status is a second text
     and the second text is equal to "TIJDELIJK_AFWEZIG".
+
+% Every rule of the twin applies from 2022-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2022-01-01.
 

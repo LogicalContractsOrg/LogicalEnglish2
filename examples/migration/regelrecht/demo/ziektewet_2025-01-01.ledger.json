@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:ziektewet#zw_uitkering_heeft_ziektewet_uitkering",
-      "in_program":"rs_zw_uitkering_heeft_ziektewet_uitkering",
+      "in_program":"the zw uitkering heeft ziektewet uitkering is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,9 +11,9 @@
     },
     {
       "element":"rr:ziektewet#heeft_ziektewet_uitkering",
-      "in_program":"rs_heeft_ziektewet_uitkering",
+      "in_program":"the rule heeft ziektewet uitkering holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     }
@@ -21,12 +21,13 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/rr/ziektewet.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_ziektewet",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":0
 }

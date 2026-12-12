@@ -40,17 +40,13 @@ the text of "handelsregisterwet" is at "sources/rr/handelsregisterwet.yaml".
 
 rule is_actieve_ondernemer_1 with provenance "Handelsregisterwet 2007, article 7":
 the case is actieve ondernemer if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and a number M is the count of each N such that
+    a number M is the count of each N such that
         an inschrijvingen_item N is in inschrijvingen 3
     and M > 0.
 
 rule is_actieve_ondernemer_2 with provenance "Handelsregisterwet 2007, article 7":
 the case is actieve ondernemer if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and a number N is the count of each P such that
+    a number N is the count of each P such that
         a posities_item P is in posities 4
     and N > 0.
 
@@ -101,4 +97,9 @@ a posities_item is in posities 4 if
     and the text is in ["EIGENAAR", "VENNOOT", "MAAT", "BEHEREND_VENNOOT"]
     and the posities status of the posities_item is a second text
     and the second text is equal to "TIJDELIJK_GESTAAKT".
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 

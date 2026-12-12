@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/afstemmingsverordening_participatiewet_diemen.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -24,25 +24,25 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:afstemmingsverordening_participatiewet_diemen#heeft_als_alleenstaande_ouder_geen_deeltijdarbeid_getracht | input | encoded | input -> a fact the scenario states | rs_heeft_als_alleenstaande_ouder_geen_deeltijdarbeid_getracht |  |
-| rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_meegewerkt_onderzoek_jongeren | input | encoded | input -> a fact the scenario states | rs_heeft_niet_meegewerkt_onderzoek_jongeren |  |
-| rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_meegewerkt_plan_van_aanpak | input | encoded | input -> a fact the scenario states | rs_heeft_niet_meegewerkt_plan_van_aanpak |  |
-| rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_naar_vermogen_arbeid_getracht_te_verkrijgen | input | encoded | input -> a fact the scenario states | rs_heeft_niet_naar_vermogen_arbeid_getracht_te_verkrijgen |  |
-| rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_tijdig_geregistreerd_uwv | input | encoded | input -> a fact the scenario states | rs_heeft_niet_tijdig_geregistreerd_uwv |  |
-| rr:afstemmingsverordening_participatiewet_diemen#heeft_pensioengerechtigde_leeftijd_bereikt | input | encoded | input -> a fact the scenario states | rs_heeft_pensioengerechtigde_leeftijd_bereikt |  |
-| rr:afstemmingsverordening_participatiewet_diemen#heeft_tegenprestatie_niet_verricht | input | encoded | input -> a fact the scenario states | rs_heeft_tegenprestatie_niet_verricht |  |
-| rr:afstemmingsverordening_participatiewet_diemen#is_alleenstaande | input | encoded | input -> a fact the scenario states | rs_is_alleenstaande |  |
-| rr:afstemmingsverordening_participatiewet_diemen#is_gehuwd | input | encoded | input -> a fact the scenario states | rs_is_gehuwd |  |
-| rr:afstemmingsverordening_participatiewet_diemen#is_in_medebewoners | input | encoded | input -> a fact the scenario states | rs_is_in_medebewoners |  |
-| rr:afstemmingsverordening_participatiewet_diemen#leeftijd | input | encoded | input -> a fact the scenario states | rs_leeftijd |  |
-| rr:afstemmingsverordening_participatiewet_diemen#leeftijd_echtgenoot | input | encoded | input -> a fact the scenario states | rs_leeftijd_echtgenoot |  |
-| rr:afstemmingsverordening_participatiewet_diemen#verlaging_percentage_lid_5 | input | encoded | input -> a fact the scenario states | rs_verlaging_percentage_lid_5 |  |
-| rr:afstemmingsverordening_participatiewet_diemen#afstemmingsverordening_participatiewet_diemen_duur_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_afstemmingsverordening_participatiewet_diemen_duur_maanden |  |
-| rr:afstemmingsverordening_participatiewet_diemen#percentage_categorie_1 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_percentage_categorie_1 |  |
-| rr:afstemmingsverordening_participatiewet_diemen#percentage_categorie_2 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_percentage_categorie_2 |  |
-| rr:afstemmingsverordening_participatiewet_diemen#gedragscategorie | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_gedragscategorie |  |
-| rr:afstemmingsverordening_participatiewet_diemen#afstemmingsverordening_participatiewet_diemen_verlaging_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_afstemmingsverordening_participatiewet_diemen_verlaging_percentage |  |
-| rr:afstemmingsverordening_participatiewet_diemen#afstemmingsverordening_participatiewet_diemen_duur_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_afstemmingsverordening_participatiewet_diemen_duur_maanden |  |
+| rr:afstemmingsverordening_participatiewet_diemen#heeft_als_alleenstaande_ouder_geen_deeltijdarbeid_getracht | input | encoded | input -> a fact the scenario states | the rule heeft als alleenstaande ouder geen deeltijdarbeid getracht holds |  |
+| rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_meegewerkt_onderzoek_jongeren | input | encoded | input -> a fact the scenario states | the rule heeft niet meegewerkt onderzoek jongeren holds |  |
+| rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_meegewerkt_plan_van_aanpak | input | encoded | input -> a fact the scenario states | the rule heeft niet meegewerkt plan van aanpak holds |  |
+| rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_naar_vermogen_arbeid_getracht_te_verkrijgen | input | encoded | input -> a fact the scenario states | the rule heeft niet naar vermogen arbeid getracht te verkrijgen holds |  |
+| rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_tijdig_geregistreerd_uwv | input | encoded | input -> a fact the scenario states | the rule heeft niet tijdig geregistreerd uwv holds |  |
+| rr:afstemmingsverordening_participatiewet_diemen#heeft_pensioengerechtigde_leeftijd_bereikt | input | encoded | input -> a fact the scenario states | the heeft pensioengerechtigde leeftijd bereikt is *a text* |  |
+| rr:afstemmingsverordening_participatiewet_diemen#heeft_tegenprestatie_niet_verricht | input | encoded | input -> a fact the scenario states | the rule heeft tegenprestatie niet verricht holds |  |
+| rr:afstemmingsverordening_participatiewet_diemen#is_alleenstaande | input | encoded | input -> a fact the scenario states | the case is alleenstaande |  |
+| rr:afstemmingsverordening_participatiewet_diemen#is_gehuwd | input | encoded | input -> a fact the scenario states | the case is gehuwd |  |
+| rr:afstemmingsverordening_participatiewet_diemen#is_in_medebewoners | input | encoded | input -> a fact the scenario states | *a medebewoners_item* is in medebewoners |  |
+| rr:afstemmingsverordening_participatiewet_diemen#leeftijd | input | encoded | input -> a fact the scenario states | the leeftijd is *a number* |  |
+| rr:afstemmingsverordening_participatiewet_diemen#leeftijd_echtgenoot | input | encoded | input -> a fact the scenario states | the leeftijd echtgenoot is *a number* |  |
+| rr:afstemmingsverordening_participatiewet_diemen#verlaging_percentage_lid_5 | input | encoded | input -> a fact the scenario states | the verlaging percentage lid 5 is *a number* |  |
+| rr:afstemmingsverordening_participatiewet_diemen#afstemmingsverordening_participatiewet_diemen_duur_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions | the afstemmingsverordening participatiewet diemen duur maanden is *a number* |  |
+| rr:afstemmingsverordening_participatiewet_diemen#percentage_categorie_1 | derived | encoded | derived value -> a rule, the formula's names as conditions | the percentage categorie 1 is *a number* |  |
+| rr:afstemmingsverordening_participatiewet_diemen#percentage_categorie_2 | derived | encoded | derived value -> a rule, the formula's names as conditions | the percentage categorie 2 is *a number* |  |
+| rr:afstemmingsverordening_participatiewet_diemen#gedragscategorie | derived | encoded | derived value -> a rule, the formula's names as conditions | the gedragscategorie is *a number* |  |
+| rr:afstemmingsverordening_participatiewet_diemen#afstemmingsverordening_participatiewet_diemen_verlaging_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions | the afstemmingsverordening participatiewet diemen verlaging percentage is *a number* |  |
+| rr:afstemmingsverordening_participatiewet_diemen#afstemmingsverordening_participatiewet_diemen_duur_maanden | derived | encoded | derived value -> a rule, the formula's names as conditions | the afstemmingsverordening participatiewet diemen duur maanden is *a number* |  |
 
 ## Source tests
 

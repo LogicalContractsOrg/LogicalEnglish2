@@ -49,21 +49,15 @@ the text of "Verordening precariobelasting Rotterdam 2024, article 5" is at "htt
 
 rule precario_tarief_per_m2 with provenance "verordening_precariobelasting, article 2":
 the precario tarief per m2 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 3610.
+    N = 3610.
 
 rule vrijstellingsdrempel_m2 with provenance "verordening_precariobelasting, article 2":
 the vrijstellingsdrempel m2 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 50.
+    N = 50.
 
 rule verordening_precariobelasting_voldoet_aan_voorwaarden with provenance "verordening_precariobelasting, article 2":
 the rule verordening precariobelasting voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the heeft terras is a text
+    the heeft terras is a text
     and the text is equal to "yes"
     and the is openbare weg is a second text
     and the second text is equal to "yes"
@@ -71,32 +65,29 @@ the rule verordening precariobelasting voldoet aan voorwaarden holds if
 
 rule is_belastingplichtig with provenance "Verordening precariobelasting Rotterdam 2024, article 2":
 the case is belastingplichtig if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule verordening precariobelasting voldoet aan voorwaarden holds.
+    the rule verordening precariobelasting voldoet aan voorwaarden holds.
 
 rule tarief_per_m2_in_eurocent with provenance "Verordening precario- en reclamebelasting Rotterdam 2024, article 5":
 the tarief per m2 in eurocent is a number if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the precario tarief per m2 is the number.
+    the precario tarief per m2 is the number.
 
 rule heffingsmaatstaf_m2 with provenance "Verordening precariobelasting Rotterdam 2024, article 5":
 the heffingsmaatstaf m2 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the vergunde oppervlakte is a number M
+    the vergunde oppervlakte is a number M
     and the vrijstellingsdrempel m2 is a number K
     and a number P = M - K
     and the maximum of P and 0 is N.
 
 rule belasting_per_jaar_in_eurocent with provenance "Verordening precariobelasting Rotterdam 2024, article 5":
 the belasting per jaar in eurocent is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the heffingsmaatstaf m2 is a number M
+    the heffingsmaatstaf m2 is a number M
     and the precario tarief per m2 is a number K
     and N = M * K.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ is, as stated in "sources/rr/verordening_precariobelasting.test.yaml" at case 1:
     the calculation date is 2024-06-01.

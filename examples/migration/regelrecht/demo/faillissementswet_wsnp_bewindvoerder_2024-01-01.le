@@ -201,6 +201,11 @@ the text of "Faillissementswet, article 289" is at "https://wetten.overheid.nl/B
 %   | 
 % RESIDUE r10 END
 
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
+
 scenario WSNP_bewindvoerder_heeft_actieve_schuldsanering is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 1:
     the calculation date is 2025-03-01.
     wsnp_registraties_item_1 is a wsnp_registraties_item.

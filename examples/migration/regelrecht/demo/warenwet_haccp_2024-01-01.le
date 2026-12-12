@@ -41,135 +41,126 @@ the text of "Warenwet, article 2" is at "https://wetten.overheid.nl/BWBR0001969/
 
 rule warenwet_haccp_toezichthouder with provenance "warenwet/haccp, article 2":
 the warenwet haccp toezichthouder is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the text is equal to "NVWA".
+    the text is equal to "NVWA".
 
 rule warenwet_haccp_voldoet_aan_voorwaarden with provenance "warenwet/haccp, article 2":
 the rule warenwet haccp voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the sbi code is a text T
-        and T = 1011
-        or the sbi code is a text N
-            and N = 1012
-        or the sbi code is a text M
-            and M = 1013
-        or the sbi code is a text K
-            and K = 1020
-        or the sbi code is a text P
-            and P = 1031
-        or the sbi code is a text Q
-            and Q = 1032
-        or the sbi code is a text R
-            and R = 1039
-        or the sbi code is a text S
-            and S = 1041
-        or the sbi code is a text U
-            and U = 1042
-        or the sbi code is a text V
-            and V = 1051
-        or the sbi code is a text W
-            and W = 1052
-        or the sbi code is a text X
-            and X = 1061
-        or the sbi code is a text Y
-            and Y = 1062
-        or the sbi code is a text Z
-            and Z = 1071
-        or the sbi code is a text B
-            and B = 1072
-        or the sbi code is a text C
-            and C = 1073
-        or the sbi code is a text E
-            and E = 1081
-        or the sbi code is a text F
-            and F = 1082
-        or the sbi code is a text G
-            and G = 1083
-        or the sbi code is a text H
-            and H = 1084
-        or the sbi code is a text J
-            and J = 1085
-        or the sbi code is a text L
-            and L = 1086
-        or the sbi code is a text NN
-            and NN = 1089
-        or the sbi code is a text NM
-            and NM = 1101
-        or the sbi code is a text NK
-            and NK = 1102
-        or the sbi code is a text NP
-            and NP = 1103
-        or the sbi code is a text NQ
-            and NQ = 1104
-        or the sbi code is a text NR
-            and NR = 1105
-        or the sbi code is a text NS
-            and NS = 1106
-        or the sbi code is a text NT
-            and NT = 1107
-        or the sbi code is a text NU
-            and NU = 4711
-        or the sbi code is a text NV
-            and NV = 4721
-        or the sbi code is a text NW
-            and NW = 4722
-        or the sbi code is a text NX
-            and NX = 4723
-        or the sbi code is a text NY
-            and NY = 4724
-        or the sbi code is a text NZ
-            and NZ = 4725
-        or the sbi code is a text NB
-            and NB = 4726
-        or the sbi code is a text NC
-            and NC = 4729
-        or the sbi code is a text ND
-            and ND = 5610
-        or the sbi code is a text NE
-            and NE = 56101
-        or the sbi code is a text NF
-            and NF = 56102
-        or the sbi code is a text NG
-            and NG = 5621
-        or the sbi code is a text NH
-            and NH = 5629
-        or the sbi code is a text NJ
-            and NJ = 5630
-        or the rule bereidt of serveert voedsel holds.
+    the sbi code is a text T
+    and T = 1011
+    or the sbi code is a text N
+        and N = 1012
+    or the sbi code is a text M
+        and M = 1013
+    or the sbi code is a text K
+        and K = 1020
+    or the sbi code is a text P
+        and P = 1031
+    or the sbi code is a text Q
+        and Q = 1032
+    or the sbi code is a text R
+        and R = 1039
+    or the sbi code is a text S
+        and S = 1041
+    or the sbi code is a text U
+        and U = 1042
+    or the sbi code is a text V
+        and V = 1051
+    or the sbi code is a text W
+        and W = 1052
+    or the sbi code is a text X
+        and X = 1061
+    or the sbi code is a text Y
+        and Y = 1062
+    or the sbi code is a text Z
+        and Z = 1071
+    or the sbi code is a text B
+        and B = 1072
+    or the sbi code is a text C
+        and C = 1073
+    or the sbi code is a text D
+        and D = 1081
+    or the sbi code is a text E
+        and E = 1082
+    or the sbi code is a text F
+        and F = 1083
+    or the sbi code is a text G
+        and G = 1084
+    or the sbi code is a text H
+        and H = 1085
+    or the sbi code is a text J
+        and J = 1086
+    or the sbi code is a text L
+        and L = 1089
+    or the sbi code is a text NN
+        and NN = 1101
+    or the sbi code is a text NM
+        and NM = 1102
+    or the sbi code is a text NK
+        and NK = 1103
+    or the sbi code is a text NP
+        and NP = 1104
+    or the sbi code is a text NQ
+        and NQ = 1105
+    or the sbi code is a text NR
+        and NR = 1106
+    or the sbi code is a text NS
+        and NS = 1107
+    or the sbi code is a text NT
+        and NT = 4711
+    or the sbi code is a text NU
+        and NU = 4721
+    or the sbi code is a text NV
+        and NV = 4722
+    or the sbi code is a text NW
+        and NW = 4723
+    or the sbi code is a text NX
+        and NX = 4724
+    or the sbi code is a text NY
+        and NY = 4725
+    or the sbi code is a text NZ
+        and NZ = 4726
+    or the sbi code is a text NB
+        and NB = 4729
+    or the sbi code is a text NC
+        and NC = 5610
+    or the sbi code is a text ND
+        and ND = 56101
+    or the sbi code is a text NE
+        and NE = 56102
+    or the sbi code is a text NF
+        and NF = 5621
+    or the sbi code is a text NG
+        and NG = 5629
+    or the sbi code is a text NH
+        and NH = 5630
+    or the rule bereidt of serveert voedsel holds.
 
 rule is_levensmiddelenbedrijf with provenance "Warenwetbesluit hygiëne van levensmiddelen, article 2":
-the case is levensmiddelenbedrijf if
-    the calculation date is a date D
-    and 2024-01-01 <= D.
+the case is levensmiddelenbedrijf.
 
 rule heeft_haccp_verplichting with provenance "Warenwetbesluit hygiëne van levensmiddelen, article 2":
-the rule heeft haccp verplichting holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D.
+the rule heeft haccp verplichting holds.
 
 rule warenwet_haccp_is_geregistreerd with provenance "Warenwetbesluit hygiëne van levensmiddelen, article 2":
 the rule warenwet haccp is geregistreerd holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the is geregistreerd nvwa is a text
+    the is geregistreerd nvwa is a text
     and the text is equal to "yes".
 
 rule voldoet_aan_verplichting with provenance "Warenwetbesluit hygiëne van levensmiddelen, article 3":
 the rule voldoet aan verplichting holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the is geregistreerd nvwa is a text
+    the is geregistreerd nvwa is a text
     and the text is equal to "yes"
     and the heeft haccp systeem is a second text
     and the second text is equal to "yes".
 
 rule warenwet_haccp_toezichthouder with provenance "Warenwet, article 2":
 the warenwet haccp toezichthouder is a text if
+    the warenwet haccp toezichthouder is the text.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the warenwet haccp toezichthouder is the text.
+    and D < 2024-01-01.
 
 scenario Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 1:
     the calculation date is 2024-06-01.

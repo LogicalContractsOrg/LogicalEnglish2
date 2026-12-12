@@ -90,75 +90,60 @@ the text of "zorgverzekeringswet/bijdrage, what it passes to a law it reads" is 
 
 rule zorgverzekeringswet_bijdrage_maximum_bijdrage_inkomen with provenance "zorgverzekeringswet/bijdrage, article 41":
 the zorgverzekeringswet bijdrage maximum bijdrage inkomen is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and N = 7541200.
+    N = 7541200.
 
 rule percentage_hoog with provenance "zorgverzekeringswet/bijdrage, article 41":
 the percentage hoog is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and N = 0.065.
+    N = 0.065.
 
 rule percentage_laag with provenance "zorgverzekeringswet/bijdrage, article 41":
 the percentage laag is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and N = 0.0525.
+    N = 0.0525.
 
 rule zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden with provenance "Zorgverzekeringswet, article 41":
-the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2026-01-01 <= D.
+the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds.
 
 rule is_aow_gerechtigd with provenance "Zorgverzekeringswet, article 43":
 the case is aow gerechtigd if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the wet brp leeftijd is a number N
+    the wet brp leeftijd is a number N
     and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number M
     and N >= M.
 
 rule bijdrage_type with provenance "Zorgverzekeringswet, article 43":
 the bijdrage type is a text if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the case is aow gerechtigd
-        and the text is equal to "LAAG"
-        otherwise the text is equal to "HOOG".
+    the case is aow gerechtigd
+    and the text is equal to "LAAG"
+    otherwise the text is equal to "HOOG".
 
 rule zorgverzekeringswet_bijdrage_bijdrage_inkomen_in_eurocent with provenance "Zorgverzekeringswet, article 43":
 the zorgverzekeringswet bijdrage bijdrage inkomen in eurocent is a number if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the wet inkomstenbelasting box1 inkomen in eurocent is the number.
+    the wet inkomstenbelasting box1 inkomen in eurocent is the number.
 
 rule bijdrage_inkomen_begrensd_in_eurocent with provenance "Zorgverzekeringswet, article 43":
 the bijdrage inkomen begrensd in eurocent is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the zorgverzekeringswet bijdrage bijdrage inkomen in eurocent is a number M
+    the zorgverzekeringswet bijdrage bijdrage inkomen in eurocent is a number M
     and the zorgverzekeringswet bijdrage maximum bijdrage inkomen is a number K
     and the minimum of M and K is N.
 
 rule verschuldigde_bijdrage_in_eurocent with provenance "Zorgverzekeringswet, article 41":
 the verschuldigde bijdrage in eurocent is a number N if
-    the calculation date is a date D
-    and 2026-01-01 <= D
-    and the bijdrage type is a text
-        and the text is equal to "HOOG"
-        and the bijdrage inkomen begrensd in eurocent is a number M
-        and the percentage hoog is a number K
-        and N = M * K
-        otherwise the bijdrage inkomen begrensd in eurocent is a number P
-        and the percentage laag is a number Q
-        and N = P * Q.
+    the bijdrage type is a text
+    and the text is equal to "HOOG"
+    and the bijdrage inkomen begrensd in eurocent is a number M
+    and the percentage hoog is a number K
+    and N = M * K
+    otherwise the bijdrage inkomen begrensd in eurocent is a number P
+    and the percentage laag is a number Q
+    and N = P * Q.
 
 rule referentiedatum with provenance "zorgverzekeringswet/bijdrage, what it passes to a law it reads":
 the referentiedatum is a date if
+    the calculation date is the date.
+
+% Every rule of the twin applies from 2026-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2026-01-01 <= D
-    and the calculation date is the date.
+    and D < 2026-01-01.
 
 scenario Persoon_zonder_inkomen_is_toch_bijdrageplichtig__art__41_onvoorwaardelijk_ is, as stated in "sources/rr/zorgverzekeringswet/bijdrage.test.yaml" at case 1:
     the calculation date is 2026-07-01.

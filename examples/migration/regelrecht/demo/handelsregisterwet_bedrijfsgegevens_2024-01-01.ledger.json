@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_aantal_werknemers",
-      "in_program":"rs_organisatie_gegevens_aantal_werknemers",
+      "in_program":"the organisatie gegevens aantal werknemers is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_datum_aanvang",
-      "in_program":"rs_organisatie_gegevens_datum_aanvang",
+      "in_program":"the organisatie gegevens datum aanvang is *a date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_rechtsvorm",
-      "in_program":"rs_organisatie_gegevens_rechtsvorm",
+      "in_program":"the organisatie gegevens rechtsvorm is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_status",
-      "in_program":"rs_organisatie_gegevens_status",
+      "in_program":"the organisatie gegevens status is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_vestigingsadres",
-      "in_program":"rs_organisatie_gegevens_vestigingsadres",
+      "in_program":"the organisatie gegevens vestigingsadres is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -43,41 +43,41 @@
     },
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#handelsregisterwet_bedrijfsgegevens_aantal_werknemers",
-      "in_program":"rs_handelsregisterwet_bedrijfsgegevens_aantal_werknemers",
+      "in_program":"the handelsregisterwet bedrijfsgegevens aantal werknemers is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#handelsregisterwet_bedrijfsgegevens_status",
-      "in_program":"rs_handelsregisterwet_bedrijfsgegevens_status",
+      "in_program":"the handelsregisterwet bedrijfsgegevens status is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#rechtsvorm",
-      "in_program":"rs_rechtsvorm",
+      "in_program":"the rechtsvorm is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#datum_aanvang",
-      "in_program":"rs_datum_aanvang",
+      "in_program":"the datum aanvang is *a date*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:handelsregisterwet/bedrijfsgegevens#vestigingsadres",
-      "in_program":"rs_vestigingsadres",
+      "in_program":"the vestigingsadres is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -85,12 +85,13 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/rr/handelsregisterwet/bedrijfsgegevens.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_handelsregisterwet_bedrijfsgegevens",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":0
 }

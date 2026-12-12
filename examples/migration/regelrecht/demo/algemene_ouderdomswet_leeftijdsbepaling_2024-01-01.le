@@ -50,198 +50,161 @@ the text of "algemene_ouderdomswet/leeftijdsbepaling, article 7a" is at "https:/
 
 rule basis_pensioenleeftijd with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the basis pensioenleeftijd is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 65.
+    N = 65.
 
 rule levensverwachting_constante with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the levensverwachting constante is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 20.64.
+    N = 20.64.
 
 rule pensioenleeftijd_constante with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the pensioenleeftijd constante is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 67.
+    N = 67.
 
 rule pensioenleeftijd_voorafgaand_jaar with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the pensioenleeftijd voorafgaand jaar is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 67.
+    N = 67.
 
 rule verhoging_2013 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2013 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 1.
+    N = 1.
 
 rule verhoging_2014 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2014 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 2.
+    N = 2.
 
 rule verhoging_2015 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2015 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 3.
+    N = 3.
 
 rule verhoging_2016 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2016 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 6.
+    N = 6.
 
 rule verhoging_2017 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2017 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 9.
+    N = 9.
 
 rule verhoging_2018 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2018 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 12.
+    N = 12.
 
 rule verhoging_2019 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2019 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 16.
+    N = 16.
 
 rule verhoging_2020 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2020 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 16.
+    N = 16.
 
 rule verhoging_2021 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2021 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 18.
+    N = 18.
 
 rule verhoging_2022 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2022 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 21.
+    N = 21.
 
 rule verhoging_2023 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2023 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 24.
+    N = 24.
 
 rule verhoging_2024 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2024 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 24.
+    N = 24.
 
 rule verhoging_2025 with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging 2025 is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 24.
+    N = 24.
 
 rule verhoging_bij_overschrijding with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhoging bij overschrijding is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 3.
+    N = 3.
 
 rule verhogingsdrempel with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhogingsdrempel is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 0.25.
+    N = 0.25.
 
 rule verhouding_levensverwachting with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the verhouding levensverwachting is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 0.6666666666666666.
+    N = 0.6666666666666666.
 
 rule algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the basis pensioenleeftijd is a number M
-    and the geboortedatum is a date K
-        and K < 1948-01-01
+    the basis pensioenleeftijd is a number M
+    and the geboortedatum is a date D
+        and D < 1948-01-01
         and a thing T = 0
-        otherwise the geboortedatum is a date P
-        and P < 1949-01-01
-        and the verhoging 2013 is a number Q
-        and a thing T = Q / 12
-        otherwise the geboortedatum is a date R
-        and R < 1950-01-01
-        and the verhoging 2014 is a number S
-        and a thing T = S / 12
-        otherwise the geboortedatum is a date U
-        and U < 1951-01-01
-        and the verhoging 2015 is a number V
-        and a thing T = V / 12
-        otherwise the geboortedatum is a date W
-        and W < 1952-01-01
-        and the verhoging 2016 is a number X
-        and a thing T = X / 12
-        otherwise the geboortedatum is a date Y
-        and Y < 1953-01-01
-        and the verhoging 2017 is a number Z
-        and a thing T = Z / 12
-        otherwise the geboortedatum is a date B
-        and B < 1954-01-01
-        and the verhoging 2018 is a number C
-        and a thing T = C / 12
-        otherwise the geboortedatum is a date E
-        and E < 1955-01-01
-        and the verhoging 2019 is a number F
-        and a thing T = F / 12
-        otherwise the geboortedatum is a date G
-        and G < 1956-01-01
-        and the verhoging 2020 is a number H
-        and a thing T = H / 12
-        otherwise the geboortedatum is a date J
-        and J < 1957-01-01
-        and the verhoging 2021 is a number L
-        and a thing T = L / 12
-        otherwise the geboortedatum is a date NN
-        and NN < 1958-01-01
-        and the verhoging 2022 is a number NM
-        and a thing T = NM / 12
-        otherwise the geboortedatum is a date NK
-        and NK < 1959-01-01
-        and the verhoging 2023 is a number NP
-        and a thing T = NP / 12
-        otherwise the geboortedatum is a date NQ
-        and NQ < 1960-01-01
-        and the verhoging 2024 is a number NR
-        and a thing T = NR / 12
-        otherwise the geboortedatum is a date NS
-        and NS < 1961-01-01
-        and the verhoging 2025 is a number NT
-        and a thing T = NT / 12
-        otherwise the pensioenleeftijd voorafgaand jaar is a number NU
-        and the basis pensioenleeftijd is a number NV
-        and the verhouding levensverwachting is a number NW
-            and the levensverwachting 65 is a number NX
-            and the levensverwachting constante is a number NY
-            and the pensioenleeftijd voorafgaand jaar is a number NZ
-            and the pensioenleeftijd constante is a number NB
-            and the verhogingsdrempel is a number NC
-            and NW * (NX - NY) - (NZ - NB) >= NC
-            and the verhoging bij overschrijding is a number ND
-            and a thing NE = ND / 12
-            otherwise a thing NE = 0
-        and a thing T = NU - NV + NE
+        otherwise the geboortedatum is a date K
+            and K < 1949-01-01
+            and the verhoging 2013 is a number P
+            and T = P / 12
+        otherwise the geboortedatum is a date Q
+            and Q < 1950-01-01
+            and the verhoging 2014 is a number R
+            and T = R / 12
+        otherwise the geboortedatum is a date S
+            and S < 1951-01-01
+            and the verhoging 2015 is a number U
+            and T = U / 12
+        otherwise the geboortedatum is a date V
+            and V < 1952-01-01
+            and the verhoging 2016 is a number W
+            and T = W / 12
+        otherwise the geboortedatum is a date X
+            and X < 1953-01-01
+            and the verhoging 2017 is a number Y
+            and T = Y / 12
+        otherwise the geboortedatum is a date Z
+            and Z < 1954-01-01
+            and the verhoging 2018 is a number B
+            and T = B / 12
+        otherwise the geboortedatum is a date C
+            and C < 1955-01-01
+            and the verhoging 2019 is a number E
+            and T = E / 12
+        otherwise the geboortedatum is a date F
+            and F < 1956-01-01
+            and the verhoging 2020 is a number G
+            and T = G / 12
+        otherwise the geboortedatum is a date H
+            and H < 1957-01-01
+            and the verhoging 2021 is a number J
+            and T = J / 12
+        otherwise the geboortedatum is a date L
+            and L < 1958-01-01
+            and the verhoging 2022 is a number NN
+            and T = NN / 12
+        otherwise the geboortedatum is a date NM
+            and NM < 1959-01-01
+            and the verhoging 2023 is a number NK
+            and T = NK / 12
+        otherwise the geboortedatum is a date NP
+            and NP < 1960-01-01
+            and the verhoging 2024 is a number NQ
+            and T = NQ / 12
+        otherwise the geboortedatum is a date NR
+            and NR < 1961-01-01
+            and the verhoging 2025 is a number NS
+            and T = NS / 12
+        otherwise the pensioenleeftijd voorafgaand jaar is a number NT
+            and the basis pensioenleeftijd is a number NU
+            and the verhouding levensverwachting is a number NV
+                and the levensverwachting 65 is a number NW
+                and the levensverwachting constante is a number NX
+                and the pensioenleeftijd voorafgaand jaar is a number NY
+                and the pensioenleeftijd constante is a number NZ
+                and the verhogingsdrempel is a number NB
+                and NV * (NW - NX) - (NY - NZ) >= NB
+                and the verhoging bij overschrijding is a number NC
+                and a thing ND = NC / 12
+                otherwise ND = 0
+            and T = NT - NU + ND
     and N = M + T.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Geboren_in_1960_valt_onder_lid_1_onder_n__67_jaar___niet_onder_de_formule_van_lid_2 is, as stated in "sources/rr/algemene_ouderdomswet/leeftijdsbepaling.test.yaml" at case 1:
     the calculation date is 2026-01-01.

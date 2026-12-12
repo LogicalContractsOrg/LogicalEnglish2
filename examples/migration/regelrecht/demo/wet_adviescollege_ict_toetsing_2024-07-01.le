@@ -34,15 +34,11 @@ the text of "Wet Adviescollege ICT-toetsing, article 1" is at "https://wetten.ov
 
 rule kosten_drempel with provenance "wet_adviescollege_ict_toetsing, article 1":
 the kosten drempel is a number N if
-    the calculation date is a date D
-    and 2024-07-01 <= D
-    and N = 500000000.
+    N = 500000000.
 
 rule adviesplicht with provenance "Wet Adviescollege ICT-toetsing, article 7":
 the rule adviesplicht holds if
-    the calculation date is a date D
-    and 2024-07-01 <= D
-    and the totale kosten is a number N
+    the totale kosten is a number N
     and the kosten drempel is a number M
     and N >= M
     and the organisatie type is a text
@@ -52,9 +48,12 @@ the rule adviesplicht holds if
 
 rule project_kosten_in_eurocent with provenance "Wet Adviescollege ICT-toetsing, article 1":
 the project kosten in eurocent is a number if
+    the totale kosten is the number.
+
+% Every rule of the twin applies from 2024-07-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-07-01 <= D
-    and the totale kosten is the number.
+    and D < 2024-07-01.
 
 scenario ICT_project_ministerie_van__10_miljoen_valt_onder_adviesplicht is, as stated in "sources/rr/wet_adviescollege_ict_toetsing.test.yaml" at case 1:
     the calculation date is 2024-10-01.

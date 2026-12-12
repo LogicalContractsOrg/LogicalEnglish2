@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/awb/beroep.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -24,31 +24,31 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:awb/beroep#adres | input | encoded | input -> a fact the scenario states | rs_adres |  |
-| rr:awb/beroep#jurisdictie_rechtbank | input | encoded | input -> a fact the scenario states | rs_jurisdictie_rechtbank |  |
-| rr:awb/beroep#wet_beroepstermijn_weken | input | encoded | input -> a fact the scenario states | rs_wet_beroepstermijn_weken |  |
-| rr:awb/beroep#wet_competent_court | input | encoded | input -> a fact the scenario states | rs_wet_competent_court |  |
-| rr:awb/beroep#wet_decision_type | input | encoded | input -> a fact the scenario states | rs_wet_decision_type |  |
-| rr:awb/beroep#wet_legal_character | input | encoded | input -> a fact the scenario states | rs_wet_legal_character |  |
-| rr:awb/beroep#wet_name | input | encoded | input -> a fact the scenario states | rs_wet_name |  |
-| rr:awb/beroep#wet_voorbereidingsprocedure | input | encoded | input -> a fact the scenario states | rs_wet_voorbereidingsprocedure |  |
-| rr:awb/beroep#default_court | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_default_court |  |
-| rr:awb/beroep#default_court_type | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_default_court_type |  |
-| rr:awb/beroep#default_termijn_beroep_weken | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_default_termijn_beroep_weken |  |
-| rr:awb/beroep#type_rechter | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_rechter |  |
-| rr:awb/beroep#bevoegde_rechtbank | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_bevoegde_rechtbank |  |
-| rr:awb/beroep#beroep_mogelijk | derived | residue | residue block r1 with the rule's YAML | rs_beroep_mogelijk |  |
-| rr:awb/beroep#awb_beroep_reden_niet_mogelijk | derived | residue | residue block r2 with the rule's YAML | rs_awb_beroep_reden_niet_mogelijk |  |
-| rr:awb/beroep#beroepstermijn | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_beroepstermijn |  |
-| rr:awb/beroep#direct_beroep | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_direct_beroep |  |
-| rr:awb/beroep#reden_direct_beroep | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_reden_direct_beroep |  |
-| rr:awb/beroep#is_in_gebeurtenissen | input | encoded | input -> a fact the scenario states | rs_is_in_gebeurtenissen |  |
+| rr:awb/beroep#adres | input | encoded | input -> a fact the scenario states | the adres is *a text* |  |
+| rr:awb/beroep#jurisdictie_rechtbank | input | encoded | input -> a fact the scenario states | the jurisdictie rechtbank is *a text* |  |
+| rr:awb/beroep#wet_beroepstermijn_weken | input | encoded | input -> a fact the scenario states | the wet beroepstermijn weken is *a text* |  |
+| rr:awb/beroep#wet_competent_court | input | encoded | input -> a fact the scenario states | the wet competent court is *a text* |  |
+| rr:awb/beroep#wet_decision_type | input | encoded | input -> a fact the scenario states | the wet decision type is *a text* |  |
+| rr:awb/beroep#wet_legal_character | input | encoded | input -> a fact the scenario states | the wet legal character is *a text* |  |
+| rr:awb/beroep#wet_name | input | encoded | input -> a fact the scenario states | the wet name is *a text* |  |
+| rr:awb/beroep#wet_voorbereidingsprocedure | input | encoded | input -> a fact the scenario states | the wet voorbereidingsprocedure is *a text* |  |
+| rr:awb/beroep#default_court | derived | encoded | derived value -> a rule, the formula's names as conditions | the default court is *a text* |  |
+| rr:awb/beroep#default_court_type | derived | encoded | derived value -> a rule, the formula's names as conditions | the default court type is *a text* |  |
+| rr:awb/beroep#default_termijn_beroep_weken | derived | encoded | derived value -> a rule, the formula's names as conditions | the default termijn beroep weken is *a number* |  |
+| rr:awb/beroep#type_rechter | derived | encoded | derived value -> a rule, the formula's names as conditions | the type rechter is *a text* |  |
+| rr:awb/beroep#bevoegde_rechtbank | derived | encoded | derived value -> a rule, the formula's names as conditions | the bevoegde rechtbank is *a text* |  |
+| rr:awb/beroep#beroep_mogelijk | derived | residue | residue block r1 with the rule's YAML | the rule beroep mogelijk holds |  |
+| rr:awb/beroep#awb_beroep_reden_niet_mogelijk | derived | residue | residue block r2 with the rule's YAML | the awb beroep reden niet mogelijk is *a text* |  |
+| rr:awb/beroep#beroepstermijn | derived | encoded | derived value -> a rule, the formula's names as conditions | the beroepstermijn is *a number* |  |
+| rr:awb/beroep#direct_beroep | derived | encoded | derived judgment -> a rule concluding a sentence | the rule direct beroep holds |  |
+| rr:awb/beroep#reden_direct_beroep | derived | encoded | derived value -> a rule, the formula's names as conditions | the reden direct beroep is *a text* |  |
+| rr:awb/beroep#is_in_gebeurtenissen | input | encoded | input -> a fact the scenario states | *a gebeurtenissen_item* is in gebeurtenissen |  |
 | article 8:1: iteratie over variabel aantal gebeurtenissen voor beroepscheck | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal zaakgebeurtenissen is dynamisch en kan niet vooraf worden uitgerold |
 
 ## Residue
 
-- **rr:awb/beroep#beroep_mogelijk** (derived) — residue block r1 with the rule's YAML; in the program: rs_beroep_mogelijk. 
-- **rr:awb/beroep#awb_beroep_reden_niet_mogelijk** (derived) — residue block r2 with the rule's YAML; in the program: rs_awb_beroep_reden_niet_mogelijk. 
+- **rr:awb/beroep#beroep_mogelijk** (derived) — residue block r1 with the rule's YAML; in the program: the rule beroep mogelijk holds. 
+- **rr:awb/beroep#awb_beroep_reden_niet_mogelijk** (derived) — residue block r2 with the rule's YAML; in the program: the awb beroep reden niet mogelijk is *a text*. 
 
 ## Source tests
 

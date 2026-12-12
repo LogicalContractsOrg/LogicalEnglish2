@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:alcoholwet/register_sociale_hygiene#registratie_is_geregistreerd",
-      "in_program":"rs_registratie_is_geregistreerd",
+      "in_program":"the registratie is geregistreerd is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:alcoholwet/register_sociale_hygiene#registratie_naam",
-      "in_program":"rs_registratie_naam",
+      "in_program":"the registratie naam is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:alcoholwet/register_sociale_hygiene#registratie_registratiedatum",
-      "in_program":"rs_registratie_registratiedatum",
+      "in_program":"the registratie registratiedatum is *a date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:alcoholwet/register_sociale_hygiene#registratie_registratienummer",
-      "in_program":"rs_registratie_registratienummer",
+      "in_program":"the registratie registratienummer is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,33 +35,33 @@
     },
     {
       "element":"rr:alcoholwet/register_sociale_hygiene#alcoholwet_register_sociale_hygiene_is_geregistreerd",
-      "in_program":"rs_alcoholwet_register_sociale_hygiene_is_geregistreerd",
+      "in_program":"the rule alcoholwet register sociale hygiene is geregistreerd holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/register_sociale_hygiene#registratienummer",
-      "in_program":"rs_registratienummer",
+      "in_program":"the registratienummer is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/register_sociale_hygiene#naam",
-      "in_program":"rs_naam",
+      "in_program":"the naam is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/register_sociale_hygiene#registratiedatum",
-      "in_program":"rs_registratiedatum",
+      "in_program":"the registratiedatum is *a date*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -69,12 +69,13 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/rr/alcoholwet/register_sociale_hygiene.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_alcoholwet_register_sociale_hygiene",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":0
 }

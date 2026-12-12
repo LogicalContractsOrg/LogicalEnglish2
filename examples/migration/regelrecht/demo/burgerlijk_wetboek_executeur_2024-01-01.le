@@ -42,9 +42,7 @@ the text of "Burgerlijk Wetboek Boek 4, article 144" is at "https://wetten.overh
 
 rule burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden with provenance "burgerlijk_wetboek_executeur, article 144":
 the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and a number N is the count of each E such that
+    a number N is the count of each E such that
         an executeur_registraties_item E is in executeur registraties
     and N > 0.
 
@@ -191,6 +189,11 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Executeur_heeft_actieve_nalatenschap is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 1:
     the calculation date is 2025-03-01.

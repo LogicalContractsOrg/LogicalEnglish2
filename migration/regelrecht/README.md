@@ -260,3 +260,22 @@ and `LICENSE`).
    returns `exported(File, Text, Notes, [])` like the other writers), the
    guide `docs/user/integrations/regelrecht.md` with its `nav.json` entry,
    the reviews, and the video.
+
+### 13 December 2026: the twins rebuilt; RuleSpec's dated twins exported again
+
+- The twins rebuilt with the RuleSpec builder of 11–13 December (one start
+  constraint in place of a date in every rule; dated tables; the ledger's
+  "in the program" in words): every test passes as before.
+- The export of a RuleSpec twin whose rules are guarded by the calculation
+  date (since RuleSpec R1 and R5 of 11–12 December) had been refused (the
+  test `an_article_per_cited_document_on_the_engine`). `rr_export.pl` now:
+  infers the law's `valid_from` from the guards when none is given (the
+  latest date from which they hold) and drops the guards it implies
+  (`inferred_valid_from/2`); writes a table of dated versions as its rows in
+  force on that date, without the date column, its look-up without the date
+  and the rule that only looked it up inlined (`undate_tables/3`); writes a
+  rule left with no condition as a fact; reads the templates of `the
+  functions are:`; and tests the presence of an input used inside a
+  calculation (`MIN($household_size, 6)`) before a decision table compares it
+  (the engine's N4). SNAP's cost-of-living deductions: 18 of 18 on the engine.
+

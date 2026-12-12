@@ -26,8 +26,11 @@ the text of "wet_werk_en_inkomen_naar_arbeidsvermogen, article 54" is at "https:
 
 rule heeft_wia_uitkering with provenance "wet_werk_en_inkomen_naar_arbeidsvermogen, article 54":
 the rule heeft wia uitkering holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the wia uitkering status status is a text
+    the wia uitkering status status is a text
     and the text is equal to "ACTIEF".
+
+% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2025-01-01.
 

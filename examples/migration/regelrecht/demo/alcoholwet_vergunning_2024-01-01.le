@@ -52,39 +52,27 @@ the text of "Alcoholwet, article 27" is at "https://wetten.overheid.nl/BWBR00024
 
 rule minimale_leeftijd with provenance "alcoholwet/vergunning, article 8":
 the minimale leeftijd is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 21.
+    N = 21.
 
 rule minimale_vloeroppervlakte_horeca with provenance "alcoholwet/vergunning, article 8":
 the minimale vloeroppervlakte horeca is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 35.
+    N = 35.
 
 rule minimale_vloeroppervlakte_slijterij with provenance "alcoholwet/vergunning, article 8":
 the minimale vloeroppervlakte slijterij is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 15.
+    N = 15.
 
 rule type_horecabedrijf with provenance "alcoholwet/vergunning, article 8":
 the type horecabedrijf is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the text is equal to "horecabedrijf".
+    the text is equal to "horecabedrijf".
 
 rule type_slijtersbedrijf with provenance "alcoholwet/vergunning, article 8":
 the type slijtersbedrijf is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the text is equal to "slijtersbedrijf".
+    the text is equal to "slijtersbedrijf".
 
 rule alcoholwet_vergunning_voldoet_aan_voorwaarden_1 with provenance "alcoholwet/vergunning, article 8":
 the rule alcoholwet vergunning voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the leeftijd leidinggevende is a number N
+    the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
     and the is onder curatele is a text
@@ -98,9 +86,7 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
 
 rule alcoholwet_vergunning_voldoet_aan_voorwaarden_2 with provenance "alcoholwet/vergunning, article 8":
 the rule alcoholwet vergunning voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the leeftijd leidinggevende is a number N
+    the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
     and the is onder curatele is a text
@@ -114,9 +100,7 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
 
 rule alcoholwet_vergunning_voldoet_aan_voorwaarden_3 with provenance "alcoholwet/vergunning, article 8":
 the rule alcoholwet vergunning voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the leeftijd leidinggevende is a number N
+    the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
     and the is onder curatele is a text
@@ -130,9 +114,7 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
 
 rule alcoholwet_vergunning_voldoet_aan_voorwaarden_4 with provenance "alcoholwet/vergunning, article 8":
 the rule alcoholwet vergunning voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the leeftijd leidinggevende is a number N
+    the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
     and the is onder curatele is a text
@@ -146,38 +128,28 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
 
 rule voldoet_aan_leeftijdseis with provenance "Alcoholwet, article 8":
 the rule voldoet aan leeftijdseis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the leeftijd leidinggevende is a number N
+    the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M.
 
 rule voldoet_aan_curatele_eis with provenance "Alcoholwet, article 8":
 the rule voldoet aan curatele eis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the is onder curatele is a text
+    the is onder curatele is a text
     and the text is equal to "no".
 
 rule voldoet_aan_levensgedrag_eis with provenance "Alcoholwet, article 8":
 the rule voldoet aan levensgedrag eis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the is van slecht levensgedrag is a text
+    the is van slecht levensgedrag is a text
     and the text is equal to "no".
 
 rule voldoet_aan_svh_eis_1 with provenance "Alcoholwet, article 8":
 the rule voldoet aan svh eis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the is ingeschreven svh register is a text
+    the is ingeschreven svh register is a text
     and the text is equal to "yes".
 
 rule voldoet_aan_svh_eis_2 with provenance "Alcoholwet, article 8":
 the rule voldoet aan svh eis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and it is not the case that
+    it is not the case that
         the is ingeschreven svh register is a text
         and the text is equal to "yes"
     and the heeft bemoeienis bedrijfsvoering is a second text
@@ -187,9 +159,7 @@ the rule voldoet aan svh eis holds if
 
 rule voldoet_aan_inrichtingseis_1 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the type bedrijf is a text T
+    the type bedrijf is a text T
     and the type horecabedrijf is a text N
     and T = N
     and the vloeroppervlakte is a number M
@@ -198,9 +168,7 @@ the rule voldoet aan inrichtingseis holds if
 
 rule voldoet_aan_inrichtingseis_2 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and it is not the case that
+    it is not the case that
         the type bedrijf is a text T
         and the type horecabedrijf is a text N
         and T = N
@@ -213,9 +181,7 @@ the rule voldoet aan inrichtingseis holds if
 
 rule voldoet_aan_inrichtingseis_3 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and it is not the case that
+    it is not the case that
         the type bedrijf is a text T
         and the type horecabedrijf is a text N
         and T = N
@@ -232,9 +198,7 @@ the rule voldoet aan inrichtingseis holds if
 
 rule voldoet_aan_inrichtingseis_4 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and it is not the case that
+    it is not the case that
         the type bedrijf is a text T
         and the type horecabedrijf is a text N
         and T = N
@@ -251,9 +215,7 @@ the rule voldoet aan inrichtingseis holds if
 
 rule voldoet_aan_inrichtingseis_5 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and it is not the case that
+    it is not the case that
         the vloeroppervlakte is a number N
         and the minimale vloeroppervlakte horeca is a number M
         and N >= M
@@ -266,9 +228,7 @@ the rule voldoet aan inrichtingseis holds if
 
 rule voldoet_aan_inrichtingseis_6 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and it is not the case that
+    it is not the case that
         the vloeroppervlakte is a number N
         and the minimale vloeroppervlakte horeca is a number M
         and N >= M
@@ -285,9 +245,7 @@ the rule voldoet aan inrichtingseis holds if
 
 rule voldoet_aan_inrichtingseis_7 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and it is not the case that
+    it is not the case that
         the vloeroppervlakte is a number N
         and the minimale vloeroppervlakte horeca is a number M
         and N >= M
@@ -304,45 +262,44 @@ the rule voldoet aan inrichtingseis holds if
 
 rule voldoet_aan_artikel_8 with provenance "Alcoholwet, article 8":
 the rule voldoet aan artikel 8 holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the leeftijd leidinggevende is a number N
+    the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
     and the is onder curatele is a text
     and the text is equal to "no".
 
 rule voldoet_aan_nationale_eisen with provenance "Alcoholwet, article 27":
-the rule voldoet aan nationale eisen holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D.
+the rule voldoet aan nationale eisen holds.
 
 rule weigeringsgrond_nationaal with provenance "Alcoholwet, article 27":
 the weigeringsgrond nationaal is a text if
+    the leeftijd leidinggevende is a number N
+    and the minimale leeftijd is a number M
+    and N < M
+    and the text is equal to "Leidinggevende heeft de leeftijd van 21 jaar niet bereikt (artikel 8 lid 1 onder a)"
+    otherwise the is onder curatele is a second text
+    and the second text is equal to "yes"
+    and the text is equal to "Leidinggevende staat onder curatele (artikel 8 lid 1 onder c)"
+    otherwise the type bedrijf is a text T
+    and the type horecabedrijf is a text K
+    and T = K
+    and the vloeroppervlakte is a number P
+    and the minimale vloeroppervlakte horeca is a number Q
+    and P < Q
+    and the text is equal to "Horecalokaliteit heeft minder dan 35 m² vloeroppervlakte (artikel 10 lid 2)"
+    otherwise the type bedrijf is a text R
+    and the type slijtersbedrijf is a text S
+    and R = S
+    and the vloeroppervlakte is a number U
+    and the minimale vloeroppervlakte slijterij is a number V
+    and U < V
+    and the text is equal to "Slijtlokaliteit heeft minder dan 15 m² vloeroppervlakte (artikel 10 lid 2)"
+    otherwise the text is equal to "".
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the leeftijd leidinggevende is a number N
-        and the minimale leeftijd is a number M
-        and N < M
-        and the text is equal to "Leidinggevende heeft de leeftijd van 21 jaar niet bereikt (artikel 8 lid 1 onder a)"
-        otherwise the is onder curatele is a second text
-        and the second text is equal to "yes"
-        and the text is equal to "Leidinggevende staat onder curatele (artikel 8 lid 1 onder c)"
-        otherwise the type bedrijf is a text T
-        and the type horecabedrijf is a text K
-        and T = K
-        and the vloeroppervlakte is a number P
-        and the minimale vloeroppervlakte horeca is a number Q
-        and P < Q
-        and the text is equal to "Horecalokaliteit heeft minder dan 35 m² vloeroppervlakte (artikel 10 lid 2)"
-        otherwise the type bedrijf is a text R
-        and the type slijtersbedrijf is a text S
-        and R = S
-        and the vloeroppervlakte is a number U
-        and the minimale vloeroppervlakte slijterij is a number V
-        and U < V
-        and the text is equal to "Slijtlokaliteit heeft minder dan 15 m² vloeroppervlakte (artikel 10 lid 2)"
-        otherwise the text is equal to "".
+    and D < 2024-01-01.
 
 scenario Ingeschreven_in_het_Register_sociale_hygiëne__artikel_8_lid_3_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 1:
     the calculation date is 2024-06-01.

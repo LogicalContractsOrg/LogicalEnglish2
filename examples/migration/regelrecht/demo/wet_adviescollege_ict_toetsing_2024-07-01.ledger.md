@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_adviescollege_ict_toetsing.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,12 +22,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wet_adviescollege_ict_toetsing#organisatie_type | input | encoded | input -> a fact the scenario states | rs_organisatie_type |  |
-| rr:wet_adviescollege_ict_toetsing#project_type | input | encoded | input -> a fact the scenario states | rs_project_type |  |
-| rr:wet_adviescollege_ict_toetsing#totale_kosten | input | encoded | input -> a fact the scenario states | rs_totale_kosten |  |
-| rr:wet_adviescollege_ict_toetsing#kosten_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_kosten_drempel |  |
-| rr:wet_adviescollege_ict_toetsing#adviesplicht | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_adviesplicht |  |
-| rr:wet_adviescollege_ict_toetsing#project_kosten_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_project_kosten_in_eurocent |  |
+| rr:wet_adviescollege_ict_toetsing#organisatie_type | input | encoded | input -> a fact the scenario states | the organisatie type is *a text* |  |
+| rr:wet_adviescollege_ict_toetsing#project_type | input | encoded | input -> a fact the scenario states | the project type is *a text* |  |
+| rr:wet_adviescollege_ict_toetsing#totale_kosten | input | encoded | input -> a fact the scenario states | the totale kosten is *a number* |  |
+| rr:wet_adviescollege_ict_toetsing#kosten_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions | the kosten drempel is *a number* |  |
+| rr:wet_adviescollege_ict_toetsing#adviesplicht | derived | encoded | derived judgment -> a rule concluding a sentence | the rule adviesplicht holds |  |
+| rr:wet_adviescollege_ict_toetsing#project_kosten_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the project kosten in eurocent is *a number* |  |
 
 ## Source tests
 

@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/belastingdienst_vermogen.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,8 +22,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:belastingdienst_vermogen#vermogensgegevens_vermogen | input | encoded | input -> a fact the scenario states | rs_vermogensgegevens_vermogen |  |
-| rr:belastingdienst_vermogen#belastingdienst_vermogen_vermogen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_belastingdienst_vermogen_vermogen |  |
+| rr:belastingdienst_vermogen#vermogensgegevens_vermogen | input | encoded | input -> a fact the scenario states | the vermogensgegevens vermogen is *a number* |  |
+| rr:belastingdienst_vermogen#belastingdienst_vermogen_vermogen | derived | encoded | derived value -> a rule, the formula's names as conditions | the belastingdienst vermogen vermogen is *a number* |  |
 
 
 ## Coverage of the law's feature files

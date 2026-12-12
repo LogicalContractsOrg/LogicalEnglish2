@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/omgevingswet/werkgebonden_personenmobiliteit.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,12 +22,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:omgevingswet/werkgebonden_personenmobiliteit#aantal_werknemers | input | encoded | input -> a fact the scenario states | rs_aantal_werknemers |  |
-| rr:omgevingswet/werkgebonden_personenmobiliteit#verstrekt_mobiliteitsvergoeding | input | encoded | input -> a fact the scenario states | rs_verstrekt_mobiliteitsvergoeding |  |
-| rr:omgevingswet/werkgebonden_personenmobiliteit#werknemers_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_werknemers_drempel |  |
-| rr:omgevingswet/werkgebonden_personenmobiliteit#omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden |  |
-| rr:omgevingswet/werkgebonden_personenmobiliteit#rapportageverplichting | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_rapportageverplichting |  |
-| rr:omgevingswet/werkgebonden_personenmobiliteit#aantal_werknemers | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_aantal_werknemers |  |
+| rr:omgevingswet/werkgebonden_personenmobiliteit#aantal_werknemers | input | encoded | input -> a fact the scenario states | the aantal werknemers is *a number* |  |
+| rr:omgevingswet/werkgebonden_personenmobiliteit#verstrekt_mobiliteitsvergoeding | input | encoded | input -> a fact the scenario states | the rule verstrekt mobiliteitsvergoeding holds |  |
+| rr:omgevingswet/werkgebonden_personenmobiliteit#werknemers_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions | the werknemers drempel is *a number* |  |
+| rr:omgevingswet/werkgebonden_personenmobiliteit#omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule omgevingswet werkgebonden personenmobiliteit voldoet aan voorwaarden holds |  |
+| rr:omgevingswet/werkgebonden_personenmobiliteit#rapportageverplichting | derived | encoded | derived judgment -> a rule concluding a sentence | the rule rapportageverplichting holds |  |
+| rr:omgevingswet/werkgebonden_personenmobiliteit#aantal_werknemers | derived | encoded | derived value -> a rule, the formula's names as conditions | the aantal werknemers is *a number* |  |
 
 ## Source tests
 

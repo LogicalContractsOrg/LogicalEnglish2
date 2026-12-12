@@ -30,27 +30,24 @@ the text of "zorgverzekeringswet, article 128" is at "https://wetten.overheid.nl
 
 rule is_verzekerd_1 with provenance "zorgverzekeringswet, article 2":
 the case is verzekerd if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the polis status is a text
+    the polis status is a text
     and the text is equal to "ACTIEF".
 
 rule is_verzekerd_2 with provenance "zorgverzekeringswet, article 2":
 the case is verzekerd if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the polis status is a text
+    the polis status is a text
     and the text is equal to "GESCHORST_MET_TERUGWERKENDE_KRACHT".
 
 rule is_verzekerd_3 with provenance "zorgverzekeringswet, article 2":
 the case is verzekerd if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the rule verdragsinschrijving holds.
+    the rule verdragsinschrijving holds.
 
 rule zorgverzekeringswet_wet_naam with provenance "zorgverzekeringswet, article 128":
 the zorgverzekeringswet wet naam is a text if
+    the text is equal to "Zorgverzekeringswet".
+
+% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2025-01-01 <= D
-    and the text is equal to "Zorgverzekeringswet".
+    and D < 2025-01-01.
 

@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/zorgverzekeringswet.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,10 +22,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:zorgverzekeringswet#polis_status | input | encoded | input -> a fact the scenario states | rs_polis_status |  |
-| rr:zorgverzekeringswet#verdragsinschrijving | input | encoded | input -> a fact the scenario states | rs_verdragsinschrijving |  |
-| rr:zorgverzekeringswet#is_verzekerd | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_verzekerd |  |
-| rr:zorgverzekeringswet#zorgverzekeringswet_wet_naam | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_zorgverzekeringswet_wet_naam |  |
+| rr:zorgverzekeringswet#polis_status | input | encoded | input -> a fact the scenario states | the polis status is *a text* |  |
+| rr:zorgverzekeringswet#verdragsinschrijving | input | encoded | input -> a fact the scenario states | the rule verdragsinschrijving holds |  |
+| rr:zorgverzekeringswet#is_verzekerd | derived | encoded | derived judgment -> a rule concluding a sentence | the case is verzekerd |  |
+| rr:zorgverzekeringswet#zorgverzekeringswet_wet_naam | derived | encoded | derived value -> a rule, the formula's names as conditions | the zorgverzekeringswet wet naam is *a text* |  |
 
 
 ## Coverage of the law's feature files

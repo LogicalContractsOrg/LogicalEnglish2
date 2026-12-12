@@ -3,15 +3,15 @@
   "entries": [
     {
       "element":"rr:machtigingenwet#machtigingenwet_voldoet_aan_voorwaarden",
-      "in_program":"rs_machtigingenwet_voldoet_aan_voorwaarden",
+      "in_program":"the rule machtigingenwet voldoet aan voorwaarden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:machtigingenwet#bevoegde_functionarissen",
-      "in_program":"rs_bevoegde_functionarissen",
+      "in_program":"the bevoegde functionarissen is *a number*",
       "kind":"derived",
       "mapping":"residue block r1 with the rule's YAML",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:machtigingenwet#machtigingenwet_heeft_delegaties",
-      "in_program":"rs_machtigingenwet_heeft_delegaties",
+      "in_program":"the rule machtigingenwet heeft delegaties holds",
       "kind":"derived",
       "mapping":"residue block r2 with the rule's YAML",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:machtigingenwet#machtigingenwet_subject_ids",
-      "in_program":"rs_machtigingenwet_subject_ids",
+      "in_program":"the machtigingenwet subject ids is *a number*",
       "kind":"derived",
       "mapping":"residue block r3 with the rule's YAML",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:machtigingenwet#machtigingenwet_subject_names",
-      "in_program":"rs_machtigingenwet_subject_names",
+      "in_program":"the machtigingenwet subject names is *a number*",
       "kind":"derived",
       "mapping":"residue block r4 with the rule's YAML",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"rr:machtigingenwet#machtigingenwet_subject_types",
-      "in_program":"rs_machtigingenwet_subject_types",
+      "in_program":"the machtigingenwet subject types is *a number*",
       "kind":"derived",
       "mapping":"residue block r5 with the rule's YAML",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"rr:machtigingenwet#machtigingenwet_delegation_types",
-      "in_program":"rs_machtigingenwet_delegation_types",
+      "in_program":"the machtigingenwet delegation types is *a number*",
       "kind":"derived",
       "mapping":"residue block r6 with the rule's YAML",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"rr:machtigingenwet#bevoegdheden",
-      "in_program":"rs_bevoegdheden",
+      "in_program":"the bevoegdheden is *a number*",
       "kind":"derived",
       "mapping":"residue block r7 with the rule's YAML",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"rr:machtigingenwet#machtigingenwet_permissions",
-      "in_program":"rs_machtigingenwet_permissions",
+      "in_program":"the machtigingenwet permissions is *a number*",
       "kind":"derived",
       "mapping":"residue block r8 with the rule's YAML",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"rr:machtigingenwet#machtigingenwet_valid_from_dates",
-      "in_program":"rs_machtigingenwet_valid_from_dates",
+      "in_program":"the machtigingenwet valid from dates is *a number*",
       "kind":"derived",
       "mapping":"residue block r9 with the rule's YAML",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"rr:machtigingenwet#machtigingenwet_valid_until_dates",
-      "in_program":"rs_machtigingenwet_valid_until_dates",
+      "in_program":"the machtigingenwet valid until dates is *a number*",
       "kind":"derived",
       "mapping":"residue block r10 with the rule's YAML",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"rr:machtigingenwet#is_in_functionarissen",
-      "in_program":"rs_is_in_functionarissen",
+      "in_program":"*a functionarissen_item* is in functionarissen",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -99,7 +99,7 @@
     },
     {
       "element":"input functionarissen_item",
-      "in_program":"rs_functionarissen_item",
+      "in_program":"the functionarissen item is *a value*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -125,12 +125,94 @@
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
   "meta": {
     "artifacts": ["sources/rr/machtigingenwet.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_machtigingenwet",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Ondernemer_met_actieve_inschrijving_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Persoon_zonder_inschrijvingen_heeft_geen_delegaties"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Ondernemer_met_meerdere_bedrijven_heeft_meerdere_delegaties"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Gemengde_rollen___alleen_bevoegde_functies_krijgen_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bestuurder_van_BV_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Gemachtigde_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bestuurder_van_NV_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Directeur_van_NV_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bestuurder_van_Stichting_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Stichting_met_beperkte_bevoegdheid"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bestuurder_van_Vereniging_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Voorzitter_van_Vereniging_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bestuurder_van_Coöperatie_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Maat_in_Maatschap_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Beherend_vennoot_van_CV_heeft_delegatie"
+    },
+    {
+      "query":"q_machtigingenwet_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Commanditair_vennoot_van_CV_heeft_GEEN_delegatie"
+    }
+  ],
   "pending_expectations":16,
   "source_tests":16
 }

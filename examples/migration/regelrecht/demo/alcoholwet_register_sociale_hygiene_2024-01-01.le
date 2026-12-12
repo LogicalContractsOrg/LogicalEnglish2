@@ -32,26 +32,23 @@ the text of "Alcoholwet, article 8" is at "https://wetten.overheid.nl/BWBR000245
 
 rule alcoholwet_register_sociale_hygiene_is_geregistreerd with provenance "Alcoholwet, article 8":
 the rule alcoholwet register sociale hygiene is geregistreerd holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the registratie is geregistreerd is a text T
+    the registratie is geregistreerd is a text T
     and it is not the case that T = 0.
 
 rule registratienummer with provenance "Alcoholwet, article 8":
 the registratienummer is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the registratie registratienummer is the text.
+    the registratie registratienummer is the text.
 
 rule naam with provenance "Alcoholwet, article 8":
 the naam is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the registratie naam is the text.
+    the registratie naam is the text.
 
 rule registratiedatum with provenance "Alcoholwet, article 8":
 the registratiedatum is a date if
+    the registratie registratiedatum is the date.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the registratie registratiedatum is the date.
+    and D < 2024-01-01.
 

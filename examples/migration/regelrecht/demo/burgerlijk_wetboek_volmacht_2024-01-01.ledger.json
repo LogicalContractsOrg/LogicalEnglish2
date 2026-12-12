@@ -3,15 +3,15 @@
   "entries": [
     {
       "element":"rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden",
-      "in_program":"rs_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden",
+      "in_program":"the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#actieve_volmachten",
-      "in_program":"rs_actieve_volmachten",
+      "in_program":"the actieve volmachten is *a number*",
       "kind":"derived",
       "mapping":"residue block r1 with the rule's YAML",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_heeft_delegaties",
-      "in_program":"rs_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "in_program":"the rule burgerlijk wetboek volmacht heeft delegaties holds",
       "kind":"derived",
       "mapping":"residue block r2 with the rule's YAML",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_ids",
-      "in_program":"rs_burgerlijk_wetboek_volmacht_subject_ids",
+      "in_program":"the burgerlijk wetboek volmacht subject ids is *a number*",
       "kind":"derived",
       "mapping":"residue block r3 with the rule's YAML",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_names",
-      "in_program":"rs_burgerlijk_wetboek_volmacht_subject_names",
+      "in_program":"the burgerlijk wetboek volmacht subject names is *a number*",
       "kind":"derived",
       "mapping":"residue block r4 with the rule's YAML",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_subject_types",
-      "in_program":"rs_burgerlijk_wetboek_volmacht_subject_types",
+      "in_program":"the burgerlijk wetboek volmacht subject types is *a number*",
       "kind":"derived",
       "mapping":"residue block r5 with the rule's YAML",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_delegation_types",
-      "in_program":"rs_burgerlijk_wetboek_volmacht_delegation_types",
+      "in_program":"the burgerlijk wetboek volmacht delegation types is *a number*",
       "kind":"derived",
       "mapping":"residue block r6 with the rule's YAML",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_permissions",
-      "in_program":"rs_burgerlijk_wetboek_volmacht_permissions",
+      "in_program":"the burgerlijk wetboek volmacht permissions is *a number*",
       "kind":"derived",
       "mapping":"residue block r7 with the rule's YAML",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_from_dates",
-      "in_program":"rs_burgerlijk_wetboek_volmacht_valid_from_dates",
+      "in_program":"the burgerlijk wetboek volmacht valid from dates is *a number*",
       "kind":"derived",
       "mapping":"residue block r8 with the rule's YAML",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#burgerlijk_wetboek_volmacht_valid_until_dates",
-      "in_program":"rs_burgerlijk_wetboek_volmacht_valid_until_dates",
+      "in_program":"the burgerlijk wetboek volmacht valid until dates is *a number*",
       "kind":"derived",
       "mapping":"residue block r9 with the rule's YAML",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"rr:burgerlijk_wetboek_volmacht#is_in_volmacht_registraties",
-      "in_program":"rs_is_in_volmacht_registraties",
+      "in_program":"*a volmacht_registraties_item* is in volmacht registraties",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"input volmacht_registraties_item",
-      "in_program":"rs_volmacht_registraties_item",
+      "in_program":"the volmacht registraties item is *a value*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -175,12 +175,54 @@
   },
   "meta": {
     "artifacts": ["sources/rr/burgerlijk_wetboek_volmacht.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_burgerlijk_wetboek_volmacht",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Gevolmachtigde_heeft_actieve_algemene_volmacht"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Algemene_volmacht_geeft_volledige_rechten__LEZEN__CLAIMS_INDIENEN__BESLUITEN_ONTVANGEN_"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Gevolmachtigde_heeft_actieve_bijzondere_volmacht"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Inactieve_volmacht_geeft_geen_bevoegdheid"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Verlopen_volmacht_geeft_geen_bevoegdheid"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Volmacht_met_toekomstige_einddatum_is_nog_actief"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Gevolmachtigde_met_meerdere_volmachten_van_verschillende_volmachtgevers"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht"
+    }
+  ],
   "pending_expectations":8,
   "source_tests":10
 }

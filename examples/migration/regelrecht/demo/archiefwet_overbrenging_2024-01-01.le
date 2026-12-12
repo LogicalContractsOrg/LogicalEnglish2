@@ -38,31 +38,23 @@ the text of "Archiefbesluit 1995, article 11" is at "https://wetten.overheid.nl/
 
 rule maximale_termijn_machtiging_jaren with provenance "archiefwet/overbrenging, article 12":
 the maximale termijn machtiging jaren is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 10.
+    N = 10.
 
 rule minimale_leeftijd_jaren with provenance "archiefwet/overbrenging, article 12":
 the minimale leeftijd jaren is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 20.
+    N = 20.
 
 rule uiterste_leeftijd_jaren with provenance "archiefwet/overbrenging, article 12":
 the uiterste leeftijd jaren is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 30.
+    N = 30.
 
 rule moet_overgebracht_worden_1 with provenance "Archiefwet 1995, article 12":
 the rule moet overgebracht worden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the voor vernietiging is a text
+    the voor vernietiging is a text
     and the text is equal to "no"
-    and the aanmaakdatum is a second date
-    and the calculation date is a third date
-    and the third date is a number N months after the second date
+    and the aanmaakdatum is a date
+    and the calculation date is a second date
+    and the second date is a number N months after the date
     and the minimale leeftijd jaren is a number M
     and N // 12 >= M
     and the opschortingsmachtiging is a second text
@@ -70,43 +62,37 @@ the rule moet overgebracht worden holds if
 
 rule moet_overgebracht_worden_2 with provenance "Archiefwet 1995, article 12":
 the rule moet overgebracht worden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the voor vernietiging is a text
+    the voor vernietiging is a text
     and the text is equal to "no"
-    and the aanmaakdatum is a second date
-    and the calculation date is a third date
-    and the third date is a number N months after the second date
+    and the aanmaakdatum is a date
+    and the calculation date is a second date
+    and the second date is a number N months after the date
     and the minimale leeftijd jaren is a number M
     and N // 12 >= M
-    and it is not the case that the machtiging datum is a fourth date.
+    and it is not the case that the machtiging datum is a third date.
 
 rule moet_overgebracht_worden_3 with provenance "Archiefwet 1995, article 12":
 the rule moet overgebracht worden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the voor vernietiging is a text
+    the voor vernietiging is a text
     and the text is equal to "no"
-    and the aanmaakdatum is a second date
-    and the calculation date is a third date
-    and the third date is a number N months after the second date
+    and the aanmaakdatum is a date
+    and the calculation date is a second date
+    and the second date is a number N months after the date
     and the minimale leeftijd jaren is a number M
     and N // 12 >= M
-    and the machtiging datum is a fourth date
-    and the calculation date is a fifth date
-    and the fifth date is a number K months after the fourth date
+    and the machtiging datum is a third date
+    and the calculation date is a fourth date
+    and the fourth date is a number K months after the third date
     and the maximale termijn machtiging jaren is a number P
     and K // 12 >= P.
 
 rule moet_overgebracht_worden_4 with provenance "Archiefwet 1995, article 12":
 the rule moet overgebracht worden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the voor vernietiging is a text
+    the voor vernietiging is a text
     and the text is equal to "no"
-    and the aanmaakdatum is a second date
-    and the calculation date is a third date
-    and the third date is a number N months after the second date
+    and the aanmaakdatum is a date
+    and the calculation date is a second date
+    and the second date is a number N months after the date
     and the minimale leeftijd jaren is a number M
     and N // 12 >= M
     and the veelvuldig gebruik is a second text
@@ -114,12 +100,15 @@ the rule moet overgebracht worden holds if
 
 rule uiterste_overbrengdatum with provenance "Archiefbesluit 1995, article 11":
 the uiterste overbrengdatum is a date if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule moet overgebracht worden holds
-    and the aanmaakdatum is a third date
+    the rule moet overgebracht worden holds
+    and the aanmaakdatum is a second date
     and the uiterste leeftijd jaren is a number N
-    and the date is N * 12 months after the third date.
+    and the date is N * 12 months after the second date.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Document_van_19_jaar_oud_hoeft_nog_niet_overgebracht_te_worden is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 1:
     the calculation date is 2024-06-01.

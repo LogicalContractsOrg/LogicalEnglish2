@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:alcoholwet/vergunning#heeft_bemoeienis_bedrijfsvoering",
-      "in_program":"rs_heeft_bemoeienis_bedrijfsvoering",
+      "in_program":"the heeft bemoeienis bedrijfsvoering is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:alcoholwet/vergunning#is_ingeschreven_svh_register",
-      "in_program":"rs_is_ingeschreven_svh_register",
+      "in_program":"the is ingeschreven svh register is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:alcoholwet/vergunning#is_onder_curatele",
-      "in_program":"rs_is_onder_curatele",
+      "in_program":"the is onder curatele is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:alcoholwet/vergunning#is_van_slecht_levensgedrag",
-      "in_program":"rs_is_van_slecht_levensgedrag",
+      "in_program":"the is van slecht levensgedrag is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:alcoholwet/vergunning#leeftijd_leidinggevende",
-      "in_program":"rs_leeftijd_leidinggevende",
+      "in_program":"the leeftijd leidinggevende is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"rr:alcoholwet/vergunning#schriftelijke_verklaring_bevestigd",
-      "in_program":"rs_schriftelijke_verklaring_bevestigd",
+      "in_program":"the schriftelijke verklaring bevestigd is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"rr:alcoholwet/vergunning#type_bedrijf",
-      "in_program":"rs_type_bedrijf",
+      "in_program":"the type bedrijf is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"rr:alcoholwet/vergunning#vloeroppervlakte",
-      "in_program":"rs_vloeroppervlakte",
+      "in_program":"the vloeroppervlakte is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -67,113 +67,113 @@
     },
     {
       "element":"rr:alcoholwet/vergunning#minimale_leeftijd",
-      "in_program":"rs_minimale_leeftijd",
+      "in_program":"the minimale leeftijd is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#minimale_vloeroppervlakte_horeca",
-      "in_program":"rs_minimale_vloeroppervlakte_horeca",
+      "in_program":"the minimale vloeroppervlakte horeca is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#minimale_vloeroppervlakte_slijterij",
-      "in_program":"rs_minimale_vloeroppervlakte_slijterij",
+      "in_program":"the minimale vloeroppervlakte slijterij is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#type_horecabedrijf",
-      "in_program":"rs_type_horecabedrijf",
+      "in_program":"the type horecabedrijf is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#type_slijtersbedrijf",
-      "in_program":"rs_type_slijtersbedrijf",
+      "in_program":"the type slijtersbedrijf is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#alcoholwet_vergunning_voldoet_aan_voorwaarden",
-      "in_program":"rs_alcoholwet_vergunning_voldoet_aan_voorwaarden",
+      "in_program":"the rule alcoholwet vergunning voldoet aan voorwaarden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#voldoet_aan_leeftijdseis",
-      "in_program":"rs_voldoet_aan_leeftijdseis",
+      "in_program":"the rule voldoet aan leeftijdseis holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#voldoet_aan_curatele_eis",
-      "in_program":"rs_voldoet_aan_curatele_eis",
+      "in_program":"the rule voldoet aan curatele eis holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#voldoet_aan_levensgedrag_eis",
-      "in_program":"rs_voldoet_aan_levensgedrag_eis",
+      "in_program":"the rule voldoet aan levensgedrag eis holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#voldoet_aan_svh_eis",
-      "in_program":"rs_voldoet_aan_svh_eis",
+      "in_program":"the rule voldoet aan svh eis holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#voldoet_aan_inrichtingseis",
-      "in_program":"rs_voldoet_aan_inrichtingseis",
+      "in_program":"the rule voldoet aan inrichtingseis holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#voldoet_aan_artikel_8",
-      "in_program":"rs_voldoet_aan_artikel_8",
+      "in_program":"the rule voldoet aan artikel 8 holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#voldoet_aan_nationale_eisen",
-      "in_program":"rs_voldoet_aan_nationale_eisen",
+      "in_program":"the rule voldoet aan nationale eisen holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:alcoholwet/vergunning#weigeringsgrond_nationaal",
-      "in_program":"rs_weigeringsgrond_nationaal",
+      "in_program":"the weigeringsgrond nationaal is *a text*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -211,12 +211,13 @@
   },
   "meta": {
     "artifacts": ["sources/rr/alcoholwet/vergunning.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_alcoholwet_vergunning",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":4
 }

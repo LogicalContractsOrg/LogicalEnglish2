@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,44 +22,44 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#activiteit | input | encoded | input -> a fact the scenario states | rs_activiteit |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#alcoholpercentage | input | encoded | input -> a fact the scenario states | rs_alcoholpercentage |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#heeft_agp_vergunning_register | input | encoded | input -> a fact the scenario states | rs_heeft_agp_vergunning_register |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#hoeveelheid_hectoliter | input | encoded | input -> a fact the scenario states | rs_hoeveelheid_hectoliter |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#is_kleine_brouwerij | input | encoded | input -> a fact the scenario states | rs_is_kleine_brouwerij |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_product | input | encoded | input -> a fact the scenario states | rs_type_product |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#grens_bier_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_grens_bier_alcohol |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#grens_overig_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_grens_overig_alcohol |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_bier | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_bier |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_overige_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_overige_alcohol |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_tussenproduct_mousserend | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_tussenproduct_mousserend |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_tussenproduct_niet_mousserend | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_tussenproduct_niet_mousserend |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_wijn_mousserend | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_wijn_mousserend |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_wijn_niet_mousserend | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_wijn_niet_mousserend |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#activiteit_opslag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_activiteit_opslag |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#activiteit_productie | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_activiteit_productie |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_klein_per_hl_per_procent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_bier_klein_per_hl_per_procent |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_minimum_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_bier_minimum_per_hl |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_per_hl_per_procent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_bier_per_hl_per_procent |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#grens_wijn_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_grens_wijn_alcohol |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn_hoog_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_wijn_hoog_per_hl |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn_laag_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_wijn_laag_per_hl |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#grens_tussen_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_grens_tussen_alcohol |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussen_hoog_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_tussen_hoog_per_hl |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussen_laag_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_tussen_laag_per_hl |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_overige_per_hl_per_procent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_overige_per_hl_per_procent |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#is_accijnsgoed | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_is_accijnsgoed |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#accijnscategorie | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_accijnscategorie |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_per_hectoliter_in_eurocent |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_verschuldigde_accijns_in_eurocent |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#agp_vergunning_vereist | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_agp_vergunning_vereist |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#voldoet_aan_vergunningsplicht | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_vergunningsplicht |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_bier_in_eurocent |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_wijn_in_eurocent |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussenproduct_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_tussenproduct_in_eurocent |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_overige_alcohol_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_tarief_overige_alcohol_in_eurocent |  |
-| rr:wet_op_de_accijns/accijnsplicht_alcohol#heeft_agp_vergunning | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_heeft_agp_vergunning |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#activiteit | input | encoded | input -> a fact the scenario states | the activiteit is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#alcoholpercentage | input | encoded | input -> a fact the scenario states | the alcoholpercentage is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#heeft_agp_vergunning_register | input | encoded | input -> a fact the scenario states | the rule heeft agp vergunning register holds |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#hoeveelheid_hectoliter | input | encoded | input -> a fact the scenario states | the hoeveelheid hectoliter is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#is_kleine_brouwerij | input | encoded | input -> a fact the scenario states | the case is kleine brouwerij |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_product | input | encoded | input -> a fact the scenario states | the type product is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#grens_bier_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions | the grens bier alcohol is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#grens_overig_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions | the grens overig alcohol is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_bier | derived | encoded | derived value -> a rule, the formula's names as conditions | the type bier is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_overige_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions | the type overige alcohol is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_tussenproduct_mousserend | derived | encoded | derived value -> a rule, the formula's names as conditions | the type tussenproduct mousserend is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_tussenproduct_niet_mousserend | derived | encoded | derived value -> a rule, the formula's names as conditions | the type tussenproduct niet mousserend is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_wijn_mousserend | derived | encoded | derived value -> a rule, the formula's names as conditions | the type wijn mousserend is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#type_wijn_niet_mousserend | derived | encoded | derived value -> a rule, the formula's names as conditions | the type wijn niet mousserend is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#activiteit_opslag | derived | encoded | derived value -> a rule, the formula's names as conditions | the activiteit opslag is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#activiteit_productie | derived | encoded | derived value -> a rule, the formula's names as conditions | the activiteit productie is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_klein_per_hl_per_procent | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief bier klein per hl per procent is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_minimum_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief bier minimum per hl is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_per_hl_per_procent | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief bier per hl per procent is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#grens_wijn_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions | the grens wijn alcohol is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn_hoog_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief wijn hoog per hl is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn_laag_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief wijn laag per hl is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#grens_tussen_alcohol | derived | encoded | derived value -> a rule, the formula's names as conditions | the grens tussen alcohol is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussen_hoog_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief tussen hoog per hl is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussen_laag_per_hl | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief tussen laag per hl is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_overige_per_hl_per_procent | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief overige per hl per procent is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule wet op de accijns accijnsplicht alcohol voldoet aan voorwaarden holds |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#is_accijnsgoed | derived | encoded | derived judgment -> a rule concluding a sentence | the case is accijnsgoed |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#accijnscategorie | derived | encoded | derived value -> a rule, the formula's names as conditions | the accijnscategorie is *a text* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief per hectoliter in eurocent is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the verschuldigde accijns in eurocent is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#agp_vergunning_vereist | derived | encoded | derived judgment -> a rule concluding a sentence | the rule agp vergunning vereist holds |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#voldoet_aan_vergunningsplicht | derived | encoded | derived judgment -> a rule concluding a sentence | the rule voldoet aan vergunningsplicht holds |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_bier_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief bier in eurocent is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_wijn_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief wijn in eurocent is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_tussenproduct_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief tussenproduct in eurocent is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_overige_alcohol_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the tarief overige alcohol in eurocent is *a number* |  |
+| rr:wet_op_de_accijns/accijnsplicht_alcohol#heeft_agp_vergunning | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft agp vergunning holds |  |
 
 ## Source tests
 

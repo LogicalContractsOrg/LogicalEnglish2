@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#aantal_werknemers",
-      "in_program":"rs_aantal_werknemers",
+      "in_program":"the aantal werknemers is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#verstrekt_mobiliteitsvergoeding",
-      "in_program":"rs_verstrekt_mobiliteitsvergoeding",
+      "in_program":"the rule verstrekt mobiliteitsvergoeding holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,33 +19,33 @@
     },
     {
       "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#werknemers_drempel",
-      "in_program":"rs_werknemers_drempel",
+      "in_program":"the werknemers drempel is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden",
-      "in_program":"rs_omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden",
+      "in_program":"the rule omgevingswet werkgebonden personenmobiliteit voldoet aan voorwaarden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#rapportageverplichting",
-      "in_program":"rs_rapportageverplichting",
+      "in_program":"the rule rapportageverplichting holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:omgevingswet/werkgebonden_personenmobiliteit#aantal_werknemers",
-      "in_program":"rs_aantal_werknemers",
+      "in_program":"the aantal werknemers is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     }
@@ -83,12 +83,13 @@
   },
   "meta": {
     "artifacts": ["sources/rr/omgevingswet/werkgebonden_personenmobiliteit.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_omgevingswet_werkgebonden_personenmobiliteit",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":3
 }

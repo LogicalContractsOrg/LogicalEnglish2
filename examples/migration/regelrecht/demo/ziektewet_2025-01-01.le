@@ -26,8 +26,11 @@ the text of "ziektewet, article 29" is at "https://wetten.overheid.nl/BWBR000188
 
 rule heeft_ziektewet_uitkering with provenance "ziektewet, article 29":
 the rule heeft ziektewet uitkering holds if
-    the calculation date is a date D
-    and 2025-01-01 <= D
-    and the zw uitkering heeft ziektewet uitkering is a text T
+    the zw uitkering heeft ziektewet uitkering is a text T
     and it is not the case that T = 0.
+
+% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2025-01-01.
 

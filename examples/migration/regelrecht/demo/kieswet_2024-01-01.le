@@ -61,15 +61,11 @@ the text of "kieswet, what it passes to a law it reads" is at "sources/rr/kieswe
 
 rule kieswet_minimum_leeftijd with provenance "kieswet, article B1":
 the kieswet minimum leeftijd is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 18.
+    N = 18.
 
 rule kieswet_voldoet_aan_voorwaarden with provenance "kieswet, article B1":
 the rule kieswet voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule heeft nederlandse nationaliteit holds
+    the rule heeft nederlandse nationaliteit holds
     and the wet brp leeftijd is a number N
     and the kieswet minimum leeftijd is a number M
     and N >= M
@@ -77,9 +73,7 @@ the rule kieswet voldoet aan voorwaarden holds if
 
 rule uitzondering_caribisch_nederland_van_toepassing_1 with provenance "Kieswet, article B1":
 the rule uitzondering caribisch nederland van toepassing holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the land van verblijf is a text
+    the land van verblijf is a text
     and the text is in ["ARUBA", "CURACAO", "SINT_MAARTEN"]
     and it is not the case that the ingezetenschapsduur jaren is a number
     and the werkzaam in nederlandse openbare dienst is a second text
@@ -87,9 +81,7 @@ the rule uitzondering caribisch nederland van toepassing holds if
 
 rule uitzondering_caribisch_nederland_van_toepassing_2 with provenance "Kieswet, article B1":
 the rule uitzondering caribisch nederland van toepassing holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the land van verblijf is a text
+    the land van verblijf is a text
     and the text is in ["ARUBA", "CURACAO", "SINT_MAARTEN"]
     and the ingezetenschapsduur jaren is a number N
     and N < 10
@@ -98,9 +90,7 @@ the rule uitzondering caribisch nederland van toepassing holds if
 
 rule heeft_stemrecht with provenance "kieswet, article B1":
 the rule heeft stemrecht holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the rule heeft nederlandse nationaliteit holds
+    the rule heeft nederlandse nationaliteit holds
     and the wet brp leeftijd is a number N
     and the kieswet minimum leeftijd is a number M
     and N >= M
@@ -109,15 +99,11 @@ the rule heeft stemrecht holds if
 
 rule referentiedatum with provenance "kieswet, what it passes to a law it reads":
 the referentiedatum is a date if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the verkiezingsdatum is the date.
+    the verkiezingsdatum is the date.
 
 rule not_uitzondering_caribisch_nederland_van_toepassing_1 with provenance "kieswet, article B1":
 the rule not uitzondering caribisch nederland van toepassing holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the land van verblijf is a text
+    the land van verblijf is a text
     and the text is not equal to "ARUBA"
     and the land van verblijf is a second text
     and the second text is not equal to "CURACAO"
@@ -126,17 +112,18 @@ the rule not uitzondering caribisch nederland van toepassing holds if
 
 rule not_uitzondering_caribisch_nederland_van_toepassing_2 with provenance "kieswet, article B1":
 the rule not uitzondering caribisch nederland van toepassing holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the ingezetenschapsduur jaren is a number N
+    the ingezetenschapsduur jaren is a number N
     and N >= 10.
 
 rule not_uitzondering_caribisch_nederland_van_toepassing_3 with provenance "kieswet, article B1":
 the rule not uitzondering caribisch nederland van toepassing holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the werkzaam in nederlandse openbare dienst is a text
+    the werkzaam in nederlandse openbare dienst is a text
     and the text is equal to "yes".
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Persoon_met_Nederlandse_nationaliteit_van_18__mag_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 1:
     the calculation date is 2025-03-15.

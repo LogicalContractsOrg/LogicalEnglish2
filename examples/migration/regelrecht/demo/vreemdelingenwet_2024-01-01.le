@@ -30,28 +30,31 @@ the text of "Vreemdelingenwet 2000, article 8" is at "https://wetten.overheid.nl
 
 rule verblijfsvergunning_type with provenance "Vreemdelingenwet 2000, article 8":
 the verblijfsvergunning type is a text if
+    the vergunning gegevens type is a second text
+    and the second text is in ["ONBEPAALDE_TIJD_REGULIER", "ONBEPAALDE_TIJD_ASIEL", "ONBEPAALDE_TIJD_EU", "DUURZAAM_VERBLIJF_EU"]
+    and the vergunning gegevens status is a third text
+    and the third text is in ["VERLEEND", "VERLENGD", "VAN_RECHTSWEGE"]
+    and the text is equal to "PERMANENT"
+    otherwise the eu inschrijving type is a fourth text
+    and the fourth text is equal to "EU_BURGER"
+    and the text is equal to "EU"
+    otherwise the eu inschrijving type is a fifth text
+    and the fifth text is equal to "FAMILIE_EU_BURGER"
+    and the text is equal to "EU"
+    otherwise the vergunning gegevens status is a sixth text
+    and the sixth text is in ["VERLEEND", "VERLENGD", "VAN_RECHTSWEGE"]
+    and the vergunning gegevens ingangsdatum is a text T
+    and the vergunning gegevens einddatum is a text N
+    and the vergunning gegevens ingangsdatum is a text M
+    and the calculation date is a date D
+    and M <= D
+    and the vergunning gegevens einddatum is a text K
+    and the calculation date is a date P
+    and K >= P
+    and the text is equal to "TIJDELIJK".
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-01-01 <= D
-    and the vergunning gegevens type is a second text
-        and the second text is in ["ONBEPAALDE_TIJD_REGULIER", "ONBEPAALDE_TIJD_ASIEL", "ONBEPAALDE_TIJD_EU", "DUURZAAM_VERBLIJF_EU"]
-        and the vergunning gegevens status is a third text
-        and the third text is in ["VERLEEND", "VERLENGD", "VAN_RECHTSWEGE"]
-        and the text is equal to "PERMANENT"
-        otherwise the eu inschrijving type is a fourth text
-        and the fourth text is equal to "EU_BURGER"
-        and the text is equal to "EU"
-        otherwise the eu inschrijving type is a fifth text
-        and the fifth text is equal to "FAMILIE_EU_BURGER"
-        and the text is equal to "EU"
-        otherwise the vergunning gegevens status is a sixth text
-        and the sixth text is in ["VERLEEND", "VERLENGD", "VAN_RECHTSWEGE"]
-        and the vergunning gegevens ingangsdatum is a text T
-        and the vergunning gegevens einddatum is a text N
-        and the vergunning gegevens ingangsdatum is a text M
-        and the calculation date is a date K
-        and M <= K
-        and the vergunning gegevens einddatum is a text P
-        and the calculation date is a date Q
-        and P >= Q
-        and the text is equal to "TIJDELIJK".
+    and D < 2024-01-01.
 

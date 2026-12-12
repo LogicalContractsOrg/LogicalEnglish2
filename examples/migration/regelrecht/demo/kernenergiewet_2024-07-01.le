@@ -47,15 +47,11 @@ the text of "Kernenergiewet, article 15b" is at "https://wetten.overheid.nl/BWBR
 
 rule kernenergiewet_voldoet_aan_voorwaarden with provenance "kernenergiewet, article 15":
 the rule kernenergiewet voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-07-01 <= D
-    and the activiteit type is a text
+    the activiteit type is a text
     and the text is in ["transport", "bezit", "invoer", "uitvoer", "inrichting_oprichten", "inrichting_exploiteren", "kernvoortstuwing"].
 
 rule vergunning_vereist with provenance "Kernenergiewet, article 15":
-the rule vergunning vereist holds if
-    the calculation date is a date D
-    and 2024-07-01 <= D.
+the rule vergunning vereist holds.
 
 % RESIDUE r1 BEGIN: rr:kernenergiewet#weigeringsgronden
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -91,12 +87,15 @@ the rule vergunning vereist holds if
 
 rule verouderde_technologie_te_beoordelen with provenance "Kernenergiewet, article 15b":
 the rule verouderde technologie te beoordelen holds if
-    the calculation date is a date D
-    and 2024-07-01 <= D
-    and the activiteit type is a text
+    the activiteit type is a text
     and the text is equal to "inrichting_oprichten"
     and the case is nieuwe installatie
     and the technologie beschrijving is a second text.
+
+% Every rule of the twin applies from 2024-07-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-07-01.
 
 scenario Bezit_van_splijtstoffen_met_te_hoge_stralingsdosis is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 1:
     the calculation date is 2024-07-01.

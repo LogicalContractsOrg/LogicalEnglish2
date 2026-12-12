@@ -205,24 +205,24 @@ the hoogte toeslag in eurocent is a number N if
         and M + K > P
         and a thing T = 0
         otherwise the rule wet brp heeft partner holds
-        and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number Q
-        and the percentage drempelinkomen met partner is a number R
-        and the wet inkomstenbelasting inkomen in eurocent is a number S
-        and the wet inkomstenbelasting partner inkomen in eurocent is a number U
-        and the drempelinkomen toeslagpartner is a number V
-        and a number W = S + U
-        and the minimum of W and V is a number X
-        and a thing T = Q * 2 - (R * X + 0)
+            and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number Q
+            and the percentage drempelinkomen met partner is a number R
+            and the wet inkomstenbelasting inkomen in eurocent is a number S
+            and the wet inkomstenbelasting partner inkomen in eurocent is a number U
+            and the drempelinkomen toeslagpartner is a number V
+            and a number W = S + U
+            and the minimum of W and V is a number X
+            and T = Q * 2 - (R * X + 0)
         otherwise the wet inkomstenbelasting inkomen in eurocent is a number Y
-        and the zorgtoeslagwet drempelinkomen alleenstaande is a number Z
-        and Y > Z
-        and a thing T = 0
+            and the zorgtoeslagwet drempelinkomen alleenstaande is a number Z
+            and Y > Z
+            and T = 0
         otherwise the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number B
-        and the percentage drempelinkomen alleenstaand is a number C
-        and the wet inkomstenbelasting inkomen in eurocent is a number E
-        and the zorgtoeslagwet drempelinkomen alleenstaande is a number F
-        and the minimum of E and F is a number G
-        and a thing T = B - (C * G + 0)
+            and the percentage drempelinkomen alleenstaand is a number C
+            and the wet inkomstenbelasting inkomen in eurocent is a number E
+            and the zorgtoeslagwet drempelinkomen alleenstaande is a number F
+            and the minimum of E and F is a number G
+            and T = B - (C * G + 0)
     and N = round(T).
 
 rule referentiedatum with provenance "zorgtoeslagwet, what it passes to a law it reads":

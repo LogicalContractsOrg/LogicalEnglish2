@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/archiefwet/overbrenging.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,16 +22,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:archiefwet/overbrenging#aanmaakdatum | input | encoded | input -> a fact the scenario states | rs_aanmaakdatum |  |
-| rr:archiefwet/overbrenging#machtiging_datum | input | encoded | input -> a fact the scenario states | rs_machtiging_datum |  |
-| rr:archiefwet/overbrenging#opschortingsmachtiging | input | encoded | input -> a fact the scenario states | rs_opschortingsmachtiging |  |
-| rr:archiefwet/overbrenging#veelvuldig_gebruik | input | encoded | input -> a fact the scenario states | rs_veelvuldig_gebruik |  |
-| rr:archiefwet/overbrenging#voor_vernietiging | input | encoded | input -> a fact the scenario states | rs_voor_vernietiging |  |
-| rr:archiefwet/overbrenging#maximale_termijn_machtiging_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_maximale_termijn_machtiging_jaren |  |
-| rr:archiefwet/overbrenging#minimale_leeftijd_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimale_leeftijd_jaren |  |
-| rr:archiefwet/overbrenging#uiterste_leeftijd_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_uiterste_leeftijd_jaren |  |
-| rr:archiefwet/overbrenging#moet_overgebracht_worden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_moet_overgebracht_worden |  |
-| rr:archiefwet/overbrenging#uiterste_overbrengdatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_uiterste_overbrengdatum |  |
+| rr:archiefwet/overbrenging#aanmaakdatum | input | encoded | input -> a fact the scenario states | the aanmaakdatum is *a date* |  |
+| rr:archiefwet/overbrenging#machtiging_datum | input | encoded | input -> a fact the scenario states | the machtiging datum is *a date* |  |
+| rr:archiefwet/overbrenging#opschortingsmachtiging | input | encoded | input -> a fact the scenario states | the opschortingsmachtiging is *a text* |  |
+| rr:archiefwet/overbrenging#veelvuldig_gebruik | input | encoded | input -> a fact the scenario states | the veelvuldig gebruik is *a text* |  |
+| rr:archiefwet/overbrenging#voor_vernietiging | input | encoded | input -> a fact the scenario states | the voor vernietiging is *a text* |  |
+| rr:archiefwet/overbrenging#maximale_termijn_machtiging_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions | the maximale termijn machtiging jaren is *a number* |  |
+| rr:archiefwet/overbrenging#minimale_leeftijd_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions | the minimale leeftijd jaren is *a number* |  |
+| rr:archiefwet/overbrenging#uiterste_leeftijd_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions | the uiterste leeftijd jaren is *a number* |  |
+| rr:archiefwet/overbrenging#moet_overgebracht_worden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule moet overgebracht worden holds |  |
+| rr:archiefwet/overbrenging#uiterste_overbrengdatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the uiterste overbrengdatum is *a date* |  |
 
 ## Source tests
 

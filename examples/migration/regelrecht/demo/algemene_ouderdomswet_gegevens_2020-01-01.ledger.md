@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/algemene_ouderdomswet_gegevens.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,21 +22,21 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:algemene_ouderdomswet_gegevens#pensioengegevens_pensioenleeftijd | input | encoded | input -> a fact the scenario states | rs_pensioengegevens_pensioenleeftijd |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2013 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2013 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2014 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2014 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2015 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2015 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2016 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2016 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2017 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2017 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2018 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2018 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2019 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2019 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2020 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2020 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2021 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2021 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2022 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2022 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2023 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2023 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2024 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_2024 |  |
-| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_voor_2013 | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_pensioenleeftijd_voor_2013 |  |
-| rr:algemene_ouderdomswet_gegevens#algemene_ouderdomswet_gegevens_pensioenleeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_algemene_ouderdomswet_gegevens_pensioenleeftijd |  |
+| rr:algemene_ouderdomswet_gegevens#pensioengegevens_pensioenleeftijd | input | encoded | input -> a fact the scenario states | the pensioengegevens pensioenleeftijd is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2013 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2013 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2014 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2014 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2015 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2015 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2016 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2016 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2017 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2017 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2018 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2018 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2019 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2019 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2020 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2020 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2021 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2021 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2022 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2022 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2023 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2023 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_2024 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd 2024 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#pensioenleeftijd_voor_2013 | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenleeftijd voor 2013 is *a number* |  |
+| rr:algemene_ouderdomswet_gegevens#algemene_ouderdomswet_gegevens_pensioenleeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene ouderdomswet gegevens pensioenleeftijd is *a number* |  |
 | article 7a: formule van lid 2 (V = (L - 18,26) - (P - 65)) voor het kalenderjaar van verhoging vanaf 2025 | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | P is de pensioengerechtigde leeftijd in het voorafgaande kalenderjaar, dus de uitkomst van diezelfde formule een jaar eerder. De tekst geeft geen getal voor P in enig jaar vanaf 2025 (in tegenstelling tot de tabel in lid 1 onder a t/m m, die tot en met 2024 wel vaste getallen geeft); zonder een jaarreeks van eerder vastgestelde P-waarden (het "landelijk vastgesteld gegeven" waarnaar Onze Minister via de Staatscourant verwijst, lid 2 slot) kan de cascade voor 2025 en later niet uit deze tekst worden afgeleid. Zie ook de leeftijdsbepaling-wet (algemene_ouderdomswet/leeftijdsbepaling/SVB-2024-01-01.yaml), die dezelfde formule voor 2026+ modelleert met een reeks vaste jaarwaarden (`verhoging_2013`..`verhoging_2025`) die evenmin uit déze wettekst blijken. |
 
 ## Source tests

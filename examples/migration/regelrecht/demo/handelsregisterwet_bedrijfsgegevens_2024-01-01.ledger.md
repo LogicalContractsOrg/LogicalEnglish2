@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/handelsregisterwet/bedrijfsgegevens.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,16 +22,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_aantal_werknemers | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_aantal_werknemers |  |
-| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_datum_aanvang | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_datum_aanvang |  |
-| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_rechtsvorm | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_rechtsvorm |  |
-| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_status | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_status |  |
-| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_vestigingsadres | input | encoded | input -> a fact the scenario states | rs_organisatie_gegevens_vestigingsadres |  |
-| rr:handelsregisterwet/bedrijfsgegevens#handelsregisterwet_bedrijfsgegevens_aantal_werknemers | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_handelsregisterwet_bedrijfsgegevens_aantal_werknemers |  |
-| rr:handelsregisterwet/bedrijfsgegevens#handelsregisterwet_bedrijfsgegevens_status | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_handelsregisterwet_bedrijfsgegevens_status |  |
-| rr:handelsregisterwet/bedrijfsgegevens#rechtsvorm | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_rechtsvorm |  |
-| rr:handelsregisterwet/bedrijfsgegevens#datum_aanvang | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_datum_aanvang |  |
-| rr:handelsregisterwet/bedrijfsgegevens#vestigingsadres | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_vestigingsadres |  |
+| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_aantal_werknemers | input | encoded | input -> a fact the scenario states | the organisatie gegevens aantal werknemers is *a number* |  |
+| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_datum_aanvang | input | encoded | input -> a fact the scenario states | the organisatie gegevens datum aanvang is *a date* |  |
+| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_rechtsvorm | input | encoded | input -> a fact the scenario states | the organisatie gegevens rechtsvorm is *a text* |  |
+| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_status | input | encoded | input -> a fact the scenario states | the organisatie gegevens status is *a text* |  |
+| rr:handelsregisterwet/bedrijfsgegevens#organisatie_gegevens_vestigingsadres | input | encoded | input -> a fact the scenario states | the organisatie gegevens vestigingsadres is *a text* |  |
+| rr:handelsregisterwet/bedrijfsgegevens#handelsregisterwet_bedrijfsgegevens_aantal_werknemers | derived | encoded | derived value -> a rule, the formula's names as conditions | the handelsregisterwet bedrijfsgegevens aantal werknemers is *a number* |  |
+| rr:handelsregisterwet/bedrijfsgegevens#handelsregisterwet_bedrijfsgegevens_status | derived | encoded | derived value -> a rule, the formula's names as conditions | the handelsregisterwet bedrijfsgegevens status is *a text* |  |
+| rr:handelsregisterwet/bedrijfsgegevens#rechtsvorm | derived | encoded | derived value -> a rule, the formula's names as conditions | the rechtsvorm is *a text* |  |
+| rr:handelsregisterwet/bedrijfsgegevens#datum_aanvang | derived | encoded | derived value -> a rule, the formula's names as conditions | the datum aanvang is *a date* |  |
+| rr:handelsregisterwet/bedrijfsgegevens#vestigingsadres | derived | encoded | derived value -> a rule, the formula's names as conditions | the vestigingsadres is *a text* |  |
 
 
 ## Coverage of the law's feature files

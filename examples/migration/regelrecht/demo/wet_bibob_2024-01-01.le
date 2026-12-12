@@ -41,35 +41,25 @@ the text of "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur
 
 rule mate_ernstig_gevaar with provenance "wet_bibob, article 9":
 the mate ernstig gevaar is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the text is equal to "ernstig_gevaar".
+    the text is equal to "ernstig_gevaar".
 
 rule mate_geen_gevaar with provenance "wet_bibob, article 9":
 the mate geen gevaar is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the text is equal to "geen_gevaar".
+    the text is equal to "geen_gevaar".
 
 rule mate_mindere_mate with provenance "wet_bibob, article 9":
 the mate mindere mate is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the text is equal to "mindere_mate".
+    the text is equal to "mindere_mate".
 
 rule mate_van_gevaar with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the mate van gevaar is a text if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the advies uitgebracht is a second text
+    the advies uitgebracht is a second text
     and the second text is equal to "yes"
     and the advies mate van gevaar is the text.
 
 rule weigering_mogelijk with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the rule weigering mogelijk holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the advies uitgebracht is a text
+    the advies uitgebracht is a text
     and the text is equal to "yes"
     and the advies mate van gevaar is a text T
     and the mate ernstig gevaar is a text N
@@ -77,9 +67,7 @@ the rule weigering mogelijk holds if
 
 rule voorschriften_mogelijk_1 with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the rule voorschriften mogelijk holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the advies uitgebracht is a text
+    the advies uitgebracht is a text
     and the text is equal to "yes"
     and the advies mate van gevaar is a text T
     and the mate mindere mate is a text N
@@ -87,9 +75,7 @@ the rule voorschriften mogelijk holds if
 
 rule voorschriften_mogelijk_2 with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the rule voorschriften mogelijk holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the advies uitgebracht is a text
+    the advies uitgebracht is a text
     and the text is equal to "yes"
     and the advies mate van gevaar is a text T
     and the mate ernstig gevaar is a text N
@@ -99,25 +85,24 @@ the rule voorschriften mogelijk holds if
 
 rule verlening_geadviseerd_1 with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the rule verlening geadviseerd holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the advies uitgebracht is a text
+    the advies uitgebracht is a text
     and the text is equal to "no".
 
 rule verlening_geadviseerd_2 with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the rule verlening geadviseerd holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the advies mate van gevaar is a text T
+    the advies mate van gevaar is a text T
     and the mate geen gevaar is a text N
     and T = N.
 
 rule relatie_strafbare_feiten with provenance "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur, article 3":
 the rule relatie strafbare feiten holds if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the relatie tot strafbare feiten is a text
+    the relatie tot strafbare feiten is a text
     and the text is equal to "yes".
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 
 scenario Geen_Bibob_advies_aangevraagd___verlening_niet_belemmerd is, as stated in "sources/rr/wet_bibob.test.yaml" at case 1:
     the calculation date is 2024-06-01.

@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:penitentiaire_beginselenwet#inrichting_type",
-      "in_program":"rs_inrichting_type",
+      "in_program":"the inrichting type is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:penitentiaire_beginselenwet#status",
-      "in_program":"rs_status",
+      "in_program":"the status is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,9 +19,9 @@
     },
     {
       "element":"rr:penitentiaire_beginselenwet#is_gedetineerd",
-      "in_program":"rs_is_gedetineerd",
+      "in_program":"the case is gedetineerd",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     }
@@ -29,12 +29,13 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/rr/penitentiaire_beginselenwet.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_penitentiaire_beginselenwet",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":0
 }

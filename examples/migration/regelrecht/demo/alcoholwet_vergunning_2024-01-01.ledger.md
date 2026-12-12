@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/alcoholwet/vergunning.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -22,28 +22,28 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:alcoholwet/vergunning#heeft_bemoeienis_bedrijfsvoering | input | encoded | input -> a fact the scenario states | rs_heeft_bemoeienis_bedrijfsvoering |  |
-| rr:alcoholwet/vergunning#is_ingeschreven_svh_register | input | encoded | input -> a fact the scenario states | rs_is_ingeschreven_svh_register |  |
-| rr:alcoholwet/vergunning#is_onder_curatele | input | encoded | input -> a fact the scenario states | rs_is_onder_curatele |  |
-| rr:alcoholwet/vergunning#is_van_slecht_levensgedrag | input | encoded | input -> a fact the scenario states | rs_is_van_slecht_levensgedrag |  |
-| rr:alcoholwet/vergunning#leeftijd_leidinggevende | input | encoded | input -> a fact the scenario states | rs_leeftijd_leidinggevende |  |
-| rr:alcoholwet/vergunning#schriftelijke_verklaring_bevestigd | input | encoded | input -> a fact the scenario states | rs_schriftelijke_verklaring_bevestigd |  |
-| rr:alcoholwet/vergunning#type_bedrijf | input | encoded | input -> a fact the scenario states | rs_type_bedrijf |  |
-| rr:alcoholwet/vergunning#vloeroppervlakte | input | encoded | input -> a fact the scenario states | rs_vloeroppervlakte |  |
-| rr:alcoholwet/vergunning#minimale_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimale_leeftijd |  |
-| rr:alcoholwet/vergunning#minimale_vloeroppervlakte_horeca | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimale_vloeroppervlakte_horeca |  |
-| rr:alcoholwet/vergunning#minimale_vloeroppervlakte_slijterij | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_minimale_vloeroppervlakte_slijterij |  |
-| rr:alcoholwet/vergunning#type_horecabedrijf | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_horecabedrijf |  |
-| rr:alcoholwet/vergunning#type_slijtersbedrijf | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_type_slijtersbedrijf |  |
-| rr:alcoholwet/vergunning#alcoholwet_vergunning_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_alcoholwet_vergunning_voldoet_aan_voorwaarden |  |
-| rr:alcoholwet/vergunning#voldoet_aan_leeftijdseis | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_leeftijdseis |  |
-| rr:alcoholwet/vergunning#voldoet_aan_curatele_eis | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_curatele_eis |  |
-| rr:alcoholwet/vergunning#voldoet_aan_levensgedrag_eis | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_levensgedrag_eis |  |
-| rr:alcoholwet/vergunning#voldoet_aan_svh_eis | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_svh_eis |  |
-| rr:alcoholwet/vergunning#voldoet_aan_inrichtingseis | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_inrichtingseis |  |
-| rr:alcoholwet/vergunning#voldoet_aan_artikel_8 | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_artikel_8 |  |
-| rr:alcoholwet/vergunning#voldoet_aan_nationale_eisen | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_voldoet_aan_nationale_eisen |  |
-| rr:alcoholwet/vergunning#weigeringsgrond_nationaal | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_weigeringsgrond_nationaal |  |
+| rr:alcoholwet/vergunning#heeft_bemoeienis_bedrijfsvoering | input | encoded | input -> a fact the scenario states | the heeft bemoeienis bedrijfsvoering is *a text* |  |
+| rr:alcoholwet/vergunning#is_ingeschreven_svh_register | input | encoded | input -> a fact the scenario states | the is ingeschreven svh register is *a text* |  |
+| rr:alcoholwet/vergunning#is_onder_curatele | input | encoded | input -> a fact the scenario states | the is onder curatele is *a text* |  |
+| rr:alcoholwet/vergunning#is_van_slecht_levensgedrag | input | encoded | input -> a fact the scenario states | the is van slecht levensgedrag is *a text* |  |
+| rr:alcoholwet/vergunning#leeftijd_leidinggevende | input | encoded | input -> a fact the scenario states | the leeftijd leidinggevende is *a number* |  |
+| rr:alcoholwet/vergunning#schriftelijke_verklaring_bevestigd | input | encoded | input -> a fact the scenario states | the schriftelijke verklaring bevestigd is *a text* |  |
+| rr:alcoholwet/vergunning#type_bedrijf | input | encoded | input -> a fact the scenario states | the type bedrijf is *a text* |  |
+| rr:alcoholwet/vergunning#vloeroppervlakte | input | encoded | input -> a fact the scenario states | the vloeroppervlakte is *a number* |  |
+| rr:alcoholwet/vergunning#minimale_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions | the minimale leeftijd is *a number* |  |
+| rr:alcoholwet/vergunning#minimale_vloeroppervlakte_horeca | derived | encoded | derived value -> a rule, the formula's names as conditions | the minimale vloeroppervlakte horeca is *a number* |  |
+| rr:alcoholwet/vergunning#minimale_vloeroppervlakte_slijterij | derived | encoded | derived value -> a rule, the formula's names as conditions | the minimale vloeroppervlakte slijterij is *a number* |  |
+| rr:alcoholwet/vergunning#type_horecabedrijf | derived | encoded | derived value -> a rule, the formula's names as conditions | the type horecabedrijf is *a text* |  |
+| rr:alcoholwet/vergunning#type_slijtersbedrijf | derived | encoded | derived value -> a rule, the formula's names as conditions | the type slijtersbedrijf is *a text* |  |
+| rr:alcoholwet/vergunning#alcoholwet_vergunning_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule alcoholwet vergunning voldoet aan voorwaarden holds |  |
+| rr:alcoholwet/vergunning#voldoet_aan_leeftijdseis | derived | encoded | derived judgment -> a rule concluding a sentence | the rule voldoet aan leeftijdseis holds |  |
+| rr:alcoholwet/vergunning#voldoet_aan_curatele_eis | derived | encoded | derived judgment -> a rule concluding a sentence | the rule voldoet aan curatele eis holds |  |
+| rr:alcoholwet/vergunning#voldoet_aan_levensgedrag_eis | derived | encoded | derived judgment -> a rule concluding a sentence | the rule voldoet aan levensgedrag eis holds |  |
+| rr:alcoholwet/vergunning#voldoet_aan_svh_eis | derived | encoded | derived judgment -> a rule concluding a sentence | the rule voldoet aan svh eis holds |  |
+| rr:alcoholwet/vergunning#voldoet_aan_inrichtingseis | derived | encoded | derived judgment -> a rule concluding a sentence | the rule voldoet aan inrichtingseis holds |  |
+| rr:alcoholwet/vergunning#voldoet_aan_artikel_8 | derived | encoded | derived judgment -> a rule concluding a sentence | the rule voldoet aan artikel 8 holds |  |
+| rr:alcoholwet/vergunning#voldoet_aan_nationale_eisen | derived | encoded | derived judgment -> a rule concluding a sentence | the rule voldoet aan nationale eisen holds |  |
+| rr:alcoholwet/vergunning#weigeringsgrond_nationaal | derived | encoded | derived value -> a rule, the formula's names as conditions | the weigeringsgrond nationaal is *a text* |  |
 
 ## Source tests
 

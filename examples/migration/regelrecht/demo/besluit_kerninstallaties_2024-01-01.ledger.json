@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"rr:besluit_kerninstallaties#aantal_deskundigen",
-      "in_program":"rs_aantal_deskundigen",
+      "in_program":"the aantal deskundigen is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:besluit_kerninstallaties#financiele_zekerheid_bedrag",
-      "in_program":"rs_financiele_zekerheid_bedrag",
+      "in_program":"the financiele zekerheid bedrag is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:besluit_kerninstallaties#heeft_beveiligingsplan",
-      "in_program":"rs_heeft_beveiligingsplan",
+      "in_program":"the rule heeft beveiligingsplan holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:besluit_kerninstallaties#heeft_noodplan",
-      "in_program":"rs_heeft_noodplan",
+      "in_program":"the rule heeft noodplan holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,65 +35,65 @@
     },
     {
       "element":"rr:besluit_kerninstallaties#minimaal_financiele_zekerheid",
-      "in_program":"rs_minimaal_financiele_zekerheid",
+      "in_program":"the minimaal financiele zekerheid is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_kerninstallaties#minimum_aantal_deskundigen",
-      "in_program":"rs_minimum_aantal_deskundigen",
+      "in_program":"the minimum aantal deskundigen is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_kerninstallaties#besluit_kerninstallaties_voldoet_aan_voorwaarden",
-      "in_program":"rs_besluit_kerninstallaties_voldoet_aan_voorwaarden",
+      "in_program":"the rule besluit kerninstallaties voldoet aan voorwaarden holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_kerninstallaties#financiele_zekerheid_gesteld",
-      "in_program":"rs_financiele_zekerheid_gesteld",
+      "in_program":"the rule financiele zekerheid gesteld holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_kerninstallaties#beveiligingsplan_voldoet",
-      "in_program":"rs_beveiligingsplan_voldoet",
+      "in_program":"the rule beveiligingsplan voldoet holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_kerninstallaties#noodplan_voldoet",
-      "in_program":"rs_noodplan_voldoet",
+      "in_program":"the rule noodplan voldoet holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_kerninstallaties#deskundigheid_voldoende",
-      "in_program":"rs_deskundigheid_voldoende",
+      "in_program":"the rule deskundigheid voldoende holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
     {
       "element":"rr:besluit_kerninstallaties#administratieve_eisen_voldaan",
-      "in_program":"rs_administratieve_eisen_voldaan",
+      "in_program":"the rule administratieve eisen voldaan holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     }
@@ -276,12 +276,13 @@
   },
   "meta": {
     "artifacts": ["sources/rr/besluit_kerninstallaties.yaml" ],
-    "date":"2026-12-09",
+    "date":"2026-12-12",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_besluit_kerninstallaties",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":9
 }

@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wgbo_vertegenwoordiger.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-09
+Date: 2026-12-12
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -24,33 +24,33 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | rs_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden |  |
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordigingen | derived | residue | residue block r1 with the rule's YAML | rs_wgbo_vertegenwoordigingen |  |
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties | derived | residue | residue block r2 with the rule's YAML | rs_wgbo_vertegenwoordiger_heeft_delegaties |  |
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_ids | derived | residue | residue block r3 with the rule's YAML | rs_wgbo_vertegenwoordiger_subject_ids |  |
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_names | derived | residue | residue block r4 with the rule's YAML | rs_wgbo_vertegenwoordiger_subject_names |  |
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_types | derived | residue | residue block r5 with the rule's YAML | rs_wgbo_vertegenwoordiger_subject_types |  |
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_delegation_types | derived | residue | residue block r6 with the rule's YAML | rs_wgbo_vertegenwoordiger_delegation_types |  |
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_permissions | derived | residue | residue block r7 with the rule's YAML | rs_wgbo_vertegenwoordiger_permissions |  |
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_from_dates | derived | residue | residue block r8 with the rule's YAML | rs_wgbo_vertegenwoordiger_valid_from_dates |  |
-| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | rs_wgbo_vertegenwoordiger_valid_until_dates |  |
-| rr:wgbo_vertegenwoordiger#is_in_familie_relaties | input | encoded | input -> a fact the scenario states | rs_is_in_familie_relaties |  |
-| input familie_relaties_item | input | encoded | a name no rule defines -> a fact the scenario states | rs_familie_relaties_item |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordigingen | derived | residue | residue block r1 with the rule's YAML | the wgbo vertegenwoordigingen is *a number* |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties | derived | residue | residue block r2 with the rule's YAML | the rule wgbo vertegenwoordiger heeft delegaties holds |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_ids | derived | residue | residue block r3 with the rule's YAML | the wgbo vertegenwoordiger subject ids is *a number* |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_names | derived | residue | residue block r4 with the rule's YAML | the wgbo vertegenwoordiger subject names is *a number* |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_types | derived | residue | residue block r5 with the rule's YAML | the wgbo vertegenwoordiger subject types is *a number* |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_delegation_types | derived | residue | residue block r6 with the rule's YAML | the wgbo vertegenwoordiger delegation types is *a number* |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_permissions | derived | residue | residue block r7 with the rule's YAML | the wgbo vertegenwoordiger permissions is *a number* |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_from_dates | derived | residue | residue block r8 with the rule's YAML | the wgbo vertegenwoordiger valid from dates is *a number* |  |
+| rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_until_dates | derived | residue | residue block r9 with the rule's YAML | the wgbo vertegenwoordiger valid until dates is *a number* |  |
+| rr:wgbo_vertegenwoordiger#is_in_familie_relaties | input | encoded | input -> a fact the scenario states | *a familie_relaties_item* is in familie relaties |  |
+| input familie_relaties_item | input | encoded | a name no rule defines -> a fact the scenario states | the familie relaties item is *a value* |  |
 | article 465: iteratie over variabel aantal WGBO-vertegenwoordigingen | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal vertegenwoordigingsrelaties is dynamisch en kan niet vooraf worden uitgerold |
 | article 465: Art. 7:465 lid 1 en 2 BW ("indien de patiënt de leeftijd van twaalf jaren nog niet heeft bereikt ... jegens de ouders die het gezag over de patiënt uitoefenen dan wel jegens zijn voogd" resp. "tenzij zodanige patiënt meerderjarig is en onder curatele staat of ten behoeve van hem het mentorschap is ingesteld, in welke gevallen nakoming jegens de curator of de mentor geschiedt") | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | Deze leden vergen, per patiënt in $familie_relaties, een opzoeking in burgerlijk_wetboek_gezag (patiënt onder de twaalf) resp. burgerlijk_wetboek_curatele en burgerlijk_wetboek_mentorschap (patiënt meerderjarig en wilsonbekwaam). Een cross-law `source` wordt eenmalig bij het inladen van een input opgelost met de actie-parameters (bv. $bsn); er is geen operatie om die aanroep te herhalen per item van een FOREACH over $familie_relaties met het bsn van dat item als parameter. Zonder die opzoeking kan de actie niet vaststellen of lid 3 (de rangorde die deze actie wel modelleert) hier toepassing mist doordat lid 1 of 2 al voorziet. |
 | article 465: nullable veld binnen een item van de array-input $familie_relaties (bv. of een specifieke relatie schriftelijk is gemachtigd, of "dat niet wenst") | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | `nullable` is in dit schema alleen declareerbaar op een top-level input of output, niet op een veld binnen een item van een array. De afwezigheid van een schriftelijk gemachtigde ("ontbreekt zodanige persoon") wordt daarom getoetst als "geen enkele relatie in de lijst heeft is_gemachtigd true", niet als een nullable veld. |
 
 ## Residue
 
-- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordigingen** (derived) — residue block r1 with the rule's YAML; in the program: rs_wgbo_vertegenwoordigingen. 
-- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties** (derived) — residue block r2 with the rule's YAML; in the program: rs_wgbo_vertegenwoordiger_heeft_delegaties. 
-- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_ids** (derived) — residue block r3 with the rule's YAML; in the program: rs_wgbo_vertegenwoordiger_subject_ids. 
-- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_names** (derived) — residue block r4 with the rule's YAML; in the program: rs_wgbo_vertegenwoordiger_subject_names. 
-- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_types** (derived) — residue block r5 with the rule's YAML; in the program: rs_wgbo_vertegenwoordiger_subject_types. 
-- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_delegation_types** (derived) — residue block r6 with the rule's YAML; in the program: rs_wgbo_vertegenwoordiger_delegation_types. 
-- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_permissions** (derived) — residue block r7 with the rule's YAML; in the program: rs_wgbo_vertegenwoordiger_permissions. 
-- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_from_dates** (derived) — residue block r8 with the rule's YAML; in the program: rs_wgbo_vertegenwoordiger_valid_from_dates. 
-- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_until_dates** (derived) — residue block r9 with the rule's YAML; in the program: rs_wgbo_vertegenwoordiger_valid_until_dates. 
+- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordigingen** (derived) — residue block r1 with the rule's YAML; in the program: the wgbo vertegenwoordigingen is *a number*. 
+- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties** (derived) — residue block r2 with the rule's YAML; in the program: the rule wgbo vertegenwoordiger heeft delegaties holds. 
+- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_ids** (derived) — residue block r3 with the rule's YAML; in the program: the wgbo vertegenwoordiger subject ids is *a number*. 
+- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_names** (derived) — residue block r4 with the rule's YAML; in the program: the wgbo vertegenwoordiger subject names is *a number*. 
+- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_types** (derived) — residue block r5 with the rule's YAML; in the program: the wgbo vertegenwoordiger subject types is *a number*. 
+- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_delegation_types** (derived) — residue block r6 with the rule's YAML; in the program: the wgbo vertegenwoordiger delegation types is *a number*. 
+- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_permissions** (derived) — residue block r7 with the rule's YAML; in the program: the wgbo vertegenwoordiger permissions is *a number*. 
+- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_from_dates** (derived) — residue block r8 with the rule's YAML; in the program: the wgbo vertegenwoordiger valid from dates is *a number*. 
+- **rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_valid_until_dates** (derived) — residue block r9 with the rule's YAML; in the program: the wgbo vertegenwoordiger valid until dates is *a number*. 
 
 ## Source tests
 

@@ -29,15 +29,11 @@ the text of "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33" i
 
 rule dagen_per_jaar with provenance "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33":
 the dagen per jaar is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 365.25.
+    N = 365.25.
 
 rule uren_per_dag with provenance "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33":
 the uren per dag is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and N = 8.
+    N = 8.
 
 % RESIDUE r1 BEGIN: rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -70,4 +66,9 @@ the uren per dag is a number N if
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r2 END
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
 

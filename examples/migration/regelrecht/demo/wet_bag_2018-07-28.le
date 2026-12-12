@@ -33,26 +33,23 @@ the text of "Wet basisregistratie adressen en gebouwen, article 2" is at "https:
 
 rule gebruiksdoel with provenance "Wet basisregistratie adressen en gebouwen, article 1":
 the gebruiksdoel is a text if
-    the calculation date is a date D
-    and 2018-07-28 <= D
-    and the verblijfsobject gebruiksdoel is the text.
+    the verblijfsobject gebruiksdoel is the text.
 
 rule oppervlakte with provenance "Wet basisregistratie adressen en gebouwen, article 1":
 the oppervlakte is a number if
-    the calculation date is a date D
-    and 2018-07-28 <= D
-    and the verblijfsobject oppervlakte is the number.
+    the verblijfsobject oppervlakte is the number.
 
 rule wet_bag_status with provenance "Wet basisregistratie adressen en gebouwen, article 1":
 the wet bag status is a text if
-    the calculation date is a date D
-    and 2018-07-28 <= D
-    and the verblijfsobject status is the text.
+    the verblijfsobject status is the text.
 
 rule is_woonfunctie with provenance "Wet basisregistratie adressen en gebouwen, article 2":
 the case is woonfunctie if
-    the calculation date is a date D
-    and 2018-07-28 <= D
-    and the verblijfsobject gebruiksdoel is a text
+    the verblijfsobject gebruiksdoel is a text
     and the text is equal to "woonfunctie".
+
+% Every rule of the twin applies from 2018-07-28: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2018-07-28.
 

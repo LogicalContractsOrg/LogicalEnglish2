@@ -33,24 +33,23 @@ the text of "Besluit activiteiten leefomgeving, article 18.15" is at "https://we
 
 rule werknemers_drempel with provenance "omgevingswet/werkgebonden_personenmobiliteit, article 18.11":
 the werknemers drempel is a number N if
-    the calculation date is a date D
-    and 2024-07-01 <= D
-    and N = 100.
+    N = 100.
 
 rule omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden with provenance "omgevingswet/werkgebonden_personenmobiliteit, article 18.11":
 the rule omgevingswet werkgebonden personenmobiliteit voldoet aan voorwaarden holds if
-    the calculation date is a date D
-    and 2024-07-01 <= D
-    and the rule verstrekt mobiliteitsvergoeding holds
+    the rule verstrekt mobiliteitsvergoeding holds
     and the aantal werknemers is a number N
     and the werknemers drempel is a number M
     and N >= M.
 
 rule rapportageverplichting with provenance "Besluit activiteiten leefomgeving, article 18.11":
 the rule rapportageverplichting holds if
+    the rule omgevingswet werkgebonden personenmobiliteit voldoet aan voorwaarden holds.
+
+% Every rule of the twin applies from 2024-07-01: a case dated earlier is refused, not answered.
+it must not be true that
     the calculation date is a date D
-    and 2024-07-01 <= D
-    and the rule omgevingswet werkgebonden personenmobiliteit voldoet aan voorwaarden holds.
+    and D < 2024-07-01.
 
 scenario Organisatie_met_100_werknemers_is_verplicht_te_rapporteren is, as stated in "sources/rr/omgevingswet/werkgebonden_personenmobiliteit.test.yaml" at case 1:
     the calculation date is 2024-07-01.
