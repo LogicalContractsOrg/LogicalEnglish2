@@ -797,6 +797,10 @@ simp(agg(Op, E, G0, R), G) :- !, simp(G0, G1),
     (   G1 == fail -> ( Op == list -> G = (R = []) ; Op == count -> G = (R = 0) ; Op == sum -> G = (R = 0) ; G = fail )
     ;   G1 == true -> G = agg(Op, E, (E = E), R)
     ;   G = agg(Op, E, G1, R) ).
+simp(otherwise(L0), G) :- !, maplist(simp, L0, L1),
+    %  an alternative that cannot hold is left out; one left is the goal
+    exclude(==(fail), L1, L),
+    (   L == [] -> G = fail ; L = [G1] -> G = G1 ; G = otherwise(L) ).
 simp(forall(C0, A0), G) :- !, simp(C0, C), simp(A0, A),
     (   C == fail -> G = true ; A == true -> G = true ; G = forall(C, A) ).
 simp(G, G).
@@ -1014,6 +1018,7 @@ cs_(list(Es), Env, V, G) :-
     maplist(elem_goal(Env, V), Es, Gs),
     ( Gs = [G1|Rest] -> foldl([X, A0, or(A0, X)]>>true, Rest, G1, G) ; G = fail ).
 cs_(if(C, T), Env, V, G) :- test(C, Env, GC), cs(T, Env, V, GT), conj(GC, GT, G).
+cs_(if(C, T, E), Env, V, G) :- var(V), cascade(if(C, T, E), Env, V, G), !.
 cs_(if(C, T, E), Env, V, or(GA, and(not(GC), GE))) :-
     test(C, Env, GC), cs_into(T, Env, V, GT), conj(GC, GT, GA), cs_into(E, Env, V, GE).
 cs_(default(L, R), Env, V, or(GL, and(not(GL2), GR))) :-
@@ -1092,13 +1097,25 @@ cs_(call(func, Q, Args), Env, V, G) :-
 cs_(call(func, Q, Args), Env, V, G) :-
     boolean_func(Q),
     call_goal(Q, Args, Env, [], GC0), GC = not(not(GC0)),
-    G = or(and(GC, V = "true"), and(not(GC), V = "false")).
+    yes_no_value(GC, V, G).
 cs_(call(rule, Q, [A]), Env, V, G) :-
     rune_model:rune_rule(reporting, Q, _, _, _, _),
     tmpl(rule(Q), F, _, _),
     cs(A, Env, X, GA), L =.. [F, X, V], conj(GA, L, G).
 cs_(T, Env, V, G) :- condition_like(T), test(T, Env, GC),
-    G = or(and(GC, V = "true"), and(not(GC), V = "false")).
+    yes_no_value(GC, V, G).
+
+%   A test as the value "true" or "false". With V not yet known, an
+%   `otherwise` cascade (review 4, R2): LE's guard of `GC and V is "true"`
+%   is GC, so it compiles to the same or(A, and(not(GC), B)) as the `or`
+%   written out, and reads `… and the value is equal to "true" otherwise the
+%   value is equal to "false"`. A known V keeps the `or` (the guard would
+%   then hold the comparison of V).
+yes_no_value(GC, V, G) :-
+    (   var(V), \+ ( term_variables(GC, Vs), member(X, Vs), X == V )
+    ->  G = otherwise([and(GC, V = "true"), V = "false"])
+    ;   G = or(and(GC, V = "true"), and(not(GC), V = "false"))
+    ).
 
 elem_goal(Env, V, E, G) :- cs_into(E, Env, V, G).
 

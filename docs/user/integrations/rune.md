@@ -126,7 +126,7 @@ and expected report are:
 The translator writes the report's namespace as the following program. The
 header comment, with the translator's disclaimer, is omitted:
 
-<!-- from: examples/migration/rune/miniature/miniregulator_minirules.le lines 3-73 -->
+<!-- from: examples/migration/rune/miniature/miniregulator_minirules.le lines 3-64 -->
 ```
 the target language is: prolog.
 
@@ -143,8 +143,6 @@ the templates are:
     the large trade of *a trade* is *a value*; memorable.
     the notional amount of *a trade* is *a value*; memorable.
     the trade identifier of *a trade* is *a value*; memorable.
-    *a value* meets condition 1 of large trade beside *a second value*.
-    *a value* meets condition 2 of large trade beside *a second value*.
 
 the knowledge base miniregulator_minirules includes:
 
@@ -159,17 +157,10 @@ a trade is reportable if
 
 % reporting rule miniature.reporting.LargeTrade: Large trade
 the large trade of a trade is a value if
-    the trade meets condition 1 of large trade beside the value
-    or the trade meets condition 2 of large trade beside the value.
-
-a value meets condition 2 of large trade beside a second value if
-    it is not the case that the value is large trade
-    and the second value is equal to "false".
-
-a value meets condition 1 of large trade beside a second value if
     it is not the case that
-        it is not the case that the value is large trade
-    and the second value is equal to "true".
+        it is not the case that the trade is large trade
+    and the value is equal to "true"
+    otherwise the value is equal to "false".
 
 % reporting rule miniature.reporting.NotionalAmount: Notional amount
 the notional amount of a trade is a value if
@@ -259,11 +250,11 @@ time; written out, it reads:
 ```
 the MiniRegulator MiniRules field largeTrade of instruction is false, because
     the large trade of instruction is false, because
-        instruction meets condition 2 of large trade beside false, because
-            it is not the case that instruction is large trade
-                (because the notional of instruction is 40000
-                 and 40000 is greater than or equal to 1000000 fails)
-            and false is equal to false
+        it is not the case that it is not the case that it is not the case that instruction is large trade
+            (because it is not the case that instruction is large trade,
+             because the notional of instruction is 40000
+             and 40000 is greater than or equal to 1000000 fails)
+        and false is equal to false
     and false is not equal to
 ```
 
@@ -290,22 +281,18 @@ holds or not, `a trade is large trade`. The rules and functions are marked
 
 `reporting rule LargeTrade` gives a `boolean` *value*, so the translator has
 to turn the sentence into `"true"` or `"false"`. It writes every call of a
-boolean `func` used as a value in one form, whatever its arguments: the value
-is `"true"` if the call holds, and `"false"` if it does not. Because a call
-can hold in several ways (a path with several values, several rules), the
-first alternative tests the call under a double negation, `it is not the
-case that it is not the case that`, which holds once at most; otherwise the
-rule would give `"true"` once for each way. Both alternatives then begin
-with a negation, which core Logical English cannot write inside an `or`, so
-each became a rule of its own (see
-[Core Logical English only](#core-logical-english-only)). The places of such
-a rule are named by their position, *a value*, *a second value*, whatever
-they hold: here the first holds the trade and the second the field's value.
-The editor's checker warns twice about these rules. The first warning says
-that a negation calls a `memorable` sentence, which wastes the cache. The
-second says that the first place is named only under a negation, so the rule
-would not name a trade if it were asked for one; the reporting rule always
-gives the trade, and the answers are correct.
+boolean `func` used as a value in one form, whatever its arguments: an
+`otherwise` cascade whose first alternative gives `"true"` if the call holds,
+and whose second gives `"false"`. Because a call can hold in several ways (a
+path with several values, several rules), the first alternative tests the
+call under a double negation, `it is not the case that it is not the case
+that`, which holds once at most; otherwise the rule would give `"true"` once
+for each way. The second alternative applies only when the first fails, so
+its guard is the negation of that test: the explanation above shows the
+three negations. Until 13 December 2026 the two alternatives were rules of
+their own, "*a value* meets condition 1 of large trade", because core
+Logical English cannot write an alternative of an `or` that begins with a
+negation (see [Core Logical English only](#core-logical-english-only)).
 
 Each field of the report type became a rule
 `the MiniRegulator MiniRules field <attribute> of a trade is a value`, which
@@ -392,7 +379,7 @@ The table follows the order of a Rune model.
 | `exists`, `is absent` | a value exists; `it is not the case that` a value exists | |
 | `=`, `<>`, `any =`, `all =` | comparisons, with Rune's reading of an empty side | See [Differences in meaning](#differences-in-meaning) |
 | `if ... then ... else` at the top of a rule | when every branch gives a constant (an enumeration's value, a text, a number, `True`): one rule, an `otherwise` cascade, each alternative its test and `the value is equal to "MTMA"`; otherwise one rule per branch, the second with `it is not the case that` the test | The cascade is written only where LE's guard of an alternative is exactly Rune's test, so a branch that gives no value does not fall through to the next one, as in Rune (since 12 December 2026) |
-| `if` inside an expression, `or` | alternatives; one that starts with a negation, a list or an aggregate becomes a rule `*a value* meets condition N of <definition>` | See [Core Logical English only](#core-logical-english-only) |
+| `if` inside an expression, `or` | alternatives; one that starts with a negation, a list or an aggregate becomes a rule `*a value* meets condition N of <definition>`. An `if … else` inside an expression whose branches give constants, and a yes-or-no function or test used as a value, are an `otherwise` cascade instead (`… and the value is equal to "true" otherwise the value is equal to "false"`, since 13 December 2026) | See [Core Logical English only](#core-logical-english-only) |
 | a list of twenty constants or more, or of `enum` values turned into text | one membership, `the value is in [...]` | DRR's list of 250 floating rate names is one condition |
 | a constructor, `PriceFormat { decimal: ..., ... }` | a value made from the place in the source and the inputs, with a rule for each attribute | |
 | a test pack (`pipeline-*.json`, `test-pack-*.json`) | one scenario file per test pack, one scenario per sample, one expected answer per field value and one for eligibility | |

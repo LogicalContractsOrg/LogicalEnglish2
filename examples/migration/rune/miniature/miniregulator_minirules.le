@@ -15,8 +15,6 @@ the templates are:
     the large trade of *a trade* is *a value*; memorable.
     the notional amount of *a trade* is *a value*; memorable.
     the trade identifier of *a trade* is *a value*; memorable.
-    *a value* meets condition 1 of large trade beside *a second value*.
-    *a value* meets condition 2 of large trade beside *a second value*.
 
 the knowledge base miniregulator_minirules includes:
 
@@ -31,17 +29,10 @@ a trade is reportable if
 
 % reporting rule miniature.reporting.LargeTrade: Large trade
 the large trade of a trade is a value if
-    the trade meets condition 1 of large trade beside the value
-    or the trade meets condition 2 of large trade beside the value.
-
-a value meets condition 2 of large trade beside a second value if
-    it is not the case that the value is large trade
-    and the second value is equal to "false".
-
-a value meets condition 1 of large trade beside a second value if
     it is not the case that
-        it is not the case that the value is large trade
-    and the second value is equal to "true".
+        it is not the case that the trade is large trade
+    and the value is equal to "true"
+    otherwise the value is equal to "false".
 
 % reporting rule miniature.reporting.NotionalAmount: Notional amount
 the notional amount of a trade is a value if
