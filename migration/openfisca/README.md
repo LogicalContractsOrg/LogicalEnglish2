@@ -1959,3 +1959,23 @@ failed in the first round's runs before and after, passed this time).
   pass on openfisca-core after the way back (`runs/roundtrip.txt`):
   country template 32 of 32, EITC 39 of 42, CTC 46 of 47, SNAP 395 of
   419, Universal Credit 166 of 167, Child Benefit 4 of 4.
+
+### 12 December 2026, later: the legal references as citations (O2)
+
+- `of_extract.py` `reference()`: a reference keyed by dates (OpenFisca-France,
+  494 of the 505 parameter files of `impot_revenu` that have one) is read, the
+  latest; a reference with a title and an address gives both,
+  `"Title (address)"`. Until now such a parameter cited its own dotted path.
+- The builder (`rulespec_twin:cited/2`) cites `"Title (address) — note"` as the
+  document Title, `is published at` the address, and the note as the rule's
+  `because`; a title that another rule cites at another address keeps its
+  whole citation. The exporter (`rulespec_export:opt_prov/2`) puts the address
+  back (`published_/2`).
+- Rebuilt with a fresh extraction: every twin but `impot_revenu` (more than 8
+  hours alone). Results unchanged: EITC 46 of 50, CTC 56 of 57, Child Benefit
+  4 of 4, Universal Credit 220 of 222, SNAP 388 of 439, the housing allowance
+  50 of 50, its cross-check 216 of 216, the contributions 4, the family
+  benefits 55 of 55, RSA 117 of 117, the country template 32 of 32. The way
+  back unchanged: 682 of 711. In the housing allowance, 361 citations of a
+  dotted path became 0, and 88 documents have their address (none before).
+

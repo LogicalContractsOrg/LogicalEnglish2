@@ -169,6 +169,10 @@ analyse(KB, MId, Rules, Cases, Options) :-
     findall(rule(H, B, O), member(rule(H, B, O), Items), Rs),
     findall(fact(H, O), ( member(fact(H, O), Items), \+ functor(H, le_text_at, _), \+ functor(H, le_published_at, _) ), Fs),
     assertz(prog_(Rs, Fs)),                 % (where a problem found while writing is)
+    %  where each document is published: a citation gets its address back
+    %  ("Salary (https://law.gov.example/salary)", review 3, O2)
+    retractall(published_(_, _)),
+    forall(( member(fact(PH, _), Items), PH =.. [le_published_at, PD, PU] ), assertz(published_(PD, PU))),
     subject_nouns(Ts, SNs), b_setval(rs_subject_nouns, SNs),
     forall(member(T, Ts), classify(T, Rs, Fs)),
     given_inputs,
@@ -915,6 +919,8 @@ dtype(R, 'Rate') :- memberchk(R, [rate, "rate"]), !.
 dtype(D, 'Date') :- memberchk(D, [date, "date"]), !.
 dtype(_, 'Decimal').
 
+:- dynamic published_/2.
+
 opt_prov(O, P) :-
     (   memberchk(provenance(Ps), O), memberchk(as_stated_in(D0), Ps)
     ->  %  the document and its locator as one citation again: "26 USC 32"
@@ -924,7 +930,8 @@ opt_prov(O, P) :-
             format(string(D), "~w~w~w", [D0, Sep, L])
         ;   D = D0
         ),
-        ( memberchk(confer(Q), Ps) -> format(string(P), "~w, \"~w\"", [D, Q]) ; format(string(P), "~w", [D]) )
+        ( atom_string(D0, DS), published_(PD, U), atom_string(PD, DS) -> format(string(D1), "~w (~w)", [D, U]) ; D1 = D ),
+        ( memberchk(confer(Q), Ps) -> format(string(P), "~w, \"~w\"", [D1, Q]) ; format(string(P), "~w", [D1]) )
     ;   P = none
     ).
 

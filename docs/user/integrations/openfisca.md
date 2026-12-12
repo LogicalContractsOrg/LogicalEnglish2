@@ -300,7 +300,7 @@ approximated (changed in a documented way) or left as residue.
 | `definition_period` `MONTH`, `YEAR` | the scenario is about one period, the test's | encoded |
 | `definition_period` `ETERNITY` | a template without a period, read at every period | encoded |
 | `set_input_divide_by_period`, `set_input_dispatch_by_period` | a yearly value that a test gives for a monthly variable: a twelfth of it, or the same value, each month | encoded |
-| `label`, `reference` | the rule's citation: `rule flat_tax with provenance "…"` | encoded |
+| `label`, `reference` | the rule's citation: `rule flat_tax with provenance "…"`. The document is the label; a reference that is an address is its `is published at` (`"Salary" is published at "https://law.gov.example/salary".`). A parameter cites the title and address of its reference, the latest when OpenFisca-France keys them by date | encoded |
 | `formula`, `formula_2016_12_01`, `end` | one rule per dated formula, each for its dates; after `end`, the default | encoded; if one dated formula is residue, the whole variable is |
 | `person("x", period)`, `unit("x", period)` | a condition on the variable of the same entity | encoded |
 | `person.household("x", period)` (a person reads its group) | the value of the group the person is a member of | encoded |

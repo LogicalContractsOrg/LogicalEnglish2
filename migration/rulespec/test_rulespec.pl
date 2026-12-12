@@ -181,6 +181,18 @@ test(a_condition_as_a_number) :-
 %   value of the subject comes before it in the IR: the writer folds that
 %   value into the calculation after the sum, and the sum would range over
 %   every group of the members (RSA's resources, three times the value).
+%   A citation "Title (address) — note": the document is the title, published
+%   at the address, the note the rule's reason (review 3, O2).
+test(a_cited_address_is_the_documents) :-
+    retractall(rulespec_twin:doc_url(_, _)),
+    rulespec_twin:cited("Alaska Adult Public Assistance (https://www.ssa.gov/a.pdf#page=1) — the package's default", P),
+    assertion(P == [as_stated_in("Alaska Adult Public Assistance"), because("the package's default")]),
+    rulespec_twin:statute_address("Alaska Adult Public Assistance", U),
+    assertion(U == "https://www.ssa.gov/a.pdf#page=1"),
+    rulespec_twin:cited("Alaska Adult Public Assistance (https://www.ssa.gov/other.pdf)", P2),
+    assertion(P2 == [as_stated_in("Alaska Adult Public Assistance (https://www.ssa.gov/other.pdf)")]),
+    retractall(rulespec_twin:doc_url(_, _)).
+
 test(a_member_sum_names_its_subject_first) :-
     Sum = agg(sum, N, and(rs_member_of(I, S), rs_share(I, N)), K),
     assertion(rulespec_twin:aggregate_first(and(rs_benefits(S, V), and(Sum, M is V + K)), S)),

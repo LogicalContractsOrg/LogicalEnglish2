@@ -80,7 +80,7 @@ module_twin_name(Id, Name) :-
 
 %!  module_migration(+Id, +Options, -Migration) is det.
 module_migration(Id, Options, migration(Meta, program(Header, Items), Ledger, Tests)) :-
-    retractall(sym(_, _, _)), retractall(uses(_, _, _)), retractall(doc_written(_)), retractall(residue_rule(_, _)), retractall(rel_swapped(_)), retractall(cross_entity(_, _, _)),
+    retractall(sym(_, _, _)), retractall(uses(_, _, _)), retractall(doc_written(_)), retractall(doc_url(_, _)), retractall(residue_rule(_, _)), retractall(rel_swapped(_)), retractall(cross_entity(_, _, _)),
     retractall(by_period(_)), retractall(period_rel_used(_)), retractall(person_ent(_)),
     retractall(derived_rel(_, _)), retractall(rel_alias(_, _)), retractall(entity_alias(_, _)), retractall(rel_declared(_)),
     retractall(declared_boolean(_)), retractall(rs_lib_used(_)),
@@ -1236,7 +1236,24 @@ cited(Cit, P) :-
     ->  P = [as_stated_in(MDoc), at(Rest)]
     ;   P = [as_stated_in(Cit)]                 % "26 USC 321" is not in 26 USC 32
     ).
+%   "Alaska Adult Public Assistance (https://www.ssa.gov/...) — the
+%   package's default, where the case states no value": the document is the
+%   title, published at the address (a document item, module_documents/3),
+%   and a note after it the rule's `because` (review 3, O2: until then the
+%   address and the note were part of the document's name). A title that
+%   another rule cites at another address keeps its whole citation.
+cited(Cit, P) :-
+    re_matchsub("^(?<d>.*\\S) \\((?<u>https?://[^\\s]+)\\)(?<n>.*)$", Cit, M, []),
+    normalize_space(string(Doc), M.d), Doc \== "",
+    \+ sub_string(Doc, _, _, _, "(http"),
+    atom_string(U, M.u),
+    \+ ( doc_url(Doc, U2), U2 \== U ), !,
+    ( doc_url(Doc, U) -> true ; assertz(doc_url(Doc, U)) ),
+    split_string(M.n, "", " —-–,;", [Note]),
+    ( Note == "" -> P = [as_stated_in(Doc)] ; P = [as_stated_in(Doc), because(Note)] ).
 cited(Cit, [as_stated_in(Cit)]).
+
+:- dynamic doc_url/2.
 
 %   us:statutes/26/32/c/2 is "26 USC 32(c)(2)".
 module_provision(Id, Doc) :-
@@ -1257,7 +1274,9 @@ rule_excerpt(R, X) :-
     %  typographic apostrophes as the statute's text in sources/ has them
     normalize_space(string(X), X1), X \== "".
 
-%   The public address of a section of the US Code or of the CFR.
+%   The public address of a document: the one its citation gave, or that
+%   of a section of the US Code or of the CFR.
+statute_address(Doc, Url) :- doc_url(Doc, U), !, atom_string(U, Url).
 statute_address(Doc, Url) :-
     re_matchsub("^(?<t>\\d+) (?:USC|U\\.S\\.C\\.) (?<s>[0-9A-Za-z\\-]+)(\\(.*)?$", Doc, M, []), !,
     format(string(Url), "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title~w-section~w", [M.t, M.s]).

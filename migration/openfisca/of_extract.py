@@ -359,11 +359,30 @@ class Params:
     def reference(self, node):
         md = getattr(node, 'metadata', {}) or {}
         ref = md.get('reference')
+
+        def one(r):
+            # a title with its address: "Article 197 ... (https://...)", which
+            # the twin cites as the document and its `is published at`
+            if isinstance(r, dict):
+                t, h = r.get('title'), r.get('href')
+                if t and h:
+                    return f'{t} ({h})'
+                return t or h
+            return str(r) if r else None
         if isinstance(ref, list) and ref:
-            r = ref[0]
-            return r.get('title') or r.get('href') if isinstance(r, dict) else str(r)
+            return one(ref[0])
         if isinstance(ref, dict):
-            return ref.get('title') or ref.get('href')
+            # OpenFisca-France keys a parameter's references by the date from
+            # which each applies (494 of the 505 files of impot_revenu): the
+            # latest one (review 3, O2; until 12 December 2026 the parameter
+            # cited its own dotted path)
+            dated = [k for k in ref if re.match(r'^\d{4}-\d{2}-\d{2}$', str(k))]
+            if dated and len(dated) == len(ref):
+                r = ref[max(dated, key=str)]
+                if isinstance(r, list) and r:
+                    r = r[0]
+                return one(r)
+            return one(ref)
         if isinstance(ref, str):
             return ref
         return getattr(node, 'description', None)

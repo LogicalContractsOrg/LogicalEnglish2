@@ -546,6 +546,7 @@ pour OpenFisca-France :
 | une variable calculée dont le test donne la valeur | la valeur donnée d'abord (`le rfr donné`), la règle sinon |
 | une valeur par défaut `True` (une condition remplie par défaut) | la phrase contraire, avec les mots négatifs du français : `l'individu remplit la condition non rempli obligation scolaire` |
 | une table par commune (la zone des aides au logement, par code INSEE) | un fichier CSV à côté du programme, lu par une table de Logical English |
+| les références d'un paramètre datées (`reference: 2018-01-01: {title: …, href: …}`) | la source de la règle est le titre de la plus récente (`Article 197, I.3. du Code général des impôts`), et son adresse un `est publié à` (depuis le 12 décembre 2026 ; avant, le chemin du paramètre). Le jumeau de l'impôt sur le revenu n'a pas encore été reconstruit ainsi |
 
 ### Les périodes
 
