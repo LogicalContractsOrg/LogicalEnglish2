@@ -3381,8 +3381,13 @@ needs_parens(Op, Sub, right) :- prec(Op, P), prec(Sub, P), !.
 %   connective), in which case it is quoted, and a translator that cares
 %   about the difference between an atom and a string is told.
 render_constant(X, T) :- number(X), !, render_number(X, T).
-render_constant(date(Y, M, D), T) :- integer(Y), !,
+render_constant(date(Y, M, D), T) :- integer(Y), Y >= 0, !,
     format(atom(T), '~|~`0t~d~4+-~|~`0t~d~2+-~|~`0t~d~2+', [Y, M, D]).
+%   A year before year 0 is no date LE reads (`-999999999-12-31` is a
+%   subtraction): written as the text FEEL writes for it.
+render_constant(date(Y, M, D), T) :- integer(Y), !,
+    format(string(S), '~d-~|~`0t~d~2+-~|~`0t~d~2+', [Y, M, D]),
+    render_string(S, T).
 %   In an expected answer, text is written bare: LE shows a string (or a
 %   constant it had to quote) in its answers as its words.
 render_constant(X, T) :-
