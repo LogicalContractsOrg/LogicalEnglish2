@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2015/f.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,22 +22,22 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2015/f#qualifying_immigration_or_nationality_status_for_snap_participation | derived | encoded | derived judgment -> a rule concluding a sentence | rs_qualifying_immigration_or_nationality_status_for_snap_participation |  |
-| us:statutes/7/2015/f#citizenship_or_nationality_qualifies_for_snap_participation | derived | encoded | derived judgment -> a rule concluding a sentence | rs_citizenship_or_nationality_qualifies_for_snap_participation |  |
-| us:statutes/7/2015/f#individual_ineligible_for_snap_participation_due_to_residence_or_status | derived | encoded | derived judgment -> a rule concluding a sentence | rs_individual_ineligible_for_snap_participation_due_to_residence_or_status |  |
-| us:statutes/7/2015/f#individual_income_considered_for_household_eligibility_and_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_individual_income_considered_for_household_eligibility_and_allotment |  |
-| us:statutes/7/2015/f#individual_financial_resources_considered_for_household_eligibility_and_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_individual_financial_resources_considered_for_household_eligibility_and_allotment |  |
-| input person_is_alien_lawfully_admitted_for_permanent_residence_as_immigrant | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_alien_lawfully_admitted_for_permanent_residence_as_immigrant |  |
-| input person_has_been_granted_status_of_cuban_and_haitian_entrant | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_has_been_granted_status_of_cuban_and_haitian_entrant |  |
-| input person_lawfully_resides_in_united_states_in_accordance_with_compact_of_free_association | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_lawfully_resides_in_united_states_in_accordance_with_compact_of_free_association |  |
-| input person_is_citizen_of_united_states | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_citizen_of_united_states |  |
-| input person_is_national_of_united_states | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_national_of_united_states |  |
-| input person_is_member_of_household_otherwise_eligible_to_participate_under_this_section | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_member_of_household_otherwise_eligible_to_participate_under_this_section |  |
-| input person_is_resident_of_united_states | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_resident_of_united_states |  |
-| input individual_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_income |  |
-| input state_exercises_income_pro_rata_share_option | input | encoded | a name no rule defines -> a fact the scenario states | rs_state_exercises_income_pro_rata_share_option |  |
-| input income_pro_rata_share | input | encoded | a name no rule defines -> a fact the scenario states | rs_income_pro_rata_share |  |
-| input individual_financial_resources | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_financial_resources |  |
+| us:statutes/7/2015/f#qualifying_immigration_or_nationality_status_for_snap_participation | derived | encoded | derived judgment -> a rule concluding a sentence | *a person* is qualifying immigration or nationality status for snap participation |  |
+| us:statutes/7/2015/f#citizenship_or_nationality_qualifies_for_snap_participation | derived | encoded | derived judgment -> a rule concluding a sentence | the citizenship or nationality of *a person* qualifies for snap participation |  |
+| us:statutes/7/2015/f#individual_ineligible_for_snap_participation_due_to_residence_or_status | derived | encoded | derived judgment -> a rule concluding a sentence | *a person* is individual ineligible for snap participation due to residence or status |  |
+| us:statutes/7/2015/f#individual_income_considered_for_household_eligibility_and_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions | the individual income considered for household eligibility and allotment of *a person* is *an amount* |  |
+| us:statutes/7/2015/f#individual_financial_resources_considered_for_household_eligibility_and_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions | the individual financial resources considered for household eligibility and allotment of *a person* is *an amount* |  |
+| input person_is_alien_lawfully_admitted_for_permanent_residence_as_immigrant | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is alien lawfully admitted for permanent residence as immigrant |  |
+| input person_has_been_granted_status_of_cuban_and_haitian_entrant | input | encoded | a name no rule defines -> a fact the scenario states | *a person* has been granted status of cuban and haitian entrant |  |
+| input person_lawfully_resides_in_united_states_in_accordance_with_compact_of_free_association | input | encoded | a name no rule defines -> a fact the scenario states | the person lawfully of *a person* resides in united states in accordance with compact of free association |  |
+| input person_is_citizen_of_united_states | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is citizen of united states |  |
+| input person_is_national_of_united_states | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is national of united states |  |
+| input person_is_member_of_household_otherwise_eligible_to_participate_under_this_section | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is member of household otherwise eligible to participate under this section |  |
+| input person_is_resident_of_united_states | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is resident of united states |  |
+| input individual_income | input | encoded | a name no rule defines -> a fact the scenario states | the individual income of *a person* is *an amount* |  |
+| input state_exercises_income_pro_rata_share_option | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is state exercises income pro rata share option |  |
+| input income_pro_rata_share | input | encoded | a name no rule defines -> a fact the scenario states | the income pro rata share of *a person* is *a rate* |  |
+| input individual_financial_resources | input | encoded | a name no rule defines -> a fact the scenario states | the individual financial resources of *a person* is *an amount* |  |
 
 ## Source tests
 

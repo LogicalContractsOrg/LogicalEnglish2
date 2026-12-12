@@ -22,9 +22,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| cat:smic#brut_horaire | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_brut_horaire | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
-| cat:smic#date_courante | input | encoded | input -> a fact the scenario states | rs_date_courante |  |
-| cat:smic#résidence | input | encoded | input -> a fact the scenario states | rs_résidence |  |
+| cat:smic#brut_horaire | derived | approximated | derived value -> a rule, the formula's names as conditions | le brut horaire est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:smic#date_courante | input | encoded | input -> a fact the scenario states | la date courante est *une date* |  |
+| cat:smic#résidence | input | encoded | input -> a fact the scenario states | la résidence est *un code* |  |
 
 ## Source tests
 

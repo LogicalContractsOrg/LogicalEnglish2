@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2014/e/2/B.yaml, sources/us/statutes/7/2014/e/2.yaml, sources/us/statutes/7/2014/e/6/A.yaml, sources/us/policies/usda/snap/fy-2026-cola/maximum-allotments.yaml, sources/us/statutes/7/2017/a.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,45 +22,45 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2014/e/2/B#snap_earned_income_deduction_rate | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_earned_income_deduction_rate |  |
-| us:statutes/7/2014/e/2#snap_earned_income_subject_to_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_earned_income_subject_to_deduction |  |
-| us:statutes/7/2014/e/2#snap_earned_income_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_earned_income_deduction |  |
-| us:statutes/7/2014/e/6/A#snap_net_income_pre_shelter | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_net_income_pre_shelter |  |
-| us:statutes/7/2014/e/6/A#snap_net_income | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_net_income |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_table |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_additional_member |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_one_person_thrifty_food_plan_cost | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_one_person_thrifty_food_plan_cost |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_urban_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_alaska_urban_table |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_urban_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_alaska_urban_additional_member |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_1_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_alaska_rural_1_table |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_1_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_alaska_rural_1_additional_member |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_2_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_alaska_rural_2_table |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_2_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_alaska_rural_2_additional_member |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_guam_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_guam_table |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_guam_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_guam_additional_member |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_hawaii_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_hawaii_table |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_hawaii_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_hawaii_additional_member |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_virgin_islands_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_virgin_islands_table |  |
-| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_virgin_islands_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_maximum_allotment_virgin_islands_additional_member |  |
-| us:statutes/7/2017/a#snap_household_food_contribution_rate | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_household_food_contribution_rate |  |
-| us:statutes/7/2017/a#snap_minimum_allotment_rate | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_minimum_allotment_rate |  |
-| us:statutes/7/2017/a#snap_minimum_allotment_household_size_limit | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | rs_snap_minimum_allotment_household_size_limit |  |
-| us:statutes/7/2017/a#snap_net_income_for_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_net_income_for_allotment |  |
-| us:statutes/7/2017/a#snap_household_food_contribution | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_household_food_contribution |  |
-| us:statutes/7/2017/a#snap_allotment_before_minimum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_allotment_before_minimum |  |
-| us:statutes/7/2017/a#snap_minimum_monthly_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_minimum_monthly_allotment |  |
-| us:statutes/7/2017/a#snap_regular_month_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | rs_snap_regular_month_allotment |  |
-| input snap_countable_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_countable_earned_income |  |
-| input work_supplementation_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_work_supplementation_earned_income |  |
-| input snap_monthly_household_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_monthly_household_income |  |
-| input snap_standard_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_standard_deduction |  |
-| input dependent_care_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_dependent_care_deduction |  |
-| input child_support_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_child_support_deduction |  |
-| input medical_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_medical_deduction |  |
-| input snap_excess_shelter_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_excess_shelter_deduction |  |
-| input household_size | input | encoded | a name no rule defines -> a fact the scenario states | rs_household_size |  |
-| input snap_eligible | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_eligible |  |
+| us:statutes/7/2014/e/2/B#snap_earned_income_deduction_rate | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap earned income deduction rate is *a rate* |  |
+| us:statutes/7/2014/e/2#snap_earned_income_subject_to_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap earned income subject to deduction of *a household* is *an amount* |  |
+| us:statutes/7/2014/e/2#snap_earned_income_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap earned income deduction of *a household* is *an amount* |  |
+| us:statutes/7/2014/e/6/A#snap_net_income_pre_shelter | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap net income pre shelter of *a household* is *an amount* |  |
+| us:statutes/7/2014/e/6/A#snap_net_income | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap net income of *a household* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | the snap maximum allotment table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap maximum allotment additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap maximum allotment of *a household* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_one_person_thrifty_food_plan_cost | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap one person thrifty food plan cost of *a household* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_urban_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | the snap maximum allotment alaska urban table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_urban_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap maximum allotment alaska urban additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_1_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | the snap maximum allotment alaska rural 1 table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_1_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap maximum allotment alaska rural 1 additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_2_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | the snap maximum allotment alaska rural 2 table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_2_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap maximum allotment alaska rural 2 additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_guam_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | the snap maximum allotment guam table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_guam_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap maximum allotment guam additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_hawaii_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | the snap maximum allotment hawaii table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_hawaii_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap maximum allotment hawaii additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_virgin_islands_table | parameter | encoded | indexed parameter -> one fact per row, 1 version(s) guarded by the calculation date | the snap maximum allotment virgin islands table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/maximum-allotments#snap_maximum_allotment_virgin_islands_additional_member | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap maximum allotment virgin islands additional member is *an amount* |  |
+| us:statutes/7/2017/a#snap_household_food_contribution_rate | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap household food contribution rate is *a rate* |  |
+| us:statutes/7/2017/a#snap_minimum_allotment_rate | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap minimum allotment rate is *a rate* |  |
+| us:statutes/7/2017/a#snap_minimum_allotment_household_size_limit | parameter | encoded | parameter -> a fact, cited, 1 version(s) guarded by the calculation date | the snap minimum allotment household size limit is *a number* |  |
+| us:statutes/7/2017/a#snap_net_income_for_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap net income for allotment of *a household* is *an amount* |  |
+| us:statutes/7/2017/a#snap_household_food_contribution | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap household food contribution of *a household* is *an amount* |  |
+| us:statutes/7/2017/a#snap_allotment_before_minimum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap allotment before minimum of *a household* is *an amount* |  |
+| us:statutes/7/2017/a#snap_minimum_monthly_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap minimum monthly allotment of *a household* is *an amount* |  |
+| us:statutes/7/2017/a#snap_regular_month_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap regular month allotment of *a household* is *an amount* |  |
+| input snap_countable_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | the snap countable earned income of *a household* is *an amount* |  |
+| input work_supplementation_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | the work supplementation earned income of *a household* is *an amount* |  |
+| input snap_monthly_household_income | input | encoded | a name no rule defines -> a fact the scenario states | the snap monthly household income of *a household* is *an amount* |  |
+| input snap_standard_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the snap standard deduction of *a household* is *an amount* |  |
+| input dependent_care_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the dependent care deduction of *a household* is *an amount* |  |
+| input child_support_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the child support deduction of *a household* is *an amount* |  |
+| input medical_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the medical deduction of *a household* is *an amount* |  |
+| input snap_excess_shelter_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the snap excess shelter deduction of *a household* is *an amount* |  |
+| input household_size | input | encoded | a name no rule defines -> a fact the scenario states | the household size of *a household* is *a number* |  |
+| input snap_eligible | input | encoded | a name no rule defines -> a fact the scenario states | *a household* is snap eligible |  |
 
 ## Source tests
 

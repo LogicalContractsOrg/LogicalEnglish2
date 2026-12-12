@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"cat:prestations_familiales#conditions_hors_âge",
-      "in_program":"rs_conditions_hors_âge",
+      "in_program":"*un enfant prestations familiales* remplit la condition conditions hors âge",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"cat:prestations_familiales#date_courante",
-      "in_program":"rs_date_courante",
+      "in_program":"la date courante est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"cat:prestations_familiales#date_de_naissance",
-      "in_program":"rs_date_de_naissance",
+      "in_program":"la date de naissance de *un enfant prestations familiales* est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"cat:prestations_familiales#droit_ouvert",
-      "in_program":"rs_droit_ouvert",
+      "in_program":"*un enfant prestations familiales* remplit la condition droit ouvert",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -35,7 +35,7 @@
     },
     {
       "element":"cat:prestations_familiales#obligation_scolaire",
-      "in_program":"rs_obligation_scolaire",
+      "in_program":"la obligation scolaire de *un enfant prestations familiales* est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"cat:prestations_familiales#plafond_l512_3_2",
-      "in_program":"rs_plafond_l512_3_2",
+      "in_program":"le plafond l512 3 2 est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"cat:prestations_familiales#régime_outre_mer_l751_1",
-      "in_program":"rs_régime_outre_mer_l751_1",
+      "in_program":"la condition régime outre mer l751 1 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"cat:prestations_familiales#rémuneration_mensuelle",
-      "in_program":"rs_rémuneration_mensuelle",
+      "in_program":"la rémuneration mensuelle de *un enfant prestations familiales* est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"cat:prestations_familiales#résidence",
-      "in_program":"rs_résidence",
+      "in_program":"la résidence est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"cat:prestations_familiales#smic_brut_horaire",
-      "in_program":"rs_smic_brut_horaire",
+      "in_program":"le smic brut horaire est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -83,7 +83,7 @@
     },
     {
       "element":"cat:prestations_familiales#smic_date_courante",
-      "in_program":"rs_smic_date_courante",
+      "in_program":"le smic date courante est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"cat:prestations_familiales#smic_résidence",
-      "in_program":"rs_smic_résidence",
+      "in_program":"le smic résidence est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -99,7 +99,7 @@
     },
     {
       "element":"cat:prestations_familiales#âge_l512_3_2",
-      "in_program":"rs_âge_l512_3_2",
+      "in_program":"le âge l512 3 2 est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",

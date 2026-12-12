@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2015/d/2/B.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,12 +22,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2015/d/2/B#dependent_child_age_exemption_threshold_years | parameter | encoded | parameter -> a fact, cited | rs_dependent_child_age_exemption_threshold_years |  |
-| us:statutes/7/2015/d/2/B#care_responsibility_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence | rs_care_responsibility_exemption_applies |  |
-| input person_otherwise_required_to_comply_with_paragraph_1_requirements | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_otherwise_required_to_comply_with_paragraph_1_requirements |  |
-| input person_is_parent_or_other_household_member_with_responsibility_for_care_of_dependent_child | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_parent_or_other_household_member_with_responsibility_for_care_of_dependent_child |  |
-| input dependent_child_age_years | input | encoded | a name no rule defines -> a fact the scenario states | rs_dependent_child_age_years |  |
-| input person_is_parent_or_other_household_member_with_responsibility_for_care_of_incapacitated_person | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_parent_or_other_household_member_with_responsibility_for_care_of_incapacitated_person |  |
+| us:statutes/7/2015/d/2/B#dependent_child_age_exemption_threshold_years | parameter | encoded | parameter -> a fact, cited | the dependent child age exemption threshold years is *a number* |  |
+| us:statutes/7/2015/d/2/B#care_responsibility_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence | the care responsibility exemption of *a person* applies |  |
+| input person_otherwise_required_to_comply_with_paragraph_1_requirements | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is person otherwise required to comply with paragraph 1 requirements |  |
+| input person_is_parent_or_other_household_member_with_responsibility_for_care_of_dependent_child | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is parent or other household member with responsibility for care of dependent child |  |
+| input dependent_child_age_years | input | encoded | a name no rule defines -> a fact the scenario states | the dependent child age years of *a person* is *a number* |  |
+| input person_is_parent_or_other_household_member_with_responsibility_for_care_of_incapacitated_person | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is parent or other household member with responsibility for care of incapacitated person |  |
 
 ## Source tests
 

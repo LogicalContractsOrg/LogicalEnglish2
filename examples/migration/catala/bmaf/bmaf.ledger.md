@@ -22,8 +22,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| cat:bmaf#date_courante | input | encoded | input -> a fact the scenario states | rs_date_courante |  |
-| cat:bmaf#montant | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_montant | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:bmaf#date_courante | input | encoded | input -> a fact the scenario states | la date courante est *une date* |  |
+| cat:bmaf#montant | derived | approximated | derived value -> a rule, the formula's names as conditions | le montant est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
 
 ## Source tests
 

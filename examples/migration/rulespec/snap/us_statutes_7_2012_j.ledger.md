@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2012/j.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,9 +22,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2012/j#member_of_household | data_relation | encoded | data relation -> a two-place sentence the scenario states | rs_member_of_household |  |
-| us:statutes/7/2012/j#snap_household_has_elderly_or_disabled_member | derived | encoded | derived judgment -> a rule concluding a sentence | rs_snap_household_has_elderly_or_disabled_member |  |
-| input snap_member_is_elderly_or_disabled | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_member_is_elderly_or_disabled |  |
+| us:statutes/7/2012/j#member_of_household | data_relation | encoded | data relation -> a two-place sentence the scenario states | *a person* is a member of *a household* |  |
+| us:statutes/7/2012/j#snap_household_has_elderly_or_disabled_member | derived | encoded | derived judgment -> a rule concluding a sentence | the snap household of *a household* has elderly or disabled member |  |
+| input snap_member_is_elderly_or_disabled | input | encoded | a name no rule defines -> a fact the scenario states | the snap member of *a person* is elderly or disabled |  |
 
 ## Source tests
 

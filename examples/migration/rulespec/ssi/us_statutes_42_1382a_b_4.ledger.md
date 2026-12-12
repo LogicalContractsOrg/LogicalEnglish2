@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/42/1382a/b/4.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,22 +22,22 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/42/1382a/b/4#annual_earned_income_initial_exclusion_limit | parameter | encoded | parameter -> a fact, cited | rs_annual_earned_income_initial_exclusion_limit |  |
-| us:statutes/42/1382a/b/4#earned_income_remainder_exclusion_rate | parameter | encoded | parameter -> a fact, cited | rs_earned_income_remainder_exclusion_rate |  |
-| us:statutes/42/1382a/b/4#blind_branch_earned_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_blind_branch_earned_income_excluded |  |
-| us:statutes/42/1382a/b/4#blind_branch_earning_expenses_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_blind_branch_earning_expenses_excluded |  |
-| us:statutes/42/1382a/b/4#blind_branch_self_support_plan_other_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_blind_branch_self_support_plan_other_income_excluded |  |
-| us:statutes/42/1382a/b/4#disabled_branch_earned_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_disabled_branch_earned_income_excluded |  |
-| us:statutes/42/1382a/b/4#disabled_branch_self_support_plan_other_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_disabled_branch_self_support_plan_other_income_excluded |  |
-| us:statutes/42/1382a/b/4#age_sixty_five_branch_earned_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_age_sixty_five_branch_earned_income_excluded |  |
-| input individual_or_spouse_satisfies_blind_branch_status_condition | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_or_spouse_satisfies_blind_branch_status_condition |  |
-| input earned_income_not_excluded_by_preceding_paragraphs | input | encoded | a name no rule defines -> a fact the scenario states | rs_earned_income_not_excluded_by_preceding_paragraphs |  |
-| input expenses_reasonably_attributable_to_earning_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_expenses_reasonably_attributable_to_earning_income |  |
-| input individual_has_commissioner_approved_plan_for_achieving_self_support | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_has_commissioner_approved_plan_for_achieving_self_support |  |
-| input other_income_amount_necessary_for_fulfillment_of_self_support_plan | input | encoded | a name no rule defines -> a fact the scenario states | rs_other_income_amount_necessary_for_fulfillment_of_self_support_plan |  |
-| input individual_or_spouse_satisfies_disabled_not_blind_branch_status_condition | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_or_spouse_satisfies_disabled_not_blind_branch_status_condition |  |
-| input disability_work_expense_amount_necessary_and_within_commissioner_limits | input | encoded | a name no rule defines -> a fact the scenario states | rs_disability_work_expense_amount_necessary_and_within_commissioner_limits |  |
-| input individual_or_spouse_has_attained_age_sixty_five_and_is_not_included_under_subparagraph_a_or_b | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_or_spouse_has_attained_age_sixty_five_and_is_not_included_under_subparagraph_a_or_b |  |
+| us:statutes/42/1382a/b/4#annual_earned_income_initial_exclusion_limit | parameter | encoded | parameter -> a fact, cited | the annual earned income initial exclusion limit is *an amount* |  |
+| us:statutes/42/1382a/b/4#earned_income_remainder_exclusion_rate | parameter | encoded | parameter -> a fact, cited | the earned income remainder exclusion rate is *a rate* |  |
+| us:statutes/42/1382a/b/4#blind_branch_earned_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | the blind branch earned income excluded of *a person* is *an amount* |  |
+| us:statutes/42/1382a/b/4#blind_branch_earning_expenses_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | the blind branch earning expenses excluded of *a person* is *an amount* |  |
+| us:statutes/42/1382a/b/4#blind_branch_self_support_plan_other_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | the blind branch self support plan other income excluded of *a person* is *an amount* |  |
+| us:statutes/42/1382a/b/4#disabled_branch_earned_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | the disabled branch earned income excluded of *a person* is *an amount* |  |
+| us:statutes/42/1382a/b/4#disabled_branch_self_support_plan_other_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | the disabled branch self support plan other income excluded of *a person* is *an amount* |  |
+| us:statutes/42/1382a/b/4#age_sixty_five_branch_earned_income_excluded | derived | encoded | derived value -> a rule, the formula's names as conditions | the age sixty five branch earned income excluded of *a person* is *an amount* |  |
+| input individual_or_spouse_satisfies_blind_branch_status_condition | input | encoded | a name no rule defines -> a fact the scenario states | the individual or spouse of *a person* satisfies blind branch status condition |  |
+| input earned_income_not_excluded_by_preceding_paragraphs | input | encoded | a name no rule defines -> a fact the scenario states | the earned income not excluded by preceding paragraphs of *a person* is *an amount* |  |
+| input expenses_reasonably_attributable_to_earning_income | input | encoded | a name no rule defines -> a fact the scenario states | the expenses reasonably attributable to earning income of *a person* is *an amount* |  |
+| input individual_has_commissioner_approved_plan_for_achieving_self_support | input | encoded | a name no rule defines -> a fact the scenario states | the individual of *a person* has commissioner approved plan for achieving self support |  |
+| input other_income_amount_necessary_for_fulfillment_of_self_support_plan | input | encoded | a name no rule defines -> a fact the scenario states | the other income amount necessary for fulfillment of self support plan of *a person* is *an amount* |  |
+| input individual_or_spouse_satisfies_disabled_not_blind_branch_status_condition | input | encoded | a name no rule defines -> a fact the scenario states | the individual or spouse of *a person* satisfies disabled not blind branch status condition |  |
+| input disability_work_expense_amount_necessary_and_within_commissioner_limits | input | encoded | a name no rule defines -> a fact the scenario states | the disability work expense amount necessary and within commissioner limits of *a person* is *an amount* |  |
+| input individual_or_spouse_has_attained_age_sixty_five_and_is_not_included_under_subparagraph_a_or_b | input | encoded | a name no rule defines -> a fact the scenario states | the individual or spouse of *a person* has attained age sixty five and is not included under subparagraph_a or b |  |
 
 ## Source tests
 

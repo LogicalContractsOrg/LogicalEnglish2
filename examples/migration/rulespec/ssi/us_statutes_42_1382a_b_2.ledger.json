@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"us:statutes/42/1382a/b/2#annual_general_income_exclusion_limit",
-      "in_program":"rs_annual_general_income_exclusion_limit",
+      "in_program":"the annual general income exclusion limit is *an amount*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"us:statutes/42/1382a/b/2#default_state_age_payment_age",
-      "in_program":"rs_default_state_age_payment_age",
+      "in_program":"the default state age payment age is *a number*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"us:statutes/42/1382a/b/2#state_age_payment_residency_year_requirement",
-      "in_program":"rs_state_age_payment_residency_year_requirement",
+      "in_program":"the state age payment residency year requirement is *a number*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"us:statutes/42/1382a/b/2#annual_general_income_excluded",
-      "in_program":"rs_annual_general_income_excluded",
+      "in_program":"the annual general income excluded of *a person* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"us:statutes/42/1382a/b/2#state_age_residency_payment_excluded",
-      "in_program":"rs_state_age_residency_payment_excluded",
+      "in_program":"*a payment* is state age residency payment excluded",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"input annual_income_not_paid_on_basis_of_need",
-      "in_program":"rs_annual_income_not_paid_on_basis_of_need",
+      "in_program":"the annual income not paid on basis of need of *a person* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"input payment_is_monthly_or_other_periodic",
-      "in_program":"rs_payment_is_monthly_or_other_periodic",
+      "in_program":"*a payment* is monthly or other periodic",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"input payment_received_by_individual",
-      "in_program":"rs_payment_received_by_individual",
+      "in_program":"*a payment* received by individual",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"input program_established_prior_to_july_first_nineteen_seventy_three",
-      "in_program":"rs_program_established_prior_to_july_first_nineteen_seventy_three",
+      "in_program":"*a payment* is program established prior to july first nineteen seventy three",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"input program_established_prior_to_july_first_nineteen_seventy_three_and_subsequently_amended_to_conform_to_state_or_federal_constitutional_standards",
-      "in_program":"rs_program_established_prior_to_july_first_nineteen_seventy_three_and_subsequently_amended_to_conform_to_state_or_federal_constitutional_standards",
+      "in_program":"*a payment* is program established prior to july first nineteen seventy three and subsequently amended to conform to state or federal constitutional standards",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"input payment_made_by_state_of_which_receiving_individual_is_resident",
-      "in_program":"rs_payment_made_by_state_of_which_receiving_individual_is_resident",
+      "in_program":"the payment made by state of which receiving individual of *a payment* is resident",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"input payment_program_eligibility_not_based_on_need",
-      "in_program":"rs_payment_program_eligibility_not_based_on_need",
+      "in_program":"*a payment* is payment program eligibility not based on need",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -99,7 +99,7 @@
     },
     {
       "element":"input payment_program_eligibility_based_solely_on_required_age_and_state_residency",
-      "in_program":"rs_payment_program_eligibility_based_solely_on_required_age_and_state_residency",
+      "in_program":"*a payment* is payment program eligibility based solely on required age and state residency",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -107,7 +107,7 @@
     },
     {
       "element":"input individual_first_became_eligible_individual_or_eligible_spouse_on_or_before_september_thirtieth_nineteen_eighty_five",
-      "in_program":"rs_individual_first_became_eligible_individual_or_eligible_spouse_on_or_before_september_thirtieth_nineteen_eighty_five",
+      "in_program":"*a payment* is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -115,7 +115,7 @@
     },
     {
       "element":"input individual_residency_years_under_program_as_in_effect_prior_to_january_first_nineteen_eighty_three",
-      "in_program":"rs_individual_residency_years_under_program_as_in_effect_prior_to_january_first_nineteen_eighty_three",
+      "in_program":"the individual residency years under program as in effect prior to january first nineteen eighty three of *a payment* is *a number*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -161,7 +161,7 @@
   },
   "meta": {
     "artifacts": ["sources/us/statutes/42/1382a/b/2.yaml" ],
-    "date":"2026-12-11",
+    "date":"2026-12-12",
     "licence":"CC-BY-4.0 (rulespec-us, Axiom Foundation)",
     "program":"us_statutes_42_1382a_b_2",
     "source":"Axiom RuleSpec",

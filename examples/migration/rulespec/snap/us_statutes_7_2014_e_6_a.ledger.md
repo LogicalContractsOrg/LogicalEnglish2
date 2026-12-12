@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2014/e/2/B.yaml, sources/us/statutes/7/2014/e/2.yaml, sources/us/statutes/7/2014/e/6/A.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,19 +22,19 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2014/e/2/B#snap_earned_income_deduction_rate | parameter | encoded | parameter -> a fact, cited | rs_snap_earned_income_deduction_rate |  |
-| us:statutes/7/2014/e/2#snap_earned_income_subject_to_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_earned_income_subject_to_deduction |  |
-| us:statutes/7/2014/e/2#snap_earned_income_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_earned_income_deduction |  |
-| us:statutes/7/2014/e/6/A#snap_net_income_pre_shelter | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_net_income_pre_shelter |  |
-| us:statutes/7/2014/e/6/A#snap_net_income | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_net_income |  |
-| input snap_countable_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_countable_earned_income |  |
-| input work_supplementation_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_work_supplementation_earned_income |  |
-| input snap_monthly_household_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_monthly_household_income |  |
-| input snap_standard_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_standard_deduction |  |
-| input dependent_care_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_dependent_care_deduction |  |
-| input child_support_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_child_support_deduction |  |
-| input medical_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_medical_deduction |  |
-| input snap_excess_shelter_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_excess_shelter_deduction |  |
+| us:statutes/7/2014/e/2/B#snap_earned_income_deduction_rate | parameter | encoded | parameter -> a fact, cited | the snap earned income deduction rate is *a rate* |  |
+| us:statutes/7/2014/e/2#snap_earned_income_subject_to_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap earned income subject to deduction of *a household* is *an amount* |  |
+| us:statutes/7/2014/e/2#snap_earned_income_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap earned income deduction of *a household* is *an amount* |  |
+| us:statutes/7/2014/e/6/A#snap_net_income_pre_shelter | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap net income pre shelter of *a household* is *an amount* |  |
+| us:statutes/7/2014/e/6/A#snap_net_income | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap net income of *a household* is *an amount* |  |
+| input snap_countable_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | the snap countable earned income of *a household* is *an amount* |  |
+| input work_supplementation_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | the work supplementation earned income of *a household* is *an amount* |  |
+| input snap_monthly_household_income | input | encoded | a name no rule defines -> a fact the scenario states | the snap monthly household income of *a household* is *an amount* |  |
+| input snap_standard_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the snap standard deduction of *a household* is *an amount* |  |
+| input dependent_care_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the dependent care deduction of *a household* is *an amount* |  |
+| input child_support_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the child support deduction of *a household* is *an amount* |  |
+| input medical_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the medical deduction of *a household* is *an amount* |  |
+| input snap_excess_shelter_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the snap excess shelter deduction of *a household* is *an amount* |  |
 
 ## Source tests
 

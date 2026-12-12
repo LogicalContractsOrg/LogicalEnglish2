@@ -2715,18 +2715,18 @@ ledger(Modules, Ledger) :-
               ledger_row(N, MId, R, Kind, Verdict, Mapping, InProgram, Note) ),
             L1),
     findall(entry(El, input, encoded, 'a name no rule defines -> a fact the scenario states', F, none),
-            ( sym(N, input(_), info(none, _, _, _)), format(string(El), "input ~w", [N]), functor_of(N, F) ), L2),
+            ( sym(N, input(_), info(none, _, _, _)), format(string(El), "input ~w", [N]), in_program(N, F) ), L2),
     findall(entry(El, import, approximated, 'an imported module that is not here: the names it would define are inputs the scenario states', none, none),
             ( missing_import(MI), format(string(El), "import ~w", [MI]) ), L3),
     findall(entry(El, entity, approximated, M, F, none),
-            ( cross_entity(N, CE, E), functor_of(N, F),
+            ( cross_entity(N, CE, E), in_program(N, F),
               format(string(El), "~w read by a rule of ~w", [N, CE]),
               format(string(M), "a value of ~w read for a ~w: the engine evaluates it for the same identifier, and so does the twin", [E, CE]) ), L4),
     append([L1, L2, L3, L4], Ledger).
 
 ledger_row(N, MId, R, Kind, Verdict, Mapping, F, Note) :-
     get_dict(kind, R, K0), atom_string(Kind, K0),
-    functor_of(N, F),
+    in_program(N, F),
     (   \+ sym(N, _, info(MId, _, _, _))
     ->  ( sym(N, _, info(Other, _, _, _)) -> true ; Other = '?' ),
         Verdict = approximated, Mapping = 'a second definition of a name: the twin keeps the first module''s',
@@ -2744,6 +2744,16 @@ ledger_row(N, MId, R, Kind, Verdict, Mapping, F, Note) :-
         ;   Verdict = encoded, Note = none
         ),
         kind_mapping(Kind, R, M0), format(string(Mapping), "~w~w", [M0, VT])
+    ).
+
+%   Where a name is in the program, for the ledger's "in the program"
+%   column: its template's words, which a reader finds in the twin (until 13
+%   December 2026 the builder's own functor, `rs_magi_based_income`, which
+%   is nowhere in the text).
+in_program(N, InP) :-
+    (   sym(N, K, Info), catch(once(template_item(N, K, Info, template(_, Text, _))), _, fail)
+    ->  format(string(InP), "~w", [Text])
+    ;   functor_of(N, InP)
     ).
 
 kind_mapping(parameter, R, M) :- !, ( get_dict(indexed_by, R, B), B \== null -> M = "indexed parameter -> one fact per row" ; M = "parameter -> a fact, cited" ).

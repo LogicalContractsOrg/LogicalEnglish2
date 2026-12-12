@@ -22,19 +22,19 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| cat:prestations_familiales#conditions_hors_âge | derived | encoded | derived judgment -> a rule concluding a sentence | rs_conditions_hors_âge |  |
-| cat:prestations_familiales#date_courante | input | encoded | input -> a fact the scenario states | rs_date_courante |  |
-| cat:prestations_familiales#date_de_naissance | input | encoded | input -> a fact the scenario states | rs_date_de_naissance |  |
-| cat:prestations_familiales#droit_ouvert | derived | approximated | derived judgment -> a rule concluding a sentence | rs_droit_ouvert | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
-| cat:prestations_familiales#obligation_scolaire | input | encoded | input -> a fact the scenario states | rs_obligation_scolaire |  |
-| cat:prestations_familiales#plafond_l512_3_2 | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_plafond_l512_3_2 |  |
-| cat:prestations_familiales#régime_outre_mer_l751_1 | derived | encoded | derived judgment -> a rule concluding a sentence | rs_régime_outre_mer_l751_1 |  |
-| cat:prestations_familiales#rémuneration_mensuelle | input | encoded | input -> a fact the scenario states | rs_rémuneration_mensuelle |  |
-| cat:prestations_familiales#résidence | input | encoded | input -> a fact the scenario states | rs_résidence |  |
-| cat:prestations_familiales#smic_brut_horaire | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_smic_brut_horaire | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
-| cat:prestations_familiales#smic_date_courante | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_smic_date_courante |  |
-| cat:prestations_familiales#smic_résidence | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_smic_résidence |  |
-| cat:prestations_familiales#âge_l512_3_2 | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_âge_l512_3_2 |  |
+| cat:prestations_familiales#conditions_hors_âge | derived | encoded | derived judgment -> a rule concluding a sentence | *un enfant prestations familiales* remplit la condition conditions hors âge |  |
+| cat:prestations_familiales#date_courante | input | encoded | input -> a fact the scenario states | la date courante est *une date* |  |
+| cat:prestations_familiales#date_de_naissance | input | encoded | input -> a fact the scenario states | la date de naissance de *un enfant prestations familiales* est *une date* |  |
+| cat:prestations_familiales#droit_ouvert | derived | approximated | derived judgment -> a rule concluding a sentence | *un enfant prestations familiales* remplit la condition droit ouvert | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:prestations_familiales#obligation_scolaire | input | encoded | input -> a fact the scenario states | la obligation scolaire de *un enfant prestations familiales* est *un code* |  |
+| cat:prestations_familiales#plafond_l512_3_2 | derived | encoded | derived value -> a rule, the formula's names as conditions | le plafond l512 3 2 est *un montant* |  |
+| cat:prestations_familiales#régime_outre_mer_l751_1 | derived | encoded | derived judgment -> a rule concluding a sentence | la condition régime outre mer l751 1 est remplie |  |
+| cat:prestations_familiales#rémuneration_mensuelle | input | encoded | input -> a fact the scenario states | la rémuneration mensuelle de *un enfant prestations familiales* est *un montant* |  |
+| cat:prestations_familiales#résidence | input | encoded | input -> a fact the scenario states | la résidence est *un code* |  |
+| cat:prestations_familiales#smic_brut_horaire | derived | approximated | derived value -> a rule, the formula's names as conditions | le smic brut horaire est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:prestations_familiales#smic_date_courante | derived | encoded | derived value -> a rule, the formula's names as conditions | le smic date courante est *une date* |  |
+| cat:prestations_familiales#smic_résidence | derived | encoded | derived value -> a rule, the formula's names as conditions | le smic résidence est *un code* |  |
+| cat:prestations_familiales#âge_l512_3_2 | derived | encoded | derived value -> a rule, the formula's names as conditions | le âge l512 3 2 est *un nombre* |  |
 
 ## Source tests
 

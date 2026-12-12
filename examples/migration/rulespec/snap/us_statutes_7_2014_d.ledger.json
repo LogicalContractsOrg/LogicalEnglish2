@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"us:statutes/7/2014/d#irregular_income_quarter_cap",
-      "in_program":"rs_irregular_income_quarter_cap",
+      "in_program":"the irregular income quarter cap is *an amount*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"us:statutes/7/2014/d#irregular_income_excluded_from_snap_income",
-      "in_program":"rs_irregular_income_excluded_from_snap_income",
+      "in_program":"the irregular income excluded from snap income of *a household* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"us:statutes/7/2014/d#student_child_income_age_limit",
-      "in_program":"rs_student_child_income_age_limit",
+      "in_program":"the student child income age limit is *a number*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"us:statutes/7/2014/d#student_child_earned_income_excluded_from_snap_income",
-      "in_program":"rs_student_child_earned_income_excluded_from_snap_income",
+      "in_program":"the student child earned income excluded from snap income of *a person* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"input income_received_too_infrequently_or_irregularly_to_be_reasonably_anticipated",
-      "in_program":"rs_income_received_too_infrequently_or_irregularly_to_be_reasonably_anticipated",
+      "in_program":"the income of *a household* received too infrequently or irregularly to be reasonably anticipated",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"input irregular_income_amount_in_certification_period",
-      "in_program":"rs_irregular_income_amount_in_certification_period",
+      "in_program":"the irregular income amount in certification period of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"input person_is_child_member_of_household",
-      "in_program":"rs_person_is_child_member_of_household",
+      "in_program":"*a person* is child member of household",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"input person_is_elementary_or_secondary_school_student",
-      "in_program":"rs_person_is_elementary_or_secondary_school_student",
+      "in_program":"*a person* is elementary or secondary school student",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"input person_age",
-      "in_program":"rs_person_age",
+      "in_program":"the person age of *a person* is *a number*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"input child_earned_income_amount",
-      "in_program":"rs_child_earned_income_amount",
+      "in_program":"the child earned income amount of *a person* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -139,7 +139,7 @@
   },
   "meta": {
     "artifacts": ["sources/us/statutes/7/2014/d.yaml" ],
-    "date":"2026-12-11",
+    "date":"2026-12-12",
     "licence":"CC-BY-4.0 (rulespec-us, Axiom Foundation)",
     "program":"us_statutes_7_2014_d",
     "source":"Axiom RuleSpec",

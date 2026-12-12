@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/policies/usda/snap/fy-2026-cola/income-eligibility-standards.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,16 +22,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_net_income_limit_100_percent_fpl_48_states_dc_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_net_income_limit_100_percent_fpl_48_states_dc_table |  |
-| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_net_income_limit_100_percent_fpl_48_states_dc_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_net_income_limit_100_percent_fpl_48_states_dc_additional_member |  |
-| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_net_income_limit_100_percent_fpl_48_states_dc | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_net_income_limit_100_percent_fpl_48_states_dc |  |
-| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_130_percent_fpl_48_states_dc_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_gross_income_limit_130_percent_fpl_48_states_dc_table |  |
-| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_130_percent_fpl_48_states_dc_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_gross_income_limit_130_percent_fpl_48_states_dc_additional_member |  |
-| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_130_percent_fpl_48_states_dc | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_gross_income_limit_130_percent_fpl_48_states_dc |  |
-| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_165_percent_fpl_48_states_dc_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_gross_income_limit_165_percent_fpl_48_states_dc_table |  |
-| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_165_percent_fpl_48_states_dc_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_gross_income_limit_165_percent_fpl_48_states_dc_additional_member |  |
-| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_165_percent_fpl_48_states_dc | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_gross_income_limit_165_percent_fpl_48_states_dc |  |
-| input household_size | input | encoded | a name no rule defines -> a fact the scenario states | rs_household_size |  |
+| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_net_income_limit_100_percent_fpl_48_states_dc_table | parameter | encoded | indexed parameter -> one fact per row | the snap net income limit 100 percent fpl 48 states dc table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_net_income_limit_100_percent_fpl_48_states_dc_additional_member | parameter | encoded | parameter -> a fact, cited | the snap net income limit 100 percent fpl 48 states dc additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_net_income_limit_100_percent_fpl_48_states_dc | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap net income limit 100 percent fpl 48 states dc of *a household* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_130_percent_fpl_48_states_dc_table | parameter | encoded | indexed parameter -> one fact per row | the snap gross income limit 130 percent fpl 48 states dc table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_130_percent_fpl_48_states_dc_additional_member | parameter | encoded | parameter -> a fact, cited | the snap gross income limit 130 percent fpl 48 states dc additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_130_percent_fpl_48_states_dc | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap gross income limit 130 percent fpl 48 states dc of *a household* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_165_percent_fpl_48_states_dc_table | parameter | encoded | indexed parameter -> one fact per row | the snap gross income limit 165 percent fpl 48 states dc table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_165_percent_fpl_48_states_dc_additional_member | parameter | encoded | parameter -> a fact, cited | the snap gross income limit 165 percent fpl 48 states dc additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2026-cola/income-eligibility-standards#snap_gross_income_limit_165_percent_fpl_48_states_dc | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap gross income limit 165 percent fpl 48 states dc of *a household* is *an amount* |  |
+| input household_size | input | encoded | a name no rule defines -> a fact the scenario states | the household size of *a household* is *a number* |  |
 
 ## Source tests
 

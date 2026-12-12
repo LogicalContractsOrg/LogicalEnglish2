@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2014/d.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,16 +22,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2014/d#irregular_income_quarter_cap | parameter | encoded | parameter -> a fact, cited | rs_irregular_income_quarter_cap |  |
-| us:statutes/7/2014/d#irregular_income_excluded_from_snap_income | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_irregular_income_excluded_from_snap_income |  |
-| us:statutes/7/2014/d#student_child_income_age_limit | parameter | encoded | parameter -> a fact, cited | rs_student_child_income_age_limit |  |
-| us:statutes/7/2014/d#student_child_earned_income_excluded_from_snap_income | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_student_child_earned_income_excluded_from_snap_income |  |
-| input income_received_too_infrequently_or_irregularly_to_be_reasonably_anticipated | input | encoded | a name no rule defines -> a fact the scenario states | rs_income_received_too_infrequently_or_irregularly_to_be_reasonably_anticipated |  |
-| input irregular_income_amount_in_certification_period | input | encoded | a name no rule defines -> a fact the scenario states | rs_irregular_income_amount_in_certification_period |  |
-| input person_is_child_member_of_household | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_child_member_of_household |  |
-| input person_is_elementary_or_secondary_school_student | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_elementary_or_secondary_school_student |  |
-| input person_age | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_age |  |
-| input child_earned_income_amount | input | encoded | a name no rule defines -> a fact the scenario states | rs_child_earned_income_amount |  |
+| us:statutes/7/2014/d#irregular_income_quarter_cap | parameter | encoded | parameter -> a fact, cited | the irregular income quarter cap is *an amount* |  |
+| us:statutes/7/2014/d#irregular_income_excluded_from_snap_income | derived | encoded | derived value -> a rule, the formula's names as conditions | the irregular income excluded from snap income of *a household* is *an amount* |  |
+| us:statutes/7/2014/d#student_child_income_age_limit | parameter | encoded | parameter -> a fact, cited | the student child income age limit is *a number* |  |
+| us:statutes/7/2014/d#student_child_earned_income_excluded_from_snap_income | derived | encoded | derived value -> a rule, the formula's names as conditions | the student child earned income excluded from snap income of *a person* is *an amount* |  |
+| input income_received_too_infrequently_or_irregularly_to_be_reasonably_anticipated | input | encoded | a name no rule defines -> a fact the scenario states | the income of *a household* received too infrequently or irregularly to be reasonably anticipated |  |
+| input irregular_income_amount_in_certification_period | input | encoded | a name no rule defines -> a fact the scenario states | the irregular income amount in certification period of *a household* is *an amount* |  |
+| input person_is_child_member_of_household | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is child member of household |  |
+| input person_is_elementary_or_secondary_school_student | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is elementary or secondary school student |  |
+| input person_age | input | encoded | a name no rule defines -> a fact the scenario states | the person age of *a person* is *a number* |  |
+| input child_earned_income_amount | input | encoded | a name no rule defines -> a fact the scenario states | the child earned income amount of *a person* is *an amount* |  |
 
 ## Source tests
 

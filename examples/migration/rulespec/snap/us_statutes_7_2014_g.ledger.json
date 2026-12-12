@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"us:statutes/7/2014/g#snap_household_resource_limit_base_amount",
-      "in_program":"rs_snap_household_resource_limit_base_amount",
+      "in_program":"the snap household resource limit base amount is *an amount*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"us:statutes/7/2014/g#snap_household_resource_limit_base_amount_with_elderly_or_disabled_member",
-      "in_program":"rs_snap_household_resource_limit_base_amount_with_elderly_or_disabled_member",
+      "in_program":"the snap household resource limit base amount with elderly or disabled member is *an amount*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"us:statutes/7/2014/g#allowable_financial_resources_rounding_increment",
-      "in_program":"rs_allowable_financial_resources_rounding_increment",
+      "in_program":"the allowable financial resources rounding increment is *an amount*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"us:statutes/7/2014/g#statutory_household_resource_limit_base_amount",
-      "in_program":"rs_statutory_household_resource_limit_base_amount",
+      "in_program":"the statutory household resource limit base amount of *a household* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"us:statutes/7/2014/g#next_annual_household_resource_limit_amount",
-      "in_program":"rs_next_annual_household_resource_limit_amount",
+      "in_program":"the next annual household resource limit amount of *a household* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"us:statutes/7/2014/g#licensed_vehicle_resource_fair_market_value_threshold",
-      "in_program":"rs_licensed_vehicle_resource_fair_market_value_threshold",
+      "in_program":"the licensed vehicle resource fair market value threshold is *an amount*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"us:statutes/7/2014/g#vehicle_excluded_from_financial_resources_under_vehicle_exceptions",
-      "in_program":"rs_vehicle_excluded_from_financial_resources_under_vehicle_exceptions",
+      "in_program":"*an asset* is vehicle excluded from financial resources under vehicle exceptions",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"us:statutes/7/2014/g#licensed_vehicle_countable_resource_amount_under_default_rule",
-      "in_program":"rs_licensed_vehicle_countable_resource_amount_under_default_rule",
+      "in_program":"the licensed vehicle countable resource amount under default rule of *an asset* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"input household_includes_elderly_or_disabled_member",
-      "in_program":"rs_household_includes_elderly_or_disabled_member",
+      "in_program":"*a household* includes elderly or disabled member",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"input prior_unrounded_household_resource_limit_amount",
-      "in_program":"rs_prior_unrounded_household_resource_limit_amount",
+      "in_program":"the prior unrounded household resource limit amount of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"input consumer_price_index_change_for_12_month_period_ending_preceding_june",
-      "in_program":"rs_consumer_price_index_change_for_12_month_period_ending_preceding_june",
+      "in_program":"the consumer price index change for 12 month period ending preceding june of *a household* is *a number*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"input vehicle_used_to_produce_earned_income",
-      "in_program":"rs_vehicle_used_to_produce_earned_income",
+      "in_program":"*an asset* is vehicle used to produce earned income",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -99,7 +99,7 @@
     },
     {
       "element":"input vehicle_necessary_for_transport_of_physically_disabled_household_member",
-      "in_program":"rs_vehicle_necessary_for_transport_of_physically_disabled_household_member",
+      "in_program":"*an asset* is vehicle necessary for transport of physically disabled household member",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -107,7 +107,7 @@
     },
     {
       "element":"input vehicle_depended_on_to_carry_household_fuel_or_water",
-      "in_program":"rs_vehicle_depended_on_to_carry_household_fuel_or_water",
+      "in_program":"*an asset* is vehicle depended on to carry household fuel or water",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -115,7 +115,7 @@
     },
     {
       "element":"input vehicle_provides_household_primary_source_of_fuel_or_water",
-      "in_program":"rs_vehicle_provides_household_primary_source_of_fuel_or_water",
+      "in_program":"the vehicle of *an asset* provides household primary source of fuel or water",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -123,7 +123,7 @@
     },
     {
       "element":"input asset_is_licensed_vehicle",
-      "in_program":"rs_asset_is_licensed_vehicle",
+      "in_program":"*an asset* is licensed vehicle",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -131,7 +131,7 @@
     },
     {
       "element":"input asset_is_used_for_household_transportation_or_to_obtain_or_continue_employment",
-      "in_program":"rs_asset_is_used_for_household_transportation_or_to_obtain_or_continue_employment",
+      "in_program":"*an asset* is used for household transportation or to obtain or continue employment",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -139,7 +139,7 @@
     },
     {
       "element":"input state_vehicle_allowance_standards_apply_in_lieu_of_default_vehicle_rule",
-      "in_program":"rs_state_vehicle_allowance_standards_apply_in_lieu_of_default_vehicle_rule",
+      "in_program":"*an asset* is state vehicle allowance standards apply in lieu of default vehicle rule",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -147,7 +147,7 @@
     },
     {
       "element":"input asset_fair_market_value",
-      "in_program":"rs_asset_fair_market_value",
+      "in_program":"the asset fair market value of *an asset* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -235,7 +235,7 @@
   },
   "meta": {
     "artifacts": ["sources/us/statutes/7/2014/g.yaml" ],
-    "date":"2026-12-11",
+    "date":"2026-12-12",
     "licence":"CC-BY-4.0 (rulespec-us, Axiom Foundation)",
     "program":"us_statutes_7_2014_g",
     "source":"Axiom RuleSpec",

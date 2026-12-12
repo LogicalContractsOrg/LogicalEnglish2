@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/policies/usda/snap/fy-2024-cola/maximum-allotments.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,23 +22,23 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_maximum_allotment_table |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_maximum_allotment_additional_member |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_maximum_allotment |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_one_person_thrifty_food_plan_cost | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_one_person_thrifty_food_plan_cost |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_urban_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_maximum_allotment_alaska_urban_table |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_urban_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_maximum_allotment_alaska_urban_additional_member |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_1_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_maximum_allotment_alaska_rural_1_table |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_1_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_maximum_allotment_alaska_rural_1_additional_member |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_2_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_maximum_allotment_alaska_rural_2_table |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_2_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_maximum_allotment_alaska_rural_2_additional_member |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_guam_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_maximum_allotment_guam_table |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_guam_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_maximum_allotment_guam_additional_member |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_hawaii_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_maximum_allotment_hawaii_table |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_hawaii_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_maximum_allotment_hawaii_additional_member |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_virgin_islands_table | parameter | encoded | indexed parameter -> one fact per row | rs_snap_maximum_allotment_virgin_islands_table |  |
-| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_virgin_islands_additional_member | parameter | encoded | parameter -> a fact, cited | rs_snap_maximum_allotment_virgin_islands_additional_member |  |
-| input household_size | input | encoded | a name no rule defines -> a fact the scenario states | rs_household_size |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_table | parameter | encoded | indexed parameter -> one fact per row | the snap maximum allotment table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_additional_member | parameter | encoded | parameter -> a fact, cited | the snap maximum allotment additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap maximum allotment of *a household* is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_one_person_thrifty_food_plan_cost | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap one person thrifty food plan cost of *a household* is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_urban_table | parameter | encoded | indexed parameter -> one fact per row | the snap maximum allotment alaska urban table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_urban_additional_member | parameter | encoded | parameter -> a fact, cited | the snap maximum allotment alaska urban additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_1_table | parameter | encoded | indexed parameter -> one fact per row | the snap maximum allotment alaska rural 1 table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_1_additional_member | parameter | encoded | parameter -> a fact, cited | the snap maximum allotment alaska rural 1 additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_2_table | parameter | encoded | indexed parameter -> one fact per row | the snap maximum allotment alaska rural 2 table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_alaska_rural_2_additional_member | parameter | encoded | parameter -> a fact, cited | the snap maximum allotment alaska rural 2 additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_guam_table | parameter | encoded | indexed parameter -> one fact per row | the snap maximum allotment guam table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_guam_additional_member | parameter | encoded | parameter -> a fact, cited | the snap maximum allotment guam additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_hawaii_table | parameter | encoded | indexed parameter -> one fact per row | the snap maximum allotment hawaii table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_hawaii_additional_member | parameter | encoded | parameter -> a fact, cited | the snap maximum allotment hawaii additional member is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_virgin_islands_table | parameter | encoded | indexed parameter -> one fact per row | the snap maximum allotment virgin islands table for *a household size* is *an amount* |  |
+| us:policies/usda/snap/fy-2024-cola/maximum-allotments#snap_maximum_allotment_virgin_islands_additional_member | parameter | encoded | parameter -> a fact, cited | the snap maximum allotment virgin islands additional member is *an amount* |  |
+| input household_size | input | encoded | a name no rule defines -> a fact the scenario states | the household size of *a household* is *a number* |  |
 
 ## Source tests
 

@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"us:statutes/7/2014/e/2/B#snap_earned_income_deduction_rate",
-      "in_program":"rs_snap_earned_income_deduction_rate",
+      "in_program":"the snap earned income deduction rate is *a rate*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"us:statutes/7/2014/e/2#snap_earned_income_subject_to_deduction",
-      "in_program":"rs_snap_earned_income_subject_to_deduction",
+      "in_program":"the snap earned income subject to deduction of *a household* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"us:statutes/7/2014/e/2#snap_earned_income_deduction",
-      "in_program":"rs_snap_earned_income_deduction",
+      "in_program":"the snap earned income deduction of *a household* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"us:statutes/7/2014/e/6/A#snap_net_income_pre_shelter",
-      "in_program":"rs_snap_net_income_pre_shelter",
+      "in_program":"the snap net income pre shelter of *a household* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"us:statutes/7/2014/e/6/A#snap_net_income",
-      "in_program":"rs_snap_net_income",
+      "in_program":"the snap net income of *a household* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"us:statutes/7/2014/c#snap_gross_income_excess_rate_over_poverty_line",
-      "in_program":"rs_snap_gross_income_excess_rate_over_poverty_line",
+      "in_program":"the snap gross income excess rate over poverty line is *a rate*",
       "kind":"parameter",
       "mapping":"parameter -> a fact, cited",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"us:statutes/7/2014/c#snap_income_standard_poverty_line_with_territory_cap",
-      "in_program":"rs_snap_income_standard_poverty_line_with_territory_cap",
+      "in_program":"the snap income standard poverty line with territory cap of *a household* is *an amount*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"us:statutes/7/2014/c#snap_net_income_exceeds_poverty_line",
-      "in_program":"rs_snap_net_income_exceeds_poverty_line",
+      "in_program":"the snap net income of *a household* exceeds poverty line",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"us:statutes/7/2014/c#household_fails_gross_income_standard",
-      "in_program":"rs_household_fails_gross_income_standard",
+      "in_program":"*a household* fails gross income standard",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"us:statutes/7/2014/c#household_ineligible_to_participate_due_to_income_standards",
-      "in_program":"rs_household_ineligible_to_participate_due_to_income_standards",
+      "in_program":"*a household* is household ineligible to participate due to income standards",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"input snap_countable_earned_income",
-      "in_program":"rs_snap_countable_earned_income",
+      "in_program":"the snap countable earned income of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"input work_supplementation_earned_income",
-      "in_program":"rs_work_supplementation_earned_income",
+      "in_program":"the work supplementation earned income of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -99,7 +99,7 @@
     },
     {
       "element":"input snap_monthly_household_income",
-      "in_program":"rs_snap_monthly_household_income",
+      "in_program":"the snap monthly household income of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -107,7 +107,7 @@
     },
     {
       "element":"input snap_standard_deduction",
-      "in_program":"rs_snap_standard_deduction",
+      "in_program":"the snap standard deduction of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -115,7 +115,7 @@
     },
     {
       "element":"input dependent_care_deduction",
-      "in_program":"rs_dependent_care_deduction",
+      "in_program":"the dependent care deduction of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -123,7 +123,7 @@
     },
     {
       "element":"input child_support_deduction",
-      "in_program":"rs_child_support_deduction",
+      "in_program":"the child support deduction of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -131,7 +131,7 @@
     },
     {
       "element":"input medical_deduction",
-      "in_program":"rs_medical_deduction",
+      "in_program":"the medical deduction of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -139,7 +139,7 @@
     },
     {
       "element":"input snap_excess_shelter_deduction",
-      "in_program":"rs_snap_excess_shelter_deduction",
+      "in_program":"the snap excess shelter deduction of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -147,7 +147,7 @@
     },
     {
       "element":"input household_is_in_virgin_islands_or_guam",
-      "in_program":"rs_household_is_in_virgin_islands_or_guam",
+      "in_program":"*a household* is in virgin islands or guam",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -155,7 +155,7 @@
     },
     {
       "element":"input poverty_line_under_42_usc_9902_2_for_household_area",
-      "in_program":"rs_poverty_line_under_42_usc_9902_2_for_household_area",
+      "in_program":"the poverty line under 42 usc 9902 2 for household area of *a household* is *a code*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -163,7 +163,7 @@
     },
     {
       "element":"input poverty_line_under_42_usc_9902_2_for_forty_eight_contiguous_states_and_dc",
-      "in_program":"rs_poverty_line_under_42_usc_9902_2_for_forty_eight_contiguous_states_and_dc",
+      "in_program":"the poverty line under 42 usc 9902 2 for forty eight contiguous states and dc of *a household* is *a value*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -171,7 +171,7 @@
     },
     {
       "element":"input household_includes_elderly_or_disabled_member",
-      "in_program":"rs_household_includes_elderly_or_disabled_member",
+      "in_program":"*a household* includes elderly or disabled member",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -179,7 +179,7 @@
     },
     {
       "element":"input snap_total_gross_income",
-      "in_program":"rs_snap_total_gross_income",
+      "in_program":"the snap total gross income of *a household* is *an amount*",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -224,7 +224,7 @@
       "sources/us/statutes/7/2014/e/6/A.yaml",
       "sources/us/statutes/7/2014/c.yaml"
     ],
-    "date":"2026-12-11",
+    "date":"2026-12-12",
     "licence":"CC-BY-4.0 (rulespec-us, Axiom Foundation)",
     "program":"us_statutes_7_2014_c",
     "source":"Axiom RuleSpec",

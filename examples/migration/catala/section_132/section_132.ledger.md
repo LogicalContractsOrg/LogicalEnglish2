@@ -22,15 +22,15 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| cat:section_132#aggregate_cost | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_aggregate_cost |  |
-| cat:section_132#customer_price | input | encoded | input -> a fact the scenario states | rs_customer_price |  |
-| cat:section_132#discount_type | input | encoded | input -> a fact the scenario states | rs_discount_type |  |
-| cat:section_132#employee_discount | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_employee_discount |  |
-| cat:section_132#employee_price | input | encoded | input -> a fact the scenario states | rs_employee_price |  |
-| cat:section_132#gross_profit_percentage | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_gross_profit_percentage | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
-| cat:section_132#is_property | derived | encoded | derived judgment -> a rule concluding a sentence | rs_is_property |  |
-| cat:section_132#is_services | derived | encoded | derived judgment -> a rule concluding a sentence | rs_is_services |  |
-| cat:section_132#qualified_employee_discount | derived | approximated | derived value -> a rule, the formula's names as conditions | rs_qualified_employee_discount | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:section_132#aggregate_cost | derived | encoded | derived value -> a rule, the formula's names as conditions | the aggregate cost is *an amount* |  |
+| cat:section_132#customer_price | input | encoded | input -> a fact the scenario states | the customer price is *an amount* |  |
+| cat:section_132#discount_type | input | encoded | input -> a fact the scenario states | the discount type is *a text* |  |
+| cat:section_132#employee_discount | derived | encoded | derived value -> a rule, the formula's names as conditions | the employee discount is *an amount* |  |
+| cat:section_132#employee_price | input | encoded | input -> a fact the scenario states | the employee price is *an amount* |  |
+| cat:section_132#gross_profit_percentage | derived | approximated | derived value -> a rule, the formula's names as conditions | the gross profit percentage is *a number* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:section_132#is_property | derived | encoded | derived judgment -> a rule concluding a sentence | the case is property |  |
+| cat:section_132#is_services | derived | encoded | derived judgment -> a rule concluding a sentence | the case is services |  |
+| cat:section_132#qualified_employee_discount | derived | approximated | derived value -> a rule, the formula's names as conditions | the qualified employee discount is *an amount* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
 
 ## Source tests
 

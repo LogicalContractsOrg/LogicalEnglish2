@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2015/d/2/E.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,12 +22,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2015/d/2/E#minimum_employment_hours_per_week | parameter | encoded | parameter -> a fact, cited | rs_minimum_employment_hours_per_week |  |
-| us:statutes/7/2015/d/2/E#employment_or_earnings_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence | rs_employment_or_earnings_exemption_applies |  |
-| input person_otherwise_required_to_comply_with_paragraph_1_requirements | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_otherwise_required_to_comply_with_paragraph_1_requirements |  |
-| input employed_hours_per_week | input | encoded | a name no rule defines -> a fact the scenario states | rs_employed_hours_per_week |  |
-| input weekly_earnings | input | encoded | a name no rule defines -> a fact the scenario states | rs_weekly_earnings |  |
-| input minimum_hourly_rate_under_fair_labor_standards_act | input | encoded | a name no rule defines -> a fact the scenario states | rs_minimum_hourly_rate_under_fair_labor_standards_act |  |
+| us:statutes/7/2015/d/2/E#minimum_employment_hours_per_week | parameter | encoded | parameter -> a fact, cited | the minimum employment hours per week is *a number* |  |
+| us:statutes/7/2015/d/2/E#employment_or_earnings_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence | the employment or earnings exemption of *a person* applies |  |
+| input person_otherwise_required_to_comply_with_paragraph_1_requirements | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is person otherwise required to comply with paragraph 1 requirements |  |
+| input employed_hours_per_week | input | encoded | a name no rule defines -> a fact the scenario states | the employed hours per week of *a person* is *a value* |  |
+| input weekly_earnings | input | encoded | a name no rule defines -> a fact the scenario states | the weekly earnings of *a person* is *an amount* |  |
+| input minimum_hourly_rate_under_fair_labor_standards_act | input | encoded | a name no rule defines -> a fact the scenario states | the minimum hourly rate under fair labor standards act of *a person* is *a rate* |  |
 
 ## Source tests
 

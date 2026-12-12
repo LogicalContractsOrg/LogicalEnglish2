@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/42/1382f/a.yaml, sources/us/statutes/42/1382/b.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,32 +22,32 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/42/1382f/a#annual_rounding_multiple | parameter | encoded | parameter -> a fact, cited | rs_annual_rounding_multiple |  |
-| us:statutes/42/1382f/a#prior_rounding_carryover_increase | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_prior_rounding_carryover_increase |  |
-| us:statutes/42/1382f/a#amount_after_paragraph_1_increase | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_amount_after_paragraph_1_increase |  |
-| us:statutes/42/1382f/a#subsection_a_applicable_increase_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_subsection_a_applicable_increase_percentage |  |
-| us:statutes/42/1382f/a#amount_after_subsection_a_increase | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_amount_after_subsection_a_increase |  |
-| us:statutes/42/1382f/a#prior_rounding_carryover_increase_for_section_1382_b_1_amount | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_prior_rounding_carryover_increase_for_section_1382_b_1_amount |  |
-| us:statutes/42/1382f/a#amount_determined_under_section_1382f_for_section_1382_b_1 | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_amount_determined_under_section_1382f_for_section_1382_b_1 |  |
-| us:statutes/42/1382f/a#prior_rounding_carryover_increase_for_section_1382_b_2_amount | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_prior_rounding_carryover_increase_for_section_1382_b_2_amount |  |
-| us:statutes/42/1382f/a#amount_determined_under_section_1382f_for_section_1382_b_2 | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_amount_determined_under_section_1382f_for_section_1382_b_2 |  |
-| us:statutes/42/1382/b#statutory_base_annual_rate_without_eligible_spouse | parameter | encoded | parameter -> a fact, cited | rs_statutory_base_annual_rate_without_eligible_spouse |  |
-| us:statutes/42/1382/b#statutory_base_annual_rate_with_eligible_spouse | parameter | encoded | parameter -> a fact, cited | rs_statutory_base_annual_rate_with_eligible_spouse |  |
-| us:statutes/42/1382/b#annual_benefit_without_eligible_spouse | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_annual_benefit_without_eligible_spouse |  |
-| us:statutes/42/1382/b#annual_benefit_with_eligible_spouse | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_annual_benefit_with_eligible_spouse |  |
-| input unrounded_dollar_amount_that_would_have_been_in_effect_for_month_but_for_prior_rounding | input | encoded | a name no rule defines -> a fact the scenario states | rs_unrounded_dollar_amount_that_would_have_been_in_effect_for_month_but_for_prior_rounding |  |
-| input dollar_amount_in_effect_for_month | input | encoded | a name no rule defines -> a fact the scenario states | rs_dollar_amount_in_effect_for_month |  |
-| input subchapter_ii_increase_was_determined_on_wage_increase_percentage | input | encoded | a name no rule defines -> a fact the scenario states | rs_subchapter_ii_increase_was_determined_on_wage_increase_percentage |  |
-| input subchapter_ii_benefit_increase_percentage_for_month | input | encoded | a name no rule defines -> a fact the scenario states | rs_subchapter_ii_benefit_increase_percentage_for_month |  |
-| input cpi_basis_subchapter_ii_increase_percentage_for_month | input | encoded | a name no rule defines -> a fact the scenario states | rs_cpi_basis_subchapter_ii_increase_percentage_for_month |  |
-| input unrounded_section_1382_b_1_dollar_amount_that_would_have_been_in_effect_for_month_but_for_prior_rounding | input | encoded | a name no rule defines -> a fact the scenario states | rs_unrounded_section_1382_b_1_dollar_amount_that_would_have_been_in_effect_for_month_but_for_prior_rounding |  |
-| input section_1382_b_1_dollar_amount_in_effect_for_month | input | encoded | a name no rule defines -> a fact the scenario states | rs_section_1382_b_1_dollar_amount_in_effect_for_month |  |
-| input unrounded_section_1382_b_2_dollar_amount_that_would_have_been_in_effect_for_month_but_for_prior_rounding | input | encoded | a name no rule defines -> a fact the scenario states | rs_unrounded_section_1382_b_2_dollar_amount_that_would_have_been_in_effect_for_month_but_for_prior_rounding |  |
-| input section_1382_b_2_dollar_amount_in_effect_for_month | input | encoded | a name no rule defines -> a fact the scenario states | rs_section_1382_b_2_dollar_amount_in_effect_for_month |  |
-| input individual_income_not_excluded_pursuant_to_section_1382a_b | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_income_not_excluded_pursuant_to_section_1382a_b |  |
-| input individual_and_spouse_income_not_excluded_pursuant_to_section_1382a_b | input | encoded | a name no rule defines -> a fact the scenario states | rs_individual_and_spouse_income_not_excluded_pursuant_to_section_1382a_b |  |
-| amount_determined_under_section_1382f_for_section_1382_b_1 read by a rule of Person | entity | approximated | a value of StatutoryDollarAmount read for a Person: the engine evaluates it for the same identifier, and so does the twin | rs_amount_determined_under_section_1382f_for_section_1382_b_1 |  |
-| amount_determined_under_section_1382f_for_section_1382_b_2 read by a rule of Person | entity | approximated | a value of StatutoryDollarAmount read for a Person: the engine evaluates it for the same identifier, and so does the twin | rs_amount_determined_under_section_1382f_for_section_1382_b_2 |  |
+| us:statutes/42/1382f/a#annual_rounding_multiple | parameter | encoded | parameter -> a fact, cited | the annual rounding multiple is *an amount* |  |
+| us:statutes/42/1382f/a#prior_rounding_carryover_increase | derived | encoded | derived value -> a rule, the formula's names as conditions | the prior rounding carryover increase of *a statutory dollar amount* is *an amount* |  |
+| us:statutes/42/1382f/a#amount_after_paragraph_1_increase | derived | encoded | derived value -> a rule, the formula's names as conditions | the amount after paragraph 1 increase of *a statutory dollar amount* is *an amount* |  |
+| us:statutes/42/1382f/a#subsection_a_applicable_increase_percentage | derived | encoded | derived value -> a rule, the formula's names as conditions | the subsection_a applicable increase percentage of *a statutory dollar amount* is *a rate* |  |
+| us:statutes/42/1382f/a#amount_after_subsection_a_increase | derived | encoded | derived value -> a rule, the formula's names as conditions | the amount after subsection_a increase of *a statutory dollar amount* is *an amount* |  |
+| us:statutes/42/1382f/a#prior_rounding_carryover_increase_for_section_1382_b_1_amount | derived | encoded | derived value -> a rule, the formula's names as conditions | the prior rounding carryover increase for section 1382 b 1 amount of *a statutory dollar amount* is *an amount* |  |
+| us:statutes/42/1382f/a#amount_determined_under_section_1382f_for_section_1382_b_1 | derived | encoded | derived value -> a rule, the formula's names as conditions | the amount determined under section 1382f for section 1382 b 1 of *a statutory dollar amount* is *an amount* |  |
+| us:statutes/42/1382f/a#prior_rounding_carryover_increase_for_section_1382_b_2_amount | derived | encoded | derived value -> a rule, the formula's names as conditions | the prior rounding carryover increase for section 1382 b 2 amount of *a statutory dollar amount* is *an amount* |  |
+| us:statutes/42/1382f/a#amount_determined_under_section_1382f_for_section_1382_b_2 | derived | encoded | derived value -> a rule, the formula's names as conditions | the amount determined under section 1382f for section 1382 b 2 of *a statutory dollar amount* is *an amount* |  |
+| us:statutes/42/1382/b#statutory_base_annual_rate_without_eligible_spouse | parameter | encoded | parameter -> a fact, cited | the statutory base annual rate without eligible spouse is *an amount* |  |
+| us:statutes/42/1382/b#statutory_base_annual_rate_with_eligible_spouse | parameter | encoded | parameter -> a fact, cited | the statutory base annual rate with eligible spouse is *an amount* |  |
+| us:statutes/42/1382/b#annual_benefit_without_eligible_spouse | derived | encoded | derived value -> a rule, the formula's names as conditions | the annual benefit without eligible spouse of *a person* is *an amount* |  |
+| us:statutes/42/1382/b#annual_benefit_with_eligible_spouse | derived | encoded | derived value -> a rule, the formula's names as conditions | the annual benefit with eligible spouse of *a person* is *an amount* |  |
+| input unrounded_dollar_amount_that_would_have_been_in_effect_for_month_but_for_prior_rounding | input | encoded | a name no rule defines -> a fact the scenario states | the unrounded dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number* |  |
+| input dollar_amount_in_effect_for_month | input | encoded | a name no rule defines -> a fact the scenario states | the dollar amount in effect for month of *a statutory dollar amount* is *a number* |  |
+| input subchapter_ii_increase_was_determined_on_wage_increase_percentage | input | encoded | a name no rule defines -> a fact the scenario states | the subchapter ii increase of *a statutory dollar amount* was determined on wage increase percentage |  |
+| input subchapter_ii_benefit_increase_percentage_for_month | input | encoded | a name no rule defines -> a fact the scenario states | the subchapter ii benefit increase percentage for month of *a statutory dollar amount* is *a number* |  |
+| input cpi_basis_subchapter_ii_increase_percentage_for_month | input | encoded | a name no rule defines -> a fact the scenario states | the cpi basis subchapter ii increase percentage for month of *a statutory dollar amount* is *a number* |  |
+| input unrounded_section_1382_b_1_dollar_amount_that_would_have_been_in_effect_for_month_but_for_prior_rounding | input | encoded | a name no rule defines -> a fact the scenario states | the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number* |  |
+| input section_1382_b_1_dollar_amount_in_effect_for_month | input | encoded | a name no rule defines -> a fact the scenario states | the section 1382 b 1 dollar amount in effect for month of *a statutory dollar amount* is *a number* |  |
+| input unrounded_section_1382_b_2_dollar_amount_that_would_have_been_in_effect_for_month_but_for_prior_rounding | input | encoded | a name no rule defines -> a fact the scenario states | the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number* |  |
+| input section_1382_b_2_dollar_amount_in_effect_for_month | input | encoded | a name no rule defines -> a fact the scenario states | the section 1382 b 2 dollar amount in effect for month of *a statutory dollar amount* is *a number* |  |
+| input individual_income_not_excluded_pursuant_to_section_1382a_b | input | encoded | a name no rule defines -> a fact the scenario states | the individual income not excluded pursuant to section 1382a b of *a person* is *an amount* |  |
+| input individual_and_spouse_income_not_excluded_pursuant_to_section_1382a_b | input | encoded | a name no rule defines -> a fact the scenario states | the individual and spouse income not excluded pursuant to section 1382a b of *a person* is *an amount* |  |
+| amount_determined_under_section_1382f_for_section_1382_b_1 read by a rule of Person | entity | approximated | a value of StatutoryDollarAmount read for a Person: the engine evaluates it for the same identifier, and so does the twin | the amount determined under section 1382f for section 1382 b 1 of *a statutory dollar amount* is *an amount* |  |
+| amount_determined_under_section_1382f_for_section_1382_b_2 read by a rule of Person | entity | approximated | a value of StatutoryDollarAmount read for a Person: the engine evaluates it for the same identifier, and so does the twin | the amount determined under section 1382f for section 1382 b 2 of *a statutory dollar amount* is *an amount* |  |
 
 ## Source tests
 

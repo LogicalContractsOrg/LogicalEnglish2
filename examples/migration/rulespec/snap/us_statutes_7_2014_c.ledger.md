@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2014/e/2/B.yaml, sources/us/statutes/7/2014/e/2.yaml, sources/us/statutes/7/2014/e/6/A.yaml, sources/us/statutes/7/2014/c.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -24,29 +24,29 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2014/e/2/B#snap_earned_income_deduction_rate | parameter | encoded | parameter -> a fact, cited | rs_snap_earned_income_deduction_rate |  |
-| us:statutes/7/2014/e/2#snap_earned_income_subject_to_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_earned_income_subject_to_deduction |  |
-| us:statutes/7/2014/e/2#snap_earned_income_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_earned_income_deduction |  |
-| us:statutes/7/2014/e/6/A#snap_net_income_pre_shelter | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_net_income_pre_shelter |  |
-| us:statutes/7/2014/e/6/A#snap_net_income | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_net_income |  |
-| us:statutes/7/2014/c#snap_gross_income_excess_rate_over_poverty_line | parameter | encoded | parameter -> a fact, cited | rs_snap_gross_income_excess_rate_over_poverty_line |  |
-| us:statutes/7/2014/c#snap_income_standard_poverty_line_with_territory_cap | derived | encoded | derived value -> a rule, the formula's names as conditions | rs_snap_income_standard_poverty_line_with_territory_cap |  |
-| us:statutes/7/2014/c#snap_net_income_exceeds_poverty_line | derived | encoded | derived judgment -> a rule concluding a sentence | rs_snap_net_income_exceeds_poverty_line |  |
-| us:statutes/7/2014/c#household_fails_gross_income_standard | derived | encoded | derived judgment -> a rule concluding a sentence | rs_household_fails_gross_income_standard |  |
-| us:statutes/7/2014/c#household_ineligible_to_participate_due_to_income_standards | derived | encoded | derived judgment -> a rule concluding a sentence | rs_household_ineligible_to_participate_due_to_income_standards |  |
-| input snap_countable_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_countable_earned_income |  |
-| input work_supplementation_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_work_supplementation_earned_income |  |
-| input snap_monthly_household_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_monthly_household_income |  |
-| input snap_standard_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_standard_deduction |  |
-| input dependent_care_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_dependent_care_deduction |  |
-| input child_support_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_child_support_deduction |  |
-| input medical_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_medical_deduction |  |
-| input snap_excess_shelter_deduction | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_excess_shelter_deduction |  |
-| input household_is_in_virgin_islands_or_guam | input | encoded | a name no rule defines -> a fact the scenario states | rs_household_is_in_virgin_islands_or_guam |  |
-| input poverty_line_under_42_usc_9902_2_for_household_area | input | encoded | a name no rule defines -> a fact the scenario states | rs_poverty_line_under_42_usc_9902_2_for_household_area |  |
-| input poverty_line_under_42_usc_9902_2_for_forty_eight_contiguous_states_and_dc | input | encoded | a name no rule defines -> a fact the scenario states | rs_poverty_line_under_42_usc_9902_2_for_forty_eight_contiguous_states_and_dc |  |
-| input household_includes_elderly_or_disabled_member | input | encoded | a name no rule defines -> a fact the scenario states | rs_household_includes_elderly_or_disabled_member |  |
-| input snap_total_gross_income | input | encoded | a name no rule defines -> a fact the scenario states | rs_snap_total_gross_income |  |
+| us:statutes/7/2014/e/2/B#snap_earned_income_deduction_rate | parameter | encoded | parameter -> a fact, cited | the snap earned income deduction rate is *a rate* |  |
+| us:statutes/7/2014/e/2#snap_earned_income_subject_to_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap earned income subject to deduction of *a household* is *an amount* |  |
+| us:statutes/7/2014/e/2#snap_earned_income_deduction | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap earned income deduction of *a household* is *an amount* |  |
+| us:statutes/7/2014/e/6/A#snap_net_income_pre_shelter | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap net income pre shelter of *a household* is *an amount* |  |
+| us:statutes/7/2014/e/6/A#snap_net_income | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap net income of *a household* is *an amount* |  |
+| us:statutes/7/2014/c#snap_gross_income_excess_rate_over_poverty_line | parameter | encoded | parameter -> a fact, cited | the snap gross income excess rate over poverty line is *a rate* |  |
+| us:statutes/7/2014/c#snap_income_standard_poverty_line_with_territory_cap | derived | encoded | derived value -> a rule, the formula's names as conditions | the snap income standard poverty line with territory cap of *a household* is *an amount* |  |
+| us:statutes/7/2014/c#snap_net_income_exceeds_poverty_line | derived | encoded | derived judgment -> a rule concluding a sentence | the snap net income of *a household* exceeds poverty line |  |
+| us:statutes/7/2014/c#household_fails_gross_income_standard | derived | encoded | derived judgment -> a rule concluding a sentence | *a household* fails gross income standard |  |
+| us:statutes/7/2014/c#household_ineligible_to_participate_due_to_income_standards | derived | encoded | derived judgment -> a rule concluding a sentence | *a household* is household ineligible to participate due to income standards |  |
+| input snap_countable_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | the snap countable earned income of *a household* is *an amount* |  |
+| input work_supplementation_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | the work supplementation earned income of *a household* is *an amount* |  |
+| input snap_monthly_household_income | input | encoded | a name no rule defines -> a fact the scenario states | the snap monthly household income of *a household* is *an amount* |  |
+| input snap_standard_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the snap standard deduction of *a household* is *an amount* |  |
+| input dependent_care_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the dependent care deduction of *a household* is *an amount* |  |
+| input child_support_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the child support deduction of *a household* is *an amount* |  |
+| input medical_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the medical deduction of *a household* is *an amount* |  |
+| input snap_excess_shelter_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the snap excess shelter deduction of *a household* is *an amount* |  |
+| input household_is_in_virgin_islands_or_guam | input | encoded | a name no rule defines -> a fact the scenario states | *a household* is in virgin islands or guam |  |
+| input poverty_line_under_42_usc_9902_2_for_household_area | input | encoded | a name no rule defines -> a fact the scenario states | the poverty line under 42 usc 9902 2 for household area of *a household* is *a code* |  |
+| input poverty_line_under_42_usc_9902_2_for_forty_eight_contiguous_states_and_dc | input | encoded | a name no rule defines -> a fact the scenario states | the poverty line under 42 usc 9902 2 for forty eight contiguous states and dc of *a household* is *a value* |  |
+| input household_includes_elderly_or_disabled_member | input | encoded | a name no rule defines -> a fact the scenario states | *a household* includes elderly or disabled member |  |
+| input snap_total_gross_income | input | encoded | a name no rule defines -> a fact the scenario states | the snap total gross income of *a household* is *an amount* |  |
 
 ## Source tests
 

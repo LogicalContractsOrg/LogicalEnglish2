@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"us:statutes/7/2012/j#member_of_household",
-      "in_program":"rs_member_of_household",
+      "in_program":"*a person* is a member of *a household*",
       "kind":"data_relation",
       "mapping":"data relation -> a two-place sentence the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"us:statutes/7/2012/j#snap_household_has_elderly_or_disabled_member",
-      "in_program":"rs_snap_household_has_elderly_or_disabled_member",
+      "in_program":"the snap household of *a household* has elderly or disabled member",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"input snap_member_is_elderly_or_disabled",
-      "in_program":"rs_snap_member_is_elderly_or_disabled",
+      "in_program":"the snap member of *a person* is elderly or disabled",
       "kind":"input",
       "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
@@ -47,7 +47,7 @@
   },
   "meta": {
     "artifacts": ["sources/us/statutes/7/2012/j.yaml" ],
-    "date":"2026-12-11",
+    "date":"2026-12-12",
     "licence":"CC-BY-4.0 (rulespec-us, Axiom Foundation)",
     "program":"us_statutes_7_2012_j",
     "source":"Axiom RuleSpec",

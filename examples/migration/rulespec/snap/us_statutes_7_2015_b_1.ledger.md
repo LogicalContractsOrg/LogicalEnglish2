@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2015/b/1.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,33 +22,33 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2015/b/1#first_determination_disqualification_period_years | parameter | encoded | parameter -> a fact, cited | rs_first_determination_disqualification_period_years |  |
-| us:statutes/7/2015/b/1#second_determination_disqualification_period_years | parameter | encoded | parameter -> a fact, cited | rs_second_determination_disqualification_period_years |  |
-| us:statutes/7/2015/b/1#first_determination_occasion_number | parameter | encoded | parameter -> a fact, cited | rs_first_determination_occasion_number |  |
-| us:statutes/7/2015/b/1#second_determination_occasion_number | parameter | encoded | parameter -> a fact, cited | rs_second_determination_occasion_number |  |
-| us:statutes/7/2015/b/1#third_determination_occasion_number | parameter | encoded | parameter -> a fact, cited | rs_third_determination_occasion_number |  |
-| us:statutes/7/2015/b/1#controlled_substance_first_finding_occasion_number | parameter | encoded | parameter -> a fact, cited | rs_controlled_substance_first_finding_occasion_number |  |
-| us:statutes/7/2015/b/1#controlled_substance_second_finding_occasion_number | parameter | encoded | parameter -> a fact, cited | rs_controlled_substance_second_finding_occasion_number |  |
-| us:statutes/7/2015/b/1#firearms_ammunition_or_explosives_first_finding_occasion_number | parameter | encoded | parameter -> a fact, cited | rs_firearms_ammunition_or_explosives_first_finding_occasion_number |  |
-| us:statutes/7/2015/b/1#section_2024_item_value_permanent_disqualification_threshold | parameter | encoded | parameter -> a fact, cited | rs_section_2024_item_value_permanent_disqualification_threshold |  |
-| us:statutes/7/2015/b/1#intentional_program_violation_determination | derived | encoded | derived judgment -> a rule concluding a sentence | rs_intentional_program_violation_determination |  |
-| us:statutes/7/2015/b/1#ineligible_for_one_year | derived | encoded | derived judgment -> a rule concluding a sentence | rs_ineligible_for_one_year |  |
-| us:statutes/7/2015/b/1#ineligible_for_two_years | derived | encoded | derived judgment -> a rule concluding a sentence | rs_ineligible_for_two_years |  |
-| us:statutes/7/2015/b/1#permanently_ineligible | derived | encoded | derived judgment -> a rule concluding a sentence | rs_permanently_ineligible |  |
-| us:statutes/7/2015/b/1#ineligible_for_further_participation | derived | encoded | derived judgment -> a rule concluding a sentence | rs_ineligible_for_further_participation |  |
-| us:statutes/7/2015/b/1#household_barred_from_increased_benefits_due_to_member_disqualification | derived | encoded | derived judgment -> a rule concluding a sentence | rs_household_barred_from_increased_benefits_due_to_member_disqualification |  |
-| input found_by_state_or_federal_court_or_administrative_agency | input | encoded | a name no rule defines -> a fact the scenario states | rs_found_by_state_or_federal_court_or_administrative_agency |  |
-| input intentionally_made_false_or_misleading_statement_or_misrepresented_concealed_or_withheld_facts | input | encoded | a name no rule defines -> a fact the scenario states | rs_intentionally_made_false_or_misleading_statement_or_misrepresented_concealed_or_withheld_facts |  |
-| input intentionally_committed_act_constituting_violation_of_chapter_regulations_or_state_statute | input | encoded | a name no rule defines -> a fact the scenario states | rs_intentionally_committed_act_constituting_violation_of_chapter_regulations_or_state_statute |  |
-| input act_was_for_purpose_of_using_presenting_transferring_acquiring_receiving_or_possessing_program_benefits | input | encoded | a name no rule defines -> a fact the scenario states | rs_act_was_for_purpose_of_using_presenting_transferring_acquiring_receiving_or_possessing_program_benefits |  |
-| input determination_occasion_number | input | encoded | a name no rule defines -> a fact the scenario states | rs_determination_occasion_number |  |
-| input federal_state_or_local_court_finding_of_trading_controlled_substance_for_benefits | input | encoded | a name no rule defines -> a fact the scenario states | rs_federal_state_or_local_court_finding_of_trading_controlled_substance_for_benefits |  |
-| input controlled_substance_trading_finding_occasion_number | input | encoded | a name no rule defines -> a fact the scenario states | rs_controlled_substance_trading_finding_occasion_number |  |
-| input federal_state_or_local_court_finding_of_trading_firearms_ammunition_or_explosives_for_benefits | input | encoded | a name no rule defines -> a fact the scenario states | rs_federal_state_or_local_court_finding_of_trading_firearms_ammunition_or_explosives_for_benefits |  |
-| input firearms_ammunition_or_explosives_trading_finding_occasion_number | input | encoded | a name no rule defines -> a fact the scenario states | rs_firearms_ammunition_or_explosives_trading_finding_occasion_number |  |
-| input convicted_of_offense_under_7_usc_2024_b_or_c_involving_item_covered_by_7_usc_2024_b_or_c | input | encoded | a name no rule defines -> a fact the scenario states | rs_convicted_of_offense_under_7_usc_2024_b_or_c_involving_item_covered_by_7_usc_2024_b_or_c |  |
-| input section_2024_item_value | input | encoded | a name no rule defines -> a fact the scenario states | rs_section_2024_item_value |  |
-| input household_has_member_disqualified_under_this_subsection_during_period_of_ineligibility | input | encoded | a name no rule defines -> a fact the scenario states | rs_household_has_member_disqualified_under_this_subsection_during_period_of_ineligibility |  |
+| us:statutes/7/2015/b/1#first_determination_disqualification_period_years | parameter | encoded | parameter -> a fact, cited | the first determination disqualification period years is *a number* |  |
+| us:statutes/7/2015/b/1#second_determination_disqualification_period_years | parameter | encoded | parameter -> a fact, cited | the second determination disqualification period years is *a number* |  |
+| us:statutes/7/2015/b/1#first_determination_occasion_number | parameter | encoded | parameter -> a fact, cited | the first determination occasion number is *a number* |  |
+| us:statutes/7/2015/b/1#second_determination_occasion_number | parameter | encoded | parameter -> a fact, cited | the second determination occasion number is *a number* |  |
+| us:statutes/7/2015/b/1#third_determination_occasion_number | parameter | encoded | parameter -> a fact, cited | the third determination occasion number is *a number* |  |
+| us:statutes/7/2015/b/1#controlled_substance_first_finding_occasion_number | parameter | encoded | parameter -> a fact, cited | the controlled substance first finding occasion number is *a number* |  |
+| us:statutes/7/2015/b/1#controlled_substance_second_finding_occasion_number | parameter | encoded | parameter -> a fact, cited | the controlled substance second finding occasion number is *a number* |  |
+| us:statutes/7/2015/b/1#firearms_ammunition_or_explosives_first_finding_occasion_number | parameter | encoded | parameter -> a fact, cited | the firearms ammunition or explosives first finding occasion number is *a number* |  |
+| us:statutes/7/2015/b/1#section_2024_item_value_permanent_disqualification_threshold | parameter | encoded | parameter -> a fact, cited | the section 2024 item value permanent disqualification threshold is *an amount* |  |
+| us:statutes/7/2015/b/1#intentional_program_violation_determination | derived | encoded | derived judgment -> a rule concluding a sentence | *a person* is intentional program violation determination |  |
+| us:statutes/7/2015/b/1#ineligible_for_one_year | derived | encoded | derived judgment -> a rule concluding a sentence | *a person* is ineligible for one year |  |
+| us:statutes/7/2015/b/1#ineligible_for_two_years | derived | encoded | derived judgment -> a rule concluding a sentence | *a person* is ineligible for two years |  |
+| us:statutes/7/2015/b/1#permanently_ineligible | derived | encoded | derived judgment -> a rule concluding a sentence | *a person* is permanently ineligible |  |
+| us:statutes/7/2015/b/1#ineligible_for_further_participation | derived | encoded | derived judgment -> a rule concluding a sentence | *a person* is ineligible for further participation |  |
+| us:statutes/7/2015/b/1#household_barred_from_increased_benefits_due_to_member_disqualification | derived | encoded | derived judgment -> a rule concluding a sentence | *a household* is household barred from increased benefits due to member disqualification |  |
+| input found_by_state_or_federal_court_or_administrative_agency | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is found by state or federal court or administrative agency |  |
+| input intentionally_made_false_or_misleading_statement_or_misrepresented_concealed_or_withheld_facts | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is intentionally made false or misleading statement or misrepresented concealed or withheld facts |  |
+| input intentionally_committed_act_constituting_violation_of_chapter_regulations_or_state_statute | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is intentionally committed act constituting violation of chapter regulations or state statute |  |
+| input act_was_for_purpose_of_using_presenting_transferring_acquiring_receiving_or_possessing_program_benefits | input | encoded | a name no rule defines -> a fact the scenario states | the act of *a person* was for purpose of using presenting transferring acquiring receiving or possessing program benefits |  |
+| input determination_occasion_number | input | encoded | a name no rule defines -> a fact the scenario states | the determination occasion number of *a person* is *a number* |  |
+| input federal_state_or_local_court_finding_of_trading_controlled_substance_for_benefits | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is federal state or local court finding of trading controlled substance for benefits |  |
+| input controlled_substance_trading_finding_occasion_number | input | encoded | a name no rule defines -> a fact the scenario states | the controlled substance trading finding occasion number of *a person* is *a number* |  |
+| input federal_state_or_local_court_finding_of_trading_firearms_ammunition_or_explosives_for_benefits | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is federal state or local court finding of trading firearms ammunition or explosives for benefits |  |
+| input firearms_ammunition_or_explosives_trading_finding_occasion_number | input | encoded | a name no rule defines -> a fact the scenario states | the firearms ammunition or explosives trading finding occasion number of *a person* is *a number* |  |
+| input convicted_of_offense_under_7_usc_2024_b_or_c_involving_item_covered_by_7_usc_2024_b_or_c | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is convicted of offense under 7 usc 2024 b or c involving item covered by 7 usc 2024 b or c |  |
+| input section_2024_item_value | input | encoded | a name no rule defines -> a fact the scenario states | the section 2024 item value of *a person* is *an amount* |  |
+| input household_has_member_disqualified_under_this_subsection_during_period_of_ineligibility | input | encoded | a name no rule defines -> a fact the scenario states | *a household* has member disqualified under this subsection during period of ineligibility |  |
 
 ## Source tests
 

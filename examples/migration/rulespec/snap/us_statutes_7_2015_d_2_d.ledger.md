@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2015/d/2/D.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-11
+Date: 2026-12-12
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -22,9 +22,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| us:statutes/7/2015/d/2/D#treatment_and_rehabilitation_program_participation_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence | rs_treatment_and_rehabilitation_program_participation_exemption_applies |  |
-| input person_otherwise_required_to_comply_with_paragraph_1_requirements | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_otherwise_required_to_comply_with_paragraph_1_requirements |  |
-| input person_is_regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program | input | encoded | a name no rule defines -> a fact the scenario states | rs_person_is_regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program |  |
+| us:statutes/7/2015/d/2/D#treatment_and_rehabilitation_program_participation_exemption_applies | derived | encoded | derived judgment -> a rule concluding a sentence | the treatment and rehabilitation program participation exemption of *a person* applies |  |
+| input person_otherwise_required_to_comply_with_paragraph_1_requirements | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is person otherwise required to comply with paragraph 1 requirements |  |
+| input person_is_regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is regular participant in drug addiction or alcoholic treatment and rehabilitation program |  |
 
 ## Source tests
 

@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"cat:eligibilite_al#bénéficie_aide_personnalisée_logement",
-      "in_program":"rs_bénéficie_aide_personnalisée_logement",
+      "in_program":"le cas bénéficie aide personnalisée logement",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"cat:eligibilite_al#coefficients_enfants_garde_alternée_pris_en_compte",
-      "in_program":"rs_coefficients_enfants_garde_alternée_pris_en_compte",
+      "in_program":"les coefficients enfants garde alternée pris en compte est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"cat:eligibilite_al#condition_accession_propriété",
-      "in_program":"rs_condition_accession_propriété",
+      "in_program":"la condition condition accession propriété est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -27,7 +27,7 @@
     },
     {
       "element":"cat:eligibilite_al#date_courante",
-      "in_program":"rs_date_courante",
+      "in_program":"la date courante est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"cat:eligibilite_al#date_de_naissance",
-      "in_program":"rs_date_de_naissance",
+      "in_program":"la date de naissance de *un enfant prestations familiales* est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"cat:eligibilite_al#demandeur_date_naissance",
-      "in_program":"rs_demandeur_date_naissance",
+      "in_program":"le demandeur date naissance est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"cat:eligibilite_al#demandeur_est_non_salarié_agricole_l781_8_l_781_46_code_rural",
-      "in_program":"rs_demandeur_est_non_salarié_agricole_l781_8_l_781_46_code_rural",
+      "in_program":"la condition demandeur est non salarié agricole l781 8 l 781 46 code rural est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"cat:eligibilite_al#demandeur_magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte",
-      "in_program":"rs_demandeur_magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte",
+      "in_program":"la condition demandeur magistrat fonctionnaire centre intérêts matériels familiaux hors mayotte est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"cat:eligibilite_al#demandeur_nationalité",
-      "in_program":"rs_demandeur_nationalité",
+      "in_program":"le demandeur nationalité est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"cat:eligibilite_al#demandeur_nationalité_Étrangère_satisfait_art_4_ordonnance_2002_mayotte",
-      "in_program":"rs_demandeur_nationalité_Étrangère_satisfait_art_4_ordonnance_2002_mayotte",
+      "in_program":"la condition demandeur nationalité Étrangère satisfait art 4 ordonnance 2002 mayotte est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"cat:eligibilite_al#demandeur_nationalité_Étrangère_satisfait_conditions_l512_2_code_sécurité_sociale",
-      "in_program":"rs_demandeur_nationalité_Étrangère_satisfait_conditions_l512_2_code_sécurité_sociale",
+      "in_program":"la condition demandeur nationalité Étrangère satisfait conditions l512 2 code sécurité sociale est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"cat:eligibilite_al#demandeur_personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale",
-      "in_program":"rs_demandeur_personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale",
+      "in_program":"la condition demandeur personne hébergée centre soin l L162 22 3 sécurité sociale est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -99,7 +99,7 @@
     },
     {
       "element":"cat:eligibilite_al#durée_l841_1_3",
-      "in_program":"rs_durée_l841_1_3",
+      "in_program":"la durée l841 1 3 est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -107,7 +107,7 @@
     },
     {
       "element":"cat:eligibilite_al#is_in_ménage_personnes_à_charge",
-      "in_program":"rs_is_in_ménage_personnes_à_charge",
+      "in_program":"*une personne à charge* remplit la condition is in ménage personnes à charge",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -115,7 +115,7 @@
     },
     {
       "element":"cat:eligibilite_al#is_in_ménage_prestations_reçues",
-      "in_program":"rs_is_in_ménage_prestations_reçues",
+      "in_program":"*une prestation reçue* remplit la condition is in ménage prestations reçues",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -123,7 +123,7 @@
     },
     {
       "element":"cat:eligibilite_al#is_in_éligibilité_commune_ménage_personnes_à_charge",
-      "in_program":"rs_is_in_éligibilité_commune_ménage_personnes_à_charge",
+      "in_program":"*une personne à charge* remplit la condition is in éligibilité commune ménage personnes à charge",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -131,7 +131,7 @@
     },
     {
       "element":"cat:eligibilite_al#is_in_éligibilité_commune_ménage_prestations_reçues",
-      "in_program":"rs_is_in_éligibilité_commune_ménage_prestations_reçues",
+      "in_program":"*une prestation reçue* remplit la condition is in éligibilité commune ménage prestations reçues",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -139,7 +139,7 @@
     },
     {
       "element":"cat:eligibilite_al#l_841_1_1_applicable",
-      "in_program":"rs_l_841_1_1_applicable",
+      "in_program":"la condition l 841 1 1 applicable est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -147,7 +147,7 @@
     },
     {
       "element":"cat:eligibilite_al#l_841_1_2_applicable",
-      "in_program":"rs_l_841_1_2_applicable",
+      "in_program":"la condition l 841 1 2 applicable est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -155,7 +155,7 @@
     },
     {
       "element":"cat:eligibilite_al#l_841_1_6_applicable",
-      "in_program":"rs_l_841_1_6_applicable",
+      "in_program":"la condition l 841 1 6 applicable est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -163,7 +163,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_condition_rattaché_foyer_fiscal_parent_ifi",
-      "in_program":"rs_ménage_condition_rattaché_foyer_fiscal_parent_ifi",
+      "in_program":"la condition ménage condition rattaché foyer fiscal parent ifi est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -171,7 +171,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_enfant_à_naître_après_quatrième_mois_grossesse",
-      "in_program":"rs_ménage_enfant_à_naître_après_quatrième_mois_grossesse",
+      "in_program":"la condition ménage enfant à naître après quatrième mois grossesse est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -179,7 +179,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_logement_decent_l89_462",
-      "in_program":"rs_ménage_logement_logement_decent_l89_462",
+      "in_program":"la condition ménage logement logement decent l89 462 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -187,7 +187,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_loué_ou_sous_loué_à_des_tiers",
-      "in_program":"rs_ménage_logement_loué_ou_sous_loué_à_des_tiers",
+      "in_program":"le ménage logement loué ou sous loué à des tiers est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -195,7 +195,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_loué_ou_sous_loué_à_des_tiers_Oui_conforme_article_l442_1",
-      "in_program":"rs_ménage_logement_loué_ou_sous_loué_à_des_tiers_Oui_conforme_article_l442_1",
+      "in_program":"la condition ménage logement loué ou sous loué à des tiers Oui conforme article l442 1 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -203,7 +203,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_loué_ou_sous_loué_à_des_tiers_Oui_date_naissance_personne_sous_location",
-      "in_program":"rs_ménage_logement_loué_ou_sous_loué_à_des_tiers_Oui_date_naissance_personne_sous_location",
+      "in_program":"le ménage logement loué ou sous loué à des tiers Oui date naissance personne sous location est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -211,7 +211,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation",
-      "in_program":"rs_ménage_logement_mode_occupation",
+      "in_program":"le ménage logement mode occupation est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -219,7 +219,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_ancienneté_logement",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_ancienneté_logement",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation ancienneté logement est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -227,7 +227,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_ancienneté_logement_Ancien",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_ancienneté_logement_Ancien",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation ancienneté logement Ancien est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -235,7 +235,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_charges_mensuelles_prêt",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_charges_mensuelles_prêt",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation charges mensuelles prêt est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -243,7 +243,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_copropriété",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_copropriété",
+      "in_program":"la condition ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation copropriété est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -251,7 +251,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_date_entrée_logement",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_date_entrée_logement",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation date entrée logement est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -259,7 +259,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_local_habité_première_fois_bénéficiaire",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_local_habité_première_fois_bénéficiaire",
+      "in_program":"la condition ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation local habité première fois bénéficiaire est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -267,7 +267,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_mensualité_principale",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_mensualité_principale",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation mensualité principale est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -275,7 +275,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État",
+      "in_program":"la condition ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation opérations logement évolutifs sociaux accession propriété aidée État est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -283,7 +283,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_accord_financement_représentant_État_outre_mer",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_accord_financement_représentant_État_outre_mer",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt accord financement représentant État outre mer est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -291,7 +291,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_accord_financement_représentant_État_outre_mer_Accord",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_accord_financement_représentant_État_outre_mer_Accord",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt accord financement représentant État outre mer Accord est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -299,7 +299,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_date_signature",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_date_signature",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt date signature est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -307,7 +307,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_titulaire_prêt",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_titulaire_prêt",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt titulaire prêt est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -315,7 +315,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_type_prêt",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_type_prêt",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt type prêt est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -323,7 +323,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_situation_r822_11_13_17",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_situation_r822_11_13_17",
+      "in_program":"la condition ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation situation r822 11 13 17 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -331,7 +331,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_type_travaux_logement_d832_15",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_type_travaux_logement_d832_15",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation type travaux logement d832 15 est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -339,7 +339,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_type_travaux_logement_r842_5",
-      "in_program":"rs_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_type_travaux_logement_r842_5",
+      "in_program":"le ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation type travaux logement r842 5 est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -347,7 +347,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_bailleur",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_bailleur",
+      "in_program":"le ménage logement mode occupation Locataire bailleur est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -355,7 +355,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_bailleur_BailleurPrivéAvecConventionnementSocial_conventionné_livre_III_titre_II_chap_I_sec_3",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_bailleur_BailleurPrivéAvecConventionnementSocial_conventionné_livre_III_titre_II_chap_I_sec_3",
+      "in_program":"la condition ménage logement mode occupation Locataire bailleur BailleurPrivéAvecConventionnementSocial conventionné livre III titre II chap I sec 3 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -363,7 +363,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_bailleur_BailleurSocial_conventionné_livre_III_titre_V_chap_III",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_bailleur_BailleurSocial_conventionné_livre_III_titre_V_chap_III",
+      "in_program":"la condition ménage logement mode occupation Locataire bailleur BailleurSocial conventionné livre III titre V chap III est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -371,7 +371,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_bailleur_BailleurSocial_réduction_loyer_solidarité_perçue",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_bailleur_BailleurSocial_réduction_loyer_solidarité_perçue",
+      "in_program":"le ménage logement mode occupation Locataire bailleur BailleurSocial réduction loyer solidarité perçue est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -379,7 +379,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_bénéficiaire_aide_adulte_ou_enfant_handicapés",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_bénéficiaire_aide_adulte_ou_enfant_handicapés",
+      "in_program":"la condition ménage logement mode occupation Locataire bénéficiaire aide adulte ou enfant handicapés est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -387,7 +387,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_changement_logement_d842_4",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_changement_logement_d842_4",
+      "in_program":"le ménage logement mode occupation Locataire changement logement d842 4 est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -395,7 +395,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_changement_logement_d842_4_Changement_ancien_loyer_principal",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_changement_logement_d842_4_Changement_ancien_loyer_principal",
+      "in_program":"le ménage logement mode occupation Locataire changement logement d842 4 Changement ancien loyer principal est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -403,7 +403,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_changement_logement_d842_4_Changement_ancienne_allocation_logement",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_changement_logement_d842_4_Changement_ancienne_allocation_logement",
+      "in_program":"le ménage logement mode occupation Locataire changement logement d842 4 Changement ancienne allocation logement est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -411,7 +411,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_colocation",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_colocation",
+      "in_program":"la condition ménage logement mode occupation Locataire colocation est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -419,7 +419,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_logement_est_chambre",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_logement_est_chambre",
+      "in_program":"la condition ménage logement mode occupation Locataire logement est chambre est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -427,7 +427,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_logement_meublé_d842_2",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_logement_meublé_d842_2",
+      "in_program":"la condition ménage logement mode occupation Locataire logement meublé d842 2 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -435,7 +435,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_loyer_principal",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_loyer_principal",
+      "in_program":"le ménage logement mode occupation Locataire loyer principal est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -443,7 +443,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_Locataire_âgées_ou_handicap_adultes_hébergées_onéreux_particuliers",
-      "in_program":"rs_ménage_logement_mode_occupation_Locataire_âgées_ou_handicap_adultes_hébergées_onéreux_particuliers",
+      "in_program":"la condition ménage logement mode occupation Locataire âgées ou handicap adultes hébergées onéreux particuliers est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -451,7 +451,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_ancienneté_logement",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_ancienneté_logement",
+      "in_program":"le ménage logement mode occupation LocationAccession ancienneté logement est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -459,7 +459,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_ancienneté_logement_Ancien",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_ancienneté_logement_Ancien",
+      "in_program":"le ménage logement mode occupation LocationAccession ancienneté logement Ancien est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -467,7 +467,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_charges_mensuelles_prêt",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_charges_mensuelles_prêt",
+      "in_program":"le ménage logement mode occupation LocationAccession charges mensuelles prêt est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -475,7 +475,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_copropriété",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_copropriété",
+      "in_program":"la condition ménage logement mode occupation LocationAccession copropriété est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -483,7 +483,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_date_entrée_logement",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_date_entrée_logement",
+      "in_program":"le ménage logement mode occupation LocationAccession date entrée logement est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -491,7 +491,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_local_habité_première_fois_bénéficiaire",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_local_habité_première_fois_bénéficiaire",
+      "in_program":"la condition ménage logement mode occupation LocationAccession local habité première fois bénéficiaire est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -499,7 +499,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_mensualité_principale",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_mensualité_principale",
+      "in_program":"le ménage logement mode occupation LocationAccession mensualité principale est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -507,7 +507,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État",
+      "in_program":"la condition ménage logement mode occupation LocationAccession opérations logement évolutifs sociaux accession propriété aidée État est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -515,7 +515,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_prêt_accord_financement_représentant_État_outre_mer",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_prêt_accord_financement_représentant_État_outre_mer",
+      "in_program":"le ménage logement mode occupation LocationAccession prêt accord financement représentant État outre mer est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -523,7 +523,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_prêt_accord_financement_représentant_État_outre_mer_Accord",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_prêt_accord_financement_représentant_État_outre_mer_Accord",
+      "in_program":"le ménage logement mode occupation LocationAccession prêt accord financement représentant État outre mer Accord est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -531,7 +531,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_prêt_date_signature",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_prêt_date_signature",
+      "in_program":"le ménage logement mode occupation LocationAccession prêt date signature est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -539,7 +539,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_prêt_titulaire_prêt",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_prêt_titulaire_prêt",
+      "in_program":"le ménage logement mode occupation LocationAccession prêt titulaire prêt est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -547,7 +547,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_prêt_type_prêt",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_prêt_type_prêt",
+      "in_program":"le ménage logement mode occupation LocationAccession prêt type prêt est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -555,7 +555,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_situation_r822_11_13_17",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_situation_r822_11_13_17",
+      "in_program":"la condition ménage logement mode occupation LocationAccession situation r822 11 13 17 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -563,7 +563,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_type_travaux_logement_d832_15",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_type_travaux_logement_d832_15",
+      "in_program":"le ménage logement mode occupation LocationAccession type travaux logement d832 15 est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -571,7 +571,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_LocationAccession_type_travaux_logement_r842_5",
-      "in_program":"rs_ménage_logement_mode_occupation_LocationAccession_type_travaux_logement_r842_5",
+      "in_program":"le ménage logement mode occupation LocationAccession type travaux logement r842 5 est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -579,7 +579,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_bénéficiaire_aide_adulte_ou_enfant_handicapés",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_bénéficiaire_aide_adulte_ou_enfant_handicapés",
+      "in_program":"la condition ménage logement mode occupation RésidentLogementFoyer bénéficiaire aide adulte ou enfant handicapés est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -587,7 +587,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_catégorie_équivalence_loyer_d842_16",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_catégorie_équivalence_loyer_d842_16",
+      "in_program":"le ménage logement mode occupation RésidentLogementFoyer catégorie équivalence loyer d842 16 est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -595,7 +595,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_colocation",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_colocation",
+      "in_program":"la condition ménage logement mode occupation RésidentLogementFoyer colocation est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -603,7 +603,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_construit_application_loi_1957_12_III",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_construit_application_loi_1957_12_III",
+      "in_program":"la condition ménage logement mode occupation RésidentLogementFoyer construit application loi 1957 12 III est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -611,7 +611,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_conventionné_livre_III_titre_V_chap_III",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_conventionné_livre_III_titre_V_chap_III",
+      "in_program":"la condition ménage logement mode occupation RésidentLogementFoyer conventionné livre III titre V chap III est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -619,7 +619,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_conventionné_selon_règles_drom",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_conventionné_selon_règles_drom",
+      "in_program":"la condition ménage logement mode occupation RésidentLogementFoyer conventionné selon règles drom est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -627,7 +627,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_date_conventionnement",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_date_conventionnement",
+      "in_program":"le ménage logement mode occupation RésidentLogementFoyer date conventionnement est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -635,7 +635,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_logement_est_chambre",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_logement_est_chambre",
+      "in_program":"la condition ménage logement mode occupation RésidentLogementFoyer logement est chambre est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -643,7 +643,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_logement_foyer_jeunes_travailleurs",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_logement_foyer_jeunes_travailleurs",
+      "in_program":"la condition ménage logement mode occupation RésidentLogementFoyer logement foyer jeunes travailleurs est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -651,7 +651,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_logement_meublé_d842_2",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_logement_meublé_d842_2",
+      "in_program":"la condition ménage logement mode occupation RésidentLogementFoyer logement meublé d842 2 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -659,7 +659,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_redevance",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_redevance",
+      "in_program":"le ménage logement mode occupation RésidentLogementFoyer redevance est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -667,7 +667,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_remplit_conditions_r832_21",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_remplit_conditions_r832_21",
+      "in_program":"la condition ménage logement mode occupation RésidentLogementFoyer remplit conditions r832 21 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -675,7 +675,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_RésidentLogementFoyer_type_logement",
-      "in_program":"rs_ménage_logement_mode_occupation_RésidentLogementFoyer_type_logement",
+      "in_program":"le ménage logement mode occupation RésidentLogementFoyer type logement est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -683,7 +683,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_bailleur",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_bailleur",
+      "in_program":"le ménage logement mode occupation SousLocataire bailleur est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -691,7 +691,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurPrivéAvecConventionnementSocial_conventionné_livre_III_titre_II_chap_I_sec_3",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurPrivéAvecConventionnementSocial_conventionné_livre_III_titre_II_chap_I_sec_3",
+      "in_program":"la condition ménage logement mode occupation SousLocataire bailleur BailleurPrivéAvecConventionnementSocial conventionné livre III titre II chap I sec 3 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -699,7 +699,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurSocial_conventionné_livre_III_titre_V_chap_III",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurSocial_conventionné_livre_III_titre_V_chap_III",
+      "in_program":"la condition ménage logement mode occupation SousLocataire bailleur BailleurSocial conventionné livre III titre V chap III est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -707,7 +707,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurSocial_réduction_loyer_solidarité_perçue",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurSocial_réduction_loyer_solidarité_perçue",
+      "in_program":"le ménage logement mode occupation SousLocataire bailleur BailleurSocial réduction loyer solidarité perçue est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -715,7 +715,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_bénéficiaire_aide_adulte_ou_enfant_handicapés",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_bénéficiaire_aide_adulte_ou_enfant_handicapés",
+      "in_program":"la condition ménage logement mode occupation SousLocataire bénéficiaire aide adulte ou enfant handicapés est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -723,7 +723,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4",
+      "in_program":"le ménage logement mode occupation SousLocataire changement logement d842 4 est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -731,7 +731,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4_Changement_ancien_loyer_principal",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4_Changement_ancien_loyer_principal",
+      "in_program":"le ménage logement mode occupation SousLocataire changement logement d842 4 Changement ancien loyer principal est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -739,7 +739,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4_Changement_ancienne_allocation_logement",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4_Changement_ancienne_allocation_logement",
+      "in_program":"le ménage logement mode occupation SousLocataire changement logement d842 4 Changement ancienne allocation logement est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -747,7 +747,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_colocation",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_colocation",
+      "in_program":"la condition ménage logement mode occupation SousLocataire colocation est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -755,7 +755,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_logement_est_chambre",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_logement_est_chambre",
+      "in_program":"la condition ménage logement mode occupation SousLocataire logement est chambre est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -763,7 +763,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_logement_meublé_d842_2",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_logement_meublé_d842_2",
+      "in_program":"la condition ménage logement mode occupation SousLocataire logement meublé d842 2 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -771,7 +771,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_loyer_principal",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_loyer_principal",
+      "in_program":"le ménage logement mode occupation SousLocataire loyer principal est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -779,7 +779,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_mode_occupation_SousLocataire_âgées_ou_handicap_adultes_hébergées_onéreux_particuliers",
-      "in_program":"rs_ménage_logement_mode_occupation_SousLocataire_âgées_ou_handicap_adultes_hébergées_onéreux_particuliers",
+      "in_program":"la condition ménage logement mode occupation SousLocataire âgées ou handicap adultes hébergées onéreux particuliers est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -787,7 +787,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_propriétaire",
-      "in_program":"rs_ménage_logement_propriétaire",
+      "in_program":"le ménage logement propriétaire est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -795,7 +795,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_propriétaire_DemandeurOuConjointOuParentOuViaPartsSociétés",
-      "in_program":"rs_ménage_logement_propriétaire_DemandeurOuConjointOuParentOuViaPartsSociétés",
+      "in_program":"le ménage logement propriétaire DemandeurOuConjointOuParentOuViaPartsSociétés est *un nombre*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -803,7 +803,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_résidence_principale",
-      "in_program":"rs_ménage_logement_résidence_principale",
+      "in_program":"la condition ménage logement résidence principale est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -811,7 +811,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_surface_m_carrés",
-      "in_program":"rs_ménage_logement_surface_m_carrés",
+      "in_program":"le ménage logement surface m carrés est *un nombre*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -819,7 +819,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_usufruit",
-      "in_program":"rs_ménage_logement_usufruit",
+      "in_program":"le ménage logement usufruit est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -827,7 +827,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_usufruit_DemandeurOuConjointOuParentOuViaPartsSociétés",
-      "in_program":"rs_ménage_logement_usufruit_DemandeurOuConjointOuParentOuViaPartsSociétés",
+      "in_program":"le ménage logement usufruit DemandeurOuConjointOuParentOuViaPartsSociétés est *un nombre*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -835,7 +835,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_logement_zone",
-      "in_program":"rs_ménage_logement_zone",
+      "in_program":"le ménage logement zone est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -843,7 +843,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_nombre_autres_occupants_logement",
-      "in_program":"rs_ménage_nombre_autres_occupants_logement",
+      "in_program":"le ménage nombre autres occupants logement est *un nombre*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -851,7 +851,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_personnes_âgées_handicapées_foyer_r844_4",
-      "in_program":"rs_ménage_personnes_âgées_handicapées_foyer_r844_4",
+      "in_program":"la condition ménage personnes âgées handicapées foyer r844 4 est remplie",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -859,7 +859,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_résidence",
-      "in_program":"rs_ménage_résidence",
+      "in_program":"le ménage résidence est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -867,7 +867,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_situation_familiale",
-      "in_program":"rs_ménage_situation_familiale",
+      "in_program":"le ménage situation familiale est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -875,7 +875,7 @@
     },
     {
       "element":"cat:eligibilite_al#ménage_situation_familiale_Mariés",
-      "in_program":"rs_ménage_situation_familiale_Mariés",
+      "in_program":"le ménage situation familiale Mariés est *une date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -883,7 +883,7 @@
     },
     {
       "element":"cat:eligibilite_al#nombre_personnes_à_charge_prises_en_compte",
-      "in_program":"rs_nombre_personnes_à_charge_prises_en_compte",
+      "in_program":"le nombre personnes à charge prises en compte est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -891,7 +891,7 @@
     },
     {
       "element":"cat:eligibilite_al#obligation_scolaire",
-      "in_program":"rs_obligation_scolaire",
+      "in_program":"la obligation scolaire de *un enfant prestations familiales* est *un code*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -899,7 +899,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_conditions_hors_âge",
-      "in_program":"rs_prestations_familiales_conditions_hors_âge",
+      "in_program":"*un enfant prestations familiales* remplit la condition prestations familiales conditions hors âge",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -907,7 +907,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_date_courante",
-      "in_program":"rs_prestations_familiales_date_courante",
+      "in_program":"les prestations familiales date courante est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -915,7 +915,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_droit_ouvert",
-      "in_program":"rs_prestations_familiales_droit_ouvert",
+      "in_program":"*un enfant prestations familiales* remplit la condition prestations familiales droit ouvert",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -923,7 +923,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_plafond_l512_3_2",
-      "in_program":"rs_prestations_familiales_plafond_l512_3_2",
+      "in_program":"les prestations familiales plafond l512 3 2 est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -931,7 +931,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_régime_outre_mer_l751_1",
-      "in_program":"rs_prestations_familiales_régime_outre_mer_l751_1",
+      "in_program":"la condition prestations familiales régime outre mer l751 1 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -939,7 +939,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_résidence",
-      "in_program":"rs_prestations_familiales_résidence",
+      "in_program":"les prestations familiales résidence est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -947,7 +947,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_smic_brut_horaire",
-      "in_program":"rs_prestations_familiales_smic_brut_horaire",
+      "in_program":"les prestations familiales smic brut horaire est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -955,7 +955,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_smic_date_courante",
-      "in_program":"rs_prestations_familiales_smic_date_courante",
+      "in_program":"les prestations familiales smic date courante est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -963,7 +963,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_smic_résidence",
-      "in_program":"rs_prestations_familiales_smic_résidence",
+      "in_program":"les prestations familiales smic résidence est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -971,7 +971,7 @@
     },
     {
       "element":"cat:eligibilite_al#prestations_familiales_âge_l512_3_2",
-      "in_program":"rs_prestations_familiales_âge_l512_3_2",
+      "in_program":"les prestations familiales âge l512 3 2 est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -979,7 +979,7 @@
     },
     {
       "element":"cat:eligibilite_al#rémuneration_mensuelle",
-      "in_program":"rs_rémuneration_mensuelle",
+      "in_program":"la rémuneration mensuelle de *un enfant prestations familiales* est *un montant*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -987,7 +987,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité",
-      "in_program":"rs_éligibilité",
+      "in_program":"la éligibilité est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -995,7 +995,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_allocation_logement_familiale",
-      "in_program":"rs_éligibilité_allocation_logement_familiale",
+      "in_program":"la condition éligibilité allocation logement familiale est remplie",
       "kind":"derived",
       "mapping":"residue block r1 with the rule's YAML",
       "note":"",
@@ -1003,7 +1003,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_coefficients_enfants_garde_alternée_pris_en_compte",
-      "in_program":"rs_éligibilité_commune_coefficients_enfants_garde_alternée_pris_en_compte",
+      "in_program":"la éligibilité commune coefficients enfants garde alternée pris en compte est *un nombre*",
       "kind":"derived",
       "mapping":"residue block r2 with the rule's YAML",
       "note":"",
@@ -1011,7 +1011,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_condition_logement_location_tiers",
-      "in_program":"rs_éligibilité_commune_condition_logement_location_tiers",
+      "in_program":"la condition éligibilité commune condition logement location tiers est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1019,7 +1019,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_condition_logement_mode_occupation",
-      "in_program":"rs_éligibilité_commune_condition_logement_mode_occupation",
+      "in_program":"la condition éligibilité commune condition logement mode occupation est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1027,7 +1027,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_condition_logement_résidence_principale",
-      "in_program":"rs_éligibilité_commune_condition_logement_résidence_principale",
+      "in_program":"la condition éligibilité commune condition logement résidence principale est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1035,7 +1035,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_condition_logement_surface",
-      "in_program":"rs_éligibilité_commune_condition_logement_surface",
+      "in_program":"la condition éligibilité commune condition logement surface est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1043,7 +1043,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_condition_nationalité",
-      "in_program":"rs_éligibilité_commune_condition_nationalité",
+      "in_program":"la condition éligibilité commune condition nationalité est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1051,7 +1051,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_condition_non_ouverture_l822_8",
-      "in_program":"rs_éligibilité_commune_condition_non_ouverture_l822_8",
+      "in_program":"la condition éligibilité commune condition non ouverture l822 8 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1059,7 +1059,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_condition_non_ouverture_l822_9_decence_logement",
-      "in_program":"rs_éligibilité_commune_condition_non_ouverture_l822_9_decence_logement",
+      "in_program":"la condition éligibilité commune condition non ouverture l822 9 decence logement est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1067,7 +1067,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_condition_ouverture_l822_10_peuplement_logement",
-      "in_program":"rs_éligibilité_commune_condition_ouverture_l822_10_peuplement_logement",
+      "in_program":"la condition éligibilité commune condition ouverture l822 10 peuplement logement est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1075,7 +1075,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_date_courante",
-      "in_program":"rs_éligibilité_commune_date_courante",
+      "in_program":"la éligibilité commune date courante est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1083,7 +1083,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_date_entrée_vigueur_différée_cch",
-      "in_program":"rs_éligibilité_commune_date_entrée_vigueur_différée_cch",
+      "in_program":"la éligibilité commune date entrée vigueur différée cch est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1091,7 +1091,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_demandeur_date_naissance",
-      "in_program":"rs_éligibilité_commune_demandeur_date_naissance",
+      "in_program":"la éligibilité commune demandeur date naissance est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1099,7 +1099,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_demandeur_est_non_salarié_agricole_l781_8_l_781_46_code_rural",
-      "in_program":"rs_éligibilité_commune_demandeur_est_non_salarié_agricole_l781_8_l_781_46_code_rural",
+      "in_program":"la condition éligibilité commune demandeur est non salarié agricole l781 8 l 781 46 code rural est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1107,7 +1107,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_demandeur_magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte",
-      "in_program":"rs_éligibilité_commune_demandeur_magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte",
+      "in_program":"la condition éligibilité commune demandeur magistrat fonctionnaire centre intérêts matériels familiaux hors mayotte est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1115,7 +1115,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_demandeur_nationalité",
-      "in_program":"rs_éligibilité_commune_demandeur_nationalité",
+      "in_program":"la éligibilité commune demandeur nationalité est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1123,7 +1123,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_demandeur_nationalité_Étrangère_satisfait_art_4_ordonnance_2002_mayotte",
-      "in_program":"rs_éligibilité_commune_demandeur_nationalité_Étrangère_satisfait_art_4_ordonnance_2002_mayotte",
+      "in_program":"la condition éligibilité commune demandeur nationalité Étrangère satisfait art 4 ordonnance 2002 mayotte est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1131,7 +1131,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_demandeur_nationalité_Étrangère_satisfait_conditions_l512_2_code_sécurité_sociale",
-      "in_program":"rs_éligibilité_commune_demandeur_nationalité_Étrangère_satisfait_conditions_l512_2_code_sécurité_sociale",
+      "in_program":"la condition éligibilité commune demandeur nationalité Étrangère satisfait conditions l512 2 code sécurité sociale est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1139,7 +1139,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_demandeur_personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale",
-      "in_program":"rs_éligibilité_commune_demandeur_personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale",
+      "in_program":"la condition éligibilité commune demandeur personne hébergée centre soin l L162 22 3 sécurité sociale est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1147,7 +1147,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_condition_rattaché_foyer_fiscal_parent_ifi",
-      "in_program":"rs_éligibilité_commune_ménage_condition_rattaché_foyer_fiscal_parent_ifi",
+      "in_program":"la condition éligibilité commune ménage condition rattaché foyer fiscal parent ifi est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1155,7 +1155,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_enfant_à_naître_après_quatrième_mois_grossesse",
-      "in_program":"rs_éligibilité_commune_ménage_enfant_à_naître_après_quatrième_mois_grossesse",
+      "in_program":"la condition éligibilité commune ménage enfant à naître après quatrième mois grossesse est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1163,7 +1163,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_logement_decent_l89_462",
-      "in_program":"rs_éligibilité_commune_ménage_logement_logement_decent_l89_462",
+      "in_program":"la condition éligibilité commune ménage logement logement decent l89 462 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1171,7 +1171,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_loué_ou_sous_loué_à_des_tiers",
-      "in_program":"rs_éligibilité_commune_ménage_logement_loué_ou_sous_loué_à_des_tiers",
+      "in_program":"la éligibilité commune ménage logement loué ou sous loué à des tiers est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1179,7 +1179,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_loué_ou_sous_loué_à_des_tiers_Oui_conforme_article_l442_1",
-      "in_program":"rs_éligibilité_commune_ménage_logement_loué_ou_sous_loué_à_des_tiers_Oui_conforme_article_l442_1",
+      "in_program":"la condition éligibilité commune ménage logement loué ou sous loué à des tiers Oui conforme article l442 1 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1187,7 +1187,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_loué_ou_sous_loué_à_des_tiers_Oui_date_naissance_personne_sous_location",
-      "in_program":"rs_éligibilité_commune_ménage_logement_loué_ou_sous_loué_à_des_tiers_Oui_date_naissance_personne_sous_location",
+      "in_program":"la éligibilité commune ménage logement loué ou sous loué à des tiers Oui date naissance personne sous location est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1195,7 +1195,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation",
+      "in_program":"la éligibilité commune ménage logement mode occupation est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1203,7 +1203,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_ancienneté_logement",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_ancienneté_logement",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation ancienneté logement est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1211,7 +1211,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_ancienneté_logement_Ancien",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_ancienneté_logement_Ancien",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation ancienneté logement Ancien est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1219,7 +1219,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_charges_mensuelles_prêt",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_charges_mensuelles_prêt",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation charges mensuelles prêt est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1227,7 +1227,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_copropriété",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_copropriété",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation copropriété est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1235,7 +1235,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_date_entrée_logement",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_date_entrée_logement",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation date entrée logement est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1243,7 +1243,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_local_habité_première_fois_bénéficiaire",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_local_habité_première_fois_bénéficiaire",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation local habité première fois bénéficiaire est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1251,7 +1251,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_mensualité_principale",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_mensualité_principale",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation mensualité principale est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1259,7 +1259,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation opérations logement évolutifs sociaux accession propriété aidée État est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1267,7 +1267,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_accord_financement_représentant_État_outre_mer",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_accord_financement_représentant_État_outre_mer",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt accord financement représentant État outre mer est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1275,7 +1275,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_accord_financement_représentant_État_outre_mer_Accord",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_accord_financement_représentant_État_outre_mer_Accord",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt accord financement représentant État outre mer Accord est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1283,7 +1283,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_date_signature",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_date_signature",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt date signature est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1291,7 +1291,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_titulaire_prêt",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_titulaire_prêt",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt titulaire prêt est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1299,7 +1299,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_type_prêt",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_prêt_type_prêt",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation prêt type prêt est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1307,7 +1307,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_situation_r822_11_13_17",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_situation_r822_11_13_17",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation situation r822 11 13 17 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1315,7 +1315,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_type_travaux_logement_d832_15",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_type_travaux_logement_d832_15",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation type travaux logement d832 15 est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1323,7 +1323,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_type_travaux_logement_r842_5",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_AccessionPropriétéLocalUsageExclusifHabitation_type_travaux_logement_r842_5",
+      "in_program":"la éligibilité commune ménage logement mode occupation AccessionPropriétéLocalUsageExclusifHabitation type travaux logement r842 5 est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1331,7 +1331,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_bailleur",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_bailleur",
+      "in_program":"la éligibilité commune ménage logement mode occupation Locataire bailleur est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1339,7 +1339,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_bailleur_BailleurPrivéAvecConventionnementSocial_conventionné_livre_III_titre_II_chap_I_sec_3",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_bailleur_BailleurPrivéAvecConventionnementSocial_conventionné_livre_III_titre_II_chap_I_sec_3",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation Locataire bailleur BailleurPrivéAvecConventionnementSocial conventionné livre III titre II chap I sec 3 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1347,7 +1347,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_bailleur_BailleurSocial_conventionné_livre_III_titre_V_chap_III",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_bailleur_BailleurSocial_conventionné_livre_III_titre_V_chap_III",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation Locataire bailleur BailleurSocial conventionné livre III titre V chap III est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1355,7 +1355,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_bailleur_BailleurSocial_réduction_loyer_solidarité_perçue",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_bailleur_BailleurSocial_réduction_loyer_solidarité_perçue",
+      "in_program":"la éligibilité commune ménage logement mode occupation Locataire bailleur BailleurSocial réduction loyer solidarité perçue est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1363,7 +1363,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_bénéficiaire_aide_adulte_ou_enfant_handicapés",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_bénéficiaire_aide_adulte_ou_enfant_handicapés",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation Locataire bénéficiaire aide adulte ou enfant handicapés est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1371,7 +1371,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_changement_logement_d842_4",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_changement_logement_d842_4",
+      "in_program":"la éligibilité commune ménage logement mode occupation Locataire changement logement d842 4 est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1379,7 +1379,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_changement_logement_d842_4_Changement_ancien_loyer_principal",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_changement_logement_d842_4_Changement_ancien_loyer_principal",
+      "in_program":"la éligibilité commune ménage logement mode occupation Locataire changement logement d842 4 Changement ancien loyer principal est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1387,7 +1387,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_changement_logement_d842_4_Changement_ancienne_allocation_logement",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_changement_logement_d842_4_Changement_ancienne_allocation_logement",
+      "in_program":"la éligibilité commune ménage logement mode occupation Locataire changement logement d842 4 Changement ancienne allocation logement est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1395,7 +1395,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_colocation",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_colocation",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation Locataire colocation est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1403,7 +1403,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_logement_est_chambre",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_logement_est_chambre",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation Locataire logement est chambre est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1411,7 +1411,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_logement_meublé_d842_2",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_logement_meublé_d842_2",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation Locataire logement meublé d842 2 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1419,7 +1419,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_loyer_principal",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_loyer_principal",
+      "in_program":"la éligibilité commune ménage logement mode occupation Locataire loyer principal est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1427,7 +1427,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_Locataire_âgées_ou_handicap_adultes_hébergées_onéreux_particuliers",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_Locataire_âgées_ou_handicap_adultes_hébergées_onéreux_particuliers",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation Locataire âgées ou handicap adultes hébergées onéreux particuliers est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1435,7 +1435,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_ancienneté_logement",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_ancienneté_logement",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession ancienneté logement est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1443,7 +1443,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_ancienneté_logement_Ancien",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_ancienneté_logement_Ancien",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession ancienneté logement Ancien est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1451,7 +1451,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_charges_mensuelles_prêt",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_charges_mensuelles_prêt",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession charges mensuelles prêt est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1459,7 +1459,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_copropriété",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_copropriété",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation LocationAccession copropriété est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1467,7 +1467,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_date_entrée_logement",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_date_entrée_logement",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession date entrée logement est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1475,7 +1475,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_local_habité_première_fois_bénéficiaire",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_local_habité_première_fois_bénéficiaire",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation LocationAccession local habité première fois bénéficiaire est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1483,7 +1483,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_mensualité_principale",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_mensualité_principale",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession mensualité principale est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1491,7 +1491,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation LocationAccession opérations logement évolutifs sociaux accession propriété aidée État est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1499,7 +1499,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_accord_financement_représentant_État_outre_mer",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_accord_financement_représentant_État_outre_mer",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession prêt accord financement représentant État outre mer est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1507,7 +1507,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_accord_financement_représentant_État_outre_mer_Accord",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_accord_financement_représentant_État_outre_mer_Accord",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession prêt accord financement représentant État outre mer Accord est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1515,7 +1515,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_date_signature",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_date_signature",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession prêt date signature est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1523,7 +1523,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_titulaire_prêt",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_titulaire_prêt",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession prêt titulaire prêt est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1531,7 +1531,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_type_prêt",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_prêt_type_prêt",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession prêt type prêt est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1539,7 +1539,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_situation_r822_11_13_17",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_situation_r822_11_13_17",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation LocationAccession situation r822 11 13 17 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1547,7 +1547,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_type_travaux_logement_d832_15",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_type_travaux_logement_d832_15",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession type travaux logement d832 15 est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1555,7 +1555,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_type_travaux_logement_r842_5",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_LocationAccession_type_travaux_logement_r842_5",
+      "in_program":"la éligibilité commune ménage logement mode occupation LocationAccession type travaux logement r842 5 est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1563,7 +1563,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_bénéficiaire_aide_adulte_ou_enfant_handicapés",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_bénéficiaire_aide_adulte_ou_enfant_handicapés",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation RésidentLogementFoyer bénéficiaire aide adulte ou enfant handicapés est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1571,7 +1571,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_catégorie_équivalence_loyer_d842_16",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_catégorie_équivalence_loyer_d842_16",
+      "in_program":"la éligibilité commune ménage logement mode occupation RésidentLogementFoyer catégorie équivalence loyer d842 16 est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1579,7 +1579,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_colocation",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_colocation",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation RésidentLogementFoyer colocation est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1587,7 +1587,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_construit_application_loi_1957_12_III",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_construit_application_loi_1957_12_III",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation RésidentLogementFoyer construit application loi 1957 12 III est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1595,7 +1595,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_conventionné_livre_III_titre_V_chap_III",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_conventionné_livre_III_titre_V_chap_III",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation RésidentLogementFoyer conventionné livre III titre V chap III est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1603,7 +1603,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_conventionné_selon_règles_drom",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_conventionné_selon_règles_drom",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation RésidentLogementFoyer conventionné selon règles drom est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1611,7 +1611,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_date_conventionnement",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_date_conventionnement",
+      "in_program":"la éligibilité commune ménage logement mode occupation RésidentLogementFoyer date conventionnement est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1619,7 +1619,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_logement_est_chambre",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_logement_est_chambre",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation RésidentLogementFoyer logement est chambre est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1627,7 +1627,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_logement_foyer_jeunes_travailleurs",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_logement_foyer_jeunes_travailleurs",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation RésidentLogementFoyer logement foyer jeunes travailleurs est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1635,7 +1635,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_logement_meublé_d842_2",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_logement_meublé_d842_2",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation RésidentLogementFoyer logement meublé d842 2 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1643,7 +1643,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_redevance",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_redevance",
+      "in_program":"la éligibilité commune ménage logement mode occupation RésidentLogementFoyer redevance est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1651,7 +1651,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_remplit_conditions_r832_21",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_remplit_conditions_r832_21",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation RésidentLogementFoyer remplit conditions r832 21 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1659,7 +1659,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_type_logement",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_RésidentLogementFoyer_type_logement",
+      "in_program":"la éligibilité commune ménage logement mode occupation RésidentLogementFoyer type logement est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1667,7 +1667,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bailleur",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bailleur",
+      "in_program":"la éligibilité commune ménage logement mode occupation SousLocataire bailleur est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1675,7 +1675,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurPrivéAvecConventionnementSocial_conventionné_livre_III_titre_II_chap_I_sec_3",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurPrivéAvecConventionnementSocial_conventionné_livre_III_titre_II_chap_I_sec_3",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation SousLocataire bailleur BailleurPrivéAvecConventionnementSocial conventionné livre III titre II chap I sec 3 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1683,7 +1683,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurSocial_conventionné_livre_III_titre_V_chap_III",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurSocial_conventionné_livre_III_titre_V_chap_III",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation SousLocataire bailleur BailleurSocial conventionné livre III titre V chap III est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1691,7 +1691,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurSocial_réduction_loyer_solidarité_perçue",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bailleur_BailleurSocial_réduction_loyer_solidarité_perçue",
+      "in_program":"la éligibilité commune ménage logement mode occupation SousLocataire bailleur BailleurSocial réduction loyer solidarité perçue est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1699,7 +1699,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bénéficiaire_aide_adulte_ou_enfant_handicapés",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_bénéficiaire_aide_adulte_ou_enfant_handicapés",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation SousLocataire bénéficiaire aide adulte ou enfant handicapés est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1707,7 +1707,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4",
+      "in_program":"la éligibilité commune ménage logement mode occupation SousLocataire changement logement d842 4 est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1715,7 +1715,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4_Changement_ancien_loyer_principal",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4_Changement_ancien_loyer_principal",
+      "in_program":"la éligibilité commune ménage logement mode occupation SousLocataire changement logement d842 4 Changement ancien loyer principal est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1723,7 +1723,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4_Changement_ancienne_allocation_logement",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_changement_logement_d842_4_Changement_ancienne_allocation_logement",
+      "in_program":"la éligibilité commune ménage logement mode occupation SousLocataire changement logement d842 4 Changement ancienne allocation logement est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1731,7 +1731,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_colocation",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_colocation",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation SousLocataire colocation est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1739,7 +1739,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_logement_est_chambre",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_logement_est_chambre",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation SousLocataire logement est chambre est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1747,7 +1747,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_logement_meublé_d842_2",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_logement_meublé_d842_2",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation SousLocataire logement meublé d842 2 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1755,7 +1755,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_loyer_principal",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_loyer_principal",
+      "in_program":"la éligibilité commune ménage logement mode occupation SousLocataire loyer principal est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1763,7 +1763,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_âgées_ou_handicap_adultes_hébergées_onéreux_particuliers",
-      "in_program":"rs_éligibilité_commune_ménage_logement_mode_occupation_SousLocataire_âgées_ou_handicap_adultes_hébergées_onéreux_particuliers",
+      "in_program":"la condition éligibilité commune ménage logement mode occupation SousLocataire âgées ou handicap adultes hébergées onéreux particuliers est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1771,7 +1771,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_propriétaire",
-      "in_program":"rs_éligibilité_commune_ménage_logement_propriétaire",
+      "in_program":"la éligibilité commune ménage logement propriétaire est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1779,7 +1779,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_propriétaire_DemandeurOuConjointOuParentOuViaPartsSociétés",
-      "in_program":"rs_éligibilité_commune_ménage_logement_propriétaire_DemandeurOuConjointOuParentOuViaPartsSociétés",
+      "in_program":"la éligibilité commune ménage logement propriétaire DemandeurOuConjointOuParentOuViaPartsSociétés est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1787,7 +1787,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_résidence_principale",
-      "in_program":"rs_éligibilité_commune_ménage_logement_résidence_principale",
+      "in_program":"la condition éligibilité commune ménage logement résidence principale est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1795,7 +1795,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_surface_m_carrés",
-      "in_program":"rs_éligibilité_commune_ménage_logement_surface_m_carrés",
+      "in_program":"la éligibilité commune ménage logement surface m carrés est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1803,7 +1803,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_usufruit",
-      "in_program":"rs_éligibilité_commune_ménage_logement_usufruit",
+      "in_program":"la éligibilité commune ménage logement usufruit est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1811,7 +1811,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_usufruit_DemandeurOuConjointOuParentOuViaPartsSociétés",
-      "in_program":"rs_éligibilité_commune_ménage_logement_usufruit_DemandeurOuConjointOuParentOuViaPartsSociétés",
+      "in_program":"la éligibilité commune ménage logement usufruit DemandeurOuConjointOuParentOuViaPartsSociétés est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1819,7 +1819,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_logement_zone",
-      "in_program":"rs_éligibilité_commune_ménage_logement_zone",
+      "in_program":"la éligibilité commune ménage logement zone est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1827,7 +1827,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_nombre_autres_occupants_logement",
-      "in_program":"rs_éligibilité_commune_ménage_nombre_autres_occupants_logement",
+      "in_program":"la éligibilité commune ménage nombre autres occupants logement est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1835,7 +1835,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_personnes_âgées_handicapées_foyer_r844_4",
-      "in_program":"rs_éligibilité_commune_ménage_personnes_âgées_handicapées_foyer_r844_4",
+      "in_program":"la condition éligibilité commune ménage personnes âgées handicapées foyer r844 4 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1843,7 +1843,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_résidence",
-      "in_program":"rs_éligibilité_commune_ménage_résidence",
+      "in_program":"la éligibilité commune ménage résidence est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1851,7 +1851,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_situation_familiale",
-      "in_program":"rs_éligibilité_commune_ménage_situation_familiale",
+      "in_program":"la éligibilité commune ménage situation familiale est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1859,7 +1859,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ménage_situation_familiale_Mariés",
-      "in_program":"rs_éligibilité_commune_ménage_situation_familiale_Mariés",
+      "in_program":"la éligibilité commune ménage situation familiale Mariés est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1867,7 +1867,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_nombre_personnes_logement",
-      "in_program":"rs_éligibilité_commune_nombre_personnes_logement",
+      "in_program":"la éligibilité commune nombre personnes logement est *un nombre*",
       "kind":"derived",
       "mapping":"residue block r3 with the rule's YAML",
       "note":"",
@@ -1875,7 +1875,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_nombre_personnes_à_charge_prises_en_compte",
-      "in_program":"rs_éligibilité_commune_nombre_personnes_à_charge_prises_en_compte",
+      "in_program":"la éligibilité commune nombre personnes à charge prises en compte est *un nombre*",
       "kind":"derived",
       "mapping":"residue block r4 with the rule's YAML",
       "note":"",
@@ -1883,7 +1883,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ouverture_droits_retraite_date_courante",
-      "in_program":"rs_éligibilité_commune_ouverture_droits_retraite_date_courante",
+      "in_program":"la éligibilité commune ouverture droits retraite date courante est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1891,7 +1891,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ouverture_droits_retraite_date_naissance_assuré",
-      "in_program":"rs_éligibilité_commune_ouverture_droits_retraite_date_naissance_assuré",
+      "in_program":"la éligibilité commune ouverture droits retraite date naissance assuré est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -1899,7 +1899,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_ouverture_droits_retraite_âge_ouverture_droit",
-      "in_program":"rs_éligibilité_commune_ouverture_droits_retraite_âge_ouverture_droit",
+      "in_program":"la éligibilité commune ouverture droits retraite âge ouverture droit est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -1907,7 +1907,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_personnes_à_charge_prises_en_compte",
-      "in_program":"rs_éligibilité_commune_personnes_à_charge_prises_en_compte",
+      "in_program":"la éligibilité commune personnes à charge prises en compte est *un nombre*",
       "kind":"derived",
       "mapping":"residue block r5 with the rule's YAML",
       "note":"",
@@ -1915,7 +1915,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_plafond_individuel_l815_9_sécu",
-      "in_program":"rs_éligibilité_commune_plafond_individuel_l815_9_sécu",
+      "in_program":"la éligibilité commune plafond individuel l815 9 sécu est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -1923,7 +1923,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_conditions_hors_âge",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_conditions_hors_âge",
+      "in_program":"*un enfant prestations familiales* remplit la condition éligibilité commune prestations familiales conditions hors âge",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1931,7 +1931,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_date_courante",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_date_courante",
+      "in_program":"la éligibilité commune prestations familiales date courante est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1939,7 +1939,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_droit_ouvert",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_droit_ouvert",
+      "in_program":"*un enfant prestations familiales* remplit la condition éligibilité commune prestations familiales droit ouvert",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -1947,7 +1947,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_plafond_l512_3_2",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_plafond_l512_3_2",
+      "in_program":"la éligibilité commune prestations familiales plafond l512 3 2 est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1955,7 +1955,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_régime_outre_mer_l751_1",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_régime_outre_mer_l751_1",
+      "in_program":"la condition éligibilité commune prestations familiales régime outre mer l751 1 est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -1963,7 +1963,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_résidence",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_résidence",
+      "in_program":"la éligibilité commune prestations familiales résidence est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1971,7 +1971,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_smic_brut_horaire",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_smic_brut_horaire",
+      "in_program":"la éligibilité commune prestations familiales smic brut horaire est *un montant*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -1979,7 +1979,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_smic_date_courante",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_smic_date_courante",
+      "in_program":"la éligibilité commune prestations familiales smic date courante est *une date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1987,7 +1987,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_smic_résidence",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_smic_résidence",
+      "in_program":"la éligibilité commune prestations familiales smic résidence est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -1995,7 +1995,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_prestations_familiales_âge_l512_3_2",
-      "in_program":"rs_éligibilité_commune_prestations_familiales_âge_l512_3_2",
+      "in_program":"la éligibilité commune prestations familiales âge l512 3 2 est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -2003,7 +2003,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_septième_alinéa_l823_1_applicable",
-      "in_program":"rs_éligibilité_commune_septième_alinéa_l823_1_applicable",
+      "in_program":"la condition éligibilité commune septième alinéa l823 1 applicable est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -2011,7 +2011,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_seuil_l822_3_parts_propriété",
-      "in_program":"rs_éligibilité_commune_seuil_l822_3_parts_propriété",
+      "in_program":"la éligibilité commune seuil l822 3 parts propriété est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -2019,7 +2019,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_seuil_l822_3_parts_usufruit",
-      "in_program":"rs_éligibilité_commune_seuil_l822_3_parts_usufruit",
+      "in_program":"la éligibilité commune seuil l822 3 parts usufruit est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -2027,7 +2027,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_usufruit_ou_propriété_famille",
-      "in_program":"rs_éligibilité_commune_usufruit_ou_propriété_famille",
+      "in_program":"la condition éligibilité commune usufruit ou propriété famille est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -2035,7 +2035,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_âge_l161_17_2_sécu",
-      "in_program":"rs_éligibilité_commune_âge_l161_17_2_sécu",
+      "in_program":"la éligibilité commune âge l161 17 2 sécu est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -2043,7 +2043,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_âge_l351_1_5_sécu",
-      "in_program":"rs_éligibilité_commune_âge_l351_1_5_sécu",
+      "in_program":"la éligibilité commune âge l351 1 5 sécu est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -2051,7 +2051,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_âge_l351_8_1_sécu",
-      "in_program":"rs_éligibilité_commune_âge_l351_8_1_sécu",
+      "in_program":"la éligibilité commune âge l351 8 1 sécu est *un nombre*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first",
@@ -2059,7 +2059,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_éligibilité",
-      "in_program":"rs_éligibilité_commune_éligibilité",
+      "in_program":"la condition éligibilité commune éligibilité est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -2067,7 +2067,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_commune_éligibilité_logement",
-      "in_program":"rs_éligibilité_commune_éligibilité_logement",
+      "in_program":"la condition éligibilité commune éligibilité logement est remplie",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
@@ -2075,7 +2075,7 @@
     },
     {
       "element":"cat:eligibilite_al#éligibilité_dispositions_communes",
-      "in_program":"rs_éligibilité_dispositions_communes",
+      "in_program":"la éligibilité dispositions communes est *un code*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
