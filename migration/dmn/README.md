@@ -323,3 +323,16 @@ Traps met on the way, for whoever changes the code:
   operand (a function without inputs whose phrase is not a definite name
   stays a template).
 
+
+### 12 December 2026: a table whose input needs a conversion (MigrationsRenewalPlan, review 2, D2)
+
+A decision table column whose every cell is `-` or compares a conversion of
+the column's input with constants of that conversion
+(`date("2024-07-01") <= date(dagVanAanvraag) and date(dagVanAanvraag) <=
+date("2024-12-31")`) is an LE table: the conversion is the column's input
+(`the date written as the dag van aanvraag`), each cell its comparisons
+(`>= 2024-07-01 and <= 2024-12-31`), and the place of the table's template a
+date (`converted_column/5` in `dmn_twin.pl`). Such a table was a rule per row,
+with a second rule per row for a missing input. RONL's Bijstandsnormtermijn:
+five rows instead of ten rules; 42 of 42 as before, and the way back on
+Drools 14 of 14 as before. Test `converted_input_is_a_table`.

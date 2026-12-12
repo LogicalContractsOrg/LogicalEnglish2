@@ -111,6 +111,37 @@ test(file_open, [setup(tmp_dir(Dir)), cleanup(delete_directory_and_contents(Dir)
     assertion(exists_file(LE)),
     assertion(sub_string(Note, _, _, _, "no test file beside it")).
 
+%   A column whose cells compare a conversion of its input with constants
+%   (`date("2024-07-01") <= date(Day) and …`, RONL's Bijstandsnormtermijn)
+%   is still an LE table: the conversion is its input, the comparisons its
+%   cells (MigrationsRenewalPlan, review 2, D2; it was a rule per row).
+test(converted_input_is_a_table, [setup(tmp_dir(Dir)), cleanup(delete_directory_and_contents(Dir))]) :-
+    write_model(Dir, 'd.dmn', date_xml),
+    atomic_list_concat([Dir, '/d.dmn'], F),
+    Cases = [case(c1, '', ['Day'-v("2024-08-01")], [result('Half', decision, v("H2 2024"))]),
+             case(c2, '', ['Day'-v("2025-02-01")], [result('Half', decision, v("H1 2025"))])],
+    model_migration(F, [tests(Cases), document(here), program(d)], Mg),
+    with_libraries(Mg, Dir),
+    write_migration(Mg, Dir, d, report(_, _, _, Fid)),
+    assertion(Fid = fidelity(2, 0, 0, _)),
+    atomic_list_concat([Dir, '/d.le'], LE), read_file_to_string(LE, Text, []),
+    assertion(sub_string(Text, _, _, _, ">= 2024-07-01 and <= 2024-12-31 | \"H2 2024\"")),
+    assertion(sub_string(Text, _, _, _, "the half for *a date* is *a text* under table half")).
+
+date_xml('<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" namespace="http://example.com/d" name="D" id="d">
+  <inputData id="i1" name="Day"><variable name="Day" typeRef="string"/></inputData>
+  <decision id="d1" name="Half"><variable name="Half" typeRef="string"/>
+    <informationRequirement><requiredInput href="#i1"/></informationRequirement>
+    <decisionTable hitPolicy="UNIQUE">
+      <input><inputExpression typeRef="string"><text>Day</text></inputExpression></input>
+      <output name="Half" typeRef="string"/>
+      <rule><inputEntry><text>date("2024-07-01") &lt;= date(Day) and date(Day) &lt;= date("2024-12-31")</text></inputEntry><outputEntry><text>"H2 2024"</text></outputEntry></rule>
+      <rule><inputEntry><text>date("2025-01-01") &lt;= date(Day) and date(Day) &lt;= date("2025-06-30")</text></inputEntry><outputEntry><text>"H1 2025"</text></outputEntry></rule>
+    </decisionTable>
+  </decision>
+</definitions>').
+
 tmp_dir(Dir) :- tmp_file(dmn, Dir), make_directory(Dir).
 
 with_libraries(migration(_, program(H, _), _, _), Dir) :-

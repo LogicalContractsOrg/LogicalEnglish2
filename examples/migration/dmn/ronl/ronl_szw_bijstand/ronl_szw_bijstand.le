@@ -36,6 +36,7 @@ the functions are:
 the templates are:
     the szw bijstandsnorm bedragen for *a text* and *a second text* is *a number* under table szw_bijstandsnorm_bedragen.
     the szw bijstandsnormtype for *a truth value* and *a second truth value* and *a third truth value* and *a fourth truth value* and *a fifth truth value* and *a sixth truth value* and *a seventh truth value* and *an eighth truth value* is *a text* under table szw_bijstandsnormtype.
+    the szw bijstandsnormtermijn for *a date* is *a text* under table szw_bijstandsnormtermijn.
 
 the table szw_bijstandsnorm_bedragen is, with unique match, with provenance the model at decision SZW Bijstandsnorm Bedragen:
     bijstandsnorm termijn | bijstandsnorm type | bijstands norm
@@ -151,6 +152,14 @@ the table szw_bijstandsnormtype is, with unique match, with provenance the model
     false                  | false                    | false              | true                     | true                         | false            | true                   | true                       | "OO"
     false                  | true                     | false              | true                     | true                         | false            | true                   | true                       | "OOK"
 
+the table szw_bijstandsnormtermijn is, with unique match, with provenance the model at decision SZW Bijstandsnormtermijn:
+    dag van aanvraag                | bijstandsnorm termijn
+    >= 2024-07-01 and <= 2024-12-31 | "2e helft 2024"
+    >= 2025-01-01 and <= 2025-06-30 | "1e helft 2025"
+    >= 2025-07-01 and <= 2025-12-31 | "2e helft 2025"
+    >= 2026-01-01 and <= 2026-06-30 | "1e helft 2026"
+    >= 2026-07-01 and <= 2026-12-31 | "2e helft 2026"
+
 the knowledge base ronl_szw_bijstand includes:
 
 the text of the_model is at "sources/RONL_SZW_Bijstand.dmn".
@@ -196,60 +205,9 @@ rule szw_bijstandsnormtype_7 with provenance the model at decision SZW Bijstands
 the szw bijstandsnormtype is a text if
     the szw bijstandsnormtype for the aanvrager alleenstaand and the aanvrager heeft kinderen and the aanvrager is181920 and the aanvrager is_tenminste21 and the aanvrager heeft aow leeftijd and the partner is181920 or null and the partner is_tenminste21 or null and the partner heeft aow leeftijd or null is the text under table szw_bijstandsnormtype.
 
-rule szw_bijstandsnormtermijn_1 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 1":
-the szw bijstandsnormtermijn is "2e helft 2024" if
-    2024-07-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2024-12-31.
-
-rule szw_bijstandsnormtermijn_2 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 1":
-the szw bijstandsnormtermijn is "2e helft 2024" if
-    it is not the case that the dag van aanvraag is a value
-    and 2024-07-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2024-12-31.
-
-rule szw_bijstandsnormtermijn_3 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 2":
-the szw bijstandsnormtermijn is "1e helft 2025" if
-    2025-01-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2025-06-30.
-
-rule szw_bijstandsnormtermijn_4 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 2":
-the szw bijstandsnormtermijn is "1e helft 2025" if
-    it is not the case that the dag van aanvraag is a value
-    and 2025-01-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2025-06-30.
-
-rule szw_bijstandsnormtermijn_5 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 3":
-the szw bijstandsnormtermijn is "2e helft 2025" if
-    2025-07-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2025-12-31.
-
-rule szw_bijstandsnormtermijn_6 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 3":
-the szw bijstandsnormtermijn is "2e helft 2025" if
-    it is not the case that the dag van aanvraag is a value
-    and 2025-07-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2025-12-31.
-
-rule szw_bijstandsnormtermijn_7 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 4":
-the szw bijstandsnormtermijn is "1e helft 2026" if
-    2026-01-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2026-06-30.
-
-rule szw_bijstandsnormtermijn_8 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 4":
-the szw bijstandsnormtermijn is "1e helft 2026" if
-    it is not the case that the dag van aanvraag is a value
-    and 2026-01-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2026-06-30.
-
-rule szw_bijstandsnormtermijn_9 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 5":
-the szw bijstandsnormtermijn is "2e helft 2026" if
-    2026-07-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2026-12-31.
-
-rule szw_bijstandsnormtermijn_10 with provenance the model at "decision SZW Bijstandsnormtermijn, rule 5":
-the szw bijstandsnormtermijn is "2e helft 2026" if
-    it is not the case that the dag van aanvraag is a value
-    and 2026-07-01 <= the date written as the dag van aanvraag
-    and the date written as the dag van aanvraag <= 2026-12-31.
+rule szw_bijstandsnormtermijn_1 with provenance the model at decision SZW Bijstandsnormtermijn:
+the szw bijstandsnormtermijn is a text if
+    the szw bijstandsnormtermijn for the date written as the dag van aanvraag is the text under table szw_bijstandsnormtermijn.
 
 scenario g001 is, as stated in "the oracle, Camunda 7.23's DMN engine, on generated cases" at "test case g001 (row 1 of SZW Bijstandsnormtype)":
     the aanvrager alleenstaand is true.

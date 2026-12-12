@@ -23,7 +23,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | SZW Bijstandsnorm Informatie | decision table | encoded | decision table | SZW Bijstandsnorm Informatie | a rule per row |
 | SZW Bijstandsnorm Bedragen | decision table | encoded | decision table | SZW Bijstandsnorm Bedragen |  |
 | SZW Bijstandsnormtype | decision table | encoded | decision table | SZW Bijstandsnormtype |  |
-| SZW Bijstandsnormtermijn | decision table | encoded | decision table | SZW Bijstandsnormtermijn | a rule per row |
+| SZW Bijstandsnormtermijn | decision table | encoded | decision table | SZW Bijstandsnormtermijn |  |
 
 ## Source tests
 

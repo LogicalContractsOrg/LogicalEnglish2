@@ -757,12 +757,18 @@ context_entry(Model, Comps, entry(Name, Logic), Env, Env1) :-
 		 *        DECISION TABLES       *
 		 *******************************/
 
-table_logic(Model, Sym, Hit, Agg, Ins, Outs, Rules0, Verdict, Note) :-
+%   A converted column's input is a value of the conversion (its place in
+%   the table's template is a date, not the text the input is).
+conv_in(in(Text, _, X), conv(date, _), in(Text, date, X)) :- !.
+conv_in(In, _, In).
+
+table_logic(Model, Sym, Hit, Agg, Ins0, Outs, Rules0, Verdict, Note) :-
     order_rows(Hit, Outs, Rules0, Rules),
     native_policy(Hit, Agg, Policy),
     retractall(null_column),
-    (   native_table(Model, Ins, Outs, Rules, InTerms, Cells, OutCells)
-    ->  table_annotations(Rules),
+    (   native_table(Model, Ins0, Outs, Rules, InTerms, Cells, OutCells)
+    ->  b_getval(dmn_table_convs, Convs), maplist(conv_in, Ins0, Convs, Ins),
+        table_annotations(Rules),
         native_table_items(Model, Sym, Policy, Hit, Agg, Ins, Outs, InTerms, Cells, OutCells),
         (   Hit == any -> Verdict = approximated,
             Note = "ANY: the first matching row answers; DMN also reports an error when the matching rows disagree"
@@ -770,7 +776,7 @@ table_logic(Model, Sym, Hit, Agg, Ins, Outs, Rules0, Verdict, Note) :-
             Note = "a column that compares numbers and has `-` cells: where its input is null the table has no answer, while DMN matches a row with `-`"
         ;   Verdict = encoded, Note = ""
         )
-    ;   row_rules(Model, Sym, Hit, Agg, Ins, Outs, Rules),
+    ;   row_rules(Model, Sym, Hit, Agg, Ins0, Outs, Rules),
         Verdict = encoded, Note = "a rule per row"
     ).
 
@@ -835,8 +841,15 @@ split_top([C|Cs], In, D, Acc, Parts) :-
 native_table(Model, Ins, Outs, Rules, InTerms, Cells, OutCells) :-
     length(Ins, NI), length(Outs, NO), NI + NO =< 30,      % a template's places are named up to the thirtieth
     model_scope(Model, Names),
-    maplist(input_value(Model, Names), Ins, InTerms0),
-    findall(Row, ( member(rule(_, IT, _, _), Rules), maplist(native_cell(Names), IT, Row) ), Cells),
+    %  a column whose cells compare a conversion of its input with
+    %  constants (`date("2024-07-01") <= date(dagVanAanvraag) and …`):
+    %  the conversion is the column's input, the comparisons its cells
+    %  (MigrationsRenewalPlan, review 2, D2: such a table was a rule per row)
+    length(Ins, NIn), numlist(1, NIn, Is),
+    maplist(converted_column(Names, Ins, Rules), Is, Convs),
+    maplist(conv_input(Model, Names), Ins, Convs, InTerms0),
+    b_setval(dmn_table_convs, Convs),
+    findall(Row, ( member(rule(_, IT, _, _), Rules), maplist(conv_cell(Names), IT, Convs, Row) ), Cells),
     length(Rules, NR), length(Cells, NR),
     findall(Row, ( member(rule(_, _, OT, _), Rules), maplist(native_out(Names), OT, Row) ), OutCells),
     length(OutCells, NR),
@@ -884,6 +897,51 @@ input_value(Model, Names, in(Text, _, _), a(G, T)) :-
     feel_parse(Text, Names, AST),
     ( logic_alts_ast(Model, AST, [], LAs__), LAs__ = [a(G, T)] ),
     var(T).
+
+%   converted_column(+Names, +Ins, +Rules, +I, -Conv): conv(Fn) when every
+%   cell of column I is `-` or compares Fn(input) with constants of Fn, at
+%   least one does, and Fn is a conversion (date); none otherwise.
+converted_column(Names, Ins, Rules, I, Conv) :-
+    nth1(I, Ins, in(Text, _, _)),
+    (   feel_parse(Text, Names, name(X)),
+        findall(C, ( member(rule(_, IT, _, _), Rules), nth1(I, IT, C) ), Cs),
+        Cs \== [],
+        maplist(conversion_cell(Names, X, date), Cs, Cells),
+        \+ maplist(==(any), Cells)
+    ->  Conv = conv(date, X)
+    ;   Conv = none
+    ).
+
+conversion_cell(Names, X, Fn, Text, Cell) :-
+    feel_unary(Text, Names, Tests),
+    (   Tests == any -> Cell = any
+    ;   Tests = [test(eq(E))], conversion_test(E, X, Fn, Cell)
+    ).
+
+conversion_test(and(A, B), X, Fn, cond(and(CA, CB))) :- !,
+    conversion_cmp(A, X, Fn, CA), conversion_cmp(B, X, Fn, CB).
+conversion_test(E, X, Fn, cond(C)) :- conversion_cmp(E, X, Fn, C).
+
+%   Fn(X) Op constant, or constant Op Fn(X) (the comparison turned round).
+conversion_cmp(cmp(Op, L, R), X, Fn, LOp-V) :-
+    (   conv_of(L, X, Fn), conv_constant(R, Fn, V) -> le_op(Op, LOp)
+    ;   conv_of(R, X, Fn), conv_constant(L, Fn, V), le_op(Op, LOp0), flip_op(LOp0, LOp)
+    ).
+
+conv_of(call(name(Fn), [pos(name(X1))]), X, Fn) :- X1 == X.
+conv_constant(call(name(date), [pos(str(S))]), date, date(Y, M, D)) :-
+    split_string(S, "-", "", [YS, MS, DS]),
+    number_string(Y, YS), number_string(M, MS), number_string(D, DS).
+
+flip_op(<, >). flip_op(>, <). flip_op(=<, >=). flip_op(>=, =<). flip_op(=, =). flip_op(\=, \=).
+
+conv_input(Model, Names, In, none, A) :- !, input_value(Model, Names, In, A).
+conv_input(Model, Names, in(_, T, X0), conv(Fn, X), A) :-
+    format(string(Text), "~w(~w)", [Fn, X]),
+    input_value(Model, Names, in(Text, T, X0), A).
+
+conv_cell(Names, Text, none, Cell) :- !, native_cell(Names, Text, Cell).
+conv_cell(Names, Text, conv(Fn, X), Cell) :- conversion_cell(Names, X, Fn, Text, Cell).
 
 native_cell(Names, Text, Cell) :-
     feel_unary(Text, Names, Tests),
