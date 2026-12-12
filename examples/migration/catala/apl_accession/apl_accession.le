@@ -161,48 +161,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un quatrième code
         et le quatrième code est égal à "PersonneSeule"
         et une chose C = 2085
-        sinon la zone est un troisième code
-        et le troisième code est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un cinquième code
-        et le cinquième code est égal à "Couple"
-        et une chose C = 2515
-        sinon la zone est un troisième code
-        et le troisième code est égal à "Zone1"
-        et une chose C = 2945 + round(430 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est le troisième code
+            et le troisième code est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un cinquième code
+            et le cinquième code est égal à "Couple"
+            et C = 2515
+        sinon la zone est le troisième code
+            et le troisième code est égal à "Zone1"
+            et C = 2945 + round(430 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un sixième code
-        et le sixième code est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code N
-        et N est égal à "PersonneSeule"
-        et une chose C = 1860
-        sinon la zone est un sixième code
-        et le sixième code est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code K
-        et K est égal à "Couple"
-        et une chose C = 2239
-        sinon la zone est un sixième code
-        et le sixième code est égal à "Zone2"
-        et une chose C = 2618 + round(379 * (le nombre personnes à charge - 1) * 100) / 100
+            et le sixième code est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code N
+            et N est égal à "PersonneSeule"
+            et C = 1860
+        sinon la zone est le sixième code
+            et le sixième code est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code K
+            et K est égal à "Couple"
+            et C = 2239
+        sinon la zone est le sixième code
+            et le sixième code est égal à "Zone2"
+            et C = 2618 + round(379 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code P
-        et P est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code Q
-        et Q est égal à "PersonneSeule"
-        et une chose C = 1736
-        sinon la zone est un code P
-        et P est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code R
-        et R est égal à "Couple"
-        et une chose C = 2082
-        sinon la zone est un code P
-        et P est égal à "Zone3"
-        et une chose C = 2428 + round(356 * (le nombre personnes à charge - 1) * 100) / 100
+            et P est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code Q
+            et Q est égal à "PersonneSeule"
+            et C = 1736
+        sinon la zone est P
+            et P est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code R
+            et R est égal à "Couple"
+            et C = 2082
+        sinon la zone est P
+            et P est égal à "Zone3"
+            et C = 2428 + round(356 * (le nombre personnes à charge - 1) * 100) / 100
     et M = C * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date entrée logement >= 1992-06-30
@@ -217,48 +217,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code V
         et V est égal à "PersonneSeule"
         et une chose W = 1678
-        sinon la zone est un code U
-        et U est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code X
-        et X est égal à "Couple"
-        et une chose W = 2025
-        sinon la zone est un code U
-        et U est égal à "Zone1"
-        et une chose W = 2372 + round(347 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est U
+            et U est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code X
+            et X est égal à "Couple"
+            et W = 2025
+        sinon la zone est U
+            et U est égal à "Zone1"
+            et W = 2372 + round(347 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code Y
-        et Y est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code Z
-        et Z est égal à "PersonneSeule"
-        et une chose W = 1496
-        sinon la zone est un code Y
-        et Y est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code B
-        et B est égal à "Couple"
-        et une chose W = 1801
-        sinon la zone est un code Y
-        et Y est égal à "Zone2"
-        et une chose W = 2106 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
+            et Y est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code Z
+            et Z est égal à "PersonneSeule"
+            et W = 1496
+        sinon la zone est Y
+            et Y est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code B
+            et B est égal à "Couple"
+            et W = 1801
+        sinon la zone est Y
+            et Y est égal à "Zone2"
+            et W = 2106 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code D
-        et D est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code E
-        et E est égal à "PersonneSeule"
-        et une chose W = 1397
-        sinon la zone est un code D
-        et D est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code F
-        et F est égal à "Couple"
-        et une chose W = 1676
-        sinon la zone est un code D
-        et D est égal à "Zone3"
-        et une chose W = 1955 + round(279 * (le nombre personnes à charge - 1) * 100) / 100
+            et D est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code E
+            et E est égal à "PersonneSeule"
+            et W = 1397
+        sinon la zone est D
+            et D est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code F
+            et F est égal à "Couple"
+            et W = 1676
+        sinon la zone est D
+            et D est égal à "Zone3"
+            et W = 1955 + round(279 * (le nombre personnes à charge - 1) * 100) / 100
     et M = W * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date entrée logement >= 1994-11-27
@@ -272,48 +272,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code L
         et L est égal à "PersonneSeule"
         et une chose NN = 1840
-        sinon la zone est un code J
-        et J est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NM
-        et NM est égal à "Couple"
-        et une chose NN = 2200
-        sinon la zone est un code J
-        et J est égal à "Zone1"
-        et une chose NN = 2600 + round(380 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est J
+            et J est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NM
+            et NM est égal à "Couple"
+            et NN = 2200
+        sinon la zone est J
+            et J est égal à "Zone1"
+            et NN = 2600 + round(380 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code NK
-        et NK est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NP
-        et NP est égal à "PersonneSeule"
-        et une chose NN = 1642
-        sinon la zone est un code NK
-        et NK est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NQ
-        et NQ est égal à "Couple"
-        et une chose NN = 1977
-        sinon la zone est un code NK
-        et NK est égal à "Zone2"
-        et une chose NN = 2312 + round(335 * (le nombre personnes à charge - 1) * 100) / 100
+            et NK est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NP
+            et NP est égal à "PersonneSeule"
+            et NN = 1642
+        sinon la zone est NK
+            et NK est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NQ
+            et NQ est égal à "Couple"
+            et NN = 1977
+        sinon la zone est NK
+            et NK est égal à "Zone2"
+            et NN = 2312 + round(335 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code NR
-        et NR est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NS
-        et NS est égal à "PersonneSeule"
-        et une chose NN = 1532
-        sinon la zone est un code NR
-        et NR est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NT
-        et NT est égal à "Couple"
-        et une chose NN = 1837
-        sinon la zone est un code NR
-        et NR est égal à "Zone3"
-        et une chose NN = 2142 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
+            et NR est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NS
+            et NS est égal à "PersonneSeule"
+            et NN = 1532
+        sinon la zone est NR
+            et NR est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NT
+            et NT est égal à "Couple"
+            et NN = 1837
+        sinon la zone est NR
+            et NR est égal à "Zone3"
+            et NN = 2142 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
     et M = NN * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date entrée logement >= 1994-11-27
@@ -327,48 +327,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code NX
         et NX est égal à "PersonneSeule"
         et une chose NY = 1481
-        sinon la zone est un code NW
-        et NW est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NZ
-        et NZ est égal à "Couple"
-        et une chose NY = 1787
-        sinon la zone est un code NW
-        et NW est égal à "Zone1"
-        et une chose NY = 2093 + round(306 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est NW
+            et NW est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NZ
+            et NZ est égal à "Couple"
+            et NY = 1787
+        sinon la zone est NW
+            et NW est égal à "Zone1"
+            et NY = 2093 + round(306 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code NB
-        et NB est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NC
-        et NC est égal à "PersonneSeule"
-        et une chose NY = 1320
-        sinon la zone est un code NB
-        et NB est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code ND
-        et ND est égal à "Couple"
-        et une chose NY = 1589
-        sinon la zone est un code NB
-        et NB est égal à "Zone2"
-        et une chose NY = 1858 + round(269 * (le nombre personnes à charge - 1) * 100) / 100
+            et NB est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NC
+            et NC est égal à "PersonneSeule"
+            et NY = 1320
+        sinon la zone est NB
+            et NB est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code ND
+            et ND est égal à "Couple"
+            et NY = 1589
+        sinon la zone est NB
+            et NB est égal à "Zone2"
+            et NY = 1858 + round(269 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code NE
-        et NE est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NF
-        et NF est égal à "PersonneSeule"
-        et une chose NY = 1233
-        sinon la zone est un code NE
-        et NE est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NG
-        et NG est égal à "Couple"
-        et une chose NY = 1479
-        sinon la zone est un code NE
-        et NE est égal à "Zone3"
-        et une chose NY = 1725 + round(246 * (le nombre personnes à charge - 1) * 100) / 100
+            et NE est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NF
+            et NF est égal à "PersonneSeule"
+            et NY = 1233
+        sinon la zone est NE
+            et NE est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NG
+            et NG est égal à "Couple"
+            et NY = 1479
+        sinon la zone est NE
+            et NE est égal à "Zone3"
+            et NY = 1725 + round(246 * (le nombre personnes à charge - 1) * 100) / 100
     et M = NY * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2023-01-01
@@ -385,11 +385,11 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et MN est égal à "PersonneSeule"
         et une chose MM = 869
         sinon le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MK
-        et MK est égal à "Couple"
-        et une chose MM = 971
-        sinon une chose MM = 1073 + round(102 * (le nombre personnes à charge - 1) * 100) / 100
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MK
+            et MK est égal à "Couple"
+            et MM = 971
+        sinon MM = 1073 + round(102 * (le nombre personnes à charge - 1) * 100) / 100
     et M = round(MM * le taux francs vers euros * 100) / 100
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -405,48 +405,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code MS
         et MS est égal à "PersonneSeule"
         et une chose MT = 2085
-        sinon la zone est un code MR
-        et MR est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MU
-        et MU est égal à "Couple"
-        et une chose MT = 2515
-        sinon la zone est un code MR
-        et MR est égal à "Zone1"
-        et une chose MT = 2945 + round(430 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est MR
+            et MR est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MU
+            et MU est égal à "Couple"
+            et MT = 2515
+        sinon la zone est MR
+            et MR est égal à "Zone1"
+            et MT = 2945 + round(430 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code MV
-        et MV est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MW
-        et MW est égal à "PersonneSeule"
-        et une chose MT = 1860
-        sinon la zone est un code MV
-        et MV est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MX
-        et MX est égal à "Couple"
-        et une chose MT = 2239
-        sinon la zone est un code MV
-        et MV est égal à "Zone2"
-        et une chose MT = 2618 + round(379 * (le nombre personnes à charge - 1) * 100) / 100
+            et MV est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MW
+            et MW est égal à "PersonneSeule"
+            et MT = 1860
+        sinon la zone est MV
+            et MV est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MX
+            et MX est égal à "Couple"
+            et MT = 2239
+        sinon la zone est MV
+            et MV est égal à "Zone2"
+            et MT = 2618 + round(379 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code MY
-        et MY est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MZ
-        et MZ est égal à "PersonneSeule"
-        et une chose MT = 1736
-        sinon la zone est un code MY
-        et MY est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MB
-        et MB est égal à "Couple"
-        et une chose MT = 2082
-        sinon la zone est un code MY
-        et MY est égal à "Zone3"
-        et une chose MT = 2428 + round(346 * (le nombre personnes à charge - 1) * 100) / 100
+            et MY est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MZ
+            et MZ est égal à "PersonneSeule"
+            et MT = 1736
+        sinon la zone est MY
+            et MY est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MB
+            et MB est égal à "Couple"
+            et MT = 2082
+        sinon la zone est MY
+            et MY est égal à "Zone3"
+            et MT = 2428 + round(346 * (le nombre personnes à charge - 1) * 100) / 100
     et M = MT * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -462,48 +462,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code MF
         et MF est égal à "PersonneSeule"
         et une chose MG = 1678
-        sinon la zone est un code ME
-        et ME est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MH
-        et MH est égal à "Couple"
-        et une chose MG = 2025
-        sinon la zone est un code ME
-        et ME est égal à "Zone1"
-        et une chose MG = 2372 + round(347 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est ME
+            et ME est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MH
+            et MH est égal à "Couple"
+            et MG = 2025
+        sinon la zone est ME
+            et ME est égal à "Zone1"
+            et MG = 2372 + round(347 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code MJ
-        et MJ est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code ML
-        et ML est égal à "PersonneSeule"
-        et une chose MG = 1496
-        sinon la zone est un code MJ
-        et MJ est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KN
-        et KN est égal à "Couple"
-        et une chose MG = 1801
-        sinon la zone est un code MJ
-        et MJ est égal à "Zone2"
-        et une chose MG = 2106 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
+            et MJ est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code ML
+            et ML est égal à "PersonneSeule"
+            et MG = 1496
+        sinon la zone est MJ
+            et MJ est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KN
+            et KN est égal à "Couple"
+            et MG = 1801
+        sinon la zone est MJ
+            et MJ est égal à "Zone2"
+            et MG = 2106 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code KM
-        et KM est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KK
-        et KK est égal à "PersonneSeule"
-        et une chose MG = 1397
-        sinon la zone est un code KM
-        et KM est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KP
-        et KP est égal à "Couple"
-        et une chose MG = 1676
-        sinon la zone est un code KM
-        et KM est égal à "Zone3"
-        et une chose MG = 1955 + round(279 * (le nombre personnes à charge - 1) * 100) / 100
+            et KM est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KK
+            et KK est égal à "PersonneSeule"
+            et MG = 1397
+        sinon la zone est KM
+            et KM est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KP
+            et KP est égal à "Couple"
+            et MG = 1676
+        sinon la zone est KM
+            et KM est égal à "Zone3"
+            et MG = 1955 + round(279 * (le nombre personnes à charge - 1) * 100) / 100
     et M = MG * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -519,48 +519,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code KT
         et KT est égal à "PersonneSeule"
         et une chose KU = 1981
-        sinon la zone est un code KS
-        et KS est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KV
-        et KV est égal à "Couple"
-        et une chose KU = 2390
-        sinon la zone est un code KS
-        et KS est égal à "Zone1"
-        et une chose KU = 2799 + round(409 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est KS
+            et KS est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KV
+            et KV est égal à "Couple"
+            et KU = 2390
+        sinon la zone est KS
+            et KS est égal à "Zone1"
+            et KU = 2799 + round(409 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code KW
-        et KW est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KX
-        et KX est égal à "PersonneSeule"
-        et une chose KU = 1768
-        sinon la zone est un code KW
-        et KW est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KY
-        et KY est égal à "Couple"
-        et une chose KU = 2128
-        sinon la zone est un code KW
-        et KW est égal à "Zone2"
-        et une chose KU = 2488 + round(360 * (le nombre personnes à charge - 1) * 100) / 100
+            et KW est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KX
+            et KX est égal à "PersonneSeule"
+            et KU = 1768
+        sinon la zone est KW
+            et KW est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KY
+            et KY est égal à "Couple"
+            et KU = 2128
+        sinon la zone est KW
+            et KW est égal à "Zone2"
+            et KU = 2488 + round(360 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code KZ
-        et KZ est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KB
-        et KB est égal à "PersonneSeule"
-        et une chose KU = 1650
-        sinon la zone est un code KZ
-        et KZ est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KC
-        et KC est égal à "Couple"
-        et une chose KU = 1979
-        sinon la zone est un code KZ
-        et KZ est égal à "Zone3"
-        et une chose KU = 2308 + round(329 * (le nombre personnes à charge - 1) * 100) / 100
+            et KZ est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KB
+            et KB est égal à "PersonneSeule"
+            et KU = 1650
+        sinon la zone est KZ
+            et KZ est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KC
+            et KC est égal à "Couple"
+            et KU = 1979
+        sinon la zone est KZ
+            et KZ est égal à "Zone3"
+            et KU = 2308 + round(329 * (le nombre personnes à charge - 1) * 100) / 100
     et M = KU * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -576,48 +576,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code KG
         et KG est égal à "PersonneSeule"
         et une chose KH = 1595
-        sinon la zone est un code KF
-        et KF est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KJ
-        et KJ est égal à "Couple"
-        et une chose KH = 1925
-        sinon la zone est un code KF
-        et KF est égal à "Zone1"
-        et une chose KH = 2255 + round(330 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est KF
+            et KF est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KJ
+            et KJ est égal à "Couple"
+            et KH = 1925
+        sinon la zone est KF
+            et KF est égal à "Zone1"
+            et KH = 2255 + round(330 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code KL
-        et KL est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PN
-        et PN est égal à "PersonneSeule"
-        et une chose KH = 1422
-        sinon la zone est un code KL
-        et KL est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PM
-        et PM est égal à "Couple"
-        et une chose KH = 1712
-        sinon la zone est un code KL
-        et KL est égal à "Zone2"
-        et une chose KH = 2002 + round(290 * (le nombre personnes à charge - 1) * 100) / 100
+            et KL est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PN
+            et PN est égal à "PersonneSeule"
+            et KH = 1422
+        sinon la zone est KL
+            et KL est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PM
+            et PM est égal à "Couple"
+            et KH = 1712
+        sinon la zone est KL
+            et KL est égal à "Zone2"
+            et KH = 2002 + round(290 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code PK
-        et PK est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PP
-        et PP est égal à "PersonneSeule"
-        et une chose KH = 1328
-        sinon la zone est un code PK
-        et PK est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PQ
-        et PQ est égal à "Couple"
-        et une chose KH = 1593
-        sinon la zone est un code PK
-        et PK est égal à "Zone3"
-        et une chose KH = 1858 + round(265 * (le nombre personnes à charge - 1) * 100) / 100
+            et PK est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PP
+            et PP est égal à "PersonneSeule"
+            et KH = 1328
+        sinon la zone est PK
+            et PK est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PQ
+            et PQ est égal à "Couple"
+            et KH = 1593
+        sinon la zone est PK
+            et PK est égal à "Zone3"
+            et KH = 1858 + round(265 * (le nombre personnes à charge - 1) * 100) / 100
     et M = KH * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -633,48 +633,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code PU
         et PU est égal à "PersonneSeule"
         et une chose PV = 2001
-        sinon la zone est un code PT
-        et PT est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PW
-        et PW est égal à "Couple"
-        et une chose PV = 1414
-        sinon la zone est un code PT
-        et PT est égal à "Zone1"
-        et une chose PV = 1827 + round(413 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est PT
+            et PT est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PW
+            et PW est égal à "Couple"
+            et PV = 1414
+        sinon la zone est PT
+            et PT est égal à "Zone1"
+            et PV = 1827 + round(413 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code PX
-        et PX est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PY
-        et PY est égal à "PersonneSeule"
-        et une chose PV = 1786
-        sinon la zone est un code PX
-        et PX est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PZ
-        et PZ est égal à "Couple"
-        et une chose PV = 2150
-        sinon la zone est un code PX
-        et PX est égal à "Zone2"
-        et une chose PV = 2514 + round(364 * (le nombre personnes à charge - 1) * 100) / 100
+            et PX est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PY
+            et PY est égal à "PersonneSeule"
+            et PV = 1786
+        sinon la zone est PX
+            et PX est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PZ
+            et PZ est égal à "Couple"
+            et PV = 2150
+        sinon la zone est PX
+            et PX est égal à "Zone2"
+            et PV = 2514 + round(364 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code PB
-        et PB est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PC
-        et PC est égal à "PersonneSeule"
-        et une chose PV = 1667
-        sinon la zone est un code PB
-        et PB est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PD
-        et PD est égal à "Couple"
-        et une chose PV = 1999
-        sinon la zone est un code PB
-        et PB est égal à "Zone3"
-        et une chose PV = 2331 + round(332 * (le nombre personnes à charge - 1) * 100) / 100
+            et PB est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PC
+            et PC est égal à "PersonneSeule"
+            et PV = 1667
+        sinon la zone est PB
+            et PB est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PD
+            et PD est égal à "Couple"
+            et PV = 1999
+        sinon la zone est PB
+            et PB est égal à "Zone3"
+            et PV = 2331 + round(332 * (le nombre personnes à charge - 1) * 100) / 100
     et M = PV * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -690,48 +690,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code PH
         et PH est égal à "PersonneSeule"
         et une chose PJ = 1611
-        sinon la zone est un code PG
-        et PG est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PL
-        et PL est égal à "Couple"
-        et une chose PJ = 1944
-        sinon la zone est un code PG
-        et PG est égal à "Zone1"
-        et une chose PJ = 2277 + round(333 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est PG
+            et PG est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PL
+            et PL est égal à "Couple"
+            et PJ = 1944
+        sinon la zone est PG
+            et PG est égal à "Zone1"
+            et PJ = 2277 + round(333 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code QN
-        et QN est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QM
-        et QM est égal à "PersonneSeule"
-        et une chose PJ = 1436
-        sinon la zone est un code QN
-        et QN est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QK
-        et QK est égal à "Couple"
-        et une chose PJ = 1729
-        sinon la zone est un code QN
-        et QN est égal à "Zone2"
-        et une chose PJ = 2022 + round(293 * (le nombre personnes à charge - 1) * 100) / 100
+            et QN est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QM
+            et QM est égal à "PersonneSeule"
+            et PJ = 1436
+        sinon la zone est QN
+            et QN est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QK
+            et QK est égal à "Couple"
+            et PJ = 1729
+        sinon la zone est QN
+            et QN est égal à "Zone2"
+            et PJ = 2022 + round(293 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code QP
-        et QP est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QQ
-        et QQ est égal à "PersonneSeule"
-        et une chose PJ = 1341
-        sinon la zone est un code QP
-        et QP est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QR
-        et QR est égal à "Couple"
-        et une chose PJ = 1609
-        sinon la zone est un code QP
-        et QP est égal à "Zone3"
-        et une chose PJ = 1877 + round(268 * (le nombre personnes à charge - 1) * 100) / 100
+            et QP est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QQ
+            et QQ est égal à "PersonneSeule"
+            et PJ = 1341
+        sinon la zone est QP
+            et QP est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QR
+            et QR est égal à "Couple"
+            et PJ = 1609
+        sinon la zone est QP
+            et QP est égal à "Zone3"
+            et PJ = 1877 + round(268 * (le nombre personnes à charge - 1) * 100) / 100
     et M = PJ * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -747,48 +747,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code QV
         et QV est égal à "PersonneSeule"
         et une chose QW = 2025
-        sinon la zone est un code QU
-        et QU est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QX
-        et QX est égal à "Couple"
-        et une chose QW = 2443
-        sinon la zone est un code QU
-        et QU est égal à "Zone1"
-        et une chose QW = 2861 + round(418 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est QU
+            et QU est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QX
+            et QX est égal à "Couple"
+            et QW = 2443
+        sinon la zone est QU
+            et QU est égal à "Zone1"
+            et QW = 2861 + round(418 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code QY
-        et QY est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QZ
-        et QZ est égal à "PersonneSeule"
-        et une chose QW = 1807
-        sinon la zone est un code QY
-        et QY est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QB
-        et QB est égal à "Couple"
-        et une chose QW = 2175
-        sinon la zone est un code QY
-        et QY est égal à "Zone2"
-        et une chose QW = 2543 + round(368 * (le nombre personnes à charge - 1) * 100) / 100
+            et QY est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QZ
+            et QZ est égal à "PersonneSeule"
+            et QW = 1807
+        sinon la zone est QY
+            et QY est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QB
+            et QB est égal à "Couple"
+            et QW = 2175
+        sinon la zone est QY
+            et QY est égal à "Zone2"
+            et QW = 2543 + round(368 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code QC
-        et QC est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QD
-        et QD est égal à "PersonneSeule"
-        et une chose QW = 1687
-        sinon la zone est un code QC
-        et QC est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QE
-        et QE est égal à "Couple"
-        et une chose QW = 2023
-        sinon la zone est un code QC
-        et QC est égal à "Zone3"
-        et une chose QW = 2359 + round(336 * (le nombre personnes à charge - 1) * 100) / 100
+            et QC est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QD
+            et QD est égal à "PersonneSeule"
+            et QW = 1687
+        sinon la zone est QC
+            et QC est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QE
+            et QE est égal à "Couple"
+            et QW = 2023
+        sinon la zone est QC
+            et QC est égal à "Zone3"
+            et QW = 2359 + round(336 * (le nombre personnes à charge - 1) * 100) / 100
     et M = QW * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -956,48 +956,48 @@ le calcul plafond mensualité d832 10 3 de date entrée logement est un montant 
         et la situation familiale calcul apl est un code RV
         et RV est égal à "PersonneSeule"
         et une chose RW = 1630
-        sinon la zone est un code RU
-        et RU est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RX
-        et RX est égal à "Couple"
-        et une chose RW = 1967
-        sinon la zone est un code RU
-        et RU est égal à "Zone1"
-        et une chose RW = 2304 + round(337 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est RU
+            et RU est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RX
+            et RX est égal à "Couple"
+            et RW = 1967
+        sinon la zone est RU
+            et RU est égal à "Zone1"
+            et RW = 2304 + round(337 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code RY
-        et RY est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RZ
-        et RZ est égal à "PersonneSeule"
-        et une chose RW = 1453
-        sinon la zone est un code RY
-        et RY est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RB
-        et RB est égal à "Couple"
-        et une chose RW = 1750
-        sinon la zone est un code RY
-        et RY est égal à "Zone2"
-        et une chose RW = 2047 + round(297 * (le nombre personnes à charge - 1) * 100) / 100
+            et RY est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RZ
+            et RZ est égal à "PersonneSeule"
+            et RW = 1453
+        sinon la zone est RY
+            et RY est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RB
+            et RB est égal à "Couple"
+            et RW = 1750
+        sinon la zone est RY
+            et RY est égal à "Zone2"
+            et RW = 2047 + round(297 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code RC
-        et RC est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RD
-        et RD est égal à "PersonneSeule"
-        et une chose RW = 1357
-        sinon la zone est un code RC
-        et RC est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RE
-        et RE est égal à "Couple"
-        et une chose RW = 1628
-        sinon la zone est un code RC
-        et RC est égal à "Zone3"
-        et une chose RW = 1899 + round(271 * (le nombre personnes à charge - 1) * 100) / 100
+            et RC est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RD
+            et RD est égal à "PersonneSeule"
+            et RW = 1357
+        sinon la zone est RC
+            et RC est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RE
+            et RE est égal à "Couple"
+            et RW = 1628
+        sinon la zone est RC
+            et RC est égal à "Zone3"
+            et RW = 1899 + round(271 * (le nombre personnes à charge - 1) * 100) / 100
     et M = RW * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -5389,48 +5389,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un quatrième code
         et le quatrième code est égal à "PersonneSeule"
         et une chose C = 2085
-        sinon la zone est un troisième code
-        et le troisième code est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un cinquième code
-        et le cinquième code est égal à "Couple"
-        et une chose C = 2515
-        sinon la zone est un troisième code
-        et le troisième code est égal à "Zone1"
-        et une chose C = 2945 + round(430 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est le troisième code
+            et le troisième code est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un cinquième code
+            et le cinquième code est égal à "Couple"
+            et C = 2515
+        sinon la zone est le troisième code
+            et le troisième code est égal à "Zone1"
+            et C = 2945 + round(430 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un sixième code
-        et le sixième code est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code N
-        et N est égal à "PersonneSeule"
-        et une chose C = 1860
-        sinon la zone est un sixième code
-        et le sixième code est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code K
-        et K est égal à "Couple"
-        et une chose C = 2239
-        sinon la zone est un sixième code
-        et le sixième code est égal à "Zone2"
-        et une chose C = 2618 + round(379 * (le nombre personnes à charge - 1) * 100) / 100
+            et le sixième code est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code N
+            et N est égal à "PersonneSeule"
+            et C = 1860
+        sinon la zone est le sixième code
+            et le sixième code est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code K
+            et K est égal à "Couple"
+            et C = 2239
+        sinon la zone est le sixième code
+            et le sixième code est égal à "Zone2"
+            et C = 2618 + round(379 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code P
-        et P est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code Q
-        et Q est égal à "PersonneSeule"
-        et une chose C = 1736
-        sinon la zone est un code P
-        et P est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code R
-        et R est égal à "Couple"
-        et une chose C = 2082
-        sinon la zone est un code P
-        et P est égal à "Zone3"
-        et une chose C = 2428 + round(356 * (le nombre personnes à charge - 1) * 100) / 100
+            et P est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code Q
+            et Q est égal à "PersonneSeule"
+            et C = 1736
+        sinon la zone est P
+            et P est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code R
+            et R est égal à "Couple"
+            et C = 2082
+        sinon la zone est P
+            et P est égal à "Zone3"
+            et C = 2428 + round(356 * (le nombre personnes à charge - 1) * 100) / 100
     et M = C * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date signature prêt >= 1992-06-30
@@ -5445,48 +5445,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code V
         et V est égal à "PersonneSeule"
         et une chose W = 1678
-        sinon la zone est un code U
-        et U est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code X
-        et X est égal à "Couple"
-        et une chose W = 2025
-        sinon la zone est un code U
-        et U est égal à "Zone1"
-        et une chose W = 2372 + round(347 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est U
+            et U est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code X
+            et X est égal à "Couple"
+            et W = 2025
+        sinon la zone est U
+            et U est égal à "Zone1"
+            et W = 2372 + round(347 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code Y
-        et Y est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code Z
-        et Z est égal à "PersonneSeule"
-        et une chose W = 1496
-        sinon la zone est un code Y
-        et Y est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code B
-        et B est égal à "Couple"
-        et une chose W = 1801
-        sinon la zone est un code Y
-        et Y est égal à "Zone2"
-        et une chose W = 2106 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
+            et Y est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code Z
+            et Z est égal à "PersonneSeule"
+            et W = 1496
+        sinon la zone est Y
+            et Y est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code B
+            et B est égal à "Couple"
+            et W = 1801
+        sinon la zone est Y
+            et Y est égal à "Zone2"
+            et W = 2106 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code D
-        et D est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code E
-        et E est égal à "PersonneSeule"
-        et une chose W = 1397
-        sinon la zone est un code D
-        et D est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code F
-        et F est égal à "Couple"
-        et une chose W = 1676
-        sinon la zone est un code D
-        et D est égal à "Zone3"
-        et une chose W = 1955 + round(279 * (le nombre personnes à charge - 1) * 100) / 100
+            et D est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code E
+            et E est égal à "PersonneSeule"
+            et W = 1397
+        sinon la zone est D
+            et D est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code F
+            et F est égal à "Couple"
+            et W = 1676
+        sinon la zone est D
+            et D est égal à "Zone3"
+            et W = 1955 + round(279 * (le nombre personnes à charge - 1) * 100) / 100
     et M = W * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date signature prêt >= 1994-11-27
@@ -5500,48 +5500,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code L
         et L est égal à "PersonneSeule"
         et une chose NN = 1840
-        sinon la zone est un code J
-        et J est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NM
-        et NM est égal à "Couple"
-        et une chose NN = 2200
-        sinon la zone est un code J
-        et J est égal à "Zone1"
-        et une chose NN = 2600 + round(380 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est J
+            et J est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NM
+            et NM est égal à "Couple"
+            et NN = 2200
+        sinon la zone est J
+            et J est égal à "Zone1"
+            et NN = 2600 + round(380 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code NK
-        et NK est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NP
-        et NP est égal à "PersonneSeule"
-        et une chose NN = 1642
-        sinon la zone est un code NK
-        et NK est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NQ
-        et NQ est égal à "Couple"
-        et une chose NN = 1977
-        sinon la zone est un code NK
-        et NK est égal à "Zone2"
-        et une chose NN = 2312 + round(335 * (le nombre personnes à charge - 1) * 100) / 100
+            et NK est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NP
+            et NP est égal à "PersonneSeule"
+            et NN = 1642
+        sinon la zone est NK
+            et NK est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NQ
+            et NQ est égal à "Couple"
+            et NN = 1977
+        sinon la zone est NK
+            et NK est égal à "Zone2"
+            et NN = 2312 + round(335 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code NR
-        et NR est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NS
-        et NS est égal à "PersonneSeule"
-        et une chose NN = 1532
-        sinon la zone est un code NR
-        et NR est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NT
-        et NT est égal à "Couple"
-        et une chose NN = 1837
-        sinon la zone est un code NR
-        et NR est égal à "Zone3"
-        et une chose NN = 2142 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
+            et NR est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NS
+            et NS est égal à "PersonneSeule"
+            et NN = 1532
+        sinon la zone est NR
+            et NR est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NT
+            et NT est égal à "Couple"
+            et NN = 1837
+        sinon la zone est NR
+            et NR est égal à "Zone3"
+            et NN = 2142 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
     et M = NN * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date signature prêt >= 1994-11-27
@@ -5555,48 +5555,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code NX
         et NX est égal à "PersonneSeule"
         et une chose NY = 1481
-        sinon la zone est un code NW
-        et NW est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NZ
-        et NZ est égal à "Couple"
-        et une chose NY = 1787
-        sinon la zone est un code NW
-        et NW est égal à "Zone1"
-        et une chose NY = 2093 + round(306 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est NW
+            et NW est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NZ
+            et NZ est égal à "Couple"
+            et NY = 1787
+        sinon la zone est NW
+            et NW est égal à "Zone1"
+            et NY = 2093 + round(306 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code NB
-        et NB est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NC
-        et NC est égal à "PersonneSeule"
-        et une chose NY = 1320
-        sinon la zone est un code NB
-        et NB est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code ND
-        et ND est égal à "Couple"
-        et une chose NY = 1589
-        sinon la zone est un code NB
-        et NB est égal à "Zone2"
-        et une chose NY = 1858 + round(269 * (le nombre personnes à charge - 1) * 100) / 100
+            et NB est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NC
+            et NC est égal à "PersonneSeule"
+            et NY = 1320
+        sinon la zone est NB
+            et NB est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code ND
+            et ND est égal à "Couple"
+            et NY = 1589
+        sinon la zone est NB
+            et NB est égal à "Zone2"
+            et NY = 1858 + round(269 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code NE
-        et NE est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NF
-        et NF est égal à "PersonneSeule"
-        et une chose NY = 1233
-        sinon la zone est un code NE
-        et NE est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code NG
-        et NG est égal à "Couple"
-        et une chose NY = 1479
-        sinon la zone est un code NE
-        et NE est égal à "Zone3"
-        et une chose NY = 1725 + round(246 * (le nombre personnes à charge - 1) * 100) / 100
+            et NE est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NF
+            et NF est égal à "PersonneSeule"
+            et NY = 1233
+        sinon la zone est NE
+            et NE est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code NG
+            et NG est égal à "Couple"
+            et NY = 1479
+        sinon la zone est NE
+            et NE est égal à "Zone3"
+            et NY = 1725 + round(246 * (le nombre personnes à charge - 1) * 100) / 100
     et M = NY * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2023-01-01
@@ -5613,11 +5613,11 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et MN est égal à "PersonneSeule"
         et une chose MM = 869
         sinon le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MK
-        et MK est égal à "Couple"
-        et une chose MM = 971
-        sinon une chose MM = 1073 + round(102 * (le nombre personnes à charge - 1) * 100) / 100
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MK
+            et MK est égal à "Couple"
+            et MM = 971
+        sinon MM = 1073 + round(102 * (le nombre personnes à charge - 1) * 100) / 100
     et M = round(MM * le taux francs vers euros * 100) / 100
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -5633,48 +5633,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code MS
         et MS est égal à "PersonneSeule"
         et une chose MT = 2085
-        sinon la zone est un code MR
-        et MR est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MU
-        et MU est égal à "Couple"
-        et une chose MT = 2515
-        sinon la zone est un code MR
-        et MR est égal à "Zone1"
-        et une chose MT = 2945 + round(430 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est MR
+            et MR est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MU
+            et MU est égal à "Couple"
+            et MT = 2515
+        sinon la zone est MR
+            et MR est égal à "Zone1"
+            et MT = 2945 + round(430 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code MV
-        et MV est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MW
-        et MW est égal à "PersonneSeule"
-        et une chose MT = 1860
-        sinon la zone est un code MV
-        et MV est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MX
-        et MX est égal à "Couple"
-        et une chose MT = 2239
-        sinon la zone est un code MV
-        et MV est égal à "Zone2"
-        et une chose MT = 2618 + round(379 * (le nombre personnes à charge - 1) * 100) / 100
+            et MV est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MW
+            et MW est égal à "PersonneSeule"
+            et MT = 1860
+        sinon la zone est MV
+            et MV est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MX
+            et MX est égal à "Couple"
+            et MT = 2239
+        sinon la zone est MV
+            et MV est égal à "Zone2"
+            et MT = 2618 + round(379 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code MY
-        et MY est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MZ
-        et MZ est égal à "PersonneSeule"
-        et une chose MT = 1736
-        sinon la zone est un code MY
-        et MY est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MB
-        et MB est égal à "Couple"
-        et une chose MT = 2082
-        sinon la zone est un code MY
-        et MY est égal à "Zone3"
-        et une chose MT = 2428 + round(346 * (le nombre personnes à charge - 1) * 100) / 100
+            et MY est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MZ
+            et MZ est égal à "PersonneSeule"
+            et MT = 1736
+        sinon la zone est MY
+            et MY est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MB
+            et MB est égal à "Couple"
+            et MT = 2082
+        sinon la zone est MY
+            et MY est égal à "Zone3"
+            et MT = 2428 + round(346 * (le nombre personnes à charge - 1) * 100) / 100
     et M = MT * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -5690,48 +5690,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code MF
         et MF est égal à "PersonneSeule"
         et une chose MG = 1678
-        sinon la zone est un code ME
-        et ME est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code MH
-        et MH est égal à "Couple"
-        et une chose MG = 2025
-        sinon la zone est un code ME
-        et ME est égal à "Zone1"
-        et une chose MG = 2372 + round(347 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est ME
+            et ME est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code MH
+            et MH est égal à "Couple"
+            et MG = 2025
+        sinon la zone est ME
+            et ME est égal à "Zone1"
+            et MG = 2372 + round(347 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code MJ
-        et MJ est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code ML
-        et ML est égal à "PersonneSeule"
-        et une chose MG = 1496
-        sinon la zone est un code MJ
-        et MJ est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KN
-        et KN est égal à "Couple"
-        et une chose MG = 1801
-        sinon la zone est un code MJ
-        et MJ est égal à "Zone2"
-        et une chose MG = 2106 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
+            et MJ est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code ML
+            et ML est égal à "PersonneSeule"
+            et MG = 1496
+        sinon la zone est MJ
+            et MJ est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KN
+            et KN est égal à "Couple"
+            et MG = 1801
+        sinon la zone est MJ
+            et MJ est égal à "Zone2"
+            et MG = 2106 + round(305 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code KM
-        et KM est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KK
-        et KK est égal à "PersonneSeule"
-        et une chose MG = 1397
-        sinon la zone est un code KM
-        et KM est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KP
-        et KP est égal à "Couple"
-        et une chose MG = 1676
-        sinon la zone est un code KM
-        et KM est égal à "Zone3"
-        et une chose MG = 1955 + round(279 * (le nombre personnes à charge - 1) * 100) / 100
+            et KM est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KK
+            et KK est égal à "PersonneSeule"
+            et MG = 1397
+        sinon la zone est KM
+            et KM est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KP
+            et KP est égal à "Couple"
+            et MG = 1676
+        sinon la zone est KM
+            et KM est égal à "Zone3"
+            et MG = 1955 + round(279 * (le nombre personnes à charge - 1) * 100) / 100
     et M = MG * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -5747,48 +5747,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code KT
         et KT est égal à "PersonneSeule"
         et une chose KU = 1981
-        sinon la zone est un code KS
-        et KS est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KV
-        et KV est égal à "Couple"
-        et une chose KU = 2390
-        sinon la zone est un code KS
-        et KS est égal à "Zone1"
-        et une chose KU = 2799 + round(409 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est KS
+            et KS est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KV
+            et KV est égal à "Couple"
+            et KU = 2390
+        sinon la zone est KS
+            et KS est égal à "Zone1"
+            et KU = 2799 + round(409 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code KW
-        et KW est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KX
-        et KX est égal à "PersonneSeule"
-        et une chose KU = 1768
-        sinon la zone est un code KW
-        et KW est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KY
-        et KY est égal à "Couple"
-        et une chose KU = 2128
-        sinon la zone est un code KW
-        et KW est égal à "Zone2"
-        et une chose KU = 2488 + round(360 * (le nombre personnes à charge - 1) * 100) / 100
+            et KW est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KX
+            et KX est égal à "PersonneSeule"
+            et KU = 1768
+        sinon la zone est KW
+            et KW est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KY
+            et KY est égal à "Couple"
+            et KU = 2128
+        sinon la zone est KW
+            et KW est égal à "Zone2"
+            et KU = 2488 + round(360 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code KZ
-        et KZ est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KB
-        et KB est égal à "PersonneSeule"
-        et une chose KU = 1650
-        sinon la zone est un code KZ
-        et KZ est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KC
-        et KC est égal à "Couple"
-        et une chose KU = 1979
-        sinon la zone est un code KZ
-        et KZ est égal à "Zone3"
-        et une chose KU = 2308 + round(329 * (le nombre personnes à charge - 1) * 100) / 100
+            et KZ est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KB
+            et KB est égal à "PersonneSeule"
+            et KU = 1650
+        sinon la zone est KZ
+            et KZ est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KC
+            et KC est égal à "Couple"
+            et KU = 1979
+        sinon la zone est KZ
+            et KZ est égal à "Zone3"
+            et KU = 2308 + round(329 * (le nombre personnes à charge - 1) * 100) / 100
     et M = KU * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -5804,48 +5804,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code KG
         et KG est égal à "PersonneSeule"
         et une chose KH = 1595
-        sinon la zone est un code KF
-        et KF est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code KJ
-        et KJ est égal à "Couple"
-        et une chose KH = 1925
-        sinon la zone est un code KF
-        et KF est égal à "Zone1"
-        et une chose KH = 2255 + round(330 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est KF
+            et KF est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code KJ
+            et KJ est égal à "Couple"
+            et KH = 1925
+        sinon la zone est KF
+            et KF est égal à "Zone1"
+            et KH = 2255 + round(330 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code KL
-        et KL est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PN
-        et PN est égal à "PersonneSeule"
-        et une chose KH = 1422
-        sinon la zone est un code KL
-        et KL est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PM
-        et PM est égal à "Couple"
-        et une chose KH = 1712
-        sinon la zone est un code KL
-        et KL est égal à "Zone2"
-        et une chose KH = 2002 + round(290 * (le nombre personnes à charge - 1) * 100) / 100
+            et KL est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PN
+            et PN est égal à "PersonneSeule"
+            et KH = 1422
+        sinon la zone est KL
+            et KL est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PM
+            et PM est égal à "Couple"
+            et KH = 1712
+        sinon la zone est KL
+            et KL est égal à "Zone2"
+            et KH = 2002 + round(290 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code PK
-        et PK est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PP
-        et PP est égal à "PersonneSeule"
-        et une chose KH = 1328
-        sinon la zone est un code PK
-        et PK est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PQ
-        et PQ est égal à "Couple"
-        et une chose KH = 1593
-        sinon la zone est un code PK
-        et PK est égal à "Zone3"
-        et une chose KH = 1858 + round(265 * (le nombre personnes à charge - 1) * 100) / 100
+            et PK est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PP
+            et PP est égal à "PersonneSeule"
+            et KH = 1328
+        sinon la zone est PK
+            et PK est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PQ
+            et PQ est égal à "Couple"
+            et KH = 1593
+        sinon la zone est PK
+            et PK est égal à "Zone3"
+            et KH = 1858 + round(265 * (le nombre personnes à charge - 1) * 100) / 100
     et M = KH * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -5861,48 +5861,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code PU
         et PU est égal à "PersonneSeule"
         et une chose PV = 2001
-        sinon la zone est un code PT
-        et PT est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PW
-        et PW est égal à "Couple"
-        et une chose PV = 1414
-        sinon la zone est un code PT
-        et PT est égal à "Zone1"
-        et une chose PV = 1827 + round(413 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est PT
+            et PT est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PW
+            et PW est égal à "Couple"
+            et PV = 1414
+        sinon la zone est PT
+            et PT est égal à "Zone1"
+            et PV = 1827 + round(413 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code PX
-        et PX est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PY
-        et PY est égal à "PersonneSeule"
-        et une chose PV = 1786
-        sinon la zone est un code PX
-        et PX est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PZ
-        et PZ est égal à "Couple"
-        et une chose PV = 2150
-        sinon la zone est un code PX
-        et PX est égal à "Zone2"
-        et une chose PV = 2514 + round(364 * (le nombre personnes à charge - 1) * 100) / 100
+            et PX est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PY
+            et PY est égal à "PersonneSeule"
+            et PV = 1786
+        sinon la zone est PX
+            et PX est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PZ
+            et PZ est égal à "Couple"
+            et PV = 2150
+        sinon la zone est PX
+            et PX est égal à "Zone2"
+            et PV = 2514 + round(364 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code PB
-        et PB est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PC
-        et PC est égal à "PersonneSeule"
-        et une chose PV = 1667
-        sinon la zone est un code PB
-        et PB est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PD
-        et PD est égal à "Couple"
-        et une chose PV = 1999
-        sinon la zone est un code PB
-        et PB est égal à "Zone3"
-        et une chose PV = 2331 + round(332 * (le nombre personnes à charge - 1) * 100) / 100
+            et PB est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PC
+            et PC est égal à "PersonneSeule"
+            et PV = 1667
+        sinon la zone est PB
+            et PB est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PD
+            et PD est égal à "Couple"
+            et PV = 1999
+        sinon la zone est PB
+            et PB est égal à "Zone3"
+            et PV = 2331 + round(332 * (le nombre personnes à charge - 1) * 100) / 100
     et M = PV * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -5918,48 +5918,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code PH
         et PH est égal à "PersonneSeule"
         et une chose PJ = 1611
-        sinon la zone est un code PG
-        et PG est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code PL
-        et PL est égal à "Couple"
-        et une chose PJ = 1944
-        sinon la zone est un code PG
-        et PG est égal à "Zone1"
-        et une chose PJ = 2277 + round(333 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est PG
+            et PG est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code PL
+            et PL est égal à "Couple"
+            et PJ = 1944
+        sinon la zone est PG
+            et PG est égal à "Zone1"
+            et PJ = 2277 + round(333 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code QN
-        et QN est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QM
-        et QM est égal à "PersonneSeule"
-        et une chose PJ = 1436
-        sinon la zone est un code QN
-        et QN est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QK
-        et QK est égal à "Couple"
-        et une chose PJ = 1729
-        sinon la zone est un code QN
-        et QN est égal à "Zone2"
-        et une chose PJ = 2022 + round(293 * (le nombre personnes à charge - 1) * 100) / 100
+            et QN est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QM
+            et QM est égal à "PersonneSeule"
+            et PJ = 1436
+        sinon la zone est QN
+            et QN est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QK
+            et QK est égal à "Couple"
+            et PJ = 1729
+        sinon la zone est QN
+            et QN est égal à "Zone2"
+            et PJ = 2022 + round(293 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code QP
-        et QP est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QQ
-        et QQ est égal à "PersonneSeule"
-        et une chose PJ = 1341
-        sinon la zone est un code QP
-        et QP est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QR
-        et QR est égal à "Couple"
-        et une chose PJ = 1609
-        sinon la zone est un code QP
-        et QP est égal à "Zone3"
-        et une chose PJ = 1877 + round(268 * (le nombre personnes à charge - 1) * 100) / 100
+            et QP est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QQ
+            et QQ est égal à "PersonneSeule"
+            et PJ = 1341
+        sinon la zone est QP
+            et QP est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QR
+            et QR est égal à "Couple"
+            et PJ = 1609
+        sinon la zone est QP
+            et QP est égal à "Zone3"
+            et PJ = 1877 + round(268 * (le nombre personnes à charge - 1) * 100) / 100
     et M = PJ * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -5975,48 +5975,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code QV
         et QV est égal à "PersonneSeule"
         et une chose QW = 2025
-        sinon la zone est un code QU
-        et QU est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QX
-        et QX est égal à "Couple"
-        et une chose QW = 2443
-        sinon la zone est un code QU
-        et QU est égal à "Zone1"
-        et une chose QW = 2861 + round(418 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est QU
+            et QU est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QX
+            et QX est égal à "Couple"
+            et QW = 2443
+        sinon la zone est QU
+            et QU est égal à "Zone1"
+            et QW = 2861 + round(418 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code QY
-        et QY est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QZ
-        et QZ est égal à "PersonneSeule"
-        et une chose QW = 1807
-        sinon la zone est un code QY
-        et QY est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QB
-        et QB est égal à "Couple"
-        et une chose QW = 2175
-        sinon la zone est un code QY
-        et QY est égal à "Zone2"
-        et une chose QW = 2543 + round(368 * (le nombre personnes à charge - 1) * 100) / 100
+            et QY est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QZ
+            et QZ est égal à "PersonneSeule"
+            et QW = 1807
+        sinon la zone est QY
+            et QY est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QB
+            et QB est égal à "Couple"
+            et QW = 2175
+        sinon la zone est QY
+            et QY est égal à "Zone2"
+            et QW = 2543 + round(368 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code QC
-        et QC est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QD
-        et QD est égal à "PersonneSeule"
-        et une chose QW = 1687
-        sinon la zone est un code QC
-        et QC est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code QE
-        et QE est égal à "Couple"
-        et une chose QW = 2023
-        sinon la zone est un code QC
-        et QC est égal à "Zone3"
-        et une chose QW = 2359 + round(336 * (le nombre personnes à charge - 1) * 100) / 100
+            et QC est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QD
+            et QD est égal à "PersonneSeule"
+            et QW = 1687
+        sinon la zone est QC
+            et QC est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code QE
+            et QE est égal à "Couple"
+            et QW = 2023
+        sinon la zone est QC
+            et QC est égal à "Zone3"
+            et QW = 2359 + round(336 * (le nombre personnes à charge - 1) * 100) / 100
     et M = QW * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -6184,48 +6184,48 @@ le calcul plafond mensualité d832 10 3 de date signature prêt est un montant M
         et la situation familiale calcul apl est un code RV
         et RV est égal à "PersonneSeule"
         et une chose RW = 1630
-        sinon la zone est un code RU
-        et RU est égal à "Zone1"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RX
-        et RX est égal à "Couple"
-        et une chose RW = 1967
-        sinon la zone est un code RU
-        et RU est égal à "Zone1"
-        et une chose RW = 2304 + round(337 * (le nombre personnes à charge - 1) * 100) / 100
+        sinon la zone est RU
+            et RU est égal à "Zone1"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RX
+            et RX est égal à "Couple"
+            et RW = 1967
+        sinon la zone est RU
+            et RU est égal à "Zone1"
+            et RW = 2304 + round(337 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code RY
-        et RY est égal à "Zone2"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RZ
-        et RZ est égal à "PersonneSeule"
-        et une chose RW = 1453
-        sinon la zone est un code RY
-        et RY est égal à "Zone2"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RB
-        et RB est égal à "Couple"
-        et une chose RW = 1750
-        sinon la zone est un code RY
-        et RY est égal à "Zone2"
-        et une chose RW = 2047 + round(297 * (le nombre personnes à charge - 1) * 100) / 100
+            et RY est égal à "Zone2"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RZ
+            et RZ est égal à "PersonneSeule"
+            et RW = 1453
+        sinon la zone est RY
+            et RY est égal à "Zone2"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RB
+            et RB est égal à "Couple"
+            et RW = 1750
+        sinon la zone est RY
+            et RY est égal à "Zone2"
+            et RW = 2047 + round(297 * (le nombre personnes à charge - 1) * 100) / 100
         sinon la zone est un code RC
-        et RC est égal à "Zone3"
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RD
-        et RD est égal à "PersonneSeule"
-        et une chose RW = 1357
-        sinon la zone est un code RC
-        et RC est égal à "Zone3"
-        et le nombre personnes à charge est le nombre personnes à charge
-        et le nombre personnes à charge = 0
-        et la situation familiale calcul apl est un code RE
-        et RE est égal à "Couple"
-        et une chose RW = 1628
-        sinon la zone est un code RC
-        et RC est égal à "Zone3"
-        et une chose RW = 1899 + round(271 * (le nombre personnes à charge - 1) * 100) / 100
+            et RC est égal à "Zone3"
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RD
+            et RD est égal à "PersonneSeule"
+            et RW = 1357
+        sinon la zone est RC
+            et RC est égal à "Zone3"
+            et le nombre personnes à charge est le nombre personnes à charge
+            et le nombre personnes à charge = 0
+            et la situation familiale calcul apl est un code RE
+            et RE est égal à "Couple"
+            et RW = 1628
+        sinon la zone est RC
+            et RC est égal à "Zone3"
+            et RW = 1899 + round(271 * (le nombre personnes à charge - 1) * 100) / 100
     et M = RW * le taux francs vers euros
     sinon la date courante >= 2019-10-01
     et la date courante >= 2020-10-01
@@ -10806,10 +10806,10 @@ la mensualité minimale est un montant M si
     et le code est égal à "TravauxPourAcquisitionD832_15_1"
     et les ressources ménage arrondies >= le montant limite tranches d832 15 1 * le n nombre parts d832 11
         et une chose C = (les ressources ménage arrondies - le montant limite tranches d832 15 1 * le n nombre parts d832 11) * le taux tranche supérieure d832 15 1
-        sinon une chose C = 0,0
+        sinon C = 0,0
     et les ressources ménage arrondies <= le montant limite tranches d832 15 1 * le n nombre parts d832 11
         et une chose K = les ressources ménage arrondies * le taux tranche inférieure d832 15 1
-        sinon une chose K = le montant limite tranches d832 15 1 * le n nombre parts d832 11 * le taux tranche inférieure d832 15 1
+        sinon K = le montant limite tranches d832 15 1 * le n nombre parts d832 11 * le taux tranche inférieure d832 15 1
     et M = round((C + K) / 12,0 * 100) / 100
     sinon le type travaux logement est un deuxième code
     et le deuxième code est égal à "PasDeTravaux"
@@ -10822,7 +10822,7 @@ la mensualité minimale est un montant M si
         et le n nombre parts d832 11 est le n nombre parts d832 11
         et le taux tranche supérieure d832 15 1 est le taux tranche supérieure d832 15 1
         et une chose C = (les ressources ménage arrondies - le montant limite tranches d832 15 1 * le n nombre parts d832 11) * le taux tranche supérieure d832 15 1
-        sinon une chose C = 0,0
+        sinon C = 0,0
     et les ressources ménage arrondies est les ressources ménage arrondies
         et le montant limite tranches d832 15 1 est le montant limite tranches d832 15 1
         et le n nombre parts d832 11 est le n nombre parts d832 11
@@ -10831,9 +10831,9 @@ la mensualité minimale est un montant M si
         et le taux tranche inférieure d832 15 1 est le taux tranche inférieure d832 15 1
         et une chose K = les ressources ménage arrondies * le taux tranche inférieure d832 15 1
         sinon le montant limite tranches d832 15 1 est le montant limite tranches d832 15 1
-        et le n nombre parts d832 11 est le n nombre parts d832 11
-        et le taux tranche inférieure d832 15 1 est le taux tranche inférieure d832 15 1
-        et une chose K = le montant limite tranches d832 15 1 * le n nombre parts d832 11 * le taux tranche inférieure d832 15 1
+            et le n nombre parts d832 11 est le n nombre parts d832 11
+            et le taux tranche inférieure d832 15 1 est le taux tranche inférieure d832 15 1
+            et K = le montant limite tranches d832 15 1 * le n nombre parts d832 11 * le taux tranche inférieure d832 15 1
     et M = round((C + K) / 12,0 * 100) / 100
     sinon le type travaux logement est un troisième code
     et le troisième code est égal à "TravauxSurLogementDéjàAcquisD832_15_2"
@@ -10853,8 +10853,8 @@ le montant forfaitaire charges d832 10 est un montant M si
         et le code est égal à "PersonneSeule"
         et une chose C = 30,29
         sinon la situation familiale calcul apl est un deuxième code
-        et le deuxième code est égal à "Couple"
-        et une chose C = 60,59
+            et le deuxième code est égal à "Couple"
+            et C = 60,59
     et M = C + round(13,74 * le nombre personnes à charge * 100) / 100
     sinon la date courante >= 2023-10-01
     et la date courante < 2024-10-01
@@ -10863,8 +10863,8 @@ le montant forfaitaire charges d832 10 est un montant M si
         et le troisième code est égal à "PersonneSeule"
         et une chose N = 29,03
         sinon la situation familiale calcul apl est un quatrième code
-        et le quatrième code est égal à "Couple"
-        et une chose N = 58,08
+            et le quatrième code est égal à "Couple"
+            et N = 58,08
     et M = N + round(13,17 * le nombre personnes à charge * 100) / 100
     sinon la date courante >= 2022-07-01
     et la date courante < 2023-10-01
@@ -10873,8 +10873,8 @@ le montant forfaitaire charges d832 10 est un montant M si
         et le cinquième code est égal à "PersonneSeule"
         et une chose K = 28,05
         sinon la situation familiale calcul apl est un sixième code
-        et le sixième code est égal à "Couple"
-        et une chose K = 56,12
+            et le sixième code est égal à "Couple"
+            et K = 56,12
     et M = K + round(12,72 * le nombre personnes à charge * 100) / 100
     sinon la date courante >= 2021-10-01
     et la date courante < 2022-07-01
@@ -10883,8 +10883,8 @@ le montant forfaitaire charges d832 10 est un montant M si
         et P est égal à "PersonneSeule"
         et une chose Q = 27,1
         sinon la situation familiale calcul apl est un code R
-        et R est égal à "Couple"
-        et une chose Q = 54,22
+            et R est égal à "Couple"
+            et Q = 54,22
     et M = Q + round(12,29 * le nombre personnes à charge * 100) / 100
     sinon la date courante < 2021-10-01
     et la date courante >= 2020-10-01
@@ -10893,8 +10893,8 @@ le montant forfaitaire charges d832 10 est un montant M si
         et S est égal à "PersonneSeule"
         et une chose T = 26,99
         sinon la situation familiale calcul apl est un code U
-        et U est égal à "Couple"
-        et une chose T = 53,99
+            et U est égal à "Couple"
+            et T = 53,99
     et M = T + round(12,24 * le nombre personnes à charge * 100) / 100
     sinon la date courante >= 2024-10-01
     et la date courante < 2025-10-01
@@ -10903,8 +10903,8 @@ le montant forfaitaire charges d832 10 est un montant M si
         et V est égal à "PersonneSeule"
         et une chose W = 29,98
         sinon la situation familiale calcul apl est un code X
-        et X est égal à "Couple"
-        et une chose W = 59,97
+            et X est égal à "Couple"
+            et W = 59,97
     et M = W + round(13,6 * le nombre personnes à charge * 100) / 100
     sinon la date courante >= 2025-10-01
     et M = 60,59 + round(13,74 * le nombre personnes à charge * 100) / 100

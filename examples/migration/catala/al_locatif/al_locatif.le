@@ -1163,8 +1163,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et le deuxième code est égal à "PersonneSeule"
         et une chose C = 20,93
         sinon le calcul apl locatif situation familiale calcul apl est un troisième code
-        et le troisième code est égal à "Couple"
-        et une chose C = 40,68
+            et le troisième code est égal à "Couple"
+            et C = 40,68
     et M = C + round(10,47 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2024-10-01
     et le calcul apl locatif date courante < 2025-01-01
@@ -1175,8 +1175,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et le cinquième code est égal à "PersonneSeule"
         et une chose N = 20,71
         sinon le calcul apl locatif situation familiale calcul apl est un sixième code
-        et le sixième code est égal à "Couple"
-        et une chose N = 40,26
+            et le sixième code est égal à "Couple"
+            et N = 40,26
     et M = N + round(10,36 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2024-01-01
     et le calcul apl locatif date courante < 2024-10-01
@@ -1187,8 +1187,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et P est égal à "PersonneSeule"
         et une chose Q = 20,06
         sinon le calcul apl locatif situation familiale calcul apl est un code R
-        et R est égal à "Couple"
-        et une chose Q = 38,99
+            et R est égal à "Couple"
+            et Q = 38,99
     et M = Q + round(10,03 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2023-10-01
     et le calcul apl locatif date courante <= 2023-12-31
@@ -1199,8 +1199,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et T est égal à "PersonneSeule"
         et une chose U = 20,06
         sinon le calcul apl locatif situation familiale calcul apl est un code V
-        et V est égal à "Couple"
-        et une chose U = 38,99
+            et V est égal à "Couple"
+            et U = 38,99
     et M = U + round(10,03 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2023-01-01
     et le calcul apl locatif date courante < 2023-10-01
@@ -1211,8 +1211,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et X est égal à "PersonneSeule"
         et une chose Y = 19,38
         sinon le calcul apl locatif situation familiale calcul apl est un code Z
-        et Z est égal à "Couple"
-        et une chose Y = 37,67
+            et Z est égal à "Couple"
+            et Y = 37,67
     et M = Y + round(9,69 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2022-07-01
     et le calcul apl locatif date courante < 2023-01-01
@@ -1222,21 +1222,21 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et D est égal à "PersonneSeule"
         et une chose E = 19,38
         sinon le calcul apl locatif situation familiale calcul apl est un code F
-        et F est égal à "Couple"
-        et une chose E = 37,67
+            et F est égal à "Couple"
+            et E = 37,67
     et le calcul apl locatif situation familiale calcul apl est un code G
         et G est égal à "PersonneSeule"
         et une chose H = 19,38
         sinon le calcul apl locatif situation familiale calcul apl est un code J
-        et J est égal à "Couple"
-        et une chose H = 37,67
+            et J est égal à "Couple"
+            et H = 37,67
     et E + round(9,69 * le calcul apl locatif nombre personnes à charge * 100) / 100 > H + round(9,69 * 6,0 * 100) / 100
     et le calcul apl locatif situation familiale calcul apl est un code L
         et L est égal à "PersonneSeule"
         et une chose NN = 19,38
         sinon le calcul apl locatif situation familiale calcul apl est un code NM
-        et NM est égal à "Couple"
-        et une chose NN = 37,67
+            et NM est égal à "Couple"
+            et NN = 37,67
     et M = NN + round(9,69 * 6,0 * 100) / 100
     sinon le calcul apl locatif date courante est le calcul apl locatif date courante
     et le calcul apl locatif date courante >= 2022-07-01
@@ -1248,8 +1248,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et NK est égal à "PersonneSeule"
         et une chose NP = 19,38
         sinon le calcul apl locatif situation familiale calcul apl est un code NQ
-        et NQ est égal à "Couple"
-        et une chose NP = 37,67
+            et NQ est égal à "Couple"
+            et NP = 37,67
     et M = NP + round(9,69 * le calcul apl locatif nombre personnes à charge * 100) / 100
     sinon le calcul apl locatif date courante >= 2022-01-01
     et le calcul apl locatif date courante < 2022-07-01
@@ -1259,21 +1259,21 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et NS est égal à "PersonneSeule"
         et une chose NT = 18,72
         sinon le calcul apl locatif situation familiale calcul apl est un code NU
-        et NU est égal à "Couple"
-        et une chose NT = 36,4
+            et NU est égal à "Couple"
+            et NT = 36,4
     et le calcul apl locatif situation familiale calcul apl est un code NV
         et NV est égal à "PersonneSeule"
         et une chose NW = 18,72
         sinon le calcul apl locatif situation familiale calcul apl est un code NX
-        et NX est égal à "Couple"
-        et une chose NW = 36,4
+            et NX est égal à "Couple"
+            et NW = 36,4
     et NT + round(9,36 * le calcul apl locatif nombre personnes à charge * 100) / 100 > NW + round(9,36 * 6,0 * 100) / 100
     et le calcul apl locatif situation familiale calcul apl est un code NY
         et NY est égal à "PersonneSeule"
         et une chose NZ = 18,72
         sinon le calcul apl locatif situation familiale calcul apl est un code NB
-        et NB est égal à "Couple"
-        et une chose NZ = 36,4
+            et NB est égal à "Couple"
+            et NZ = 36,4
     et M = NZ + round(9,36 * 6,0 * 100) / 100
     sinon le calcul apl locatif date courante est le calcul apl locatif date courante
     et le calcul apl locatif date courante >= 2022-01-01
@@ -1285,8 +1285,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et NC est égal à "PersonneSeule"
         et une chose ND = 18,72
         sinon le calcul apl locatif situation familiale calcul apl est un code NE
-        et NE est égal à "Couple"
-        et une chose ND = 36,4
+            et NE est égal à "Couple"
+            et ND = 36,4
     et M = ND + round(9,36 * le calcul apl locatif nombre personnes à charge * 100) / 100
     sinon le calcul apl locatif date courante >= 2021-10-01
     et le calcul apl locatif date courante < 2022-01-01
@@ -1296,21 +1296,21 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et NG est égal à "PersonneSeule"
         et une chose NH = 18,72
         sinon le calcul apl locatif situation familiale calcul apl est un code NJ
-        et NJ est égal à "Couple"
-        et une chose NH = 36,4
+            et NJ est égal à "Couple"
+            et NH = 36,4
     et le calcul apl locatif situation familiale calcul apl est un code NL
         et NL est égal à "PersonneSeule"
         et une chose MN = 18,72
         sinon le calcul apl locatif situation familiale calcul apl est un code MM
-        et MM est égal à "Couple"
-        et une chose MN = 36,4
+            et MM est égal à "Couple"
+            et MN = 36,4
     et NH + round(9,36 * le calcul apl locatif nombre personnes à charge * 100) / 100 > MN + round(9,36 * 6,0 * 100) / 100
     et le calcul apl locatif situation familiale calcul apl est un code MK
         et MK est égal à "PersonneSeule"
         et une chose MP = 18,72
         sinon le calcul apl locatif situation familiale calcul apl est un code MQ
-        et MQ est égal à "Couple"
-        et une chose MP = 36,4
+            et MQ est égal à "Couple"
+            et MP = 36,4
     et M = MP + round(9,36 * 6,0 * 100) / 100
     sinon le calcul apl locatif date courante est le calcul apl locatif date courante
     et le calcul apl locatif date courante >= 2021-10-01
@@ -1322,8 +1322,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et MR est égal à "PersonneSeule"
         et une chose MS = 18,72
         sinon le calcul apl locatif situation familiale calcul apl est un code MT
-        et MT est égal à "Couple"
-        et une chose MS = 36,4
+            et MT est égal à "Couple"
+            et MS = 36,4
     et M = MS + round(9,36 * le calcul apl locatif nombre personnes à charge * 100) / 100
     sinon le calcul apl locatif date courante >= 2020-10-01
     et le calcul apl locatif date courante < 2021-10-01
@@ -1333,21 +1333,21 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et MV est égal à "PersonneSeule"
         et une chose MW = 18,64
         sinon le calcul apl locatif situation familiale calcul apl est un code MX
-        et MX est égal à "Couple"
-        et une chose MW = 36,25
+            et MX est égal à "Couple"
+            et MW = 36,25
     et le calcul apl locatif situation familiale calcul apl est un code MY
         et MY est égal à "PersonneSeule"
         et une chose MZ = 18,64
         sinon le calcul apl locatif situation familiale calcul apl est un code MB
-        et MB est égal à "Couple"
-        et une chose MZ = 36,25
+            et MB est égal à "Couple"
+            et MZ = 36,25
     et MW + round(9,32 * le calcul apl locatif nombre personnes à charge * 100) / 100 > MZ + round(9,32 * 6,0 * 100) / 100
     et le calcul apl locatif situation familiale calcul apl est un code MC
         et MC est égal à "PersonneSeule"
         et une chose MD = 18,64
         sinon le calcul apl locatif situation familiale calcul apl est un code ME
-        et ME est égal à "Couple"
-        et une chose MD = 36,25
+            et ME est égal à "Couple"
+            et MD = 36,25
     et M = MD + round(9,32 * 6,0 * 100) / 100
     sinon le calcul apl locatif date courante est le calcul apl locatif date courante
     et le calcul apl locatif date courante >= 2020-10-01
@@ -1359,8 +1359,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et MF est égal à "PersonneSeule"
         et une chose MG = 18,64
         sinon le calcul apl locatif situation familiale calcul apl est un code MH
-        et MH est égal à "Couple"
-        et une chose MG = 36,25
+            et MH est égal à "Couple"
+            et MG = 36,25
     et M = MG + round(9,32 * le calcul apl locatif nombre personnes à charge * 100) / 100
     sinon le calcul apl locatif date courante >= 2020-01-01
     et le calcul apl locatif date courante < 2020-10-01
@@ -1370,21 +1370,21 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et ML est égal à "PersonneSeule"
         et une chose KN = 18,58
         sinon le calcul apl locatif situation familiale calcul apl est un code KM
-        et KM est égal à "Couple"
-        et une chose KN = 36,14
+            et KM est égal à "Couple"
+            et KN = 36,14
     et le calcul apl locatif situation familiale calcul apl est un code KK
         et KK est égal à "PersonneSeule"
         et une chose KP = 18,58
         sinon le calcul apl locatif situation familiale calcul apl est un code KQ
-        et KQ est égal à "Couple"
-        et une chose KP = 36,14
+            et KQ est égal à "Couple"
+            et KP = 36,14
     et KN + round(9,29 * le calcul apl locatif nombre personnes à charge * 100) / 100 > KP + round(9,29 * 6,0 * 100) / 100
     et le calcul apl locatif situation familiale calcul apl est un code KR
         et KR est égal à "PersonneSeule"
         et une chose KS = 18,58
         sinon le calcul apl locatif situation familiale calcul apl est un code KT
-        et KT est égal à "Couple"
-        et une chose KS = 36,14
+            et KT est égal à "Couple"
+            et KS = 36,14
     et M = KS + round(9,29 * 6,0 * 100) / 100
     sinon le calcul apl locatif date courante est le calcul apl locatif date courante
     et le calcul apl locatif date courante >= 2020-01-01
@@ -1396,8 +1396,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et KU est égal à "PersonneSeule"
         et une chose KV = 18,58
         sinon le calcul apl locatif situation familiale calcul apl est un code KW
-        et KW est égal à "Couple"
-        et une chose KV = 36,14
+            et KW est égal à "Couple"
+            et KV = 36,14
     et M = KV + round(9,29 * le calcul apl locatif nombre personnes à charge * 100) / 100
     sinon le calcul apl locatif date courante >= 2025-01-01
     et le calcul apl locatif date courante < 2025-10-01
@@ -1408,8 +1408,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et KY est égal à "PersonneSeule"
         et une chose KZ = 20,71
         sinon le calcul apl locatif situation familiale calcul apl est un code KB
-        et KB est égal à "Couple"
-        et une chose KZ = 40,26
+            et KB est égal à "Couple"
+            et KZ = 40,26
     et M = KZ + round(10,36 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2025-10-01
     et la condition calcul apl locatif colocation est remplie
@@ -1417,8 +1417,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et KC est égal à "PersonneSeule"
         et une chose KD = 30,29
         sinon le calcul apl locatif situation familiale calcul apl est un code KE
-        et KE est égal à "Couple"
-        et une chose KD = 60,59
+            et KE est égal à "Couple"
+            et KD = 60,59
     et M = KD + round(13,74 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2023-10-01
     et le calcul apl locatif date courante < 2024-10-01
@@ -1427,8 +1427,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et KF est égal à "PersonneSeule"
         et une chose KG = 29,03
         sinon le calcul apl locatif situation familiale calcul apl est un code KH
-        et KH est égal à "Couple"
-        et une chose KG = 58,08
+            et KH est égal à "Couple"
+            et KG = 58,08
     et M = KG + round(13,17 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2022-07-01
     et le calcul apl locatif date courante < 2023-10-01
@@ -1437,8 +1437,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et KJ est égal à "PersonneSeule"
         et une chose KL = 28,05
         sinon le calcul apl locatif situation familiale calcul apl est un code PN
-        et PN est égal à "Couple"
-        et une chose KL = 56,12
+            et PN est égal à "Couple"
+            et KL = 56,12
     et M = KL + round(12,72 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2021-10-01
     et le calcul apl locatif date courante < 2022-07-01
@@ -1447,8 +1447,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et PM est égal à "PersonneSeule"
         et une chose PK = 27,1
         sinon le calcul apl locatif situation familiale calcul apl est un code PP
-        et PP est égal à "Couple"
-        et une chose PK = 54,22
+            et PP est égal à "Couple"
+            et PK = 54,22
     et M = PK + round(12,29 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante < 2021-10-01
     et le calcul apl locatif date courante >= 2020-10-01
@@ -1457,8 +1457,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et PQ est égal à "PersonneSeule"
         et une chose PR = 26,99
         sinon le calcul apl locatif situation familiale calcul apl est un code PS
-        et PS est égal à "Couple"
-        et une chose PR = 53,99
+            et PS est égal à "Couple"
+            et PR = 53,99
     et M = PR + round(12,24 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2024-10-01
     et le calcul apl locatif date courante < 2025-10-01
@@ -1467,8 +1467,8 @@ le calcul apl locatif montant forfaitaire charges d823 16 est un montant M si
         et PT est égal à "PersonneSeule"
         et une chose PU = 29,98
         sinon le calcul apl locatif situation familiale calcul apl est un code PV
-        et PV est égal à "Couple"
-        et une chose PU = 59,97
+            et PV est égal à "Couple"
+            et PU = 59,97
     et M = PU + round(13,6 * le calcul apl locatif multiplicateur majoration charges d823 16 * 100) / 100
     sinon le calcul apl locatif date courante >= 2025-10-01
     et le calcul apl locatif résidence est un code PW
@@ -1765,7 +1765,7 @@ règle calcul_apl_locatif_participation_personnelle avec pour source "Article D8
 le calcul apl locatif participation personnelle est un montant M si
     round((le calcul apl locatif ressources ménage arrondies - le calcul apl locatif abattement forfaitaire d823 17) * le calcul apl locatif taux prise compte ressources * 100) / 100 < 0
         et une chose C = 0
-        sinon une chose C = round((le calcul apl locatif ressources ménage arrondies - le calcul apl locatif abattement forfaitaire d823 17) * le calcul apl locatif taux prise compte ressources * 100) / 100
+        sinon C = round((le calcul apl locatif ressources ménage arrondies - le calcul apl locatif abattement forfaitaire d823 17) * le calcul apl locatif taux prise compte ressources * 100) / 100
     et M = le calcul apl locatif participation minimale + C.
 
 règle calcul_apl_locatif_plafond_dégressivité_d823_16 avec pour source "Article 10 | LEGIARTI000039160745":
