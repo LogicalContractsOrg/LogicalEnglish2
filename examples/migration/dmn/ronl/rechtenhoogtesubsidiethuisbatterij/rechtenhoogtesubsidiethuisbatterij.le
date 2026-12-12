@@ -102,14 +102,16 @@ the bereken beschikbaar subsidie plafond is a number N if
     and it is not the case that the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
     and N is equal to 0
     otherwise it is not the case that the aanvraag datum is a text
-    and the date written as the aanvraag datum >= 2026-01-12
-    and the date written as the aanvraag datum <= 2026-09-30
+    and the aanvraag datum is a second text
+    and the date written as the second text >= 2026-01-12
+    and the date written as the second text <= 2026-09-30
     and the aanvrager type is "eigenaar"
     and the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
     and N = the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two
-    otherwise it is not the case that the aanvraag datum is a second text
-    and the date written as the aanvraag datum >= 2026-01-12
-    and the date written as the aanvraag datum <= 2026-09-30
+    otherwise it is not the case that the aanvraag datum is a third text
+    and the aanvraag datum is a fourth text
+    and the date written as the fourth text >= 2026-01-12
+    and the date written as the fourth text <= 2026-09-30
     and the aanvrager type is "eigenaar"
     and it is not the case that the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
     and N is equal to 0
@@ -122,35 +124,39 @@ the bereken beschikbaar subsidie plafond is a number N if
     and the date written as the aanvraag datum <= 2026-09-30
     and the aanvrager type is "huurder"
     and it is not the case that the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
-    and N is equal to 0
-    otherwise it is not the case that the aanvraag datum is a third text
-    and the date written as the aanvraag datum >= 2026-01-12
-    and the date written as the aanvraag datum <= 2026-09-30
-    and the aanvrager type is "huurder"
-    and the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
-    and N = the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two
-    otherwise it is not the case that the aanvraag datum is a fourth text
-    and the date written as the aanvraag datum >= 2026-01-12
-    and the date written as the aanvraag datum <= 2026-09-30
-    and the aanvrager type is "huurder"
-    and it is not the case that the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
-    and N is equal to 0
-    otherwise the date written as the aanvraag datum >= 2026-10-01
-    and the date written as the aanvraag datum <= 2026-12-31
-    and the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
-    and N = the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two
-    otherwise the date written as the aanvraag datum >= 2026-10-01
-    and the date written as the aanvraag datum <= 2026-12-31
-    and it is not the case that the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
     otherwise it is not the case that the aanvraag datum is a fifth text
-    and the date written as the aanvraag datum >= 2026-10-01
+    and the aanvraag datum is a sixth text
+    and the date written as the sixth text >= 2026-01-12
+    and the date written as the sixth text <= 2026-09-30
+    and the aanvrager type is "huurder"
+    and the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
+    and N = the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two
+    otherwise it is not the case that the aanvraag datum is a text T
+    and the aanvraag datum is a text M
+    and the date written as M >= 2026-01-12
+    and the date written as M <= 2026-09-30
+    and the aanvrager type is "huurder"
+    and it is not the case that the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
+    and N is equal to 0
+    otherwise the date written as the aanvraag datum >= 2026-10-01
     and the date written as the aanvraag datum <= 2026-12-31
     and the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
     and N = the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two
-    otherwise it is not the case that the aanvraag datum is a sixth text
-    and the date written as the aanvraag datum >= 2026-10-01
+    otherwise the date written as the aanvraag datum >= 2026-10-01
     and the date written as the aanvraag datum <= 2026-12-31
+    and it is not the case that the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
+    and N is equal to 0
+    otherwise it is not the case that the aanvraag datum is a text K
+    and the aanvraag datum is a text P
+    and the date written as P >= 2026-10-01
+    and the date written as P <= 2026-12-31
+    and the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
+    and N = the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two
+    otherwise it is not the case that the aanvraag datum is a text Q
+    and the aanvraag datum is a text R
+    and the date written as R >= 2026-10-01
+    and the date written as R <= 2026-12-31
     and it is not the case that the plafond eigenaren of the jaar gebonden budget + the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
     otherwise 2027-01-01 <= the date written as the aanvraag datum
@@ -163,15 +169,17 @@ the bereken beschikbaar subsidie plafond is a number N if
     and the aanvrager type is "eigenaar"
     and it is not the case that the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
     and N is equal to 0
-    otherwise it is not the case that the aanvraag datum is a text T
-    and 2027-01-01 <= the date written as the aanvraag datum
-    and the date written as the aanvraag datum <= 2027-09-30
+    otherwise it is not the case that the aanvraag datum is a text S
+    and the aanvraag datum is a text U
+    and 2027-01-01 <= the date written as U
+    and the date written as U <= 2027-09-30
     and the aanvrager type is "eigenaar"
     and the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
     and N = the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two
-    otherwise it is not the case that the aanvraag datum is a text M
-    and 2027-01-01 <= the date written as the aanvraag datum
-    and the date written as the aanvraag datum <= 2027-09-30
+    otherwise it is not the case that the aanvraag datum is a text V
+    and the aanvraag datum is a text W
+    and 2027-01-01 <= the date written as W
+    and the date written as W <= 2027-09-30
     and the aanvrager type is "eigenaar"
     and it is not the case that the plafond eigenaren of the jaar gebonden budget - the reeds gesubsidieerd eigenaren two > 0
     and N is equal to 0
@@ -185,15 +193,17 @@ the bereken beschikbaar subsidie plafond is a number N if
     and the aanvrager type is "huurder"
     and it is not the case that the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
-    otherwise it is not the case that the aanvraag datum is a text K
-    and the date written as the aanvraag datum >= 2027-01-01
-    and the date written as the aanvraag datum <= 2027-09-30
+    otherwise it is not the case that the aanvraag datum is a text X
+    and the aanvraag datum is a text Y
+    and the date written as Y >= 2027-01-01
+    and the date written as Y <= 2027-09-30
     and the aanvrager type is "huurder"
     and the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
     and N = the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two
-    otherwise it is not the case that the aanvraag datum is a text P
-    and the date written as the aanvraag datum >= 2027-01-01
-    and the date written as the aanvraag datum <= 2027-09-30
+    otherwise it is not the case that the aanvraag datum is a text Z
+    and the aanvraag datum is a text B
+    and the date written as B >= 2027-01-01
+    and the date written as B <= 2027-09-30
     and the aanvrager type is "huurder"
     and it is not the case that the plafond huurders of the jaar gebonden budget - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
@@ -205,14 +215,16 @@ the bereken beschikbaar subsidie plafond is a number N if
     and the date written as the aanvraag datum <= 2027-12-31
     and it is not the case that 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
-    otherwise it is not the case that the aanvraag datum is a text Q
-    and the date written as the aanvraag datum >= 2027-10-01
-    and the date written as the aanvraag datum <= 2027-12-31
+    otherwise it is not the case that the aanvraag datum is a text C
+    and the aanvraag datum is a text D
+    and the date written as D >= 2027-10-01
+    and the date written as D <= 2027-12-31
     and 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
     and N = 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two
-    otherwise it is not the case that the aanvraag datum is a text R
-    and the date written as the aanvraag datum >= 2027-10-01
-    and the date written as the aanvraag datum <= 2027-12-31
+    otherwise it is not the case that the aanvraag datum is a text E
+    and the aanvraag datum is a text F
+    and the date written as F >= 2027-10-01
+    and the date written as F <= 2027-12-31
     and it is not the case that 1000000 - the reeds gesubsidieerd eigenaren two - the reeds gesubsidieerd huurders two > 0
     and N is equal to 0
     otherwise N is equal to 0.
