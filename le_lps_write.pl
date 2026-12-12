@@ -439,7 +439,8 @@ has_sentence(KB, Term0) :-
 	(   \+ \+ ( copy_term(Term0, Term),
 		    shorten_times(Term),
 		    naming(KB, Term, Names0),
-		    global_names(KB, Term, Names0, Names),
+		    global_names(KB, Term, Names0, Names1),
+		    function_names(KB, Term, Names1, Names),
 		    sentence(KB, Names, Term, _) )
 	->  nb_getval(le_lps_write_raw, Raw)
 	;   Raw = [none]
@@ -455,7 +456,8 @@ write_sentence(KB, Term0) :-
 	copy_term(Term0, Term),
 	shorten_times(Term),
 	naming(KB, Term, Names0),
-	global_names(KB, Term, Names0, Names),
+	global_names(KB, Term, Names0, Names1),
+	function_names(KB, Term, Names1, Names),
 	(   sentence(KB, Names, Term, Text)
 	->  format('~w~n~n', [Text])
 	;   format('% not expressible in Logical English: ~q~n~n', [Term0])
@@ -481,6 +483,82 @@ global_name_of(KB, Term, V-M0, V-M) :-
 	->  M = m(Name, seen)
 	;   M = M0
 	).
+
+%!  function_names(+KB, +Term, +Names0, -Names) is det.
+%
+%   The writer's short form of a function (language.md §2.4), as le_writer
+%   writes it: a condition that asks a function of `the functions are:` for
+%   a value used once more, in a comparison or a calculation of the same
+%   sentence, is left out, and the value is written as the function's phrase
+%   where it is used (`a thing = the value of total repayment amount - the
+%   value`). Only when each input of the function is a constant or a value
+%   named before the condition (MigrationsRenewalPlan, C3; until 12
+%   December 2026 every such value was a condition of its own).
+function_names(KB, Term, Names0, Names) :-
+	(   term_conditions(Term, Before, Cs)
+	->  foldl(function_name(KB, Term, Before, Cs), Cs, Names0-1, Names-_)
+	;   Names = Names0
+	).
+
+term_conditions(initiated(Tr, _, Cs), [Tr], Cs).
+term_conditions(terminated(Tr, _, Cs), [Tr], Cs).
+term_conditions(effects(Tr, Cs, _), [Tr], Cs).
+term_conditions(l_int(H, Cs), [H], Cs).
+term_conditions(d_pre(Cs), [], Cs).
+term_conditions(reactive_rule(Cs, _), [], Cs).
+
+function_name(KB, Term, Before, Cs, G, Ns0-I, Ns-I1) :-
+	I1 is I + 1,
+	(   function_goal(KB, G),
+	    G =.. [_|Args], append(Ins, [V], Args), var(V),
+	    occurrences(V, Term, 2),
+	    nth1(J, Cs, U), J > I, U \== G, fn_occurs(V, U), calc_goal(U),
+	    I0 is I - 1, length(Earlier, I0), append(Earlier, _, Cs),
+	    forall(( member(A, Ins), var(A) ), ( fn_occurs(A, Before) ; fn_occurs(A, Earlier) )),
+	    \+ ( member(A, Ins), \+ var(A), \+ atomic(A) ),
+	    member(V0-_, Ns0), V0 == V,
+	    phrase_of(KB, Ns0, G, V, P)
+	->  maplist(fn_rename(V, P), Ns0, Ns)
+	;   Ns = Ns0
+	).
+
+function_goal(KB, G) :-
+	compound(G), \+ G = holds(_, _), \+ G = happens(_, _, _),
+	functor(G, F, N), N >= 1,
+	(   current_predicate(KB:le_lps_role/2), KB:le_lps_role(F/N, function) -> true
+	;   current_predicate(KB:le_function/1), rename_in(KB, G, G1), functor(G1, F1, N), KB:le_function(F1/N)
+	), !.
+
+%   A comparison or a calculation, which LE writes with operands.
+calc_goal(G) :- compound(G), functor(G, F, 2), memberchk(F, [is, =, <, >, =<, >=, =:=, =\=, \=]).
+
+occurrences(V, T, N) :- aggregate_all(count, ( sub_term(X, T), X == V ), N).
+fn_occurs(V, T) :- sub_term(X, T), X == V, !.
+
+fn_rename(V, P, X-M0, X-M) :- ( X == V -> M = m(fn(P), fn) ; M = M0 ).
+
+%   "the value of total repayment amount is a value": the words before the
+%   value's place (a function's value is its last place).
+phrase_of(KB, Ns0, G, V, P) :-
+	term_variables(G, Vs),
+	input_names(Vs, V, Ns0, INs),           % (not findall: it would copy the variables)
+	Marker = '$function_value$',
+	render(KB, [V-m(Marker, seen)|INs], G, S),
+	sub_atom(S, B, _, 0, Marker), sub_atom(S, 0, B, _, S1),
+	le_writer:kw(marker_is, Is), atomic_list_concat([' ', Is, ' '], Sep),
+	sub_atom(S1, B1, _, 0, Sep), sub_atom(S1, 0, B1, _, P),
+	\+ sub_atom(P, _, _, _, '$'), !.
+
+input_names([], _, _, []).
+input_names([X|Xs], V, Ns0, INs) :-
+	(   X \== V, member(X0-m(N0, _), Ns0), X0 == X
+	->  definite_name(N0, N), INs = [X-m(N, seen)|INs1]
+	;   INs = INs1
+	),
+	input_names(Xs, V, Ns0, INs1).
+
+definite_name(fn(P), P) :- !.
+definite_name(N, D) :- definite(N, D).
 
 %!  shorten_times(!Term) is det.
 %
@@ -766,6 +844,8 @@ conditions(KB, Ns, Goals, Texts) :-
 	exclude(==(''), Texts0, Texts).
 
 condition(KB, _, G, '') :- global_goal(KB, G, _, _), !.
+condition(_, Ns, G, '') :- compound(G), G =.. [_|Args], last(Args, V), var(V),
+	member(V0-m(fn(_), fn), Ns), V0 == V, \+ G = holds(_, _), !.
 condition(KB, Ns, agg(Op, E, G, T, R), S) :- !,
 	name_of(Ns, R, RS), name_of(Ns, E, ES),
 	le_i18n:kw_main_words(is_the, IsThe), atomic_list_concat(IsThe, ' ', IsTheA),
@@ -856,6 +936,7 @@ arith(T) :- compound(T), T =.. [Op, _, _], memberchk(Op, [+, -, *, /, //, mod]).
 %   their argument in brackets: `ceiling(the amount / the multiple)`.
 arith_function(T) :- compound(T), T =.. [F, _], le_grammar:is_arith_function(F).
 
+expr_operand(Ns, T, S) :- var(T), member(V0-m(fn(P), _), Ns), V0 == T, !, S = P.
 expr_operand(Ns, T, S) :- var(T), !, name_of(Ns, T, S0), drop_article(S0, S).
 expr_operand(_, T, S) :- number(T), !, format(atom(S), '~w', [T]).
 expr_operand(Ns, T, S) :-
@@ -1008,7 +1089,9 @@ rename_in(KB, G0, G) :-
 %   player`). The mark is a binding, so a rendering that fails and is
 %   retried another way (condition/4) takes its mentions back with it.
 name_of(Ns, V, Name) :-
-	(   var(V), member(V0-m(N, Seen), Ns), V0 == V
+	(   var(V), member(V0-m(fn(P), _), Ns), V0 == V
+	->  Name = P
+	;   var(V), member(V0-m(N, Seen), Ns), V0 == V
 	->  ( var(Seen) -> Seen = seen, Name = N ; definite(N, Name) )
 	;   var(V)
 	->  Name = 'a thing'

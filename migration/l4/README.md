@@ -303,9 +303,11 @@ The values a contract file defines (review 4 of the migrations' renewal, L3,
 Annum MEANS 0.15`) is a line of `the constants are:`, and every other one a
 rule that LE2's writer writes, its template a function, so its uses are
 short (`V = interest rate per annum / months in a year`). Until then they
-were LPS timeless clauses, with `if .` after a literal. The laws' conditions
-are still written step by step: compacting them is the LPS writer's work
-(C3).
+were LPS timeless clauses, with `if .` after a literal. In the laws, a value
+of such a function used once in a calculation is written as its phrase
+(`a thing = the value of value of total repayment amount - value`, LE2's
+`le_lps_write:function_names/4`), so the promissory note went from 434 lines
+to 342; the gate gives the same results.
 
 ## What is not translated
 

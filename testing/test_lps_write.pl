@@ -41,6 +41,18 @@ has(Text, Sub) :- sub_string(Text, _, _, _, Sub).
 
 %   (A prospective constraint keeps its time: it reads the state the call
 %   would produce, at the event's end — the prospective form `… to T`.)
+%   A function's value used once in a calculation is written as the
+%   function's phrase there (C3, the short form le_writer writes).
+test(function_value_written_short) :-
+    le_writer:le_write(program([kb(t), target(lps)],
+        [event(starts, 'the contract starts on day *a day*', [known_as(starts)]),
+         fluent(due, 'the payment is due on day *a day*', [known_as(due)]),
+         function(value_of_total, 'the value of total is *a value*', [known_as(value_of_total)]),
+         rule(value_of_total(100), true, []),
+         lps(initiated(happens(starts(D), _, _), due(E), [value_of_total(V), E is D + V]))]), Text, _),
+    assertion(has(Text, "and a second day = day + the value of total\nthen")),
+    assertion(\+ has(Text, "the value of total is a value")).
+
 test(later_mentions_are_definite) :-
     sentence(d_pre([happens(transfer(S, A, R), T1, T2), holds(balance(S, B), T2), B < A, R = zero]), Text),
     assertion(has(Text, "a sender transfers an amount to a recipient to a time")),
