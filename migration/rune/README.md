@@ -263,9 +263,8 @@ reports were written by hand, and Rune's engine was not run on it.
   double negation makes a call that holds in several ways give one answer.
   Both alternatives open with a negation, so `lift_clauses/3` makes each a
   "meets condition N" rule, whose places are named by position (*a value*,
-  *a second value*). A simpler form (an `otherwise` cascade, as R2 writes
-  an `if … else` of constants since 12 December 2026) is not made yet for
-  this one: the 28 twins would have to be checked again.
+  *a second value*). Since 13 December 2026 it is an `otherwise` cascade
+  instead, when the value is not yet known (`yes_no_value/3`).
 - The way back reads the shapes `rune_twin.pl` writes, and rules written in
   the same words; 143 of the 1,280 rules of the 28 main files use a shape it
   cannot read yet. It writes back reporting rules of the report's own
@@ -738,7 +737,10 @@ rule of each twin's main file back and runs the result (the figures are in
   address of each regulation (checked by hand; DTCC's specifications have
   none), and an industry reading is the rule's `according to` with its text
   as the `because` (the first; others stay comments).
-  Not done: a yes-or-no function used as a value is still `(not not Call and
-  V = "true") or (not Call and V = "false")`; as a cascade it would read
-  better, and it needs the 28 twins checked again.
+- **13 December 2026**: a yes-or-no function or test used as a value, and
+  an `if … else` of constants inside an expression, are cascades too
+  (`yes_no_value/3`; `cs_(if(…))` through `cascade/4`); `simp/2` descends into
+  an `otherwise`. The 28 twins: every figure as before; 1,191,147 → 1,179,550
+  lines, 1,913 `otherwise` lines; the way back 1,141 of 1,280 rules written
+  back (4 more than before), 2,217 of 2,273 reports exactly DRR's own.
 
