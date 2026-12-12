@@ -5,15 +5,15 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-12 11:49:18 UTC
+Generated:  2026-12-12 19:18:39 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 1021
-Total tests:     12356
-Passed:          12356
+Files processed: 1023
+Total tests:     12357
+Passed:          12357
 Failed:          0
 Errors/Timeouts: 0
 -------------
@@ -404,7 +404,7 @@ Detailed File Summary:
   [PASS] examples/migration/l4/implies_example/implies_example.le: 24 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/function_type_example/function_type_example.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/promissory_note/promissory_note.le: 1 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/l4/promissory_note/promissory_note_history.le: 1 Pass, 0 Fail, 0 Error
+  [PASS] examples/migration/l4/promissory_note/promissory_note_history.le: 2 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/module_a3_contracts_examples/module_a3_contracts_examples.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/l4/maybe_example/maybe_example.le: 1 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/l4/charity_obligation/charity_obligation.le: 0 Pass, 0 Fail, 0 Error
@@ -473,10 +473,12 @@ Detailed File Summary:
   [PASS] examples/migration/l4/let_example/let_example.le: 10 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/blawx/beard_tax/beard_tax.le: 13 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/blawx/covid_test/covid_test.le: 3 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/blawx/covid_test/temporal.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/blawx/rps/rps.le: 11 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/blawx/logical_constraints/logical_constraints.le: 1 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/blawx/list_demo/list_demo.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/blawx/net30/net30.le: 1 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/blawx/net30/temporal.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/blawx/wills/wills.le: 10 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/blawx/wills_tutorial/wills_tutorial.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/blawx/bird/bird.le: 17 Pass, 0 Fail, 0 Error
