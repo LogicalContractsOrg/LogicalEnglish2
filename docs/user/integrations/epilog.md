@@ -1,6 +1,6 @@
 # Epilog and Logical English
 
-*Kind: migration guide · Audience: Epilog programmers (Stanford's Logic Programming course, Sierra, the Gamemaster games) · Status: current (checked 2026-12-08)*
+*Kind: migration guide · Audience: Epilog programmers (Stanford's Logic Programming course, Sierra, the Gamemaster games) · Status: current (checked 2026-12-12)*
 
 This guide is for people who write Epilog, the language of Stanford's Epilog
 site and of its *Introduction to Logic Programming*, and who want to see their
@@ -335,6 +335,7 @@ Description Language (see [What is not translated](#what-is-not-translated)).
 | `init(…)` | `initially …`, with the `init` rules evaluated | |
 | `legal(mark(M,N)) :- …` | an intensional fluent `the move mark with … is legal`, and a constraint that refuses a move that is not legal | |
 | `goal(R,N)`, `terminal` | the intensional fluents `the goal of *a role* is *a number*` and `the game is terminal` | |
+| `control(R)`, `step(N)`, `cell(M,N,X)`, the conventional relations of a game | the fluents `*a role* has the move`, `the game is at step *a number*`, `the cell *an index* by *a second index* holds *a mark*`, with the names of the places that the kinds of the arguments give | Each keeps its own name (`; known as cell`), so the timeline shows it; since 12 December 2026. Another relation is worded from its name: `*a thing* is the row of *a second thing*` |
 | `role(R)`, `base(…)`, `action(…)` | no sentence of their own: they give the kinds of the arguments of the fluents and moves | `action(mark(M,N)) :- index(M) & index(N)` makes mark's arguments indexes |
 
 In tic-tac-toe, the move `mark` is defined by three operation rules
@@ -353,19 +354,19 @@ cell(M,N,b)`, a constraint (`tictactoe.le` in the same folder, lines
 
 ```le
 when the move mark with an index and a second index is made
-    and a role is a control
-then the index cell the second index with the role
-    and it is not the case that the index cell the second index with b.
+    and a role has the move
+then the cell the index by the second index holds the role
+    and it is not the case that the cell the index by the second index holds b.
 
 when the move mark with an index and a second index is made
-    and x is a control
-then o is a control
-    and it is not the case that x is a control.
+    and x has the move
+then o has the move
+    and it is not the case that x has the move.
 
 when the move mark with an index and a second index is made
-    and o is a control
-then x is a control
-    and it is not the case that o is a control.
+    and o has the move
+then x has the move
+    and it is not the case that o has the move.
 
 it must not be true that
     the move mark with an index and a second index is made

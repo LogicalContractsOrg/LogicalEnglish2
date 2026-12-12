@@ -911,6 +911,12 @@ gdl_word(LF/N, _, Moves, Words0, T) :-
 gdl_word(F/N, _, Moves, Words0, T) :-
     member(M, Moves), functor(M, F, N), !,
     move_words(F/N, Words0, is_made, T).
+%   The conventional relations of a game, in words (review 1, E2): the
+%   places keep the reader's names (`*an index*`), `; known as` keeps the
+%   relation's own name, so the timeline and the tests are unchanged.
+gdl_word(control/1, T0, _, _, T) :- slots(T0, [S]), !, format(atom(T), '*~w* has the move', [S]).
+gdl_word(step/1, T0, _, _, T) :- slots(T0, [S]), !, format(atom(T), 'the game is at step *~w*', [S]).
+gdl_word(cell/3, T0, _, _, T) :- slots(T0, [A, B, C]), !, format(atom(T), 'the cell *~w* by *~w* holds *~w*', [A, B, C]).
 gdl_word(_, T, _, _, T).
 
 move_words(F/N, Words0, What, T) :-
