@@ -217,7 +217,8 @@ The ESMA count includes the three flipped trades of step 4 (History).
 instructions of the test packs before the `pre-enrich` samples: 2,221 of the
 trade reports and 28 of the margin and valuation reports): every rule of
 each twin's main file written back by `measure_back.pl` and run on DRR's
-engine. 1,137 of 1,280 rules written back (the other 143 stop on a
+engine (again on 12–13 December 2026, after R2: the same 1,137 rules, and
+2,217 of the 2,273 instructions of the packs then). 1,137 of 1,280 rules written back (the other 143 stop on a
 condition `le_to_rune.pl` does not read yet, mostly a value that no earlier
 condition gives); 2,197 of 2,249 reports exactly DRR's own, and 24 of the 28
 twins on every instruction. CSA Trade and CSA PPD differ in 24 reports each
@@ -262,10 +263,9 @@ reports were written by hand, and Rune's engine was not run on it.
   double negation makes a call that holds in several ways give one answer.
   Both alternatives open with a negation, so `lift_clauses/3` makes each a
   "meets condition N" rule, whose places are named by position (*a value*,
-  *a second value*). A simpler form (an `otherwise` cascade) was considered
-  and not made: `le_to_rune.pl` and the fingerprints of the private twins
-  read the present form, and the 28 twins could not be rebuilt and measured
-  again here.
+  *a second value*). A simpler form (an `otherwise` cascade, as R2 writes
+  an `if … else` of constants since 12 December 2026) is not made yet for
+  this one: the 28 twins would have to be checked again.
 - The way back reads the shapes `rune_twin.pl` writes, and rules written in
   the same words; 143 of the 1,280 rules of the 28 main files use a shape it
   cannot read yet. It writes back reporting rules of the report's own
@@ -720,4 +720,25 @@ rule of each twin's main file back and runs the result (the figures are in
   1,672 "documents". The industry readings stay comments; the documents'
   addresses (`is published at`) are still to be written by hand. The 28
   private twins rebuilt, with LE2's wave A and B writer.
+- **12–13 December 2026** (review 4, R2 and the rest of R1). An `if …
+  then … else if …` at the top of a definition whose branches each give a
+  constant is one rule with an `otherwise` cascade (`cascade/4`), only where
+  each branch's value is an assignment no test reads: LE's guard of an
+  alternative is then exactly Rune's test, and a branch that gives no value
+  does not fall through to the next, as in Rune. `le_to_rune.pl` splits a
+  compiled cascade into its alternatives (`cascade_body/2`), reads `the
+  value is equal to "X"` as the branch's constant, and reads in place a
+  group that LE2's writer wrote as a rule of its own (`writer_helper/2`).
+  The 28 twins: 1,217,632 → 1,189,473 lines, 1,087 `otherwise` lines; every
+  figure of DRR's test packs as before (`rune_all.py`); the way back 1,137 of
+  1,280 rules written back, as before, and 2,217 of 2,273 reports exactly
+  DRR's own (the packs grew by 24 instructions; the 4 more that differ are
+  CSA's `leg1.totalNotionalQuantity`); HKMA Trade loads in 38 s of CPU
+  instead of 45–47 s. R1's rest: `rune_documents.pl` gives the public
+  address of each regulation (checked by hand; DTCC's specifications have
+  none), and an industry reading is the rule's `according to` with its text
+  as the `because` (the first; others stay comments).
+  Not done: a yes-or-no function used as a value is still `(not not Call and
+  V = "true") or (not Call and V = "false")`; as a cascade it would read
+  better, and it needs the 28 twins checked again.
 

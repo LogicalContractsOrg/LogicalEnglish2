@@ -386,12 +386,12 @@ The table follows the order of a Rune model.
 | `eligibility rule` | a sentence about the input, `*a trade* is reportable`, and a query that each scenario expects to hold | |
 | `report ... with type`, `[ruleReference]` | one rule per field, `the <body> <corpus> field <field> of an instruction is a value`, with a query per field | The rule follows Rune's `RuleReferenceService`: an outer `[ruleReference for x -> y R]` wins over the attribute's own. A field with `[ruleReference empty]` gets no rule and is not reported |
 | `[docReference]` of a regulator's corpus | the field rule's citation: `rule <label> with provenance <document> at "<place>", confer "<provision>":` | See [Citations](#citations) |
-| `[docReference ISDA ...]` | a comment above the rule, `Industry reading, <source, date>: "<provision>"` | Any `[docReference]` whose body name begins with `ISDA` is taken as the industry's reading; the first other one is the citation. LE keeps one document per rule |
+| `[docReference ISDA ...]` | the rule's `according to` and `because`: `according to "<source, date>", because "<provision>"`; a second reading, a comment above the rule | Any `[docReference]` whose body name begins with `ISDA` is taken as the industry's reading; the first other one is the citation. LE keeps one document per rule |
 | `filter`, `extract`, `then` | conditions on each element, with the implicit `item` bound; the result, `the list of each V such that ...` | |
 | `only-element`, `first`, `last`, `distinct`, `count`, `sum`, `max`, `sort` | the list, then an operation of the library: `the only element of *a list* is *a value*` | |
 | `exists`, `is absent` | a value exists; `it is not the case that` a value exists | |
 | `=`, `<>`, `any =`, `all =` | comparisons, with Rune's reading of an empty side | See [Differences in meaning](#differences-in-meaning) |
-| `if ... then ... else` at the top of a rule | one rule per branch; the second has `it is not the case that` the test | |
+| `if ... then ... else` at the top of a rule | when every branch gives a constant (an enumeration's value, a text, a number, `True`): one rule, an `otherwise` cascade, each alternative its test and `the value is equal to "MTMA"`; otherwise one rule per branch, the second with `it is not the case that` the test | The cascade is written only where LE's guard of an alternative is exactly Rune's test, so a branch that gives no value does not fall through to the next one, as in Rune (since 12 December 2026) |
 | `if` inside an expression, `or` | alternatives; one that starts with a negation, a list or an aggregate becomes a rule `*a value* meets condition N of <definition>` | See [Core Logical English only](#core-logical-english-only) |
 | a list of twenty constants or more, or of `enum` values turned into text | one membership, `the value is in [...]` | DRR's list of 250 floating rate names is one condition |
 | a constructor, `PriceFormat { decimal: ..., ... }` | a value made from the place in the source and the inputs, with a rule for each attribute | |
@@ -426,6 +426,20 @@ after `at`, is the segments of the reference (`dataElement` is written
 editor shows the citation beside the rule and in every explanation that uses
 it, so that a field's value can be followed back to the passage of the
 regulation.
+
+Each twin also says where the regulations its rules cite are published:
+`"CFTC 17 CFR Parts 45 Version 3.0" is published at "https://www.cftc.gov/media/6576/download".`
+The addresses of about a dozen regulations (the CPMI-IOSCO critical data
+elements, the CFTC's technical specification, the EU and UK reporting
+standards, and the Australian, Canadian, Hong Kong, Japanese, Singaporean and
+US rules) were checked by hand on 12 December 2026; DTCC's message
+specifications have no public address and are cited without one.
+
+An industry reading of DRR (`[docReference ISDA ...]`, a working group's
+note) is the rule's `according to`, with the note as its `because`:
+`…, according to "ISDA EMIR/CFTC Digital Regulatory Reporting Peer Review, 2022-05-20", because "…"`.
+When a rule has several readings, the first is in the citation and the others
+are comments above the rule.
 
 ### Core Logical English only
 

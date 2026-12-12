@@ -1935,10 +1935,15 @@ write_rule_label(Opts) :-
     (   option(label(L), Opts)
     ->  kw(rule, R),
         (   option(provenance(P), Opts), P \== []
-        ->  kw(with_provenance, WP),
-            provenance_parts(P, Parts),
+        ->  provenance_parts(P, Parts),
             rule_provenance_text(Parts, PT),
-            format("~w ~w ~w ~w:~n", [R, L, WP, PT])
+            (   ( memberchk(as_stated_in(_), Parts) ; memberchk(document(_), Parts) )
+            ->  kw(with_provenance, WP),
+                format("~w ~w ~w ~w:~n", [R, L, WP, PT])
+            ;   %  no document, only trailers (`according to`, `because`):
+                %  after the label and a comma (language.md §15.5)
+                format("~w ~w, ~w:~n", [R, L, PT])
+            )
         ;   format("~w ~w:~n", [R, L])
         )
     ;   option(provenance(P), Opts), P \== []
@@ -3527,8 +3532,14 @@ rule_provenance_text(Parts, T) :-
     ),
     (   memberchk(confer(Q), Parts)
     ->  render_string(Q, QT), kw(confer, K),
-        format(atom(T1), '~w,~n        ~w ~w', [T0, K, QT])
-    ;   T1 = T0
+        format(atom(T1a), '~w,~n        ~w ~w', [T0, K, QT])
+    ;   T1a = T0
+    ),
+    %  whose reading it is (Rune's industry readings: review 4, R1)
+    (   memberchk(according_to(S), Parts)
+    ->  render_constant(S, ST), kw(according_to, AK),
+        format(atom(T1), '~w,~n        ~w ~w', [T1a, AK, ST])
+    ;   T1 = T1a
     ),
     %  the reason (a source's paraphrase: review 1, L2)
     (   memberchk(because(R), Parts)

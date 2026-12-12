@@ -13,6 +13,7 @@
 :- use_module(parser/rune_reader).
 :- use_module(rune_data).
 :- use_module(rune_closure).
+:- use_module(rune_documents, []).
 :- use_module(rune_twin).
 :- use_module(rune_paths).
 :- use_module(ledger_json).
@@ -101,7 +102,10 @@ write_layer(R, Base, Dir, C, G, Layers, Order, L, N0, N) :-
     layer_file(Base, L, KB),
     ( nextto(L, Below, Order) -> layer_file(Base, Below, Inc) ; Inc = rune ),
     layer_comment(L, R, Base, C, G, Comment),
-    IR = program([kb(KB), includes([Inc]), comment(Comment)], Items),
+    %  where the regulations the rules cite are published (rune_documents.pl)
+    rune_documents:document_items(Items, DocItems),
+    append(DocItems, Items, Items1),
+    IR = program([kb(KB), includes([Inc]), comment(Comment)], Items1),
     le_write(IR, Text, Issues),
     directory_file_path(Dir, KB, F0), file_name_extension(F0, le, File),
     setup_call_cleanup(open(File, write, S), write(S, Text), close(S)),

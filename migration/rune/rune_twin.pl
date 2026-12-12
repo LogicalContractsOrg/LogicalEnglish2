@@ -1602,15 +1602,27 @@ citation(_, []).
 
 %   The first passage of a regulation (not ISDA's) is the provenance: the
 %   document with its place in it, and the passage quoted. The industry's
-%   readings (ISDA's working groups) are comments above the rule, each
-%   with its date and text: LE keeps one document per rule, and the two
-%   kinds of citation stay apart.
+%   readings (ISDA's working groups): the first is the rule's `according
+%   to` and `because`, the others comments above the rule, each with its
+%   date and text: LE keeps one document per rule.
 doc_provenance(Ds, P) :-
     exclude(isda_doc, Ds, Reg),
-    (   Reg = [D|_] -> doc_trailers(D, P) ; P = [] ).
+    (   Reg = [D|_] -> doc_trailers(D, P0) ; P0 = [] ),
+    %  the first reading of the industry is the rule's `according to`, with
+    %  its text as the `because` (review 4, R1: Rune's own header says a
+    %  reading is an according-to); the others stay comments above the rule
+    (   include(isda_doc, Ds, [I|_])
+    ->  isda_reading(I, S),
+        (   get_dict(provision, I, Pr), Pr \== '' -> clean_quote(Pr, Q), RP = [according_to(S), because(Q)]
+        ;   RP = [according_to(S)]
+        ),
+        append(P0, RP, P)
+    ;   P = P0
+    ).
 
 readings(Ds, Comments) :-
-    include(isda_doc, Ds, Isda),
+    include(isda_doc, Ds, Isda0),
+    ( Isda0 = [_|Isda] -> true ; Isda = [] ),
     findall(comment(C), ( member(D, Isda), isda_reading(D, S),
                           ( get_dict(provision, D, Pr), Pr \== '' -> clean_quote(Pr, Q),
                             format(atom(C), 'Industry reading, ~w: "~w"', [S, Q])
