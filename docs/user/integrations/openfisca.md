@@ -38,7 +38,7 @@ Français Logique](openfisca-france.md).
 | Back to OpenFisca | **File ▸ Export to Another System… ▸ OpenFisca**: one Python module for OpenFisca-Core, with the scenarios as YAML tests |
 | Needs | Python 3 with PyYAML on the server. Neither OpenFisca nor the package is installed to open a file, and no Python of the upload is run |
 | Checked against | the package's own engine on its own tests: OpenFisca-Core and PolicyEngine Core, October 2026 |
-| Result | 719 of the 774 expected answers checked agree, in six programs from the country template, PolicyEngine US and PolicyEngine UK; 2,639 of 2,655 in six programs of OpenFisca-France. Many test cases are not checked: see [How the translation was checked](#how-the-translation-was-checked) |
+| Result | 746 of the 804 expected answers checked agree, in six programs from the country template, PolicyEngine US and PolicyEngine UK; 2,732 of 2,744 in six programs of OpenFisca-France. Many test cases are not checked: see [How the translation was checked](#how-the-translation-was-checked) |
 | Twins | two small examples of our own, in `examples/migration/openfisca/` |
 | Licence of the twins | the small examples: Apache-2.0. The twins of real packages are not published (see [The published twins](#the-published-twins)) |
 
@@ -468,11 +468,11 @@ of the package can be lost at three points, and the table counts each:
 |---|---|---|---|---|---|
 | country template | 35 | 32 | 32 | 32 of 32 | 0 |
 | Child Benefit (`policyengine-uk`) | 4 | 4 | 4 | 4 of 4 | 0 |
-| Universal Credit (`policyengine-uk`) | 196 | 179 | 167 | 219 of 222 | 48 |
-| SNAP (`policyengine-us`) | 1,103 | 962 | 390 | 362 of 409 | 56 |
+| Universal Credit (`policyengine-uk`) | 196 | 179 | 167 | 220 of 222 | 48 |
+| SNAP (`policyengine-us`) | 1,103 | 962 | 419 | 388 of 439 | 69 |
 | Child Tax Credit (`policyengine-us`) | 48 | 47 | 47 | 56 of 57 | 0 |
 | Earned Income Tax Credit (`policyengine-us`) | 46 | 42 | 42 | 46 of 50 | 0 |
-| six programs of OpenFisca-France | see the [French guide](openfisca-france.md#ce-qui-a-été-vérifié) | | | 2,639 of 2,655 | 58 |
+| six programs of OpenFisca-France | see the [French guide](openfisca-france.md#ce-qui-a-été-vérifié) | | | 2,732 of 2,744 | 70 |
 
 (A test that asks about several periods counts once per period.)
 
@@ -491,12 +491,24 @@ of the package can be lost at three points, and the table counts each:
    residue block are kept as comments and counted neither as agreements nor
    as differences.
 
-The 55 English-language answers that differ are listed in each twin's
-ledger. The way back was checked by exporting the twins and running their
-scenarios on OpenFisca-Core 45.0.5 (8 October 2026): all 191 test cases of
-five twins passed (the country template 26, the EITC 28, the CTC 32, Child
-Benefit 2, Universal Credit 103). SNAP was refused, because one of its rules
-about a SNAP unit reads a value of a person outside an aggregate.
+The 58 English-language answers that differ are listed in each twin's
+ledger (figures of 12 December 2026). The way back was checked by exporting
+the six twins and running their scenarios on OpenFisca-Core 45.0.5
+(12 December 2026): 680 of the 711 test cases pass.
+
+| Twin | Test cases that pass after the way back |
+|---|---|
+| country template | 32 of 32 |
+| Child Benefit | 4 of 4 |
+| Child Tax Credit | 46 of 47 |
+| Earned Income Tax Credit | 39 of 42 |
+| Universal Credit | 164 of 167 |
+| SNAP | 395 of 419 |
+
+Universal Credit's 3 failing cases are
+households of several benefit units, which the export writes as one group
+of each kind. Most of SNAP's 24 are cases whose answers differ in the twin
+itself.
 
 The translator's README describes the scripts, the environments and the
 record of the work: [`migration/openfisca/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/openfisca/README.md).

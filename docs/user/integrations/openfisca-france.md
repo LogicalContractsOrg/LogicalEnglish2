@@ -625,15 +625,15 @@ est énoncée dans le scénario.
 
 L'unité est la *réponse attendue* : une valeur de sortie d'un cas de test.
 Un cas de test du paquet peut être perdu à trois endroits, que le tableau
-compte (registres du 13 octobre 2026, du 12 pour le RSA) :
+compte (registres du 12 décembre 2026) :
 
 | Jumeau | Ce qu'il couvre | Cas dans les tests | Reproduits par le moteur | Scénarios du jumeau | Réponses attendues en accord | En suspens |
 |---|---|---|---|---|---|---|
-| `impot_revenu` | l'impôt sur le revenu : parts, revenus, revenu fiscal de référence, impôt, réductions et crédits | 434 | 432 | 432 | 2 286 sur 2 302 | 0 |
+| `impot_revenu` | l'impôt sur le revenu : parts, revenus, revenu fiscal de référence, impôt, réductions et crédits | 434 | 432 | 432 | 2 290 sur 2 302 | 0 |
 | `aides_logement` | les aides au logement (APL, ALF, ALS) | 53 | 50 | 41 | 50 sur 50 | 0 |
 | `aides_logement_croise` | les mêmes règles, sur 36 situations écrites pour la comparaison avec Catala, avec les valeurs du moteur pour réponses attendues | 36 | 36 | 36 | 216 sur 216 | 0 |
 | `prestations_familiales` | les allocations familiales, le complément familial, la PAJE, l'ASF | 113 | 71 | 54 | 55 sur 55 | 0 |
-| `rsa` | le revenu de solidarité active (RSA) et la prime d'activité | 207 | 157 | 28 | 28 sur 28 | 12 |
+| `rsa` | le revenu de solidarité active (RSA) et la prime d'activité | 207 | 157 | 102 | 117 sur 117 | 24 |
 | `cotisations_sociales` | les cotisations salariales et patronales, le salaire net | 9 | 1 | 1 | 4 sur 4 | 46 |
 
 1. *Non reproduits par le moteur.* Presque tous attendent une valeur à une
@@ -658,25 +658,19 @@ l'administration fiscale) et de `tests/impot_revenu`. Par valeur demandée :
 | le revenu brut global (`rbg`) | 321 | 0 |
 | le revenu net imposable (`rni`) | 251 | 0 |
 | l'impôt avant crédits (`iai`) | 293 | 3 |
-| l'impôt restant à payer (`impot_revenu_restant_a_payer`) | 341 | 9 |
+| l'impôt restant à payer (`impot_revenu_restant_a_payer`) | 344 | 6 |
 | les réductions d'impôt (`reductions`) | 141 | 2 |
-| 28 autres valeurs (crédits et réductions un à un, décote, contribution exceptionnelle sur les hauts revenus…) | 224 | 2 |
-| **total** | **2 286** | **16** |
+| 28 autres valeurs (crédits et réductions un à un, décote, contribution exceptionnelle sur les hauts revenus…) | 225 | 1 |
+| **total** | **2 290** | **12** |
 
-Sur les 16 désaccords, 10 sont l'écart d'un euro décrit sous [Différences de
-sens](#différences-de-sens), que les tests du paquet tolèrent. Les 6 autres
-sont des cas où le jumeau ne donne pas de réponse : l'impôt restant à payer
-dans cinq cas et un crédit d'impôt dans un.
+Sur les 12 désaccords, 10 sont l'écart d'un euro décrit sous [Différences de
+sens](#différences-de-sens), que les tests du paquet tolèrent. Dans les 2
+autres, le jumeau ne donne pas l'impôt restant à payer (deux cas de
+cotisations syndicales avant 2012).
 
-Pour le RSA, la perte est surtout au deuxième endroit : 129 des 157 cas
-reproduits sont retirés du jumeau. La variable `rsa_socle` a deux formules,
-celle d'avant juin 2009 et `formula_2009_06_01`. La première lit le
-paramètre `rmi.rmi_m.rmi`, que le paquet n'a plus (il s'appelle aujourd'hui
-`montant_de_base_du_rmi`) ; le moteur ne l'exécute jamais, car les tests du
-paquet sont tous postérieurs à juin 2009. Le traducteur, lui, laisse en
-résidu toute variable dont une formule datée est en résidu : `rsa_socle`
-entière est donc en résidu, et avec elle les réponses de presque tous les
-cas. La limite est celle du traducteur, non du paquet. Pour les cotisations
+Pour le RSA, 55 des 157 cas reproduits sont retirés du jumeau, et 24
+réponses attendues restent en suspens : elles dépendent des 8 blocs de
+résidu du jumeau. Pour les cotisations
 sociales, 4 réponses attendues sont vérifiées sur 50 : les 46 autres
 attendent la traduction d'`apply_bareme`.
 
