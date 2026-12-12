@@ -1945,7 +1945,17 @@ failed in the first round's runs before and after, passed this time).
   than 8 hours; built before the RSA fix), `aides_logement` 50 of 50,
   `ctc` 56 of 57, `snap` 388 of 439 (382 before: its dated tables answer
   six net-income cases), `universal_credit` 220 of 222, and the other
-  twins with the current writer (results unchanged). Test cases that
+  twins with the current writer (results unchanged).
+- **Several groups of one kind in a case** (`rulespec_export.pl`
+  `case_groups/4`, `of_export.pl`): a household of three benefit units is
+  written as three benefit units of OpenFisca, each with its members and
+  its own values (it was one unit of all the persons). A variable whose
+  only formula is a constant (`uc_reported_capital`, −1, the package's
+  default where a case states none) has that constant as its
+  `default_value`: OpenFisca gives a group that states no value the
+  default, not the formula, when another group of the case states one.
+  Universal Credit's way back: 164 → 166 of 167; the last fails in the
+  twin too. Test cases that
   pass on openfisca-core after the way back (`runs/roundtrip.txt`):
   country template 32 of 32, EITC 39 of 42, CTC 46 of 47, SNAP 395 of
-  419, Universal Credit 164 of 167, Child Benefit 4 of 4.
+  419, Universal Credit 166 of 167, Child Benefit 4 of 4.

@@ -494,7 +494,7 @@ of the package can be lost at three points, and the table counts each:
 The 58 English-language answers that differ are listed in each twin's
 ledger (figures of 12 December 2026). The way back was checked by exporting
 the six twins and running their scenarios on OpenFisca-Core 45.0.5
-(12 December 2026): 680 of the 711 test cases pass.
+(12 December 2026): 682 of the 711 test cases pass.
 
 | Twin | Test cases that pass after the way back |
 |---|---|
@@ -502,13 +502,11 @@ the six twins and running their scenarios on OpenFisca-Core 45.0.5
 | Child Benefit | 4 of 4 |
 | Child Tax Credit | 46 of 47 |
 | Earned Income Tax Credit | 39 of 42 |
-| Universal Credit | 164 of 167 |
+| Universal Credit | 166 of 167 |
 | SNAP | 395 of 419 |
 
-Universal Credit's 3 failing cases are
-households of several benefit units, which the export writes as one group
-of each kind. Most of SNAP's 24 are cases whose answers differ in the twin
-itself.
+Universal Credit's failing case, and most of SNAP's 24, are cases whose
+answers differ in the twin itself.
 
 The translator's README describes the scripts, the environments and the
 record of the work: [`migration/openfisca/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/openfisca/README.md).

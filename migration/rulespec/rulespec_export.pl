@@ -63,7 +63,7 @@
 :- use_module('../le2_paths', []).
 :- use_module(le2(le_writer), []).
 
-:- dynamic t_/4, name_/2, problem_/2, src_/5, also_/2, prog_/2.
+:- dynamic t_/4, name_/2, problem_/2, src_/5, also_/2, prog_/2, case_group_/4.
 
 %!  applies_rulespec(+KB) is semidet.
 %   A timeless program with at least one rule.
@@ -145,7 +145,7 @@ analyse(KB, MId, Rules, Cases) :-
 %   problem is, and the lines each element of the output came from.
 %   Without it nothing is placed more precisely than its template.
 analyse(KB, MId, Rules, Cases, Options) :-
-    retractall(t_(_, _, _, _)), retractall(name_(_, _)), retractall(problem_(_, _)),
+    retractall(t_(_, _, _, _)), retractall(name_(_, _)), retractall(problem_(_, _)), retractall(case_group_(_, _, _, _)),
     retractall(src_(_, _, _, _, _)), retractall(also_(_, _)), retractall(prog_(_, _)),
     (   memberchk(text(Doc), Options), ( string(Doc) ; atom(Doc) )
     ->  le_writer:kb_to_ir(KB, [text(Doc)], program(Header, Items00))
@@ -1428,6 +1428,7 @@ case_out(MId, Ts, Qs, case(N, Lines), case(N, Period, Inputs, Outputs)) :-
     relation_inputs(MId, Subject, Fs, RIn),
     false_inputs(MId, In0, Fs, Subject, FIn),
     append([In0, RIn, FIn], Inputs),
+    case_groups(N, MId, Subject, Fs),
     findall(K-V, ( member(L, Lines), L = expects(Q, As, _), memberchk(Q-G, Qs), expect_out(MId, G, As, K, V) ), Outputs),
     _ = Ts.
 
@@ -1502,6 +1503,38 @@ relation_inputs(MId, Subject, Fs, RIn) :-
               format(atom(Key), '~w#relation.~w', [MId, Rel]),
               findall(Item, ( member(Y-ME, Ys), member_inputs(MId, Y, ME, Fs, Item) ), Items) ),
             RIn).
+
+%   case_group_(Case, Entity, Members, Inputs): in the OpenFisca export, a
+%   kind of group that a case has several of (a household of three benefit
+%   units), each with its members (their places among the subject's
+%   members, from 1) and its own inputs. of_export.pl writes one group of
+%   OpenFisca for each; without them, every person was in one benefit unit
+%   (3 Universal Credit cases). Only when each of the subject's members is
+%   in one group of the kind.
+case_groups(N, MId, Subject, Fs) :-
+    (   nb_current(rs_export_stated, input), Subject \== none,
+        once(( t_(RF0, 2, relation(_, _), _),
+               findall(Y, ( member(F, Fs), functor(F, RF0, 2), F =.. [_, A, B],
+                            ( B == Subject -> Y = A ; A == Subject -> Y = B ) ), Ys), Ys \== [] ))
+    ->  forall(( setof(T, G^( member(is_a(G, T), Fs), G \== Subject ), Ts), member(T, Ts),
+                 findall(G, ( member(is_a(G, T), Fs), G \== Subject ), Gs), Gs = [_, _|_],
+                 groups_members(Gs, Ys, Fs, GMs) ),
+               ( split_string(T, "_", "", Ws), atomic_list_concat(Ws, ' ', Noun), noun_entity(Noun, E),
+                 forall(member(G-Ms, GMs),
+                        ( findall(K-V, ( member(F, Fs), ( fact_input(MId, G, F, K, V) ; given_input(MId, G, F, K, V) ) ), GIn),
+                          assertz(case_group_(N, E, Ms, GIn)) )) ))
+    ;   true
+    ).
+
+%   Each group's members, as places among Ys; each Y in exactly one group.
+groups_members(Gs, Ys, Fs, GMs) :-
+    findall(G-Ms, ( member(G, Gs),
+                    findall(I, ( nth1(I, Ys, Y), member(F, Fs), functor(F, RF, 2), t_(RF, 2, relation(_, _), _),
+                                 F =.. [_, Y1, G1], Y1 == Y, G1 == G ), Ms0),
+                    sort(Ms0, Ms) ), GMs),
+    append_ms(GMs, All), msort(All, Sorted), length(Ys, NY), numlist(1, NY, Sorted).
+
+append_ms(GMs, All) :- findall(I, ( member(_-Ms, GMs), member(I, Ms) ), All).
 
 %   The entity of a case's subject: the other side of a relation it is in
 %   (unbound when it is in none).

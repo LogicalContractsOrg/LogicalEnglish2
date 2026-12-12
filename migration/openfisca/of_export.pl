@@ -213,7 +213,14 @@ derived_text_(N, Attrs, Vs) :-
         %  default, which a case may set (the twin's `… given …, otherwise
         %  0`), not a formula that a case overrides
         format("    default_value = ~w~n", [C])
-    ;   (   T == str -> format("    default_value = ''~n") ; true ),
+    ;   (   T == str -> format("    default_value = ''~n")
+        ;   %  one constant from a date on (`uc_reported_capital`, -1, the
+            %  package's default where a case states none): its default too,
+            %  for the groups of a case that give no value while another
+            %  group does (OpenFisca gives those the default, not the formula)
+            Vs = [version(_, none, num(C))], T \== bool -> format("    default_value = ~w~n", [C])
+        ;   true
+        ),
         export_formulas(N, E, T, Fs, Vs)
     ).
 
@@ -362,15 +369,27 @@ case_text(case(N, Period0, In, Out), Groups) :-
         %  unit's values: OpenFisca refuses a variable in the wrong entity)
         sort([QE|Groups], Gs),
         forall(member(G, Gs),
-               ( ekey(G, GK),
+               (   G \== QE, findall(Ms-GIn, rulespec_export:case_group_(N, G, Ms, GIn), Insts), Insts \== []
+               ->  %  a kind of group the case has several of: one group each
+                   ekey(G, GK), format("    ~ws:~n", [GK]),
+                   forall(nth1(J, Insts, Ms-GIn0),
+                          ( format("      g~w:~n        members: [", [J]),
+                            atomic_list_concat_ps(Ms, PS), format("~w]~n", [PS]),
+                            findall(K-V, ( member(K0-V, GIn0), local_key(K0, K) ), GIn),
+                            forall(member(K-V, GIn), format("        ~w: ~w~n", [K, V])) ))
+               ;   ekey(G, GK),
                  findall(K-V, ( member(K-V, Own), input_group(K, QE, Gs, G) ), GOwn),
                  format("    ~ws:~n      g1:~n        members: [", [GK]),
                  forall(between(1, NM, I), ( I > 1 -> format(", p~w", [I]) ; format("p~w", [I]) )),
                  format("]~n"),
-                 forall(member(K-V, GOwn), format("        ~w: ~w~n", [K, V])) ))
+                 forall(member(K-V, GOwn), format("        ~w: ~w~n", [K, V]))
+               ))
     ),
     format("  output:~n"),
     forall(( member(K0-V0, Out), local_key(K0, K), \+ parameter_name(K) ), ( out_value(V0, V), format("    ~w: ~w~n", [K, V]) )).
+
+atomic_list_concat_ps(Ms, S) :-
+    findall(P, ( member(I, Ms), format(atom(P), 'p~w', [I]) ), Ps), atomic_list_concat(Ps, ', ', S).
 
 %   The group a case's input of a group belongs to: its variable's entity
 %   when the program names it, otherwise the group the case asks about.

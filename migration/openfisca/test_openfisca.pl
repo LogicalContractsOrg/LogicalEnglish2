@@ -166,6 +166,54 @@ query q is:
     openfisca_module(KB, _, Tests),
     assertion(sub_string(Tests, _, _, _, "    households:\n      g1:\n        members: [p1]\n        region: north")).
 
+%   A household of two benefit units is two groups, each with its own
+%   members and values (Universal Credit's cases of several benefit units).
+test(several_groups_of_one_kind) :-
+    T = "the target language is: prolog.
+
+the templates are:
+    *a person* is a member of *a benunit*.
+    *a person* is a member of *a household*.
+    the capital of *a benunit* is *an amount*.
+    *a person* is counted.
+    the counted members of *a household* is *a number*.
+
+the knowledge base care includes:
+
+a person is counted if
+    the person is a member of a benunit
+    and the capital of the benunit > 100.
+
+the counted members of a household is N if
+    the household is a household
+    and a number N is the count of each P such that
+        a person P is a member of the household
+        and P is counted.
+
+scenario one is:
+    household_1 is a household.
+    benunit_1 is a benunit.
+    benunit_2 is a benunit.
+    the capital of benunit_1 is 500.
+    the capital of benunit_2 is 50.
+    person_1 is a person.
+    person_2 is a person.
+    person_3 is a person.
+    person_1 is a member of benunit_1.
+    person_2 is a member of benunit_2.
+    person_3 is a member of benunit_1.
+    person_1 is a member of household_1.
+    person_2 is a member of household_1.
+    person_3 is a member of household_1.
+    q expects answers [\"the counted members of household_1 is 2\"].
+
+query q is:
+    the counted members of which household is which number.
+",
+    le_kbs:load_text(T, KB),
+    openfisca_module(KB, _, Tests),
+    assertion(sub_string(Tests, _, _, _, "    benunits:\n      g1:\n        members: [p1, p3]\n        capital: 500\n      g2:\n        members: [p2]\n        capital: 50")).
+
 %   A value a case may give, after the date guards of a rule in force for a
 %   period, is still the rule's given value (a PolicyEngine-US twin's
 %   snap_max_allotment was refused for it); a value another variable gives
