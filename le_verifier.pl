@@ -1490,10 +1490,14 @@ reads_sentences(KB) :-
     find_in_body(Body, le_holds(_)), !.
 
 %!  template_source(+KB, +Dict, -Start, -End) is det.
+%   The template's clause first, then its source record, which is indexed
+%   on the clause reference: the other way round (every template record
+%   tried against the template) was quadratic, a third of the load of a
+%   program that declares 2,000 functions (13 December 2026).
 template_source(KB, Dict, Start, End) :-
     (   current_predicate(KB:le_source_info/4),
-        KB:le_source_info(Ref, Start0, End0, template),
-        catch(clause(KB:le_dict(Dict), true, Ref), _, fail)
+        catch(clause(KB:le_dict(Dict), true, Ref), _, fail),
+        KB:le_source_info(Ref, Start0, End0, template)
     ->  Start = Start0, End = End0
     ;   Start = 0, End = 0
     ).

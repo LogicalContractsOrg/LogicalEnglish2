@@ -1978,4 +1978,11 @@ failed in the first round's runs before and after, passed this time).
   benefits 55 of 55, RSA 117 of 117, the country template 32 of 32. The way
   back unchanged: 682 of 711. In the housing allowance, 361 citations of a
   dotted path became 0, and 88 documents have their address (none before).
+- **13 December 2026**: `impot_revenu` rebuilt with a fresh extraction (the
+  RSA fix and O2): 2,290 of 2,302 as before; 483 citations of a parameter's
+  dotted path became 0, and 202 documents have their Legifrance or BOFiP
+  address. The build took 71 minutes, where it took 8 h 27 min on 11
+  December: LE2's index of function phrases is now keyed on the rarest word
+  of a phrase, numbers included (`le_grammar:function_candidates/3`), and the
+  verifier finds a template's source by its clause (`template_source/4`).
 

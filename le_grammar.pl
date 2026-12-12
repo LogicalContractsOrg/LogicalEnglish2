@@ -2787,22 +2787,40 @@ check_function_application(Parts, Templates, Value, VMIn, VMOut, AllowVars, Dept
 %   Indexed once per template list: an income-tax twin declares 4,600
 %   functions, and each operand of its long sums was matched against all of
 %   them (most of the 520 s its program took to parse).
+%   Keyed by the rarest word of the phrase (all of them must be in the
+%   value for the phrase to match, so any one is a sound key): keyed by its
+%   first word, 2,000 functions `the amount N of *a person* is *a number*`
+%   were each matched against every operand that begins with `amount`, the
+%   most of the time a long sum took to read (13 December 2026).
 function_candidates(Templates, Parts, Cands) :-
     (   catch(b_getval(le_function_index, fidx(Cached, Assoc0, Any0)), _, fail),
         Cached == Templates
     ->  Assoc = Assoc0, Any = Any0
-    ;   findall(L-(I-D), ( nth1(I, Templates, D), function_dict(D),
-                           copy_term(D, dict(_, _, WV, _, _, _, _, _, _, _)),
-                           function_prefix(WV, Prefix, _),
-                           lead_of_prefix(Prefix, L) ), LIDs),
+    ;   findall(I-D-Ws, ( nth1(I, Templates, D), function_dict(D),
+                          copy_term(D, dict(_, _, WV, _, _, _, _, _, _, _)),
+                          function_prefix(WV, Prefix, _),
+                          prefix_words(Prefix, Ws) ), IDWs),
+        findall(W, ( member(_-_-Ws, IDWs), sort(Ws, Us), member(W, Us) ), AllWs),
+        msort(AllWs, SortedWs), clumped(SortedWs, Counts), list_to_assoc(Counts, CountA),
+        findall(K-(I-D), ( member(I-D-Ws, IDWs),
+                           (   findall(C-W, ( member(W, Ws), get_assoc(W, CountA, C) ), CWs),
+                               keysort(CWs, [_-K0|_]) -> K = K0 ; K = any ) ), LIDs),
         findall(ID, member(any-ID, LIDs), Any),
         exclude([K-_]>>(K == any), LIDs, Keyed),
         keysort(Keyed, Sorted), group_pairs_by_key(Sorted, Groups),
         list_to_assoc(Groups, Assoc),
         b_setval(le_function_index, fidx(Templates, Assoc, Any))
     ),
-    (   parts_lead_word(Parts, W), get_assoc(W, Assoc, ByWord) -> true ; ByWord = [] ),
-    ord_union(ByWord, Any, Cands).
+    findall(W, ( member(P, Parts), extract_simple_word(P, W), atomic(W) ), PWs0),
+    sort(PWs0, PWs),
+    foldl(word_hits(Assoc), PWs, Any, Cands).
+
+word_hits(Assoc, W, Acc, Out) :-
+    ( get_assoc(W, Assoc, L) -> ord_union(Acc, L, Out) ; Out = Acc ).
+
+%   The fixed words of a phrase, without the ignorable ones (articles).
+prefix_words(Prefix, Ws) :-
+    findall(W, ( member(W, Prefix), atomic(W), \+ ( atom(W), is_ignorable(W) ) ), Ws).
 
 %   The first words of the declared functions' phrases (articles aside),
 %   once per template list; `any` when a phrase begins with a place.
@@ -3273,15 +3291,35 @@ indexed_candidates(Index, _, Dicts) :-      % a word that is not a word: all of 
 index_hits(Index, W, Acc, Out) :-
     (   atomic(W), get_assoc(W, Index, L) -> append(L, Acc, Out) ; Out = Acc ).
 
+%   Each template is keyed by the rarest of its words among the templates
+%   (any of them is a word contains_subsequence/2 needs): keyed by its first
+%   word, 2,000 functions `the amount N of *a person* is ...` were all tried
+%   for every operand that says `amount` (13 December 2026).
 template_index(Rest, Index) :-
+    findall(W, ( member(D, Rest), key_words(D, KWs), sort(KWs, Us), member(W, Us) ), AllWs),
+    msort(AllWs, Sorted0), clumped_pairs(Sorted0, Counts),
+    list_to_assoc(Counts, CountA),
     findall(K-(I-D),
-            ( nth1(I, Rest, D),
-              D = dict(_, _, _, _, _, NIW, _, _, _, _),
-              ( NIW = [W|_], atomic(W) -> K = W ; K = '$any' ) ),
+            ( nth1(I, Rest, D), key_words(D, KWs),
+              ( rarest_word(KWs, CountA, W) -> K = W ; K = '$any' ) ),
             Ps0),
     keysort(Ps0, Ps),
     group_pairs_by_key(Ps, Groups),
     list_to_assoc(Groups, Index).
+
+clumped_pairs(Sorted, Pairs) :- clumped(Sorted, Pairs).
+
+%   The words a sentence must have for the template to match it: its
+%   non-ignorable words and the numbers its words hold (`the amount 17 of`).
+key_words(dict(_, _, WV, _, _, NIW, _, _, _, _), KWs) :-
+    is_list(NIW),
+    findall(N, ( is_list(WV), member(N, WV), number(N) ), Ns),
+    append(NIW, Ns, KWs).
+
+rarest_word(NIW, CountA, W) :-
+    findall(C-W0, ( member(W0, NIW), atomic(W0), get_assoc(W0, CountA, C) ), CWs),
+    CWs \== [],
+    keysort(CWs, [_-W|_]).
 
 %!  outer_first(+Metas, +Words, -Ordered) is det.
 %
