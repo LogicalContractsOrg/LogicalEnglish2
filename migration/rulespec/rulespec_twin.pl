@@ -1512,14 +1512,27 @@ grounded(E, X, B, and(is_a(X, T), B)) :- entity_type(E, T).
 
 %   An aggregate comes before any condition that names the subject: Logical
 %   English would range it over every subject (the verifier warns), so the
-%   subject is named first.
+%   subject is named first. A value of the subject read only for the final
+%   calculation does not name it: the writer folds that value into the
+%   calculation, after the aggregate, and the aggregate would range over
+%   every group of the members (RSA's `rsa_base_ressources`, read for any
+%   family, was three times the value).
 aggregate_first(B, X) :- conjuncts(B, Cs), first_relevant(Cs, X, agg).
 
 first_relevant([C|Cs], X, R) :-
     (   sub_term(A, C), compound(A), A = agg(_, _, _, _) -> R = agg      % (also inside a comparison)
-    ;   positive_mention(C, X) -> R = mention
+    ;   positive_mention(C, X), \+ folded_value(C, X, Cs) -> R = mention
     ;   first_relevant(Cs, X, R)
     ).
+
+%   `rs_f(X, V)` whose V is used later only in calculations and comparisons
+folded_value(C, X, Later) :-
+    compound(C), C =.. [F|Args], sub_atom(F, 0, _, _, rs_),
+    last(Args, V), var(V), V \== X,
+    forall(( member(L, Later), sub_term(W, L), W == V ), arithmetic_goal(L)),
+    once(( member(L, Later), sub_term(W, L), W == V )).
+
+arithmetic_goal(G) :- compound(G), functor(G, F, 2), memberchk(F, [is, =, <, >, =<, >=, =:=, =\=]).
 
 positive_mention(and(A, B), X) :- !, ( positive_mention(A, X) ; positive_mention(B, X) ).
 positive_mention(or(A, B), X) :- !, positive_mention(A, X), positive_mention(B, X).

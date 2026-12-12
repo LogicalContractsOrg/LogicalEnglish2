@@ -177,6 +177,16 @@ test(a_condition_as_a_number) :-
     assertion(sub_string(Text, _, _, _, "the share of a person is")),
     delete_directory_and_contents(D).
 
+%   A sum over the subject's members names the subject first, even when a
+%   value of the subject comes before it in the IR: the writer folds that
+%   value into the calculation after the sum, and the sum would range over
+%   every group of the members (RSA's resources, three times the value).
+test(a_member_sum_names_its_subject_first) :-
+    Sum = agg(sum, N, and(rs_member_of(I, S), rs_share(I, N)), K),
+    assertion(rulespec_twin:aggregate_first(and(rs_benefits(S, V), and(Sum, M is V + K)), S)),
+    %  a condition that names the subject before the sum is enough
+    assertion(\+ rulespec_twin:aggregate_first(and(rs_eligible(S), and(Sum, M is K)), S)).
+
 %   A parameter by a key with dated versions is a table with an "in force"
 %   column, and one rule that looks the table up on the calculation date
 %   (MigrationsRenewalPlan, R1); the export reads it back as the versions.
