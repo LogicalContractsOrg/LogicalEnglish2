@@ -821,6 +821,7 @@ split(paren(T), Env, V, B) :- !, split(T, Env, V, B).
 split(if(C, T), Env, V, B) :- !,
     guard(C, Env, GC),
     split(T, Env, V, B0), prefix(GC, B0, B).
+split(if(C, T, E), Env, V, B) :- cascade(if(C, T, E), Env, V, G), !, B = goal(G).
 split(if(C, T, E), Env, V, B) :- !,
     guard(C, Env, GC),
     (   split(T, Env, V, B0), prefix(GC, B0, B)
@@ -845,6 +846,41 @@ split(extract(A, F), Env, V, B) :- single_receiver(A, Env), !,
     ;   B = problem(internal)
     ).
 split(T, Env, V, B) :- attempt(cs(T, Env, V), B).
+
+%   cascade(+T, +Env, ?V, -G): an `if ... then ... else if ...` whose
+%   branches each give a constant, as one `otherwise` cascade (review 4, R2). Only
+%   when every branch's value is an assignment that no test reads: LE's
+%   guard of an alternative is its conditions without such assignments
+%   (le_grammar:otherwise_guard/2), so it is then exactly Rune's test, and a
+%   branch that gives no value does not fall through to the next one.
+cascade(T, Env, V, otherwise(Alts)) :-
+    cascade_alts(T, Env, V, Alts), Alts = [_, _|_].
+
+cascade_alts(if(C, T, E), Env, V, [GA|Alts]) :-
+    cascade_branch(C, T, Env, V, _, GA),
+    (   E = if(_, _, _) -> cascade_alts(E, Env, V, Alts)
+    ;   E = if(C2, T2) -> cascade_branch(C2, T2, Env, V, _, GE), Alts = [GE]
+    ;   E == empty -> Alts = []
+    ;   constant_branch(E, Env, V, GE), Alts = [GE]
+    ).
+
+cascade_branch(C, T, Env, V, GC, GA) :-
+    attempt(test(C, Env), goal(GC)),
+    constant_branch(T, Env, V, GT),
+    conj(GC, GT, GA),
+    and_list(GA, L), exclude(output_assignment(L), L, Kept),
+    and_list(GC, LC), Kept == LC.
+
+constant_branch(paren(T), Env, V, G) :- !, constant_branch(T, Env, V, G).
+constant_branch(T, _, V, V = K) :-
+    T =.. [F|_], memberchk(F, [str, num, bool, enum]), !,
+    cs(T, cenv([], none), K, true).
+
+%   As le_grammar's output_assignment/2: an equality that only gives a
+%   variable no other condition of the alternative has.
+output_assignment(All, C) :-
+    ( C = (X = _) ; C = le_equal_to(X, _) ; C = le_is(X, _) ), var(X),
+    \+ ( member(O, All), O \== C, term_variables(O, Vs), member(Y, Vs), Y == X ).
 
 %   The alternatives of a test: the cases in which it holds.
 cond_alternatives(T, Env, Head, Alts) :-

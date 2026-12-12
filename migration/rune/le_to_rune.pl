@@ -72,7 +72,8 @@ rule_expression(KB, F, Q, Text) :-
     %  the rule's own type, for a constant it gives (an enumeration's value)
     ( catch(rune_closure:rule_typed(Q, _, ty(OTy, _)), _, fail) -> true ; OTy = none ),
     b_setval(le_to_rune_out, OTy),
-    maplist(clause_branch_kind(Ar), Cls, Bs),
+    cascade_clauses(Cls, Cls1),
+    maplist(clause_branch_kind(Ar), Cls1, Bs),
     else_chain(Bs, [], Text).
 
 clause_branch_kind(Ar, C, B) :- ( Ar == 2 -> K = value ; K = test ), clause_branch(K, C, B).
@@ -136,18 +137,51 @@ word_text(W, T) :- ( var(W) -> T = '_' ; T = W ).
 rule_text(Cls, Name, Text) :-
     Cls = [H0-_|_], H0 =.. [_|As0], length(As0, Ar),
     ( Ar == 2 -> Kind = value ; Kind = test ),
-    maplist(clause_branch(Kind), Cls, Bs),
+    cascade_clauses(Cls, Cls1),
+    maplist(clause_branch(Kind), Cls1, Bs),
     else_chain(Bs, [], Expr),
     format(string(Text),
            "namespace drr.lpsplus.back~nversion \"0.1\"~n~n// Written by LE2 migration/rune/le_to_rune.pl from Logical English.~n~nreporting rule ~w from drr.regulation.common.TransactionReportInstruction:~n    ~w~n",
            [Name, Expr]).
+
+%   An `otherwise` cascade (rune_twin.pl writes Rune's `if ... else if`
+%   with constant branches so) is, as LE compiles it, or(A, and(not(G), B))
+%   with G the conditions of A: each alternative, with the guards before
+%   it, is a clause of its own, which is the shape of the separate rules
+%   the twin wrote before (the else read from the negated guard).
+cascade_clauses(Cls, Out) :-
+    findall(H-B1, ( member(H-B, Cls), cascade_body(B, B1) ), Out).
+
+%   cascade_body(+B, -B1): nondeterministically, each alternative of the
+%   cascades in B, with the conditions around them.
+cascade_body(B, B1) :-
+    conjuncts(B, Cs),
+    (   append(Pre, [C|Post], Cs), cascade_pattern(C, Alt, Not, Rest)
+    ->  ( Mid = Alt ; cascade_body(Rest, R), Mid = and(Not, R) ),
+        append(Pre, [Mid|Post], Cs1), and_join(Cs1, B2),
+        cascade_body(B2, B1)
+    ;   B1 = B
+    ).
+
+cascade_pattern(C, A, N, R) :-
+    strip(C, or(A, AR)), strip(AR, and(N, R)), strip(N, not(G)),
+    le_grammar:otherwise_guard(A, G0), strip_all(G0, G1), strip_all(G, G2), G1 =@= G2.
+
+and_join([C], C) :- !.
+and_join([C|Cs], and(C, R)) :- and_join(Cs, R).
 
 %   A rule as a branch: br(Tests, Value), Tests the pairs Cond-Text of its
 %   tests (the conditions kept to recognise an else), Value the Rune of its
 %   value. Conditions that only define a variable are not tests.
 clause_branch(Kind, H-B, br(Tests, ValueText)) :-
     H =.. [_, X|Rest],
-    conjuncts(B, Cs0),
+    conjuncts(B, Cs1),
+    %  an alternative of a cascade gives its constant by a condition (`and
+    %  the value is equal to "MTMA"`): the constant, as in a rule's head
+    (   Rest = [V0], var(V0), select(C0, Cs1, Cs2), strip(C0, le_equal_to(V1, K0)), V1 == V0, ground(K0)
+    ->  V0 = K0, Cs0 = Cs2
+    ;   Cs0 = Cs1
+    ),
     ( catch(b_getval(le_to_rune_input, In), _, fail) -> true ; In = 'drr.regulation.common.TransactionReportInstruction' ),
     Env0 = [X-e("item", In, single)],
     (   Kind == value, Rest = [V], var(V)
@@ -318,10 +352,25 @@ inner(C, Env0-Ts0, Env-Ts) :-
 
 %   One condition that is a test: a boolean function or rule, or a
 %   comparison.
+%   A sentence LE2's writer made for a group of conditions
+%   (le_writer:core_single/4): no template of the twin's map, and rules of
+%   its own in the knowledge base.
+writer_helper(F, As) :-
+    atom(F), sub_atom(F, 0, _, _, condition_),
+    \+ tmpl(_, F, _, _),
+    b_getval(le_to_rune_kb, KB),
+    length(As, N), functor(G0, F, N),
+    catch(clause(KB:G0, _), _, fail), !.
+
 atom_test(G, Env, T) :-
     G =.. [F|As],
-    (   twin_tmpl(aux(_, _), _, AText, _), tmpl(aux(_, _), F, AText, _)
+    (   (   twin_tmpl(aux(_, _), _, AText, _), tmpl(aux(_, _), F, AText, _)
+        ;   writer_helper(F, As)
+        )
     ->  %  a part of a rule the twin wrote apart, so that core LE can say it
+        %  (or that LE2's writer wrote apart: `condition 1 of the underlying
+        %  identification type holds for *a product*`, a group under an
+        %  `otherwise` with no plain condition to open it)
         %  ("a value meets condition 2 of ..."): its own rules, in place
         b_getval(le_to_rune_kb, KB),
         length(As, N), functor(G0, F, N),
