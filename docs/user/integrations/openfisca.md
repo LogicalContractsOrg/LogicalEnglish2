@@ -505,8 +505,8 @@ the six twins and running their scenarios on OpenFisca-Core 45.0.5
 | Universal Credit | 166 of 167 |
 | SNAP | 395 of 419 |
 
-Universal Credit's failing case, and most of SNAP's 24, are cases whose
-answers differ in the twin itself.
+Each of the 29 cases that fail also fails in the twin itself: the way back
+gives OpenFisca the twin's own answers.
 
 The translator's README describes the scripts, the environments and the
 record of the work: [`migration/openfisca/README.md`](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/migration/openfisca/README.md).
