@@ -68,6 +68,15 @@ test(transfer_paths) :-
     Ok = [path(_, Ws, ok, _)],
     assertion(forall(member(w(_, _, V), Ws), V = rel(_, _))).
 
+%   The author's words for a sentence (a wording file, le_wording.pl; review
+%   5, 2.11); a line with another number of places is not used.
+test(wording_gives_the_words) :-
+    contract('contracts/Vault.sol', 'Vault', C),
+    sol_twin(C, [wording([w(call_deposit, "*a caller* deposits *an amount* in the vault", call_deposit, 1),
+                          w(debt, "the debt of *an account*", debt, 2)])], program(_, Items), _),
+    assertion(memberchk(action(call_deposit, '*a caller* deposits *an amount* in the vault', _), Items)),
+    assertion(memberchk(fluent(debt, "the debt of *an account* is *an amount*", _), Items)).
+
 %   A contract call the executor does not read is RESIDUE, not a revert.
 test(external_call_is_residue) :-
     contract('contracts/Vault.sol', 'Vault', C),

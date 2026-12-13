@@ -134,7 +134,12 @@ translate(Model, CName, Files, OutDir, Stem, LEFile, Notes) :-
     ;   Opts = [comment(Cm0), kb(Stem)],
         CNote = ["the constructor was not run (its arithmetic needs actual values): give the initial state with `initially` facts"]
     ),
-    sol_twin(C, Opts, program(H, Items0), Ledger),
+    %  the author's words, when `<stem>.wording` is beside the contract
+    (   Files = [F1|_], file_directory_name(F1, FD), atomic_list_concat([FD, '/', Stem, '.wording'], WF), exists_file(WF)
+    ->  Opts1 = [wording_file(WF)|Opts]
+    ;   Opts1 = Opts
+    ),
+    sol_twin(C, Opts1, program(H, Items0), Ledger),
     calls_comment(program(H, Items0), CallsCm),
     append(Items0, [CallsCm], Items),
     get_time(Now), format_time(atom(Date), '%Y-%m-%d', Now),

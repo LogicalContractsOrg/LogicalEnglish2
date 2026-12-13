@@ -408,3 +408,11 @@ the licence's text (`LICENSE`, the copy the SDK's `dpm new` ships, kept here as
   `AddObserver` and coin issuance's list update are translated (residue 2 → 1
   each). `test_daml.pl` passes; the gate on Canton: 26 SAME, as before.
 
+
+## 13 December 2026: wording files
+
+`project_migrations/3` takes `wording_file(File)` or `wording(Entries)` (LE2's
+`le_wording.pl` format); `build.pl` passes `<project>.wording` when the twin's
+folder has one (`simple_iou.wording` does). A template's or action's line
+replaces its invented words when it has as many places. `test_daml.pl` passes;
+the gate on Canton: 26 SAME.

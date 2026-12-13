@@ -47,7 +47,11 @@ build(Id, Root) :-
            ( make_directory_path(DD), copy_file(Src, Dst) )),
     notice(Dir, Tpl),
     oracle_final_states(Id, States),
-    project_migrations(project(Id, Title, Files), [id(Id), sources(Rels), final_states(States)], Migs),
+    %  the author's words for the twin's sentences, when the folder has them
+    atomic_list_concat([Dir, '/', Id, '.wording'], WF),
+    ( exists_file(WF) -> WO = [wording_file(WF)] ; WO = [] ),
+    append([id(Id), sources(Rels), final_states(States)], WO, POpts),
+    project_migrations(project(Id, Title, Files), POpts, Migs),
     forall(member(mig(Name, Mig), Migs),
            ( write_migration(Mig, Dir, Name, report(LE, Issues, Counts, _)),
              include([issue(S, _, _)]>>(S == error), Issues, Errs), length(Errs, NE),

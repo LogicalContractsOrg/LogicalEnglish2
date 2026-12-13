@@ -427,3 +427,11 @@ source offsets of `borrow`.
   differ by branch). Tests 49 of 49 (the law count of erc20 is 16, was 18);
   LPS2's gate 40 of 40.
 
+
+## 13 December 2026: wording files
+
+`sol_twin/4` takes `wording_file(File)` or `wording(Entries)` (LE2's
+`le_wording.pl` format); `sol_import.pl` passes `<stem>.wording` when it is
+beside the contract. A state variable's or function's line replaces the
+invented words of its sentence when it has as many places. Test
+`wording_gives_the_words`.

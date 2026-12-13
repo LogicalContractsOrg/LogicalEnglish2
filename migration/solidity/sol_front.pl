@@ -98,6 +98,8 @@
 :- use_module(library(readutil)).
 :- use_module(library(utf8)).
 :- use_module(sol_names).
+:- use_module('../le2_paths', []).
+:- use_module(le2(le_wording), [read_wording/2, wording_template/4]).
 :- use_module(sol_prune).
 
 :- dynamic node/3.          % node(Model, Id, Dict)
@@ -1149,6 +1151,11 @@ sol_twin(Contract, Options, program(Header, Items), Ledger) :-
     option(kb(KB), Options, CName),
     Header = [kb(KB), target(lps), setting(max_time, 20)|Extra],
     ( option(comment(Cm), Options) -> Extra = [comment(Cm)] ; Extra = [] ),
+    %  the author's words, where a wording file gives them (le_wording.pl,
+    %  `<contract>.wording`: `balances: the balance of *an account* is
+    %  *an amount*`)
+    (   option(wording_file(WF), Options) -> read_wording(file(WF), Wd) ; option(wording(Wd), Options, []) ),
+    b_setval(sol_wording, Wd),
     public_functions(Contract, Pub),
     maplist(fn_entry(Contract), Pub, Entries),
     %  the fluents the laws and constraints mention, and the actions
@@ -1592,7 +1599,8 @@ fluent_functor(contract(_, CName, _, SVs, _, _), SVId, FF) :-
 
 fluent_template(CName, _Id, N, Kind, fluent(FF, Text, [known_as(FF)|Def])) :-
     sv_functor(CName, N, FF),
-    sv_wording(CName, N, Kind, Text),
+    sv_wording(CName, N, Kind, Text0),
+    worded(FF, Text0, Text),
     value_kind(Kind, VK),
     (   \+ sol_mutation(no_default), memberchk(VK-D, [uint-0, address-'the zero address'])
     ->  Def = [default(D)]
@@ -1604,7 +1612,18 @@ action_template(contract(_, CName, _, _, _, _), fn(_, Name, _, _, _, _, D), acti
     action_functor(CName, Name, AF),
     findall(PN-PT, ( member(P, D.parameters.parameters), PN = P.name,
                      PT = P.typeDescriptions.typeString ), Params),
-    action_wording(CName, Name, Params, Text).
+    action_wording(CName, Name, Params, Text0),
+    worded(AF, Text0, Text).
+
+%   The wording file's text for a functor, when it has a line for it with as
+%   many places as the invented text; else the invented text.
+worded(F, Text0, Text) :-
+    (   nb_current(sol_wording, Wd), Wd \== [],
+        atomic_list_concat(Ps, '*', Text0), length(Ps, L), N is (L - 1) // 2,
+        wording_template(Wd, F, N, T1)
+    ->  ( string(T1) -> atom_string(Text, T1) ; Text = T1 )
+    ;   Text = Text0
+    ).
 
 		 /*******************************
 		 *      INSTANCE BINDING        *

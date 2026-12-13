@@ -44,6 +44,7 @@
 :- use_module(daml_model).
 :- use_module('../le2_paths', []).
 :- use_module(le2(le_writer)).
+:- use_module(le2(le_wording), [read_wording/2, wording_template/4]).
 
 		 /*******************************
 		 *          VOCABULARY          *
@@ -984,14 +985,18 @@ base_items(Twin, Title, Options, Header, Items) :-
     option(id(Id), Options, twin),
     format(string(HC), "~w~n~nThe Logical English (for LPS) twin of a Daml project, written by the Daml translator~nfrom its source: each template a fluent keyed by the contract id, each create and choice an action,~nwho may do what integrity constraints. The source is kept in sources/ (File > Show the Original in the~nLogical English editor, View > The original this was converted from in the LPS2 IDE).~nThe ids of the contracts a command creates are places of its action: the ledger assigns them, a scenario names them.~nWho may do what, as one permission per command: the legal view~n(Misc > Legal View of This LPS Program in the Logical English editor, View > Legal view in the LPS2 IDE).", [Title]),
     Header0 = [kb(Id), target(lps), comment(HC)],
-    findall(fluent(F, Text, [known_as(F)]), ( member(tv(T, Flat, F), TVs), fluent_text(T, Flat, Text) ), Fls0),
+    %  the author's words, where a wording file gives them (le_wording.pl,
+    %  `<project>.wording`: `simple_iou: *a simple iou* is an IOU of *an
+    %  issuer* to *an owner* for *a cash amount* *a cash currency*`)
+    (   option(wording_file(WF), Options) -> read_wording(file(WF), Wd) ; option(wording(Wd), Options, []) ),
+    findall(fluent(F, Text, [known_as(F)]), ( member(tv(T, Flat, F), TVs), fluent_text(T, Flat, Text0), worded(Wd, F, Text0, Text) ), Fls0),
     findall(I, ( member(tv(T, _, _), TVs), active_items(Model, T, AIs), member(I, AIs) ), AItems),
     partition([X]>>(X = fluent(_, _, _)), AItems, AFls, ADefs),
     append(Fls0, AFls, Fls),
-    findall(action(CF, Text, [known_as(CF)]), ( member(tv(T, Flat, _), TVs), create_functor(T, CF), create_text(T, Flat, Text) ), CAs0),
-    findall(action(AF, Text, [known_as(AF)]), ( member(tv(T, _, _), TVs), archive_functor(T, AF), archive_text(T, Text) ), AAs),
+    findall(action(CF, Text, [known_as(CF)]), ( member(tv(T, Flat, _), TVs), create_functor(T, CF), create_text(T, Flat, Text0), worded(Wd, CF, Text0, Text) ), CAs0),
+    findall(action(AF, Text, [known_as(AF)]), ( member(tv(T, _, _), TVs), archive_functor(T, AF), archive_text(T, Text0), worded(Wd, AF, Text0, Text) ), AAs),
     append(CAs0, AAs, CAs),
-    findall(action(CF, Text, [known_as(CF)]), ( member(cv(T, C, CF, Args, NewTs, _, items(_, _)), CVs), choice_text(T, C, Args, NewTs, Text) ), ChAs),
+    findall(action(CF, Text, [known_as(CF)]), ( member(cv(T, C, CF, Args, NewTs, _, items(_, _)), CVs), choice_text(T, C, Args, NewTs, Text0), worded(Wd, CF, Text0, Text) ), ChAs),
     option(sources(Srcs), Options, []),
     findall(document(D, [text(P)]), ( member(S, Srcs), atomic_list_concat(['sources/', S], P), format(atom(D), 'the source ~w', [S]) ), Docs),
     findall(I, ( member(tpl(T, _, _, _, _, _, _, Res), Ts),
@@ -1061,6 +1066,17 @@ field_items(TVs, Used, Fls, Funs, Defs) :-
     findall(fluent(FF, Text, [known_as(FF)]), member(fl(FF, Text, _), L), Fls),
     findall(function(FF, Text, [known_as(FF)]), member(fl(FF, Text, _), L), Funs),
     findall(D, member(fl(_, _, D), L), Defs).
+
+%   The wording file's text for a functor, when it has a line for it with as
+%   many places as the invented text; else the invented text.
+worded(Wd, F, Text0, Text) :-
+    (   Wd \== [], places_of(Text0, N), wording_template(Wd, F, N, T1)
+    ->  ( string(T1) -> atom_string(Text, T1) ; Text = T1 )
+    ;   Text = Text0
+    ).
+
+places_of(Text, N) :-
+    atomic_list_concat(Ps, '*', Text), length(Ps, L), N is (L - 1) // 2.
 
 %   A template's items: its create, its choices, its residue.
 template_items(Twin, T, Res, Items) :-
