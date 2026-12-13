@@ -436,6 +436,25 @@ test(german_articles_and_verb_last) :-
     le_i18n:set_le_language(default),
     assertion(all_pass(Results)).
 
+%   The same in a function's phrase written in place: "Alter des
+%   Antragstellers des Falls >= 18".
+test(german_function_phrase_takes_the_places_article) :-
+    le_write(program([language(de), kb(foerder2)], [
+        template(volljaehrig, "Antragsteller volljährig gilt für *einen Fall*", []),
+        function(alter, "Alter des Antragstellers *eines Falls* ist *eine Zahl*", []),
+        rule(volljaehrig(C), and(alter(C, N), le_ge(N, 18)), []),
+        scenario(eins, [ fact(alter('Fall 1', 18)), expects(q, [volljaehrig('Fall 1')]) ], []),
+        query(q, volljaehrig(_))
+    ]), Text, Issues),
+    le_i18n:set_le_language(default),
+    assertion(\+ member(issue(error, _, _), Issues)),
+    assertion(sub_string(Text, _, _, _, "Alter des Antragstellers des Falls >= 18")),
+    text_errors(Text, Errors),
+    assertion(Errors == []),
+    text_results(Text, Results),
+    le_i18n:set_le_language(default),
+    assertion(all_pass(Results)).
+
 %   A negation that the other conditions make true is left out: "it is not
 %   the case that (it is not the case that A or it is not the case that B)"
 %   beside A and B (MigrationsRenewalPlan 2.5). One that is not implied stays.

@@ -1775,7 +1775,12 @@ function_text(Ctx, St, '$function'(F/N, Inputs), Text) :-
     template_fa_vars(WV1, FAVars),
     append(Inputs, [_Value], Args),
     length(FAVars, N), length(Args, N),
-    maplist(arg_marker, Args, FAVars),
+    %  (German: the article of the place, `des Falls`, as render_literal/4)
+    TDc = td(_, _, _, _, _, _, TdText),
+    (   slot_phrases(TdText, N, Phrases)
+    ->  maplist(slot_arg_marker, Args, Phrases, FAVars)
+    ;   maplist(arg_marker, Args, FAVars)
+    ),
     render_wv(Ctx, St, Prefix, Text).
 
 %!  safe_function_use(+Ctx, +V, +Goal) is semidet.
