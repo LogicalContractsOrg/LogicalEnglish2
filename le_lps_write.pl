@@ -72,6 +72,7 @@
 %  with le_writer's lexicon (functor_words/2, unary_words/2, ...), and the two
 %  modules have predicates of the same name.
 :- use_module(le_writer, []).
+:- use_module(le_wording, [read_wording/2, wording_template/4]).
 :- use_module(library(pairs)).
 
 		 /*******************************
@@ -1232,6 +1233,9 @@ join(L, Sep, Out) :- atomic_list_concat(L, Sep, Out).
 %     * kb(Name)        the knowledge base's name. Default `lps`.
 %     * language(Lang)  the language to word the templates in. Default `en`.
 %     * comment(Text)   a comment block written above the document.
+%     * wording_file(File), wording(Entries)  the author's templates for the
+%       predicates, in le_wording.pl's format (`name: template`); the others
+%       are invented from their names.
 %
 %   Issues come back as issue(Severity, Code, Message) terms, never as
 %   silence: a term with no Logical English form is written into the
@@ -1248,6 +1252,12 @@ le_lps_from_internal_(Terms0, Options, LEText, Issues) :-
 	infer_declarations(Terms1, Terms),
 	option(kb(Name), Options, lps),
 	lps_predicates(Terms, Preds),
+	%  the author's words for the predicates (`<stem>.wording`, le_wording.pl;
+	%  review 5, C1): a predicate the table words is not invented
+	(   option(wording_file(WF), Options) -> read_wording(file(WF), Wording)
+	;   option(wording(Wording), Options, [])
+	),
+	b_setval(lps_wording, Wording),
 	invented_templates(Preds, Lines, ClashIssues),
 	declarations_document(Lines, Name, Decls),
 	setup_call_cleanup(
@@ -1690,7 +1700,10 @@ invented_templates(Preds, Lines, Issues) :-
 	break_clashes(Lines0, Clashing, [], Lines, Issues).
 
 first_wording(p(Kind, F/N, Register), line(Kind, F/N, Text)) :-
-	lps_template_text(Kind, Register, F, N, Text).
+	(   nb_current(lps_wording, Es), Es \== [], wording_template(Es, F, N, T0)
+	->  ( string(T0) -> atom_string(Text, T0) ; Text = T0 )
+	;   lps_template_text(Kind, Register, F, N, Text)
+	).
 
 %   A wording two predicates would share is broken on whichever of them has
 %   a second wording of its own: an event or an action can be said with
