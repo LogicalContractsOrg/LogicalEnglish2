@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — FullSurrender/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -21,14 +21,14 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| FullSurrender/Transaction.xml MathVariable EffectiveDateMV | mathvariable | encoded | FIELD -> the activity field EffectiveDate, a fact of the case | EffectiveDateMV |  |
-| FullSurrender/Transaction.xml MathVariable AccountValueMV | mathvariable | encoded | POLICYFIELD -> the policy field AccountValue the activity finds, a fact of the case | AccountValueMV |  |
-| FullSurrender/Transaction.xml MathVariable IssueDateMV | mathvariable | encoded | POLICYFIELD -> the policy field IssueDate the activity finds, a fact of the case | IssueDateMV |  |
-| FullSurrender/Transaction.xml MathVariable DurationMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | DurationMV |  |
-| FullSurrender/Transaction.xml MathVariable PolicyYearMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | PolicyYearMV |  |
-| FullSurrender/Transaction.xml MathVariable SurrenderChargeRateMV | mathvariable | encoded | RATE -> a decision table loaded from the plan's rates, DEFAULT as the last line | SurrenderChargeRateMV |  |
-| FullSurrender/Transaction.xml MathVariable SurrenderChargeMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | SurrenderChargeMV |  |
-| FullSurrender/Transaction.xml MathVariable SurrenderValueMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | SurrenderValueMV |  |
+| FullSurrender/Transaction.xml MathVariable EffectiveDateMV | mathvariable | encoded | FIELD -> the activity field EffectiveDate, a fact of the case | the effective date of *an activity* is *a date* |  |
+| FullSurrender/Transaction.xml MathVariable AccountValueMV | mathvariable | encoded | POLICYFIELD -> the policy field AccountValue the activity finds, a fact of the case | the account value of the policy before *an activity* is *an amount* |  |
+| FullSurrender/Transaction.xml MathVariable IssueDateMV | mathvariable | encoded | POLICYFIELD -> the policy field IssueDate the activity finds, a fact of the case | the issue date of the policy before *an activity* is *a date* |  |
+| FullSurrender/Transaction.xml MathVariable DurationMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | the duration of *an activity* is *a number* |  |
+| FullSurrender/Transaction.xml MathVariable PolicyYearMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the policy year of *an activity* is *a number* |  |
+| FullSurrender/Transaction.xml MathVariable SurrenderChargeRateMV | mathvariable | encoded | RATE -> a decision table loaded from the plan's rates, DEFAULT as the last line | the surrender charge rate of *an activity* is *a number* |  |
+| FullSurrender/Transaction.xml MathVariable SurrenderChargeMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the surrender charge of *an activity* is *an amount* |  |
+| FullSurrender/Transaction.xml MathVariable SurrenderValueMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the surrender value of *an activity* is *an amount* |  |
 | FullSurrender/Transaction.xml MathVariable ClosedValueMV | mathvariable | encoded | VALUE -> the constant 0 | ClosedValueMV |  |
 | FullSurrender/Transaction.xml MathVariable SurrenderedStatusMV | mathvariable | encoded | VALUE -> the constant Surrendered | SurrenderedStatusMV |  |
 | FullSurrender/CopyToPolicyFields.xml ClosedValueMV -> AccountValue | copy | encoded | CopyToPolicyFields -> the policy field after the activity (only an activity that fails no check) | AccountValue |  |

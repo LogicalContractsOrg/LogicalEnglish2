@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — GraceCheck/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -21,14 +21,14 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| GraceCheck/Transaction.xml MathVariable EffectiveDateMV | mathvariable | encoded | FIELD -> the activity field EffectiveDate, a fact of the case | EffectiveDateMV |  |
-| GraceCheck/Transaction.xml MathVariable PaidToDateMV | mathvariable | encoded | POLICYFIELD -> the policy field PaidToDate the activity finds, a fact of the case | PaidToDateMV |  |
-| GraceCheck/Transaction.xml MathVariable PolicyStatusMV | mathvariable | encoded | POLICYFIELD -> the policy field PolicyStatus the activity finds, a fact of the case | PolicyStatusMV |  |
-| GraceCheck/Transaction.xml MathVariable GracePeriodDaysMV | mathvariable | encoded | PLANFIELD -> the plan field GracePeriodDays, a fact of the program (PlanFields.csv) | GracePeriodDaysMV |  |
-| GraceCheck/Transaction.xml MathVariable DaysPastDueMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | DaysPastDueMV |  |
+| GraceCheck/Transaction.xml MathVariable EffectiveDateMV | mathvariable | encoded | FIELD -> the activity field EffectiveDate, a fact of the case | the effective date of *an activity* is *a date* |  |
+| GraceCheck/Transaction.xml MathVariable PaidToDateMV | mathvariable | encoded | POLICYFIELD -> the policy field PaidToDate the activity finds, a fact of the case | the paid to date of the policy before *an activity* is *a date* |  |
+| GraceCheck/Transaction.xml MathVariable PolicyStatusMV | mathvariable | encoded | POLICYFIELD -> the policy field PolicyStatus the activity finds, a fact of the case | the policy status of the policy before *an activity* is *a value* |  |
+| GraceCheck/Transaction.xml MathVariable GracePeriodDaysMV | mathvariable | encoded | PLANFIELD -> the plan field GracePeriodDays, a fact of the program (PlanFields.csv) | the grace period days of the plan is *a number* |  |
+| GraceCheck/Transaction.xml MathVariable DaysPastDueMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | the days past due of *an activity* is *a number* |  |
 | GraceCheck/Transaction.xml MathVariable YesMV | mathvariable | encoded | VALUE -> the constant Yes | YesMV |  |
 | GraceCheck/Transaction.xml MathVariable NoMV | mathvariable | encoded | VALUE -> the constant No | NoMV |  |
-| GraceCheck/Transaction.xml MathVariable InGraceMV | mathvariable | encoded | IIF -> an otherwise cascade | InGraceMV |  |
+| GraceCheck/Transaction.xml MathVariable InGraceMV | mathvariable | encoded | IIF -> an otherwise cascade | the in grace of *an activity* is *a value* |  |
 | GraceCheck/SpawnActivities.xml Spawn Lapse | spawn | encoded | Spawn -> `the activity spawns the transaction` (only an activity that fails no check) | Lapse |  |
 
 ## Source tests

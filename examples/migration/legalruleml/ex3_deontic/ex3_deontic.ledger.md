@@ -2,7 +2,7 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex3-deontic-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -45,8 +45,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Violation of ps101 | violation | approximated | a Violation of a statement the document does not contain -> `the statement ... is violated`, a fact for the scenarios | ps101 |  |
 | Reparation rep-implicit1 | reparation | residue | a Reparation whose penalty or statement is missing: dropped | rep-implicit1 |  |
 | Reparation rep-implicit1 | reparation | approximated | a Reparation with nothing to conclude | rep-implicit1 |  |
-| asc1 -> oblig101 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | oblig101 |  |
-| asc2 -> oblig102 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | oblig102 |  |
+| asc1 -> oblig101 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried |  |  |
+| asc2 -> oblig102 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried |  |  |
 
 ## Residue
 

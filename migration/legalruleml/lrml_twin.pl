@@ -998,7 +998,9 @@ ledger(Model, info(Sigs, _, Notes, Entries), Outcomes, Ledger) :-
     findall(entry(E, alternatives, encoded, 'Alternatives -> each alternative''s rules hold when it is the interpretation adopted', K, none),
             ( member(alternatives(K, _), Is), format(string(E), "Alternatives ~w", [K]) ), L8),
     ( memberchk(keys(Keys), Is) -> true ; Keys = [] ),
-    findall(entry(E, context, V, M, T, none),
+    %  "in the program": nothing (the target is a key of the document that
+    %  no sentence of the twin carries; it was the key itself, 2.5)
+    findall(entry(E, context, V, M, '', none),
             ( member(assoc(AK, Ts, _), Is), member(T, Ts), expand_targets(Model, T, []),
               format(string(E), "~w -> ~w", [AK, T]),
               (   memberchk(T, Keys)

@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"Withdrawal/Transaction.xml MathVariable GrossAmountMV",
-      "in_program":"GrossAmountMV",
+      "in_program":"the gross amount of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"FIELD -> the activity field GrossAmount, a fact of the case",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable EffectiveDateMV",
-      "in_program":"EffectiveDateMV",
+      "in_program":"the effective date of *an activity* is *a date*",
       "kind":"mathvariable",
       "mapping":"FIELD -> the activity field EffectiveDate, a fact of the case",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable AccountValueMV",
-      "in_program":"AccountValueMV",
+      "in_program":"the account value of the policy before *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field AccountValue the activity finds, a fact of the case",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable IssueDateMV",
-      "in_program":"IssueDateMV",
+      "in_program":"the issue date of the policy before *an activity* is *a date*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field IssueDate the activity finds, a fact of the case",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable DurationMV",
-      "in_program":"DurationMV",
+      "in_program":"the duration of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"FUNCTION -> LE's date and number built-ins",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable PolicyYearMV",
-      "in_program":"PolicyYearMV",
+      "in_program":"the policy year of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable FreePercentMV",
-      "in_program":"FreePercentMV",
+      "in_program":"the free withdrawal percent of the plan is *a number*",
       "kind":"mathvariable",
       "mapping":"PLANFIELD -> the plan field FreeWithdrawalPercent, a fact of the program (PlanFields.csv)",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable FreeAmountMV",
-      "in_program":"FreeAmountMV",
+      "in_program":"the free amount of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable ExcessMV",
-      "in_program":"ExcessMV",
+      "in_program":"the excess of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable ChargeableAmountMV",
-      "in_program":"ChargeableAmountMV",
+      "in_program":"the chargeable amount of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"IIF -> an otherwise cascade",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable SurrenderChargeRateMV",
-      "in_program":"SurrenderChargeRateMV",
+      "in_program":"the surrender charge rate of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"RATE -> a decision table loaded from the plan's rates, DEFAULT as the last line",
       "note":"",
@@ -99,7 +99,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable SurrenderChargeMV",
-      "in_program":"SurrenderChargeMV",
+      "in_program":"the surrender charge of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"reassigned (MathIF) -> an otherwise cascade, the latest assignment first",
       "note":"",
@@ -107,7 +107,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable NetAmountMV",
-      "in_program":"NetAmountMV",
+      "in_program":"the net amount of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -115,7 +115,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable RemainingValueMV",
-      "in_program":"RemainingValueMV",
+      "in_program":"the remaining value of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -123,7 +123,7 @@
     },
     {
       "element":"Withdrawal/Transaction.xml MathVariable MinimumBalanceMV",
-      "in_program":"MinimumBalanceMV",
+      "in_program":"the minimum balance of the plan is *an amount*",
       "kind":"mathvariable",
       "mapping":"PLANFIELD -> the plan field MinimumBalance, a fact of the program (PlanFields.csv)",
       "note":"",
@@ -231,7 +231,7 @@
   },
   "meta": {
     "artifacts": ["Withdrawal/Transaction.xml" ],
-    "date":"2026-12-10",
+    "date":"2026-12-13",
     "program":"annuity_withdrawal",
     "source":"an OIPA transaction (Rules Palette XML)",
     "translator":"LE2 migration/oipa (oipa_twin.pl)"

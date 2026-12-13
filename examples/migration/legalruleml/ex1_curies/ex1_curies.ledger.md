@@ -2,7 +2,7 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex1-curies-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -35,7 +35,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | source ref9 | source | encoded | LegalSource -> a document; the rules it is associated with cite it (with provenance) | ref9 |  |
 | source b-stmt_1b | source | encoded | LegalSource -> a document; the rules it is associated with cite it (with provenance) | b-stmt_1b |  |
 | source b-rule_1b | source | encoded | LegalSource -> a document; the rules it is associated with cite it (with provenance) | b-rule_1b |  |
-| association_2 -> b-rule_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | b-rule_1b |  |
-| association_4 -> b-rule_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | b-rule_1b |  |
-| ruleInfo2 -> b-stmt_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | b-stmt_1b |  |
+| association_2 -> b-rule_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried |  |  |
+| association_4 -> b-rule_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried |  |  |
+| ruleInfo2 -> b-stmt_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried |  |  |
 

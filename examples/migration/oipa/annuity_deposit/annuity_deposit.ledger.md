@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — Deposit/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -21,16 +21,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| Deposit/Transaction.xml MathVariable GrossAmountMV | mathvariable | encoded | FIELD -> the activity field GrossAmount, a fact of the case | GrossAmountMV |  |
-| Deposit/Transaction.xml MathVariable AccountValueMV | mathvariable | encoded | POLICYFIELD -> the policy field AccountValue the activity finds, a fact of the case | AccountValueMV |  |
-| Deposit/Transaction.xml MathVariable PremiumTaxRateMV | mathvariable | encoded | PLANFIELD -> the plan field PremiumTaxRate, a fact of the program (PlanFields.csv) | PremiumTaxRateMV |  |
-| Deposit/Transaction.xml MathVariable PremiumTaxMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | PremiumTaxMV |  |
+| Deposit/Transaction.xml MathVariable GrossAmountMV | mathvariable | encoded | FIELD -> the activity field GrossAmount, a fact of the case | the gross amount of *an activity* is *an amount* |  |
+| Deposit/Transaction.xml MathVariable AccountValueMV | mathvariable | encoded | POLICYFIELD -> the policy field AccountValue the activity finds, a fact of the case | the account value of the policy before *an activity* is *an amount* |  |
+| Deposit/Transaction.xml MathVariable PremiumTaxRateMV | mathvariable | encoded | PLANFIELD -> the plan field PremiumTaxRate, a fact of the program (PlanFields.csv) | the premium tax rate of the plan is *a number* |  |
+| Deposit/Transaction.xml MathVariable PremiumTaxMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the premium tax of *an activity* is *an amount* |  |
 | Deposit/Transaction.xml MathVariable HighBonusRateMV | mathvariable | encoded | VALUE -> the constant 0.02 | HighBonusRateMV |  |
 | Deposit/Transaction.xml MathVariable StandardBonusRateMV | mathvariable | encoded | VALUE -> the constant 0.01 | StandardBonusRateMV |  |
-| Deposit/Transaction.xml MathVariable BonusRateMV | mathvariable | encoded | IIF -> an otherwise cascade | BonusRateMV |  |
-| Deposit/Transaction.xml MathVariable BonusMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | BonusMV |  |
-| Deposit/Transaction.xml MathVariable NetDepositMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | NetDepositMV |  |
-| Deposit/Transaction.xml MathVariable NewAccountValueMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | NewAccountValueMV |  |
+| Deposit/Transaction.xml MathVariable BonusRateMV | mathvariable | encoded | IIF -> an otherwise cascade | the bonus rate of *an activity* is *a number* |  |
+| Deposit/Transaction.xml MathVariable BonusMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the bonus of *an activity* is *an amount* |  |
+| Deposit/Transaction.xml MathVariable NetDepositMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the net deposit of *an activity* is *an amount* |  |
+| Deposit/Transaction.xml MathVariable NewAccountValueMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the new account value of *an activity* is *an amount* |  |
 | Deposit/ValidateExpressions.xml D001 | validation | encoded | ValidateExpressions Expression -> `the activity fails the check` | D001 | The deposit must be a positive amount. |
 | Deposit/ValidateExpressions.xml D002 | validation | encoded | ValidateExpressions Expression -> `the activity fails the check` | D002 | Deposits above $1,000,000 need home office approval. |
 | Deposit/CopyToPolicyFields.xml NewAccountValueMV -> AccountValue | copy | encoded | CopyToPolicyFields -> the policy field after the activity (only an activity that fails no check) | AccountValue |  |

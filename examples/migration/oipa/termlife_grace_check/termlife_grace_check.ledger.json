@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"GraceCheck/Transaction.xml MathVariable EffectiveDateMV",
-      "in_program":"EffectiveDateMV",
+      "in_program":"the effective date of *an activity* is *a date*",
       "kind":"mathvariable",
       "mapping":"FIELD -> the activity field EffectiveDate, a fact of the case",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"GraceCheck/Transaction.xml MathVariable PaidToDateMV",
-      "in_program":"PaidToDateMV",
+      "in_program":"the paid to date of the policy before *an activity* is *a date*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field PaidToDate the activity finds, a fact of the case",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"GraceCheck/Transaction.xml MathVariable PolicyStatusMV",
-      "in_program":"PolicyStatusMV",
+      "in_program":"the policy status of the policy before *an activity* is *a value*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field PolicyStatus the activity finds, a fact of the case",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"GraceCheck/Transaction.xml MathVariable GracePeriodDaysMV",
-      "in_program":"GracePeriodDaysMV",
+      "in_program":"the grace period days of the plan is *a number*",
       "kind":"mathvariable",
       "mapping":"PLANFIELD -> the plan field GracePeriodDays, a fact of the program (PlanFields.csv)",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"GraceCheck/Transaction.xml MathVariable DaysPastDueMV",
-      "in_program":"DaysPastDueMV",
+      "in_program":"the days past due of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"FUNCTION -> LE's date and number built-ins",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"GraceCheck/Transaction.xml MathVariable InGraceMV",
-      "in_program":"InGraceMV",
+      "in_program":"the in grace of *an activity* is *a value*",
       "kind":"mathvariable",
       "mapping":"IIF -> an otherwise cascade",
       "note":"",
@@ -89,7 +89,7 @@
   },
   "meta": {
     "artifacts": ["GraceCheck/Transaction.xml" ],
-    "date":"2026-12-10",
+    "date":"2026-12-13",
     "program":"termlife_grace_check",
     "source":"an OIPA transaction (Rules Palette XML)",
     "translator":"LE2 migration/oipa (oipa_twin.pl)"

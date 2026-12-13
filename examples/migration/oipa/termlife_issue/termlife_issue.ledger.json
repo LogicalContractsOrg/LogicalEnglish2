@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"Issue/Transaction.xml MathVariable FaceAmountMV",
-      "in_program":"FaceAmountMV",
+      "in_program":"the face amount of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"FIELD -> the activity field FaceAmount, a fact of the case",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable BillingModeMV",
-      "in_program":"BillingModeMV",
+      "in_program":"the billing mode of *an activity* is *a value*",
       "kind":"mathvariable",
       "mapping":"FIELD -> the activity field BillingMode, a fact of the case",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable IssueDateMV",
-      "in_program":"IssueDateMV",
+      "in_program":"the effective date of *an activity* is *a date*",
       "kind":"mathvariable",
       "mapping":"FIELD -> the activity field EffectiveDate, a fact of the case",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable DateOfBirthMV",
-      "in_program":"DateOfBirthMV",
+      "in_program":"the insured date of birth of the policy before *an activity* is *a date*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field InsuredDateOfBirth the activity finds, a fact of the case",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable GenderMV",
-      "in_program":"GenderMV",
+      "in_program":"the insured gender of the policy before *an activity* is *a value*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field InsuredGender the activity finds, a fact of the case",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable TobaccoMV",
-      "in_program":"TobaccoMV",
+      "in_program":"the insured tobacco of the policy before *an activity* is *a value*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field InsuredTobacco the activity finds, a fact of the case",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable IssueAgeMV",
-      "in_program":"IssueAgeMV",
+      "in_program":"the issue age of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"FUNCTION ANBAgeOf -> the age six calendar months later (lib/temporal)",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable PremiumRateMV",
-      "in_program":"PremiumRateMV",
+      "in_program":"the premium rate of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"RATE -> a decision table loaded from the plan's rates, DEFAULT as the last line",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable PolicyFeeMV",
-      "in_program":"PolicyFeeMV",
+      "in_program":"the policy fee of the plan is *an amount*",
       "kind":"mathvariable",
       "mapping":"PLANFIELD -> the plan field PolicyFee, a fact of the program (PlanFields.csv)",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable AnnualPremiumMV",
-      "in_program":"AnnualPremiumMV",
+      "in_program":"the annual premium of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable ModalFactorMV",
-      "in_program":"ModalFactorMV",
+      "in_program":"the modal factor of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"reassigned (MathIF) -> an otherwise cascade, the latest assignment first",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"Issue/Transaction.xml MathVariable ModalPremiumMV",
-      "in_program":"ModalPremiumMV",
+      "in_program":"the modal premium of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -339,7 +339,7 @@
   },
   "meta": {
     "artifacts": ["Issue/Transaction.xml" ],
-    "date":"2026-12-10",
+    "date":"2026-12-13",
     "program":"termlife_issue",
     "source":"an OIPA transaction (Rules Palette XML)",
     "translator":"LE2 migration/oipa (oipa_twin.pl)"

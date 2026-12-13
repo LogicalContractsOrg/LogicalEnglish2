@@ -436,6 +436,28 @@ test(german_articles_and_verb_last) :-
     le_i18n:set_le_language(default),
     assertion(all_pass(Results)).
 
+%   A negation that the other conditions make true is left out: "it is not
+%   the case that (it is not the case that A or it is not the case that B)"
+%   beside A and B (MigrationsRenewalPlan 2.5). One that is not implied stays.
+test(implied_negation_left_out) :-
+    le_write(program([kb(ages)], [
+        template(old, "*a person* is old", []),
+        template(age, "the age of *a person* is *a number*", []),
+        template(limit, "the limit is *a number*", []),
+        template(barred, "*a person* is barred", []),
+        rule(old(P), and(not(or(not(age(P, A)), not(limit(L)))),
+                          and(age(P, A), and(limit(L), and(le_gt(A, L), not(barred(P)))))), []),
+        scenario(s, [ fact(age(bob, 80)), fact(limit(65)), expects(q, [old(bob)]) ], []),
+        query(q, old(_))
+    ]), Text, Issues),
+    assertion(\+ member(issue(error, _, _), Issues)),
+    assertion(\+ sub_string(Text, _, _, _, "it is not the case that\n")),
+    assertion(sub_string(Text, _, _, _, "it is not the case that the person is barred")),
+    text_errors(Text, Errors),
+    assertion(Errors == []),
+    text_results(Text, Results),
+    assertion(all_pass(Results)).
+
 :- end_tests(le_writer_ir).
 
 :- begin_tests(le_writer_roundtrip).

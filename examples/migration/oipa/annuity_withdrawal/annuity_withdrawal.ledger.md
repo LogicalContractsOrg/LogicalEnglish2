@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — Withdrawal/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -21,22 +21,22 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| Withdrawal/Transaction.xml MathVariable GrossAmountMV | mathvariable | encoded | FIELD -> the activity field GrossAmount, a fact of the case | GrossAmountMV |  |
-| Withdrawal/Transaction.xml MathVariable EffectiveDateMV | mathvariable | encoded | FIELD -> the activity field EffectiveDate, a fact of the case | EffectiveDateMV |  |
-| Withdrawal/Transaction.xml MathVariable AccountValueMV | mathvariable | encoded | POLICYFIELD -> the policy field AccountValue the activity finds, a fact of the case | AccountValueMV |  |
-| Withdrawal/Transaction.xml MathVariable IssueDateMV | mathvariable | encoded | POLICYFIELD -> the policy field IssueDate the activity finds, a fact of the case | IssueDateMV |  |
-| Withdrawal/Transaction.xml MathVariable DurationMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | DurationMV |  |
-| Withdrawal/Transaction.xml MathVariable PolicyYearMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | PolicyYearMV |  |
-| Withdrawal/Transaction.xml MathVariable FreePercentMV | mathvariable | encoded | PLANFIELD -> the plan field FreeWithdrawalPercent, a fact of the program (PlanFields.csv) | FreePercentMV |  |
-| Withdrawal/Transaction.xml MathVariable FreeAmountMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | FreeAmountMV |  |
-| Withdrawal/Transaction.xml MathVariable ExcessMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | ExcessMV |  |
+| Withdrawal/Transaction.xml MathVariable GrossAmountMV | mathvariable | encoded | FIELD -> the activity field GrossAmount, a fact of the case | the gross amount of *an activity* is *an amount* |  |
+| Withdrawal/Transaction.xml MathVariable EffectiveDateMV | mathvariable | encoded | FIELD -> the activity field EffectiveDate, a fact of the case | the effective date of *an activity* is *a date* |  |
+| Withdrawal/Transaction.xml MathVariable AccountValueMV | mathvariable | encoded | POLICYFIELD -> the policy field AccountValue the activity finds, a fact of the case | the account value of the policy before *an activity* is *an amount* |  |
+| Withdrawal/Transaction.xml MathVariable IssueDateMV | mathvariable | encoded | POLICYFIELD -> the policy field IssueDate the activity finds, a fact of the case | the issue date of the policy before *an activity* is *a date* |  |
+| Withdrawal/Transaction.xml MathVariable DurationMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | the duration of *an activity* is *a number* |  |
+| Withdrawal/Transaction.xml MathVariable PolicyYearMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the policy year of *an activity* is *a number* |  |
+| Withdrawal/Transaction.xml MathVariable FreePercentMV | mathvariable | encoded | PLANFIELD -> the plan field FreeWithdrawalPercent, a fact of the program (PlanFields.csv) | the free withdrawal percent of the plan is *a number* |  |
+| Withdrawal/Transaction.xml MathVariable FreeAmountMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the free amount of *an activity* is *an amount* |  |
+| Withdrawal/Transaction.xml MathVariable ExcessMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the excess of *an activity* is *an amount* |  |
 | Withdrawal/Transaction.xml MathVariable ZeroMV | mathvariable | encoded | VALUE -> the constant 0 | ZeroMV |  |
-| Withdrawal/Transaction.xml MathVariable ChargeableAmountMV | mathvariable | encoded | IIF -> an otherwise cascade | ChargeableAmountMV |  |
-| Withdrawal/Transaction.xml MathVariable SurrenderChargeRateMV | mathvariable | encoded | RATE -> a decision table loaded from the plan's rates, DEFAULT as the last line | SurrenderChargeRateMV |  |
-| Withdrawal/Transaction.xml MathVariable SurrenderChargeMV | mathvariable | encoded | reassigned (MathIF) -> an otherwise cascade, the latest assignment first | SurrenderChargeMV |  |
-| Withdrawal/Transaction.xml MathVariable NetAmountMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | NetAmountMV |  |
-| Withdrawal/Transaction.xml MathVariable RemainingValueMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | RemainingValueMV |  |
-| Withdrawal/Transaction.xml MathVariable MinimumBalanceMV | mathvariable | encoded | PLANFIELD -> the plan field MinimumBalance, a fact of the program (PlanFields.csv) | MinimumBalanceMV |  |
+| Withdrawal/Transaction.xml MathVariable ChargeableAmountMV | mathvariable | encoded | IIF -> an otherwise cascade | the chargeable amount of *an activity* is *an amount* |  |
+| Withdrawal/Transaction.xml MathVariable SurrenderChargeRateMV | mathvariable | encoded | RATE -> a decision table loaded from the plan's rates, DEFAULT as the last line | the surrender charge rate of *an activity* is *a number* |  |
+| Withdrawal/Transaction.xml MathVariable SurrenderChargeMV | mathvariable | encoded | reassigned (MathIF) -> an otherwise cascade, the latest assignment first | the surrender charge of *an activity* is *an amount* |  |
+| Withdrawal/Transaction.xml MathVariable NetAmountMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the net amount of *an activity* is *an amount* |  |
+| Withdrawal/Transaction.xml MathVariable RemainingValueMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the remaining value of *an activity* is *an amount* |  |
+| Withdrawal/Transaction.xml MathVariable MinimumBalanceMV | mathvariable | encoded | PLANFIELD -> the plan field MinimumBalance, a fact of the program (PlanFields.csv) | the minimum balance of the plan is *an amount* |  |
 | Withdrawal/ValidateExpressions.xml W001 | validation | encoded | ValidateExpressions Expression -> `the activity fails the check` | W001 | The withdrawal must be a positive amount. |
 | Withdrawal/ValidateExpressions.xml W002 | validation | encoded | ValidateExpressions Expression -> `the activity fails the check` | W002 | A withdrawal of $$$GrossAmountMV$$$ exceeds the account value of $$$AccountValueMV$$$. |
 | Withdrawal/SpawnActivities.xml Spawn FullSurrender | spawn | encoded | Spawn -> `the activity spawns the transaction` (only an activity that fails no check) | FullSurrender |  |

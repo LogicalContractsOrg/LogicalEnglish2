@@ -817,9 +817,11 @@ copy_value(X, V) :- atom_string(A, X), ( atomic_list_concat([_, _, _], '-', A), 
 		 *******************************/
 
 ledger(TN, Assigns, Syms, Checks, Spawns, Copies, Notes, Ledger) :-
-    findall(entry(E, mathvariable, V, M, N, none),
-            ( member(sym(N, K, _, _), Syms), format(string(E), "~w/Transaction.xml MathVariable ~w", [TN, N]),
-              mv_entry(Assigns, N, K, V, M) ), L1a),
+    %  "in the program": the template's words, not the variable's name (2.5)
+    findall(entry(E, mathvariable, V, M, InP, none),
+            ( member(sym(N, K, _, T), Syms), format(string(E), "~w/Transaction.xml MathVariable ~w", [TN, N]),
+              mv_entry(Assigns, N, K, V, M),
+              ( K \= constant(_), catch(sym_text(N, K, T, InP0), _, fail) -> InP = InP0 ; InP = N ) ), L1a),
     nb_getval(oipa_residues, Rs),
     findall(entry(E, Kind, residue, M, Id, none),
             ( member(blk(El, Label, Names, _), Assigns), memberchk(blk(El, Label)-res(Id, _), Rs),

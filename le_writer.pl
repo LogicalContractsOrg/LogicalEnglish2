@@ -1347,7 +1347,8 @@ write_rule(Ctx, Head, Body0, Opts) :-
 prepare_rule(Ctx, Head, Body0, H, B, Hints) :-
     strip_at(Body0, Body1),
     type_hints(Body1, Hints0),
-    simplify_body(Body1, Body),
+    simplify_body(Body1, Body2),
+    implied_negations(Body2, Body),
     (   Body == true
     ->  H = Head, B = true, Hints = Hints0
     ;   copy_term(Head-Body-Hints0, H-B1-Hints),
@@ -2760,6 +2761,57 @@ conj_list((A, B), Gs) :- !, conj_list(A, As), conj_list(B, Bs), append(As, Bs, G
 conj_list(G, [G]).
 
 left_and([C|Cs], S) :- foldl([X, Acc0, and(Acc0, X)]>>true, Cs, C, S).
+
+%!  implied_negations(+Body0, -Body) is det.
+%
+%   A negation that the other conditions of its conjunction make true says
+%   nothing: `it is not the case that (it is not the case that A or it is
+%   not the case that B)` beside `A` and `B` (the same goals, with the same
+%   variables), or `it is not the case that it is not the case that A`
+%   beside `A`. Translators write it as the guard "the values exist" before
+%   the conditions that read them (199 such blocks in the DMN twins); it is
+%   left out (MigrationsRenewalPlan 2.5; review 6, §3.3). Each disjunct must
+%   be the negation of a goal of the conjunction itself (==), so the
+%   negation holds whenever the conjunction does, and the rule means what it
+%   meant. Inside `or`, `otherwise`, a negation and an aggregate, each
+%   conjunction is looked at on its own.
+implied_negations(V, V) :- var(V), !.
+implied_negations(B0, B) :-
+    B0 = and(_, _), !,
+    and_map(implied_negations, B0, B1),
+    conj_list(B1, Gs),
+    (   member(G, Gs), implied_by(Gs, G)
+    ->  drop_implied(B1, Gs, B2), B = B2
+    ;   B = B1
+    ).
+implied_negations(or(A0, B0), or(A, B)) :- !, implied_negations(A0, A), implied_negations(B0, B).
+implied_negations(not(A0), not(A)) :- !, implied_negations(A0, A).
+implied_negations(otherwise(L0), otherwise(L)) :- !, maplist(implied_negations, L0, L).
+implied_negations(forall(C0, G0), forall(C, G)) :- !, implied_negations(C0, C), implied_negations(G0, G).
+implied_negations(agg(Op, E, G0, R), agg(Op, E, G, R)) :- !, implied_negations(G0, G).
+implied_negations(G, G).
+
+%   The conjunction's own tree, each goal mapped (its nesting is the
+%   writer's layout: it is kept).
+and_map(P, and(A0, B0), and(A, B)) :- !, and_map(P, A0, A), and_map(P, B0, B).
+and_map(P, G0, G) :- call(P, G0, G).
+
+drop_implied(and(A0, B0), Gs, B) :- !,
+    drop_implied(A0, Gs, A), drop_implied(B0, Gs, B1),
+    (   A == true -> B = B1 ; B1 == true -> B = A ; B = and(A, B1) ).
+drop_implied(G, Gs, true) :- implied_by(Gs, G), !.
+drop_implied(G, _, G).
+
+implied_by(Gs, G) :-
+    nonvar(G), G = not(D),
+    disjuncts_of(D, Ds),
+    forall(member(Di, Ds),
+           ( nonvar(Di), Di = not(A), nonvar(A), A \= not(_),
+             member(C, Gs), C \== G, C == A )), !.
+
+disjuncts_of(V, [V]) :- var(V), !.
+disjuncts_of(or(A, B), Ds) :- !, disjuncts_of(A, As), disjuncts_of(B, Bs), append(As, Bs, Ds).
+disjuncts_of(D, [D]).
 
 min_max_template(max, le_maximum).
 min_max_template(min, le_minimum).

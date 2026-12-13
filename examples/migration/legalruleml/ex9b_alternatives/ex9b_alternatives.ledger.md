@@ -2,7 +2,7 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex9b-alternatives-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -26,21 +26,21 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | prescriptive statement ps1 | statement | encoded | PrescriptiveStatement -> rules concluding obligations, permissions or prohibitions (deontic.le) | ps1 |  |
 | constitutive statement cs2 | statement | encoded | ConstitutiveStatement -> an LE rule | cs2 |  |
 | Alternatives alt1 | alternatives | encoded | Alternatives -> each alternative's rules hold when it is the interpretation adopted | alt1 |  |
-| assoc2 -> cs_a-b_and_c | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | cs_a-b_and_c |  |
-| assoc2 -> cs_a-b | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | cs_a-b |  |
-| assoc2 -> cs_a-c | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | cs_a-c |  |
-| association_1 -> cs_d-b_and_c | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | cs_d-b_and_c |  |
-| association_1 -> cs_d-b | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | cs_d-b |  |
-| association_1 -> cs_d-c | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | cs_d-c |  |
+| assoc2 -> cs_a-b_and_c | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| assoc2 -> cs_a-b | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| assoc2 -> cs_a-c | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_1 -> cs_d-b_and_c | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_1 -> cs_d-b | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_1 -> cs_d-c | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
 
 ## Residue
 
-- **assoc2 -> cs_a-b_and_c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: cs_a-b_and_c. 
-- **assoc2 -> cs_a-b** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: cs_a-b. 
-- **assoc2 -> cs_a-c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: cs_a-c. 
-- **association_1 -> cs_d-b_and_c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: cs_d-b_and_c. 
-- **association_1 -> cs_d-b** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: cs_d-b. 
-- **association_1 -> cs_d-c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: cs_d-c. 
+- **assoc2 -> cs_a-b_and_c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **assoc2 -> cs_a-b** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **assoc2 -> cs_a-c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_1 -> cs_d-b_and_c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_1 -> cs_d-b** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_1 -> cs_d-c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
 
 ## Source tests
 

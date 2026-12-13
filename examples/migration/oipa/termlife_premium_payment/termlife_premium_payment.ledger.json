@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"PremiumPayment/Transaction.xml MathVariable AmountMV",
-      "in_program":"AmountMV",
+      "in_program":"the amount of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"FIELD -> the activity field Amount, a fact of the case",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"PremiumPayment/Transaction.xml MathVariable ModalPremiumMV",
-      "in_program":"ModalPremiumMV",
+      "in_program":"the modal premium of the policy before *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field ModalPremium the activity finds, a fact of the case",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"PremiumPayment/Transaction.xml MathVariable PaidToDateMV",
-      "in_program":"PaidToDateMV",
+      "in_program":"the paid to date of the policy before *an activity* is *a date*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field PaidToDate the activity finds, a fact of the case",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"PremiumPayment/Transaction.xml MathVariable BillingModeMV",
-      "in_program":"BillingModeMV",
+      "in_program":"the billing mode of the policy before *an activity* is *a value*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field BillingMode the activity finds, a fact of the case",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"PremiumPayment/Transaction.xml MathVariable RatioMV",
-      "in_program":"RatioMV",
+      "in_program":"the ratio of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -43,7 +43,7 @@
     },
     {
       "element":"PremiumPayment/Transaction.xml MathVariable ModesPaidMV",
-      "in_program":"ModesPaidMV",
+      "in_program":"the modes paid of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"FUNCTION -> LE's date and number built-ins",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"PremiumPayment/Transaction.xml MathVariable MonthsPerModeMV",
-      "in_program":"MonthsPerModeMV",
+      "in_program":"the months per mode of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"reassigned (MathIF) -> an otherwise cascade, the latest assignment first",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"PremiumPayment/Transaction.xml MathVariable MonthsAdvancedMV",
-      "in_program":"MonthsAdvancedMV",
+      "in_program":"the months advanced of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"PremiumPayment/Transaction.xml MathVariable NewPaidToDateMV",
-      "in_program":"NewPaidToDateMV",
+      "in_program":"the new paid to date of *an activity* is *a date*",
       "kind":"mathvariable",
       "mapping":"FUNCTION -> LE's date and number built-ins",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"PremiumPayment/Transaction.xml MathVariable UnappliedAmountMV",
-      "in_program":"UnappliedAmountMV",
+      "in_program":"the unapplied amount of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -134,7 +134,7 @@
   },
   "meta": {
     "artifacts": ["PremiumPayment/Transaction.xml" ],
-    "date":"2026-12-10",
+    "date":"2026-12-13",
     "program":"termlife_premium_payment",
     "source":"an OIPA transaction (Rules Palette XML)",
     "translator":"LE2 migration/oipa (oipa_twin.pl)"

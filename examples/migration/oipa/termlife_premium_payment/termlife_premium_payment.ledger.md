@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — PremiumPayment/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -21,16 +21,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| PremiumPayment/Transaction.xml MathVariable AmountMV | mathvariable | encoded | FIELD -> the activity field Amount, a fact of the case | AmountMV |  |
-| PremiumPayment/Transaction.xml MathVariable ModalPremiumMV | mathvariable | encoded | POLICYFIELD -> the policy field ModalPremium the activity finds, a fact of the case | ModalPremiumMV |  |
-| PremiumPayment/Transaction.xml MathVariable PaidToDateMV | mathvariable | encoded | POLICYFIELD -> the policy field PaidToDate the activity finds, a fact of the case | PaidToDateMV |  |
-| PremiumPayment/Transaction.xml MathVariable BillingModeMV | mathvariable | encoded | POLICYFIELD -> the policy field BillingMode the activity finds, a fact of the case | BillingModeMV |  |
-| PremiumPayment/Transaction.xml MathVariable RatioMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | RatioMV |  |
-| PremiumPayment/Transaction.xml MathVariable ModesPaidMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | ModesPaidMV |  |
-| PremiumPayment/Transaction.xml MathVariable MonthsPerModeMV | mathvariable | encoded | reassigned (MathIF) -> an otherwise cascade, the latest assignment first | MonthsPerModeMV |  |
-| PremiumPayment/Transaction.xml MathVariable MonthsAdvancedMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | MonthsAdvancedMV |  |
-| PremiumPayment/Transaction.xml MathVariable NewPaidToDateMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | NewPaidToDateMV |  |
-| PremiumPayment/Transaction.xml MathVariable UnappliedAmountMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | UnappliedAmountMV |  |
+| PremiumPayment/Transaction.xml MathVariable AmountMV | mathvariable | encoded | FIELD -> the activity field Amount, a fact of the case | the amount of *an activity* is *an amount* |  |
+| PremiumPayment/Transaction.xml MathVariable ModalPremiumMV | mathvariable | encoded | POLICYFIELD -> the policy field ModalPremium the activity finds, a fact of the case | the modal premium of the policy before *an activity* is *an amount* |  |
+| PremiumPayment/Transaction.xml MathVariable PaidToDateMV | mathvariable | encoded | POLICYFIELD -> the policy field PaidToDate the activity finds, a fact of the case | the paid to date of the policy before *an activity* is *a date* |  |
+| PremiumPayment/Transaction.xml MathVariable BillingModeMV | mathvariable | encoded | POLICYFIELD -> the policy field BillingMode the activity finds, a fact of the case | the billing mode of the policy before *an activity* is *a value* |  |
+| PremiumPayment/Transaction.xml MathVariable RatioMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the ratio of *an activity* is *a number* |  |
+| PremiumPayment/Transaction.xml MathVariable ModesPaidMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | the modes paid of *an activity* is *an amount* |  |
+| PremiumPayment/Transaction.xml MathVariable MonthsPerModeMV | mathvariable | encoded | reassigned (MathIF) -> an otherwise cascade, the latest assignment first | the months per mode of *an activity* is *a number* |  |
+| PremiumPayment/Transaction.xml MathVariable MonthsAdvancedMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the months advanced of *an activity* is *a number* |  |
+| PremiumPayment/Transaction.xml MathVariable NewPaidToDateMV | mathvariable | encoded | FUNCTION -> LE's date and number built-ins | the new paid to date of *an activity* is *a date* |  |
+| PremiumPayment/Transaction.xml MathVariable UnappliedAmountMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the unapplied amount of *an activity* is *an amount* |  |
 | PremiumPayment/ValidateExpressions.xml P001 | validation | encoded | ValidateExpressions Expression -> `the activity fails the check` | P001 | A payment of $$$AmountMV$$$ is less than one modal premium ($$$ModalPremiumMV$$$). |
 | PremiumPayment/CopyToPolicyFields.xml NewPaidToDateMV -> PaidToDate | copy | encoded | CopyToPolicyFields -> the policy field after the activity (only an activity that fails no check) | PaidToDate |  |
 

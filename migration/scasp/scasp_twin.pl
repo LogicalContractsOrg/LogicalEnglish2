@@ -402,8 +402,10 @@ ledger(Items, Scenarios, Queries, DateNotes, PredNotes-ProgramNotes, Ledger) :-
     findall(entry(E, predicate, encoded, 'a template (the #pred wording, else a naive one)', T, Note),
             ( member(template(F/N, T, _), Items), format(string(E), "~w/~w", [F, N]),
               ( memberchk(F/N-Note, PredNotes) -> true ; Note = none ) ), L1),
-    findall(entry(E, rule, encoded, 'a clause -> an LE rule', 'the rules', none),
-            ( member(rule(H, _, _), Items), functor(H, F, N), format(string(E), "a clause of ~w/~w", [F, N]) ), L2a),
+    %  "in the program": the rules' conclusion, the template's words (2.5)
+    findall(entry(E, rule, encoded, 'a clause -> an LE rule', InP, none),
+            ( member(rule(H, _, _), Items), functor(H, F, N), format(string(E), "a clause of ~w/~w", [F, N]),
+              ( member(template(F/N, T, _), Items) -> InP = T ; InP = 'the rules' ) ), L2a),
     list_to_set(L2a, L2),
     findall(C, member(constraint(C, _), Items), Cs),
     findall(entry(E, denial, encoded, 'a denial -> an integrity constraint, it must not be true that …', 'the constraints', none),

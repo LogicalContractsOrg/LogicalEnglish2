@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — Issue/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -21,18 +21,18 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| Issue/Transaction.xml MathVariable FaceAmountMV | mathvariable | encoded | FIELD -> the activity field FaceAmount, a fact of the case | FaceAmountMV |  |
-| Issue/Transaction.xml MathVariable BillingModeMV | mathvariable | encoded | FIELD -> the activity field BillingMode, a fact of the case | BillingModeMV |  |
-| Issue/Transaction.xml MathVariable IssueDateMV | mathvariable | encoded | FIELD -> the activity field EffectiveDate, a fact of the case | IssueDateMV |  |
-| Issue/Transaction.xml MathVariable DateOfBirthMV | mathvariable | encoded | POLICYFIELD -> the policy field InsuredDateOfBirth the activity finds, a fact of the case | DateOfBirthMV |  |
-| Issue/Transaction.xml MathVariable GenderMV | mathvariable | encoded | POLICYFIELD -> the policy field InsuredGender the activity finds, a fact of the case | GenderMV |  |
-| Issue/Transaction.xml MathVariable TobaccoMV | mathvariable | encoded | POLICYFIELD -> the policy field InsuredTobacco the activity finds, a fact of the case | TobaccoMV |  |
-| Issue/Transaction.xml MathVariable IssueAgeMV | mathvariable | approximated | FUNCTION ANBAgeOf -> the age six calendar months later (lib/temporal) | IssueAgeMV |  |
-| Issue/Transaction.xml MathVariable PremiumRateMV | mathvariable | encoded | RATE -> a decision table loaded from the plan's rates, DEFAULT as the last line | PremiumRateMV |  |
-| Issue/Transaction.xml MathVariable PolicyFeeMV | mathvariable | encoded | PLANFIELD -> the plan field PolicyFee, a fact of the program (PlanFields.csv) | PolicyFeeMV |  |
-| Issue/Transaction.xml MathVariable AnnualPremiumMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | AnnualPremiumMV |  |
-| Issue/Transaction.xml MathVariable ModalFactorMV | mathvariable | encoded | reassigned (MathIF) -> an otherwise cascade, the latest assignment first | ModalFactorMV |  |
-| Issue/Transaction.xml MathVariable ModalPremiumMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | ModalPremiumMV |  |
+| Issue/Transaction.xml MathVariable FaceAmountMV | mathvariable | encoded | FIELD -> the activity field FaceAmount, a fact of the case | the face amount of *an activity* is *an amount* |  |
+| Issue/Transaction.xml MathVariable BillingModeMV | mathvariable | encoded | FIELD -> the activity field BillingMode, a fact of the case | the billing mode of *an activity* is *a value* |  |
+| Issue/Transaction.xml MathVariable IssueDateMV | mathvariable | encoded | FIELD -> the activity field EffectiveDate, a fact of the case | the effective date of *an activity* is *a date* |  |
+| Issue/Transaction.xml MathVariable DateOfBirthMV | mathvariable | encoded | POLICYFIELD -> the policy field InsuredDateOfBirth the activity finds, a fact of the case | the insured date of birth of the policy before *an activity* is *a date* |  |
+| Issue/Transaction.xml MathVariable GenderMV | mathvariable | encoded | POLICYFIELD -> the policy field InsuredGender the activity finds, a fact of the case | the insured gender of the policy before *an activity* is *a value* |  |
+| Issue/Transaction.xml MathVariable TobaccoMV | mathvariable | encoded | POLICYFIELD -> the policy field InsuredTobacco the activity finds, a fact of the case | the insured tobacco of the policy before *an activity* is *a value* |  |
+| Issue/Transaction.xml MathVariable IssueAgeMV | mathvariable | approximated | FUNCTION ANBAgeOf -> the age six calendar months later (lib/temporal) | the issue age of *an activity* is *a number* |  |
+| Issue/Transaction.xml MathVariable PremiumRateMV | mathvariable | encoded | RATE -> a decision table loaded from the plan's rates, DEFAULT as the last line | the premium rate of *an activity* is *a number* |  |
+| Issue/Transaction.xml MathVariable PolicyFeeMV | mathvariable | encoded | PLANFIELD -> the plan field PolicyFee, a fact of the program (PlanFields.csv) | the policy fee of the plan is *an amount* |  |
+| Issue/Transaction.xml MathVariable AnnualPremiumMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the annual premium of *an activity* is *an amount* |  |
+| Issue/Transaction.xml MathVariable ModalFactorMV | mathvariable | encoded | reassigned (MathIF) -> an otherwise cascade, the latest assignment first | the modal factor of *an activity* is *a number* |  |
+| Issue/Transaction.xml MathVariable ModalPremiumMV | mathvariable | encoded | EXPRESSION -> a rule, the MathVariables it reads as conditions | the modal premium of *an activity* is *an amount* |  |
 | Issue/Transaction.xml MathVariable ActiveStatusMV | mathvariable | encoded | VALUE -> the constant Active | ActiveStatusMV |  |
 | Issue/ValidateExpressions.xml I001 | validation | encoded | ValidateExpressions Expression -> `the activity fails the check` | I001 | The insured's issue age of $$$IssueAgeMV$$$ is outside 18 to 65. |
 | Issue/ValidateExpressions.xml I002 | validation | encoded | ValidateExpressions Expression -> `the activity fails the check` | I002 | The face amount must be at least $50,000. |

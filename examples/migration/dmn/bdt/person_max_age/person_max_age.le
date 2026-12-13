@@ -50,13 +50,7 @@ the age of the check result is -1 if
     it is not the case that the as of date of the parameters is a date.
 
 rule check_result_4 with provenance the model at decision checkResult:
-the age of the check result is a value if
-    it is not the case that
-        it is not the case that the date of birth of the check result is a second value
-        or it is not the case that the as of date of the parameters is a date
-    and the date of birth of the check result is the second value
-    and the as of date of the parameters is the date
-    and the number of whole years from the second value to the date is the value.
+the age of the check result is the number of whole years from the date of birth of the check result to the as of date of the parameters.
 
 rule check_result_5 with provenance the model at decision checkResult:
 the check result is true if

@@ -2,7 +2,7 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex10-mix-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -42,24 +42,24 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Reparation rep1 | reparation | residue | a Reparation whose penalty or statement is missing: dropped | rep1 |  |
 | Reparation rep1 | reparation | approximated | a Reparation with nothing to conclude | rep1 |  |
 | Override cs2 over cs1 | override | residue | an Override naming a rule the document does not contain: dropped | cs2 |  |
-| association_1 -> obl101 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | obl101 |  |
-| association_2 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule1 |  |
-| association_3 -> rule2 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule2 |  |
-| association_4 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule1 |  |
-| association_4 -> rule2 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule2 |  |
-| association_5 -> rule2 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule2 |  |
-| association_5 -> rule3 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule3 |  |
-| association_6 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule1 |  |
-| association_6 -> rule2 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule2 |  |
-| association_7 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule1 |  |
-| association_8 -> nev1 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | nev1 |  |
-| association_8 -> nev2 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | nev2 |  |
-| association_9 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule1 |  |
-| association_9 -> body1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | body1 |  |
-| association_11 -> ps3 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | ps3 |  |
-| ruleContext1 -> stmt1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | stmt1 |  |
-| ruleInfo4 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule1 |  |
-| ruleInfo4 -> rule4 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | rule4 |  |
+| association_1 -> obl101 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_2 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_3 -> rule2 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_4 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_4 -> rule2 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_5 -> rule2 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_5 -> rule3 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_6 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_6 -> rule2 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_7 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_8 -> nev1 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried |  |  |
+| association_8 -> nev2 | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried |  |  |
+| association_9 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_9 -> body1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| association_11 -> ps3 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| ruleContext1 -> stmt1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| ruleInfo4 -> rule1 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
+| ruleInfo4 -> rule4 | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
 
 ## Residue
 
@@ -68,20 +68,20 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **statement ps1** (statement) — a statement the translator could not read (an atom with no relation, a keyref to nothing): left out; in the program: ps1. 
 - **Reparation rep1** (reparation) — a Reparation whose penalty or statement is missing: dropped; in the program: rep1. 
 - **Override cs2 over cs1** (override) — an Override naming a rule the document does not contain: dropped; in the program: cs2. 
-- **association_1 -> obl101** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: obl101. 
-- **association_2 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule1. 
-- **association_3 -> rule2** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule2. 
-- **association_4 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule1. 
-- **association_4 -> rule2** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule2. 
-- **association_5 -> rule2** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule2. 
-- **association_5 -> rule3** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule3. 
-- **association_6 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule1. 
-- **association_6 -> rule2** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule2. 
-- **association_7 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule1. 
-- **association_9 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule1. 
-- **association_9 -> body1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: body1. 
-- **association_11 -> ps3** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: ps3. 
-- **ruleContext1 -> stmt1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: stmt1. 
-- **ruleInfo4 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule1. 
-- **ruleInfo4 -> rule4** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: rule4. 
+- **association_1 -> obl101** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_2 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_3 -> rule2** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_4 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_4 -> rule2** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_5 -> rule2** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_5 -> rule3** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_6 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_6 -> rule2** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_7 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_9 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_9 -> body1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **association_11 -> ps3** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **ruleContext1 -> stmt1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **ruleInfo4 -> rule1** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+- **ruleInfo4 -> rule4** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
 

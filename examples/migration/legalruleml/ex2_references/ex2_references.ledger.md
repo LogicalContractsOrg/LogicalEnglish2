@@ -2,7 +2,7 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex2-references-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-13
 
 ## Summary
 
@@ -35,11 +35,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | source ref9 | source | encoded | LegalSource -> a document; the rules it is associated with cite it (with provenance) | ref9 |  |
 | source ex-rule_1b | source | encoded | LegalSource -> a document; the rules it is associated with cite it (with provenance) | ex-rule_1b |  |
 | source oasis-rule_1b | source | encoded | LegalSource -> a document; the rules it is associated with cite it (with provenance) | oasis-rule_1b |  |
-| association_2 -> ex-rule_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | ex-rule_1b |  |
-| association_4 -> oasis-rule_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried | oasis-rule_1b |  |
-| ruleInfo2 -> stmt_1a | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing | stmt_1a |  |
+| association_2 -> ex-rule_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried |  |  |
+| association_4 -> oasis-rule_1b | context | approximated | an Association or Context of an element inside a rule (an atom, a deontic formula): LE cites sources per rule, so it is not carried |  |  |
+| ruleInfo2 -> stmt_1a | context | residue | an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing |  |  |
 
 ## Residue
 
-- **ruleInfo2 -> stmt_1a** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: stmt_1a. 
+- **ruleInfo2 -> stmt_1a** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
 

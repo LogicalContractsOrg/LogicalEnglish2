@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"Deposit/Transaction.xml MathVariable GrossAmountMV",
-      "in_program":"GrossAmountMV",
+      "in_program":"the gross amount of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"FIELD -> the activity field GrossAmount, a fact of the case",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"Deposit/Transaction.xml MathVariable AccountValueMV",
-      "in_program":"AccountValueMV",
+      "in_program":"the account value of the policy before *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"POLICYFIELD -> the policy field AccountValue the activity finds, a fact of the case",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"Deposit/Transaction.xml MathVariable PremiumTaxRateMV",
-      "in_program":"PremiumTaxRateMV",
+      "in_program":"the premium tax rate of the plan is *a number*",
       "kind":"mathvariable",
       "mapping":"PLANFIELD -> the plan field PremiumTaxRate, a fact of the program (PlanFields.csv)",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"Deposit/Transaction.xml MathVariable PremiumTaxMV",
-      "in_program":"PremiumTaxMV",
+      "in_program":"the premium tax of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"Deposit/Transaction.xml MathVariable BonusRateMV",
-      "in_program":"BonusRateMV",
+      "in_program":"the bonus rate of *an activity* is *a number*",
       "kind":"mathvariable",
       "mapping":"IIF -> an otherwise cascade",
       "note":"",
@@ -59,7 +59,7 @@
     },
     {
       "element":"Deposit/Transaction.xml MathVariable BonusMV",
-      "in_program":"BonusMV",
+      "in_program":"the bonus of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"Deposit/Transaction.xml MathVariable NetDepositMV",
-      "in_program":"NetDepositMV",
+      "in_program":"the net deposit of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"Deposit/Transaction.xml MathVariable NewAccountValueMV",
-      "in_program":"NewAccountValueMV",
+      "in_program":"the new account value of *an activity* is *an amount*",
       "kind":"mathvariable",
       "mapping":"EXPRESSION -> a rule, the MathVariables it reads as conditions",
       "note":"",
@@ -142,7 +142,7 @@
   },
   "meta": {
     "artifacts": ["Deposit/Transaction.xml" ],
-    "date":"2026-12-10",
+    "date":"2026-12-13",
     "program":"annuity_deposit",
     "source":"an OIPA transaction (Rules Palette XML)",
     "translator":"LE2 migration/oipa (oipa_twin.pl)"
