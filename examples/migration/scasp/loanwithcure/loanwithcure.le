@@ -62,7 +62,7 @@ scenario payment is, as stated in the source program at scenario payment:
     the_borrower pays 525 to the_lender on 2016-06-05.
     the_borrower notifies the_lender on 2016-06-06 that the_borrower pays 525 to the_lender on 2016-06-05.
     % pending — adjudicated: s(CASP) (sCASP pack, scasp_forall prev or not) answers that the borrower defaults on 2016-06-06, yet cures_the_failure_of_on_or_before(the_borrower, obligation2, 2016-06-06) succeeds on its own (payment on 2016-06-05, notice on 2016-06-06), so by the program's rules the default's not-cured condition fails: constructive negation over the anonymous variable in is_that/2. The twin follows the rules (no default):
-    % query_1 expects answers ["the_borrower defaults on 2016-06-06"].
+    % query_1 expects answers [].
 
 query query_1 is:
     which borrower defaults on which date.

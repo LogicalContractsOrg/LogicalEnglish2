@@ -2,7 +2,7 @@
 
 Source: an s(CASP) program — classic_negation_inconstistent.pl
 Translator: LE2 migration/scasp (scasp_twin.pl)
-Date: 2026-09-23
+Date: 2026-12-13
 
 ## Summary
 

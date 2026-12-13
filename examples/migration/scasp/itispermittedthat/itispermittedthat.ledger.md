@@ -2,7 +2,7 @@
 
 Source: an s(CASP) program — itispermittedthat-scasp.pl
 Translator: LE2 migration/scasp (scasp_twin.pl)
-Date: 2026-09-23
+Date: 2026-12-13
 
 ## Summary
 
@@ -31,9 +31,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Automatic_Early_Termination_applies_to_for_of_Default/2 | predicate | encoded | a template (the #pred wording, else a naive one) | Automatic Early Termination applies to *a party* for *an event* of Default | Declared dynamic by the source and given no clause there: data a scenario supplies, so the twin marks its template a scenario element (; undefined). |
 | designates_at_that/3 | predicate | encoded | a template (the #pred wording, else a naive one) | *a party* designates at *a time* that *an eventuality* | Declared dynamic by the source and given no clause there: data a scenario supplies, so the twin marks its template a scenario element (; undefined). |
 | occurs_at/2 | predicate | encoded | a template (the #pred wording, else a naive one) | *an event* occurs at *a time* | Declared dynamic by the source and given no clause there: data a scenario supplies, so the twin marks its template a scenario element (; undefined). |
-| a clause of It_is_permitted_that/1 | rule | encoded | a clause -> an LE rule | the rules |  |
+| a clause of It_is_permitted_that/1 | rule | encoded | a clause -> an LE rule | It is permitted that *an eventuality* |  |
 | Scenario one | scenario | encoded | an LE1 scenario -> a scenario | one |  |
-| ?- 'It_is_permitted_that'(designates_at_that(_92704,_92706,occurs_at(_92712,_92714))) | query | encoded | a ?- query -> a query, asked in every scenario | the queries |  |
+| ?- 'It_is_permitted_that'(designates_at_that(_25450,_25452,occurs_at(_25458,_25460))) | query | encoded | a ?- query -> a query, asked in every scenario | the queries |  |
 
 ## Source tests
 

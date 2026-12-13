@@ -59,7 +59,7 @@
     },
     {
       "element":"a clause of some_tm_goes_from_to/2",
-      "in_program":"the rules",
+      "in_program":"*a thing* some tm goes from to *a second thing*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -67,7 +67,7 @@
     },
     {
       "element":"a clause of it_changes_from_to_and_from_to/5",
-      "in_program":"the rules",
+      "in_program":"*a thing* it changes from to and from to *a second thing* with *a third thing* with *a fourth thing* with *a fifth thing*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -75,7 +75,7 @@
     },
     {
       "element":"a clause of the_head_of_is_leaving/3",
-      "in_program":"the rules",
+      "in_program":"*a thing* the head of is leaving *a second thing* with *a third thing*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -83,7 +83,7 @@
     },
     {
       "element":"a clause of moves_to_and_to/5",
-      "in_program":"the rules",
+      "in_program":"*a thing* moves to and to *a second thing* with *a third thing* with *a fourth thing* with *a fifth thing*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -91,7 +91,7 @@
     },
     {
       "element":"a clause of is_left_after_and_is_left_after/4",
-      "in_program":"the rules",
+      "in_program":"*a thing* is left after and is left after *a second thing* with *a third thing* with *a fourth thing*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -106,7 +106,7 @@
       "verdict":"encoded"
     },
     {
-      "element":"?- some_tm_goes_from_to([1,1,1,b],_69938)",
+      "element":"?- some_tm_goes_from_to([1,1,1,b],_24710)",
       "in_program":"the queries",
       "kind":"query",
       "mapping":"a ?- query -> a query, asked in every scenario",
@@ -138,11 +138,12 @@
   },
   "meta": {
     "artifacts": ["turingcomplete-scasp.pl" ],
-    "date":"2026-09-23",
+    "date":"2026-12-13",
     "program":"turingcomplete",
     "source":"an s(CASP) program",
     "translator":"LE2 migration/scasp (scasp_twin.pl)"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":1
 }

@@ -12,9 +12,13 @@
 
 the target language is: prolog.
 
+the knowledge base criminaljustice includes these resources:
+    lists.
+
 the templates are:
     *a person* has *a right* with *a thing* in *a proceeding* under *an article* of *a law*.
     exception to *an article* applies to *a person* under *an article* of *a law*.
+    *a thing* is the member of *a second thing*.
     *a person* is *a status* in *a proceeding*.
     *a person* is involved in *a proceeding*.
     *a proceeding* is ongoing.
@@ -24,7 +28,6 @@ the templates are:
     *a person* is represented by *a lawyer*; scenario element.
     *a person* speaks *a language*; scenario element.
     *a proceeding* has *a status*; scenario element.
-    *a thing* is the member of *a second thing*.
     *a person* isin danger of *a thing*; scenario element.
     *a proceeding* isin the language *a language*; scenario element.
     *a person* has *a right* in *a proceeding* under *an article*.
@@ -54,6 +57,13 @@ a person has the_right_to_access_materials with the_trial in a proceeding under 
 exception to "article_7_(_3_)" applies to a person under "article_7_(_4_)" of "Directive_2012_(_13_)" if
     the person isin danger of a thing
     and the thing is in [life, fundamental_rights, public_interest].
+
+a thing is the member of a second thing if
+    the second thing is the thing followed by a list.
+
+a thing is the member of a second thing if
+    the second thing is an item followed by a list
+    and the thing is in the list.
 
 a person has the_right_to_interpretation with a thing in a proceeding under article_10 of Italian_law if
     the person is criminal_subject in the proceeding

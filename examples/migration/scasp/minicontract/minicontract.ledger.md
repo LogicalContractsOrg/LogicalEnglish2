@@ -2,7 +2,7 @@
 
 Source: an s(CASP) program — minicontract-scasp.pl
 Translator: LE2 migration/scasp (scasp_twin.pl)
-Date: 2026-09-23
+Date: 2026-12-13
 
 ## Summary
 
@@ -28,10 +28,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | the_service_recipient_delivers_requested_information_before/1 | predicate | encoded | a template (the #pred wording, else a naive one) | the service recipient delivers requested information before *a date* | Declared dynamic by the source and given no clause there: data a scenario supplies, so the twin marks its template a scenario element (; undefined). |
 | is_signed_by_the_service_provider/1 | predicate | encoded | a template (the #pred wording, else a naive one) | *a contract* is signed by the service provider | Declared dynamic by the source and given no clause there: data a scenario supplies, so the twin marks its template a scenario element (; undefined). |
 | is_also_signed_by_the_service_recipient/1 | predicate | encoded | a template (the #pred wording, else a naive one) | *a contract* is also signed by the service recipient | Declared dynamic by the source and given no clause there: data a scenario supplies, so the twin marks its template a scenario element (; undefined). |
-| a clause of is_a_valid_contract/1 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of The_terms_of_the_contract_are_met/0 | rule | encoded | a clause -> an LE rule | the rules |  |
+| a clause of is_a_valid_contract/1 | rule | encoded | a clause -> an LE rule | *a contract* is a valid contract |  |
+| a clause of The_terms_of_the_contract_are_met/0 | rule | encoded | a clause -> an LE rule | The terms of the contract are met |  |
 | Scenario one | scenario | encoded | an LE1 scenario -> a scenario | one |  |
-| ?- is_a_valid_contract(_190850) | query | encoded | a ?- query -> a query, asked in every scenario | the queries |  |
+| ?- is_a_valid_contract(_24084) | query | encoded | a ?- query -> a query, asked in every scenario | the queries |  |
 
 ## Source tests
 

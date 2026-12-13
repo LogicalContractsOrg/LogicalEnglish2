@@ -2,7 +2,7 @@
 
 Source: an s(CASP) program — family.pl
 Translator: LE2 migration/scasp (scasp_twin.pl)
-Date: 2026-09-23
+Date: 2026-12-13
 
 ## Summary
 
@@ -36,17 +36,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | brother/2 | predicate | encoded | a template (the #pred wording, else a naive one) | *a thing* is the brother of *a second thing* |  |
 | cousin/2 | predicate | encoded | a template (the #pred wording, else a naive one) | *a thing* is the cousin of *a second thing* |  |
 | hardmath/1 | predicate | encoded | a template (the #pred wording, else a naive one) | *a thing* is a hardmath |  |
-| a clause of test1/1 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of test2/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of test3/1 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of parent/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of grandparent/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of ancestor/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of sibling/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of sister/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of brother/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of cousin/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of hardmath/1 | rule | encoded | a clause -> an LE rule | the rules |  |
+| a clause of test1/1 | rule | encoded | a clause -> an LE rule | *a thing* is test one |  |
+| a clause of test2/2 | rule | encoded | a clause -> an LE rule | *a thing* is the test two of *a second thing* |  |
+| a clause of test3/1 | rule | encoded | a clause -> an LE rule | *a thing* is test three |  |
+| a clause of parent/2 | rule | encoded | a clause -> an LE rule | *a thing* is the parent of *a second thing* |  |
+| a clause of grandparent/2 | rule | encoded | a clause -> an LE rule | *a thing* is the grandparent of *a second thing* |  |
+| a clause of ancestor/2 | rule | encoded | a clause -> an LE rule | *a thing* is the ancestor of *a second thing* |  |
+| a clause of sibling/2 | rule | encoded | a clause -> an LE rule | *a thing* is the sibling of *a second thing* |  |
+| a clause of sister/2 | rule | encoded | a clause -> an LE rule | *a thing* is the sister of *a second thing* |  |
+| a clause of brother/2 | rule | encoded | a clause -> an LE rule | *a thing* is the brother of *a second thing* |  |
+| a clause of cousin/2 | rule | encoded | a clause -> an LE rule | *a thing* is the cousin of *a second thing* |  |
+| a clause of hardmath/1 | rule | encoded | a clause -> an LE rule | *a thing* is a hardmath |  |
 | ?- ancestor(bob,sam) | query | encoded | a ?- query -> a query, asked in every scenario | the queries |  |
 | a fact of test1/1 with a variable | source | encoded | as the source has it | the rules | As in the source: a fact with a variable holds for every value of it (the verifier notes a fact that introduces a variable). |
 | the rules of test1, test2, test3 | source | encoded | as the source has it | the rules | As in the source: these predicates depend on one another through negation (the program is not stratified). s(CASP) gives them its stable-model meaning; LE's Prolog engine may loop or differ, and the verifier says so. |

@@ -12,9 +12,14 @@
 
 the target language is: prolog.
 
+the knowledge base list includes these resources:
+    lists.
+
+the functions are:
+    the concatenation of *a list* then *a list* is *a list*.
+
 the templates are:
     *a set* is a subset of *a set*.
-    the concatenation of *a list* then *a list* is *a list*.
     *a thing* followed by is *a second thing* with *a third thing*.
     *a thing* is a set; scenario element.
     *a thing* belongs to *a set*; scenario element.
@@ -34,14 +39,10 @@ a set is a subset of a second set if
 
 the concatenation of [] then a list is the list.
 
-% RESIDUE list_pattern_1 BEGIN: a clause that takes a list apart
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Logical English has no list patterns (a list's first element and the rest, [H|T]); a recursive definition over a list is written with an included Prolog resource, or restated with aggregates
-%   prolog:
-%   | the_concatenation_of_then_is(['A'|'B'], 'C', ['A'|'D']) :-
-%   |     the_concatenation_of_then_is('B', 'C', 'D').
-%   | 
-% RESIDUE list_pattern_1 END
+the concatenation of a list then a second list is a third list if
+    the list is an item followed by a fourth list
+    and the third list is the item followed by a fifth list
+    and the concatenation of the fourth list then the second list is the fifth list.
 
 a thing followed by is a second thing with a third thing if
     the third thing has as head before the thing with the second thing.

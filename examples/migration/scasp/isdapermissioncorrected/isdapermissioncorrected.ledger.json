@@ -83,7 +83,7 @@
     },
     {
       "element":"a clause of it_is_permitted_that/1",
-      "in_program":"the rules",
+      "in_program":"it is permitted that *an eventuality*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -98,7 +98,7 @@
       "verdict":"encoded"
     },
     {
-      "element":"?- it_is_permitted_that(designates_that(_78332,occurs_at(_78338,_78340)))",
+      "element":"?- it_is_permitted_that(designates_that(_25676,occurs_at(_25682,_25684)))",
       "in_program":"the queries",
       "kind":"query",
       "mapping":"a ?- query -> a query, asked in every scenario",
@@ -114,11 +114,12 @@
   },
   "meta": {
     "artifacts": ["isdapermissioncorrected-scasp.pl" ],
-    "date":"2026-09-23",
+    "date":"2026-12-13",
     "program":"isdapermissioncorrected",
     "source":"an s(CASP) program",
     "translator":"LE2 migration/scasp (scasp_twin.pl)"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":1
 }

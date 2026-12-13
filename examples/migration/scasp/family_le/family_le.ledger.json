@@ -19,7 +19,7 @@
     },
     {
       "element":"a clause of is_a_grandparent_of/2",
-      "in_program":"the rules",
+      "in_program":"*a person* is a grandparent of *a person*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -34,7 +34,7 @@
       "verdict":"encoded"
     },
     {
-      "element":"?- is_a_grandparent_of(_23498,_23500)",
+      "element":"?- is_a_grandparent_of(_21350,_21352)",
       "in_program":"the queries",
       "kind":"query",
       "mapping":"a ?- query -> a query, asked in every scenario",
@@ -50,11 +50,12 @@
   },
   "meta": {
     "artifacts": ["family-le-scasp.pl" ],
-    "date":"2026-09-23",
+    "date":"2026-12-13",
     "program":"family_le",
     "source":"an s(CASP) program",
     "translator":"LE2 migration/scasp (scasp_twin.pl)"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":1
 }

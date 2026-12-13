@@ -2,7 +2,7 @@
 
 Source: an s(CASP) program — citizenshiptrust-scasp.pl
 Translator: LE2 migration/scasp (scasp_twin.pl)
-Date: 2026-09-23
+Date: 2026-12-13
 
 ## Summary
 
@@ -32,15 +32,15 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | is_settled_in_the_UK_on/2 | predicate | encoded | a template (the #pred wording, else a naive one) | *a person* is settled in the UK on *a date* | Declared dynamic by the source and given no clause there: data a scenario supplies, so the twin marks its template a scenario element (; undefined). |
 | says_that/2 | predicate | encoded | a template (the #pred wording, else a naive one) | *a person* says that *a sentence* | Declared dynamic by the source and given no clause there: data a scenario supplies, so the twin marks its template a scenario element (; undefined). |
 | is_qualified_to_determine_fatherhood/1 | predicate | encoded | a template (the #pred wording, else a naive one) | *a person* is qualified to determine fatherhood | Declared dynamic by the source and given no clause there: data a scenario supplies, so the twin marks its template a scenario element (; undefined). |
-| a clause of acquires_British_citizenship_on/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of is_a_parent_of/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of is_citizen_or_settled/2 | rule | encoded | a clause -> an LE rule | the rules |  |
-| a clause of is_the_father_of/2 | rule | encoded | a clause -> an LE rule | the rules |  |
+| a clause of acquires_British_citizenship_on/2 | rule | encoded | a clause -> an LE rule | *a person* acquires British citizenship on *a date* |  |
+| a clause of is_a_parent_of/2 | rule | encoded | a clause -> an LE rule | *a person* is a parent of *a second person* |  |
+| a clause of is_citizen_or_settled/2 | rule | encoded | a clause -> an LE rule | *a person* is citizen or settled *a date* |  |
+| a clause of is_the_father_of/2 | rule | encoded | a clause -> an LE rule | *a person* is the father of *a person* |  |
 | Scenario alice | scenario | encoded | an LE1 scenario -> a scenario | alice |  |
 | Scenario harry | scenario | encoded | an LE1 scenario -> a scenario | harry |  |
 | Scenario trust_harry | scenario | encoded | an LE1 scenario -> a scenario | trust_harry |  |
 | Scenario alice_harry | scenario | encoded | an LE1 scenario -> a scenario | alice_harry |  |
-| ?- acquires_British_citizenship_on(_112870,_112872) | query | encoded | a ?- query -> a query, asked in every scenario | the queries |  |
+| ?- acquires_British_citizenship_on(_42618,_42620) | query | encoded | a ?- query -> a query, asked in every scenario | the queries |  |
 
 ## Source tests
 

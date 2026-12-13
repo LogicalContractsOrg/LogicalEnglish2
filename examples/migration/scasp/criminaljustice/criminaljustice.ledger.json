@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":26,"residue":0},
+  "counts": {"approximated":0,"encoded":28,"residue":0},
   "entries": [
     {
       "element":"has_with_in_under_of/6",
@@ -15,6 +15,14 @@
       "kind":"predicate",
       "mapping":"a template (the #pred wording, else a naive one)",
       "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"member/2",
+      "in_program":"*a thing* is the member of *a second thing*",
+      "kind":"predicate",
+      "mapping":"a template (the #pred wording, else a naive one)",
+      "note":"Source defect: the source states facts of member/2, the name of a built-in, and its rules call only the built-in, so nothing reads them (the verifier reports the facts unconsumed).",
       "verdict":"encoded"
     },
     {
@@ -90,14 +98,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"member/2",
-      "in_program":"*a thing* is the member of *a second thing*",
-      "kind":"predicate",
-      "mapping":"a template (the #pred wording, else a naive one)",
-      "note":"Source defect: the source states facts of member/2, the name of a built-in, and its rules call only the built-in, so nothing reads them (the verifier reports the facts unconsumed).",
-      "verdict":"encoded"
-    },
-    {
       "element":"is_in_danger_of/2",
       "in_program":"*a person* isin danger of *a thing*",
       "kind":"predicate",
@@ -139,7 +139,7 @@
     },
     {
       "element":"a clause of has_with_in_under_of/6",
-      "in_program":"the rules",
+      "in_program":"*a person* has *a right* with *a thing* in *a proceeding* under *an article* of *a law*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -147,7 +147,15 @@
     },
     {
       "element":"a clause of exception_to_applies_to_under_of/4",
-      "in_program":"the rules",
+      "in_program":"exception to *an article* applies to *a person* under *an article* of *a law*",
+      "kind":"rule",
+      "mapping":"a clause -> an LE rule",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"a clause of member/2",
+      "in_program":"*a thing* is the member of *a second thing*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -155,7 +163,7 @@
     },
     {
       "element":"a clause of is_in/3",
-      "in_program":"the rules",
+      "in_program":"*a person* is *a status* in *a proceeding*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -163,7 +171,7 @@
     },
     {
       "element":"a clause of is_involved_in/2",
-      "in_program":"the rules",
+      "in_program":"*a person* is involved in *a proceeding*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -171,7 +179,7 @@
     },
     {
       "element":"a clause of is_ongoing/1",
-      "in_program":"the rules",
+      "in_program":"*a proceeding* is ongoing",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -179,7 +187,7 @@
     },
     {
       "element":"a clause of knows/2",
-      "in_program":"the rules",
+      "in_program":"*a person* knows *a language*",
       "kind":"rule",
       "mapping":"a clause -> an LE rule",
       "note":"",
@@ -202,11 +210,19 @@
       "verdict":"encoded"
     },
     {
-      "element":"?- exception_to_applies_to_under_of(_40040,_40042,_40044,_40046)",
+      "element":"?- exception_to_applies_to_under_of(_1486,_1488,_1490,_1492)",
       "in_program":"the queries",
       "kind":"query",
       "mapping":"a ?- query -> a query, asked in every scenario",
       "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"a fact of member/2 with a variable",
+      "in_program":"the rules",
+      "kind":"source",
+      "mapping":"as the source has it",
+      "note":"As in the source: a fact with a variable holds for every value of it (the verifier notes a fact that introduces a variable).",
       "verdict":"encoded"
     }
   ],
@@ -221,11 +237,12 @@
   },
   "meta": {
     "artifacts": ["criminaljustice-scasp.pl" ],
-    "date":"2026-09-23",
+    "date":"2026-12-13",
     "program":"criminaljustice",
     "source":"an s(CASP) program",
     "translator":"LE2 migration/scasp (scasp_twin.pl)"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":2
 }
