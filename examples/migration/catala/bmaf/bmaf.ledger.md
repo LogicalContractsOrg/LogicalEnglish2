@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/bmaf.yaml
 Translator: LE2 migration/catala
-Date: 2026-12-12
+Date: 2026-12-13
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary
@@ -23,7 +23,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | cat:bmaf#date_courante | input | encoded | input -> a fact the scenario states | la date courante est *une date* |  |
-| cat:bmaf#montant | derived | approximated | derived value -> a rule, the formula's names as conditions | le montant est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:bmaf#montant | derived | approximated | derived value -> a rule, the formula's names as conditions | le montant est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; where they form a table, the twin's table of unique match reports it too, and otherwise the twin takes the first |
 
 ## Source tests
 

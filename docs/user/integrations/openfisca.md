@@ -311,7 +311,7 @@ approximated (changed in a documented way) or left as residue.
 | `where`, `select`, `max_`, `min_`, `clip`, `round_`, `np.floor`, `np.ceil`, `&`, `\|`, `~`, `np.isin` | `otherwise`, the maximum and the minimum, rounding, `and`, `or`, `it is not the case that`, a list of values | encoded |
 | `parameters(period).a.b` with dated `values` | one rule per value, tested on `the calculation date` | encoded |
 | a parameter indexed by a key (`[state]`, `[size]`) | one fact per row, with its dates | encoded |
-| a marginal-rate scale (`rate` and `threshold` brackets) and its `calc` | the brackets written out: each rate times the part of the base in its bracket | encoded |
+| a marginal-rate scale (`rate` and `threshold` brackets) and its `calc` | a decision table of all matches, one row per bracket and date (`lower bound`, `upper bound`, `in force`, `rate`), and a sum: for each row in force on the calculation date, the rate times the part of the base between the bounds (the bounds times the factor when `calc` has one). Since 13 December 2026; a scale whose `calc` rounds each bracket is still written out bracket by bracket | encoded |
 | a single-amount scale (`amount` and `threshold` brackets) | the amount of the highest threshold reached | encoded |
 | a scale of average rates | not translated | residue |
 | `period.last_year`, `period.n_2`, `period.last_month`, `period.last_3_months` | a template with a place for the period, and facts relating the periods (below) | encoded |

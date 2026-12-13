@@ -199,7 +199,10 @@ ladder_item(Dicts, rule(H, Body, Opts), Out, K0, K) :-
     head_article(HText, Art),
     format(string(TText0), "~w ~w ~w ~w ~w ~w ~w ~w", [Art, QWords, For, PlacesT, Is, ValSlot, Under, TName]),
     normalize_space(string(TText), TText0),
-    ( memberchk(provenance(P), Opts) -> TOpts = [policy(first), provenance(P)] ; TOpts = [policy(first)] ),
+    %  definitions at one level (Catala's, where two applying at once is a
+    %  conflict): a table of unique match, which LE reports the same way
+    ( memberchk(table_policy(Pol), Opts) -> true ; Pol = first ),
+    ( memberchk(provenance(P), Opts) -> TOpts = [policy(Pol), provenance(P)] ; TOpts = [policy(Pol)] ),
     length(Fields, NFs), length(KVs, NFs),
     maplist([f(F, Ins), KV1, G]>>( append(Ins, [KV1], As), G =.. [F|As] ), Fields, KVs, Reads),
     append(KVs, [V], TArgs), TG =.. [TF|TArgs],

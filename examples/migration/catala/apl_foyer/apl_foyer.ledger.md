@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/apl_foyer.yaml
 Translator: LE2 migration/catala
-Date: 2026-12-12
+Date: 2026-12-13
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary
@@ -60,7 +60,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | cat:apl_foyer#montant_minimal_aide_d823_24 | derived | encoded | derived value -> a rule, the formula's names as conditions | le montant minimal aide d823 24 est *un montant* |  |
 | cat:apl_foyer#n_nombre_parts_d832_25 | derived | encoded | derived value -> a rule, the formula's names as conditions | le n nombre parts d832 25 est *un nombre* |  |
 | cat:apl_foyer#nombre_personnes_à_charge | input | encoded | input -> a fact the scenario states | le nombre personnes à charge est *un nombre* |  |
-| cat:apl_foyer#plafond_équivalence_loyer_éligible | derived | approximated | derived value -> a rule, the formula's names as conditions | le plafond équivalence loyer éligible est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:apl_foyer#plafond_équivalence_loyer_éligible | derived | approximated | derived value -> a rule, the formula's names as conditions | le plafond équivalence loyer éligible est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; where they form a table, the twin's table of unique match reports it too, and otherwise the twin takes the first |
 | cat:apl_foyer#redevance | input | encoded | input -> a fact the scenario states | la redevance est *un montant* |  |
 | cat:apl_foyer#ressources_ménage_arrondies | input | encoded | input -> a fact the scenario states | les ressources ménage arrondies est *un montant* |  |
 | cat:apl_foyer#résidence | input | encoded | input -> a fact the scenario states | la résidence est *un code* |  |

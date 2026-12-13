@@ -126,7 +126,22 @@ parameters_text(Rules) :-
 
 parameter_text(N, _Attrs, Vs) :-
     ( provenance_text(N, PT) -> format("    # ~s~n", [PT]) ; true ),
-    (   Vs = [version(_, _, table(_))|_]
+    (   Vs = [version(_, _, scale(_))|_]
+    ->  %  a marginal scale (review 3, O1): OpenFisca's brackets, each a
+        %  threshold and a rate dated by the versions; a bracket a version
+        %  does not have is None from its start
+        findall(K, ( member(version(_, _, scale(Brs)), Vs), length(Brs, K) ), Ks), max_list(Ks, NB),
+        format("    '~w': {'brackets': [~n", [N]),
+        forall(between(1, NB, I),
+               ( format("        {'threshold': {'values': {"),
+                 forall(( member(version(From0, _, scale(Brs)), Vs), from_date(From0, From) ),
+                        ( nth1(I, Brs, T-_) -> format("'~w': ~w, ", [From, T]) ; format("'~w': None, ", [From]) )),
+                 format("}}, 'rate': {'values': {"),
+                 forall(( member(version(From0, _, scale(Brs)), Vs), from_date(From0, From) ),
+                        ( nth1(I, Brs, _-R) -> format("'~w': ~w, ", [From, R]) ; format("'~w': None, ", [From]) )),
+                 format("}}},~n") )),
+        format("    ]},~n")
+    ;   Vs = [version(_, _, table(_))|_]
     ->  findall(K, ( member(version(_, _, table(Rows)), Vs), member(K-_, Rows) ), Ks0), sort(Ks0, Ks),
         format("    '~w': {~n", [N]),
         forall(member(K, Ks),
@@ -300,6 +315,8 @@ py(match(Subj, Arms), A, S) :- !,
     findall(V, ( member(_-X, Arms), py(X, A, V) ), Vs),
     atomic_list_concat(Cs, ', ', CT), atomic_list_concat(Vs, ', ', VT),
     format(string(S), "select([~w], [~w], default=0)", [CT, VT]).
+py(call(scale_tax, [id(N), X]), A, S) :- !, py(X, A, XS), format(string(S), "P.~w.calc(~s)", [N, XS]).
+py(call(scale_tax, [id(N), X, F]), A, S) :- !, py(X, A, XS), py(F, A, FS), format(string(S), "P.~w.calc(~s, factor = ~s)", [N, XS, FS]).
 py(call(max, [X, Y]), A, S) :- !, py(X, A, XS), py(Y, A, YS), format(string(S), "max_(~s, ~s)", [XS, YS]).
 py(call(min, [X, Y]), A, S) :- !, py(X, A, XS), py(Y, A, YS), format(string(S), "min_(~s, ~s)", [XS, YS]).
 py(call(floor, [X]), A, S) :- !, py(X, A, XS), format(string(S), "np.floor(~s)", [XS]).

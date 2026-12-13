@@ -266,7 +266,8 @@ add_rule_symbol(MId, R) :-
     rule_entity(R, E), rule_dtype(R, T),
     Info = info(MId, R, E, T),
     (   sym(N, _, _) -> true                      % the first module to define it
-    ;   K == parameter -> ( get_dict(indexed_by, R, B), B \== null -> atom_string(BA, B), Ix = by(BA) ; Ix = none ),
+    ;   K == parameter -> ( get_dict(scale, R, Sc), Sc \== null -> Ix = scale
+                          ; get_dict(indexed_by, R, B), B \== null -> atom_string(BA, B), Ix = by(BA) ; Ix = none ),
         assertz(sym(N, parameter(Ix), Info))
     ;   K == derived -> ( judgment_dtype(T) -> P = judgment ; P = scalar ), assertz(sym(N, derived(P), Info))
     ;   K == data_relation -> relation_args(R, As), note_person_entity(N, As), assertz(sym(N, relation(As), Info)),
@@ -847,6 +848,7 @@ shape(N, Ent, Val) :-
     sym(N, K, info(_, _, E, _)),
     (   K = parameter(none) -> Ent = no, Val = yes
     ;   K = parameter(by(_)) -> Ent = index, Val = yes
+    ;   K = parameter(scale) -> Ent = scale, Val = yes
     ;   K = derived(judgment) -> ( E == none -> Ent = no ; Ent = yes ), Val = no
     ;   K = derived(scalar) -> ( E == none -> Ent = no ; Ent = yes ), Val = yes
     ;   K = input(judgment) -> ( E == none -> Ent = no ; Ent = yes ), Val = no
@@ -926,6 +928,10 @@ period_rel_template(month_of, rs_period_month_of, T) :-
     ( nb_current(rs_lang, fr) -> T = "*une période* est un mois de *une période*"
     ; T = "*a period* is a month of *a period*" ).
 
+%   A marginal scale (review 3, O1): its table's look-up, the rate of the
+%   bracket between a lower and an upper bound in force on a date.
+template_item(N, parameter(scale), _, template(F, Text, [])) :- !,
+    scale_functor(N, F), scale_text(N, Text).
 template_item(N, parameter(none), info(_, _, _, T), template(F, Text, [])) :-
     functor_of(N, F), value_text(N, none, T, Text).
 %   A table by code kept as a CSV file beside the twin (a commune's zone,
@@ -1021,6 +1027,7 @@ start_constraint(Items) :-
 
 uses_calculation_date :-
     (   common_start(_) -> true
+    ;   sym(_, parameter(scale), _) -> true
     ;   uses(period_start, _, _) -> true
     ;   sym(_, K, info(_, R, _, _)), K \= input(_), R \== none, guarded(R)
     ).
@@ -1318,6 +1325,52 @@ parameter_items(N, parameter(by(B)), R, [Rule, table(N, TOpts, Cols, Rows)]) :-
     ( nb_current(rs_lang, fr) -> C = "La ligne en vigueur à la date de calcul, de la table ci-dessous." ; C = "The row in force on the calculation date, of the table below." ),
     Rule = rule(Head, and(rs_calculation_date(D), TG), [comment(C)]).
 
+%   A marginal scale (review 3, O1): one decision table of all matches, a
+%   row per bracket and version (its lower bound, the next bracket's
+%   threshold or no limit, the version's dates, the rate); a formula's
+%   `scale_tax(S, X)` sums, over the rows in force, the rate times the part
+%   of X in the bracket. (Until 13 December 2026 each bracket's rate and
+%   threshold was a parameter, and each use of the scale wrote it out.)
+parameter_items(N, parameter(scale), R, [table(N, TOpts, Cols, Rows)]) :- !,
+    get_dict(versions, R, Vs0), provenance(R, P),
+    findall(V, ( member(V, Vs0), is_dict(V) ), Vs),
+    findall(From-Rows1,
+            ( member(V, Vs), version_from(V, F0), date_term(F0, From),
+              (   get_dict(effective_to, V, T0), T0 \== null -> format(atom(TA), '~w', [T0]), date_term(TA, To)
+              ;   To = date(9999, 12, 31) ),
+              in_force_cell(From, To, Cell),
+              get_dict(brackets, V, Bs0),
+              findall(Th-Rt, ( member(B, Bs0), get_dict(threshold, B, Th0), get_dict(rate, B, Rt0),
+                               cell_value(Th0, Th), cell_value(Rt0, Rt) ), TRs0),
+              msort(TRs0, TRs),
+              scale_rows(TRs, Cell, Rows1) ),
+            FRs),
+    msort(FRs, Sorted), pairs_values(Sorted, Rowss), append(Rowss, Rows),
+    scale_columns(Cols),
+    ( P == [] -> TOpts = [policy(all)] ; TOpts = [policy(all), provenance(P)] ).
+
+scale_rows([], _, []).
+scale_rows([L-Rt|Rest], Cell, [[L1, U1, Cell, Rt1]|Rows]) :-
+    ( Rest = [U-_|_] -> true ; U = 1000000000000000 ),
+    whole(L, L1), whole(U, U1), whole(Rt, Rt1),
+    scale_rows(Rest, Cell, Rows).
+
+whole(X, Y) :- ( float(X), X =:= floor(X), abs(X) < 1.0e15 -> Y is integer(X) ; float(X), X >= 1.0e15 -> Y = 1000000000000000 ; Y = X ).
+
+scale_functor(N, F) :- atomic_list_concat([rs_, N, '_scale'], F).
+
+scale_columns(Cols) :-
+    (   nb_current(rs_lang, fr) -> Cols = [seuil, plafond, 'en vigueur', taux]
+    ;   Cols = ['lower bound', 'upper bound', 'in force', rate]
+    ).
+
+scale_text(N, Text) :-
+    words_of(N, Ws), atomic_list_concat(Ws, ' ', W),
+    (   nb_current(rs_lang, fr)
+    ->  format(string(Text), "le taux de ~w entre *un seuil* et *un plafond* à *une date* est *un taux* selon la table ~w", [W, N])
+    ;   format(string(Text), "the rate of ~w between *a lower bound* and *an upper bound* on *a date* is *a rate* under table ~w", [W, N])
+    ).
+
 parameter_items(N, parameter(Ix), R, Items) :-
     rule_versions(R, Vs), provenance(R, P),
     version_spans(Vs, Spans),
@@ -1442,10 +1495,16 @@ derived_items(N, P, R, Items) :-
     catch(( findall(I, ( member(V-Guard, Spans), once(derived_version(N, P, E, V, Guard, Prov, I)) ), Itemss),
             ( length(Itemss, NS), NS > 0 -> append(Itemss, Items0), Res = ok(Items0) ; Res = failed ) ),
           rs_residue(Why), Res = residue(Why)),
-    (   Res = ok(Items) -> true
+    (   Res = ok(Items1)
+    ->  %  definitions all at one level (Catala's, `one_level`): the table the
+        %  writer makes of the cascade is of unique match
+        (   get_dict(one_level, R, true) -> maplist(unique_table, Items1, Items) ; Items = Items1 )
     ;   Res = residue(W) -> why_text(W, WT), residue_items(N, R, WT, Items)
     ;   residue_items(N, R, 'a formula this translator could not read', Items)
     ).
+
+unique_table(rule(H, B, O), rule(H, B, [table_policy(unique)|O])) :- nonvar(B), B = otherwise(_), !.
+unique_table(I, I).
 
 %!  decided(+Tree0, -Tree) is det.
 %
@@ -1852,6 +1911,18 @@ scalar(field(R, Fd), Ctx, V, [RL, FL|G], G) :-
     ->  throw(rs_residue(format("the judgment ~w of a group read as a number", [Fd])))
     ;   lit(Fd, [Y, V], FL)
     ).
+%   The tax of a marginal scale on an amount (review 3, O1): the sum, over
+%   the brackets in force on the calculation date, of the rate times the part
+%   of the amount between the bracket's bounds (the bounds times the factor,
+%   when the formula gives one: French scales are in units of the social
+%   security ceiling).
+scalar(call(scale_tax, [id(S), A|FR]), Ctx, T, G0, G) :- sym(S, parameter(scale), _), !,
+    scalar(A, Ctx, XA, G0, G1),
+    (   FR = [FE] -> scalar(FE, Ctx, XF, G1, G2), LE = L * XF, UE = U * XF
+    ;   G2 = G1, LE = L, UE = U
+    ),
+    scale_functor(S, TF), Lk =.. [TF, L, U, D, R],
+    G2 = [agg(sum, P, and(and(rs_calculation_date(D), Lk), P is R * max(0, min(XA, UE) - LE)), T)|G].
 scalar(call(F, As), Ctx, X, G0, G) :- memberchk(F, [max, min]), !,
     (   As == [] -> throw(rs_residue('max or min of nothing')) ; true ),
     scalars(As, Ctx, Xs, G0, G),

@@ -387,11 +387,13 @@ rules:
   kind: input
   name: nombre_personnes_à_charge
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: CalculAidePersonnaliséeLogementFoyer
   dtype: Money
   kind: derived
   name: plafond_équivalence_loyer_éligible
+  one_level: true
   source: Article 27 | LEGIARTI000052233830; Article 27 | LEGIARTI000048109287 [archive];
     Article 27 | LEGIARTI000046206199 [archive]; Article 27 | LEGIARTI000044137406
     [archive]; Article 27 | LEGIARTI000042378428 [archive]; Article 27 | LEGIARTI000050286612

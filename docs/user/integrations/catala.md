@@ -220,7 +220,7 @@ the French twins, which use the keywords of Français Logique (`si`, `et`,
 | a variable of type `boolean` | a sentence that holds or not: `the case is property` | |
 | `definition x under condition c consequence equals e` | one part of x's rule: the conditions c, then `N = e` | |
 | several definitions of one variable, `label` and `exception` | one rule, its parts joined by `otherwise` | See [Exceptions](#exceptions) |
-| several definitions of one variable whose conditions compare the same inputs with constants (a value by date and by residence) | a decision table of first match (`la table brut_horaire est, avec première correspondance`) and one rule that looks the value up in it | `smic`: 399 lines became 207. The way back to Catala reads the table as the definitions again |
+| several definitions of one variable whose conditions compare the same inputs with constants (a value by date and by residence) | a decision table and one rule that looks the value up in it; of unique match when the definitions are all at one level (`la table brut_horaire est, avec correspondance unique`, since 13 December 2026), of first match otherwise | `smic`: 399 lines became 207. The way back to Catala reads the table as the definitions again |
 | `if … then … else`, `match … with pattern` | `otherwise` | |
 | an enumeration without content | a text: `the discount type is "Property"`; `x = A or x = B` becomes `… is in ["A", "B"]` | |
 | a structure, an enumeration whose cases carry a value | one fact per leaf, named after the fields and cases that lead to it | See [Structures and enumerations](#structures-and-enumerations) |
@@ -245,7 +245,9 @@ exceptions before those, and siblings (definitions at the same level) in the
 order of the source, labelled exception groups before unlabelled exceptions.
 The order becomes a chain of `otherwise`. Where Catala would report a
 conflict between siblings, the twin therefore takes the first one that
-applies; see [Differences in meaning](#differences-in-meaning).
+applies, except where all of a variable's definitions are siblings and form
+a table: that table is of unique match, and a conflict is an error, as in
+Catala; see [Differences in meaning](#differences-in-meaning).
 
 In section 121 of the United States tax code, the gain cap of a joint return
 is the first person's cap:
@@ -419,14 +421,14 @@ the rule section121 single person requirements ownership met holds if
             and the end of the period is a fifth date
             and the fifth date is a number N days after the fourth date
             otherwise the section121 single person date of sale or exchange is a date K
-            and the end of the period is a date P
-            and a date Q is 60 months after P
-            and K >= Q
-            and a number N = 0
+                and the end of the period is a date P
+                and a date Q is 60 months after P
+                and K >= Q
+                and N = 0
             otherwise the section121 single person date of sale or exchange is a date R
-            and the end of the period is a date S
-            and a date T is 60 months after S
-            and T is a number N days after R
+                and the end of the period is a date S
+                and a date T is 60 months after S
+                and T is N days after R
     and U >= 730.
 ```
 
@@ -441,7 +443,10 @@ for the rounding and date cases at the end of this section. They differ in
 what happens where Catala stops.
 
 Where two definitions at the same level both apply, Catala stops with a
-conflict, and the twin gives the answer of the first one. The ledger marks as
+conflict. When all of a variable's definitions are at one level and form a
+table, the twin's table is of unique match, and the twin stops with an error
+that names the two rows (`unique_violation(brut_horaire, [18, 20])`).
+Elsewhere the twin gives the answer of the first one. The ledger marks as
 *approximated* every variable where this can happen. We found one real case.
 The example of the minimum wage (`Smic.catala_fr`) starts the amount of the
 decree of 23 October 2024 for Mayotte on 1 January 2024, while the decree

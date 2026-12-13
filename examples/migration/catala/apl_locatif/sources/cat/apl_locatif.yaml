@@ -284,11 +284,13 @@ rules:
   kind: input
   name: loyer_principal_base
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: CalculAidePersonnaliséeLogementLocatif
   dtype: Money
   kind: derived
   name: loyer_référence
+  one_level: true
   source: Article 14 | LEGIARTI000052233852; Article 14 | LEGIARTI000048109301 [archive];
     Article 14 | LEGIARTI000046206208 [archive]; Article 14 | LEGIARTI000044137420
     [archive]; Article 14 | LEGIARTI000042378440 [archive]; Article 14 | LEGIARTI000050286630
@@ -541,11 +543,13 @@ rules:
       => 0 ''AllocationLogementFamiliale'' => 10 ''AllocationLogementSociale'' =>
       10))'
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: CalculAidePersonnaliséeLogementLocatif
   dtype: Decimal
   kind: derived
   name: multiplicateur_majoration_charges_d823_16
+  one_level: true
   source: Article 9 | LEGIARTI000052233864; Article 9 | LEGIARTI000048109307 [archive];
     Article 9 | LEGIARTI000046206211 [archive]; Article 9 | LEGIARTI000044137426 [archive];
     Article 9 | LEGIARTI000042378444 [archive]; Article 9 | LEGIARTI000050286639 [archive]
@@ -708,11 +712,13 @@ rules:
   kind: input
   name: nombre_personnes_à_charge
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: CalculAidePersonnaliséeLogementLocatif
   dtype: Money
   kind: derived
   name: participation_minimale
+  one_level: true
   source: Article 13 | LEGIARTI000052233857; Article 13 | LEGIARTI000048109304 [archive];
     Article 13 | LEGIARTI000046206225 [archive]; Article 13 | LEGIARTI000044137423
     [archive]; Article 13 | LEGIARTI000042378442 [archive]; Article 13 | LEGIARTI000050286634
@@ -956,11 +962,13 @@ rules:
       => round((plafond_loyer_d823_16_2 * 4.0), 2) ''Zone2'' => round((plafond_loyer_d823_16_2
       * 3.1), 2) ''Zone3'' => round((plafond_loyer_d823_16_2 * 3.1), 2)))'
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: CalculAidePersonnaliséeLogementLocatif
   dtype: Decimal
   kind: derived
   name: rapport_loyers
+  one_level: true
   source: Article 14 | LEGIARTI000052233852; Article 14 | LEGIARTI000048109301 [archive];
     Article 14 | LEGIARTI000046206208 [archive]; Article 14 | LEGIARTI000044137420
     [archive]; Article 14 | LEGIARTI000042378440 [archive]; Article 14 | LEGIARTI000050286630
@@ -1170,11 +1178,13 @@ rules:
       else: (if (nombre_personnes_à_charge == 6): 0.0173 else: (0.0173 - (0.0006 *
       (nombre_personnes_à_charge - 6)))))))))))'
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: CalculAidePersonnaliséeLogementLocatif
   dtype: Decimal
   kind: derived
   name: taux_loyer_éligible
+  one_level: true
   source: Article 14 | LEGIARTI000052233852; Article 14 | LEGIARTI000048109301 [archive];
     Article 14 | LEGIARTI000046206208 [archive]; Article 14 | LEGIARTI000044137420
     [archive]; Article 14 | LEGIARTI000042378440 [archive]; Article 14 | LEGIARTI000050286630
@@ -1194,11 +1204,13 @@ rules:
       < date("2025-10-01")))): (round((taux_loyer_éligible_formule * 100000.0)) /
       100000.0))'
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: CalculAidePersonnaliséeLogementLocatif
   dtype: Decimal
   kind: derived
   name: taux_loyer_éligible_formule
+  one_level: true
   source: Article 14 | LEGIARTI000052233852; Article 14 | LEGIARTI000048109301 [archive];
     Article 14 | LEGIARTI000046206208 [archive]; Article 14 | LEGIARTI000044137420
     [archive]; Article 14 | LEGIARTI000042378440 [archive]; Article 14 | LEGIARTI000050286630

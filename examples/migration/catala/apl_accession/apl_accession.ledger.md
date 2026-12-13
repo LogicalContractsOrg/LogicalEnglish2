@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/apl_accession.yaml
 Translator: LE2 migration/catala
-Date: 2026-12-12
+Date: 2026-12-13
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary
@@ -55,7 +55,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | cat:apl_accession#is_in_calcul_équivalence_loyer_minimale_tranches_revenus_d832_26 | derived | residue | residue block r2 with the rule's YAML | *un tranche revenu* remplit la condition is in calcul équivalence loyer minimale tranches revenus d832 26 |  |
 | cat:apl_accession#is_in_calcul_équivalence_loyer_minimale_tranches_revenus_d832_26_multipliées | derived | residue | residue block r3 with the rule's YAML | *un tranche revenu décimal* remplit la condition is in calcul équivalence loyer minimale tranches revenus d832 26 multipliées |  |
 | cat:apl_accession#local_habité_première_fois_bénéficiaire | input | encoded | input -> a fact the scenario states | la condition local habité première fois bénéficiaire est remplie |  |
-| cat:apl_accession#mensualité_minimale | derived | approximated | derived value -> a rule, the formula's names as conditions | la mensualité minimale est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:apl_accession#mensualité_minimale | derived | approximated | derived value -> a rule, the formula's names as conditions | la mensualité minimale est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; where they form a table, the twin's table of unique match reports it too, and otherwise the twin takes the first |
 | cat:apl_accession#mensualité_principale | input | encoded | input -> a fact the scenario states | la mensualité principale est *un montant* |  |
 | cat:apl_accession#mensualité_éligible | derived | encoded | derived value -> a rule, the formula's names as conditions | la mensualité éligible est *un montant* |  |
 | cat:apl_accession#montant_forfaitaire_charges_d832_10 | derived | approximated | derived value -> a rule, the formula's names as conditions | le montant forfaitaire charges d832 10 est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
@@ -64,7 +64,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | cat:apl_accession#montant_minimal_aide_d832_10 | derived | encoded | derived value -> a rule, the formula's names as conditions | le montant minimal aide d832 10 est *un montant* |  |
 | cat:apl_accession#n_nombre_parts_d832_11 | derived | encoded | derived value -> a rule, the formula's names as conditions | le n nombre parts d832 11 est *un nombre* |  |
 | cat:apl_accession#nombre_personnes_à_charge | input | encoded | input -> a fact the scenario states | le nombre personnes à charge est *un nombre* |  |
-| cat:apl_accession#plafond_mensualité_d832_10_3 | derived | approximated | derived value -> a rule, the formula's names as conditions | le plafond mensualité d832 10 3 est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first |
+| cat:apl_accession#plafond_mensualité_d832_10_3 | derived | approximated | derived value -> a rule, the formula's names as conditions | le plafond mensualité d832 10 3 est *un montant* | where two of its definitions at one level both apply, Catala stops with a conflict; where they form a table, the twin's table of unique match reports it too, and otherwise the twin takes the first |
 | cat:apl_accession#plafond_mensualité_d832_10_3_base | derived | encoded | derived value -> a rule, the formula's names as conditions | le plafond mensualité d832 10 3 base est *un montant* |  |
 | cat:apl_accession#ressources_ménage_arrondies | input | encoded | input -> a fact the scenario states | les ressources ménage arrondies est *un montant* |  |
 | cat:apl_accession#ressources_ménage_avec_d832_18 | derived | encoded | derived value -> a rule, the formula's names as conditions | les ressources ménage avec d832 18 est *un montant* |  |

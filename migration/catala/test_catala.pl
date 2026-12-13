@@ -53,6 +53,16 @@ test(section_132) :-
 
 test(section_132, [condition(twin(section_132, _)), true(F == 0)]) :-
     twin(section_132, File), runTestsFor(File, R), test_counts(R, P, F), P > 0.
+%   Definitions at one level are a table of unique match: two that apply at
+%   once (Mayotte in mid-2024, two decrees) are a conflict, as in Catala.
+test(smic_conflict_is_reported, [condition(twin(smic, _))]) :-
+    twin(smic, File), read_file_to_string(File, T0, []), file_directory_name(File, Dir),
+    assertion(sub_string(T0, _, _, _, "la table brut_horaire est, avec correspondance unique")),
+    string_concat(T0, "\nscénario conflit est:\n    la date courante est 2024-06-15.\n    la résidence est \"Mayotte\".\n", T),
+    le_kbs:load_text(T, Dir, KB),
+    le_kbs:createSession(KB, SM), le_kbs:setScenarion(SM, conflit),
+    catch(( le_kbs:query(SM, q_brut_horaire, _, _, _), R = answered ), error(le_table_error(E), _), R = E),
+    assertion(R = unique_violation(brut_horaire, [_, _])).
 test(smic_in_french, [condition(twin(smic, _)), true(F == 0)]) :-
     twin(smic, File), read_file_to_string(File, T, []),
     sub_string(T, _, _, _, "le brut horaire est *un montant*"),

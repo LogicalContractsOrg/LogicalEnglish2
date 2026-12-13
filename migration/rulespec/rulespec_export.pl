@@ -160,9 +160,10 @@ analyse(KB, MId, Rules, Cases, Options) :-
     %  a decision table is the family of rules it stands for (step 2.8 of
     %  MigrationsRenewalPlan §8): until December 2026 a program with a table
     %  could not be exported to RuleSpec, OpenFisca or Catala at all
-    retractall(dated_table_(_, _)),
+    retractall(dated_table_(_, _)), retractall(scale_table_(_, _, _)), retractall(scale_row_(_, _, _, _, _, _)),
     table_rules(KB, Items1, TRs),
-    append(Items1, TRs, Items2a),
+    append(Items1, TRs, Items2b),
+    exclude(scale_template, Items2b, Items2a),
     dated_lookups(Items2a, Items2),
     distribute_tables(Items2, Items),
     include([I]>>( I = template(_, _, _) ; I = function(_, _, _) ), Items, Ts),
@@ -176,7 +177,8 @@ analyse(KB, MId, Rules, Cases, Options) :-
     subject_nouns(Ts, SNs), b_setval(rs_subject_nouns, SNs),
     forall(member(T, Ts), classify(T, Rs, Fs)),
     given_inputs,
-    rules_out(Rs, Fs, Rules00),
+    rules_out(Rs, Fs, Rules000),
+    findall(SR, scale_rule(SR), SRs), append(Rules000, SRs, Rules00),
     (   start_constraint(Items, Start) -> maplist(start_from(Start), Rules00, Rules0) ; Rules0 = Rules00 ),
     one_problem_per_clause,
     maplist(mark_overridable, Rules0, Rules),
@@ -213,7 +215,7 @@ version_start(_, V, V).
 %   match, where the order cannot change an answer), or as one rule per row
 %   (all matches). A row's input cell is a value of the head, a condition
 %   on the place, or nothing (`any`); its last cell is the output.
-:- dynamic from_table_/1, dated_table_/2.
+:- dynamic from_table_/1, dated_table_/2, scale_table_/3, scale_row_/6.
 
 table_rules(KB, Items, Rules) :-
     retractall(from_table_(_)),
@@ -232,6 +234,18 @@ table_rules(KB, Items, Rules) :-
 %   Value)`, which become the parameter's versions (rule_out/7); the rule
 %   that looks the table up on the calculation date reads them
 %   (dated_lookups/2).
+%   A marginal scale (the twin builder's since 13 December 2026, review 3,
+%   O1): a table of all matches whose columns are the lower bound, the upper
+%   bound, the dates in force and the rate. Its rows are the parameter's
+%   brackets (scale_rule/1); the sum that reads it is `scale_tax`
+%   (binding/5).
+table_rule(_, Items, Key, _, F, 4, []) :-
+    member(table(Key, TOpts, Cols, Rows), Items), scale_columns(Cols), !,
+    ( memberchk(provenance(P0), TOpts), opt_prov([provenance(P0)], P) -> true ; P = none ),
+    assertz(scale_table_(F, Key, P)),
+    forall(( member([L0, U0, cond(E), Rt0], Rows), cond_dates(E, From, To) ),
+           ( cell_number(L0, L), cell_number(U0, U), cell_number(Rt0, Rt),
+             assertz(scale_row_(Key, From, To, L, U, Rt)) )).
 table_rule(KB, Items, Key, _, F, 3, Facts) :-
     findall(I-Cells, ( current_predicate(KB:le_table_row/6),
                        KB:le_table_row(Key, I, _, Cells, _, _) ), Rows0),
@@ -243,6 +257,29 @@ table_rule(KB, Items, Key, _, F, 3, Facts) :-
     assertz(dated_table_(F, DF)).
 table_rule(KB, _, Key, Policy, F, A, Rules) :-
     table_rule(KB, Key, Policy, F, A, Rules).
+
+scale_columns(['lower bound', 'upper bound', 'in force', rate]).
+scale_columns([seuil, plafond, 'en vigueur', taux]).
+
+cond_dates((>=)-D0, From, '9999-12-31') :- !, date_cell(D0, D), iso_of(D, From).
+cond_dates(and((>=)-D0, (Op)-D1), From, To) :- memberchk(Op, [=<, <=]),
+    date_cell(D0, DA), date_cell(D1, DB), iso_of(DA, From), iso_of(DB, To).
+
+cell_number(X, X) :- number(X), !.
+cell_number(X, N) :- atom_number(X, N), !.
+cell_number(X, N) :- string(X), number_string(N, X).
+
+scale_template(template(F, _, _)) :- scale_table_(F, _, _).
+
+%   A scale as a parameter: a version per span of dates, its brackets the
+%   lower bounds and rates in force then.
+scale_rule(rs(Key, parameter, [dtype-dtype(none), scale-marginal, source-P], Versions)) :-
+    scale_table_(_, Key, P),
+    findall(From-To, scale_row_(Key, From, To, _, _, _), Ks0), sort(Ks0, Ks),
+    findall(version(From, To1, scale(Brs)),
+            ( member(From-To, Ks), ( To == '9999-12-31' -> To1 = none ; To1 = To ),
+              findall(L-Rt, scale_row_(Key, From, To, L, _, Rt), Brs0), msort(Brs0, Brs) ),
+            Versions).
 
 in_force_fact(DF, Opts, [val(I), test(T), val(V)], fact(H, Opts)) :-
     in_force_dates(T, From, To),
@@ -1087,6 +1124,44 @@ binding(le_is_months_after(L, M, B), _, Env, L, done(call(add_months, [EB, EM]))
     value_expr(B, Env, EB), value_expr(M, Env, EM).
 binding(le_maximum(A, B, M), _, _, M, max(A, B)) :- var(M), !.
 binding(le_minimum(A, B, M), _, _, M, min(A, B)) :- var(M), !.
+%   The sum that reads a scale's table (rulespec_twin, scale_tax): the tax
+%   of the scale on the amount the minimum takes, with the factor its bounds
+%   are multiplied by, when there is one.
+binding(sum(_, Goal, [var(_, N)]), _, Env, N, done(call(scale_tax, [id(Key), EA|EF]))) :-
+    conjuncts(Goal, Cs),
+    member(Lk, Cs), compound(Lk), functor(Lk, F, 4), scale_table_(F, Key, _), !,
+    arg(2, Lk, U),
+    arg(1, Lk, L), arg(3, Lk, D), arg(4, Lk, R),
+    %  the conditions that compute the amount (LE's writer may move them
+    %  inside the sum, which alone uses them): those that do not depend on
+    %  the bracket, its bounds, rate or date
+    scale_part(Cs, [L, U, D, R], ScaleCs),
+    exclude(in_eq(ScaleCs), Cs, AmountCs),
+    env_conds(AmountCs, none, Env, Env1, _),
+    member(le_minimum(A, UE, _), Cs),
+    (   UE == U -> EF = []
+    ;   member(le_assign(UV, U * Fac), Cs), UV == UE -> value_expr(Fac, Env1, EFac), EF = [EFac]
+    ;   UE = U * Fac -> value_expr(Fac, Env1, EFac), EF = [EFac]
+    ),
+    value_expr(A, Env1, EA).
+
+%   scale_part(+Conds, +Vars, -ScaleConds): the conditions that depend on
+%   Vars, and on what those give, to a fixpoint.
+%   (Only what a condition gives carries the dependency on: the minimum of
+%   the amount and the upper bound depends on the bound, not the amount.)
+scale_part(Cs, Vs0, Out) :-
+    partition(shares_var(Vs0), Cs, In, Rest),
+    (   In == [] -> Out = []
+    ;   maplist(given_var, In, NewVs), append(Vs0, NewVs, Vs1),
+        scale_part(Rest, Vs1, Out1), append(In, Out1, Out)
+    ).
+
+given_var(le_assign(V, _), V) :- !.
+given_var(C, V) :- compound(C), functor(C, _, N), arg(N, C, V).
+
+memberchk_eq(X, [Y|Ys]) :- ( X == Y -> true ; memberchk_eq(X, Ys) ).
+in_eq(L, X) :- memberchk_eq(X, L).
+shares_var(Vs, C) :- term_variables(C, CVs), member(X, CVs), member(Y, Vs), X == Y, !.
 binding(count(Each, Goal, [var(_, N)]), X, Env, N, Agg) :- rank_in_group(Each, Goal, X, Env, Agg), !.
 binding(count(Each, Goal, [var(_, N)]), X, _, N, Agg) :- !, aggregate(count, Each, Goal, X, Agg).
 binding(sum(Each, Goal, [var(_, N)]), X, _, N, Agg) :- !, aggregate(sum, Each, Goal, X, Agg).
@@ -1346,6 +1421,8 @@ write_version(version(From, To, F)) :-
     ->  format("        values:~n"), forall(member(I-V, Rows), format("          ~w: ~w~n", [I, V]))
     ;   F = literal(V)
     ->  format("        formula: |-~n          ~w~n", [V])
+    ;   F = scale(Brs)
+    ->  format("        brackets:~n"), forall(member(L-R, Brs), format("          - threshold: ~w~n            rate: ~w~n", [L, R]))
     ;   formula_text(F, T),
         format("        formula: |-~n"),
         split_string(T, "\n", "", Ls), forall(member(L, Ls), format("          ~s~n", [L]))

@@ -87,6 +87,19 @@ def of_package(h):
     return any(f'/{r}/' in file for r in PACKAGE_ROOTS)
 
 
+
+def ref_text(ref):
+    """A variable's reference as its citation reads it: the address, or the
+    title when there is none; the first of a list. (A reference written as
+    a dict, {'title': ..., 'href': ...}, was cited as the dict's text until
+    13 December 2026.)"""
+    if isinstance(ref, (list, tuple)):
+        ref = ref[0] if ref else None
+    if isinstance(ref, dict):
+        return ref.get('href') or ref.get('title')
+    return ref
+
+
 class Subst(ast.NodeTransformer):
     def __init__(self, names):
         self.names = names
@@ -551,6 +564,55 @@ class Params:
             out.append((self._bracket(path, i, 'rate', kids['rate']),
                         self._bracket(path, i, 'threshold', kids['threshold'])))
         return out
+
+    def scale_param(self, path):
+        """A marginal scale as one parameter (review 3, O1): each version
+        the brackets in force from its date, each a threshold and a rate,
+        which the twin writes as a table; None for a scale this does not
+        cover (a bracket without a rate and a threshold, dates moved to the
+        start of a year), which is then written out bracket by bracket."""
+        if self.anchor(path) or self.rel(path):
+            return None
+        name = self.name(path)
+        if name in self.rules:
+            return name if self.rules[name].get('scale') else None
+        node = self.node(path)
+        brackets = getattr(node, 'brackets', None)
+        if not brackets:
+            return None
+        leaves = []
+        for b in brackets:
+            kids = b.children
+            if 'rate' not in kids or 'threshold' not in kids:
+                return None
+            leaves.append((kids['threshold'], kids['rate']))
+        if self.fixed(path):
+            dates = ['1900-01-01']
+            at = lambda leaf, d: self.value_at(leaf, self.fixed(path))
+        else:
+            dates = sorted({v.instant_str for t, r in leaves for leaf in (t, r) for v in leaf.values_list})
+            at = self.value_at
+        if not dates:
+            return None
+        versions = []
+        for i, d in enumerate(dates):
+            brs = []
+            for t, r in leaves:
+                tv, rv = at(t, d), at(r, d)
+                if tv is None or rv is None:
+                    continue
+                if isinstance(tv, float) and math.isinf(tv):
+                    continue
+                brs.append({'threshold': float(tv), 'rate': float(rv)})
+            ver = {'effective_from': d, 'brackets': brs}
+            if i + 1 < len(dates):
+                ver['effective_to'] = (datetime.date.fromisoformat(dates[i + 1]) - datetime.timedelta(days=1)).isoformat()
+            versions.append(ver)
+        versions = self.clip(versions)
+        self.rules[name] = {'name': name, 'kind': 'parameter', 'dtype': 'Decimal', 'scale': 'marginal',
+                            'source': self.reference(node) or '.'.join(path), 'versions': versions}
+        self.files.add(getattr(node, 'file_path', None))
+        return name
 
     def amount_scale(self, path):
         """A single-amount scale (each bracket an amount from a threshold):
@@ -2094,6 +2156,11 @@ class Translator:
                     t = f'({thr} * {factor})' if factor else thr
                     out = f'(if {x} >= {t}: {amt} else: {out})'
                 return out
+            if decimals is None and not os.environ.get('OF_SCALES_WRITTEN_OUT'):
+                #  the scale as a table and one sum (review 3, O1)
+                sp = self.params.scale_param(base[1])
+                if sp:
+                    return f'scale_tax({sp}, {x})' if factor is None else f'scale_tax({sp}, {x}, {factor})'
             return self.scale_text(self.params.scale(base[1]), x, factor, decimals)
         # sum(f(x) for x in names): a loop over a list written in the
         # program, unrolled into a sum of its terms (roadmap §8, Phase 3b
@@ -3597,9 +3664,7 @@ def variable_rule(system, params, name, out_vars, within=(), known_periods=()):
     rule = {'name': name, 'kind': 'derived', 'entity': camel(v.entity.key),
             'dtype': dtype_of(v),
             'period': {'month': 'Month', 'year': 'Year'}.get(str(v.definition_period), str(v.definition_period))}
-    ref = v.reference
-    if isinstance(ref, (list, tuple)):
-        ref = ref[0] if ref else None
+    ref = ref_text(v.reference)
     rule['source'] = (v.label or name) + (f' ({ref})' if ref else '')
     vfile = file_of(v)
     info = {'name': name, 'file': vfile, 'entity': v.entity.key, 'period': str(v.definition_period),
@@ -3873,9 +3938,7 @@ def extract_pass(system, dialect, programme, roots, within, window, known_period
             #  the programme works it out, and its rule can be worked out for
             #  another period: it is read with the period among its places
             continue
-        ref = getattr(var, 'reference', None) if var is not None else None
-        if isinstance(ref, (list, tuple)):
-            ref = ref[0] if ref else None
+        ref = ref_text(getattr(var, 'reference', None)) if var is not None else None
         period_rules.append({
             'name': n, 'kind': 'input', 'by_period': True,
             'entity': camel(var.entity.key) if var is not None else person,
@@ -3898,9 +3961,7 @@ def extract_pass(system, dialect, programme, roots, within, window, known_period
         if lit is None:
             continue
         info['default_rule'] = True
-        dref = getattr(var, 'reference', None)
-        if isinstance(dref, (list, tuple)):
-            dref = dref[0] if dref else None
+        dref = ref_text(getattr(var, 'reference', None))
         default_rules.append({
             'name': n, 'kind': 'derived', 'overridable': True,
             'entity': camel(var.entity.key),

@@ -1214,11 +1214,13 @@ rules:
   kind: input
   name: local_habité_première_fois_bénéficiaire
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: CalculAidePersonnaliséeLogementAccessionPropriété
   dtype: Money
   kind: derived
   name: mensualité_minimale
+  one_level: true
   source: Article D832-15 | LEGIARTI000047401375
   source_document: sources/aides_logement/code_construction_reglementaire.catala_fr
   versions:
@@ -1330,11 +1332,13 @@ rules:
   kind: input
   name: nombre_personnes_à_charge
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: CalculAidePersonnaliséeLogementAccessionPropriété
   dtype: Money
   kind: derived
   name: plafond_mensualité_d832_10_3
+  one_level: true
   source: Article 24 | LEGIARTI000052233835; Article 24 | LEGIARTI000048109290 [archive];
     Article 24 | LEGIARTI000046206202 [archive]; Article 24 | LEGIARTI000044137409
     [archive]; Article 24 | LEGIARTI000042378430 [archive]; Article 24 | LEGIARTI000050286616

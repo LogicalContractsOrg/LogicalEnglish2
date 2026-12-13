@@ -4,12 +4,14 @@ module:
   title: Catala scope(s) ÉligibilitéAidePersonnaliséeLogement
 rules:
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: ÉligibilitéAidePersonnaliséeLogement
   dtype: Judgment
   entity: Prêt
   kind: derived
   name: caractéristiques_prêt_l831_1_1
+  one_level: true
   source: Article R832-5 | LEGIARTI000039048901; Article R832-7 | LEGIARTI000039048899
   source_document: sources/aides_logement/code_construction_reglementaire.catala_fr
   versions:
@@ -1605,11 +1607,13 @@ rules:
   - effective_from: 1900-01-01
     formula: éligibilité_commune_date_courante
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: ÉligibilitéAidesPersonnelleLogement
   dtype: Date
   kind: derived
   name: éligibilité_commune_ouverture_droits_retraite_date_naissance_assuré
+  one_level: true
   source: Article L161-17-2 | LEGIARTI000051289659; Article L161-17-2 | LEGIARTI000025014605
     [archive]
   source_document: sources/aides_logement/code_sécurité_sociale.catala_fr
@@ -1617,11 +1621,13 @@ rules:
   - effective_from: 1900-01-01
     formula: éligibilité_commune_demandeur_date_naissance
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: OuvertureDroitsRetraite
   dtype: Integer
   kind: derived
   name: éligibilité_commune_ouverture_droits_retraite_âge_ouverture_droit
+  one_level: true
   source: Article L161-17-2 | LEGIARTI000051289659; Article D161-2-1-9 | LEGIARTI000047634502;
     Article L161-17-2 | LEGIARTI000025014605 [archive]; Article D161-2-1-9 | LEGIARTI000025089933
   source_document: sources/aides_logement/code_sécurité_sociale.catala_fr
@@ -1690,11 +1696,13 @@ rules:
   - effective_from: 1900-01-01
     formula: 0
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: ÉligibilitéAidesPersonnelleLogement
   dtype: Money
   kind: derived
   name: éligibilité_commune_plafond_individuel_l815_9_sécu
+  one_level: true
   source: Article D815-1 | LEGIARTI000036760292; Circulaire de la CNAV 2023-3 du 09/01/2022
     "Revalorisation à compter du 1er janvier 2023"; Circulaire de la CNAV 2022-3 du
     11/01/2022 "Revalorisation à compter du 1er janvier 2022"; Circulaire de la CNAV
@@ -1734,12 +1742,14 @@ rules:
   - effective_from: 1900-01-01
     formula: éligibilité_commune_date_courante
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: ÉligibilitéPrestationsFamiliales
   dtype: Judgment
   entity: EnfantPrestationsFamiliales
   kind: derived
   name: éligibilité_commune_prestations_familiales_droit_ouvert
+  one_level: true
   source: Article L512-3 | LEGIARTI000041979743
   source_document: sources/prestations_familiales/sécurité_sociale_L.catala_fr
   versions:
@@ -1786,11 +1796,13 @@ rules:
   - effective_from: 1900-01-01
     formula: éligibilité_commune_ménage_résidence
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: Smic
   dtype: Money
   kind: derived
   name: éligibilité_commune_prestations_familiales_smic_brut_horaire
+  one_level: true
   source: Article 1 | JORFARTI000037833214; Article 1 | LEGIARTI000039640195; Article
     1 | JORFARTI000042677367; Article 1  | JORFARTI000044546655; Article 2 | JORFARTI000045602327;
     Article 2 | JORFARTI000046113526; Article 1 | JORFARTI000046780051; Article 2
@@ -2004,11 +2016,13 @@ rules:
     formula: (((éligibilité_commune_ménage_logement_propriétaire == 'DemandeurOuConjointOuParentOuViaPartsSociétés'))
       or ((éligibilité_commune_ménage_logement_usufruit == 'DemandeurOuConjointOuParentOuViaPartsSociétés')))
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: ÉligibilitéAidesPersonnelleLogement
   dtype: Integer
   kind: derived
   name: éligibilité_commune_âge_l161_17_2_sécu
+  one_level: true
   source: Article L161-17-2 | LEGIARTI000051289659; Article L161-17-2 | LEGIARTI000025014605
     [archive]
   source_document: sources/aides_logement/code_sécurité_sociale.catala_fr
@@ -2028,11 +2042,13 @@ rules:
     formula: '(if (((éligibilité_commune_date_courante >= date("2023-09-01")) or (éligibilité_commune_date_courante
       <= date("2023-09-01")))): 744)'
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: ÉligibilitéAidesPersonnelleLogement
   dtype: Integer
   kind: derived
   name: éligibilité_commune_âge_l351_8_1_sécu
+  one_level: true
   source: Article L351-8 | LEGIARTI000051289852; Article L351-8 | LEGIARTI000028498855
     [archive]
   source_document: sources/aides_logement/code_sécurité_sociale.catala_fr

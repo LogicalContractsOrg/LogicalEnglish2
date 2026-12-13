@@ -471,6 +471,12 @@ var_rule(Mid, Lang, Ctx, V, IO, Type, Ps, States, Defs, Rule) :-
     ->  (   Musts \== []
         ->  B1 = B10.put(must, Musts).put(approximated,
                 "where two of its definitions at one level both apply, Catala stops with a conflict; the twin refuses the case, with that reason")
+        ;   all_one_level(Defs)
+        ->  %  every definition at one level: the table the twin's writer
+            %  makes of them is of unique match, which reports a conflict as
+            %  Catala does (review 3, C1, 13 December 2026)
+            B1 = B10.put(one_level, true).put(approximated,
+                "where two of its definitions at one level both apply, Catala stops with a conflict; where they form a table, the twin's table of unique match reports it too, and otherwise the twin takes the first")
         ;   B1 = B10.put(approximated,
                 "where two of its definitions at one level both apply, Catala stops with a conflict; the twin takes the first")
         )
@@ -503,6 +509,11 @@ dtype(_, 'Decimal').
 same_level(Defs) :-
     findall(L-E, ( member(def(_, I, _), Defs), arg(1, I, L), arg(2, I, E) ), LEs),
     msort(LEs, Sorted), append(_, [X, X|_], Sorted), !.
+
+%   Every definition at one level of the exception tree (one key for all).
+all_one_level(Defs) :-
+    findall(L-E, ( member(def(_, I, _), Defs), arg(1, I, L), arg(2, I, E) ), LEs),
+    sort(LEs, [_]).
 
 %   The Catala text of a variable's definitions: from each one's first line
 %   to the next line indented as little (the next item), or the block's end.

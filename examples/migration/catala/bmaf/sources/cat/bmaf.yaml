@@ -8,13 +8,15 @@ rules:
   kind: input
   name: date_courante
 - approximated: where two of its definitions at one level both apply, Catala stops
-    with a conflict; the twin takes the first
+    with a conflict; where they form a table, the twin's table of unique match reports
+    it too, and otherwise the twin takes the first
   catala_scope: BaseMensuelleAllocationsFamiliales
   dtype: Money
   kind: derived
   must:
   - (date_courante >= date("2019-04-01"))
   name: montant
+  one_level: true
   source: Instruction ministérielle N°DSS/SD2B/2019/65 du 25 mars 2019 relative à
     la revalorisation au 1er avril 2019 des prestations familiales servies en métropole;
     Instruction interministérielle no DSS/SD2B/2020/33 du 18 février 2020 relative

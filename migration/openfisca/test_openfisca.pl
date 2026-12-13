@@ -51,6 +51,14 @@ test(the_twin_cites_the_package, [condition(twin_built(openfisca, country_templa
 
 :- begin_tests(openfisca_import, [condition(template)]).
 
+%   A marginal scale is a table of brackets and one sum (review 3, O1).
+test(a_scale_is_a_table, [condition(twin_built(openfisca, country_template))]) :-
+    twin(openfisca, country_template, File), read_file_to_string(File, S, []),
+    assertion(sub_string(S, _, _, _, "the table taxes_social_security_contribution is, with all matches")),
+    assertion(sub_string(S, _, _, _, "    lower bound | upper bound      | in force")),
+    assertion(sub_string(S, _, _, _, "and the rate of taxes social security contribution between a lower bound L and an upper bound U on the date is a rate R under table taxes_social_security_contribution")),
+    assertion(\+ sub_string(S, _, _, _, "social security contribution bracket 1 rate")).
+
 test(import_without_the_engine) :-
     dir(D), atomic_list_concat([D, '/.cache/country-template/openfisca_country_template'], Pkg),
     tmp_file(of, Out), make_directory_path(Out),
@@ -69,7 +77,9 @@ test(export_of_the_country_twin, [condition(twin_built(openfisca, country_templa
     le_kbs:load_text(Text, Dir, KB),
     openfisca_module(KB, M, T),
     sub_string(M, _, _, _, "class social_security_contribution(Variable):"),
-    sub_string(M, _, _, _, "max_(0, "),
+    %  the social security contribution's scale is OpenFisca's calc() again (O1)
+    sub_string(M, _, _, _, ".calc(person('salary', period))"),
+    sub_string(M, _, _, _, "{'brackets': ["),
     sub_string(T, _, _, _, "output:").
 
 test(runs_on_openfisca_core, [condition(( venv, twin_built(openfisca, country_template) ))]) :-
@@ -213,6 +223,50 @@ query q is:
     le_kbs:load_text(T, KB),
     openfisca_module(KB, _, Tests),
     assertion(sub_string(Tests, _, _, _, "    benunits:\n      g1:\n        members: [p1, p3]\n        capital: 500\n      g2:\n        members: [p2]\n        capital: 50")).
+
+%   A marginal scale (review 3, O1): the table of brackets and the sum the
+%   twin builder writes are OpenFisca's brackets and calc() again.
+test(a_scale_is_calc_again) :-
+    T = "the target language is: prolog.
+
+the templates are:
+    the salary of *a person* is *an amount*.
+    the contribution of *a person* is *an amount*.
+    the calculation date is *a date*.
+    the rate of contribution scale between *a lower bound* and *an upper bound* on *a date* is *a rate* under table contribution_scale.
+
+the knowledge base scale includes:
+
+the table contribution_scale is, with all matches:
+    lower bound | upper bound      | in force                        | rate
+    0           | 12000            | >= 2013-01-01 and <= 2016-12-31 | 0.03
+    12000       | 1000000000000000 | >= 2013-01-01 and <= 2016-12-31 | 0.1
+    0           | 6000             | >= 2017-01-01                   | 0.02
+    6000        | 1000000000000000 | >= 2017-01-01                   | 0.06
+
+the contribution of a person is an amount N if
+    the salary of the person is an amount M
+    and N is the sum of each T such that
+        the calculation date is a date D
+        and the rate of contribution scale between a lower bound L and an upper bound U on D is a rate R under table contribution_scale
+        and the minimum of M and U is a number K
+        and a number P = K - L
+        and the maximum of 0 and P is a number Q
+        and T = R * Q.
+
+scenario one is:
+    the calculation date is 2017-06-01.
+    the salary of bob is 10000.
+    q expects answers [\"the contribution of bob is 360\"].
+
+query q is:
+    the contribution of which person is which amount.
+",
+    le_kbs:load_text(T, KB),
+    openfisca_module(KB, M, _),
+    assertion(sub_string(M, _, _, _, "'contribution_scale': {'brackets': [")),
+    assertion(sub_string(M, _, _, _, "'2013-01-01': 12000, '2017-01-01': 6000")),
+    assertion(sub_string(M, _, _, _, "P.contribution_scale.calc(person('salary', period))")).
 
 %   A value a case may give, after the date guards of a rule in force for a
 %   period, is still the rule's given value (a PolicyEngine-US twin's

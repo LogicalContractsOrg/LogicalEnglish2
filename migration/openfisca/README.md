@@ -1986,3 +1986,27 @@ failed in the first round's runs before and after, passed this time).
   of a phrase, numbers included (`le_grammar:function_candidates/3`), and the
   verifier finds a template's source by its clause (`template_source/4`).
 
+### 13 December 2026: marginal scales as tables (O1)
+
+- `of_extract.py`: a marginal scale read from a parameter, whose `calc()`
+  does not round each bracket, is one parameter (`scale: marginal`), each
+  version its brackets in force from its date (`threshold`, `rate`), and the
+  formula says `scale_tax(scale, base)` or `scale_tax(scale, base, factor)`
+  (`scale_param`). A scale whose `calc()` rounds, a scale a formula builds,
+  and one whose dates are moved to the start of a year are still written out
+  bracket by bracket. `OF_SCALES_WRITTEN_OUT=1` keeps the old form.
+- The builder (`rulespec_twin.pl`, `parameter(scale)`) writes a decision
+  table of all matches, a row per bracket and version: `lower bound`, `upper
+  bound` (the next threshold, or 1000000000000000 for none), `in force`,
+  `rate`; `scale_tax` is the sum, over the rows in force on the calculation
+  date, of the rate times the part of the base between the bounds (the
+  bounds times the factor). French: `seuil`, `plafond`, `en vigueur`, `taux`.
+- The exporter (`rulespec_export.pl`) reads the table back as the scale's
+  versions and the sum as `scale_tax` (`binding/5`; LE's writer may move the
+  base's own computation inside the sum, and the exporter takes the
+  conditions that do not depend on the bracket as the base);
+  `of_export.pl` writes OpenFisca's `brackets` (a bracket a version does not
+  have is `None` from its start) and `P.<scale>.calc(base[, factor = ...])`.
+- A variable's reference written as a dict (`{'title': ..., 'href': ...}`)
+  was cited as the dict's text; now its address (`ref_text`).
+
