@@ -684,7 +684,7 @@ sentence(KB, Ns, initial_state(Fs), Text) :- !,
 	format(atom(Text), 'initially ~w.', [Body]).
 
 sentence(KB, Ns, achieve(Fs), Text) :- !,
-	maplist(render(KB, Ns), Fs, Ss),
+	maplist(goal_literal(KB, Ns), Fs, Ss),
 	join(Ss, '\n    and ', Body),
 	format(atom(Text), 'the goal is that ~w.', [Body]).
 
@@ -900,6 +900,12 @@ condition(KB, Ns, G, S) :-
 	render(KB, Ns, G, S0), S0 \== '', !, S = S0.
 condition(_, _, G, S) :- format(atom(S), '% ~q', [G]).
 
+%   A goal literal; a negative one (PDDL's `(not (on strip-light))`) with
+%   `it is not the case that`.
+goal_literal(KB, Ns, not(G), S) :- !,
+	render(KB, Ns, G, GS), format(atom(S), 'it is not the case that ~w', [GS]).
+goal_literal(KB, Ns, G, S) :- render(KB, Ns, G, S).
+
 comparison(X >= Y, X, '>=', Y).
 comparison(X =< Y, X, '<=', Y).
 comparison(X > Y,  X, '>',  Y).
@@ -908,6 +914,9 @@ comparison(X < Y,  X, '<',  Y).
 %   `is equal to` (le_equal_to).
 comparison(X = Y,  X, 'is equal to',  Y).
 comparison(X \= Y, X, 'is different from', Y).
+%   (PDDL's `=` arrives as `==`: the same test on the names it compares)
+comparison(X == Y, X, 'is equal to', Y).
+comparison(X \== Y, X, 'is different from', Y).
 comparison(is(X, Y), X, '=', Y).
 
 conclusion(KB, Ns, happens(initiate(F), T1, T2), S) :- !,
@@ -1233,6 +1242,8 @@ join(L, Sep, Out) :- atomic_list_concat(L, Sep, Out).
 %     * kb(Name)        the knowledge base's name. Default `lps`.
 %     * language(Lang)  the language to word the templates in. Default `en`.
 %     * comment(Text)   a comment block written above the document.
+%     * place_types(List)  F/N-Types: the types of a predicate's places,
+%       for the words of its invented template (PDDL's types).
 %     * wording_file(File), wording(Entries)  the author's templates for the
 %       predicates, in le_wording.pl's format (`name: template`); the others
 %       are invented from their names.
@@ -1258,6 +1269,8 @@ le_lps_from_internal_(Terms0, Options, LEText, Issues) :-
 	;   option(wording(Wording), Options, [])
 	),
 	b_setval(lps_wording, Wording),
+	option(place_types(PTs), Options, []),
+	b_setval(lps_place_types, PTs),
 	invented_templates(Preds, Lines, ClashIssues),
 	declarations_document(Lines, Name, Decls),
 	setup_call_cleanup(
@@ -1413,7 +1426,7 @@ proto(L, L) :- atom(L).
 
 %	Where a literal can only be a fluent.
 fluent_position(initial_state(Fs), F) :- is_list(Fs), member(F, Fs).
-fluent_position(achieve(Fs), F) :- ( is_list(Fs) -> member(F, Fs) ; F = Fs ).
+fluent_position(achieve(Fs), F) :- ( is_list(Fs) -> member(F0, Fs) ; F0 = Fs ), ( F0 = not(F1) -> F = F1 ; F = F0 ).
 fluent_position(initiated(_, F, _), F).
 fluent_position(terminated(_, F, _), F).
 fluent_position(updated(_, F, _, _), F).
@@ -1634,7 +1647,7 @@ negated_goal(G, L) :-
 	).
 
 lps_term_literal(initial_state(Fs), F) :- is_list(Fs), member(F, Fs).
-lps_term_literal(achieve(Fs), F) :- ( is_list(Fs) -> member(F, Fs) ; F = Fs ).
+lps_term_literal(achieve(Fs), F) :- ( is_list(Fs) -> member(F0, Fs) ; F0 = Fs ), ( F0 = not(F1) -> F = F1 ; F = F0 ).
 lps_term_literal(observe(Es, _), E) :- ( is_list(Es) -> member(E, Es) ; E = Es ).
 lps_term_literal(d_pre(Cs), C) :- is_list(Cs), member(C, Cs).
 lps_term_literal(initiated(Tr, F, Cs), L) :- ( L = Tr ; L = F ; member(L, Cs) ).
@@ -1777,13 +1790,32 @@ second_wording(Kind, F, N, Text) :-
 %   types. Places are told apart by their ordinal, as everywhere else in
 %   Logical English: `*a thing*`, `*a second thing*`.
 lps_template_text(Kind, Register, F, N, Text) :-
-	le_writer:functor_words(F, Words),
-	length(Types, N), maplist(=(thing), Types),
+	hyphen_free(F, F1),
+	le_writer:functor_words(F1, Words),
+	%  the places' types when the caller knows them (a PDDL domain's
+	%  `- ball`, or the static predicate that types a parameter), else
+	%  `thing`: `*a ball* is carried by *a gripper*`
+	(   nb_current(lps_place_types, PTs), memberchk(F/N-Types0, PTs), length(Types0, N)
+	->  maplist(place_type_word, Types0, Types)
+	;   length(Types, N), maplist(=(thing), Types)
+	),
 	le_writer:distinct_place_names(Types, Places),
 	maplist(le_writer:slot_text, Places, Slots),
 	template_shape(Kind, Register, Words, Slots, All),
 	atomic_list_concat(All, ' ', Text0),
 	le_writer:unclash(Text0, Text).
+
+%   A hyphen joins the words of a name in PDDL (`at-robby`): words.
+hyphen_free(F, F1) :-
+	(   atom(F), sub_atom(F, _, _, _, '-')
+	->  atomic_list_concat(Ps, '-', F), atomic_list_concat(Ps, '_', F1)
+	;   F1 = F
+	).
+
+place_type_word(T, W) :-
+	(   ( T == object ; \+ atom(T) ) -> W = thing
+	;   hyphen_free(T, T1), atomic_list_concat(Ws, '_', T1), atomic_list_concat(Ws, ' ', W)
+	).
 
 %   No places: the name is the whole sentence (`move forward`).
 template_shape(_, _, Words, [], Words) :- !.
