@@ -5,13 +5,13 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-13 12:18:34 UTC
+Generated:  2026-12-13 15:41:01 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 1027
+Files processed: 1029
 Total tests:     12358
 Passed:          12358
 Failed:          0
@@ -627,7 +627,9 @@ Detailed File Summary:
   [PASS] examples/migration/scasp/impossibleancestor/impossibleancestor.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/scasp/citizenshiptrust/citizenshiptrust.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/scasp/criminaljustice/criminaljustice.le: 2 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/scasp/criminaljustice/lists.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/scasp/list/list.le: 1 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/scasp/list/lists.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/scasp/abdbirds/abdbirds.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/scasp/birds/birds.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/scasp/itispermittedthat/itispermittedthat.le: 1 Pass, 0 Fail, 0 Error
