@@ -29,7 +29,7 @@ die Wissensbasis r4_12_accept_law_text_as_ruml_text enthält:
 
 der Text von the_rulemap ist unter "sources/accept-law-text-as-ruml-text.ruml".
 
-main ist veröffentlicht unter "eli/bund/bgbl-1/2003/s3023/2026-07-30/1/deu".
+der Text von main ist unter "sources/text_main.txt".
 
 Regel node_1 mit Quellenangabe main bei art-z1_abs-z_inhalt-n1_text-n1_marker-n1:
 Aufgabe der Sozialhilfe gilt für einen Fall wenn
@@ -40,24 +40,24 @@ Aufgabe der Sozialhilfe gilt für einen Fall wenn
     es ist nicht der Fall dass die Antwort auf Aufgabe der Sozialhilfe für den Fall ein Wahrheitswert ist
     und Aufgabe der Sozialhilfe für den Fall gelten würde.
 
-Szenario generated_1 ist, wie angegeben in "accept-law-text-as-ruml-text.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % no data
     node_1 erwartet die Antworten ["Aufgabe der Sozialhilfe gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Aufgabe der Sozialhilfe gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_2 ist, wie angegeben in "accept-law-text-as-ruml-text.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % every leaf answered yes
     die Antwort auf Aufgabe der Sozialhilfe für Fall 1 ist true.
     node_1 erwartet die Antworten ["Aufgabe der Sozialhilfe gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten [].
 
-Szenario generated_3 ist, wie angegeben in "accept-law-text-as-ruml-text.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % the leaf 1 answered no, the others yes
     die Antwort auf Aufgabe der Sozialhilfe für Fall 1 ist false.
     node_1 erwartet die Antworten [].
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Aufgabe der Sozialhilfe gilt für Fall 1"].
 
-Szenario generated_4 ist, wie angegeben in "accept-law-text-as-ruml-text.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % every leaf answered no
     die Antwort auf Aufgabe der Sozialhilfe für Fall 1 ist false.
     node_1 erwartet die Antworten [].

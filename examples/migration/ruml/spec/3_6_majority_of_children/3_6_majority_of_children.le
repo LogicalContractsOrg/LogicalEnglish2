@@ -102,7 +102,7 @@ Merkmal 3 gilt für einen Fall wenn
 Merkmal 3 ist für einen Fall entschieden wenn
     die Antwort auf Merkmal 3 für den Fall ein Wahrheitswert ist.
 
-Szenario generated_1 ist, wie angegeben in "majority-of-children.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % no data
     node_1 erwartet die Antworten ["Mehrheit der Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Mehrheit der Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
@@ -113,7 +113,7 @@ Szenario generated_1 ist, wie angegeben in "majority-of-children.ruml" bei gener
     node_4 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_2 ist, wie angegeben in "majority-of-children.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % every leaf answered yes
     die Antwort auf Merkmal 1 für Fall 1 ist true.
     die Antwort auf Merkmal 2 für Fall 1 ist true.
@@ -127,7 +127,7 @@ Szenario generated_2 ist, wie angegeben in "majority-of-children.ruml" bei gener
     node_4 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten [].
 
-Szenario generated_3 ist, wie angegeben in "majority-of-children.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % the leaf 2 answered no, the others yes
     die Antwort auf Merkmal 1 für Fall 1 ist false.
     die Antwort auf Merkmal 2 für Fall 1 ist true.
@@ -141,7 +141,7 @@ Szenario generated_3 ist, wie angegeben in "majority-of-children.ruml" bei gener
     node_4 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten [].
 
-Szenario generated_4 ist, wie angegeben in "majority-of-children.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % the leaf 3 answered no, the others yes
     die Antwort auf Merkmal 1 für Fall 1 ist true.
     die Antwort auf Merkmal 2 für Fall 1 ist false.
@@ -155,7 +155,7 @@ Szenario generated_4 ist, wie angegeben in "majority-of-children.ruml" bei gener
     node_4 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten [].
 
-Szenario generated_5 ist, wie angegeben in "majority-of-children.ruml" bei generated_5:
+Szenario generated_5 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_5:
     % the leaf 4 answered no, the others yes
     die Antwort auf Merkmal 1 für Fall 1 ist true.
     die Antwort auf Merkmal 2 für Fall 1 ist true.
@@ -169,7 +169,7 @@ Szenario generated_5 ist, wie angegeben in "majority-of-children.ruml" bei gener
     node_4 erwartet die Antworten [].
     not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 3 gilt für Fall 1"].
 
-Szenario generated_6 ist, wie angegeben in "majority-of-children.ruml" bei generated_6:
+Szenario generated_6 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_6:
     % every leaf answered no
     die Antwort auf Merkmal 1 für Fall 1 ist false.
     die Antwort auf Merkmal 2 für Fall 1 ist false.

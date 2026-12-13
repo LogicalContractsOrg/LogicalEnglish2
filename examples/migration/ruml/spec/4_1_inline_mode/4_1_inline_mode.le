@@ -56,7 +56,7 @@ Einkommen ausreichend gilt für einen Fall wenn
     es ist nicht der Fall dass Jahreseinkommen des Falls eine Zahl ist
     und Einkommen ausreichend für den Fall gelten würde.
 
-Szenario generated_1 ist, wie angegeben in "inline-mode.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % every data point its first value
     Alter des Antragstellers von Fall 1 ist 18.
     Jahreseinkommen von Fall 1 ist 30000.
@@ -67,7 +67,7 @@ Szenario generated_1 ist, wie angegeben in "inline-mode.ruml" bei generated_1:
     node_3 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_2 ist, wie angegeben in "inline-mode.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % dp_age has no value
     Jahreseinkommen von Fall 1 ist 30000.
     node_1 erwartet die Antworten ["Kreditwürdigkeit prüfen gilt für Fall 1"] und beliebige Unbekannte.
@@ -77,7 +77,7 @@ Szenario generated_2 ist, wie angegeben in "inline-mode.ruml" bei generated_2:
     node_3 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_3 ist, wie angegeben in "inline-mode.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % dp_age is 17
     Alter des Antragstellers von Fall 1 ist 17.
     Jahreseinkommen von Fall 1 ist 30000.
@@ -88,7 +88,7 @@ Szenario generated_3 ist, wie angegeben in "inline-mode.ruml" bei generated_3:
     node_3 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_4 ist, wie angegeben in "inline-mode.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % dp_age is 19
     Alter des Antragstellers von Fall 1 ist 19.
     Jahreseinkommen von Fall 1 ist 30000.
@@ -99,7 +99,7 @@ Szenario generated_4 ist, wie angegeben in "inline-mode.ruml" bei generated_4:
     node_3 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_5 ist, wie angegeben in "inline-mode.ruml" bei generated_5:
+Szenario generated_5 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_5:
     % dp_income has no value
     Alter des Antragstellers von Fall 1 ist 18.
     node_1 erwartet die Antworten ["Kreditwürdigkeit prüfen gilt für Fall 1"] und beliebige Unbekannte.
@@ -109,7 +109,7 @@ Szenario generated_5 ist, wie angegeben in "inline-mode.ruml" bei generated_5:
     node_3 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_6 ist, wie angegeben in "inline-mode.ruml" bei generated_6:
+Szenario generated_6 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_6:
     % dp_income is 29999
     Alter des Antragstellers von Fall 1 ist 18.
     Jahreseinkommen von Fall 1 ist 29999.
@@ -120,7 +120,7 @@ Szenario generated_6 ist, wie angegeben in "inline-mode.ruml" bei generated_6:
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Einkommen ausreichend gilt für Fall 1"].
 
-Szenario generated_7 ist, wie angegeben in "inline-mode.ruml" bei generated_7:
+Szenario generated_7 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_7:
     % dp_income is 30001
     Alter des Antragstellers von Fall 1 ist 18.
     Jahreseinkommen von Fall 1 ist 30001.
@@ -131,7 +131,7 @@ Szenario generated_7 ist, wie angegeben in "inline-mode.ruml" bei generated_7:
     node_3 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_8 ist, wie angegeben in "inline-mode.ruml" bei generated_8:
+Szenario generated_8 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_8:
     % every data point its last value
     Alter des Antragstellers von Fall 1 ist 19.
     Jahreseinkommen von Fall 1 ist 30001.
@@ -142,7 +142,7 @@ Szenario generated_8 ist, wie angegeben in "inline-mode.ruml" bei generated_8:
     node_3 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_9 ist, wie angegeben in "inline-mode.ruml" bei generated_9:
+Szenario generated_9 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_9:
     % no data
     node_1 erwartet die Antworten ["Kreditwürdigkeit prüfen gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kreditwürdigkeit prüfen gilt für Fall 1"] und beliebige Unbekannte.

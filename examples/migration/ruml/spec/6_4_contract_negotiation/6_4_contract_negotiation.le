@@ -77,7 +77,7 @@ Verhandlung abgebrochen gilt für einen Fall wenn
 
 Verhandlung abgebrochen ist für einen Fall entschieden.
 
-Szenario generated_1 ist, wie angegeben in "contract-negotiation.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % every data point its first value
     Vertragsfähigkeit von Fall 1 ist true.
     Angebot angenommen von Fall 1 ist true.
@@ -91,7 +91,7 @@ Szenario generated_1 ist, wie angegeben in "contract-negotiation.ruml" bei gener
     node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
     not_node_6 erwartet die Antworten [].
 
-Szenario generated_2 ist, wie angegeben in "contract-negotiation.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % dp_legal_capacity has no value
     Angebot angenommen von Fall 1 ist true.
     Verhandlung abgebrochen von Fall 1 ist true.
@@ -104,7 +104,7 @@ Szenario generated_2 ist, wie angegeben in "contract-negotiation.ruml" bei gener
     node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
     not_node_6 erwartet die Antworten [].
 
-Szenario generated_3 ist, wie angegeben in "contract-negotiation.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % dp_legal_capacity is false
     Vertragsfähigkeit von Fall 1 ist false.
     Angebot angenommen von Fall 1 ist true.
@@ -118,7 +118,7 @@ Szenario generated_3 ist, wie angegeben in "contract-negotiation.ruml" bei gener
     node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
     not_node_6 erwartet die Antworten [].
 
-Szenario generated_4 ist, wie angegeben in "contract-negotiation.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % dp_offer_accepted has no value
     Vertragsfähigkeit von Fall 1 ist true.
     Verhandlung abgebrochen von Fall 1 ist true.
@@ -131,7 +131,7 @@ Szenario generated_4 ist, wie angegeben in "contract-negotiation.ruml" bei gener
     node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
     not_node_6 erwartet die Antworten [].
 
-Szenario generated_5 ist, wie angegeben in "contract-negotiation.ruml" bei generated_5:
+Szenario generated_5 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_5:
     % dp_offer_accepted is false
     Vertragsfähigkeit von Fall 1 ist true.
     Angebot angenommen von Fall 1 ist false.
@@ -145,7 +145,7 @@ Szenario generated_5 ist, wie angegeben in "contract-negotiation.ruml" bei gener
     node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
     not_node_6 erwartet die Antworten [].
 
-Szenario generated_6 ist, wie angegeben in "contract-negotiation.ruml" bei generated_6:
+Szenario generated_6 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_6:
     % dp_negotiation_cancelled has no value
     Vertragsfähigkeit von Fall 1 ist true.
     Angebot angenommen von Fall 1 ist true.
@@ -158,7 +158,7 @@ Szenario generated_6 ist, wie angegeben in "contract-negotiation.ruml" bei gener
     node_6 erwartet die Antworten [].
     not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Verhandlung abgebrochen gilt für Fall 1"].
 
-Szenario generated_7 ist, wie angegeben in "contract-negotiation.ruml" bei generated_7:
+Szenario generated_7 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_7:
     % dp_negotiation_cancelled is false
     Vertragsfähigkeit von Fall 1 ist true.
     Angebot angenommen von Fall 1 ist true.
@@ -172,7 +172,7 @@ Szenario generated_7 ist, wie angegeben in "contract-negotiation.ruml" bei gener
     node_6 erwartet die Antworten [].
     not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Verhandlung abgebrochen gilt für Fall 1"].
 
-Szenario generated_8 ist, wie angegeben in "contract-negotiation.ruml" bei generated_8:
+Szenario generated_8 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_8:
     % every data point its last value
     Vertragsfähigkeit von Fall 1 ist false.
     Angebot angenommen von Fall 1 ist false.
@@ -188,7 +188,7 @@ Szenario generated_8 ist, wie angegeben in "contract-negotiation.ruml" bei gener
     node_6 erwartet die Antworten [].
     not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Verhandlung abgebrochen gilt für Fall 1"].
 
-Szenario generated_9 ist, wie angegeben in "contract-negotiation.ruml" bei generated_9:
+Szenario generated_9 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_9:
     % no data
     node_1 erwartet die Antworten [].
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Vertragsabschluss gilt für Fall 1"].

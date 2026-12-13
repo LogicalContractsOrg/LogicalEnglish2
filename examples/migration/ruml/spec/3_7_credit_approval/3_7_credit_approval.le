@@ -115,7 +115,7 @@ Collateral available holds for a case if
     it is not the case that the answer to Collateral available for the case is a truth value
     and Collateral available would hold for the case.
 
-scenario generated_1 is, as stated in "credit-approval.ruml" at generated_1:
+scenario generated_1 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_1:
     % no data
     node_1 expects answers ["Approve credit holds for case 1"] and any unknowns.
     not_node_1 expects answers ["it is not the case that Approve credit holds for case 1"] and any unknowns.
@@ -136,7 +136,7 @@ scenario generated_1 is, as stated in "credit-approval.ruml" at generated_1:
     node_9 expects answers ["Negative schufa entry holds for case 1"] and any unknowns.
     not_node_9 expects answers ["it is not the case that Negative schufa entry holds for case 1"] and any unknowns.
 
-scenario generated_2 is, as stated in "credit-approval.ruml" at generated_2:
+scenario generated_2 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_2:
     % every leaf answered yes
     the answer to High income for case 1 is true.
     the answer to Medium income for case 1 is true.
@@ -162,7 +162,7 @@ scenario generated_2 is, as stated in "credit-approval.ruml" at generated_2:
     node_9 expects answers ["Negative schufa entry holds for case 1"] and any unknowns.
     not_node_9 expects answers [].
 
-scenario generated_3 is, as stated in "credit-approval.ruml" at generated_3:
+scenario generated_3 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_3:
     % the leaf 3 answered no, the others yes
     the answer to High income for case 1 is false.
     the answer to Medium income for case 1 is true.
@@ -188,7 +188,7 @@ scenario generated_3 is, as stated in "credit-approval.ruml" at generated_3:
     node_9 expects answers ["Negative schufa entry holds for case 1"] and any unknowns.
     not_node_9 expects answers [].
 
-scenario generated_4 is, as stated in "credit-approval.ruml" at generated_4:
+scenario generated_4 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_4:
     % the leaf 5 answered no, the others yes
     the answer to High income for case 1 is true.
     the answer to Medium income for case 1 is false.
@@ -214,7 +214,7 @@ scenario generated_4 is, as stated in "credit-approval.ruml" at generated_4:
     node_9 expects answers ["Negative schufa entry holds for case 1"] and any unknowns.
     not_node_9 expects answers [].
 
-scenario generated_5 is, as stated in "credit-approval.ruml" at generated_5:
+scenario generated_5 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_5:
     % the leaf 6 answered no, the others yes
     the answer to High income for case 1 is true.
     the answer to Medium income for case 1 is true.
@@ -240,7 +240,7 @@ scenario generated_5 is, as stated in "credit-approval.ruml" at generated_5:
     node_9 expects answers ["Negative schufa entry holds for case 1"] and any unknowns.
     not_node_9 expects answers [].
 
-scenario generated_6 is, as stated in "credit-approval.ruml" at generated_6:
+scenario generated_6 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_6:
     % the leaf 8 answered no, the others yes
     the answer to High income for case 1 is true.
     the answer to Medium income for case 1 is true.
@@ -266,7 +266,7 @@ scenario generated_6 is, as stated in "credit-approval.ruml" at generated_6:
     node_9 expects answers ["Negative schufa entry holds for case 1"] and any unknowns.
     not_node_9 expects answers [].
 
-scenario generated_7 is, as stated in "credit-approval.ruml" at generated_7:
+scenario generated_7 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_7:
     % the leaf 9 answered no, the others yes
     the answer to High income for case 1 is true.
     the answer to Medium income for case 1 is true.
@@ -292,7 +292,7 @@ scenario generated_7 is, as stated in "credit-approval.ruml" at generated_7:
     node_9 expects answers [].
     not_node_9 expects answers ["it is not the case that Negative schufa entry holds for case 1"].
 
-scenario generated_8 is, as stated in "credit-approval.ruml" at generated_8:
+scenario generated_8 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_8:
     % every leaf answered no
     the answer to High income for case 1 is false.
     the answer to Medium income for case 1 is false.

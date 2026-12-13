@@ -30,9 +30,9 @@ the knowledge base r3_7_income_tax_law includes:
 
 the text of the_rulemap is at "sources/income-tax-law.ruml".
 
-estg 32a is published at "/akn/de/act/2024-01-01/estg#sec_32a".
+the text of estg 32a is at "sources/text_estg_32a.txt".
 
-estg 1 is published at "/akn/de/act/2024-01-01/estg#sec_1".
+the text of estg 1 is at "sources/text_estg_1.txt".
 
 rule node_1 with provenance estg 32a:
 Income tax applies holds for a case if
@@ -57,7 +57,7 @@ Unlimited tax liability holds for a case if
     it is not the case that the answer to Unlimited tax liability for the case is a truth value
     and Unlimited tax liability would hold for the case.
 
-scenario generated_1 is, as stated in "income-tax-law.ruml" at generated_1:
+scenario generated_1 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_1:
     % no data
     node_1 expects answers ["Income tax applies holds for case 1"] and any unknowns.
     not_node_1 expects answers ["it is not the case that Income tax applies holds for case 1"] and any unknowns.
@@ -66,7 +66,7 @@ scenario generated_1 is, as stated in "income-tax-law.ruml" at generated_1:
     node_3 expects answers ["Unlimited tax liability holds for case 1"] and any unknowns.
     not_node_3 expects answers ["it is not the case that Unlimited tax liability holds for case 1"] and any unknowns.
 
-scenario generated_2 is, as stated in "income-tax-law.ruml" at generated_2:
+scenario generated_2 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_2:
     % every leaf answered yes
     the answer to Income exceeds basic allowance for case 1 is true.
     the answer to Unlimited tax liability for case 1 is true.
@@ -77,7 +77,7 @@ scenario generated_2 is, as stated in "income-tax-law.ruml" at generated_2:
     node_3 expects answers ["Unlimited tax liability holds for case 1"] and any unknowns.
     not_node_3 expects answers [].
 
-scenario generated_3 is, as stated in "income-tax-law.ruml" at generated_3:
+scenario generated_3 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_3:
     % the leaf 2 answered no, the others yes
     the answer to Income exceeds basic allowance for case 1 is false.
     the answer to Unlimited tax liability for case 1 is true.
@@ -88,7 +88,7 @@ scenario generated_3 is, as stated in "income-tax-law.ruml" at generated_3:
     node_3 expects answers ["Unlimited tax liability holds for case 1"] and any unknowns.
     not_node_3 expects answers [].
 
-scenario generated_4 is, as stated in "income-tax-law.ruml" at generated_4:
+scenario generated_4 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_4:
     % the leaf 3 answered no, the others yes
     the answer to Income exceeds basic allowance for case 1 is true.
     the answer to Unlimited tax liability for case 1 is false.
@@ -99,7 +99,7 @@ scenario generated_4 is, as stated in "income-tax-law.ruml" at generated_4:
     node_3 expects answers [].
     not_node_3 expects answers ["it is not the case that Unlimited tax liability holds for case 1"].
 
-scenario generated_5 is, as stated in "income-tax-law.ruml" at generated_5:
+scenario generated_5 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_5:
     % every leaf answered no
     the answer to Income exceeds basic allowance for case 1 is false.
     the answer to Unlimited tax liability for case 1 is false.

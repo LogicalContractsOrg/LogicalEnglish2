@@ -49,7 +49,7 @@ Regel node_3 mit Quellenangabe the_rulemap bei node 3:
 Keine_Entmündigung gilt für einen Fall wenn
     Geschäftsfähig des Falls true ist.
 
-Szenario generated_1 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % every data point its first value
     Alter von Fall 1 ist 18.
     Geschäftsfähig von Fall 1 ist true.
@@ -60,7 +60,7 @@ Szenario generated_1 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei g
     node_3 erwartet die Antworten ["Keine_Entmündigung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_2 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % dp_age has no value
     Geschäftsfähig von Fall 1 ist true.
     node_1 erwartet die Antworten ["Geschäftsfähigkeit gilt für Fall 1"] und beliebige Unbekannte.
@@ -70,7 +70,7 @@ Szenario generated_2 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei g
     node_3 erwartet die Antworten ["Keine_Entmündigung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_3 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % dp_age is 17
     Alter von Fall 1 ist 17.
     Geschäftsfähig von Fall 1 ist true.
@@ -81,7 +81,7 @@ Szenario generated_3 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei g
     node_3 erwartet die Antworten ["Keine_Entmündigung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_4 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % dp_age is 19
     Alter von Fall 1 ist 19.
     Geschäftsfähig von Fall 1 ist true.
@@ -92,7 +92,7 @@ Szenario generated_4 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei g
     node_3 erwartet die Antworten ["Keine_Entmündigung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_5 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei generated_5:
+Szenario generated_5 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_5:
     % dp_competent has no value
     Alter von Fall 1 ist 18.
     node_1 erwartet die Antworten [].
@@ -102,7 +102,7 @@ Szenario generated_5 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei g
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Keine_Entmündigung gilt für Fall 1"].
 
-Szenario generated_6 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei generated_6:
+Szenario generated_6 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_6:
     % dp_competent is false
     Alter von Fall 1 ist 18.
     Geschäftsfähig von Fall 1 ist false.
@@ -113,7 +113,7 @@ Szenario generated_6 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei g
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Keine_Entmündigung gilt für Fall 1"].
 
-Szenario generated_7 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei generated_7:
+Szenario generated_7 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_7:
     % every data point its last value
     Alter von Fall 1 ist 19.
     Geschäftsfähig von Fall 1 ist false.
@@ -124,7 +124,7 @@ Szenario generated_7 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei g
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Keine_Entmündigung gilt für Fall 1"].
 
-Szenario generated_8 ist, wie angegeben in "pruefung-volljaehrigkeit.ruml" bei generated_8:
+Szenario generated_8 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_8:
     % no data
     node_1 erwartet die Antworten [].
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Geschäftsfähigkeit gilt für Fall 1"].

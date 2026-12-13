@@ -64,7 +64,7 @@ Einfach referenziert gilt für einen Fall wenn
     es ist nicht der Fall dass die Antwort auf Einfach referenziert für den Fall ein Wahrheitswert ist
     und Einfach referenziert für den Fall gelten würde.
 
-Szenario generated_1 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % no data
     node_1 erwartet die Antworten ["Antrag gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antrag gilt für Fall 1"] und beliebige Unbekannte.
@@ -77,7 +77,7 @@ Szenario generated_1 ist, wie angegeben in "accept-modular-with-single-parent.ru
     node_6 erwartet die Antworten ["Einfach referenziert gilt für Fall 1"] und beliebige Unbekannte.
     not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Einfach referenziert gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_2 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % every leaf answered yes
     die Antwort auf nur einmal referenziert für Fall 1 ist true.
     die Antwort auf Einfach referenziert für Fall 1 ist true.
@@ -92,7 +92,7 @@ Szenario generated_2 ist, wie angegeben in "accept-modular-with-single-parent.ru
     node_6 erwartet die Antworten ["Einfach referenziert gilt für Fall 1"] und beliebige Unbekannte.
     not_node_6 erwartet die Antworten [].
 
-Szenario generated_3 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % the leaf 5 answered no, the others yes
     die Antwort auf nur einmal referenziert für Fall 1 ist false.
     die Antwort auf Einfach referenziert für Fall 1 ist true.
@@ -107,7 +107,7 @@ Szenario generated_3 ist, wie angegeben in "accept-modular-with-single-parent.ru
     node_6 erwartet die Antworten ["Einfach referenziert gilt für Fall 1"] und beliebige Unbekannte.
     not_node_6 erwartet die Antworten [].
 
-Szenario generated_4 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % the leaf 6 answered no, the others yes
     die Antwort auf nur einmal referenziert für Fall 1 ist true.
     die Antwort auf Einfach referenziert für Fall 1 ist false.
@@ -122,7 +122,7 @@ Szenario generated_4 ist, wie angegeben in "accept-modular-with-single-parent.ru
     node_6 erwartet die Antworten [].
     not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Einfach referenziert gilt für Fall 1"].
 
-Szenario generated_5 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_5:
+Szenario generated_5 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_5:
     % every leaf answered no
     die Antwort auf nur einmal referenziert für Fall 1 ist false.
     die Antwort auf Einfach referenziert für Fall 1 ist false.

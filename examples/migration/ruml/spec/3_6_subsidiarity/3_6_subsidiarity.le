@@ -71,7 +71,7 @@ Auffangtatbestand holds for a case if
 Auffangtatbestand is decided for a case if
     the answer to Auffangtatbestand for the case is a truth value.
 
-scenario generated_1 is, as stated in "subsidiarity.ruml" at generated_1:
+scenario generated_1 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_1:
     % no data
     node_1 expects answers ["Auffangtatbestand greift holds for case 1"] and any unknowns.
     not_node_1 expects answers ["it is not the case that Auffangtatbestand greift holds for case 1"] and any unknowns.
@@ -80,7 +80,7 @@ scenario generated_1 is, as stated in "subsidiarity.ruml" at generated_1:
     node_3 expects answers ["Auffangtatbestand holds for case 1"] and any unknowns.
     not_node_3 expects answers ["it is not the case that Auffangtatbestand holds for case 1"] and any unknowns.
 
-scenario generated_2 is, as stated in "subsidiarity.ruml" at generated_2:
+scenario generated_2 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_2:
     % every leaf answered yes
     the answer to Vorrangiger Tatbestand for case 1 is true.
     the answer to Auffangtatbestand for case 1 is true.
@@ -91,7 +91,7 @@ scenario generated_2 is, as stated in "subsidiarity.ruml" at generated_2:
     node_3 expects answers ["Auffangtatbestand holds for case 1"] and any unknowns.
     not_node_3 expects answers [].
 
-scenario generated_3 is, as stated in "subsidiarity.ruml" at generated_3:
+scenario generated_3 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_3:
     % the leaf 2 answered no, the others yes
     the answer to Vorrangiger Tatbestand for case 1 is false.
     the answer to Auffangtatbestand for case 1 is true.
@@ -102,7 +102,7 @@ scenario generated_3 is, as stated in "subsidiarity.ruml" at generated_3:
     node_3 expects answers ["Auffangtatbestand holds for case 1"] and any unknowns.
     not_node_3 expects answers [].
 
-scenario generated_4 is, as stated in "subsidiarity.ruml" at generated_4:
+scenario generated_4 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_4:
     % the leaf 3 answered no, the others yes
     the answer to Vorrangiger Tatbestand for case 1 is true.
     the answer to Auffangtatbestand for case 1 is false.
@@ -113,7 +113,7 @@ scenario generated_4 is, as stated in "subsidiarity.ruml" at generated_4:
     node_3 expects answers [].
     not_node_3 expects answers ["it is not the case that Auffangtatbestand holds for case 1"].
 
-scenario generated_5 is, as stated in "subsidiarity.ruml" at generated_5:
+scenario generated_5 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_5:
     % every leaf answered no
     the answer to Vorrangiger Tatbestand for case 1 is false.
     the answer to Auffangtatbestand for case 1 is false.

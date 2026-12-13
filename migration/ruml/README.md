@@ -314,3 +314,15 @@ expectation again; the documentation was rewritten on 8 December 2026.
   from a built-in form (`… liegt vor …`) gives way to a declared template
   read with its verb moved back.
 
+
+### 14 December 2026: a text's saved copy, the oracle as the source of generated cases (review 3, bugs 1 and 2)
+
+- `text_document/3` declares both the text the reader saved
+  (`the text of estg 32a is at "sources/text_estg_32a.txt"`) and the address,
+  and writes `is published at` only for a web address: an Akoma Ntoso
+  reference such as `/akn/de/act/2024-01-01/estg#sec_32a` opens nothing.
+- A generated case cites the oracle that answered it, not the rulemap, which
+  does not state it: `as stated in "the oracle, an evaluator written from the
+  RUML specification, on generated cases" at generated_1` (German: `das
+  Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte
+  Fälle`), as the DMN twins cite Camunda.

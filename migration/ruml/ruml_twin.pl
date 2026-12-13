@@ -903,15 +903,27 @@ doc_name(Key, Name) :-
 text_document(Key, T, Texts) :-
     doc_name(Key, Name), j(T, title, Title, ""),
     assertz(sym(text, Key, Name)),
-    (   j(T, uri, U) -> Opts = [url(U)]
-    ;   j(T, url, U) -> Opts = [url(U)]
-    ;   memberchk(Key-Path, Texts) -> Opts = [text(Path)]
-    ;   Opts = []
-    ),
+    %  the saved text and the address, both (review 3, bug 1): an address
+    %  with no scheme (an Akoma Ntoso reference, `/akn/de/act/...`) is no
+    %  web address, so nothing would open it: only a web address is
+    %  `published at`
+    (   ( j(T, uri, U0) ; j(T, url, U0) ), web_address(U0) -> Us = [url(U0)] ; Us = [] ),
+    (   memberchk(Key-Path, Texts) -> Ts = [text(Path)] ; Ts = [] ),
+    append(Us, Ts, Opts),
     (   Opts == [] -> true ; emit(document(Name, Opts)) ),
     ( j(T, content, _) -> Kind = "a law carried as Akoma Ntoso" ; j(T, text, _) -> Kind = "a text carried in the file" ; Kind = "a text named by its address" ),
     format(string(Map), "a document of the twin (~w)", [Kind]),
     ledger_entry(text(Key), text, encoded, Map, Name, Title).
+
+oracle_document(D) :-
+    (   twin_lang(de)
+    ->  D = "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle"
+    ;   D = "the oracle, an evaluator written from the RUML specification, on generated cases"
+    ).
+
+web_address(U) :-
+    ( string(U) -> S = U ; atom_string(U, S) ),
+    ( sub_string(S, 0, _, _, "http://") ; sub_string(S, 0, _, _, "https://") ), !.
 
 context_document(Key, T) :-
     doc_name(Key, Name), j(T, title, Title, ""),
@@ -1002,7 +1014,10 @@ node_queries(L, [query(Q, H), query(QN, not(H))]) :-
     sym(node, L, _), case_constant(C), holds(L, C, H),
     node_query(L, Q), node_negation_query(L, QN).
 
-case_test(DocName, case(Id, Desc, Inputs, Expected), test(Id, DocName, Loc, Facts, Exps)) :-
+case_test(DocName0, case(Id, Desc, Inputs, Expected), test(Id, DocName, Loc, Facts, Exps)) :-
+    %  a generated case is not in the rulemap: its source is the oracle that
+    %  answered it (review 3, bug 2), as the DMN twins say
+    (   sub_atom(Id, 0, _, _, generated_) -> oracle_document(DocName) ; DocName = DocName0 ),
     case_constant(C),
     findall(F, ( member(DP-V, Inputs), input_facts(DP, V, C, Fs), member(F, Fs) ), Facts0),
     ( Desc == '' -> Facts = Facts0 ; Facts = [comment(Desc)|Facts0] ),

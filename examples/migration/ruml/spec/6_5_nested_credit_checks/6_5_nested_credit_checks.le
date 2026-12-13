@@ -84,7 +84,7 @@ Schufa Prüfung gilt für einen Fall wenn
     es ist nicht der Fall dass Schufa Score des Falls eine Zahl ist
     und Schufa Prüfung für den Fall gelten würde.
 
-Szenario generated_1 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % every data point its first value
     Identität geprüft von Fall 1 ist true.
     Einkommen von Fall 1 ist 30000.
@@ -106,7 +106,7 @@ Szenario generated_1 ist, wie angegeben in "nested-credit-checks.ruml" bei gener
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-Szenario generated_2 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % dp_identity_verified has no value
     Einkommen von Fall 1 ist 30000.
     Schufa Score von Fall 1 ist 600.
@@ -127,7 +127,7 @@ Szenario generated_2 ist, wie angegeben in "nested-credit-checks.ruml" bei gener
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-Szenario generated_3 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % dp_identity_verified is false
     Identität geprüft von Fall 1 ist false.
     Einkommen von Fall 1 ist 30000.
@@ -149,7 +149,7 @@ Szenario generated_3 ist, wie angegeben in "nested-credit-checks.ruml" bei gener
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-Szenario generated_4 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % dp_income has no value
     Identität geprüft von Fall 1 ist true.
     Schufa Score von Fall 1 ist 600.
@@ -170,7 +170,7 @@ Szenario generated_4 ist, wie angegeben in "nested-credit-checks.ruml" bei gener
     node_3 erwartet die Antworten ["Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_5 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_5:
+Szenario generated_5 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_5:
     % dp_income is 29999
     Identität geprüft von Fall 1 ist true.
     Einkommen von Fall 1 ist 29999.
@@ -192,7 +192,7 @@ Szenario generated_5 ist, wie angegeben in "nested-credit-checks.ruml" bei gener
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-Szenario generated_6 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_6:
+Szenario generated_6 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_6:
     % dp_income is 30001
     Identität geprüft von Fall 1 ist true.
     Einkommen von Fall 1 ist 30001.
@@ -214,7 +214,7 @@ Szenario generated_6 ist, wie angegeben in "nested-credit-checks.ruml" bei gener
     node_3 erwartet die Antworten ["Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_7 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_7:
+Szenario generated_7 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_7:
     % dp_schufa has no value
     Identität geprüft von Fall 1 ist true.
     Einkommen von Fall 1 ist 30000.
@@ -235,7 +235,7 @@ Szenario generated_7 ist, wie angegeben in "nested-credit-checks.ruml" bei gener
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-Szenario generated_8 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_8:
+Szenario generated_8 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_8:
     % dp_schufa is 599
     Identität geprüft von Fall 1 ist true.
     Einkommen von Fall 1 ist 30000.
@@ -257,7 +257,7 @@ Szenario generated_8 ist, wie angegeben in "nested-credit-checks.ruml" bei gener
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-Szenario generated_9 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_9:
+Szenario generated_9 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_9:
     % dp_schufa is 601
     Identität geprüft von Fall 1 ist true.
     Einkommen von Fall 1 ist 30000.
@@ -279,7 +279,7 @@ Szenario generated_9 ist, wie angegeben in "nested-credit-checks.ruml" bei gener
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-Szenario generated_10 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_10:
+Szenario generated_10 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_10:
     % every data point its last value
     Identität geprüft von Fall 1 ist false.
     Einkommen von Fall 1 ist 30001.
@@ -301,7 +301,7 @@ Szenario generated_10 ist, wie angegeben in "nested-credit-checks.ruml" bei gene
     node_3 erwartet die Antworten ["Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_11 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_11:
+Szenario generated_11 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_11:
     % no data
     node_1 erwartet die Antworten [].
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].

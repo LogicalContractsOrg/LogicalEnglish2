@@ -108,7 +108,7 @@ Voraussetzung 3 gilt für einen Fall wenn
 Voraussetzung 3 ist für einen Fall entschieden wenn
     die Antwort auf Voraussetzung 3 für den Fall ein Wahrheitswert ist.
 
-Szenario generated_1 ist, wie angegeben in "fiction-overrides-children.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % every data point its first value
     Alter von Fall 1 ist 65.
     node_1 erwartet die Antworten ["Voraussetzungen erfüllt oder fingiert gilt für Fall 1"] und beliebige Unbekannte.
@@ -120,7 +120,7 @@ Szenario generated_1 ist, wie angegeben in "fiction-overrides-children.ruml" bei
     node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_2 ist, wie angegeben in "fiction-overrides-children.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % dp_alter has no value
     node_1 erwartet die Antworten ["Voraussetzungen erfüllt oder fingiert gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzungen erfüllt oder fingiert gilt für Fall 1"] und beliebige Unbekannte.
@@ -131,7 +131,7 @@ Szenario generated_2 ist, wie angegeben in "fiction-overrides-children.ruml" bei
     node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_3 ist, wie angegeben in "fiction-overrides-children.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % dp_alter is 64
     Alter von Fall 1 ist 64.
     node_1 erwartet die Antworten ["Voraussetzungen erfüllt oder fingiert gilt für Fall 1"] und beliebige Unbekannte.
@@ -143,7 +143,7 @@ Szenario generated_3 ist, wie angegeben in "fiction-overrides-children.ruml" bei
     node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_4 ist, wie angegeben in "fiction-overrides-children.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % dp_alter is 66
     Alter von Fall 1 ist 66.
     node_1 erwartet die Antworten ["Voraussetzungen erfüllt oder fingiert gilt für Fall 1"] und beliebige Unbekannte.
@@ -155,7 +155,7 @@ Szenario generated_4 ist, wie angegeben in "fiction-overrides-children.ruml" bei
     node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_5 ist, wie angegeben in "fiction-overrides-children.ruml" bei generated_5:
+Szenario generated_5 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_5:
     % every leaf answered yes
     Alter von Fall 1 ist 65.
     die Antwort auf Voraussetzung 1 für Fall 1 ist true.
@@ -170,7 +170,7 @@ Szenario generated_5 ist, wie angegeben in "fiction-overrides-children.ruml" bei
     node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten [].
 
-Szenario generated_6 ist, wie angegeben in "fiction-overrides-children.ruml" bei generated_6:
+Szenario generated_6 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_6:
     % the leaf 2 answered no, the others yes
     Alter von Fall 1 ist 65.
     die Antwort auf Voraussetzung 1 für Fall 1 ist false.
@@ -185,7 +185,7 @@ Szenario generated_6 ist, wie angegeben in "fiction-overrides-children.ruml" bei
     node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten [].
 
-Szenario generated_7 ist, wie angegeben in "fiction-overrides-children.ruml" bei generated_7:
+Szenario generated_7 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_7:
     % the leaf 3 answered no, the others yes
     Alter von Fall 1 ist 65.
     die Antwort auf Voraussetzung 1 für Fall 1 ist true.
@@ -200,7 +200,7 @@ Szenario generated_7 ist, wie angegeben in "fiction-overrides-children.ruml" bei
     node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
     not_node_4 erwartet die Antworten [].
 
-Szenario generated_8 ist, wie angegeben in "fiction-overrides-children.ruml" bei generated_8:
+Szenario generated_8 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_8:
     % the leaf 4 answered no, the others yes
     Alter von Fall 1 ist 65.
     die Antwort auf Voraussetzung 1 für Fall 1 ist true.
@@ -215,7 +215,7 @@ Szenario generated_8 ist, wie angegeben in "fiction-overrides-children.ruml" bei
     node_4 erwartet die Antworten [].
     not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 3 gilt für Fall 1"].
 
-Szenario generated_9 ist, wie angegeben in "fiction-overrides-children.ruml" bei generated_9:
+Szenario generated_9 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_9:
     % every leaf answered no
     Alter von Fall 1 ist 65.
     die Antwort auf Voraussetzung 1 für Fall 1 ist false.

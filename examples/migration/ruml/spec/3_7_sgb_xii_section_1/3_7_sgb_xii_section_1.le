@@ -31,7 +31,7 @@ the knowledge base r3_7_sgb_xii_section_1 includes:
 
 the text of the_rulemap is at "sources/sgb-xii-section-1.ruml".
 
-main is published at "eli/bund/bgbl-1/2003/s3023/2026-07-30/1/deu".
+the text of main is at "sources/text_main.txt".
 
 rule node_1 with provenance main at art-z1_abs-z:
 Aufgabe der Sozialhilfe holds for a case if
@@ -56,7 +56,7 @@ Beneficiary cooperates with the social assistance agency holds for a case if
     it is not the case that the answer to Beneficiary cooperates with the social assistance agency for the case is a truth value
     and Beneficiary cooperates with the social assistance agency would hold for the case.
 
-scenario generated_1 is, as stated in "sgb-xii-section-1.ruml" at generated_1:
+scenario generated_1 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_1:
     % no data
     node_1 expects answers ["Aufgabe der Sozialhilfe holds for case 1"] and any unknowns.
     not_node_1 expects answers ["it is not the case that Aufgabe der Sozialhilfe holds for case 1"] and any unknowns.
@@ -65,7 +65,7 @@ scenario generated_1 is, as stated in "sgb-xii-section-1.ruml" at generated_1:
     node_3 expects answers ["Beneficiary cooperates with the social assistance agency holds for case 1"] and any unknowns.
     not_node_3 expects answers ["it is not the case that Beneficiary cooperates with the social assistance agency holds for case 1"] and any unknowns.
 
-scenario generated_2 is, as stated in "sgb-xii-section-1.ruml" at generated_2:
+scenario generated_2 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_2:
     % every leaf answered yes
     the answer to Beneficiary works towards independence as far as possible for case 1 is true.
     the answer to Beneficiary cooperates with the social assistance agency for case 1 is true.
@@ -76,7 +76,7 @@ scenario generated_2 is, as stated in "sgb-xii-section-1.ruml" at generated_2:
     node_3 expects answers ["Beneficiary cooperates with the social assistance agency holds for case 1"] and any unknowns.
     not_node_3 expects answers [].
 
-scenario generated_3 is, as stated in "sgb-xii-section-1.ruml" at generated_3:
+scenario generated_3 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_3:
     % the leaf 2 answered no, the others yes
     the answer to Beneficiary works towards independence as far as possible for case 1 is false.
     the answer to Beneficiary cooperates with the social assistance agency for case 1 is true.
@@ -87,7 +87,7 @@ scenario generated_3 is, as stated in "sgb-xii-section-1.ruml" at generated_3:
     node_3 expects answers ["Beneficiary cooperates with the social assistance agency holds for case 1"] and any unknowns.
     not_node_3 expects answers [].
 
-scenario generated_4 is, as stated in "sgb-xii-section-1.ruml" at generated_4:
+scenario generated_4 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_4:
     % the leaf 3 answered no, the others yes
     the answer to Beneficiary works towards independence as far as possible for case 1 is true.
     the answer to Beneficiary cooperates with the social assistance agency for case 1 is false.
@@ -98,7 +98,7 @@ scenario generated_4 is, as stated in "sgb-xii-section-1.ruml" at generated_4:
     node_3 expects answers [].
     not_node_3 expects answers ["it is not the case that Beneficiary cooperates with the social assistance agency holds for case 1"].
 
-scenario generated_5 is, as stated in "sgb-xii-section-1.ruml" at generated_5:
+scenario generated_5 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_5:
     % every leaf answered no
     the answer to Beneficiary works towards independence as far as possible for case 1 is false.
     the answer to Beneficiary cooperates with the social assistance agency for case 1 is false.

@@ -37,24 +37,24 @@ Einkommensprüfung gilt für einen Fall wenn
     es ist nicht der Fall dass Jahreseinkommen des Falls eine Zahl ist
     und Einkommensprüfung für den Fall gelten würde.
 
-Szenario generated_1 ist, wie angegeben in "income-check.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % every data point its first value
     Jahreseinkommen von Fall 1 ist 50000.
     node_1 erwartet die Antworten [].
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-Szenario generated_2 ist, wie angegeben in "income-check.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % dp_annual_income has no value
     node_1 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_3 ist, wie angegeben in "income-check.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % dp_annual_income is 49999
     Jahreseinkommen von Fall 1 ist 49999.
     node_1 erwartet die Antworten [].
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-Szenario generated_4 ist, wie angegeben in "income-check.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % dp_annual_income is 50001
     Jahreseinkommen von Fall 1 ist 50001.
     node_1 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.

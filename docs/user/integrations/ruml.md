@@ -136,24 +136,24 @@ Antragsteller volljährig gilt für einen Fall wenn
     es ist nicht der Fall dass Alter des Antragstellers des Falls eine Zahl ist
     und Antragsteller volljährig für den Fall gelten würde.
 
-Szenario generated_1 ist, wie angegeben in "age-check.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % every data point its first value
     Alter des Antragstellers von Fall 1 ist 18.
     node_1 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten [].
 
-Szenario generated_2 ist, wie angegeben in "age-check.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % dp_age has no value
     node_1 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_3 ist, wie angegeben in "age-check.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % dp_age is 17
     Alter des Antragstellers von Fall 1 ist 17.
     node_1 erwartet die Antworten [].
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"].
 
-Szenario generated_4 ist, wie angegeben in "age-check.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % dp_age is 19
     Alter des Antragstellers von Fall 1 ist 19.
     node_1 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
@@ -198,11 +198,12 @@ Antragsteller volljährig gilt für Fall 1
 The query `not_node_1` on the same scenario also has an answer, resting on the
 same unknown, so the node is `undefined`, as the reference evaluator expects.
 On `generated_1` the answer to `node_1` has no unknown, `not_node_1` has no
-answer, and the explanation cites the case:
+answer, and the explanation cites the case and its source, the reference
+evaluator that answered it (a generated case is not in the rulemap):
 
 ```
 Antragsteller volljährig gilt für Fall 1
-    Alter des Antragstellers von Fall 1 ist 18, wie angegeben in "age-check.ruml" bei generated_1
+    Alter des Antragstellers von Fall 1 ist 18, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1
     18 ist größer oder gleich 18
 ```
 

@@ -31,7 +31,7 @@ die Wissensbasis r4_8_credit_check enthält:
 
 der Text von the_rulemap ist unter "sources/credit-check.ruml".
 
-bgb 488 ist veröffentlicht unter "/akn/de/act/1896-08-18/bgb#sec_488".
+der Text von bgb 488 ist unter "sources/text_bgb_488.txt".
 
 Regel node_1 mit Quellenangabe bgb 488:
 Kreditprüfung gilt für einen Fall wenn
@@ -59,7 +59,7 @@ Bonität ausreichend gilt für einen Fall wenn
     es ist nicht der Fall dass Bonitätsscore des Falls eine Zahl ist
     und Bonität ausreichend für den Fall gelten würde.
 
-Szenario generated_1 ist, wie angegeben in "credit-check.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % every data point its first value
     Jahreseinkommen von Fall 1 ist 50000.
     Bonitätsscore von Fall 1 ist 600.
@@ -70,7 +70,7 @@ Szenario generated_1 ist, wie angegeben in "credit-check.ruml" bei generated_1:
     node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_2 ist, wie angegeben in "credit-check.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % dp_annual_income has no value
     Bonitätsscore von Fall 1 ist 600.
     node_1 erwartet die Antworten ["Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.
@@ -80,7 +80,7 @@ Szenario generated_2 ist, wie angegeben in "credit-check.ruml" bei generated_2:
     node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_3 ist, wie angegeben in "credit-check.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % dp_annual_income is 49999
     Jahreseinkommen von Fall 1 ist 49999.
     Bonitätsscore von Fall 1 ist 600.
@@ -91,7 +91,7 @@ Szenario generated_3 ist, wie angegeben in "credit-check.ruml" bei generated_3:
     node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_4 ist, wie angegeben in "credit-check.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % dp_annual_income is 50001
     Jahreseinkommen von Fall 1 ist 50001.
     Bonitätsscore von Fall 1 ist 600.
@@ -102,7 +102,7 @@ Szenario generated_4 ist, wie angegeben in "credit-check.ruml" bei generated_4:
     node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_5 ist, wie angegeben in "credit-check.ruml" bei generated_5:
+Szenario generated_5 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_5:
     % dp_credit_score has no value
     Jahreseinkommen von Fall 1 ist 50000.
     node_1 erwartet die Antworten [].
@@ -112,7 +112,7 @@ Szenario generated_5 ist, wie angegeben in "credit-check.ruml" bei generated_5:
     node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_6 ist, wie angegeben in "credit-check.ruml" bei generated_6:
+Szenario generated_6 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_6:
     % dp_credit_score is 599
     Jahreseinkommen von Fall 1 ist 50000.
     Bonitätsscore von Fall 1 ist 599.
@@ -123,7 +123,7 @@ Szenario generated_6 ist, wie angegeben in "credit-check.ruml" bei generated_6:
     node_3 erwartet die Antworten [].
     not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Bonität ausreichend gilt für Fall 1"].
 
-Szenario generated_7 ist, wie angegeben in "credit-check.ruml" bei generated_7:
+Szenario generated_7 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_7:
     % dp_credit_score is 601
     Jahreseinkommen von Fall 1 ist 50000.
     Bonitätsscore von Fall 1 ist 601.
@@ -134,7 +134,7 @@ Szenario generated_7 ist, wie angegeben in "credit-check.ruml" bei generated_7:
     node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_8 ist, wie angegeben in "credit-check.ruml" bei generated_8:
+Szenario generated_8 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_8:
     % every data point its last value
     Jahreseinkommen von Fall 1 ist 50001.
     Bonitätsscore von Fall 1 ist 601.
@@ -145,7 +145,7 @@ Szenario generated_8 ist, wie angegeben in "credit-check.ruml" bei generated_8:
     node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
     not_node_3 erwartet die Antworten [].
 
-Szenario generated_9 ist, wie angegeben in "credit-check.ruml" bei generated_9:
+Szenario generated_9 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_9:
     % no data
     node_1 erwartet die Antworten ["Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.

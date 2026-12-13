@@ -47,7 +47,7 @@ Regel node_2 mit Quellenangabe the_rulemap bei node 2:
 Alternative Prüfungen gilt für einen Fall wenn
     Bonitätsprüfung für den Fall gilt.
 
-Szenario generated_1 ist, wie angegeben in "modular-node-two-paths.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % no data
     node_1 erwartet die Antworten ["Kreditvergabe gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kreditvergabe gilt für Fall 1"] und beliebige Unbekannte.
@@ -56,7 +56,7 @@ Szenario generated_1 ist, wie angegeben in "modular-node-two-paths.ruml" bei gen
     node_8 erwartet die Antworten ["Bonitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_2 ist, wie angegeben in "modular-node-two-paths.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % every leaf answered yes
     die Antwort auf Bonitätsprüfung für Fall 1 ist true.
     node_1 erwartet die Antworten ["Kreditvergabe gilt für Fall 1"] und beliebige Unbekannte.
@@ -66,7 +66,7 @@ Szenario generated_2 ist, wie angegeben in "modular-node-two-paths.ruml" bei gen
     node_8 erwartet die Antworten ["Bonitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
     not_node_8 erwartet die Antworten [].
 
-Szenario generated_3 ist, wie angegeben in "modular-node-two-paths.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % the leaf 8 answered no, the others yes
     die Antwort auf Bonitätsprüfung für Fall 1 ist false.
     node_1 erwartet die Antworten [].
@@ -76,7 +76,7 @@ Szenario generated_3 ist, wie angegeben in "modular-node-two-paths.ruml" bei gen
     node_8 erwartet die Antworten [].
     not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"].
 
-Szenario generated_4 ist, wie angegeben in "modular-node-two-paths.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % every leaf answered no
     die Antwort auf Bonitätsprüfung für Fall 1 ist false.
     node_1 erwartet die Antworten [].

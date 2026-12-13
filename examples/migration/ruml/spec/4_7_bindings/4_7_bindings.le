@@ -43,31 +43,31 @@ Kredit wird gewährt gilt für einen Fall wenn
     es ist nicht der Fall dass die Antwort auf Kredit wird gewährt für den Fall ein Wahrheitswert ist
     und Kredit wird gewährt für den Fall gelten würde.
 
-Szenario generated_1 ist, wie angegeben in "bindings.ruml" bei generated_1:
+Szenario generated_1 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_1:
     % every data point its first value
     zu versteuerndes Einkommen von Fall 1 ist 0.
     node_1 erwartet die Antworten ["Kredit wird gewährt gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kredit wird gewährt gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_2 ist, wie angegeben in "bindings.ruml" bei generated_2:
+Szenario generated_2 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_2:
     % dp_zve has no value
     node_1 erwartet die Antworten ["Kredit wird gewährt gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kredit wird gewährt gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_3 ist, wie angegeben in "bindings.ruml" bei generated_3:
+Szenario generated_3 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_3:
     % dp_zve is 100
     zu versteuerndes Einkommen von Fall 1 ist 100.
     node_1 erwartet die Antworten ["Kredit wird gewährt gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kredit wird gewährt gilt für Fall 1"] und beliebige Unbekannte.
 
-Szenario generated_4 ist, wie angegeben in "bindings.ruml" bei generated_4:
+Szenario generated_4 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_4:
     % every leaf answered yes
     zu versteuerndes Einkommen von Fall 1 ist 0.
     die Antwort auf Kredit wird gewährt für Fall 1 ist true.
     node_1 erwartet die Antworten ["Kredit wird gewährt gilt für Fall 1"] und beliebige Unbekannte.
     not_node_1 erwartet die Antworten [].
 
-Szenario generated_5 ist, wie angegeben in "bindings.ruml" bei generated_5:
+Szenario generated_5 ist, wie angegeben in "das Orakel, ein nach der RUML-Spezifikation geschriebener Auswerter, für erzeugte Fälle" bei generated_5:
     % the leaf 1 answered no, the others yes
     zu versteuerndes Einkommen von Fall 1 ist 0.
     die Antwort auf Kredit wird gewährt für Fall 1 ist false.

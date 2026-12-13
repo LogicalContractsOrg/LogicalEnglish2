@@ -214,7 +214,7 @@ scenario operator_and__complete__unknown_no_yes is, as stated in "evaluation-and
     node_4 expects answers ["Three holds for case 1"] and any unknowns.
     not_node_4 expects answers [].
 
-scenario generated_1 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_1:
+scenario generated_1 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_1:
     % every data point its first value
     the Answer 1 of case 1 is "no".
     the Answer 2 of case 1 is "no".
@@ -228,7 +228,7 @@ scenario generated_1 is, as stated in "evaluation-and-three-queried-children.rum
     node_4 expects answers [].
     not_node_4 expects answers ["it is not the case that Three holds for case 1"].
 
-scenario generated_2 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_2:
+scenario generated_2 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_2:
     % dp_answer_1 has no value
     the Answer 2 of case 1 is "no".
     the Answer 3 of case 1 is "no".
@@ -241,7 +241,7 @@ scenario generated_2 is, as stated in "evaluation-and-three-queried-children.rum
     node_4 expects answers [].
     not_node_4 expects answers ["it is not the case that Three holds for case 1"].
 
-scenario generated_3 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_3:
+scenario generated_3 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_3:
     % dp_answer_1 is "yes"
     the Answer 1 of case 1 is "yes".
     the Answer 2 of case 1 is "no".
@@ -255,7 +255,7 @@ scenario generated_3 is, as stated in "evaluation-and-three-queried-children.rum
     node_4 expects answers [].
     not_node_4 expects answers ["it is not the case that Three holds for case 1"].
 
-scenario generated_4 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_4:
+scenario generated_4 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_4:
     % dp_answer_1 is "other"
     the Answer 1 of case 1 is "other".
     the Answer 2 of case 1 is "no".
@@ -269,7 +269,7 @@ scenario generated_4 is, as stated in "evaluation-and-three-queried-children.rum
     node_4 expects answers [].
     not_node_4 expects answers ["it is not the case that Three holds for case 1"].
 
-scenario generated_5 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_5:
+scenario generated_5 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_5:
     % dp_answer_2 has no value
     the Answer 1 of case 1 is "no".
     the Answer 3 of case 1 is "no".
@@ -282,7 +282,7 @@ scenario generated_5 is, as stated in "evaluation-and-three-queried-children.rum
     node_4 expects answers [].
     not_node_4 expects answers ["it is not the case that Three holds for case 1"].
 
-scenario generated_6 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_6:
+scenario generated_6 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_6:
     % dp_answer_2 is "yes"
     the Answer 1 of case 1 is "no".
     the Answer 2 of case 1 is "yes".
@@ -296,7 +296,7 @@ scenario generated_6 is, as stated in "evaluation-and-three-queried-children.rum
     node_4 expects answers [].
     not_node_4 expects answers ["it is not the case that Three holds for case 1"].
 
-scenario generated_7 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_7:
+scenario generated_7 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_7:
     % dp_answer_2 is "other"
     the Answer 1 of case 1 is "no".
     the Answer 2 of case 1 is "other".
@@ -310,7 +310,7 @@ scenario generated_7 is, as stated in "evaluation-and-three-queried-children.rum
     node_4 expects answers [].
     not_node_4 expects answers ["it is not the case that Three holds for case 1"].
 
-scenario generated_8 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_8:
+scenario generated_8 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_8:
     % dp_answer_3 has no value
     the Answer 1 of case 1 is "no".
     the Answer 2 of case 1 is "no".
@@ -323,7 +323,7 @@ scenario generated_8 is, as stated in "evaluation-and-three-queried-children.rum
     node_4 expects answers ["Three holds for case 1"] and any unknowns.
     not_node_4 expects answers ["it is not the case that Three holds for case 1"] and any unknowns.
 
-scenario generated_9 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_9:
+scenario generated_9 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_9:
     % dp_answer_3 is "yes"
     the Answer 1 of case 1 is "no".
     the Answer 2 of case 1 is "no".
@@ -337,7 +337,7 @@ scenario generated_9 is, as stated in "evaluation-and-three-queried-children.rum
     node_4 expects answers ["Three holds for case 1"] and any unknowns.
     not_node_4 expects answers [].
 
-scenario generated_10 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_10:
+scenario generated_10 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_10:
     % dp_answer_3 is "other"
     the Answer 1 of case 1 is "no".
     the Answer 2 of case 1 is "no".
@@ -351,7 +351,7 @@ scenario generated_10 is, as stated in "evaluation-and-three-queried-children.ru
     node_4 expects answers ["Three holds for case 1"] and any unknowns.
     not_node_4 expects answers ["it is not the case that Three holds for case 1"] and any unknowns.
 
-scenario generated_11 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_11:
+scenario generated_11 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_11:
     % every data point its last value
     the Answer 1 of case 1 is "other".
     the Answer 2 of case 1 is "other".
@@ -365,7 +365,7 @@ scenario generated_11 is, as stated in "evaluation-and-three-queried-children.ru
     node_4 expects answers ["Three holds for case 1"] and any unknowns.
     not_node_4 expects answers ["it is not the case that Three holds for case 1"] and any unknowns.
 
-scenario generated_12 is, as stated in "evaluation-and-three-queried-children.ruml" at generated_12:
+scenario generated_12 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_12:
     % no data
     node_1 expects answers ["root holds for case 1"] and any unknowns.
     not_node_1 expects answers ["it is not the case that root holds for case 1"] and any unknowns.

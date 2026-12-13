@@ -33,24 +33,24 @@ Eligibility confirmed holds for a case if
     it is not the case that the answer to Eligibility confirmed for the case is a truth value
     and Eligibility confirmed would hold for the case.
 
-scenario generated_1 is, as stated in "protocol-required.ruml" at generated_1:
+scenario generated_1 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_1:
     % no data
     node_1 expects answers ["Eligibility confirmed holds for case 1"] and any unknowns.
     not_node_1 expects answers ["it is not the case that Eligibility confirmed holds for case 1"] and any unknowns.
 
-scenario generated_2 is, as stated in "protocol-required.ruml" at generated_2:
+scenario generated_2 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_2:
     % every leaf answered yes
     the answer to Eligibility confirmed for case 1 is true.
     node_1 expects answers ["Eligibility confirmed holds for case 1"] and any unknowns.
     not_node_1 expects answers [].
 
-scenario generated_3 is, as stated in "protocol-required.ruml" at generated_3:
+scenario generated_3 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_3:
     % the leaf 1 answered no, the others yes
     the answer to Eligibility confirmed for case 1 is false.
     node_1 expects answers [].
     not_node_1 expects answers ["it is not the case that Eligibility confirmed holds for case 1"].
 
-scenario generated_4 is, as stated in "protocol-required.ruml" at generated_4:
+scenario generated_4 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_4:
     % every leaf answered no
     the answer to Eligibility confirmed for case 1 is false.
     node_1 expects answers [].

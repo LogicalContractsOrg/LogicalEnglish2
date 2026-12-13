@@ -35,24 +35,24 @@ Einkommen ausreichend holds for a case if
     it is not the case that the Jahreseinkommen of the case is a number
     and Einkommen ausreichend would hold for the case.
 
-scenario generated_1 is, as stated in "income-query.ruml" at generated_1:
+scenario generated_1 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_1:
     % every data point its first value
     the Jahreseinkommen of case 1 is 50000.
     node_1 expects answers [].
     not_node_1 expects answers ["it is not the case that Einkommen ausreichend holds for case 1"].
 
-scenario generated_2 is, as stated in "income-query.ruml" at generated_2:
+scenario generated_2 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_2:
     % dp_annual_income has no value
     node_1 expects answers ["Einkommen ausreichend holds for case 1"] and any unknowns.
     not_node_1 expects answers ["it is not the case that Einkommen ausreichend holds for case 1"] and any unknowns.
 
-scenario generated_3 is, as stated in "income-query.ruml" at generated_3:
+scenario generated_3 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_3:
     % dp_annual_income is 49999
     the Jahreseinkommen of case 1 is 49999.
     node_1 expects answers [].
     not_node_1 expects answers ["it is not the case that Einkommen ausreichend holds for case 1"].
 
-scenario generated_4 is, as stated in "income-query.ruml" at generated_4:
+scenario generated_4 is, as stated in "the oracle, an evaluator written from the RUML specification, on generated cases" at generated_4:
     % dp_annual_income is 50001
     the Jahreseinkommen of case 1 is 50001.
     node_1 expects answers ["Einkommen ausreichend holds for case 1"] and any unknowns.
