@@ -315,7 +315,7 @@ expectation again; the documentation was rewritten on 8 December 2026.
   read with its verb moved back.
 
 
-### 14 December 2026: a text's saved copy, the oracle as the source of generated cases (review 3, bugs 1 and 2)
+### 13 December 2026: a text's saved copy, the oracle as the source of generated cases (review 3, bugs 1 and 2)
 
 - `text_document/3` declares both the text the reader saved
   (`the text of estg 32a is at "sources/text_estg_32a.txt"`) and the address,

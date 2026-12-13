@@ -1,6 +1,6 @@
 # Logical English (LE) Syntax Summary
 
-*Kind: reference · Audience: users, developers, the assistants (read whole by the LLM features) · Status: current (2026-12-14)*
+*Kind: reference · Audience: users, developers, the assistants (read whole by the LLM features) · Status: current (2026-12-13)*
 
 This document summarises the constructs of Logical English (LE) that the system understands. A construct is one form of sentence or section of the language. The list is that of the constructs which `le_grammar.pl`, the part of the software that reads an LE document, accepts.
 
