@@ -110,7 +110,10 @@ write_layer(R, Base, Dir, C, G, Layers, Order, L, N0, N) :-
     %  where the regulations the rules cite are published (rune_documents.pl)
     rune_documents:document_items(Items, DocItems),
     append(DocItems, Items, Items1),
-    IR = program([kb(KB), includes(Incs), comment(Comment)], Items1),
+    %  a cascade on one value with constant results is a decision table
+    %  (le_writer:ladder_tables/3; review 4, R2: DRR's enumeration maps,
+    %  `if period = H then HOUL else if ...`)
+    IR = program([kb(KB), includes(Incs), comment(Comment), ladder_tables(true)], Items1),
     le_write(IR, Text, Issues),
     directory_file_path(Dir, KB, F0), file_name_extension(F0, le, File),
     setup_call_cleanup(open(File, write, S), write(S, Text), close(S)),

@@ -750,3 +750,14 @@ rule of each twin's main file back and runs the result (the figures are in
   lines, 1,913 `otherwise` lines; the way back 1,141 of 1,280 rules written
   back (4 more than before), 2,217 of 2,273 reports exactly DRR's own.
 
+
+### 13 December 2026: enumeration maps as decision tables (review 4, R2)
+
+`build.pl` writes every layer with `ladder_tables(true)`: a cascade that tests
+one value against constants and gives constants is a decision table of first
+match and one rule that looks it up (`le_writer:ladder_tables/3`). The 28 DRR
+twins: 14 tables, all in the trade twins' DRR layers (the day count convention
+map, and in the EMIR twins one more); every twin's figures as before, and the
+way back exactly as before (1,141 of 1,280 rules, 2,217 of 2,273 reports). The
+way back writes back a report's own rules; a table in a report's own file would
+be a rule it does not read yet (none is there today).
