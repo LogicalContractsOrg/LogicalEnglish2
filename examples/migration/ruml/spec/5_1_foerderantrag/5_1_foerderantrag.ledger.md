@@ -20,16 +20,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| dp_age | data point | encoded | a sentence that the scenarios state | the Alter des Antragstellers of *a case* is *a number* |  |
-| dp_income | data point | encoded | a sentence that the scenarios state | the Jahreseinkommen of *a case* is *a number* | unit: EUR |
-| dp_hardship | data point | encoded | a sentence that the scenarios state | the Härtefall anerkannt of *a case* is *a truth value* |  |
-| dp_state | data point | encoded | a sentence that the scenarios state | the Bundesland des Wohnsitzes of *a case* is *a text* |  |
-| node(1) | AND | encoded | AND of 3 children | Fördervoraussetzungen holds for *a case* | label: Fördervoraussetzungen |
-| node(2) | leaf | encoded | ruml:query dp_age >= 18 | Antragsteller volljährig holds for *a case* | label: Antragsteller volljährig |
-| node(3) | XOR | encoded | XOR of 2 children | Einkommensprüfung holds for *a case* | label: Einkommensprüfung |
-| node(6) | leaf | encoded | ruml:query dp_state = "BY" | Wohnsitz in Bayern holds for *a case* | label: Wohnsitz in Bayern |
-| node(4) | leaf | encoded | ruml:query dp_income <= 40000 | Einkommen unter Grenze holds for *a case* | label: Einkommen unter Grenze |
-| node(5) | leaf | encoded | ruml:query dp_hardship = true | Härtefall anerkannt holds for *a case* | label: Härtefall anerkannt |
+| dp_age | data point | encoded | a sentence that the scenarios state | Alter des Antragstellers *eines Falls* ist *eine Zahl* |  |
+| dp_income | data point | encoded | a sentence that the scenarios state | Jahreseinkommen *eines Falls* ist *eine Zahl* | unit: EUR |
+| dp_hardship | data point | encoded | a sentence that the scenarios state | Härtefall anerkannt *eines Falls* ist *ein Wahrheitswert* |  |
+| dp_state | data point | encoded | a sentence that the scenarios state | Bundesland des Wohnsitzes *eines Falls* ist *ein Text* |  |
+| node(1) | AND | encoded | AND of 3 children | Fördervoraussetzungen gilt für *einen Fall* | label: Fördervoraussetzungen |
+| node(2) | leaf | encoded | ruml:query dp_age >= 18 | Antragsteller volljährig gilt für *einen Fall* | label: Antragsteller volljährig |
+| node(3) | XOR | encoded | XOR of 2 children | Einkommensprüfung gilt für *einen Fall* | label: Einkommensprüfung |
+| node(6) | leaf | encoded | ruml:query dp_state = "BY" | Wohnsitz in Bayern gilt für *einen Fall* | label: Wohnsitz in Bayern |
+| node(4) | leaf | encoded | ruml:query dp_income <= 40000 | Einkommen unter Grenze gilt für *einen Fall* | label: Einkommen unter Grenze |
+| node(5) | leaf | encoded | ruml:query dp_hardship = true | Härtefall anerkannt gilt für *einen Fall* | label: Härtefall anerkannt |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 | capability(ruml:actions) | capability | residue | actions: a reaction, not a rule; the LPS companion is step 7 of the plan (delayed) |  |  |
 

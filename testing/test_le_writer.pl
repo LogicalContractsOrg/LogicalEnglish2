@@ -411,6 +411,31 @@ test(list_aggregate_written_and_passes) :-
     le_writer:prolog_body(findall(E, pays(ann, E, _), R), G),
     assertion(G = agg(list, _, _, R)).
 
+%   German (Logisches Deutsch): a variable takes the article and the noun of
+%   its template's place ("für einen Fall", "für den Fall", "des Falls"), a
+%   name in a genitive place "von", and a condition its verb at the end;
+%   the reader reads it back (MigrationsRenewalPlan review 3, U2).
+test(german_articles_and_verb_last) :-
+    le_write(program([language(de), kb(foerder)], [
+        template(volljaehrig, "Antragsteller volljährig gilt für *einen Fall*", []),
+        template(alter, "Alter des Antragstellers *eines Falls* ist *eine Zahl*", []),
+        rule(volljaehrig(C), and(alter(C, N), le_ge(N, 18)), []),
+        scenario(eins, [ fact(alter('Fall 1', 18)),
+                         expects(q, [volljaehrig('Fall 1')]) ], []),
+        scenario(zwei, [ fact(alter('Fall 1', 17)), expects(q, []) ], []),
+        query(q, volljaehrig(_))
+    ]), Text, Issues),
+    le_i18n:set_le_language(default),
+    assertion(\+ member(issue(error, _, _), Issues)),
+    assertion(sub_string(Text, _, _, _, "Antragsteller volljährig gilt für einen Fall wenn\n    Alter des Antragstellers des Falls eine Zahl")),
+    assertion(sub_string(Text, _, _, _, " ist\n    und ")),
+    assertion(sub_string(Text, _, _, _, "Alter des Antragstellers von Fall 1 ist 18.")),
+    text_errors(Text, Errors),
+    assertion(Errors == []),
+    text_results(Text, Results),
+    le_i18n:set_le_language(default),
+    assertion(all_pass(Results)).
+
 :- end_tests(le_writer_ir).
 
 :- begin_tests(le_writer_roundtrip).

@@ -67,6 +67,7 @@
 :- use_module(ruml_cases, [read_datapoints/2]).
 
 :- dynamic rulemap_document/1.
+:- dynamic twin_lang/1.        % en or de: the language of the twin's own sentences
 :- dynamic out/1.            % IR items, in order
 :- dynamic ledger/1.         % ledger entries
 :- dynamic sym/3.            % Kind, Key, functor-and-text: node, would, decided, aux, judged, count, dp, has, field
@@ -92,6 +93,9 @@ model_migration(Doc, Options, migration(Meta, program(Header, Items), Ledger, Te
     j(Md, title, Title0, ""), ( Title0 == "" -> nodes_root_label(Doc, Title) ; Title = Title0 ),
     option(program(Program), Options, twin),
     option(document(DocName), Options, 'the rulemap'),
+    retractall(twin_lang(_)),
+    (   option(language(Lang), Options), Lang \== auto -> true ; rulemap_language(Doc, Lang) ),
+    assertz(twin_lang(Lang)), set_label_language(Lang),
     retractall(rulemap_document(_)), assertz(rulemap_document(DocName)),
     texts_and_documents(Doc, Options),
     declare_datapoints(Doc),
@@ -115,7 +119,7 @@ model_migration(Doc, Options, migration(Meta, program(Header, Items), Ledger, Te
     findall(E, ( ledger(E0), labelled_entry(Doc, E0, E) ), Ledger),
     metadata_comment(Doc, DocName, Comment),
     format(atom(KB0), '~w', [Program]), ( atom_codes(KB0, [C0|_]), code_type(C0, alpha) -> KB = KB0 ; atom_concat(r, KB0, KB) ),
-    Header = [kb(KB), comment(Comment)],
+    (   Lang == de -> Header = [language(de), kb(KB), comment(Comment)] ; Header = [kb(KB), comment(Comment)] ),
     ignore(Title = _),
     Meta = [source('RUML'), artifacts([DocName]), translator(ruml_twin), program(Program)].
 
@@ -127,6 +131,35 @@ reset :-
 
 emit(I) :- assertz(out(I)).
 ledger_entry(E, K, V, M, P, N) :- assertz(ledger(entry(E, K, V, M, P, N))).
+
+%!  rulemap_language(+Doc, -Lang) is det.
+%   A rulemap does not say the language of its labels (only of its texts):
+%   de when the labels and the data points' names have more German words
+%   than English ones, else en.
+rulemap_language(Doc, Lang) :-
+    findall(L, ( nodes(Doc, Ns), member(_-N, Ns), j(N, label, L) ), Ls0),
+    findall(L, ( capabilities(Doc, Cs), member(C, Cs), j(C, id, "ruml:datapoints"), j(C, payload, P),
+                 j(P, data, json(D)), member(_=DP, D), j(DP, name, L) ), Ls1),
+    append(Ls0, Ls1, Ls),
+    foldl(language_votes, Ls, 0-0, De-En),
+    ( De > En -> Lang = de ; Lang = en ).
+
+language_votes(L, De0-En0, De-En) :-
+    ( string(L) -> S = L ; format(string(S), "~w", [L]) ),
+    split_string(S, " ,.;:()?!/-", " ", Ws0), exclude(==(""), Ws0, Ws1),
+    maplist(string_lower, Ws1, Ws),
+    include(german_word, Ws, G), include(english_word, Ws, E),
+    length(G, NG), length(E, NE), De is De0 + NG, En is En0 + NE.
+
+german_word(W) :- memberchk(W, ["der", "die", "das", "des", "dem", "den", "und", "oder", "für", "mit", "von",
+        "nicht", "ist", "ein", "eine", "einer", "im", "zum", "zur", "bei", "nach", "über", "unter", "wird", "liegt",
+        "vor", "kein", "keine", "gilt", "auf", "aus", "als"]), !.
+german_word(W) :- sub_string(W, _, _, _, C), memberchk(C, ["ä", "ö", "ü", "ß"]), !.
+german_word(W) :- member(E, ["ung", "keit", "heit", "schaft", "prüfung", "pruefung", "antrag", "recht"]),
+    sub_string(W, _, _, 0, E), !.
+english_word(W) :- memberchk(W, ["the", "of", "and", "or", "is", "for", "with", "not", "in", "at", "to", "by",
+        "has", "are", "check", "income", "applicant", "credit", "approved", "valid", "amount", "age", "application",
+        "eligible", "rule", "requirement", "requirements", "met", "loan", "case", "law", "tax", "root"]), !.
 
 nodes_root_label(Doc, L) :- ( node(Doc, '1', R), j(R, label, L) -> true ; L = "" ).
 
@@ -169,37 +202,96 @@ declare(Kind, Key, Text, Arity, Adds, F) :-
 
 lit(Kind, Key, Args, L) :- sym(Kind, Key, f(F, _)), L =.. [F|Args].
 
+%!  frame(+Key, +Args, -Text) is det.
+%   The twin's own sentence forms, in the twin's language (twin_lang/1):
+%   English, or Logisches Deutsch for a rulemap whose labels are German
+%   (review 3, U2). The words of a label go in as they are.
+frame(Key, Args, Text) :-
+    ( twin_lang(L) -> true ; L = en ),
+    frame_text(L, Key, Args, Fm, Args1),
+    format(string(Text), Fm, Args1).
+
+frame_text(en, Key, Args, Fm, Args) :- !, frame_en(Key, Fm).
+frame_text(de, Key, Args0, Fm, Args) :-
+    frame_de(Key, Fm), de_args(Key, Args0, Args).
+
+frame_en(node, "~w holds for *a case*").
+frame_en(would, "~w would hold for *a case*").
+frame_en(decided, "~w is decided for *a case*").
+frame_en(answer, "the answer to ~w for *a case* is *a truth value*").
+frame_en(aux_and, "the conditions of ~w are met for *a case*").
+frame_en(aux_or, "one of the conditions of ~w is met for *a case*").
+frame_en(judged, "~w is judged to hold for *a case*").
+frame_en(has, "*a case* has ~w *a ~w*").
+frame_en(value, "the ~w of *a case* is *a ~w*").
+frame_en(value_of, "the ~w of *a case*").
+frame_en(member_has, "*a ~w* has ~w *a ~w*").
+frame_en(member_value, "the ~w of *a ~w* is *a ~w*").
+frame_en(count, "child *a number* of ~w counts for *a case*").
+
+%   German: the label first, the verb at the end of a clause is LE's own
+%   affair (word_order verb_moves); the nouns of the places with their
+%   articles (`*einen Fall*`, `*eine Zahl*`).
+frame_de(node, "~w gilt für *einen Fall*").
+frame_de(would, "~w würde für *einen Fall* gelten").
+frame_de(decided, "~w ist für *einen Fall* entschieden").
+frame_de(answer, "die Antwort auf ~w für *einen Fall* ist *ein Wahrheitswert*").
+frame_de(aux_and, "die Bedingungen von ~w sind für *einen Fall* erfüllt").
+frame_de(aux_or, "eine der Bedingungen von ~w ist für *einen Fall* erfüllt").
+frame_de(judged, "~w wird für *einen Fall* als zutreffend beurteilt").
+frame_de(has, "*ein Fall* hat als ~w *~w*").
+frame_de(value, "~w *eines Falls* ist *~w*").
+frame_de(value_of, "~w *eines Falls*").
+frame_de(member_has, "*~w* hat als ~w *~w*").
+frame_de(member_value, "~w *~w* ist *~w*").
+frame_de(count, "das Kind Nummer *eine Zahl* von ~w zählt für *einen Fall*").
+
+de_args(has, [W, N], [W, S]) :- !, de_slot(N, nom, S).
+de_args(value, [W, N], [W, S]) :- !, de_slot(N, nom, S).
+de_args(member_has, [N1, W, N2], [S1, W, S2]) :- !, de_slot(N1, nom, S1), de_slot(N2, nom, S2).
+de_args(member_value, [W, N1, N2], [W, S1, S2]) :- !, de_slot(N1, gen, S1), de_slot(N2, nom, S2).
+de_args(_, As, As).
+
+%   A place's noun with its article: the twin's types have German nouns of
+%   known gender; a set's noun (a label) is named as an entry of the set.
+de_slot(number, _, "eine Zahl") :- !.
+de_slot('truth value', _, "ein Wahrheitswert") :- !.
+de_slot(date, _, "ein Datum") :- !.
+de_slot('date and time', _, "ein Zeitpunkt") :- !.
+de_slot(duration, _, "eine Dauer") :- !.
+de_slot(text, _, "ein Text") :- !.
+de_slot(N, nom, S) :- !, format(string(S), "ein Eintrag ~w", [N]).
+de_slot(N, gen, S) :- format(string(S), "eines Eintrags ~w", [N]).
+
 declare_node(K, N) :-
     j(N, label, L0, ""), ( L0 == "" -> format(atom(L), "node ~w", [K]) ; L = L0 ),
     unique_label(K, L, Words),
     assertz(sym(words, K, Words)),
     (   leaf_judged(N) -> assertz(sym(answer_leaf, K, yes)) ; true ),
-    format(string(T), "~w holds for *a case*", [Words]), declare(node, K, T, 1, [], _).
+    frame(node, [Words], T), declare(node, K, T, 1, [], _).
 
 words(K, W) :- sym(words, K, W).
 holds(K, C, L) :- lit(node, K, [C], L).
 
 would(K, C, L) :-
-    words(K, W), format(string(T), "~w would hold for *a case*", [W]),
+    words(K, W), frame(would, [W], T),
     declare(would, K, T, 1, [assumable], _), lit(would, K, [C], L).
 %   A judged leaf has no rule for it: only a scenario can say it is decided.
 decided(K, C, L) :-
-    words(K, W), format(string(T), "~w is decided for *a case*", [W]),
+    words(K, W), frame(decided, [W], T),
     declare(decided, K, T, 1, [], _), lit(decided, K, [C], L).
 
 %   A leaf that no capability decides: a person answers it, and the answer
 %   is a fact of the case (`the answer to <label> for case 1 is true`).
 answer(K, C, V, L) :-
-    words(K, W), format(string(T), "the answer to ~w for *a case* is *a truth value*", [W]),
+    words(K, W), frame(answer, [W], T),
     declare(answer, K, T, 2, [undefined], _), lit(answer, K, [C, V], L).
 aux(K, Op, C, L) :-
     words(K, W),
-    (   Op == 'NOT_AND' -> format(string(T), "the conditions of ~w are met for *a case*", [W])
-    ;   format(string(T), "one of the conditions of ~w is met for *a case*", [W])
-    ),
+    (   Op == 'NOT_AND' -> frame(aux_and, [W], T) ; frame(aux_or, [W], T) ),
     declare(aux, K, T, 1, [], _), lit(aux, K, [C], L).
 judged(K, C, L) :-
-    words(K, W), format(string(T), "~w is judged to hold for *a case*", [W]),
+    words(K, W), frame(judged, [W], T),
     declare(judged, K, T, 1, [judged], _), lit(judged, K, [C], L).
 
 %   A leaf with no deciding capability is a judged sentence itself.
@@ -228,7 +320,7 @@ declare_datapoints(Doc) :-
 
 declare_set(SId, S) :-
     j(S, name, N0, ""), ( N0 == "" -> atom_string(SId, N1), ( string_concat("set_", N2, N1) -> true ; N2 = N1 ) ; N2 = N0 ),
-    label_words(N2, Ws0), maplist(downcase_atom, Ws0, Ws), atomic_list_concat(Ws, ' ', Noun),
+    label_words(N2, Ws0), ( twin_lang(de) -> Ws = Ws0 ; maplist(downcase_atom, Ws0, Ws) ), atomic_list_concat(Ws, ' ', Noun),
     assertz(set_noun(SId, Noun)),
     ( j(S, fields, json(Fs)) -> true ; Fs = [] ),
     forall(member(FId=F, Fs),
@@ -247,12 +339,12 @@ declare_dp(Id, DP) :-
     ->  j(DP, set, S0), atom_string(S, S0), set_noun(S, Noun),
         ( j(DP, cardinality, Card), j(Card, max, Max), Max > 1 -> Many = many ; Many = one ),
         assertz(dp_info(Id, object(Many), T, S)),
-        format(string(Tx), "*a case* has ~w *a ~w*", [W, Noun]),
+        frame(has, [W, Noun], Tx),
         declare(has, Id, Tx, 2, [undefined], _),
         ledger_entry(Id, 'data point (set)', encoded, "a relation between the case and each member, and a sentence for each field of the member", Tx, "")
     ;   type_noun(T, Noun),
         assertz(dp_info(Id, scalar, T, none)),
-        format(string(Tx), "the ~w of *a case* is *a ~w*", [W, Noun]),
+        frame(value, [W, Noun], Tx),
         (   BT == "computed"
         ->  declare(dp, Id, Tx, 2, [], _)
         ;   declare(dp, Id, Tx, 2, [undefined], _)
@@ -269,7 +361,7 @@ computed_rule(Id, ES) :-
         catch(compile_val(E, env(C, case, none, none), V, B, _), unsupported(_), fail)
     ->  dp_lit(Id, C, V, H), emit(rule(H, B, [])),
         format(string(M), "a computed data point: ~w", [ES]),
-        sym(dpwords, Id, W), format(string(P), "the ~w of *a case*", [W]),
+        sym(dpwords, Id, W), frame(value_of, [W], P),
         ledger_entry(Id, 'computed data point', encoded, M, P, "")
     ;   new_functor(r, RId),
         format(string(T), "the computed data point ~w", [Id]),
@@ -297,8 +389,8 @@ type_noun(T, Noun) :-
 field_lit(SId, FId, X, V, L) :-
     (   sym(field, SId-FId, f(F, _)) -> true
     ;   set_noun(SId, Noun), sym(fieldwords, SId-FId, FWs), atomic_list_concat(FWs, ' ', FW),
-        (   set_field(SId, FId, object, S2) -> set_noun(S2, N2), format(string(T), "*a ~w* has ~w *a ~w*", [Noun, FW, N2])
-        ;   set_field(SId, FId, scalar, Ty), type_noun(Ty, N2), format(string(T), "the ~w of *a ~w* is *a ~w*", [FW, Noun, N2])
+        (   set_field(SId, FId, object, S2) -> set_noun(S2, N2), frame(member_has, [Noun, FW, N2], T)
+        ;   set_field(SId, FId, scalar, Ty), type_noun(Ty, N2), frame(member_value, [FW, Noun, N2], T)
         ),
         declare(field, SId-FId, T, 2, [undefined], F)
     ),
@@ -548,7 +640,7 @@ residue_node(K, N, What) :-
     rule_text_ref(K, W, InP),
     ledger_entry(node(K), node, residue, WS, InP, "").
 
-rule_text_ref(_, W, InP) :- format(string(InP), "~w holds for *a case*", [W]).
+rule_text_ref(_, W, InP) :- frame(node, [W], InP).
 
 		 /*******************************
 		 *     JSONATA → CONDITIONS     *
@@ -688,7 +780,7 @@ compile_val(call(count, [filter(var(children), P)]), env(C, _, Cs, K), V, B, fai
     include([_-S]>>(S == true), IS, Always), length(Always, Off),
     exclude([_-S]>>(S == true ; S == fail), IS, Cond),
     (   Cond == [] -> V = Off, B = true
-    ;   words(K, W), format(string(T), "child *a number* of ~w counts for *a case*", [W]),
+    ;   words(K, W), frame(count, [W], T),
         new_functor(count, F), assertz(sym(count, K-F, f(F, T))), emit(template(F, T, [])),
         forall(member(I-S, Cond), ( H =.. [F, I, C], emit(rule(H, S, [])) )),
         G =.. [F, J, C],
@@ -926,14 +1018,19 @@ waits_for_residue(L, R) :- doc(D), node(D, L, N), j(N, children, Cs), member(S, 
 
 status_expectations(L, S, C, [expects(Q, A1, U1), expects(QN, A2, U2)]) :-
     node_query(L, Q), node_negation_query(L, QN),
-    holds(L, C, H), sym(node, L, f(_, Text)), sub_atom(Text, B, _, 0, '*a case*'), sub_atom(Text, 0, B, _, Pre),
-    format(string(Pos), "~w~w", [Pre, C]), format(string(Neg), "it is not the case that ~w~w", [Pre, C]),
+    holds(L, C, H), sym(node, L, f(_, Text)), ( sub_atom(Text, B, _, 0, '*a case*') ; sub_atom(Text, B, _, 0, '*einen Fall*') ), !, sub_atom(Text, 0, B, _, Pre),
+    format(string(Pos), "~w~w", [Pre, C]), negation_answer(Pre, C, Neg),
     ignore(H = _),
     %   true: the negation has no answer (an answer proved without unknowns
     %   makes its negation false), whatever else the sentence may rest on
     (   S == true -> A1 = [Pos], U1 = any, A2 = [], U2 = []
     ;   S == false -> A1 = [], U1 = [], A2 = [Neg], U2 = []
     ;   A1 = [Pos], U1 = any, A2 = [Neg], U2 = any
+    ).
+
+negation_answer(Pre, C, Neg) :-
+    (   twin_lang(de) -> format(string(Neg), "es ist nicht der Fall dass ~w~w", [Pre, C])
+    ;   format(string(Neg), "it is not the case that ~w~w", [Pre, C])
     ).
 
 %   The facts of a value of a case: a scalar data point is one sentence; a

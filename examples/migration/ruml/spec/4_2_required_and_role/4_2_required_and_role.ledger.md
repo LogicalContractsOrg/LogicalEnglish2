@@ -20,7 +20,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Anspruch auf Schadensersatz holds for *a case* | label: Anspruch auf Schadensersatz; RUML: undefined until answered |
+| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Anspruch auf Schadensersatz gilt für *einen Fall* | label: Anspruch auf Schadensersatz; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 | capability(com.example/custom-actions) | capability | approximated | a capability the twin does not use: kept in the original under sources/ |  |  |
 

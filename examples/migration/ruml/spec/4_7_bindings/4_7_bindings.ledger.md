@@ -23,10 +23,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | dp_annual_income | data point | approximated | declared, and read by no expression: not a sentence of the twin |  | kept in the original under sources/ |
 | dp_gross_annual_income | data point | approximated | declared, and read by no expression: not a sentence of the twin |  | kept in the original under sources/ |
 | dp_credit_score | data point | approximated | declared, and read by no expression: not a sentence of the twin |  | kept in the original under sources/ |
-| dp_zve | data point | encoded | a sentence that the scenarios state | the Zu versteuerndes Einkommen of *a case* is *a number* | unit: EUR |
-| dp_einkommensteuer | data point | encoded | a sentence that the scenarios state | the Festzusetzende Einkommensteuer of *a case* is *a number* | unit: EUR |
-| dp_einkommensteuer | computed data point | encoded | a computed data point: (dp_zve - 11604) * 0.14 | the Festzusetzende Einkommensteuer of *a case* |  |
-| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Kredit wird gewährt holds for *a case* | label: Kredit wird gewährt; RUML: undefined until answered |
+| dp_zve | data point | encoded | a sentence that the scenarios state | zu versteuerndes Einkommen *eines Falls* ist *eine Zahl* | unit: EUR |
+| dp_einkommensteuer | data point | encoded | a sentence that the scenarios state | Festzusetzende Einkommensteuer *eines Falls* ist *eine Zahl* | unit: EUR |
+| dp_einkommensteuer | computed data point | encoded | a computed data point: (dp_zve - 11604) * 0.14 | Festzusetzende Einkommensteuer *eines Falls* |  |
+| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Kredit wird gewährt gilt für *einen Fall* | label: Kredit wird gewährt; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

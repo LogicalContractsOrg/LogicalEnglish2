@@ -20,10 +20,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| node(1) | DELEGATED | encoded | DELEGATED: $count($children[status = 'false']) <= 1 | Höchstens eine Voraussetzung fehlt holds for *a case* | label: Höchstens eine Voraussetzung fehlt; exact: undefined whenever a child is undefined, as the combiner contract says (§3.6.4) |
-| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 1 holds for *a case* | label: Voraussetzung 1; RUML: undefined until answered |
-| node(3) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 2 holds for *a case* | label: Voraussetzung 2; RUML: undefined until answered |
-| node(4) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 3 holds for *a case* | label: Voraussetzung 3; RUML: undefined until answered |
+| node(1) | DELEGATED | encoded | DELEGATED: $count($children[status = 'false']) <= 1 | Höchstens_eine Voraussetzung fehlt gilt für *einen Fall* | label: Höchstens eine Voraussetzung fehlt; exact: undefined whenever a child is undefined, as the combiner contract says (§3.6.4) |
+| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 1 gilt für *einen Fall* | label: Voraussetzung 1; RUML: undefined until answered |
+| node(3) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 2 gilt für *einen Fall* | label: Voraussetzung 2; RUML: undefined until answered |
+| node(4) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 3 gilt für *einen Fall* | label: Voraussetzung 3; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

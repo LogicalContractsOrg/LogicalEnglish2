@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"dp_annual_income",
-      "in_program":"the Jahreseinkommen of *a case* is *a number*",
+      "in_program":"Jahreseinkommen *eines Falls* ist *eine Zahl*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"unit: EUR",
@@ -19,7 +19,7 @@
     },
     {
       "element":"dp_documents_complete",
-      "in_program":"the Unterlagen vollständig of *a case* is *a truth value*",
+      "in_program":"Unterlagen vollständig *eines Falls* ist *ein Wahrheitswert*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"node(1)",
-      "in_program":"Förderantrag holds for *a case*",
+      "in_program":"Förderantrag gilt für *einen Fall*",
       "kind":"AND",
       "mapping":"AND of 2 children",
       "note":"label: Förderantrag",
@@ -35,7 +35,7 @@
     },
     {
       "element":"node(2)",
-      "in_program":"Einkommensgrenze holds for *a case*",
+      "in_program":"Einkommensgrenze gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"ruml:query dp_annual_income < 50000",
       "note":"label: Einkommensgrenze",
@@ -43,7 +43,7 @@
     },
     {
       "element":"node(3)",
-      "in_program":"Dokumentenprüfung holds for *a case*",
+      "in_program":"Dokumentenprüfung gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"ruml:query dp_documents_complete = true",
       "note":"label: Dokumentenprüfung",

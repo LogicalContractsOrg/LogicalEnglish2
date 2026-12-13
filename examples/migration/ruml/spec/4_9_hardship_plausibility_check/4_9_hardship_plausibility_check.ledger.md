@@ -28,9 +28,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | context(ctx_example_rejected_luxury) | context | approximated | context material (example): Beispiel: Abgelehnt - Freiwillige Ausgaben | example rejected luxury | context material is listed, not reasoned with |
 | dp_hardship_reason | data point | approximated | declared, and read by no expression: not a sentence of the twin |  | kept in the original under sources/ |
 | dp_annual_income | data point | approximated | declared, and read by no expression: not a sentence of the twin |  | kept in the original under sources/ |
-| node(1) | AND | encoded | AND of 2 children | Härtefall anerkennen holds for *a case* | label: Härtefall anerkennen? |
-| node(2) | leaf | encoded | ruml:ai-query: a judged sentence (the prompt: Prüfe anhand der bereitgestellten Unterlagen, ob eine Härtefallbegründung plausibel ist. Antworte ausschließlich mit true, false oder undefined.) | Begründung laut Gutachten plausibel holds for *a case* | label: Begründung laut Gutachten plausibel |
-| node(3) | leaf | encoded | ruml:ai-query: a judged sentence (the prompt: Prüfe anhand der bereitgestellten Unterlagen, ob eine Härtefallbegründung plausibel ist. Antworte ausschließlich mit true, false oder undefined.) | Begründung plausibel holds for *a case* | label: Begründung plausibel |
+| node(1) | AND | encoded | AND of 2 children | Härtefall anerkennen gilt für *einen Fall* | label: Härtefall anerkennen? |
+| node(2) | leaf | encoded | ruml:ai-query: a judged sentence (the prompt: Prüfe anhand der bereitgestellten Unterlagen, ob eine Härtefallbegründung plausibel ist. Antworte ausschließlich mit true, false oder undefined.) | Begründung laut Gutachten plausibel gilt für *einen Fall* | label: Begründung laut Gutachten plausibel |
+| node(3) | leaf | encoded | ruml:ai-query: a judged sentence (the prompt: Prüfe anhand der bereitgestellten Unterlagen, ob eine Härtefallbegründung plausibel ist. Antworte ausschließlich mit true, false oder undefined.) | Begründung plausibel gilt für *einen Fall* | label: Begründung plausibel |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 | capability(ruml:actions) | capability | residue | actions: a reaction, not a rule; the LPS companion is step 7 of the plan (delayed) |  |  |
 

@@ -113,78 +113,86 @@ the expressions compare: here an age of 18, no age at all, 17 and 19. A
 reference evaluator gives the expected status of each node in each case. The
 twin, without its header comment (the rulemap's metadata and a disclaimer):
 
-<!-- from: examples/migration/ruml/spec/5_1_age_check/5_1_age_check.le lines 17-65 -->
+<!-- from: examples/migration/ruml/spec/5_1_age_check/5_1_age_check.le lines 19-67 -->
 ```le
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Alter des Antragstellers of *a case* is *a number*; scenario element.
-    Antragsteller volljährig holds for *a case*.
-    Antragsteller volljährig would hold for *a case*; unknown.
+die Vorlagen sind:
+    Alter des Antragstellers *eines Falls* ist *eine Zahl*; undefiniert.
+    Antragsteller volljährig gilt für *einen Fall*.
+    Antragsteller volljährig würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r5_1_age_check includes:
+die Wissensbasis r5_1_age_check enthält:
 
-the text of the_rulemap is at "sources/age-check.ruml".
+der Text von the_rulemap ist unter "sources/age-check.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Antragsteller volljährig holds for a case if
-    the Alter des Antragstellers of the case is a number N
-    and N >= 18.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Antragsteller volljährig gilt für einen Fall wenn
+    Alter des Antragstellers des Falls eine Zahl Z ist
+    und Z >= 18.
 
 % Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Antragsteller volljährig holds for a case if
-    it is not the case that the Alter des Antragstellers of the case is a number
-    and Antragsteller volljährig would hold for the case.
+Antragsteller volljährig gilt für einen Fall wenn
+    es ist nicht der Fall dass Alter des Antragstellers des Falls eine Zahl ist
+    und Antragsteller volljährig für den Fall gelten würde.
 
-scenario generated_1 is, as stated in "age-check.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "age-check.ruml" bei generated_1:
     % every data point its first value
-    the Alter des Antragstellers of case 1 is 18.
-    node_1 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 18.
+    node_1 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
 
-scenario generated_2 is, as stated in "age-check.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "age-check.ruml" bei generated_2:
     % dp_age has no value
-    node_1 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Antragsteller volljährig holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_3 is, as stated in "age-check.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "age-check.ruml" bei generated_3:
     % dp_age is 17
-    the Alter des Antragstellers of case 1 is 17.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Antragsteller volljährig holds for case 1"].
+    Alter des Antragstellers von Fall 1 ist 17.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"].
 
-scenario generated_4 is, as stated in "age-check.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "age-check.ruml" bei generated_4:
     % dp_age is 19
-    the Alter des Antragstellers of case 1 is 19.
-    node_1 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 19.
+    node_1 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
 
-query node_1 is:
-    Antragsteller volljährig holds for case 1.
+Abfrage node_1 ist:
+    Antragsteller volljährig gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Antragsteller volljährig holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1.
 ```
 
-The data point became a *template*, an LE sentence pattern with typed places,
-marked `; scenario element` because only a scenario states its sentences. The
-leaf's second rule covers the case in which `dp_age >= 18` has no result: the
-leaf then holds only on an *unknown*, the assumed sentence `… would hold for
-the case`, which is how the twin writes `undefined`. Each node has two
+The rulemap's labels are German, so the twin is in Logisches Deutsch, LE in
+German ([Languages](../guide/languages.md)): its sentences read `Antragsteller
+volljährig gilt für einen Fall`, and in a condition the verb goes to the end
+(`wenn Alter des Antragstellers des Falls eine Zahl Z ist`). A rulemap does not
+say the language of its labels, so the translator counts German and English
+words in its labels and data point names; a rulemap with English labels gets
+an English twin (`… holds for *a case*`). The data point became a *template*,
+an LE sentence pattern with typed places, marked `; undefiniert` (English:
+`; undefined`) because a case may leave it without a value. The leaf's second
+rule covers the case in which `dp_age >= 18` has no result: the leaf then
+holds only on an *unknown*, the assumed sentence `… würde für den Fall
+gelten` (English: `… would hold for the case`), which is how the twin writes
+`undefined`. Each node has two
 queries, `node_1` for its sentence and `not_node_1` for the negation, and the
 pair gives the node's status (see [`true`, `false` and
 `undefined`](#true-false-and-undefined)). `ruml:actions` has no counterpart
 in the twin; the ledger lists it as residue.
 
 Run the query `node_1` on the scenario `generated_2`, in which the age is
-missing, and the answer is *Antragsteller volljährig holds for case 1* with
-one unknown, *Antragsteller volljährig would hold for case 1*. Its
+missing, and the answer is *Antragsteller volljährig gilt für Fall 1* with
+one unknown, *Antragsteller volljährig würde für Fall 1 gelten*. Its
 explanation, in outline (the editor shows the same steps as a tree):
 
 ```
-Antragsteller volljährig holds for case 1
-    it is not the case that the Alter des Antragstellers of case 1 is a number
-    Antragsteller volljährig would hold for case 1          (unknown)
+Antragsteller volljährig gilt für Fall 1
+    es ist nicht der Fall dass Alter des Antragstellers von Fall 1 ist eine Zahl
+    Antragsteller volljährig würde für Fall 1 gelten          (unknown)
 ```
 
 The query `not_node_1` on the same scenario also has an answer, resting on the
@@ -193,9 +201,9 @@ On `generated_1` the answer to `node_1` has no unknown, `not_node_1` has no
 answer, and the explanation cites the case:
 
 ```
-Antragsteller volljährig holds for case 1
-    the Alter des Antragstellers of case 1 is 18, as stated in "age-check.ruml" at generated_1
-    18 is greater than or equal to 18
+Antragsteller volljährig gilt für Fall 1
+    Alter des Antragstellers von Fall 1 ist 18, wie angegeben in "age-check.ruml" bei generated_1
+    18 ist größer oder gleich 18
 ```
 
 ## Try it
@@ -244,6 +252,7 @@ direct equivalent, are explained under
 | RUML | Logical English | Note |
 |---|---|---|
 | node (3.5) | a template `<label> holds for *a case*`; queries `node_<key>` and `not_node_<key>` | the case of every scenario is `case 1` |
+| labels in German (more German than English words in the labels and the data point names) | the twin in Logisches Deutsch: `<label> gilt für *einen Fall*`, `<name> *eines Falls* ist *eine Zahl*`, `die Antwort auf <label> für *einen Fall* ist *ein Wahrheitswert*`, `<label> würde für *einen Fall* gelten`, `die Bedingungen von <label> sind für *einen Fall* erfüllt`; the case is `Fall 1` | since 13 December 2026. A word of a label that German LE reads as grammar (`nach`, `vor`, `mindestens`, `nicht`, `im`, `ist`, …) is joined to the next word: `Haftung nach_§ 823 bgb`, `Wohnsitz im_Land` |
 | `AND` (3.6.1) | one rule whose conditions are the children's sentences | |
 | `OR`, `XOR` (3.6.2, 3.6.3) | one rule per child | `XOR` evaluates as `OR` in the `complete` mode |
 | `NOT_AND` | the rule of `AND` for a second sentence, `the conditions of <label> are met for *a case*`, and `<label> holds for a case if it is not the case that the conditions of <label> are met for the case` | see [The negated operators](#the-negated-operators) |
@@ -362,33 +371,33 @@ has a status from the data alone. In the specification's example
 `DELEGATED` and the expression `$count($children[status = "true"]) >= 2` over
 three leaves:
 
-<!-- from: examples/migration/ruml/spec/4_14_haertefall/4_14_haertefall.le lines 48-72 -->
+<!-- from: examples/migration/ruml/spec/4_14_haertefall/4_14_haertefall.le lines 50-74 -->
 ```le
-child 1 of Härtefall liegt vor counts for a case if
-    Pflegegrad mindestens 3 holds for the case.
+das Kind Nummer 1 von Härtefall liegt_vor zählt für einen Fall wenn
+    Pflegegrad mindestens_3 für den Fall gilt.
 
-child 2 of Härtefall liegt vor counts for a case if
-    Eigenanteil über 800 eur holds for the case.
+das Kind Nummer 2 von Härtefall liegt_vor zählt für einen Fall wenn
+    Eigenanteil über 800 eur für den Fall gilt.
 
-child 3 of Härtefall liegt vor counts for a case if
-    Alleinlebend holds for the case.
+das Kind Nummer 3 von Härtefall liegt_vor zählt für einen Fall wenn
+    Alleinlebend für den Fall gilt.
 
 % Mindestens zwei der drei Härtefallmerkmale müssen vorliegen
-rule node_2 with provenance the_rulemap at node 2:
-Härtefall liegt vor holds for a case if
-    Härtefall liegt vor is decided for the case
-    and a number M is the count of each N such that
-        child a number N of Härtefall liegt vor counts for the case
-    and M >= 2.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Härtefall liegt_vor gilt für einen Fall wenn
+    Härtefall liegt_vor für den Fall entschieden ist
+    und eine Zahl N ist die Anzahl von jedem Z für die gilt dass
+        das Kind Nummer eine Zahl Z von Härtefall liegt_vor für den Fall zählt
+    und N >= 2.
 
-Härtefall liegt vor holds for a case if
-    it is not the case that Härtefall liegt vor is decided for the case
-    and Härtefall liegt vor would hold for the case.
+Härtefall liegt_vor gilt für einen Fall wenn
+    es ist nicht der Fall dass Härtefall liegt_vor für den Fall entschieden ist
+    und Härtefall liegt_vor für den Fall gelten würde.
 
-Härtefall liegt vor is decided for a case if
-    Pflegegrad mindestens 3 is decided for the case
-    and Eigenanteil über 800 eur is decided for the case
-    and Alleinlebend is decided for the case.
+Härtefall liegt_vor ist für einen Fall entschieden wenn
+    Pflegegrad mindestens_3 für den Fall entschieden ist
+    und Eigenanteil über 800 eur für den Fall entschieden ist
+    und Alleinlebend für den Fall entschieden ist.
 ```
 
 The combiner's `description` became the comment before the rule. The forms
@@ -409,16 +418,17 @@ after the last. In the specification's example `node-capabilities.ruml`
 (4.3), the leaf *Antragsteller volljährig* has a `ruml:query` (`dp_age >=
 18`) and then a `ruml:ai-query`:
 
-<!-- from: examples/migration/ruml/spec/4_3_node_capabilities/4_3_node_capabilities.le lines 50-57 -->
+<!-- from: examples/migration/ruml/spec/4_3_node_capabilities/4_3_node_capabilities.le lines 51-59 -->
 ```le
-Antragsteller volljährig holds for a case if
-    the Alter of the case is a number N
-    and N >= 18.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Antragsteller volljährig gilt für einen Fall wenn
+    Alter des Falls eine Zahl Z ist
+    und Z >= 18.
 
-rule node_3 with provenance the_rulemap at node 3:
-Antragsteller volljährig holds for a case if
-    it is not the case that the Alter of the case is a number
-    and Antragsteller volljährig is judged to hold for the case.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Antragsteller volljährig gilt für einen Fall wenn
+    es ist nicht der Fall dass Alter des Falls eine Zahl ist
+    und Antragsteller volljährig für den Fall als zutreffend beurteilt wird.
 ```
 
 The judged sentence takes over exactly where the query has no result. A

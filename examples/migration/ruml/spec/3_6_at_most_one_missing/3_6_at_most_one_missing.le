@@ -5,202 +5,204 @@
 % status: draft
 % The original is sources/at-most-one-missing.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    Höchstens eine Voraussetzung fehlt holds for *a case*.
-    Voraussetzung 1 holds for *a case*.
-    Voraussetzung 2 holds for *a case*.
-    Voraussetzung 3 holds for *a case*.
-    child *a number* of Höchstens eine Voraussetzung fehlt counts for *a case*.
-    Höchstens eine Voraussetzung fehlt is decided for *a case*.
-    Höchstens eine Voraussetzung fehlt would hold for *a case*; unknown.
-    Voraussetzung 1 is decided for *a case*.
-    Voraussetzung 2 is decided for *a case*.
-    Voraussetzung 3 is decided for *a case*.
-    the answer to Voraussetzung 1 for *a case* is *a truth value*; scenario element.
-    Voraussetzung 1 would hold for *a case*; unknown.
-    the answer to Voraussetzung 2 for *a case* is *a truth value*; scenario element.
-    Voraussetzung 2 would hold for *a case*; unknown.
-    the answer to Voraussetzung 3 for *a case* is *a truth value*; scenario element.
-    Voraussetzung 3 would hold for *a case*; unknown.
+die Vorlagen sind:
+    Höchstens_eine Voraussetzung fehlt gilt für *einen Fall*.
+    Voraussetzung 1 gilt für *einen Fall*.
+    Voraussetzung 2 gilt für *einen Fall*.
+    Voraussetzung 3 gilt für *einen Fall*.
+    das Kind Nummer *eine Zahl* von Höchstens_eine Voraussetzung fehlt zählt für *einen Fall*.
+    Höchstens_eine Voraussetzung fehlt ist für *einen Fall* entschieden.
+    Höchstens_eine Voraussetzung fehlt würde für *einen Fall* gelten; unbekannt.
+    Voraussetzung 1 ist für *einen Fall* entschieden.
+    Voraussetzung 2 ist für *einen Fall* entschieden.
+    Voraussetzung 3 ist für *einen Fall* entschieden.
+    die Antwort auf Voraussetzung 1 für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Voraussetzung 1 würde für *einen Fall* gelten; unbekannt.
+    die Antwort auf Voraussetzung 2 für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Voraussetzung 2 würde für *einen Fall* gelten; unbekannt.
+    die Antwort auf Voraussetzung 3 für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Voraussetzung 3 würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r3_6_at_most_one_missing includes:
+die Wissensbasis r3_6_at_most_one_missing enthält:
 
-the text of the_rulemap is at "sources/at-most-one-missing.ruml".
+der Text von the_rulemap ist unter "sources/at-most-one-missing.ruml".
 
-child 1 of Höchstens eine Voraussetzung fehlt counts for a case if
-    it is not the case that Voraussetzung 1 holds for the case.
+das Kind Nummer 1 von Höchstens_eine Voraussetzung fehlt zählt für einen Fall wenn
+    es ist nicht der Fall dass Voraussetzung 1 für den Fall gilt.
 
-child 2 of Höchstens eine Voraussetzung fehlt counts for a case if
-    it is not the case that Voraussetzung 2 holds for the case.
+das Kind Nummer 2 von Höchstens_eine Voraussetzung fehlt zählt für einen Fall wenn
+    es ist nicht der Fall dass Voraussetzung 2 für den Fall gilt.
 
-child 3 of Höchstens eine Voraussetzung fehlt counts for a case if
-    it is not the case that Voraussetzung 3 holds for the case.
+das Kind Nummer 3 von Höchstens_eine Voraussetzung fehlt zählt für einen Fall wenn
+    es ist nicht der Fall dass Voraussetzung 3 für den Fall gilt.
 
 % Höchstens eine der drei Voraussetzungen darf fehlen
-rule node_1 with provenance the_rulemap at node 1:
-Höchstens eine Voraussetzung fehlt holds for a case if
-    Höchstens eine Voraussetzung fehlt is decided for the case
-    and a number M is the count of each N such that
-        child a number N of Höchstens eine Voraussetzung fehlt counts for the case
-    and M <= 1.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Höchstens_eine Voraussetzung fehlt gilt für einen Fall wenn
+    Höchstens_eine Voraussetzung fehlt für den Fall entschieden ist
+    und eine Zahl N ist die Anzahl von jedem Z für die gilt dass
+        das Kind Nummer eine Zahl Z von Höchstens_eine Voraussetzung fehlt für den Fall zählt
+    und N <= 1.
 
-Höchstens eine Voraussetzung fehlt holds for a case if
-    it is not the case that Höchstens eine Voraussetzung fehlt is decided for the case
-    and Höchstens eine Voraussetzung fehlt would hold for the case.
+Höchstens_eine Voraussetzung fehlt gilt für einen Fall wenn
+    es ist nicht der Fall dass Höchstens_eine Voraussetzung fehlt für den Fall entschieden ist
+    und Höchstens_eine Voraussetzung fehlt für den Fall gelten würde.
 
-Höchstens eine Voraussetzung fehlt is decided for a case if
-    Voraussetzung 1 is decided for the case
-    and Voraussetzung 2 is decided for the case
-    and Voraussetzung 3 is decided for the case.
+Höchstens_eine Voraussetzung fehlt ist für einen Fall entschieden wenn
+    Voraussetzung 1 für den Fall entschieden ist
+    und Voraussetzung 2 für den Fall entschieden ist
+    und Voraussetzung 3 für den Fall entschieden ist.
 
-rule node_2 with provenance the_rulemap at node 2:
-Voraussetzung 1 holds for a case if
-    the answer to Voraussetzung 1 for the case is true.
-
-% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Voraussetzung 1 holds for a case if
-    it is not the case that the answer to Voraussetzung 1 for the case is a truth value
-    and Voraussetzung 1 would hold for the case.
-
-Voraussetzung 1 is decided for a case if
-    the answer to Voraussetzung 1 for the case is a truth value.
-
-rule node_3 with provenance the_rulemap at node 3:
-Voraussetzung 2 holds for a case if
-    the answer to Voraussetzung 2 for the case is true.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Voraussetzung 1 gilt für einen Fall wenn
+    die Antwort auf Voraussetzung 1 für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Voraussetzung 2 holds for a case if
-    it is not the case that the answer to Voraussetzung 2 for the case is a truth value
-    and Voraussetzung 2 would hold for the case.
+Voraussetzung 1 gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Voraussetzung 1 für den Fall ein Wahrheitswert ist
+    und Voraussetzung 1 für den Fall gelten würde.
 
-Voraussetzung 2 is decided for a case if
-    the answer to Voraussetzung 2 for the case is a truth value.
+Voraussetzung 1 ist für einen Fall entschieden wenn
+    die Antwort auf Voraussetzung 1 für den Fall ein Wahrheitswert ist.
 
-rule node_4 with provenance the_rulemap at node 4:
-Voraussetzung 3 holds for a case if
-    the answer to Voraussetzung 3 for the case is true.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Voraussetzung 2 gilt für einen Fall wenn
+    die Antwort auf Voraussetzung 2 für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Voraussetzung 3 holds for a case if
-    it is not the case that the answer to Voraussetzung 3 for the case is a truth value
-    and Voraussetzung 3 would hold for the case.
+Voraussetzung 2 gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Voraussetzung 2 für den Fall ein Wahrheitswert ist
+    und Voraussetzung 2 für den Fall gelten würde.
 
-Voraussetzung 3 is decided for a case if
-    the answer to Voraussetzung 3 for the case is a truth value.
+Voraussetzung 2 ist für einen Fall entschieden wenn
+    die Antwort auf Voraussetzung 2 für den Fall ein Wahrheitswert ist.
 
-scenario generated_1 is, as stated in "at-most-one-missing.ruml" at generated_1:
+Regel node_4 mit Quellenangabe the_rulemap bei node 4:
+Voraussetzung 3 gilt für einen Fall wenn
+    die Antwort auf Voraussetzung 3 für den Fall true ist.
+
+% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
+Voraussetzung 3 gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Voraussetzung 3 für den Fall ein Wahrheitswert ist
+    und Voraussetzung 3 für den Fall gelten würde.
+
+Voraussetzung 3 ist für einen Fall entschieden wenn
+    die Antwort auf Voraussetzung 3 für den Fall ein Wahrheitswert ist.
+
+Szenario generated_1 ist, wie angegeben in "at-most-one-missing.ruml" bei generated_1:
     % no data
-    node_1 expects answers ["Höchstens eine Voraussetzung fehlt holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Höchstens eine Voraussetzung fehlt holds for case 1"] and any unknowns.
-    node_2 expects answers ["Voraussetzung 1 holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Voraussetzung 1 holds for case 1"] and any unknowns.
-    node_3 expects answers ["Voraussetzung 2 holds for case 1"] and any unknowns.
-    not_node_3 expects answers ["it is not the case that Voraussetzung 2 holds for case 1"] and any unknowns.
-    node_4 expects answers ["Voraussetzung 3 holds for case 1"] and any unknowns.
-    not_node_4 expects answers ["it is not the case that Voraussetzung 3 holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Höchstens_eine Voraussetzung fehlt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Höchstens_eine Voraussetzung fehlt gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Voraussetzung 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 1 gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Voraussetzung 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 2 gilt für Fall 1"] und beliebige Unbekannte.
+    node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_2 is, as stated in "at-most-one-missing.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "at-most-one-missing.ruml" bei generated_2:
     % every leaf answered yes
-    the answer to Voraussetzung 1 for case 1 is true.
-    the answer to Voraussetzung 2 for case 1 is true.
-    the answer to Voraussetzung 3 for case 1 is true.
-    node_1 expects answers ["Höchstens eine Voraussetzung fehlt holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Voraussetzung 1 holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Voraussetzung 2 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Voraussetzung 3 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
+    die Antwort auf Voraussetzung 1 für Fall 1 ist true.
+    die Antwort auf Voraussetzung 2 für Fall 1 ist true.
+    die Antwort auf Voraussetzung 3 für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Höchstens_eine Voraussetzung fehlt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Voraussetzung 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Voraussetzung 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "at-most-one-missing.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "at-most-one-missing.ruml" bei generated_3:
     % the leaf 2 answered no, the others yes
-    the answer to Voraussetzung 1 for case 1 is false.
-    the answer to Voraussetzung 2 for case 1 is true.
-    the answer to Voraussetzung 3 for case 1 is true.
-    node_1 expects answers ["Höchstens eine Voraussetzung fehlt holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Voraussetzung 1 holds for case 1"].
-    node_3 expects answers ["Voraussetzung 2 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Voraussetzung 3 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
+    die Antwort auf Voraussetzung 1 für Fall 1 ist false.
+    die Antwort auf Voraussetzung 2 für Fall 1 ist true.
+    die Antwort auf Voraussetzung 3 für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Höchstens_eine Voraussetzung fehlt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 1 gilt für Fall 1"].
+    node_3 erwartet die Antworten ["Voraussetzung 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
 
-scenario generated_4 is, as stated in "at-most-one-missing.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "at-most-one-missing.ruml" bei generated_4:
     % the leaf 3 answered no, the others yes
-    the answer to Voraussetzung 1 for case 1 is true.
-    the answer to Voraussetzung 2 for case 1 is false.
-    the answer to Voraussetzung 3 for case 1 is true.
-    node_1 expects answers ["Höchstens eine Voraussetzung fehlt holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Voraussetzung 1 holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Voraussetzung 2 holds for case 1"].
-    node_4 expects answers ["Voraussetzung 3 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
+    die Antwort auf Voraussetzung 1 für Fall 1 ist true.
+    die Antwort auf Voraussetzung 2 für Fall 1 ist false.
+    die Antwort auf Voraussetzung 3 für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Höchstens_eine Voraussetzung fehlt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Voraussetzung 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 2 gilt für Fall 1"].
+    node_4 erwartet die Antworten ["Voraussetzung 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
 
-scenario generated_5 is, as stated in "at-most-one-missing.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "at-most-one-missing.ruml" bei generated_5:
     % the leaf 4 answered no, the others yes
-    the answer to Voraussetzung 1 for case 1 is true.
-    the answer to Voraussetzung 2 for case 1 is true.
-    the answer to Voraussetzung 3 for case 1 is false.
-    node_1 expects answers ["Höchstens eine Voraussetzung fehlt holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Voraussetzung 1 holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Voraussetzung 2 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Voraussetzung 3 holds for case 1"].
+    die Antwort auf Voraussetzung 1 für Fall 1 ist true.
+    die Antwort auf Voraussetzung 2 für Fall 1 ist true.
+    die Antwort auf Voraussetzung 3 für Fall 1 ist false.
+    node_1 erwartet die Antworten ["Höchstens_eine Voraussetzung fehlt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Voraussetzung 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Voraussetzung 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 3 gilt für Fall 1"].
 
-scenario generated_6 is, as stated in "at-most-one-missing.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "at-most-one-missing.ruml" bei generated_6:
     % every leaf answered no
-    the answer to Voraussetzung 1 for case 1 is false.
-    the answer to Voraussetzung 2 for case 1 is false.
-    the answer to Voraussetzung 3 for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Höchstens eine Voraussetzung fehlt holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Voraussetzung 1 holds for case 1"].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Voraussetzung 2 holds for case 1"].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Voraussetzung 3 holds for case 1"].
+    die Antwort auf Voraussetzung 1 für Fall 1 ist false.
+    die Antwort auf Voraussetzung 2 für Fall 1 ist false.
+    die Antwort auf Voraussetzung 3 für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Höchstens_eine Voraussetzung fehlt gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 1 gilt für Fall 1"].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 2 gilt für Fall 1"].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Voraussetzung 3 gilt für Fall 1"].
 
-query node_1 is:
-    Höchstens eine Voraussetzung fehlt holds for case 1.
+Abfrage node_1 ist:
+    Höchstens_eine Voraussetzung fehlt gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Höchstens eine Voraussetzung fehlt holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Höchstens_eine Voraussetzung fehlt gilt für Fall 1.
 
-query node_2 is:
-    Voraussetzung 1 holds for case 1.
+Abfrage node_2 ist:
+    Voraussetzung 1 gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Voraussetzung 1 holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Voraussetzung 1 gilt für Fall 1.
 
-query node_3 is:
-    Voraussetzung 2 holds for case 1.
+Abfrage node_3 ist:
+    Voraussetzung 2 gilt für Fall 1.
 
-query not_node_3 is:
-    it is not the case that Voraussetzung 2 holds for case 1.
+Abfrage not_node_3 ist:
+    es ist nicht der Fall dass Voraussetzung 2 gilt für Fall 1.
 
-query node_4 is:
-    Voraussetzung 3 holds for case 1.
+Abfrage node_4 ist:
+    Voraussetzung 3 gilt für Fall 1.
 
-query not_node_4 is:
-    it is not the case that Voraussetzung 3 holds for case 1.
+Abfrage not_node_4 ist:
+    es ist nicht der Fall dass Voraussetzung 3 gilt für Fall 1.
 

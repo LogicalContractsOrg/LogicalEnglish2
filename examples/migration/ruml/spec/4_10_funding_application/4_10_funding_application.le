@@ -7,146 +7,148 @@
 % validFrom: 2024-01-01T00:00:00Z
 % The original is sources/funding-application.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Jahreseinkommen of *a case* is *a number*; scenario element.
-    the Unterlagen vollständig of *a case* is *a truth value*; scenario element.
-    Förderantrag holds for *a case*.
-    Einkommensgrenze holds for *a case*.
-    Dokumentenprüfung holds for *a case*.
-    Einkommensgrenze would hold for *a case*; unknown.
+die Vorlagen sind:
+    Jahreseinkommen *eines Falls* ist *eine Zahl*; undefiniert.
+    Unterlagen vollständig *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Förderantrag gilt für *einen Fall*.
+    Einkommensgrenze gilt für *einen Fall*.
+    Dokumentenprüfung gilt für *einen Fall*.
+    Einkommensgrenze würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r4_10_funding_application includes:
+die Wissensbasis r4_10_funding_application enthält:
 
-the text of the_rulemap is at "sources/funding-application.ruml".
+der Text von the_rulemap ist unter "sources/funding-application.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Förderantrag holds for a case if
-    Einkommensgrenze holds for the case
-    and Dokumentenprüfung holds for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Förderantrag gilt für einen Fall wenn
+    Einkommensgrenze für den Fall gilt
+    und Dokumentenprüfung für den Fall gilt.
 
-rule node_2 with provenance the_rulemap at node 2:
-Einkommensgrenze holds for a case if
-    the Jahreseinkommen of the case is a number N
-    and N < 50000.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Einkommensgrenze gilt für einen Fall wenn
+    Jahreseinkommen des Falls eine Zahl Z ist
+    und Z < 50000.
 
 % Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Einkommensgrenze holds for a case if
-    it is not the case that the Jahreseinkommen of the case is a number
-    and Einkommensgrenze would hold for the case.
+Einkommensgrenze gilt für einen Fall wenn
+    es ist nicht der Fall dass Jahreseinkommen des Falls eine Zahl ist
+    und Einkommensgrenze für den Fall gelten würde.
 
-rule node_3 with provenance the_rulemap at node 3:
-Dokumentenprüfung holds for a case if
-    the Unterlagen vollständig of the case is true.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Dokumentenprüfung gilt für einen Fall wenn
+    Unterlagen vollständig des Falls true ist.
 
-scenario generated_1 is, as stated in "funding-application.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "funding-application.ruml" bei generated_1:
     % every data point its first value
-    the Jahreseinkommen of case 1 is 50000.
-    the Unterlagen vollständig of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Förderantrag holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Einkommensgrenze holds for case 1"].
-    node_3 expects answers ["Dokumentenprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Jahreseinkommen von Fall 1 ist 50000.
+    Unterlagen vollständig von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Förderantrag gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommensgrenze gilt für Fall 1"].
+    node_3 erwartet die Antworten ["Dokumentenprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-scenario generated_2 is, as stated in "funding-application.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "funding-application.ruml" bei generated_2:
     % dp_annual_income has no value
-    the Unterlagen vollständig of case 1 is true.
-    node_1 expects answers ["Förderantrag holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Förderantrag holds for case 1"] and any unknowns.
-    node_2 expects answers ["Einkommensgrenze holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Einkommensgrenze holds for case 1"] and any unknowns.
-    node_3 expects answers ["Dokumentenprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Unterlagen vollständig von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Förderantrag gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Förderantrag gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Einkommensgrenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommensgrenze gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Dokumentenprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "funding-application.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "funding-application.ruml" bei generated_3:
     % dp_annual_income is 49999
-    the Jahreseinkommen of case 1 is 49999.
-    the Unterlagen vollständig of case 1 is true.
-    node_1 expects answers ["Förderantrag holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Einkommensgrenze holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Dokumentenprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Jahreseinkommen von Fall 1 ist 49999.
+    Unterlagen vollständig von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Förderantrag gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Einkommensgrenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Dokumentenprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-scenario generated_4 is, as stated in "funding-application.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "funding-application.ruml" bei generated_4:
     % dp_annual_income is 50001
-    the Jahreseinkommen of case 1 is 50001.
-    the Unterlagen vollständig of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Förderantrag holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Einkommensgrenze holds for case 1"].
-    node_3 expects answers ["Dokumentenprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Jahreseinkommen von Fall 1 ist 50001.
+    Unterlagen vollständig von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Förderantrag gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommensgrenze gilt für Fall 1"].
+    node_3 erwartet die Antworten ["Dokumentenprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-scenario generated_5 is, as stated in "funding-application.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "funding-application.ruml" bei generated_5:
     % dp_documents_complete has no value
-    the Jahreseinkommen of case 1 is 50000.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Förderantrag holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Einkommensgrenze holds for case 1"].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Dokumentenprüfung holds for case 1"].
+    Jahreseinkommen von Fall 1 ist 50000.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Förderantrag gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommensgrenze gilt für Fall 1"].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Dokumentenprüfung gilt für Fall 1"].
 
-scenario generated_6 is, as stated in "funding-application.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "funding-application.ruml" bei generated_6:
     % dp_documents_complete is false
-    the Jahreseinkommen of case 1 is 50000.
-    the Unterlagen vollständig of case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Förderantrag holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Einkommensgrenze holds for case 1"].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Dokumentenprüfung holds for case 1"].
+    Jahreseinkommen von Fall 1 ist 50000.
+    Unterlagen vollständig von Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Förderantrag gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommensgrenze gilt für Fall 1"].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Dokumentenprüfung gilt für Fall 1"].
 
-scenario generated_7 is, as stated in "funding-application.ruml" at generated_7:
+Szenario generated_7 ist, wie angegeben in "funding-application.ruml" bei generated_7:
     % every data point its last value
-    the Jahreseinkommen of case 1 is 50001.
-    the Unterlagen vollständig of case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Förderantrag holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Einkommensgrenze holds for case 1"].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Dokumentenprüfung holds for case 1"].
+    Jahreseinkommen von Fall 1 ist 50001.
+    Unterlagen vollständig von Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Förderantrag gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommensgrenze gilt für Fall 1"].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Dokumentenprüfung gilt für Fall 1"].
 
-scenario generated_8 is, as stated in "funding-application.ruml" at generated_8:
+Szenario generated_8 ist, wie angegeben in "funding-application.ruml" bei generated_8:
     % no data
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Förderantrag holds for case 1"].
-    node_2 expects answers ["Einkommensgrenze holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Einkommensgrenze holds for case 1"] and any unknowns.
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Dokumentenprüfung holds for case 1"].
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Förderantrag gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Einkommensgrenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommensgrenze gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Dokumentenprüfung gilt für Fall 1"].
 
-query node_1 is:
-    Förderantrag holds for case 1.
+Abfrage node_1 ist:
+    Förderantrag gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Förderantrag holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Förderantrag gilt für Fall 1.
 
-query node_2 is:
-    Einkommensgrenze holds for case 1.
+Abfrage node_2 ist:
+    Einkommensgrenze gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Einkommensgrenze holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Einkommensgrenze gilt für Fall 1.
 
-query node_3 is:
-    Dokumentenprüfung holds for case 1.
+Abfrage node_3 ist:
+    Dokumentenprüfung gilt für Fall 1.
 
-query not_node_3 is:
-    it is not the case that Dokumentenprüfung holds for case 1.
+Abfrage not_node_3 ist:
+    es ist nicht der Fall dass Dokumentenprüfung gilt für Fall 1.
 

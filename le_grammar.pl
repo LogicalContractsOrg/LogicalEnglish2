@@ -2586,8 +2586,21 @@ capitalize_atom(W, Cap) :-
 %     treated as a constant individual. Used when parsing scenario facts, where
 %     "a damage" is an (existentially) typed variable but "the repair cost" is a
 %     specific individual.
-allow_var_name(true, Words, Name) :- extract_var_name(Words, Name).
-allow_var_name(indefinite, Words, Name) :- \+ definite_phrase(Words), extract_var_name(Words, Name).
+allow_var_name(true, Words, Name) :- \+ arithmetic_phrase(Words), extract_var_name(Words, Name).
+allow_var_name(indefinite, Words, Name) :- \+ definite_phrase(Words), \+ arithmetic_phrase(Words), extract_var_name(Words, Name).
+
+%   A phrase with an operator of arithmetic in it is a calculation, never a
+%   variable's description: "the minimum participation + C" had been read as
+%   the variable C (a phrase that ends in an id is that variable), so `M =
+%   the minimum participation + C` gave M = C, silently; likewise `N = the pi
+%   * R`. A hyphen counts only directly before the last word (`the base - C`;
+%   `the x-ray machine C` is a name).
+arithmetic_phrase(Words) :-
+    append(Front, [_], Words), Front \== [],
+    (   member(Op, Front), memberchk(Op, ['+', '*', '/'])
+    ->  true
+    ;   append(_, ['-'], Front), length(Front, NF), NF >= 3
+    ).
 
 definite_phrase([Art | _]) :- le_i18n:class_member(definite_article, Art).
 
@@ -4906,11 +4919,27 @@ skeleton_elem(_, X, X).
 member_eq(X, [Y|_]) :- X == Y, !.
 member_eq(X, [_|Ys]) :- member_eq(X, Ys).
 
+comparison_of_names(L) :-
+    compound(L), L =.. [F, A, B], memberchk(F, [le_lt, le_le, le_gt, le_ge]),
+    ( name_side(A) ; name_side(B) ), !.
+name_side(X) :- atom(X), \+ atom_number(X, _).
+
 parse_literal(Tokens, Templates, VMIn, VMOut, Literal, Instance, AllowVars) :-
     exclude(is_indent_or_comment, Tokens, CleanTokens),
     ( le_kbs:do_log -> maplist(extract_simple_word, CleanTokens, Words), print_message(informational,'Parsing literal: ~w~n' - [Words]); true),
-    (   parse_literal_template(CleanTokens, Templates, VMIn, VMOut, Literal, Instance, AllowVars)
-    ->  true
+    (   parse_literal_template(CleanTokens, Templates, VMIn, VM0, L0, I0, AllowVars)
+    ->  (   %  a comparison of names ("die Antwort auf Unterschrift liegt"
+            %  before "für den Fall ein Wahrheitswert ist", from the built-in
+            %  "{1} liegt vor {2}") where a declared template reads the
+            %  sentence with its verb moved back: the template (German, a
+            %  label "Unterschrift liegt vor" in a verb-final condition)
+            comparison_of_names(L0),
+            verb_moved_tokens(front, CleanTokens, Moved0),
+            parse_literal_template(Moved0, Templates, VMIn, VM1, L1, I1, AllowVars),
+            \+ comparison_of_names(L1)
+        ->  VMOut = VM1, Literal = L1, Instance = I1
+        ;   VMOut = VM0, Literal = L0, Instance = I0
+        )
     ;   %  the verb of the template at another place (German): a template
         %  first, with the places tried from the front
         verb_moved_tokens(front, CleanTokens, Moved),

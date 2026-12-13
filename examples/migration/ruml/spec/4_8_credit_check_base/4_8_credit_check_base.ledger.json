@@ -19,7 +19,7 @@
     },
     {
       "element":"dp_credit_score",
-      "in_program":"the Bonitätsscore of *a case* is *a number*",
+      "in_program":"Bonitätsscore *eines Falls* ist *eine Zahl*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"node(1)",
-      "in_program":"Kreditprüfung holds for *a case*",
+      "in_program":"Kreditprüfung gilt für *einen Fall*",
       "kind":"AND",
       "mapping":"AND of 2 children",
       "note":"label: Kreditprüfung",
@@ -35,7 +35,7 @@
     },
     {
       "element":"node(2)",
-      "in_program":"Einkommen ausreichend holds for *a case*",
+      "in_program":"Einkommen ausreichend gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`)",
       "note":"label: Einkommen ausreichend; RUML: undefined until answered",
@@ -43,7 +43,7 @@
     },
     {
       "element":"node(3)",
-      "in_program":"Bonität ausreichend holds for *a case*",
+      "in_program":"Bonität ausreichend gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"ruml:query dp_credit_score >= 600",
       "note":"label: Bonität ausreichend",

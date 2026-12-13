@@ -11,7 +11,7 @@
     },
     {
       "element":"node(1)",
-      "in_program":"Härtefallleistung holds for *a case*",
+      "in_program":"Härtefallleistung gilt für *einen Fall*",
       "kind":"AND",
       "mapping":"AND of 1 children",
       "note":"label: Härtefallleistung",
@@ -19,7 +19,7 @@
     },
     {
       "element":"node(2)",
-      "in_program":"Härtefall liegt vor holds for *a case*",
+      "in_program":"Härtefall liegt_vor gilt für *einen Fall*",
       "kind":"DELEGATED",
       "mapping":"DELEGATED: $count($children[status = \"true\"]) >= 2",
       "note":"label: Härtefall liegt vor; exact: undefined whenever a child is undefined, as the combiner contract says (§3.6.4)",
@@ -27,7 +27,7 @@
     },
     {
       "element":"node(4)",
-      "in_program":"Pflegegrad mindestens 3 holds for *a case*",
+      "in_program":"Pflegegrad mindestens_3 gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`)",
       "note":"label: Pflegegrad mindestens 3; RUML: undefined until answered",
@@ -35,7 +35,7 @@
     },
     {
       "element":"node(5)",
-      "in_program":"Eigenanteil über 800 eur holds for *a case*",
+      "in_program":"Eigenanteil über 800 eur gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`)",
       "note":"label: Eigenanteil über 800 EUR; RUML: undefined until answered",
@@ -43,7 +43,7 @@
     },
     {
       "element":"node(6)",
-      "in_program":"Alleinlebend holds for *a case*",
+      "in_program":"Alleinlebend gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`)",
       "note":"label: Alleinlebend; RUML: undefined until answered",

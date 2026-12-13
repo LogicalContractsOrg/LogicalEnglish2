@@ -5,364 +5,366 @@
 % status: draft
 % The original is sources/nested-credit-checks.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Identität geprüft of *a case* is *a truth value*; scenario element.
-    the Einkommen of *a case* is *a number*; scenario element.
-    the Schufa Score of *a case* is *a number*; scenario element.
-    Root holds for *a case*.
-    Alternative holds for *a case*.
-    Schnellprüfung holds for *a case*.
-    Hauptprüfung holds for *a case*.
-    Identitätsprüfung holds for *a case*.
-    Bonitätsprüfung holds for *a case*.
-    Einkommensprüfung holds for *a case*.
-    Schufa Prüfung holds for *a case*.
-    Einkommensprüfung would hold for *a case*; unknown.
-    Schufa Prüfung would hold for *a case*; unknown.
+die Vorlagen sind:
+    Identität geprüft *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Einkommen *eines Falls* ist *eine Zahl*; undefiniert.
+    Schufa Score *eines Falls* ist *eine Zahl*; undefiniert.
+    Root gilt für *einen Fall*.
+    Alternative gilt für *einen Fall*.
+    Schnellprüfung gilt für *einen Fall*.
+    Hauptprüfung gilt für *einen Fall*.
+    Identitätsprüfung gilt für *einen Fall*.
+    Bonitätsprüfung gilt für *einen Fall*.
+    Einkommensprüfung gilt für *einen Fall*.
+    Schufa Prüfung gilt für *einen Fall*.
+    Einkommensprüfung würde für *einen Fall* gelten; unbekannt.
+    Schufa Prüfung würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r6_5_nested_credit_checks includes:
+die Wissensbasis r6_5_nested_credit_checks enthält:
 
-the text of the_rulemap is at "sources/nested-credit-checks.ruml".
+der Text von the_rulemap ist unter "sources/nested-credit-checks.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Root holds for a case if
-    Hauptprüfung holds for the case
-    and Alternative holds for the case
-    and Schnellprüfung holds for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Root gilt für einen Fall wenn
+    Hauptprüfung für den Fall gilt
+    und Alternative für den Fall gilt
+    und Schnellprüfung für den Fall gilt.
 
-rule node_10 with provenance the_rulemap at node 10:
-Hauptprüfung holds for a case if
-    Identitätsprüfung holds for the case
-    and Bonitätsprüfung holds for the case.
+Regel node_10 mit Quellenangabe the_rulemap bei node 10:
+Hauptprüfung gilt für einen Fall wenn
+    Identitätsprüfung für den Fall gilt
+    und Bonitätsprüfung für den Fall gilt.
 
-rule node_2 with provenance the_rulemap at node 2:
-Alternative holds for a case if
-    Hauptprüfung holds for the case.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Alternative gilt für einen Fall wenn
+    Hauptprüfung für den Fall gilt.
 
-rule node_3 with provenance the_rulemap at node 3:
-Schnellprüfung holds for a case if
-    Bonitätsprüfung holds for the case.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Schnellprüfung gilt für einen Fall wenn
+    Bonitätsprüfung für den Fall gilt.
 
-rule node_11 with provenance the_rulemap at node 11:
-Identitätsprüfung holds for a case if
-    the Identität geprüft of the case is true.
+Regel node_11 mit Quellenangabe the_rulemap bei node 11:
+Identitätsprüfung gilt für einen Fall wenn
+    Identität geprüft des Falls true ist.
 
-rule node_20 with provenance the_rulemap at node 20:
-Bonitätsprüfung holds for a case if
-    Einkommensprüfung holds for the case
-    and Schufa Prüfung holds for the case.
+Regel node_20 mit Quellenangabe the_rulemap bei node 20:
+Bonitätsprüfung gilt für einen Fall wenn
+    Einkommensprüfung für den Fall gilt
+    und Schufa Prüfung für den Fall gilt.
 
-rule node_21 with provenance the_rulemap at node 21:
-Einkommensprüfung holds for a case if
-    the Einkommen of the case is a number N
-    and N > 30000.
-
-% Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Einkommensprüfung holds for a case if
-    it is not the case that the Einkommen of the case is a number
-    and Einkommensprüfung would hold for the case.
-
-rule node_22 with provenance the_rulemap at node 22:
-Schufa Prüfung holds for a case if
-    the Schufa Score of the case is a number N
-    and N >= 600.
+Regel node_21 mit Quellenangabe the_rulemap bei node 21:
+Einkommensprüfung gilt für einen Fall wenn
+    Einkommen des Falls eine Zahl Z ist
+    und Z > 30000.
 
 % Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Schufa Prüfung holds for a case if
-    it is not the case that the Schufa Score of the case is a number
-    and Schufa Prüfung would hold for the case.
+Einkommensprüfung gilt für einen Fall wenn
+    es ist nicht der Fall dass Einkommen des Falls eine Zahl ist
+    und Einkommensprüfung für den Fall gelten würde.
 
-scenario generated_1 is, as stated in "nested-credit-checks.ruml" at generated_1:
+Regel node_22 mit Quellenangabe the_rulemap bei node 22:
+Schufa Prüfung gilt für einen Fall wenn
+    Schufa Score des Falls eine Zahl Z ist
+    und Z >= 600.
+
+% Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
+Schufa Prüfung gilt für einen Fall wenn
+    es ist nicht der Fall dass Schufa Score des Falls eine Zahl ist
+    und Schufa Prüfung für den Fall gelten würde.
+
+Szenario generated_1 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_1:
     % every data point its first value
-    the Identität geprüft of case 1 is true.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 600.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_11 expects answers ["Identitätsprüfung holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"].
-    node_20 expects answers [].
-    not_node_20 expects answers ["it is not the case that Bonitätsprüfung holds for case 1"].
-    node_21 expects answers [].
-    not_node_21 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers [].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Schnellprüfung holds for case 1"].
+    Identität geprüft von Fall 1 ist true.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 600.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_11 erwartet die Antworten ["Identitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"].
+    node_20 erwartet die Antworten [].
+    not_node_20 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"].
+    node_21 erwartet die Antworten [].
+    not_node_21 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten [].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-scenario generated_2 is, as stated in "nested-credit-checks.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_2:
     % dp_identity_verified has no value
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 600.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_11 expects answers [].
-    not_node_11 expects answers ["it is not the case that Identitätsprüfung holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"].
-    node_20 expects answers [].
-    not_node_20 expects answers ["it is not the case that Bonitätsprüfung holds for case 1"].
-    node_21 expects answers [].
-    not_node_21 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers [].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Schnellprüfung holds for case 1"].
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 600.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_11 erwartet die Antworten [].
+    not_node_11 erwartet die Antworten ["es ist nicht der Fall dass Identitätsprüfung gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"].
+    node_20 erwartet die Antworten [].
+    not_node_20 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"].
+    node_21 erwartet die Antworten [].
+    not_node_21 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten [].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-scenario generated_3 is, as stated in "nested-credit-checks.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_3:
     % dp_identity_verified is false
-    the Identität geprüft of case 1 is false.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 600.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_11 expects answers [].
-    not_node_11 expects answers ["it is not the case that Identitätsprüfung holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"].
-    node_20 expects answers [].
-    not_node_20 expects answers ["it is not the case that Bonitätsprüfung holds for case 1"].
-    node_21 expects answers [].
-    not_node_21 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers [].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Schnellprüfung holds for case 1"].
+    Identität geprüft von Fall 1 ist false.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 600.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_11 erwartet die Antworten [].
+    not_node_11 erwartet die Antworten ["es ist nicht der Fall dass Identitätsprüfung gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"].
+    node_20 erwartet die Antworten [].
+    not_node_20 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"].
+    node_21 erwartet die Antworten [].
+    not_node_21 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten [].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-scenario generated_4 is, as stated in "nested-credit-checks.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_4:
     % dp_income has no value
-    the Identität geprüft of case 1 is true.
-    the Schufa Score of case 1 is 600.
-    node_1 expects answers ["Root holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"] and any unknowns.
-    node_10 expects answers ["Hauptprüfung holds for case 1"] and any unknowns.
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"] and any unknowns.
-    node_11 expects answers ["Identitätsprüfung holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_2 expects answers ["Alternative holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"] and any unknowns.
-    node_20 expects answers ["Bonitätsprüfung holds for case 1"] and any unknowns.
-    not_node_20 expects answers ["it is not the case that Bonitätsprüfung holds for case 1"] and any unknowns.
-    node_21 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_21 expects answers ["it is not the case that Einkommensprüfung holds for case 1"] and any unknowns.
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers [].
-    node_3 expects answers ["Schnellprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers ["it is not the case that Schnellprüfung holds for case 1"] and any unknowns.
+    Identität geprüft von Fall 1 ist true.
+    Schufa Score von Fall 1 ist 600.
+    node_1 erwartet die Antworten ["Root gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"] und beliebige Unbekannte.
+    node_10 erwartet die Antworten ["Hauptprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_11 erwartet die Antworten ["Identitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Alternative gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"] und beliebige Unbekannte.
+    node_20 erwartet die Antworten ["Bonitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_20 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_21 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_21 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_5 is, as stated in "nested-credit-checks.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_5:
     % dp_income is 29999
-    the Identität geprüft of case 1 is true.
-    the Einkommen of case 1 is 29999.
-    the Schufa Score of case 1 is 600.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_11 expects answers ["Identitätsprüfung holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"].
-    node_20 expects answers [].
-    not_node_20 expects answers ["it is not the case that Bonitätsprüfung holds for case 1"].
-    node_21 expects answers [].
-    not_node_21 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers [].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Schnellprüfung holds for case 1"].
+    Identität geprüft von Fall 1 ist true.
+    Einkommen von Fall 1 ist 29999.
+    Schufa Score von Fall 1 ist 600.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_11 erwartet die Antworten ["Identitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"].
+    node_20 erwartet die Antworten [].
+    not_node_20 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"].
+    node_21 erwartet die Antworten [].
+    not_node_21 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten [].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-scenario generated_6 is, as stated in "nested-credit-checks.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_6:
     % dp_income is 30001
-    the Identität geprüft of case 1 is true.
-    the Einkommen of case 1 is 30001.
-    the Schufa Score of case 1 is 600.
-    node_1 expects answers ["Root holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_10 expects answers ["Hauptprüfung holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Identitätsprüfung holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_2 expects answers ["Alternative holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_20 expects answers ["Bonitätsprüfung holds for case 1"] and any unknowns.
-    not_node_20 expects answers [].
-    node_21 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_21 expects answers [].
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers [].
-    node_3 expects answers ["Schnellprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Identität geprüft von Fall 1 ist true.
+    Einkommen von Fall 1 ist 30001.
+    Schufa Score von Fall 1 ist 600.
+    node_1 erwartet die Antworten ["Root gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_10 erwartet die Antworten ["Hauptprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Identitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Alternative gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_20 erwartet die Antworten ["Bonitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_20 erwartet die Antworten [].
+    node_21 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_21 erwartet die Antworten [].
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-scenario generated_7 is, as stated in "nested-credit-checks.ruml" at generated_7:
+Szenario generated_7 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_7:
     % dp_schufa has no value
-    the Identität geprüft of case 1 is true.
-    the Einkommen of case 1 is 30000.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_11 expects answers ["Identitätsprüfung holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"].
-    node_20 expects answers [].
-    not_node_20 expects answers ["it is not the case that Bonitätsprüfung holds for case 1"].
-    node_21 expects answers [].
-    not_node_21 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers ["it is not the case that Schufa Prüfung holds for case 1"] and any unknowns.
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Schnellprüfung holds for case 1"].
+    Identität geprüft von Fall 1 ist true.
+    Einkommen von Fall 1 ist 30000.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_11 erwartet die Antworten ["Identitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"].
+    node_20 erwartet die Antworten [].
+    not_node_20 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"].
+    node_21 erwartet die Antworten [].
+    not_node_21 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten ["es ist nicht der Fall dass Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-scenario generated_8 is, as stated in "nested-credit-checks.ruml" at generated_8:
+Szenario generated_8 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_8:
     % dp_schufa is 599
-    the Identität geprüft of case 1 is true.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 599.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_11 expects answers ["Identitätsprüfung holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"].
-    node_20 expects answers [].
-    not_node_20 expects answers ["it is not the case that Bonitätsprüfung holds for case 1"].
-    node_21 expects answers [].
-    not_node_21 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
-    node_22 expects answers [].
-    not_node_22 expects answers ["it is not the case that Schufa Prüfung holds for case 1"].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Schnellprüfung holds for case 1"].
+    Identität geprüft von Fall 1 ist true.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 599.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_11 erwartet die Antworten ["Identitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"].
+    node_20 erwartet die Antworten [].
+    not_node_20 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"].
+    node_21 erwartet die Antworten [].
+    not_node_21 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
+    node_22 erwartet die Antworten [].
+    not_node_22 erwartet die Antworten ["es ist nicht der Fall dass Schufa Prüfung gilt für Fall 1"].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-scenario generated_9 is, as stated in "nested-credit-checks.ruml" at generated_9:
+Szenario generated_9 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_9:
     % dp_schufa is 601
-    the Identität geprüft of case 1 is true.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 601.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_11 expects answers ["Identitätsprüfung holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"].
-    node_20 expects answers [].
-    not_node_20 expects answers ["it is not the case that Bonitätsprüfung holds for case 1"].
-    node_21 expects answers [].
-    not_node_21 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers [].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Schnellprüfung holds for case 1"].
+    Identität geprüft von Fall 1 ist true.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 601.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_11 erwartet die Antworten ["Identitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"].
+    node_20 erwartet die Antworten [].
+    not_node_20 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"].
+    node_21 erwartet die Antworten [].
+    not_node_21 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten [].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"].
 
-scenario generated_10 is, as stated in "nested-credit-checks.ruml" at generated_10:
+Szenario generated_10 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_10:
     % every data point its last value
-    the Identität geprüft of case 1 is false.
-    the Einkommen of case 1 is 30001.
-    the Schufa Score of case 1 is 601.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_11 expects answers [].
-    not_node_11 expects answers ["it is not the case that Identitätsprüfung holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"].
-    node_20 expects answers ["Bonitätsprüfung holds for case 1"] and any unknowns.
-    not_node_20 expects answers [].
-    node_21 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_21 expects answers [].
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers [].
-    node_3 expects answers ["Schnellprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Identität geprüft von Fall 1 ist false.
+    Einkommen von Fall 1 ist 30001.
+    Schufa Score von Fall 1 ist 601.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_11 erwartet die Antworten [].
+    not_node_11 erwartet die Antworten ["es ist nicht der Fall dass Identitätsprüfung gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"].
+    node_20 erwartet die Antworten ["Bonitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_20 erwartet die Antworten [].
+    node_21 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_21 erwartet die Antworten [].
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-scenario generated_11 is, as stated in "nested-credit-checks.ruml" at generated_11:
+Szenario generated_11 ist, wie angegeben in "nested-credit-checks.ruml" bei generated_11:
     % no data
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Root holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_11 expects answers [].
-    not_node_11 expects answers ["it is not the case that Identitätsprüfung holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Alternative holds for case 1"].
-    node_20 expects answers ["Bonitätsprüfung holds for case 1"] and any unknowns.
-    not_node_20 expects answers ["it is not the case that Bonitätsprüfung holds for case 1"] and any unknowns.
-    node_21 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_21 expects answers ["it is not the case that Einkommensprüfung holds for case 1"] and any unknowns.
-    node_22 expects answers ["Schufa Prüfung holds for case 1"] and any unknowns.
-    not_node_22 expects answers ["it is not the case that Schufa Prüfung holds for case 1"] and any unknowns.
-    node_3 expects answers ["Schnellprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers ["it is not the case that Schnellprüfung holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Root gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_11 erwartet die Antworten [].
+    not_node_11 erwartet die Antworten ["es ist nicht der Fall dass Identitätsprüfung gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Alternative gilt für Fall 1"].
+    node_20 erwartet die Antworten ["Bonitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_20 erwartet die Antworten ["es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_21 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_21 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_22 erwartet die Antworten ["Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_22 erwartet die Antworten ["es ist nicht der Fall dass Schufa Prüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Schnellprüfung gilt für Fall 1"] und beliebige Unbekannte.
 
-query node_1 is:
-    Root holds for case 1.
+Abfrage node_1 ist:
+    Root gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Root holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Root gilt für Fall 1.
 
-query node_10 is:
-    Hauptprüfung holds for case 1.
+Abfrage node_10 ist:
+    Hauptprüfung gilt für Fall 1.
 
-query not_node_10 is:
-    it is not the case that Hauptprüfung holds for case 1.
+Abfrage not_node_10 ist:
+    es ist nicht der Fall dass Hauptprüfung gilt für Fall 1.
 
-query node_11 is:
-    Identitätsprüfung holds for case 1.
+Abfrage node_11 ist:
+    Identitätsprüfung gilt für Fall 1.
 
-query not_node_11 is:
-    it is not the case that Identitätsprüfung holds for case 1.
+Abfrage not_node_11 ist:
+    es ist nicht der Fall dass Identitätsprüfung gilt für Fall 1.
 
-query node_2 is:
-    Alternative holds for case 1.
+Abfrage node_2 ist:
+    Alternative gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Alternative holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Alternative gilt für Fall 1.
 
-query node_20 is:
-    Bonitätsprüfung holds for case 1.
+Abfrage node_20 ist:
+    Bonitätsprüfung gilt für Fall 1.
 
-query not_node_20 is:
-    it is not the case that Bonitätsprüfung holds for case 1.
+Abfrage not_node_20 ist:
+    es ist nicht der Fall dass Bonitätsprüfung gilt für Fall 1.
 
-query node_21 is:
-    Einkommensprüfung holds for case 1.
+Abfrage node_21 ist:
+    Einkommensprüfung gilt für Fall 1.
 
-query not_node_21 is:
-    it is not the case that Einkommensprüfung holds for case 1.
+Abfrage not_node_21 ist:
+    es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1.
 
-query node_22 is:
-    Schufa Prüfung holds for case 1.
+Abfrage node_22 ist:
+    Schufa Prüfung gilt für Fall 1.
 
-query not_node_22 is:
-    it is not the case that Schufa Prüfung holds for case 1.
+Abfrage not_node_22 ist:
+    es ist nicht der Fall dass Schufa Prüfung gilt für Fall 1.
 
-query node_3 is:
-    Schnellprüfung holds for case 1.
+Abfrage node_3 ist:
+    Schnellprüfung gilt für Fall 1.
 
-query not_node_3 is:
-    it is not the case that Schnellprüfung holds for case 1.
+Abfrage not_node_3 ist:
+    es ist nicht der Fall dass Schnellprüfung gilt für Fall 1.
 

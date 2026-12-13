@@ -20,9 +20,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| node(1) | AND | encoded | AND of 2 children | Kreditvergabe holds for *a case* | label: Kreditvergabe |
-| node(8) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Bonitätsprüfung holds for *a case* | label: Bonitätsprüfung; RUML: undefined until answered |
-| node(2) | AND | encoded | AND of 1 children | Alternative Prüfungen holds for *a case* | label: Alternative Prüfungen |
+| node(1) | AND | encoded | AND of 2 children | Kreditvergabe gilt für *einen Fall* | label: Kreditvergabe |
+| node(8) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Bonitätsprüfung gilt für *einen Fall* | label: Bonitätsprüfung; RUML: undefined until answered |
+| node(2) | AND | encoded | AND of 1 children | Alternative Prüfungen gilt für *einen Fall* | label: Alternative Prüfungen |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

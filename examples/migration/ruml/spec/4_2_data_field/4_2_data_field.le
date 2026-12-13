@@ -6,62 +6,64 @@
 % validFrom: 2024-01-01T00:00:00Z
 % The original is sources/data-field.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    Anspruch auf Schadensersatz holds for *a case*.
-    the answer to Anspruch auf Schadensersatz for *a case* is *a truth value*; scenario element.
-    Anspruch auf Schadensersatz would hold for *a case*; unknown.
+die Vorlagen sind:
+    Anspruch auf Schadensersatz gilt für *einen Fall*.
+    die Antwort auf Anspruch auf Schadensersatz für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Anspruch auf Schadensersatz würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r4_2_data_field includes:
+die Wissensbasis r4_2_data_field enthält:
 
-the text of the_rulemap is at "sources/data-field.ruml".
+der Text von the_rulemap ist unter "sources/data-field.ruml".
 
-guidance is published at "https://example.com/leitfaden".
+guidance ist veröffentlicht unter "https://example.com/leitfaden".
 
-rule node_1 with provenance the_rulemap at node 1:
-Anspruch auf Schadensersatz holds for a case if
-    the answer to Anspruch auf Schadensersatz for the case is true.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Anspruch auf Schadensersatz gilt für einen Fall wenn
+    die Antwort auf Anspruch auf Schadensersatz für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Anspruch auf Schadensersatz holds for a case if
-    it is not the case that the answer to Anspruch auf Schadensersatz for the case is a truth value
-    and Anspruch auf Schadensersatz would hold for the case.
+Anspruch auf Schadensersatz gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Anspruch auf Schadensersatz für den Fall ein Wahrheitswert ist
+    und Anspruch auf Schadensersatz für den Fall gelten würde.
 
-scenario generated_1 is, as stated in "data-field.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "data-field.ruml" bei generated_1:
     % no data
-    node_1 expects answers ["Anspruch auf Schadensersatz holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Anspruch auf Schadensersatz holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Anspruch auf Schadensersatz gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Anspruch auf Schadensersatz gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_2 is, as stated in "data-field.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "data-field.ruml" bei generated_2:
     % every leaf answered yes
-    the answer to Anspruch auf Schadensersatz for case 1 is true.
-    node_1 expects answers ["Anspruch auf Schadensersatz holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
+    die Antwort auf Anspruch auf Schadensersatz für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Anspruch auf Schadensersatz gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "data-field.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "data-field.ruml" bei generated_3:
     % the leaf 1 answered no, the others yes
-    the answer to Anspruch auf Schadensersatz for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Anspruch auf Schadensersatz holds for case 1"].
+    die Antwort auf Anspruch auf Schadensersatz für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Anspruch auf Schadensersatz gilt für Fall 1"].
 
-scenario generated_4 is, as stated in "data-field.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "data-field.ruml" bei generated_4:
     % every leaf answered no
-    the answer to Anspruch auf Schadensersatz for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Anspruch auf Schadensersatz holds for case 1"].
+    die Antwort auf Anspruch auf Schadensersatz für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Anspruch auf Schadensersatz gilt für Fall 1"].
 
-query node_1 is:
-    Anspruch auf Schadensersatz holds for case 1.
+Abfrage node_1 ist:
+    Anspruch auf Schadensersatz gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Anspruch auf Schadensersatz holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Anspruch auf Schadensersatz gilt für Fall 1.
 

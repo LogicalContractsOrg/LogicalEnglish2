@@ -23,17 +23,20 @@
 */
 
 :- module(ruml_names, [label_words/2, label_text/2, unique_label/3, names_reset/0,
-                       datapoint_words/3, case_constant/1]).
+                       datapoint_words/3, case_constant/1, set_label_language/1, label_language/1]).
 
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 
 :- dynamic taken/2.          % Text, Key
+:- dynamic label_language/1. % de: the labels are German (the twin is in Logisches Deutsch)
+
+set_label_language(L) :- retractall(label_language(_)), assertz(label_language(L)).
 
 names_reset :- retractall(taken(_, _)).
 
 %!  case_constant(-C) is det.   The case that a test or an evaluation is about.
-case_constant('case 1').
+case_constant(C) :- ( label_language(de) -> C = 'Fall 1' ; C = 'case 1' ).
 
 %!  unique_label(+Key, +Label, -Text) is det.
 unique_label(Key, Label, Text) :-
@@ -66,7 +69,18 @@ label_words_list(Raw, Words) :-
     maplist(small_caps, Raw1, Ws0),
     join_letters(Ws0, Ws1),                                    % `Antrag A`: `Antrag_a`, not the article
     reserved_safe(Ws1, Ws2),
-    ( Ws2 == [] -> Words = [value] ; Words = Ws2 ).
+    keyword_first_small(Ws2, Ws3),
+    ( Ws3 == [] -> Words = [value] ; Words = Ws3 ).
+
+%   A German twin: a label's first word that, in small letters, begins a
+%   keyword ("Mindestens zwei Merkmale erfüllt") is written in small
+%   letters, as the reader reads it at the start of a line (tokenizer,
+%   sentence_capitals) and would not read it inside one.
+keyword_first_small([W|Ws], [Wl|Ws]) :-
+    label_language(de),
+    downcase_atom(W, Wl), Wl \== W,
+    catch(le_i18n:keyword_first_word(de, Wl), _, fail), !.
+keyword_first_small(Ws, Ws).
 
 %   Signs that are words.
 signs(Out) --> ">=", !, signs(R), { append(` at least `, R, Out) }.
@@ -115,7 +129,17 @@ reserved_safe_([W|Ws], Acc, Out) :-
     ).
 
 reserved_word(W0) :- downcase_atom(W0, W), memberchk(W, [if, unless, expects, otherwise, then, when, which, who, what, is, are,
-                                  either, holds, would, decided]).
+                                  either, holds, would, decided]), !.
+%   In a German twin (Logisches Deutsch): its keywords and its verbs.
+reserved_word(W0) :- label_language(de), downcase_atom(W0, W),
+    memberchk(W, [wenn, falls, sofern, soweit, dann, sonst, andernfalls, erwartet, ist, sind, gilt, 'würde',
+                  welche, welcher, welches, wer, was, dass, 'außer', entschieden, 'zählt',
+                  %  words of comparisons ("Haftung nach § 823 BGB": after),
+                  %  the negation, and the contractions the reader opens
+                  %  ("im" is "in dem")
+                  nach, vor, mindestens, 'höchstens', 'übersteigt', unterschreitet, 'beträgt',
+                  gleich, ungleich, nicht, kein, keine,
+                  am, im, zum, zur, vom, beim, ins, ans]).
 
 %   A word of one letter joins the word before it: LE reads a lone `a` as
 %   an article, and a lone capital as a variable.

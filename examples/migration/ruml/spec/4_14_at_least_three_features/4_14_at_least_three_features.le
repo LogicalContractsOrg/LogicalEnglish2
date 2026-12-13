@@ -5,355 +5,357 @@
 % status: draft
 % The original is sources/at-least-three-features.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    Anspruch besteht holds for *a case*.
-    Mindestens drei Merkmale erfüllt holds for *a case*.
-    Merkmal 1 holds for *a case*.
-    Merkmal 2 holds for *a case*.
-    Merkmal 3 holds for *a case*.
-    Merkmal 4 holds for *a case*.
-    Merkmal 5 holds for *a case*.
-    child *a number* of Mindestens drei Merkmale erfüllt counts for *a case*.
-    Mindestens drei Merkmale erfüllt is decided for *a case*.
-    Mindestens drei Merkmale erfüllt would hold for *a case*; unknown.
-    Merkmal 1 is decided for *a case*.
-    Merkmal 2 is decided for *a case*.
-    Merkmal 3 is decided for *a case*.
-    Merkmal 4 is decided for *a case*.
-    Merkmal 5 is decided for *a case*.
-    the answer to Merkmal 1 for *a case* is *a truth value*; scenario element.
-    Merkmal 1 would hold for *a case*; unknown.
-    the answer to Merkmal 2 for *a case* is *a truth value*; scenario element.
-    Merkmal 2 would hold for *a case*; unknown.
-    the answer to Merkmal 3 for *a case* is *a truth value*; scenario element.
-    Merkmal 3 would hold for *a case*; unknown.
-    the answer to Merkmal 4 for *a case* is *a truth value*; scenario element.
-    Merkmal 4 would hold for *a case*; unknown.
-    the answer to Merkmal 5 for *a case* is *a truth value*; scenario element.
-    Merkmal 5 would hold for *a case*; unknown.
+die Vorlagen sind:
+    Anspruch besteht gilt für *einen Fall*.
+    Mindestens_drei Merkmale erfüllt gilt für *einen Fall*.
+    Merkmal 1 gilt für *einen Fall*.
+    Merkmal 2 gilt für *einen Fall*.
+    Merkmal 3 gilt für *einen Fall*.
+    Merkmal 4 gilt für *einen Fall*.
+    Merkmal 5 gilt für *einen Fall*.
+    das Kind Nummer *eine Zahl* von Mindestens_drei Merkmale erfüllt zählt für *einen Fall*.
+    Mindestens_drei Merkmale erfüllt ist für *einen Fall* entschieden.
+    Mindestens_drei Merkmale erfüllt würde für *einen Fall* gelten; unbekannt.
+    Merkmal 1 ist für *einen Fall* entschieden.
+    Merkmal 2 ist für *einen Fall* entschieden.
+    Merkmal 3 ist für *einen Fall* entschieden.
+    Merkmal 4 ist für *einen Fall* entschieden.
+    Merkmal 5 ist für *einen Fall* entschieden.
+    die Antwort auf Merkmal 1 für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Merkmal 1 würde für *einen Fall* gelten; unbekannt.
+    die Antwort auf Merkmal 2 für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Merkmal 2 würde für *einen Fall* gelten; unbekannt.
+    die Antwort auf Merkmal 3 für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Merkmal 3 würde für *einen Fall* gelten; unbekannt.
+    die Antwort auf Merkmal 4 für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Merkmal 4 würde für *einen Fall* gelten; unbekannt.
+    die Antwort auf Merkmal 5 für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Merkmal 5 würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r4_14_at_least_three_features includes:
+die Wissensbasis r4_14_at_least_three_features enthält:
 
-the text of the_rulemap is at "sources/at-least-three-features.ruml".
+der Text von the_rulemap ist unter "sources/at-least-three-features.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Anspruch besteht holds for a case if
-    Mindestens drei Merkmale erfüllt holds for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Anspruch besteht gilt für einen Fall wenn
+    Mindestens_drei Merkmale erfüllt für den Fall gilt.
 
-child 1 of Mindestens drei Merkmale erfüllt counts for a case if
-    Merkmal 1 holds for the case.
+das Kind Nummer 1 von Mindestens_drei Merkmale erfüllt zählt für einen Fall wenn
+    Merkmal 1 für den Fall gilt.
 
-child 2 of Mindestens drei Merkmale erfüllt counts for a case if
-    Merkmal 2 holds for the case.
+das Kind Nummer 2 von Mindestens_drei Merkmale erfüllt zählt für einen Fall wenn
+    Merkmal 2 für den Fall gilt.
 
-child 3 of Mindestens drei Merkmale erfüllt counts for a case if
-    Merkmal 3 holds for the case.
+das Kind Nummer 3 von Mindestens_drei Merkmale erfüllt zählt für einen Fall wenn
+    Merkmal 3 für den Fall gilt.
 
-child 4 of Mindestens drei Merkmale erfüllt counts for a case if
-    Merkmal 4 holds for the case.
+das Kind Nummer 4 von Mindestens_drei Merkmale erfüllt zählt für einen Fall wenn
+    Merkmal 4 für den Fall gilt.
 
-child 5 of Mindestens drei Merkmale erfüllt counts for a case if
-    Merkmal 5 holds for the case.
+das Kind Nummer 5 von Mindestens_drei Merkmale erfüllt zählt für einen Fall wenn
+    Merkmal 5 für den Fall gilt.
 
 % Mindestens drei der fünf Merkmale müssen erfüllt sein
-rule node_2 with provenance the_rulemap at node 2:
-Mindestens drei Merkmale erfüllt holds for a case if
-    Mindestens drei Merkmale erfüllt is decided for the case
-    and a number M is the count of each N such that
-        child a number N of Mindestens drei Merkmale erfüllt counts for the case
-    and M >= 3.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Mindestens_drei Merkmale erfüllt gilt für einen Fall wenn
+    Mindestens_drei Merkmale erfüllt für den Fall entschieden ist
+    und eine Zahl N ist die Anzahl von jedem Z für die gilt dass
+        das Kind Nummer eine Zahl Z von Mindestens_drei Merkmale erfüllt für den Fall zählt
+    und N >= 3.
 
-Mindestens drei Merkmale erfüllt holds for a case if
-    it is not the case that Mindestens drei Merkmale erfüllt is decided for the case
-    and Mindestens drei Merkmale erfüllt would hold for the case.
+Mindestens_drei Merkmale erfüllt gilt für einen Fall wenn
+    es ist nicht der Fall dass Mindestens_drei Merkmale erfüllt für den Fall entschieden ist
+    und Mindestens_drei Merkmale erfüllt für den Fall gelten würde.
 
-Mindestens drei Merkmale erfüllt is decided for a case if
-    Merkmal 1 is decided for the case
-    and Merkmal 2 is decided for the case
-    and Merkmal 3 is decided for the case
-    and Merkmal 4 is decided for the case
-    and Merkmal 5 is decided for the case.
+Mindestens_drei Merkmale erfüllt ist für einen Fall entschieden wenn
+    Merkmal 1 für den Fall entschieden ist
+    und Merkmal 2 für den Fall entschieden ist
+    und Merkmal 3 für den Fall entschieden ist
+    und Merkmal 4 für den Fall entschieden ist
+    und Merkmal 5 für den Fall entschieden ist.
 
-rule node_3 with provenance the_rulemap at node 3:
-Merkmal 1 holds for a case if
-    the answer to Merkmal 1 for the case is true.
-
-% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Merkmal 1 holds for a case if
-    it is not the case that the answer to Merkmal 1 for the case is a truth value
-    and Merkmal 1 would hold for the case.
-
-Merkmal 1 is decided for a case if
-    the answer to Merkmal 1 for the case is a truth value.
-
-rule node_4 with provenance the_rulemap at node 4:
-Merkmal 2 holds for a case if
-    the answer to Merkmal 2 for the case is true.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Merkmal 1 gilt für einen Fall wenn
+    die Antwort auf Merkmal 1 für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Merkmal 2 holds for a case if
-    it is not the case that the answer to Merkmal 2 for the case is a truth value
-    and Merkmal 2 would hold for the case.
+Merkmal 1 gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Merkmal 1 für den Fall ein Wahrheitswert ist
+    und Merkmal 1 für den Fall gelten würde.
 
-Merkmal 2 is decided for a case if
-    the answer to Merkmal 2 for the case is a truth value.
+Merkmal 1 ist für einen Fall entschieden wenn
+    die Antwort auf Merkmal 1 für den Fall ein Wahrheitswert ist.
 
-rule node_5 with provenance the_rulemap at node 5:
-Merkmal 3 holds for a case if
-    the answer to Merkmal 3 for the case is true.
-
-% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Merkmal 3 holds for a case if
-    it is not the case that the answer to Merkmal 3 for the case is a truth value
-    and Merkmal 3 would hold for the case.
-
-Merkmal 3 is decided for a case if
-    the answer to Merkmal 3 for the case is a truth value.
-
-rule node_6 with provenance the_rulemap at node 6:
-Merkmal 4 holds for a case if
-    the answer to Merkmal 4 for the case is true.
+Regel node_4 mit Quellenangabe the_rulemap bei node 4:
+Merkmal 2 gilt für einen Fall wenn
+    die Antwort auf Merkmal 2 für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Merkmal 4 holds for a case if
-    it is not the case that the answer to Merkmal 4 for the case is a truth value
-    and Merkmal 4 would hold for the case.
+Merkmal 2 gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Merkmal 2 für den Fall ein Wahrheitswert ist
+    und Merkmal 2 für den Fall gelten würde.
 
-Merkmal 4 is decided for a case if
-    the answer to Merkmal 4 for the case is a truth value.
+Merkmal 2 ist für einen Fall entschieden wenn
+    die Antwort auf Merkmal 2 für den Fall ein Wahrheitswert ist.
 
-rule node_7 with provenance the_rulemap at node 7:
-Merkmal 5 holds for a case if
-    the answer to Merkmal 5 for the case is true.
+Regel node_5 mit Quellenangabe the_rulemap bei node 5:
+Merkmal 3 gilt für einen Fall wenn
+    die Antwort auf Merkmal 3 für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Merkmal 5 holds for a case if
-    it is not the case that the answer to Merkmal 5 for the case is a truth value
-    and Merkmal 5 would hold for the case.
+Merkmal 3 gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Merkmal 3 für den Fall ein Wahrheitswert ist
+    und Merkmal 3 für den Fall gelten würde.
 
-Merkmal 5 is decided for a case if
-    the answer to Merkmal 5 for the case is a truth value.
+Merkmal 3 ist für einen Fall entschieden wenn
+    die Antwort auf Merkmal 3 für den Fall ein Wahrheitswert ist.
 
-scenario generated_1 is, as stated in "at-least-three-features.ruml" at generated_1:
+Regel node_6 mit Quellenangabe the_rulemap bei node 6:
+Merkmal 4 gilt für einen Fall wenn
+    die Antwort auf Merkmal 4 für den Fall true ist.
+
+% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
+Merkmal 4 gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Merkmal 4 für den Fall ein Wahrheitswert ist
+    und Merkmal 4 für den Fall gelten würde.
+
+Merkmal 4 ist für einen Fall entschieden wenn
+    die Antwort auf Merkmal 4 für den Fall ein Wahrheitswert ist.
+
+Regel node_7 mit Quellenangabe the_rulemap bei node 7:
+Merkmal 5 gilt für einen Fall wenn
+    die Antwort auf Merkmal 5 für den Fall true ist.
+
+% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
+Merkmal 5 gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Merkmal 5 für den Fall ein Wahrheitswert ist
+    und Merkmal 5 für den Fall gelten würde.
+
+Merkmal 5 ist für einen Fall entschieden wenn
+    die Antwort auf Merkmal 5 für den Fall ein Wahrheitswert ist.
+
+Szenario generated_1 ist, wie angegeben in "at-least-three-features.ruml" bei generated_1:
     % no data
-    node_1 expects answers ["Anspruch besteht holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Anspruch besteht holds for case 1"] and any unknowns.
-    node_2 expects answers ["Mindestens drei Merkmale erfüllt holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Mindestens drei Merkmale erfüllt holds for case 1"] and any unknowns.
-    node_3 expects answers ["Merkmal 1 holds for case 1"] and any unknowns.
-    not_node_3 expects answers ["it is not the case that Merkmal 1 holds for case 1"] and any unknowns.
-    node_4 expects answers ["Merkmal 2 holds for case 1"] and any unknowns.
-    not_node_4 expects answers ["it is not the case that Merkmal 2 holds for case 1"] and any unknowns.
-    node_5 expects answers ["Merkmal 3 holds for case 1"] and any unknowns.
-    not_node_5 expects answers ["it is not the case that Merkmal 3 holds for case 1"] and any unknowns.
-    node_6 expects answers ["Merkmal 4 holds for case 1"] and any unknowns.
-    not_node_6 expects answers ["it is not the case that Merkmal 4 holds for case 1"] and any unknowns.
-    node_7 expects answers ["Merkmal 5 holds for case 1"] and any unknowns.
-    not_node_7 expects answers ["it is not the case that Merkmal 5 holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Anspruch besteht gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Anspruch besteht gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Mindestens_drei Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Mindestens_drei Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Merkmal 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 1 gilt für Fall 1"] und beliebige Unbekannte.
+    node_4 erwartet die Antworten ["Merkmal 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 2 gilt für Fall 1"] und beliebige Unbekannte.
+    node_5 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
+    node_6 erwartet die Antworten ["Merkmal 4 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 4 gilt für Fall 1"] und beliebige Unbekannte.
+    node_7 erwartet die Antworten ["Merkmal 5 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 5 gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_2 is, as stated in "at-least-three-features.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "at-least-three-features.ruml" bei generated_2:
     % every leaf answered yes
-    the answer to Merkmal 1 for case 1 is true.
-    the answer to Merkmal 2 for case 1 is true.
-    the answer to Merkmal 3 for case 1 is true.
-    the answer to Merkmal 4 for case 1 is true.
-    the answer to Merkmal 5 for case 1 is true.
-    node_1 expects answers ["Anspruch besteht holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Mindestens drei Merkmale erfüllt holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Merkmal 1 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Merkmal 2 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Merkmal 3 holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Merkmal 4 holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
-    node_7 expects answers ["Merkmal 5 holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    die Antwort auf Merkmal 1 für Fall 1 ist true.
+    die Antwort auf Merkmal 2 für Fall 1 ist true.
+    die Antwort auf Merkmal 3 für Fall 1 ist true.
+    die Antwort auf Merkmal 4 für Fall 1 ist true.
+    die Antwort auf Merkmal 5 für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Anspruch besteht gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Mindestens_drei Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Merkmal 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Merkmal 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Merkmal 4 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Merkmal 5 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "at-least-three-features.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "at-least-three-features.ruml" bei generated_3:
     % the leaf 3 answered no, the others yes
-    the answer to Merkmal 1 for case 1 is false.
-    the answer to Merkmal 2 for case 1 is true.
-    the answer to Merkmal 3 for case 1 is true.
-    the answer to Merkmal 4 for case 1 is true.
-    the answer to Merkmal 5 for case 1 is true.
-    node_1 expects answers ["Anspruch besteht holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Mindestens drei Merkmale erfüllt holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Merkmal 1 holds for case 1"].
-    node_4 expects answers ["Merkmal 2 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Merkmal 3 holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Merkmal 4 holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
-    node_7 expects answers ["Merkmal 5 holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    die Antwort auf Merkmal 1 für Fall 1 ist false.
+    die Antwort auf Merkmal 2 für Fall 1 ist true.
+    die Antwort auf Merkmal 3 für Fall 1 ist true.
+    die Antwort auf Merkmal 4 für Fall 1 ist true.
+    die Antwort auf Merkmal 5 für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Anspruch besteht gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Mindestens_drei Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 1 gilt für Fall 1"].
+    node_4 erwartet die Antworten ["Merkmal 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Merkmal 4 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Merkmal 5 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_4 is, as stated in "at-least-three-features.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "at-least-three-features.ruml" bei generated_4:
     % the leaf 4 answered no, the others yes
-    the answer to Merkmal 1 for case 1 is true.
-    the answer to Merkmal 2 for case 1 is false.
-    the answer to Merkmal 3 for case 1 is true.
-    the answer to Merkmal 4 for case 1 is true.
-    the answer to Merkmal 5 for case 1 is true.
-    node_1 expects answers ["Anspruch besteht holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Mindestens drei Merkmale erfüllt holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Merkmal 1 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Merkmal 2 holds for case 1"].
-    node_5 expects answers ["Merkmal 3 holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Merkmal 4 holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
-    node_7 expects answers ["Merkmal 5 holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    die Antwort auf Merkmal 1 für Fall 1 ist true.
+    die Antwort auf Merkmal 2 für Fall 1 ist false.
+    die Antwort auf Merkmal 3 für Fall 1 ist true.
+    die Antwort auf Merkmal 4 für Fall 1 ist true.
+    die Antwort auf Merkmal 5 für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Anspruch besteht gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Mindestens_drei Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Merkmal 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 2 gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Merkmal 4 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Merkmal 5 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_5 is, as stated in "at-least-three-features.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "at-least-three-features.ruml" bei generated_5:
     % the leaf 5 answered no, the others yes
-    the answer to Merkmal 1 for case 1 is true.
-    the answer to Merkmal 2 for case 1 is true.
-    the answer to Merkmal 3 for case 1 is false.
-    the answer to Merkmal 4 for case 1 is true.
-    the answer to Merkmal 5 for case 1 is true.
-    node_1 expects answers ["Anspruch besteht holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Mindestens drei Merkmale erfüllt holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Merkmal 1 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Merkmal 2 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Merkmal 3 holds for case 1"].
-    node_6 expects answers ["Merkmal 4 holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
-    node_7 expects answers ["Merkmal 5 holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    die Antwort auf Merkmal 1 für Fall 1 ist true.
+    die Antwort auf Merkmal 2 für Fall 1 ist true.
+    die Antwort auf Merkmal 3 für Fall 1 ist false.
+    die Antwort auf Merkmal 4 für Fall 1 ist true.
+    die Antwort auf Merkmal 5 für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Anspruch besteht gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Mindestens_drei Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Merkmal 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Merkmal 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 3 gilt für Fall 1"].
+    node_6 erwartet die Antworten ["Merkmal 4 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Merkmal 5 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_6 is, as stated in "at-least-three-features.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "at-least-three-features.ruml" bei generated_6:
     % the leaf 6 answered no, the others yes
-    the answer to Merkmal 1 for case 1 is true.
-    the answer to Merkmal 2 for case 1 is true.
-    the answer to Merkmal 3 for case 1 is true.
-    the answer to Merkmal 4 for case 1 is false.
-    the answer to Merkmal 5 for case 1 is true.
-    node_1 expects answers ["Anspruch besteht holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Mindestens drei Merkmale erfüllt holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Merkmal 1 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Merkmal 2 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Merkmal 3 holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Merkmal 4 holds for case 1"].
-    node_7 expects answers ["Merkmal 5 holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    die Antwort auf Merkmal 1 für Fall 1 ist true.
+    die Antwort auf Merkmal 2 für Fall 1 ist true.
+    die Antwort auf Merkmal 3 für Fall 1 ist true.
+    die Antwort auf Merkmal 4 für Fall 1 ist false.
+    die Antwort auf Merkmal 5 für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Anspruch besteht gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Mindestens_drei Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Merkmal 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Merkmal 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 4 gilt für Fall 1"].
+    node_7 erwartet die Antworten ["Merkmal 5 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_7 is, as stated in "at-least-three-features.ruml" at generated_7:
+Szenario generated_7 ist, wie angegeben in "at-least-three-features.ruml" bei generated_7:
     % the leaf 7 answered no, the others yes
-    the answer to Merkmal 1 for case 1 is true.
-    the answer to Merkmal 2 for case 1 is true.
-    the answer to Merkmal 3 for case 1 is true.
-    the answer to Merkmal 4 for case 1 is true.
-    the answer to Merkmal 5 for case 1 is false.
-    node_1 expects answers ["Anspruch besteht holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Mindestens drei Merkmale erfüllt holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Merkmal 1 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Merkmal 2 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Merkmal 3 holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Merkmal 4 holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
-    node_7 expects answers [].
-    not_node_7 expects answers ["it is not the case that Merkmal 5 holds for case 1"].
+    die Antwort auf Merkmal 1 für Fall 1 ist true.
+    die Antwort auf Merkmal 2 für Fall 1 ist true.
+    die Antwort auf Merkmal 3 für Fall 1 ist true.
+    die Antwort auf Merkmal 4 für Fall 1 ist true.
+    die Antwort auf Merkmal 5 für Fall 1 ist false.
+    node_1 erwartet die Antworten ["Anspruch besteht gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Mindestens_drei Merkmale erfüllt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Merkmal 1 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Merkmal 2 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Merkmal 3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Merkmal 4 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
+    node_7 erwartet die Antworten [].
+    not_node_7 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 5 gilt für Fall 1"].
 
-scenario generated_8 is, as stated in "at-least-three-features.ruml" at generated_8:
+Szenario generated_8 ist, wie angegeben in "at-least-three-features.ruml" bei generated_8:
     % every leaf answered no
-    the answer to Merkmal 1 for case 1 is false.
-    the answer to Merkmal 2 for case 1 is false.
-    the answer to Merkmal 3 for case 1 is false.
-    the answer to Merkmal 4 for case 1 is false.
-    the answer to Merkmal 5 for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Anspruch besteht holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Mindestens drei Merkmale erfüllt holds for case 1"].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Merkmal 1 holds for case 1"].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Merkmal 2 holds for case 1"].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Merkmal 3 holds for case 1"].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Merkmal 4 holds for case 1"].
-    node_7 expects answers [].
-    not_node_7 expects answers ["it is not the case that Merkmal 5 holds for case 1"].
+    die Antwort auf Merkmal 1 für Fall 1 ist false.
+    die Antwort auf Merkmal 2 für Fall 1 ist false.
+    die Antwort auf Merkmal 3 für Fall 1 ist false.
+    die Antwort auf Merkmal 4 für Fall 1 ist false.
+    die Antwort auf Merkmal 5 für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Anspruch besteht gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Mindestens_drei Merkmale erfüllt gilt für Fall 1"].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 1 gilt für Fall 1"].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 2 gilt für Fall 1"].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 3 gilt für Fall 1"].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 4 gilt für Fall 1"].
+    node_7 erwartet die Antworten [].
+    not_node_7 erwartet die Antworten ["es ist nicht der Fall dass Merkmal 5 gilt für Fall 1"].
 
-query node_1 is:
-    Anspruch besteht holds for case 1.
+Abfrage node_1 ist:
+    Anspruch besteht gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Anspruch besteht holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Anspruch besteht gilt für Fall 1.
 
-query node_2 is:
-    Mindestens drei Merkmale erfüllt holds for case 1.
+Abfrage node_2 ist:
+    Mindestens_drei Merkmale erfüllt gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Mindestens drei Merkmale erfüllt holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Mindestens_drei Merkmale erfüllt gilt für Fall 1.
 
-query node_3 is:
-    Merkmal 1 holds for case 1.
+Abfrage node_3 ist:
+    Merkmal 1 gilt für Fall 1.
 
-query not_node_3 is:
-    it is not the case that Merkmal 1 holds for case 1.
+Abfrage not_node_3 ist:
+    es ist nicht der Fall dass Merkmal 1 gilt für Fall 1.
 
-query node_4 is:
-    Merkmal 2 holds for case 1.
+Abfrage node_4 ist:
+    Merkmal 2 gilt für Fall 1.
 
-query not_node_4 is:
-    it is not the case that Merkmal 2 holds for case 1.
+Abfrage not_node_4 ist:
+    es ist nicht der Fall dass Merkmal 2 gilt für Fall 1.
 
-query node_5 is:
-    Merkmal 3 holds for case 1.
+Abfrage node_5 ist:
+    Merkmal 3 gilt für Fall 1.
 
-query not_node_5 is:
-    it is not the case that Merkmal 3 holds for case 1.
+Abfrage not_node_5 ist:
+    es ist nicht der Fall dass Merkmal 3 gilt für Fall 1.
 
-query node_6 is:
-    Merkmal 4 holds for case 1.
+Abfrage node_6 ist:
+    Merkmal 4 gilt für Fall 1.
 
-query not_node_6 is:
-    it is not the case that Merkmal 4 holds for case 1.
+Abfrage not_node_6 ist:
+    es ist nicht der Fall dass Merkmal 4 gilt für Fall 1.
 
-query node_7 is:
-    Merkmal 5 holds for case 1.
+Abfrage node_7 ist:
+    Merkmal 5 gilt für Fall 1.
 
-query not_node_7 is:
-    it is not the case that Merkmal 5 holds for case 1.
+Abfrage not_node_7 ist:
+    es ist nicht der Fall dass Merkmal 5 gilt für Fall 1.
 

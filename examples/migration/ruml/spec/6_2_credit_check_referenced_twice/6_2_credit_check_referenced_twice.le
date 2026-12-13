@@ -5,435 +5,437 @@
 % status: draft
 % The original is sources/credit-check-referenced-twice.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Alter of *a case* is *a number*; scenario element.
-    the Einkommen of *a case* is *a number*; scenario element.
-    the Schufa Score of *a case* is *a number*; scenario element.
-    the Bürgschaft vorhanden of *a case* is *a truth value*; scenario element.
-    Hauptprüfung holds for *a case*.
-    Antragsteller volljährig holds for *a case*.
-    Standardprüfung Bonität holds for *a case*.
-    Einkommensprüfung holds for *a case*.
-    Alternative Prüfungen holds for *a case*.
-    Schufa Score holds for *a case*.
-    Bürgschaft vorhanden holds for *a case*.
-    Antragsteller volljährig would hold for *a case*; unknown.
-    Einkommensprüfung would hold for *a case*; unknown.
-    Schufa Score would hold for *a case*; unknown.
+die Vorlagen sind:
+    Alter *eines Falls* ist *eine Zahl*; undefiniert.
+    Einkommen *eines Falls* ist *eine Zahl*; undefiniert.
+    Schufa Score *eines Falls* ist *eine Zahl*; undefiniert.
+    Bürgschaft vorhanden *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Hauptprüfung gilt für *einen Fall*.
+    Antragsteller volljährig gilt für *einen Fall*.
+    Standardprüfung Bonität gilt für *einen Fall*.
+    Einkommensprüfung gilt für *einen Fall*.
+    Alternative Prüfungen gilt für *einen Fall*.
+    Schufa Score gilt für *einen Fall*.
+    Bürgschaft vorhanden gilt für *einen Fall*.
+    Antragsteller volljährig würde für *einen Fall* gelten; unbekannt.
+    Einkommensprüfung würde für *einen Fall* gelten; unbekannt.
+    Schufa Score würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r6_2_credit_check_referenced_twice includes:
+die Wissensbasis r6_2_credit_check_referenced_twice enthält:
 
-the text of the_rulemap is at "sources/credit-check-referenced-twice.ruml".
+der Text von the_rulemap ist unter "sources/credit-check-referenced-twice.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Hauptprüfung holds for a case if
-    Antragsteller volljährig holds for the case
-    and Standardprüfung Bonität holds for the case
-    and Alternative Prüfungen holds for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Hauptprüfung gilt für einen Fall wenn
+    Antragsteller volljährig für den Fall gilt
+    und Standardprüfung Bonität für den Fall gilt
+    und Alternative Prüfungen für den Fall gilt.
 
-rule node_2 with provenance the_rulemap at node 2:
-Antragsteller volljährig holds for a case if
-    the Alter of the case is a number N
-    and N >= 18.
-
-% Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Antragsteller volljährig holds for a case if
-    it is not the case that the Alter of the case is a number
-    and Antragsteller volljährig would hold for the case.
-
-rule node_8 with provenance the_rulemap at node 8:
-Standardprüfung Bonität holds for a case if
-    Einkommensprüfung holds for the case
-    and Schufa Score holds for the case.
-
-rule node_10 with provenance the_rulemap at node 10:
-Alternative Prüfungen holds for a case if
-    Standardprüfung Bonität holds for the case.
-
-rule node_10 with provenance the_rulemap at node 10:
-Alternative Prüfungen holds for a case if
-    Bürgschaft vorhanden holds for the case.
-
-rule node_9 with provenance the_rulemap at node 9:
-Einkommensprüfung holds for a case if
-    the Einkommen of the case is a number N
-    and N > 30000.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Antragsteller volljährig gilt für einen Fall wenn
+    Alter des Falls eine Zahl Z ist
+    und Z >= 18.
 
 % Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Einkommensprüfung holds for a case if
-    it is not the case that the Einkommen of the case is a number
-    and Einkommensprüfung would hold for the case.
+Antragsteller volljährig gilt für einen Fall wenn
+    es ist nicht der Fall dass Alter des Falls eine Zahl ist
+    und Antragsteller volljährig für den Fall gelten würde.
 
-rule node_11 with provenance the_rulemap at node 11:
-Schufa Score holds for a case if
-    the Schufa Score of the case is a number N
-    and N >= 600.
+Regel node_8 mit Quellenangabe the_rulemap bei node 8:
+Standardprüfung Bonität gilt für einen Fall wenn
+    Einkommensprüfung für den Fall gilt
+    und Schufa Score für den Fall gilt.
+
+Regel node_10 mit Quellenangabe the_rulemap bei node 10:
+Alternative Prüfungen gilt für einen Fall wenn
+    Standardprüfung Bonität für den Fall gilt.
+
+Regel node_10 mit Quellenangabe the_rulemap bei node 10:
+Alternative Prüfungen gilt für einen Fall wenn
+    Bürgschaft vorhanden für den Fall gilt.
+
+Regel node_9 mit Quellenangabe the_rulemap bei node 9:
+Einkommensprüfung gilt für einen Fall wenn
+    Einkommen des Falls eine Zahl Z ist
+    und Z > 30000.
 
 % Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Schufa Score holds for a case if
-    it is not the case that the Schufa Score of the case is a number
-    and Schufa Score would hold for the case.
+Einkommensprüfung gilt für einen Fall wenn
+    es ist nicht der Fall dass Einkommen des Falls eine Zahl ist
+    und Einkommensprüfung für den Fall gelten würde.
 
-rule node_12 with provenance the_rulemap at node 12:
-Bürgschaft vorhanden holds for a case if
-    the Bürgschaft vorhanden of the case is true.
+Regel node_11 mit Quellenangabe the_rulemap bei node 11:
+Schufa Score gilt für einen Fall wenn
+    Schufa Score des Falls eine Zahl Z ist
+    und Z >= 600.
 
-scenario generated_1 is, as stated in "credit-check-referenced-twice.ruml" at generated_1:
+% Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
+Schufa Score gilt für einen Fall wenn
+    es ist nicht der Fall dass Schufa Score des Falls eine Zahl ist
+    und Schufa Score für den Fall gelten würde.
+
+Regel node_12 mit Quellenangabe the_rulemap bei node 12:
+Bürgschaft vorhanden gilt für einen Fall wenn
+    Bürgschaft vorhanden des Falls true ist.
+
+Szenario generated_1 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_1:
     % every data point its first value
-    the Alter of case 1 is 18.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 600.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 18.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 600.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_2 is, as stated in "credit-check-referenced-twice.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_2:
     % dp_age has no value
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 600.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Antragsteller volljährig holds for case 1"] and any unknowns.
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 600.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_3 is, as stated in "credit-check-referenced-twice.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_3:
     % dp_age is 17
-    the Alter of case 1 is 17.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 600.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Antragsteller volljährig holds for case 1"].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 17.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 600.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_4 is, as stated in "credit-check-referenced-twice.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_4:
     % dp_age is 19
-    the Alter of case 1 is 19.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 600.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 19.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 600.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_5 is, as stated in "credit-check-referenced-twice.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_5:
     % dp_income has no value
-    the Alter of case 1 is 18.
-    the Schufa Score of case 1 is 600.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers ["Hauptprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"] and any unknowns.
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers ["Standardprüfung Bonität holds for case 1"] and any unknowns.
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"] and any unknowns.
-    node_9 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"] and any unknowns.
+    Alter von Fall 1 ist 18.
+    Schufa Score von Fall 1 ist 600.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Hauptprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten ["Standardprüfung Bonität gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"] und beliebige Unbekannte.
+    node_9 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_6 is, as stated in "credit-check-referenced-twice.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_6:
     % dp_income is 29999
-    the Alter of case 1 is 18.
-    the Einkommen of case 1 is 29999.
-    the Schufa Score of case 1 is 600.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 18.
+    Einkommen von Fall 1 ist 29999.
+    Schufa Score von Fall 1 ist 600.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_7 is, as stated in "credit-check-referenced-twice.ruml" at generated_7:
+Szenario generated_7 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_7:
     % dp_income is 30001
-    the Alter of case 1 is 18.
-    the Einkommen of case 1 is 30001.
-    the Schufa Score of case 1 is 600.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers ["Hauptprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers ["Standardprüfung Bonität holds for case 1"] and any unknowns.
-    not_node_8 expects answers [].
-    node_9 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_9 expects answers [].
+    Alter von Fall 1 ist 18.
+    Einkommen von Fall 1 ist 30001.
+    Schufa Score von Fall 1 ist 600.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Hauptprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten ["Standardprüfung Bonität gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_8 erwartet die Antworten [].
+    node_9 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_9 erwartet die Antworten [].
 
-scenario generated_8 is, as stated in "credit-check-referenced-twice.ruml" at generated_8:
+Szenario generated_8 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_8:
     % dp_schufa has no value
-    the Alter of case 1 is 18.
-    the Einkommen of case 1 is 30000.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers ["it is not the case that Schufa Score holds for case 1"] and any unknowns.
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 18.
+    Einkommen von Fall 1 ist 30000.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten ["es ist nicht der Fall dass Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_9 is, as stated in "credit-check-referenced-twice.ruml" at generated_9:
+Szenario generated_9 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_9:
     % dp_schufa is 599
-    the Alter of case 1 is 18.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 599.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers [].
-    not_node_11 expects answers ["it is not the case that Schufa Score holds for case 1"].
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 18.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 599.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten [].
+    not_node_11 erwartet die Antworten ["es ist nicht der Fall dass Schufa Score gilt für Fall 1"].
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_10 is, as stated in "credit-check-referenced-twice.ruml" at generated_10:
+Szenario generated_10 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_10:
     % dp_schufa is 601
-    the Alter of case 1 is 18.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 601.
-    the Bürgschaft vorhanden of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers ["Bürgschaft vorhanden holds for case 1"] and any unknowns.
-    not_node_12 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 18.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 601.
+    Bürgschaft vorhanden von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten ["Bürgschaft vorhanden gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_12 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_11 is, as stated in "credit-check-referenced-twice.ruml" at generated_11:
+Szenario generated_11 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_11:
     % dp_guarantor has no value
-    the Alter of case 1 is 18.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 600.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Alternative Prüfungen holds for case 1"].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers [].
-    not_node_12 expects answers ["it is not the case that Bürgschaft vorhanden holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 18.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 600.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Alternative Prüfungen gilt für Fall 1"].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten [].
+    not_node_12 erwartet die Antworten ["es ist nicht der Fall dass Bürgschaft vorhanden gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_12 is, as stated in "credit-check-referenced-twice.ruml" at generated_12:
+Szenario generated_12 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_12:
     % dp_guarantor is false
-    the Alter of case 1 is 18.
-    the Einkommen of case 1 is 30000.
-    the Schufa Score of case 1 is 600.
-    the Bürgschaft vorhanden of case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Alternative Prüfungen holds for case 1"].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers [].
-    not_node_12 expects answers ["it is not the case that Bürgschaft vorhanden holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 18.
+    Einkommen von Fall 1 ist 30000.
+    Schufa Score von Fall 1 ist 600.
+    Bürgschaft vorhanden von Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Alternative Prüfungen gilt für Fall 1"].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten [].
+    not_node_12 erwartet die Antworten ["es ist nicht der Fall dass Bürgschaft vorhanden gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_13 is, as stated in "credit-check-referenced-twice.ruml" at generated_13:
+Szenario generated_13 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_13:
     % every data point its last value
-    the Alter of case 1 is 19.
-    the Einkommen of case 1 is 30001.
-    the Schufa Score of case 1 is 601.
-    the Bürgschaft vorhanden of case 1 is false.
-    node_1 expects answers ["Hauptprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers [].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers [].
-    not_node_12 expects answers ["it is not the case that Bürgschaft vorhanden holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers ["Standardprüfung Bonität holds for case 1"] and any unknowns.
-    not_node_8 expects answers [].
-    node_9 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_9 expects answers [].
+    Alter von Fall 1 ist 19.
+    Einkommen von Fall 1 ist 30001.
+    Schufa Score von Fall 1 ist 601.
+    Bürgschaft vorhanden von Fall 1 ist false.
+    node_1 erwartet die Antworten ["Hauptprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten [].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten [].
+    not_node_12 erwartet die Antworten ["es ist nicht der Fall dass Bürgschaft vorhanden gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten ["Standardprüfung Bonität gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_8 erwartet die Antworten [].
+    node_9 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_9 erwartet die Antworten [].
 
-scenario generated_14 is, as stated in "credit-check-referenced-twice.ruml" at generated_14:
+Szenario generated_14 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_14:
     % every second data point changed
-    the Alter of case 1 is 18.
-    the Einkommen of case 1 is 29999.
-    the Schufa Score of case 1 is 600.
-    the Bürgschaft vorhanden of case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"].
-    node_10 expects answers [].
-    not_node_10 expects answers ["it is not the case that Alternative Prüfungen holds for case 1"].
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers [].
-    node_12 expects answers [].
-    not_node_12 expects answers ["it is not the case that Bürgschaft vorhanden holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_8 expects answers [].
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"].
-    node_9 expects answers [].
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Alter von Fall 1 ist 18.
+    Einkommen von Fall 1 ist 29999.
+    Schufa Score von Fall 1 ist 600.
+    Bürgschaft vorhanden von Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"].
+    node_10 erwartet die Antworten [].
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Alternative Prüfungen gilt für Fall 1"].
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten [].
+    node_12 erwartet die Antworten [].
+    not_node_12 erwartet die Antworten ["es ist nicht der Fall dass Bürgschaft vorhanden gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_8 erwartet die Antworten [].
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"].
+    node_9 erwartet die Antworten [].
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_15 is, as stated in "credit-check-referenced-twice.ruml" at generated_15:
+Szenario generated_15 ist, wie angegeben in "credit-check-referenced-twice.ruml" bei generated_15:
     % no data
-    node_1 expects answers ["Hauptprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Hauptprüfung holds for case 1"] and any unknowns.
-    node_10 expects answers ["Alternative Prüfungen holds for case 1"] and any unknowns.
-    not_node_10 expects answers ["it is not the case that Alternative Prüfungen holds for case 1"] and any unknowns.
-    node_11 expects answers ["Schufa Score holds for case 1"] and any unknowns.
-    not_node_11 expects answers ["it is not the case that Schufa Score holds for case 1"] and any unknowns.
-    node_12 expects answers [].
-    not_node_12 expects answers ["it is not the case that Bürgschaft vorhanden holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Antragsteller volljährig holds for case 1"] and any unknowns.
-    node_8 expects answers ["Standardprüfung Bonität holds for case 1"] and any unknowns.
-    not_node_8 expects answers ["it is not the case that Standardprüfung Bonität holds for case 1"] and any unknowns.
-    node_9 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_9 expects answers ["it is not the case that Einkommensprüfung holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Hauptprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Hauptprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_10 erwartet die Antworten ["Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_10 erwartet die Antworten ["es ist nicht der Fall dass Alternative Prüfungen gilt für Fall 1"] und beliebige Unbekannte.
+    node_11 erwartet die Antworten ["Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_11 erwartet die Antworten ["es ist nicht der Fall dass Schufa Score gilt für Fall 1"] und beliebige Unbekannte.
+    node_12 erwartet die Antworten [].
+    not_node_12 erwartet die Antworten ["es ist nicht der Fall dass Bürgschaft vorhanden gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    node_8 erwartet die Antworten ["Standardprüfung Bonität gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_8 erwartet die Antworten ["es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1"] und beliebige Unbekannte.
+    node_9 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_9 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
 
-query node_1 is:
-    Hauptprüfung holds for case 1.
+Abfrage node_1 ist:
+    Hauptprüfung gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Hauptprüfung holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Hauptprüfung gilt für Fall 1.
 
-query node_10 is:
-    Alternative Prüfungen holds for case 1.
+Abfrage node_10 ist:
+    Alternative Prüfungen gilt für Fall 1.
 
-query not_node_10 is:
-    it is not the case that Alternative Prüfungen holds for case 1.
+Abfrage not_node_10 ist:
+    es ist nicht der Fall dass Alternative Prüfungen gilt für Fall 1.
 
-query node_11 is:
-    Schufa Score holds for case 1.
+Abfrage node_11 ist:
+    Schufa Score gilt für Fall 1.
 
-query not_node_11 is:
-    it is not the case that Schufa Score holds for case 1.
+Abfrage not_node_11 ist:
+    es ist nicht der Fall dass Schufa Score gilt für Fall 1.
 
-query node_12 is:
-    Bürgschaft vorhanden holds for case 1.
+Abfrage node_12 ist:
+    Bürgschaft vorhanden gilt für Fall 1.
 
-query not_node_12 is:
-    it is not the case that Bürgschaft vorhanden holds for case 1.
+Abfrage not_node_12 ist:
+    es ist nicht der Fall dass Bürgschaft vorhanden gilt für Fall 1.
 
-query node_2 is:
-    Antragsteller volljährig holds for case 1.
+Abfrage node_2 ist:
+    Antragsteller volljährig gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Antragsteller volljährig holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1.
 
-query node_8 is:
-    Standardprüfung Bonität holds for case 1.
+Abfrage node_8 ist:
+    Standardprüfung Bonität gilt für Fall 1.
 
-query not_node_8 is:
-    it is not the case that Standardprüfung Bonität holds for case 1.
+Abfrage not_node_8 ist:
+    es ist nicht der Fall dass Standardprüfung Bonität gilt für Fall 1.
 
-query node_9 is:
-    Einkommensprüfung holds for case 1.
+Abfrage node_9 ist:
+    Einkommensprüfung gilt für Fall 1.
 
-query not_node_9 is:
-    it is not the case that Einkommensprüfung holds for case 1.
+Abfrage not_node_9 ist:
+    es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1.
 

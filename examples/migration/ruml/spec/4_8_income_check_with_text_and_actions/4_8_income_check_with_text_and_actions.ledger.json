@@ -11,7 +11,7 @@
     },
     {
       "element":"dp_annual_income",
-      "in_program":"the Jahreseinkommen of *a case* is *a number*",
+      "in_program":"Jahreseinkommen *eines Falls* ist *eine Zahl*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"unit: EUR; validation: json([required= @(true),min=0])",
@@ -19,7 +19,7 @@
     },
     {
       "element":"node(1)",
-      "in_program":"Einkommensprüfung holds for *a case*",
+      "in_program":"Einkommensprüfung gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"ruml:query dp_annual_income > 50000",
       "note":"label: Einkommensprüfung",

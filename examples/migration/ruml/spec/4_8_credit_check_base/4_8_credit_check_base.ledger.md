@@ -22,10 +22,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|---|---|
 | text(text_bgb_488) | text | encoded | a document of the twin (a text carried in the file) | bgb 488 | § 488 BGB – Darlehensvertrag |
 | dp_annual_income | data point | approximated | declared, and read by no expression: not a sentence of the twin |  | kept in the original under sources/ |
-| dp_credit_score | data point | encoded | a sentence that the scenarios state | the Bonitätsscore of *a case* is *a number* |  |
-| node(1) | AND | encoded | AND of 2 children | Kreditprüfung holds for *a case* | label: Kreditprüfung |
-| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Einkommen ausreichend holds for *a case* | label: Einkommen ausreichend; RUML: undefined until answered |
-| node(3) | leaf | encoded | ruml:query dp_credit_score >= 600 | Bonität ausreichend holds for *a case* | label: Bonität ausreichend |
+| dp_credit_score | data point | encoded | a sentence that the scenarios state | Bonitätsscore *eines Falls* ist *eine Zahl* |  |
+| node(1) | AND | encoded | AND of 2 children | Kreditprüfung gilt für *einen Fall* | label: Kreditprüfung |
+| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Einkommen ausreichend gilt für *einen Fall* | label: Einkommen ausreichend; RUML: undefined until answered |
+| node(3) | leaf | encoded | ruml:query dp_credit_score >= 600 | Bonität ausreichend gilt für *einen Fall* | label: Bonität ausreichend |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

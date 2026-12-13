@@ -44,4 +44,14 @@ test(formula_argument_reads_as_template) :-
     assertion(( member(T, Texts), sub_string(T, 0, _, _, "the double of") )),
     assertion(\+ ( member(T, Texts), sub_string(T, _, _, _, "the_double_of") )).
 
+%   A function phrase first in a formula, then an operator and a variable:
+%   `M = the minimum participation + C` was read as the variable C (a phrase
+%   that ends in an id), so M = C, with no message.
+test(function_first_then_operator_and_variable) :-
+    le_kbs:load('testing/fixtures/le/function_first_operand.le', KB),
+    le_kbs:createSession(KB, SM),
+    le_kbs:setScenarion(SM, s),
+    findall(I, le_kbs:query(SM, q, I, _, _), Is),
+    assertion(Is == [[the, personal, participation, is, 35]]).
+
 :- end_tests(function_operands).

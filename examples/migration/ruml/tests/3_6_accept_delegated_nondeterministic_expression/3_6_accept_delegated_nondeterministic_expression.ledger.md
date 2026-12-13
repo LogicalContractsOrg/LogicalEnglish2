@@ -22,15 +22,15 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| node(1) | node | residue | the JSONata expression $random() | Stichprobe ausgewählt holds for *a case* | label: Stichprobe ausgewählt |
-| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Merkmal 1 holds for *a case* | label: Merkmal 1; RUML: undefined until answered |
-| node(3) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Merkmal 2 holds for *a case* | label: Merkmal 2; RUML: undefined until answered |
-| node(4) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Merkmal 3 holds for *a case* | label: Merkmal 3; RUML: undefined until answered |
+| node(1) | node | residue | the JSONata expression $random() | Stichprobe ausgewählt gilt für *einen Fall* | label: Stichprobe ausgewählt |
+| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Merkmal 1 gilt für *einen Fall* | label: Merkmal 1; RUML: undefined until answered |
+| node(3) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Merkmal 2 gilt für *einen Fall* | label: Merkmal 2; RUML: undefined until answered |
+| node(4) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Merkmal 3 gilt für *einen Fall* | label: Merkmal 3; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Residue
 
-- **node(1)** (node) — the JSONata expression $random(); in the program: Stichprobe ausgewählt holds for *a case*. label: Stichprobe ausgewählt
+- **node(1)** (node) — the JSONata expression $random(); in the program: Stichprobe ausgewählt gilt für *einen Fall*. label: Stichprobe ausgewählt
 
 ## Source tests
 

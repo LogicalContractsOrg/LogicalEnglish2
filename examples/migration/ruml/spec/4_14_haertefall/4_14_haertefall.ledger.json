@@ -3,7 +3,7 @@
   "entries": [
     {
       "element":"dp_pflegegrad",
-      "in_program":"the Pflegegrad of *a case* is *a number*",
+      "in_program":"Pflegegrad *eines Falls* ist *eine Zahl*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"",
@@ -11,7 +11,7 @@
     },
     {
       "element":"dp_eigenanteil",
-      "in_program":"the Monatlicher Eigenanteil of *a case* is *a number*",
+      "in_program":"Monatlicher Eigenanteil *eines Falls* ist *eine Zahl*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"unit: EUR",
@@ -19,7 +19,7 @@
     },
     {
       "element":"dp_alleinlebend",
-      "in_program":"the Alleinlebend of *a case* is *a truth value*",
+      "in_program":"Alleinlebend *eines Falls* ist *ein Wahrheitswert*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"dp_wohnsitz",
-      "in_program":"the Wohnsitz im Land of *a case* is *a truth value*",
+      "in_program":"Wohnsitz im_Land *eines Falls* ist *ein Wahrheitswert*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"node(1)",
-      "in_program":"Härtefallleistung holds for *a case*",
+      "in_program":"Härtefallleistung gilt für *einen Fall*",
       "kind":"AND",
       "mapping":"AND of 2 children",
       "note":"label: Härtefallleistung",
@@ -43,7 +43,7 @@
     },
     {
       "element":"node(2)",
-      "in_program":"Härtefall liegt vor holds for *a case*",
+      "in_program":"Härtefall liegt_vor gilt für *einen Fall*",
       "kind":"DELEGATED",
       "mapping":"DELEGATED: $count($children[status = \"true\"]) >= 2",
       "note":"label: Härtefall liegt vor; exact: undefined whenever a child is undefined, as the combiner contract says (§3.6.4)",
@@ -51,7 +51,7 @@
     },
     {
       "element":"node(7)",
-      "in_program":"Wohnsitz im Land holds for *a case*",
+      "in_program":"Wohnsitz im_Land gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"ruml:query dp_wohnsitz = true",
       "note":"label: Wohnsitz im Land",
@@ -59,7 +59,7 @@
     },
     {
       "element":"node(3)",
-      "in_program":"Pflegegrad mindestens 3 holds for *a case*",
+      "in_program":"Pflegegrad mindestens_3 gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"ruml:query dp_pflegegrad >= 3",
       "note":"label: Pflegegrad mindestens 3",
@@ -67,7 +67,7 @@
     },
     {
       "element":"node(4)",
-      "in_program":"Eigenanteil über 800 eur holds for *a case*",
+      "in_program":"Eigenanteil über 800 eur gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"ruml:query dp_eigenanteil > 800",
       "note":"label: Eigenanteil über 800 EUR",
@@ -75,7 +75,7 @@
     },
     {
       "element":"node(5)",
-      "in_program":"Alleinlebend holds for *a case*",
+      "in_program":"Alleinlebend gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"ruml:query dp_alleinlebend = true",
       "note":"label: Alleinlebend",

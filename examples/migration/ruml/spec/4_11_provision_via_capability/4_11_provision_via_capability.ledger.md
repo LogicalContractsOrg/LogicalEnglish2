@@ -22,7 +22,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|---|---|
 | context(ctx_bgh_2024) | context | approximated | context material (courtDecision): BGH zur Auslegung des Wohnsitzbegriffs | bgh 2024 | context material is listed, not reasoned with |
 | context(ctx_example_approved) | context | approximated | context material (example): Beispiel: Genehmigter Härtefall | example approved | context material is listed, not reasoned with |
-| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Wohnsitz im Inland holds for *a case* | label: Wohnsitz im Inland; RUML: undefined until answered |
+| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Wohnsitz im_Inland gilt für *einen Fall* | label: Wohnsitz im Inland; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

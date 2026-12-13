@@ -1,0 +1,25 @@
+% A function phrase first in a formula, followed by an operator and a variable:
+% `M = the minimum participation + C` (it had been read as M = C, silently).
+the target language is: prolog.
+
+the functions are:
+    the minimum participation is *an amount*.
+
+the templates are:
+    the personal participation is *an amount*.
+
+the knowledge base t includes:
+
+the personal participation is an amount M if
+    a number C = 5
+    and M = the minimum participation + C.
+
+scenario s is:
+    the minimum participation is 30.
+
+query q is:
+    the personal participation is which amount.
+
+scenario expected is:
+    the minimum participation is 30.
+    q expects answers ["the personal participation is 35"].

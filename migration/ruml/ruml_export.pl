@@ -119,6 +119,10 @@ ruml_export_doc(KB, Options, Doc, Problems) :-
     ( option(text(T), Options) -> assertz(doc_text(T)) ; true ),
     load_original(Items, Options),
     (   memberchk(target(lps), H) -> add_problem(none, "A program in Logical English for LPS speaks about time; RUML has no time.") ; true ),
+    %  a twin in Logisches Deutsch: its labels' words follow the German rules
+    (   member(template(_, GT, _), Items), atom_string(GT, GS), german_frame(GS, GE), GE \== GS
+    ->  set_label_language(de) ; set_label_language(en)
+    ),
     forall(member(template(F, Tx0, Adds), Items), ( norm_template(Tx0, Tx), template_arity(Tx, A), assertz(tmpl(F, A, Tx, Adds)) )),
     %  a template the IR leaves out (one no rule concludes), from the KB itself
     forall(( catch(le_kbs:template_of(KB, F, A, _, Label), _, fail), \+ tmpl(F, A, _, _) ),
@@ -147,8 +151,54 @@ constraints(KB) :-
 
 %   `*a case*`, `*an amount*` and `*case*` are the same place.
 norm_template(T0, T) :-
-    atom_string(T0, S0),
+    atom_string(T0, S00),
+    german_frame(S00, S0),
     re_replace("\\*an? "/g, "*", S0, S1), atom_string(T, S1).
+
+%   A twin in Logisches Deutsch (ruml_twin.pl, frame_de/2): its own sentence
+%   forms are read as the English ones, so the rest of the exporter reads
+%   both. The label words stay as they are.
+german_frame(S00, S) :-
+    %  the articles of the places as the loaded program gives them (`*ein
+    %  Falls*`), all one: `*ein Fall*`, `*ein Eintrag X*`
+    re_replace("\\*(?:ein|eine|einen|eines|einem|einer) "/g, "*ein ", S00, S01),
+    re_replace("\\*(Falls?|Zahl|Wahrheitswert|Datum|Zeitpunkt|Dauer|Text|Eintrags? )"/g, "*ein \\1", S01, S01a),
+    re_replace("\\*ein Falls\\*"/g, "*ein Fall*", S01a, S02),
+    re_replace("\\*ein Eintrags "/g, "*ein Eintrag ", S02, S03),
+    atom_string(S03, S0),
+    german_frame_(S0, S1), !, german_types(S1, S).
+german_frame(S, S).
+
+german_frame_(S0, S) :- re_matchsub("^(?<l>.*) gilt für \\*ein Fall\\*$", S0, M), !,
+    format(string(S), "~w holds for *a case*", [M.l]).
+german_frame_(S0, S) :- re_matchsub("^(?<l>.*) würde für \\*ein Fall\\* gelten$", S0, M), !,
+    format(string(S), "~w would hold for *a case*", [M.l]).
+german_frame_(S0, S) :- re_matchsub("^(?<l>.*) ist für \\*ein Fall\\* entschieden$", S0, M), !,
+    format(string(S), "~w is decided for *a case*", [M.l]).
+german_frame_(S0, S) :- re_matchsub("^die Antwort auf (?<l>.*) für \\*ein Fall\\* ist \\*ein Wahrheitswert\\*$", S0, M), !,
+    format(string(S), "the answer to ~w for *a case* is *a truth value*", [M.l]).
+german_frame_(S0, S) :- re_matchsub("^die Bedingungen von (?<l>.*) sind für \\*ein Fall\\* erfüllt$", S0, M), !,
+    format(string(S), "the conditions of ~w are met for *a case*", [M.l]).
+german_frame_(S0, S) :- re_matchsub("^eine der Bedingungen von (?<l>.*) ist für \\*ein Fall\\* erfüllt$", S0, M), !,
+    format(string(S), "one of the conditions of ~w is met for *a case*", [M.l]).
+german_frame_(S0, S) :- re_matchsub("^(?<l>.*) wird für \\*ein Fall\\* als zutreffend beurteilt$", S0, M), !,
+    format(string(S), "~w is judged to hold for *a case*", [M.l]).
+german_frame_(S0, S) :- re_matchsub("^das Kind Nummer \\*ein Zahl\\* von (?<l>.*) zählt für \\*ein Fall\\*$", S0, M), !,
+    format(string(S), "child *a number* of ~w counts for *a case*", [M.l]).
+german_frame_(S0, S) :- re_matchsub("^\\*ein Fall\\* hat als (?<l>.*) \\*ein Eintrag (?<n>[^*]*)\\*$", S0, M), !,
+    format(string(S), "*a case* has ~w *a ~w*", [M.l, M.n]).
+german_frame_(S0, S) :- re_matchsub("^(?<l>.*) \\*ein Fall\\* ist \\*(?<t>[^*]*)\\*$", S0, M), !,
+    format(string(S), "the ~w of *a case* is *~w*", [M.l, M.t]).
+german_frame_(S0, S) :- re_matchsub("^\\*ein Eintrag (?<s>[^*]*)\\* hat als (?<l>.*) \\*ein Eintrag (?<n>[^*]*)\\*$", S0, M), !,
+    format(string(S), "*a ~w* has ~w *a ~w*", [M.s, M.l, M.n]).
+german_frame_(S0, S) :- re_matchsub("^(?<l>.*) \\*ein Eintrag (?<s>[^*]*)\\* ist \\*(?<t>[^*]*)\\*$", S0, M), !,
+    format(string(S), "the ~w of *a ~w* is *~w*", [M.l, M.s, M.t]).
+
+german_types(S0, S) :-
+    foldl([F-E, A0, A]>>( atomic_list_concat(Ps, F, A0), atomic_list_concat(Ps, E, A) ),
+          ["*ein Zahl*"-"*a number*", "*ein Wahrheitswert*"-"*a truth value*", "*ein Datum*"-"*a date*",
+           "*ein Zeitpunkt*"-"*a date and time*", "*ein Dauer*"-"*a duration*", "*ein Text*"-"*a text*"], S0, S1),
+    atom_string(S1, S).
 
 template_additions(KB, F, A, Adds) :-
     functor(G, F, A),

@@ -6,48 +6,50 @@
 % status: draft
 % The original is sources/notice-creation.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Antrag vollständig of *a case* is *a truth value*; scenario element.
-    Bescheiderstellung holds for *a case*.
+die Vorlagen sind:
+    Antrag vollständig *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Bescheiderstellung gilt für *einen Fall*.
 
-the knowledge base r4_10_notice_creation includes:
+die Wissensbasis r4_10_notice_creation enthält:
 
-the text of the_rulemap is at "sources/notice-creation.ruml".
+der Text von the_rulemap ist unter "sources/notice-creation.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Bescheiderstellung holds for a case if
-    the Antrag vollständig of the case is true.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Bescheiderstellung gilt für einen Fall wenn
+    Antrag vollständig des Falls true ist.
 
-scenario generated_1 is, as stated in "notice-creation.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "notice-creation.ruml" bei generated_1:
     % every data point its first value
-    the Antrag vollständig of case 1 is true.
-    node_1 expects answers ["Bescheiderstellung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
+    Antrag vollständig von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Bescheiderstellung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
 
-scenario generated_2 is, as stated in "notice-creation.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "notice-creation.ruml" bei generated_2:
     % dp_application_complete has no value
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Bescheiderstellung holds for case 1"].
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Bescheiderstellung gilt für Fall 1"].
 
-scenario generated_3 is, as stated in "notice-creation.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "notice-creation.ruml" bei generated_3:
     % dp_application_complete is false
-    the Antrag vollständig of case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Bescheiderstellung holds for case 1"].
+    Antrag vollständig von Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Bescheiderstellung gilt für Fall 1"].
 
-query node_1 is:
-    Bescheiderstellung holds for case 1.
+Abfrage node_1 ist:
+    Bescheiderstellung gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Bescheiderstellung holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Bescheiderstellung gilt für Fall 1.
 

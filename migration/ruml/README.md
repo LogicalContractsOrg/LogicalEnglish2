@@ -283,3 +283,34 @@ expectation again; the documentation was rewritten on 8 December 2026.
   Both collections as before (1,442 and 2,066 tests pass); the way back 80
   of 80 twins the same.
 
+### 13 December 2026: rulemaps with German labels as Logisches Deutsch (review 3, U2)
+
+- `ruml_twin.pl`: `rulemap_language/2` counts German and English words in the
+  node labels and the data point names (a rulemap tags only its texts with a
+  language); option `language(de|en|auto)`. The twin's own sentences come
+  from one table, `frame_en/2` and `frame_de/2` (`gilt für *einen Fall*`,
+  `würde für *einen Fall* gelten`, `ist für *einen Fall* entschieden`, `die
+  Antwort auf … für *einen Fall* ist *ein Wahrheitswert*`, `… *eines Falls* ist
+  *eine Zahl*`, ...); the case is `Fall 1`; the header says `language(de)`.
+  47 of the 80 twins are German now; every expectation as before (2,066 and
+  1,442), the evaluation gate 103 of 103, the way back 80 of 80 (1,575 of
+  1,575 node results).
+- `ruml_names.pl`: in a German twin, a label word that German LE reads as
+  grammar is joined to the next word (`nach_§`, `im_Land`, `liegt_vor`):
+  comparisons (`nach`, `vor`, `mindestens`, ...), the negation, contractions,
+  keywords and the frames' verbs; a first word that begins a keyword is
+  written in small letters (`mindestens zwei Merkmale erfüllt`).
+  `set_label_language/1` tells the module which rules apply (the way back
+  sets it too).
+- `ruml_export.pl`: `german_frame/2` reads the German frames as the English
+  ones, whatever articles the loaded program gives the places.
+- LE core, for every German program the writer writes (`le_writer.pl`,
+  `i18n/writer_words.csv` rows `slot_articles` and `finite_verbs`): a
+  variable takes the article and noun of its template's place (`für einen
+  Fall`, then `für den Fall`, `des Falls`), a name in a genitive place
+  `von` (`Alter des Antragstellers von Fall 1 ist 18`), and a condition its
+  finite verb at the end, never after an article or a preposition. The
+  reader (`le_grammar.pl`, `parse_literal/7`): a comparison of names read
+  from a built-in form (`… liegt vor …`) gives way to a declared template
+  read with its verb moved back.
+

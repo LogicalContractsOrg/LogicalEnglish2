@@ -21,11 +21,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | text(text_sgb_xii_90) | text | encoded | a document of the twin (a text named by its address) | sgb xii 90 | § 90 SGB XII |
-| node(1) | AND | encoded | AND of 1 children | Härtefallleistung holds for *a case* | label: Härtefallleistung |
-| node(2) | DELEGATED | encoded | DELEGATED: $count($children[status = "true"]) >= 2 | Härtefall liegt vor holds for *a case* | label: Härtefall liegt vor; exact: undefined whenever a child is undefined, as the combiner contract says (§3.6.4) |
-| node(4) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Pflegegrad mindestens 3 holds for *a case* | label: Pflegegrad mindestens 3; RUML: undefined until answered |
-| node(5) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Eigenanteil über 800 eur holds for *a case* | label: Eigenanteil über 800 EUR; RUML: undefined until answered |
-| node(6) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Alleinlebend holds for *a case* | label: Alleinlebend; RUML: undefined until answered |
+| node(1) | AND | encoded | AND of 1 children | Härtefallleistung gilt für *einen Fall* | label: Härtefallleistung |
+| node(2) | DELEGATED | encoded | DELEGATED: $count($children[status = "true"]) >= 2 | Härtefall liegt_vor gilt für *einen Fall* | label: Härtefall liegt vor; exact: undefined whenever a child is undefined, as the combiner contract says (§3.6.4) |
+| node(4) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Pflegegrad mindestens_3 gilt für *einen Fall* | label: Pflegegrad mindestens 3; RUML: undefined until answered |
+| node(5) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Eigenanteil über 800 eur gilt für *einen Fall* | label: Eigenanteil über 800 EUR; RUML: undefined until answered |
+| node(6) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Alleinlebend gilt für *einen Fall* | label: Alleinlebend; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 | capability(ruml:actions) | capability | residue | actions: a reaction, not a rule; the LPS companion is step 7 of the plan (delayed) |  |  |
 

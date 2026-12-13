@@ -5,227 +5,229 @@
 % status: draft
 % The original is sources/hardship-with-text-and-action.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    Härtefallleistung holds for *a case*.
-    Härtefall liegt vor holds for *a case*.
-    Pflegegrad mindestens 3 holds for *a case*.
-    Eigenanteil über 800 eur holds for *a case*.
-    Alleinlebend holds for *a case*.
-    child *a number* of Härtefall liegt vor counts for *a case*.
-    Härtefall liegt vor is decided for *a case*.
-    Härtefall liegt vor would hold for *a case*; unknown.
-    Pflegegrad mindestens 3 is decided for *a case*.
-    Eigenanteil über 800 eur is decided for *a case*.
-    Alleinlebend is decided for *a case*.
-    the answer to Pflegegrad mindestens 3 for *a case* is *a truth value*; scenario element.
-    Pflegegrad mindestens 3 would hold for *a case*; unknown.
-    the answer to Eigenanteil über 800 eur for *a case* is *a truth value*; scenario element.
-    Eigenanteil über 800 eur would hold for *a case*; unknown.
-    the answer to Alleinlebend for *a case* is *a truth value*; scenario element.
-    Alleinlebend would hold for *a case*; unknown.
+die Vorlagen sind:
+    Härtefallleistung gilt für *einen Fall*.
+    Härtefall liegt_vor gilt für *einen Fall*.
+    Pflegegrad mindestens_3 gilt für *einen Fall*.
+    Eigenanteil über 800 eur gilt für *einen Fall*.
+    Alleinlebend gilt für *einen Fall*.
+    das Kind Nummer *eine Zahl* von Härtefall liegt_vor zählt für *einen Fall*.
+    Härtefall liegt_vor ist für *einen Fall* entschieden.
+    Härtefall liegt_vor würde für *einen Fall* gelten; unbekannt.
+    Pflegegrad mindestens_3 ist für *einen Fall* entschieden.
+    Eigenanteil über 800 eur ist für *einen Fall* entschieden.
+    Alleinlebend ist für *einen Fall* entschieden.
+    die Antwort auf Pflegegrad mindestens_3 für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Pflegegrad mindestens_3 würde für *einen Fall* gelten; unbekannt.
+    die Antwort auf Eigenanteil über 800 eur für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Eigenanteil über 800 eur würde für *einen Fall* gelten; unbekannt.
+    die Antwort auf Alleinlebend für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Alleinlebend würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r4_14_hardship_with_text_and_action includes:
+die Wissensbasis r4_14_hardship_with_text_and_action enthält:
 
-the text of the_rulemap is at "sources/hardship-with-text-and-action.ruml".
+der Text von the_rulemap ist unter "sources/hardship-with-text-and-action.ruml".
 
-sgb xii 90 is published at "https://www.gesetze-im-internet.de/sgb_12/__90.html".
+sgb xii 90 ist veröffentlicht unter "https://www.gesetze-im-internet.de/sgb_12/__90.html".
 
-rule node_1 with provenance the_rulemap at node 1:
-Härtefallleistung holds for a case if
-    Härtefall liegt vor holds for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Härtefallleistung gilt für einen Fall wenn
+    Härtefall liegt_vor für den Fall gilt.
 
-child 1 of Härtefall liegt vor counts for a case if
-    Pflegegrad mindestens 3 holds for the case.
+das Kind Nummer 1 von Härtefall liegt_vor zählt für einen Fall wenn
+    Pflegegrad mindestens_3 für den Fall gilt.
 
-child 2 of Härtefall liegt vor counts for a case if
-    Eigenanteil über 800 eur holds for the case.
+das Kind Nummer 2 von Härtefall liegt_vor zählt für einen Fall wenn
+    Eigenanteil über 800 eur für den Fall gilt.
 
-child 3 of Härtefall liegt vor counts for a case if
-    Alleinlebend holds for the case.
+das Kind Nummer 3 von Härtefall liegt_vor zählt für einen Fall wenn
+    Alleinlebend für den Fall gilt.
 
 % Mindestens zwei der drei Härtefallmerkmale müssen vorliegen
-rule node_2 with provenance sgb xii 90:
-Härtefall liegt vor holds for a case if
-    Härtefall liegt vor is decided for the case
-    and a number M is the count of each N such that
-        child a number N of Härtefall liegt vor counts for the case
-    and M >= 2.
+Regel node_2 mit Quellenangabe sgb xii 90:
+Härtefall liegt_vor gilt für einen Fall wenn
+    Härtefall liegt_vor für den Fall entschieden ist
+    und eine Zahl N ist die Anzahl von jedem Z für die gilt dass
+        das Kind Nummer eine Zahl Z von Härtefall liegt_vor für den Fall zählt
+    und N >= 2.
 
-Härtefall liegt vor holds for a case if
-    it is not the case that Härtefall liegt vor is decided for the case
-    and Härtefall liegt vor would hold for the case.
+Härtefall liegt_vor gilt für einen Fall wenn
+    es ist nicht der Fall dass Härtefall liegt_vor für den Fall entschieden ist
+    und Härtefall liegt_vor für den Fall gelten würde.
 
-Härtefall liegt vor is decided for a case if
-    Pflegegrad mindestens 3 is decided for the case
-    and Eigenanteil über 800 eur is decided for the case
-    and Alleinlebend is decided for the case.
+Härtefall liegt_vor ist für einen Fall entschieden wenn
+    Pflegegrad mindestens_3 für den Fall entschieden ist
+    und Eigenanteil über 800 eur für den Fall entschieden ist
+    und Alleinlebend für den Fall entschieden ist.
 
-rule node_4 with provenance the_rulemap at node 4:
-Pflegegrad mindestens 3 holds for a case if
-    the answer to Pflegegrad mindestens 3 for the case is true.
-
-% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Pflegegrad mindestens 3 holds for a case if
-    it is not the case that the answer to Pflegegrad mindestens 3 for the case is a truth value
-    and Pflegegrad mindestens 3 would hold for the case.
-
-Pflegegrad mindestens 3 is decided for a case if
-    the answer to Pflegegrad mindestens 3 for the case is a truth value.
-
-rule node_5 with provenance the_rulemap at node 5:
-Eigenanteil über 800 eur holds for a case if
-    the answer to Eigenanteil über 800 eur for the case is true.
+Regel node_4 mit Quellenangabe the_rulemap bei node 4:
+Pflegegrad mindestens_3 gilt für einen Fall wenn
+    die Antwort auf Pflegegrad mindestens_3 für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Eigenanteil über 800 eur holds for a case if
-    it is not the case that the answer to Eigenanteil über 800 eur for the case is a truth value
-    and Eigenanteil über 800 eur would hold for the case.
+Pflegegrad mindestens_3 gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Pflegegrad mindestens_3 für den Fall ein Wahrheitswert ist
+    und Pflegegrad mindestens_3 für den Fall gelten würde.
 
-Eigenanteil über 800 eur is decided for a case if
-    the answer to Eigenanteil über 800 eur for the case is a truth value.
+Pflegegrad mindestens_3 ist für einen Fall entschieden wenn
+    die Antwort auf Pflegegrad mindestens_3 für den Fall ein Wahrheitswert ist.
 
-rule node_6 with provenance the_rulemap at node 6:
-Alleinlebend holds for a case if
-    the answer to Alleinlebend for the case is true.
+Regel node_5 mit Quellenangabe the_rulemap bei node 5:
+Eigenanteil über 800 eur gilt für einen Fall wenn
+    die Antwort auf Eigenanteil über 800 eur für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Alleinlebend holds for a case if
-    it is not the case that the answer to Alleinlebend for the case is a truth value
-    and Alleinlebend would hold for the case.
+Eigenanteil über 800 eur gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Eigenanteil über 800 eur für den Fall ein Wahrheitswert ist
+    und Eigenanteil über 800 eur für den Fall gelten würde.
 
-Alleinlebend is decided for a case if
-    the answer to Alleinlebend for the case is a truth value.
+Eigenanteil über 800 eur ist für einen Fall entschieden wenn
+    die Antwort auf Eigenanteil über 800 eur für den Fall ein Wahrheitswert ist.
 
-scenario generated_1 is, as stated in "hardship-with-text-and-action.ruml" at generated_1:
+Regel node_6 mit Quellenangabe the_rulemap bei node 6:
+Alleinlebend gilt für einen Fall wenn
+    die Antwort auf Alleinlebend für den Fall true ist.
+
+% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
+Alleinlebend gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Alleinlebend für den Fall ein Wahrheitswert ist
+    und Alleinlebend für den Fall gelten würde.
+
+Alleinlebend ist für einen Fall entschieden wenn
+    die Antwort auf Alleinlebend für den Fall ein Wahrheitswert ist.
+
+Szenario generated_1 ist, wie angegeben in "hardship-with-text-and-action.ruml" bei generated_1:
     % no data
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"] and any unknowns.
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Härtefall liegt vor holds for case 1"] and any unknowns.
-    node_4 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_4 expects answers ["it is not the case that Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    node_5 expects answers ["Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    not_node_5 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    node_6 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_6 expects answers ["it is not the case that Alleinlebend holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    node_4 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    node_5 erwartet die Antworten ["Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    node_6 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_2 is, as stated in "hardship-with-text-and-action.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "hardship-with-text-and-action.ruml" bei generated_2:
     % every leaf answered yes
-    the answer to Pflegegrad mindestens 3 for case 1 is true.
-    the answer to Eigenanteil über 800 eur for case 1 is true.
-    the answer to Alleinlebend for case 1 is true.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_4 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    die Antwort auf Pflegegrad mindestens_3 für Fall 1 ist true.
+    die Antwort auf Eigenanteil über 800 eur für Fall 1 ist true.
+    die Antwort auf Alleinlebend für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "hardship-with-text-and-action.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "hardship-with-text-and-action.ruml" bei generated_3:
     % the leaf 4 answered no, the others yes
-    the answer to Pflegegrad mindestens 3 for case 1 is false.
-    the answer to Eigenanteil über 800 eur for case 1 is true.
-    the answer to Alleinlebend for case 1 is true.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Pflegegrad mindestens 3 holds for case 1"].
-    node_5 expects answers ["Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    die Antwort auf Pflegegrad mindestens_3 für Fall 1 ist false.
+    die Antwort auf Eigenanteil über 800 eur für Fall 1 ist true.
+    die Antwort auf Alleinlebend für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Pflegegrad mindestens_3 gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_4 is, as stated in "hardship-with-text-and-action.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "hardship-with-text-and-action.ruml" bei generated_4:
     % the leaf 5 answered no, the others yes
-    the answer to Pflegegrad mindestens 3 for case 1 is true.
-    the answer to Eigenanteil über 800 eur for case 1 is false.
-    the answer to Alleinlebend for case 1 is true.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_4 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_6 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    die Antwort auf Pflegegrad mindestens_3 für Fall 1 ist true.
+    die Antwort auf Eigenanteil über 800 eur für Fall 1 ist false.
+    die Antwort auf Alleinlebend für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_6 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_5 is, as stated in "hardship-with-text-and-action.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "hardship-with-text-and-action.ruml" bei generated_5:
     % the leaf 6 answered no, the others yes
-    the answer to Pflegegrad mindestens 3 for case 1 is true.
-    the answer to Eigenanteil über 800 eur for case 1 is true.
-    the answer to Alleinlebend for case 1 is false.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_4 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Alleinlebend holds for case 1"].
+    die Antwort auf Pflegegrad mindestens_3 für Fall 1 ist true.
+    die Antwort auf Eigenanteil über 800 eur für Fall 1 ist true.
+    die Antwort auf Alleinlebend für Fall 1 ist false.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Alleinlebend gilt für Fall 1"].
 
-scenario generated_6 is, as stated in "hardship-with-text-and-action.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "hardship-with-text-and-action.ruml" bei generated_6:
     % every leaf answered no
-    the answer to Pflegegrad mindestens 3 for case 1 is false.
-    the answer to Eigenanteil über 800 eur for case 1 is false.
-    the answer to Alleinlebend for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Härtefall liegt vor holds for case 1"].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Pflegegrad mindestens 3 holds for case 1"].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Alleinlebend holds for case 1"].
+    die Antwort auf Pflegegrad mindestens_3 für Fall 1 ist false.
+    die Antwort auf Eigenanteil über 800 eur für Fall 1 ist false.
+    die Antwort auf Alleinlebend für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1"].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Pflegegrad mindestens_3 gilt für Fall 1"].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Alleinlebend gilt für Fall 1"].
 
-query node_1 is:
-    Härtefallleistung holds for case 1.
+Abfrage node_1 ist:
+    Härtefallleistung gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Härtefallleistung holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Härtefallleistung gilt für Fall 1.
 
-query node_2 is:
-    Härtefall liegt vor holds for case 1.
+Abfrage node_2 ist:
+    Härtefall liegt_vor gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Härtefall liegt vor holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1.
 
-query node_4 is:
-    Pflegegrad mindestens 3 holds for case 1.
+Abfrage node_4 ist:
+    Pflegegrad mindestens_3 gilt für Fall 1.
 
-query not_node_4 is:
-    it is not the case that Pflegegrad mindestens 3 holds for case 1.
+Abfrage not_node_4 ist:
+    es ist nicht der Fall dass Pflegegrad mindestens_3 gilt für Fall 1.
 
-query node_5 is:
-    Eigenanteil über 800 eur holds for case 1.
+Abfrage node_5 ist:
+    Eigenanteil über 800 eur gilt für Fall 1.
 
-query not_node_5 is:
-    it is not the case that Eigenanteil über 800 eur holds for case 1.
+Abfrage not_node_5 ist:
+    es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1.
 
-query node_6 is:
-    Alleinlebend holds for case 1.
+Abfrage node_6 ist:
+    Alleinlebend gilt für Fall 1.
 
-query not_node_6 is:
-    it is not the case that Alleinlebend holds for case 1.
+Abfrage not_node_6 ist:
+    es ist nicht der Fall dass Alleinlebend gilt für Fall 1.
 

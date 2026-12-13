@@ -21,7 +21,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | text(text_main) | text | encoded | a document of the twin (a law carried as Akoma Ntoso) | main | Sozialgesetzbuch (SGB) Zwölftes Buch (XII) – Sozialhilfe |
-| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Aufgabe der Sozialhilfe holds for *a case* | label: Aufgabe der Sozialhilfe; RUML: undefined until answered |
+| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Aufgabe der Sozialhilfe gilt für *einen Fall* | label: Aufgabe der Sozialhilfe; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

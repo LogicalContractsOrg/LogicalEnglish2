@@ -26,7 +26,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | dp_country | data point | approximated | declared, and read by no expression: not a sentence of the twin |  | kept in the original under sources/ |
 | dp_birth_date | data point | approximated | declared, and read by no expression: not a sentence of the twin |  | kept in the original under sources/ |
 | dp_vat_id | data point | approximated | declared, and read by no expression: not a sentence of the twin |  | kept in the original under sources/ |
-| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Antrag ist zulässig holds for *a case* | label: Antrag ist zulässig; RUML: undefined until answered |
+| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Antrag ist_zulässig gilt für *einen Fall* | label: Antrag ist zulässig; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

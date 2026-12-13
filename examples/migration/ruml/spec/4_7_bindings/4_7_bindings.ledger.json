@@ -27,7 +27,7 @@
     },
     {
       "element":"dp_zve",
-      "in_program":"the Zu versteuerndes Einkommen of *a case* is *a number*",
+      "in_program":"zu versteuerndes Einkommen *eines Falls* ist *eine Zahl*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"unit: EUR",
@@ -35,7 +35,7 @@
     },
     {
       "element":"dp_einkommensteuer",
-      "in_program":"the Festzusetzende Einkommensteuer of *a case* is *a number*",
+      "in_program":"Festzusetzende Einkommensteuer *eines Falls* ist *eine Zahl*",
       "kind":"data point",
       "mapping":"a sentence that the scenarios state",
       "note":"unit: EUR",
@@ -43,7 +43,7 @@
     },
     {
       "element":"dp_einkommensteuer",
-      "in_program":"the Festzusetzende Einkommensteuer of *a case*",
+      "in_program":"Festzusetzende Einkommensteuer *eines Falls*",
       "kind":"computed data point",
       "mapping":"a computed data point: (dp_zve - 11604) * 0.14",
       "note":"",
@@ -51,7 +51,7 @@
     },
     {
       "element":"node(1)",
-      "in_program":"Kredit wird gewährt holds for *a case*",
+      "in_program":"Kredit wird gewährt gilt für *einen Fall*",
       "kind":"leaf",
       "mapping":"a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`)",
       "note":"label: Kredit wird gewährt; RUML: undefined until answered",

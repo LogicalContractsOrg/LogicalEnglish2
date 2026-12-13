@@ -5,66 +5,68 @@
 % status: draft
 % The original is sources/source-references.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    Haftung nach § 823 bgb holds for *a case*.
-    the answer to Haftung nach § 823 bgb for *a case* is *a truth value*; scenario element.
-    Haftung nach § 823 bgb would hold for *a case*; unknown.
+die Vorlagen sind:
+    Haftung nach_§ 823 bgb gilt für *einen Fall*.
+    die Antwort auf Haftung nach_§ 823 bgb für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Haftung nach_§ 823 bgb würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r4_11_source_references includes:
+die Wissensbasis r4_11_source_references enthält:
 
-the text of the_rulemap is at "sources/source-references.ruml".
+der Text von the_rulemap ist unter "sources/source-references.ruml".
 
-bgh 2024 is published at "https://www.bundesgerichtshof.de/2024/123".
+bgh 2024 ist veröffentlicht unter "https://www.bundesgerichtshof.de/2024/123".
 
-mueller 2024 is published at "https://www.jurpc.de/2024/123".
+mueller 2024 ist veröffentlicht unter "https://www.jurpc.de/2024/123".
 
-bmf income tax is published at "https://www.bundesfinanzministerium.de/bmf-schreiben/2024-01-01-einkommensteuer".
+bmf income tax ist veröffentlicht unter "https://www.bundesfinanzministerium.de/bmf-schreiben/2024-01-01-einkommensteuer".
 
-rule node_1 with provenance the_rulemap at node 1:
-Haftung nach § 823 bgb holds for a case if
-    the answer to Haftung nach § 823 bgb for the case is true.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Haftung nach_ § 823 bgb gilt für einen Fall wenn
+    die Antwort auf Haftung nach_ § 823 bgb für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Haftung nach § 823 bgb holds for a case if
-    it is not the case that the answer to Haftung nach § 823 bgb for the case is a truth value
-    and Haftung nach § 823 bgb would hold for the case.
+Haftung nach_ § 823 bgb gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Haftung nach_ § 823 bgb für den Fall ein Wahrheitswert ist
+    und Haftung nach_ § 823 bgb für den Fall gelten würde.
 
-scenario generated_1 is, as stated in "source-references.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "source-references.ruml" bei generated_1:
     % no data
-    node_1 expects answers ["Haftung nach § 823 bgb holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Haftung nach § 823 bgb holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Haftung nach_§ 823 bgb gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Haftung nach_§ 823 bgb gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_2 is, as stated in "source-references.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "source-references.ruml" bei generated_2:
     % every leaf answered yes
-    the answer to Haftung nach § 823 bgb for case 1 is true.
-    node_1 expects answers ["Haftung nach § 823 bgb holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
+    die Antwort auf Haftung nach_ § 823 bgb für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Haftung nach_§ 823 bgb gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "source-references.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "source-references.ruml" bei generated_3:
     % the leaf 1 answered no, the others yes
-    the answer to Haftung nach § 823 bgb for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Haftung nach § 823 bgb holds for case 1"].
+    die Antwort auf Haftung nach_ § 823 bgb für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Haftung nach_§ 823 bgb gilt für Fall 1"].
 
-scenario generated_4 is, as stated in "source-references.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "source-references.ruml" bei generated_4:
     % every leaf answered no
-    the answer to Haftung nach § 823 bgb for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Haftung nach § 823 bgb holds for case 1"].
+    die Antwort auf Haftung nach_ § 823 bgb für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Haftung nach_§ 823 bgb gilt für Fall 1"].
 
-query node_1 is:
-    Haftung nach § 823 bgb holds for case 1.
+Abfrage node_1 ist:
+    Haftung nach_ § 823 bgb gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Haftung nach § 823 bgb holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Haftung nach_ § 823 bgb gilt für Fall 1.
 

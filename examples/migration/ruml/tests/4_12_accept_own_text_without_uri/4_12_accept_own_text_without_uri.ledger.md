@@ -21,7 +21,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | text(text_3f2c9a1e4b7d4e0f9a6c1b2d3e4f5a6b) | text | encoded | a document of the twin (a text carried in the file) | text 3f2c9a1e4b7d4e0f9a6c1b2d3e4f5a6b | Benutzungssatzung der Stadtbibliothek |
-| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Benutzungsberechtigung holds for *a case* | label: Benutzungsberechtigung; RUML: undefined until answered |
+| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Benutzungsberechtigung gilt für *einen Fall* | label: Benutzungsberechtigung; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

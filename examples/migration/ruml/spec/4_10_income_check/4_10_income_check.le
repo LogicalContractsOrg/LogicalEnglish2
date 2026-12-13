@@ -6,61 +6,63 @@
 % status: draft
 % The original is sources/income-check.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Jahreseinkommen of *a case* is *a number*; scenario element.
-    Einkommensprüfung holds for *a case*.
-    Einkommensprüfung would hold for *a case*; unknown.
+die Vorlagen sind:
+    Jahreseinkommen *eines Falls* ist *eine Zahl*; undefiniert.
+    Einkommensprüfung gilt für *einen Fall*.
+    Einkommensprüfung würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r4_10_income_check includes:
+die Wissensbasis r4_10_income_check enthält:
 
-the text of the_rulemap is at "sources/income-check.ruml".
+der Text von the_rulemap ist unter "sources/income-check.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Einkommensprüfung holds for a case if
-    the Jahreseinkommen of the case is a number N
-    and N > 50000.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Einkommensprüfung gilt für einen Fall wenn
+    Jahreseinkommen des Falls eine Zahl Z ist
+    und Z > 50000.
 
 % Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Einkommensprüfung holds for a case if
-    it is not the case that the Jahreseinkommen of the case is a number
-    and Einkommensprüfung would hold for the case.
+Einkommensprüfung gilt für einen Fall wenn
+    es ist nicht der Fall dass Jahreseinkommen des Falls eine Zahl ist
+    und Einkommensprüfung für den Fall gelten würde.
 
-scenario generated_1 is, as stated in "income-check.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "income-check.ruml" bei generated_1:
     % every data point its first value
-    the Jahreseinkommen of case 1 is 50000.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Jahreseinkommen von Fall 1 ist 50000.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_2 is, as stated in "income-check.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "income-check.ruml" bei generated_2:
     % dp_annual_income has no value
-    node_1 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Einkommensprüfung holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_3 is, as stated in "income-check.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "income-check.ruml" bei generated_3:
     % dp_annual_income is 49999
-    the Jahreseinkommen of case 1 is 49999.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
+    Jahreseinkommen von Fall 1 ist 49999.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
 
-scenario generated_4 is, as stated in "income-check.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "income-check.ruml" bei generated_4:
     % dp_annual_income is 50001
-    the Jahreseinkommen of case 1 is 50001.
-    node_1 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
+    Jahreseinkommen von Fall 1 ist 50001.
+    node_1 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
 
-query node_1 is:
-    Einkommensprüfung holds for case 1.
+Abfrage node_1 ist:
+    Einkommensprüfung gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Einkommensprüfung holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1.
 

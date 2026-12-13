@@ -6,162 +6,164 @@
 % validFrom: 2024-01-01T00:00:00Z
 % The original is sources/accept-modular-with-single-parent.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    Antrag holds for *a case*.
-    Antrag_a holds for *a case*.
-    Antrag_b holds for *a case*.
-    Nur einmal referenziert holds for *a case*.
-    Einfach referenziert holds for *a case*.
-    the answer to Nur einmal referenziert for *a case* is *a truth value*; scenario element.
-    Nur einmal referenziert would hold for *a case*; unknown.
-    the answer to Einfach referenziert for *a case* is *a truth value*; scenario element.
-    Einfach referenziert would hold for *a case*; unknown.
+die Vorlagen sind:
+    Antrag gilt für *einen Fall*.
+    Antrag_a gilt für *einen Fall*.
+    Antrag_b gilt für *einen Fall*.
+    nur einmal referenziert gilt für *einen Fall*.
+    Einfach referenziert gilt für *einen Fall*.
+    die Antwort auf nur einmal referenziert für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    nur einmal referenziert würde für *einen Fall* gelten; unbekannt.
+    die Antwort auf Einfach referenziert für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Einfach referenziert würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r6_2_accept_modular_with_single_parent includes:
+die Wissensbasis r6_2_accept_modular_with_single_parent enthält:
 
-the text of the_rulemap is at "sources/accept-modular-with-single-parent.ruml".
+der Text von the_rulemap ist unter "sources/accept-modular-with-single-parent.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Antrag holds for a case if
-    Antrag_a holds for the case
-    and Antrag_b holds for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Antrag gilt für einen Fall wenn
+    Antrag_a für den Fall gilt
+    und Antrag_b für den Fall gilt.
 
-rule node_2 with provenance the_rulemap at node 2:
-Antrag_a holds for a case if
-    Nur einmal referenziert holds for the case.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Antrag_a gilt für einen Fall wenn
+    nur einmal referenziert für den Fall gilt.
 
-rule node_3 with provenance the_rulemap at node 3:
-Antrag_b holds for a case if
-    Einfach referenziert holds for the case.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Antrag_b gilt für einen Fall wenn
+    Einfach referenziert für den Fall gilt.
 
-rule node_5 with provenance the_rulemap at node 5:
-Nur einmal referenziert holds for a case if
-    the answer to Nur einmal referenziert for the case is true.
-
-% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Nur einmal referenziert holds for a case if
-    it is not the case that the answer to Nur einmal referenziert for the case is a truth value
-    and Nur einmal referenziert would hold for the case.
-
-rule node_6 with provenance the_rulemap at node 6:
-Einfach referenziert holds for a case if
-    the answer to Einfach referenziert for the case is true.
+Regel node_5 mit Quellenangabe the_rulemap bei node 5:
+nur einmal referenziert gilt für einen Fall wenn
+    die Antwort auf nur einmal referenziert für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Einfach referenziert holds for a case if
-    it is not the case that the answer to Einfach referenziert for the case is a truth value
-    and Einfach referenziert would hold for the case.
+nur einmal referenziert gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf nur einmal referenziert für den Fall ein Wahrheitswert ist
+    und nur einmal referenziert für den Fall gelten würde.
 
-scenario generated_1 is, as stated in "accept-modular-with-single-parent.ruml" at generated_1:
+Regel node_6 mit Quellenangabe the_rulemap bei node 6:
+Einfach referenziert gilt für einen Fall wenn
+    die Antwort auf Einfach referenziert für den Fall true ist.
+
+% Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
+Einfach referenziert gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Einfach referenziert für den Fall ein Wahrheitswert ist
+    und Einfach referenziert für den Fall gelten würde.
+
+Szenario generated_1 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_1:
     % no data
-    node_1 expects answers ["Antrag holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Antrag holds for case 1"] and any unknowns.
-    node_2 expects answers ["Antrag_a holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Antrag_a holds for case 1"] and any unknowns.
-    node_3 expects answers ["Antrag_b holds for case 1"] and any unknowns.
-    not_node_3 expects answers ["it is not the case that Antrag_b holds for case 1"] and any unknowns.
-    node_5 expects answers ["Nur einmal referenziert holds for case 1"] and any unknowns.
-    not_node_5 expects answers ["it is not the case that Nur einmal referenziert holds for case 1"] and any unknowns.
-    node_6 expects answers ["Einfach referenziert holds for case 1"] and any unknowns.
-    not_node_6 expects answers ["it is not the case that Einfach referenziert holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Antrag gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antrag gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Antrag_a gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Antrag_a gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Antrag_b gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Antrag_b gilt für Fall 1"] und beliebige Unbekannte.
+    node_5 erwartet die Antworten ["nur einmal referenziert gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass nur einmal referenziert gilt für Fall 1"] und beliebige Unbekannte.
+    node_6 erwartet die Antworten ["Einfach referenziert gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Einfach referenziert gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_2 is, as stated in "accept-modular-with-single-parent.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_2:
     % every leaf answered yes
-    the answer to Nur einmal referenziert for case 1 is true.
-    the answer to Einfach referenziert for case 1 is true.
-    node_1 expects answers ["Antrag holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Antrag_a holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Antrag_b holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_5 expects answers ["Nur einmal referenziert holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Einfach referenziert holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    die Antwort auf nur einmal referenziert für Fall 1 ist true.
+    die Antwort auf Einfach referenziert für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Antrag gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antrag_a gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Antrag_b gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["nur einmal referenziert gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Einfach referenziert gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "accept-modular-with-single-parent.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_3:
     % the leaf 5 answered no, the others yes
-    the answer to Nur einmal referenziert for case 1 is false.
-    the answer to Einfach referenziert for case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Antrag holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Antrag_a holds for case 1"].
-    node_3 expects answers ["Antrag_b holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Nur einmal referenziert holds for case 1"].
-    node_6 expects answers ["Einfach referenziert holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    die Antwort auf nur einmal referenziert für Fall 1 ist false.
+    die Antwort auf Einfach referenziert für Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antrag gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Antrag_a gilt für Fall 1"].
+    node_3 erwartet die Antworten ["Antrag_b gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass nur einmal referenziert gilt für Fall 1"].
+    node_6 erwartet die Antworten ["Einfach referenziert gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_4 is, as stated in "accept-modular-with-single-parent.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_4:
     % the leaf 6 answered no, the others yes
-    the answer to Nur einmal referenziert for case 1 is true.
-    the answer to Einfach referenziert for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Antrag holds for case 1"].
-    node_2 expects answers ["Antrag_a holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Antrag_b holds for case 1"].
-    node_5 expects answers ["Nur einmal referenziert holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Einfach referenziert holds for case 1"].
+    die Antwort auf nur einmal referenziert für Fall 1 ist true.
+    die Antwort auf Einfach referenziert für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antrag gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antrag_a gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Antrag_b gilt für Fall 1"].
+    node_5 erwartet die Antworten ["nur einmal referenziert gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Einfach referenziert gilt für Fall 1"].
 
-scenario generated_5 is, as stated in "accept-modular-with-single-parent.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "accept-modular-with-single-parent.ruml" bei generated_5:
     % every leaf answered no
-    the answer to Nur einmal referenziert for case 1 is false.
-    the answer to Einfach referenziert for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Antrag holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Antrag_a holds for case 1"].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Antrag_b holds for case 1"].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Nur einmal referenziert holds for case 1"].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Einfach referenziert holds for case 1"].
+    die Antwort auf nur einmal referenziert für Fall 1 ist false.
+    die Antwort auf Einfach referenziert für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antrag gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Antrag_a gilt für Fall 1"].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Antrag_b gilt für Fall 1"].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass nur einmal referenziert gilt für Fall 1"].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Einfach referenziert gilt für Fall 1"].
 
-query node_1 is:
-    Antrag holds for case 1.
+Abfrage node_1 ist:
+    Antrag gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Antrag holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Antrag gilt für Fall 1.
 
-query node_2 is:
-    Antrag_a holds for case 1.
+Abfrage node_2 ist:
+    Antrag_a gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Antrag_a holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Antrag_a gilt für Fall 1.
 
-query node_3 is:
-    Antrag_b holds for case 1.
+Abfrage node_3 ist:
+    Antrag_b gilt für Fall 1.
 
-query not_node_3 is:
-    it is not the case that Antrag_b holds for case 1.
+Abfrage not_node_3 ist:
+    es ist nicht der Fall dass Antrag_b gilt für Fall 1.
 
-query node_5 is:
-    Nur einmal referenziert holds for case 1.
+Abfrage node_5 ist:
+    nur einmal referenziert gilt für Fall 1.
 
-query not_node_5 is:
-    it is not the case that Nur einmal referenziert holds for case 1.
+Abfrage not_node_5 ist:
+    es ist nicht der Fall dass nur einmal referenziert gilt für Fall 1.
 
-query node_6 is:
-    Einfach referenziert holds for case 1.
+Abfrage node_6 ist:
+    Einfach referenziert gilt für Fall 1.
 
-query not_node_6 is:
-    it is not the case that Einfach referenziert holds for case 1.
+Abfrage not_node_6 ist:
+    es ist nicht der Fall dass Einfach referenziert gilt für Fall 1.
 

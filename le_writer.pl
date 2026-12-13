@@ -2094,7 +2094,7 @@ single(Ctx, St, not(G), Node) :- !,
     %  A negation of a negation is a block: on one line, `it is not the case
     %  that it is not the case that X` reads as the generic "is" sentence.
     (   line_goal(G), \+ G = not(_)
-    ->  goal_text(Ctx, St, G, GT),
+    ->  sub_clause(St, goal_text(Ctx, St, G, GT)),
         format(atom(T), '~w ~w', [NTC, GT]),
         Node = node(none, T, [])
     ;   seq(Ctx, St, G, Kids),
@@ -2115,7 +2115,7 @@ single(Ctx, St, according_to(G, S), Node) :- !,
     append(Kids0, [node(none, ScopeLine, [])], Kids),
     Node = node(Op, T, Kids).
 single(Ctx, St, G, node(none, T, [])) :-
-    goal_text(Ctx, St, G, T).
+    sub_clause(St, goal_text(Ctx, St, G, T)).
 
 %   A conjunction or disjunction that has to be ONE line with children: its
 %   leftmost condition is the line, every connective up the left spine a child.
@@ -3212,12 +3212,19 @@ substitute_placeholder(PH-Ref, T0, T) :-
 %   A literal through its template.
 render_literal(Ctx, St, G, T) :-
     Ctx = ctx(Dicts, _, _),
-    (   callable(G), functor(G, _, N), lookup_td_for(Dicts, G, td(_, _, WV0, _, _, _, _))
+    (   callable(G), functor(G, _, N), lookup_td_for(Dicts, G, td(_, _, WV0, _, _, _, TdText))
     ->  copy_term(WV0, WV1),
         template_fa_vars(WV1, FAVars),
         G =.. [_|Args],
-        (   length(FAVars, N) -> maplist(arg_marker, Args, FAVars) ; true ),
-        render_wv(Ctx, St, WV1, T)
+        (   length(FAVars, N)
+        ->  (   slot_phrases(TdText, N, Phrases)
+            ->  maplist(slot_arg_marker, Args, Phrases, FAVars)
+            ;   maplist(arg_marker, Args, FAVars)
+            )
+        ;   true
+        ),
+        verb_last(WV1, WV2),
+        render_wv(Ctx, St, WV2, T)
     ;   G = unknown_template(Tokens)
     ->  tokens_text(Tokens, T)
     ;   G = unknown_template(Tokens, _, _)
@@ -3292,11 +3299,99 @@ render_wv(Ctx, St, WV, T) :-
     atomic_list_concat(Ts1, ' ', T0),
     tidy_punctuation(T0, T).
 
+%   In a language whose articles show the case of a noun (German,
+%   writer_words.csv `slot_articles`), a variable is written with the
+%   article and the noun of the template's own place: "gilt für *einen
+%   Fall*" gives "gilt für einen Fall", then "gilt für den Fall"; "*eines
+%   Falls*" gives "des Falls". Only where the place's noun names the
+%   variable's type (the reader's noun endings tell Fall and Falls apart);
+%   else the article of the type, as before.
+slot_phrases(Text0, N, Phrases) :-
+    writer_word(slot_articles, SA), SA \== '',
+    to_text(Text0, Text),
+    atomic_list_concat(Parts, '*', Text),
+    findall(P, ( nth0(I, Parts, P0), I mod 2 =:= 1, normalize_space(atom(P), P0) ), Phrases),
+    length(Phrases, N).
+
+slot_arg_marker(A, Phrase, '$arg'(A, Phrase)).
+
+slot_var_text(St, V, Phrase, Text) :-
+    St = st(Mode, Names, M, _), Mode \== query,
+    name_info(Names, V, ni(_Type, Name, Id)), Id == none,
+    atomic_list_concat([Art|NounWs], ' ', Phrase), NounWs \== [],
+    atomic_list_concat(NounWs, ' ', Noun),
+    writer_word(slot_articles, SA), atomic_list_concat(Pairs, '|', SA),
+    member(Pair, Pairs), atomic_list_concat([Art, Def], '=', Pair), !,
+    same_noun(Name, Noun),
+    arg(1, M, Mentioned),
+    (   memberchk_eq(V, Mentioned) -> format(atom(Text), '~w ~w', [Def, Noun])
+    ;   setarg(1, M, [V|Mentioned]), format(atom(Text), '~w ~w', [Art, Noun])
+    ).
+
+%   A name in a place of the genitive ("Alter *eines Falls*"): "von Fall 1",
+%   which the reader reads as the name (genitive_preposition).
+genitive_name(A, Phrase, Ctx, St, T) :-
+    atom(A), \+ number(A),
+    sub_atom(Phrase, 0, _, _, 'eines '),
+    le_i18n:le_active_language(Lang),
+    catch(le_i18n:language_param(Lang, genitive_preposition, GP), _, fail),
+    ( is_list(GP) -> GP = [Von|_] ; atomic_list_concat([Von|_], '|', GP) ),
+    arg_text(Ctx, St, A, AT),
+    format(atom(T), '~w ~w', [Von, AT]).
+
+%   Fall and Falls, Kunde and Kunden: one noun (the language's noun endings).
+same_noun(Name, Noun) :-
+    format(atom(A), '~w', [Name]), format(atom(B), '~w', [Noun]),
+    (   A == B -> true
+    ;   le_i18n:le_active_language(Lang),
+        catch(le_i18n:language_param(Lang, noun_endings, Es0), _, fail),
+        ( is_list(Es0) -> Es = Es0 ; atomic_list_concat(Es, '|', Es0) ),
+        (   member(E, Es), atom_concat(A, E, B) -> true
+        ;   member(E, Es), atom_concat(B, E, A)
+        )
+    ).
+
+%   In a condition, a language whose verb goes to the end of a clause after
+%   `wenn`, `und`, `dass` (German, word_order verb_moves) has its finite
+%   verb written last: "wenn Antragsteller volljährig für den Fall gilt",
+%   which the reader reads back as the template (le_grammar,
+%   verb_moved_tokens/3). The verb is the template's last word among
+%   writer_words.csv `finite_verbs`; only while a condition is written
+%   (le_writer_clause = sub).
+verb_last(WV, WV1) :-
+    nb_current(le_writer_clause, sub),
+    writer_word(finite_verbs, FV), FV \== '',
+    atomic_list_concat(Vs, '|', FV),
+    findall(I, ( nth1(I, WV, W), atom(W), memberchk(W, Vs) ), Is), Is \== [],
+    last(Is, I), length(WV, L), I < L,
+    %  the reader puts a verb back only where it may stand: not after an
+    %  article or a preposition ("Unterschrift liegt vor | gilt" stays)
+    (   I > 1, nth1(I, WV, _), I0 is I - 1, nth1(I0, WV, Prev), atom(Prev)
+    ->  \+ le_grammar:noun_phrase_opener(word(Prev))
+    ;   true
+    ),
+    nth1(I, WV, Verb, Rest),
+    append(Rest, [Verb], WV1), !.
+verb_last(WV, WV).
+
+%   (a query is a main clause: its verb stays where the template has it)
+sub_clause(St, Goal) :- St = st(query, _, _, _), !, call(Goal).
+sub_clause(_, Goal) :-
+    (   nb_current(le_writer_clause, Old) -> true ; Old = main ),
+    b_setval(le_writer_clause, sub),
+    call(Goal),
+    b_setval(le_writer_clause, Old).
+
 %   A template's argument places are bound to '$arg'(Value) before its words
 %   are written, so a value is never mistaken for one of the words.
 arg_marker(A, '$arg'(A)).
 
 wv_text(Ctx, St, X, T) :- nonvar(X), X = '$arg'(A), !, arg_text(Ctx, St, A, T).
+wv_text(Ctx, St, X, T) :- nonvar(X), X = '$arg'(A, Phrase), !,
+    (   var(A), slot_var_text(St, A, Phrase, T0) -> T = T0
+    ;   genitive_name(A, Phrase, Ctx, St, T0) -> T = T0
+    ;   arg_text(Ctx, St, A, T)
+    ).
 wv_text(Ctx, St, X, T) :- var(X), !, arg_text(Ctx, St, X, T).
 wv_text(Ctx, St, X, T) :- \+ atomic(X), !, arg_text(Ctx, St, X, T).
 wv_text(_, _, W, T) :- ( string(W) -> render_string(W, T) ; format(atom(T), '~w', [W]) ).

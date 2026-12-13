@@ -23,7 +23,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | context(ctx_estg_sha3) | context | approximated | context material (administrativeGuidance): § 32a EStG - Einkommensteuertarif | estg sha3 | context material is listed, not reasoned with |
 | context(ctx_estg_sha256) | context | approximated | context material (administrativeGuidance): § 32a EStG - Einkommensteuertarif | estg sha256 | context material is listed, not reasoned with |
 | context(ctx_estg_blake3) | context | approximated | context material (administrativeGuidance): § 32a EStG - Einkommensteuertarif | estg blake3 | context material is listed, not reasoned with |
-| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Antrag holds for *a case* | label: Antrag; RUML: undefined until answered |
+| node(1) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Antrag gilt für *einen Fall* | label: Antrag; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

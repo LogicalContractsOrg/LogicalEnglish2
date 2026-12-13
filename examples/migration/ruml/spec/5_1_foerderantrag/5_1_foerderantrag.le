@@ -6,367 +6,369 @@
 % validFrom: 2024-01-01T00:00:00Z
 % The original is sources/foerderantrag.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Alter des Antragstellers of *a case* is *a number*; scenario element.
-    the Jahreseinkommen of *a case* is *a number*; scenario element.
-    the Härtefall anerkannt of *a case* is *a truth value*; scenario element.
-    the Bundesland des Wohnsitzes of *a case* is *a text*; scenario element.
-    Fördervoraussetzungen holds for *a case*.
-    Antragsteller volljährig holds for *a case*.
-    Einkommensprüfung holds for *a case*.
-    Einkommen unter Grenze holds for *a case*.
-    Härtefall anerkannt holds for *a case*.
-    Wohnsitz in Bayern holds for *a case*.
-    Antragsteller volljährig would hold for *a case*; unknown.
-    Einkommen unter Grenze would hold for *a case*; unknown.
+die Vorlagen sind:
+    Alter des Antragstellers *eines Falls* ist *eine Zahl*; undefiniert.
+    Jahreseinkommen *eines Falls* ist *eine Zahl*; undefiniert.
+    Härtefall anerkannt *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Bundesland des Wohnsitzes *eines Falls* ist *ein Text*; undefiniert.
+    Fördervoraussetzungen gilt für *einen Fall*.
+    Antragsteller volljährig gilt für *einen Fall*.
+    Einkommensprüfung gilt für *einen Fall*.
+    Einkommen unter Grenze gilt für *einen Fall*.
+    Härtefall anerkannt gilt für *einen Fall*.
+    Wohnsitz in Bayern gilt für *einen Fall*.
+    Antragsteller volljährig würde für *einen Fall* gelten; unbekannt.
+    Einkommen unter Grenze würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r5_1_foerderantrag includes:
+die Wissensbasis r5_1_foerderantrag enthält:
 
-the text of the_rulemap is at "sources/foerderantrag.ruml".
+der Text von the_rulemap ist unter "sources/foerderantrag.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Fördervoraussetzungen holds for a case if
-    Antragsteller volljährig holds for the case
-    and Einkommensprüfung holds for the case
-    and Wohnsitz in Bayern holds for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Fördervoraussetzungen gilt für einen Fall wenn
+    Antragsteller volljährig für den Fall gilt
+    und Einkommensprüfung für den Fall gilt
+    und Wohnsitz in Bayern für den Fall gilt.
 
-rule node_2 with provenance the_rulemap at node 2:
-Antragsteller volljährig holds for a case if
-    the Alter des Antragstellers of the case is a number N
-    and N >= 18.
-
-% Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Antragsteller volljährig holds for a case if
-    it is not the case that the Alter des Antragstellers of the case is a number
-    and Antragsteller volljährig would hold for the case.
-
-rule node_3 with provenance the_rulemap at node 3:
-Einkommensprüfung holds for a case if
-    Einkommen unter Grenze holds for the case.
-
-rule node_3 with provenance the_rulemap at node 3:
-Einkommensprüfung holds for a case if
-    Härtefall anerkannt holds for the case.
-
-rule node_6 with provenance the_rulemap at node 6:
-Wohnsitz in Bayern holds for a case if
-    the Bundesland des Wohnsitzes of the case is "BY".
-
-rule node_4 with provenance the_rulemap at node 4:
-Einkommen unter Grenze holds for a case if
-    the Jahreseinkommen of the case is a number N
-    and N <= 40000.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Antragsteller volljährig gilt für einen Fall wenn
+    Alter des Antragstellers des Falls eine Zahl Z ist
+    und Z >= 18.
 
 % Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Einkommen unter Grenze holds for a case if
-    it is not the case that the Jahreseinkommen of the case is a number
-    and Einkommen unter Grenze would hold for the case.
+Antragsteller volljährig gilt für einen Fall wenn
+    es ist nicht der Fall dass Alter des Antragstellers des Falls eine Zahl ist
+    und Antragsteller volljährig für den Fall gelten würde.
 
-rule node_5 with provenance the_rulemap at node 5:
-Härtefall anerkannt holds for a case if
-    the Härtefall anerkannt of the case is true.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Einkommensprüfung gilt für einen Fall wenn
+    Einkommen unter Grenze für den Fall gilt.
 
-scenario generated_1 is, as stated in "foerderantrag.ruml" at generated_1:
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Einkommensprüfung gilt für einen Fall wenn
+    Härtefall anerkannt für den Fall gilt.
+
+Regel node_6 mit Quellenangabe the_rulemap bei node 6:
+Wohnsitz in Bayern gilt für einen Fall wenn
+    Bundesland des Wohnsitzes des Falls "BY" ist.
+
+Regel node_4 mit Quellenangabe the_rulemap bei node 4:
+Einkommen unter Grenze gilt für einen Fall wenn
+    Jahreseinkommen des Falls eine Zahl Z ist
+    und Z <= 40000.
+
+% Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
+Einkommen unter Grenze gilt für einen Fall wenn
+    es ist nicht der Fall dass Jahreseinkommen des Falls eine Zahl ist
+    und Einkommen unter Grenze für den Fall gelten würde.
+
+Regel node_5 mit Quellenangabe the_rulemap bei node 5:
+Härtefall anerkannt gilt für einen Fall wenn
+    Härtefall anerkannt des Falls true ist.
+
+Szenario generated_1 ist, wie angegeben in "foerderantrag.ruml" bei generated_1:
     % every data point its first value
-    the Alter des Antragstellers of case 1 is 18.
-    the Jahreseinkommen of case 1 is 40000.
-    the Härtefall anerkannt of case 1 is true.
-    the Bundesland des Wohnsitzes of case 1 is "BY".
-    node_1 expects answers ["Fördervoraussetzungen holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Wohnsitz in Bayern holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 18.
+    Jahreseinkommen von Fall 1 ist 40000.
+    Härtefall anerkannt von Fall 1 ist true.
+    Bundesland des Wohnsitzes von Fall 1 ist "BY".
+    node_1 erwartet die Antworten ["Fördervoraussetzungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Wohnsitz in Bayern gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_2 is, as stated in "foerderantrag.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "foerderantrag.ruml" bei generated_2:
     % dp_age has no value
-    the Jahreseinkommen of case 1 is 40000.
-    the Härtefall anerkannt of case 1 is true.
-    the Bundesland des Wohnsitzes of case 1 is "BY".
-    node_1 expects answers ["Fördervoraussetzungen holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Fördervoraussetzungen holds for case 1"] and any unknowns.
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Antragsteller volljährig holds for case 1"] and any unknowns.
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Wohnsitz in Bayern holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Jahreseinkommen von Fall 1 ist 40000.
+    Härtefall anerkannt von Fall 1 ist true.
+    Bundesland des Wohnsitzes von Fall 1 ist "BY".
+    node_1 erwartet die Antworten ["Fördervoraussetzungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Fördervoraussetzungen gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Wohnsitz in Bayern gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "foerderantrag.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "foerderantrag.ruml" bei generated_3:
     % dp_age is 17
-    the Alter des Antragstellers of case 1 is 17.
-    the Jahreseinkommen of case 1 is 40000.
-    the Härtefall anerkannt of case 1 is true.
-    the Bundesland des Wohnsitzes of case 1 is "BY".
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Fördervoraussetzungen holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Antragsteller volljährig holds for case 1"].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Wohnsitz in Bayern holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 17.
+    Jahreseinkommen von Fall 1 ist 40000.
+    Härtefall anerkannt von Fall 1 ist true.
+    Bundesland des Wohnsitzes von Fall 1 ist "BY".
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Fördervoraussetzungen gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Wohnsitz in Bayern gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_4 is, as stated in "foerderantrag.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "foerderantrag.ruml" bei generated_4:
     % dp_age is 19
-    the Alter des Antragstellers of case 1 is 19.
-    the Jahreseinkommen of case 1 is 40000.
-    the Härtefall anerkannt of case 1 is true.
-    the Bundesland des Wohnsitzes of case 1 is "BY".
-    node_1 expects answers ["Fördervoraussetzungen holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Wohnsitz in Bayern holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 19.
+    Jahreseinkommen von Fall 1 ist 40000.
+    Härtefall anerkannt von Fall 1 ist true.
+    Bundesland des Wohnsitzes von Fall 1 ist "BY".
+    node_1 erwartet die Antworten ["Fördervoraussetzungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Wohnsitz in Bayern gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_5 is, as stated in "foerderantrag.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "foerderantrag.ruml" bei generated_5:
     % dp_income has no value
-    the Alter des Antragstellers of case 1 is 18.
-    the Härtefall anerkannt of case 1 is true.
-    the Bundesland des Wohnsitzes of case 1 is "BY".
-    node_1 expects answers ["Fördervoraussetzungen holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers ["it is not the case that Einkommen unter Grenze holds for case 1"] and any unknowns.
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Wohnsitz in Bayern holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 18.
+    Härtefall anerkannt von Fall 1 ist true.
+    Bundesland des Wohnsitzes von Fall 1 ist "BY".
+    node_1 erwartet die Antworten ["Fördervoraussetzungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Wohnsitz in Bayern gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_6 is, as stated in "foerderantrag.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "foerderantrag.ruml" bei generated_6:
     % dp_income is 39999
-    the Alter des Antragstellers of case 1 is 18.
-    the Jahreseinkommen of case 1 is 39999.
-    the Härtefall anerkannt of case 1 is true.
-    the Bundesland des Wohnsitzes of case 1 is "BY".
-    node_1 expects answers ["Fördervoraussetzungen holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Wohnsitz in Bayern holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 18.
+    Jahreseinkommen von Fall 1 ist 39999.
+    Härtefall anerkannt von Fall 1 ist true.
+    Bundesland des Wohnsitzes von Fall 1 ist "BY".
+    node_1 erwartet die Antworten ["Fördervoraussetzungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Wohnsitz in Bayern gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_7 is, as stated in "foerderantrag.ruml" at generated_7:
+Szenario generated_7 ist, wie angegeben in "foerderantrag.ruml" bei generated_7:
     % dp_income is 40001
-    the Alter des Antragstellers of case 1 is 18.
-    the Jahreseinkommen of case 1 is 40001.
-    the Härtefall anerkannt of case 1 is true.
-    the Bundesland des Wohnsitzes of case 1 is "BY".
-    node_1 expects answers ["Fördervoraussetzungen holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Einkommen unter Grenze holds for case 1"].
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Wohnsitz in Bayern holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 18.
+    Jahreseinkommen von Fall 1 ist 40001.
+    Härtefall anerkannt von Fall 1 ist true.
+    Bundesland des Wohnsitzes von Fall 1 ist "BY".
+    node_1 erwartet die Antworten ["Fördervoraussetzungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Einkommen unter Grenze gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Wohnsitz in Bayern gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_8 is, as stated in "foerderantrag.ruml" at generated_8:
+Szenario generated_8 ist, wie angegeben in "foerderantrag.ruml" bei generated_8:
     % dp_hardship has no value
-    the Alter des Antragstellers of case 1 is 18.
-    the Jahreseinkommen of case 1 is 40000.
-    the Bundesland des Wohnsitzes of case 1 is "BY".
-    node_1 expects answers ["Fördervoraussetzungen holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Härtefall anerkannt holds for case 1"].
-    node_6 expects answers ["Wohnsitz in Bayern holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 18.
+    Jahreseinkommen von Fall 1 ist 40000.
+    Bundesland des Wohnsitzes von Fall 1 ist "BY".
+    node_1 erwartet die Antworten ["Fördervoraussetzungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Härtefall anerkannt gilt für Fall 1"].
+    node_6 erwartet die Antworten ["Wohnsitz in Bayern gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_9 is, as stated in "foerderantrag.ruml" at generated_9:
+Szenario generated_9 ist, wie angegeben in "foerderantrag.ruml" bei generated_9:
     % dp_hardship is false
-    the Alter des Antragstellers of case 1 is 18.
-    the Jahreseinkommen of case 1 is 40000.
-    the Härtefall anerkannt of case 1 is false.
-    the Bundesland des Wohnsitzes of case 1 is "BY".
-    node_1 expects answers ["Fördervoraussetzungen holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Härtefall anerkannt holds for case 1"].
-    node_6 expects answers ["Wohnsitz in Bayern holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Alter des Antragstellers von Fall 1 ist 18.
+    Jahreseinkommen von Fall 1 ist 40000.
+    Härtefall anerkannt von Fall 1 ist false.
+    Bundesland des Wohnsitzes von Fall 1 ist "BY".
+    node_1 erwartet die Antworten ["Fördervoraussetzungen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Härtefall anerkannt gilt für Fall 1"].
+    node_6 erwartet die Antworten ["Wohnsitz in Bayern gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_10 is, as stated in "foerderantrag.ruml" at generated_10:
+Szenario generated_10 ist, wie angegeben in "foerderantrag.ruml" bei generated_10:
     % dp_state has no value
-    the Alter des Antragstellers of case 1 is 18.
-    the Jahreseinkommen of case 1 is 40000.
-    the Härtefall anerkannt of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Fördervoraussetzungen holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Wohnsitz in Bayern holds for case 1"].
+    Alter des Antragstellers von Fall 1 ist 18.
+    Jahreseinkommen von Fall 1 ist 40000.
+    Härtefall anerkannt von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Fördervoraussetzungen gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz in Bayern gilt für Fall 1"].
 
-scenario generated_11 is, as stated in "foerderantrag.ruml" at generated_11:
+Szenario generated_11 ist, wie angegeben in "foerderantrag.ruml" bei generated_11:
     % dp_state is "other"
-    the Alter des Antragstellers of case 1 is 18.
-    the Jahreseinkommen of case 1 is 40000.
-    the Härtefall anerkannt of case 1 is true.
-    the Bundesland des Wohnsitzes of case 1 is "other".
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Fördervoraussetzungen holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Wohnsitz in Bayern holds for case 1"].
+    Alter des Antragstellers von Fall 1 ist 18.
+    Jahreseinkommen von Fall 1 ist 40000.
+    Härtefall anerkannt von Fall 1 ist true.
+    Bundesland des Wohnsitzes von Fall 1 ist "other".
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Fördervoraussetzungen gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz in Bayern gilt für Fall 1"].
 
-scenario generated_12 is, as stated in "foerderantrag.ruml" at generated_12:
+Szenario generated_12 ist, wie angegeben in "foerderantrag.ruml" bei generated_12:
     % every data point its last value
-    the Alter des Antragstellers of case 1 is 19.
-    the Jahreseinkommen of case 1 is 40001.
-    the Härtefall anerkannt of case 1 is false.
-    the Bundesland des Wohnsitzes of case 1 is "other".
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Fördervoraussetzungen holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Einkommensprüfung holds for case 1"].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Einkommen unter Grenze holds for case 1"].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Härtefall anerkannt holds for case 1"].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Wohnsitz in Bayern holds for case 1"].
+    Alter des Antragstellers von Fall 1 ist 19.
+    Jahreseinkommen von Fall 1 ist 40001.
+    Härtefall anerkannt von Fall 1 ist false.
+    Bundesland des Wohnsitzes von Fall 1 ist "other".
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Fördervoraussetzungen gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Einkommen unter Grenze gilt für Fall 1"].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Härtefall anerkannt gilt für Fall 1"].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz in Bayern gilt für Fall 1"].
 
-scenario generated_13 is, as stated in "foerderantrag.ruml" at generated_13:
+Szenario generated_13 ist, wie angegeben in "foerderantrag.ruml" bei generated_13:
     % every second data point changed
-    the Alter des Antragstellers of case 1 is 18.
-    the Jahreseinkommen of case 1 is 39999.
-    the Härtefall anerkannt of case 1 is true.
-    the Bundesland des Wohnsitzes of case 1 is "other".
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Fördervoraussetzungen holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Härtefall anerkannt holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Wohnsitz in Bayern holds for case 1"].
+    Alter des Antragstellers von Fall 1 ist 18.
+    Jahreseinkommen von Fall 1 ist 39999.
+    Härtefall anerkannt von Fall 1 ist true.
+    Bundesland des Wohnsitzes von Fall 1 ist "other".
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Fördervoraussetzungen gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Härtefall anerkannt gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz in Bayern gilt für Fall 1"].
 
-scenario generated_14 is, as stated in "foerderantrag.ruml" at generated_14:
+Szenario generated_14 ist, wie angegeben in "foerderantrag.ruml" bei generated_14:
     % no data
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Fördervoraussetzungen holds for case 1"].
-    node_2 expects answers ["Antragsteller volljährig holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Antragsteller volljährig holds for case 1"] and any unknowns.
-    node_3 expects answers ["Einkommensprüfung holds for case 1"] and any unknowns.
-    not_node_3 expects answers ["it is not the case that Einkommensprüfung holds for case 1"] and any unknowns.
-    node_4 expects answers ["Einkommen unter Grenze holds for case 1"] and any unknowns.
-    not_node_4 expects answers ["it is not the case that Einkommen unter Grenze holds for case 1"] and any unknowns.
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Härtefall anerkannt holds for case 1"].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Wohnsitz in Bayern holds for case 1"].
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Fördervoraussetzungen gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_4 erwartet die Antworten ["Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Einkommen unter Grenze gilt für Fall 1"] und beliebige Unbekannte.
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Härtefall anerkannt gilt für Fall 1"].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz in Bayern gilt für Fall 1"].
 
-query node_1 is:
-    Fördervoraussetzungen holds for case 1.
+Abfrage node_1 ist:
+    Fördervoraussetzungen gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Fördervoraussetzungen holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Fördervoraussetzungen gilt für Fall 1.
 
-query node_2 is:
-    Antragsteller volljährig holds for case 1.
+Abfrage node_2 ist:
+    Antragsteller volljährig gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Antragsteller volljährig holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Antragsteller volljährig gilt für Fall 1.
 
-query node_3 is:
-    Einkommensprüfung holds for case 1.
+Abfrage node_3 ist:
+    Einkommensprüfung gilt für Fall 1.
 
-query not_node_3 is:
-    it is not the case that Einkommensprüfung holds for case 1.
+Abfrage not_node_3 ist:
+    es ist nicht der Fall dass Einkommensprüfung gilt für Fall 1.
 
-query node_4 is:
-    Einkommen unter Grenze holds for case 1.
+Abfrage node_4 ist:
+    Einkommen unter Grenze gilt für Fall 1.
 
-query not_node_4 is:
-    it is not the case that Einkommen unter Grenze holds for case 1.
+Abfrage not_node_4 ist:
+    es ist nicht der Fall dass Einkommen unter Grenze gilt für Fall 1.
 
-query node_5 is:
-    Härtefall anerkannt holds for case 1.
+Abfrage node_5 ist:
+    Härtefall anerkannt gilt für Fall 1.
 
-query not_node_5 is:
-    it is not the case that Härtefall anerkannt holds for case 1.
+Abfrage not_node_5 ist:
+    es ist nicht der Fall dass Härtefall anerkannt gilt für Fall 1.
 
-query node_6 is:
-    Wohnsitz in Bayern holds for case 1.
+Abfrage node_6 ist:
+    Wohnsitz in Bayern gilt für Fall 1.
 
-query not_node_6 is:
-    it is not the case that Wohnsitz in Bayern holds for case 1.
+Abfrage not_node_6 ist:
+    es ist nicht der Fall dass Wohnsitz in Bayern gilt für Fall 1.
 

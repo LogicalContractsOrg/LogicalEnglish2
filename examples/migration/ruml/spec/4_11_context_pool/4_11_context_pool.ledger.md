@@ -30,8 +30,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | context(ctx_estg_32a) | context | approximated | context material (administrativeGuidance): § 32a EStG - Einkommensteuertarif | estg 32a | context material is listed, not reasoned with |
 | context(ctx_internal_guidelines) | context | approximated | context material (administrativeGuidance): Interne Bearbeitungsrichtlinien | internal guidelines | context material is listed, not reasoned with |
 | context(ctx_guidelines) | context | approximated | context material (administrativeGuidance): Richtlinien zur Härtefallprüfung | guidelines | context material is listed, not reasoned with |
-| node(1) | AND | encoded | AND of 1 children | Härtefall anerkennen holds for *a case* | label: Härtefall anerkennen? |
-| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Einkommensgrenze unterschritten holds for *a case* | label: Einkommensgrenze unterschritten; RUML: undefined until answered |
+| node(1) | AND | encoded | AND of 1 children | Härtefall anerkennen gilt für *einen Fall* | label: Härtefall anerkennen? |
+| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Einkommensgrenze unterschritten gilt für *einen Fall* | label: Einkommensgrenze unterschritten; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

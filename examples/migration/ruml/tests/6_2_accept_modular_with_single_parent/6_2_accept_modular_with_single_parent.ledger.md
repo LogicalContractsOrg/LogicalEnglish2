@@ -20,11 +20,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| node(1) | AND | encoded | AND of 2 children | Antrag holds for *a case* | label: Antrag |
-| node(2) | AND | encoded | AND of 1 children | Antrag_a holds for *a case* | label: Antrag A |
-| node(3) | AND | encoded | AND of 1 children | Antrag_b holds for *a case* | label: Antrag B |
-| node(5) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Nur einmal referenziert holds for *a case* | label: Nur einmal referenziert; RUML: undefined until answered |
-| node(6) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Einfach referenziert holds for *a case* | label: Einfach referenziert; RUML: undefined until answered |
+| node(1) | AND | encoded | AND of 2 children | Antrag gilt für *einen Fall* | label: Antrag |
+| node(2) | AND | encoded | AND of 1 children | Antrag_a gilt für *einen Fall* | label: Antrag A |
+| node(3) | AND | encoded | AND of 1 children | Antrag_b gilt für *einen Fall* | label: Antrag B |
+| node(5) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | nur einmal referenziert gilt für *einen Fall* | label: Nur einmal referenziert; RUML: undefined until answered |
+| node(6) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Einfach referenziert gilt für *einen Fall* | label: Einfach referenziert; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

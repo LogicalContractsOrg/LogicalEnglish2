@@ -5,36 +5,38 @@
 % status: draft
 % The original is sources/system-prompt.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    Begründung plausibel holds for *a case*.
-    Begründung plausibel is judged to hold for *a case*; open textured.
+die Vorlagen sind:
+    Begründung plausibel gilt für *einen Fall*.
+    Begründung plausibel wird für *einen Fall* als zutreffend beurteilt; unbestimmter Rechtsbegriff.
 
-the knowledge base r4_9_system_prompt includes:
+die Wissensbasis r4_9_system_prompt enthält:
 
-the text of the_rulemap is at "sources/system-prompt.ruml".
+der Text von the_rulemap ist unter "sources/system-prompt.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Begründung plausibel holds for a case if
-    Begründung plausibel is judged to hold for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Begründung plausibel gilt für einen Fall wenn
+    Begründung plausibel für den Fall als zutreffend beurteilt wird.
 
-scenario generated_1 is, as stated in "system-prompt.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "system-prompt.ruml" bei generated_1:
     % no data
-    node_1 expects answers ["Begründung plausibel holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Begründung plausibel holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Begründung plausibel gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Begründung plausibel gilt für Fall 1"] und beliebige Unbekannte.
 
-query node_1 is:
-    Begründung plausibel holds for case 1.
+Abfrage node_1 ist:
+    Begründung plausibel gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Begründung plausibel holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Begründung plausibel gilt für Fall 1.
 

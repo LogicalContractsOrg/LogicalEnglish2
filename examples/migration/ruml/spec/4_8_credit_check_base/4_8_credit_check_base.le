@@ -6,131 +6,133 @@
 % validFrom: 2024-01-01T00:00:00Z
 % The original is sources/credit-check-base.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Bonitätsscore of *a case* is *a number*; scenario element.
-    Kreditprüfung holds for *a case*.
-    Einkommen ausreichend holds for *a case*.
-    Bonität ausreichend holds for *a case*.
-    the answer to Einkommen ausreichend for *a case* is *a truth value*; scenario element.
-    Einkommen ausreichend would hold for *a case*; unknown.
-    Bonität ausreichend would hold for *a case*; unknown.
+die Vorlagen sind:
+    Bonitätsscore *eines Falls* ist *eine Zahl*; undefiniert.
+    Kreditprüfung gilt für *einen Fall*.
+    Einkommen ausreichend gilt für *einen Fall*.
+    Bonität ausreichend gilt für *einen Fall*.
+    die Antwort auf Einkommen ausreichend für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Einkommen ausreichend würde für *einen Fall* gelten; unbekannt.
+    Bonität ausreichend würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r4_8_credit_check_base includes:
+die Wissensbasis r4_8_credit_check_base enthält:
 
-the text of the_rulemap is at "sources/credit-check-base.ruml".
+der Text von the_rulemap ist unter "sources/credit-check-base.ruml".
 
-bgb 488 is published at "/akn/de/act/1896-08-18/bgb#sec_488".
+bgb 488 ist veröffentlicht unter "/akn/de/act/1896-08-18/bgb#sec_488".
 
-rule node_1 with provenance bgb 488:
-Kreditprüfung holds for a case if
-    Einkommen ausreichend holds for the case
-    and Bonität ausreichend holds for the case.
+Regel node_1 mit Quellenangabe bgb 488:
+Kreditprüfung gilt für einen Fall wenn
+    Einkommen ausreichend für den Fall gilt
+    und Bonität ausreichend für den Fall gilt.
 
-rule node_2 with provenance the_rulemap at node 2:
-Einkommen ausreichend holds for a case if
-    the answer to Einkommen ausreichend for the case is true.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Einkommen ausreichend gilt für einen Fall wenn
+    die Antwort auf Einkommen ausreichend für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Einkommen ausreichend holds for a case if
-    it is not the case that the answer to Einkommen ausreichend for the case is a truth value
-    and Einkommen ausreichend would hold for the case.
+Einkommen ausreichend gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Einkommen ausreichend für den Fall ein Wahrheitswert ist
+    und Einkommen ausreichend für den Fall gelten würde.
 
-rule node_3 with provenance the_rulemap at node 3:
-Bonität ausreichend holds for a case if
-    the Bonitätsscore of the case is a number N
-    and N >= 600.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Bonität ausreichend gilt für einen Fall wenn
+    Bonitätsscore des Falls eine Zahl Z ist
+    und Z >= 600.
 
 % Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Bonität ausreichend holds for a case if
-    it is not the case that the Bonitätsscore of the case is a number
-    and Bonität ausreichend would hold for the case.
+Bonität ausreichend gilt für einen Fall wenn
+    es ist nicht der Fall dass Bonitätsscore des Falls eine Zahl ist
+    und Bonität ausreichend für den Fall gelten würde.
 
-scenario generated_1 is, as stated in "credit-check-base.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "credit-check-base.ruml" bei generated_1:
     % every data point its first value
-    the Bonitätsscore of case 1 is 600.
-    node_1 expects answers ["Kreditprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Kreditprüfung holds for case 1"] and any unknowns.
-    node_2 expects answers ["Einkommen ausreichend holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Einkommen ausreichend holds for case 1"] and any unknowns.
-    node_3 expects answers ["Bonität ausreichend holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Bonitätsscore von Fall 1 ist 600.
+    node_1 erwartet die Antworten ["Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-scenario generated_2 is, as stated in "credit-check-base.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "credit-check-base.ruml" bei generated_2:
     % dp_credit_score has no value
-    node_1 expects answers ["Kreditprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Kreditprüfung holds for case 1"] and any unknowns.
-    node_2 expects answers ["Einkommen ausreichend holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Einkommen ausreichend holds for case 1"] and any unknowns.
-    node_3 expects answers ["Bonität ausreichend holds for case 1"] and any unknowns.
-    not_node_3 expects answers ["it is not the case that Bonität ausreichend holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_3 is, as stated in "credit-check-base.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "credit-check-base.ruml" bei generated_3:
     % dp_credit_score is 599
-    the Bonitätsscore of case 1 is 599.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Kreditprüfung holds for case 1"].
-    node_2 expects answers ["Einkommen ausreichend holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Einkommen ausreichend holds for case 1"] and any unknowns.
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Bonität ausreichend holds for case 1"].
+    Bonitätsscore von Fall 1 ist 599.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kreditprüfung gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Bonität ausreichend gilt für Fall 1"].
 
-scenario generated_4 is, as stated in "credit-check-base.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "credit-check-base.ruml" bei generated_4:
     % dp_credit_score is 601
-    the Bonitätsscore of case 1 is 601.
-    node_1 expects answers ["Kreditprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Kreditprüfung holds for case 1"] and any unknowns.
-    node_2 expects answers ["Einkommen ausreichend holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Einkommen ausreichend holds for case 1"] and any unknowns.
-    node_3 expects answers ["Bonität ausreichend holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Bonitätsscore von Fall 1 ist 601.
+    node_1 erwartet die Antworten ["Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-scenario generated_5 is, as stated in "credit-check-base.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "credit-check-base.ruml" bei generated_5:
     % every leaf answered yes
-    the Bonitätsscore of case 1 is 600.
-    the answer to Einkommen ausreichend for case 1 is true.
-    node_1 expects answers ["Kreditprüfung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Einkommen ausreichend holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Bonität ausreichend holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Bonitätsscore von Fall 1 ist 600.
+    die Antwort auf Einkommen ausreichend für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Kreditprüfung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Einkommen ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-scenario generated_6 is, as stated in "credit-check-base.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "credit-check-base.ruml" bei generated_6:
     % the leaf 2 answered no, the others yes
-    the Bonitätsscore of case 1 is 600.
-    the answer to Einkommen ausreichend for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Kreditprüfung holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Einkommen ausreichend holds for case 1"].
-    node_3 expects answers ["Bonität ausreichend holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
+    Bonitätsscore von Fall 1 ist 600.
+    die Antwort auf Einkommen ausreichend für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Kreditprüfung gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Einkommen ausreichend gilt für Fall 1"].
+    node_3 erwartet die Antworten ["Bonität ausreichend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
 
-query node_1 is:
-    Kreditprüfung holds for case 1.
+Abfrage node_1 ist:
+    Kreditprüfung gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Kreditprüfung holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Kreditprüfung gilt für Fall 1.
 
-query node_2 is:
-    Einkommen ausreichend holds for case 1.
+Abfrage node_2 ist:
+    Einkommen ausreichend gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Einkommen ausreichend holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Einkommen ausreichend gilt für Fall 1.
 
-query node_3 is:
-    Bonität ausreichend holds for case 1.
+Abfrage node_3 ist:
+    Bonität ausreichend gilt für Fall 1.
 
-query not_node_3 is:
-    it is not the case that Bonität ausreichend holds for case 1.
+Abfrage not_node_3 ist:
+    es ist nicht der Fall dass Bonität ausreichend gilt für Fall 1.
 

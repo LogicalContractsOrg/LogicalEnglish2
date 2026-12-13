@@ -20,11 +20,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| dp_alter | data point | encoded | a sentence that the scenarios state | the Alter of *a case* is *a number* |  |
-| node(1) | DELEGATED | encoded | DELEGATED: dp_alter >= 65 or $count($children[status = 'true']) = 3 | Voraussetzungen erfüllt oder fingiert holds for *a case* | label: Voraussetzungen erfüllt oder fingiert; exact: undefined whenever a child is undefined, as the combiner contract says (§3.6.4) |
-| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 1 holds for *a case* | label: Voraussetzung 1; RUML: undefined until answered |
-| node(3) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 2 holds for *a case* | label: Voraussetzung 2; RUML: undefined until answered |
-| node(4) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 3 holds for *a case* | label: Voraussetzung 3; RUML: undefined until answered |
+| dp_alter | data point | encoded | a sentence that the scenarios state | Alter *eines Falls* ist *eine Zahl* |  |
+| node(1) | DELEGATED | encoded | DELEGATED: dp_alter >= 65 or $count($children[status = 'true']) = 3 | Voraussetzungen erfüllt oder fingiert gilt für *einen Fall* | label: Voraussetzungen erfüllt oder fingiert; exact: undefined whenever a child is undefined, as the combiner contract says (§3.6.4) |
+| node(2) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 1 gilt für *einen Fall* | label: Voraussetzung 1; RUML: undefined until answered |
+| node(3) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 2 gilt für *einen Fall* | label: Voraussetzung 2; RUML: undefined until answered |
+| node(4) | leaf | encoded | a leaf with no deciding capability: a person's answer, a fact of the case (`the answer to ... is true`) | Voraussetzung 3 gilt für *einen Fall* | label: Voraussetzung 3; RUML: undefined until answered |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 
 ## Source tests

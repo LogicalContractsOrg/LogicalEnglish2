@@ -5,15 +5,15 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-12 23:19:29 UTC
+Generated:  2026-12-13 02:37:27 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 1023
-Total tests:     12357
-Passed:          12357
+Files processed: 1024
+Total tests:     12358
+Passed:          12358
 Failed:          0
 Errors/Timeouts: 0
 -------------
@@ -1003,6 +1003,7 @@ Detailed File Summary:
   [NONE] testing/fixtures/le/conditional_negation.le: 0 Pass, 0 Fail, 0 Error
   [NONE] testing/fixtures/le/error.le: 0 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/forall_vacuous.le: 1 Pass, 0 Fail, 0 Error
+  [PASS] testing/fixtures/le/function_first_operand.le: 1 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/function_operands.le: 12 Pass, 0 Fail, 0 Error
   [NONE] testing/fixtures/le/nonterminating.le: 0 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/numeric_equality.le: 4 Pass, 0 Fail, 0 Error

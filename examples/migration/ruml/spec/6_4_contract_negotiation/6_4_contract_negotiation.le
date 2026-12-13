@@ -5,227 +5,229 @@
 % status: draft
 % The original is sources/contract-negotiation.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Vertragsfähigkeit of *a case* is *a truth value*; scenario element.
-    the Angebot angenommen of *a case* is *a truth value*; scenario element.
-    the Verhandlung abgebrochen of *a case* is *a truth value*; scenario element.
-    Vertragsabschluss holds for *a case*.
-    Vertragsfähigkeit geprüft holds for *a case*.
-    Verhandlungsrunde holds for *a case*.
-    Angebot angenommen holds for *a case*.
-    Verhandlung abgebrochen holds for *a case*.
-    Verhandlungsrunde is decided for *a case*.
-    Verhandlungsrunde would hold for *a case*; unknown.
-    Angebot angenommen is decided for *a case*.
-    Verhandlung abgebrochen is decided for *a case*.
+die Vorlagen sind:
+    Vertragsfähigkeit *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Angebot angenommen *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Verhandlung abgebrochen *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Vertragsabschluss gilt für *einen Fall*.
+    Vertragsfähigkeit geprüft gilt für *einen Fall*.
+    Verhandlungsrunde gilt für *einen Fall*.
+    Angebot angenommen gilt für *einen Fall*.
+    Verhandlung abgebrochen gilt für *einen Fall*.
+    Verhandlungsrunde ist für *einen Fall* entschieden.
+    Verhandlungsrunde würde für *einen Fall* gelten; unbekannt.
+    Angebot angenommen ist für *einen Fall* entschieden.
+    Verhandlung abgebrochen ist für *einen Fall* entschieden.
 
-the knowledge base r6_4_contract_negotiation includes:
+die Wissensbasis r6_4_contract_negotiation enthält:
 
-the text of the_rulemap is at "sources/contract-negotiation.ruml".
+der Text von the_rulemap ist unter "sources/contract-negotiation.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Vertragsabschluss holds for a case if
-    Vertragsfähigkeit geprüft holds for the case
-    and Verhandlungsrunde holds for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Vertragsabschluss gilt für einen Fall wenn
+    Vertragsfähigkeit geprüft für den Fall gilt
+    und Verhandlungsrunde für den Fall gilt.
 
-rule node_2 with provenance the_rulemap at node 2:
-Vertragsfähigkeit geprüft holds for a case if
-    the Vertragsfähigkeit of the case is true.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Vertragsfähigkeit geprüft gilt für einen Fall wenn
+    Vertragsfähigkeit des Falls true ist.
 
-rule node_4 with provenance the_rulemap at node 4:
-Verhandlungsrunde holds for a case if
-    Angebot angenommen holds for the case.
+Regel node_4 mit Quellenangabe the_rulemap bei node 4:
+Verhandlungsrunde gilt für einen Fall wenn
+    Angebot angenommen für den Fall gilt.
 
-rule node_4 with provenance the_rulemap at node 4:
-Verhandlungsrunde holds for a case if
-    Verhandlung abgebrochen holds for the case.
+Regel node_4 mit Quellenangabe the_rulemap bei node 4:
+Verhandlungsrunde gilt für einen Fall wenn
+    Verhandlung abgebrochen für den Fall gilt.
 
 % A round that no exit decides: RUML's evaluator goes on to its depth limit, and answers undefined (§6.4).
-Verhandlungsrunde holds for a case if
-    it is not the case that Verhandlungsrunde is decided for the case
-    and Verhandlungsrunde would hold for the case.
+Verhandlungsrunde gilt für einen Fall wenn
+    es ist nicht der Fall dass Verhandlungsrunde für den Fall entschieden ist
+    und Verhandlungsrunde für den Fall gelten würde.
 
-Verhandlungsrunde is decided for a case if
-    Angebot angenommen is decided for the case
-    and Angebot angenommen holds for the case.
+Verhandlungsrunde ist für einen Fall entschieden wenn
+    Angebot angenommen für den Fall entschieden ist
+    und Angebot angenommen für den Fall gilt.
 
-Verhandlungsrunde is decided for a case if
-    Verhandlung abgebrochen is decided for the case
-    and Verhandlung abgebrochen holds for the case.
+Verhandlungsrunde ist für einen Fall entschieden wenn
+    Verhandlung abgebrochen für den Fall entschieden ist
+    und Verhandlung abgebrochen für den Fall gilt.
 
-rule node_5 with provenance the_rulemap at node 5:
-Angebot angenommen holds for a case if
-    the Angebot angenommen of the case is true.
+Regel node_5 mit Quellenangabe the_rulemap bei node 5:
+Angebot angenommen gilt für einen Fall wenn
+    Angebot angenommen des Falls true ist.
 
-Angebot angenommen is decided for a case.
+Angebot angenommen ist für einen Fall entschieden.
 
-rule node_6 with provenance the_rulemap at node 6:
-Verhandlung abgebrochen holds for a case if
-    the Verhandlung abgebrochen of the case is true.
+Regel node_6 mit Quellenangabe the_rulemap bei node 6:
+Verhandlung abgebrochen gilt für einen Fall wenn
+    Verhandlung abgebrochen des Falls true ist.
 
-Verhandlung abgebrochen is decided for a case.
+Verhandlung abgebrochen ist für einen Fall entschieden.
 
-scenario generated_1 is, as stated in "contract-negotiation.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "contract-negotiation.ruml" bei generated_1:
     % every data point its first value
-    the Vertragsfähigkeit of case 1 is true.
-    the Angebot angenommen of case 1 is true.
-    the Verhandlung abgebrochen of case 1 is true.
-    node_1 expects answers ["Vertragsabschluss holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Vertragsfähigkeit geprüft holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_5 expects answers ["Angebot angenommen holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Verhandlung abgebrochen holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Vertragsfähigkeit von Fall 1 ist true.
+    Angebot angenommen von Fall 1 ist true.
+    Verhandlung abgebrochen von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Vertragsabschluss gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Vertragsfähigkeit geprüft gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Angebot angenommen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_2 is, as stated in "contract-negotiation.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "contract-negotiation.ruml" bei generated_2:
     % dp_legal_capacity has no value
-    the Angebot angenommen of case 1 is true.
-    the Verhandlung abgebrochen of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Vertragsabschluss holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Vertragsfähigkeit geprüft holds for case 1"].
-    node_5 expects answers ["Angebot angenommen holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Verhandlung abgebrochen holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Angebot angenommen von Fall 1 ist true.
+    Verhandlung abgebrochen von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Vertragsabschluss gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Vertragsfähigkeit geprüft gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Angebot angenommen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "contract-negotiation.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "contract-negotiation.ruml" bei generated_3:
     % dp_legal_capacity is false
-    the Vertragsfähigkeit of case 1 is false.
-    the Angebot angenommen of case 1 is true.
-    the Verhandlung abgebrochen of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Vertragsabschluss holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Vertragsfähigkeit geprüft holds for case 1"].
-    node_5 expects answers ["Angebot angenommen holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers ["Verhandlung abgebrochen holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Vertragsfähigkeit von Fall 1 ist false.
+    Angebot angenommen von Fall 1 ist true.
+    Verhandlung abgebrochen von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Vertragsabschluss gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Vertragsfähigkeit geprüft gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Angebot angenommen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_4 is, as stated in "contract-negotiation.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "contract-negotiation.ruml" bei generated_4:
     % dp_offer_accepted has no value
-    the Vertragsfähigkeit of case 1 is true.
-    the Verhandlung abgebrochen of case 1 is true.
-    node_1 expects answers ["Vertragsabschluss holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Vertragsfähigkeit geprüft holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Angebot angenommen holds for case 1"].
-    node_6 expects answers ["Verhandlung abgebrochen holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Vertragsfähigkeit von Fall 1 ist true.
+    Verhandlung abgebrochen von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Vertragsabschluss gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Vertragsfähigkeit geprüft gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Angebot angenommen gilt für Fall 1"].
+    node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_5 is, as stated in "contract-negotiation.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "contract-negotiation.ruml" bei generated_5:
     % dp_offer_accepted is false
-    the Vertragsfähigkeit of case 1 is true.
-    the Angebot angenommen of case 1 is false.
-    the Verhandlung abgebrochen of case 1 is true.
-    node_1 expects answers ["Vertragsabschluss holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Vertragsfähigkeit geprüft holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Angebot angenommen holds for case 1"].
-    node_6 expects answers ["Verhandlung abgebrochen holds for case 1"] and any unknowns.
-    not_node_6 expects answers [].
+    Vertragsfähigkeit von Fall 1 ist true.
+    Angebot angenommen von Fall 1 ist false.
+    Verhandlung abgebrochen von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Vertragsabschluss gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Vertragsfähigkeit geprüft gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Angebot angenommen gilt für Fall 1"].
+    node_6 erwartet die Antworten ["Verhandlung abgebrochen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_6 erwartet die Antworten [].
 
-scenario generated_6 is, as stated in "contract-negotiation.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "contract-negotiation.ruml" bei generated_6:
     % dp_negotiation_cancelled has no value
-    the Vertragsfähigkeit of case 1 is true.
-    the Angebot angenommen of case 1 is true.
-    node_1 expects answers ["Vertragsabschluss holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Vertragsfähigkeit geprüft holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_5 expects answers ["Angebot angenommen holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Verhandlung abgebrochen holds for case 1"].
+    Vertragsfähigkeit von Fall 1 ist true.
+    Angebot angenommen von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Vertragsabschluss gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Vertragsfähigkeit geprüft gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Angebot angenommen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Verhandlung abgebrochen gilt für Fall 1"].
 
-scenario generated_7 is, as stated in "contract-negotiation.ruml" at generated_7:
+Szenario generated_7 ist, wie angegeben in "contract-negotiation.ruml" bei generated_7:
     % dp_negotiation_cancelled is false
-    the Vertragsfähigkeit of case 1 is true.
-    the Angebot angenommen of case 1 is true.
-    the Verhandlung abgebrochen of case 1 is false.
-    node_1 expects answers ["Vertragsabschluss holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Vertragsfähigkeit geprüft holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_5 expects answers ["Angebot angenommen holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Verhandlung abgebrochen holds for case 1"].
+    Vertragsfähigkeit von Fall 1 ist true.
+    Angebot angenommen von Fall 1 ist true.
+    Verhandlung abgebrochen von Fall 1 ist false.
+    node_1 erwartet die Antworten ["Vertragsabschluss gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Vertragsfähigkeit geprüft gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Angebot angenommen gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Verhandlung abgebrochen gilt für Fall 1"].
 
-scenario generated_8 is, as stated in "contract-negotiation.ruml" at generated_8:
+Szenario generated_8 ist, wie angegeben in "contract-negotiation.ruml" bei generated_8:
     % every data point its last value
-    the Vertragsfähigkeit of case 1 is false.
-    the Angebot angenommen of case 1 is false.
-    the Verhandlung abgebrochen of case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Vertragsabschluss holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Vertragsfähigkeit geprüft holds for case 1"].
-    node_4 expects answers ["Verhandlungsrunde holds for case 1"] and any unknowns.
-    not_node_4 expects answers ["it is not the case that Verhandlungsrunde holds for case 1"] and any unknowns.
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Angebot angenommen holds for case 1"].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Verhandlung abgebrochen holds for case 1"].
+    Vertragsfähigkeit von Fall 1 ist false.
+    Angebot angenommen von Fall 1 ist false.
+    Verhandlung abgebrochen von Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Vertragsabschluss gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Vertragsfähigkeit geprüft gilt für Fall 1"].
+    node_4 erwartet die Antworten ["Verhandlungsrunde gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Verhandlungsrunde gilt für Fall 1"] und beliebige Unbekannte.
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Angebot angenommen gilt für Fall 1"].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Verhandlung abgebrochen gilt für Fall 1"].
 
-scenario generated_9 is, as stated in "contract-negotiation.ruml" at generated_9:
+Szenario generated_9 ist, wie angegeben in "contract-negotiation.ruml" bei generated_9:
     % no data
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Vertragsabschluss holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Vertragsfähigkeit geprüft holds for case 1"].
-    node_4 expects answers ["Verhandlungsrunde holds for case 1"] and any unknowns.
-    not_node_4 expects answers ["it is not the case that Verhandlungsrunde holds for case 1"] and any unknowns.
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Angebot angenommen holds for case 1"].
-    node_6 expects answers [].
-    not_node_6 expects answers ["it is not the case that Verhandlung abgebrochen holds for case 1"].
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Vertragsabschluss gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Vertragsfähigkeit geprüft gilt für Fall 1"].
+    node_4 erwartet die Antworten ["Verhandlungsrunde gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Verhandlungsrunde gilt für Fall 1"] und beliebige Unbekannte.
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Angebot angenommen gilt für Fall 1"].
+    node_6 erwartet die Antworten [].
+    not_node_6 erwartet die Antworten ["es ist nicht der Fall dass Verhandlung abgebrochen gilt für Fall 1"].
 
-query node_1 is:
-    Vertragsabschluss holds for case 1.
+Abfrage node_1 ist:
+    Vertragsabschluss gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Vertragsabschluss holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Vertragsabschluss gilt für Fall 1.
 
-query node_2 is:
-    Vertragsfähigkeit geprüft holds for case 1.
+Abfrage node_2 ist:
+    Vertragsfähigkeit geprüft gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Vertragsfähigkeit geprüft holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Vertragsfähigkeit geprüft gilt für Fall 1.
 
-query node_4 is:
-    Verhandlungsrunde holds for case 1.
+Abfrage node_4 ist:
+    Verhandlungsrunde gilt für Fall 1.
 
-query not_node_4 is:
-    it is not the case that Verhandlungsrunde holds for case 1.
+Abfrage not_node_4 ist:
+    es ist nicht der Fall dass Verhandlungsrunde gilt für Fall 1.
 
-query node_5 is:
-    Angebot angenommen holds for case 1.
+Abfrage node_5 ist:
+    Angebot angenommen gilt für Fall 1.
 
-query not_node_5 is:
-    it is not the case that Angebot angenommen holds for case 1.
+Abfrage not_node_5 ist:
+    es ist nicht der Fall dass Angebot angenommen gilt für Fall 1.
 
-query node_6 is:
-    Verhandlung abgebrochen holds for case 1.
+Abfrage node_6 ist:
+    Verhandlung abgebrochen gilt für Fall 1.
 
-query not_node_6 is:
-    it is not the case that Verhandlung abgebrochen holds for case 1.
+Abfrage not_node_6 ist:
+    es ist nicht der Fall dass Verhandlung abgebrochen gilt für Fall 1.
 

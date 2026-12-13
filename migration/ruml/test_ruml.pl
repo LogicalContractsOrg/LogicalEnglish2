@@ -127,7 +127,27 @@ node_on_path :- absolute_file_name(path(node), _, [access(execute), file_errors(
 test(file_open, [condition(( fetched(haertefall), oracle_installed, node_on_path ))]) :-
     haertefall(F), read_file_to_string(F, C, []),
     le_import:import_upload("haertefall.ruml", text(C), R, []),
-    assertion(sub_string(R.document, _, _, _, "Härtefall liegt vor holds for a case if")),
-    assertion(sub_string(R.document, _, _, _, "expects answers")).
+    %  German labels: a twin in Logisches Deutsch (review 3, U2)
+    assertion(sub_string(R.document, _, _, _, "Härtefall liegt_vor gilt für einen Fall wenn")),
+    assertion(sub_string(R.document, _, _, _, "erwartet die Antworten")).
+
+%   The language of a twin: Logisches Deutsch for German labels, English
+%   for English ones (rulemap_language/2, review 3, U2).
+test(twin_language) :-
+    twins_dir(ruml, D),
+    atomic_list_concat([D, '/spec/5_1_foerderantrag/5_1_foerderantrag.le'], DeF),
+    atomic_list_concat([D, '/tests/2_2_accept_minimal_file_is_valid/2_2_accept_minimal_file_is_valid.le'], EnF),
+    (   exists_file(DeF)
+    ->  read_file_to_string(DeF, De, []),
+        assertion(sub_string(De, _, _, _, "die Zielsprache ist: prolog.")),
+        assertion(sub_string(De, _, _, _, "Antragsteller volljährig gilt für einen Fall wenn\n    Alter des Antragstellers des Falls eine Zahl")),
+        assertion(sub_string(De, _, _, _, "Alter des Antragstellers von Fall 1 ist 18."))
+    ;   true
+    ),
+    (   exists_file(EnF)
+    ->  read_file_to_string(EnF, En, []),
+        assertion(sub_string(En, _, _, _, "holds for *a case*"))
+    ;   true
+    ).
 
 :- end_tests(ruml).

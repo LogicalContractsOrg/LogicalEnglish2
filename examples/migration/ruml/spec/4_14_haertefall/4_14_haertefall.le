@@ -6,398 +6,400 @@
 % validFrom: 2024-01-01T00:00:00Z
 % The original is sources/haertefall.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH (the examples inside the specification)).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    the Pflegegrad of *a case* is *a number*; scenario element.
-    the Monatlicher Eigenanteil of *a case* is *a number*; scenario element.
-    the Alleinlebend of *a case* is *a truth value*; scenario element.
-    the Wohnsitz im Land of *a case* is *a truth value*; scenario element.
-    Härtefallleistung holds for *a case*.
-    Härtefall liegt vor holds for *a case*.
-    Pflegegrad mindestens 3 holds for *a case*.
-    Eigenanteil über 800 eur holds for *a case*.
-    Alleinlebend holds for *a case*.
-    Wohnsitz im Land holds for *a case*.
-    child *a number* of Härtefall liegt vor counts for *a case*.
-    Härtefall liegt vor is decided for *a case*.
-    Härtefall liegt vor would hold for *a case*; unknown.
-    Pflegegrad mindestens 3 is decided for *a case*.
-    Eigenanteil über 800 eur is decided for *a case*.
-    Alleinlebend is decided for *a case*.
-    Pflegegrad mindestens 3 would hold for *a case*; unknown.
-    Eigenanteil über 800 eur would hold for *a case*; unknown.
+die Vorlagen sind:
+    Pflegegrad *eines Falls* ist *eine Zahl*; undefiniert.
+    Monatlicher Eigenanteil *eines Falls* ist *eine Zahl*; undefiniert.
+    Alleinlebend *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Wohnsitz im_Land *eines Falls* ist *ein Wahrheitswert*; undefiniert.
+    Härtefallleistung gilt für *einen Fall*.
+    Härtefall liegt_vor gilt für *einen Fall*.
+    Pflegegrad mindestens_3 gilt für *einen Fall*.
+    Eigenanteil über 800 eur gilt für *einen Fall*.
+    Alleinlebend gilt für *einen Fall*.
+    Wohnsitz im_Land gilt für *einen Fall*.
+    das Kind Nummer *eine Zahl* von Härtefall liegt_vor zählt für *einen Fall*.
+    Härtefall liegt_vor ist für *einen Fall* entschieden.
+    Härtefall liegt_vor würde für *einen Fall* gelten; unbekannt.
+    Pflegegrad mindestens_3 ist für *einen Fall* entschieden.
+    Eigenanteil über 800 eur ist für *einen Fall* entschieden.
+    Alleinlebend ist für *einen Fall* entschieden.
+    Pflegegrad mindestens_3 würde für *einen Fall* gelten; unbekannt.
+    Eigenanteil über 800 eur würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r4_14_haertefall includes:
+die Wissensbasis r4_14_haertefall enthält:
 
-the text of the_rulemap is at "sources/haertefall.ruml".
+der Text von the_rulemap ist unter "sources/haertefall.ruml".
 
-rule node_1 with provenance the_rulemap at node 1:
-Härtefallleistung holds for a case if
-    Härtefall liegt vor holds for the case
-    and Wohnsitz im Land holds for the case.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Härtefallleistung gilt für einen Fall wenn
+    Härtefall liegt_vor für den Fall gilt
+    und Wohnsitz im_Land für den Fall gilt.
 
-child 1 of Härtefall liegt vor counts for a case if
-    Pflegegrad mindestens 3 holds for the case.
+das Kind Nummer 1 von Härtefall liegt_vor zählt für einen Fall wenn
+    Pflegegrad mindestens_3 für den Fall gilt.
 
-child 2 of Härtefall liegt vor counts for a case if
-    Eigenanteil über 800 eur holds for the case.
+das Kind Nummer 2 von Härtefall liegt_vor zählt für einen Fall wenn
+    Eigenanteil über 800 eur für den Fall gilt.
 
-child 3 of Härtefall liegt vor counts for a case if
-    Alleinlebend holds for the case.
+das Kind Nummer 3 von Härtefall liegt_vor zählt für einen Fall wenn
+    Alleinlebend für den Fall gilt.
 
 % Mindestens zwei der drei Härtefallmerkmale müssen vorliegen
-rule node_2 with provenance the_rulemap at node 2:
-Härtefall liegt vor holds for a case if
-    Härtefall liegt vor is decided for the case
-    and a number M is the count of each N such that
-        child a number N of Härtefall liegt vor counts for the case
-    and M >= 2.
+Regel node_2 mit Quellenangabe the_rulemap bei node 2:
+Härtefall liegt_vor gilt für einen Fall wenn
+    Härtefall liegt_vor für den Fall entschieden ist
+    und eine Zahl N ist die Anzahl von jedem Z für die gilt dass
+        das Kind Nummer eine Zahl Z von Härtefall liegt_vor für den Fall zählt
+    und N >= 2.
 
-Härtefall liegt vor holds for a case if
-    it is not the case that Härtefall liegt vor is decided for the case
-    and Härtefall liegt vor would hold for the case.
+Härtefall liegt_vor gilt für einen Fall wenn
+    es ist nicht der Fall dass Härtefall liegt_vor für den Fall entschieden ist
+    und Härtefall liegt_vor für den Fall gelten würde.
 
-Härtefall liegt vor is decided for a case if
-    Pflegegrad mindestens 3 is decided for the case
-    and Eigenanteil über 800 eur is decided for the case
-    and Alleinlebend is decided for the case.
+Härtefall liegt_vor ist für einen Fall entschieden wenn
+    Pflegegrad mindestens_3 für den Fall entschieden ist
+    und Eigenanteil über 800 eur für den Fall entschieden ist
+    und Alleinlebend für den Fall entschieden ist.
 
-rule node_7 with provenance the_rulemap at node 7:
-Wohnsitz im Land holds for a case if
-    the Wohnsitz im Land of the case is true.
+Regel node_7 mit Quellenangabe the_rulemap bei node 7:
+Wohnsitz im_Land gilt für einen Fall wenn
+    Wohnsitz im_Land des Falls true ist.
 
-rule node_3 with provenance the_rulemap at node 3:
-Pflegegrad mindestens 3 holds for a case if
-    the Pflegegrad of the case is a number N
-    and N >= 3.
-
-% Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Pflegegrad mindestens 3 holds for a case if
-    it is not the case that the Pflegegrad of the case is a number
-    and Pflegegrad mindestens 3 would hold for the case.
-
-Pflegegrad mindestens 3 is decided for a case if
-    the Pflegegrad of the case is a number.
-
-rule node_4 with provenance the_rulemap at node 4:
-Eigenanteil über 800 eur holds for a case if
-    the Monatlicher Eigenanteil of the case is a number N
-    and N > 800.
+Regel node_3 mit Quellenangabe the_rulemap bei node 3:
+Pflegegrad mindestens_3 gilt für einen Fall wenn
+    Pflegegrad des Falls eine Zahl Z ist
+    und Z >= 3.
 
 % Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
-Eigenanteil über 800 eur holds for a case if
-    it is not the case that the Monatlicher Eigenanteil of the case is a number
-    and Eigenanteil über 800 eur would hold for the case.
+Pflegegrad mindestens_3 gilt für einen Fall wenn
+    es ist nicht der Fall dass Pflegegrad des Falls eine Zahl ist
+    und Pflegegrad mindestens_3 für den Fall gelten würde.
 
-Eigenanteil über 800 eur is decided for a case if
-    the Monatlicher Eigenanteil of the case is a number.
+Pflegegrad mindestens_3 ist für einen Fall entschieden wenn
+    Pflegegrad des Falls eine Zahl ist.
 
-rule node_5 with provenance the_rulemap at node 5:
-Alleinlebend holds for a case if
-    the Alleinlebend of the case is true.
+Regel node_4 mit Quellenangabe the_rulemap bei node 4:
+Eigenanteil über 800 eur gilt für einen Fall wenn
+    Monatlicher Eigenanteil des Falls eine Zahl Z ist
+    und Z > 800.
 
-Alleinlebend is decided for a case.
+% Where the expression has no result (a value it needs is missing), RUML's answer is undefined: the leaf holds only on the assumption below.
+Eigenanteil über 800 eur gilt für einen Fall wenn
+    es ist nicht der Fall dass Monatlicher Eigenanteil des Falls eine Zahl ist
+    und Eigenanteil über 800 eur für den Fall gelten würde.
 
-scenario generated_1 is, as stated in "haertefall.ruml" at generated_1:
+Eigenanteil über 800 eur ist für einen Fall entschieden wenn
+    Monatlicher Eigenanteil des Falls eine Zahl ist.
+
+Regel node_5 mit Quellenangabe the_rulemap bei node 5:
+Alleinlebend gilt für einen Fall wenn
+    Alleinlebend des Falls true ist.
+
+Alleinlebend ist für einen Fall entschieden.
+
+Szenario generated_1 ist, wie angegeben in "haertefall.ruml" bei generated_1:
     % every data point its first value
-    the Pflegegrad of case 1 is 3.
-    the Monatlicher Eigenanteil of case 1 is 800.
-    the Alleinlebend of case 1 is true.
-    the Wohnsitz im Land of case 1 is true.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers ["Wohnsitz im Land holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    Pflegegrad von Fall 1 ist 3.
+    Monatlicher Eigenanteil von Fall 1 ist 800.
+    Alleinlebend von Fall 1 ist true.
+    Wohnsitz im_Land von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Wohnsitz im_Land gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_2 is, as stated in "haertefall.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "haertefall.ruml" bei generated_2:
     % dp_pflegegrad has no value
-    the Monatlicher Eigenanteil of case 1 is 800.
-    the Alleinlebend of case 1 is true.
-    the Wohnsitz im Land of case 1 is true.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"] and any unknowns.
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Härtefall liegt vor holds for case 1"] and any unknowns.
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers ["it is not the case that Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers ["Wohnsitz im Land holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    Monatlicher Eigenanteil von Fall 1 ist 800.
+    Alleinlebend von Fall 1 ist true.
+    Wohnsitz im_Land von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Wohnsitz im_Land gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "haertefall.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "haertefall.ruml" bei generated_3:
     % dp_pflegegrad is 2
-    the Pflegegrad of case 1 is 2.
-    the Monatlicher Eigenanteil of case 1 is 800.
-    the Alleinlebend of case 1 is true.
-    the Wohnsitz im Land of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Härtefall liegt vor holds for case 1"].
-    node_3 expects answers [].
-    not_node_3 expects answers ["it is not the case that Pflegegrad mindestens 3 holds for case 1"].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers ["Wohnsitz im Land holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    Pflegegrad von Fall 1 ist 2.
+    Monatlicher Eigenanteil von Fall 1 ist 800.
+    Alleinlebend von Fall 1 ist true.
+    Wohnsitz im_Land von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1"].
+    node_3 erwartet die Antworten [].
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Pflegegrad mindestens_3 gilt für Fall 1"].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Wohnsitz im_Land gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_4 is, as stated in "haertefall.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "haertefall.ruml" bei generated_4:
     % dp_pflegegrad is 4
-    the Pflegegrad of case 1 is 4.
-    the Monatlicher Eigenanteil of case 1 is 800.
-    the Alleinlebend of case 1 is true.
-    the Wohnsitz im Land of case 1 is true.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers ["Wohnsitz im Land holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    Pflegegrad von Fall 1 ist 4.
+    Monatlicher Eigenanteil von Fall 1 ist 800.
+    Alleinlebend von Fall 1 ist true.
+    Wohnsitz im_Land von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Wohnsitz im_Land gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_5 is, as stated in "haertefall.ruml" at generated_5:
+Szenario generated_5 ist, wie angegeben in "haertefall.ruml" bei generated_5:
     % dp_eigenanteil has no value
-    the Pflegegrad of case 1 is 3.
-    the Alleinlebend of case 1 is true.
-    the Wohnsitz im Land of case 1 is true.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"] and any unknowns.
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Härtefall liegt vor holds for case 1"] and any unknowns.
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers ["Wohnsitz im Land holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    Pflegegrad von Fall 1 ist 3.
+    Alleinlebend von Fall 1 ist true.
+    Wohnsitz im_Land von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Wohnsitz im_Land gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_6 is, as stated in "haertefall.ruml" at generated_6:
+Szenario generated_6 ist, wie angegeben in "haertefall.ruml" bei generated_6:
     % dp_eigenanteil is 799
-    the Pflegegrad of case 1 is 3.
-    the Monatlicher Eigenanteil of case 1 is 799.
-    the Alleinlebend of case 1 is true.
-    the Wohnsitz im Land of case 1 is true.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers ["Wohnsitz im Land holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    Pflegegrad von Fall 1 ist 3.
+    Monatlicher Eigenanteil von Fall 1 ist 799.
+    Alleinlebend von Fall 1 ist true.
+    Wohnsitz im_Land von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Wohnsitz im_Land gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_7 is, as stated in "haertefall.ruml" at generated_7:
+Szenario generated_7 ist, wie angegeben in "haertefall.ruml" bei generated_7:
     % dp_eigenanteil is 801
-    the Pflegegrad of case 1 is 3.
-    the Monatlicher Eigenanteil of case 1 is 801.
-    the Alleinlebend of case 1 is true.
-    the Wohnsitz im Land of case 1 is true.
-    node_1 expects answers ["Härtefallleistung holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers ["Wohnsitz im Land holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    Pflegegrad von Fall 1 ist 3.
+    Monatlicher Eigenanteil von Fall 1 ist 801.
+    Alleinlebend von Fall 1 ist true.
+    Wohnsitz im_Land von Fall 1 ist true.
+    node_1 erwartet die Antworten ["Härtefallleistung gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten ["Wohnsitz im_Land gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_8 is, as stated in "haertefall.ruml" at generated_8:
+Szenario generated_8 ist, wie angegeben in "haertefall.ruml" bei generated_8:
     % dp_alleinlebend has no value
-    the Pflegegrad of case 1 is 3.
-    the Monatlicher Eigenanteil of case 1 is 800.
-    the Wohnsitz im Land of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Härtefall liegt vor holds for case 1"].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Alleinlebend holds for case 1"].
-    node_7 expects answers ["Wohnsitz im Land holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    Pflegegrad von Fall 1 ist 3.
+    Monatlicher Eigenanteil von Fall 1 ist 800.
+    Wohnsitz im_Land von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1"].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Alleinlebend gilt für Fall 1"].
+    node_7 erwartet die Antworten ["Wohnsitz im_Land gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_9 is, as stated in "haertefall.ruml" at generated_9:
+Szenario generated_9 ist, wie angegeben in "haertefall.ruml" bei generated_9:
     % dp_alleinlebend is false
-    the Pflegegrad of case 1 is 3.
-    the Monatlicher Eigenanteil of case 1 is 800.
-    the Alleinlebend of case 1 is false.
-    the Wohnsitz im Land of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"].
-    node_2 expects answers [].
-    not_node_2 expects answers ["it is not the case that Härtefall liegt vor holds for case 1"].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Alleinlebend holds for case 1"].
-    node_7 expects answers ["Wohnsitz im Land holds for case 1"] and any unknowns.
-    not_node_7 expects answers [].
+    Pflegegrad von Fall 1 ist 3.
+    Monatlicher Eigenanteil von Fall 1 ist 800.
+    Alleinlebend von Fall 1 ist false.
+    Wohnsitz im_Land von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"].
+    node_2 erwartet die Antworten [].
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1"].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Alleinlebend gilt für Fall 1"].
+    node_7 erwartet die Antworten ["Wohnsitz im_Land gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_7 erwartet die Antworten [].
 
-scenario generated_10 is, as stated in "haertefall.ruml" at generated_10:
+Szenario generated_10 ist, wie angegeben in "haertefall.ruml" bei generated_10:
     % dp_wohnsitz has no value
-    the Pflegegrad of case 1 is 3.
-    the Monatlicher Eigenanteil of case 1 is 800.
-    the Alleinlebend of case 1 is true.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers [].
-    not_node_7 expects answers ["it is not the case that Wohnsitz im Land holds for case 1"].
+    Pflegegrad von Fall 1 ist 3.
+    Monatlicher Eigenanteil von Fall 1 ist 800.
+    Alleinlebend von Fall 1 ist true.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten [].
+    not_node_7 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz im_Land gilt für Fall 1"].
 
-scenario generated_11 is, as stated in "haertefall.ruml" at generated_11:
+Szenario generated_11 ist, wie angegeben in "haertefall.ruml" bei generated_11:
     % dp_wohnsitz is false
-    the Pflegegrad of case 1 is 3.
-    the Monatlicher Eigenanteil of case 1 is 800.
-    the Alleinlebend of case 1 is true.
-    the Wohnsitz im Land of case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers [].
-    not_node_7 expects answers ["it is not the case that Wohnsitz im Land holds for case 1"].
+    Pflegegrad von Fall 1 ist 3.
+    Monatlicher Eigenanteil von Fall 1 ist 800.
+    Alleinlebend von Fall 1 ist true.
+    Wohnsitz im_Land von Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten [].
+    not_node_7 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz im_Land gilt für Fall 1"].
 
-scenario generated_12 is, as stated in "haertefall.ruml" at generated_12:
+Szenario generated_12 ist, wie angegeben in "haertefall.ruml" bei generated_12:
     % every data point its last value
-    the Pflegegrad of case 1 is 4.
-    the Monatlicher Eigenanteil of case 1 is 801.
-    the Alleinlebend of case 1 is false.
-    the Wohnsitz im Land of case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers ["Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    not_node_4 expects answers [].
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Alleinlebend holds for case 1"].
-    node_7 expects answers [].
-    not_node_7 expects answers ["it is not the case that Wohnsitz im Land holds for case 1"].
+    Pflegegrad von Fall 1 ist 4.
+    Monatlicher Eigenanteil von Fall 1 ist 801.
+    Alleinlebend von Fall 1 ist false.
+    Wohnsitz im_Land von Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten ["Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten [].
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Alleinlebend gilt für Fall 1"].
+    node_7 erwartet die Antworten [].
+    not_node_7 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz im_Land gilt für Fall 1"].
 
-scenario generated_13 is, as stated in "haertefall.ruml" at generated_13:
+Szenario generated_13 ist, wie angegeben in "haertefall.ruml" bei generated_13:
     % every second data point changed
-    the Pflegegrad of case 1 is 3.
-    the Monatlicher Eigenanteil of case 1 is 799.
-    the Alleinlebend of case 1 is true.
-    the Wohnsitz im Land of case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers [].
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers [].
-    node_4 expects answers [].
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"].
-    node_5 expects answers ["Alleinlebend holds for case 1"] and any unknowns.
-    not_node_5 expects answers [].
-    node_7 expects answers [].
-    not_node_7 expects answers ["it is not the case that Wohnsitz im Land holds for case 1"].
+    Pflegegrad von Fall 1 ist 3.
+    Monatlicher Eigenanteil von Fall 1 ist 799.
+    Alleinlebend von Fall 1 ist true.
+    Wohnsitz im_Land von Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten [].
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten [].
+    node_4 erwartet die Antworten [].
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"].
+    node_5 erwartet die Antworten ["Alleinlebend gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_5 erwartet die Antworten [].
+    node_7 erwartet die Antworten [].
+    not_node_7 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz im_Land gilt für Fall 1"].
 
-scenario generated_14 is, as stated in "haertefall.ruml" at generated_14:
+Szenario generated_14 ist, wie angegeben in "haertefall.ruml" bei generated_14:
     % no data
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Härtefallleistung holds for case 1"].
-    node_2 expects answers ["Härtefall liegt vor holds for case 1"] and any unknowns.
-    not_node_2 expects answers ["it is not the case that Härtefall liegt vor holds for case 1"] and any unknowns.
-    node_3 expects answers ["Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    not_node_3 expects answers ["it is not the case that Pflegegrad mindestens 3 holds for case 1"] and any unknowns.
-    node_4 expects answers ["Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    not_node_4 expects answers ["it is not the case that Eigenanteil über 800 eur holds for case 1"] and any unknowns.
-    node_5 expects answers [].
-    not_node_5 expects answers ["it is not the case that Alleinlebend holds for case 1"].
-    node_7 expects answers [].
-    not_node_7 expects answers ["it is not the case that Wohnsitz im Land holds for case 1"].
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Härtefallleistung gilt für Fall 1"].
+    node_2 erwartet die Antworten ["Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_2 erwartet die Antworten ["es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1"] und beliebige Unbekannte.
+    node_3 erwartet die Antworten ["Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_3 erwartet die Antworten ["es ist nicht der Fall dass Pflegegrad mindestens_3 gilt für Fall 1"] und beliebige Unbekannte.
+    node_4 erwartet die Antworten ["Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_4 erwartet die Antworten ["es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1"] und beliebige Unbekannte.
+    node_5 erwartet die Antworten [].
+    not_node_5 erwartet die Antworten ["es ist nicht der Fall dass Alleinlebend gilt für Fall 1"].
+    node_7 erwartet die Antworten [].
+    not_node_7 erwartet die Antworten ["es ist nicht der Fall dass Wohnsitz im_Land gilt für Fall 1"].
 
-query node_1 is:
-    Härtefallleistung holds for case 1.
+Abfrage node_1 ist:
+    Härtefallleistung gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Härtefallleistung holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Härtefallleistung gilt für Fall 1.
 
-query node_2 is:
-    Härtefall liegt vor holds for case 1.
+Abfrage node_2 ist:
+    Härtefall liegt_vor gilt für Fall 1.
 
-query not_node_2 is:
-    it is not the case that Härtefall liegt vor holds for case 1.
+Abfrage not_node_2 ist:
+    es ist nicht der Fall dass Härtefall liegt_vor gilt für Fall 1.
 
-query node_3 is:
-    Pflegegrad mindestens 3 holds for case 1.
+Abfrage node_3 ist:
+    Pflegegrad mindestens_3 gilt für Fall 1.
 
-query not_node_3 is:
-    it is not the case that Pflegegrad mindestens 3 holds for case 1.
+Abfrage not_node_3 ist:
+    es ist nicht der Fall dass Pflegegrad mindestens_3 gilt für Fall 1.
 
-query node_4 is:
-    Eigenanteil über 800 eur holds for case 1.
+Abfrage node_4 ist:
+    Eigenanteil über 800 eur gilt für Fall 1.
 
-query not_node_4 is:
-    it is not the case that Eigenanteil über 800 eur holds for case 1.
+Abfrage not_node_4 ist:
+    es ist nicht der Fall dass Eigenanteil über 800 eur gilt für Fall 1.
 
-query node_5 is:
-    Alleinlebend holds for case 1.
+Abfrage node_5 ist:
+    Alleinlebend gilt für Fall 1.
 
-query not_node_5 is:
-    it is not the case that Alleinlebend holds for case 1.
+Abfrage not_node_5 ist:
+    es ist nicht der Fall dass Alleinlebend gilt für Fall 1.
 
-query node_7 is:
-    Wohnsitz im Land holds for case 1.
+Abfrage node_7 ist:
+    Wohnsitz im_Land gilt für Fall 1.
 
-query not_node_7 is:
-    it is not the case that Wohnsitz im Land holds for case 1.
+Abfrage not_node_7 ist:
+    es ist nicht der Fall dass Wohnsitz im_Land gilt für Fall 1.
 

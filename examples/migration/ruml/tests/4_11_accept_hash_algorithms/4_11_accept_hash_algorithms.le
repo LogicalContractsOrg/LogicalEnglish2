@@ -6,66 +6,68 @@
 % validFrom: 2024-01-01T00:00:00Z
 % The original is sources/accept-hash-algorithms.ruml (RUML 1.0.0, Apache-2.0, Copyright 2026 Rulemapping Group GmbH).
 %
-% DISCLAIMER. This program was written by a translator from a program of another
-% system. It is provided "as is", without warranty of any kind, express or
-% implied, including any warranty that it is accurate, complete or fit for a
-% particular purpose. The translation may be wrong: check it against its source
-% before relying on it. It is not legal, tax, insurance, financial or other
-% professional advice. Its authors accept no liability for any loss or damage
-% arising from its use.
+% HAFTUNGSAUSSCHLUSS. Dieses Programm wurde von einem Übersetzer aus einem
+% Programm eines anderen Systems geschrieben. Es wird „wie besehen“
+% bereitgestellt, ohne Gewährleistung jeglicher Art, weder ausdrücklich noch
+% stillschweigend, einschließlich jeder Gewähr für Richtigkeit, Vollständigkeit
+% oder Eignung für einen bestimmten Zweck. Die Übersetzung kann falsch sein:
+% prüfen Sie sie gegen ihre Quelle, bevor Sie sich auf sie verlassen. Es ist
+% keine Rechts-, Steuer-, Versicherungs-, Finanz- oder sonstige fachliche
+% Beratung. Seine Autoren übernehmen keine Haftung für Verluste oder Schäden,
+% die aus seiner Verwendung entstehen.
 
-the target language is: prolog.
+die Zielsprache ist: prolog.
 
-the templates are:
-    Antrag holds for *a case*.
-    the answer to Antrag for *a case* is *a truth value*; scenario element.
-    Antrag would hold for *a case*; unknown.
+die Vorlagen sind:
+    Antrag gilt für *einen Fall*.
+    die Antwort auf Antrag für *einen Fall* ist *ein Wahrheitswert*; undefiniert.
+    Antrag würde für *einen Fall* gelten; unbekannt.
 
-the knowledge base r4_11_accept_hash_algorithms includes:
+die Wissensbasis r4_11_accept_hash_algorithms enthält:
 
-the text of the_rulemap is at "sources/accept-hash-algorithms.ruml".
+der Text von the_rulemap ist unter "sources/accept-hash-algorithms.ruml".
 
-estg sha3 is published at "https://www.gesetze-im-internet.de/estg/__32a.html".
+estg sha3 ist veröffentlicht unter "https://www.gesetze-im-internet.de/estg/__32a.html".
 
-estg sha256 is published at "https://www.gesetze-im-internet.de/estg/__32a.html".
+estg sha256 ist veröffentlicht unter "https://www.gesetze-im-internet.de/estg/__32a.html".
 
-estg blake3 is published at "https://www.gesetze-im-internet.de/estg/__32a.html".
+estg blake3 ist veröffentlicht unter "https://www.gesetze-im-internet.de/estg/__32a.html".
 
-rule node_1 with provenance the_rulemap at node 1:
-Antrag holds for a case if
-    the answer to Antrag for the case is true.
+Regel node_1 mit Quellenangabe the_rulemap bei node 1:
+Antrag gilt für einen Fall wenn
+    die Antwort auf Antrag für den Fall true ist.
 
 % Until a person answers, RUML's answer is undefined: the leaf holds only on the assumption below.
-Antrag holds for a case if
-    it is not the case that the answer to Antrag for the case is a truth value
-    and Antrag would hold for the case.
+Antrag gilt für einen Fall wenn
+    es ist nicht der Fall dass die Antwort auf Antrag für den Fall ein Wahrheitswert ist
+    und Antrag für den Fall gelten würde.
 
-scenario generated_1 is, as stated in "accept-hash-algorithms.ruml" at generated_1:
+Szenario generated_1 ist, wie angegeben in "accept-hash-algorithms.ruml" bei generated_1:
     % no data
-    node_1 expects answers ["Antrag holds for case 1"] and any unknowns.
-    not_node_1 expects answers ["it is not the case that Antrag holds for case 1"] and any unknowns.
+    node_1 erwartet die Antworten ["Antrag gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antrag gilt für Fall 1"] und beliebige Unbekannte.
 
-scenario generated_2 is, as stated in "accept-hash-algorithms.ruml" at generated_2:
+Szenario generated_2 ist, wie angegeben in "accept-hash-algorithms.ruml" bei generated_2:
     % every leaf answered yes
-    the answer to Antrag for case 1 is true.
-    node_1 expects answers ["Antrag holds for case 1"] and any unknowns.
-    not_node_1 expects answers [].
+    die Antwort auf Antrag für Fall 1 ist true.
+    node_1 erwartet die Antworten ["Antrag gilt für Fall 1"] und beliebige Unbekannte.
+    not_node_1 erwartet die Antworten [].
 
-scenario generated_3 is, as stated in "accept-hash-algorithms.ruml" at generated_3:
+Szenario generated_3 ist, wie angegeben in "accept-hash-algorithms.ruml" bei generated_3:
     % the leaf 1 answered no, the others yes
-    the answer to Antrag for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Antrag holds for case 1"].
+    die Antwort auf Antrag für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antrag gilt für Fall 1"].
 
-scenario generated_4 is, as stated in "accept-hash-algorithms.ruml" at generated_4:
+Szenario generated_4 ist, wie angegeben in "accept-hash-algorithms.ruml" bei generated_4:
     % every leaf answered no
-    the answer to Antrag for case 1 is false.
-    node_1 expects answers [].
-    not_node_1 expects answers ["it is not the case that Antrag holds for case 1"].
+    die Antwort auf Antrag für Fall 1 ist false.
+    node_1 erwartet die Antworten [].
+    not_node_1 erwartet die Antworten ["es ist nicht der Fall dass Antrag gilt für Fall 1"].
 
-query node_1 is:
-    Antrag holds for case 1.
+Abfrage node_1 ist:
+    Antrag gilt für Fall 1.
 
-query not_node_1 is:
-    it is not the case that Antrag holds for case 1.
+Abfrage not_node_1 ist:
+    es ist nicht der Fall dass Antrag gilt für Fall 1.
 

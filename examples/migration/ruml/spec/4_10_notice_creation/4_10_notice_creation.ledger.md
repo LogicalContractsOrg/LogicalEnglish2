@@ -20,8 +20,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| dp_application_complete | data point | encoded | a sentence that the scenarios state | the Antrag vollständig of *a case* is *a truth value* |  |
-| node(1) | leaf | encoded | ruml:query dp_application_complete = true | Bescheiderstellung holds for *a case* | label: Bescheiderstellung |
+| dp_application_complete | data point | encoded | a sentence that the scenarios state | Antrag vollständig *eines Falls* ist *ein Wahrheitswert* |  |
+| node(1) | leaf | encoded | ruml:query dp_application_complete = true | Bescheiderstellung gilt für *einen Fall* | label: Bescheiderstellung |
 | metadata | metadata | approximated | a comment at the top; the original file under sources/ |  | status, version, validity, authors: data about the file, not rules (decision 6 of the plan) |
 | capability(ruml:actions) | capability | residue | actions: a reaction, not a rule; the LPS companion is step 7 of the plan (delayed) |  |  |
 
