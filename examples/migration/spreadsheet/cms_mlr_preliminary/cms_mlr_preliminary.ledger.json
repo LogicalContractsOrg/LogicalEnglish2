@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":5,"encoded":190,"residue":1},
+  "counts": {"approximated":5,"encoded":190,"residue":2},
   "entries": [
     {
       "element":"Company Information!C12",
@@ -1562,10 +1562,18 @@
       "verdict":"encoded"
     },
     {
-      "element":"xl/vbaProject.bin",
+      "element":"Module1.bas",
       "in_program":"-",
       "kind":"macro",
-      "mapping":"VBA module, unknown lines",
+      "mapping":"VBA module, 306 lines",
+      "note":"a macro (VBA) is a program, not a formula: not translated; an output only a macro computes is not tested",
+      "verdict":"residue"
+    },
+    {
+      "element":"Module2.bas",
+      "in_program":"-",
+      "kind":"macro",
+      "mapping":"VBA module, 364 lines",
       "note":"a macro (VBA) is a program, not a formula: not translated; an output only a macro computes is not tested",
       "verdict":"residue"
     }
@@ -1600,12 +1608,13 @@
   },
   "meta": {
     "artifacts": ["cms_mlr_2025.xlsm" ],
-    "date":"2026-12-04",
+    "date":"2026-12-13",
     "licence":"as the workbook's publisher states",
     "program":"cms_mlr_preliminary",
     "source":"Spreadsheet (Excel)",
     "translator":"LE2 migration/spreadsheet"
   },
+  "pending": [],
   "pending_expectations":0,
   "source_tests":4
 }

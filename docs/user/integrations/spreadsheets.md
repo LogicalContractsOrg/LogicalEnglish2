@@ -384,7 +384,7 @@ swipl -g "use_module(le_kbs), runTestsFor('examples/migration/spreadsheet/tax/ta
 | a lookup whose column is calculated, such as `VLOOKUP(x, table, MIN(n+2, 8))` | a table with two keys: the row's band and the column's number | |
 | a formula | a rule, with its cell and formula in a comment above it | its template is `memorable` |
 | `IF`, `IFERROR`, `CHOOSE` | an `otherwise` cascade ([§17.2](../reference/language.md#172-otherwise-cascades)) | `IFERROR` takes its second branch when the first has no answer |
-| `AND`, `OR`, `NOT`, `ISERROR`, `ISNA`, `ISERR`, `ISNUMBER`, `ISTEXT`, `ISBLANK` | conditions | |
+| `AND`, `OR`, `NOT`, `ISERROR`, `ISNA`, `ISERR`, `ISNUMBER`, `ISTEXT`, `ISBLANK` | conditions | in an English twin, Excel's own tests are sentences of `lib/sheet` (`the value is numeric`, `the second value comes after 0 in the order of the sheet`, `the value counts in arithmetic as the number`), which the twin includes and has a copy of; a twin in another language writes them as `prolog` goals |
 | arithmetic, `ABS`, `INT`, `TRUNC`, `MOD`, `SQRT`, `SIGN`, `VALUE`, `N` | arithmetic | TRUE counts as 1 and FALSE as 0 in direct arithmetic |
 | `^` and `POWER` with a constant whole exponent from 1 to 4 | repeated multiplication | any other exponent is residue |
 | `ROUND`, `ROUNDUP`, `ROUNDDOWN` | arithmetic that rounds as Excel does | |
@@ -467,7 +467,7 @@ An expected answer whose output depends on a residue block is kept in its
 scenario as a comment, with the residue blocks it depends on, and counts
 neither as an agreement nor as a difference. In the Medical Loss Ratio twin:
 
-<!-- from: examples/migration/spreadsheet/cms_mlr/cms_mlr.le lines 13708-13709 -->
+<!-- from: examples/migration/spreadsheet/cms_mlr/cms_mlr.le lines 13710-13711 -->
 ```le
     % pending — waits for residue r1, r8:
     % q_total_amount_of_rebates expects answers ["the total amount of rebates is 0"].

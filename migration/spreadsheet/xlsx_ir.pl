@@ -273,7 +273,7 @@ reset :-
     retractall(reads(_, _)), retractall(lookup_range(_, _, _, _, _)), retractall(role(_, _)),
     retractall(cell_label(_, _)), retractall(template_text(_, _)), retractall(table_def(_, _, _, _, _, _)),
     retractall(ledger(_)), retractall(residue_count(_)), assertz(residue_count(0)),
-    retractall(used_constant(_)), retractall(input_type(_, _)), retractall(type_memo(_, _)), retractall(counts_used),
+    retractall(used_constant(_)), retractall(input_type(_, _)), retractall(type_memo(_, _)), retractall(counts_used), retractall(sheet_used(_, _)),
     retractall(wsig(_, _, _, _)), retractall(wvalid_range(_, _, _)), retractall(reached(_)), retractall(col_group(_, _, _, _)), retractall(row_col(_, _, _, _)), retractall(canon(_, _)).
 
 %!  load_workbook(+Dict) is det.
@@ -1152,12 +1152,13 @@ val(T, _, _) --> { format(string(R), "a part of a formula this translator does n
 as_number(AST, X, N) -->
     (   { ast_type(AST, number) } -> { N = X }
     ;   { number(X) } -> { N = X }
-    ;   { note_counts }, [xl_counts_as(X, N)]
+    ;   { note_counts }, { sheet_goal(counts(X, N), G) }, [G]
     ).
 
 :- thread_local counts_used/0.
 note_counts :- ( counts_used -> true ; assertz(counts_used) ).
 
+counts_items([]) :- lang(en), !.      % lib/sheet has the sentence (sheet_items/1)
 counts_items([template(xl_counts_as, CT, []),
               rule(xl_counts_as(V, V), prolog(number(V)), [comment("A value as Excel reads it in arithmetic: a number as itself, TRUE as 1, FALSE as 0, a text of digits as its number; any other text has no number (Excel shows #VALUE!).")]),
               rule(xl_counts_as(T, N), and(prolog(string(T)), prolog(number_string(N, T))), []),
@@ -1337,7 +1338,7 @@ cell_tests([C-(Op-V)|CCs], [T|Ts]) -->
     cell_value(C, X),
     {   Op == eq -> T = (V = X)
     ;   Op == ne -> T = (X \= V)
-    ;   cmp_goal(Op, X, V, G), T = and(prolog(number(X)), G)
+    ;   cmp_goal(Op, X, V, G), sheet_goal(number(X), NG), T = and(NG, G)
     },
     cell_tests(CCs, Ts).
 
@@ -1473,9 +1474,9 @@ pcond(fn(F, [A]), Ctx, [], not(B)) :- memberchk(F, ['ISERROR', 'ISNA', 'ISERR'])
     ),
     conj(Gs1, B).
 pcond(fn('ISNUMBER', [A]), Ctx, [], Body) :- !,
-    phrase(val(A, Ctx, X), Gs), append(Gs, [prolog(number(X))], Gs1), conj(Gs1, Body).
+    phrase(val(A, Ctx, X), Gs), sheet_goal(number(X), NG), append(Gs, [NG], Gs1), conj(Gs1, Body).
 pcond(fn('ISTEXT', [A]), Ctx, [], Body) :- !,
-    phrase(val(A, Ctx, X), Gs), append(Gs, [prolog(string(X))], Gs1), conj(Gs1, Body).
+    phrase(val(A, Ctx, X), Gs), sheet_goal(string(X), SG), append(Gs, [SG], Gs1), conj(Gs1, Body).
 pcond(fn('ISBLANK', [A]), Ctx, Pre, X = Empty) :- !,
     (   A = ref(S, R, C, R, C), role(cell(S, R, C), input)
     ->  phrase(val(A, Ctx, X), Pre),
@@ -1509,8 +1510,8 @@ conds([A|As], Ctx, [B|Bs]) :- cond(A, Ctx, B), conds(As, Ctx, Bs).
 %   values compared with Prolog's own equality.
 eq_goal(_, _, X, Y, G) :- var(X), \+ var(Y), !, G = (Y = X).
 eq_goal(_, _, X, Y, G) :- \+ var(X), !, G = (X = Y).
-eq_goal(A, B, X, Y, prolog(X =:= Y)) :- ast_type(A, number), ast_type(B, number), !.
-eq_goal(_, _, X, Y, prolog(X == Y)).
+eq_goal(A, B, X, Y, G) :- ast_type(A, number), ast_type(B, number), !, sheet_goal(X =:= Y, G).
+eq_goal(_, _, X, Y, G) :- sheet_goal(X == Y, G).
 
 %   ="" on a numeric input: Excel's test for an empty cell; the twin states an
 %   empty input as 0, so the test is = 0 (an entered 0 counts as empty).
@@ -1522,10 +1523,40 @@ date_goal(le, X, Y, le_le(X, Y)).
 date_goal(gt, X, Y, le_gt(X, Y)).
 date_goal(ge, X, Y, le_ge(X, Y)).
 
-order_goal(lt, X, Y, prolog(compare(<, X, Y))).
-order_goal(le, X, Y, not(prolog(compare(>, X, Y)))).
-order_goal(gt, X, Y, prolog(compare(>, X, Y))).
-order_goal(ge, X, Y, not(prolog(compare(<, X, Y)))).
+order_goal(lt, X, Y, G) :- sheet_goal(compare(<, X, Y), G).
+order_goal(le, X, Y, not(G)) :- sheet_goal(compare(>, X, Y), G).
+order_goal(gt, X, Y, G) :- sheet_goal(compare(>, X, Y), G).
+order_goal(ge, X, Y, not(G)) :- sheet_goal(compare(<, X, Y), G).
+
+%!  sheet_goal(+Test, -Goal) is det.
+%
+%   One of Excel's tests on values: in an English twin a sentence of
+%   lib/sheet (the program then includes it: sheet_items/1), in another a
+%   goal of Prolog (lib/sheet is English; review 2, X5).
+sheet_goal(T, G) :-
+    (   lang(en), sheet_template(T, G, F, Text)
+    ->  ( sheet_used(F, _) -> true ; assertz(sheet_used(F, Text)) )
+    ;   T = counts(X, N) -> G = xl_counts_as(X, N)
+    ;   G = prolog(T)
+    ).
+
+sheet_template(number(X), is_numeric(X), is_numeric, "*a value* is numeric").
+sheet_template(string(X), is_text(X), is_text, "*a value* is text").
+sheet_template(compare(<, X, Y), comes_before_in_the_order_of_the_sheet(X, Y), comes_before_in_the_order_of_the_sheet,
+               "*a value* comes before *a second value* in the order of the sheet").
+sheet_template(compare(>, X, Y), comes_after_in_the_order_of_the_sheet(X, Y), comes_after_in_the_order_of_the_sheet,
+               "*a value* comes after *a second value* in the order of the sheet").
+sheet_template(X == Y, is_identical_to(X, Y), is_identical_to, "*a value* is identical to *a second value*").
+sheet_template(X =:= Y, is_numerically_equal_to(X, Y), is_numerically_equal_to, "*a number* is numerically equal to *a second number*").
+sheet_template(counts(X, N), counts_in_arithmetic_as(X, N), counts_in_arithmetic_as, "*a value* counts in arithmetic as *a number*").
+
+:- thread_local sheet_used/2.
+
+%   The sentences of lib/sheet the program uses, declared as included.
+sheet_items(Items) :-
+    findall(template(F, T, [included]), sheet_used(F, T), Items).
+
+sheet_library_used :- sheet_used(_, _), !.
 
 %   ast_type(+AST, -Type): number, text, bool or any — what a formula always
 %   gives, as far as its form says.
@@ -1743,7 +1774,9 @@ workbook_items(Options, Items, info(Inputs, Outputs, QNames)) :-
     findall(query(Q, G), ( member(Cell-Q, QNames), cell_functor(Cell, F),
                            ( rowish(Cell) -> G =.. [F, _, _] ; G =.. [F, _] ) ), Queries),
     flatten(RuleItems0, RuleItems),
-    counts_items(CItems),
+    counts_items(CItems0),
+    sheet_items(SItems),
+    append(CItems0, SItems, CItems),
     partition([X]>>(X = template(_, _, _)), CItems, CT, CR),
     append([TIn, TConstT, TF, TT, CT, Tables, TConstF, CR, RuleItems, Queries], Items).
 

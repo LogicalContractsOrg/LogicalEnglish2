@@ -1,0 +1,46 @@
+the target language is: prolog.
+
+% lib/sheet used as a translated spreadsheet uses it: Excel's tests on the
+% values of cells (review 2, X5 of the migrations renewal).
+
+the knowledge base uses_sheet includes these resources:
+    sheet.
+
+the templates are:
+    the value of *a cell* is *a value*.
+    *a cell* is above zero.
+    *a cell* holds a number.
+    the amount of *a cell* is *a number*.
+
+the knowledge base uses_sheet includes:
+
+a cell is above zero if
+    the value of the cell is a value
+    and the value comes after 0 in the order of the sheet.
+
+a cell holds a number if
+    the value of the cell is a value
+    and the value is numeric.
+
+the amount of a cell is a number if
+    the value of the cell is a value
+    and the value counts in arithmetic as the number.
+
+scenario cells is:
+    the value of a1 is 5.
+    the value of a2 is -3.
+    the value of a3 is "12".
+    the value of a4 is "abc".
+    the value of a5 is true.
+    above expects answers ["a1 is above zero", "a3 is above zero", "a4 is above zero", "a5 is above zero"].
+    numbers expects answers ["a1 holds a number", "a2 holds a number"].
+    amounts expects answers ["the amount of a1 is 5", "the amount of a2 is -3", "the amount of a3 is 12", "the amount of a5 is 1"].
+
+query above is:
+    which cell is above zero.
+
+query numbers is:
+    which cell holds a number.
+
+query amounts is:
+    the amount of which cell is which number.

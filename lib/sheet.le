@@ -1,0 +1,24 @@
+% lib/sheet.le — how a spreadsheet compares and reads its values.
+%
+% The translator of spreadsheets (migration/spreadsheet) writes Excel's own
+% tests as these sentences instead of goals of Prolog
+% (MigrationsRenewalPlan review 2, X5): whether a cell holds a number or a
+% text, Excel's order of values (every number before every text), the
+% equality of two values of the same kind, and the number a value counts as
+% in arithmetic (a number as itself, TRUE as 1, FALSE as 0, a text of digits
+% as its number; any other text has none: Excel shows #VALUE!).
+%
+% A library, not syntax: include it as a resource (the translator copies it
+% beside the twin, with sheet.pl), and use its templates like any other.
+
+the knowledge base sheet includes these resources:
+    sheet.pl.
+
+the templates are:
+    *a value* is numeric.
+    *a value* is text.
+    *a value* comes before *a second value* in the order of the sheet.
+    *a value* comes after *a second value* in the order of the sheet.
+    *a value* is identical to *a second value*.
+    *a number* is numerically equal to *a second number*.
+    *a value* counts in arithmetic as *a number*.

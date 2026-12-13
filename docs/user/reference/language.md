@@ -1,6 +1,6 @@
 # Logical English (LE) Syntax Summary
 
-*Kind: reference · Audience: users, developers, the assistants (read whole by the LLM features) · Status: current (2026-09-16)*
+*Kind: reference · Audience: users, developers, the assistants (read whole by the LLM features) · Status: current (2026-12-14)*
 
 This document summarises the constructs of Logical English (LE) that the system understands. A construct is one form of sentence or section of the language. The list is that of the constructs which `le_grammar.pl`, the part of the software that reads an LE document, accepts.
 
@@ -1232,6 +1232,14 @@ for the translators), so a program and its libraries are in one directory.
   when an item is not a truth). Each template that gives one value is a function
   (§2.4). See `testing/fixtures/feel/uses_feel.le` (run by
   `testing/test_feel_lib.pl`).
+- **`lib/sheet.le`** (+ `sheet.pl`): Excel's tests on the values of cells, for the
+  twins of spreadsheets (`integrations/spreadsheets.md`): `*a value* is numeric`,
+  `*a value* is text`, `*a value* comes before *a second value* in the order of the
+  sheet` (and `comes after`; every number comes before every text, as in Excel),
+  `*a value* is identical to *a second value*`, `*a number* is numerically equal to
+  *a second number*`, and `*a value* counts in arithmetic as *a number*` (a number
+  as itself, TRUE as 1, FALSE as 0, a text of digits as its number). See
+  `testing/fixtures/libraries/uses_sheet.le` (run by `testing/test_sheet_lib.pl`).
 - **`lib/lists.le`** (+ `lists.pl`):
   `*a list* is *an item* followed by *a second list*`. With this template, you can
   make a list one item at a time, in each direction (for example, the payments of a

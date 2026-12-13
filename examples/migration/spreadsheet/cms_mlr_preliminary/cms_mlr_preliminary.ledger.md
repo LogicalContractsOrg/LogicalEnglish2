@@ -2,7 +2,7 @@
 
 Source: Spreadsheet (Excel) — cms_mlr_2025.xlsm
 Translator: LE2 migration/spreadsheet
-Date: 2026-12-04
+Date: 2026-12-13
 Source licence: as the workbook's publisher states
 
 ## Summary
@@ -11,8 +11,8 @@ Source licence: as the workbook's publisher states
 |---|---|
 | encoded | 190 |
 | approximated | 5 |
-| residue | 1 |
-| **total** | 196 |
+| residue | 2 |
+| **total** | 197 |
 
 Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
 
@@ -217,11 +217,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Pt 3 MLR and Rebate Calculation!D17 | formula | approximated | =D$15-D$16+IF(AND(OR('Company Information'!$C$12="District of Columbia",'Company Information'!$C$12="Massachusetts",'Company Information'!$C$12="Maine"),SUM($C$6:$F$12,$C$15:$F$16,$C$19:$D$19)<>0),H$15-H$16,0) | the 2 health insurance coverage individual 3 mlr denominator is *a number* | text compared as LE compares it: exactly (Excel ignores the case of letters) |
 | Pt 3 MLR and Rebate Calculation!C25 | formula | encoded | =IF(C$17<=0,"",C$13/C$17) | the 1 preliminary mlr is *a value* |  |
 | Pt 3 MLR and Rebate Calculation!D25 | formula | encoded | =IF(D$17<=0,"",D$13/D$17) | the 2 health insurance coverage individual 1 preliminary mlr is *a value* |  |
-| xl/vbaProject.bin | macro | residue | VBA module, unknown lines | - | a macro (VBA) is a program, not a formula: not translated; an output only a macro computes is not tested |
+| Module1.bas | macro | residue | VBA module, 306 lines | - | a macro (VBA) is a program, not a formula: not translated; an output only a macro computes is not tested |
+| Module2.bas | macro | residue | VBA module, 364 lines | - | a macro (VBA) is a program, not a formula: not translated; an output only a macro computes is not tested |
 
 ## Residue
 
-- **xl/vbaProject.bin** (macro) — VBA module, unknown lines; in the program: -. a macro (VBA) is a program, not a formula: not translated; an output only a macro computes is not tested
+- **Module1.bas** (macro) — VBA module, 306 lines; in the program: -. a macro (VBA) is a program, not a formula: not translated; an output only a macro computes is not tested
+- **Module2.bas** (macro) — VBA module, 364 lines; in the program: -. a macro (VBA) is a program, not a formula: not translated; an output only a macro computes is not tested
 
 ## Source tests
 

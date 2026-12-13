@@ -313,7 +313,10 @@ workbook_migration(File, Options, migration(Meta, program(Header, Items), Ledger
            [Doc, Sheets, NI, NO]),
     string_concat(C0, MacroNote, C),
     workbook_language(Lang),
-    ( Lang == en -> Header = [kb(Base), comment(C)] ; Header = [kb(Base), comment(C), language(Lang)] ),
+    ( Lang == en -> Header0 = [kb(Base), comment(C)] ; Header0 = [kb(Base), comment(C), language(Lang)] ),
+    %  Excel's tests as lib/sheet's sentences (review 2, X5): included, and
+    %  copied beside the twin by le_migration
+    ( xlsx_ir:sheet_library_used -> Header = [includes([sheet])|Header0] ; Header = Header0 ),
     get_time(T), format_time(atom(Date), '%F', T),
     Meta = [source('Spreadsheet (Excel)'), artifacts([Doc]), translator('LE2 migration/spreadsheet'),
             program(Base), date(Date), licence('as the workbook\'s publisher states')].
