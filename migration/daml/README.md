@@ -218,15 +218,15 @@ below.
 | `contact` | daml-intro-choices | `choice_test` | Canton | yes | 5/5/0 |
 | `restrictions` | daml-intro-constraints | `test_restrictions` | in-memory (`setTime`) | **no** (expected) | 5/11/6 |
 | `parties` | daml-intro-parties | `iou_test`, `simple_iou_test` | Canton; in-memory (`passTime`) | yes (2/2) | 24/7/0 |
-| `quickstart` | quickstart-java | `iou_test`, `trade_test` | Canton | yes (2/2) | 18/11/2 |
+| `quickstart` | quickstart-java | `iou_test`, `trade_test` | Canton | yes (2/2) | 19/11/1 |
 | `compose` | daml-intro-compose | `setupRoles`, `test_asset`, `test_issuance`, `test_merge`, `test_split`, `tradeSetup`, `test_trade` | Canton | yes (6/7), `test_trade` **no** (expected) | 33/6/0 |
-| `coin_issuance` | daml-patterns | `coinIssuance` | in-memory (`passTime`) | **no** (expected) | 27/10/2 |
+| `coin_issuance` | daml-patterns | `coinIssuance` | in-memory (`passTime`) | **no** (expected) | 28/10/1 |
 | `locking` | daml-patterns | `locking` | in-memory (`passTime`) | yes | 17/3/0 |
-| `multiparty` | daml-patterns | `multiplePartyAgreementTest` | Canton | **no** (expected) | 7/7/2 |
+| `multiparty` | daml-patterns | `multiplePartyAgreementTest` | Canton | yes (since 13 December 2026) | 9/2/0 |
 
-18 of 22 scripts end, in the twin, with exactly Daml's contracts, including the
+19 of 22 scripts end, in the twin, with exactly Daml's contracts, including the
 quickstart's delivery-versus-payment trade (nested exercises, transient
-contracts), every `submitMustFail` a refused call. The four that do not, and
+contracts), every `submitMustFail` a refused call. The three that do not, and
 why (`expected_difference/3` in `test_daml.pl`, which asserts that they still
 differ):
 
@@ -239,11 +239,6 @@ differ):
 - `coin_issuance`: `Lock` takes a maturity (`addRelTime now (days 2)`) and
   `Clawback`/`Unlock` compare it with `getTime`; time is not stated, so the
   lock and what follows are skipped.
-- `multiparty`: `Sign` asserts `elem` of the function `toSign` (a record
-  pattern, `filter`, `notElem`) and `Finalize` compares sorted lists. Both
-  residue, so the twin ends with the `Pending` contract (its list of
-  signatories, and the create Daml refuses, are the twin's too) that Daml signs
-  and finalizes into an `Agreement`.
 
 ### The way back, on Canton
 
@@ -390,3 +385,26 @@ the licence's text (`LICENSE`, the copy the SDK's `dpm new` ships, kept here as
   `equal to ""`).
 - The 22 twins rebuilt: `test_daml.pl` passes (every twin's final state is
   Daml's); the gate on a Canton 3.5 sandbox (SDK 3.5.10): 26 SAME, as before.
+
+## 13 December 2026: helper functions, membership, lists built in place (review 5, D2)
+
+- The reader takes a function whose argument is a record pattern
+  (`toSign Pending { alreadySigned, finalContract } = ...`) and a right
+  section of a function in backquotes (`` (`notElem` alreadySigned) ``).
+- A call of a helper function in a condition is expanded in place
+  (`helper/3`); `elem` and `notElem` are membership conditions, and
+  `filter (`notElem` l2) l1` splits into its two ways of failing:
+  ``signer `elem` toSign this`` gives "it is not the case that the signer is in
+  the final contract signatories party list" and "the signer is in the already
+  signed party list" as two constraints of `Sign`.
+- `sort a == sort b` is "the same members" (approximated in the ledger: exact
+  for lists without repeats, as `ensure unique` makes them).
+- `x :: l`, a list held in a contract with a party put before it, is lib/lists'
+  `a list is an item followed by a second list` in the law (the twin includes
+  lists); the exporter writes it back as `(x :: l)`. LE2's translation to LPS
+  now carries the clauses of a program's Prolog resources, so LPS2 runs it.
+- Results: `multiparty` has no residue and ends exactly as Daml
+  (`agreement([alice,bob,clare,dave])`; 19 of 22 scripts now); quickstart's
+  `AddObserver` and coin issuance's list update are translated (residue 2 → 1
+  each). `test_daml.pl` passes; the gate on Canton: 26 SAME, as before.
+

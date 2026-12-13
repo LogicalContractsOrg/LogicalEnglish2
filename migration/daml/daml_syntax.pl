@@ -251,6 +251,9 @@ decl_(fun(N, Args, E)) --> tok(id(N)), fun_args(Args), tok(op(=)), expr(E).
 deriving --> ( [t(sep, _, _, _)], tok(kw(deriving)) -> rest_of_item(_) ; tok(kw(deriving)) -> rest_of_item(_) ; [] ).
 
 fun_args([A|As]) --> tok(id(A)), !, fun_args(As).
+%   a record pattern, its fields named (`toSign Pending { alreadySigned,
+%   finalContract } = ...`; review 5, D2)
+fun_args([recpat(C, Fs)|As]) --> tok(con(C)), tok(p('{')), names(Fs), tok(p('}')), !, fun_args(As).
 fun_args([]) --> [].
 
 %   The rest of an item: its tokens up to the next `;` at this level.
@@ -392,6 +395,8 @@ atom_expr(str(S)) --> tok(str(S)).
 atom_expr(tyapp(T)) --> tok(op('@')), type_atom(T).
 atom_expr(unit) --> tok(p('(')), tok(p(')')), !.
 atom_expr(section(F)) --> tok(p('(')), tok(op('.')), tok(id(F)), tok(p(')')), !.
+%   a right section of a function in backquotes: (`notElem` alreadySigned)
+atom_expr(rsection(F, E)) --> tok(p('(')), [t(p('`'), _, _, _), t(id(F), _, _, _), t(p('`'), _, _, _)], expr(E), tok(p(')')), !.
 atom_expr(E) --> tok(p('(')), expr(E1), ( tok(p(',')) -> exprs(Es), { E = tuple([E1|Es]) } ; { E = E1 } ), tok(p(')')).
 atom_expr(list(Es)) --> tok(p('[')), ( tok(p(']')) -> { Es = [] } ; exprs(Es), tok(p(']')) ).
 atom_expr(do(Ss)) --> { \+ nb_current(daml_nodo, true) }, tok(kw(do)), stmts(Ss).   % (not after `controller p`)
@@ -421,5 +426,6 @@ pe(tyapp(T)) :- format("@~q", [T]).
 pe(do(_)) :- write('do ...').
 pe(if(C, T, E)) :- write('if '), pe(C), write(' then '), pe(T), write(' else '), pe(E).
 pe(section(F)) :- format("(.~w)", [F]).
+pe(rsection(F, E)) :- format("(`~w` ", [F]), pe(E), format(")").
 pe(lambda(As, E)) :- format("\\~w -> ", [As]), pe(E).
 pe(X) :- \+ memberchk(X, []), format("~q", [X]).

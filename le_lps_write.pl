@@ -918,6 +918,10 @@ condition(_, Ns, Comparison, S) :-
 	comparison(Comparison, X, Op, Y), !,
 	expr_text(Ns, X, XS), expr_text(Ns, Y, YS),
 	format(atom(S), '~w ~w ~w', [XS, Op, YS]).
+%   (a negated membership: `it is not the case that X is in L`)
+condition(_, Ns, not(member(X, L)), S) :- !,
+	expr_text(Ns, X, XS), expr_text(Ns, L, LS),
+	format(atom(S), 'it is not the case that ~w is in ~w', [XS, LS]).
 %   A timeless negated condition (LE's `it is not the case that` with no time).
 condition(KB, Ns, not(G), S) :-
 	render(KB, Ns, G, GS), GS \== '', !,

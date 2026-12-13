@@ -119,8 +119,6 @@ expected_difference(compose, test_trade,
     "the script passes a value it queried from the ledger (queryContractId) into Trade's create: the symbolic run of the script does not know ledger values").
 expected_difference(coin_issuance, coinIssuance,
     "Lock takes a maturity time (addRelTime now (days 2)) and Clawback/Unlock compare it with getTime: time is not stated, so the lock and what follows are skipped").
-expected_difference(multiparty, multiplePartyAgreementTest,
-    "Sign asserts elem of the function toSign (a record pattern, filter, notElem) and Finalize compares sorted lists: both residue, so the twin ends with the Pending contract Daml finalizes into an Agreement").
 
 :- begin_tests(daml_export).
 
@@ -159,7 +157,7 @@ test(token_back_to_daml) :-
 %   `observers party list`) goes back as `[Party]`, never `[Text]`; the
 %   header names no path of this repository.
 test(party_lists_back_to_daml) :-
-    twins_dir(D), atomic_list_concat([D, '/quickstart/quickstart.le'], F),
+    twins_dir(D0), atomic_list_concat([D0, '/quickstart'], D), atomic_list_concat([D, '/quickstart.le'], F),
     read_file_to_string(F, T, []),
     le_kbs:load_text(T, D, KB),
     export_daml(KB, [text(T)], exported(_, Daml, _, _)),

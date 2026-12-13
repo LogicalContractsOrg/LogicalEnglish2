@@ -1240,7 +1240,22 @@ scenario_observation(lps_observe(E, T1, T2), E, T1, T2, none).
 %   with no LPS role: the domain vocabulary (`scissors beats paper`), which LPS
 %   calls timeless. Facts stay facts; a rule becomes `l_timeless/2`.
 timeless(KB, Es, []) :-
-	findall(E, timeless_entry(KB, E), Es).
+	findall(E, timeless_entry(KB, E), Es0),
+	%  and the clauses of its Prolog resources (a library's `.pl`, such as
+	%  lib/lists' is_followed_by/3): LPS runs the program without LE's
+	%  knowledge base, so they travel with it
+	findall(E, resource_entry(KB, E), Es1),
+	append(Es0, Es1, Es).
+
+resource_entry(KB, e(Term, 0)) :-
+	current_predicate(KB:le_prolog_resource/2),
+	KB:le_prolog_resource(Cache, _),
+	current_predicate(Cache:F/A), functor(H, F, A),
+	\+ predicate_property(Cache:H, imported_from(_)),
+	catch(clause(Cache:H, B), _, fail),
+	(   B == true -> Term = H
+	;   conj_goals(B, Gs), Term = l_timeless(H, Gs)
+	).
 
 timeless_entry(KB, e(Term, Start)) :-
 	current_predicate(KB:le_source_info/4),

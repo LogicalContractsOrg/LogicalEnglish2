@@ -728,6 +728,10 @@ gen_list([C|Cs], Env, St, Tpl, Code) :-
 %     iter(Name, List, Env1)  each element        (member of a list)
 %     test(Code, Env)         a test
 %     alts([Env1-Guard])      one way per fact    (a predicate the program states as facts)
+%   lib/lists' `a list is an item followed by a second list` (review 5, D2):
+%   the new list, Daml's `item :: list`
+binder(is_followed_by(L, X, T), Env, _, let(Nm, C, [L-Nm|Env])) :- var(L), \+ bound(L, Env), !,
+    expr(X, Env, XC), expr(T, Env, TC), format(atom(C), '(~w :: ~w)', [XC, TC]), fresh_v(Nm).
 binder(G, Env, St, B) :- rule_call(G, Env, St, B), !.
 binder(holds(G, _), Env, St, B) :- nonvar(G), G = findall(_, _, _), !, binder(G, Env, St, B).
 binder(holds(F, _), Env, St, B) :- compound(F), default_lookup(F, Env, St, LCode, Last), !,

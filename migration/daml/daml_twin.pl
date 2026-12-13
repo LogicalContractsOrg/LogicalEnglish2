@@ -146,13 +146,16 @@ ordinal_slots(Ws, Ss, Counts) :-
 %   Items the IR items (comments, lps laws and constraints) of each.
 compile_project(Model, twin(Model, TVs, CVs), Notes) :-
     Model = model(Datas, Ts, _, _, _),
-    nb_setval(daml_notes, []), nb_setval(daml_datas, Datas),
+    nb_setval(daml_notes, []), nb_setval(daml_datas, Datas), nb_setval(daml_lists_used, false),
     findall(tv(T, Flat, F), ( member(tpl(T, _, Flat, _, _, _, _, _), Ts), tpl_functor(T, F) ), TVs),
     findall(T-Ch, ( member(tpl(T, _, _, _, _, _, Chs, _), Ts), member(Ch, Chs) ), TChs),
     maplist(compile_choice(Model), TChs, CVs),
     nb_getval(daml_notes, N0), reverse(N0, Notes).
 
 note(N) :- nb_getval(daml_notes, Ns), nb_setval(daml_notes, [N|Ns]).
+
+note_text(sort_as_sets, "`sort a == sort b` -> the two lists have the same members: Daml's test where neither list repeats a member (as `ensure unique` makes them)") :- !.
+note_text(N0, N) :- format(string(N), "~w", [N0]).
 
 %   The fluent of a contract, with fresh variables for its leaves.
 contract_fluent(Model, T, Cid, Pairs, Fluent) :-
@@ -263,7 +266,10 @@ eval(op(Op, A, B), Env, V) :- memberchk(Op-POp, ['+'-(+), '-'-(-), '*'-(*), '/'-
 eval(op('<>', A, B), Env, V) :- !, eval(A, Env, VA), eval(B, Env, VB),
     ( string(VA), string(VB) -> string_concat(VA, VB, V) ; throw(unsupported(op('<>', A, B))) ).
 eval(op('::', A, B), Env, V) :- !, eval(A, Env, VA), eval(B, Env, VB),
-    ( is_list(VB) -> V = [VA|VB] ; throw(unsupported(list_update(op('::', A, B)))) ).
+    (   is_list(VB) -> V = [VA|VB]
+    ;   var(VB) -> V = cons(VA, VB)        % a list held in a place: lib/lists (materialise/3)
+    ;   throw(unsupported(list_update(op('::', A, B))))
+    ).
 eval(op('$', F, X), Env, V) :- !, apply_to(F, X, E), eval(E, Env, V).
 eval(tuple(Es), Env, tuple(Vs)) :- !, evals(Es, Env, Vs).
 eval(list(Es), Env, Vs) :- !, evals(Es, Env, Vs).
@@ -375,6 +381,17 @@ conjuncts(E, [E]).
 falsity(op('&&', A, B), Env, Cs) :- !, ( falsity(A, Env, Cs) ; falsity(B, Env, Cs) ).
 falsity(op('||', A, B), Env, Cs) :- !, falsity(A, Env, CA), falsity(B, Env, CB), append(CA, CB, Cs).
 falsity(app(var(not), [E]), Env, Cs) :- !, truth(E, Env, Cs).
+%   `sort a == sort b`: the same members (review 5, D2). Exactly Daml's
+%   test for lists without repeats (as `ensure unique` makes them); with
+%   repeats the counts would also have to agree: noted, approximated.
+falsity(op(Op, app(var(sort), [A]), app(var(sort), [B])), Env, Cs) :- memberchk(Op, ['==', '===']), !,
+    eval(A, Env, LA), eval(B, Env, LB),
+    once(( nb_getval(daml_notes, Ns0), memberchk(sort_as_sets, Ns0) ; note(sort_as_sets) )),
+    (   Cs = [member(X, LA), not(member(X, LB))]
+    ;   Cs = [member(X, LB), not(member(X, LA))]
+    ).
+falsity(app(var(elem), [X, L]), Env, Cs) :- !, member_false(X, L, Env, Cs).
+falsity(app(var(notElem), [X, L]), Env, Cs) :- !, member_true(X, L, Env, Cs).
 falsity(E, Env, Cs) :- E = op(Op, _, _), memberchk(Op, ['==', '===']), record_eq_leaves(E, Env, _, _, XYs), !,
     member(X-Y, XYs), Cs = [X \= Y].
 falsity(E, Env, Cs) :- E = op(Op, _, _), memberchk(Op, ['/=', '=/=']), record_eq_leaves(E, Env, _, _, XYs), !,
@@ -394,6 +411,8 @@ falsities(E, Env, Cs, Bodies) :-
 reconnect(Vs, Cs, Vs-Neg, Body) :- append(Cs, Neg, Body).
 
 truth(op('&&', A, B), Env, Cs) :- !, truth(A, Env, CA), truth(B, Env, CB), append(CA, CB, Cs).
+truth(app(var(elem), [X, L]), Env, Cs) :- !, member_true(X, L, Env, Cs).
+truth(app(var(notElem), [X, L]), Env, Cs) :- !, member_not(X, L, Env, Cs).
 truth(E, Env, [C]) :- comparison(E, Env, Op, X, Y), !, C =.. [Op, X, Y].
 truth(E, _, _) :- throw(unsupported(condition(E))).
 
@@ -415,6 +434,64 @@ record_eq_leaves(E, Env, A, B, XsYs) :-
     maplist(leaf_pair(PA, PB), Ps, XsYs).
 
 leaf_pair(PA, PB, P, X-Y) :- memberchk(P-X0, PA), memberchk(P-Y0, PB), uncid(X0, X), uncid(Y0, Y).
+
+%   Membership (`elem`, `notElem`; review 5, D2). The list may be a call
+%   of a helper function of the project, expanded in place (helper/4):
+%   `signer `elem` toSign this`, toSign being `filter (`notElem`
+%   alreadySigned) finalContract.signatories`, holds when the signer is in
+%   the final contract's signatories and not in those already signed; it
+%   fails in either of two ways.
+member_true(X, L0, Env, Cs) :-
+    helper(L0, Env, L),
+    (   L = app(var(filter), [rsection(notElem, L2), L1])
+    ->  member_true(X, L1, Env, C1), member_not(X, L2, Env, C2), append(C1, C2, Cs)
+    ;   L = app(var(filter), [rsection(elem, L2), L1])
+    ->  member_true(X, L1, Env, C1), member_true(X, L2, Env, C2), append(C1, C2, Cs)
+    ;   eval(X, Env, XV0), eval(L, Env, LV), uncid(XV0, XV), Cs = [member(XV, LV)]
+    ).
+
+member_not(X, L0, Env, [not(G)]) :-
+    member_true(X, L0, Env, Cs), list_conj(Cs, G).
+
+member_false(X, L0, Env, Cs) :-
+    helper(L0, Env, L),
+    (   L = app(var(filter), [rsection(notElem, L2), L1])
+    ->  ( member_false(X, L1, Env, Cs) ; member_true(X, L2, Env, Cs) )
+    ;   L = app(var(filter), [rsection(elem, L2), L1])
+    ->  ( member_false(X, L1, Env, Cs) ; member_false(X, L2, Env, Cs) )
+    ;   eval(X, Env, XV0), eval(L, Env, LV), uncid(XV0, XV), Cs = [not(member(XV, LV))]
+    ).
+
+list_conj([G], G) :- !.
+list_conj([G|Gs], (G, R)) :- list_conj(Gs, R).
+
+%   A call of a helper function of the project (fun(Module, Name, Patterns,
+%   Body)), its body with the arguments in place: a variable pattern is the
+%   argument, a record pattern's fields are the argument's fields.
+helper(E0, Env, E) :-
+    (   E0 = app(var(F), Args), Env = env(model(_, _, Funs, _, _), _, _, _),
+        member(fun(_, F, Pats, Body), Funs), length(Pats, N), length(Args, N), N > 0,
+        foldl(pattern_subst, Pats, Args, [], Subst)
+    ->  subst_vars(Body, Subst, E1), helper(E1, Env, E)
+    ;   E = E0
+    ).
+
+pattern_subst(Pat, A, S0, S) :-
+    (   atom(Pat) -> S = [Pat-A|S0]
+    ;   Pat = recpat(_, Fs) -> field_substs(Fs, A, S0, S)
+    ).
+
+field_substs([], _, S, S).
+field_substs([F|Fs], A, S0, S) :- field_substs(Fs, A, [F-field(A, F)|S0], S).
+
+%   (named clauses, not lambdas: a lambda in a module copies what it closes
+%   over)
+subst_vars(var(N), S, E) :- atom(N), memberchk(N-E0, S), !, E = E0.
+subst_vars(T0, S, T) :- compound(T0), !, T0 =.. [F|As0], subst_list(As0, S, As), T =.. [F|As].
+subst_vars(T, _, T).
+
+subst_list([], _, []).
+subst_list([A0|As0], S, [A|As]) :- subst_vars(A0, S, A), subst_list(As0, S, As).
 
 negate(=, \=). negate(\=, =). negate(<, >=). negate(=<, >). negate(>, =<). negate(>=, <).
 
@@ -668,6 +745,11 @@ create_law(Model, H, cr(Id, T, Pairs, Cs), lps(initiated(H, Fl, Conds))) :-
 
 materialise(_-X, Vs-Cs, [X|Vs]-Cs) :- ( var(X) ; atomic(X) ; is_list(X) ), !.
 materialise(_-cid(_, X), Vs-Cs, [X|Vs]-Cs) :- !.
+%   `signer :: alreadySigned`, a list held in a place with a party before
+%   it: lib/lists' `the second list is the signer followed by the list`
+%   (review 5, D2; the program then includes lists).
+materialise(_-cons(X, L), Vs-Cs, [V|Vs]-[is_followed_by(V, X, L)|Cs]) :- !,
+    nb_setval(daml_lists_used, true).
 materialise(_-X, Vs-Cs, [V|Vs]-[is(V, X)|Cs]).
 
 archive_law(H, T1, ar(_, _, Fl, Cs), lps(terminated(H, Fl, Conds))) :-
@@ -901,7 +983,7 @@ base_items(Twin, Title, Options, Header, Items) :-
     Model = model(_, Ts, _, Others, _),
     option(id(Id), Options, twin),
     format(string(HC), "~w~n~nThe Logical English (for LPS) twin of a Daml project, written by the Daml translator~nfrom its source: each template a fluent keyed by the contract id, each create and choice an action,~nwho may do what integrity constraints. The source is kept in sources/ (File > Show the Original in the~nLogical English editor, View > The original this was converted from in the LPS2 IDE).~nThe ids of the contracts a command creates are places of its action: the ledger assigns them, a scenario names them.~nWho may do what, as one permission per command: the legal view~n(Misc > Legal View of This LPS Program in the Logical English editor, View > Legal view in the LPS2 IDE).", [Title]),
-    Header = [kb(Id), target(lps), comment(HC)],
+    Header0 = [kb(Id), target(lps), comment(HC)],
     findall(fluent(F, Text, [known_as(F)]), ( member(tv(T, Flat, F), TVs), fluent_text(T, Flat, Text) ), Fls0),
     findall(I, ( member(tv(T, _, _), TVs), active_items(Model, T, AIs), member(I, AIs) ), AItems),
     partition([X]>>(X = fluent(_, _, _)), AItems, AFls, ADefs),
@@ -922,7 +1004,13 @@ base_items(Twin, Title, Options, Header, Items) :-
     %  (review 5, D1)
     field_checks(TVs, TItems, TItems1, Used),
     field_items(TVs, Used, FFls, FFuns, FDefs),
-    append([Fls, FFls, FFuns, CAs, ChAs, Docs, ADefs, FDefs, TItems1, MRes], Items).
+    %  lib/lists, when a list is built in front of one held in a place
+    (   nb_getval(daml_lists_used, true)
+    ->  Header = [includes([lists])|Header0],
+        LTs = [template(is_followed_by, "*a list* is *an item* followed by *a second list*", [included])]
+    ;   Header = Header0, LTs = []
+    ),
+    append([Fls, FFls, FFuns, CAs, ChAs, LTs, Docs, ADefs, FDefs, TItems1, MRes], Items).
 
 %!  field_checks(+TVs, +Items0, -Items, -Used) is det.
 %
@@ -1045,7 +1133,7 @@ ledger(Twin, Notes, ScriptSkips, Ledger) :-
             ( member(S-_, ScriptSkips), format(string(E), "script ~w", [S]) ), L9a),
     findall(entry(E, script_statement, approximated, 'a statement with nothing to observe (a query, an assertion, user management, time)', SN, none),
             ( member(fun(_, SN, _, _)-Sk, ScriptSkips), member(E, Sk) ), L9b),
-    findall(entry(N, note, approximated, N, none, none), ( member(N0, Notes), N0 \= residue_choice(_, _, _), format(string(N), "~w", [N0]) ), L10),
+    findall(entry(N, note, approximated, N, none, none), ( member(N0, Notes), N0 \= residue_choice(_, _, _), note_text(N0, N) ), L10),
     append([L1, L2, L3, L4, L5, L6, L7, L8, L9a, L9b, L10], Ledger).
 
 first_line(Text, L) :- split_string(Text, "\n", " ", [L0|_]), string_concat(L0, "", L).
