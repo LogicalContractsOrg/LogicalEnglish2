@@ -1,0 +1,48 @@
+the target language is: prolog.
+
+% lib/objects and the elements of lib/lists, as the Rune twins use them
+% (review 4, C5 of the migrations renewal).
+
+the knowledge base uses_objects_lists includes these resources:
+    lists, objects.
+
+the templates are:
+    the probe *a number* gives *a value*.
+    the record of *a party* is *a value*.
+    *a party* and *a second party* have the same record.
+
+the knowledge base uses_objects_lists includes:
+
+the probe 1 gives a value if
+    the only element of [7] is the value.
+
+the probe 2 gives a value if
+    the last element of [1, 2, 3] is the value.
+
+the probe 3 gives a value if
+    the value or nothing of [1, 2] is the value.
+
+the probe 4 gives a value if
+    the value or nothing of [5] is the value.
+
+the probe 5 gives a value if
+    the first element of [4, 5] is the value.
+
+the record of a party is a value if
+    the party is in [alice, bob, bob2]
+    and the object built at record with "same name" is the value.
+
+a party and a second party have the same record if
+    the record of the party is a value
+    and the record of the second party is the value
+    and the party is different from the second party.
+
+scenario s is:
+    probes expects answers ["the probe 1 gives 7", "the probe 2 gives 3", "the probe 3 gives nothing", "the probe 4 gives 5", "the probe 5 gives 4"].
+    same expects answers ["alice and bob have the same record", "alice and bob2 have the same record", "bob and alice have the same record", "bob and bob2 have the same record", "bob2 and alice have the same record", "bob2 and bob have the same record"].
+
+query probes is:
+    the probe which number gives which value.
+
+query same is:
+    which party and which second party have the same record.

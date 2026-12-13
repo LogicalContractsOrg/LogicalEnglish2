@@ -1,0 +1,32 @@
+% lib/objects.le — an object built from values, as LE templates.
+%
+% A rule that builds a new thing from values it already has — a record of a
+% party and a role, a date range from its start and its end — needs a name
+% for the thing it builds. Here the thing is named by where it is built (a
+% site: a word or a text the program chooses) and by the values it is built
+% from, so that the same site with the same values is the same object, and
+% two objects compare by their contents (as Rune's constructors do; review 4,
+% C5 of the migrations renewal). Asked about an object nobody has built, the
+% answer is no, rather than every object a rule could build.
+%
+% A library, not syntax: include it as a resource (a translator copies it
+% beside the program it writes, with objects.pl), and use its templates like
+% any other. The Rune twins use it.
+
+the knowledge base objects includes these resources:
+    objects.pl.
+
+the templates are:
+    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* with *a fifth input* with *a sixth input* with *a seventh input* with *an eighth input* is *a value*.
+    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* with *a fifth input* with *a sixth input* with *a seventh input* is *a value*.
+    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* with *a fifth input* with *a sixth input* is *a value*.
+    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* with *a fifth input* is *a value*.
+    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* is *a value*.
+    the object built at *a site* with *an input* with *a second input* with *a third input* is *a value*.
+    the object built at *a site* with *an input* with *a second input* is *a value*.
+    the object built at *a site* with *an input* is *a value*.
+    the object built at *a site* is *a value*.
+
+the knowledge base objects includes:
+
+% Every template is answered by objects.pl.

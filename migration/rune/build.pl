@@ -21,7 +21,7 @@
 :- use_module(le2(le_writer)).
 :- use_module(le2(le_kbs)).
 :- use_module(rune_fingerprint).
-:- use_module(le2(le_migration), [ledger_counts/2]).
+:- use_module(le2(le_migration), [ledger_counts/2, copy_library/2]).
 :- use_module(library(main)).
 :- use_module(library(json)).
 
@@ -72,6 +72,8 @@ write_rules(R, Base, Dir, Layers, Ledger) :-
     rune_home(RH), forall(member(X, ['rune.le', 'rune.pl']),
         ( directory_file_path(RH, lib, LD), directory_file_path(LD, X, From),
           directory_file_path(Dir, X, To), copy_file(From, To) )),
+    %  and the shared libraries rune.le includes (LE2's lib/: lists, objects)
+    forall(member(L, [lists, objects]), copy_library(L, Dir)),
     layer_order(Order),
     foldl(write_layer(R, Base, Dir, C, G, Layers, Order), Order, 0, NI),
     ledger_counts(Ledger, Counts),
@@ -100,12 +102,15 @@ write_layer(R, Base, Dir, C, G, Layers, Order, L, N0, N) :-
     findall(template(F, T, [included]), ( member(B, Lower), memberchk(B-BIs, Layers), member(template(F, T, _), BIs) ), Inc0),
     append(Inc0, Items0, Items),
     layer_file(Base, L, KB),
-    ( nextto(L, Below, Order) -> layer_file(Base, Below, Inc) ; Inc = rune ),
+    %  the last layer includes the libraries: rune.le, and the shared lists
+    %  and objects beside it (not through rune.le: LE follows five levels of
+    %  includes, and a scenario file is already four above rune.le)
+    ( nextto(L, Below, Order) -> layer_file(Base, Below, Inc), Incs = [Inc] ; Incs = [rune, lists, objects] ),
     layer_comment(L, R, Base, C, G, Comment),
     %  where the regulations the rules cite are published (rune_documents.pl)
     rune_documents:document_items(Items, DocItems),
     append(DocItems, Items, Items1),
-    IR = program([kb(KB), includes([Inc]), comment(Comment)], Items1),
+    IR = program([kb(KB), includes(Incs), comment(Comment)], Items1),
     le_write(IR, Text, Issues),
     directory_file_path(Dir, KB, F0), file_name_extension(F0, le, File),
     setup_call_cleanup(open(File, write, S), write(S, Text), close(S)),

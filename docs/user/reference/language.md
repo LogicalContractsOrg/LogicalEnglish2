@@ -1243,7 +1243,19 @@ for the translators), so a program and its libraries are in one directory.
 - **`lib/lists.le`** (+ `lists.pl`):
   `*a list* is *an item* followed by *a second list*`. With this template, you can
   make a list one item at a time, in each direction (for example, the payments of a
-  loan from the first to the last, each payment from the payment before it).
+  loan from the first to the last, each payment from the payment before it). The
+  library also has `the only element of *a list* is *a value*` (a list of exactly
+  one), `the first element of …`, `the last element of …`, and `the value or
+  nothing of *a list* is *a value*`: the value of a list of one, else the name
+  `nothing` (an input that has one value or none). See
+  `testing/fixtures/libraries/uses_objects_lists.le` (run by
+  `testing/test_objects_lists_lib.pl`).
+- **`lib/objects.le`** (+ `objects.pl`): `the object built at *a site* with *an
+  input* … is *a value*`, with up to eight inputs. A rule names a new thing that it
+  builds from values it has: the same site with the same values is the same object,
+  so two objects are compared by their contents. An object that no rule has built
+  is not invented. The Rune twins use it for the objects that Rune's constructors
+  build.
 - **`lib/scales.le`**: a marginal scale (a tax schedule in brackets).
   `the part of *an amount* between *a lower bound* and *an upper bound* is *a part*`
   is a function: the part of the amount above the lower bound and not above the

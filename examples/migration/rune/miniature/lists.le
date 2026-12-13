@@ -1,0 +1,28 @@
+% lib/lists.le — building a list one item at a time, as LE templates.
+%
+% LE writes a list whole (`[1, 2, 3]`) and asks whether something is in one
+% (`*V1* is in *V2*`, language.md §7). A rule that collects things one by one
+% — the payments of a loan, from the first to the last, each from the one
+% before — also needs to put an item in front of a list it already has.
+% It also has the elements of a list that need no counting: its only element
+% (of a list of exactly one), its first and its last, and the value or nothing
+% of a list (the value of a list of one, else the name `nothing`: an input of
+% one value or none, as Rune reads it; review 4, C5 of the migrations
+% renewal).
+% A library, not syntax: include it as a resource (a translator copies it
+% beside the program it writes, with lists.pl), and use its templates like
+% any other.
+
+the knowledge base lists includes these resources:
+    lists.pl.
+
+the templates are:
+    *a list* is *an item* followed by *a second list*.
+    the only element of *a list* is *a value*.
+    the first element of *a list* is *a value*.
+    the last element of *a list* is *a value*.
+    the value or nothing of *a list* is *a value*.
+
+the knowledge base lists includes:
+
+% Every template is answered by lists.pl.

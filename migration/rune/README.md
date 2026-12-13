@@ -85,7 +85,12 @@ In the editor: **File ▸ Open…** of a `.rosetta` file or a zip of them
 
 `lib/rune.le` and `lib/rune.pl` are the library every twin includes (lists,
 rounding, dates, DRR's clock, the regular expressions of `StringContains`),
-copied beside each twin. The tests of the parser are in
+copied beside each twin. Since 13 December 2026 (review 4, C5) the elements of
+a list that need no counting (the only, the first, the last, the value or
+nothing) are LE2's `lib/lists`, and the objects Rune's constructors build are
+`lib/objects`: the twin's last layer includes `rune`, `lists` and `objects`
+side by side (LE follows five levels of includes, and a scenario file is four
+above the library), and the builder copies all three. The tests of the parser are in
 `parser/test_rosetta2json.py` ([parser/README.md](parser/README.md)).
 
 ## How to run it
@@ -434,7 +439,8 @@ scenario whose expectations are DRR's expected report).
   values made of the place in the source and the inputs, with a rule for
   each attribute.
 - **The library** (`examples/migration/rune/lib/rune.le` and `rune.pl`,
-  copied beside each twin): lists, rounding, dates (`AddDays`,
+  with LE2's `lib/lists` and `lib/objects`, copied beside each twin): lists,
+  objects, rounding, dates (`AddDays`,
   `DateDifference`, `LeapYearDateDifference`), DRR's clock, and the
   regular expressions of `StringContains`. Two of DRR's Java functions
   only read the data (`GetQuantityKeys`, `GetQuantityReference`); they are

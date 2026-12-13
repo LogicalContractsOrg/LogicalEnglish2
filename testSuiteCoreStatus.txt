@@ -5,13 +5,13 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-13 04:11:44 UTC
+Generated:  2026-12-13 11:20:26 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 1025
+Files processed: 1027
 Total tests:     12358
 Passed:          12358
 Failed:          0
@@ -528,9 +528,11 @@ Detailed File Summary:
   [NONE] examples/migration/miniscript/decaying_multisig/temporal.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/miniscript/hash_threshold/hash_threshold.le: 14 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/miniscript/hash_threshold/temporal.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/rune/miniature/lists.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/rune/miniature/miniregulator_minirules.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/rune/miniature/miniregulator_minirules_cdm.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/rune/miniature/miniregulator_minirules_drr.le: 0 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/rune/miniature/objects.le: 0 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/rune/miniature/rune.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rune/miniature/trades.le: 8 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/ruml/tests/3_6_evaluation_not_xor_three_queried_children/3_6_evaluation_not_xor_three_queried_children.le: 152 Pass, 0 Fail, 0 Error

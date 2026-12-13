@@ -600,8 +600,9 @@ translator's [README](https://github.com/LogicalContractsOrg/LogicalEnglish2/blo
 
 `examples/migration/rune/miniature/` holds the miniature of this guide: the
 model and its test pack in `sources/`, the twin in three files, the scenario
-file `trades.le`, the library `rune.le` and `rune.pl` that every Rune twin
-includes, the ledger, and the files the exporter needs. Its README gives the
+file `trades.le`, the libraries that every Rune twin includes (`rune.le` and
+`rune.pl`, with `lists` and `objects`, the shared libraries of the language
+reference), the ledger, and the files the exporter needs. Its README gives the
 disclaimer and the command that writes the twin again. It is under
 Apache-2.0, as is this repository.
 

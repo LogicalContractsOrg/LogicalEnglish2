@@ -2,20 +2,19 @@ the target language is: prolog.
 
 % The library of the Rune twins: the operations of Rune's expression
 % language that are not a condition of their own in Logical English (the
-% only element of a list, its distinct values, ...), and the functions DRR
-% implements in Java rather than in Rune. Written for the translator of
-% migration/rune (its README.md). The builder copies both files beside
-% every twin it writes.
+% distinct values of a list, its least, ...), and the functions DRR implements
+% in Java rather than in Rune. Written for the translator of migration/rune
+% (its README.md). The elements of a list that need no counting (the only,
+% the first, the last, the value or nothing) are lib/lists', and the objects
+% Rune's constructors build are lib/objects' (review 4, C5): a twin includes
+% them beside this library. The builder copies these files beside every twin
+% it writes.
 
 the knowledge base rune includes these resources:
     rune.pl.
 
 the templates are:
-    the only element of *a list* is *a value*.
-    the first element of *a list* is *a value*.
-    the last element of *a list* is *a value*.
     the least of *a list* is *a value*.
-    the value or nothing of *a list* is *a value*.
     the element of *a list* with the least of the keys *a second list* is *a value*.
     the element of *a list* with the greatest of the keys *a second list* is *a value*.
     the elements of *a list* sorted by the keys *a second list* are *a third list*.
@@ -44,31 +43,8 @@ the templates are:
     the leap days from *a date* to *a second date* are *a number*.
     the number *a number* rounded to *a precision* decimal places towards *a direction* is *a value*.
     the number *a number* rounded to *a count* significant figures towards *a direction* is *a value*.
-    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* with *a fifth input* with *a sixth input* with *a seventh input* with *an eighth input* is *a value*.
-    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* with *a fifth input* with *a sixth input* with *a seventh input* is *a value*.
-    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* with *a fifth input* with *a sixth input* is *a value*.
-    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* with *a fifth input* is *a value*.
-    the object built at *a site* with *an input* with *a second input* with *a third input* with *a fourth input* is *a value*.
-    the object built at *a site* with *an input* with *a second input* with *a third input* is *a value*.
-    the object built at *a site* with *an input* with *a second input* is *a value*.
-    the object built at *a site* with *an input* is *a value*.
-    the object built at *a site* is *a value*.
 
 the knowledge base rune includes:
-
-% Rune's only-element: the value of a list of exactly one value.
-the only element of a list is a value if
-    prolog rune_only_element(the list, the value).
-
-the first element of a list is a value if
-    prolog rune_first(the list, the value).
-
-the last element of a list is a value if
-    prolog rune_last(the list, the value).
-
-% An input of one value or none: the value of a list of one, else nothing.
-the value or nothing of a list is a value if
-    prolog rune_or_nothing(the list, the value).
 
 % Rune's min [key], max [key] and sort [key]: the second list holds the keys of
 % the first list's elements, in the same order.
@@ -155,33 +131,6 @@ a text contains the text a second text if
 
 % The object a Rune constructor builds, from the place it is built at and the
 % values it is built from: the same object whenever they are the same.
-the object built at a site is a value if
-    prolog rune_object_0(the site, the value).
-
-the object built at a site with an input is a value if
-    prolog rune_object_1(the site, the input, the value).
-
-the object built at a site with an input with a second input is a value if
-    prolog rune_object_2(the site, the input, the second input, the value).
-
-the object built at a site with an input with a second input with a third input is a value if
-    prolog rune_object_3(the site, the input, the second input, the third input, the value).
-
-the object built at a site with an input with a second input with a third input with a fourth input is a value if
-    prolog rune_object_4(the site, the input, the second input, the third input, the fourth input, the value).
-
-the object built at a site with an input with a second input with a third input with a fourth input with a fifth input is a value if
-    prolog rune_object_5(the site, the input, the second input, the third input, the fourth input, the fifth input, the value).
-
-the object built at a site with an input with a second input with a third input with a fourth input with a fifth input with a sixth input is a value if
-    prolog rune_object_6(the site, the input, the second input, the third input, the fourth input, the fifth input, the sixth input, the value).
-
-the object built at a site with an input with a second input with a third input with a fourth input with a fifth input with a sixth input with a seventh input is a value if
-    prolog rune_object_7(the site, the input, the second input, the third input, the fourth input, the fifth input, the sixth input, the seventh input, the value).
-
-the object built at a site with an input with a second input with a third input with a fourth input with a fifth input with a sixth input with a seventh input with an eighth input is a value if
-    prolog rune_object_8(the site, the input, the second input, the third input, the fourth input, the fifth input, the sixth input, the seventh input, the eighth input, the value).
-
 the date part of a time is a date if
     prolog rune_date_part(the time, the date).
 

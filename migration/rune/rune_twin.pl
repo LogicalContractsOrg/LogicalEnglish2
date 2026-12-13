@@ -621,8 +621,11 @@ sig_word_rest([]) --> [].
 
 % ---------------------------------------------------------------- the library
 
-%   lib/rune.le (included by every twin): the operations on lists and the
-%   functions DRR implements in Java.
+%   The libraries every twin includes: lib/rune.le (the operations on lists
+%   and the functions DRR implements in Java), and LE2's lib/lists (the only,
+%   first and last element, the value or nothing) and lib/objects (the object
+%   built at a site), since review 4, C5. Each template is named here by its
+%   words, which is how the way back finds it in a loaded twin.
 lib_templates(Ts) :-
     findall(template(F, T, [included]), lib_template(F, T), Ts).
 
