@@ -278,7 +278,7 @@ function_template(KB, T) :-
 	F = F.
 
 constant_fact(KB, Constants, Fact) :-
-	compound(Fact), functor(Fact, F, 1), arg(1, Fact, V), atomic(V),
+	compound(Fact), \+ Fact = '$comment'(_), functor(Fact, F, 1), arg(1, Fact, V), atomic(V),
 	member(C, Constants), functor(C, F, 1), !,
 	KB = KB.
 
@@ -449,6 +449,11 @@ has_sentence(KB, Term0) :-
 	nb_setval(le_lps_write_raw, none),
 	Raw == [].
 
+%   A comment of the source (`'$comment'(Text)`, review 5, C2): its lines,
+%   above the sentence it was above.
+write_sentence(_, '$comment'(Text)) :- !,
+	split_string(Text, "\n", "", Ls),
+	forall(member(L, Ls), ( L == "" -> format('%~n') ; format('% ~w~n', [L]) )).
 write_sentence(KB, Term0) :-
 	nb_current(le_lps_write_whole, true),         % a whole document: a term
 	\+ has_sentence(KB, Term0), !,                % with no sentence is residue
@@ -1260,7 +1265,10 @@ le_lps_from_internal_(Terms0, Options, LEText, Issues) :-
 	set_aside_drawings(Terms0, TermsA, DrawIssues),
 	maplist(clause_to_timeless, TermsA, TermsB),
 	normalise_declarations(TermsB, Terms1),
-	infer_declarations(Terms1, Terms),
+	infer_declarations(Terms1, TermsC),
+	%  the source's comments (`'$comment'(Text)`, review 5, C2) go to the
+	%  document in their places; every other pass leaves them out
+	exclude(comment_term, TermsC, Terms),
 	option(kb(Name), Options, lps),
 	lps_predicates(Terms, Preds),
 	%  the author's words for the predicates (`<stem>.wording`, le_wording.pl;
@@ -1287,12 +1295,14 @@ le_lps_from_internal_(Terms0, Options, LEText, Issues) :-
 	      multi_kind_issues(Terms, KindIssues),
 	      nested_term_issues(Terms, NestIssues),
 	      article_name_issues(Terms, ArtIssues),
-	      le_lps_document(KB, Terms, Body, [residue(true), kb_name(Name)]),
+	      le_lps_document(KB, TermsC, Body, [residue(true), kb_name(Name)]),
 	      comment_block(Options, Comment),
 	      atomics_to_string([Comment, Body], LEText),
 	      append([ClashIssues, DrawIssues, DropIssues, RegIssues, KindIssues,
 		      NestIssues, ArtIssues, CheckIssues], Issues) ),
 	    catch(le_kbs:le_kb_dispose(KB), _, true)).
+
+comment_term(T) :- nonvar(T), T = '$comment'(_).
 
 atomics_to_string(Parts, S) :-
 	atomic_list_concat(Parts, A), atom_string(A, S).
