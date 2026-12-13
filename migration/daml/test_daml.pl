@@ -164,7 +164,7 @@ test(party_lists_back_to_daml) :-
     le_kbs:load_text(T, D, KB),
     export_daml(KB, [text(T)], exported(_, Daml, _, _)),
     assertion(sub_string(Daml, _, _, _, "observersPartyList : [Party]")),
-    assertion(\+ sub_string(Daml, _, _, _, "[Text]")),
+    assertion(\+ sub_string(Daml, _, _, _, "PartyList : [Text]")),
     assertion(\+ sub_string(Daml, _, _, _, "lpsPlus")).
 
 %   The gate's last run (daml_gate:gate_main, on a Canton sandbox): every

@@ -187,7 +187,7 @@ create_items(Model, T, Items) :-
     AEnv = env(Model, T, rec(T, APairs), []),
     signatory_values(Sigs, AEnv, ASVs),
     findall(lps(d_pre([AH, holds(AFl, AT1)|B])), ( member(S, ASVs), not_party(S, AP, B) ), ASigCs),
-    contract_fluent(Model, T, ACid, _, AnyFl),
+    active_fluent(Model, T, ACid, AnyFl),
     format(string(C1), "~w: archiving one (Daml's Archive choice) is for its signatories, and it must be active", [T]),
     append([[comment(C0), Law], SigCs, EnsCs, [NewC],
             [comment(C1), lps(terminated(AH, AFl, [holds(AFl, AT1)]))], ASigCs,
@@ -195,7 +195,26 @@ create_items(Model, T, Items) :-
 
 %   A contract id is new (the ledger never reuses one).
 active_constraint_new(Model, T, Cid, H, T1, lps(d_pre([H, holds(F, T1)]))) :-
-    contract_fluent(Model, T, Cid, _, F).
+    active_fluent(Model, T, Cid, F).
+
+%   `*a simple iou* is active` (review 5, D1): a contract of a template with
+%   fields is active while its fluent holds, whatever its fields; the checks
+%   "the contract must be active" and "the id is new" say so in three words.
+%   A template with no fields: its fluent is already `… is an active …`.
+active_fluent(Model, T, Cid, A) :-
+    template_named(Model, T, tpl(_, _, Flat, _, _, _, _, _)),
+    (   Flat == [] -> contract_fluent(Model, T, Cid, _, A)
+    ;   active_functor(T, AF), A =.. [AF, Cid]
+    ).
+
+active_functor(T, AF) :- tpl_functor(T, F), atom_concat(F, '_active', AF).
+
+%   Its declaration and its definition.
+active_items(Model, T, [fluent(AF, Text, [known_as(AF)]), lps(l_int(holds(A, Tm), [holds(Fl, Tm)]))]) :-
+    template_named(Model, T, tpl(_, _, Flat, _, _, _, _, _)), Flat \== [],
+    active_functor(T, AF), type_words(T, TW), slot(TW, S0),
+    format(atom(Text), '~w is active', [S0]),
+    contract_fluent(Model, T, Cid, _, Fl), A =.. [AF, Cid].
 
 %   `ensure e`: for each way e can be false, a constraint (a conjunct the
 %   twin cannot state is a comment, and a note; the others stay).
@@ -462,7 +481,7 @@ choice_items(Model, T, Kind, C, Args, Ctrl, Body, CF, Items, NewTs, Res) :-
     %  active; the ones the body states
     Env0 = env(_, _, _, _),
     findall(lps(d_pre([H, holds(Fl, T1), P \= K])), ( member(KE, Ctrl), eval(KE, Env0, K), \+ is_list(K) ), CtrlCs),
-    contract_fluent(Model, T, Cid, _, AnyFl),
+    active_fluent(Model, T, Cid, AnyFl),
     ActiveC = lps(d_pre([H, holds(not(AnyFl), T1)])),
     findall(lps(d_pre([H|B])), member(B, Constraints), BodyCs),
     maplist(expr_text, Ctrl, CTs), atomic_list_concat(CTs, ', ', CT),
@@ -883,7 +902,10 @@ base_items(Twin, Title, Options, Header, Items) :-
     option(id(Id), Options, twin),
     format(string(HC), "~w~n~nThe Logical English (for LPS) twin of a Daml project, written by the Daml translator~nfrom its source: each template a fluent keyed by the contract id, each create and choice an action,~nwho may do what integrity constraints. The source is kept in sources/ (File > Show the Original in the~nLogical English editor, View > The original this was converted from in the LPS2 IDE).~nThe ids of the contracts a command creates are places of its action: the ledger assigns them, a scenario names them.~nWho may do what, as one permission per command: the legal view~n(Misc > Legal View of This LPS Program in the Logical English editor, View > Legal view in the LPS2 IDE).", [Title]),
     Header = [kb(Id), target(lps), comment(HC)],
-    findall(fluent(F, Text, [known_as(F)]), ( member(tv(T, Flat, F), TVs), fluent_text(T, Flat, Text) ), Fls),
+    findall(fluent(F, Text, [known_as(F)]), ( member(tv(T, Flat, F), TVs), fluent_text(T, Flat, Text) ), Fls0),
+    findall(I, ( member(tv(T, _, _), TVs), active_items(Model, T, AIs), member(I, AIs) ), AItems),
+    partition([X]>>(X = fluent(_, _, _)), AItems, AFls, ADefs),
+    append(Fls0, AFls, Fls),
     findall(action(CF, Text, [known_as(CF)]), ( member(tv(T, Flat, _), TVs), create_functor(T, CF), create_text(T, Flat, Text) ), CAs0),
     findall(action(AF, Text, [known_as(AF)]), ( member(tv(T, _, _), TVs), archive_functor(T, AF), archive_text(T, Text) ), AAs),
     append(CAs0, AAs, CAs),
@@ -895,7 +917,62 @@ base_items(Twin, Title, Options, Header, Items) :-
     findall(residue(RId, [title(K), source(daml, Text), note("outside the subset the translator reads (a helper function, a key, an interface, a type class)")]),
             ( nth1(I, Others, other(M, K, Text)), \+ memberchk(K, [definition]), format(atom(RId), 'module_~w_~w', [M, I]) ), MRes0),
     maplist([residue(A, O), residue(B, O)]>>( atom_codes(A, Cs), maplist([C0, C1]>>( code_type(C0, alnum) -> C1 = C0 ; C1 = 0'_ ), Cs, Cs1), atom_codes(B, Cs1) ), MRes0, MRes),
-    append([Fls, CAs, ChAs, Docs, TItems, MRes], Items).
+    %  a check that reads one field of a contract reads that field's
+    %  fluent: `the party is different from the owner of the simple iou`
+    %  (review 5, D1)
+    field_checks(TVs, TItems, TItems1, Used),
+    field_items(TVs, Used, FFls, FFuns, FDefs),
+    append([Fls, FFls, FFuns, CAs, ChAs, Docs, ADefs, FDefs, TItems1, MRes], Items).
+
+%!  field_checks(+TVs, +Items0, -Items, -Used) is det.
+%
+%   In a constraint, a contract's fluent of which only one field is used
+%   elsewhere in the constraint (and the id): that field's fluent instead.
+%   Used: the T-I pairs (the template, the field's position) replaced.
+field_checks(TVs, Items0, Items, Used) :-
+    foldl(field_check(TVs), Items0, Items, [], Used0),
+    sort(Used0, Used).
+
+field_check(TVs, lps(d_pre(B0)), lps(d_pre(B)), U0, U) :- !,
+    foldl(field_goal(TVs, B0), B0, B, U0, U).
+field_check(_, I, I, U, U).
+
+field_goal(TVs, Body, holds(Fl, Tm), holds(FF, Tm), U0, [T-I|U0]) :-
+    compound(Fl), Fl =.. [F, Cid|Vs], Vs = [_, _|_],
+    memberchk(tv(T, Flat, F), TVs), length(Flat, N), length(Vs, N),
+    %  exactly one field used elsewhere in the constraint
+    findall(K, ( nth1(K, Vs, V), var(V), used_elsewhere(V, Fl, Body) ), [I]),
+    \+ ( member(V2, Vs), \+ var(V2) ),
+    nth1(I, Vs, VI), !,
+    field_functor(F, Flat, I, FF0), FF =.. [FF0, Cid, VI].
+field_goal(_, _, G, G, U, U).
+
+used_elsewhere(V, Fl, Body) :-
+    member(G, Body), G \== holds(Fl, _), \+ ( G = holds(G1, _), G1 == Fl ),
+    term_variables(G, Vs), member(X, Vs), X == V, !.
+
+field_functor(F, Flat, I, FF) :-
+    nth1(I, Flat, fld(Path, _)), atomic_list_concat(Path, '_', P0), downcase_atom(P0, P),
+    atomic_list_concat([F, '_', P], FF).
+
+%   The field fluents used: declared as fluents and as functions, each
+%   defined from its contract's fluent.
+field_items(TVs, Used, Fls, Funs, Defs) :-
+    findall(fl(FF, Text, Def),
+            ( member(T-I, Used), memberchk(tv(T, Flat, F), TVs),
+              field_functor(F, Flat, I, FF),
+              nth1(I, Flat, fld(Path, Ty)),
+              path_words(Path, FW), type_words(T, TW), slot(TW, S0),
+              ( Ty = con('Party', []) -> VW = party ; field_place(fld(Path, Ty), VW) ),
+              slot(VW, SV),
+              format(atom(Text), 'the ~w of ~w is ~w', [FW, S0, SV]),
+              length(Flat, N), length(Vs, N), Fl =.. [F, Cid|Vs], nth1(I, Vs, V),
+              FA =.. [FF, Cid, V],
+              Def = lps(l_int(holds(FA, Tm), [holds(Fl, Tm)])) ),
+            L),
+    findall(fluent(FF, Text, [known_as(FF)]), member(fl(FF, Text, _), L), Fls),
+    findall(function(FF, Text, [known_as(FF)]), member(fl(FF, Text, _), L), Funs),
+    findall(D, member(fl(_, _, D), L), Defs).
 
 %   A template's items: its create, its choices, its residue.
 template_items(Twin, T, Res, Items) :-

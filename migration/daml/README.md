@@ -375,3 +375,18 @@ the licence's text (`LICENSE`, the copy the SDK's `dpm new` ships, kept here as
   digit.
 - Daml: the SDK's `daml-patterns` has four templates called `TransferProposal`
   in four modules; a project must take one.
+
+## 13 December 2026: "is active", and a field by its name (review 5, D1)
+
+- Each template with fields has the fluent `*a simple iou* is active`, defined
+  from its fluent; the checks "the contract must be active" and "the id is
+  new" use it (`active_fluent/4`, `active_items/3`).
+- A check that reads one field of a contract reads that field's fluent, which
+  is declared a function as well: `the party is different from the owner of
+  the simple iou` (`field_checks/4`, `field_items/5`). LE2's LPS writer now
+  shortens a fluent declared a function (`le_lps_write:function_names/4`), and
+  never writes a function's phrase at the start of a comparison in words
+  (`the name of the asset is equal to ""` would read back as the name being
+  `equal to ""`).
+- The 22 twins rebuilt: `test_daml.pl` passes (every twin's final state is
+  Daml's); the gate on a Canton 3.5 sandbox (SDK 3.5.10): 26 SAME, as before.

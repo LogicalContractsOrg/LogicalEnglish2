@@ -513,12 +513,20 @@ term_conditions(l_int(H, Cs), [H], Cs).
 term_conditions(d_pre(Cs), [], Cs).
 term_conditions(reactive_rule(Cs, _), [], Cs).
 
-function_name(KB, Term, Before, Cs, G, Ns0-I, Ns-I1) :-
+function_name(KB, Term, Before, Cs, G0, Ns0-I, Ns-I1) :-
 	I1 is I + 1,
-	(   function_goal(KB, G),
+	(   %  a fluent declared a function too (`the owner of *a simple iou*
+	    %  is *a party*`, review 5 D1): its holds goal, read as the fluent
+	    (   G0 = holds(G, _), fluent_function(KB, G) -> true
+	    ;   G = G0, function_goal(KB, G)
+	    ),
 	    G =.. [_|Args], append(Ins, [V], Args), var(V),
 	    occurrences(V, Term, 2),
-	    nth1(J, Cs, U), J > I, U \== G, fn_occurs(V, U), calc_goal(U),
+	    nth1(J, Cs, U), J > I, U \== G0, fn_occurs(V, U), calc_goal(U),
+	    %  never the phrase that opens a comparison written in words: "the
+	    %  currency of the iou is different from …" reads back as the
+	    %  currency being "different from …" (le_writer:safe_function_use/3)
+	    \+ word_comparison_opened_by(U, V),
 	    I0 is I - 1, length(Earlier, I0), append(Earlier, _, Cs),
 	    forall(( member(A, Ins), var(A) ), ( fn_occurs(A, Before) ; fn_occurs(A, Earlier) )),
 	    \+ ( member(A, Ins), \+ var(A), \+ atomic(A) ),
@@ -533,6 +541,15 @@ function_goal(KB, G) :-
 	functor(G, F, N), N >= 1,
 	(   current_predicate(KB:le_lps_role/2), KB:le_lps_role(F/N, function) -> true
 	;   current_predicate(KB:le_function/1), rename_in(KB, G, G1), functor(G1, F1, N), KB:le_function(F1/N)
+	), !.
+
+word_comparison_opened_by(U, V) :-
+	U =.. [Op, X, _], memberchk(Op, [=, \=, ==, \==]), X == V.
+
+fluent_function(KB, F) :-
+	compound(F), functor(F, N, A), A >= 2,
+	(   current_predicate(KB:le_function/1), rename_in(KB, F, F1), functor(F1, N1, A), KB:le_function(N1/A) -> true
+	;   current_predicate(KB:le_lps_role/2), KB:le_lps_role(N/A, function)
 	), !.
 
 %   A comparison or a calculation, which LE writes with operands.
@@ -850,8 +867,12 @@ conditions(KB, Ns, Goals, Texts) :-
 	exclude(==(''), Texts0, Texts).
 
 condition(KB, _, G, '') :- global_goal(KB, G, _, _), !.
-condition(_, Ns, G, '') :- compound(G), G =.. [_|Args], last(Args, V), var(V),
+condition(_, Ns, G, '') :- compound(G), \+ calc_goal(G), G =.. [_|Args], last(Args, V), var(V),
 	member(V0-m(fn(_), fn), Ns), V0 == V, \+ G = holds(_, _), !.
+%   (a fluent declared a function, whose value is written in its place)
+condition(KB, Ns, holds(F, _), '') :- fluent_function(KB, F),
+	F =.. [_|Args], last(Args, V), var(V),
+	member(V0-m(fn(_), fn), Ns), V0 == V, !.
 condition(KB, Ns, agg(Op, E, G, T, R), S) :- !,
 	name_of(Ns, R, RS), name_of(Ns, E, ES),
 	le_i18n:kw_main_words(is_the, IsThe), atomic_list_concat(IsThe, ' ', IsTheA),
