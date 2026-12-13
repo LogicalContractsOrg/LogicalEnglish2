@@ -5,13 +5,13 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-13 02:37:27 UTC
+Generated:  2026-12-13 04:11:44 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 1024
+Files processed: 1025
 Total tests:     12358
 Passed:          12358
 Failed:          0
@@ -377,6 +377,7 @@ Detailed File Summary:
   [PASS] examples/migration/rulespec/eitc/us_statutes_26_32.le: 28 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/rulespec/eitc/us_statutes_26_32_c_2.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/spreadsheet/cms_mlr/cms_mlr.le: 854 Pass, 0 Fail, 0 Error
+  [NONE] examples/migration/spreadsheet/cms_mlr/sheet.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/spreadsheet/tax/tax.le: 24 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/spreadsheet/tax/tax_service.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/spreadsheet/cms_mlr_preliminary/cms_mlr_preliminary.le: 6 Pass, 0 Fail, 0 Error
