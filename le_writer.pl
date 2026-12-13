@@ -20,6 +20,7 @@
 
         Header:  kb(Name), target(prolog|lps), comment(Text),
                  includes([Resource, ...]), extends([Base, ...]), provenance_required,
+                 facts_background([Program, ...]),
                  extensions(auto|true|false)
         Items:   template(F, "text with *a slot*", Additions)
                  fluent/event/action(F, Text, Additions)       (target lps)
@@ -891,6 +892,15 @@ write_header(Header, Target, KBName) :-
         maplist(render_resource, SRs, SRTs),
         atomic_list_concat(SRTs, ',\n    ', SRList),
         format("~w ~w ~w:~n    ~w.~n~n", [KOS, KBName, SIR, SRList])
+    ;   true
+    ),
+    %  `the facts background includes these resources: <program>, ...`
+    %  (language.md §14.5)
+    (   memberchk(facts_background(BRs), Header), BRs \== []
+    ->  kw(facts_background_include, FBI),
+        maplist(render_resource, BRs, BRTs),
+        atomic_list_concat(BRTs, ',\n    ', BRList),
+        format("~w:~n    ~w.~n~n", [FBI, BRList])
     ;   true
     ),
     (   memberchk(services(Ss), Header), Ss \== []
@@ -4022,7 +4032,14 @@ kb_to_ir_(KB, program(Header, Items)) :-
     findall(service(SN, SA, SK), ( current_predicate(KB:le_service/3), KB:le_service(SN, SA, SK) ), Svs0),
     list_to_set(Svs0, Svs),
     ( Svs == [] -> IncSv = [] ; IncSv = [services(Svs)] ),
-    append([[kb(Name), target(Target)], Lang, PR, Inc, IncS, IncSv], Header),
+    %  `extends` and the facts background (B7)
+    findall(B, ( current_predicate(KB:le_kb_extends/3), KB:le_kb_extends(_, Bs0, _), member(B, Bs0) ), Ext0),
+    list_to_set(Ext0, Ext1),
+    ( Ext1 == [] -> Ext = [] ; Ext = [extends(Ext1)] ),
+    findall(R, ( current_predicate(KB:le_facts_background/4), KB:le_facts_background(R, _, _, _) ), FB0),
+    list_to_set(FB0, FB1),
+    ( FB1 == [] -> FB = [] ; FB = [facts_background(FB1)] ),
+    append([[kb(Name), target(Target)], Lang, PR, Ext, Inc, IncS, FB, IncSv], Header),
     kb_templates(KB, Templates),
     kb_constants(KB, Constants),
     kb_tables(KB, Tables),
@@ -4235,9 +4252,48 @@ kb_clauses(KB, Items) :-
 with_source(Item0, Start, End, Item) :-
     (   ir_source_text(Doc), integer(Start)
     ->  offset_line(Doc, Start, Line),
-        item_add_option(Item0, source(Line, Start, End), Item)
+        item_add_option(Item0, source(Line, Start, End), Item1),
+        %  the comment lines directly above it (B7: a knowledge base does
+        %  not keep comments; the program's text has them)
+        (   comment_above(Doc, Line, C), \+ item_has_comment(Item1)
+        ->  item_add_option(Item1, comment(C), Item)
+        ;   Item = Item1
+        )
     ;   Item = Item0
     ).
+
+item_has_comment(rule(_, _, Os)) :- memberchk(comment(_), Os).
+item_has_comment(fact(_, Os)) :- memberchk(comment(_), Os).
+item_has_comment(constraint(_, Os)) :- memberchk(comment(_), Os).
+
+%!  comment_above(+Doc, +Line, -Text) is semidet.
+%
+%   The `%` lines that stand directly above line Line of Doc (no blank line
+%   between), without their `%` and one space, joined by new lines. The
+%   label line of a rule (`rule … :`) may stand between.
+comment_above(Doc, Line, Text) :-
+    split_string(Doc, "\n", "", Ls),
+    L0 is Line - 1, L0 >= 1,
+    (   nth1(L0, Ls, Prev), label_line(Prev) -> L1 is L0 - 1 ; L1 = L0 ),
+    comment_lines_up(Ls, L1, [], Cs),
+    Cs \== [],
+    atomic_list_concat(Cs, '\n', A), atom_string(A, Text).
+
+comment_lines_up(Ls, L, Acc, Cs) :-
+    (   L >= 1, nth1(L, Ls, S0), normalize_space(string(S), S0), sub_string(S, 0, 1, _, "%")
+    ->  sub_string(S, 1, _, 0, R0),
+        ( sub_string(R0, 0, 1, _, " ") -> sub_string(R0, 1, _, 0, R) ; R = R0 ),
+        L1 is L - 1,
+        comment_lines_up(Ls, L1, [R|Acc], Cs)
+    ;   Cs = Acc
+    ).
+
+label_line(S0) :-
+    normalize_space(string(S), S0),
+    sub_string(S, _, 1, 0, ":"),
+    kw(rule, RL), atom_string(RL, RS),
+    sub_string(S, 0, _, _, RS), !.
+label_line(_) :- fail.
 
 item_add_option(rule(H, B, Os), O, rule(H, B, [O|Os])) :- !.
 item_add_option(fact(H, Os), O, fact(H, [O|Os])) :- !.

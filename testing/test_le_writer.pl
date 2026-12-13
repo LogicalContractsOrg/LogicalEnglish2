@@ -487,6 +487,25 @@ roundtrips(File) :-
     assertion(Outcome == same).
 
 test(citizenship) :- roundtrips('examples/moreExamples/citizenship.le').
+
+%   B7: `extends`, the facts background and (given the program's text) the
+%   comments above rules come back.
+test(extends_background_and_comments, [setup(b7_dir(Dir)), cleanup(delete_directory_and_contents(Dir))]) :-
+    forall(member(F-T, [ 'base.le'-"the target language is: prolog.\n\nthe templates are:\n    *a person* is young.\n\nthe knowledge base base includes:\n\na person is young if\n    the person is bob.\n",
+                         'bg.le'-"the target language is: prolog.\n\nthe templates are:\n    *a thing* is a fruit.\n\nthe knowledge base bg includes:\n\napple is a fruit.\n" ]),
+           ( atomic_list_concat([Dir, '/', F], P), setup_call_cleanup(open(P, write, S), write(S, T), close(S)) )),
+    Main = "the target language is: prolog.\n\nthe knowledge base main extends base.\n\nthe facts background includes these resources:\n    bg.\n\nthe templates are:\n    *a person* is happy.\n\nthe knowledge base main includes:\n\n% Happy when young,\n% says the act.\na person is happy if\n    the person is young.\n\nquery q is:\n    which person is happy.\n",
+    le_kbs:load_text(Main, Dir, KB),
+    le_writer:kb_to_ir(KB, [text(Main)], IR),
+    IR = program(H, _),
+    assertion(memberchk(extends([base]), H)),
+    assertion(memberchk(facts_background([bg]), H)),
+    le_write(IR, Out),
+    assertion(sub_string(Out, _, _, _, "the knowledge base main extends base.")),
+    assertion(sub_string(Out, _, _, _, "the facts background includes these resources:\n    bg.")),
+    assertion(sub_string(Out, _, _, _, "% Happy when young,\n% says the act.\na person is happy if")).
+
+b7_dir(Dir) :- tmp_file(b7, Dir), make_directory(Dir).
 test(otherwise_and_tables) :- roundtrips('examples/regulatory/otherwise_table.le').
 test(tables_in_a_scenario) :- roundtrips('examples/regulatory/scenario_table.le').
 test(provenance_views_scoped) :- roundtrips('examples/regulatory/eu261_integration.le').

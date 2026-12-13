@@ -649,6 +649,7 @@ program(Header, Items)
 | `includes([Resource, ...])` | `the knowledge base N includes these resources:` |
 | `extends([Base, ...])` | `the knowledge base N extends Base, ....` (target `lps`; `docs/user/reference/lps-target.md` §1.1) |
 | `services([service(Name, Address, Kind), ...])` | `... includes these services:` |
+| `facts_background([Program, ...])` | `the facts background includes these resources:` (language.md §14.5) |
 | `provenance_required` | `scenario facts require provenance.` |
 | `extensions(true\|false\|auto)` | Whether the program may use the constructs of `le_extensions.pl` (`all of`/`either` blocks, numbered outlines). The default is `false`: the writer writes core LE, which a server without `le_extensions.pl` can read. `auto` allows them when the module is loaded |
 | `setting(max_time, N)` etc. | LPS settings |
@@ -711,6 +712,8 @@ for Prolog sources.
 le_write(+IR, -Text).
 le_write(+IR, -Text, -Issues).        % issue(Severity, Code, Message)
 kb_to_ir(+KBModule, -IR).             % a loaded knowledge base, back to IR
+kb_to_ir(+KBModule, +Options, -IR).   % text(Doc): also each rule's source(Line, Start, End)
+                                      % and the comment lines above it, comment(Text)
 le_write_kb(+KBModule, -Text).
 prolog_file_to_ir(+File, +Options, -IR).   % plain Prolog or s(CASP)
 prolog_to_ir(+Terms, +Options, -IR).
@@ -720,7 +723,9 @@ template_text_dict(+Text, -Dict).
 
 The writer writes the current language: decision tables, `otherwise`
 cascades, provenance trailers, rule labels, numbered outlines, the ontology
-section, never comments in their place. What it cannot write it reports in
+section, and the comments of an item it is given (`comment(Text)`). A
+knowledge base keeps no comments: `kb_to_ir/3` with the program's text
+(`text(Doc)`) gives each rule and fact the `%` lines directly above it. What it cannot write it reports in
 `Issues`: a literal with no template, a nested group that needs the
 constructs of `le_extensions.pl` when they are not allowed, a constant it had
 to quote.
