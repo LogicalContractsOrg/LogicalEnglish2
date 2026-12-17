@@ -1,0 +1,85 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: burgerlijk_wetboek_boek_5
+rules:
+- dtype: Text
+  kind: input
+  name: beplanting_hoger_dan_scheidsmuur
+- dtype: Date
+  kind: input
+  name: datum_aanmaning_opheffing
+- dtype: Date
+  kind: input
+  name: datum_ontstaan_schade
+- dtype: Text
+  kind: input
+  name: gemeente_code
+- dtype: Decimal
+  kind: input
+  name: gemeentelijke_afstand_cm
+- dtype: Text
+  kind: input
+  name: naburig_erf_is_openbare_weg_of_water
+- dtype: Decimal
+  kind: input
+  name: postcode
+- dtype: Text
+  kind: input
+  name: toestemming_nabuur_gegeven
+- dtype: Text
+  kind: input
+  name: type_beplanting
+- dtype: Decimal
+  kind: derived
+  name: minimale_afstand_cm
+  source: burgerlijk_wetboek_boek_5, article 42
+  source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
+  versions:
+  - effective_from: 2024-01-01
+    formula: burgerlijk_wetboek_boek_5_gemeentelijke_afstand_cm
+- dtype: Decimal
+  kind: derived
+  name: minimale_afstand_m
+  source: burgerlijk_wetboek_boek_5, article 42
+  source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
+  versions:
+  - effective_from: 2024-01-01
+    formula: (minimale_afstand_cm / 100)
+- dtype: Judgment
+  kind: derived
+  name: beplanting_geoorloofd
+  source: burgerlijk_wetboek_boek_5, article 42
+  source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if (toestemming_nabuur_gegeven == "yes"): true elif (naburig_erf_is_openbare_weg_of_water
+      == "yes"): true else: false)'
+- dtype: Judgment
+  kind: derived
+  name: nabuur_kan_zich_verzetten
+  source: burgerlijk_wetboek_boek_5, article 42
+  source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if ((not (beplanting_hoger_dan_scheidsmuur == "absent")) and (beplanting_hoger_dan_scheidsmuur
+      == "no")): false else: true)'
+- dtype: Judgment
+  kind: derived
+  name: vergoedbare_schade
+  source: burgerlijk_wetboek_boek_5, article 42
+  source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if absent(datum_aanmaning_opheffing): false else: (days_between(datum_aanmaning_opheffing,
+      datum_ontstaan_schade) > 0))'
+- dtype: Decimal
+  kind: derived
+  name: burgerlijk_wetboek_boek_5_gemeentelijke_afstand_cm
+  source: burgerlijk_wetboek_boek_5, article 42
+  source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if ((gemeente_code == "GM0363") and (not absent(gemeentelijke_afstand_cm))):
+      gemeentelijke_afstand_cm else: (if (type_beplanting == "boom"): 200 else: 50))'

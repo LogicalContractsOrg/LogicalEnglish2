@@ -1,0 +1,22 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Vreemdelingenwet 2000
+rules:
+- dtype: Judgment
+  kind: derived
+  name: minister_is_bevoegd
+  source: vreemdelingenwet_2000, article 14
+  source_document: https://wetten.overheid.nl/BWBR0011823/2024-01-01#Artikel14
+  versions:
+  - effective_from: 2000-11-23
+    formula: !!str true
+- dtype: Decimal
+  kind: derived
+  name: vreemdelingenwet_2000_termijn_weken
+  source: vreemdelingenwet_2000, article 69
+  source_document: https://wetten.overheid.nl/BWBR0011823/2024-01-01#Artikel69
+  versions:
+  - effective_from: 2000-11-23
+    formula: !!str 4

@@ -1,0 +1,207 @@
+% participatiewet — a twin of the RegelRecht law participatiewet (valid from 2022-03-15; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/participatiewet/2022-03-15.yaml (sha256 d57fb7b33a1761ad0d0cc9bd083e3374b690dad7b721f5ca7b18deeac8033d97).
+% RegelRecht law: {"$id":"participatiewet","bwb_id":"BWBR0015703","name":"Participatiewet","publication_date":"2014-07-15","regulatory_layer":"WET","source":"sources/participatiewet/2022-03-15.yaml","url":"https://wetten.overheid.nl/BWBR0015703/2022-03-15","valid_from":"2022-03-15","valid_to":"2022-03-31"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_participatiewet includes these resources:
+    "afstemmingsverordening_participatiewet_diemen_2015-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the gemeente code is *a text*; scenario element.
+    the rule heeft als alleenstaande ouder geen deeltijdarbeid getracht holds; scenario element.
+    the rule heeft niet meegewerkt onderzoek jongeren holds; scenario element.
+    the rule heeft niet meegewerkt plan van aanpak holds; scenario element.
+    the rule heeft niet naar vermogen arbeid getracht te verkrijgen holds; scenario element.
+    the rule heeft niet tijdig geregistreerd uwv holds; scenario element.
+    the heeft pensioengerechtigde leeftijd bereikt is *a text*; scenario element.
+    the rule heeft tegenprestatie niet verricht holds; scenario element.
+    the case is alleenstaande; scenario element.
+    the case is gehuwd; scenario element.
+    *a medebewoners_item* is in medebewoners; scenario element.
+    the leeftijd is *a number*; scenario element.
+    the leeftijd echtgenoot is *a number*; scenario element.
+    the percentage lid 5 is *a number*.
+    the norm alleenstaande is *a number*.
+    the participatiewet norm gehuwden is *a number*.
+    the participatiewet verlaging percentage is *a number*.
+    the participatiewet duur maanden is *a number*.
+    the verlaging percentage lid 5 is *a number*.
+    the rule voldoet aan voorwaarden artikel 21 holds.
+    the normbedrag artikel 21 in eurocent is *a number*.
+    the aantal kostendelende medebewoners is *a number*.
+    the case is kostendelersnorm van toepassing.
+    the rekengetal_a is *a number*.
+    the rule heeft recht op bijstand holds.
+    the verlaging bedrag is *a number*.
+    the uitkering bedrag in eurocent is *a number*.
+    the rule not voldoet aan voorwaarden artikel 21 holds.
+    the medebewoners item is *a value*; scenario element.
+
+the knowledge base rr_participatiewet includes:
+
+
+% Participatiewet — rr:participatiewet
+the text of "participatiewet, article 18" is at "https://wetten.overheid.nl/BWBR0015703/2022-03-15#Artikel18".
+
+the text of "participatiewet, article 21" is at "https://wetten.overheid.nl/BWBR0015703/2022-03-15#Artikel21".
+
+the text of "participatiewet, article 8" is at "https://wetten.overheid.nl/BWBR0015703/2022-03-15#Artikel8".
+
+the text of "participatiewet, article 22a" is at "https://wetten.overheid.nl/BWBR0015703/2022-03-15#Artikel22a".
+
+the text of "participatiewet, article 43" is at "https://wetten.overheid.nl/BWBR0015703/2022-03-15#Artikel43".
+
+rule percentage_lid_5 with provenance "participatiewet, article 18":
+the percentage lid 5 is a number N if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and N = 100.
+
+rule norm_alleenstaande with provenance "participatiewet, article 21":
+the norm alleenstaande is a number N if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and N = 109171.
+
+rule participatiewet_norm_gehuwden with provenance "participatiewet, article 21":
+the participatiewet norm gehuwden is a number N if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and N = 155958.
+
+rule participatiewet_verlaging_percentage with provenance "participatiewet, article 8":
+the participatiewet verlaging percentage is a number N if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the gemeente code is a text
+        and the text is equal to "GM0384"
+        and the afstemmingsverordening participatiewet diemen verlaging percentage is a second number
+        and the afstemmingsverordening participatiewet diemen verlaging percentage is N
+        otherwise N = 0.
+
+rule participatiewet_duur_maanden with provenance "participatiewet, article 8":
+the participatiewet duur maanden is a number N if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the gemeente code is a text
+        and the text is equal to "GM0384"
+        and the afstemmingsverordening participatiewet diemen duur maanden is a second number
+        and the afstemmingsverordening participatiewet diemen duur maanden is N
+        otherwise N = 0.
+
+rule verlaging_percentage_lid_5 with provenance "participatiewet, article 18":
+the verlaging percentage lid 5 is a number if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the percentage lid 5 is the number.
+
+rule voldoet_aan_voorwaarden_artikel_21 with provenance "participatiewet, article 21":
+the rule voldoet aan voorwaarden artikel 21 holds if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the leeftijd is a number N
+    and N >= 21
+    and the heeft pensioengerechtigde leeftijd bereikt is a text
+    and the text is equal to "no".
+
+rule normbedrag_artikel_21_in_eurocent with provenance "participatiewet, article 21":
+the normbedrag artikel 21 in eurocent is a number if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the case is alleenstaande
+        and the norm alleenstaande is the number
+        otherwise the participatiewet norm gehuwden is the number.
+
+rule aantal_kostendelende_medebewoners with provenance "participatiewet, article 22a":
+the aantal kostendelende medebewoners is a number N if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and N is the count of each M such that
+        a medebewoners_item M is in medebewoners.
+
+rule is_kostendelersnorm_van_toepassing with provenance "participatiewet, article 22a":
+the case is kostendelersnorm van toepassing if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the leeftijd is a number N
+    and N >= 21
+    and the aantal kostendelende medebewoners is a number M
+    and M > 0.
+
+rule rekengetal_a with provenance "participatiewet, article 22a":
+the rekengetal_a is a number N if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the aantal kostendelende medebewoners is a number M
+    and the case is gehuwd
+        and the leeftijd echtgenoot is a number K
+        and K >= 21
+        and a thing T = 1
+        otherwise T = 0
+    and N = M + 1 + T.
+
+rule heeft_recht_op_bijstand with provenance "participatiewet, article 43":
+the rule heeft recht op bijstand holds if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the rule voldoet aan voorwaarden artikel 21 holds.
+
+rule verlaging_bedrag with provenance "participatiewet, article 43":
+the verlaging bedrag is a number N if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the normbedrag artikel 21 in eurocent is a number M
+    and the participatiewet verlaging percentage is a number K
+    and N = M * K / 100.
+
+rule uitkering_bedrag_in_eurocent with provenance "participatiewet, article 43":
+the uitkering bedrag in eurocent is a number N if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the rule not voldoet aan voorwaarden artikel 21 holds
+        and N = 0
+        otherwise the normbedrag artikel 21 in eurocent is a number M
+            and the verlaging bedrag is a number K
+            and N = M - K.
+
+rule not_voldoet_aan_voorwaarden_artikel_21_1 with provenance "participatiewet, article 21":
+the rule not voldoet aan voorwaarden artikel 21 holds if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the leeftijd is a number N
+    and N < 21.
+
+rule not_voldoet_aan_voorwaarden_artikel_21_2 with provenance "participatiewet, article 21":
+the rule not voldoet aan voorwaarden artikel 21 holds if
+    the calculation date is a date D
+    and 2022-03-15 <= D
+    and D <= 2022-03-31
+    and the heeft pensioengerechtigde leeftijd bereikt is a text
+    and the text is not equal to "no".
+

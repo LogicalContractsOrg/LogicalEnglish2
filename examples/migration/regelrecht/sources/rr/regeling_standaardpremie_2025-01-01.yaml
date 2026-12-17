@@ -1,0 +1,39 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: regeling_standaardpremie
+rules:
+- dtype: Decimal
+  kind: derived
+  name: regeling_standaardpremie_standaardpremie_in_eurocent
+  source: regeling_standaardpremie, article 1
+  source_document: https://wetten.overheid.nl/BWBR0050536/2025-01-01#Artikel1
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 211200
+- dtype: Decimal
+  kind: derived
+  name: regeling_standaardpremie_berekeningsjaar
+  source: regeling_standaardpremie, article 1
+  source_document: https://wetten.overheid.nl/BWBR0050536/2025-01-01#Artikel1
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 2025
+- dtype: Text
+  kind: derived
+  name: datum_inwerkingtreding
+  source: regeling_standaardpremie, article 3
+  source_document: https://wetten.overheid.nl/BWBR0050536/2025-01-01#Artikel3
+  versions:
+  - effective_from: 2025-01-01
+    formula: date("2025-01-01")
+- dtype: Text
+  kind: derived
+  name: regeling_standaardpremie_wet_naam
+  source: regeling_standaardpremie, article 4
+  source_document: https://wetten.overheid.nl/BWBR0050536/2025-01-01#Artikel4
+  versions:
+  - effective_from: 2025-01-01
+    formula: '"Regeling vaststelling standaardpremie en bestuursrechtelijke premies
+      2025"'

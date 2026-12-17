@@ -1,0 +1,31 @@
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: West Betuwe
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Gelderland
+  name: West Betuwe noemt artikel 3 niet, dus ligt het in geen regio
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: $no_answer
+  period:
+    start: 2026-10-20
+- input: {}
+  name: Zonder plaats van vestiging behoort de school tot geen regio
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio_van_school: $no_answer
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.eerste_jaar_schooljaar: 2026
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.regio: Caribisch Nederland
+  name: Caribisch Nederland heeft geen kerst- en meivakantie uit artikel 5
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#kerstvakantie_eerste_dag: $no_answer
+    rr:regeling_vaststelling_schoolvakanties_20252030#meivakantie_laatste_dag: $no_answer
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.jaar: 2031
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.regio: Noord
+  name: Voor een jaar buiten de regeling stelt zij geen zomervakantie vast
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_eerste_dag: $no_answer
+  period:
+    start: 2026-10-20

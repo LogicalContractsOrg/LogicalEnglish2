@@ -998,7 +998,9 @@ word_noun(W, code) :- memberchk(W, [status, code, type, kind, category, state, r
 %   reason, instead of leaving it unanswered (start_constraint/1).
 %   Computed once per build.
 common_start(S) :-
-    (   nb_current(rs_common_start, C), C \== unknown
+    (   nb_current(rs_no_common_start, true)     % (a translator that keeps each rule's dates: rr_twin, a law of several versions)
+    ->  fail
+    ;   nb_current(rs_common_start, C), C \== unknown
     ->  C = start(S)
     ;   (   findall(From, ( sym(_, K, info(_, R, _, _)), K \= input(_), R \== none,
                             \+ get_dict(table_file, R, _),

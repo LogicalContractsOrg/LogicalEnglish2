@@ -1,0 +1,120 @@
+% regeling_gehandicaptenparkeerkaart — a twin of the RegelRecht law regeling_gehandicaptenparkeerkaart (valid from 2013-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/ministeriele_regeling/regeling_gehandicaptenparkeerkaart/2013-01-01.yaml (sha256 a7179f72919912629ab26292587e2460d986791149ed43a95a170db126a71225).
+% RegelRecht law: {"$id":"regeling_gehandicaptenparkeerkaart","bwb_id":"BWBR0012625","publication_date":"2012-09-14","regulatory_layer":"MINISTERIELE_REGELING","source":"sources/regeling_gehandicaptenparkeerkaart/2013-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0012625/2013-01-01","valid_from":"2013-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the bekend dat aanvrager nog steeds voldoet is *a text*; scenario element.
+    the rule continu afhankelijk van hulp bestuurder holds; scenario element.
+    the rule ernstige beperkingen andere dan loopbeperkingen holds; scenario element.
+    the geneeskundig onderzoek achterwege gelaten is *a text*; scenario element.
+    the keurende instantie oordeelt dat aanvrager nog steeds voldoet is *a text*; scenario element.
+    the rule langdurige loopbeperking holds; scenario element.
+    the rule permanent rolstoelgebonden holds; scenario element.
+    the rule komt in aanmerking als bestuurder holds.
+    the rule komt in aanmerking als passagier holds.
+    the rule gehandicaptenparkeerkaart mag worden afgegeven holds.
+    the rule geneeskundig onderzoek heeft plaatsgehad holds.
+
+the knowledge base rr_regeling_gehandicaptenparkeerkaart includes:
+
+
+% regeling_gehandicaptenparkeerkaart — rr:regeling_gehandicaptenparkeerkaart
+the text of "regeling_gehandicaptenparkeerkaart, article 1" is at "https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel1".
+
+the text of "regeling_gehandicaptenparkeerkaart, article 2" is at "https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel2".
+
+the text of "regeling_gehandicaptenparkeerkaart, article 3" is at "https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel3".
+
+rule komt_in_aanmerking_als_bestuurder_1 with provenance "regeling_gehandicaptenparkeerkaart, article 1":
+the rule komt in aanmerking als bestuurder holds if
+    the rule langdurige loopbeperking holds.
+
+rule komt_in_aanmerking_als_bestuurder_2 with provenance "regeling_gehandicaptenparkeerkaart, article 1":
+the rule komt in aanmerking als bestuurder holds if
+    the rule permanent rolstoelgebonden holds.
+
+rule komt_in_aanmerking_als_bestuurder_3 with provenance "regeling_gehandicaptenparkeerkaart, article 1":
+the rule komt in aanmerking als bestuurder holds if
+    the rule ernstige beperkingen andere dan loopbeperkingen holds.
+
+rule komt_in_aanmerking_als_passagier_1 with provenance "regeling_gehandicaptenparkeerkaart, article 1":
+the rule komt in aanmerking als passagier holds if
+    the rule langdurige loopbeperking holds
+    and the rule continu afhankelijk van hulp bestuurder holds.
+
+rule komt_in_aanmerking_als_passagier_2 with provenance "regeling_gehandicaptenparkeerkaart, article 1":
+the rule komt in aanmerking als passagier holds if
+    the rule permanent rolstoelgebonden holds.
+
+rule komt_in_aanmerking_als_passagier_3 with provenance "regeling_gehandicaptenparkeerkaart, article 1":
+the rule komt in aanmerking als passagier holds if
+    the rule ernstige beperkingen andere dan loopbeperkingen holds.
+
+% RESIDUE r1 BEGIN: rr:regeling_gehandicaptenparkeerkaart#gehandicaptenparkeerkaart_mag_worden_afgegeven
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: a condition this translator does not read: call(regelrecht_expression_untranslated,[num(0)]).
+% Conclude: the rule gehandicaptenparkeerkaart mag worden afgegeven holds.
+%   RuleSpec:
+%   | dtype: Judgment
+%   | kind: derived
+%   | name: gehandicaptenparkeerkaart_mag_worden_afgegeven
+%   | source: regeling_gehandicaptenparkeerkaart, article 2
+%   | source_document: https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel2
+%   | versions:
+%   | - effective_from: 2013-01-01
+%   |   formula: regelrecht_expression_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+rule geneeskundig_onderzoek_heeft_plaatsgehad with provenance "regeling_gehandicaptenparkeerkaart, article 3":
+the rule geneeskundig onderzoek heeft plaatsgehad holds if
+    the rule geneeskundig onderzoek heeft plaatsgehad holds.
+
+% Every rule of the twin applies from 2013-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2013-01-01.
+
+scenario Een_langdurige_loopbeperking_geeft_een_kaart_als_bestuurder__niet_als_passagier is, as stated in "sources/rr/regeling_gehandicaptenparkeerkaart.test.yaml" at case 1:
+    the calculation date is 2026-10-20.
+    the rule langdurige loopbeperking holds.
+    q_komt_in_aanmerking_als_bestuurder expects answers ["the rule komt in aanmerking als bestuurder holds"].
+    q_komt_in_aanmerking_als_passagier expects answers [].
+
+scenario Met_continue_hulp_van_de_bestuurder_komt_de_passagier_ook_in_aanmerking is, as stated in "sources/rr/regeling_gehandicaptenparkeerkaart.test.yaml" at case 2:
+    the calculation date is 2026-10-20.
+    the rule continu afhankelijk van hulp bestuurder holds.
+    the rule langdurige loopbeperking holds.
+    q_komt_in_aanmerking_als_bestuurder expects answers ["the rule komt in aanmerking als bestuurder holds"].
+    q_komt_in_aanmerking_als_passagier expects answers ["the rule komt in aanmerking als passagier holds"].
+
+scenario Ernstige_beperkingen__andere_dan_loopbeperkingen__geven_beide is, as stated in "sources/rr/regeling_gehandicaptenparkeerkaart.test.yaml" at case 3:
+    the calculation date is 2026-10-20.
+    the rule ernstige beperkingen andere dan loopbeperkingen holds.
+    q_komt_in_aanmerking_als_bestuurder expects answers ["the rule komt in aanmerking als bestuurder holds"].
+    q_komt_in_aanmerking_als_passagier expects answers ["the rule komt in aanmerking als passagier holds"].
+
+scenario Zonder_een_van_de_beperkingen_komt_niemand_in_aanmerking is, as stated in "sources/rr/regeling_gehandicaptenparkeerkaart.test.yaml" at case 4:
+    the calculation date is 2026-10-20.
+    the rule continu afhankelijk van hulp bestuurder holds.
+    q_komt_in_aanmerking_als_bestuurder expects answers [].
+    q_komt_in_aanmerking_als_passagier expects answers [].
+
+query q_komt_in_aanmerking_als_bestuurder is:
+    the rule komt in aanmerking als bestuurder holds.
+
+query q_komt_in_aanmerking_als_passagier is:
+    the rule komt in aanmerking als passagier holds.
+

@@ -1,0 +1,73 @@
+- input:
+    rr:wet_op_de_zorgtoeslag#input.aanslag_of_navorderingsaanslag_vastgesteld: true
+    rr:wet_op_de_zorgtoeslag#input.belastbaar_loon: 79547
+    rr:wet_op_de_zorgtoeslag#input.beleggingen: 0
+    rr:wet_op_de_zorgtoeslag#input.eigen_woning: 0
+    rr:wet_op_de_zorgtoeslag#input.loon_uit_dienstbetrekking: 79547
+    rr:wet_op_de_zorgtoeslag#input.niet_in_nederland_belastbaar_inkomen: 0
+    rr:wet_op_de_zorgtoeslag#input.onroerend_goed: 0
+    rr:wet_op_de_zorgtoeslag#input.partnerschap_type: GEEN
+    rr:wet_op_de_zorgtoeslag#input.polis_status: ACTIEF
+    rr:wet_op_de_zorgtoeslag#input.reguliere_voordelen: 0
+    rr:wet_op_de_zorgtoeslag#input.resultaat_overige_werkzaamheden: 0
+    rr:wet_op_de_zorgtoeslag#input.schulden: 0
+    rr:wet_op_de_zorgtoeslag#input.spaargeld: 0
+    rr:wet_op_de_zorgtoeslag#input.uitkeringen_en_pensioenen: 0
+    rr:wet_op_de_zorgtoeslag#input.verdragsinschrijving: false
+    rr:wet_op_de_zorgtoeslag#input.vervreemdingsvoordelen: 0
+    rr:wet_op_de_zorgtoeslag#input.winst_uit_onderneming: 0
+  name: Meerderjarige heeft recht op zorgtoeslag (2024)
+  output:
+    rr:wet_op_de_zorgtoeslag#heeft_recht_op_zorgtoeslag: true
+    rr:wet_op_de_zorgtoeslag#hoogte_zorgtoeslag_in_eurocent: 197205.31187
+  period:
+    start: 2024-01-01
+- input:
+    rr:wet_op_de_zorgtoeslag#input.aanslag_of_navorderingsaanslag_vastgesteld: true
+    rr:wet_op_de_zorgtoeslag#input.belastbaar_loon: 2500000
+    rr:wet_op_de_zorgtoeslag#input.beleggingen: 0
+    rr:wet_op_de_zorgtoeslag#input.eigen_woning: 0
+    rr:wet_op_de_zorgtoeslag#input.loon_uit_dienstbetrekking: 2500000
+    rr:wet_op_de_zorgtoeslag#input.niet_in_nederland_belastbaar_inkomen: 0
+    rr:wet_op_de_zorgtoeslag#input.onroerend_goed: 0
+    rr:wet_op_de_zorgtoeslag#input.partner_bsn: 999993654
+    rr:wet_op_de_zorgtoeslag#input.partnerschap_type: HUWELIJK
+    rr:wet_op_de_zorgtoeslag#input.polis_status: ACTIEF
+    rr:wet_op_de_zorgtoeslag#input.reguliere_voordelen: 0
+    rr:wet_op_de_zorgtoeslag#input.resultaat_overige_werkzaamheden: 0
+    rr:wet_op_de_zorgtoeslag#input.schulden: 0
+    rr:wet_op_de_zorgtoeslag#input.spaargeld: 10000000
+    rr:wet_op_de_zorgtoeslag#input.uitkeringen_en_pensioenen: 0
+    rr:wet_op_de_zorgtoeslag#input.verdragsinschrijving: false
+    rr:wet_op_de_zorgtoeslag#input.vervreemdingsvoordelen: 0
+    rr:wet_op_de_zorgtoeslag#input.winst_uit_onderneming: 0
+  name: Partner met gezamenlijk inkomen en vermogen boven de grens (2024)
+  output:
+    rr:wet_op_de_zorgtoeslag#heeft_recht_op_zorgtoeslag: false
+    rr:wet_op_de_zorgtoeslag#in_aanmerking_genomen_toetsingsinkomen_in_eurocent: 4000000
+  period:
+    start: 2024-01-01
+- input:
+    rr:wet_op_de_zorgtoeslag#input.aanslag_of_navorderingsaanslag_vastgesteld: true
+    rr:wet_op_de_zorgtoeslag#input.belastbaar_loon: 0
+    rr:wet_op_de_zorgtoeslag#input.beleggingen: 0
+    rr:wet_op_de_zorgtoeslag#input.eigen_woning: 0
+    rr:wet_op_de_zorgtoeslag#input.loon_uit_dienstbetrekking: 0
+    rr:wet_op_de_zorgtoeslag#input.niet_in_nederland_belastbaar_inkomen: 0
+    rr:wet_op_de_zorgtoeslag#input.onroerend_goed: 0
+    rr:wet_op_de_zorgtoeslag#input.partnerschap_type: GEEN
+    rr:wet_op_de_zorgtoeslag#input.polis_status: ACTIEF
+    rr:wet_op_de_zorgtoeslag#input.reguliere_voordelen: 0
+    rr:wet_op_de_zorgtoeslag#input.resultaat_overige_werkzaamheden: 0
+    rr:wet_op_de_zorgtoeslag#input.schulden: 0
+    rr:wet_op_de_zorgtoeslag#input.spaargeld: 0
+    rr:wet_op_de_zorgtoeslag#input.uitkeringen_en_pensioenen: 0
+    rr:wet_op_de_zorgtoeslag#input.verdragsinschrijving: false
+    rr:wet_op_de_zorgtoeslag#input.vervreemdingsvoordelen: 0
+    rr:wet_op_de_zorgtoeslag#input.winst_uit_onderneming: 0
+  name: Minderjarige met actieve polis heeft recht op zorgtoeslag (2024)
+  output:
+    rr:wet_op_de_zorgtoeslag#heeft_recht_op_zorgtoeslag: true
+    rr:wet_op_de_zorgtoeslag#hoogte_zorgtoeslag_in_eurocent: 198700
+  period:
+    start: 2024-01-01

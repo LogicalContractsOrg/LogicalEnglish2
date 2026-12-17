@@ -1,0 +1,584 @@
+% wet_op_de_zorgtoeslag — a twin of the RegelRecht law wet_op_de_zorgtoeslag (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/wet_op_de_zorgtoeslag/2025-01-01.yaml (sha256 8b47c44471f32e8c8b81dd736491caf3a1e33d37cb57f8975cd06c21ff22b1d3).
+% RegelRecht law: {"$id":"wet_op_de_zorgtoeslag","bwb_id":"BWBR0018451","name":"#wet_naam","publication_date":"2024-12-20","regulatory_layer":"WET","source":"sources/wet_op_de_zorgtoeslag/2025-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0018451/2025-01-01","valid_from":"2025-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_wet_op_de_zorgtoeslag includes these resources:
+    "algemene_wet_inkomensafhankelijke_regelingen_2025-01-01",
+    "regeling_standaardpremie_2024-01-01",
+    "regeling_standaardpremie_2025-01-01",
+    "zorgverzekeringswet_2025-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule aanslag of navorderingsaanslag vastgesteld holds; scenario element.
+    the belastbaar loon is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the rule heeft gehele berekeningsjaar dezelfde partner holds; scenario element.
+    the inkomensgegeven in eurocent is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the niet in nederland belastbaar inkomen is *a number*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the polis status is *a text*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the toetsingsinkomen toeslagpartner is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the rule verdragsinschrijving holds; scenario element.
+    the vermogen toeslagpartner is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verzamelinkomen in eurocent is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the drempelinkomen aanvrager met toeslagpartner is *a number*.
+    the wet op de zorgtoeslag drempelinkomen alleenstaande is *a number*.
+    the percentage drempelinkomen alleenstaande is *a number*.
+    the percentage drempelinkomen partner is *a number*.
+    the percentage toetsingsinkomen is *a number*.
+    the vermogensgrens gezamenlijk is *a number*.
+    the vermogensgrens verzekerde is *a number*.
+    the in aanmerking genomen toetsingsinkomen in eurocent is *a number*.
+    the hoogte zorgtoeslag in eurocent is *a number*.
+    the rule heeft recht op zorgtoeslag holds.
+    the rule vermogen onder grens holds.
+    the wet op de zorgtoeslag standaardpremie in eurocent is *a number*.
+    the wet op de zorgtoeslag bevoegd gezag is *a number*.
+    the wet op de zorgtoeslag wet naam is *a number*.
+
+the knowledge base rr_wet_op_de_zorgtoeslag includes:
+
+
+% wet_op_de_zorgtoeslag — rr:wet_op_de_zorgtoeslag
+the text of "wet_op_de_zorgtoeslag, article 2" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2".
+
+the text of "wet_op_de_zorgtoeslag, article 3" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel3".
+
+the text of "Wet op de zorgtoeslag, article 2" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2".
+
+the text of "Wet op de zorgtoeslag, article 3" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel3".
+
+the text of "wet_op_de_zorgtoeslag, article 4" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel4".
+
+the text of "wet_op_de_zorgtoeslag, article 5" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel5".
+
+the text of "wet_op_de_zorgtoeslag, article 8" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel8".
+
+rule drempelinkomen_aanvrager_met_toeslagpartner with provenance "wet_op_de_zorgtoeslag, article 2":
+the drempelinkomen aanvrager met toeslagpartner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 2820096.
+
+rule wet_op_de_zorgtoeslag_drempelinkomen_alleenstaande with provenance "wet_op_de_zorgtoeslag, article 2":
+the wet op de zorgtoeslag drempelinkomen alleenstaande is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 2820096.
+
+rule percentage_drempelinkomen_alleenstaande with provenance "wet_op_de_zorgtoeslag, article 2":
+the percentage drempelinkomen alleenstaande is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.01896.
+
+rule percentage_drempelinkomen_partner with provenance "wet_op_de_zorgtoeslag, article 2":
+the percentage drempelinkomen partner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.04273.
+
+rule percentage_toetsingsinkomen with provenance "wet_op_de_zorgtoeslag, article 2":
+the percentage toetsingsinkomen is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 0.137.
+
+rule vermogensgrens_gezamenlijk with provenance "wet_op_de_zorgtoeslag, article 3":
+the vermogensgrens gezamenlijk is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 17942900.
+
+rule vermogensgrens_verzekerde with provenance "wet_op_de_zorgtoeslag, article 3":
+the vermogensgrens verzekerde is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and N = 14189600.
+
+rule in_aanmerking_genomen_toetsingsinkomen_in_eurocent with provenance "Wet op de zorgtoeslag, article 2":
+the in aanmerking genomen toetsingsinkomen in eurocent is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rule heeft toeslagpartner holds
+        and the toetsingsinkomen toeslagpartner is a second number
+        and the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent is a number M
+        and the toetsingsinkomen toeslagpartner is a number K
+        and N = M + K
+        otherwise the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent is N.
+
+rule hoogte_zorgtoeslag_in_eurocent with provenance "Wet op de zorgtoeslag, article 2":
+the hoogte zorgtoeslag in eurocent is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rule heeft toeslagpartner holds
+        and the wet op de zorgtoeslag standaardpremie in eurocent is a number M
+        and a number K = 2 * M
+        otherwise the wet op de zorgtoeslag standaardpremie in eurocent is K
+    and the rule heeft toeslagpartner holds
+        and the percentage drempelinkomen partner is a number P
+        otherwise the percentage drempelinkomen alleenstaande is P
+    and the rule heeft toeslagpartner holds
+        and the drempelinkomen aanvrager met toeslagpartner is a number Q
+        otherwise the wet op de zorgtoeslag drempelinkomen alleenstaande is Q
+    and the in aanmerking genomen toetsingsinkomen in eurocent is a number R
+        and the rule heeft toeslagpartner holds
+            and the drempelinkomen aanvrager met toeslagpartner is a number S
+            otherwise the wet op de zorgtoeslag drempelinkomen alleenstaande is S
+        and R > S
+        and the in aanmerking genomen toetsingsinkomen in eurocent is a number T
+        and the rule heeft toeslagpartner holds
+            and the drempelinkomen aanvrager met toeslagpartner is a number U
+            otherwise the wet op de zorgtoeslag drempelinkomen alleenstaande is U
+        and the percentage toetsingsinkomen is a number V
+        and a thing W = (T - U) * V
+        otherwise W = 0
+    and a number X = K - (P * Q + W)
+    and the maximum of 0 and X is a number Y
+    and N = round(Y).
+
+rule heeft_recht_op_zorgtoeslag with provenance "Wet op de zorgtoeslag, article 2":
+the rule heeft recht op zorgtoeslag holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the case is verzekerd
+    and the rule vermogen onder grens holds
+    and the hoogte zorgtoeslag in eurocent is a number N
+    and N > 0.
+
+rule vermogen_onder_grens_1 with provenance "Wet op de zorgtoeslag, article 3":
+the rule vermogen onder grens holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rendementsgrondslag in eurocent is a number N
+    and the vermogensgrens verzekerde is a number M
+    and N <= M
+    and the rule heeft toeslagpartner holds
+    and the rule heeft gehele berekeningsjaar dezelfde partner holds
+    and the vermogen toeslagpartner is a third number
+    and the rendementsgrondslag in eurocent is a number K
+    and the vermogen toeslagpartner is a number P
+    and the vermogensgrens gezamenlijk is a number Q
+    and K + P <= Q.
+
+rule vermogen_onder_grens_2 with provenance "Wet op de zorgtoeslag, article 3":
+the rule vermogen onder grens holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rendementsgrondslag in eurocent is a number N
+    and the vermogensgrens verzekerde is a number M
+    and N <= M
+    and it is not the case that the rule heeft toeslagpartner holds.
+
+rule vermogen_onder_grens_3 with provenance "Wet op de zorgtoeslag, article 3":
+the rule vermogen onder grens holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rendementsgrondslag in eurocent is a number N
+    and the vermogensgrens verzekerde is a number M
+    and N <= M
+    and it is not the case that the rule heeft gehele berekeningsjaar dezelfde partner holds.
+
+rule vermogen_onder_grens_4 with provenance "Wet op de zorgtoeslag, article 3":
+the rule vermogen onder grens holds if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rendementsgrondslag in eurocent is a number N
+    and the vermogensgrens verzekerde is a number M
+    and N <= M
+    and it is not the case that the vermogen toeslagpartner is a third number.
+
+rule wet_op_de_zorgtoeslag_standaardpremie_in_eurocent with provenance "wet_op_de_zorgtoeslag, article 4":
+the wet op de zorgtoeslag standaardpremie in eurocent is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the regeling standaardpremie standaardpremie in eurocent is the number.
+
+rule wet_op_de_zorgtoeslag_bevoegd_gezag with provenance "wet_op_de_zorgtoeslag, article 5":
+the wet op de zorgtoeslag bevoegd gezag is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the number is equal to "Dienst Toeslagen".
+
+rule wet_op_de_zorgtoeslag_wet_naam with provenance "wet_op_de_zorgtoeslag, article 8":
+the wet op de zorgtoeslag wet naam is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the number is equal to "Wet op de zorgtoeslag".
+
+scenario Meerderjarige_met_actieve_polis_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 1:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 79547.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 79547.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
+
+scenario Laag_inkomen_alleenstaande_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 2:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 20000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 20000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 10000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
+
+scenario Student_met_studiefinanciering_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 3:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 15000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 15000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
+
+scenario Partner_met_gecombineerd_inkomen_boven_de_inkomensgrens_heeft_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 4:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 3500000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the rule heeft gehele berekeningsjaar dezelfde partner holds.
+    the loon uit dienstbetrekking is 3500000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partner bsn is 999993654.
+    the partnerschap type is "HUWELIJK".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers [].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 0"].
+    q_in_aanmerking_genomen_toetsingsinkomen_in_eurocent expects answers ["the in aanmerking genomen toetsingsinkomen in eurocent is 5500000"].
+
+scenario Partner_zonder_vermogen_met_gezamenlijk_inkomen_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 5:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 2500000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the rule heeft gehele berekeningsjaar dezelfde partner holds.
+    the loon uit dienstbetrekking is 2500000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partner bsn is 999993654.
+    the partnerschap type is "HUWELIJK".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 140250"].
+    q_in_aanmerking_genomen_toetsingsinkomen_in_eurocent expects answers ["the in aanmerking genomen toetsingsinkomen in eurocent is 4000000"].
+
+scenario Vermogen_van_de_partner_brengt_het_paar_boven_de_gezamenlijke_vermogensgrens is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 6:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 2000000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the rule heeft gehele berekeningsjaar dezelfde partner holds.
+    the loon uit dienstbetrekking is 2000000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partner bsn is 999993654.
+    the partnerschap type is "HUWELIJK".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 10000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers [].
+
+scenario Partner_niet_het_hele_jaar__alleen_het_eigen_vermogen_telt is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 7:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 2000000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 2000000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partner bsn is 999993654.
+    the partnerschap type is "HUWELIJK".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 10000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 301897"].
+
+scenario Eigen_vermogen_boven_de_grens_sluit_uit__ook_met_een_partner is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 8:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 2000000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the rule heeft gehele berekeningsjaar dezelfde partner holds.
+    the loon uit dienstbetrekking is 2000000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partner bsn is 999993654.
+    the partnerschap type is "HUWELIJK".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 15000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers [].
+
+scenario Alleenstaande_met_vermogen_boven_de_grens_heeft_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 9:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 2000000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 2000000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 15000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers [].
+
+scenario Alleenstaande_met_box3_vermogen_heeft_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 10:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 2000000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 2000000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 7000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
+
+scenario Verdragsinschrijving_geeft_verzekeringsdekking_bij_inactieve_polis is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 11:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 25000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 25000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "VERLOPEN".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the rule verdragsinschrijving holds.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
+
+scenario Forensische_zorg_heeft_geen_invloed_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 12:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 25000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 25000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
+
+scenario Inkomen_boven_het_drempelinkomen_bouwt_de_zorgtoeslag_af is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 13:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 3000000.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 3000000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 133084"].
+
+scenario Boven_de_inkomensgrens_bestaat_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 14:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 79547.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 4500000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers [].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 0"].
+
+scenario Zonder_aanslag_inkomstenbelasting_telt_het_belastbare_loon_als_toetsingsinkomen is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 15:
+    the calculation date is 2025-01-01.
+    the belastbaar loon is 79547.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 4500000.
+    the niet in nederland belastbaar inkomen is 0.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
+
+scenario Niet_in_Nederland_belastbaar_inkomen_telt_mee_in_het_toetsingsinkomen is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 16:
+    the calculation date is 2025-01-01.
+    the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the belastbaar loon is 79547.
+    the beleggingen is 0.
+    the eigen woning is 0.
+    the loon uit dienstbetrekking is 79547.
+    the niet in nederland belastbaar inkomen is 4420453.
+    the onroerend goed is 0.
+    the partnerschap type is "GEEN".
+    the polis status is "ACTIEF".
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the winst uit onderneming is 0.
+    q_heeft_recht_op_zorgtoeslag expects answers [].
+    q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 0"].
+
+query q_heeft_recht_op_zorgtoeslag is:
+    the rule heeft recht op zorgtoeslag holds.
+
+query q_hoogte_zorgtoeslag_in_eurocent is:
+    the hoogte zorgtoeslag in eurocent is which number.
+
+query q_in_aanmerking_genomen_toetsingsinkomen_in_eurocent is:
+    the in aanmerking genomen toetsingsinkomen in eurocent is which number.
+

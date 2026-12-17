@@ -2,17 +2,17 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/afstemmingsverordening_participatiewet_diemen.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-12
+Date: 2026-12-17
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 19 |
+| encoded | 20 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 19 |
+| **total** | 20 |
 
 Fidelity: **14 of 14** source test expectation(s) reproduced (100%).
 
@@ -24,6 +24,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
+| rr:afstemmingsverordening_participatiewet_diemen#gemeente_code | input | encoded | input -> a fact the scenario states | the gemeente code is *a text* |  |
 | rr:afstemmingsverordening_participatiewet_diemen#heeft_als_alleenstaande_ouder_geen_deeltijdarbeid_getracht | input | encoded | input -> a fact the scenario states | the rule heeft als alleenstaande ouder geen deeltijdarbeid getracht holds |  |
 | rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_meegewerkt_onderzoek_jongeren | input | encoded | input -> a fact the scenario states | the rule heeft niet meegewerkt onderzoek jongeren holds |  |
 | rr:afstemmingsverordening_participatiewet_diemen#heeft_niet_meegewerkt_plan_van_aanpak | input | encoded | input -> a fact the scenario states | the rule heeft niet meegewerkt plan van aanpak holds |  |

@@ -1,0 +1,88 @@
+# Migration ledger: rr_wet_op_de_zorgtoeslag
+
+Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/wet_op_de_zorgtoeslag.yaml
+Translator: LE2 migration/regelrecht
+Date: 2026-12-17
+Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
+
+## Summary
+
+| Verdict | Source elements |
+|---|---|
+| encoded | 41 |
+| approximated | 0 |
+| residue | 0 |
+| **total** | 41 |
+
+Fidelity: **1 of 6** source test expectation(s) reproduced (16.7%); 5 fail, 0 could not be run.
+
+A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
+
+## Source elements
+
+| Source element | Kind | Verdict | Mapping | In the program | Note |
+|---|---|---|---|---|---|
+| rr:wet_op_de_zorgtoeslag#aanslag_of_navorderingsaanslag_vastgesteld | input | encoded | input -> a fact the scenario states | the rule aanslag of navorderingsaanslag vastgesteld holds |  |
+| rr:wet_op_de_zorgtoeslag#algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#belastbaar_loon | input | encoded | input -> a fact the scenario states | the belastbaar loon is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#beleggingen | input | encoded | input -> a fact the scenario states | the beleggingen is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#eigen_woning | input | encoded | input -> a fact the scenario states | the eigen woning is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#heeft_toeslagpartner | input | encoded | input -> a fact the scenario states | the rule heeft toeslagpartner holds |  |
+| rr:wet_op_de_zorgtoeslag#inkomensgegeven_in_eurocent | input | encoded | input -> a fact the scenario states | the inkomensgegeven in eurocent is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#is_verzekerd | input | encoded | input -> a fact the scenario states | the case is verzekerd |  |
+| rr:wet_op_de_zorgtoeslag#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the loon uit dienstbetrekking is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#niet_in_nederland_belastbaar_inkomen | input | encoded | input -> a fact the scenario states | the niet in nederland belastbaar inkomen is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#onroerend_goed | input | encoded | input -> a fact the scenario states | the onroerend goed is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#partner_bsn | input | encoded | input -> a fact the scenario states | the partner bsn is *a text* |  |
+| rr:wet_op_de_zorgtoeslag#partnerschap_type | input | encoded | input -> a fact the scenario states | the partnerschap type is *a text* |  |
+| rr:wet_op_de_zorgtoeslag#polis_status | input | encoded | input -> a fact the scenario states | the polis status is *a text* |  |
+| rr:wet_op_de_zorgtoeslag#regeling_standaardpremie_standaardpremie_in_eurocent | input | encoded | input -> a fact the scenario states | the regeling standaardpremie standaardpremie in eurocent is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#reguliere_voordelen | input | encoded | input -> a fact the scenario states | the reguliere voordelen is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#rendementsgrondslag_in_eurocent | input | encoded | input -> a fact the scenario states | the rendementsgrondslag in eurocent is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the resultaat overige werkzaamheden is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#schulden | input | encoded | input -> a fact the scenario states | the schulden is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#spaargeld | input | encoded | input -> a fact the scenario states | the spaargeld is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#toetsingsinkomen_toeslagpartner | input | encoded | input -> a fact the scenario states | the toetsingsinkomen toeslagpartner is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the uitkeringen en pensioenen is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#verdragsinschrijving | input | encoded | input -> a fact the scenario states | the rule verdragsinschrijving holds |  |
+| rr:wet_op_de_zorgtoeslag#vermogen_toeslagpartner | input | encoded | input -> a fact the scenario states | the vermogen toeslagpartner is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#verzamelinkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the verzamelinkomen in eurocent is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the winst uit onderneming is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#drempelinkomen_aanvrager_met_toeslagpartner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the drempelinkomen aanvrager met toeslagpartner is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#wet_op_de_zorgtoeslag_drempelinkomen_alleenstaande | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the wet op de zorgtoeslag drempelinkomen alleenstaande is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#percentage_drempelinkomen_alleenstaande | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the percentage drempelinkomen alleenstaande is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#percentage_drempelinkomen_partner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the percentage drempelinkomen partner is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#percentage_toetsingsinkomen | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the percentage toetsingsinkomen is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#vermogensgrens_aanvrager_met_toeslagpartner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the vermogensgrens aanvrager met toeslagpartner is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#wet_op_de_zorgtoeslag_vermogensgrens_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the wet op de zorgtoeslag vermogensgrens alleenstaand is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#in_aanmerking_genomen_toetsingsinkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the in aanmerking genomen toetsingsinkomen in eurocent is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#hoogte_zorgtoeslag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the hoogte zorgtoeslag in eurocent is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#heeft_recht_op_zorgtoeslag | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | the rule heeft recht op zorgtoeslag holds |  |
+| rr:wet_op_de_zorgtoeslag#vermogen_onder_grens | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | the rule vermogen onder grens holds |  |
+| rr:wet_op_de_zorgtoeslag#wet_op_de_zorgtoeslag_standaardpremie_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the wet op de zorgtoeslag standaardpremie in eurocent is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#wet_op_de_zorgtoeslag_bevoegd_gezag | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the wet op de zorgtoeslag bevoegd gezag is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#wet_op_de_zorgtoeslag_wet_naam | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the wet op de zorgtoeslag wet naam is *a number* |  |
+
+## Source tests
+
+| Source test | Query | Result | Detail |
+|---|---|---|---|
+| Meerderjarige_heeft_recht_op_zorgtoeslag__2024_ | q_heeft_recht_op_zorgtoeslag | fail | expected [the rule heeft recht op zorgtoeslag holds], got [] |
+| Meerderjarige_heeft_recht_op_zorgtoeslag__2024_ | q_hoogte_zorgtoeslag_in_eurocent | fail | expected [the hoogte zorgtoeslag in eurocent is 197205.31187], got [] |
+| Partner_met_gezamenlijk_inkomen_en_vermogen_boven_de_grens__2024_ | q_heeft_recht_op_zorgtoeslag | pass |  |
+| Partner_met_gezamenlijk_inkomen_en_vermogen_boven_de_grens__2024_ | q_in_aanmerking_genomen_toetsingsinkomen_in_eurocent | fail | expected [the in aanmerking genomen toetsingsinkomen in eurocent is 4000000], got [] |
+| Minderjarige_met_actieve_polis_heeft_recht_op_zorgtoeslag__2024_ | q_heeft_recht_op_zorgtoeslag | fail | expected [the rule heeft recht op zorgtoeslag holds], got [] |
+| Minderjarige_met_actieve_polis_heeft_recht_op_zorgtoeslag__2024_ | q_hoogte_zorgtoeslag_in_eurocent | fail | expected [the hoogte zorgtoeslag in eurocent is 198700], got [] |
+
+
+## Coverage of the law's feature files
+
+The law's feature files state 40 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 1 (1 pass, 5 fail) and keeps 0 as pending comments.
+
+| what became of an expectation | count |
+|---|---|
+| taken: checked or pending | 6 |
+| another version of the law (its calculation date) | 31 |
+| not taken: @wip (RegelRecht's own runner leaves it out) | 1 |
+| not taken: a When on another law | 2 |

@@ -1,4 +1,135 @@
 - input:
+    rr:participatiewet#input.gedragscategorie: 0
+    rr:participatiewet#input.gemeente_code: GM0384
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 35
+  name: Alleenstaande burger krijgt volledige bijstand
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: true
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 109171
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 0
+    rr:participatiewet#input.gemeente_code: GM0384
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: false
+    rr:participatiewet#input.leeftijd: 42
+  name: Gehuwde burger krijgt volledige bijstand
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: true
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 155958
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 1
+    rr:participatiewet#input.gemeente_code: GM0384
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 28
+  name: Burger met gedragscategorie 1 krijgt 5% verlaging (Diemen)
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: true
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 103712.45
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 2
+    rr:participatiewet#input.gemeente_code: GM0384
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 45
+  name: Burger met gedragscategorie 2 krijgt 30% verlaging (Diemen)
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: true
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 76419.7
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 3
+    rr:participatiewet#input.gemeente_code: GM0384
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 30
+  name: Burger met gedragscategorie 3 krijgt 100% verlaging (Diemen)
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: true
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 0
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 0
+    rr:participatiewet#input.gemeente_code: GM0384
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 19
+  name: Burger jonger dan 21 krijgt geen bijstand
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: false
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 0
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 0
+    rr:participatiewet#input.gemeente_code: GM0384
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 21
+  name: Bijstand op exact leeftijd 21 — grens wordt geaccepteerd
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: true
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 109171
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 0
+    rr:participatiewet#input.gemeente_code: GM0384
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 20
+  name: Bijstand op leeftijd 20 — grens wordt afgewezen
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: false
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 0
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 1
+    rr:participatiewet#input.gemeente_code: GM9999
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 35
+  name: Burger uit gemeente zonder verordening krijgt volledige bijstand
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: true
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 109171
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 0
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 35
+  name: Bijstand zonder gemeente_code valt terug op volledige bijstand
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: true
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 109171
+  period:
+    start: 2024-06-01
+- input:
+    rr:participatiewet#input.gedragscategorie: 3
+    rr:participatiewet#input.gemeente_code: GM9999
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.is_alleenstaande: true
+    rr:participatiewet#input.leeftijd: 35
+  name: Bijstand zonder verordening — verlaging valt weg
+  output:
+    rr:participatiewet#heeft_recht_op_bijstand: true
+    rr:participatiewet#uitkering_bedrag_in_eurocent: 109171
+  period:
+    start: 2024-06-01
+- input:
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
     - rr:participatiewet#input.is_in_medebewoners: true

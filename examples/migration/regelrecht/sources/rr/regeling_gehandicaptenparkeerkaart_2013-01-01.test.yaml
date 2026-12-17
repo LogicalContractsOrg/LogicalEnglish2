@@ -1,0 +1,44 @@
+- input:
+    rr:regeling_gehandicaptenparkeerkaart#input.continu_afhankelijk_van_hulp_bestuurder: false
+    rr:regeling_gehandicaptenparkeerkaart#input.ernstige_beperkingen_andere_dan_loopbeperkingen: false
+    rr:regeling_gehandicaptenparkeerkaart#input.langdurige_loopbeperking: true
+    rr:regeling_gehandicaptenparkeerkaart#input.permanent_rolstoelgebonden: false
+  name: Een langdurige loopbeperking geeft een kaart als bestuurder, niet als passagier
+  output:
+    rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_bestuurder: true
+    rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_passagier: false
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_gehandicaptenparkeerkaart#input.continu_afhankelijk_van_hulp_bestuurder: true
+    rr:regeling_gehandicaptenparkeerkaart#input.ernstige_beperkingen_andere_dan_loopbeperkingen: false
+    rr:regeling_gehandicaptenparkeerkaart#input.langdurige_loopbeperking: true
+    rr:regeling_gehandicaptenparkeerkaart#input.permanent_rolstoelgebonden: false
+  name: Met continue hulp van de bestuurder komt de passagier ook in aanmerking
+  output:
+    rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_bestuurder: true
+    rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_passagier: true
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_gehandicaptenparkeerkaart#input.continu_afhankelijk_van_hulp_bestuurder: false
+    rr:regeling_gehandicaptenparkeerkaart#input.ernstige_beperkingen_andere_dan_loopbeperkingen: true
+    rr:regeling_gehandicaptenparkeerkaart#input.langdurige_loopbeperking: false
+    rr:regeling_gehandicaptenparkeerkaart#input.permanent_rolstoelgebonden: false
+  name: Ernstige beperkingen, andere dan loopbeperkingen, geven beide
+  output:
+    rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_bestuurder: true
+    rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_passagier: true
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_gehandicaptenparkeerkaart#input.continu_afhankelijk_van_hulp_bestuurder: true
+    rr:regeling_gehandicaptenparkeerkaart#input.ernstige_beperkingen_andere_dan_loopbeperkingen: false
+    rr:regeling_gehandicaptenparkeerkaart#input.langdurige_loopbeperking: false
+    rr:regeling_gehandicaptenparkeerkaart#input.permanent_rolstoelgebonden: false
+  name: Zonder een van de beperkingen komt niemand in aanmerking
+  output:
+    rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_bestuurder: false
+    rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_passagier: false
+  period:
+    start: 2026-10-20

@@ -1,0 +1,190 @@
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM0363
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.postcode: 1012
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Boom in Amsterdam centrum - gemeente wijkt af van rijkswet
+  output:
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_cm: 100
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_m: 1
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM0363
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.postcode: 1081
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Boom buiten Amsterdam centrum - APV zwijgt, de default van de open term geldt
+  output:
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_cm: 200
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_m: 2
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM0363
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: heg_of_heester
+  name: Heg in Amsterdam - gemeente volgt rijkswet
+  output:
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_cm: 50
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_m: 0.5
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Boom in gemeente zonder verordening - de default van de open term geldt
+  output:
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_cm: 200
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_m: 2
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: heg_of_heester
+  name: Heg in gemeente zonder verordening - rijkswet defaults
+  output:
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_cm: 50
+    rr:burgerlijk_wetboek_boek_5#minimale_afstand_m: 0.5
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: no
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: yes
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Beplanting binnen de afstand is geoorloofd met toestemming van de nabuur
+  output:
+    rr:burgerlijk_wetboek_boek_5#beplanting_geoorloofd: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: yes
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: no
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Beplanting binnen de afstand is geoorloofd naast een openbare weg
+  output:
+    rr:burgerlijk_wetboek_boek_5#beplanting_geoorloofd: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: no
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: no
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Beplanting binnen de afstand is ongeoorloofd zonder toestemming of openbaar
+    erf
+  output:
+    rr:burgerlijk_wetboek_boek_5#beplanting_geoorloofd: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Geoorloofdheid is onbekend zonder gegevens over toestemming of erf
+  output:
+    rr:burgerlijk_wetboek_boek_5#beplanting_geoorloofd: $no_answer
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: no
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: heg_of_heester
+  name: De nabuur kan zich niet verzetten tegen beplanting niet hoger dan de scheidsmuur
+  output:
+    rr:burgerlijk_wetboek_boek_5#nabuur_kan_zich_verzetten: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: yes
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: heg_of_heester
+  name: De nabuur kan zich wel verzetten tegen beplanting hoger dan de scheidsmuur
+  output:
+    rr:burgerlijk_wetboek_boek_5#nabuur_kan_zich_verzetten: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: heg_of_heester
+  name: Het verzetsrecht is onbekend zonder gegeven over de hoogte
+  output:
+    rr:burgerlijk_wetboek_boek_5#nabuur_kan_zich_verzetten: $no_answer
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.datum_aanmaning_opheffing: 2024-01-01
+    rr:burgerlijk_wetboek_boek_5#input.datum_ontstaan_schade: 2024-03-01
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Schade ontstaan na de aanmaning is vergoedbaar
+  output:
+    rr:burgerlijk_wetboek_boek_5#vergoedbare_schade: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.datum_aanmaning_opheffing: 2024-03-01
+    rr:burgerlijk_wetboek_boek_5#input.datum_ontstaan_schade: 2024-01-01
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Schade ontstaan voor de aanmaning is niet vergoedbaar
+  output:
+    rr:burgerlijk_wetboek_boek_5#vergoedbare_schade: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.datum_ontstaan_schade: 2024-03-01
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Vergoedbare schade is onbekend zonder gegeven over de aanmaning
+  output:
+    rr:burgerlijk_wetboek_boek_5#vergoedbare_schade: $no_answer
+  period:
+    start: 2024-06-01
+- input:
+    rr:burgerlijk_wetboek_boek_5#input.beplanting_hoger_dan_scheidsmuur: absent
+    rr:burgerlijk_wetboek_boek_5#input.datum_aanmaning_opheffing: 2024-01-01
+    rr:burgerlijk_wetboek_boek_5#input.gemeente_code: GM9999
+    rr:burgerlijk_wetboek_boek_5#input.naburig_erf_is_openbare_weg_of_water: absent
+    rr:burgerlijk_wetboek_boek_5#input.toestemming_nabuur_gegeven: absent
+    rr:burgerlijk_wetboek_boek_5#input.type_beplanting: boom
+  name: Vergoedbare schade is onbekend zonder schadedatum bij een bestaande aanmaning
+  output:
+    rr:burgerlijk_wetboek_boek_5#vergoedbare_schade: $no_answer
+  period:
+    start: 2024-06-01

@@ -1,0 +1,76 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Wet inkomstenbelasting 2001
+rules:
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent
+  source: wet_inkomstenbelasting_2001, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel3.1
+  versions:
+  - effective_from: 2024-01-01
+    effective_to: 2024-12-31
+    formula: (loon_uit_dienstbetrekking + uitkeringen_en_pensioenen + winst_uit_onderneming
+      + resultaat_overige_werkzaamheden + eigen_woning)
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent
+  source: wet_inkomstenbelasting_2001, article 4.12
+  source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel4.12
+  versions:
+  - effective_from: 2024-01-01
+    effective_to: 2024-12-31
+    formula: (reguliere_voordelen + vervreemdingsvoordelen)
+- dtype: Decimal
+  kind: derived
+  name: rendementsgrondslag_in_eurocent
+  source: wet_inkomstenbelasting_2001, article 5.2
+  source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel5.2
+  versions:
+  - effective_from: 2024-01-01
+    effective_to: 2024-12-31
+    formula: ((spaargeld + beleggingen + onroerend_goed) - schulden)
+- dtype: Decimal
+  kind: derived
+  name: verzamelinkomen_in_eurocent
+  source: wet_inkomstenbelasting_2001, article 2.18
+  source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel2.18
+  versions:
+  - effective_from: 2024-01-01
+    effective_to: 2024-12-31
+    formula: (wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent + wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent)

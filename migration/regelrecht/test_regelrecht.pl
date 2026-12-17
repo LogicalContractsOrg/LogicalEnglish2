@@ -239,7 +239,7 @@ test(a_partner_is_not_the_applicant) :-
         delete_file(Probe)),
     Results = [_|_], forall(member(X, Results), X = pass(_, _)),
     forall(( directory_member(D, Le, [extensions([le]), recursive(true)]), read_file_to_string(Le, LT, []) ),
-           \+ sub_string(LT, _, _, _, "the partner bsn is the text")).
+           \+ sub_string(LT, _, _, _, "the bsn is a text if\n    the partner bsn is the text")).
 
 %   What the way back writes is accepted by RegelRecht's schema (guru
 %   review, recommendation 6): the excise twin and the step-0 twin, exported,

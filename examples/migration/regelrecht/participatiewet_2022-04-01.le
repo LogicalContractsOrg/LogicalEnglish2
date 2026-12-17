@@ -13,11 +13,22 @@
 
 the target language is: prolog.
 
+the knowledge base rr_participatiewet includes these resources:
+    "afstemmingsverordening_participatiewet_diemen_2015-01-01".
+
 the templates are:
     the calculation date is *a date*; scenario element.
+    the gemeente code is *a text*; scenario element.
+    the rule heeft als alleenstaande ouder geen deeltijdarbeid getracht holds; scenario element.
+    the rule heeft niet meegewerkt onderzoek jongeren holds; scenario element.
+    the rule heeft niet meegewerkt plan van aanpak holds; scenario element.
+    the rule heeft niet naar vermogen arbeid getracht te verkrijgen holds; scenario element.
+    the rule heeft niet tijdig geregistreerd uwv holds; scenario element.
     the heeft pensioengerechtigde leeftijd bereikt is *a text*; scenario element.
+    the rule heeft tegenprestatie niet verricht holds; scenario element.
     the case is alleenstaande; scenario element.
     the case is gehuwd; scenario element.
+    *a medebewoners_item* is in medebewoners; scenario element.
     the leeftijd is *a number*; scenario element.
     the leeftijd echtgenoot is *a number*; scenario element.
     the percentage lid 5 is *a number*.
@@ -34,7 +45,6 @@ the templates are:
     the rule heeft recht op bijstand holds.
     the verlaging bedrag is *a number*.
     the uitkering bedrag in eurocent is *a number*.
-    *a medebewoners_item* is in medebewoners; scenario element.
     the rule not voldoet aan voorwaarden artikel 21 holds.
     the medebewoners item is *a value*; scenario element.
 
@@ -54,56 +64,86 @@ the text of "participatiewet, article 43" is at "https://wetten.overheid.nl/BWBR
 
 rule percentage_lid_5 with provenance "participatiewet, article 18":
 the percentage lid 5 is a number N if
-    N = 100.
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N = 100.
 
 rule norm_alleenstaande with provenance "participatiewet, article 21":
 the norm alleenstaande is a number N if
-    N = 109171.
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N = 109171.
 
 rule participatiewet_norm_gehuwden with provenance "participatiewet, article 21":
 the participatiewet norm gehuwden is a number N if
-    N = 155958.
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N = 155958.
 
 rule participatiewet_verlaging_percentage with provenance "participatiewet, article 8":
-the participatiewet verlaging percentage is a number if
-    the participatiewet verlaging percentage is the number.
+the participatiewet verlaging percentage is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the gemeente code is a text
+        and the text is equal to "GM0384"
+        and the afstemmingsverordening participatiewet diemen verlaging percentage is a second number
+        and the afstemmingsverordening participatiewet diemen verlaging percentage is N
+        otherwise N = 0.
 
 rule participatiewet_duur_maanden with provenance "participatiewet, article 8":
-the participatiewet duur maanden is a number if
-    the participatiewet duur maanden is the number.
+the participatiewet duur maanden is a number N if
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the gemeente code is a text
+        and the text is equal to "GM0384"
+        and the afstemmingsverordening participatiewet diemen duur maanden is a second number
+        and the afstemmingsverordening participatiewet diemen duur maanden is N
+        otherwise N = 0.
 
 rule verlaging_percentage_lid_5 with provenance "participatiewet, article 18":
 the verlaging percentage lid 5 is a number if
-    the percentage lid 5 is the number.
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the percentage lid 5 is the number.
 
 rule voldoet_aan_voorwaarden_artikel_21 with provenance "participatiewet, article 21":
 the rule voldoet aan voorwaarden artikel 21 holds if
-    the leeftijd is a number N
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the leeftijd is a number N
     and N >= 21
     and the heeft pensioengerechtigde leeftijd bereikt is a text
     and the text is equal to "no".
 
 rule normbedrag_artikel_21_in_eurocent with provenance "participatiewet, article 21":
 the normbedrag artikel 21 in eurocent is a number if
-    the case is alleenstaande
-    and the norm alleenstaande is the number
-    otherwise the participatiewet norm gehuwden is the number.
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the case is alleenstaande
+        and the norm alleenstaande is the number
+        otherwise the participatiewet norm gehuwden is the number.
 
 rule aantal_kostendelende_medebewoners with provenance "participatiewet, article 22a":
 the aantal kostendelende medebewoners is a number N if
-    N is the count of each M such that
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and N is the count of each M such that
         a medebewoners_item M is in medebewoners.
 
 rule is_kostendelersnorm_van_toepassing with provenance "participatiewet, article 22a":
 the case is kostendelersnorm van toepassing if
-    the leeftijd is a number N
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the leeftijd is a number N
     and N >= 21
     and the aantal kostendelende medebewoners is a number M
     and M > 0.
 
 rule rekengetal_a with provenance "participatiewet, article 22a":
 the rekengetal_a is a number N if
-    the aantal kostendelende medebewoners is a number M
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the aantal kostendelende medebewoners is a number M
     and the case is gehuwd
         and the leeftijd echtgenoot is a number K
         and K >= 21
@@ -113,46 +153,151 @@ the rekengetal_a is a number N if
 
 rule heeft_recht_op_bijstand with provenance "participatiewet, article 43":
 the rule heeft recht op bijstand holds if
-    the rule voldoet aan voorwaarden artikel 21 holds.
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the rule voldoet aan voorwaarden artikel 21 holds.
 
 rule verlaging_bedrag with provenance "participatiewet, article 43":
 the verlaging bedrag is a number N if
-    the normbedrag artikel 21 in eurocent is a number M
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the normbedrag artikel 21 in eurocent is a number M
     and the participatiewet verlaging percentage is a number K
     and N = M * K / 100.
 
 rule uitkering_bedrag_in_eurocent with provenance "participatiewet, article 43":
 the uitkering bedrag in eurocent is a number N if
-    the rule not voldoet aan voorwaarden artikel 21 holds
-    and N = 0
-    otherwise the normbedrag artikel 21 in eurocent is a number M
-    and the verlaging bedrag is a number K
-    and N = M - K.
-
-rule participatiewet_verlaging_percentage with provenance "participatiewet, article 8":
-the participatiewet verlaging percentage is a number N if
-    N = 0.
-
-rule participatiewet_duur_maanden with provenance "participatiewet, article 8":
-the participatiewet duur maanden is a number N if
-    N = 0.
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the rule not voldoet aan voorwaarden artikel 21 holds
+        and N = 0
+        otherwise the normbedrag artikel 21 in eurocent is a number M
+            and the verlaging bedrag is a number K
+            and N = M - K.
 
 rule not_voldoet_aan_voorwaarden_artikel_21_1 with provenance "participatiewet, article 21":
 the rule not voldoet aan voorwaarden artikel 21 holds if
-    the leeftijd is a number N
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the leeftijd is a number N
     and N < 21.
 
 rule not_voldoet_aan_voorwaarden_artikel_21_2 with provenance "participatiewet, article 21":
 the rule not voldoet aan voorwaarden artikel 21 holds if
-    the heeft pensioengerechtigde leeftijd bereikt is a text
+    the calculation date is a date D
+    and 2022-04-01 <= D
+    and the heeft pensioengerechtigde leeftijd bereikt is a text
     and the text is not equal to "no".
 
-% Every rule of the twin applies from 2022-04-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2022-04-01.
+scenario Alleenstaande_burger_krijgt_volledige_bijstand is, as stated in "sources/rr/participatiewet.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 0.
+    the gemeente code is "GM0384".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 35.
+    q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 109171"].
 
-scenario Een_alleenstaande_van_21_of_ouder_met_drie_medebewoners is, as stated in "sources/rr/participatiewet.test.yaml" at case 1:
+scenario Gehuwde_burger_krijgt_volledige_bijstand is, as stated in "sources/rr/participatiewet.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 0.
+    the gemeente code is "GM0384".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the leeftijd is 42.
+    q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 155958"].
+
+scenario Burger_met_gedragscategorie_1_krijgt_5__verlaging__Diemen_ is, as stated in "sources/rr/participatiewet.test.yaml" at case 3:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 1.
+    the gemeente code is "GM0384".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 28.
+    q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 103712.45"].
+
+scenario Burger_met_gedragscategorie_2_krijgt_30__verlaging__Diemen_ is, as stated in "sources/rr/participatiewet.test.yaml" at case 4:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 2.
+    the gemeente code is "GM0384".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 45.
+    q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 76419.7"].
+
+scenario Burger_met_gedragscategorie_3_krijgt_100__verlaging__Diemen_ is, as stated in "sources/rr/participatiewet.test.yaml" at case 5:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 3.
+    the gemeente code is "GM0384".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 30.
+    q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 0"].
+
+scenario Burger_jonger_dan_21_krijgt_geen_bijstand is, as stated in "sources/rr/participatiewet.test.yaml" at case 6:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 0.
+    the gemeente code is "GM0384".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 19.
+    q_heeft_recht_op_bijstand expects answers [].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 0"].
+
+scenario Bijstand_op_exact_leeftijd_21___grens_wordt_geaccepteerd is, as stated in "sources/rr/participatiewet.test.yaml" at case 7:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 0.
+    the gemeente code is "GM0384".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 21.
+    q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 109171"].
+
+scenario Bijstand_op_leeftijd_20___grens_wordt_afgewezen is, as stated in "sources/rr/participatiewet.test.yaml" at case 8:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 0.
+    the gemeente code is "GM0384".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 20.
+    q_heeft_recht_op_bijstand expects answers [].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 0"].
+
+scenario Burger_uit_gemeente_zonder_verordening_krijgt_volledige_bijstand is, as stated in "sources/rr/participatiewet.test.yaml" at case 9:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 1.
+    the gemeente code is "GM9999".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 35.
+    q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 109171"].
+
+scenario Bijstand_zonder_gemeente_code_valt_terug_op_volledige_bijstand is, as stated in "sources/rr/participatiewet.test.yaml" at case 10:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 0.
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 35.
+    q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 109171"].
+
+scenario Bijstand_zonder_verordening___verlaging_valt_weg is, as stated in "sources/rr/participatiewet.test.yaml" at case 11:
+    the calculation date is 2024-06-01.
+    the gedragscategorie is 3.
+    the gemeente code is "GM9999".
+    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    the case is alleenstaande.
+    the leeftijd is 35.
+    q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
+    q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 109171"].
+
+scenario Een_alleenstaande_van_21_of_ouder_met_drie_medebewoners is, as stated in "sources/rr/participatiewet.test.yaml" at case 12:
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
@@ -166,7 +311,7 @@ scenario Een_alleenstaande_van_21_of_ouder_met_drie_medebewoners is, as stated i
     q_is_kostendelersnorm_van_toepassing expects answers ["the case is kostendelersnorm van toepassing"].
     q_rekengetal_a expects answers ["the rekengetal_a is 4"].
 
-scenario Een_belanghebbende_jonger_dan_21_valt_buiten_dit_artikel is, as stated in "sources/rr/participatiewet.test.yaml" at case 2:
+scenario Een_belanghebbende_jonger_dan_21_valt_buiten_dit_artikel is, as stated in "sources/rr/participatiewet.test.yaml" at case 13:
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
@@ -177,7 +322,7 @@ scenario Een_belanghebbende_jonger_dan_21_valt_buiten_dit_artikel is, as stated 
     q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 2"].
     q_is_kostendelersnorm_van_toepassing expects answers [].
 
-scenario Een_echtgenoot_van_21_of_ouder_telt_mee_in_A is, as stated in "sources/rr/participatiewet.test.yaml" at case 3:
+scenario Een_echtgenoot_van_21_of_ouder_telt_mee_in_A is, as stated in "sources/rr/participatiewet.test.yaml" at case 14:
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
@@ -187,7 +332,7 @@ scenario Een_echtgenoot_van_21_of_ouder_telt_mee_in_A is, as stated in "sources/
     the leeftijd echtgenoot is 33.
     q_rekengetal_a expects answers ["the rekengetal_a is 3"].
 
-scenario Een_echtgenoot_jonger_dan_21_telt_niet_mee_in_A is, as stated in "sources/rr/participatiewet.test.yaml" at case 4:
+scenario Een_echtgenoot_jonger_dan_21_telt_niet_mee_in_A is, as stated in "sources/rr/participatiewet.test.yaml" at case 15:
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
@@ -197,7 +342,7 @@ scenario Een_echtgenoot_jonger_dan_21_telt_niet_mee_in_A is, as stated in "sourc
     the leeftijd echtgenoot is 19.
     q_rekengetal_a expects answers ["the rekengetal_a is 2"].
 
-scenario Bij_een_echtgenoot_van_18__19_of_20_jaar_geldt_lid_3__niet_lid_1 is, as stated in "sources/rr/participatiewet.test.yaml" at case 5:
+scenario Bij_een_echtgenoot_van_18__19_of_20_jaar_geldt_lid_3__niet_lid_1 is, as stated in "sources/rr/participatiewet.test.yaml" at case 16:
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
@@ -207,14 +352,14 @@ scenario Bij_een_echtgenoot_van_18__19_of_20_jaar_geldt_lid_3__niet_lid_1 is, as
     the leeftijd echtgenoot is 19.
     q_rekengetal_a expects answers ["the rekengetal_a is 2"].
 
-scenario Zonder_medebewoners_is_de_kostendelersnorm_niet_van_toepassing is, as stated in "sources/rr/participatiewet.test.yaml" at case 6:
+scenario Zonder_medebewoners_is_de_kostendelersnorm_niet_van_toepassing is, as stated in "sources/rr/participatiewet.test.yaml" at case 17:
     the calculation date is 2025-01-01.
     the heeft pensioengerechtigde leeftijd bereikt is "absent".
     the leeftijd is 35.
     q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 0"].
     q_is_kostendelersnorm_van_toepassing expects answers [].
 
-scenario Medebewoners_onder_de_21_tellen_gewoon_mee is, as stated in "sources/rr/participatiewet.test.yaml" at case 7:
+scenario Medebewoners_onder_de_21_tellen_gewoon_mee is, as stated in "sources/rr/participatiewet.test.yaml" at case 18:
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
@@ -228,9 +373,15 @@ scenario Medebewoners_onder_de_21_tellen_gewoon_mee is, as stated in "sources/rr
 query q_aantal_kostendelende_medebewoners is:
     the aantal kostendelende medebewoners is which number.
 
+query q_heeft_recht_op_bijstand is:
+    the rule heeft recht op bijstand holds.
+
 query q_is_kostendelersnorm_van_toepassing is:
     the case is kostendelersnorm van toepassing.
 
 query q_rekengetal_a is:
     the rekengetal_a is which number.
+
+query q_uitkering_bedrag_in_eurocent is:
+    the uitkering bedrag in eurocent is which number.
 

@@ -1,0 +1,113 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: algemene_wet_inkomensafhankelijke_regelingen
+rules:
+- dtype: Judgment
+  kind: input
+  name: aanslag_of_navorderingsaanslag_vastgesteld
+- dtype: Decimal
+  kind: input
+  name: belastbaar_loon
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Decimal
+  kind: input
+  name: inkomensgegeven_in_eurocent
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: niet_in_nederland_belastbaar_inkomen
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: verzamelinkomen_in_eurocent
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Decimal
+  kind: derived
+  name: algemene_wet_inkomensafhankelijke_regelingen_berekeningsjaar
+  source: algemene_wet_inkomensafhankelijke_regelingen, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel2
+  versions:
+  - effective_from: 2025-01-01
+    formula: year_of(period_start)
+- dtype: Judgment
+  kind: derived
+  name: heeft_toeslagpartner
+  source: algemene_wet_inkomensafhankelijke_regelingen, article 3
+  source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel3
+  versions:
+  - effective_from: 2025-01-01
+    formula: (partnerschap_type == "HUWELIJK" or partnerschap_type == "GEREGISTREERD_PARTNERSCHAP"
+      or partnerschap_type == "IB_PARTNERKEUZE" or partnerschap_type == "SAMENLEVINGSCONTRACT"
+      or partnerschap_type == "GEMEENSCHAPPELIJK_KIND" or partnerschap_type == "ERKEND_KIND"
+      or partnerschap_type == "PARTNER_VOORAFGAAND_JAAR" or partnerschap_type == "PENSIOENREGISTRATIE"
+      or partnerschap_type == "GEZAMENLIJKE_EIGEN_WONING" or partnerschap_type ==
+      "GEZAMENLIJKE_HUISHOUDING")
+- dtype: Text
+  kind: derived
+  name: bsn_toeslagpartner
+  source: algemene_wet_inkomensafhankelijke_regelingen, article 3
+  source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel3
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if (heeft_toeslagpartner == true): partner_bsn)'
+- dtype: Decimal
+  kind: derived
+  name: algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent
+  source: algemene_wet_inkomensafhankelijke_regelingen, article 8
+  source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel8
+  versions:
+  - effective_from: 2025-01-01
+    formula: (inkomensgegeven_in_eurocent + niet_in_nederland_belastbaar_inkomen)
+- dtype: Text
+  kind: derived
+  name: algemene_wet_inkomensafhankelijke_regelingen_wet_naam
+  source: algemene_wet_inkomensafhankelijke_regelingen, article 51
+  source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel51
+  versions:
+  - effective_from: 2025-01-01
+    formula: '"Algemene wet inkomensafhankelijke regelingen"'
+- dtype: Decimal
+  kind: derived
+  name: kalenderjaar
+  source: algemene_wet_inkomensafhankelijke_regelingen, what it passes to a law it
+    reads
+  versions:
+  - effective_from: 2025-01-01
+    formula: algemene_wet_inkomensafhankelijke_regelingen_berekeningsjaar

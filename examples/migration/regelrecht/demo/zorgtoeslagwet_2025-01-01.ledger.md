@@ -2,7 +2,7 @@
 
 Source: RegelRecht (NederlandseDigitaleDienst/regelrecht) — sources/rr/zorgtoeslagwet.yaml
 Translator: LE2 migration/regelrecht
-Date: 2026-12-12
+Date: 2026-12-17
 Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)
 
 ## Summary
@@ -84,19 +84,19 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#wet_inkomstenbelasting_vermogen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting vermogen in eurocent is *a number* |  |
 | rr:zorgtoeslagwet#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the winst uit onderneming is *a number* |  |
 | rr:zorgtoeslagwet#zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent | input | encoded | input -> a fact the scenario states | the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is *a number* |  |
-| rr:zorgtoeslagwet#afbouwpercentage_boven_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions | the afbouwpercentage boven drempel is *a number* |  |
-| rr:zorgtoeslagwet#afbouwpercentage_minimum | derived | encoded | derived value -> a rule, the formula's names as conditions | the afbouwpercentage minimum is *a number* |  |
-| rr:zorgtoeslagwet#zorgtoeslagwet_drempelinkomen_alleenstaande | derived | encoded | derived value -> a rule, the formula's names as conditions | the zorgtoeslagwet drempelinkomen alleenstaande is *a number* |  |
-| rr:zorgtoeslagwet#drempelinkomen_toeslagpartner | derived | encoded | derived value -> a rule, the formula's names as conditions | the drempelinkomen toeslagpartner is *a number* |  |
-| rr:zorgtoeslagwet#zorgtoeslagwet_minimum_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions | the zorgtoeslagwet minimum leeftijd is *a number* |  |
-| rr:zorgtoeslagwet#percentage_drempelinkomen_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions | the percentage drempelinkomen alleenstaand is *a number* |  |
-| rr:zorgtoeslagwet#percentage_drempelinkomen_met_partner | derived | encoded | derived value -> a rule, the formula's names as conditions | the percentage drempelinkomen met partner is *a number* |  |
-| rr:zorgtoeslagwet#zorgtoeslagwet_vermogensgrens_alleenstaande | derived | encoded | derived value -> a rule, the formula's names as conditions | the zorgtoeslagwet vermogensgrens alleenstaande is *a number* |  |
-| rr:zorgtoeslagwet#vermogensgrens_toeslagpartner | derived | encoded | derived value -> a rule, the formula's names as conditions | the vermogensgrens toeslagpartner is *a number* |  |
+| rr:zorgtoeslagwet#afbouwpercentage_boven_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the afbouwpercentage boven drempel is *a number* |  |
+| rr:zorgtoeslagwet#afbouwpercentage_minimum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the afbouwpercentage minimum is *a number* |  |
+| rr:zorgtoeslagwet#zorgtoeslagwet_drempelinkomen_alleenstaande | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the zorgtoeslagwet drempelinkomen alleenstaande is *a number* |  |
+| rr:zorgtoeslagwet#drempelinkomen_toeslagpartner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the drempelinkomen toeslagpartner is *a number* |  |
+| rr:zorgtoeslagwet#zorgtoeslagwet_minimum_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the zorgtoeslagwet minimum leeftijd is *a number* |  |
+| rr:zorgtoeslagwet#percentage_drempelinkomen_alleenstaand | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the percentage drempelinkomen alleenstaand is *a number* |  |
+| rr:zorgtoeslagwet#percentage_drempelinkomen_met_partner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the percentage drempelinkomen met partner is *a number* |  |
+| rr:zorgtoeslagwet#zorgtoeslagwet_vermogensgrens_alleenstaande | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the zorgtoeslagwet vermogensgrens alleenstaande is *a number* |  |
+| rr:zorgtoeslagwet#vermogensgrens_toeslagpartner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the vermogensgrens toeslagpartner is *a number* |  |
 | rr:zorgtoeslagwet#zorgtoeslagwet_voldoet_aan_voorwaarden | derived | residue | residue block r1 with the rule's YAML | the rule zorgtoeslagwet voldoet aan voorwaarden holds |  |
-| rr:zorgtoeslagwet#is_verzekerde_zorgtoeslag | derived | encoded | derived judgment -> a rule concluding a sentence | the case is verzekerde zorgtoeslag |  |
+| rr:zorgtoeslagwet#is_verzekerde_zorgtoeslag | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | the case is verzekerde zorgtoeslag |  |
 | rr:zorgtoeslagwet#hoogte_toeslag_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | the hoogte toeslag in eurocent is *a number* | it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write |
-| rr:zorgtoeslagwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
+| rr:zorgtoeslagwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the referentiedatum is *a date* |  |
 
 ## Residue
 

@@ -1,0 +1,271 @@
+% burgerlijk_wetboek_boek_5 — a twin of the RegelRecht law burgerlijk_wetboek_boek_5 (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/burgerlijk_wetboek_boek_5/2024-01-01.yaml (sha256 f22d0e4484bec6fd09cbead1790fea8e3e3ec3c288698233d3697d98418f78a4).
+% RegelRecht law: {"$id":"burgerlijk_wetboek_boek_5","bwb_id":"BWBR0005288","publication_date":"2024-01-01","regulatory_layer":"WET","source":"sources/burgerlijk_wetboek_boek_5/2024-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0005288","valid_from":"2024-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_burgerlijk_wetboek_boek_5 includes these resources:
+    "apv_erfgrens_amsterdam_2024-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the beplanting hoger dan scheidsmuur is *a text*; scenario element.
+    the datum aanmaning opheffing is *a date*; scenario element.
+    the datum ontstaan schade is *a date*; scenario element.
+    the gemeente code is *a text*; scenario element.
+    the naburig erf is openbare weg of water is *a text*; scenario element.
+    the postcode is *a number*; scenario element.
+    the toestemming nabuur gegeven is *a text*; scenario element.
+    the type beplanting is *a text*; scenario element.
+    the minimale afstand cm is *a number*.
+    the minimale afstand m is *a number*.
+    the rule beplanting geoorloofd holds.
+    the rule nabuur kan zich verzetten holds.
+    the rule vergoedbare schade holds.
+    the burgerlijk wetboek boek 5 gemeentelijke afstand cm is *a number*.
+
+the knowledge base rr_burgerlijk_wetboek_boek_5 includes:
+
+
+% burgerlijk_wetboek_boek_5 — rr:burgerlijk_wetboek_boek_5
+the text of "burgerlijk_wetboek_boek_5, article 42" is at "https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42".
+
+rule minimale_afstand_cm with provenance "burgerlijk_wetboek_boek_5, article 42":
+the minimale afstand cm is a number if
+    the burgerlijk wetboek boek 5 gemeentelijke afstand cm is the number.
+
+rule minimale_afstand_m with provenance "burgerlijk_wetboek_boek_5, article 42":
+the minimale afstand m is a number N if
+    the minimale afstand cm is a number K
+    and N = K / 100.
+
+rule beplanting_geoorloofd_1 with provenance "burgerlijk_wetboek_boek_5, article 42":
+the rule beplanting geoorloofd holds if
+    the toestemming nabuur gegeven is a text
+    and the text is equal to "yes".
+
+rule beplanting_geoorloofd_2 with provenance "burgerlijk_wetboek_boek_5, article 42":
+the rule beplanting geoorloofd holds if
+    it is not the case that
+        the toestemming nabuur gegeven is a text
+        and the text is equal to "yes"
+    and the naburig erf is openbare weg of water is a second text
+    and the second text is equal to "yes".
+
+rule nabuur_kan_zich_verzetten_1 with provenance "burgerlijk_wetboek_boek_5, article 42":
+the rule nabuur kan zich verzetten holds if
+    the beplanting hoger dan scheidsmuur is a text
+    and the text is equal to "absent".
+
+rule nabuur_kan_zich_verzetten_2 with provenance "burgerlijk_wetboek_boek_5, article 42":
+the rule nabuur kan zich verzetten holds if
+    it is not the case that
+        the beplanting hoger dan scheidsmuur is a text
+        and the text is equal to "no".
+
+rule vergoedbare_schade with provenance "burgerlijk_wetboek_boek_5, article 42":
+the rule vergoedbare schade holds if
+    the datum aanmaning opheffing is a date
+    and the datum aanmaning opheffing is a second date
+    and the datum ontstaan schade is a third date
+    and the third date is a number N days after the second date
+    and N > 0.
+
+rule burgerlijk_wetboek_boek_5_gemeentelijke_afstand_cm with provenance "burgerlijk_wetboek_boek_5, article 42":
+the burgerlijk wetboek boek 5 gemeentelijke afstand cm is a number N if
+    the gemeente code is a text
+    and the text is equal to "GM0363"
+    and the gemeentelijke afstand cm is a second number
+    and the gemeentelijke afstand cm is N
+    otherwise the type beplanting is a second text
+    and the second text is equal to "boom"
+    and N = 200
+    otherwise N = 50.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
+
+scenario Boom_in_Amsterdam_centrum___gemeente_wijkt_af_van_rijkswet is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM0363".
+    the naburig erf is openbare weg of water is "absent".
+    the postcode is 1012.
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "boom".
+    q_minimale_afstand_cm expects answers ["the minimale afstand cm is 100"].
+    q_minimale_afstand_m expects answers ["the minimale afstand m is 1"].
+
+scenario Boom_buiten_Amsterdam_centrum___APV_zwijgt__de_default_van_de_open_term_geldt is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM0363".
+    the naburig erf is openbare weg of water is "absent".
+    the postcode is 1081.
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "boom".
+    q_minimale_afstand_cm expects answers ["the minimale afstand cm is 200"].
+    q_minimale_afstand_m expects answers ["the minimale afstand m is 2"].
+
+scenario Heg_in_Amsterdam___gemeente_volgt_rijkswet is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 3:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM0363".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "heg_of_heester".
+    q_minimale_afstand_cm expects answers ["the minimale afstand cm is 50"].
+    q_minimale_afstand_m expects answers ["the minimale afstand m is 0.5"].
+
+scenario Boom_in_gemeente_zonder_verordening___de_default_van_de_open_term_geldt is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 4:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "boom".
+    q_minimale_afstand_cm expects answers ["the minimale afstand cm is 200"].
+    q_minimale_afstand_m expects answers ["the minimale afstand m is 2"].
+
+scenario Heg_in_gemeente_zonder_verordening___rijkswet_defaults is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 5:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "heg_of_heester".
+    q_minimale_afstand_cm expects answers ["the minimale afstand cm is 50"].
+    q_minimale_afstand_m expects answers ["the minimale afstand m is 0.5"].
+
+scenario Beplanting_binnen_de_afstand_is_geoorloofd_met_toestemming_van_de_nabuur is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 6:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "no".
+    the toestemming nabuur gegeven is "yes".
+    the type beplanting is "boom".
+    q_beplanting_geoorloofd expects answers ["the rule beplanting geoorloofd holds"].
+
+scenario Beplanting_binnen_de_afstand_is_geoorloofd_naast_een_openbare_weg is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 7:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "yes".
+    the toestemming nabuur gegeven is "no".
+    the type beplanting is "boom".
+    q_beplanting_geoorloofd expects answers ["the rule beplanting geoorloofd holds"].
+
+scenario Beplanting_binnen_de_afstand_is_ongeoorloofd_zonder_toestemming_of_openbaar_erf is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 8:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "no".
+    the toestemming nabuur gegeven is "no".
+    the type beplanting is "boom".
+    q_beplanting_geoorloofd expects answers [].
+
+scenario Geoorloofdheid_is_onbekend_zonder_gegevens_over_toestemming_of_erf is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 9:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "boom".
+    q_beplanting_geoorloofd expects answers [].
+
+scenario De_nabuur_kan_zich_niet_verzetten_tegen_beplanting_niet_hoger_dan_de_scheidsmuur is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 10:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "no".
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "heg_of_heester".
+    q_nabuur_kan_zich_verzetten expects answers [].
+
+scenario De_nabuur_kan_zich_wel_verzetten_tegen_beplanting_hoger_dan_de_scheidsmuur is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 11:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "yes".
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "heg_of_heester".
+    q_nabuur_kan_zich_verzetten expects answers ["the rule nabuur kan zich verzetten holds"].
+
+scenario Het_verzetsrecht_is_onbekend_zonder_gegeven_over_de_hoogte is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 12:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "heg_of_heester".
+    % pending — RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed:
+    % q_nabuur_kan_zich_verzetten expects answers [].
+
+scenario Schade_ontstaan_na_de_aanmaning_is_vergoedbaar is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 13:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the datum aanmaning opheffing is 2024-01-01.
+    the datum ontstaan schade is 2024-03-01.
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "boom".
+    q_vergoedbare_schade expects answers ["the rule vergoedbare schade holds"].
+
+scenario Schade_ontstaan_voor_de_aanmaning_is_niet_vergoedbaar is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 14:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the datum aanmaning opheffing is 2024-03-01.
+    the datum ontstaan schade is 2024-01-01.
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "boom".
+    q_vergoedbare_schade expects answers [].
+
+scenario Vergoedbare_schade_is_onbekend_zonder_gegeven_over_de_aanmaning is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 15:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the datum ontstaan schade is 2024-03-01.
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "boom".
+    q_vergoedbare_schade expects answers [].
+
+scenario Vergoedbare_schade_is_onbekend_zonder_schadedatum_bij_een_bestaande_aanmaning is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 16:
+    the calculation date is 2024-06-01.
+    the beplanting hoger dan scheidsmuur is "absent".
+    the datum aanmaning opheffing is 2024-01-01.
+    the gemeente code is "GM9999".
+    the naburig erf is openbare weg of water is "absent".
+    the toestemming nabuur gegeven is "absent".
+    the type beplanting is "boom".
+    q_vergoedbare_schade expects answers [].
+
+query q_beplanting_geoorloofd is:
+    the rule beplanting geoorloofd holds.
+
+query q_minimale_afstand_cm is:
+    the minimale afstand cm is which number.
+
+query q_minimale_afstand_m is:
+    the minimale afstand m is which number.
+
+query q_nabuur_kan_zich_verzetten is:
+    the rule nabuur kan zich verzetten holds.
+
+query q_vergoedbare_schade is:
+    the rule vergoedbare schade holds.
+

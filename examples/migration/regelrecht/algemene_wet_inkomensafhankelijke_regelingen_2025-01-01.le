@@ -1,0 +1,94 @@
+% algemene_wet_inkomensafhankelijke_regelingen — a twin of the RegelRecht law algemene_wet_inkomensafhankelijke_regelingen (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/algemene_wet_inkomensafhankelijke_regelingen/2025-01-01.yaml (sha256 5d5998088d2b56e3c15383ee01c69d40281ece11c1f703f1f405f8211c5918ef).
+% RegelRecht law: {"$id":"algemene_wet_inkomensafhankelijke_regelingen","bwb_id":"BWBR0018472","name":"#wet_naam","publication_date":"2022-12-27","regulatory_layer":"WET","source":"sources/algemene_wet_inkomensafhankelijke_regelingen/2025-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0018472/2025-01-01","valid_from":"2025-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_algemene_wet_inkomensafhankelijke_regelingen includes these resources:
+    temporal,
+    "algemene_wet_inzake_rijksbelastingen_2024-01-01",
+    "algemene_wet_inzake_rijksbelastingen_2025-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule aanslag of navorderingsaanslag vastgesteld holds; scenario element.
+    the belastbaar loon is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the niet in nederland belastbaar inkomen is *a number*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the verzamelinkomen in eurocent is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the algemene wet inkomensafhankelijke regelingen berekeningsjaar is *a number*.
+    the rule heeft toeslagpartner holds.
+    the bsn toeslagpartner is *a text*.
+    the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent is *a number*.
+    the algemene wet inkomensafhankelijke regelingen wet naam is *a text*.
+    the kalenderjaar is *a number*.
+
+the knowledge base rr_algemene_wet_inkomensafhankelijke_regelingen includes:
+
+
+% algemene_wet_inkomensafhankelijke_regelingen — rr:algemene_wet_inkomensafhankelijke_regelingen
+the text of "algemene_wet_inkomensafhankelijke_regelingen, article 2" is at "https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel2".
+
+the text of "algemene_wet_inkomensafhankelijke_regelingen, article 3" is at "https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel3".
+
+the text of "algemene_wet_inkomensafhankelijke_regelingen, article 8" is at "https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel8".
+
+the text of "algemene_wet_inkomensafhankelijke_regelingen, article 51" is at "https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel51".
+
+the text of "algemene_wet_inkomensafhankelijke_regelingen, what it passes to a law it reads" is at "sources/rr/algemene_wet_inkomensafhankelijke_regelingen.yaml".
+
+rule algemene_wet_inkomensafhankelijke_regelingen_berekeningsjaar with provenance "algemene_wet_inkomensafhankelijke_regelingen, article 2":
+the algemene wet inkomensafhankelijke regelingen berekeningsjaar is a number if
+    the calculation date is a date
+    and the year of the date is the number.
+
+rule heeft_toeslagpartner with provenance "algemene_wet_inkomensafhankelijke_regelingen, article 3":
+the rule heeft toeslagpartner holds if
+    the partnerschap type is a text
+    and the text is in ["HUWELIJK", "GEREGISTREERD_PARTNERSCHAP", "IB_PARTNERKEUZE", "SAMENLEVINGSCONTRACT", "GEMEENSCHAPPELIJK_KIND", "ERKEND_KIND", "PARTNER_VOORAFGAAND_JAAR", "PENSIOENREGISTRATIE", "GEZAMENLIJKE_EIGEN_WONING", "GEZAMENLIJKE_HUISHOUDING"].
+
+rule bsn_toeslagpartner with provenance "algemene_wet_inkomensafhankelijke_regelingen, article 3":
+the bsn toeslagpartner is a text if
+    the rule heeft toeslagpartner holds
+    and the partner bsn is the text.
+
+rule algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent with provenance "algemene_wet_inkomensafhankelijke_regelingen, article 8":
+the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent is a number N if
+    the inkomensgegeven in eurocent is a number M
+    and the niet in nederland belastbaar inkomen is a number K
+    and N = M + K.
+
+rule algemene_wet_inkomensafhankelijke_regelingen_wet_naam with provenance "algemene_wet_inkomensafhankelijke_regelingen, article 51":
+the algemene wet inkomensafhankelijke regelingen wet naam is a text if
+    the text is equal to "Algemene wet inkomensafhankelijke regelingen".
+
+rule kalenderjaar with provenance "algemene_wet_inkomensafhankelijke_regelingen, what it passes to a law it reads":
+the kalenderjaar is a number if
+    the algemene wet inkomensafhankelijke regelingen berekeningsjaar is the number.
+
+% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2025-01-01.
+

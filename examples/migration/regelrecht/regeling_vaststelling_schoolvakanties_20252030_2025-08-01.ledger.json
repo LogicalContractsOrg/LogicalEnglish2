@@ -1,0 +1,157 @@
+{
+  "counts": {"approximated":0,"encoded":12,"residue":1},
+  "entries": [
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#deel_van_gemeente",
+      "in_program":"the deel van gemeente is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#eerste_jaar_schooljaar",
+      "in_program":"the eerste jaar schooljaar is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#gemeente",
+      "in_program":"the gemeente is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#jaar",
+      "in_program":"the jaar is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#provincie",
+      "in_program":"the provincie is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#regio_van_school",
+      "in_program":"the regio van school is *a text*",
+      "kind":"derived",
+      "mapping":"residue block r1 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#regio",
+      "in_program":"the regio is *a text*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#kerstvakantie_eerste_dag",
+      "in_program":"the kerstvakantie eerste dag is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#kerstvakantie_laatste_dag",
+      "in_program":"the kerstvakantie laatste dag is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#meivakantie_eerste_dag",
+      "in_program":"the meivakantie eerste dag is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#meivakantie_laatste_dag",
+      "in_program":"the meivakantie laatste dag is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_eerste_dag",
+      "in_program":"the zomervakantie eerste dag is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_laatste_dag",
+      "in_program":"the zomervakantie laatste dag is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":4,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_regio",
+	"result":"pass",
+	"scenario":"West_Betuwe_noemt_artikel_3_niet__dus_ligt_het_in_geen_regio"
+      },
+      {
+	"detail":"",
+	"query":"q_kerstvakantie_eerste_dag",
+	"result":"pass",
+	"scenario":"Caribisch_Nederland_heeft_geen_kerst__en_meivakantie_uit_artikel_5"
+      },
+      {
+	"detail":"",
+	"query":"q_meivakantie_laatste_dag",
+	"result":"pass",
+	"scenario":"Caribisch_Nederland_heeft_geen_kerst__en_meivakantie_uit_artikel_5"
+      },
+      {
+	"detail":"",
+	"query":"q_zomervakantie_eerste_dag",
+	"result":"pass",
+	"scenario":"Voor_een_jaar_buiten_de_regeling_stelt_zij_geen_zomervakantie_vast"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/regeling_vaststelling_schoolvakanties_20252030.yaml" ],
+    "date":"2026-12-17",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_regeling_vaststelling_schoolvakanties_20252030",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending": [
+    {
+      "query":"q_regio_van_school",
+      "reason":"waits for residue r1",
+      "scenario":"Zonder_plaats_van_vestiging_behoort_de_school_tot_geen_regio"
+    }
+  ],
+  "pending_expectations":1,
+  "source_tests":4
+}

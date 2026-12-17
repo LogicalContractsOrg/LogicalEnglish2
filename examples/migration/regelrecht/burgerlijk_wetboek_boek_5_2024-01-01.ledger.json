@@ -1,0 +1,277 @@
+{
+  "counts": {"approximated":1,"encoded":15,"residue":0},
+  "entries": [
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#beplanting_hoger_dan_scheidsmuur",
+      "in_program":"the beplanting hoger dan scheidsmuur is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#datum_aanmaning_opheffing",
+      "in_program":"the datum aanmaning opheffing is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#datum_ontstaan_schade",
+      "in_program":"the datum ontstaan schade is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#gemeente_code",
+      "in_program":"the gemeente code is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#gemeentelijke_afstand_cm",
+      "in_program":"the gemeentelijke afstand cm is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#naburig_erf_is_openbare_weg_of_water",
+      "in_program":"the naburig erf is openbare weg of water is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#postcode",
+      "in_program":"the postcode is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#toestemming_nabuur_gegeven",
+      "in_program":"the toestemming nabuur gegeven is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#type_beplanting",
+      "in_program":"the type beplanting is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#minimale_afstand_cm",
+      "in_program":"the minimale afstand cm is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#minimale_afstand_m",
+      "in_program":"the minimale afstand m is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#beplanting_geoorloofd",
+      "in_program":"the rule beplanting geoorloofd holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#nabuur_kan_zich_verzetten",
+      "in_program":"the rule nabuur kan zich verzetten holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#vergoedbare_schade",
+      "in_program":"the rule vergoedbare schade holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:burgerlijk_wetboek_boek_5#burgerlijk_wetboek_boek_5_gemeentelijke_afstand_cm",
+      "in_program":"the burgerlijk wetboek boek 5 gemeentelijke afstand cm is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"article 42: afwijking van de wettelijke afstand op grond van een plaatselijke gewoonte",
+      "in_program":"",
+      "kind":"untranslatable",
+      "mapping":"what the law file's authors list as not encoded (untranslatables): the twin does not encode it either",
+      "note":"Een plaatselijke gewoonte is ongeschreven recht: er is geen register, verordening of ander document waaraan de engine dit kan binden. De open_terms/implements-constructie (RFC-003) veronderstelt een bron die een gemeente vaststelt en publiceert; \"gewoonte\" is per definitie niet dat. Alleen de verordeningstak van lid 2 is gemodelleerd (open term gemeentelijke_afstand_cm).",
+      "verdict":"approximated"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":20,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_cm",
+	"result":"pass",
+	"scenario":"Boom_in_Amsterdam_centrum___gemeente_wijkt_af_van_rijkswet"
+      },
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_m",
+	"result":"pass",
+	"scenario":"Boom_in_Amsterdam_centrum___gemeente_wijkt_af_van_rijkswet"
+      },
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_cm",
+	"result":"pass",
+	"scenario":"Boom_buiten_Amsterdam_centrum___APV_zwijgt__de_default_van_de_open_term_geldt"
+      },
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_m",
+	"result":"pass",
+	"scenario":"Boom_buiten_Amsterdam_centrum___APV_zwijgt__de_default_van_de_open_term_geldt"
+      },
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_cm",
+	"result":"pass",
+	"scenario":"Heg_in_Amsterdam___gemeente_volgt_rijkswet"
+      },
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_m",
+	"result":"pass",
+	"scenario":"Heg_in_Amsterdam___gemeente_volgt_rijkswet"
+      },
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_cm",
+	"result":"pass",
+	"scenario":"Boom_in_gemeente_zonder_verordening___de_default_van_de_open_term_geldt"
+      },
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_m",
+	"result":"pass",
+	"scenario":"Boom_in_gemeente_zonder_verordening___de_default_van_de_open_term_geldt"
+      },
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_cm",
+	"result":"pass",
+	"scenario":"Heg_in_gemeente_zonder_verordening___rijkswet_defaults"
+      },
+      {
+	"detail":"",
+	"query":"q_minimale_afstand_m",
+	"result":"pass",
+	"scenario":"Heg_in_gemeente_zonder_verordening___rijkswet_defaults"
+      },
+      {
+	"detail":"",
+	"query":"q_beplanting_geoorloofd",
+	"result":"pass",
+	"scenario":"Beplanting_binnen_de_afstand_is_geoorloofd_met_toestemming_van_de_nabuur"
+      },
+      {
+	"detail":"",
+	"query":"q_beplanting_geoorloofd",
+	"result":"pass",
+	"scenario":"Beplanting_binnen_de_afstand_is_geoorloofd_naast_een_openbare_weg"
+      },
+      {
+	"detail":"",
+	"query":"q_beplanting_geoorloofd",
+	"result":"pass",
+	"scenario":"Beplanting_binnen_de_afstand_is_ongeoorloofd_zonder_toestemming_of_openbaar_erf"
+      },
+      {
+	"detail":"",
+	"query":"q_beplanting_geoorloofd",
+	"result":"pass",
+	"scenario":"Geoorloofdheid_is_onbekend_zonder_gegevens_over_toestemming_of_erf"
+      },
+      {
+	"detail":"",
+	"query":"q_nabuur_kan_zich_verzetten",
+	"result":"pass",
+	"scenario":"De_nabuur_kan_zich_niet_verzetten_tegen_beplanting_niet_hoger_dan_de_scheidsmuur"
+      },
+      {
+	"detail":"",
+	"query":"q_nabuur_kan_zich_verzetten",
+	"result":"pass",
+	"scenario":"De_nabuur_kan_zich_wel_verzetten_tegen_beplanting_hoger_dan_de_scheidsmuur"
+      },
+      {
+	"detail":"",
+	"query":"q_vergoedbare_schade",
+	"result":"pass",
+	"scenario":"Schade_ontstaan_na_de_aanmaning_is_vergoedbaar"
+      },
+      {
+	"detail":"",
+	"query":"q_vergoedbare_schade",
+	"result":"pass",
+	"scenario":"Schade_ontstaan_voor_de_aanmaning_is_niet_vergoedbaar"
+      },
+      {
+	"detail":"",
+	"query":"q_vergoedbare_schade",
+	"result":"pass",
+	"scenario":"Vergoedbare_schade_is_onbekend_zonder_gegeven_over_de_aanmaning"
+      },
+      {
+	"detail":"",
+	"query":"q_vergoedbare_schade",
+	"result":"pass",
+	"scenario":"Vergoedbare_schade_is_onbekend_zonder_schadedatum_bij_een_bestaande_aanmaning"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/burgerlijk_wetboek_boek_5.yaml" ],
+    "date":"2026-12-17",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_burgerlijk_wetboek_boek_5",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending": [
+    {
+      "query":"q_nabuur_kan_zich_verzetten",
+      "reason":"RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed",
+      "scenario":"Het_verzetsrecht_is_onbekend_zonder_gegeven_over_de_hoogte"
+    }
+  ],
+  "pending_expectations":1,
+  "source_tests":16
+}

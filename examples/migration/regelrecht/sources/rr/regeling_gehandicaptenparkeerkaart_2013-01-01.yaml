@@ -1,0 +1,60 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: regeling_gehandicaptenparkeerkaart
+rules:
+- dtype: Text
+  kind: input
+  name: bekend_dat_aanvrager_nog_steeds_voldoet
+- dtype: Judgment
+  kind: input
+  name: continu_afhankelijk_van_hulp_bestuurder
+- dtype: Judgment
+  kind: input
+  name: ernstige_beperkingen_andere_dan_loopbeperkingen
+- dtype: Text
+  kind: input
+  name: geneeskundig_onderzoek_achterwege_gelaten
+- dtype: Text
+  kind: input
+  name: keurende_instantie_oordeelt_dat_aanvrager_nog_steeds_voldoet
+- dtype: Judgment
+  kind: input
+  name: langdurige_loopbeperking
+- dtype: Judgment
+  kind: input
+  name: permanent_rolstoelgebonden
+- dtype: Judgment
+  kind: derived
+  name: komt_in_aanmerking_als_bestuurder
+  source: regeling_gehandicaptenparkeerkaart, article 1
+  source_document: https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel1
+  versions:
+  - effective_from: 2013-01-01
+    formula: (langdurige_loopbeperking or permanent_rolstoelgebonden or ernstige_beperkingen_andere_dan_loopbeperkingen)
+- dtype: Judgment
+  kind: derived
+  name: komt_in_aanmerking_als_passagier
+  source: regeling_gehandicaptenparkeerkaart, article 1
+  source_document: https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel1
+  versions:
+  - effective_from: 2013-01-01
+    formula: ((langdurige_loopbeperking and continu_afhankelijk_van_hulp_bestuurder)
+      or permanent_rolstoelgebonden or ernstige_beperkingen_andere_dan_loopbeperkingen)
+- dtype: Judgment
+  kind: derived
+  name: gehandicaptenparkeerkaart_mag_worden_afgegeven
+  source: regeling_gehandicaptenparkeerkaart, article 2
+  source_document: https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel2
+  versions:
+  - effective_from: 2013-01-01
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: geneeskundig_onderzoek_heeft_plaatsgehad
+  source: regeling_gehandicaptenparkeerkaart, article 3
+  source_document: https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel3
+  versions:
+  - effective_from: 2013-01-01
+    formula: geneeskundig_onderzoek_heeft_plaatsgehad

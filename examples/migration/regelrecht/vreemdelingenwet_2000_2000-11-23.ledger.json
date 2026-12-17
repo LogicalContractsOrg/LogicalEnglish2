@@ -1,0 +1,57 @@
+{
+  "counts": {"approximated":0,"encoded":2,"residue":0},
+  "entries": [
+    {
+      "element":"rr:vreemdelingenwet_2000#minister_is_bevoegd",
+      "in_program":"the rule minister is bevoegd holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:vreemdelingenwet_2000#vreemdelingenwet_2000_termijn_weken",
+      "in_program":"the vreemdelingenwet 2000 termijn weken is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":3,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_minister_is_bevoegd",
+	"result":"pass",
+	"scenario":"Vreemdelingenwet_beschikking_triggers_AWB_hooks_with_override"
+      },
+      {
+	"detail":"",
+	"query":"q_vreemdelingenwet_2000_termijn_weken",
+	"result":"pass",
+	"scenario":"Vreemdelingenwet_beschikking_triggers_AWB_hooks_with_override"
+      },
+      {
+	"detail":"",
+	"query":"q_minister_is_bevoegd",
+	"result":"pass",
+	"scenario":"Vreemdelingenwet_Art_14___minister_is_bevoegd_is_always_true"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/vreemdelingenwet_2000.yaml" ],
+    "date":"2026-12-17",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_vreemdelingenwet_2000",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending": [],
+  "pending_expectations":0,
+  "source_tests":2
+}

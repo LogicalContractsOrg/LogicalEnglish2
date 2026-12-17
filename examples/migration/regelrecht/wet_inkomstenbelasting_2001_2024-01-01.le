@@ -1,0 +1,86 @@
+% wet_inkomstenbelasting_2001 — a twin of the RegelRecht law wet_inkomstenbelasting_2001 (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/wet_inkomstenbelasting_2001/2024-01-01.yaml (sha256 13cc4d7474faa171a0ff08ca68d79401aaa540e964bc329f30fb1b006f9b7cbd).
+% RegelRecht law: {"$id":"wet_inkomstenbelasting_2001","bwb_id":"BWBR0011353","name":"Wet inkomstenbelasting 2001","publication_date":"2001-12-15","regulatory_layer":"WET","source":"sources/wet_inkomstenbelasting_2001/2024-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0011353/2024-01-01","valid_from":"2024-01-01","valid_to":"2024-12-31"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the wet inkomstenbelasting 2001 box1 inkomen in eurocent is *a number*.
+    the wet inkomstenbelasting 2001 box2 inkomen in eurocent is *a number*.
+    the rendementsgrondslag in eurocent is *a number*.
+    the verzamelinkomen in eurocent is *a number*.
+
+the knowledge base rr_wet_inkomstenbelasting_2001 includes:
+
+
+% Wet inkomstenbelasting 2001 — rr:wet_inkomstenbelasting_2001
+the text of "wet_inkomstenbelasting_2001, article 3.1" is at "https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel3.1".
+
+the text of "wet_inkomstenbelasting_2001, article 4.12" is at "https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel4.12".
+
+the text of "wet_inkomstenbelasting_2001, article 5.2" is at "https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel5.2".
+
+the text of "wet_inkomstenbelasting_2001, article 2.18" is at "https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel2.18".
+
+rule wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent with provenance "wet_inkomstenbelasting_2001, article 3.1":
+the wet inkomstenbelasting 2001 box1 inkomen in eurocent is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and D <= 2024-12-31
+    and the loon uit dienstbetrekking is a number M
+    and the uitkeringen en pensioenen is a number K
+    and the winst uit onderneming is a number P
+    and the resultaat overige werkzaamheden is a number Q
+    and the eigen woning is a number R
+    and N = M + K + P + Q + R.
+
+rule wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent with provenance "wet_inkomstenbelasting_2001, article 4.12":
+the wet inkomstenbelasting 2001 box2 inkomen in eurocent is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and D <= 2024-12-31
+    and the reguliere voordelen is a number M
+    and the vervreemdingsvoordelen is a number K
+    and N = M + K.
+
+rule rendementsgrondslag_in_eurocent with provenance "wet_inkomstenbelasting_2001, article 5.2":
+the rendementsgrondslag in eurocent is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and D <= 2024-12-31
+    and the spaargeld is a number M
+    and the beleggingen is a number K
+    and the onroerend goed is a number P
+    and the schulden is a number Q
+    and N = M + K + P - Q.
+
+rule verzamelinkomen_in_eurocent with provenance "wet_inkomstenbelasting_2001, article 2.18":
+the verzamelinkomen in eurocent is a number N if
+    the calculation date is a date D
+    and 2024-01-01 <= D
+    and D <= 2024-12-31
+    and the wet inkomstenbelasting 2001 box1 inkomen in eurocent is a number M
+    and the wet inkomstenbelasting 2001 box2 inkomen in eurocent is a number K
+    and N = M + K.
+

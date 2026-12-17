@@ -1,0 +1,45 @@
+% apv_erfgrens_amsterdam — a twin of the RegelRecht law apv_erfgrens_amsterdam (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/gemeentelijke_verordening/amsterdam/apv_erfgrens/2024-01-01.yaml (sha256 2625c94433d77881dbfd62ccadb842c15304dcd319bf1ea1fcd9003a9f971bc5).
+% RegelRecht law: {"$id":"apv_erfgrens_amsterdam","gemeente_code":"GM0363","officiele_titel":"Algemene Plaatselijke Verordening Amsterdam - Erfgrensbeplanting","publication_date":"2024-01-01","regulatory_layer":"GEMEENTELIJKE_VERORDENING","source":"sources/apv_erfgrens_amsterdam/2024-01-01.yaml","url":"https://lokaleregelgeving.overheid.nl/CVDR000000/amsterdam/apv_erfgrens","valid_from":"2024-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the postcode is *a number*; scenario element.
+    the type beplanting is *a text*; scenario element.
+    the gemeentelijke afstand cm is *a number*.
+
+the knowledge base rr_apv_erfgrens_amsterdam includes:
+
+
+% apv_erfgrens_amsterdam — rr:apv_erfgrens_amsterdam
+the text of "apv_erfgrens_amsterdam, article 2.75" is at "https://lokaleregelgeving.overheid.nl/CVDR000000/amsterdam/apv_erfgrens#artikel2.75".
+
+rule gemeentelijke_afstand_cm with provenance "apv_erfgrens_amsterdam, article 2.75":
+the gemeentelijke afstand cm is a number N if
+    the type beplanting is a text
+    and the text is equal to "boom"
+    and the postcode is a number M
+    and M >= 1011
+    and the postcode is a number K
+    and K <= 1018
+    and N = 100
+    otherwise the type beplanting is a second text
+    and the second text is equal to "heg_of_heester"
+    and N = 50.
+
+% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2024-01-01.
+

@@ -1,0 +1,515 @@
+% regeling_vaststelling_schoolvakanties_20252030 — a twin of the RegelRecht law regeling_vaststelling_schoolvakanties_20252030 (valid from 2025-08-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/ministeriele_regeling/regeling_vaststelling_schoolvakanties_20252030/2025-08-01.yaml (sha256 02914f3285ec8345ae0d476d5fe07dadfef6d86c44f569ca216ccd59a2ce4622).
+% RegelRecht law: {"$id":"regeling_vaststelling_schoolvakanties_20252030","bwb_id":"BWBR0049811","name":"Regeling vaststelling schoolvakanties 2025–2030","publication_date":"2024-06-17","regulatory_layer":"MINISTERIELE_REGELING","source":"sources/regeling_vaststelling_schoolvakanties_20252030/2025-08-01.yaml","url":"https://wetten.overheid.nl/BWBR0049811/2025-08-01","valid_from":"2025-08-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the deel van gemeente is *a text*; scenario element.
+    the eerste jaar schooljaar is *a number*; scenario element.
+    the gemeente is *a text*; scenario element.
+    the jaar is *a number*; scenario element.
+    the provincie is *a text*; scenario element.
+    the regio van school is *a text*.
+    the regio is *a text*.
+    the kerstvakantie eerste dag is *a date*.
+    the kerstvakantie laatste dag is *a date*.
+    the meivakantie eerste dag is *a date*.
+    the meivakantie laatste dag is *a date*.
+    the zomervakantie eerste dag is *a date*.
+    the zomervakantie laatste dag is *a date*.
+    the regio given is *a text*; scenario element.
+
+the knowledge base rr_regeling_vaststelling_schoolvakanties_20252030 includes:
+
+
+% Regeling vaststelling schoolvakanties 2025–2030 — rr:regeling_vaststelling_schoolvakanties_20252030
+the text of "Regeling vaststelling schoolvakanties 2025–2030, article 2" is at "https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel2".
+
+the text of "regeling_vaststelling_schoolvakanties_20252030, article 3" is at "https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel3".
+
+the text of "regeling_vaststelling_schoolvakanties_20252030, article 5" is at "https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel5".
+
+the text of "regeling_vaststelling_schoolvakanties_20252030, article 6" is at "https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel6".
+
+% RESIDUE r1 BEGIN: rr:regeling_vaststelling_schoolvakanties_20252030#regio_van_school
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
+% Conclude: the regio van school is *a text*.
+%   RuleSpec:
+%   | dtype: Text
+%   | kind: derived
+%   | name: regio_van_school
+%   | source: Regeling vaststelling schoolvakanties 2025–2030, article 2
+%   | source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel2
+%   | versions:
+%   | - effective_from: 2025-08-01
+%   |   formula: regelrecht_expression_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+rule regio with provenance "regeling_vaststelling_schoolvakanties_20252030, article 3":
+the regio is a text if
+    the regio given is the text
+    otherwise the gemeente is a second text
+    and the second text is in ["Bonaire", "Sint-Eustatius", "Saba"]
+    and the text is equal to "Caribisch Nederland"
+    otherwise the provincie is a third text
+    and the third text is in ["Groningen", "Friesland", "Drenthe", "Overijssel", "Noord-Holland"]
+    and the text is equal to "Noord"
+    otherwise the provincie is a fourth text
+    and the fourth text is equal to "Flevoland"
+    and the gemeente is a fifth text
+    and the fifth text is not equal to "Zeewolde"
+    and the text is equal to "Noord"
+    otherwise the provincie is a sixth text
+    and the sixth text is equal to "Gelderland"
+    and the gemeente is a text T
+    and T is equal to "Hattem"
+    and the text is equal to "Noord"
+    otherwise the provincie is a text N
+    and N is equal to "Utrecht"
+    and the gemeente is a text M
+    and M is equal to "Eemnes"
+    and the text is equal to "Noord"
+    otherwise the provincie is a text N
+    and N is equal to "Utrecht"
+    and the deel van gemeente is a text K
+    and K is equal to "Abcoude"
+    and the text is equal to "Noord"
+    otherwise the provincie is a text P
+    and P is equal to "Utrecht"
+    and the text is equal to "Midden"
+    otherwise the provincie is a text Q
+    and Q is equal to "Zuid-Holland"
+    and the text is equal to "Midden"
+    otherwise the provincie is a text R
+    and R is equal to "Flevoland"
+    and the gemeente is a text S
+    and S is equal to "Zeewolde"
+    and the text is equal to "Midden"
+    otherwise the provincie is a text U
+    and U is equal to "Gelderland"
+    and the gemeente is a text V
+    and V is in ["Aalten", "Apeldoorn", "Barneveld", "Berkelland", "Bronckhorst", "Brummen", "Buren", "Culemborg", "Doetinchem", "Ede", "Elburg", "Epe", "Ermelo", "Geldermalsen", "Harderwijk", "Heerde", "Lingewaal", "Lochem", "Neerijnen", "Nijkerk", "Nunspeet", "Oldebroek", "Oost-Gelre", "Oude IJsselstreek", "Putten", "Scherpenzeel", "Tiel", "Voorst", "Wageningen", "Winterswijk", "Zutphen"]
+    and the text is equal to "Midden"
+    otherwise the provincie is a text U
+    and U is equal to "Gelderland"
+    and the gemeente is a text W
+    and W is equal to "Montferland"
+    and the deel van gemeente is a text X
+    and X is not equal to "Didam"
+    and the text is equal to "Midden"
+    otherwise the provincie is a text U
+    and U is equal to "Gelderland"
+    and the gemeente is a text Y
+    and Y is equal to "Neder-Betuwe"
+    and the deel van gemeente is a text Z
+    and Z is not equal to "Dodewaard"
+    and the text is equal to "Midden"
+    otherwise the provincie is a text B
+    and B is equal to "Noord-Brabant"
+    and the gemeente is a text C
+    and C is equal to "Altena"
+    and the deel van gemeente is a text D
+    and D is not equal to "Aalburg"
+    and the deel van gemeente is a text E
+    and E is not equal to "Hank"
+    and the deel van gemeente is a text F
+    and F is not equal to "Dussen"
+    and the text is equal to "Midden"
+    otherwise the provincie is a text G
+    and G is in ["Limburg", "Noord-Brabant", "Zeeland"]
+    and the text is equal to "Zuid"
+    otherwise the provincie is a text H
+    and H is equal to "Gelderland"
+    and the gemeente is a text J
+    and J is in ["Arnhem", "Berg en Dal", "Beuningen", "Doesburg", "Druten", "Duiven", "Heumen", "Lingewaard", "Maasdriel", "Nijmegen", "Overbetuwe", "Renkum", "Rheden", "Rijnwaarden", "Rozendaal", "Westervoort", "West Maas en Waal", "Wijchen", "Zaltbommel", "Zevenaar"]
+    and the text is equal to "Zuid"
+    otherwise the provincie is a text H
+    and H is equal to "Gelderland"
+    and the gemeente is a text L
+    and L is equal to "Neder-Betuwe"
+    and the deel van gemeente is a text NN
+    and NN is equal to "Dodewaard"
+    and the text is equal to "Zuid"
+    otherwise the provincie is a text H
+    and H is equal to "Gelderland"
+    and the gemeente is a text NM
+    and NM is equal to "Montferland"
+    and the deel van gemeente is a text NK
+    and NK is equal to "Didam"
+    and the text is equal to "Zuid".
+
+rule kerstvakantie_eerste_dag with provenance "regeling_vaststelling_schoolvakanties_20252030, article 5":
+the kerstvakantie eerste dag is a date D if
+    the eerste jaar schooljaar is a number N
+    and N = 2025
+    and the regio is a text
+    and the text is not equal to "Caribisch Nederland"
+    and D = 2025-12-20
+    otherwise the eerste jaar schooljaar is a number M
+    and M = 2026
+    and the regio is a second text
+    and the second text is not equal to "Caribisch Nederland"
+    and D = 2026-12-19
+    otherwise the eerste jaar schooljaar is a number K
+    and K = 2027
+    and the regio is a third text
+    and the third text is not equal to "Caribisch Nederland"
+    and D = 2027-12-25
+    otherwise the eerste jaar schooljaar is a number P
+    and P = 2028
+    and the regio is a fourth text
+    and the fourth text is not equal to "Caribisch Nederland"
+    and D = 2028-12-23
+    otherwise the eerste jaar schooljaar is a number Q
+    and Q = 2029
+    and the regio is a fifth text
+    and the fifth text is not equal to "Caribisch Nederland"
+    and D = 2029-12-22.
+
+rule kerstvakantie_laatste_dag with provenance "regeling_vaststelling_schoolvakanties_20252030, article 5":
+the kerstvakantie laatste dag is a date D if
+    the eerste jaar schooljaar is a number N
+    and N = 2025
+    and the regio is a text
+    and the text is not equal to "Caribisch Nederland"
+    and D = 2026-01-04
+    otherwise the eerste jaar schooljaar is a number M
+    and M = 2026
+    and the regio is a second text
+    and the second text is not equal to "Caribisch Nederland"
+    and D = 2027-01-03
+    otherwise the eerste jaar schooljaar is a number K
+    and K = 2027
+    and the regio is a third text
+    and the third text is not equal to "Caribisch Nederland"
+    and D = 2028-01-09
+    otherwise the eerste jaar schooljaar is a number P
+    and P = 2028
+    and the regio is a fourth text
+    and the fourth text is not equal to "Caribisch Nederland"
+    and D = 2029-01-07
+    otherwise the eerste jaar schooljaar is a number Q
+    and Q = 2029
+    and the regio is a fifth text
+    and the fifth text is not equal to "Caribisch Nederland"
+    and D = 2030-01-06.
+
+rule meivakantie_eerste_dag with provenance "regeling_vaststelling_schoolvakanties_20252030, article 5":
+the meivakantie eerste dag is a date D if
+    the eerste jaar schooljaar is a number N
+    and N = 2025
+    and the regio is a text
+    and the text is not equal to "Caribisch Nederland"
+    and D = 2026-04-25
+    otherwise the eerste jaar schooljaar is a number M
+    and M = 2026
+    and the regio is a second text
+    and the second text is not equal to "Caribisch Nederland"
+    and D = 2027-04-24
+    otherwise the eerste jaar schooljaar is a number K
+    and K = 2027
+    and the regio is a third text
+    and the third text is not equal to "Caribisch Nederland"
+    and D = 2028-04-29
+    otherwise the eerste jaar schooljaar is a number P
+    and P = 2028
+    and the regio is a fourth text
+    and the fourth text is not equal to "Caribisch Nederland"
+    and D = 2029-04-28
+    otherwise the eerste jaar schooljaar is a number Q
+    and Q = 2029
+    and the regio is a fifth text
+    and the fifth text is not equal to "Caribisch Nederland"
+    and D = 2030-04-27.
+
+rule meivakantie_laatste_dag with provenance "regeling_vaststelling_schoolvakanties_20252030, article 5":
+the meivakantie laatste dag is a date D if
+    the eerste jaar schooljaar is a number N
+    and N = 2025
+    and the regio is a text
+    and the text is not equal to "Caribisch Nederland"
+    and D = 2026-05-03
+    otherwise the eerste jaar schooljaar is a number M
+    and M = 2026
+    and the regio is a second text
+    and the second text is not equal to "Caribisch Nederland"
+    and D = 2027-05-02
+    otherwise the eerste jaar schooljaar is a number K
+    and K = 2027
+    and the regio is a third text
+    and the third text is not equal to "Caribisch Nederland"
+    and D = 2028-05-07
+    otherwise the eerste jaar schooljaar is a number P
+    and P = 2028
+    and the regio is a fourth text
+    and the fourth text is not equal to "Caribisch Nederland"
+    and D = 2029-05-06
+    otherwise the eerste jaar schooljaar is a number Q
+    and Q = 2029
+    and the regio is a fifth text
+    and the fifth text is not equal to "Caribisch Nederland"
+    and D = 2030-05-05.
+
+rule zomervakantie_eerste_dag with provenance "regeling_vaststelling_schoolvakanties_20252030, article 6":
+the zomervakantie eerste dag is a date D if
+    the regio is a text
+    and the text is equal to "Noord"
+    and the jaar is a number N
+    and N = 2026
+    and D = 2026-07-04
+    otherwise the regio is a second text
+    and the second text is equal to "Noord"
+    and the jaar is a number M
+    and M = 2027
+    and D = 2027-07-10
+    otherwise the regio is a third text
+    and the third text is equal to "Noord"
+    and the jaar is a number K
+    and K = 2028
+    and D = 2028-07-15
+    otherwise the regio is a fourth text
+    and the fourth text is equal to "Noord"
+    and the jaar is a number P
+    and P = 2029
+    and D = 2029-07-21
+    otherwise the regio is a fifth text
+    and the fifth text is equal to "Noord"
+    and the jaar is a number Q
+    and Q = 2030
+    and D = 2030-07-20
+    otherwise the regio is a sixth text
+    and the sixth text is equal to "Midden"
+    and the jaar is a number R
+    and R = 2026
+    and D = 2026-07-18
+    otherwise the regio is a text T
+    and T is equal to "Midden"
+    and the jaar is a number S
+    and S = 2027
+    and D = 2027-07-17
+    otherwise the regio is a text U
+    and U is equal to "Midden"
+    and the jaar is a number V
+    and V = 2028
+    and D = 2028-07-08
+    otherwise the regio is a text W
+    and W is equal to "Midden"
+    and the jaar is a number X
+    and X = 2029
+    and D = 2029-07-07
+    otherwise the regio is a text Y
+    and Y is equal to "Midden"
+    and the jaar is a number Z
+    and Z = 2030
+    and D = 2030-07-13
+    otherwise the regio is a text B
+    and B is equal to "Zuid"
+    and the jaar is a number C
+    and C = 2026
+    and D = 2026-07-11
+    otherwise the regio is a text E
+    and E is equal to "Zuid"
+    and the jaar is a number F
+    and F = 2027
+    and D = 2027-07-24
+    otherwise the regio is a text G
+    and G is equal to "Zuid"
+    and the jaar is a number H
+    and H = 2028
+    and D = 2028-07-22
+    otherwise the regio is a text J
+    and J is equal to "Zuid"
+    and the jaar is a number L
+    and L = 2029
+    and D = 2029-07-14
+    otherwise the regio is a text NN
+    and NN is equal to "Zuid"
+    and the jaar is a number NM
+    and NM = 2030
+    and D = 2030-07-06
+    otherwise the regio is a text NK
+    and NK is equal to "Caribisch Nederland"
+    and the jaar is a number NP
+    and NP = 2026
+    and D = 2026-07-04
+    otherwise the regio is a text NQ
+    and NQ is equal to "Caribisch Nederland"
+    and the jaar is a number NR
+    and NR = 2027
+    and D = 2027-07-10
+    otherwise the regio is a text NS
+    and NS is equal to "Caribisch Nederland"
+    and the jaar is a number NT
+    and NT = 2028
+    and D = 2028-07-08
+    otherwise the regio is a text NU
+    and NU is equal to "Caribisch Nederland"
+    and the jaar is a number NV
+    and NV = 2029
+    and D = 2029-07-07
+    otherwise the regio is a text NW
+    and NW is equal to "Caribisch Nederland"
+    and the jaar is a number NX
+    and NX = 2030
+    and D = 2030-07-06.
+
+rule zomervakantie_laatste_dag with provenance "regeling_vaststelling_schoolvakanties_20252030, article 6":
+the zomervakantie laatste dag is a date D if
+    the regio is a text
+    and the text is equal to "Noord"
+    and the jaar is a number N
+    and N = 2026
+    and D = 2026-08-16
+    otherwise the regio is a second text
+    and the second text is equal to "Noord"
+    and the jaar is a number M
+    and M = 2027
+    and D = 2027-08-22
+    otherwise the regio is a third text
+    and the third text is equal to "Noord"
+    and the jaar is a number K
+    and K = 2028
+    and D = 2028-08-27
+    otherwise the regio is a fourth text
+    and the fourth text is equal to "Noord"
+    and the jaar is a number P
+    and P = 2029
+    and D = 2029-09-02
+    otherwise the regio is a fifth text
+    and the fifth text is equal to "Noord"
+    and the jaar is a number Q
+    and Q = 2030
+    and D = 2030-09-01
+    otherwise the regio is a sixth text
+    and the sixth text is equal to "Midden"
+    and the jaar is a number R
+    and R = 2026
+    and D = 2026-08-30
+    otherwise the regio is a text T
+    and T is equal to "Midden"
+    and the jaar is a number S
+    and S = 2027
+    and D = 2027-08-29
+    otherwise the regio is a text U
+    and U is equal to "Midden"
+    and the jaar is a number V
+    and V = 2028
+    and D = 2028-08-20
+    otherwise the regio is a text W
+    and W is equal to "Midden"
+    and the jaar is a number X
+    and X = 2029
+    and D = 2029-08-19
+    otherwise the regio is a text Y
+    and Y is equal to "Midden"
+    and the jaar is a number Z
+    and Z = 2030
+    and D = 2030-08-25
+    otherwise the regio is a text B
+    and B is equal to "Zuid"
+    and the jaar is a number C
+    and C = 2026
+    and D = 2026-08-23
+    otherwise the regio is a text E
+    and E is equal to "Zuid"
+    and the jaar is a number F
+    and F = 2027
+    and D = 2027-09-05
+    otherwise the regio is a text G
+    and G is equal to "Zuid"
+    and the jaar is a number H
+    and H = 2028
+    and D = 2028-09-03
+    otherwise the regio is a text J
+    and J is equal to "Zuid"
+    and the jaar is a number L
+    and L = 2029
+    and D = 2029-08-26
+    otherwise the regio is a text NN
+    and NN is equal to "Zuid"
+    and the jaar is a number NM
+    and NM = 2030
+    and D = 2030-08-18
+    otherwise the regio is a text NK
+    and NK is equal to "Caribisch Nederland"
+    and the jaar is a number NP
+    and NP = 2026
+    and D = 2026-08-16
+    otherwise the regio is a text NQ
+    and NQ is equal to "Caribisch Nederland"
+    and the jaar is a number NR
+    and NR = 2027
+    and D = 2027-08-22
+    otherwise the regio is a text NS
+    and NS is equal to "Caribisch Nederland"
+    and the jaar is a number NT
+    and NT = 2028
+    and D = 2028-08-20
+    otherwise the regio is a text NU
+    and NU is equal to "Caribisch Nederland"
+    and the jaar is a number NV
+    and NV = 2029
+    and D = 2029-08-19
+    otherwise the regio is a text NW
+    and NW is equal to "Caribisch Nederland"
+    and the jaar is a number NX
+    and NX = 2030
+    and D = 2030-08-18.
+
+% Every rule of the twin applies from 2025-08-01: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2025-08-01.
+
+scenario West_Betuwe_noemt_artikel_3_niet__dus_ligt_het_in_geen_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 1:
+    the calculation date is 2026-10-20.
+    the gemeente is "West Betuwe".
+    the provincie is "Gelderland".
+    q_regio expects answers [].
+
+scenario Zonder_plaats_van_vestiging_behoort_de_school_tot_geen_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 2:
+    the calculation date is 2026-10-20.
+    % pending — waits for residue r1:
+    % q_regio_van_school expects answers [].
+
+scenario Caribisch_Nederland_heeft_geen_kerst__en_meivakantie_uit_artikel_5 is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 3:
+    the calculation date is 2026-10-20.
+    the eerste jaar schooljaar is 2026.
+    the regio given is "Caribisch Nederland".
+    q_kerstvakantie_eerste_dag expects answers [].
+    q_meivakantie_laatste_dag expects answers [].
+
+scenario Voor_een_jaar_buiten_de_regeling_stelt_zij_geen_zomervakantie_vast is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 4:
+    the calculation date is 2026-10-20.
+    the jaar is 2031.
+    the regio given is "Noord".
+    q_zomervakantie_eerste_dag expects answers [].
+
+query q_kerstvakantie_eerste_dag is:
+    the kerstvakantie eerste dag is which date.
+
+query q_meivakantie_laatste_dag is:
+    the meivakantie laatste dag is which date.
+
+query q_regio is:
+    the regio is which text.
+
+query q_regio_van_school is:
+    the regio van school is which text.
+
+query q_zomervakantie_eerste_dag is:
+    the zomervakantie eerste dag is which date.
+

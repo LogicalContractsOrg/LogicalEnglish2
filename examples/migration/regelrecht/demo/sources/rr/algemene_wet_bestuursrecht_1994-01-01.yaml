@@ -1,0 +1,195 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Algemene wet bestuursrecht
+rules:
+- dtype: Date
+  kind: input
+  name: bekendmaking_datum
+- dtype: Text
+  kind: input
+  name: bevoegdheid_bij_of_krachtens_wet
+- dtype: Text
+  kind: input
+  name: criteria_door_overheid_bepaald
+- dtype: Text
+  kind: input
+  name: heeft_publiekrechtelijke_bevoegdheid
+- dtype: Text
+  kind: input
+  name: is_algemene_rekenkamer
+- dtype: Text
+  kind: input
+  name: is_ambtenarenrechtelijk_besluit_eigen_personeel
+- dtype: Text
+  kind: input
+  name: is_ctivd
+- dtype: Text
+  kind: input
+  name: is_functionaris_uitgezonderd_orgaan
+- dtype: Text
+  kind: input
+  name: is_ombudsman
+- dtype: Text
+  kind: input
+  name: is_orgaan_van_rechtspersoon
+- dtype: Text
+  kind: input
+  name: is_raad_van_state
+- dtype: Text
+  kind: input
+  name: is_rechterlijk_orgaan
+- dtype: Text
+  kind: input
+  name: is_tib
+- dtype: Text
+  kind: input
+  name: is_uitsluitend_financiele_uitkering
+- dtype: Text
+  kind: input
+  name: is_volksvertegenwoordigend_orgaan
+- dtype: Text
+  kind: input
+  name: is_voor_het_leven_benoemde_ambtenaar_rvs_of_rekenkamer
+- dtype: Text
+  kind: input
+  name: is_wetgevende_macht
+- dtype: Decimal
+  kind: input
+  name: overheidsfinanciering_percentage
+- dtype: Text
+  kind: input
+  name: publiekrechtelijke_rechtspersoon_type
+- dtype: Decimal
+  kind: derived
+  name: twee_derde_drempel
+  source: algemene_wet_bestuursrecht, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
+  versions:
+  - effective_from: 1994-01-01
+    formula: !!str 66.67
+- dtype: Judgment
+  kind: derived
+  name: is_excluded
+  source: algemene_wet_bestuursrecht, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
+  versions:
+  - effective_from: 1994-01-01
+    formula: ((is_wetgevende_macht == "yes") or (is_volksvertegenwoordigend_orgaan
+      == "yes") or (is_rechterlijk_orgaan == "yes") or (is_raad_van_state == "yes")
+      or (is_algemene_rekenkamer == "yes") or (is_ombudsman == "yes") or (is_functionaris_uitgezonderd_orgaan
+      == "yes") or (is_ctivd == "yes") or (is_tib == "yes"))
+- dtype: Judgment
+  kind: derived
+  name: qualifies_as_bestuursorgaan
+  source: algemene_wet_bestuursrecht, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
+  versions:
+  - effective_from: 1994-01-01
+    formula: (((is_orgaan_van_rechtspersoon == "yes") and (publiekrechtelijke_rechtspersoon_type
+      == "RIJK" or publiekrechtelijke_rechtspersoon_type == "PROVINCIE" or publiekrechtelijke_rechtspersoon_type
+      == "WATERSCHAP" or publiekrechtelijke_rechtspersoon_type == "GEMEENTE" or publiekrechtelijke_rechtspersoon_type
+      == "OPENBAAR_LICHAAM")) or ((heeft_publiekrechtelijke_bevoegdheid == "yes")
+      and (bevoegdheid_bij_of_krachtens_wet == "yes") and (is_uitsluitend_financiele_uitkering
+      == "no")) or ((is_uitsluitend_financiele_uitkering == "yes") and (overheidsfinanciering_percentage
+      >= twee_derde_drempel) and (criteria_door_overheid_bepaald == "yes")))
+- dtype: Judgment
+  kind: derived
+  name: is_bestuursorgaan
+  source: algemene_wet_bestuursrecht, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
+  versions:
+  - effective_from: 1994-01-01
+    formula: (((qualifies_as_bestuursorgaan == true) and not_is_excluded) or ((is_excluded
+      == true) and (is_ambtenarenrechtelijk_besluit_eigen_personeel == "yes") and
+      (is_voor_het_leven_benoemde_ambtenaar_rvs_of_rekenkamer != "yes")))
+- dtype: Judgment
+  kind: derived
+  name: is_a_orgaan
+  source: algemene_wet_bestuursrecht, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
+  versions:
+  - effective_from: 1994-01-01
+    formula: ((is_orgaan_van_rechtspersoon == "yes") and (publiekrechtelijke_rechtspersoon_type
+      == "RIJK" or publiekrechtelijke_rechtspersoon_type == "PROVINCIE" or publiekrechtelijke_rechtspersoon_type
+      == "WATERSCHAP" or publiekrechtelijke_rechtspersoon_type == "GEMEENTE" or publiekrechtelijke_rechtspersoon_type
+      == "OPENBAAR_LICHAAM"))
+- dtype: Judgment
+  kind: derived
+  name: is_b_orgaan
+  source: algemene_wet_bestuursrecht, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
+  versions:
+  - effective_from: 1994-01-01
+    formula: (((heeft_publiekrechtelijke_bevoegdheid == "yes") and (bevoegdheid_bij_of_krachtens_wet
+      == "yes") and (is_uitsluitend_financiele_uitkering == "no")) or ((is_uitsluitend_financiele_uitkering
+      == "yes") and (overheidsfinanciering_percentage >= twee_derde_drempel) and (criteria_door_overheid_bepaald
+      == "yes")))
+- dtype: Text
+  kind: derived
+  name: bestuursorgaan_type
+  source: algemene_wet_bestuursrecht, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
+  versions:
+  - effective_from: 1994-01-01
+    formula: '(if ((is_bestuursorgaan == true) and (is_a_orgaan == true)): "A_ORGAAN"
+      elif ((is_bestuursorgaan == true) and (is_b_orgaan == true)): "B_ORGAAN" else:
+      "GEEN_BESTUURSORGAAN")'
+- dtype: Text
+  kind: derived
+  name: exclusion_reason
+  source: algemene_wet_bestuursrecht, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
+  versions:
+  - effective_from: 1994-01-01
+    formula: '(if (is_wetgevende_macht == "yes"): "WETGEVENDE_MACHT" elif (is_volksvertegenwoordigend_orgaan
+      == "yes"): "VOLKSVERTEGENWOORDIGEND_ORGAAN" elif (is_rechterlijk_orgaan == "yes"):
+      "RECHTERLIJK_ORGAAN" elif (is_raad_van_state == "yes"): "RAAD_VAN_STATE" elif
+      (is_algemene_rekenkamer == "yes"): "ALGEMENE_REKENKAMER" elif (is_ombudsman
+      == "yes"): "OMBUDSMAN" elif (is_functionaris_uitgezonderd_orgaan == "yes"):
+      "FUNCTIONARIS_UITGEZONDERD_ORGAAN" elif (is_ctivd == "yes"): "CTIVD" elif (is_tib
+      == "yes"): "TIB")'
+- dtype: Judgment
+  kind: derived
+  name: motivering_vereist
+  source: algemene_wet_bestuursrecht, article 3:46
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel3:46
+  versions:
+  - effective_from: 1994-01-01
+    formula: !!str true
+- dtype: Decimal
+  kind: derived
+  name: algemene_wet_bestuursrecht_termijn_weken
+  source: algemene_wet_bestuursrecht, article 6:7
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:7
+  versions:
+  - effective_from: 1994-01-01
+    formula: !!str 6
+- dtype: Date
+  kind: derived
+  name: termijn_startdatum
+  source: algemene_wet_bestuursrecht, article 6:8
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
+  versions:
+  - effective_from: 1994-01-01
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Date
+  kind: derived
+  name: termijn_einddatum
+  source: algemene_wet_bestuursrecht, article 6:8
+  source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
+  versions:
+  - effective_from: 1994-01-01
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Judgment
+  kind: derived
+  name: not_is_excluded
+  source: algemene_wet_bestuursrecht, article 1
+  source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
+  versions:
+  - effective_from: 1994-01-01
+    formula: ((is_wetgevende_macht != "yes") and (is_volksvertegenwoordigend_orgaan
+      != "yes") and (is_rechterlijk_orgaan != "yes") and (is_raad_van_state != "yes")
+      and (is_algemene_rekenkamer != "yes") and (is_ombudsman != "yes") and (is_functionaris_uitgezonderd_orgaan
+      != "yes") and (is_ctivd != "yes") and (is_tib != "yes"))

@@ -1,9 +1,89 @@
 {
-  "counts": {"approximated":3,"encoded":24,"residue":0},
+  "counts": {"approximated":3,"encoded":32,"residue":0},
   "entries": [
+    {
+      "element":"rr:participatiewet#afstemmingsverordening_participatiewet_diemen_duur_maanden",
+      "in_program":"the afstemmingsverordening participatiewet diemen duur maanden is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#afstemmingsverordening_participatiewet_diemen_verlaging_percentage",
+      "in_program":"the afstemmingsverordening participatiewet diemen verlaging percentage is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#gedragscategorie",
+      "in_program":"the gedragscategorie is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#gemeente_code",
+      "in_program":"the gemeente code is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#heeft_als_alleenstaande_ouder_geen_deeltijdarbeid_getracht",
+      "in_program":"the rule heeft als alleenstaande ouder geen deeltijdarbeid getracht holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#heeft_niet_meegewerkt_onderzoek_jongeren",
+      "in_program":"the rule heeft niet meegewerkt onderzoek jongeren holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#heeft_niet_meegewerkt_plan_van_aanpak",
+      "in_program":"the rule heeft niet meegewerkt plan van aanpak holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#heeft_niet_naar_vermogen_arbeid_getracht_te_verkrijgen",
+      "in_program":"the rule heeft niet naar vermogen arbeid getracht te verkrijgen holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#heeft_niet_tijdig_geregistreerd_uwv",
+      "in_program":"the rule heeft niet tijdig geregistreerd uwv holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
     {
       "element":"rr:participatiewet#heeft_pensioengerechtigde_leeftijd_bereikt",
       "in_program":"the heeft pensioengerechtigde leeftijd bereikt is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#heeft_tegenprestatie_niet_verricht",
+      "in_program":"the rule heeft tegenprestatie niet verricht holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -20,6 +100,14 @@
     {
       "element":"rr:participatiewet#is_gehuwd",
       "in_program":"the case is gehuwd",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet#is_in_medebewoners",
+      "in_program":"*a medebewoners_item* is in medebewoners",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -45,7 +133,7 @@
       "element":"rr:participatiewet#percentage_lid_5",
       "in_program":"the percentage lid 5 is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -53,7 +141,7 @@
       "element":"rr:participatiewet#norm_alleenstaande",
       "in_program":"the norm alleenstaande is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -61,7 +149,7 @@
       "element":"rr:participatiewet#participatiewet_norm_gehuwden",
       "in_program":"the participatiewet norm gehuwden is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -69,7 +157,7 @@
       "element":"rr:participatiewet#participatiewet_verlaging_percentage",
       "in_program":"the participatiewet verlaging percentage is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -77,7 +165,7 @@
       "element":"rr:participatiewet#participatiewet_duur_maanden",
       "in_program":"the participatiewet duur maanden is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -85,7 +173,7 @@
       "element":"rr:participatiewet#verlaging_percentage_lid_5",
       "in_program":"the verlaging percentage lid 5 is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -93,7 +181,7 @@
       "element":"rr:participatiewet#voldoet_aan_voorwaarden_artikel_21",
       "in_program":"the rule voldoet aan voorwaarden artikel 21 holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -101,7 +189,7 @@
       "element":"rr:participatiewet#normbedrag_artikel_21_in_eurocent",
       "in_program":"the normbedrag artikel 21 in eurocent is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -109,7 +197,7 @@
       "element":"rr:participatiewet#aantal_kostendelende_medebewoners",
       "in_program":"the aantal kostendelende medebewoners is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -117,7 +205,7 @@
       "element":"rr:participatiewet#is_kostendelersnorm_van_toepassing",
       "in_program":"the case is kostendelersnorm van toepassing",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -125,7 +213,7 @@
       "element":"rr:participatiewet#rekengetal_a",
       "in_program":"the rekengetal_a is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -133,7 +221,7 @@
       "element":"rr:participatiewet#heeft_recht_op_bijstand",
       "in_program":"the rule heeft recht op bijstand holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -141,7 +229,7 @@
       "element":"rr:participatiewet#verlaging_bedrag",
       "in_program":"the verlaging bedrag is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -149,31 +237,7 @@
       "element":"rr:participatiewet#uitkering_bedrag_in_eurocent",
       "in_program":"the uitkering bedrag in eurocent is *a number*",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:participatiewet#participatiewet_verlaging_percentage",
-      "in_program":"the participatiewet verlaging percentage is *a number*",
-      "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:participatiewet#participatiewet_duur_maanden",
-      "in_program":"the participatiewet duur maanden is *a number*",
-      "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:participatiewet#is_in_medebewoners",
-      "in_program":"*a medebewoners_item* is in medebewoners",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -181,7 +245,7 @@
       "element":"rr:participatiewet#not_voldoet_aan_voorwaarden_artikel_21",
       "in_program":"the rule not voldoet aan voorwaarden artikel 21 holds",
       "kind":"derived",
-      "mapping":"derived judgment -> a rule concluding a sentence",
+      "mapping":"derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
     },
@@ -221,8 +285,140 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":12,
+    "passed":34,
     "tests": [
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Alleenstaande_burger_krijgt_volledige_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Alleenstaande_burger_krijgt_volledige_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Gehuwde_burger_krijgt_volledige_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Gehuwde_burger_krijgt_volledige_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Burger_met_gedragscategorie_1_krijgt_5__verlaging__Diemen_"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Burger_met_gedragscategorie_1_krijgt_5__verlaging__Diemen_"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Burger_met_gedragscategorie_2_krijgt_30__verlaging__Diemen_"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Burger_met_gedragscategorie_2_krijgt_30__verlaging__Diemen_"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Burger_met_gedragscategorie_3_krijgt_100__verlaging__Diemen_"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Burger_met_gedragscategorie_3_krijgt_100__verlaging__Diemen_"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Burger_jonger_dan_21_krijgt_geen_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Burger_jonger_dan_21_krijgt_geen_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Bijstand_op_exact_leeftijd_21___grens_wordt_geaccepteerd"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Bijstand_op_exact_leeftijd_21___grens_wordt_geaccepteerd"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Bijstand_op_leeftijd_20___grens_wordt_afgewezen"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Bijstand_op_leeftijd_20___grens_wordt_afgewezen"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Burger_uit_gemeente_zonder_verordening_krijgt_volledige_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Burger_uit_gemeente_zonder_verordening_krijgt_volledige_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Bijstand_zonder_gemeente_code_valt_terug_op_volledige_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Bijstand_zonder_gemeente_code_valt_terug_op_volledige_bijstand"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_recht_op_bijstand",
+	"result":"pass",
+	"scenario":"Bijstand_zonder_verordening___verlaging_valt_weg"
+      },
+      {
+	"detail":"",
+	"query":"q_uitkering_bedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Bijstand_zonder_verordening___verlaging_valt_weg"
+      },
       {
 	"detail":"",
 	"query":"q_aantal_kostendelende_medebewoners",
@@ -299,7 +495,7 @@
   },
   "meta": {
     "artifacts": ["sources/rr/participatiewet.yaml" ],
-    "date":"2026-12-12",
+    "date":"2026-12-17",
     "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
     "program":"rr_participatiewet",
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
@@ -307,5 +503,5 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":7
+  "source_tests":18
 }

@@ -1,0 +1,159 @@
+{
+  "counts": {"approximated":0,"encoded":10,"residue":1},
+  "entries": [
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#bekend_dat_aanvrager_nog_steeds_voldoet",
+      "in_program":"the bekend dat aanvrager nog steeds voldoet is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#continu_afhankelijk_van_hulp_bestuurder",
+      "in_program":"the rule continu afhankelijk van hulp bestuurder holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#ernstige_beperkingen_andere_dan_loopbeperkingen",
+      "in_program":"the rule ernstige beperkingen andere dan loopbeperkingen holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_achterwege_gelaten",
+      "in_program":"the geneeskundig onderzoek achterwege gelaten is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#keurende_instantie_oordeelt_dat_aanvrager_nog_steeds_voldoet",
+      "in_program":"the keurende instantie oordeelt dat aanvrager nog steeds voldoet is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#langdurige_loopbeperking",
+      "in_program":"the rule langdurige loopbeperking holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#permanent_rolstoelgebonden",
+      "in_program":"the rule permanent rolstoelgebonden holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_bestuurder",
+      "in_program":"the rule komt in aanmerking als bestuurder holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_passagier",
+      "in_program":"the rule komt in aanmerking als passagier holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#gehandicaptenparkeerkaart_mag_worden_afgegeven",
+      "in_program":"the rule gehandicaptenparkeerkaart mag worden afgegeven holds",
+      "kind":"derived",
+      "mapping":"residue block r1 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_heeft_plaatsgehad",
+      "in_program":"the rule geneeskundig onderzoek heeft plaatsgehad holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":8,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_komt_in_aanmerking_als_bestuurder",
+	"result":"pass",
+	"scenario":"Een_langdurige_loopbeperking_geeft_een_kaart_als_bestuurder__niet_als_passagier"
+      },
+      {
+	"detail":"",
+	"query":"q_komt_in_aanmerking_als_passagier",
+	"result":"pass",
+	"scenario":"Een_langdurige_loopbeperking_geeft_een_kaart_als_bestuurder__niet_als_passagier"
+      },
+      {
+	"detail":"",
+	"query":"q_komt_in_aanmerking_als_bestuurder",
+	"result":"pass",
+	"scenario":"Met_continue_hulp_van_de_bestuurder_komt_de_passagier_ook_in_aanmerking"
+      },
+      {
+	"detail":"",
+	"query":"q_komt_in_aanmerking_als_passagier",
+	"result":"pass",
+	"scenario":"Met_continue_hulp_van_de_bestuurder_komt_de_passagier_ook_in_aanmerking"
+      },
+      {
+	"detail":"",
+	"query":"q_komt_in_aanmerking_als_bestuurder",
+	"result":"pass",
+	"scenario":"Ernstige_beperkingen__andere_dan_loopbeperkingen__geven_beide"
+      },
+      {
+	"detail":"",
+	"query":"q_komt_in_aanmerking_als_passagier",
+	"result":"pass",
+	"scenario":"Ernstige_beperkingen__andere_dan_loopbeperkingen__geven_beide"
+      },
+      {
+	"detail":"",
+	"query":"q_komt_in_aanmerking_als_bestuurder",
+	"result":"pass",
+	"scenario":"Zonder_een_van_de_beperkingen_komt_niemand_in_aanmerking"
+      },
+      {
+	"detail":"",
+	"query":"q_komt_in_aanmerking_als_passagier",
+	"result":"pass",
+	"scenario":"Zonder_een_van_de_beperkingen_komt_niemand_in_aanmerking"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/regeling_gehandicaptenparkeerkaart.yaml" ],
+    "date":"2026-12-17",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_regeling_gehandicaptenparkeerkaart",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending": [],
+  "pending_expectations":0,
+  "source_tests":4
+}

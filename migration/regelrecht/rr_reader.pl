@@ -99,8 +99,8 @@ list_key(K, D, L) :- ( get_dict(K, D, L0), is_list(L0) -> L = L0 ; L = [] ).
 
 action(A, action(Out, Expr, LB)) :-
     ( get_dict(output, A, Out) -> true ; Out = '?' ),
-    (   get_dict(value, A, V) -> expr(V, Expr)
-    ;   get_dict(operation, A, _) -> expr(A, Expr)
+    (   get_dict(operation, A, _) -> expr(A, Expr)       % (an operation on the action itself: `operation: ROUND, value: …`)
+    ;   get_dict(value, A, V) -> expr(V, Expr)
     ;   Expr = lit(null)
     ),
     ( get_dict(legal_basis, A, LB) -> true ; LB = none ).

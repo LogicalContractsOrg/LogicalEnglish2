@@ -1,0 +1,217 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: wet_op_de_zorgtoeslag
+rules:
+- dtype: Judgment
+  kind: input
+  name: aanslag_of_navorderingsaanslag_vastgesteld
+- dtype: Decimal
+  kind: input
+  name: algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent
+- dtype: Decimal
+  kind: input
+  name: belastbaar_loon
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Judgment
+  kind: input
+  name: heeft_gehele_berekeningsjaar_dezelfde_partner
+- dtype: Judgment
+  kind: input
+  name: heeft_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: inkomensgegeven_in_eurocent
+- dtype: Judgment
+  kind: input
+  name: is_verzekerd
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: niet_in_nederland_belastbaar_inkomen
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Text
+  kind: input
+  name: polis_status
+- dtype: Decimal
+  kind: input
+  name: regeling_standaardpremie_standaardpremie_in_eurocent
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: rendementsgrondslag_in_eurocent
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Decimal
+  kind: input
+  name: toetsingsinkomen_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Judgment
+  kind: input
+  name: verdragsinschrijving
+- dtype: Decimal
+  kind: input
+  name: vermogen_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: verzamelinkomen_in_eurocent
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Decimal
+  kind: derived
+  name: drempelinkomen_aanvrager_met_toeslagpartner
+  source: wet_op_de_zorgtoeslag, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 2820096
+- dtype: Decimal
+  kind: derived
+  name: wet_op_de_zorgtoeslag_drempelinkomen_alleenstaande
+  source: wet_op_de_zorgtoeslag, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 2820096
+- dtype: Decimal
+  kind: derived
+  name: percentage_drempelinkomen_alleenstaande
+  source: wet_op_de_zorgtoeslag, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.01896
+- dtype: Decimal
+  kind: derived
+  name: percentage_drempelinkomen_partner
+  source: wet_op_de_zorgtoeslag, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.04273
+- dtype: Decimal
+  kind: derived
+  name: percentage_toetsingsinkomen
+  source: wet_op_de_zorgtoeslag, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 0.137
+- dtype: Decimal
+  kind: derived
+  name: vermogensgrens_gezamenlijk
+  source: wet_op_de_zorgtoeslag, article 3
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel3
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 17942900
+- dtype: Decimal
+  kind: derived
+  name: vermogensgrens_verzekerde
+  source: wet_op_de_zorgtoeslag, article 3
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel3
+  versions:
+  - effective_from: 2025-01-01
+    formula: !!str 14189600
+- dtype: Decimal
+  kind: derived
+  name: in_aanmerking_genomen_toetsingsinkomen_in_eurocent
+  source: Wet op de zorgtoeslag, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if ((heeft_toeslagpartner == true) and (not absent(toetsingsinkomen_toeslagpartner))):
+      (algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent +
+      toetsingsinkomen_toeslagpartner) else: algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent)'
+- dtype: Decimal
+  kind: derived
+  name: hoogte_zorgtoeslag_in_eurocent
+  source: Wet op de zorgtoeslag, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
+  versions:
+  - effective_from: 2025-01-01
+    formula: 'round(max(0, ((if (heeft_toeslagpartner == true): (2 * wet_op_de_zorgtoeslag_standaardpremie_in_eurocent)
+      else: wet_op_de_zorgtoeslag_standaardpremie_in_eurocent) - (((if (heeft_toeslagpartner
+      == true): percentage_drempelinkomen_partner else: percentage_drempelinkomen_alleenstaande)
+      * (if (heeft_toeslagpartner == true): drempelinkomen_aanvrager_met_toeslagpartner
+      else: wet_op_de_zorgtoeslag_drempelinkomen_alleenstaande)) + (if (in_aanmerking_genomen_toetsingsinkomen_in_eurocent
+      > (if (heeft_toeslagpartner == true): drempelinkomen_aanvrager_met_toeslagpartner
+      else: wet_op_de_zorgtoeslag_drempelinkomen_alleenstaande)): ((in_aanmerking_genomen_toetsingsinkomen_in_eurocent
+      - (if (heeft_toeslagpartner == true): drempelinkomen_aanvrager_met_toeslagpartner
+      else: wet_op_de_zorgtoeslag_drempelinkomen_alleenstaande)) * percentage_toetsingsinkomen)
+      else: 0)))))'
+- dtype: Judgment
+  kind: derived
+  name: heeft_recht_op_zorgtoeslag
+  source: Wet op de zorgtoeslag, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
+  versions:
+  - effective_from: 2025-01-01
+    formula: ((is_verzekerd == true) and (vermogen_onder_grens == true) and (hoogte_zorgtoeslag_in_eurocent
+      > 0))
+- dtype: Judgment
+  kind: derived
+  name: vermogen_onder_grens
+  source: Wet op de zorgtoeslag, article 3
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel3
+  versions:
+  - effective_from: 2025-01-01
+    formula: '((rendementsgrondslag_in_eurocent <= vermogensgrens_verzekerde) and
+      (if ((heeft_toeslagpartner == true) and (heeft_gehele_berekeningsjaar_dezelfde_partner
+      == true) and (not absent(vermogen_toeslagpartner))): ((rendementsgrondslag_in_eurocent
+      + vermogen_toeslagpartner) <= vermogensgrens_gezamenlijk) else: true))'
+- dtype: Decimal
+  kind: derived
+  name: wet_op_de_zorgtoeslag_standaardpremie_in_eurocent
+  source: wet_op_de_zorgtoeslag, article 4
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel4
+  versions:
+  - effective_from: 2025-01-01
+    formula: regeling_standaardpremie_standaardpremie_in_eurocent
+- dtype: Decimal
+  kind: derived
+  name: wet_op_de_zorgtoeslag_bevoegd_gezag
+  source: wet_op_de_zorgtoeslag, article 5
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel5
+  versions:
+  - effective_from: 2025-01-01
+    formula: '"Dienst Toeslagen"'
+- dtype: Decimal
+  kind: derived
+  name: wet_op_de_zorgtoeslag_wet_naam
+  source: wet_op_de_zorgtoeslag, article 8
+  source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel8
+  versions:
+  - effective_from: 2025-01-01
+    formula: '"Wet op de zorgtoeslag"'

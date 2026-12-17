@@ -1,0 +1,55 @@
+% vreemdelingenwet_2000 — a twin of the RegelRecht law vreemdelingenwet_2000 (valid from 2000-11-23; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/vreemdelingenwet_2000/2000-11-23.yaml (sha256 be5b0019c8608ac57b548bbbcf9347de7465bc07c972c84010127ee3377de776).
+% RegelRecht law: {"$id":"vreemdelingenwet_2000","bwb_id":"BWBR0011823","name":"Vreemdelingenwet 2000","publication_date":"2026-01-01","regulatory_layer":"WET","source":"sources/vreemdelingenwet_2000/2000-11-23.yaml","url":"https://wetten.overheid.nl/BWBR0011823/2024-01-01","valid_from":"2000-11-23"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule minister is bevoegd holds.
+    the vreemdelingenwet 2000 termijn weken is *a number*.
+
+the knowledge base rr_vreemdelingenwet_2000 includes:
+
+
+% Vreemdelingenwet 2000 — rr:vreemdelingenwet_2000
+the text of "vreemdelingenwet_2000, article 14" is at "https://wetten.overheid.nl/BWBR0011823/2024-01-01#Artikel14".
+
+the text of "vreemdelingenwet_2000, article 69" is at "https://wetten.overheid.nl/BWBR0011823/2024-01-01#Artikel69".
+
+rule minister_is_bevoegd with provenance "vreemdelingenwet_2000, article 14":
+the rule minister is bevoegd holds.
+
+rule vreemdelingenwet_2000_termijn_weken with provenance "vreemdelingenwet_2000, article 69":
+the vreemdelingenwet 2000 termijn weken is a number N if
+    N = 4.
+
+% Every rule of the twin applies from 2000-11-23: a case dated earlier is refused, not answered.
+it must not be true that
+    the calculation date is a date D
+    and D < 2000-11-23.
+
+scenario Vreemdelingenwet_beschikking_triggers_AWB_hooks_with_override is, as stated in "sources/rr/vreemdelingenwet_2000.test.yaml" at case 1:
+    the calculation date is 2026-01-01.
+    q_minister_is_bevoegd expects answers ["the rule minister is bevoegd holds"].
+    q_vreemdelingenwet_2000_termijn_weken expects answers ["the vreemdelingenwet 2000 termijn weken is 4"].
+
+scenario Vreemdelingenwet_Art_14___minister_is_bevoegd_is_always_true is, as stated in "sources/rr/vreemdelingenwet_2000.test.yaml" at case 2:
+    the calculation date is 2026-01-01.
+    q_minister_is_bevoegd expects answers ["the rule minister is bevoegd holds"].
+
+query q_minister_is_bevoegd is:
+    the rule minister is bevoegd holds.
+
+query q_vreemdelingenwet_2000_termijn_weken is:
+    the vreemdelingenwet 2000 termijn weken is which number.
+

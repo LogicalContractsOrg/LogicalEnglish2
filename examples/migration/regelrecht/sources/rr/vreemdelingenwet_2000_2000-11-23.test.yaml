@@ -1,0 +1,13 @@
+- input: {}
+  name: Vreemdelingenwet beschikking triggers AWB hooks with override
+  output:
+    rr:vreemdelingenwet_2000#minister_is_bevoegd: true
+    rr:vreemdelingenwet_2000#vreemdelingenwet_2000_termijn_weken: 4
+  period:
+    start: 2026-01-01
+- input: {}
+  name: Vreemdelingenwet Art 14 — minister_is_bevoegd is always true
+  output:
+    rr:vreemdelingenwet_2000#minister_is_bevoegd: true
+  period:
+    start: 2026-01-01

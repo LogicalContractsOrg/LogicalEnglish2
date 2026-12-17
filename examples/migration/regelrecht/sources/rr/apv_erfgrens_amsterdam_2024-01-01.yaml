@@ -1,0 +1,21 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: apv_erfgrens_amsterdam
+rules:
+- dtype: Decimal
+  kind: input
+  name: postcode
+- dtype: Text
+  kind: input
+  name: type_beplanting
+- dtype: Decimal
+  kind: derived
+  name: gemeentelijke_afstand_cm
+  source: apv_erfgrens_amsterdam, article 2.75
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR000000/amsterdam/apv_erfgrens#artikel2.75
+  versions:
+  - effective_from: 2024-01-01
+    formula: '(if ((type_beplanting == "boom") and (postcode >= 1011) and (postcode
+      <= 1018)): 100 elif (type_beplanting == "heg_of_heester"): 50)'

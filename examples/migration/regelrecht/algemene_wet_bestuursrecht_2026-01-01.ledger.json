@@ -1,0 +1,565 @@
+{
+  "counts": {"approximated":14,"encoded":28,"residue":22},
+  "entries": [
+    {
+      "element":"rr:algemene_wet_bestuursrecht#aanvraag_ondertekend",
+      "in_program":"the rule aanvraag ondertekend holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#adres_aanvrager",
+      "in_program":"the adres aanvrager is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#adres_indiener",
+      "in_program":"the adres indiener is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#besluit_basis",
+      "in_program":"the besluit basis is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#besluit_taken_on",
+      "in_program":"the besluit taken on is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#bestreden_besluit_outputs",
+      "in_program":"the bestreden besluit outputs is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#bezwaar_of_beroepschrift_ondertekend",
+      "in_program":"the rule bezwaar of beroepschrift ondertekend holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#dagtekening",
+      "in_program":"the dagtekening is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#dagtekening_bezwaar_of_beroepschrift",
+      "in_program":"the dagtekening bezwaar of beroepschrift is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#datum_ontvangst",
+      "in_program":"the datum ontvangst is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#datum_ontvangst_bezwaar_of_beroepschrift",
+      "in_program":"the datum ontvangst bezwaar of beroepschrift is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#elektronisch_bereikbaar_kenbaar_gemaakt",
+      "in_program":"the rule elektronisch bereikbaar kenbaar gemaakt holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#gevraagde_beschikking",
+      "in_program":"the gevraagde beschikking is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#grond_afzien_van_horen",
+      "in_program":"the grond afzien van horen is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#gronden_bezwaar_of_beroep",
+      "in_program":"the gronden bezwaar of beroep is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#heroverweging_outputs",
+      "in_program":"the heroverweging outputs is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#naam_aanvrager",
+      "in_program":"the naam aanvrager is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#naam_indiener",
+      "in_program":"the naam indiener is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#omschrijving_bestreden_besluit",
+      "in_program":"the omschrijving bestreden besluit is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#elektronisch_verzenden_toegestaan",
+      "in_program":"the rule elektronisch verzenden toegestaan holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#bekendmaking_datum",
+      "in_program":"the bekendmaking datum is *a date*",
+      "kind":"derived",
+      "mapping":"residue block r1 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#rechtsmiddel",
+      "in_program":"the rechtsmiddel is *a text*",
+      "kind":"derived",
+      "mapping":"residue block r5 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#rechtsmiddel_door",
+      "in_program":"the rechtsmiddel door is *a text*",
+      "kind":"derived",
+      "mapping":"residue block r6 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#rechtsmiddel_bij",
+      "in_program":"the rechtsmiddel bij is *a text*",
+      "kind":"derived",
+      "mapping":"residue block r7 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#termijn_einddatum",
+      "in_program":"the termijn einddatum is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"it reads residue (laatste_dag_termijn), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#motivering_vereist",
+      "in_program":"the rule motivering vereist holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#wettelijk_voorschrift",
+      "in_program":"the wettelijk voorschrift is *a text*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#aanvraag_bevat_wat_artikel_4_2_eist",
+      "in_program":"the rule aanvraag bevat wat artikel 4 2 eist holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#algemene_wet_bestuursrecht_uiterste_beslisdatum",
+      "in_program":"the algemene wet bestuursrecht uiterste beslisdatum is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"it reads residue (wettelijke_beslistermijn), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#redelijke_beslistermijn_einddatum",
+      "in_program":"the redelijke beslistermijn einddatum is *a date*",
+      "kind":"derived",
+      "mapping":"residue block r2 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#bezwaar_of_beroepschrift_bevat_wat_artikel_6_5_eist",
+      "in_program":"the rule bezwaar of beroepschrift bevat wat artikel 6 5 eist holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#algemene_wet_bestuursrecht_termijn_weken",
+      "in_program":"the algemene wet bestuursrecht termijn weken is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#termijn_startdatum",
+      "in_program":"the termijn startdatum is *a date*",
+      "kind":"derived",
+      "mapping":"residue block r3 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#laatste_dag_termijn",
+      "in_program":"the laatste dag termijn is *a date*",
+      "kind":"derived",
+      "mapping":"residue block r4 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#bezwaar_of_beroepschrift_tijdig_ingediend",
+      "in_program":"the rule bezwaar of beroepschrift tijdig ingediend holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"it reads residue (laatste_dag_termijn), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#rechtsmiddel",
+      "in_program":"the rechtsmiddel is *a text*",
+      "kind":"derived",
+      "mapping":"residue block r5 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#rechtsmiddel_door",
+      "in_program":"the rechtsmiddel door is *a text*",
+      "kind":"derived",
+      "mapping":"residue block r6 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#rechtsmiddel_bij",
+      "in_program":"the rechtsmiddel bij is *a text*",
+      "kind":"derived",
+      "mapping":"residue block r7 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#termijn_einddatum",
+      "in_program":"the termijn einddatum is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"it reads residue (laatste_dag_termijn), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#bezwaar_gaat_voor",
+      "in_program":"the rule bezwaar gaat voor holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#beslistermijn_bezwaar_einddatum",
+      "in_program":"the beslistermijn bezwaar einddatum is *a date*",
+      "kind":"derived",
+      "mapping":"residue block r8 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#bezwaar_ontvankelijk",
+      "in_program":"the rule bezwaar ontvankelijk holds",
+      "kind":"derived",
+      "mapping":"residue block r9 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#heroverweging_geeft_aanleiding",
+      "in_program":"the rule heroverweging geeft aanleiding holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"it reads residue (bezwaar_ontvankelijk), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#bestreden_besluit_herroepen",
+      "in_program":"the rule bestreden besluit herroepen holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"it reads residue (bezwaar_ontvankelijk), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#nieuw_besluit",
+      "in_program":"the nieuw besluit is *a number*",
+      "kind":"derived",
+      "mapping":"residue block r10 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#grond_afzien_van_horen_vermelden",
+      "in_program":"the grond afzien van horen vermelden is *a text*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#beroep_ontvankelijk",
+      "in_program":"the rule beroep ontvankelijk holds",
+      "kind":"derived",
+      "mapping":"residue block r11 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#beroep_gegrond",
+      "in_program":"the rule beroep gegrond holds",
+      "kind":"derived",
+      "mapping":"residue block r12 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#uitspraak_strekt_tot",
+      "in_program":"the uitspraak strekt tot is *a text*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"it reads residue (beroep_gegrond, beroep_ontvankelijk), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#geschonden_geoordeelde_rechtsregel",
+      "in_program":"the geschonden geoordeelde rechtsregel is *a text*",
+      "kind":"derived",
+      "mapping":"residue block r13 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#bestreden_besluit_vernietigd",
+      "in_program":"the rule bestreden besluit vernietigd holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"it reads residue (beroep_gegrond), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#rechtsgevolgen_vernietigd",
+      "in_program":"the rule rechtsgevolgen vernietigd holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"it reads residue (beroep_gegrond, vernietiging_rechtsgevolgen), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#opdracht_nieuw_besluit",
+      "in_program":"the rule opdracht nieuw besluit holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"it reads residue (beroep_gegrond, in_de_plaats_gesteld_besluit, vernietiging_rechtsgevolgen), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#termijn_nieuw_besluit_einddatum",
+      "in_program":"the termijn nieuw besluit einddatum is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"it reads residue (beroep_gegrond, gestelde_termijn_nieuw_besluit, in_de_plaats_gesteld_besluit, vernietiging_rechtsgevolgen), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#uitspraak_in_de_plaats",
+      "in_program":"the uitspraak in de plaats is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"it reads residue (beroep_gegrond, in_de_plaats_gesteld_besluit, vernietiging_rechtsgevolgen), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#primair_besluit_in_de_plaats",
+      "in_program":"the primair besluit in de plaats is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"it reads residue (beroep_gegrond, in_de_plaats_gesteld_primair_besluit, vernietiging_rechtsgevolgen), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#vernietiging_bestreden_besluit",
+      "in_program":"the rule vernietiging bestreden besluit holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#vernietiging_rechtsgevolgen",
+      "in_program":"the rule vernietiging rechtsgevolgen holds",
+      "kind":"derived",
+      "mapping":"residue block r14 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#in_de_plaats_gesteld_besluit",
+      "in_program":"the in de plaats gesteld besluit is *a number*",
+      "kind":"derived",
+      "mapping":"residue block r15 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#in_de_plaats_gesteld_primair_besluit",
+      "in_program":"the in de plaats gesteld primair besluit is *a number*",
+      "kind":"derived",
+      "mapping":"residue block r16 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#opdracht_tot_nieuw_besluit",
+      "in_program":"the rule opdracht tot nieuw besluit holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"it reads residue (in_de_plaats_gesteld_besluit, vernietiging_rechtsgevolgen), which the translation does not write",
+      "verdict":"approximated"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#gestelde_termijn_nieuw_besluit",
+      "in_program":"the gestelde termijn nieuw besluit is *a date*",
+      "kind":"derived",
+      "mapping":"residue block r17 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#namens_bestuursorgaan",
+      "in_program":"the namens bestuursorgaan is *a text*",
+      "kind":"derived",
+      "mapping":"residue block r18 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    },
+    {
+      "element":"rr:algemene_wet_bestuursrecht#wettelijke_beslistermijn",
+      "in_program":"the wettelijke beslistermijn is *a number*",
+      "kind":"derived",
+      "mapping":"residue block r19 with the rule's YAML",
+      "note":"",
+      "verdict":"residue"
+    }
+  ],
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":5,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_bezwaar_gaat_voor",
+	"result":"pass",
+	"scenario":"Objection_comes_first_against_a_decision_not_taken_on_objection"
+      },
+      {
+	"detail":"",
+	"query":"q_bezwaar_gaat_voor",
+	"result":"pass",
+	"scenario":"No_objection_against_a_decision_taken_on_objection"
+      },
+      {
+	"detail":"",
+	"query":"q_elektronisch_verzenden_toegestaan",
+	"result":"pass",
+	"scenario":"An_addressee_who_made_it_known_may_receive_the_message_electronically"
+      },
+      {
+	"detail":"",
+	"query":"q_elektronisch_verzenden_toegestaan",
+	"result":"pass",
+	"scenario":"An_addressee_who_did_not_make_it_known_may_not"
+      },
+      {
+	"detail":"",
+	"query":"q_elektronisch_verzenden_toegestaan",
+	"result":"pass",
+	"scenario":"An_addressee_of_whom_it_is_not_known_may_not"
+      }
+    ]
+  },
+  "meta": {
+    "artifacts": ["sources/rr/algemene_wet_bestuursrecht.yaml" ],
+    "date":"2026-12-17",
+    "licence":"EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties; the text is in LICENSE beside the twins)",
+    "program":"rr_algemene_wet_bestuursrecht",
+    "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
+    "translator":"LE2 migration/regelrecht"
+  },
+  "pending": [],
+  "pending_expectations":0,
+  "source_tests":5
+}

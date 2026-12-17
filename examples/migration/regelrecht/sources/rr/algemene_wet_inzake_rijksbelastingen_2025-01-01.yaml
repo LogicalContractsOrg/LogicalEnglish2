@@ -1,0 +1,57 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Algemene wet inzake rijksbelastingen
+rules:
+- dtype: Judgment
+  kind: input
+  name: aanslag_of_navorderingsaanslag_vastgesteld
+- dtype: Decimal
+  kind: input
+  name: belastbaar_loon
+- dtype: Decimal
+  kind: input
+  name: beleggingen
+- dtype: Decimal
+  kind: input
+  name: eigen_woning
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: schulden
+- dtype: Decimal
+  kind: input
+  name: spaargeld
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: verzamelinkomen_in_eurocent
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming
+- dtype: Decimal
+  kind: derived
+  name: inkomensgegeven_in_eurocent
+  source: algemene_wet_inzake_rijksbelastingen, article 21
+  source_document: https://wetten.overheid.nl/BWBR0002320/2025-01-01#Artikel21
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if aanslag_of_navorderingsaanslag_vastgesteld: verzamelinkomen_in_eurocent
+      else: belastbaar_loon)'

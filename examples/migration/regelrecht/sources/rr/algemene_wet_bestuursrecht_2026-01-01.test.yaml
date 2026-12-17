@@ -1,0 +1,36 @@
+- input:
+    rr:algemene_wet_bestuursrecht#input.besluit_basis: fictieve_vergunningswet#3
+    rr:algemene_wet_bestuursrecht#input.besluit_taken_on: fictieve_vergunningswet#3
+  name: Objection comes first against a decision not taken on objection
+  output:
+    rr:algemene_wet_bestuursrecht#bezwaar_gaat_voor: true
+  period:
+    start: 2026-03-12
+- input:
+    rr:algemene_wet_bestuursrecht#input.besluit_basis: algemene_wet_bestuursrecht#7:11
+    rr:algemene_wet_bestuursrecht#input.besluit_taken_on: algemene_wet_bestuursrecht#7:11
+  name: No objection against a decision taken on objection
+  output:
+    rr:algemene_wet_bestuursrecht#bezwaar_gaat_voor: false
+  period:
+    start: 2026-03-12
+- input:
+    rr:algemene_wet_bestuursrecht#input.elektronisch_bereikbaar_kenbaar_gemaakt: true
+  name: An addressee who made it known may receive the message electronically
+  output:
+    rr:algemene_wet_bestuursrecht#elektronisch_verzenden_toegestaan: true
+  period:
+    start: 2026-03-02
+- input:
+    rr:algemene_wet_bestuursrecht#input.elektronisch_bereikbaar_kenbaar_gemaakt: false
+  name: An addressee who did not make it known may not
+  output:
+    rr:algemene_wet_bestuursrecht#elektronisch_verzenden_toegestaan: false
+  period:
+    start: 2026-03-02
+- input: {}
+  name: An addressee of whom it is not known may not
+  output:
+    rr:algemene_wet_bestuursrecht#elektronisch_verzenden_toegestaan: false
+  period:
+    start: 2026-03-02

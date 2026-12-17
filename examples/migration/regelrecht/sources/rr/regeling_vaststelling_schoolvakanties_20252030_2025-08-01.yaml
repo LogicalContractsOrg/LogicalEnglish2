@@ -1,0 +1,172 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Regeling vaststelling schoolvakanties 2025–2030
+rules:
+- dtype: Text
+  kind: input
+  name: deel_van_gemeente
+- dtype: Decimal
+  kind: input
+  name: eerste_jaar_schooljaar
+- dtype: Text
+  kind: input
+  name: gemeente
+- dtype: Decimal
+  kind: input
+  name: jaar
+- dtype: Text
+  kind: input
+  name: provincie
+- dtype: Text
+  kind: derived
+  name: regio_van_school
+  source: Regeling vaststelling schoolvakanties 2025–2030, article 2
+  source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel2
+  versions:
+  - effective_from: 2025-08-01
+    formula: regelrecht_expression_untranslated(0)
+- dtype: Text
+  kind: derived
+  name: regio
+  overridable: true
+  source: regeling_vaststelling_schoolvakanties_20252030, article 3
+  source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel3
+  versions:
+  - effective_from: 2025-08-01
+    formula: '(if (gemeente == "Bonaire" or gemeente == "Sint-Eustatius" or gemeente
+      == "Saba"): "Caribisch Nederland" elif ((provincie == "Groningen" or provincie
+      == "Friesland" or provincie == "Drenthe" or provincie == "Overijssel" or provincie
+      == "Noord-Holland") or ((provincie == "Flevoland") and (gemeente != "Zeewolde"))
+      or ((provincie == "Gelderland") and (gemeente == "Hattem")) or ((provincie ==
+      "Utrecht") and ((gemeente == "Eemnes") or (deel_van_gemeente == "Abcoude")))):
+      "Noord" elif ((provincie == "Utrecht") or (provincie == "Zuid-Holland") or ((provincie
+      == "Flevoland") and (gemeente == "Zeewolde")) or ((provincie == "Gelderland")
+      and ((gemeente == "Aalten" or gemeente == "Apeldoorn" or gemeente == "Barneveld"
+      or gemeente == "Berkelland" or gemeente == "Bronckhorst" or gemeente == "Brummen"
+      or gemeente == "Buren" or gemeente == "Culemborg" or gemeente == "Doetinchem"
+      or gemeente == "Ede" or gemeente == "Elburg" or gemeente == "Epe" or gemeente
+      == "Ermelo" or gemeente == "Geldermalsen" or gemeente == "Harderwijk" or gemeente
+      == "Heerde" or gemeente == "Lingewaal" or gemeente == "Lochem" or gemeente ==
+      "Neerijnen" or gemeente == "Nijkerk" or gemeente == "Nunspeet" or gemeente ==
+      "Oldebroek" or gemeente == "Oost-Gelre" or gemeente == "Oude IJsselstreek" or
+      gemeente == "Putten" or gemeente == "Scherpenzeel" or gemeente == "Tiel" or
+      gemeente == "Voorst" or gemeente == "Wageningen" or gemeente == "Winterswijk"
+      or gemeente == "Zutphen") or ((gemeente == "Montferland") and (deel_van_gemeente
+      != "Didam")) or ((gemeente == "Neder-Betuwe") and (deel_van_gemeente != "Dodewaard"))))
+      or ((provincie == "Noord-Brabant") and (gemeente == "Altena") and (deel_van_gemeente
+      != "Aalburg" and deel_van_gemeente != "Hank" and deel_van_gemeente != "Dussen"))):
+      "Midden" elif ((provincie == "Limburg") or (provincie == "Noord-Brabant") or
+      (provincie == "Zeeland") or ((provincie == "Gelderland") and ((gemeente == "Arnhem"
+      or gemeente == "Berg en Dal" or gemeente == "Beuningen" or gemeente == "Doesburg"
+      or gemeente == "Druten" or gemeente == "Duiven" or gemeente == "Heumen" or gemeente
+      == "Lingewaard" or gemeente == "Maasdriel" or gemeente == "Nijmegen" or gemeente
+      == "Overbetuwe" or gemeente == "Renkum" or gemeente == "Rheden" or gemeente
+      == "Rijnwaarden" or gemeente == "Rozendaal" or gemeente == "Westervoort" or
+      gemeente == "West Maas en Waal" or gemeente == "Wijchen" or gemeente == "Zaltbommel"
+      or gemeente == "Zevenaar") or ((gemeente == "Neder-Betuwe") and (deel_van_gemeente
+      == "Dodewaard")) or ((gemeente == "Montferland") and (deel_van_gemeente == "Didam"))))):
+      "Zuid")'
+- dtype: Date
+  kind: derived
+  name: kerstvakantie_eerste_dag
+  source: regeling_vaststelling_schoolvakanties_20252030, article 5
+  source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel5
+  versions:
+  - effective_from: 2025-08-01
+    formula: '(if ((eerste_jaar_schooljaar == 2025) and (regio != "Caribisch Nederland")):
+      date("2025-12-20") elif ((eerste_jaar_schooljaar == 2026) and (regio != "Caribisch
+      Nederland")): date("2026-12-19") elif ((eerste_jaar_schooljaar == 2027) and
+      (regio != "Caribisch Nederland")): date("2027-12-25") elif ((eerste_jaar_schooljaar
+      == 2028) and (regio != "Caribisch Nederland")): date("2028-12-23") elif ((eerste_jaar_schooljaar
+      == 2029) and (regio != "Caribisch Nederland")): date("2029-12-22"))'
+- dtype: Date
+  kind: derived
+  name: kerstvakantie_laatste_dag
+  source: regeling_vaststelling_schoolvakanties_20252030, article 5
+  source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel5
+  versions:
+  - effective_from: 2025-08-01
+    formula: '(if ((eerste_jaar_schooljaar == 2025) and (regio != "Caribisch Nederland")):
+      date("2026-01-04") elif ((eerste_jaar_schooljaar == 2026) and (regio != "Caribisch
+      Nederland")): date("2027-01-03") elif ((eerste_jaar_schooljaar == 2027) and
+      (regio != "Caribisch Nederland")): date("2028-01-09") elif ((eerste_jaar_schooljaar
+      == 2028) and (regio != "Caribisch Nederland")): date("2029-01-07") elif ((eerste_jaar_schooljaar
+      == 2029) and (regio != "Caribisch Nederland")): date("2030-01-06"))'
+- dtype: Date
+  kind: derived
+  name: meivakantie_eerste_dag
+  source: regeling_vaststelling_schoolvakanties_20252030, article 5
+  source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel5
+  versions:
+  - effective_from: 2025-08-01
+    formula: '(if ((eerste_jaar_schooljaar == 2025) and (regio != "Caribisch Nederland")):
+      date("2026-04-25") elif ((eerste_jaar_schooljaar == 2026) and (regio != "Caribisch
+      Nederland")): date("2027-04-24") elif ((eerste_jaar_schooljaar == 2027) and
+      (regio != "Caribisch Nederland")): date("2028-04-29") elif ((eerste_jaar_schooljaar
+      == 2028) and (regio != "Caribisch Nederland")): date("2029-04-28") elif ((eerste_jaar_schooljaar
+      == 2029) and (regio != "Caribisch Nederland")): date("2030-04-27"))'
+- dtype: Date
+  kind: derived
+  name: meivakantie_laatste_dag
+  source: regeling_vaststelling_schoolvakanties_20252030, article 5
+  source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel5
+  versions:
+  - effective_from: 2025-08-01
+    formula: '(if ((eerste_jaar_schooljaar == 2025) and (regio != "Caribisch Nederland")):
+      date("2026-05-03") elif ((eerste_jaar_schooljaar == 2026) and (regio != "Caribisch
+      Nederland")): date("2027-05-02") elif ((eerste_jaar_schooljaar == 2027) and
+      (regio != "Caribisch Nederland")): date("2028-05-07") elif ((eerste_jaar_schooljaar
+      == 2028) and (regio != "Caribisch Nederland")): date("2029-05-06") elif ((eerste_jaar_schooljaar
+      == 2029) and (regio != "Caribisch Nederland")): date("2030-05-05"))'
+- dtype: Date
+  kind: derived
+  name: zomervakantie_eerste_dag
+  source: regeling_vaststelling_schoolvakanties_20252030, article 6
+  source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel6
+  versions:
+  - effective_from: 2025-08-01
+    formula: '(if ((regio == "Noord") and (jaar == 2026)): date("2026-07-04") elif
+      ((regio == "Noord") and (jaar == 2027)): date("2027-07-10") elif ((regio ==
+      "Noord") and (jaar == 2028)): date("2028-07-15") elif ((regio == "Noord") and
+      (jaar == 2029)): date("2029-07-21") elif ((regio == "Noord") and (jaar == 2030)):
+      date("2030-07-20") elif ((regio == "Midden") and (jaar == 2026)): date("2026-07-18")
+      elif ((regio == "Midden") and (jaar == 2027)): date("2027-07-17") elif ((regio
+      == "Midden") and (jaar == 2028)): date("2028-07-08") elif ((regio == "Midden")
+      and (jaar == 2029)): date("2029-07-07") elif ((regio == "Midden") and (jaar
+      == 2030)): date("2030-07-13") elif ((regio == "Zuid") and (jaar == 2026)): date("2026-07-11")
+      elif ((regio == "Zuid") and (jaar == 2027)): date("2027-07-24") elif ((regio
+      == "Zuid") and (jaar == 2028)): date("2028-07-22") elif ((regio == "Zuid") and
+      (jaar == 2029)): date("2029-07-14") elif ((regio == "Zuid") and (jaar == 2030)):
+      date("2030-07-06") elif ((regio == "Caribisch Nederland") and (jaar == 2026)):
+      date("2026-07-04") elif ((regio == "Caribisch Nederland") and (jaar == 2027)):
+      date("2027-07-10") elif ((regio == "Caribisch Nederland") and (jaar == 2028)):
+      date("2028-07-08") elif ((regio == "Caribisch Nederland") and (jaar == 2029)):
+      date("2029-07-07") elif ((regio == "Caribisch Nederland") and (jaar == 2030)):
+      date("2030-07-06"))'
+- dtype: Date
+  kind: derived
+  name: zomervakantie_laatste_dag
+  source: regeling_vaststelling_schoolvakanties_20252030, article 6
+  source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel6
+  versions:
+  - effective_from: 2025-08-01
+    formula: '(if ((regio == "Noord") and (jaar == 2026)): date("2026-08-16") elif
+      ((regio == "Noord") and (jaar == 2027)): date("2027-08-22") elif ((regio ==
+      "Noord") and (jaar == 2028)): date("2028-08-27") elif ((regio == "Noord") and
+      (jaar == 2029)): date("2029-09-02") elif ((regio == "Noord") and (jaar == 2030)):
+      date("2030-09-01") elif ((regio == "Midden") and (jaar == 2026)): date("2026-08-30")
+      elif ((regio == "Midden") and (jaar == 2027)): date("2027-08-29") elif ((regio
+      == "Midden") and (jaar == 2028)): date("2028-08-20") elif ((regio == "Midden")
+      and (jaar == 2029)): date("2029-08-19") elif ((regio == "Midden") and (jaar
+      == 2030)): date("2030-08-25") elif ((regio == "Zuid") and (jaar == 2026)): date("2026-08-23")
+      elif ((regio == "Zuid") and (jaar == 2027)): date("2027-09-05") elif ((regio
+      == "Zuid") and (jaar == 2028)): date("2028-09-03") elif ((regio == "Zuid") and
+      (jaar == 2029)): date("2029-08-26") elif ((regio == "Zuid") and (jaar == 2030)):
+      date("2030-08-18") elif ((regio == "Caribisch Nederland") and (jaar == 2026)):
+      date("2026-08-16") elif ((regio == "Caribisch Nederland") and (jaar == 2027)):
+      date("2027-08-22") elif ((regio == "Caribisch Nederland") and (jaar == 2028)):
+      date("2028-08-20") elif ((regio == "Caribisch Nederland") and (jaar == 2029)):
+      date("2029-08-19") elif ((regio == "Caribisch Nederland") and (jaar == 2030)):
+      date("2030-08-18"))'

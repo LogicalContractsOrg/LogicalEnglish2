@@ -1,0 +1,50 @@
+% algemene_wet_inzake_rijksbelastingen — a twin of the RegelRecht law algemene_wet_inzake_rijksbelastingen (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/algemene_wet_inzake_rijksbelastingen/2025-01-01.yaml (sha256 7e3336fb041ef8fc89e2213954200feef37cd6054bf444c361ca99986ca3f92f).
+% RegelRecht law: {"$id":"algemene_wet_inzake_rijksbelastingen","bwb_id":"BWBR0002320","name":"Algemene wet inzake rijksbelastingen","publication_date":"2025-12-23","regulatory_layer":"WET","source":"sources/algemene_wet_inzake_rijksbelastingen/2025-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0002320/2025-01-01","valid_from":"2025-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_algemene_wet_inzake_rijksbelastingen includes these resources:
+    "wet_inkomstenbelasting_2001_2024-01-01",
+    "wet_inkomstenbelasting_2001_2025-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the rule aanslag of navorderingsaanslag vastgesteld holds; scenario element.
+    the belastbaar loon is *a number*; scenario element.
+    the beleggingen is *a number*; scenario element.
+    the eigen woning is *a number*; scenario element.
+    the loon uit dienstbetrekking is *a number*; scenario element.
+    the onroerend goed is *a number*; scenario element.
+    the reguliere voordelen is *a number*; scenario element.
+    the resultaat overige werkzaamheden is *a number*; scenario element.
+    the schulden is *a number*; scenario element.
+    the spaargeld is *a number*; scenario element.
+    the uitkeringen en pensioenen is *a number*; scenario element.
+    the vervreemdingsvoordelen is *a number*; scenario element.
+    the winst uit onderneming is *a number*; scenario element.
+    the inkomensgegeven in eurocent is *a number*.
+
+the knowledge base rr_algemene_wet_inzake_rijksbelastingen includes:
+
+
+% Algemene wet inzake rijksbelastingen — rr:algemene_wet_inzake_rijksbelastingen
+the text of "algemene_wet_inzake_rijksbelastingen, article 21" is at "https://wetten.overheid.nl/BWBR0002320/2025-01-01#Artikel21".
+
+rule inkomensgegeven_in_eurocent with provenance "algemene_wet_inzake_rijksbelastingen, article 21":
+the inkomensgegeven in eurocent is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rule aanslag of navorderingsaanslag vastgesteld holds
+        and the verzamelinkomen in eurocent is the number
+        otherwise the belastbaar loon is the number.
+

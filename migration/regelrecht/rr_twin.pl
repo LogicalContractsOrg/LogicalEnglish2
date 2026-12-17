@@ -57,7 +57,7 @@
 :- use_module('../rulespec/rulespec_reader').
 :- use_module('../rulespec/rulespec_twin').
 
-:- dynamic lib_/2, upload_law_/3, missing_law_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
+:- dynamic lib_/2, upload_law_/3, missing_law_/1, built_with_pending_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
 :- thread_local unit_suffix_/2, out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
 
 %   The state of one lowering, over the law and the laws it cites:
@@ -83,22 +83,62 @@
 lower_law(LawFile, Id, Module, Tests) :-
     law_corpus(LawFile, C), nb_setval(rr_corpus, C),
     direct_cited(LawFile, RFs),
-    forall(member(RF, RFs), ensure_lib(RF)),
+    forall(( member(RF, RFs), \+ pending_implementer(LawFile, RF) ), ensure_lib(RF)),
     nb_setval(rr_corpus, C),                    % (again: a cited law's lowering set it)
     lower_one(LawFile, RFs, Id, Module, Tests).
 
 %   direct_cited(+File, -Files): the laws its inputs read, each the version
 %   in force at the law's own date (or its latest one).
+%   Every version of a cited law in the law's corpus is included, not only
+%   the one in force at the citing law's valid_from: each version's rules
+%   hold from its valid_from to the day before the next version, so the
+%   case's calculation date picks the version when the twin runs, as
+%   RegelRecht's engine picks it by the reference date. The implementing
+%   regulations of the law's open terms (`implements:`, every version) are
+%   read the same way.
 direct_cited(F, RFs) :-
     read_law(F, law(Meta, _)),
     law_valid_from(F, Meta, VF),
-    findall(RF, cited_of(F, VF, RF), RFs0),
-    sort(RFs0, RFs).
+    findall(RF, ( cited_of(F, VF, RF0), other_versions(RF0, RF) ), RFs0),
+    findall(RF, ( implementer(F, _, _, RF0), other_versions(RF0, RF) ), RFs1),
+    append(RFs0, RFs1, RFs2),
+    sort(RFs2, RFs).
 
+%   other_versions(+File, -Version): File, or another version of its law in
+%   the same corpus (a law of an upload or not in the index: File alone).
+other_versions(F, V) :-
+    (   catch(rr_oracle:law_index_ready, _, fail), rr_oracle:law_index(Id, _, F), law_corpus(F, C), C \== none
+    ->  findall(F1, ( rr_oracle:law_index(Id, _, F1), law_corpus(F1, C) ), Vs0), sort(Vs0, Vs), member(V, Vs)
+    ;   V = F
+    ).
+
+%   implementer(+LawFile, -Term, -ImplId, -ImplFile): a regulation of the
+%   law's corpus that fills one of its open terms (`implements: {law: L,
+%   open_term: T}`, RFC-003).
+:- dynamic impl_index_/4, impl_index_built_/0.
+implementer(F, T, IId, IF) :-
+    read_law(F, law(Meta, _)), get_dict(id, Meta, L0), atom_string(L, L0),
+    law_corpus(F, C),
+    impl_index_ready,
+    impl_index_(L, T, IId, IF), law_corpus(IF, C).
+
+impl_index_ready :- impl_index_built_, !.
+impl_index_ready :-
+    law_files(Fs),
+    forall(( member(F, Fs), catch(read_law(F, law(M, As)), _, fail), get_dict(id, M, I0), atom_string(I, I0),
+             member(article(_, _, MR), As), MR \== none, member(Im, MR.implements), is_dict(Im),
+             get_dict(law, Im, L0), get_dict(open_term, Im, T0), atom_string(L, L0), atom_string(T, T0) ),
+           assertz(impl_index_(L, T, I, F))),
+    assertz(impl_index_built_).
+
+%   A law that names itself as the regulation of an input (`regulation:
+%   wet_inkomstenbelasting_2001` inside that law, for its own box1_inkomen)
+%   reads its own output: no law is cited, and there is no cycle
+%   (input_alias/3 reads the output by its name).
 cited_of(F, VF, RF) :-
-    read_law(F, law(_, Arts)),
+    read_law(F, law(Meta, Arts)), get_dict(id, Meta, Own0), atom_string(Own, Own0),
     member(article(_, _, MR), Arts), MR \== none, member(I, MR.inputs), get_dict(source, I, S), is_dict(S),
-    get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0), cited_file(R, VF, RF).
+    get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0), R \== Own, cited_file(R, VF, RF).
 
 %   A law it reads: among the files of an upload first (the version in
 %   force at Date, or the latest), then in the pinned corpus. A law found in
@@ -138,7 +178,8 @@ ensure_lib(F) :-
     ->  catch(build(F, Id, Module, Cases, Left), E, print_message(error, E))
     ;   Info = refused(W) -> format("refused ~w: ~w~n", [F, W])
     ;   true
-    ).
+    ),
+    lower_implementers(F).
 
 %   What a law's own lowering made: its names and their kinds, types, its
 %   yes-or-no inputs of three values, the fields of records it reads, and
@@ -156,13 +197,15 @@ snapshot(F, Id, Module, Tests, lib(LawId, VF, Names, Types, Tris, Fields, Inputs
     append(Types0, ITypes, Types),
     findall(G, tri_(G), Tris00), findall(opt(G), optional_(G), Opts), append(Tris00, Opts, Tris0), findall(pres(G), presence_(G), Pres),
     findall(list(G, E, M), list_ent_(G, E, M), Lists), findall(item(E, Fd, FG, T), item_field_(E, Fd, FG, T), Items),
-    append([Tris0, Pres, Lists, Items], Tris),
+    findall(ovr(L, N), overr_(L, N), Ovr),
+    append([Tris0, Pres, Lists, Items, Ovr], Tris),
     findall(G-BF-T, field_input_(G, BF, T), Fields).
 
 lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     read_law(LawFile, law(Meta, Arts)),
     get_dict(id, Meta, LawId0), atom_string(LawId, LawId0),
     atom_concat('rr:', LawId, Id),
+    nb_setval(rr_cur_law, LawId),
     law_valid_from(LawFile, Meta, VF),
     law_until(LawId, VF, Until), nb_setval(rr_until, Until),
     law_citations(LawFile, LawId, Arts),
@@ -173,10 +216,12 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     retractall(dep_(_, _)), retractall(residue_out_(_)), retractall(residue_in_(_, _)),
     retractall(extra_rule_(_)), retractall(list_ent_(_, _, _)), retractall(item_field_(_, _, _, _)),
     nb_setval(rr_item, none),
-    findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs),
-    (   AMRs == [] -> throw(rr_twin_refused("no article has machine_readable")) ; true ),
+    findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs0),
+    (   AMRs0 == [] -> throw(rr_twin_refused("no article has machine_readable")) ; true ),
     %  the laws it reads, as their own lowerings named them
-    forall(member(RF, RFs), cited_names(RF, true)),
+    forall(( member(RF, RFs), \+ pending_implementer(LawFile, RF) ), cited_names(RF, true)),
+    %  an open term that a regulation fills reads that regulation's output
+    implementer_terms(LawFile, LawId, AMRs0, AMRs),
     Law = law(LawId, LawFile, VF, AMRs),
     law_names(Law),
     law_aliases(Law),
@@ -206,7 +251,12 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     %  twin's text again (strip_/1): the included twin declares them
     sort(Read, ReadSet),
     findall(G-_{name: G, kind: input, dtype: T}, ( member(G, ReadSet), kind_(G, cited(K)), K \== input, dtype_(G, T),
-                                                   assertz(strip_(G)) ), CRs),
+                                                   assertz(strip_(G)) ), CRs0),
+    %  a value of an included twin that a case may give in place of its rule
+    %  (overridable): the case's input here too
+    findall(G-_{name: G, kind: input, dtype: T}, ( overr_(OL, ON), OL \== LawId, gname_(OL, ON, G), \+ memberchk(G, ReadSet),
+                                                   ( dtype_(G, T) -> true ; T = "Decimal" ), assertz(strip_(G)) ), CRs1),
+    append(CRs0, CRs1, CRs),
     findall(G-R, ( member(RF, RFs), lib_(RF, lib(_, _, _, _, _, _, Ins-_-_, _, _, _)),
                    member(G-R, Ins), \+ memberchk(G, Bridged) ), LRs),
     append([IRs0, FRs, CRs, LRs], IRs1),
@@ -216,7 +266,10 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
                  gname_(LawId, N, G), memberchk(G, Read), formula(lit(V), F), def_dtype(V, T),
                  b_setval(rr_out, none), rule_dict(G, T, A, LawId, VF, F, R) ), Defs),
     findall(R, extra_rule_(R), Extra),                % the members of lists (FOREACH)
-    findall(N, ( member(R, Extra), get_dict(name, R, N) ), ENs),
+    findall(N, ( member(R, Extra), get_dict(name, R, N) ), ENs0),
+    %  (a value the law computes is no input of it, though a law it reads
+    %  declares it so: the term a regulation of a cycle fills)
+    findall(N, ( member(R, Derived), get_dict(name, R, N), atom_string(NA, N), kind_(NA, output) ), DNs), append(ENs0, DNs, ENs),
     exclude(named_in(ENs), Inputs, Inputs1),          % (theirs: with the entity)
     append([Inputs1, Defs, Derived, Bridges, Extra], Rules),
     forall(( member(R, Rules), get_dict(name, R, RN) ), assertz(module_name_(RN))),
@@ -228,6 +281,144 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     %  (the others are the tests of another version of the law)
     include(in_span(VF, Until), Cases0, Cases).
 
+%   implementer_terms(+File, +Law, +AMRs0, -AMRs): each open term that a
+%   regulation of the corpus fills (`implements:`, RFC-003) reads that
+%   regulation's output of the term's name, through the name `__impl_<T>`:
+%   an action of the term's own name that reads the term (`standaardpremie:
+%   $standaardpremie`) reads the regulation instead; a term with a default
+%   becomes an action whose value is the regulation's when it gives one,
+%   and the default otherwise (the engine: a silent implementation leaves
+%   the law's own rule). A regulation of a municipality (`gemeente_code`)
+%   fills the term only for a case of that municipality, when the law has
+%   a `gemeente_code` parameter.
+%   A regulation that fills a term of the law and reads the law in turn (the
+%   Diemen ordinance and the Participatiewet) is a cycle of two laws, which
+%   RegelRecht resolves one output at a time. Neither twin is lowered first:
+%   the regulation's lowering is still under way (pending_implementer/2), so
+%   the law reads the output by the name the regulation's own lowering gives
+%   it (expected_global/4), and includes its twin; LE takes a cycle of
+%   includes (each program once).
+implementer_terms(F, L, AMRs0, AMRs) :-
+    findall(T-IId-Code, ( implementer(F, T, IId, IF), ( pending_implementer(F, IF) ; lib_(IF, lib(_, _, _, _, _, _, _, _, _, _)) ),
+                          impl_code(IF, Code) ), TIs0),
+    sort(TIs0, TIs),
+    forall(( member(T-IId-_, TIs), ( gname_(IId, T, G), \+ pending_implementer(F, _) -> true ; expected_global(IId, T, output, G), pending_include(F, IId) ) ),
+           ( atom_concat('__impl_', T, IN), set_alias(L, IN, G),
+             ( dtype_(G, _) -> true ; term_dtype(AMRs0, T, DT), assertz(dtype_(G, DT)) ) )),
+    nb_setval(rr_cur_amrs, AMRs0),
+    maplist(impl_amr(L, TIs), AMRs0, AMRs).
+
+term_dtype(AMRs, T, DT) :-
+    (   member(_-MR, AMRs), member(OT, MR.open_terms), get_dict(id, OT, T0), atom_string(T, T0),
+        catch(param_dtype(OT, DT), _, fail) -> true
+    ;   DT = "Decimal"
+    ).
+
+%   A regulation that fills a term of the law, not lowered yet (or under
+%   way): it is lowered after the law (lower_law/4 does not lower it first,
+%   ensure_lib/1 and twin_file/1 lower it after), so that it can read the
+%   law's names.
+pending_implementer(F, IF) :- implementer(F, _, _, IF), ( lib_(IF, pending) ; \+ lib_(IF, _) ),
+    \+ ( read_law(F, law(M, _)), law_valid_from(F, M, VF), cited_of(F, VF, RF0), other_versions(RF0, IF) ), !.   % (one it also reads: lowered first)
+
+lower_implementers(F) :-
+    forall(implementer(F, _, _, IF), ensure_lib(IF)),
+    second_pass(F).
+
+%   second_pass(+File): a law lowered while a regulation that fills one of
+%   its terms was still to be lowered (a cycle) is lowered and built again
+%   once that regulation is, so that its scenarios can give the
+%   regulation's inputs (Participatiewet's `gedragscategorie`, which the
+%   Diemen ordinance reads).
+second_pass(F) :-
+    (   built_with_pending_(F), \+ ( implementer(F, _, _, IF), lib_(IF, pending) )
+    ->  retractall(built_with_pending_(F)),
+        format("second pass ~w (a regulation that fills one of its terms reads it)~n", [F]),
+        retractall(lib_(F, _)), assertz(lib_(F, pending)),
+        catch(( lower_law(F, Id, Module, Tests), snapshot(F, Id, Module, Tests, Info) ),
+              rr_twin_refused(Why), Info = refused(Why)),
+        retractall(lib_(F, _)), assertz(lib_(F, Info)),
+        (   Info = lib(_, _, _, _, _, _, _, _, _, tests(Cases, Left))
+        ->  catch(build(F, Id, Module, Cases, Left), E, print_message(error, E)),
+            relock_includers(F)
+        ;   true
+        )
+    ;   true
+    ).
+
+%   relock_includers(+File): the lock files of the twins that include the
+%   twin of File, written again (the twin changed in a second pass, after
+%   the twins of its cycle were built).
+relock_includers(F) :-
+    out_dir(F, Dir), read_law(F, law(Meta, _)), get_dict(id, Meta, L0), atom_string(L, L0),
+    law_valid_from(F, Meta, VF), atomic_list_concat(Ps, '/', L), atomic_list_concat(Ps, '_', Slug),
+    format(atom(Me), "~w_~w.le", [Slug, VF]),
+    directory_files(Dir, Es),
+    forall(( member(E, Es), atom_concat(Base, '.includes.lock', E), atomic_list_concat([Dir, '/', E], LF),
+             read_file_to_string(LF, T, []), sub_string(T, _, _, _, Me) ),
+           ( split_string(T, "\n", "", Ls),
+             findall(I, ( member(Ln, Ls), split_string(Ln, " ", " ", P0), exclude(==(""), P0, [_, IF0]), atom_string(IF, IF0), atom_concat(I, '.le', IF) ), Incs),
+             lock_includes(Dir, Base, Incs) )).
+
+%   The twin of a pending regulation, included by its place (every version
+%   whose lowering is under way).
+pending_include(F, IId) :-
+    ( built_with_pending_(F) -> true ; assertz(built_with_pending_(F)) ),
+    forall(( implementer(F, _, IId, IF), pending_implementer(F, IF), read_law(IF, law(M, _)), law_valid_from(IF, M, VF0), atom_string(VF, VF0),
+             \+ include_(_-IId-VF) ),
+           assertz(include_(IF-IId-VF))).
+
+%   expected_global(+Law, +Name, +Kind, -Global): the name own_name/4 gives
+%   an output or a definition of Law in Law's own lowering (a common name
+%   with the law's name in front).
+expected_global(L, N, _, G) :-
+    downcase_atom(N, G0),
+    (   common_name(G0) -> atomic_list_concat(Ps, '/', L), atomic_list_concat(Ps, '_', Slug), format(atom(G), "~w_~w", [Slug, G0])
+    ;   G = G0
+    ),
+    ( kind_(G, _) -> true ; assertz(kind_(G, cited(output))) ).
+
+impl_code(IF, Code) :-
+    catch(yaml_read(IF, Y), _, Y = _{}),
+    ( get_dict(gemeente_code, Y, C0), C0 \== null -> format(string(Code), "~w", [C0]) ; Code = none ).
+
+impl_amr(L, TIs, A-MR0, A-MR) :-
+    findall(T, ( member(T-IId-_, TIs), atom_concat('__impl_', T, IN), alias_(L, IN, _) ), Ts0), sort(Ts0, Ts),
+    (   Ts == [] -> MR = MR0
+    ;   %  a term with a default: its value is the default's action (below),
+        %  and an action of its own name that only reads it is left out
+        exclude({MR0}/[action(O, E, _)]>>( atom_string(OA, O), member(OT, MR0.open_terms), get_dict(id, OT, T0), atom_string(OA, T0),
+                                           get_dict(default, OT, _), memberchk(OA, Ts), E = ref(R), atom_string(OA, R) ), MR0.actions, Acts0),
+        maplist(impl_action(Ts), Acts0, Acts1),
+        findall(action(T, E, none), ( member(OT, MR0.open_terms), get_dict(id, OT, T0), atom_string(T, T0), memberchk(T, Ts),
+                                      get_dict(default, OT, Df), get_dict(actions, Df, DAs), member(DA, DAs),
+                                      rr_reader:action(DA, action(O, DE, _)), atom_string(OA, O), OA == T,
+                                      impl_guard(L, T, TIs, Guard),
+                                      atom_concat('__impl_', T, IN),
+                                      E = if([op('AND', [Guard, op('NOT', [cmp('EQUALS', ref(IN), lit(null))])])-ref(IN)], DE) ), DefActs),
+        exclude([OT]>>( get_dict(id, OT, T0), atom_string(T, T0), memberchk(T, Ts), get_dict(default, OT, _) ), MR0.open_terms, OTs),
+        append(Acts1, DefActs, Acts),
+        MR = MR0.put(_{actions: Acts, open_terms: OTs})
+    ).
+
+impl_action(Ts, action(O, E0, LB), action(O, E, LB)) :-
+    atom_string(OA, O),
+    (   memberchk(OA, Ts), sub_term(ref(R), E0), atom_string(OA, R)
+    ->  atom_concat('__impl_', OA, IN), atom_string(IN, INS), mapsubterms(swap_ref(R, INS), E0, E)
+    ;   E = E0
+    ).
+
+swap_ref(R, IN, ref(X), ref(IN)) :- X == R.
+
+impl_guard(_, T, TIs, Guard) :-
+    (   member(T-_-Code, TIs), Code \== none, nb_current(rr_cur_amrs, AMRs),
+        member(_-MR, AMRs), member(P, MR.parameters), get_dict(name, P, "gemeente_code")
+    ->  Guard = cmp('EQUALS', ref("gemeente_code"), lit(Code))
+    ;   Guard = lit(true)
+    ).
+
+wip(Tags) :- member(T, Tags), atom_string(TA, T), memberchk(TA, ['@wip', wip]), !.
+
 in_span(VF, Until, Case) :-
     format(string(D), "~w", [Case.period.start]),
     D @>= VF, ( Until == none -> true ; D @=< Until ).
@@ -237,6 +428,8 @@ named_in(Ns, R) :- get_dict(name, R, N), memberchk(N, Ns).
 %   cited_names(+File, +Direct): the names of a cited law's own lowering, and
 %   those of the laws it includes in turn (one program, after the include); a
 %   name two laws define is refused (their rules would meet).
+cited_names(RF, _) :-                              % a version refused, another version of the law not
+    lib_(RF, refused(_)), other_versions(RF, RF2), RF2 \== RF, lib_(RF2, lib(_, _, _, _, _, _, _, _, _, _)), !.
 cited_names(RF, Direct) :-
     (   lib_(RF, lib(R, VF, Names, Types, Tris, Fields, _-Deps-Residue, _, _, _)) -> true
     ;   lib_(RF, refused(Why)) -> format(string(M), "a law it reads is refused (~w): ~w", [RF, Why]), throw(rr_twin_refused(M))
@@ -251,6 +444,7 @@ cited_names(RF, Direct) :-
                                  ; X = opt(G) -> ( optional_(G) -> true ; assertz(optional_(G)) )
                                  ; X = list(G, E, M) -> ( list_ent_(G, E, M) -> true ; assertz(list_ent_(G, E, M)) )
                                  ; X = item(E, F, FG, T) -> ( item_field_(E, F, FG, _) -> true ; assertz(item_field_(E, F, FG, T)) )
+                                 ; X = ovr(OL, ON) -> ( overr_(OL, ON) -> true ; assertz(overr_(OL, ON)) )
                                  ; tri_(X) -> true ; assertz(tri_(X)) )),
         forall(member(G-BF-T, Fields), ( field_input_(G, _, _) -> true ; assertz(field_input_(G, BF, T)) )),
         forall(member(G-Rs, Deps), assertz(dep_(G, Rs))),
@@ -258,13 +452,21 @@ cited_names(RF, Direct) :-
         atomic_list_concat(RPs, '/', R), atomic_list_concat(RPs, '_', RSlug),
         forall(( member(G, Residue), memberchk(_-G-_, Names), \+ residue_in_(G, _) ),
                ( format(atom(Tw), "~w_~w", [RSlug, VF]), assertz(residue_in_(G, Tw)) )),
-        forall(cited_of(RF, VF, RF2), cited_names(RF2, false))
+        direct_cited(RF, RF2s),
+        forall(( member(RF2, RF2s), \+ pending_implementer(RF, RF2), \+ lib_(RF2, pending), \+ own_version(RF2) ), cited_names(RF2, false))   % (a cycle through a delegation: see implementer_terms/4)
     ).
 
+%   own_version(+File): a version of the law being lowered, which a law it
+%   reads reads in turn (a cycle through a delegation): its names are the
+%   law's own.
+own_version(F) :- nb_current(rr_cur_law, L), lib_(F, lib(L, _, _, _, _, _, _, _, _, _)), !.
+
 cited_name(R, N, G, K) :-
-    assertz(gname_(R, N, G)),
+    (   gname_(R, _, G0), G0 == G -> SameLaw = true ; SameLaw = false ),   % (another version of the same law)
+    ( gname_(R, N, G) -> true ; assertz(gname_(R, N, G)) ),
     (   kind_(G, K0)
     ->  (   K0 == cited(input), K == input -> true
+        ;   SameLaw == true -> true
         ;   format(string(M), "~w is a name of two laws it reads (~w)", [G, R]), throw(rr_twin_refused(M))
         )
     ;   assertz(kind_(G, cited(K)))
@@ -418,7 +620,16 @@ other_calls(Is, Others) :-
 
 input_alias(L, I, S) :-
     get_dict(name, I, N0), atom_string(N, N0),
-    (   get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0), missing_law_(R)
+    (   get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0), R == L
+    ->  get_dict(output, S, O0), atom_string(O, O0),           % the law's own output, read by its name
+        (   gname_(L, O, G) -> ( O == N -> true ; set_alias(L, N, G) )
+        ;   format(string(M), "~w reads its own ~w, which it does not compute", [L, O]), throw(rr_twin_refused(M))
+        ),
+        (   get_dict(parameters, S, PD), is_dict(PD)
+        ->  forall(get_dict(P, PD, X), pass_parameter(L, L, P, X))
+        ;   true
+        )
+    ;   get_dict(regulation, S, R0), R0 \== null, atom_string(R, R0), missing_law_(R)
     ->  input_name(L, I)                         % a law not at hand: what it gives is an input
     ;   get_dict(regulation, S, R0), R0 \== null
     ->  atom_string(R, R0), get_dict(output, S, O0), atom_string(O, O0),
@@ -891,13 +1102,15 @@ law_tests(LawFile, LawId, LawIds, Id, Cases, LeftOut) :-
     (   exists_directory(SD) -> directory_files(SD, Es) ; Es = [] ),
     findall(F, ( member(E, Es), file_name_extension(_, feature, E), atomic_list_concat([SD, '/', E], F) ), Fs0),
     sort(Fs0, Fs),
-    findall(C-L, ( member(F, Fs), feature_file(F, feature(_, B, Scs)), member(scenario(N, _, St), Scs),
+    findall(C-L, ( member(F, Fs), feature_file(F, feature(_, B, Scs)), member(scenario(N, Tags, St), Scs),
+                   \+ wip(Tags),                    % (RegelRecht's runner leaves @wip out: not yet what the engine does)
                    append(B, St, All), scenario_case(N, All, LawId, LawIds, Id, C, L) ), CLs),
     pairs_keys_values(CLs, Cases, Ls), sum_list(Ls, LeftOut).
 
 scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
     \+ ( member(S, Steps), ( S = findings(_) ; S = step(_, _) ; S = fails ) ),
-    \+ ( member(load(L0), Steps), atom_string(L, L0), \+ memberchk(L, LawIds) ),
+    %  (a law the scenario loads is at hand for the engine: the twin includes
+    %  the laws it reads, and a law it does not read changes nothing)
     \+ ( member(eval(_, L0), Steps), atom_string(L, L0), \+ memberchk(L, LawIds) ),
     member(eval(_, _), Steps), !,
     b_setval(rr_law, LawId),
@@ -1022,14 +1235,19 @@ twins :-
     forall(member(F, Fs), catch(twin_file(F), E, ( print_message(error, E) ))).
 
 twin_file(F) :-
-    (   lib_(F, _) -> true                       % built already, as a law another reads
-    ;   catch(( lower_law(F, Id, Module, tests(Cases0, Left)), R = ok ), rr_twin_refused(Why), R = refused(Why)),
-        (   R = refused(Why)
+    (   lib_(F, _) -> second_pass(F)              % built already, as a law another reads (again: see second_pass/1)
+    ;   assertz(lib_(F, pending)),               % (a law of a cycle reads it: implementer_terms/4)
+        catch(( lower_law(F, Id, Module, Tests), snapshot(F, Id, Module, Tests, Info) ),
+              rr_twin_refused(Why), Info = refused(Why)),
+        retractall(lib_(F, _)), assertz(lib_(F, Info)),
+        (   Info = refused(Why)
         ->  format("refused ~w: ~w~n", [F, Why])
-        ;   Cases0 == []
+        ;   Info = lib(_, _, _, _, _, _, _, _, _, tests([], _))
         ->  format("refused ~w: no scenario the lowering takes~n", [F])
-        ;   build(F, Id, Module, Cases0, Left)
-        )
+        ;   Info = lib(_, _, _, _, _, _, _, _, _, tests(Cases0, Left)),
+            build(F, Id, Module, Cases0, Left)
+        ),
+        lower_implementers(F)
     ).
 
 %   build(+File, +Id, +Module, +Cases, +Left): the twin. Residue
@@ -1048,6 +1266,10 @@ build(F, Id, Module0, Cases, Left) :-
     maplist(mark_approximated(Pending), Rules0, Rules),
     Module = Module0.put(rules, Rules),
     nb_setval(rr_pending, Pending), nb_setval(rr_pending_cases, []),
+    %  a law with several versions in its corpus: each rule keeps its dates
+    %  (no constraint that refuses an earlier case), so that a twin that
+    %  includes all the versions answers with the one in force on the date
+    (   other_versions(F, F2), F2 \== F -> nb_setval(rs_no_common_start, true) ; nb_setval(rs_no_common_start, false) ),
     build_once(F, Id, Module, Cases, LE0, Report0),
     %  an expectation of no answer (absent, unknown) that the twin answers:
     %  a difference from the engine, written pending with the reason, not
@@ -1077,8 +1299,9 @@ coverage(F, LE, report(_, _, _, Fid)) :-
     file_directory_name(F, Dir), atomic_list_concat([Dir, '/scenarios'], SD),
     (   exists_directory(SD) -> directory_files(SD, Es) ; Es = [] ),
     findall(FF, ( member(E, Es), file_name_extension(_, feature, E), atomic_list_concat([SD, '/', E], FF) ), Fs0), sort(Fs0, Fs),
-    findall(Why, ( member(FF, Fs), catch(feature_file(FF, feature(_, B, Scs)), _, fail), member(scenario(_, _, St), Scs),
-                   append(B, St, All), member(expect(_, V), All), expectation_class(All, V, LawId, VF, Until, Why) ), Ws),
+    findall(Why, ( member(FF, Fs), catch(feature_file(FF, feature(_, B, Scs)), _, fail), member(scenario(_, Tg, St), Scs),
+                   append(B, St, All), member(expect(_, V), All),
+                   ( wip(Tg) -> Why = 'not taken: @wip (RegelRecht''s own runner leaves it out)' ; expectation_class(All, V, LawId, VF, Until, Why) ) ), Ws),
     length(Ws, Total),
     msort(Ws, Ws1), clumped(Ws1, Cl0),
     ( Fid = fidelity(Pa, Fa, _, _) -> true ; Pa = 0, Fa = 0 ),

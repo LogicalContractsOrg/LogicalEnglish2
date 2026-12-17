@@ -1,0 +1,725 @@
+% algemene_wet_bestuursrecht — a twin of the RegelRecht law algemene_wet_bestuursrecht (valid from 1994-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/algemene_wet_bestuursrecht/artikel_1_1_bestuursorgaan/AWB-1994-01-01.yaml (sha256 876f3fd0e9791e21dea6a3cfac7f4ac71417aa1d3e696d026ef1e47826ce9f9c).
+% RegelRecht law: {"$id":"algemene_wet_bestuursrecht","bwb_id":"BWBR0005537","name":"Algemene wet bestuursrecht","publication_date":"1994-01-01","regulatory_layer":"WET","source":"sources/algemene_wet_bestuursrecht/AWB-1994-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0005537/1994-01-01","valid_from":"1994-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the bekendmaking datum is *a date*; scenario element.
+    the bevoegdheid bij of krachtens wet is *a text*; scenario element.
+    the criteria door overheid bepaald is *a text*; scenario element.
+    the heeft publiekrechtelijke bevoegdheid is *a text*; scenario element.
+    the is algemene rekenkamer is *a text*; scenario element.
+    the is ambtenarenrechtelijk besluit eigen personeel is *a text*; scenario element.
+    the is ctivd is *a text*; scenario element.
+    the is functionaris uitgezonderd orgaan is *a text*; scenario element.
+    the is ombudsman is *a text*; scenario element.
+    the is orgaan van rechtspersoon is *a text*; scenario element.
+    the is raad van state is *a text*; scenario element.
+    the is rechterlijk orgaan is *a text*; scenario element.
+    the is tib is *a text*; scenario element.
+    the is uitsluitend financiele uitkering is *a text*; scenario element.
+    the is volksvertegenwoordigend orgaan is *a text*; scenario element.
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is *a text*; scenario element.
+    the is wetgevende macht is *a text*; scenario element.
+    the overheidsfinanciering percentage is *a number*; scenario element.
+    the publiekrechtelijke rechtspersoon type is *a text*; scenario element.
+    the twee derde drempel is *a number*.
+    the case is excluded.
+    the case qualifies as bestuursorgaan.
+    the case is bestuursorgaan.
+    the case is orgaan.
+    the case is b orgaan.
+    the bestuursorgaan type is *a text*.
+    the exclusion reason is *a text*.
+    the rule motivering vereist holds.
+    the algemene wet bestuursrecht termijn weken is *a number*.
+    the termijn startdatum is *a date*.
+    the termijn einddatum is *a date*.
+    the rule not is excluded holds.
+
+the knowledge base rr_algemene_wet_bestuursrecht includes:
+
+
+% Algemene wet bestuursrecht — rr:algemene_wet_bestuursrecht
+the text of "algemene_wet_bestuursrecht, article 1" is at "https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1".
+
+the text of "algemene_wet_bestuursrecht, article 3:46" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel3:46".
+
+the text of "algemene_wet_bestuursrecht, article 6:7" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:7".
+
+the text of "algemene_wet_bestuursrecht, article 6:8" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8".
+
+rule twee_derde_drempel with provenance "algemene_wet_bestuursrecht, article 1":
+the twee derde drempel is a number N if
+    N = 66.67.
+
+rule is_excluded_1 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is excluded if
+    the is wetgevende macht is a text
+    and the text is equal to "yes".
+
+rule is_excluded_2 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is excluded if
+    the is volksvertegenwoordigend orgaan is a text
+    and the text is equal to "yes".
+
+rule is_excluded_3 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is excluded if
+    the is rechterlijk orgaan is a text
+    and the text is equal to "yes".
+
+rule is_excluded_4 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is excluded if
+    the is raad van state is a text
+    and the text is equal to "yes".
+
+rule is_excluded_5 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is excluded if
+    the is algemene rekenkamer is a text
+    and the text is equal to "yes".
+
+rule is_excluded_6 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is excluded if
+    the is ombudsman is a text
+    and the text is equal to "yes".
+
+rule is_excluded_7 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is excluded if
+    the is functionaris uitgezonderd orgaan is a text
+    and the text is equal to "yes".
+
+rule is_excluded_8 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is excluded if
+    the is ctivd is a text
+    and the text is equal to "yes".
+
+rule is_excluded_9 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is excluded if
+    the is tib is a text
+    and the text is equal to "yes".
+
+rule qualifies_as_bestuursorgaan_1 with provenance "algemene_wet_bestuursrecht, article 1":
+the case qualifies as bestuursorgaan if
+    the is orgaan van rechtspersoon is a text
+    and the text is equal to "yes"
+    and the publiekrechtelijke rechtspersoon type is a second text
+    and the second text is in ["RIJK", "PROVINCIE", "WATERSCHAP", "GEMEENTE", "OPENBAAR_LICHAAM"].
+
+rule qualifies_as_bestuursorgaan_2 with provenance "algemene_wet_bestuursrecht, article 1":
+the case qualifies as bestuursorgaan if
+    the heeft publiekrechtelijke bevoegdheid is a text
+    and the text is equal to "yes"
+    and the bevoegdheid bij of krachtens wet is a second text
+    and the second text is equal to "yes"
+    and the is uitsluitend financiele uitkering is a third text
+    and the third text is equal to "no".
+
+rule qualifies_as_bestuursorgaan_3 with provenance "algemene_wet_bestuursrecht, article 1":
+the case qualifies as bestuursorgaan if
+    the is uitsluitend financiele uitkering is a text
+    and the text is equal to "yes"
+    and the overheidsfinanciering percentage is a number N
+    and the twee derde drempel is a number M
+    and N >= M
+    and the criteria door overheid bepaald is a second text
+    and the second text is equal to "yes".
+
+rule is_bestuursorgaan_1 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is bestuursorgaan if
+    the case qualifies as bestuursorgaan
+    and the rule not is excluded holds.
+
+rule is_bestuursorgaan_2 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is bestuursorgaan if
+    the case is excluded
+    and the is ambtenarenrechtelijk besluit eigen personeel is a text
+    and the text is equal to "yes"
+    and the is voor het leven benoemde ambtenaar rvs of rekenkamer is a second text
+    and the second text is not equal to "yes".
+
+rule is_a_orgaan with provenance "algemene_wet_bestuursrecht, article 1":
+the case is orgaan if
+    the is orgaan van rechtspersoon is a text
+    and the text is equal to "yes"
+    and the publiekrechtelijke rechtspersoon type is a second text
+    and the second text is in ["RIJK", "PROVINCIE", "WATERSCHAP", "GEMEENTE", "OPENBAAR_LICHAAM"].
+
+rule is_b_orgaan_1 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is b orgaan if
+    the heeft publiekrechtelijke bevoegdheid is a text
+    and the text is equal to "yes"
+    and the bevoegdheid bij of krachtens wet is a second text
+    and the second text is equal to "yes"
+    and the is uitsluitend financiele uitkering is a third text
+    and the third text is equal to "no".
+
+rule is_b_orgaan_2 with provenance "algemene_wet_bestuursrecht, article 1":
+the case is b orgaan if
+    the is uitsluitend financiele uitkering is a text
+    and the text is equal to "yes"
+    and the overheidsfinanciering percentage is a number N
+    and the twee derde drempel is a number M
+    and N >= M
+    and the criteria door overheid bepaald is a second text
+    and the second text is equal to "yes".
+
+rule bestuursorgaan_type with provenance "algemene_wet_bestuursrecht, article 1":
+the bestuursorgaan type is a text if
+    the case is bestuursorgaan
+    and the case is orgaan
+    and the text is equal to "A_ORGAAN"
+    otherwise the case is bestuursorgaan
+    and the case is b orgaan
+    and the text is equal to "B_ORGAAN"
+    otherwise the text is equal to "GEEN_BESTUURSORGAAN".
+
+rule exclusion_reason with provenance "algemene_wet_bestuursrecht, article 1":
+the exclusion reason is a text if
+    the is wetgevende macht is a second text
+    and the second text is equal to "yes"
+    and the text is equal to "WETGEVENDE_MACHT"
+    otherwise the is volksvertegenwoordigend orgaan is a third text
+    and the third text is equal to "yes"
+    and the text is equal to "VOLKSVERTEGENWOORDIGEND_ORGAAN"
+    otherwise the is rechterlijk orgaan is a fourth text
+    and the fourth text is equal to "yes"
+    and the text is equal to "RECHTERLIJK_ORGAAN"
+    otherwise the is raad van state is a fifth text
+    and the fifth text is equal to "yes"
+    and the text is equal to "RAAD_VAN_STATE"
+    otherwise the is algemene rekenkamer is a sixth text
+    and the sixth text is equal to "yes"
+    and the text is equal to "ALGEMENE_REKENKAMER"
+    otherwise the is ombudsman is a text T
+    and T is equal to "yes"
+    and the text is equal to "OMBUDSMAN"
+    otherwise the is functionaris uitgezonderd orgaan is a text N
+    and N is equal to "yes"
+    and the text is equal to "FUNCTIONARIS_UITGEZONDERD_ORGAAN"
+    otherwise the is ctivd is a text M
+    and M is equal to "yes"
+    and the text is equal to "CTIVD"
+    otherwise the is tib is a text K
+    and K is equal to "yes"
+    and the text is equal to "TIB".
+
+rule motivering_vereist with provenance "algemene_wet_bestuursrecht, article 3:46":
+the rule motivering vereist holds.
+
+rule algemene_wet_bestuursrecht_termijn_weken with provenance "algemene_wet_bestuursrecht, article 6:7":
+the algemene wet bestuursrecht termijn weken is a number N if
+    N = 6.
+
+% RESIDUE r1 BEGIN: rr:algemene_wet_bestuursrecht#termijn_startdatum
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
+% Conclude: the termijn startdatum is *a date*.
+%   RuleSpec:
+%   | dtype: Date
+%   | kind: derived
+%   | name: termijn_startdatum
+%   | source: algemene_wet_bestuursrecht, article 6:8
+%   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
+%   | versions:
+%   | - effective_from: 1994-01-01
+%   |   formula: regelrecht_expression_untranslated(0)
+%   | 
+% RESIDUE r1 END
+
+% RESIDUE r2 BEGIN: rr:algemene_wet_bestuursrecht#termijn_einddatum
+% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
+% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
+% Conclude: the termijn einddatum is *a date*.
+%   RuleSpec:
+%   | dtype: Date
+%   | kind: derived
+%   | name: termijn_einddatum
+%   | source: algemene_wet_bestuursrecht, article 6:8
+%   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
+%   | versions:
+%   | - effective_from: 1994-01-01
+%   |   formula: regelrecht_expression_untranslated(0)
+%   | 
+% RESIDUE r2 END
+
+rule not_is_excluded with provenance "algemene_wet_bestuursrecht, article 1":
+the rule not is excluded holds if
+    the is wetgevende macht is a text
+    and the text is not equal to "yes"
+    and the is volksvertegenwoordigend orgaan is a second text
+    and the second text is not equal to "yes"
+    and the is rechterlijk orgaan is a third text
+    and the third text is not equal to "yes"
+    and the is raad van state is a fourth text
+    and the fourth text is not equal to "yes"
+    and the is algemene rekenkamer is a fifth text
+    and the fifth text is not equal to "yes"
+    and the is ombudsman is a sixth text
+    and the sixth text is not equal to "yes"
+    and the is functionaris uitgezonderd orgaan is a text T
+    and T is not equal to "yes"
+    and the is ctivd is a text N
+    and N is not equal to "yes"
+    and the is tib is a text M
+    and M is not equal to "yes".
+
+scenario Gemeente_is_bestuursorgaan__A_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 1:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "yes".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    the publiekrechtelijke rechtspersoon type is "GEMEENTE".
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Provincie_is_bestuursorgaan__A_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 2:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "yes".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    the publiekrechtelijke rechtspersoon type is "PROVINCIE".
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Waterschap_is_bestuursorgaan__A_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 3:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "yes".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    the publiekrechtelijke rechtspersoon type is "WATERSCHAP".
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Rijksorgaan_is_bestuursorgaan__A_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 4:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "yes".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    the publiekrechtelijke rechtspersoon type is "RIJK".
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Openbaar_lichaam_is_bestuursorgaan__A_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 5:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "yes".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    the publiekrechtelijke rechtspersoon type is "OPENBAAR_LICHAAM".
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario APK_keuringsinstantie_is_bestuursorgaan__B_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 6:
+    the bevoegdheid bij of krachtens wet is "yes".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "yes".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "no".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Notaris_met_publieke_bevoegdheid_is_bestuursorgaan__B_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 7:
+    the bevoegdheid bij of krachtens wet is "yes".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "yes".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "no".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Stichting_met_wettelijke_toezichtstaak_is_bestuursorgaan__B_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 8:
+    the bevoegdheid bij of krachtens wet is "yes".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "yes".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "no".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Uitkeringsinstantie_met_70__overheidsfinanciering_is_bestuursorgaan is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 9:
+    the bevoegdheid bij of krachtens wet is "yes".
+    the criteria door overheid bepaald is "yes".
+    the heeft publiekrechtelijke bevoegdheid is "yes".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "yes".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 70.
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Uitkeringsinstantie_met_precies_66_67__financiering_is_bestuursorgaan is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 10:
+    the bevoegdheid bij of krachtens wet is "yes".
+    the criteria door overheid bepaald is "yes".
+    the heeft publiekrechtelijke bevoegdheid is "yes".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "yes".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 66.67.
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Uitkeringsinstantie_met_60__overheidsfinanciering_is_geen_bestuursorgaan is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 11:
+    the bevoegdheid bij of krachtens wet is "yes".
+    the criteria door overheid bepaald is "yes".
+    the heeft publiekrechtelijke bevoegdheid is "yes".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "yes".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 60.
+    q_is_bestuursorgaan expects answers [].
+
+scenario Uitkeringsinstantie_met_70__financiering_maar_eigen_criteria_is_geen_bestuursorgaan is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 12:
+    the bevoegdheid bij of krachtens wet is "yes".
+    the criteria door overheid bepaald is "no".
+    the heeft publiekrechtelijke bevoegdheid is "yes".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "yes".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 70.
+    q_is_bestuursorgaan expects answers [].
+
+scenario Tweede_Kamer_is_geen_bestuursorgaan__volksvertegenwoordiging_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 13:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "yes".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers [].
+
+scenario Rechtbank_is_geen_bestuursorgaan__rechterlijk_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 14:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "yes".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers [].
+
+scenario Nationale_Ombudsman_is_geen_bestuursorgaan__expliciet_uitgezonderd_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 15:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "yes".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers [].
+
+scenario Algemene_Rekenkamer_is_geen_bestuursorgaan__expliciet_uitgezonderd_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 16:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "yes".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers [].
+
+scenario Privaat_bedrijf_zonder_publieke_bevoegdheid_is_geen_bestuursorgaan is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 17:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "no".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers [].
+
+scenario Organisatie_met_publieke_bevoegdheid_niet_bij_wet_is_geen_bestuursorgaan is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 18:
+    the bevoegdheid bij of krachtens wet is "no".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "yes".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers [].
+
+scenario ZBO_met_publieke_bevoegdheid_is_bestuursorgaan__B_orgaan_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 19:
+    the bevoegdheid bij of krachtens wet is "yes".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "yes".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "no".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Havenbedrijf_Rotterdam_is_geen_bestuursorgaan__privatized_port_authority_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 20:
+    the bevoegdheid bij of krachtens wet is "no".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "no".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "absent".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "absent".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    q_is_bestuursorgaan expects answers [].
+
+scenario Uitgezonderd_orgaan_is_toch_bestuursorgaan_voor_ambtenarenrechtelijk_besluit_over_eigen_personeel__lid_3_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 21:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "yes".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "yes".
+    the is raad van state is "absent".
+    the is rechterlijk orgaan is "yes".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "absent".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    the publiekrechtelijke rechtspersoon type is "RIJK".
+    q_is_bestuursorgaan expects answers ["the case is bestuursorgaan"].
+
+scenario Voor_het_leven_benoemde_ambtenaar_bij_de_Raad_van_State_blijft_uitgezonderd__lid_3_terug_uitzondering_ is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 22:
+    the bevoegdheid bij of krachtens wet is "absent".
+    the criteria door overheid bepaald is "absent".
+    the heeft publiekrechtelijke bevoegdheid is "absent".
+    the is algemene rekenkamer is "absent".
+    the is ambtenarenrechtelijk besluit eigen personeel is "yes".
+    the is ctivd is "absent".
+    the is functionaris uitgezonderd orgaan is "absent".
+    the is ombudsman is "absent".
+    the is orgaan van rechtspersoon is "yes".
+    the is raad van state is "yes".
+    the is rechterlijk orgaan is "absent".
+    the is tib is "absent".
+    the is uitsluitend financiele uitkering is "absent".
+    the is volksvertegenwoordigend orgaan is "absent".
+    the is voor het leven benoemde ambtenaar rvs of rekenkamer is "yes".
+    the is wetgevende macht is "absent".
+    the overheidsfinanciering percentage is 0.
+    the publiekrechtelijke rechtspersoon type is "RIJK".
+    q_is_bestuursorgaan expects answers [].
+
+query q_is_bestuursorgaan is:
+    the case is bestuursorgaan.
+
