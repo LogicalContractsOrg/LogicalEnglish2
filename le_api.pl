@@ -507,6 +507,26 @@ every_example(Name, File) :-
     le_kbs:le_example_relpath(Name, Rel),
     atom_concat(Rel, '.le', File).
 
+:- thread_local noting_examples_folders/0, examples_folder_read/1.
+
+%!  every_example_and_folder(-Pairs, -Folders) is det.
+%
+%   Pairs: every_example/2 as Name-File, sorted; Folders: the folders the
+%   listing read to find them. A file added to, removed from or renamed in
+%   one of those folders changes its modification time, so the folders'
+%   times and the programs' tell the examples' search whether its index
+%   still describes the files without listing them again
+%   (le_examples_search.pl, quick_stamp/3).
+every_example_and_folder(Pairs, Folders) :-
+    retractall(examples_folder_read(_)),
+    setup_call_cleanup(assertz(noting_examples_folders),
+                       findall(Name-File, every_example(Name, File), Pairs0),
+                       retractall(noting_examples_folders)),
+    findall(D, retract(examples_folder_read(D)), Folders0),
+    sort(Pairs0, Pairs),
+    sort(Folders0, Folders).
+
+
 %!  example_folders(+Examples:list, -Folders:list) is det.
 %
 %   The folders the example names pass through ('domains/', 'domains/tax/',
@@ -544,6 +564,7 @@ example_folder_dir(Path, Dir) :-
 %   Collects example base names (with Prefix prepended) from Dir and its subdirectories.
 %   Subdirectory examples are returned as "subdir/name".
 list_examples_in_dir(Dir, Prefix, UserRoles, Examples) :-
+    (   noting_examples_folders -> assertz(examples_folder_read(Dir)) ; true ),
     directory_files(Dir, Files0),
     msort(Files0, Files),
     findall(ExPath, (

@@ -98,15 +98,33 @@ test(prebuilt_index_is_read, [setup(( le_examples_search:index_file(F), ( exists
     write_index,
     le_examples_search:index_file(File),
     assertion(exists_file(File)),
-    retractall(le_examples_search:index_cache(_, _)),
+    retractall(le_examples_search:index_cache(_, _, _)),
     statistics(cputime, T0),
     examples_search("dragon", [scope(name)], Hits),
     statistics(cputime, T1),
     names(Hits, Names),
     assertion(memberchk(happy_dragon, Names)),
+    % the build's quick stamp still holds: the search listed nothing
+    assertion(( le_examples_search:prebuilt_index(_, Quick0, _), le_examples_search:quick_fresh(Quick0) )),
     assertion(T1 - T0 < 1.5),
     % a stale index — a file that changed since — is not trusted
-    le_examples_search:index_cache(Stamp, _),
-    assertion(\+ ( le_examples_search:prebuilt_index(Other, _), Other \== Stamp )).
+    le_examples_search:index_cache(Stamp, Quick, _),
+    assertion(Quick = quick(_, _)),
+    assertion(\+ ( le_examples_search:prebuilt_index(Other, _, _), Other \== Stamp )),
+    % the next search lists nothing: the quick stamp says the files are the same
+    statistics(cputime, T2),
+    examples_search("dragon", [scope(name)], _),
+    statistics(cputime, T3),
+    assertion(T3 - T2 < 0.5).
+
+%   The quick stamp is stale when a program's time, or a folder's, changes.
+test(quick_stamp_sees_a_change, [setup(tmp_file_stream(text, F, S)), cleanup(delete_file(F))]) :-
+    format(S, "a program~n", []), close(S),
+    file_directory_name(F, D),
+    le_examples_search:quick_stamp([x-F], [D], Quick),
+    assertion(le_examples_search:quick_fresh(Quick)),
+    time_file(F, T0), T1 is T0 + 10,
+    set_time_file(F, [], [modified(T1)]),
+    assertion(\+ le_examples_search:quick_fresh(Quick)).
 
 :- end_tests(examples_search).

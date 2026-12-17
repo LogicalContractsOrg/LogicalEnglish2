@@ -16,7 +16,10 @@
     `examples/search-index.fast`, a fast-term file that is not committed),
     and read back in a few milliseconds when the first search asks for it,
     provided the files it was built from are the ones on disk (their paths
-    and sizes are its stamp). Without the file — a checkout — it is built on
+    and sizes are its stamp). Listing the files to compute the stamp is the
+    slow part of a search, so the index also carries the modification times
+    of the programs and of the folders listed: while they are unchanged, a
+    search uses the index without listing anything (index/1). Without the file — a checkout — it is built on
     the spot, which takes a few seconds for five hundred programs, and kept
     in the process; either way it is rebuilt when a file changes. Phrases
     and the line shown with a hit are read from the hit's own file, so the
@@ -47,7 +50,7 @@
 :- use_module(le_docs_search, [words/2, parse_query/3]).
 :- use_module(restricted_paths).
 
-:- dynamic index_cache/2.       % Stamp, Index
+:- dynamic index_cache/3.       % Stamp, QuickStamp, Index
 
 %!  examples_search(+Query, +Options, -Hits) is det.
 %
@@ -207,17 +210,34 @@ examples_index_size(N) :-
 %   for it: beside the examples, as a file their directory carries.
 index_file('examples/search-index.fast').
 
+%   The index of the files on disk. Listing the examples to compute the
+%   stamp reads every folder of the trees (2,146 programs in 1,825 folders in
+%   December 2026: seconds on a network file system), so a quick stamp
+%   stands in for it: the modification times of the folders the listing read
+%   and of the programs it found. While those are unchanged no program was
+%   added, removed, renamed or edited, and the index in the process, or the
+%   one the build wrote, is still right. When any changed, the listing is
+%   made again and decides, by the stamp, as before.
 index(Index) :-
-    example_files(Pairs),
-    stamp(Pairs, Stamp),
-    (   index_cache(Stamp, Index)
-    ->  true
-    ;   (   prebuilt_index(Stamp, Index0) -> Index = Index0
+    (   index_cache(_, Quick, Index0), quick_fresh(Quick)
+    ->  Index = Index0
+    ;   \+ index_cache(_, _, _),
+        prebuilt_index(Stamp0, Quick0, Index0),
+        quick_fresh(Quick0)
+    ->  cache_index(Stamp0, Quick0, Index0), Index = Index0
+    ;   example_files(Pairs, Folders),
+        stamp(Pairs, Stamp),
+        quick_stamp(Pairs, Folders, Quick),
+        (   index_cache(Stamp, _, Index0) -> Index = Index0
+        ;   prebuilt_index(Stamp1, _, Index0), Stamp1 == Stamp -> Index = Index0
         ;   build_index(Pairs, Index)
         ),
-        retractall(index_cache(_, _)),
-        assertz(index_cache(Stamp, Index))
+        cache_index(Stamp, Quick, Index)
     ).
+
+cache_index(Stamp, Quick, Index) :-
+    retractall(index_cache(_, _, _)),
+    assertz(index_cache(Stamp, Quick, Index)).
 
 %   The files the index describes, with their sizes: the same list on the
 %   machine that built the index and on the one that reads it means the same
@@ -226,16 +246,30 @@ stamp(Pairs, Stamp) :-
     findall(F-S, ( member(_-F, Pairs), ( exists_file(F) -> size_file(F, S) ; S = 0 ) ), Stamp0),
     sort(Stamp0, Stamp).
 
-%   The index the build wrote, when it was written from these very files.
-prebuilt_index(Stamp, Index) :-
+%   quick(FolderTimes, FileTimes), or none (never fresh: an index written
+%   for another file system, the browser's).
+quick_stamp(Pairs, Folders, quick(FolderTimes, FileTimes)) :-
+    findall(D-T, ( member(D, Folders), modified(D, T) ), FolderTimes),
+    findall(F-T, ( member(_-F, Pairs), modified(F, T) ), FileTimes).
+
+modified(Path, T) :-
+    catch(time_file(Path, T), _, T = 0).
+
+quick_fresh(quick(FolderTimes, FileTimes)) :-
+    forall(member(D-T, FolderTimes), modified(D, T)),
+    forall(member(F-T, FileTimes), modified(F, T)).
+
+%   The index the build wrote: its stamp, its quick stamp and the index.
+prebuilt_index(Stamp, Quick, Index) :-
     index_file(File),
     exists_file(File),
     catch(setup_call_cleanup(open(File, read, In, [type(binary)]),
                              fast_read(In, Term),
                              close(In)),
           _, fail),
-    Term = search_index(Stamp0, Index),
-    Stamp0 == Stamp.
+    (   Term = search_index(Stamp, Quick, Index) -> true
+    ;   Term = search_index(Stamp, Index), Quick = none
+    ).
 
 %!  write_index is det.
 %!  write_index(+File, +Options) is det.
@@ -250,7 +284,12 @@ write_index :-
     index_file(File),
     write_index(File, []).
 write_index(File, Options) :-
-    example_files(Pairs0),
+    %   the file is made first: making it changes its folder's time, which
+    %   the quick stamp records; writing over it later does not
+    (   exists_file(File) -> true
+    ;   setup_call_cleanup(open(File, write, Out0), true, close(Out0))
+    ),
+    example_files(Pairs0, Folders),
     (   memberchk(only_list(ListFile), Options)
     ->  read_file_to_string(ListFile, S, []),
         split_string(S, "\n", " \t\r", Lines0),
@@ -259,19 +298,22 @@ write_index(File, Options) :-
     ;   Pairs = Pairs0
     ),
     stamp(Pairs, Stamp),
+    (   memberchk(only_list(_), Options) -> Quick = none
+    ;   quick_stamp(Pairs, Folders, Quick)
+    ),
     build_index(Pairs, Index),
     setup_call_cleanup(open(File, write, Out, [type(binary)]),
-                       fast_write(Out, search_index(Stamp, Index)),
+                       fast_write(Out, search_index(Stamp, Quick, Index)),
                        close(Out)),
     Index = index(N, _, _),
     print_message(informational, format("examples' search index: ~w programs written to ~w", [N, File])).
 
 %   Every example the pickers can list, whatever the visitor's rights, with
 %   its file: le_api's listing with every capability there is, so that the
-%   names are the ones the picker opens (le_api.pl, every_example/2).
-example_files(Pairs) :-
-    findall(Name-File, le_api:every_example(Name, File), Pairs0),
-    sort(Pairs0, Pairs).
+%   names are the ones the picker opens (le_api.pl, every_example/2 and every_example_and_folder/2).
+%   Folders: the folders read to find them (quick_stamp/3).
+example_files(Pairs, Folders) :-
+    le_api:every_example_and_folder(Pairs, Folders).
 
 build_index(Pairs, index(N, DF, Entries)) :-
     findall(E, ( member(Name-File, Pairs), catch(entry(Name, File, E), _, fail) ), Entries),
