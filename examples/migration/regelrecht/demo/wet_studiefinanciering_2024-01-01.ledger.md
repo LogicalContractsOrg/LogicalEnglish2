@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 88 |
+| encoded | 89 |
 | approximated | 3 |
 | residue | 0 |
-| **total** | 91 |
+| **total** | 92 |
 
 Fidelity: 0 source test(s) translated to scenarios; not run.
 
@@ -104,12 +104,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_studiefinanciering#resultaat_overige_werkzaamheden_for_partner_bsn | input | encoded | input -> a fact the scenario states | the resultaat overige werkzaamheden for partner bsn is *a number* |  |
 | rr:wet_studiefinanciering#loon_uit_dienstbetrekking_for_partner_bsn | input | encoded | input -> a fact the scenario states | the loon uit dienstbetrekking for partner bsn is *a number* |  |
 | rr:wet_studiefinanciering#eigen_woning_for_partner_bsn | input | encoded | input -> a fact the scenario states | the eigen woning for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#buitenlands_inkomen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the buitenlands inkomen for partner bsn is *a number* |  |
 | rr:wet_studiefinanciering#box3_bezittingen_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 bezittingen for partner bsn is *a number* |  |
 | rr:wet_studiefinanciering#wet_brp_heeft_partner_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the rule wet brp heeft partner for partner bsn holds |  |
 | rr:wet_studiefinanciering#wet_inkomstenbelasting_box1_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is *a number* |  |
 | rr:wet_studiefinanciering#wet_inkomstenbelasting_box2_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is *a number* |  |
-| rr:wet_studiefinanciering#box3_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 inkomen in eurocent for partner bsn is *a number* |  |
 | rr:wet_studiefinanciering#wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting inkomen in eurocent for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#box3_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 inkomen in eurocent for partner bsn is *a number* |  |
 | input box3_heffingsvrije_voet_partners | input | encoded | a name no rule defines -> a fact the scenario states | the box3 heffingsvrije voet partners is *a value* |  |
 | input box3_heffingsvrije_voet_alleenstaand | input | encoded | a name no rule defines -> a fact the scenario states | the box3 heffingsvrije voet alleenstaand is *a value* |  |
 | input box3_forfaitair_rendement | input | encoded | a name no rule defines -> a fact the scenario states | the box3 forfaitair rendement is *a value* |  |

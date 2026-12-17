@@ -69,6 +69,9 @@ rules:
   name: buitenlands_inkomen
 - dtype: Decimal
   kind: input
+  name: buitenlands_inkomen_for_partner_bsn
+- dtype: Decimal
+  kind: input
   name: eigen_woning
 - dtype: Decimal
   kind: input
@@ -512,6 +515,9 @@ rules:
 - dtype: Text
   kind: input
   name: land_verblijf_for_partner_bsn
+- dtype: Date
+  kind: input
+  name: geboortedatum_for_partner_bsn
 - dtype: Text
   kind: input
   name: vergunning_gegevens_type_for_partner_bsn
@@ -648,6 +654,14 @@ rules:
       and (not absent(vergunning_gegevens_einddatum_for_partner_bsn))): (if ((vergunning_gegevens_ingangsdatum_for_partner_bsn
       <= period_start) and (vergunning_gegevens_einddatum_for_partner_bsn >= period_start)):
       "TIJDELIJK"))'
+- dtype: Decimal
+  kind: derived
+  name: wet_brp_leeftijd_for_partner_bsn
+  source: Wet basisregistratie personen, article 1.6
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.6
+  versions:
+  - effective_from: 1900-01-01
+    formula: whole_years(geboortedatum_for_partner_bsn, referentiedatum)
 - dtype: Judgment
   kind: derived
   name: woont_in_nederland_for_partner_bsn
@@ -663,15 +677,16 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
   versions:
   - effective_from: 1900-01-01
-    formula: ((wet_brp_leeftijd >= werkloosheidswet_minimum_leeftijd) and (wet_brp_leeftijd
-      < algemene_ouderdomswet_gegevens_pensioenleeftijd_for_partner_bsn) and ((gemiddeld_uren_per_week_for_partner_bsn
-      - huidige_uren_per_week_for_partner_bsn) >= minimum_urenvermindering) and (gewerkte_weken_36_for_partner_bsn
-      >= minimum_gewerkte_weken) and ((heeft_nederlandse_nationaliteit_for_partner_bsn
-      == true) or (verblijfsvergunning_type_for_partner_bsn == "PERMANENT" or verblijfsvergunning_type_for_partner_bsn
-      == "EU" or verblijfsvergunning_type_for_partner_bsn == "FAMILY_REUNIFICATION"
-      or verblijfsvergunning_type_for_partner_bsn == "WORK_PERMIT")) and (woont_in_nederland_for_partner_bsn
-      == true) and (heeft_ziektewet_uitkering_for_partner_bsn == false) and (heeft_wia_uitkering_for_partner_bsn
-      == false) and (is_gedetineerd_for_partner_bsn == false))
+    formula: ((wet_brp_leeftijd_for_partner_bsn >= werkloosheidswet_minimum_leeftijd)
+      and (wet_brp_leeftijd_for_partner_bsn < algemene_ouderdomswet_gegevens_pensioenleeftijd_for_partner_bsn)
+      and ((gemiddeld_uren_per_week_for_partner_bsn - huidige_uren_per_week_for_partner_bsn)
+      >= minimum_urenvermindering) and (gewerkte_weken_36_for_partner_bsn >= minimum_gewerkte_weken)
+      and ((heeft_nederlandse_nationaliteit_for_partner_bsn == true) or (verblijfsvergunning_type_for_partner_bsn
+      == "PERMANENT" or verblijfsvergunning_type_for_partner_bsn == "EU" or verblijfsvergunning_type_for_partner_bsn
+      == "FAMILY_REUNIFICATION" or verblijfsvergunning_type_for_partner_bsn == "WORK_PERMIT"))
+      and (woont_in_nederland_for_partner_bsn == true) and (heeft_ziektewet_uitkering_for_partner_bsn
+      == false) and (heeft_wia_uitkering_for_partner_bsn == false) and (is_gedetineerd_for_partner_bsn
+      == false))
 - dtype: Judgment
   kind: derived
   name: heeft_recht_op_ww_for_partner_bsn

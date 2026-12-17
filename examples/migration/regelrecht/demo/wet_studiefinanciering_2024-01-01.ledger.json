@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":3,"encoded":88,"residue":0},
+  "counts": {"approximated":3,"encoded":89,"residue":0},
   "entries": [
     {
       "element":"rr:wet_studiefinanciering#aantal_studerend_gezin",
@@ -658,6 +658,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:wet_studiefinanciering#buitenlands_inkomen_for_partner_bsn",
+      "in_program":"the buitenlands inkomen for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:wet_studiefinanciering#box3_bezittingen_for_partner_bsn",
       "in_program":"the box3 bezittingen for partner bsn is *a number*",
       "kind":"derived",
@@ -690,16 +698,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_studiefinanciering#box3_inkomen_in_eurocent_for_partner_bsn",
-      "in_program":"the box3 inkomen in eurocent for partner bsn is *a number*",
+      "element":"rr:wet_studiefinanciering#wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn",
+      "in_program":"the wet inkomstenbelasting inkomen in eurocent for partner bsn is *a number*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_studiefinanciering#wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn",
-      "in_program":"the wet inkomstenbelasting inkomen in eurocent for partner bsn is *a number*",
+      "element":"rr:wet_studiefinanciering#box3_inkomen_in_eurocent_for_partner_bsn",
+      "in_program":"the box3 inkomen in eurocent for partner bsn is *a number*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",

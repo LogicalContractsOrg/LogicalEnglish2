@@ -19,11 +19,11 @@ the templates are:
     *an inschrijvingen_item* is in inschrijvingen; scenario element.
     the inschrijvingen rechtsvorm of *an inschrijvingen_item* is *a text*; scenario element.
     the inschrijvingen status of *an inschrijvingen_item* is *a text*; scenario element.
-    *an inschrijvingen_item* is in inschrijvingen 3.
+    *an inschrijvingen_item* is in inschrijvingen 4.
     *a posities_item* is in posities; scenario element.
     the posities functie of *a posities_item* is *a text*; scenario element.
     the posities status of *a posities_item* is *a text*; scenario element.
-    *a posities_item* is in posities 4.
+    *a posities_item* is in posities 5.
     the inschrijvingen item is *a value*; scenario element.
     the posities item is *a value*; scenario element.
 
@@ -40,13 +40,13 @@ the text of "handelsregisterwet" is at "sources/rr/handelsregisterwet.yaml".
 rule is_actieve_ondernemer_1 with provenance "Handelsregisterwet 2007, article 7":
 the case is actieve ondernemer if
     a number M is the count of each N such that
-        an inschrijvingen_item N is in inschrijvingen 3
+        an inschrijvingen_item N is in inschrijvingen 4
     and M > 0.
 
 rule is_actieve_ondernemer_2 with provenance "Handelsregisterwet 2007, article 7":
 the case is actieve ondernemer if
     a number N is the count of each P such that
-        a posities_item P is in posities 4
+        a posities_item P is in posities 5
     and N > 0.
 
 % RESIDUE r1 BEGIN: rr:handelsregisterwet#kvk_nummers_actieve_inschrijvingen
@@ -65,32 +65,32 @@ the case is actieve ondernemer if
 %   | 
 % RESIDUE r1 END
 
-rule is_in_inschrijvingen_3_1 with provenance "handelsregisterwet":
-an inschrijvingen_item is in inschrijvingen 3 if
+rule is_in_inschrijvingen_4_1 with provenance "handelsregisterwet":
+an inschrijvingen_item is in inschrijvingen 4 if
     the inschrijvingen_item is in inschrijvingen
     and the inschrijvingen rechtsvorm of the inschrijvingen_item is a text
     and the text is in ["EENMANSZAAK", "VOF", "MAATSCHAP", "COMMANDITAIRE_VENNOOTSCHAP"]
     and the inschrijvingen status of the inschrijvingen_item is a second text
     and the second text is equal to "ACTIEF".
 
-rule is_in_inschrijvingen_3_2 with provenance "handelsregisterwet":
-an inschrijvingen_item is in inschrijvingen 3 if
+rule is_in_inschrijvingen_4_2 with provenance "handelsregisterwet":
+an inschrijvingen_item is in inschrijvingen 4 if
     the inschrijvingen_item is in inschrijvingen
     and the inschrijvingen rechtsvorm of the inschrijvingen_item is a text
     and the text is in ["EENMANSZAAK", "VOF", "MAATSCHAP", "COMMANDITAIRE_VENNOOTSCHAP"]
     and the inschrijvingen status of the inschrijvingen_item is a second text
     and the second text is equal to "TIJDELIJK_GESTAAKT".
 
-rule is_in_posities_4_1 with provenance "handelsregisterwet":
-a posities_item is in posities 4 if
+rule is_in_posities_5_1 with provenance "handelsregisterwet":
+a posities_item is in posities 5 if
     the posities_item is in posities
     and the posities functie of the posities_item is a text
     and the text is in ["EIGENAAR", "VENNOOT", "MAAT", "BEHEREND_VENNOOT"]
     and the posities status of the posities_item is a second text
     and the second text is equal to "ACTIEF".
 
-rule is_in_posities_4_2 with provenance "handelsregisterwet":
-a posities_item is in posities 4 if
+rule is_in_posities_5_2 with provenance "handelsregisterwet":
+a posities_item is in posities 5 if
     the posities_item is in posities
     and the posities functie of the posities_item is a text
     and the text is in ["EIGENAAR", "VENNOOT", "MAAT", "BEHEREND_VENNOOT"]

@@ -29,6 +29,12 @@ rules:
   kind: input
   name: wet_voorbereidingsprocedure
 - dtype: Text
+  kind: input
+  name: zaak_approved
+- dtype: Text
+  kind: input
+  name: zaak_status
+- dtype: Text
   kind: derived
   name: default_court
   source: awb/beroep, article 8:1
@@ -79,7 +85,12 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:1
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: ((wet_decision_type != "ALGEMEEN_VERBINDEND_VOORSCHRIFT" and wet_decision_type
+      != "BELEIDSREGEL" and wet_decision_type != "VOORBEREIDINGSBESLUIT" and wet_decision_type
+      != "ANDERE_HANDELING") and (wet_legal_character == "BESCHIKKING" or wet_legal_character
+      == "BESLUIT_VAN_ALGEMENE_STREKKING") and ((wet_voorbereidingsprocedure == "UITGEBREID")
+      or ((count_over(gebeurtenissen_item, is_in_gebeurtenissen_1) > 0) and ((zaak_status
+      == "DECIDED") and (zaak_approved == false)))))
 - dtype: Text
   kind: derived
   name: awb_beroep_reden_niet_mogelijk
@@ -87,7 +98,15 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:3
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: '(if (wet_decision_type == "ALGEMEEN_VERBINDEND_VOORSCHRIFT" or wet_decision_type
+      == "BELEIDSREGEL" or wet_decision_type == "VOORBEREIDINGSBESLUIT" or wet_decision_type
+      == "ANDERE_HANDELING"): "tegen dit type besluit is geen beroep mogelijk" elif
+      (wet_legal_character != "BESCHIKKING" and wet_legal_character != "BESLUIT_VAN_ALGEMENE_STREKKING"):
+      "dit is geen besluit in de zin van de AWB" elif ((wet_voorbereidingsprocedure
+      != "UITGEBREID") and (count_over(gebeurtenissen_item, is_in_gebeurtenissen_2)
+      == 0)): "er moet eerst bezwaar worden gemaakt" elif ((count_over(gebeurtenissen_item,
+      is_in_gebeurtenissen_3) > 0) and ((zaak_status != "DECIDED") or (not (zaak_approved
+      == false)))): "er is nog geen afwijzende beslissing op bezwaar")'
 - dtype: Decimal
   kind: derived
   name: beroepstermijn
@@ -118,3 +137,34 @@ rules:
   entity: gebeurtenissen_item
   kind: input
   name: is_in_gebeurtenissen
+- dtype: Text
+  entity: gebeurtenissen_item
+  kind: input
+  name: gebeurtenissen_event_type
+- dtype: Judgment
+  entity: gebeurtenissen_item
+  kind: derived
+  name: is_in_gebeurtenissen_1
+  source: awb/beroep
+  versions:
+  - effective_from: 1900-01-01
+    formula: (is_in_gebeurtenissen and (gebeurtenissen_event_type == "Objected") and
+      true)
+- dtype: Judgment
+  entity: gebeurtenissen_item
+  kind: derived
+  name: is_in_gebeurtenissen_2
+  source: awb/beroep
+  versions:
+  - effective_from: 1900-01-01
+    formula: (is_in_gebeurtenissen and (gebeurtenissen_event_type == "Objected") and
+      true)
+- dtype: Judgment
+  entity: gebeurtenissen_item
+  kind: derived
+  name: is_in_gebeurtenissen_3
+  source: awb/beroep
+  versions:
+  - effective_from: 1900-01-01
+    formula: (is_in_gebeurtenissen and (gebeurtenissen_event_type == "Objected") and
+      true)

@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":1,"encoded":3,"residue":2},
+  "counts": {"approximated":1,"encoded":12,"residue":0},
   "entries": [
     {
       "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#dagen_per_jaar",
@@ -21,23 +21,79 @@
       "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren",
       "in_program":"the verzekerde jaren is *a number*",
       "kind":"derived",
-      "mapping":"residue block r1 with the rule's YAML",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#gewerkte_uren",
       "in_program":"the gewerkte uren is *a number*",
       "kind":"derived",
-      "mapping":"residue block r2 with the rule's YAML",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#is_in_dienstverbandperiodes",
       "in_program":"*a dienstverbandperiodes_item* is in dienstverbandperiodes",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#dienstverbandperiodes_start_date",
+      "in_program":"the dienstverbandperiodes start date of *a dienstverbandperiodes_item* is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#dienstverbandperiodes_end_date",
+      "in_program":"the dienstverbandperiodes end date of *a dienstverbandperiodes_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#is_in_uitkeringsperiodes",
+      "in_program":"*an uitkeringsperiodes_item* is in uitkeringsperiodes",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#uitkeringsperiodes_start_date",
+      "in_program":"the uitkeringsperiodes start date of *an uitkeringsperiodes_item* is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#uitkeringsperiodes_end_date",
+      "in_program":"the uitkeringsperiodes end date of *an uitkeringsperiodes_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input dienstverbandperiodes_item",
+      "in_program":"the dienstverbandperiodes item is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input uitkeringsperiodes_item",
+      "in_program":"the uitkeringsperiodes item is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },

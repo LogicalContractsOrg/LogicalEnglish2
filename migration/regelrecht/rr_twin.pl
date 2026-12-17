@@ -217,7 +217,7 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     retractall(dep_(_, _)), retractall(residue_out_(_)), retractall(residue_in_(_, _)),
     retractall(extra_rule_(_)), retractall(list_ent_(_, _, _)), retractall(item_field_(_, _, _, _)),
     retractall(inst_ctx_(_, _, _)), retractall(inst_input_(_)), retractall(inst_done_(_)),
-    nb_setval(rr_item, none),
+    nb_setval(rr_item, none), nb_setval(rr_noas, false),
     findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs0),
     (   AMRs0 == [] -> throw(rr_twin_refused("no article has machine_readable")) ; true ),
     %  the laws it reads, as their own lowerings named them
@@ -634,7 +634,13 @@ call_instance(L, I, S) :-
     (   member(Nm, Cone), member(Nm-D, Rules), get_dict(entity, D, _) -> throw(rr_no_instance("members of a list")) ; true ),
     %  what the instance renames: the inputs (but P, and what is passed alike),
     %  and what reads them
-    findall(Nm, ( member(Nm, Cone), Nm \== PG, \+ derived_in(Nm, Rules), \+ bridge_(_, Nm, _) ), Ins),
+    %  the data rows belong to the other person only when P is the key of
+    %  the data tables (bsn); a call that passes another date of birth with
+    %  the same bsn reads the same rows
+    (   data_key(P)
+    ->  findall(Nm, ( member(Nm, Cone), Nm \== PG, \+ derived_in(Nm, Rules), \+ bridge_(_, Nm, _) ), Ins)
+    ;   Ins = []
+    ),
     renamed_closure(Cone, Rules, [PG|Ins], Renamed0),
     subtract(Renamed0, [PG], Renamed),
     (   memberchk(G, Renamed)
@@ -649,6 +655,20 @@ call_instance(L, I, S) :-
         set_alias(L, N, NewG)
     ;   set_alias(L, N, G)                       % (nothing of the person in it: the same value)
     ).
+
+%   data_key(+P): P keys the data tables of the scenarios (`Given the
+%   following "T" data with key "bsn"`), in the law's corpus.
+:- dynamic data_keys_/1.
+data_key(P) :-
+    (   data_keys_(Ks) -> true
+    ;   corpus_dir(CD),
+        findall(K, ( directory_member(CD, F, [recursive(true), extensions([feature])]),
+                     catch(feature_file(F, feature(_, B, Scs)), _, fail),
+                     ( member(data(_, K0, _), B) ; member(scenario(_, _, St), Scs), member(data(_, K0, _), St) ),
+                     atom_string(K, K0) ), Ks0),
+        sort(Ks0, Ks), assertz(data_keys_(Ks))
+    ),
+    memberchk(P, Ks).
 
 dollar_name(X0, X) :- ( string(X0) ; atom(X0) ), atom_string(XA, X0), sub_atom(XA, 0, 1, _, '$'), sub_atom(XA, 1, _, 0, X).
 
@@ -670,7 +690,8 @@ closure_files([F|Fs], Seen, All) :-
         append(Fs, More1, Fs1), closure_files(Fs1, [F|Seen], All)
     ).
 
-derived_in(Nm, Rules) :- member(Nm-D, Rules), get_dict(kind, D, K), K \== input, K \== "input", !.
+derived_in(Nm, Rules) :- member(Nm-D, Rules), get_dict(kind, D, K), K \== input, K \== "input",
+    \+ ( rule_formula(D, F), atom_string(Nm, F) ), !.      % (an output that echoes its input of the same name is that input)
 
 %   cone(+Names, +Rules, +Seen, -Cone): the names the rules of Names read,
 %   at any depth, Names included.
@@ -1071,7 +1092,8 @@ f(op(Op, Es), T) :- arith(Op, O), !,
 f(op(Op, [A|As]), T) :- memberchk(Op-Fn, ['MIN'-min, 'MAX'-max]), !,
     f(A, TA), foldl({Fn}/[E, T0, T1]>>( f(E, TE), format(atom(T1), "~w(~w, ~w)", [Fn, T0, TE]) ), As, TA, T).
 f(date_diff(F0, T0, U), T) :- !,
-    f(F0, TF), f(T0, TT), atom_string(UA, U),
+    b_getval(rr_field_type, FT0), b_setval(rr_field_type, "Date"),       % (a field of a member here is a date)
+    f(F0, TF), f(T0, TT), b_setval(rr_field_type, FT0), atom_string(UA, U),
     (   UA == days -> format(atom(T), "days_between(~w, ~w)", [TF, TT])
     ;   UA == months -> format(atom(T), "months_between(~w, ~w)", [TF, TT])
     ;   UA == years -> format(atom(T), "whole_years(~w, ~w)", [TF, TT])
@@ -1091,12 +1113,14 @@ f(op(Op, [E, lit(P)]), T) :- memberchk(Op-Fn, ['ROUND'-round, 'FLOOR'-floor, 'CE
 %   filter a yes-or-no of the type; a count or a sum is the twin builder's
 %   count_over or sum_over, OR "at least one", AND "none that fails". The
 %   list of the members' values (no combine) is not lowered.
-f(foreach(ref(L0), As0, Body0, Combine0), T) :- !,
+f(foreach(ref(L0), As00, Body0, Combine0), T) :- !,
     list_entity(L0, G, Ent, Member),
     ( Body0 = filtered(Fl, Body) -> true ; Fl = none, Body = Body0 ),
     format(atom(Combine), "~w", [Combine0]),
+    ( As00 = noas(As0) -> NoAs = true ; As0 = As00, NoAs = false ),
     atom_string(As, As0),
     b_getval(rr_item, Saved), b_setval(rr_item, item(As, G, Ent)),
+    b_getval(rr_noas, SavedNoAs), b_setval(rr_noas, NoAs),
     (   Combine == 'ADD', Body == lit(1)
     ->  member_pred(Ent, Member, Fl, none, P), format(atom(T), "count_over(~w, ~w)", [Ent, P])
     ;   Combine == 'ADD'
@@ -1107,9 +1131,9 @@ f(foreach(ref(L0), As0, Body0, Combine0), T) :- !,
     ->  member_pred(Ent, Member, Fl, Body, P), format(atom(T), "(count_over(~w, ~w) > 0)", [Ent, P])
     ;   Combine == 'AND'
     ->  member_pred(Ent, Member, Fl, op('NOT', [Body]), P), format(atom(T), "(count_over(~w, ~w) == 0)", [Ent, P])
-    ;   b_setval(rr_item, Saved), throw(rr_twin_unsupported("the operation foreach (a list of the members' values)"))
+    ;   b_setval(rr_item, Saved), b_setval(rr_noas, SavedNoAs), throw(rr_twin_unsupported("the operation foreach (a list of the members' values)"))
     ),
-    b_setval(rr_item, Saved).
+    b_setval(rr_item, Saved), b_setval(rr_noas, SavedNoAs).
 f(foreach(_, _, _, _), _) :- !, throw(rr_twin_unsupported("the operation foreach (over what is not a list input)")).
 f(other('AGE', D), T) :- !,                         % whole years from the date of birth
     get_dict(date_of_birth, D, B0), get_dict(reference_date, D, R0),
@@ -1221,6 +1245,11 @@ ref_name(N0, T) :-                                                  % a field of
         assertz(item_field_(Ent, F, T, FT)),
         assertz(extra_rule_(_{name: T, kind: input, dtype: FT, entity: Ent}))
     ).
+ref_name(N0, T) :-                                                  % no `as`: a bare name that is no name of the law is a field
+    atom_string(N, N0), nb_current(rr_noas, true), nb_current(rr_item, item(As, _, _)),
+    \+ sub_atom(N, _, _, _, '.'), N \== referencedate, N \== As,
+    b_getval(rr_law, L), \+ resolve(L, N, _), !,
+    atom_concat(As, '.', AsDot), atom_concat(AsDot, N, N1), ref_name(N1, T).
 ref_name(N0, _) :-
     atom_string(N, N0), nb_current(rr_item, item(As, _, _)), atom_string(As, N), !,
     throw(rr_twin_unsupported("the operation foreach (a member read whole)")).

@@ -32,6 +32,8 @@ the templates are:
     the binnen aanloopperiode is *a text*; scenario element.
     the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
+    the dienstverbandperiodes end date of *a dienstverbandperiodes_item* is *a text*; scenario element.
+    the dienstverbandperiodes start date of *a dienstverbandperiodes_item* is *a date*; scenario element.
     the eigen woning is *a number*; scenario element.
     the geboortedatum is *a date*; scenario element.
     the rule heeft kinderen onder 12 holds; scenario element.
@@ -39,6 +41,7 @@ the templates are:
     *a dienstverbandperiodes_item* is in dienstverbandperiodes; scenario element.
     *a kinderen_gegevens_item* is in kinderen gegevens; scenario element.
     *a medebewoners_item* is in medebewoners; scenario element.
+    *an uitkeringsperiodes_item* is in uitkeringsperiodes; scenario element.
     the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date*; scenario element.
     the land verblijf is *a text*; scenario element.
     the levensverwachting 65 is *a number*; scenario element.
@@ -50,6 +53,7 @@ the templates are:
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
     the partner geboortedatum is *a date*; scenario element.
+    the partner gewerkte uren is *a number*; scenario element.
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
@@ -66,6 +70,8 @@ the templates are:
     the schulden is *a number*; scenario element.
     the spaargeld is *a number*; scenario element.
     the uitkeringen en pensioenen is *a number*; scenario element.
+    the uitkeringsperiodes end date of *an uitkeringsperiodes_item* is *a text*; scenario element.
+    the uitkeringsperiodes start date of *an uitkeringsperiodes_item* is *a date*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
     the verwachte partner uren is *a number*; scenario element.
     the verwachting 65 is *a number*; scenario element.
@@ -98,13 +104,18 @@ the templates are:
     the resultaat overige werkzaamheden for partner bsn is *a number*; scenario element.
     the loon uit dienstbetrekking for partner bsn is *a number*; scenario element.
     the eigen woning for partner bsn is *a number*; scenario element.
+    the buitenlands inkomen for partner bsn is *a number*; scenario element.
     the box3 bezittingen for partner bsn is *a number*.
     the rule wet brp heeft partner for partner bsn holds.
     the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is *a number*.
     the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is *a number*.
-    the box3 inkomen in eurocent for partner bsn is *a number*.
     the wet inkomstenbelasting inkomen in eurocent for partner bsn is *a number*.
+    the box3 inkomen in eurocent for partner bsn is *a number*.
     *an aangegeven_uren_item* is in aangegeven uren; scenario element.
+    the aangegeven uren soort opvang of *an aangegeven_uren_item* is *a text*; scenario element.
+    the aangegeven uren uurtarief of *an aangegeven_uren_item* is *a number*; scenario element.
+    the aangegeven uren uren per jaar of *an aangegeven_uren_item* is *a number*; scenario element.
+    the aangegeven uren item is *a value*; scenario element.
     the box3 heffingsvrije voet partners is *a value*; scenario element.
     the box3 heffingsvrije voet alleenstaand is *a value*; scenario element.
     the box3 forfaitair rendement is *a value*; scenario element.
@@ -177,7 +188,7 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
     the case is geregistreerd
     and the aanvraag soort opvang is a text
     and the text is not equal to "OUDERPARTICIPATIECRECHE"
-    and the gewerkte uren is a number N
+    and the partner gewerkte uren is a number N
     and the min hours partner is a number M
     and N >= M
     and the gewerkte uren is a number K
@@ -208,7 +219,7 @@ the rule wet kinderopvang voldoet aan voorwaarden holds if
     the case is geregistreerd
     and the binnen aanloopperiode is a text
     and the text is not equal to "yes"
-    and the gewerkte uren is a number N
+    and the partner gewerkte uren is a number N
     and the min hours partner is a number M
     and N >= M
     and the gewerkte uren is a number K
@@ -229,21 +240,35 @@ rule wet_kinderopvang_is_gerechtigd with provenance "wet_kinderopvang, article 1
 the rule wet kinderopvang is gerechtigd holds if
     the rule wet kinderopvang voldoet aan voorwaarden holds.
 
-% RESIDUE r1 BEGIN: rr:wet_kinderopvang#jaarbedrag_in_eurocent
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the jaarbedrag in eurocent is *a number*.
-%   RuleSpec:
-%   | dtype: Decimal
-%   | kind: derived
-%   | name: jaarbedrag_in_eurocent
-%   | source: Wet kinderopvang, article 1.6
-%   | source_document: https://wetten.overheid.nl/BWBR0017017/2024-12-11#Hoofdstuk1_Afdeling1_Paragraaf4_Artikel1.6
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r1 END
+rule jaarbedrag_in_eurocent with provenance "Wet kinderopvang, article 1.6":
+the jaarbedrag in eurocent is a number N if
+    N is the sum of each T such that
+        an aangegeven_uren_item is in aangegeven uren
+        and the aangegeven uren soort opvang of the aangegeven_uren_item is a text
+            and the text is equal to "DAGOPVANG"
+            and the max uurtarief dagopvang is a number M
+            otherwise the max uurtarief bso is M
+        and the aangegeven uren uurtarief of the aangegeven_uren_item is a number K
+        and the aangegeven uren uren per jaar of the aangegeven_uren_item is a number P
+        and the max hours per year is a number Q
+        and the wet inkomstenbelasting inkomen in eurocent is a number R
+            and the wet inkomstenbelasting inkomen in eurocent for partner bsn is a number S
+                and the wet inkomstenbelasting inkomen in eurocent for partner bsn is a number U
+                otherwise U = 0
+            and the inkomensdrempel 1 is a number V
+            and R + U < V
+            and the percentage 1 is a number W
+            otherwise the wet inkomstenbelasting inkomen in eurocent is a number X
+                and the wet inkomstenbelasting inkomen in eurocent for partner bsn is a number Y
+                    and the wet inkomstenbelasting inkomen in eurocent for partner bsn is a number Z
+                    otherwise Z = 0
+                and the inkomensdrempel 2 is a number B
+                and X + Z < B
+                and the percentage 2 is W
+            otherwise the percentage 3 is W
+        and the minimum of M and K is a number C
+        and the minimum of P and Q is a number D
+        and a thing T = C * D * W.
 
 rule referentiedatum with provenance "wet_kinderopvang, what it passes to a law it reads":
 the referentiedatum is a date if
@@ -286,27 +311,35 @@ the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is a number 
     and the vervreemdingsvoordelen for partner bsn is a number K
     and N = M + K.
 
+rule wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting inkomen in eurocent for partner bsn is a number N if
+    the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is a number M
+    and the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is a number K
+    and the box3 inkomen in eurocent for partner bsn is a number P
+    and the buitenlands inkomen for partner bsn is a number Q
+    and N = M + K + P + Q.
+
 rule box3_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
 the box3 inkomen in eurocent for partner bsn is a number N if
     the box3 bezittingen for partner bsn is a number M
     and the box3 forfaitair rendement is a value V
     and N = M * V.
 
-rule wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
-the wet inkomstenbelasting inkomen in eurocent for partner bsn is a number N if
-    the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is a number M
-    and the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is a number K
-    and the box3 inkomen in eurocent for partner bsn is a number P
-    and the buitenlands inkomen is a number Q
-    and N = M + K + P + Q.
-
 scenario Alleenstaande_ouder_met_jonge_kinderen_heeft_recht_op_kinderopvangtoeslag is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 1:
     the calculation date is 2025-01-15.
     aangegeven_uren_item_1 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_1 is "DAGOPVANG".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_1 is 2000.
+    the aangegeven uren uurtarief of aangegeven_uren_item_1 is 850.
     aangegeven_uren_item_1 is in aangegeven uren.
     aangegeven_uren_item_2 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_2 is "DAGOPVANG".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_2 is 1500.
+    the aangegeven uren uurtarief of aangegeven_uren_item_2 is 900.
     aangegeven_uren_item_2 is in aangegeven uren.
     dienstverbandperiodes_item_1 is a dienstverbandperiodes_item.
+    the dienstverbandperiodes end date of dienstverbandperiodes_item_1 is 2024-01-30.
+    the dienstverbandperiodes start date of dienstverbandperiodes_item_1 is 2024-01-15.
     dienstverbandperiodes_item_1 is in dienstverbandperiodes.
     kinderen_gegevens_item_1 is a kinderen_gegevens_item.
     kinderen_gegevens_item_1 is in kinderen gegevens.
@@ -350,16 +383,18 @@ scenario Alleenstaande_ouder_met_jonge_kinderen_heeft_recht_op_kinderopvangtoesl
     the verwachte partner uren is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — waits for residue r1:
-    % q_jaarbedrag_in_eurocent expects answers ["the jaarbedrag in eurocent is 2440000"].
-    % pending — it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_wet_kinderopvang_is_gerechtigd expects answers ["the rule wet kinderopvang is gerechtigd holds"].
+    q_jaarbedrag_in_eurocent expects answers ["the jaarbedrag in eurocent is 2440000"].
+    q_wet_kinderopvang_is_gerechtigd expects answers ["the rule wet kinderopvang is gerechtigd holds"].
 
 scenario Tweeverdieners_met_hoger_inkomen_ontvangen_lagere_toeslag is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 2:
     the calculation date is 2025-01-15.
     aangegeven_uren_item_1 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_1 is "DAGOPVANG".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_1 is 2500.
+    the aangegeven uren uurtarief of aangegeven_uren_item_1 is 895.
     aangegeven_uren_item_1 is in aangegeven uren.
     dienstverbandperiodes_item_1 is a dienstverbandperiodes_item.
+    the dienstverbandperiodes start date of dienstverbandperiodes_item_1 is 2023-01-01.
     dienstverbandperiodes_item_1 is in dienstverbandperiodes.
     kinderen_gegevens_item_1 is a kinderen_gegevens_item.
     kinderen_gegevens_item_1 is in kinderen gegevens.
@@ -370,6 +405,7 @@ scenario Tweeverdieners_met_hoger_inkomen_ontvangen_lagere_toeslag is, as stated
     the binnen aanloopperiode is "no".
     the bsn is 999888888.
     the buitenlands inkomen is 0.
+    the buitenlands inkomen for partner bsn is 0.
     the eigen woning is 0.
     the eigen woning for partner bsn is 0.
     the geboortedatum is 1985-03-10.
@@ -412,18 +448,23 @@ scenario Tweeverdieners_met_hoger_inkomen_ontvangen_lagere_toeslag is, as stated
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     the winst uit onderneming for partner bsn is 0.
-    % pending — waits for residue r1:
-    % q_jaarbedrag_in_eurocent expects answers ["the jaarbedrag in eurocent is 738375"].
-    % pending — it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_wet_kinderopvang_is_gerechtigd expects answers ["the rule wet kinderopvang is gerechtigd holds"].
+    q_jaarbedrag_in_eurocent expects answers ["the jaarbedrag in eurocent is 738375"].
+    q_wet_kinderopvang_is_gerechtigd expects answers ["the rule wet kinderopvang is gerechtigd holds"].
 
 scenario Ouder_met_BSO_en_overschrijding_van_het_maximale_uurtarief is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 3:
     the calculation date is 2025-01-15.
     aangegeven_uren_item_1 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_1 is "BSO".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_1 is 1200.
+    the aangegeven uren uurtarief of aangegeven_uren_item_1 is 790.
     aangegeven_uren_item_1 is in aangegeven uren.
     aangegeven_uren_item_2 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_2 is "BSO".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_2 is 1200.
+    the aangegeven uren uurtarief of aangegeven_uren_item_2 is 790.
     aangegeven_uren_item_2 is in aangegeven uren.
     dienstverbandperiodes_item_1 is a dienstverbandperiodes_item.
+    the dienstverbandperiodes start date of dienstverbandperiodes_item_1 is 2023-03-01.
     dienstverbandperiodes_item_1 is in dienstverbandperiodes.
     kinderen_gegevens_item_1 is a kinderen_gegevens_item.
     kinderen_gegevens_item_1 is in kinderen gegevens.
@@ -467,16 +508,18 @@ scenario Ouder_met_BSO_en_overschrijding_van_het_maximale_uurtarief is, as state
     the verwachte partner uren is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — waits for residue r1:
-    % q_jaarbedrag_in_eurocent expects answers ["the jaarbedrag in eurocent is 1764864"].
-    % pending — it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_wet_kinderopvang_is_gerechtigd expects answers ["the rule wet kinderopvang is gerechtigd holds"].
+    q_jaarbedrag_in_eurocent expects answers ["the jaarbedrag in eurocent is 1764864"].
+    q_wet_kinderopvang_is_gerechtigd expects answers ["the rule wet kinderopvang is gerechtigd holds"].
 
 scenario Partner_werkt_minder_dan_vereiste_uren__geen_recht_op_toeslag is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 4:
     the calculation date is 2025-01-15.
     aangegeven_uren_item_1 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_1 is "DAGOPVANG".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_1 is 1800.
+    the aangegeven uren uurtarief of aangegeven_uren_item_1 is 880.
     aangegeven_uren_item_1 is in aangegeven uren.
     dienstverbandperiodes_item_1 is a dienstverbandperiodes_item.
+    the dienstverbandperiodes start date of dienstverbandperiodes_item_1 is 2022-09-01.
     dienstverbandperiodes_item_1 is in dienstverbandperiodes.
     kinderen_gegevens_item_1 is a kinderen_gegevens_item.
     kinderen_gegevens_item_1 is in kinderen gegevens.
@@ -487,6 +530,7 @@ scenario Partner_werkt_minder_dan_vereiste_uren__geen_recht_op_toeslag is, as st
     the binnen aanloopperiode is "no".
     the bsn is 999888888.
     the buitenlands inkomen is 0.
+    the buitenlands inkomen for partner bsn is 0.
     the eigen woning is 0.
     the eigen woning for partner bsn is 0.
     the geboortedatum is 1990-07-05.
@@ -529,16 +573,22 @@ scenario Partner_werkt_minder_dan_vereiste_uren__geen_recht_op_toeslag is, as st
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     the winst uit onderneming for partner bsn is 0.
-    % pending — it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_wet_kinderopvang_is_gerechtigd expects answers [].
+    q_wet_kinderopvang_is_gerechtigd expects answers [].
 
 scenario Gezin_met_meerdere_soorten_opvang is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 5:
     the calculation date is 2025-01-15.
     aangegeven_uren_item_1 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_1 is "DAGOPVANG".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_1 is 2000.
+    the aangegeven uren uurtarief of aangegeven_uren_item_1 is 899.
     aangegeven_uren_item_1 is in aangegeven uren.
     aangegeven_uren_item_2 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_2 is "BSO".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_2 is 1000.
+    the aangegeven uren uurtarief of aangegeven_uren_item_2 is 750.
     aangegeven_uren_item_2 is in aangegeven uren.
     dienstverbandperiodes_item_1 is a dienstverbandperiodes_item.
+    the dienstverbandperiodes start date of dienstverbandperiodes_item_1 is 2020-02-01.
     dienstverbandperiodes_item_1 is in dienstverbandperiodes.
     kinderen_gegevens_item_1 is a kinderen_gegevens_item.
     kinderen_gegevens_item_1 is in kinderen gegevens.
@@ -552,6 +602,7 @@ scenario Gezin_met_meerdere_soorten_opvang is, as stated in "sources/rr/wet_kind
     the binnen aanloopperiode is "no".
     the bsn is 999888888.
     the buitenlands inkomen is 0.
+    the buitenlands inkomen for partner bsn is 0.
     the eigen woning is 0.
     the eigen woning for partner bsn is 0.
     the geboortedatum is 1987-02-18.
@@ -594,16 +645,19 @@ scenario Gezin_met_meerdere_soorten_opvang is, as stated in "sources/rr/wet_kind
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     the winst uit onderneming for partner bsn is 0.
-    % pending — waits for residue r1:
-    % q_jaarbedrag_in_eurocent expects answers ["the jaarbedrag in eurocent is 2038400"].
-    % pending — it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_wet_kinderopvang_is_gerechtigd expects answers ["the rule wet kinderopvang is gerechtigd holds"].
+    q_jaarbedrag_in_eurocent expects answers ["the jaarbedrag in eurocent is 2038400"].
+    q_wet_kinderopvang_is_gerechtigd expects answers ["the rule wet kinderopvang is gerechtigd holds"].
 
 scenario Opvang_niet_geregistreerd_in_het_LRK_geeft_geen_aanspraak is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 6:
     the calculation date is 2025-01-15.
     aangegeven_uren_item_1 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_1 is "DAGOPVANG".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_1 is 2000.
+    the aangegeven uren uurtarief of aangegeven_uren_item_1 is 850.
     aangegeven_uren_item_1 is in aangegeven uren.
     dienstverbandperiodes_item_1 is a dienstverbandperiodes_item.
+    the dienstverbandperiodes end date of dienstverbandperiodes_item_1 is 2024-01-30.
+    the dienstverbandperiodes start date of dienstverbandperiodes_item_1 is 2024-01-15.
     dienstverbandperiodes_item_1 is in dienstverbandperiodes.
     kinderen_gegevens_item_1 is a kinderen_gegevens_item.
     kinderen_gegevens_item_1 is in kinderen gegevens.
@@ -643,14 +697,18 @@ scenario Opvang_niet_geregistreerd_in_het_LRK_geeft_geen_aanspraak is, as stated
     the verwachte partner uren is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_wet_kinderopvang_is_gerechtigd expects answers [].
+    q_wet_kinderopvang_is_gerechtigd expects answers [].
 
 scenario Ouderparticipatiecrèche_in_de_aanloopperiode_geeft_geen_aanspraak is, as stated in "sources/rr/wet_kinderopvang.test.yaml" at case 7:
     the calculation date is 2025-01-15.
     aangegeven_uren_item_1 is an aangegeven_uren_item.
+    the aangegeven uren soort opvang of aangegeven_uren_item_1 is "DAGOPVANG".
+    the aangegeven uren uren per jaar of aangegeven_uren_item_1 is 2000.
+    the aangegeven uren uurtarief of aangegeven_uren_item_1 is 850.
     aangegeven_uren_item_1 is in aangegeven uren.
     dienstverbandperiodes_item_1 is a dienstverbandperiodes_item.
+    the dienstverbandperiodes end date of dienstverbandperiodes_item_1 is 2024-01-30.
+    the dienstverbandperiodes start date of dienstverbandperiodes_item_1 is 2024-01-15.
     dienstverbandperiodes_item_1 is in dienstverbandperiodes.
     kinderen_gegevens_item_1 is a kinderen_gegevens_item.
     kinderen_gegevens_item_1 is in kinderen gegevens.
@@ -691,8 +749,7 @@ scenario Ouderparticipatiecrèche_in_de_aanloopperiode_geeft_geen_aanspraak is, 
     the verwachte partner uren is 0.
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
-    % pending — it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_wet_kinderopvang_is_gerechtigd expects answers [].
+    q_wet_kinderopvang_is_gerechtigd expects answers [].
 
 query q_jaarbedrag_in_eurocent is:
     the jaarbedrag in eurocent is which number.

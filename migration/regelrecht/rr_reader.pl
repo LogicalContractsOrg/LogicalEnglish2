@@ -126,7 +126,7 @@ op_expr(Op, D, cmp(Op, S, V)) :-
     ( get_dict(value, D, V0) -> expr(V0, V) ; get_dict(values, D, V0) -> expr(V0, V) ; V = lit(null) ).
 op_expr('FOREACH', D, foreach(Over, As, Body, Combine)) :- !,
     ( get_dict(collection, D, C0) -> expr(C0, Over) ; get_dict(over, D, C0) -> expr(C0, Over) ; Over = lit(null) ),
-    ( get_dict(as, D, As) -> true ; As = item ),
+    ( get_dict(as, D, As) -> true ; As = noas(item) ),     % (no `as`: the member's fields are bare names too, RFC-049)
     ( get_dict(value, D, B0) -> expr(B0, Body0) ; get_dict(body, D, B0) -> expr(B0, Body0) ; Body0 = lit(null) ),
     (   get_dict(filter, D, F0) -> expr(F0, Fl), Body = filtered(Fl, Body0)     % only the members the filter keeps
     ;   Body = Body0

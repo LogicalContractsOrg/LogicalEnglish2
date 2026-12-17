@@ -9,14 +9,12 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 82 |
-| approximated | 4 |
+| encoded | 91 |
+| approximated | 0 |
 | residue | 0 |
-| **total** | 86 |
+| **total** | 91 |
 
-Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
-
-**6 further expectation(s) are pending** (it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -34,12 +32,15 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#beleggingen | input | encoded | input -> a fact the scenario states | the beleggingen is *a number* |  |
 | rr:algemene_ouderdomswet#bsn | input | encoded | input -> a fact the scenario states | the bsn is *a text* |  |
 | rr:algemene_ouderdomswet#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the buitenlands inkomen is *a number* |  |
+| rr:algemene_ouderdomswet#dienstverbandperiodes_end_date | input | encoded | input -> a fact the scenario states | the dienstverbandperiodes end date of *a dienstverbandperiodes_item* is *a text* |  |
+| rr:algemene_ouderdomswet#dienstverbandperiodes_start_date | input | encoded | input -> a fact the scenario states | the dienstverbandperiodes start date of *a dienstverbandperiodes_item* is *a date* |  |
 | rr:algemene_ouderdomswet#eigen_woning | input | encoded | input -> a fact the scenario states | the eigen woning is *a number* |  |
 | rr:algemene_ouderdomswet#geboortedatum | input | encoded | input -> a fact the scenario states | the geboortedatum is *a date* |  |
 | rr:algemene_ouderdomswet#heeft_kinderen_onder_12 | input | encoded | input -> a fact the scenario states | the rule heeft kinderen onder 12 holds |  |
 | rr:algemene_ouderdomswet#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | *a dienstverbandperiodes_item* is in dienstverbandperiodes |  |
 | rr:algemene_ouderdomswet#is_in_kinderen_gegevens | input | encoded | input -> a fact the scenario states | *a kinderen_gegevens_item* is in kinderen gegevens |  |
 | rr:algemene_ouderdomswet#is_in_medebewoners | input | encoded | input -> a fact the scenario states | *a medebewoners_item* is in medebewoners |  |
+| rr:algemene_ouderdomswet#is_in_uitkeringsperiodes | input | encoded | input -> a fact the scenario states | *an uitkeringsperiodes_item* is in uitkeringsperiodes |  |
 | rr:algemene_ouderdomswet#kinderen_gegevens_geboortedatum | input | encoded | input -> a fact the scenario states | the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date* |  |
 | rr:algemene_ouderdomswet#land_verblijf | input | encoded | input -> a fact the scenario states | the land verblijf is *a text* |  |
 | rr:algemene_ouderdomswet#levensverwachting_65 | input | encoded | input -> a fact the scenario states | the levensverwachting 65 is *a number* |  |
@@ -67,6 +68,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#schulden | input | encoded | input -> a fact the scenario states | the schulden is *a number* |  |
 | rr:algemene_ouderdomswet#spaargeld | input | encoded | input -> a fact the scenario states | the spaargeld is *a number* |  |
 | rr:algemene_ouderdomswet#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the uitkeringen en pensioenen is *a number* |  |
+| rr:algemene_ouderdomswet#uitkeringsperiodes_end_date | input | encoded | input -> a fact the scenario states | the uitkeringsperiodes end date of *an uitkeringsperiodes_item* is *a text* |  |
+| rr:algemene_ouderdomswet#uitkeringsperiodes_start_date | input | encoded | input -> a fact the scenario states | the uitkeringsperiodes start date of *an uitkeringsperiodes_item* is *a date* |  |
 | rr:algemene_ouderdomswet#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen is *a number* |  |
 | rr:algemene_ouderdomswet#verwachting_65 | input | encoded | input -> a fact the scenario states | the verwachting 65 is *a number* |  |
 | rr:algemene_ouderdomswet#verzekerde_jaren | input | encoded | input -> a fact the scenario states | the verzekerde jaren is *a number* |  |
@@ -81,15 +84,15 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#jaren_voor_volledig_pensioen | derived | encoded | derived value -> a rule, the formula's names as conditions | the jaren voor volledig pensioen is *a number* |  |
 | rr:algemene_ouderdomswet#kortingsdeler | derived | encoded | derived value -> a rule, the formula's names as conditions | the kortingsdeler is *a number* |  |
 | rr:algemene_ouderdomswet#partner_toeslag_maximum | derived | encoded | derived value -> a rule, the formula's names as conditions | the partner toeslag maximum is *a number* |  |
-| rr:algemene_ouderdomswet#algemene_ouderdomswet_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | the rule algemene ouderdomswet voldoet aan voorwaarden holds | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
-| rr:algemene_ouderdomswet#algemene_ouderdomswet_is_gerechtigd | derived | approximated | derived judgment -> a rule concluding a sentence | the rule algemene ouderdomswet is gerechtigd holds | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:algemene_ouderdomswet#algemene_ouderdomswet_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule algemene ouderdomswet voldoet aan voorwaarden holds |  |
+| rr:algemene_ouderdomswet#algemene_ouderdomswet_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence | the rule algemene ouderdomswet is gerechtigd holds |  |
 | rr:algemene_ouderdomswet#algemene_ouderdomswet_basisbedrag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene ouderdomswet basisbedrag in eurocent is *a number* |  |
-| rr:algemene_ouderdomswet#opbouwpercentage | derived | approximated | derived value -> a rule, the formula's names as conditions | the opbouwpercentage is *a number* | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
-| rr:algemene_ouderdomswet#pensioenbedrag_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | the pensioenbedrag in eurocent is *a number* | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
+| rr:algemene_ouderdomswet#opbouwpercentage | derived | encoded | derived value -> a rule, the formula's names as conditions | the opbouwpercentage is *a number* |  |
+| rr:algemene_ouderdomswet#pensioenbedrag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the pensioenbedrag in eurocent is *a number* |  |
 | rr:algemene_ouderdomswet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
-| rr:algemene_ouderdomswet#verwachting_65_for_partner_geboortedatum | input | encoded | input -> a fact the scenario states | the verwachting 65 for partner geboortedatum is *a number* |  |
+| rr:algemene_ouderdomswet#geboortedatum_for_partner_bsn | input | encoded | input -> a fact the scenario states | the geboortedatum for partner bsn is *a date* |  |
+| rr:algemene_ouderdomswet#wet_brp_leeftijd_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet brp leeftijd for partner bsn is *a number* |  |
 | rr:algemene_ouderdomswet#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboortedatum is *a number* |  |
-| rr:algemene_ouderdomswet#levensverwachting_65_for_partner_geboortedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the levensverwachting 65 for partner geboortedatum is *a number* |  |
 | input basis_pensioenleeftijd | input | encoded | a name no rule defines -> a fact the scenario states | the basis pensioenleeftijd is *a value* |  |
 | input verhoging_2013 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2013 is *a value* |  |
 | input verhoging_2014 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2014 is *a value* |  |
@@ -115,11 +118,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Persoon_met_gemengde_verzekeringsjaren_ontvangt_gedeeltelijk_pensioen | q_algemene_ouderdomswet_voldoet_aan_voorwaarden | pass |  |
+| Persoon_met_gemengde_verzekeringsjaren_ontvangt_gedeeltelijk_pensioen | q_pensioenbedrag_in_eurocent | pass |  |
+| Persoon_met_volledige_opbouw_ontvangt_volledig_pensioen | q_pensioenbedrag_in_eurocent | pass |  |
+| Persoon_met_partner_ontvangt_lager_basisbedrag | q_pensioenbedrag_in_eurocent | pass |  |
+| Te_jonge_persoon_is_nog_niet_AOW_gerechtigd | q_algemene_ouderdomswet_voldoet_aan_voorwaarden | pass |  |
+| Partner_onder_AOW_leeftijd_geeft_recht_op_toeslag | q_pensioenbedrag_in_eurocent | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 6 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 6 as pending comments.
+The law's feature files state 6 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|

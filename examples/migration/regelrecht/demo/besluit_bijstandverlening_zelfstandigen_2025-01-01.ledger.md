@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 173 |
+| encoded | 176 |
 | approximated | 2 |
 | residue | 0 |
-| **total** | 175 |
+| **total** | 178 |
 
 Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
 
@@ -43,6 +43,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#bezittingen_in_eurocent | input | encoded | input -> a fact the scenario states | the bezittingen in eurocent is *a number* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#bsn | input | encoded | input -> a fact the scenario states | the bsn is *a text* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the buitenlands inkomen is *a number* |  |
+| rr:besluit_bijstandverlening_zelfstandigen#buitenlands_inkomen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the buitenlands inkomen for partner bsn is *a number* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#eigen_woning | input | encoded | input -> a fact the scenario states | the eigen woning is *a number* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#eigen_woning_for_partner_bsn | input | encoded | input -> a fact the scenario states | the eigen woning for partner bsn is *a number* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#eu_inschrijving_type | input | encoded | input -> a fact the scenario states | the eu inschrijving type is *a text* |  |
@@ -154,6 +155,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#bedrijfskapitaal_type | derived | encoded | derived value -> a rule, the formula's names as conditions | the bedrijfskapitaal type is *a text* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#land_verblijf_for_partner_bsn | input | encoded | input -> a fact the scenario states | the land verblijf for partner bsn is *a text* |  |
+| rr:besluit_bijstandverlening_zelfstandigen#geboortedatum_for_partner_bsn | input | encoded | input -> a fact the scenario states | the geboortedatum for partner bsn is *a date* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#vergunning_gegevens_type_for_partner_bsn | input | encoded | input -> a fact the scenario states | the vergunning gegevens type for partner bsn is *a text* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#vergunning_gegevens_status_for_partner_bsn | input | encoded | input -> a fact the scenario states | the vergunning gegevens status for partner bsn is *a text* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#vergunning_gegevens_ingangsdatum_for_partner_bsn | input | encoded | input -> a fact the scenario states | the vergunning gegevens ingangsdatum for partner bsn is *a text* |  |
@@ -177,6 +179,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:besluit_bijstandverlening_zelfstandigen#huidige_uren_per_week_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the huidige uren per week for partner bsn is *a number* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#is_gedetineerd_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the case is gedetineerd for partner bsn |  |
 | rr:besluit_bijstandverlening_zelfstandigen#verblijfsvergunning_type_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the verblijfsvergunning type for partner bsn is *a text* |  |
+| rr:besluit_bijstandverlening_zelfstandigen#wet_brp_leeftijd_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet brp leeftijd for partner bsn is *a number* |  |
 | rr:besluit_bijstandverlening_zelfstandigen#woont_in_nederland_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the rule woont in nederland for partner bsn holds |  |
 | rr:besluit_bijstandverlening_zelfstandigen#werkloosheidswet_voldoet_aan_voorwaarden_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds |  |
 | rr:besluit_bijstandverlening_zelfstandigen#heeft_recht_op_ww_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft recht op ww for partner bsn holds |  |

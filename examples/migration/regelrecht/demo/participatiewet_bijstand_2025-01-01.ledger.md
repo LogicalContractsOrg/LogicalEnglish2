@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 105 |
+| encoded | 106 |
 | approximated | 2 |
 | residue | 0 |
-| **total** | 107 |
+| **total** | 108 |
 
 Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
 
@@ -37,6 +37,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#bezittingen_in_eurocent | input | encoded | input -> a fact the scenario states | the bezittingen in eurocent is *a number* |  |
 | rr:participatiewet/bijstand#bsn | input | encoded | input -> a fact the scenario states | the bsn is *a text* |  |
 | rr:participatiewet/bijstand#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the buitenlands inkomen is *a number* |  |
+| rr:participatiewet/bijstand#buitenlands_inkomen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the buitenlands inkomen for partner bsn is *a number* |  |
 | rr:participatiewet/bijstand#eigen_woning | input | encoded | input -> a fact the scenario states | the eigen woning is *a number* |  |
 | rr:participatiewet/bijstand#eu_inschrijving_type | input | encoded | input -> a fact the scenario states | the eu inschrijving type is *a text* |  |
 | rr:participatiewet/bijstand#geboortedatum | input | encoded | input -> a fact the scenario states | the geboortedatum is *a date* |  |

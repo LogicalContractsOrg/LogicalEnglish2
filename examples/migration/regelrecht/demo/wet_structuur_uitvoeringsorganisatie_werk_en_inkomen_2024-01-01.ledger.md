@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 3 |
+| encoded | 12 |
 | approximated | 1 |
-| residue | 2 |
-| **total** | 6 |
+| residue | 0 |
+| **total** | 13 |
 
 Fidelity: 0 source test(s) translated to scenarios; not run.
 
@@ -24,15 +24,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|---|---|
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#dagen_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions | the dagen per jaar is *a number* |  |
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#uren_per_dag | derived | encoded | derived value -> a rule, the formula's names as conditions | the uren per dag is *a number* |  |
-| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren | derived | residue | residue block r1 with the rule's YAML | the verzekerde jaren is *a number* |  |
-| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#gewerkte_uren | derived | residue | residue block r2 with the rule's YAML | the gewerkte uren is *a number* |  |
+| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions | the verzekerde jaren is *a number* |  |
+| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#gewerkte_uren | derived | encoded | derived value -> a rule, the formula's names as conditions | the gewerkte uren is *a number* |  |
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#is_in_dienstverbandperiodes | input | encoded | input -> a fact the scenario states | *a dienstverbandperiodes_item* is in dienstverbandperiodes |  |
+| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#dienstverbandperiodes_start_date | input | encoded | input -> a fact the scenario states | the dienstverbandperiodes start date of *a dienstverbandperiodes_item* is *a date* |  |
+| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#dienstverbandperiodes_end_date | input | encoded | input -> a fact the scenario states | the dienstverbandperiodes end date of *a dienstverbandperiodes_item* is *a text* |  |
+| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#is_in_uitkeringsperiodes | input | encoded | input -> a fact the scenario states | *an uitkeringsperiodes_item* is in uitkeringsperiodes |  |
+| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#uitkeringsperiodes_start_date | input | encoded | input -> a fact the scenario states | the uitkeringsperiodes start date of *an uitkeringsperiodes_item* is *a date* |  |
+| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#uitkeringsperiodes_end_date | input | encoded | input -> a fact the scenario states | the uitkeringsperiodes end date of *an uitkeringsperiodes_item* is *a text* |  |
+| input dienstverbandperiodes_item | input | encoded | a name no rule defines -> a fact the scenario states | the dienstverbandperiodes item is *a value* |  |
+| input uitkeringsperiodes_item | input | encoded | a name no rule defines -> a fact the scenario states | the uitkeringsperiodes item is *a value* |  |
 | article 33: iteratie over variabel aantal dienstverband- en uitkeringsperiodes | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal periodes is dynamisch en kan niet vooraf worden uitgerold |
-
-## Residue
-
-- **rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren** (derived) — residue block r1 with the rule's YAML; in the program: the verzekerde jaren is *a number*. 
-- **rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#gewerkte_uren** (derived) — residue block r2 with the rule's YAML; in the program: the gewerkte uren is *a number*. 
 
 
 ## Coverage of the law's feature files

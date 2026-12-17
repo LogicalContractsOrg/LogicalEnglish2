@@ -34,12 +34,23 @@ rules:
 - dtype: Decimal
   kind: input
   name: buitenlands_inkomen
+- dtype: Text
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: dienstverbandperiodes_end_date
+- dtype: Date
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: dienstverbandperiodes_start_date
 - dtype: Decimal
   kind: input
   name: eigen_woning
 - dtype: Date
   kind: input
   name: geboortedatum
+- dtype: Date
+  kind: input
+  name: geboortedatum_for_partner_bsn
 - dtype: Judgment
   kind: input
   name: heeft_kinderen_onder_12
@@ -55,6 +66,10 @@ rules:
   entity: medebewoners_item
   kind: input
   name: is_in_medebewoners
+- dtype: Judgment
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: is_in_uitkeringsperiodes
 - dtype: Date
   entity: kinderen_gegevens_item
   kind: input
@@ -119,9 +134,7 @@ rules:
 - dtype: Text
   kind: input
   name: partnerschap_type
-- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
-    which the translation does not write
-  dtype: Decimal
+- dtype: Decimal
   kind: input
   name: pensioenbedrag_in_eurocent
 - dtype: Decimal
@@ -142,15 +155,20 @@ rules:
 - dtype: Decimal
   kind: input
   name: uitkeringen_en_pensioenen
+- dtype: Text
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: uitkeringsperiodes_end_date
+- dtype: Date
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: uitkeringsperiodes_start_date
 - dtype: Decimal
   kind: input
   name: vervreemdingsvoordelen
 - dtype: Decimal
   kind: input
   name: verwachting_65
-- dtype: Decimal
-  kind: input
-  name: verwachting_65_for_partner_geboortedatum
 - dtype: Decimal
   kind: input
   name: verzekerde_jaren
@@ -243,9 +261,7 @@ rules:
   - effective_from: 1900-01-01
     formula: '(if (wet_brp_heeft_partner == true): participatiewet_aio_norm_gehuwden
       else: norm_alleenstaand)'
-- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
-    which the translation does not write
-  dtype: Decimal
+- dtype: Decimal
   kind: derived
   name: totaal_inkomen_in_eurocent
   source: Participatiewet, article 32
@@ -254,9 +270,7 @@ rules:
   - effective_from: 1900-01-01
     formula: (pensioenbedrag_in_eurocent + (wet_inkomstenbelasting_inkomen_in_eurocent
       / participatiewet_aio_maanden_per_jaar))
-- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
-    which the translation does not write
-  dtype: Decimal
+- dtype: Decimal
   kind: derived
   name: aio_aanvulling_in_eurocent
   source: Participatiewet, article 47a

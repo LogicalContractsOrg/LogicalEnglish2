@@ -1,11 +1,14 @@
 - input:
     rr:awb/beroep#individuals.gebeurtenissen_item:
-    - rr:awb/beroep#input.is_in_gebeurtenissen: true
+    - rr:awb/beroep#input.gebeurtenissen_event_type: Objected
+      rr:awb/beroep#input.is_in_gebeurtenissen: true
     rr:awb/beroep#input.jurisdictie_rechtbank: RECHTBANK_DEN_HAAG
     rr:awb/beroep#input.wet_decision_type: TOEKENNING
     rr:awb/beroep#input.wet_legal_character: BESCHIKKING
     rr:awb/beroep#input.wet_name: participatiewet
     rr:awb/beroep#input.wet_voorbereidingsprocedure: REGULIER
+    rr:awb/beroep#input.zaak_approved: false
+    rr:awb/beroep#input.zaak_status: DECIDED
   name: Beroep mogelijk na afwijzende beslissing op bezwaar
   output:
     rr:awb/beroep#awb_beroep_reden_niet_mogelijk: $no_answer

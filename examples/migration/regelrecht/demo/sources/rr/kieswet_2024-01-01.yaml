@@ -77,6 +77,14 @@ rules:
 - dtype: Text
   kind: input
   name: status
+- dtype: Text
+  entity: stemrecht_uitsluitingen_item
+  kind: input
+  name: stemrecht_uitsluitingen_einddatum
+- dtype: Text
+  entity: stemrecht_uitsluitingen_item
+  kind: input
+  name: stemrecht_uitsluitingen_startdatum
 - dtype: Date
   kind: input
   name: verkiezingsdatum
@@ -94,9 +102,7 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: !!str 18
-- approximated: it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01),
-    which the translation does not write
-  dtype: Judgment
+- dtype: Judgment
   kind: derived
   name: kieswet_voldoet_aan_voorwaarden
   source: kieswet, article B1
@@ -115,9 +121,7 @@ rules:
     formula: ((land_van_verblijf == "ARUBA" or land_van_verblijf == "CURACAO" or land_van_verblijf
       == "SINT_MAARTEN") and ((absent(ingezetenschapsduur_jaren) or (ingezetenschapsduur_jaren
       < 10)) and (werkzaam_in_nederlandse_openbare_dienst != "yes")))
-- approximated: it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01),
-    which the translation does not write
-  dtype: Judgment
+- dtype: Judgment
   kind: derived
   name: heeft_stemrecht
   source: kieswet, article B1

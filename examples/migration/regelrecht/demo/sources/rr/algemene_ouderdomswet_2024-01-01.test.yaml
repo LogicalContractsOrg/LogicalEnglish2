@@ -1,9 +1,17 @@
 - input:
     rr:algemene_ouderdomswet#individuals.dienstverbandperiodes_item:
-    - rr:algemene_ouderdomswet#input.is_in_dienstverbandperiodes: true
-    - rr:algemene_ouderdomswet#input.is_in_dienstverbandperiodes: true
+    - rr:algemene_ouderdomswet#input.dienstverbandperiodes_end_date: 2013-01-01
+      rr:algemene_ouderdomswet#input.dienstverbandperiodes_start_date: 2012-01-01
+      rr:algemene_ouderdomswet#input.is_in_dienstverbandperiodes: true
+    - rr:algemene_ouderdomswet#input.dienstverbandperiodes_end_date: 2024-01-01
+      rr:algemene_ouderdomswet#input.dienstverbandperiodes_start_date: 2014-01-01
+      rr:algemene_ouderdomswet#input.is_in_dienstverbandperiodes: true
     rr:algemene_ouderdomswet#individuals.kinderen_gegevens_item: []
     rr:algemene_ouderdomswet#individuals.medebewoners_item: []
+    rr:algemene_ouderdomswet#individuals.uitkeringsperiodes_item:
+    - rr:algemene_ouderdomswet#input.is_in_uitkeringsperiodes: true
+      rr:algemene_ouderdomswet#input.uitkeringsperiodes_end_date: 2014-01-01
+      rr:algemene_ouderdomswet#input.uitkeringsperiodes_start_date: 2012-01-01
     rr:algemene_ouderdomswet#input.beleggingen: 0
     rr:algemene_ouderdomswet#input.bsn: 999993653
     rr:algemene_ouderdomswet#input.buitenlands_inkomen: 0
@@ -47,6 +55,7 @@
     rr:algemene_ouderdomswet#individuals.dienstverbandperiodes_item: []
     rr:algemene_ouderdomswet#individuals.kinderen_gegevens_item: []
     rr:algemene_ouderdomswet#individuals.medebewoners_item: []
+    rr:algemene_ouderdomswet#individuals.uitkeringsperiodes_item: []
     rr:algemene_ouderdomswet#input.beleggingen: 0
     rr:algemene_ouderdomswet#input.bsn: 999993653
     rr:algemene_ouderdomswet#input.buitenlands_inkomen: 0
@@ -89,11 +98,13 @@
     rr:algemene_ouderdomswet#individuals.dienstverbandperiodes_item: []
     rr:algemene_ouderdomswet#individuals.kinderen_gegevens_item: []
     rr:algemene_ouderdomswet#individuals.medebewoners_item: []
+    rr:algemene_ouderdomswet#individuals.uitkeringsperiodes_item: []
     rr:algemene_ouderdomswet#input.beleggingen: 0
     rr:algemene_ouderdomswet#input.bsn: 999993653
     rr:algemene_ouderdomswet#input.buitenlands_inkomen: 0
     rr:algemene_ouderdomswet#input.eigen_woning: 0
     rr:algemene_ouderdomswet#input.geboortedatum: 1958-02-15
+    rr:algemene_ouderdomswet#input.geboortedatum_for_partner_bsn: 1956-07-02
     rr:algemene_ouderdomswet#input.land_verblijf:
     rr:algemene_ouderdomswet#input.loon_uit_dienstbetrekking: 0
     rr:algemene_ouderdomswet#input.nationaliteit:
@@ -121,7 +132,6 @@
     rr:algemene_ouderdomswet#input.uitkeringen_en_pensioenen: 0
     rr:algemene_ouderdomswet#input.vervreemdingsvoordelen: 0
     rr:algemene_ouderdomswet#input.verwachting_65: 20.5
-    rr:algemene_ouderdomswet#input.verwachting_65_for_partner_geboortedatum: 20.5
     rr:algemene_ouderdomswet#input.winst_uit_onderneming: 0
     rr:algemene_ouderdomswet#input.woonperiodes: 50
   name: Persoon met partner ontvangt lager basisbedrag
@@ -133,6 +143,7 @@
     rr:algemene_ouderdomswet#individuals.dienstverbandperiodes_item: []
     rr:algemene_ouderdomswet#individuals.kinderen_gegevens_item: []
     rr:algemene_ouderdomswet#individuals.medebewoners_item: []
+    rr:algemene_ouderdomswet#individuals.uitkeringsperiodes_item: []
     rr:algemene_ouderdomswet#input.beleggingen: 0
     rr:algemene_ouderdomswet#input.bsn: 999993653
     rr:algemene_ouderdomswet#input.buitenlands_inkomen: 0
@@ -175,11 +186,13 @@
     rr:algemene_ouderdomswet#individuals.dienstverbandperiodes_item: []
     rr:algemene_ouderdomswet#individuals.kinderen_gegevens_item: []
     rr:algemene_ouderdomswet#individuals.medebewoners_item: []
+    rr:algemene_ouderdomswet#individuals.uitkeringsperiodes_item: []
     rr:algemene_ouderdomswet#input.beleggingen: 0
     rr:algemene_ouderdomswet#input.bsn: 999993653
     rr:algemene_ouderdomswet#input.buitenlands_inkomen: 0
     rr:algemene_ouderdomswet#input.eigen_woning: 0
     rr:algemene_ouderdomswet#input.geboortedatum: 1958-02-15
+    rr:algemene_ouderdomswet#input.geboortedatum_for_partner_bsn: 1990-10-11
     rr:algemene_ouderdomswet#input.land_verblijf:
     rr:algemene_ouderdomswet#input.loon_uit_dienstbetrekking: 0
     rr:algemene_ouderdomswet#input.nationaliteit:
@@ -207,7 +220,6 @@
     rr:algemene_ouderdomswet#input.uitkeringen_en_pensioenen: 0
     rr:algemene_ouderdomswet#input.vervreemdingsvoordelen: 0
     rr:algemene_ouderdomswet#input.verwachting_65: 20.5
-    rr:algemene_ouderdomswet#input.verwachting_65_for_partner_geboortedatum: 20.5
     rr:algemene_ouderdomswet#input.winst_uit_onderneming: 0
     rr:algemene_ouderdomswet#input.woonperiodes: 50
   name: Partner onder AOW-leeftijd geeft recht op toeslag

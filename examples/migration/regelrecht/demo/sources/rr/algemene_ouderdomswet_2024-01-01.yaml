@@ -34,6 +34,14 @@ rules:
 - dtype: Decimal
   kind: input
   name: buitenlands_inkomen
+- dtype: Text
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: dienstverbandperiodes_end_date
+- dtype: Date
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: dienstverbandperiodes_start_date
 - dtype: Decimal
   kind: input
   name: eigen_woning
@@ -55,6 +63,10 @@ rules:
   entity: medebewoners_item
   kind: input
   name: is_in_medebewoners
+- dtype: Judgment
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: is_in_uitkeringsperiodes
 - dtype: Date
   entity: kinderen_gegevens_item
   kind: input
@@ -137,6 +149,14 @@ rules:
 - dtype: Decimal
   kind: input
   name: uitkeringen_en_pensioenen
+- dtype: Text
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: uitkeringsperiodes_end_date
+- dtype: Date
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: uitkeringsperiodes_start_date
 - dtype: Decimal
   kind: input
   name: vervreemdingsvoordelen
@@ -209,9 +229,7 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: !!str 25800
-- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
-    which the translation does not write
-  dtype: Judgment
+- dtype: Judgment
   kind: derived
   name: algemene_ouderdomswet_voldoet_aan_voorwaarden
   source: algemene_ouderdomswet, article 7
@@ -220,9 +238,7 @@ rules:
   - effective_from: 1900-01-01
     formula: ((wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
       and ((woonperiodes + verzekerde_jaren) > 0))
-- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
-    which the translation does not write
-  dtype: Judgment
+- dtype: Judgment
   kind: derived
   name: algemene_ouderdomswet_is_gerechtigd
   source: Algemene Ouderdomswet, article 7
@@ -238,9 +254,7 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: '(if (wet_brp_heeft_partner == true): basisbedrag_gedeeld else: basisbedrag_alleenstaand)'
-- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
-    which the translation does not write
-  dtype: Decimal
+- dtype: Decimal
   kind: derived
   name: opbouwpercentage
   source: Algemene Ouderdomswet, article 13
@@ -249,9 +263,7 @@ rules:
   - effective_from: 1900-01-01
     formula: (min((woonperiodes + verzekerde_jaren), jaren_voor_volledig_pensioen)
       / jaren_voor_volledig_pensioen)
-- approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
-    which the translation does not write
-  dtype: Decimal
+- dtype: Decimal
   kind: derived
   name: pensioenbedrag_in_eurocent
   source: Algemene Ouderdomswet, article 9
@@ -259,7 +271,8 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: 'round((algemene_ouderdomswet_basisbedrag_in_eurocent * opbouwpercentage
-      * (if (wet_brp_heeft_partner == true): (1 + (if ((wet_brp_leeftijd < algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum)
+      * (if (wet_brp_heeft_partner == true): (1 + (if ((wet_brp_leeftijd_for_partner_bsn
+      < algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum)
       and (wet_inkomstenbelasting_partner_inkomen_in_eurocent < inkomensgrens_partner)):
       min((partner_toeslag_maximum / basisbedrag_gedeeld), ((inkomensgrens_partner
       - wet_inkomstenbelasting_partner_inkomen_in_eurocent) / kortingsdeler)) else:
@@ -271,9 +284,17 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: period_start
-- dtype: Decimal
+- dtype: Date
   kind: input
-  name: verwachting_65_for_partner_geboortedatum
+  name: geboortedatum_for_partner_bsn
+- dtype: Decimal
+  kind: derived
+  name: wet_brp_leeftijd_for_partner_bsn
+  source: Wet basisregistratie personen, article 1.6
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.6
+  versions:
+  - effective_from: 1900-01-01
+    formula: whole_years(geboortedatum_for_partner_bsn, referentiedatum)
 - dtype: Decimal
   kind: derived
   name: algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum
@@ -294,14 +315,6 @@ rules:
       / 12) elif (partner_geboortedatum < date("1960-01-01")): (verhoging_2024 / 12)
       elif (partner_geboortedatum < date("1961-01-01")): (verhoging_2025 / 12) else:
       ((pensioenleeftijd_voorafgaand_jaar - basis_pensioenleeftijd) + (if (((verhouding_levensverwachting
-      * (levensverwachting_65_for_partner_geboortedatum - levensverwachting_constante))
-      - (pensioenleeftijd_voorafgaand_jaar - pensioenleeftijd_constante)) >= verhogingsdrempel):
-      (verhoging_bij_overschrijding / 12) else: 0))))'
-- dtype: Decimal
-  kind: derived
-  name: levensverwachting_65_for_partner_geboortedatum
-  source: wet_op_het_centraal_bureau_voor_de_statistiek, article 3
-  source_document: https://wetten.overheid.nl/BWBR0015926/2024-01-01#Artikel3
-  versions:
-  - effective_from: 1900-01-01
-    formula: verwachting_65_for_partner_geboortedatum
+      * (levensverwachting_65 - levensverwachting_constante)) - (pensioenleeftijd_voorafgaand_jaar
+      - pensioenleeftijd_constante)) >= verhogingsdrempel): (verhoging_bij_overschrijding
+      / 12) else: 0))))'

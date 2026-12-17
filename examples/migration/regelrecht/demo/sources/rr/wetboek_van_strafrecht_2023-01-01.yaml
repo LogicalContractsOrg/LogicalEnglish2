@@ -11,8 +11,28 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0001854/2024-01-01#BoekEerste_TiteldeelII_Artikel28
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: '(if (count_over(stemrecht_uitsluitingen_item, is_in_stemrecht_uitsluitingen)
+      > 0): (count_over(stemrecht_uitsluitingen_item, is_in_stemrecht_uitsluitingen_6)
+      > 0) else: false)'
 - dtype: Judgment
   entity: stemrecht_uitsluitingen_item
   kind: input
   name: is_in_stemrecht_uitsluitingen
+- dtype: Text
+  entity: stemrecht_uitsluitingen_item
+  kind: input
+  name: stemrecht_uitsluitingen_startdatum
+- dtype: Text
+  entity: stemrecht_uitsluitingen_item
+  kind: input
+  name: stemrecht_uitsluitingen_einddatum
+- dtype: Judgment
+  entity: stemrecht_uitsluitingen_item
+  kind: derived
+  name: is_in_stemrecht_uitsluitingen_6
+  source: wetboek_van_strafrecht
+  versions:
+  - effective_from: 1900-01-01
+    formula: (is_in_stemrecht_uitsluitingen and true and ((stemrecht_uitsluitingen_startdatum
+      <= period_start) and (absent(stemrecht_uitsluitingen_einddatum) or (stemrecht_uitsluitingen_einddatum
+      >= period_start))))

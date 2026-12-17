@@ -81,7 +81,6 @@ the templates are:
     the termijn nieuw besluit einddatum given is *a date*; scenario element.
     the uitspraak in de plaats given is *a number*; scenario element.
     the primair besluit in de plaats given is *a number*; scenario element.
-    the rule bezwaar gaat voor for bestreden besluit holds; scenario element.
 
 the knowledge base rr_algemene_wet_bestuursrecht includes:
 
@@ -151,17 +150,17 @@ the bekendmaking datum is a date if
 
 rule rechtsmiddel with provenance "algemene_wet_bestuursrecht, article 3:45":
 the rechtsmiddel is a text if
-    the rule bezwaar gaat voor for bestreden besluit holds
+    the rule bezwaar gaat voor holds
     and the text is equal to "BEZWAAR".
 
 rule rechtsmiddel_door with provenance "algemene_wet_bestuursrecht, article 3:45":
 the rechtsmiddel door is a text if
-    the rule bezwaar gaat voor for bestreden besluit holds
+    the rule bezwaar gaat voor holds
     and the text is equal to "een belanghebbende".
 
 rule rechtsmiddel_bij with provenance "algemene_wet_bestuursrecht, article 3:45":
 the rechtsmiddel bij is a text if
-    the rule bezwaar gaat voor for bestreden besluit holds
+    the rule bezwaar gaat voor holds
     and the text is equal to "het bestuursorgaan dat het besluit heeft genomen".
 
 rule termijn_einddatum with provenance "algemene_wet_bestuursrecht, article 3:45":

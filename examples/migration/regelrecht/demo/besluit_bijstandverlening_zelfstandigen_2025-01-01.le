@@ -42,6 +42,7 @@ the templates are:
     the bezittingen in eurocent is *a number*; scenario element.
     the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
+    the buitenlands inkomen for partner bsn is *a number*; scenario element.
     the eigen woning is *a number*; scenario element.
     the eigen woning for partner bsn is *a number*; scenario element.
     the eu inschrijving type is *a text*; scenario element.
@@ -150,6 +151,7 @@ the templates are:
     the bedrijfskapitaal type is *a text*.
     the referentiedatum is *a date*.
     the land verblijf for partner bsn is *a text*; scenario element.
+    the geboortedatum for partner bsn is *a date*; scenario element.
     the vergunning gegevens type for partner bsn is *a text*; scenario element.
     the vergunning gegevens status for partner bsn is *a text*; scenario element.
     the vergunning gegevens ingangsdatum for partner bsn is *a text*; scenario element.
@@ -173,6 +175,7 @@ the templates are:
     the huidige uren per week for partner bsn is *a number*.
     the case is gedetineerd for partner bsn.
     the verblijfsvergunning type for partner bsn is *a text*.
+    the wet brp leeftijd for partner bsn is *a number*.
     the rule woont in nederland for partner bsn holds.
     the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds.
     the rule heeft recht op ww for partner bsn holds.
@@ -224,6 +227,8 @@ the text of "ziektewet, article 29" is at "https://wetten.overheid.nl/BWBR000188
 the text of "Penitentiaire beginselenwet, article 2" is at "https://wetten.overheid.nl/BWBR0009709/2024-01-01#HoofdstukI_Artikel2".
 
 the text of "Vreemdelingenwet 2000, article 8" is at "https://wetten.overheid.nl/BWBR0011823/2024-01-01#Hoofdstuk3_Afdeling1_Artikel8".
+
+the text of "Wet basisregistratie personen, article 1.6" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.6".
 
 the text of "Wet basisregistratie personen, article 2.1" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.10".
 
@@ -497,6 +502,13 @@ the verblijfsvergunning type for partner bsn is a text if
     and K >= P
     and the text is equal to "TIJDELIJK".
 
+rule wet_brp_leeftijd_for_partner_bsn with provenance "Wet basisregistratie personen, article 1.6":
+the wet brp leeftijd for partner bsn is a number N if
+    the geboortedatum for partner bsn is a date
+    and the referentiedatum is a second date
+    and the second date is a number M months after the date
+    and N = M // 12.
+
 rule woont_in_nederland_for_partner_bsn with provenance "Wet basisregistratie personen, article 2.1":
 the rule woont in nederland for partner bsn holds if
     the land verblijf for partner bsn is a text
@@ -504,10 +516,10 @@ the rule woont in nederland for partner bsn holds if
 
 rule werkloosheidswet_voldoet_aan_voorwaarden_for_partner_bsn_1 with provenance "werkloosheidswet, article 16":
 the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds if
-    the wet brp leeftijd is a number N
+    the wet brp leeftijd for partner bsn is a number N
     and the werkloosheidswet minimum leeftijd is a value V
     and N >= V
-    and the wet brp leeftijd is a number M
+    and the wet brp leeftijd for partner bsn is a number M
     and the algemene ouderdomswet gegevens pensioenleeftijd for partner bsn is a number K
     and M < K
     and the gemiddeld uren per week for partner bsn is a number P
@@ -525,10 +537,10 @@ the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds if
 
 rule werkloosheidswet_voldoet_aan_voorwaarden_for_partner_bsn_2 with provenance "werkloosheidswet, article 16":
 the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds if
-    the wet brp leeftijd is a number N
+    the wet brp leeftijd for partner bsn is a number N
     and the werkloosheidswet minimum leeftijd is a value V
     and N >= V
-    and the wet brp leeftijd is a number M
+    and the wet brp leeftijd for partner bsn is a number M
     and the algemene ouderdomswet gegevens pensioenleeftijd for partner bsn is a number K
     and M < K
     and the gemiddeld uren per week for partner bsn is a number P

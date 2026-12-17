@@ -1939,7 +1939,12 @@ scalar(call(date, [str(S)]), _, date(Y, M, D), G, G) :- !,        % date("2019-0
 scalar(call(sum_over, [id(Ent), id(Pred), Body]), Ctx, X, [agg(sum, V, Goal, X)|G], G) :- !,
     Ctx = ctx(_, _),
     lit(Pred, [Y], PL),
-    scalar(Body, ctx(Ent, Y), V, BG, []),
+    scalar(Body, ctx(Ent, Y), V0, BG0, []),
+    %  (a value that is an expression gets a variable of its own: `the sum
+    %  of each V such that … and V = …`; LE names no term after `each`)
+    (   ( var(V0) ; number(V0) ) -> V = V0, BG = BG0
+    ;   append(BG0, [V is V0], BG)
+    ),
     conj([PL|BG], Goal).
 %   How many individuals of a type a condition holds of (Catala's `nombre
 %   de` a list of structures, whose elements are individuals of the

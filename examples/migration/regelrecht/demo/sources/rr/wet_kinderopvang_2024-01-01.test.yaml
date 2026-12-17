@@ -1,15 +1,24 @@
 - input:
     rr:wet_kinderopvang#individuals.aangegeven_uren_item:
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: DAGOPVANG
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 2000
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 850
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: DAGOPVANG
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 1500
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 900
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
     rr:wet_kinderopvang#individuals.dienstverbandperiodes_item:
-    - rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
+    - rr:wet_kinderopvang#input.dienstverbandperiodes_end_date: 2024-01-30
+      rr:wet_kinderopvang#input.dienstverbandperiodes_start_date: 2024-01-15
+      rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
     rr:wet_kinderopvang#individuals.kinderen_gegevens_item:
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2019-03-01
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2021-06-01
     rr:wet_kinderopvang#individuals.medebewoners_item: []
+    rr:wet_kinderopvang#individuals.uitkeringsperiodes_item: []
     rr:wet_kinderopvang#input.aanvraag_soort_opvang: DAGOPVANG
     rr:wet_kinderopvang#input.beleggingen: 0
     rr:wet_kinderopvang#input.binnen_aanloopperiode: no
@@ -54,19 +63,25 @@
     start: 2025-01-15
 - input:
     rr:wet_kinderopvang#individuals.aangegeven_uren_item:
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: DAGOPVANG
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 2500
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 895
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
     rr:wet_kinderopvang#individuals.dienstverbandperiodes_item:
-    - rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
+    - rr:wet_kinderopvang#input.dienstverbandperiodes_start_date: 2023-01-01
+      rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
     rr:wet_kinderopvang#individuals.kinderen_gegevens_item:
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2019-03-01
     rr:wet_kinderopvang#individuals.medebewoners_item: []
+    rr:wet_kinderopvang#individuals.uitkeringsperiodes_item: []
     rr:wet_kinderopvang#input.aanvraag_soort_opvang: DAGOPVANG
     rr:wet_kinderopvang#input.beleggingen: 0
     rr:wet_kinderopvang#input.beleggingen_for_partner_bsn: 0
     rr:wet_kinderopvang#input.binnen_aanloopperiode: no
     rr:wet_kinderopvang#input.bsn: 999888888
     rr:wet_kinderopvang#input.buitenlands_inkomen: 0
+    rr:wet_kinderopvang#input.buitenlands_inkomen_for_partner_bsn: 0
     rr:wet_kinderopvang#input.eigen_woning: 0
     rr:wet_kinderopvang#input.eigen_woning_for_partner_bsn: 0
     rr:wet_kinderopvang#input.geboortedatum: 1985-03-10
@@ -117,16 +132,24 @@
     start: 2025-01-15
 - input:
     rr:wet_kinderopvang#individuals.aangegeven_uren_item:
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: BSO
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 1200
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 790
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: BSO
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 1200
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 790
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
     rr:wet_kinderopvang#individuals.dienstverbandperiodes_item:
-    - rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
+    - rr:wet_kinderopvang#input.dienstverbandperiodes_start_date: 2023-03-01
+      rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
     rr:wet_kinderopvang#individuals.kinderen_gegevens_item:
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2019-03-01
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2021-06-01
     rr:wet_kinderopvang#individuals.medebewoners_item: []
+    rr:wet_kinderopvang#individuals.uitkeringsperiodes_item: []
     rr:wet_kinderopvang#input.aanvraag_soort_opvang: DAGOPVANG
     rr:wet_kinderopvang#input.beleggingen: 0
     rr:wet_kinderopvang#input.binnen_aanloopperiode: no
@@ -171,19 +194,25 @@
     start: 2025-01-15
 - input:
     rr:wet_kinderopvang#individuals.aangegeven_uren_item:
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: DAGOPVANG
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 1800
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 880
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
     rr:wet_kinderopvang#individuals.dienstverbandperiodes_item:
-    - rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
+    - rr:wet_kinderopvang#input.dienstverbandperiodes_start_date: 2022-09-01
+      rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
     rr:wet_kinderopvang#individuals.kinderen_gegevens_item:
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2019-03-01
     rr:wet_kinderopvang#individuals.medebewoners_item: []
+    rr:wet_kinderopvang#individuals.uitkeringsperiodes_item: []
     rr:wet_kinderopvang#input.aanvraag_soort_opvang: DAGOPVANG
     rr:wet_kinderopvang#input.beleggingen: 0
     rr:wet_kinderopvang#input.beleggingen_for_partner_bsn: 0
     rr:wet_kinderopvang#input.binnen_aanloopperiode: no
     rr:wet_kinderopvang#input.bsn: 999888888
     rr:wet_kinderopvang#input.buitenlands_inkomen: 0
+    rr:wet_kinderopvang#input.buitenlands_inkomen_for_partner_bsn: 0
     rr:wet_kinderopvang#input.eigen_woning: 0
     rr:wet_kinderopvang#input.eigen_woning_for_partner_bsn: 0
     rr:wet_kinderopvang#input.geboortedatum: 1990-07-05
@@ -233,22 +262,31 @@
     start: 2025-01-15
 - input:
     rr:wet_kinderopvang#individuals.aangegeven_uren_item:
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: DAGOPVANG
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 2000
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 899
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: BSO
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 1000
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 750
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
     rr:wet_kinderopvang#individuals.dienstverbandperiodes_item:
-    - rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
+    - rr:wet_kinderopvang#input.dienstverbandperiodes_start_date: 2020-02-01
+      rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
     rr:wet_kinderopvang#individuals.kinderen_gegevens_item:
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2019-03-01
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2021-06-01
     rr:wet_kinderopvang#individuals.medebewoners_item: []
+    rr:wet_kinderopvang#individuals.uitkeringsperiodes_item: []
     rr:wet_kinderopvang#input.aanvraag_soort_opvang: DAGOPVANG
     rr:wet_kinderopvang#input.beleggingen: 0
     rr:wet_kinderopvang#input.beleggingen_for_partner_bsn: 0
     rr:wet_kinderopvang#input.binnen_aanloopperiode: no
     rr:wet_kinderopvang#input.bsn: 999888888
     rr:wet_kinderopvang#input.buitenlands_inkomen: 0
+    rr:wet_kinderopvang#input.buitenlands_inkomen_for_partner_bsn: 0
     rr:wet_kinderopvang#input.eigen_woning: 0
     rr:wet_kinderopvang#input.eigen_woning_for_partner_bsn: 0
     rr:wet_kinderopvang#input.geboortedatum: 1987-02-18
@@ -299,13 +337,19 @@
     start: 2025-01-15
 - input:
     rr:wet_kinderopvang#individuals.aangegeven_uren_item:
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: DAGOPVANG
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 2000
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 850
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
     rr:wet_kinderopvang#individuals.dienstverbandperiodes_item:
-    - rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
+    - rr:wet_kinderopvang#input.dienstverbandperiodes_end_date: 2024-01-30
+      rr:wet_kinderopvang#input.dienstverbandperiodes_start_date: 2024-01-15
+      rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
     rr:wet_kinderopvang#individuals.kinderen_gegevens_item:
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2019-03-01
     rr:wet_kinderopvang#individuals.medebewoners_item: []
+    rr:wet_kinderopvang#individuals.uitkeringsperiodes_item: []
     rr:wet_kinderopvang#input.aanvraag_soort_opvang: DAGOPVANG
     rr:wet_kinderopvang#input.beleggingen: 0
     rr:wet_kinderopvang#input.binnen_aanloopperiode: no
@@ -349,13 +393,19 @@
     start: 2025-01-15
 - input:
     rr:wet_kinderopvang#individuals.aangegeven_uren_item:
-    - rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
+    - rr:wet_kinderopvang#input.aangegeven_uren_soort_opvang: DAGOPVANG
+      rr:wet_kinderopvang#input.aangegeven_uren_uren_per_jaar: 2000
+      rr:wet_kinderopvang#input.aangegeven_uren_uurtarief: 850
+      rr:wet_kinderopvang#input.is_in_aangegeven_uren: true
     rr:wet_kinderopvang#individuals.dienstverbandperiodes_item:
-    - rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
+    - rr:wet_kinderopvang#input.dienstverbandperiodes_end_date: 2024-01-30
+      rr:wet_kinderopvang#input.dienstverbandperiodes_start_date: 2024-01-15
+      rr:wet_kinderopvang#input.is_in_dienstverbandperiodes: true
     rr:wet_kinderopvang#individuals.kinderen_gegevens_item:
     - rr:wet_kinderopvang#input.is_in_kinderen_gegevens: true
       rr:wet_kinderopvang#input.kinderen_gegevens_geboortedatum: 2019-03-01
     rr:wet_kinderopvang#individuals.medebewoners_item: []
+    rr:wet_kinderopvang#individuals.uitkeringsperiodes_item: []
     rr:wet_kinderopvang#input.aanvraag_soort_opvang: OUDERPARTICIPATIECRECHE
     rr:wet_kinderopvang#input.beleggingen: 0
     rr:wet_kinderopvang#input.binnen_aanloopperiode: yes

@@ -85,7 +85,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel345
   versions:
   - effective_from: 1900-01-01
-    formula: '(if (bezwaar_gaat_voor_for_bestreden_besluit == true): "BEZWAAR")'
+    formula: '(if (bezwaar_gaat_voor == true): "BEZWAAR")'
 - dtype: Text
   kind: derived
   name: rechtsmiddel_door
@@ -93,7 +93,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel345
   versions:
   - effective_from: 1900-01-01
-    formula: '(if (bezwaar_gaat_voor_for_bestreden_besluit == true): "een belanghebbende")'
+    formula: '(if (bezwaar_gaat_voor == true): "een belanghebbende")'
 - dtype: Text
   kind: derived
   name: rechtsmiddel_bij
@@ -101,8 +101,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel345
   versions:
   - effective_from: 1900-01-01
-    formula: '(if (bezwaar_gaat_voor_for_bestreden_besluit == true): "het bestuursorgaan
-      dat het besluit heeft genomen")'
+    formula: '(if (bezwaar_gaat_voor == true): "het bestuursorgaan dat het besluit
+      heeft genomen")'
 - approximated: it reads residue (laatste_dag_termijn), which the translation does
     not write
   dtype: Date

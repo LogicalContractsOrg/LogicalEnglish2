@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 107 |
+| encoded | 108 |
 | approximated | 1 |
 | residue | 0 |
-| **total** | 108 |
+| **total** | 109 |
 
 Fidelity: **11 of 11** source test expectation(s) reproduced (100%).
 
@@ -38,6 +38,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand/amsterdam#bezittingen_in_eurocent | input | encoded | input -> a fact the scenario states | the bezittingen in eurocent is *a number* |  |
 | rr:participatiewet/bijstand/amsterdam#bsn | input | encoded | input -> a fact the scenario states | the bsn is *a text* |  |
 | rr:participatiewet/bijstand/amsterdam#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the buitenlands inkomen is *a number* |  |
+| rr:participatiewet/bijstand/amsterdam#buitenlands_inkomen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the buitenlands inkomen for partner bsn is *a number* |  |
 | rr:participatiewet/bijstand/amsterdam#eigen_woning | input | encoded | input -> a fact the scenario states | the eigen woning is *a number* |  |
 | rr:participatiewet/bijstand/amsterdam#eigen_woning_for_partner_bsn | input | encoded | input -> a fact the scenario states | the eigen woning for partner bsn is *a number* |  |
 | rr:participatiewet/bijstand/amsterdam#eu_inschrijving_type | input | encoded | input -> a fact the scenario states | the eu inschrijving type is *a text* |  |

@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":3,"encoded":30,"residue":0},
+  "counts": {"approximated":1,"encoded":34,"residue":0},
   "entries": [
     {
       "element":"rr:kieswet#adres",
@@ -186,6 +186,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:kieswet#stemrecht_uitsluitingen_einddatum",
+      "in_program":"the stemrecht uitsluitingen einddatum of *a stemrecht_uitsluitingen_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:kieswet#stemrecht_uitsluitingen_startdatum",
+      "in_program":"the stemrecht uitsluitingen startdatum of *a stemrecht_uitsluitingen_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:kieswet#verkiezingsdatum",
       "in_program":"the verkiezingsdatum is *a date*",
       "kind":"input",
@@ -222,8 +238,8 @@
       "in_program":"the rule kieswet voldoet aan voorwaarden holds",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
-      "note":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "verdict":"approximated"
+      "note":"",
+      "verdict":"encoded"
     },
     {
       "element":"rr:kieswet#uitzondering_caribisch_nederland_van_toepassing",
@@ -238,8 +254,8 @@
       "in_program":"the rule heeft stemrecht holds",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
-      "note":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "verdict":"approximated"
+      "note":"",
+      "verdict":"encoded"
     },
     {
       "element":"rr:kieswet#referentiedatum",
@@ -266,7 +282,67 @@
       "verdict":"approximated"
     }
   ],
-  "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":9,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_kieswet_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_met_Nederlandse_nationaliteit_van_18__mag_stemmen"
+      },
+      {
+	"detail":"",
+	"query":"q_kieswet_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_zonder_Nederlandse_nationaliteit_mag_niet_stemmen"
+      },
+      {
+	"detail":"",
+	"query":"q_kieswet_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_onder_18_mag_niet_stemmen"
+      },
+      {
+	"detail":"",
+	"query":"q_kieswet_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_met_uitsluiting_kiesrecht_mag_niet_stemmen"
+      },
+      {
+	"detail":"",
+	"query":"q_kieswet_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Gedetineerde_persoon_mag_wel_stemmen"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_stemrecht",
+	"result":"pass",
+	"scenario":"Persoon_woonachtig_in_Aruba_zonder_tien_jaar_ingezetenschap_of_openbare_dienst_mag_niet_stemmen"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_stemrecht",
+	"result":"pass",
+	"scenario":"Persoon_woonachtig_in_Curacao_met_tien_jaar_ingezetenschap_mag_wel_stemmen"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_stemrecht",
+	"result":"pass",
+	"scenario":"Persoon_werkzaam_in_Nederlandse_openbare_dienst_op_Sint_Maarten_mag_wel_stemmen"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_stemrecht",
+	"result":"pass",
+	"scenario":"Persoon_woonachtig_in_Nederland_mag_wel_stemmen__ongeacht_ingezetenschapsduur"
+      }
+    ]
+  },
   "meta": {
     "artifacts": ["sources/rr/kieswet.yaml" ],
     "date":"2026-12-17",
@@ -275,53 +351,7 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending": [
-    {
-      "query":"q_kieswet_voldoet_aan_voorwaarden",
-      "reason":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "scenario":"Persoon_met_Nederlandse_nationaliteit_van_18__mag_stemmen"
-    },
-    {
-      "query":"q_kieswet_voldoet_aan_voorwaarden",
-      "reason":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "scenario":"Persoon_zonder_Nederlandse_nationaliteit_mag_niet_stemmen"
-    },
-    {
-      "query":"q_kieswet_voldoet_aan_voorwaarden",
-      "reason":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "scenario":"Persoon_onder_18_mag_niet_stemmen"
-    },
-    {
-      "query":"q_kieswet_voldoet_aan_voorwaarden",
-      "reason":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "scenario":"Persoon_met_uitsluiting_kiesrecht_mag_niet_stemmen"
-    },
-    {
-      "query":"q_kieswet_voldoet_aan_voorwaarden",
-      "reason":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "scenario":"Gedetineerde_persoon_mag_wel_stemmen"
-    },
-    {
-      "query":"q_heeft_stemrecht",
-      "reason":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "scenario":"Persoon_woonachtig_in_Aruba_zonder_tien_jaar_ingezetenschap_of_openbare_dienst_mag_niet_stemmen"
-    },
-    {
-      "query":"q_heeft_stemrecht",
-      "reason":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "scenario":"Persoon_woonachtig_in_Curacao_met_tien_jaar_ingezetenschap_mag_wel_stemmen"
-    },
-    {
-      "query":"q_heeft_stemrecht",
-      "reason":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "scenario":"Persoon_werkzaam_in_Nederlandse_openbare_dienst_op_Sint_Maarten_mag_wel_stemmen"
-    },
-    {
-      "query":"q_heeft_stemrecht",
-      "reason":"it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write",
-      "scenario":"Persoon_woonachtig_in_Nederland_mag_wel_stemmen__ongeacht_ingezetenschapsduur"
-    }
-  ],
-  "pending_expectations":9,
+  "pending": [],
+  "pending_expectations":0,
   "source_tests":9
 }

@@ -14,8 +14,13 @@
 the target language is: prolog.
 
 the templates are:
+    the calculation date is *a date*; scenario element.
     the rule heeft stemrecht uitsluiting holds.
     *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen; scenario element.
+    the stemrecht uitsluitingen startdatum of *a stemrecht_uitsluitingen_item* is *a text*; scenario element.
+    the stemrecht uitsluitingen einddatum of *a stemrecht_uitsluitingen_item* is *a text*; scenario element.
+    *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen 6.
+    the stemrecht uitsluitingen item is *a value*; scenario element.
 
 the knowledge base rr_wetboek_van_strafrecht includes:
 
@@ -23,19 +28,32 @@ the knowledge base rr_wetboek_van_strafrecht includes:
 % Bepalen uitsluiting kiesrecht — rr:wetboek_van_strafrecht
 the text of "Wetboek van Strafrecht, article 28" is at "https://wetten.overheid.nl/BWBR0001854/2024-01-01#BoekEerste_TiteldeelII_Artikel28".
 
-% RESIDUE r1 BEGIN: rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_expression_untranslated,[num(0)]).
-% Conclude: the rule heeft stemrecht uitsluiting holds.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: heeft_stemrecht_uitsluiting
-%   | source: Wetboek van Strafrecht, article 28
-%   | source_document: https://wetten.overheid.nl/BWBR0001854/2024-01-01#BoekEerste_TiteldeelII_Artikel28
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r1 END
+the text of "wetboek_van_strafrecht" is at "sources/rr/wetboek_van_strafrecht.yaml".
+
+rule heeft_stemrecht_uitsluiting with provenance "Wetboek van Strafrecht, article 28":
+the rule heeft stemrecht uitsluiting holds if
+    a number N is the count of each S such that
+        a stemrecht_uitsluitingen_item S is in stemrecht uitsluitingen
+    and N > 0
+    and a number K is the count of each M such that
+        a stemrecht_uitsluitingen_item M is in stemrecht uitsluitingen 6
+    and K > 0.
+
+rule is_in_stemrecht_uitsluitingen_6_1 with provenance "wetboek_van_strafrecht":
+a stemrecht_uitsluitingen_item is in stemrecht uitsluitingen 6 if
+    the stemrecht_uitsluitingen_item is in stemrecht uitsluitingen
+    and the stemrecht uitsluitingen startdatum of the stemrecht_uitsluitingen_item is a text T
+    and the calculation date is a date D
+    and T <= D
+    and it is not the case that the stemrecht uitsluitingen einddatum of the stemrecht_uitsluitingen_item is a second text.
+
+rule is_in_stemrecht_uitsluitingen_6_2 with provenance "wetboek_van_strafrecht":
+a stemrecht_uitsluitingen_item is in stemrecht uitsluitingen 6 if
+    the stemrecht_uitsluitingen_item is in stemrecht uitsluitingen
+    and the stemrecht uitsluitingen startdatum of the stemrecht_uitsluitingen_item is a text T
+    and the calculation date is a date D
+    and T <= D
+    and the stemrecht uitsluitingen einddatum of the stemrecht_uitsluitingen_item is a text N
+    and the calculation date is a date M
+    and N >= M.
 

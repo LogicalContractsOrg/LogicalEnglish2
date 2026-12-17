@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":4,"encoded":63,"residue":0},
+  "counts": {"approximated":1,"encoded":71,"residue":0},
   "entries": [
     {
       "element":"rr:participatiewet/aio#adres",
@@ -82,6 +82,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:participatiewet/aio#dienstverbandperiodes_end_date",
+      "in_program":"the dienstverbandperiodes end date of *a dienstverbandperiodes_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/aio#dienstverbandperiodes_start_date",
+      "in_program":"the dienstverbandperiodes start date of *a dienstverbandperiodes_item* is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:participatiewet/aio#eigen_woning",
       "in_program":"the eigen woning is *a number*",
       "kind":"input",
@@ -92,6 +108,14 @@
     {
       "element":"rr:participatiewet/aio#geboortedatum",
       "in_program":"the geboortedatum is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/aio#geboortedatum_for_partner_bsn",
+      "in_program":"the geboortedatum for partner bsn is *a date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -124,6 +148,14 @@
     {
       "element":"rr:participatiewet/aio#is_in_medebewoners",
       "in_program":"*a medebewoners_item* is in medebewoners",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/aio#is_in_uitkeringsperiodes",
+      "in_program":"*an uitkeringsperiodes_item* is in uitkeringsperiodes",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -302,8 +334,8 @@
       "in_program":"the pensioenbedrag in eurocent is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
-      "note":"it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "verdict":"approximated"
+      "note":"",
+      "verdict":"encoded"
     },
     {
       "element":"rr:participatiewet/aio#persoonsgebonden_aftrek",
@@ -354,6 +386,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:participatiewet/aio#uitkeringsperiodes_end_date",
+      "in_program":"the uitkeringsperiodes end date of *an uitkeringsperiodes_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/aio#uitkeringsperiodes_start_date",
+      "in_program":"the uitkeringsperiodes start date of *an uitkeringsperiodes_item* is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:participatiewet/aio#vervreemdingsvoordelen",
       "in_program":"the vervreemdingsvoordelen is *a number*",
       "kind":"input",
@@ -364,14 +412,6 @@
     {
       "element":"rr:participatiewet/aio#verwachting_65",
       "in_program":"the verwachting 65 is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:participatiewet/aio#verwachting_65_for_partner_geboortedatum",
-      "in_program":"the verwachting 65 for partner geboortedatum is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -510,16 +550,16 @@
       "in_program":"the totaal inkomen in eurocent is *a number*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
-      "note":"it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "verdict":"approximated"
+      "note":"",
+      "verdict":"encoded"
     },
     {
       "element":"rr:participatiewet/aio#aio_aanvulling_in_eurocent",
       "in_program":"the aio aanvulling in eurocent is *a number*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
-      "note":"it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "verdict":"approximated"
+      "note":"",
+      "verdict":"encoded"
     },
     {
       "element":"rr:participatiewet/aio#referentiedatum",
@@ -541,8 +581,14 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":3,
+    "passed":5,
     "tests": [
+      {
+	"detail":"",
+	"query":"q_aio_aanvulling_in_eurocent",
+	"result":"pass",
+	"scenario":"Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig"
+      },
       {
 	"detail":"",
 	"query":"q_participatiewet_aio_is_gerechtigd",
@@ -560,6 +606,12 @@
 	"query":"q_sociaal_minimum_in_eurocent",
 	"result":"pass",
 	"scenario":"Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig"
+      },
+      {
+	"detail":"",
+	"query":"q_totaal_inkomen_in_eurocent",
+	"result":"pass",
+	"scenario":"Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig"
       }
     ]
   },
@@ -571,18 +623,7 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending": [
-    {
-      "query":"q_aio_aanvulling_in_eurocent",
-      "reason":"it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "scenario":"Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig"
-    },
-    {
-      "query":"q_totaal_inkomen_in_eurocent",
-      "reason":"it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "scenario":"Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig"
-    }
-  ],
-  "pending_expectations":2,
+  "pending": [],
+  "pending_expectations":0,
   "source_tests":1
 }

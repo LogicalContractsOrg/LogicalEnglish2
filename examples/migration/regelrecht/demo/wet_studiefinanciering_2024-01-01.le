@@ -99,12 +99,13 @@ the templates are:
     the resultaat overige werkzaamheden for partner bsn is *a number*; scenario element.
     the loon uit dienstbetrekking for partner bsn is *a number*; scenario element.
     the eigen woning for partner bsn is *a number*; scenario element.
+    the buitenlands inkomen for partner bsn is *a number*; scenario element.
     the box3 bezittingen for partner bsn is *a number*.
     the rule wet brp heeft partner for partner bsn holds.
     the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is *a number*.
     the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is *a number*.
-    the box3 inkomen in eurocent for partner bsn is *a number*.
     the wet inkomstenbelasting inkomen in eurocent for partner bsn is *a number*.
+    the box3 inkomen in eurocent for partner bsn is *a number*.
     the box3 heffingsvrije voet partners is *a value*; scenario element.
     the box3 heffingsvrije voet alleenstaand is *a value*; scenario element.
     the box3 forfaitair rendement is *a value*; scenario element.
@@ -339,17 +340,17 @@ the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is a number 
     and the vervreemdingsvoordelen for partner bsn is a number K
     and N = M + K.
 
-rule box3_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
-the box3 inkomen in eurocent for partner bsn is a number N if
-    the box3 bezittingen for partner bsn is a number M
-    and the box3 forfaitair rendement is a value V
-    and N = M * V.
-
 rule wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
 the wet inkomstenbelasting inkomen in eurocent for partner bsn is a number N if
     the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is a number M
     and the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is a number K
     and the box3 inkomen in eurocent for partner bsn is a number P
-    and the buitenlands inkomen is a number Q
+    and the buitenlands inkomen for partner bsn is a number Q
     and N = M + K + P + Q.
+
+rule box3_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 inkomen in eurocent for partner bsn is a number N if
+    the box3 bezittingen for partner bsn is a number M
+    and the box3 forfaitair rendement is a value V
+    and N = M * V.
 

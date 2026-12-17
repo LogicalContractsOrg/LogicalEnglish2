@@ -40,6 +40,14 @@ rules:
 - dtype: Decimal
   kind: input
   name: buitenlands_inkomen
+- dtype: Text
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: dienstverbandperiodes_end_date
+- dtype: Date
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: dienstverbandperiodes_start_date
 - dtype: Decimal
   kind: input
   name: eigen_woning
@@ -67,6 +75,10 @@ rules:
   entity: medebewoners_item
   kind: input
   name: is_in_medebewoners
+- dtype: Judgment
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: is_in_uitkeringsperiodes
 - dtype: Date
   entity: kinderen_gegevens_item
   kind: input
@@ -101,6 +113,9 @@ rules:
 - dtype: Date
   kind: input
   name: partner_geboortedatum
+- dtype: Decimal
+  kind: input
+  name: partner_gewerkte_uren
 - dtype: Decimal
   kind: input
   name: partner_loon_uit_dienstbetrekking
@@ -149,6 +164,14 @@ rules:
 - dtype: Decimal
   kind: input
   name: uitkeringen_en_pensioenen
+- dtype: Text
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: uitkeringsperiodes_end_date
+- dtype: Date
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: uitkeringsperiodes_start_date
 - dtype: Decimal
   kind: input
   name: vervreemdingsvoordelen
@@ -250,9 +273,7 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: !!str 0.33
-- approximated: it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
-    which the translation does not write
-  dtype: Judgment
+- dtype: Judgment
   kind: derived
   name: wet_kinderopvang_voldoet_aan_voorwaarden
   source: wet_kinderopvang, article 1.5
@@ -260,12 +281,10 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: ((is_geregistreerd == true) and ((aanvraag_soort_opvang != "OUDERPARTICIPATIECRECHE")
-      or (binnen_aanloopperiode != "yes")) and (absent(partner_bsn) or (((gewerkte_uren
+      or (binnen_aanloopperiode != "yes")) and (absent(partner_bsn) or (((partner_gewerkte_uren
       >= min_hours_partner)) or (verwachte_partner_uren >= min_hours_per_week))) and
       (gewerkte_uren > 0))
-- approximated: it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
-    which the translation does not write
-  dtype: Judgment
+- dtype: Judgment
   kind: derived
   name: wet_kinderopvang_is_gerechtigd
   source: wet_kinderopvang, article 1.5
@@ -280,7 +299,14 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0017017/2024-12-11#Hoofdstuk1_Afdeling1_Paragraaf4_Artikel1.6
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: 'sum_over(aangegeven_uren_item, is_in_aangegeven_uren, (min((if (aangegeven_uren_soort_opvang
+      == "DAGOPVANG"): max_uurtarief_dagopvang else: max_uurtarief_bso), aangegeven_uren_uurtarief)
+      * min(aangegeven_uren_uren_per_jaar, max_hours_per_year) * (if ((wet_inkomstenbelasting_inkomen_in_eurocent
+      + (if (not absent(wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn)):
+      wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn else: 0)) < inkomensdrempel_1):
+      percentage_1 elif ((wet_inkomstenbelasting_inkomen_in_eurocent + (if (not absent(wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn)):
+      wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn else: 0)) < inkomensdrempel_2):
+      percentage_2 else: percentage_3)))'
 - dtype: Date
   kind: derived
   name: referentiedatum
@@ -325,6 +351,9 @@ rules:
   kind: input
   name: eigen_woning_for_partner_bsn
 - dtype: Decimal
+  kind: input
+  name: buitenlands_inkomen_for_partner_bsn
+- dtype: Decimal
   kind: derived
   name: box3_bezittingen_for_partner_bsn
   source: wet_inkomstenbelasting, article 2.1
@@ -364,22 +393,34 @@ rules:
     formula: (reguliere_voordelen_for_partner_bsn + vervreemdingsvoordelen_for_partner_bsn)
 - dtype: Decimal
   kind: derived
-  name: box3_inkomen_in_eurocent_for_partner_bsn
-  source: wet_inkomstenbelasting, article 2.1
-  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
-  versions:
-  - effective_from: 1900-01-01
-    formula: (box3_bezittingen_for_partner_bsn * box3_forfaitair_rendement)
-- dtype: Decimal
-  kind: derived
   name: wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 1900-01-01
     formula: (wet_inkomstenbelasting_box1_inkomen_in_eurocent_for_partner_bsn + wet_inkomstenbelasting_box2_inkomen_in_eurocent_for_partner_bsn
-      + box3_inkomen_in_eurocent_for_partner_bsn + buitenlands_inkomen)
+      + box3_inkomen_in_eurocent_for_partner_bsn + buitenlands_inkomen_for_partner_bsn)
+- dtype: Decimal
+  kind: derived
+  name: box3_inkomen_in_eurocent_for_partner_bsn
+  source: wet_inkomstenbelasting, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: (box3_bezittingen_for_partner_bsn * box3_forfaitair_rendement)
 - dtype: Judgment
   entity: aangegeven_uren_item
   kind: input
   name: is_in_aangegeven_uren
+- dtype: Text
+  entity: aangegeven_uren_item
+  kind: input
+  name: aangegeven_uren_soort_opvang
+- dtype: Decimal
+  entity: aangegeven_uren_item
+  kind: input
+  name: aangegeven_uren_uurtarief
+- dtype: Decimal
+  entity: aangegeven_uren_item
+  kind: input
+  name: aangegeven_uren_uren_per_jaar

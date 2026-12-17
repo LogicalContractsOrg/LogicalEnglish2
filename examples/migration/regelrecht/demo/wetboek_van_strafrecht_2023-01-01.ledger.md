@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 1 |
+| encoded | 6 |
 | approximated | 1 |
-| residue | 1 |
-| **total** | 3 |
+| residue | 0 |
+| **total** | 7 |
 
 Fidelity: 0 source test(s) translated to scenarios; not run.
 
@@ -22,13 +22,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting | derived | residue | residue block r1 with the rule's YAML | the rule heeft stemrecht uitsluiting holds |  |
+| rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft stemrecht uitsluiting holds |  |
 | rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen | input | encoded | input -> a fact the scenario states | *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen |  |
+| rr:wetboek_van_strafrecht#stemrecht_uitsluitingen_startdatum | input | encoded | input -> a fact the scenario states | the stemrecht uitsluitingen startdatum of *a stemrecht_uitsluitingen_item* is *a text* |  |
+| rr:wetboek_van_strafrecht#stemrecht_uitsluitingen_einddatum | input | encoded | input -> a fact the scenario states | the stemrecht uitsluitingen einddatum of *a stemrecht_uitsluitingen_item* is *a text* |  |
+| rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen_6 | derived | encoded | derived judgment -> a rule concluding a sentence | *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen 6 |  |
+| input stemrecht_uitsluitingen_item | input | encoded | a name no rule defines -> a fact the scenario states | the stemrecht uitsluitingen item is *a value* |  |
 | article 28: iteratie over variabel aantal stemrecht-uitsluitingen | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal uitsluitingen is dynamisch en kan niet vooraf worden uitgerold |
-
-## Residue
-
-- **rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting** (derived) — residue block r1 with the rule's YAML; in the program: the rule heeft stemrecht uitsluiting holds. 
 
 
 ## Coverage of the law's feature files

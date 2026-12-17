@@ -27,7 +27,12 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: '(round(((sum_over(dienstverbandperiodes_item, is_in_dienstverbandperiodes,
+      days_between(dienstverbandperiodes_start_date, (if absent(dienstverbandperiodes_end_date):
+      period_start else: dienstverbandperiodes_end_date))) + sum_over(uitkeringsperiodes_item,
+      is_in_uitkeringsperiodes, days_between(uitkeringsperiodes_start_date, (if absent(uitkeringsperiodes_end_date):
+      period_start else: uitkeringsperiodes_end_date)))) / dagen_per_jaar) * 100)
+      / 100)'
 - dtype: Decimal
   kind: derived
   name: gewerkte_uren
@@ -35,8 +40,30 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: '(sum_over(dienstverbandperiodes_item, is_in_dienstverbandperiodes, days_between(dienstverbandperiodes_start_date,
+      (if absent(dienstverbandperiodes_end_date): period_start else: dienstverbandperiodes_end_date)))
+      * uren_per_dag)'
 - dtype: Judgment
   entity: dienstverbandperiodes_item
   kind: input
   name: is_in_dienstverbandperiodes
+- dtype: Date
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: dienstverbandperiodes_start_date
+- dtype: Text
+  entity: dienstverbandperiodes_item
+  kind: input
+  name: dienstverbandperiodes_end_date
+- dtype: Judgment
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: is_in_uitkeringsperiodes
+- dtype: Date
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: uitkeringsperiodes_start_date
+- dtype: Text
+  entity: uitkeringsperiodes_item
+  kind: input
+  name: uitkeringsperiodes_end_date

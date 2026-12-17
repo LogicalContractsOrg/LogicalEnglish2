@@ -30,12 +30,15 @@ the templates are:
     the beleggingen is *a number*; scenario element.
     the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
+    the dienstverbandperiodes end date of *a dienstverbandperiodes_item* is *a text*; scenario element.
+    the dienstverbandperiodes start date of *a dienstverbandperiodes_item* is *a date*; scenario element.
     the eigen woning is *a number*; scenario element.
     the geboortedatum is *a date*; scenario element.
     the rule heeft kinderen onder 12 holds; scenario element.
     *a dienstverbandperiodes_item* is in dienstverbandperiodes; scenario element.
     *a kinderen_gegevens_item* is in kinderen gegevens; scenario element.
     *a medebewoners_item* is in medebewoners; scenario element.
+    *an uitkeringsperiodes_item* is in uitkeringsperiodes; scenario element.
     the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date*; scenario element.
     the land verblijf is *a text*; scenario element.
     the levensverwachting 65 is *a number*; scenario element.
@@ -63,6 +66,8 @@ the templates are:
     the schulden is *a number*; scenario element.
     the spaargeld is *a number*; scenario element.
     the uitkeringen en pensioenen is *a number*; scenario element.
+    the uitkeringsperiodes end date of *an uitkeringsperiodes_item* is *a text*; scenario element.
+    the uitkeringsperiodes start date of *an uitkeringsperiodes_item* is *a date*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
     the verwachting 65 is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
@@ -79,9 +84,9 @@ the templates are:
     the opbouwpercentage is *a number*.
     the pensioenbedrag in eurocent is *a number*.
     the referentiedatum is *a date*.
-    the verwachting 65 for partner geboortedatum is *a number*; scenario element.
+    the geboortedatum for partner bsn is *a date*; scenario element.
+    the wet brp leeftijd for partner bsn is *a number*.
     the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboortedatum is *a number*.
-    the levensverwachting 65 for partner geboortedatum is *a number*.
     the basis pensioenleeftijd is *a value*; scenario element.
     the verhoging 2013 is *a value*; scenario element.
     the verhoging 2014 is *a value*; scenario element.
@@ -117,9 +122,9 @@ the text of "Algemene Ouderdomswet, article 13" is at "https://wetten.overheid.n
 
 the text of "algemene_ouderdomswet, what it passes to a law it reads" is at "sources/rr/algemene_ouderdomswet.yaml".
 
-the text of "algemene_ouderdomswet/leeftijdsbepaling, article 7a" is at "https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7a".
+the text of "Wet basisregistratie personen, article 1.6" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.6".
 
-the text of "wet_op_het_centraal_bureau_voor_de_statistiek, article 3" is at "https://wetten.overheid.nl/BWBR0015926/2024-01-01#Artikel3".
+the text of "algemene_ouderdomswet/leeftijdsbepaling, article 7a" is at "https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7a".
 
 rule basisbedrag_alleenstaand with provenance "algemene_ouderdomswet, article 7":
 the basisbedrag alleenstaand is a number N if
@@ -178,7 +183,7 @@ the pensioenbedrag in eurocent is a number N if
     the algemene ouderdomswet basisbedrag in eurocent is a number M
     and the opbouwpercentage is a number K
     and the rule wet brp heeft partner holds
-        and the wet brp leeftijd is a number P
+        and the wet brp leeftijd for partner bsn is a number P
             and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboortedatum is a number Q
             and P < Q
             and the wet inkomstenbelasting partner inkomen in eurocent is a number R
@@ -200,6 +205,13 @@ the pensioenbedrag in eurocent is a number N if
 rule referentiedatum with provenance "algemene_ouderdomswet, what it passes to a law it reads":
 the referentiedatum is a date if
     the calculation date is the date.
+
+rule wet_brp_leeftijd_for_partner_bsn with provenance "Wet basisregistratie personen, article 1.6":
+the wet brp leeftijd for partner bsn is a number N if
+    the geboortedatum for partner bsn is a date
+    and the referentiedatum is a second date
+    and the second date is a number M months after the date
+    and N = M // 12.
 
 rule algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
 the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboortedatum is a number N if
@@ -262,7 +274,7 @@ the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboort
         otherwise the pensioenleeftijd voorafgaand jaar is a value NT
             and the basis pensioenleeftijd is a value NU
             and the verhouding levensverwachting is a value NV
-                and the levensverwachting 65 for partner geboortedatum is a number NW
+                and the levensverwachting 65 is a number NW
                 and the levensverwachting constante is a value NX
                 and the pensioenleeftijd voorafgaand jaar is a value NY
                 and the pensioenleeftijd constante is a value NZ
@@ -274,16 +286,20 @@ the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboort
             and T = NT - NU + ND
     and N = V + T.
 
-rule levensverwachting_65_for_partner_geboortedatum with provenance "wet_op_het_centraal_bureau_voor_de_statistiek, article 3":
-the levensverwachting 65 for partner geboortedatum is a number if
-    the verwachting 65 for partner geboortedatum is the number.
-
 scenario Persoon_met_gemengde_verzekeringsjaren_ontvangt_gedeeltelijk_pensioen is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 1:
     the calculation date is 2025-03-01.
     dienstverbandperiodes_item_1 is a dienstverbandperiodes_item.
+    the dienstverbandperiodes end date of dienstverbandperiodes_item_1 is 2013-01-01.
+    the dienstverbandperiodes start date of dienstverbandperiodes_item_1 is 2012-01-01.
     dienstverbandperiodes_item_1 is in dienstverbandperiodes.
     dienstverbandperiodes_item_2 is a dienstverbandperiodes_item.
+    the dienstverbandperiodes end date of dienstverbandperiodes_item_2 is 2024-01-01.
+    the dienstverbandperiodes start date of dienstverbandperiodes_item_2 is 2014-01-01.
     dienstverbandperiodes_item_2 is in dienstverbandperiodes.
+    uitkeringsperiodes_item_1 is an uitkeringsperiodes_item.
+    uitkeringsperiodes_item_1 is in uitkeringsperiodes.
+    the uitkeringsperiodes end date of uitkeringsperiodes_item_1 is 2014-01-01.
+    the uitkeringsperiodes start date of uitkeringsperiodes_item_1 is 2012-01-01.
     the beleggingen is 0.
     the bsn is 999993653.
     the buitenlands inkomen is 0.
@@ -317,10 +333,8 @@ scenario Persoon_met_gemengde_verzekeringsjaren_ontvangt_gedeeltelijk_pensioen i
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     the woonperiodes is 35.
-    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_algemene_ouderdomswet_voldoet_aan_voorwaarden expects answers ["the rule algemene ouderdomswet voldoet aan voorwaarden holds"].
-    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 132480"].
+    q_algemene_ouderdomswet_voldoet_aan_voorwaarden expects answers ["the rule algemene ouderdomswet voldoet aan voorwaarden holds"].
+    q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 132480"].
 
 scenario Persoon_met_volledige_opbouw_ontvangt_volledig_pensioen is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 2:
     the calculation date is 2025-03-01.
@@ -357,8 +371,7 @@ scenario Persoon_met_volledige_opbouw_ontvangt_volledig_pensioen is, as stated i
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     the woonperiodes is 50.
-    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 138000"].
+    q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 138000"].
 
 scenario Persoon_met_partner_ontvangt_lager_basisbedrag is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 3:
     the calculation date is 2025-03-01.
@@ -367,6 +380,7 @@ scenario Persoon_met_partner_ontvangt_lager_basisbedrag is, as stated in "source
     the buitenlands inkomen is 0.
     the eigen woning is 0.
     the geboortedatum is 1958-02-15.
+    the geboortedatum for partner bsn is 1956-07-02.
     the land verblijf is "".
     the loon uit dienstbetrekking is 0.
     the nationaliteit is "".
@@ -394,11 +408,9 @@ scenario Persoon_met_partner_ontvangt_lager_basisbedrag is, as stated in "source
     the uitkeringen en pensioenen is 0.
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
-    the verwachting 65 for partner geboortedatum is 20.5.
     the winst uit onderneming is 0.
     the woonperiodes is 50.
-    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 95200"].
+    q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 95200"].
 
 scenario Te_jonge_persoon_is_nog_niet_AOW_gerechtigd is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 4:
     the calculation date is 2025-03-01.
@@ -435,8 +447,7 @@ scenario Te_jonge_persoon_is_nog_niet_AOW_gerechtigd is, as stated in "sources/r
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     the woonperiodes is 0.
-    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_algemene_ouderdomswet_voldoet_aan_voorwaarden expects answers [].
+    q_algemene_ouderdomswet_voldoet_aan_voorwaarden expects answers [].
 
 scenario Partner_onder_AOW_leeftijd_geeft_recht_op_toeslag is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 5:
     the calculation date is 2025-03-01.
@@ -445,6 +456,7 @@ scenario Partner_onder_AOW_leeftijd_geeft_recht_op_toeslag is, as stated in "sou
     the buitenlands inkomen is 0.
     the eigen woning is 0.
     the geboortedatum is 1958-02-15.
+    the geboortedatum for partner bsn is 1990-10-11.
     the land verblijf is "".
     the loon uit dienstbetrekking is 0.
     the nationaliteit is "".
@@ -472,11 +484,9 @@ scenario Partner_onder_AOW_leeftijd_geeft_recht_op_toeslag is, as stated in "sou
     the uitkeringen en pensioenen is 0.
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
-    the verwachting 65 for partner geboortedatum is 20.5.
     the winst uit onderneming is 0.
     the woonperiodes is 50.
-    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 121000"].
+    q_pensioenbedrag_in_eurocent expects answers ["the pensioenbedrag in eurocent is 121000"].
 
 query q_algemene_ouderdomswet_voldoet_aan_voorwaarden is:
     the rule algemene ouderdomswet voldoet aan voorwaarden holds.

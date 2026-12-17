@@ -40,6 +40,8 @@ the templates are:
     the partner geboortedatum is *a date*; scenario element.
     the partnerschap type is *a text*; scenario element.
     the status is *a text*; scenario element.
+    the stemrecht uitsluitingen einddatum of *a stemrecht_uitsluitingen_item* is *a text*; scenario element.
+    the stemrecht uitsluitingen startdatum of *a stemrecht_uitsluitingen_item* is *a text*; scenario element.
     the verkiezingsdatum is *a date*; scenario element.
     the werkzaam in nederlandse openbare dienst is *a text*; scenario element.
     the kieswet minimum leeftijd is *a number*.
@@ -128,8 +130,7 @@ scenario Persoon_met_Nederlandse_nationaliteit_van_18__mag_stemmen is, as stated
     the nationaliteit is "NEDERLANDS".
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
-    % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
-    % q_kieswet_voldoet_aan_voorwaarden expects answers ["the rule kieswet voldoet aan voorwaarden holds"].
+    q_kieswet_voldoet_aan_voorwaarden expects answers ["the rule kieswet voldoet aan voorwaarden holds"].
 
 scenario Persoon_zonder_Nederlandse_nationaliteit_mag_niet_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 2:
     the calculation date is 2025-03-15.
@@ -139,8 +140,7 @@ scenario Persoon_zonder_Nederlandse_nationaliteit_mag_niet_stemmen is, as stated
     the nationaliteit is "DUITS".
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
-    % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
-    % q_kieswet_voldoet_aan_voorwaarden expects answers [].
+    q_kieswet_voldoet_aan_voorwaarden expects answers [].
 
 scenario Persoon_onder_18_mag_niet_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 3:
     the calculation date is 2025-03-15.
@@ -150,28 +150,32 @@ scenario Persoon_onder_18_mag_niet_stemmen is, as stated in "sources/rr/kieswet.
     the nationaliteit is "NEDERLANDS".
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
-    % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
-    % q_kieswet_voldoet_aan_voorwaarden expects answers [].
+    q_kieswet_voldoet_aan_voorwaarden expects answers [].
 
 scenario Persoon_met_uitsluiting_kiesrecht_mag_niet_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 4:
     the calculation date is 2025-03-15.
     stemrecht_uitsluitingen_item_1 is a stemrecht_uitsluitingen_item.
     stemrecht_uitsluitingen_item_1 is in stemrecht uitsluitingen.
+    the stemrecht uitsluitingen einddatum of stemrecht_uitsluitingen_item_1 is 2024-01-01.
+    the stemrecht uitsluitingen startdatum of stemrecht_uitsluitingen_item_1 is 2023-01-01.
     stemrecht_uitsluitingen_item_2 is a stemrecht_uitsluitingen_item.
     stemrecht_uitsluitingen_item_2 is in stemrecht uitsluitingen.
+    the stemrecht uitsluitingen einddatum of stemrecht_uitsluitingen_item_2 is 2025-12-01.
+    the stemrecht uitsluitingen startdatum of stemrecht_uitsluitingen_item_2 is 2024-06-01.
     the bsn is 999993653.
     the geboortedatum is 1990-01-01.
     the land verblijf is "NLD".
     the nationaliteit is "NEDERLANDS".
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
-    % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
-    % q_kieswet_voldoet_aan_voorwaarden expects answers [].
+    q_kieswet_voldoet_aan_voorwaarden expects answers [].
 
 scenario Gedetineerde_persoon_mag_wel_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 5:
     the calculation date is 2025-03-15.
     stemrecht_uitsluitingen_item_1 is a stemrecht_uitsluitingen_item.
     stemrecht_uitsluitingen_item_1 is in stemrecht uitsluitingen.
+    the stemrecht uitsluitingen einddatum of stemrecht_uitsluitingen_item_1 is 2024-01-01.
+    the stemrecht uitsluitingen startdatum of stemrecht_uitsluitingen_item_1 is 2023-01-01.
     the bsn is 999993653.
     the geboortedatum is 1990-01-01.
     the land verblijf is "NLD".
@@ -179,8 +183,7 @@ scenario Gedetineerde_persoon_mag_wel_stemmen is, as stated in "sources/rr/kiesw
     the partner geboortedatum is "".
     the status is "INGESLOTEN".
     the verkiezingsdatum is 2025-10-29.
-    % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
-    % q_kieswet_voldoet_aan_voorwaarden expects answers ["the rule kieswet voldoet aan voorwaarden holds"].
+    q_kieswet_voldoet_aan_voorwaarden expects answers ["the rule kieswet voldoet aan voorwaarden holds"].
 
 scenario Persoon_woonachtig_in_Aruba_zonder_tien_jaar_ingezetenschap_of_openbare_dienst_mag_niet_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 6:
     the calculation date is 2025-03-15.
@@ -192,8 +195,7 @@ scenario Persoon_woonachtig_in_Aruba_zonder_tien_jaar_ingezetenschap_of_openbare
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
     the werkzaam in nederlandse openbare dienst is "no".
-    % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
-    % q_heeft_stemrecht expects answers [].
+    q_heeft_stemrecht expects answers [].
 
 scenario Persoon_woonachtig_in_Curacao_met_tien_jaar_ingezetenschap_mag_wel_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 7:
     the calculation date is 2025-03-15.
@@ -205,8 +207,7 @@ scenario Persoon_woonachtig_in_Curacao_met_tien_jaar_ingezetenschap_mag_wel_stem
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
     the werkzaam in nederlandse openbare dienst is "no".
-    % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
-    % q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
+    q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
 
 scenario Persoon_werkzaam_in_Nederlandse_openbare_dienst_op_Sint_Maarten_mag_wel_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 8:
     the calculation date is 2025-03-15.
@@ -218,8 +219,7 @@ scenario Persoon_werkzaam_in_Nederlandse_openbare_dienst_op_Sint_Maarten_mag_wel
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
     the werkzaam in nederlandse openbare dienst is "yes".
-    % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
-    % q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
+    q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
 
 scenario Persoon_woonachtig_in_Nederland_mag_wel_stemmen__ongeacht_ingezetenschapsduur is, as stated in "sources/rr/kieswet.test.yaml" at case 9:
     the calculation date is 2025-03-15.
@@ -229,8 +229,7 @@ scenario Persoon_woonachtig_in_Nederland_mag_wel_stemmen__ongeacht_ingezetenscha
     the nationaliteit is "NEDERLANDS".
     the partner geboortedatum is "".
     the verkiezingsdatum is 2025-10-29.
-    % pending — it reads residue (heeft_stemrecht_uitsluiting of the twin wetboek_van_strafrecht_2023-01-01), which the translation does not write:
-    % q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
+    q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
 
 query q_heeft_stemrecht is:
     the rule heeft stemrecht holds.

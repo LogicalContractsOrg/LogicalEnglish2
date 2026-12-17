@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":2,"encoded":173,"residue":0},
+  "counts": {"approximated":2,"encoded":176,"residue":0},
   "entries": [
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#aantal_studerend_gezin",
@@ -164,6 +164,14 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#buitenlands_inkomen",
       "in_program":"the buitenlands inkomen is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#buitenlands_inkomen_for_partner_bsn",
+      "in_program":"the buitenlands inkomen for partner bsn is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -1058,6 +1066,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#geboortedatum_for_partner_bsn",
+      "in_program":"the geboortedatum for partner bsn is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#vergunning_gegevens_type_for_partner_bsn",
       "in_program":"the vergunning gegevens type for partner bsn is *a text*",
       "kind":"input",
@@ -1236,6 +1252,14 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#verblijfsvergunning_type_for_partner_bsn",
       "in_program":"the verblijfsvergunning type for partner bsn is *a text*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#wet_brp_leeftijd_for_partner_bsn",
+      "in_program":"the wet brp leeftijd for partner bsn is *a number*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",

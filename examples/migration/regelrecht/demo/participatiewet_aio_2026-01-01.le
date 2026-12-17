@@ -27,12 +27,16 @@ the templates are:
     the beleggingen is *a number*; scenario element.
     the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
+    the dienstverbandperiodes end date of *a dienstverbandperiodes_item* is *a text*; scenario element.
+    the dienstverbandperiodes start date of *a dienstverbandperiodes_item* is *a date*; scenario element.
     the eigen woning is *a number*; scenario element.
     the geboortedatum is *a date*; scenario element.
+    the geboortedatum for partner bsn is *a date*; scenario element.
     the rule heeft kinderen onder 12 holds; scenario element.
     *a dienstverbandperiodes_item* is in dienstverbandperiodes; scenario element.
     *a kinderen_gegevens_item* is in kinderen gegevens; scenario element.
     *a medebewoners_item* is in medebewoners; scenario element.
+    *an uitkeringsperiodes_item* is in uitkeringsperiodes; scenario element.
     the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date*; scenario element.
     the land verblijf is *a text*; scenario element.
     the levensverwachting 65 is *a number*; scenario element.
@@ -60,9 +64,10 @@ the templates are:
     the schulden is *a number*; scenario element.
     the spaargeld is *a number*; scenario element.
     the uitkeringen en pensioenen is *a number*; scenario element.
+    the uitkeringsperiodes end date of *an uitkeringsperiodes_item* is *a text*; scenario element.
+    the uitkeringsperiodes start date of *an uitkeringsperiodes_item* is *a date*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
     the verwachting 65 is *a number*; scenario element.
-    the verwachting 65 for partner geboortedatum is *a number*; scenario element.
     the verzekerde jaren is *a number*; scenario element.
     the wet inkomstenbelasting partner inkomen in eurocent is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
@@ -195,13 +200,11 @@ scenario Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvul
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     the woonperiodes is 50.
-    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_aio_aanvulling_in_eurocent expects answers ["the aio aanvulling in eurocent is 0"].
+    q_aio_aanvulling_in_eurocent expects answers ["the aio aanvulling in eurocent is 0"].
     q_participatiewet_aio_is_gerechtigd expects answers ["the rule participatiewet aio is gerechtigd holds"].
     q_participatiewet_aio_voldoet_aan_voorwaarden expects answers ["the rule participatiewet aio voldoet aan voorwaarden holds"].
     q_sociaal_minimum_in_eurocent expects answers ["the sociaal minimum in eurocent is 121306"].
-    % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
-    % q_totaal_inkomen_in_eurocent expects answers ["the totaal inkomen in eurocent is 138000"].
+    q_totaal_inkomen_in_eurocent expects answers ["the totaal inkomen in eurocent is 138000"].
 
 query q_aio_aanvulling_in_eurocent is:
     the aio aanvulling in eurocent is which number.

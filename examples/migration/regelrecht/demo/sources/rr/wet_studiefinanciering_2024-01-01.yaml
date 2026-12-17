@@ -369,6 +369,9 @@ rules:
   kind: input
   name: eigen_woning_for_partner_bsn
 - dtype: Decimal
+  kind: input
+  name: buitenlands_inkomen_for_partner_bsn
+- dtype: Decimal
   kind: derived
   name: box3_bezittingen_for_partner_bsn
   source: wet_inkomstenbelasting, article 2.1
@@ -408,18 +411,18 @@ rules:
     formula: (reguliere_voordelen_for_partner_bsn + vervreemdingsvoordelen_for_partner_bsn)
 - dtype: Decimal
   kind: derived
-  name: box3_inkomen_in_eurocent_for_partner_bsn
-  source: wet_inkomstenbelasting, article 2.1
-  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
-  versions:
-  - effective_from: 1900-01-01
-    formula: (box3_bezittingen_for_partner_bsn * box3_forfaitair_rendement)
-- dtype: Decimal
-  kind: derived
   name: wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn
   source: wet_inkomstenbelasting, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
   versions:
   - effective_from: 1900-01-01
     formula: (wet_inkomstenbelasting_box1_inkomen_in_eurocent_for_partner_bsn + wet_inkomstenbelasting_box2_inkomen_in_eurocent_for_partner_bsn
-      + box3_inkomen_in_eurocent_for_partner_bsn + buitenlands_inkomen)
+      + box3_inkomen_in_eurocent_for_partner_bsn + buitenlands_inkomen_for_partner_bsn)
+- dtype: Decimal
+  kind: derived
+  name: box3_inkomen_in_eurocent_for_partner_bsn
+  source: wet_inkomstenbelasting, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: (box3_bezittingen_for_partner_bsn * box3_forfaitair_rendement)

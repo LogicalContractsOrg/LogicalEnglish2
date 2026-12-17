@@ -22,6 +22,8 @@ the templates are:
     the wet legal character is *a text*; scenario element.
     the wet name is *a text*; scenario element.
     the wet voorbereidingsprocedure is *a text*; scenario element.
+    the zaak approved is *a text*; scenario element.
+    the zaak status is *a text*; scenario element.
     the default court is *a text*.
     the default court type is *a text*.
     the default termijn beroep weken is *a number*.
@@ -33,6 +35,11 @@ the templates are:
     the rule direct beroep holds.
     the reden direct beroep is *a text*.
     *a gebeurtenissen_item* is in gebeurtenissen; scenario element.
+    the gebeurtenissen event type of *a gebeurtenissen_item* is *a text*; scenario element.
+    *a gebeurtenissen_item* is in gebeurtenissen 1.
+    *a gebeurtenissen_item* is in gebeurtenissen 2.
+    *a gebeurtenissen_item* is in gebeurtenissen 3.
+    the gebeurtenissen item is *a value*; scenario element.
 
 the knowledge base rr_awb_beroep includes:
 
@@ -51,6 +58,8 @@ the text of "Algemene wet bestuursrecht, article 8:3" is at "https://wetten.over
 the text of "Algemene wet bestuursrecht, article 6:7" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk6_Afdeling6.2_Artikel6:7".
 
 the text of "Algemene wet bestuursrecht, article 3:11" is at "https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk3_Afdeling3.3_Artikel3:11".
+
+the text of "awb/beroep" is at "sources/rr/awb/beroep.yaml".
 
 rule default_court with provenance "awb/beroep, article 8:1":
 the default court is a text if
@@ -91,37 +100,106 @@ the bevoegde rechtbank is a text if
     and the default court is the text
     otherwise the wet competent court is the text.
 
-% RESIDUE r1 BEGIN: rr:awb/beroep#beroep_mogelijk
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_expression_untranslated,[num(0)]).
-% Conclude: the rule beroep mogelijk holds.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: beroep_mogelijk
-%   | source: Algemene wet bestuursrecht, article 8:1
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:1
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r1 END
+rule beroep_mogelijk_1 with provenance "Algemene wet bestuursrecht, article 8:1":
+the rule beroep mogelijk holds if
+    the wet decision type is a text
+    and the text is not equal to "ALGEMEEN_VERBINDEND_VOORSCHRIFT"
+    and the wet decision type is a second text
+    and the second text is not equal to "BELEIDSREGEL"
+    and the wet decision type is a third text
+    and the third text is not equal to "VOORBEREIDINGSBESLUIT"
+    and the wet decision type is a fourth text
+    and the fourth text is not equal to "ANDERE_HANDELING"
+    and the wet legal character is a fifth text
+    and the fifth text is equal to "BESCHIKKING"
+    and the wet voorbereidingsprocedure is a sixth text
+    and the sixth text is equal to "UITGEBREID".
 
-% RESIDUE r2 BEGIN: rr:awb/beroep#awb_beroep_reden_niet_mogelijk
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the awb beroep reden niet mogelijk is *a text*.
-%   RuleSpec:
-%   | dtype: Text
-%   | kind: derived
-%   | name: awb_beroep_reden_niet_mogelijk
-%   | source: Algemene wet bestuursrecht, article 8:3
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:3
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r2 END
+rule beroep_mogelijk_2 with provenance "Algemene wet bestuursrecht, article 8:1":
+the rule beroep mogelijk holds if
+    the wet decision type is a text
+    and the text is not equal to "ALGEMEEN_VERBINDEND_VOORSCHRIFT"
+    and the wet decision type is a second text
+    and the second text is not equal to "BELEIDSREGEL"
+    and the wet decision type is a third text
+    and the third text is not equal to "VOORBEREIDINGSBESLUIT"
+    and the wet decision type is a fourth text
+    and the fourth text is not equal to "ANDERE_HANDELING"
+    and the wet legal character is a fifth text
+    and the fifth text is equal to "BESCHIKKING"
+    and a number N is the count of each G such that
+        a gebeurtenissen_item G is in gebeurtenissen 1
+    and N > 0
+    and the zaak status is a sixth text
+    and the sixth text is equal to "DECIDED"
+    and it is not the case that
+        the zaak approved is a text T
+        and it is not the case that T = 0.
+
+rule beroep_mogelijk_3 with provenance "Algemene wet bestuursrecht, article 8:1":
+the rule beroep mogelijk holds if
+    the wet decision type is a text
+    and the text is not equal to "ALGEMEEN_VERBINDEND_VOORSCHRIFT"
+    and the wet decision type is a second text
+    and the second text is not equal to "BELEIDSREGEL"
+    and the wet decision type is a third text
+    and the third text is not equal to "VOORBEREIDINGSBESLUIT"
+    and the wet decision type is a fourth text
+    and the fourth text is not equal to "ANDERE_HANDELING"
+    and the wet legal character is a fifth text
+    and the fifth text is equal to "BESLUIT_VAN_ALGEMENE_STREKKING"
+    and the wet voorbereidingsprocedure is a sixth text
+    and the sixth text is equal to "UITGEBREID".
+
+rule beroep_mogelijk_4 with provenance "Algemene wet bestuursrecht, article 8:1":
+the rule beroep mogelijk holds if
+    the wet decision type is a text
+    and the text is not equal to "ALGEMEEN_VERBINDEND_VOORSCHRIFT"
+    and the wet decision type is a second text
+    and the second text is not equal to "BELEIDSREGEL"
+    and the wet decision type is a third text
+    and the third text is not equal to "VOORBEREIDINGSBESLUIT"
+    and the wet decision type is a fourth text
+    and the fourth text is not equal to "ANDERE_HANDELING"
+    and the wet legal character is a fifth text
+    and the fifth text is equal to "BESLUIT_VAN_ALGEMENE_STREKKING"
+    and a number N is the count of each G such that
+        a gebeurtenissen_item G is in gebeurtenissen 1
+    and N > 0
+    and the zaak status is a sixth text
+    and the sixth text is equal to "DECIDED"
+    and it is not the case that
+        the zaak approved is a text T
+        and it is not the case that T = 0.
+
+rule awb_beroep_reden_niet_mogelijk with provenance "Algemene wet bestuursrecht, article 8:3":
+the awb beroep reden niet mogelijk is a text if
+    the wet decision type is a second text
+    and the second text is in ["ALGEMEEN_VERBINDEND_VOORSCHRIFT", "BELEIDSREGEL", "VOORBEREIDINGSBESLUIT", "ANDERE_HANDELING"]
+    and the text is equal to "tegen dit type besluit is geen beroep mogelijk"
+    otherwise the wet legal character is a third text
+    and the third text is not equal to "BESCHIKKING"
+    and the wet legal character is a fourth text
+    and the fourth text is not equal to "BESLUIT_VAN_ALGEMENE_STREKKING"
+    and the text is equal to "dit is geen besluit in de zin van de AWB"
+    otherwise the wet voorbereidingsprocedure is a fifth text
+    and the fifth text is not equal to "UITGEBREID"
+    and a number N is the count of each G such that
+        a gebeurtenissen_item G is in gebeurtenissen 2
+    and N = 0
+    and the text is equal to "er moet eerst bezwaar worden gemaakt"
+    otherwise a number K is the count of each M such that
+        a gebeurtenissen_item M is in gebeurtenissen 3
+    and K > 0
+    and the zaak status is a sixth text
+    and the sixth text is not equal to "DECIDED"
+    and the text is equal to "er is nog geen afwijzende beslissing op bezwaar"
+    otherwise a number K is the count of each M such that
+        a gebeurtenissen_item M is in gebeurtenissen 3
+    and K > 0
+    and the zaak approved is a text T
+    and it is not the case that T = 0
+    and the text is equal to "er is nog geen afwijzende beslissing op bezwaar".
 
 rule beroepstermijn with provenance "Algemene wet bestuursrecht, article 6:7":
 the beroepstermijn is a number if
@@ -140,18 +218,37 @@ the reden direct beroep is a text if
     and the second text is equal to "UITGEBREID"
     and the text is equal to "besluit is voorbereid met uitgebreide procedure".
 
+rule is_in_gebeurtenissen_1 with provenance "awb/beroep":
+a gebeurtenissen_item is in gebeurtenissen 1 if
+    the gebeurtenissen_item is in gebeurtenissen
+    and the gebeurtenissen event type of the gebeurtenissen_item is a text
+    and the text is equal to "Objected".
+
+rule is_in_gebeurtenissen_2 with provenance "awb/beroep":
+a gebeurtenissen_item is in gebeurtenissen 2 if
+    the gebeurtenissen_item is in gebeurtenissen
+    and the gebeurtenissen event type of the gebeurtenissen_item is a text
+    and the text is equal to "Objected".
+
+rule is_in_gebeurtenissen_3 with provenance "awb/beroep":
+a gebeurtenissen_item is in gebeurtenissen 3 if
+    the gebeurtenissen_item is in gebeurtenissen
+    and the gebeurtenissen event type of the gebeurtenissen_item is a text
+    and the text is equal to "Objected".
+
 scenario Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar is, as stated in "sources/rr/awb/beroep.test.yaml" at case 1:
     gebeurtenissen_item_1 is a gebeurtenissen_item.
+    the gebeurtenissen event type of gebeurtenissen_item_1 is "Objected".
     gebeurtenissen_item_1 is in gebeurtenissen.
     the jurisdictie rechtbank is "RECHTBANK_DEN_HAAG".
     the wet decision type is "TOEKENNING".
     the wet legal character is "BESCHIKKING".
     the wet name is "participatiewet".
     the wet voorbereidingsprocedure is "REGULIER".
-    % pending — waits for residue r2:
-    % q_awb_beroep_reden_niet_mogelijk expects answers [].
-    % pending — waits for residue r1:
-    % q_beroep_mogelijk expects answers ["the rule beroep mogelijk holds"].
+    the zaak approved is 0.
+    the zaak status is "DECIDED".
+    q_awb_beroep_reden_niet_mogelijk expects answers [].
+    q_beroep_mogelijk expects answers ["the rule beroep mogelijk holds"].
     q_beroepstermijn expects answers ["the beroepstermijn is 6"].
 
 query q_awb_beroep_reden_niet_mogelijk is:

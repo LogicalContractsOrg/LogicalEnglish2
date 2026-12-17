@@ -11,8 +11,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk2_Artikel7
   versions:
   - effective_from: 1900-01-01
-    formula: ((count_over(inschrijvingen_item, is_in_inschrijvingen_3) > 0) or (count_over(posities_item,
-      is_in_posities_4) > 0))
+    formula: ((count_over(inschrijvingen_item, is_in_inschrijvingen_4) > 0) or (count_over(posities_item,
+      is_in_posities_5) > 0))
 - dtype: Decimal
   kind: derived
   name: kvk_nummers_actieve_inschrijvingen
@@ -36,7 +36,7 @@ rules:
 - dtype: Judgment
   entity: inschrijvingen_item
   kind: derived
-  name: is_in_inschrijvingen_3
+  name: is_in_inschrijvingen_4
   source: handelsregisterwet
   versions:
   - effective_from: 1900-01-01
@@ -59,7 +59,7 @@ rules:
 - dtype: Judgment
   entity: posities_item
   kind: derived
-  name: is_in_posities_4
+  name: is_in_posities_5
   source: handelsregisterwet
   versions:
   - effective_from: 1900-01-01

@@ -1,19 +1,51 @@
 {
-  "counts": {"approximated":1,"encoded":1,"residue":1},
+  "counts": {"approximated":1,"encoded":6,"residue":0},
   "entries": [
     {
       "element":"rr:wetboek_van_strafrecht#heeft_stemrecht_uitsluiting",
       "in_program":"the rule heeft stemrecht uitsluiting holds",
       "kind":"derived",
-      "mapping":"residue block r1 with the rule's YAML",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen",
       "in_program":"*a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wetboek_van_strafrecht#stemrecht_uitsluitingen_startdatum",
+      "in_program":"the stemrecht uitsluitingen startdatum of *a stemrecht_uitsluitingen_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wetboek_van_strafrecht#stemrecht_uitsluitingen_einddatum",
+      "in_program":"the stemrecht uitsluitingen einddatum of *a stemrecht_uitsluitingen_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen_6",
+      "in_program":"*a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen 6",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input stemrecht_uitsluitingen_item",
+      "in_program":"the stemrecht uitsluitingen item is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },

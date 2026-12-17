@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":3,"encoded":87,"residue":1},
+  "counts": {"approximated":1,"encoded":101,"residue":0},
   "entries": [
     {
       "element":"rr:wet_kinderopvang#aanvraag_soort_opvang",
@@ -98,6 +98,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:wet_kinderopvang#dienstverbandperiodes_end_date",
+      "in_program":"the dienstverbandperiodes end date of *a dienstverbandperiodes_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#dienstverbandperiodes_start_date",
+      "in_program":"the dienstverbandperiodes start date of *a dienstverbandperiodes_item* is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:wet_kinderopvang#eigen_woning",
       "in_program":"the eigen woning is *a number*",
       "kind":"input",
@@ -156,6 +172,14 @@
     {
       "element":"rr:wet_kinderopvang#is_in_medebewoners",
       "in_program":"*a medebewoners_item* is in medebewoners",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#is_in_uitkeringsperiodes",
+      "in_program":"*an uitkeringsperiodes_item* is in uitkeringsperiodes",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -244,6 +268,14 @@
     {
       "element":"rr:wet_kinderopvang#partner_geboortedatum",
       "in_program":"the partner geboortedatum is *a date*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#partner_gewerkte_uren",
+      "in_program":"the partner gewerkte uren is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -372,6 +404,22 @@
     {
       "element":"rr:wet_kinderopvang#uitkeringen_en_pensioenen",
       "in_program":"the uitkeringen en pensioenen is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#uitkeringsperiodes_end_date",
+      "in_program":"the uitkeringsperiodes end date of *an uitkeringsperiodes_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#uitkeringsperiodes_start_date",
+      "in_program":"the uitkeringsperiodes start date of *an uitkeringsperiodes_item* is *a date*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -518,24 +566,24 @@
       "in_program":"the rule wet kinderopvang voldoet aan voorwaarden holds",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
-      "note":"it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "verdict":"approximated"
+      "note":"",
+      "verdict":"encoded"
     },
     {
       "element":"rr:wet_kinderopvang#wet_kinderopvang_is_gerechtigd",
       "in_program":"the rule wet kinderopvang is gerechtigd holds",
       "kind":"derived",
       "mapping":"derived judgment -> a rule concluding a sentence",
-      "note":"it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "verdict":"approximated"
+      "note":"",
+      "verdict":"encoded"
     },
     {
       "element":"rr:wet_kinderopvang#jaarbedrag_in_eurocent",
       "in_program":"the jaarbedrag in eurocent is *a number*",
       "kind":"derived",
-      "mapping":"residue block r1 with the rule's YAML",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:wet_kinderopvang#referentiedatum",
@@ -642,6 +690,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:wet_kinderopvang#buitenlands_inkomen_for_partner_bsn",
+      "in_program":"the buitenlands inkomen for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:wet_kinderopvang#box3_bezittingen_for_partner_bsn",
       "in_program":"the box3 bezittingen for partner bsn is *a number*",
       "kind":"derived",
@@ -674,16 +730,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_kinderopvang#box3_inkomen_in_eurocent_for_partner_bsn",
-      "in_program":"the box3 inkomen in eurocent for partner bsn is *a number*",
+      "element":"rr:wet_kinderopvang#wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn",
+      "in_program":"the wet inkomstenbelasting inkomen in eurocent for partner bsn is *a number*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_kinderopvang#wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn",
-      "in_program":"the wet inkomstenbelasting inkomen in eurocent for partner bsn is *a number*",
+      "element":"rr:wet_kinderopvang#box3_inkomen_in_eurocent_for_partner_bsn",
+      "in_program":"the box3 inkomen in eurocent for partner bsn is *a number*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
@@ -694,6 +750,38 @@
       "in_program":"*an aangegeven_uren_item* is in aangegeven uren",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#aangegeven_uren_soort_opvang",
+      "in_program":"the aangegeven uren soort opvang of *an aangegeven_uren_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#aangegeven_uren_uurtarief",
+      "in_program":"the aangegeven uren uurtarief of *an aangegeven_uren_item* is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_kinderopvang#aangegeven_uren_uren_per_jaar",
+      "in_program":"the aangegeven uren uren per jaar of *an aangegeven_uren_item* is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input aangegeven_uren_item",
+      "in_program":"the aangegeven uren item is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
@@ -730,7 +818,79 @@
       "verdict":"approximated"
     }
   ],
-  "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":11,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_jaarbedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Alleenstaande_ouder_met_jonge_kinderen_heeft_recht_op_kinderopvangtoeslag"
+      },
+      {
+	"detail":"",
+	"query":"q_wet_kinderopvang_is_gerechtigd",
+	"result":"pass",
+	"scenario":"Alleenstaande_ouder_met_jonge_kinderen_heeft_recht_op_kinderopvangtoeslag"
+      },
+      {
+	"detail":"",
+	"query":"q_jaarbedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Tweeverdieners_met_hoger_inkomen_ontvangen_lagere_toeslag"
+      },
+      {
+	"detail":"",
+	"query":"q_wet_kinderopvang_is_gerechtigd",
+	"result":"pass",
+	"scenario":"Tweeverdieners_met_hoger_inkomen_ontvangen_lagere_toeslag"
+      },
+      {
+	"detail":"",
+	"query":"q_jaarbedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Ouder_met_BSO_en_overschrijding_van_het_maximale_uurtarief"
+      },
+      {
+	"detail":"",
+	"query":"q_wet_kinderopvang_is_gerechtigd",
+	"result":"pass",
+	"scenario":"Ouder_met_BSO_en_overschrijding_van_het_maximale_uurtarief"
+      },
+      {
+	"detail":"",
+	"query":"q_wet_kinderopvang_is_gerechtigd",
+	"result":"pass",
+	"scenario":"Partner_werkt_minder_dan_vereiste_uren__geen_recht_op_toeslag"
+      },
+      {
+	"detail":"",
+	"query":"q_jaarbedrag_in_eurocent",
+	"result":"pass",
+	"scenario":"Gezin_met_meerdere_soorten_opvang"
+      },
+      {
+	"detail":"",
+	"query":"q_wet_kinderopvang_is_gerechtigd",
+	"result":"pass",
+	"scenario":"Gezin_met_meerdere_soorten_opvang"
+      },
+      {
+	"detail":"",
+	"query":"q_wet_kinderopvang_is_gerechtigd",
+	"result":"pass",
+	"scenario":"Opvang_niet_geregistreerd_in_het_LRK_geeft_geen_aanspraak"
+      },
+      {
+	"detail":"",
+	"query":"q_wet_kinderopvang_is_gerechtigd",
+	"result":"pass",
+	"scenario":"Ouderparticipatiecrèche_in_de_aanloopperiode_geeft_geen_aanspraak"
+      }
+    ]
+  },
   "meta": {
     "artifacts": ["sources/rr/wet_kinderopvang.yaml" ],
     "date":"2026-12-17",
@@ -739,63 +899,7 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending": [
-    {
-      "query":"q_jaarbedrag_in_eurocent",
-      "reason":"waits for residue r1",
-      "scenario":"Alleenstaande_ouder_met_jonge_kinderen_heeft_recht_op_kinderopvangtoeslag"
-    },
-    {
-      "query":"q_wet_kinderopvang_is_gerechtigd",
-      "reason":"it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "scenario":"Alleenstaande_ouder_met_jonge_kinderen_heeft_recht_op_kinderopvangtoeslag"
-    },
-    {
-      "query":"q_jaarbedrag_in_eurocent",
-      "reason":"waits for residue r1",
-      "scenario":"Tweeverdieners_met_hoger_inkomen_ontvangen_lagere_toeslag"
-    },
-    {
-      "query":"q_wet_kinderopvang_is_gerechtigd",
-      "reason":"it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "scenario":"Tweeverdieners_met_hoger_inkomen_ontvangen_lagere_toeslag"
-    },
-    {
-      "query":"q_jaarbedrag_in_eurocent",
-      "reason":"waits for residue r1",
-      "scenario":"Ouder_met_BSO_en_overschrijding_van_het_maximale_uurtarief"
-    },
-    {
-      "query":"q_wet_kinderopvang_is_gerechtigd",
-      "reason":"it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "scenario":"Ouder_met_BSO_en_overschrijding_van_het_maximale_uurtarief"
-    },
-    {
-      "query":"q_wet_kinderopvang_is_gerechtigd",
-      "reason":"it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "scenario":"Partner_werkt_minder_dan_vereiste_uren__geen_recht_op_toeslag"
-    },
-    {
-      "query":"q_jaarbedrag_in_eurocent",
-      "reason":"waits for residue r1",
-      "scenario":"Gezin_met_meerdere_soorten_opvang"
-    },
-    {
-      "query":"q_wet_kinderopvang_is_gerechtigd",
-      "reason":"it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "scenario":"Gezin_met_meerdere_soorten_opvang"
-    },
-    {
-      "query":"q_wet_kinderopvang_is_gerechtigd",
-      "reason":"it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "scenario":"Opvang_niet_geregistreerd_in_het_LRK_geeft_geen_aanspraak"
-    },
-    {
-      "query":"q_wet_kinderopvang_is_gerechtigd",
-      "reason":"it reads residue (gewerkte_uren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write",
-      "scenario":"Ouderparticipatiecrèche_in_de_aanloopperiode_geeft_geen_aanspraak"
-    }
-  ],
-  "pending_expectations":11,
+  "pending": [],
+  "pending_expectations":0,
   "source_tests":7
 }

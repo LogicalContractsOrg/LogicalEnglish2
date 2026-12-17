@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":1,"encoded":17,"residue":2},
+  "counts": {"approximated":1,"encoded":26,"residue":0},
   "entries": [
     {
       "element":"rr:awb/beroep#adres",
@@ -66,6 +66,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:awb/beroep#zaak_approved",
+      "in_program":"the zaak approved is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#zaak_status",
+      "in_program":"the zaak status is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:awb/beroep#default_court",
       "in_program":"the default court is *a text*",
       "kind":"derived",
@@ -109,17 +125,17 @@
       "element":"rr:awb/beroep#beroep_mogelijk",
       "in_program":"the rule beroep mogelijk holds",
       "kind":"derived",
-      "mapping":"residue block r1 with the rule's YAML",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:awb/beroep#awb_beroep_reden_niet_mogelijk",
       "in_program":"the awb beroep reden niet mogelijk is *a text*",
       "kind":"derived",
-      "mapping":"residue block r2 with the rule's YAML",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:awb/beroep#beroepstermijn",
@@ -154,6 +170,46 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:awb/beroep#gebeurtenissen_event_type",
+      "in_program":"the gebeurtenissen event type of *a gebeurtenissen_item* is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#is_in_gebeurtenissen_1",
+      "in_program":"*a gebeurtenissen_item* is in gebeurtenissen 1",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#is_in_gebeurtenissen_2",
+      "in_program":"*a gebeurtenissen_item* is in gebeurtenissen 2",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:awb/beroep#is_in_gebeurtenissen_3",
+      "in_program":"*a gebeurtenissen_item* is in gebeurtenissen 3",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input gebeurtenissen_item",
+      "in_program":"the gebeurtenissen item is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"article 8:1: iteratie over variabel aantal gebeurtenissen voor beroepscheck",
       "in_program":"",
       "kind":"untranslatable",
@@ -165,8 +221,20 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":1,
+    "passed":3,
     "tests": [
+      {
+	"detail":"",
+	"query":"q_awb_beroep_reden_niet_mogelijk",
+	"result":"pass",
+	"scenario":"Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar"
+      },
+      {
+	"detail":"",
+	"query":"q_beroep_mogelijk",
+	"result":"pass",
+	"scenario":"Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar"
+      },
       {
 	"detail":"",
 	"query":"q_beroepstermijn",
@@ -183,18 +251,7 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending": [
-    {
-      "query":"q_awb_beroep_reden_niet_mogelijk",
-      "reason":"waits for residue r2",
-      "scenario":"Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar"
-    },
-    {
-      "query":"q_beroep_mogelijk",
-      "reason":"waits for residue r1",
-      "scenario":"Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar"
-    }
-  ],
-  "pending_expectations":2,
+  "pending": [],
+  "pending_expectations":0,
   "source_tests":1
 }
