@@ -8,7 +8,7 @@ Gherkin scenarios. This folder translates RegelRecht into Logical English (LE)
 and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
 "Phase 3d", revised on 8 December 2026. This README says how far the work got.
 
-## State on 9 December 2026
+## State on 9 December 2026 (for 17 December, see the section after this table)
 
 | Step of the plan | State |
 |---|---|
@@ -18,6 +18,108 @@ and back. The plan is in lpsPlus `docs/migration/roadmap.md`, §5.6 and §8
 | 3. LE → RegelRecht (`rr_export.pl`) | **Works on three families of programs.** The step-0 twin: 21 of 21 on the engine. **The 41 RuleSpec twins (Axiom's US rules: SNAP, SSI, CTC, EITC, Medicaid; never RegelRecht): 41 of 41 export, and on RegelRecht's engine all 793 of their expected values are the same, 0 different, 0 errors** (`batch_export.pl`, 8 December 2026, evening). **The Catala twins (French law, in Français Logique): 9 of 13 export, and on the engine all 124 of their expected values are the same, 0 different, 0 errors** (`apl_locatif` 49 of 49, `smic` 29 of 29, `apl_foyer` 14 of 14, `section_132` 8 of 8, `apl_accession` 8 of 8, `bmaf` 6 of 6, `al_locatif` 5 of 5, `prestations_familiales` 4 of 4, `monthly_base` 1 of 1). The rules of `calculette_globale`, `eligibilite_al` and `eligibilite_apl` are written now; the three are refused only because their expected answers are pending in the LE twins too (they wait on residue), so there is nothing to test. `section_121` is refused: a sum over a set of periods, which for two persons rules derive. **`examples/regulatory/otherwise_table.le`** (an otherwise cascade, a decision table, three customers): 6 of 6. What is written: values of a thing (`the W of *a s* is *a v*`) and with no subject (a parameter, a definition when the program states it, an output when a query asks for it); one-place sentences of any shape (booleans); relations (an array parameter of records, either orientation) and `count`/`sum` over them (`FOREACH` with `filter` and `combine: ADD`), derived relations (their base relation, filtered) and what rules derive about a member (inlined inside the `FOREACH` as conditions or as a nested `IF`); tables of any other shape (keyed or dated facts, or rules with a key: unfolded into `IF` cases, up to 64 rows, never recursive); decision tables (`… under table T`, §17.3: an `IF` with a case per row, `first match` and `unique match`; `all matches` refused); `otherwise` (also nested, its guards as `NOT`), a value computed on the way by a cascade or an `or` (each branch gives the same one variable) written once as an output of its own (`<output>_value_<k>`) instead of multiplying the rule's cases, `or` (one case per branch, recursively, up to 64), `not`, comparisons, arithmetic, `A - B = 0`, `floor`/`ceiling`, minimum and maximum, the calculation date; `is in` (IN), `round`, `//` (FLOOR of DIVIDE), `months after` (DATE_ADD, or DATE_DIFF in months when the number is the unknown); propositions (templates with no place) as booleans; in another language than English, the kinds of template by the position of their places; values that a scenario does not state are passed as `null` (absent), not left out (which RegelRecht reads as unknown). A scenario about several things whose expected answers name them is written as one Gherkin scenario per thing (`<scenario>_<thing>`), with that thing's facts and the expectations that name it; otherwise the thing with most facts is the subject. The YAML is written at one space a level, simple comparisons in flow style and on the line of their `-`, and a presence test is left out where the value is only compared with `EQUALS` to a literal (false when absent; the type checker asks for none there), to stay under the engine's 1 MB limit (Medicaid: 794 KB, `apl_accession`: 965 KB, from 2.6 MB). In the scenarios an array parameter is a JSON cell, and RegelRecht's own BDD runner takes it so (`rr_bdd:bdd_check_law/3`, checked on `us_policies_test_derived`). **Articles:** one per document the rules cite (`with provenance D` or `… at L`), numbered by the locator when there is one (else the document), in the order of their first output; the article's text names the document and quotes the passages the rules quote (`confer "…"`), and says where the document's text is (`the text of D is at …`); each output's action cites it as `legal_basis` (`{law: D, article: L}`, or `{article: D}`); an article reads another article's output as an `input` whose `source` is that output (RegelRecht passes the scenario's parameters on, checked on the engine); outputs whose rules cite nothing are in article `1`. `$id` is the program's knowledge base name. Medicaid's pipeline: 86 articles; `apl_accession`: 18 articles, 981 KB (close to the 1 MB limit). |
 | 4. Logisch Nederlands (Dutch LE) | **Not started.** |
 | 5. File ▸ Open and Export, user guide, reviews, video | **File ▸ Open and File ▸ Export work.** `le_importers.pl` registers `importer(regelrecht, …)` (`rr_import.pl`: a law file, or a zip of a law with the laws it reads and its `scenarios/` folder; the law no other uploaded law reads opens, the laws it reads are twins beside it, from the upload or from the pinned corpus when the server has it, and a law in neither makes what it gives an input, with a note) and `exporter(regelrecht, …)` with its `export_check` (`le_import`'s 31 tests pass; `test_regelrecht.pl` opens zvw/werkgeversbijdrage zipped with its scenarios: 20 of 20). The user guide is `docs/user/integrations/regelrecht.md` (in `nav.json`, 9 December 2026); the video is lpsPlus `docs/sales/videos/regelrecht_in_le.cjs` (`RegelRechtInLE.mp4`); the review is lpsPlus `docs/reviews/RegelRecht_guruReport.md`. The gallery row is in `docs/user/integrations/gallery.md` (its video cell waits for the uploaded video; the systems map does not show RegelRecht yet). |
+
+## 17 December 2026: what Anne Schuth's questions led to
+
+RegelRecht's lead asked what the translator cannot map (lpsPlus
+`docs/strategy/RegelRecht_FollowUp.md`, sections A to C). The work of
+17 December 2026 took those limits one by one, in this order (one commit
+each, `git log --since 2026-12-17 -- migration/regelrecht`):
+
+1. **No cycles between laws.** All the "cycles" that made the central
+   corpus refuse the AWB, `wet_inkomstenbelasting_2001` and the laws that
+   read them (the AWIR, the AWR, `wet_op_de_zorgtoeslag`) were a law
+   naming *itself* as the `regulation` of an input, to read one of its own
+   outputs (`cited_of/3` leaves such an input out, `input_alias/3` reads
+   the output by its name). The one real cycle is a delegation: the
+   Participatiewet's open term `verlaging_percentage` is filled by the
+   Diemen ordinance, which reads the Participatiewet. The ordinance is
+   lowered after the law (`pending_implementer/2`): the law reads the
+   ordinance's output by the name the ordinance's own lowering gives it
+   (`expected_global/4`), includes its twin (LE takes a cycle of includes:
+   each program once), and is lowered a second time once the ordinance is,
+   so that its scenarios can give the ordinance's inputs (`second_pass/1`).
+2. **Versions by the date of the case.** A twin includes every version of
+   a law it reads; each version's rules hold from its `valid_from` to the
+   day before the next version, and a law of several versions has no start
+   constraint (`rs_no_common_start`), so the case's calculation date picks
+   the version as RegelRecht's engine picks it by the reference date. No
+   "guided include" is needed: the guards are in the rules. The earliest
+   version of a law has no first day, because the engine answers the 2024
+   zorgtoeslag cases with the AWIR, whose one version is valid from
+   2025-01-01 (its BDD runner passes them): a finding to confirm with
+   RegelRecht.
+3. **Open terms filled by a regulation (`implements:`).** An open term
+   reads the output of the regulation that implements it (every version):
+   zorgtoeslag's `standaardpremie` (2024, 2025), BW 5:42's
+   `gemeentelijke_afstand_cm` with the Amsterdam ordinance, the
+   Participatiewet's `verlaging_percentage` with Diemen's. A municipal
+   regulation applies when the case's `gemeente_code` is its own; a term
+   with a default takes the regulation's value when it gives one.
+4. **A law called like a function.** When a law reads an output of another
+   law with another value for one of its parameters (`bsn:
+   $bsn_toeslagpartner`), the rules that output depends on (in that law and
+   in the laws it reads) are instantiated in the citing twin for the call:
+   every value that depends on the person is renamed for it (*the
+   toetsingsinkomen in eurocent for bsn toeslagpartner*), what both reads
+   pass alike (the reference date) is shared, and values that do not
+   depend on the person (rates, thresholds) are not copied
+   (`call_instance/3`). The scenario takes the other person's facts from
+   the data tables' row whose key is that person's (`inst_facts/3`,
+   JSON record cells included). When the parameter is no data key (a date
+   of birth, passed with the applicant's own `bsn`), the rows are shared
+   and only what depends on the parameter is renamed. This is the
+   translation of a function call with the call's context as an argument,
+   done at translation time: LE needs no new construct. The two corpus
+   scenarios that failed for this reason pass (*Partner onder AOW-leeftijd*
+   121000; zorgtoeslag's partner scenarios).
+5. **RegelRecht's unknown as LE's conditional answers.** A yes-or-no input
+   that the law negates, compares with false or declares `nullable`, and
+   never tests for null, is assumable (`; unknown`): a case states its yes
+   or its no (`it is not the case that …`); a case that gives neither
+   leaves it open, and an answer that needs it rests on it, listed as an
+   unknown. So an output computed by an `IF`, and a value of an included
+   twin, are three-valued too (they were negation as failure). kieswet's
+   Aruba voter: *heeft stemrecht* holds **on condition that** *werkzaam in
+   Nederlandse openbare dienst* holds, where RegelRecht says unknown. `is
+   unknown` of a yes-or-no output expects an answer on condition (`and any
+   unknowns`); where a number is what is missing, LE assumes nothing and
+   gives no answer, which is RegelRecht's "no value" too. A yes-or-no the
+   law tests for null keeps the texts "yes", "no", "absent". In a test, an
+   answer proved outright makes the same answer on condition redundant
+   (`le_kbs`, the `or` of one proved and one open branch).
+6. **Findings.** An open term decided per case by an authority
+   (`decided_per_case_by`, RFC-048), without a default, is a judged input
+   (`; judged`), and a scenario's `Given the following findings` gives its
+   value.
+7. **What else was not finished.** `FOREACH` without `as` (the member's
+   fields by bare name: SUWI's `verzekerde_jaren`); `DATE_ADD` in weeks and
+   days (the Woo's decision deadline); a `FOREACH` over a list that another
+   law gives as its own list input (`wet_brp`'s `kinderen`); a parameter of
+   one law that another computes under the same name (`is_onder_curatele`:
+   one value); an action with `operation` at its own level (zorgtoeslag's
+   `ROUND`); expected texts (`equals "Zuid"`, which the reader took for an
+   unknown step: most of the 168); a scenario whose `When` evaluates a law
+   the twin includes; `@wip` scenarios left out, as RegelRecht's runner
+   does; a text passed as null equals no text (`NOT EQUALS "Didam"`).
+8. **Totals by script.** `coverage_totals.pl` adds up the ledgers'
+   coverage tables per corpus (guru review, recommendation 8).
+
+Still not translated: `LIST` and a `FOREACH` that lists the members'
+values (a list output), `DATE`, a `FOREACH` over a list another law
+*computes*; the sections `hooks`, `overrides`, `produces` and `temporal`
+are not read. A scenario that expects the execution to fail is not taken
+(none in the corpus).
+
+**The experiment** (`case_coverage.pl`): a case search (language.md
+§17.11) on each output of a twin lists every case of the law, with the
+scenarios that cover it. For the Wet open overheid, RegelRecht's own
+scenarios try one of the eleven absolute refusal grounds of article 5.1
+and none of the relative ones, nor the decision deadline of article 4.4.
+`propose/5` writes a scenario for each case no scenario covers, with the
+values of RegelRecht's own engine (`rr_oracle:evaluate/5`), and
+`check_proposals/3` runs them on the twin: results in lpsPlus
+`docs/strategy/RegelRecht_Experiment_Woo.md`.
 
 ## The guru review of 9 December 2026: what is done, what is left
 
@@ -32,11 +134,9 @@ review"`). For the agent who picks this up, per recommendation:
    is an input of its own (`partner_leeftijd`), and no twin has the rule *the
    bsn is a text if the partner bsn is the text* any more (`other_calls/2`).
    The AOW applicant of 60 with a partner of 70 is no longer entitled
-   (test `a_partner_is_not_the_applicant`). **Left:** persons as subjects
-   (*the leeftijd of \*a person\**), the partner read through `wet_brp`'s
-   `partner_bsn`, every row of a data table keyed by `bsn` (`data_row/4`
-   keeps one), so that the corpus scenarios *Partner die geen verzekerde is*
-   (210773) and *Partner onder AOW-leeftijd* (121000) pass.
+   (test `a_partner_is_not_the_applicant`). **Done on 17 December 2026**
+   another way: call instances (see the section of 17 December), not
+   persons as subjects. *Partner onder AOW-leeftijd* (121000) passes.
 2. **Residue propagates (done).** `build/5` computes `taint_set/1` over the
    twin and the twins it includes; every expectation of a tainted value is
    pending (`% pending — it reads residue (X of the twin Y) …`, the twin
@@ -57,15 +157,15 @@ review"`). For the agent who picks this up, per recommendation:
    its expression pushed down to the atoms (RFC-036), so kieswet's Aruba
    voter, with ingezetenschapsduur and public service not given, has neither
    *uitzondering* nor its "no", and no *heeft stemrecht* (test
-   `unknown_is_not_no`). **Left:** the same for an output computed by an IF,
-   and for a yes-or-no of an included twin (still negation as failure).
+   `unknown_is_not_no`). **Done on 17 December 2026** with LE's conditional
+   answers (assumable inputs), for an output computed by an IF and for a
+   value of an included twin too.
 4. **Versions by date (done).** `valid_from` from the file name when the key
    is missing (`rr_reader:law_valid_from/3`, also in `rr_oracle`'s index); a
    rule ends the day before the next version of the same law in the same
    corpus (`effective_to`); a twin takes only the scenarios of its own dates;
-   `sources/rr/<law>_<valid_from>.yaml`. No twin is `_1900-01-01`. **Left:**
-   a cited law is still the version in force at the citing law's
-   `valid_from` (not per scenario date).
+   `sources/rr/<law>_<valid_from>.yaml`. No twin is `_1900-01-01`. **Done on 17 December 2026:** a
+   twin includes every version of a cited law, and the case's date picks.
 5. **The exporter refuses (done).** A twin that includes another program,
    and a query about a template no rule concludes (it would be a parameter),
    throw `rr_export_refused`; `check_regelrecht/3` reports them; batch: each
@@ -122,7 +222,7 @@ and `LICENSE`).
 
 ## Files
 
-- `corpus.pl`: the pinned commit (`9a4d7c79`, 8 December 2026; the latest schema is v0.8.26).
+- `corpus.pl`: the pinned commit (`aab17467`, 16 December 2026; the latest schema is v0.9.0; the earlier pin was `9a4d7c79` of 8 December).
 - `fetch_sources.sh`: downloads that commit into `.cache/regelrecht` (gitignored).
 - `fetch_oracle.sh`: builds the engine's `evaluate` binary. It installs `rustup` as
   a user. When the machine has no `cc`, it uses `pip install ziglang` as the C
@@ -146,6 +246,10 @@ and `LICENSE`).
 - `rr_import.pl`: File ▸ Open of a RegelRecht law file (the importer of `le_importers.pl`).
 - `validate_schema.py`: validates law files against RegelRecht's JSON schema (`jsonschema`).
 - `test_regelrecht.pl`: 24 plunit tests (`testing/run_tests.sh migration regelrecht`).
+- `coverage_totals.pl`: adds up the ledgers' coverage tables per corpus.
+- `case_coverage.pl`: the cases of a twin's outputs that no scenario covers (case search),
+  proposed scenarios with the engine's values (`propose/5`), and their run on the twin
+  (`check_proposals/3`).
 - The twin and the written-back files are in LE2
   `examples/migration/regelrecht/burgerlijk_wetboek_boek_5/`:
   - `erfgrens_2024-01-01.le`: the twin.

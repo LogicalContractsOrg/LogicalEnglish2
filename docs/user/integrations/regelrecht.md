@@ -1,6 +1,6 @@
 # RegelRecht and Logical English
 
-*Kind: migration guide · Audience: authors of RegelRecht law files and developers of its engine · Status: current (checked 2026-12-09)*
+*Kind: migration guide · Audience: authors of RegelRecht law files and developers of its engine · Status: current (checked 2026-12-17)*
 
 This guide is for authors and developers who know RegelRecht
 (`NederlandseDigitaleDienst/regelrecht`, EUPL-1.2): law files with the text of
@@ -33,12 +33,12 @@ what the translator leaves out is in [What is not translated](#what-is-not-trans
 
 | | |
 |---|---|
-| Reads | a RegelRecht law file (YAML), alone or in a zip file with the laws it reads and its `scenarios/` folder; a law the upload does not contain is taken from RegelRecht's corpus at commit `9a4d7c79` when the server has it |
+| Reads | a RegelRecht law file (YAML), alone or in a zip file with the laws it reads and its `scenarios/` folder; a law the upload does not contain is taken from RegelRecht's corpus at commit `aab17467` when the server has it |
 | Writes | one LE program per law, which includes the twins of the laws it reads; the law files and their `.feature` files unchanged under `sources/`; a ledger of what each element became, ending with a count of what became of every expectation of the law's feature files |
 | Back to RegelRecht | **File ▸ Export to Another System… ▸ RegelRecht law file**: one law file, with the program's scenarios as Gherkin |
 | Needs | nothing outside Logical English 2. The checks used RegelRecht's engine and its BDD runner, built from the same commit (`migration/regelrecht/fetch_oracle.sh`) |
 | Checked against | RegelRecht's BDD runner and its `evaluate` command, on the laws' own scenarios |
-| Result | 75 twins: 70 of the demo corpus (`corpus/demo/regulation`) and 5 of the central test corpus (`corpus/regulation`). The twins check 327 expected values, and all 327 pass. Written back, 13 twins give 155 of 155 expected values the same on RegelRecht's engine, and their law files pass RegelRecht's schema. See [How the translation was checked](#how-the-translation-was-checked) |
+| Result | 98 twins: 75 of the demo corpus (`corpus/demo/regulation`) and 23 of the central test corpus (`corpus/regulation`); no law of either corpus is refused. The twins check 792 expected values, and all 792 pass. Of the 259 expectations in the central corpus's feature files, 235 are checked and pass. Written back, 13 twins give 155 of 155 expected values the same on RegelRecht's engine, and their law files pass RegelRecht's schema. See [How the translation was checked](#how-the-translation-was-checked) |
 | Twins | `examples/migration/regelrecht/` (the central corpus) and `examples/migration/regelrecht/demo/` (the demo corpus) |
 | Licence of the twins | EUPL-1.2, the licence of RegelRecht |
 
@@ -50,7 +50,7 @@ alcohol, a minimum, and an alcohol percentage rounded down to one decimal.
 The law file keeps the article's text, its address on wetten.overheid.nl, and
 the logic. The action that computes the rate:
 
-<!-- from: examples/migration/regelrecht/demo/sources/wet_op_de_accijns/accijnsplicht_alcohol/DOUANE-2024-01-01.yaml lines 510-510 -->
+<!-- from: examples/migration/regelrecht/demo/sources/wet_op_de_accijns/accijnsplicht_alcohol/DOUANE-2024-01-01.yaml lines 505-505 -->
 ```yaml
           - output: tarief_bier
 ```
@@ -62,44 +62,41 @@ the ordinary rate. In both, the percentage is `FLOOR` with `precision: 1`.
 The twin of that action is one rule. It cites the article; a line elsewhere
 in the twin says where the article's text is:
 
-<!-- from: examples/migration/regelrecht/demo/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le lines 77-77 -->
+<!-- from: examples/migration/regelrecht/demo/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le lines 76-76 -->
 ```
 the text of "Wet op de accijns, article 7" is at "https://wetten.overheid.nl/BWBR0005251/2024-01-01#HoofdstukII_Artikel7".
 ```
 
-<!-- from: examples/migration/regelrecht/demo/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le lines 509-524 -->
+<!-- from: examples/migration/regelrecht/demo/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le lines 428-440 -->
 ```
 rule tarief_bier_in_eurocent with provenance "Wet op de accijns, article 7":
 the tarief bier in eurocent is a number N if
-    the calculation date is a date D
-    and 2024-01-01 <= D
-    and the case is kleine brouwerij
+    the case is kleine brouwerij
         and the tarief bier klein per hl per procent is a number M
         and the alcoholpercentage is a number K
         and the tarief bier minimum per hl is a number P
         and a number Q = M * (floor(K * 10) / 10)
         and the maximum of Q and P is a number R
         otherwise the tarief bier per hl per procent is a number S
-        and the alcoholpercentage is a number T
-        and the tarief bier minimum per hl is a number U
-        and a number V = S * (floor(T * 10) / 10)
-        and the maximum of V and U is a number R
-    and N = round(R).
+            and the alcoholpercentage is a number T
+            and the tarief bier minimum per hl is a number U
+            and a number V = S * (floor(T * 10) / 10)
+            and the maximum of V and U is R
 ```
 
 The `IF` became an `otherwise` cascade, and the first case that holds gives
 the value, as in RegelRecht. The output's `type_spec` says eurocent, so the
 template says so too. The definitions of the article (812, 751, 2613) are
-facts of the twin. The guard on the calculation date is the law's
-`valid_from`.
+facts of the twin. The rule has no guard on the calculation date: the law
+has one version, and the first version of a law has no start date (see
+[Differences in meaning](#differences-in-meaning)).
 
 The scenario *Bier tegen het gewone tarief van artikel 7 lid 1* of the law's
 `.feature` file is a scenario of the twin:
 
-<!-- from: examples/migration/regelrecht/demo/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le lines 560-567 -->
+<!-- from: examples/migration/regelrecht/demo/wet_op_de_accijns_accijnsplicht_alcohol_2024-01-01.le lines 479-485 -->
 ```
-scenario Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 1:
-    the calculation date is 2024-06-01.
+scenario Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 2:
     the activiteit is "handel".
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.
@@ -142,52 +139,56 @@ from the examples.
 | `ROUND`, `FLOOR`, `CEIL` with `precision` | `round`, `floor`, `ceiling` of the value scaled by the precision: `precision: 1` is one decimal, `precision: -2` is whole hundreds |
 | `AGE`, `DATE_DIFF` in days, months or years, `DATE_ADD` in months or years | the date functions of LE (`whole_years`, `months_between`, `add_months`) |
 | `FOREACH` over a list parameter | the members are individuals of a type of their own; a count or a sum over them, `OR` as "at least one", `AND` as "none that fails" |
-| an input with `source: regulation` | the output of the other law's twin, which this twin includes (`includes these resources:`) |
+| an input with `source: regulation` | the output of the other law's twin, which this twin includes (`includes these resources:`), in all its versions: the date of the case picks the version |
+| an input that reads another law with other parameter values (`bsn: $bsn_toeslagpartner`) | the rules that the output needs, written in the twin for that call: *the toetsingsinkomen in eurocent for bsn toeslagpartner*. The facts of the other person come from the row of the data tables with that person's key |
+| an input that reads the law's own output (`regulation:` the law itself) | that output |
+| an open term that a regulation fills (`implements:`) | the output of that regulation's twin, which this twin includes; a municipal regulation applies to a case of its `gemeente_code` |
+| an open term that an authority decides for each case (`decided_per_case_by`) | a judged template (`; judged`); the scenario's `Given the following findings` gives its value |
 | a scenario of the law's `.feature` files | a scenario of the twin, with its parameters and the rows of its data tables as facts, and each `Then output … equals` as an expected answer |
-| `Then output … is absent` or `is unknown` | an expectation of no answer (`expects answers []`) |
+| `Then output … is absent` | an expectation of no answer (`expects answers []`) |
+| `Then output … is unknown` | for a yes-or-no: an answer on condition (`and any unknowns`, see [Differences in meaning](#differences-in-meaning)); for a number: no answer |
 | `untranslatables` | rows of the ledger, marked approximated, with the construct and the reason |
 
 ## Differences in meaning
 
 - **Unknown and absent.** RegelRecht has three values for a yes-or-no:
-  true, false and unknown (RFC-036). LE's negation is negation as failure.
-  So that a missing fact does not become a "no", the twin pushes `NOT` down to
-  the comparisons it negates, which still need their values; a yes-or-no
-  input that the law compares with false, negates or declares `nullable` has
-  the values "yes", "no" and "absent", and "no" must be stated; and a
-  yes-or-no output that the law negates has a rule of its own for its "no"
-  (`not_<output>`). In the kieswet twin, a voter in Aruba whose years of
-  residence are not given gets no answer, as in RegelRecht. Negation of an
-  output computed by an `IF`, or of an output of an included twin, is still
-  negation as failure.
-- **A law read twice.** A twin has no person in it: each value is one
-  sentence. When a law reads another law twice with different parameters
-  (`wet_brp`'s `leeftijd` with `bsn: $bsn` and with `bsn: $partner_bsn`), the
-  second read is an input of its own (*the partner leeftijd*), which a
-  scenario states. The scenarios do not state it yet, so rules that need it
-  give no answer.
+  true, false and unknown (RFC-036). The twin uses the conditional answers of
+  LE. A yes-or-no input that the law negates, compares with false, or declares
+  `nullable` is an *assumable* sentence (`; unknown`). A scenario states its
+  "yes" as a fact and its "no" as `it is not the case that …`. When a scenario
+  states neither, an answer that needs the sentence depends on it, and the
+  answer lists it as an *unknown*. For example, in the kieswet twin, a voter
+  in Aruba whose public service is not given has *heeft stemrecht* on
+  condition that *werkzaam in Nederlandse openbare dienst* holds. RegelRecht
+  says "unknown"; the twin also says which fact decides. This applies to
+  outputs that an `IF` computes and to the values of included twins too. LE
+  does not assume numbers: when a missing number makes RegelRecht say
+  unknown, the twin gives no answer. A yes-or-no that the law tests for null
+  has the values "yes", "no" and "absent".
+- **A law read for another person.** When a law reads another law with a
+  different parameter value (the partner's `bsn`), RegelRecht runs the other
+  law again for that value, as a function is called again. The twin writes
+  the rules that the read needs for that call, and gives each value that
+  depends on the person a name of its own. When the value is not a key of the
+  data tables (a date of birth), the rows are shared.
 - **Residue.** An expression that the translator does not write is a residue
   block in its twin. Every expectation of a value that reads residue, in the
   twin or in a twin it includes, is a pending answer: a comment that names
   the residue. The twin does not claim it.
-- **Versions.** A cited law is the version in force at the citing law's
-  `valid_from`, not at each scenario's date.
+- **The first version of a law.** RegelRecht's engine answers a case dated
+  before the first version of a law with that version (the 2024 zorgtoeslag
+  cases read the AWIR, valid from 2025-01-01). So the rules of the first
+  version of a law have no start date in the twin.
 
 ## What is not translated
 
-The translator refuses a law, with the reason, when:
-
-- two laws read each other (a cycle, as in the AWB and the
-  `wet_inkomstenbelasting_2001` of the central corpus);
-- an input of one law is an output that another law of the same program
-  computes (`is_onder_curatele`).
-
-These become residue in the twin: a `FOREACH` that lists the members' values
-or runs over a list that another law computes; `DATE`; `DATE_ADD` in days or
-weeks; `LIST`. The `hooks` and `overrides` sections are not read; no twin
-has one yet. A scenario with a `Given the following findings` step, with a
-`When` on another law, or that expects the execution to fail is not taken;
-the ledger counts these.
+The translator refuses no law of RegelRecht's two corpora (17 December 2026).
+These become residue in the twin: `LIST`; a `FOREACH` that lists the values
+of the members, or that runs over a list that another law computes; `DATE`.
+The sections `hooks`, `overrides`, `produces` and `temporal` are not read. A
+scenario that expects the execution to fail is not taken. A scenario whose
+`When` evaluates a law that the twin does not include is not taken. The
+ledger counts each of these.
 
 ## Back to RegelRecht
 
@@ -209,13 +210,24 @@ a published twin back with them, use `rr_export:export_file/3` in
 ## How the translation was checked
 
 1. **The oracle on RegelRecht's own corpus.** The BDD runner, built from the
-   pinned commit, passes 536 of the 536 scenarios of the two corpora. This
-   checks the oracle, not the translation.
+   commit of 8 December, passes 536 of the 536 scenarios of the two corpora.
+   This checks the oracle, not the translation.
 2. **The twins.** Each twin runs its scenarios when it is built. On
-   9 December 2026 the twins checked 327 expected values, and all 327 pass.
-   The law files' feature files state 771 expectations; each ledger says what
-   became of those of its law (checked, pending, of no answer, or not taken
-   and why).
+   17 December 2026, with RegelRecht at commit `aab17467`, the twins check
+   792 expected values, and all 792 pass. The feature files of the central
+   corpus state 259 expectations: 235 of them are checked and pass, and none
+   fails. Most of the others are pending answers, because they read residue.
+   The demo corpus states 859 expectations: 557 of them are checked and pass. Each ledger says what became of
+   the expectations of its law, and `migration/regelrecht/coverage_totals.pl`
+   adds them up.
+4. **The cases that no scenario tries.** A case search (see
+   [the language reference](../reference/language.md#1711-case-searches-every-case-and-properties))
+   on each output of a twin lists every case of the law and the scenarios
+   that cover it. For the Wet open overheid, RegelRecht's own scenarios try
+   1 of the 11 cases of the absolute refusal grounds of article 5.1.
+   `migration/regelrecht/case_coverage.pl` writes a scenario for each case
+   that no scenario covers, with the values of RegelRecht's engine, and runs
+   it on the twin.
 3. **The way back.** 13 twins that include no other twin, written back, give
    155 of 155 expected values the same on RegelRecht's engine. These compare
    the export with the twin's own scenarios. The exported law files of the
@@ -227,8 +239,8 @@ a published twin back with them, use `rr_export:export_file/3` in
 The twins of the demo corpus are in `examples/migration/regelrecht/demo/`.
 That corpus holds demo encodings that RegelRecht's tests use, and several of
 its data bindings were made up for the demo: it is not RegelRecht's law
-corpus. The 5 twins of the central test corpus are in
-`examples/migration/regelrecht/`, with a table that says, for each of its 29
+corpus. The 23 twins of the central test corpus are in
+`examples/migration/regelrecht/`, with a table that says, for each of its 30
 law files, whether it has a twin and why not. Each twin's header names its
 corpus, the commit, the law file's path and its sha256. Beside each twin are
 its ledger and, for a twin that includes others, a lock file with the sha256
