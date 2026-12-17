@@ -1,4 +1,5 @@
 - input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: absent
     rr:wet_bibob#input.advies_uitgebracht: no
     rr:wet_bibob#input.financieringsrisico: no
     rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
@@ -8,5 +9,121 @@
     rr:wet_bibob#verlening_geadviseerd: true
     rr:wet_bibob#voorschriften_mogelijk: false
     rr:wet_bibob#weigering_mogelijk: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: geen_gevaar
+    rr:wet_bibob#input.advies_uitgebracht: yes
+    rr:wet_bibob#input.financieringsrisico: no
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
+    rr:wet_bibob#input.voorschriften_geadviseerd: no
+  name: Bibob-advies uitgebracht - geen gevaar gebleken
+  output:
+    rr:wet_bibob#mate_van_gevaar: geen_gevaar
+    rr:wet_bibob#verlening_geadviseerd: true
+    rr:wet_bibob#voorschriften_mogelijk: false
+    rr:wet_bibob#weigering_mogelijk: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: mindere_mate
+    rr:wet_bibob#input.advies_uitgebracht: yes
+    rr:wet_bibob#input.financieringsrisico: no
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: yes
+    rr:wet_bibob#input.voorschriften_geadviseerd: yes
+  name: Bibob-advies uitgebracht - mindere mate van gevaar
+  output:
+    rr:wet_bibob#mate_van_gevaar: mindere_mate
+    rr:wet_bibob#verlening_geadviseerd: false
+    rr:wet_bibob#voorschriften_mogelijk: true
+    rr:wet_bibob#weigering_mogelijk: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: ernstig_gevaar
+    rr:wet_bibob#input.advies_uitgebracht: yes
+    rr:wet_bibob#input.financieringsrisico: yes
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: yes
+    rr:wet_bibob#input.voorschriften_geadviseerd: no
+  name: Bibob-advies uitgebracht - ernstig gevaar (weigering mogelijk)
+  output:
+    rr:wet_bibob#mate_van_gevaar: ernstig_gevaar
+    rr:wet_bibob#verlening_geadviseerd: false
+    rr:wet_bibob#voorschriften_mogelijk: false
+    rr:wet_bibob#weigering_mogelijk: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: ernstig_gevaar
+    rr:wet_bibob#input.advies_uitgebracht: yes
+    rr:wet_bibob#input.financieringsrisico: no
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: yes
+    rr:wet_bibob#input.voorschriften_geadviseerd: yes
+  name: Bibob-advies uitgebracht - ernstig gevaar maar weigering niet proportioneel
+  output:
+    rr:wet_bibob#mate_van_gevaar: ernstig_gevaar
+    rr:wet_bibob#voorschriften_mogelijk: true
+    rr:wet_bibob#weigering_mogelijk: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: geen_gevaar
+    rr:wet_bibob#input.advies_uitgebracht: yes
+    rr:wet_bibob#input.financieringsrisico: no
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
+    rr:wet_bibob#input.voorschriften_geadviseerd: no
+  name: Bibob-advies voor natuurlijk persoon (exploitant)
+  output:
+    rr:wet_bibob#mate_van_gevaar: geen_gevaar
+    rr:wet_bibob#verlening_geadviseerd: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: ernstig_gevaar
+    rr:wet_bibob#input.advies_uitgebracht: yes
+    rr:wet_bibob#input.financieringsrisico: yes
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
+    rr:wet_bibob#input.voorschriften_geadviseerd: no
+  name: Bibob-advies met financieringsrisico (witwassen)
+  output:
+    rr:wet_bibob#mate_van_gevaar: ernstig_gevaar
+    rr:wet_bibob#weigering_mogelijk: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: ernstig_gevaar
+    rr:wet_bibob#input.advies_uitgebracht: yes
+    rr:wet_bibob#input.financieringsrisico: no
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: yes
+    rr:wet_bibob#input.voorschriften_geadviseerd: no
+  name: Bibob-advies met relatie tot strafbare feiten
+  output:
+    rr:wet_bibob#mate_van_gevaar: ernstig_gevaar
+    rr:wet_bibob#relatie_strafbare_feiten: true
+    rr:wet_bibob#weigering_mogelijk: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: geen_gevaar
+    rr:wet_bibob#input.advies_uitgebracht: yes
+    rr:wet_bibob#input.financieringsrisico: no
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
+    rr:wet_bibob#input.voorschriften_geadviseerd: no
+  name: Bibob-advies voor horecavergunning
+  output:
+    rr:wet_bibob#mate_van_gevaar: geen_gevaar
+    rr:wet_bibob#verlening_geadviseerd: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_bibob#input.advies_mate_van_gevaar: mindere_mate
+    rr:wet_bibob#input.advies_uitgebracht: yes
+    rr:wet_bibob#input.financieringsrisico: yes
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
+    rr:wet_bibob#input.voorschriften_geadviseerd: yes
+  name: Bibob-advies voor vastgoedtransactie
+  output:
+    rr:wet_bibob#mate_van_gevaar: mindere_mate
+    rr:wet_bibob#voorschriften_mogelijk: true
   period:
     start: 2024-06-01

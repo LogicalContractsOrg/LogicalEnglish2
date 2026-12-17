@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 28 |
 
-Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
+Fidelity: **13 of 13** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -55,16 +55,26 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Belastingdienst_meldt_twijfel_over_adres___genereert_signaal_type_MELDING | q_genereer_signaal | pass |  |
+| Belastingdienst_meldt_twijfel_over_adres___genereert_signaal_type_MELDING | q_signaal_type | pass |  |
+| Toeslagen_meldt_twijfel_over_adres___genereert_signaal_type_MELDING | q_genereer_signaal | pass |  |
+| Toeslagen_meldt_twijfel_over_adres___genereert_signaal_type_MELDING | q_signaal_type | pass |  |
+| CJIB_meldt_twijfel_over_adres___genereert_signaal_type_MELDING | q_genereer_signaal | pass |  |
+| CJIB_meldt_twijfel_over_adres___genereert_signaal_type_MELDING | q_signaal_type | pass |  |
+| Profiel__Overbewoning____hoog_aantal_bewoners_op_adres_zonder_woonfunctie | q_genereer_signaal | pass |  |
+| Profiel__Overbewoning____hoog_aantal_bewoners_op_adres_zonder_woonfunctie | q_signaal_type | pass |  |
 | Normaal_adres_zonder_meldingen_of_profielen___geen_signaal | q_genereer_signaal | pass |  |
 | Hoog_aantal_bewoners_maar_met_woonfunctie___geen_signaal | q_genereer_signaal | pass |  |
 | Adres_zonder_woonfunctie_maar_met_laag_aantal_bewoners___geen_signaal | q_genereer_signaal | pass |  |
+| Combinatie_van_melding_en_profiel___signaal_type_blijft_MELDING | q_genereer_signaal | pass |  |
+| Combinatie_van_melding_en_profiel___signaal_type_blijft_MELDING | q_signaal_type | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 12 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 3 (3 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 17 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 13 (13 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 3 |
-| not taken: a step the reader does not take | 9 |
+| not written: an output the twin does not compute, or a scenario with no expectation it can state | 4 |
+| taken: checked or pending | 13 |

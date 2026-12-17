@@ -14,9 +14,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 9 |
 | **total** | 15 |
 
-Fidelity: **14 of 14** source test expectation(s) reproduced (100%).
+Fidelity: **17 of 17** source test expectation(s) reproduced (100%).
 
-**13 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**19 further expectation(s) are pending** (waits for residue r2; waits for residue r3): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -58,6 +58,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|
 | Echtgenoot_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Geregistreerd_partner_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
+| Patient_is_wilsbekwaam___geen_WGBO_vertegenwoordiging | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Ouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_meerderjarig_kind | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Kind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_ouder | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Broer_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_zus | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
@@ -65,18 +66,19 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Levensgezel_is_WGBO_vertegenwoordiger__gelijk_aan_partner_in_hierarchie_ | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Persoon_zonder_familierelatie_met_wilsonbekwame_heeft_geen_WGBO_vertegenwoordiging | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Persoon_is_vertegenwoordiger_voor_meerdere_wilsonbekwame_familieleden | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
+| Neef_nicht_is_geen_geldige_WGBO_vertegenwoordiger | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | WGBO_vertegenwoordiger_krijgt_volledige_medische_beslissingsrechten | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Persoon_met_zowel_wilsbekwame_als_wilsonbekwame_familieleden | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Schriftelijk_gemachtigde_is_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_ | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
+| Echtgenoot_die_niet_wenst_op_te_treden_is_geen_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_ | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Grootouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_kleinkind__art__7_465_lid_3_BW_ | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 | Kleinkind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_grootouder__art__7_465_lid_3_BW_ | q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 33 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 14 (14 pass, 0 fail) and keeps 13 as pending comments.
+The law's feature files state 36 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 17 (17 pass, 0 fail) and keeps 19 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 27 |
-| not taken: a step the reader does not take | 6 |
+| taken: checked or pending | 36 |

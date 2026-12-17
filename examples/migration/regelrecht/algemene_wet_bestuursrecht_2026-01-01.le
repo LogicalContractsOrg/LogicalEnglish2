@@ -584,19 +584,62 @@ scenario No_objection_against_a_decision_taken_on_objection is, as stated in "so
     the besluit taken on is "algemene_wet_bestuursrecht#7:11".
     q_bezwaar_gaat_voor expects answers [].
 
-scenario An_addressee_who_made_it_known_may_receive_the_message_electronically is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 3:
+scenario The_announcement_states_the_statutory_basis_and_the_last_day_of_the_period is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 3:
+    the bekendmaking datum given is 2026-03-12.
+    the besluit basis is "fictieve_vergunningswet#3".
+    the besluit taken on is "fictieve_vergunningswet#3".
+    % pending — it reads residue (laatste_dag_termijn), which the translation does not write:
+    % q_termijn_einddatum expects answers ["the termijn einddatum is 2026-04-23"].
+    q_wettelijk_voorschrift expects answers ["the wettelijk voorschrift is fictieve_vergunningswet#3"].
+
+scenario An_addressee_who_made_it_known_may_receive_the_message_electronically is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 4:
     the rule elektronisch bereikbaar kenbaar gemaakt holds.
     q_elektronisch_verzenden_toegestaan expects answers ["the rule elektronisch verzenden toegestaan holds"].
 
-scenario An_addressee_who_did_not_make_it_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 4:
+scenario An_addressee_who_did_not_make_it_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 5:
     q_elektronisch_verzenden_toegestaan expects answers [].
 
-scenario An_addressee_of_whom_it_is_not_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 5:
+scenario An_addressee_of_whom_it_is_not_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 6:
     q_elektronisch_verzenden_toegestaan expects answers [].
+
+scenario Whether_the_addressee_made_it_known_is_a_fact_the_caller_supplies is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 7:
+    q_elektronisch_verzenden_toegestaan expects answers [].
+
+scenario The_objection_term_ends_six_weeks_after_the_decision_is_made_known is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 8:
+    the bekendmaking datum given is 2026-03-12.
+    % pending — waits for residue r4:
+    % q_laatste_dag_termijn expects answers ["the laatste dag termijn is 2026-04-23"].
+    % pending — waits for residue r3:
+    % q_termijn_startdatum expects answers ["the termijn startdatum is 2026-03-13"].
+
+scenario Without_a_term_set_by_statutory_provision_the_decision_is_due_eight_weeks_after_receipt is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 9:
+    the datum ontvangst is 2026-01-05.
+    % pending — it reads residue (wettelijke_beslistermijn), which the translation does not write:
+    % q_algemene_wet_bestuursrecht_uiterste_beslisdatum expects answers ["the algemene wet bestuursrecht uiterste beslisdatum is 2026-03-02"].
+    % pending — waits for residue r2:
+    % q_redelijke_beslistermijn_einddatum expects answers ["the redelijke beslistermijn einddatum is 2026-03-02"].
+
+query q_algemene_wet_bestuursrecht_uiterste_beslisdatum is:
+    the algemene wet bestuursrecht uiterste beslisdatum is which date.
 
 query q_bezwaar_gaat_voor is:
     the rule bezwaar gaat voor holds.
 
 query q_elektronisch_verzenden_toegestaan is:
     the rule elektronisch verzenden toegestaan holds.
+
+query q_laatste_dag_termijn is:
+    the laatste dag termijn is which date.
+
+query q_redelijke_beslistermijn_einddatum is:
+    the redelijke beslistermijn einddatum is which date.
+
+query q_termijn_einddatum is:
+    the termijn einddatum is which date.
+
+query q_termijn_startdatum is:
+    the termijn startdatum is which date.
+
+query q_wettelijk_voorschrift is:
+    the wettelijk voorschrift is which text.
 

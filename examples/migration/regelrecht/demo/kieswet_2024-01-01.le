@@ -126,9 +126,13 @@ scenario Persoon_met_Nederlandse_nationaliteit_van_18__mag_stemmen is, as stated
     the calculation date is 2025-03-15.
     the bsn is 999993653.
     the geboortedatum is 2006-01-01.
+    the inrichting type is "absent".
     the land verblijf is "NLD".
     the nationaliteit is "NEDERLANDS".
+    the partner bsn is "absent".
     the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the status is "absent".
     the verkiezingsdatum is 2025-10-29.
     q_kieswet_voldoet_aan_voorwaarden expects answers ["the rule kieswet voldoet aan voorwaarden holds"].
 
@@ -136,9 +140,13 @@ scenario Persoon_zonder_Nederlandse_nationaliteit_mag_niet_stemmen is, as stated
     the calculation date is 2025-03-15.
     the bsn is 999993653.
     the geboortedatum is 1990-01-01.
+    the inrichting type is "absent".
     the land verblijf is "NLD".
     the nationaliteit is "DUITS".
+    the partner bsn is "absent".
     the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the status is "absent".
     the verkiezingsdatum is 2025-10-29.
     q_kieswet_voldoet_aan_voorwaarden expects answers [].
 
@@ -146,9 +154,13 @@ scenario Persoon_onder_18_mag_niet_stemmen is, as stated in "sources/rr/kieswet.
     the calculation date is 2025-03-15.
     the bsn is 999993653.
     the geboortedatum is 2008-01-01.
+    the inrichting type is "absent".
     the land verblijf is "NLD".
     the nationaliteit is "NEDERLANDS".
+    the partner bsn is "absent".
     the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the status is "absent".
     the verkiezingsdatum is 2025-10-29.
     q_kieswet_voldoet_aan_voorwaarden expects answers [].
 
@@ -164,9 +176,13 @@ scenario Persoon_met_uitsluiting_kiesrecht_mag_niet_stemmen is, as stated in "so
     the stemrecht uitsluitingen startdatum of stemrecht_uitsluitingen_item_2 is 2024-06-01.
     the bsn is 999993653.
     the geboortedatum is 1990-01-01.
+    the inrichting type is "absent".
     the land verblijf is "NLD".
     the nationaliteit is "NEDERLANDS".
+    the partner bsn is "absent".
     the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the status is "absent".
     the verkiezingsdatum is 2025-10-29.
     q_kieswet_voldoet_aan_voorwaarden expects answers [].
 
@@ -178,9 +194,12 @@ scenario Gedetineerde_persoon_mag_wel_stemmen is, as stated in "sources/rr/kiesw
     the stemrecht uitsluitingen startdatum of stemrecht_uitsluitingen_item_1 is 2023-01-01.
     the bsn is 999993653.
     the geboortedatum is 1990-01-01.
+    the inrichting type is "absent".
     the land verblijf is "NLD".
     the nationaliteit is "NEDERLANDS".
+    the partner bsn is "absent".
     the partner geboortedatum is "".
+    the partnerschap type is "absent".
     the status is "INGESLOTEN".
     the verkiezingsdatum is 2025-10-29.
     q_kieswet_voldoet_aan_voorwaarden expects answers ["the rule kieswet voldoet aan voorwaarden holds"].
@@ -190,9 +209,13 @@ scenario Persoon_woonachtig_in_Aruba_zonder_tien_jaar_ingezetenschap_of_openbare
     the bsn is 999993653.
     the geboortedatum is 1990-01-01.
     the ingezetenschapsduur jaren is 3.
+    the inrichting type is "absent".
     the land verblijf is "ARUBA".
     the nationaliteit is "NEDERLANDS".
+    the partner bsn is "absent".
     the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the status is "absent".
     the verkiezingsdatum is 2025-10-29.
     the werkzaam in nederlandse openbare dienst is "no".
     q_heeft_stemrecht expects answers [].
@@ -202,9 +225,13 @@ scenario Persoon_woonachtig_in_Curacao_met_tien_jaar_ingezetenschap_mag_wel_stem
     the bsn is 999993653.
     the geboortedatum is 1980-01-01.
     the ingezetenschapsduur jaren is 12.
+    the inrichting type is "absent".
     the land verblijf is "CURACAO".
     the nationaliteit is "NEDERLANDS".
+    the partner bsn is "absent".
     the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the status is "absent".
     the verkiezingsdatum is 2025-10-29.
     the werkzaam in nederlandse openbare dienst is "no".
     q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
@@ -214,9 +241,13 @@ scenario Persoon_werkzaam_in_Nederlandse_openbare_dienst_op_Sint_Maarten_mag_wel
     the bsn is 999993653.
     the geboortedatum is 1990-01-01.
     the ingezetenschapsduur jaren is 2.
+    the inrichting type is "absent".
     the land verblijf is "SINT_MAARTEN".
     the nationaliteit is "NEDERLANDS".
+    the partner bsn is "absent".
     the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the status is "absent".
     the verkiezingsdatum is 2025-10-29.
     the werkzaam in nederlandse openbare dienst is "yes".
     q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
@@ -225,9 +256,13 @@ scenario Persoon_woonachtig_in_Nederland_mag_wel_stemmen__ongeacht_ingezetenscha
     the calculation date is 2025-03-15.
     the bsn is 999993653.
     the geboortedatum is 1990-01-01.
+    the inrichting type is "absent".
     the land verblijf is "NLD".
     the nationaliteit is "NEDERLANDS".
+    the partner bsn is "absent".
     the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the status is "absent".
     the verkiezingsdatum is 2025-10-29.
     q_heeft_stemrecht expects answers ["the rule heeft stemrecht holds"].
 

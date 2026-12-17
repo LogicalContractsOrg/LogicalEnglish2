@@ -466,7 +466,17 @@ rule heeft_agp_vergunning with provenance "Wet op de accijns, article 39":
 the rule heeft agp vergunning holds if
     the rule heeft agp vergunning register holds.
 
-scenario Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 1:
+scenario Bier_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 1:
+    the activiteit is "handel".
+    the alcoholpercentage is 5.28.
+    the hoeveelheid hectoliter is 1.
+    the type product is "bier".
+    q_accijnscategorie expects answers ["the accijnscategorie is bier"].
+    q_is_accijnsgoed expects answers ["the case is accijnsgoed"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 4222"].
+    q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 4222"].
+
+scenario Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 2:
     the activiteit is "handel".
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.
@@ -474,7 +484,7 @@ scenario Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 is, as stated in "sour
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 4060"].
     q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 40600"].
 
-scenario Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 2:
+scenario Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 3:
     the activiteit is "handel".
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.
@@ -483,14 +493,14 @@ scenario Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 is, a
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 3755"].
     q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 37550"].
 
-scenario Zwak_bier_valt_terug_op_het_minimumbedrag is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 3:
+scenario Zwak_bier_valt_terug_op_het_minimumbedrag is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 4:
     the activiteit is "handel".
     the alcoholpercentage is 0.6.
     the hoeveelheid hectoliter is 1.
     the type product is "bier".
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 2613"].
 
-scenario Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 4:
+scenario Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 5:
     the activiteit is "handel".
     the alcoholpercentage is 0.6.
     the hoeveelheid hectoliter is 10.
@@ -498,7 +508,7 @@ scenario Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij is, as
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 2613"].
     q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 26130"].
 
-scenario Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 5:
+scenario Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 6:
     the activiteit is "handel".
     the alcoholpercentage is 0.6.
     the hoeveelheid hectoliter is 10.
@@ -507,7 +517,7 @@ scenario Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectolite
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 2613"].
     q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 26130"].
 
-scenario Alcoholvrij_bier_is_geen_accijnsgoed is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 6:
+scenario Alcoholvrij_bier_is_geen_accijnsgoed is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 7:
     the activiteit is "handel".
     the alcoholpercentage is 0.3.
     the hoeveelheid hectoliter is 10.
@@ -516,21 +526,47 @@ scenario Alcoholvrij_bier_is_geen_accijnsgoed is, as stated in "sources/rr/wet_o
     q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 0"].
     q_wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden expects answers [].
 
-scenario Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 7:
+scenario Wijn_boven_8_5_vol_valt_onder_het_hoge_tarief_van_artikel_10 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 8:
+    the activiteit is "handel".
+    the alcoholpercentage is 12.
+    the hoeveelheid hectoliter is 5.
+    the type product is "wijn_niet_mousserend".
+    q_accijnscategorie expects answers ["the accijnscategorie is wijn"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 9569"].
+    q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 47845"].
+
+scenario Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 9:
     the activiteit is "handel".
     the alcoholpercentage is 8.
     the hoeveelheid hectoliter is 5.
     the type product is "wijn_niet_mousserend".
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 4795"].
 
-scenario Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 8:
+scenario Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 10:
     the activiteit is "handel".
     the alcoholpercentage is 12.
     the hoeveelheid hectoliter is 5.
     the type product is "wijn_mousserend".
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 9569"].
 
-scenario Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 9:
+scenario Tussenproduct_boven_15_vol_valt_onder_het_hoge_tarief_van_artikel_11d is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 11:
+    the activiteit is "handel".
+    the alcoholpercentage is 18.
+    the hoeveelheid hectoliter is 2.
+    the type product is "tussenproduct_niet_mousserend".
+    q_accijnscategorie expects answers ["the accijnscategorie is tussenproducten"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 16180"].
+    q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 32360"].
+
+scenario Gedistilleerd_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 12:
+    the activiteit is "handel".
+    the alcoholpercentage is 40.37.
+    the hoeveelheid hectoliter is 1.
+    the type product is "overige_alcohol".
+    q_accijnscategorie expects answers ["the accijnscategorie is overige_alcoholhoudende_producten"].
+    q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 73628"].
+
+scenario Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 13:
     the activiteit is "productie".
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.
@@ -539,13 +575,16 @@ scenario Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht 
     q_heeft_agp_vergunning expects answers [].
     q_voldoet_aan_vergunningsplicht expects answers [].
 
-scenario Handelen_vraagt_geen_AGP_vergunning is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 10:
+scenario Handelen_vraagt_geen_AGP_vergunning is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 14:
     the activiteit is "handel".
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.
     the type product is "bier".
     q_agp_vergunning_vereist expects answers [].
     q_voldoet_aan_vergunningsplicht expects answers ["the rule voldoet aan vergunningsplicht holds"].
+
+query q_accijnscategorie is:
+    the accijnscategorie is which text.
 
 query q_agp_vergunning_vereist is:
     the rule agp vergunning vereist holds.

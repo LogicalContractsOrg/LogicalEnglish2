@@ -14,9 +14,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 2 |
 | **total** | 20 |
 
-Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
+Fidelity: **9 of 9** source test expectation(s) reproduced (100%).
 
-**4 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**10 further expectation(s) are pending** (waits for residue r1; waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -54,8 +54,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Transport_van_splijtstoffen_met_voldoende_dosis_en_financiële_zekerheid | q_vergunning_vereist | pass |  |
 | Bezit_van_splijtstoffen_met_te_hoge_stralingsdosis | q_vergunning_vereist | pass |  |
 | Nieuwe_kerninstallatie_zonder_financiële_zekerheid | q_vergunning_vereist | pass |  |
+| Exploitatie_van_kerninstallatie_met_alle_voorwaarden_voldaan | q_vergunning_vereist | pass |  |
+| Transport_van_ertsen_met_lage_stralingsdosis | q_vergunning_vereist | pass |  |
 | Weigering_wegens_onvoldoende_beveiliging__art__15b_lid_1_onder_c_ | q_vergunning_vereist | pass |  |
 | Verouderde_technologie_te_beoordelen_bij_oprichting_nieuwe_installatie__art__15b_lid_2_ | q_verouderde_technologie_te_beoordelen | pass |  |
 | Geen_beoordeling_verouderde_technologie_zonder_technologiebeschrijving | q_verouderde_technologie_te_beoordelen | pass |  |
@@ -64,9 +67,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 16 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 4 as pending comments.
+The law's feature files state 19 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 9 (9 pass, 0 fail) and keeps 10 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 10 |
-| not taken: a step the reader does not take | 6 |
+| taken: checked or pending | 19 |

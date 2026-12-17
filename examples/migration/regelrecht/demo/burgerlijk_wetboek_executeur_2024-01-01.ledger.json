@@ -109,13 +109,31 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":5,
+    "passed":9,
     "tests": [
       {
 	"detail":"",
 	"query":"q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden",
 	"result":"pass",
 	"scenario":"Executeur_heeft_actieve_nalatenschap"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_is_geen_executeur"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Nalatenschap_is_afgewikkeld__status_AFGEWIKKELD_"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Executeur_heeft_benoeming_afgewezen"
       },
       {
 	"detail":"",
@@ -134,6 +152,12 @@
 	"query":"q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden",
 	"result":"pass",
 	"scenario":"Executeurschap_met_einddatum_in_de_toekomst_blijft_actief"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Executeurschap_met_einddatum_in_het_verleden_is_niet_meer_actief"
       },
       {
 	"detail":"",
@@ -160,6 +184,36 @@
     {
       "query":"q_burgerlijk_wetboek_executeur_heeft_delegaties",
       "reason":"waits for residue r2",
+      "scenario":"Persoon_is_geen_executeur"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_executeur_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Persoon_is_geen_executeur"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_executeur_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Nalatenschap_is_afgewikkeld__status_AFGEWIKKELD_"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_executeur_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Nalatenschap_is_afgewikkeld__status_AFGEWIKKELD_"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_executeur_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Executeur_heeft_benoeming_afgewezen"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_executeur_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Executeur_heeft_benoeming_afgewezen"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_executeur_heeft_delegaties",
+      "reason":"waits for residue r2",
       "scenario":"Executeur_met_meerdere_actieve_nalatenschappen"
     },
     {
@@ -171,8 +225,18 @@
       "query":"q_burgerlijk_wetboek_executeur_heeft_delegaties",
       "reason":"waits for residue r2",
       "scenario":"Executeurschap_met_einddatum_in_de_toekomst_blijft_actief"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_executeur_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Executeurschap_met_einddatum_in_het_verleden_is_niet_meer_actief"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_executeur_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Executeurschap_met_einddatum_in_het_verleden_is_niet_meer_actief"
     }
   ],
-  "pending_expectations":4,
-  "source_tests":5
+  "pending_expectations":12,
+  "source_tests":9
 }

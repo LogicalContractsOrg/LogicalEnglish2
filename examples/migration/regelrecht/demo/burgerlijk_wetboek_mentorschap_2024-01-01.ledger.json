@@ -109,13 +109,25 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":4,
+    "passed":6,
     "tests": [
       {
 	"detail":"",
 	"query":"q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden",
 	"result":"pass",
 	"scenario":"Mentor_heeft_actief_mentorschap"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_is_geen_mentor"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Beeindigd_mentorschap_geeft_geen_actieve_delegaties"
       },
       {
 	"detail":"",
@@ -154,6 +166,31 @@
     {
       "query":"q_burgerlijk_wetboek_mentorschap_heeft_delegaties",
       "reason":"waits for residue r2",
+      "scenario":"Persoon_is_geen_mentor"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_mentorschap_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Persoon_is_geen_mentor"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_mentorschap_subject_names",
+      "reason":"waits for residue r4",
+      "scenario":"Persoon_is_geen_mentor"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_mentorschap_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Beeindigd_mentorschap_geeft_geen_actieve_delegaties"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_mentorschap_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Beeindigd_mentorschap_geeft_geen_actieve_delegaties"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_mentorschap_heeft_delegaties",
+      "reason":"waits for residue r2",
       "scenario":"Mentor_met_meerdere_betrokkenen"
     },
     {
@@ -167,6 +204,6 @@
       "scenario":"Mentorschap_met_einddatum_in_de_toekomst_is_nog_actief"
     }
   ],
-  "pending_expectations":4,
-  "source_tests":4
+  "pending_expectations":9,
+  "source_tests":6
 }

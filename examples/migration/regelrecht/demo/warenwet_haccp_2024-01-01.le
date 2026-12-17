@@ -156,37 +156,63 @@ rule warenwet_haccp_toezichthouder with provenance "Warenwet, article 2":
 the warenwet haccp toezichthouder is a text if
     the warenwet haccp toezichthouder is the text.
 
-scenario Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 1:
+scenario Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 1:
+    the rule bereidt of serveert voedsel holds.
+    the heeft haccp systeem is "yes".
+    the is geregistreerd nvwa is "yes".
+    the sbi code is "56102".
+    the type haccp systeem is "hygienecode".
+    q_heeft_haccp_verplichting expects answers ["the rule heeft haccp verplichting holds"].
+    q_is_levensmiddelenbedrijf expects answers ["the case is levensmiddelenbedrijf"].
+    q_voldoet_aan_verplichting expects answers ["the rule voldoet aan verplichting holds"].
+    q_warenwet_haccp_is_geregistreerd expects answers ["the rule warenwet haccp is geregistreerd holds"].
+    q_warenwet_haccp_voldoet_aan_voorwaarden expects answers ["the rule warenwet haccp voldoet aan voorwaarden holds"].
+
+scenario Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 2:
     the rule bereidt of serveert voedsel holds.
     the heeft haccp systeem is "no".
     the is geregistreerd nvwa is "yes".
     the sbi code is "56101".
+    the type haccp systeem is "absent".
     q_heeft_haccp_verplichting expects answers ["the rule heeft haccp verplichting holds"].
     q_is_levensmiddelenbedrijf expects answers ["the case is levensmiddelenbedrijf"].
     q_voldoet_aan_verplichting expects answers [].
     q_warenwet_haccp_voldoet_aan_voorwaarden expects answers ["the rule warenwet haccp voldoet aan voorwaarden holds"].
 
-scenario Bedrijf_met_niet_voedings_SBI_maar_serveert_wel_voedsel___verplichting_geldt is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 2:
+scenario Supermarkt__SBI_4711__met_eigen_HACCP_plan___voldoet is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 3:
+    the rule bereidt of serveert voedsel holds.
+    the heeft haccp systeem is "yes".
+    the is geregistreerd nvwa is "yes".
+    the sbi code is "4711".
+    the type haccp systeem is "eigen_haccp_plan".
+    q_is_levensmiddelenbedrijf expects answers ["the case is levensmiddelenbedrijf"].
+    q_voldoet_aan_verplichting expects answers ["the rule voldoet aan verplichting holds"].
+    q_warenwet_haccp_voldoet_aan_voorwaarden expects answers ["the rule warenwet haccp voldoet aan voorwaarden holds"].
+
+scenario Bedrijf_met_niet_voedings_SBI_maar_serveert_wel_voedsel___verplichting_geldt is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 4:
     the rule bereidt of serveert voedsel holds.
     the heeft haccp systeem is "no".
     the is geregistreerd nvwa is "no".
     the sbi code is "8230".
+    the type haccp systeem is "absent".
     q_heeft_haccp_verplichting expects answers ["the rule heeft haccp verplichting holds"].
     q_is_levensmiddelenbedrijf expects answers ["the case is levensmiddelenbedrijf"].
     q_voldoet_aan_verplichting expects answers [].
     q_warenwet_haccp_is_geregistreerd expects answers [].
     q_warenwet_haccp_voldoet_aan_voorwaarden expects answers ["the rule warenwet haccp voldoet aan voorwaarden holds"].
 
-scenario Kledingwinkel___geen_levensmiddelenbedrijf is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 3:
+scenario Kledingwinkel___geen_levensmiddelenbedrijf is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 5:
     the heeft haccp systeem is "absent".
     the is geregistreerd nvwa is "absent".
     the sbi code is "4771".
+    the type haccp systeem is "absent".
     q_warenwet_haccp_voldoet_aan_voorwaarden expects answers [].
 
-scenario IT_bedrijf___geen_levensmiddelenbedrijf is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 4:
+scenario IT_bedrijf___geen_levensmiddelenbedrijf is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 6:
     the heeft haccp systeem is "absent".
     the is geregistreerd nvwa is "absent".
     the sbi code is "6201".
+    the type haccp systeem is "absent".
     q_warenwet_haccp_voldoet_aan_voorwaarden expects answers [].
 
 query q_heeft_haccp_verplichting is:

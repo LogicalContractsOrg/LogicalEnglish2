@@ -121,6 +121,51 @@
     {
       "query":"q_faillissementswet_wsnp_bewindvoerder_heeft_delegaties",
       "reason":"waits for residue r3",
+      "scenario":"Persoon_is_geen_WSNP_bewindvoerder"
+    },
+    {
+      "query":"q_faillissementswet_wsnp_bewindvoerder_subject_ids",
+      "reason":"waits for residue r4",
+      "scenario":"Persoon_is_geen_WSNP_bewindvoerder"
+    },
+    {
+      "query":"q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden",
+      "reason":"waits for residue r2",
+      "scenario":"Persoon_is_geen_WSNP_bewindvoerder"
+    },
+    {
+      "query":"q_faillissementswet_wsnp_bewindvoerder_heeft_delegaties",
+      "reason":"waits for residue r3",
+      "scenario":"Voltooide_WSNP_met_schone_lei___bewindvoerder_heeft_geen_actieve_delegaties_meer"
+    },
+    {
+      "query":"q_faillissementswet_wsnp_bewindvoerder_subject_ids",
+      "reason":"waits for residue r4",
+      "scenario":"Voltooide_WSNP_met_schone_lei___bewindvoerder_heeft_geen_actieve_delegaties_meer"
+    },
+    {
+      "query":"q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden",
+      "reason":"waits for residue r2",
+      "scenario":"Voltooide_WSNP_met_schone_lei___bewindvoerder_heeft_geen_actieve_delegaties_meer"
+    },
+    {
+      "query":"q_faillissementswet_wsnp_bewindvoerder_heeft_delegaties",
+      "reason":"waits for residue r3",
+      "scenario":"WSNP_beeindigd_zonder_schone_lei"
+    },
+    {
+      "query":"q_faillissementswet_wsnp_bewindvoerder_subject_ids",
+      "reason":"waits for residue r4",
+      "scenario":"WSNP_beeindigd_zonder_schone_lei"
+    },
+    {
+      "query":"q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden",
+      "reason":"waits for residue r2",
+      "scenario":"WSNP_beeindigd_zonder_schone_lei"
+    },
+    {
+      "query":"q_faillissementswet_wsnp_bewindvoerder_heeft_delegaties",
+      "reason":"waits for residue r3",
       "scenario":"Bewindvoerder_heeft_meerdere_actieve_WSNP_zaken"
     },
     {
@@ -169,6 +214,6 @@
       "scenario":"Sanietnamen_bevatten_WSNP_Boedel_prefix"
     }
   ],
-  "pending_expectations":12,
-  "source_tests":7
+  "pending_expectations":21,
+  "source_tests":10
 }

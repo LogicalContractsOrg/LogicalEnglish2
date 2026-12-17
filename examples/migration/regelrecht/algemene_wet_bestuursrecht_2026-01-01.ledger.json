@@ -517,7 +517,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":5,
+    "passed":7,
     "tests": [
       {
 	"detail":"",
@@ -530,6 +530,12 @@
 	"query":"q_bezwaar_gaat_voor",
 	"result":"pass",
 	"scenario":"No_objection_against_a_decision_taken_on_objection"
+      },
+      {
+	"detail":"",
+	"query":"q_wettelijk_voorschrift",
+	"result":"pass",
+	"scenario":"The_announcement_states_the_statutory_basis_and_the_last_day_of_the_period"
       },
       {
 	"detail":"",
@@ -548,6 +554,12 @@
 	"query":"q_elektronisch_verzenden_toegestaan",
 	"result":"pass",
 	"scenario":"An_addressee_of_whom_it_is_not_known_may_not"
+      },
+      {
+	"detail":"",
+	"query":"q_elektronisch_verzenden_toegestaan",
+	"result":"pass",
+	"scenario":"Whether_the_addressee_made_it_known_is_a_fact_the_caller_supplies"
       }
     ]
   },
@@ -559,7 +571,33 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending": [],
-  "pending_expectations":0,
-  "source_tests":5
+  "pending": [
+    {
+      "query":"q_termijn_einddatum",
+      "reason":"it reads residue (laatste_dag_termijn), which the translation does not write",
+      "scenario":"The_announcement_states_the_statutory_basis_and_the_last_day_of_the_period"
+    },
+    {
+      "query":"q_laatste_dag_termijn",
+      "reason":"waits for residue r4",
+      "scenario":"The_objection_term_ends_six_weeks_after_the_decision_is_made_known"
+    },
+    {
+      "query":"q_termijn_startdatum",
+      "reason":"waits for residue r3",
+      "scenario":"The_objection_term_ends_six_weeks_after_the_decision_is_made_known"
+    },
+    {
+      "query":"q_algemene_wet_bestuursrecht_uiterste_beslisdatum",
+      "reason":"it reads residue (wettelijke_beslistermijn), which the translation does not write",
+      "scenario":"Without_a_term_set_by_statutory_provision_the_decision_is_due_eight_weeks_after_receipt"
+    },
+    {
+      "query":"q_redelijke_beslistermijn_einddatum",
+      "reason":"waits for residue r2",
+      "scenario":"Without_a_term_set_by_statutory_provision_the_decision_is_due_eight_weeks_after_receipt"
+    }
+  ],
+  "pending_expectations":5,
+  "source_tests":9
 }

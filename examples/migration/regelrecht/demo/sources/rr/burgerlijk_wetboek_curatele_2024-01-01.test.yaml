@@ -17,6 +17,26 @@
 - input:
     rr:burgerlijk_wetboek_curatele#individuals.curatele_registraties_item:
     - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
+  name: Beeindigde curatele met status BEEINDIGD geeft geen delegaties
+  output:
+    rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_heeft_delegaties: false
+    rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_subject_ids: '[]'
+    rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input:
+    rr:burgerlijk_wetboek_curatele#individuals.curatele_registraties_item:
+    - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
+  name: Curatele met einddatum in het verleden geeft geen delegaties
+  output:
+    rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_heeft_delegaties: false
+    rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_subject_ids: '[]'
+    rr:burgerlijk_wetboek_curatele#burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input:
+    rr:burgerlijk_wetboek_curatele#individuals.curatele_registraties_item:
+    - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
     - rr:burgerlijk_wetboek_curatele#input.is_in_curatele_registraties: true
   name: Curator met meerdere curandussen heeft meerdere delegaties
   output:

@@ -221,7 +221,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":3,
+    "passed":10,
     "tests": [
       {
 	"detail":"",
@@ -240,6 +240,48 @@
 	"query":"q_beroepstermijn",
 	"result":"pass",
 	"scenario":"Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar"
+      },
+      {
+	"detail":"",
+	"query":"q_awb_beroep_reden_niet_mogelijk",
+	"result":"pass",
+	"scenario":"Geen_beroep_mogelijk_zonder_afwijzende_beslissing_op_bezwaar"
+      },
+      {
+	"detail":"",
+	"query":"q_beroep_mogelijk",
+	"result":"pass",
+	"scenario":"Geen_beroep_mogelijk_zonder_afwijzende_beslissing_op_bezwaar"
+      },
+      {
+	"detail":"",
+	"query":"q_beroep_mogelijk",
+	"result":"pass",
+	"scenario":"Direct_beroep_bij_uitgebreide_voorbereidingsprocedure"
+      },
+      {
+	"detail":"",
+	"query":"q_direct_beroep",
+	"result":"pass",
+	"scenario":"Direct_beroep_bij_uitgebreide_voorbereidingsprocedure"
+      },
+      {
+	"detail":"",
+	"query":"q_reden_direct_beroep",
+	"result":"pass",
+	"scenario":"Direct_beroep_bij_uitgebreide_voorbereidingsprocedure"
+      },
+      {
+	"detail":"",
+	"query":"q_bevoegde_rechtbank",
+	"result":"pass",
+	"scenario":"Vreemdelingenzaak_loopt_via_de_rechtbank_als_categorie__niet_als_vaste_naam"
+      },
+      {
+	"detail":"",
+	"query":"q_type_rechter",
+	"result":"pass",
+	"scenario":"Vreemdelingenzaak_loopt_via_de_rechtbank_als_categorie__niet_als_vaste_naam"
       }
     ]
   },
@@ -253,5 +295,5 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":1
+  "source_tests":4
 }

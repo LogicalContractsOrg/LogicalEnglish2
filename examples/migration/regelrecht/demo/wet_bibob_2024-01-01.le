@@ -99,6 +99,7 @@ the rule relatie strafbare feiten holds if
     and the text is equal to "yes".
 
 scenario Geen_Bibob_advies_aangevraagd___verlening_niet_belemmerd is, as stated in "sources/rr/wet_bibob.test.yaml" at case 1:
+    the advies mate van gevaar is "absent".
     the advies uitgebracht is "no".
     the financieringsrisico is "no".
     the relatie tot strafbare feiten is "no".
@@ -106,6 +107,101 @@ scenario Geen_Bibob_advies_aangevraagd___verlening_niet_belemmerd is, as stated 
     q_verlening_geadviseerd expects answers ["the rule verlening geadviseerd holds"].
     q_voorschriften_mogelijk expects answers [].
     q_weigering_mogelijk expects answers [].
+
+scenario Bibob_advies_uitgebracht___geen_gevaar_gebleken is, as stated in "sources/rr/wet_bibob.test.yaml" at case 2:
+    the advies mate van gevaar is "geen_gevaar".
+    the advies uitgebracht is "yes".
+    the financieringsrisico is "no".
+    the relatie tot strafbare feiten is "no".
+    the voorschriften geadviseerd is "no".
+    q_mate_van_gevaar expects answers ["the mate van gevaar is geen_gevaar"].
+    q_verlening_geadviseerd expects answers ["the rule verlening geadviseerd holds"].
+    q_voorschriften_mogelijk expects answers [].
+    q_weigering_mogelijk expects answers [].
+
+scenario Bibob_advies_uitgebracht___mindere_mate_van_gevaar is, as stated in "sources/rr/wet_bibob.test.yaml" at case 3:
+    the advies mate van gevaar is "mindere_mate".
+    the advies uitgebracht is "yes".
+    the financieringsrisico is "no".
+    the relatie tot strafbare feiten is "yes".
+    the voorschriften geadviseerd is "yes".
+    q_mate_van_gevaar expects answers ["the mate van gevaar is mindere_mate"].
+    q_verlening_geadviseerd expects answers [].
+    q_voorschriften_mogelijk expects answers ["the rule voorschriften mogelijk holds"].
+    q_weigering_mogelijk expects answers [].
+
+scenario Bibob_advies_uitgebracht___ernstig_gevaar__weigering_mogelijk_ is, as stated in "sources/rr/wet_bibob.test.yaml" at case 4:
+    the advies mate van gevaar is "ernstig_gevaar".
+    the advies uitgebracht is "yes".
+    the financieringsrisico is "yes".
+    the relatie tot strafbare feiten is "yes".
+    the voorschriften geadviseerd is "no".
+    q_mate_van_gevaar expects answers ["the mate van gevaar is ernstig_gevaar"].
+    q_verlening_geadviseerd expects answers [].
+    q_voorschriften_mogelijk expects answers [].
+    q_weigering_mogelijk expects answers ["the rule weigering mogelijk holds"].
+
+scenario Bibob_advies_uitgebracht___ernstig_gevaar_maar_weigering_niet_proportioneel is, as stated in "sources/rr/wet_bibob.test.yaml" at case 5:
+    the advies mate van gevaar is "ernstig_gevaar".
+    the advies uitgebracht is "yes".
+    the financieringsrisico is "no".
+    the relatie tot strafbare feiten is "yes".
+    the voorschriften geadviseerd is "yes".
+    q_mate_van_gevaar expects answers ["the mate van gevaar is ernstig_gevaar"].
+    q_voorschriften_mogelijk expects answers ["the rule voorschriften mogelijk holds"].
+    q_weigering_mogelijk expects answers ["the rule weigering mogelijk holds"].
+
+scenario Bibob_advies_voor_natuurlijk_persoon__exploitant_ is, as stated in "sources/rr/wet_bibob.test.yaml" at case 6:
+    the advies mate van gevaar is "geen_gevaar".
+    the advies uitgebracht is "yes".
+    the financieringsrisico is "no".
+    the relatie tot strafbare feiten is "no".
+    the voorschriften geadviseerd is "no".
+    q_mate_van_gevaar expects answers ["the mate van gevaar is geen_gevaar"].
+    q_verlening_geadviseerd expects answers ["the rule verlening geadviseerd holds"].
+
+scenario Bibob_advies_met_financieringsrisico__witwassen_ is, as stated in "sources/rr/wet_bibob.test.yaml" at case 7:
+    the advies mate van gevaar is "ernstig_gevaar".
+    the advies uitgebracht is "yes".
+    the financieringsrisico is "yes".
+    the relatie tot strafbare feiten is "no".
+    the voorschriften geadviseerd is "no".
+    q_mate_van_gevaar expects answers ["the mate van gevaar is ernstig_gevaar"].
+    q_weigering_mogelijk expects answers ["the rule weigering mogelijk holds"].
+
+scenario Bibob_advies_met_relatie_tot_strafbare_feiten is, as stated in "sources/rr/wet_bibob.test.yaml" at case 8:
+    the advies mate van gevaar is "ernstig_gevaar".
+    the advies uitgebracht is "yes".
+    the financieringsrisico is "no".
+    the relatie tot strafbare feiten is "yes".
+    the voorschriften geadviseerd is "no".
+    q_mate_van_gevaar expects answers ["the mate van gevaar is ernstig_gevaar"].
+    q_relatie_strafbare_feiten expects answers ["the rule relatie strafbare feiten holds"].
+    q_weigering_mogelijk expects answers ["the rule weigering mogelijk holds"].
+
+scenario Bibob_advies_voor_horecavergunning is, as stated in "sources/rr/wet_bibob.test.yaml" at case 9:
+    the advies mate van gevaar is "geen_gevaar".
+    the advies uitgebracht is "yes".
+    the financieringsrisico is "no".
+    the relatie tot strafbare feiten is "no".
+    the voorschriften geadviseerd is "no".
+    q_mate_van_gevaar expects answers ["the mate van gevaar is geen_gevaar"].
+    q_verlening_geadviseerd expects answers ["the rule verlening geadviseerd holds"].
+
+scenario Bibob_advies_voor_vastgoedtransactie is, as stated in "sources/rr/wet_bibob.test.yaml" at case 10:
+    the advies mate van gevaar is "mindere_mate".
+    the advies uitgebracht is "yes".
+    the financieringsrisico is "yes".
+    the relatie tot strafbare feiten is "no".
+    the voorschriften geadviseerd is "yes".
+    q_mate_van_gevaar expects answers ["the mate van gevaar is mindere_mate"].
+    q_voorschriften_mogelijk expects answers ["the rule voorschriften mogelijk holds"].
+
+query q_mate_van_gevaar is:
+    the mate van gevaar is which text.
+
+query q_relatie_strafbare_feiten is:
+    the rule relatie strafbare feiten holds.
 
 query q_verlening_geadviseerd is:
     the rule verlening geadviseerd holds.

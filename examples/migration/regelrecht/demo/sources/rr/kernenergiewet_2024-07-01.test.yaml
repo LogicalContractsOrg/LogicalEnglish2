@@ -1,5 +1,22 @@
 - input:
     rr:kernenergiewet#input.aantal_deskundigen: 2
+    rr:kernenergiewet#input.activiteit_type: transport
+    rr:kernenergiewet#input.dosis_buiten_locatie: 0.05
+    rr:kernenergiewet#input.financiele_zekerheid_bedrag: 100000000
+    rr:kernenergiewet#input.heeft_beveiligingsplan: true
+    rr:kernenergiewet#input.heeft_noodplan: true
+    rr:kernenergiewet#input.is_nieuwe_installatie: false
+    rr:kernenergiewet#input.verwachte_dosis_huid: 10
+    rr:kernenergiewet#input.verwachte_dosis_jaar: 0.5
+  name: Transport van splijtstoffen met voldoende dosis en financiële zekerheid
+  output:
+    rr:kernenergiewet#vergunning_toegestaan: true
+    rr:kernenergiewet#vergunning_vereist: true
+    rr:kernenergiewet#weigeringsgronden: '[]'
+  period:
+    start: 2024-07-01
+- input:
+    rr:kernenergiewet#input.aantal_deskundigen: 2
     rr:kernenergiewet#input.activiteit_type: bezit
     rr:kernenergiewet#input.dosis_buiten_locatie: 0.05
     rr:kernenergiewet#input.financiele_zekerheid_bedrag: 100000000
@@ -28,6 +45,40 @@
   output:
     rr:kernenergiewet#vergunning_toegestaan: false
     rr:kernenergiewet#vergunning_vereist: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:kernenergiewet#input.aantal_deskundigen: 5
+    rr:kernenergiewet#input.activiteit_type: inrichting_exploiteren
+    rr:kernenergiewet#input.dosis_buiten_locatie: 0.02
+    rr:kernenergiewet#input.financiele_zekerheid_bedrag: 200000000
+    rr:kernenergiewet#input.heeft_beveiligingsplan: true
+    rr:kernenergiewet#input.heeft_noodplan: true
+    rr:kernenergiewet#input.is_nieuwe_installatie: false
+    rr:kernenergiewet#input.verwachte_dosis_huid: 5
+    rr:kernenergiewet#input.verwachte_dosis_jaar: 0.3
+  name: Exploitatie van kerninstallatie met alle voorwaarden voldaan
+  output:
+    rr:kernenergiewet#vergunning_toegestaan: true
+    rr:kernenergiewet#vergunning_vereist: true
+    rr:kernenergiewet#weigeringsgronden: '[]'
+  period:
+    start: 2024-07-01
+- input:
+    rr:kernenergiewet#input.aantal_deskundigen: 1
+    rr:kernenergiewet#input.activiteit_type: transport
+    rr:kernenergiewet#input.dosis_buiten_locatie: 0.01
+    rr:kernenergiewet#input.financiele_zekerheid_bedrag: 100000000
+    rr:kernenergiewet#input.heeft_beveiligingsplan: true
+    rr:kernenergiewet#input.heeft_noodplan: true
+    rr:kernenergiewet#input.is_nieuwe_installatie: false
+    rr:kernenergiewet#input.verwachte_dosis_huid: 1
+    rr:kernenergiewet#input.verwachte_dosis_jaar: 0.1
+  name: Transport van ertsen met lage stralingsdosis
+  output:
+    rr:kernenergiewet#vergunning_toegestaan: true
+    rr:kernenergiewet#vergunning_vereist: true
+    rr:kernenergiewet#weigeringsgronden: '[]'
   period:
     start: 2024-07-01
 - input:

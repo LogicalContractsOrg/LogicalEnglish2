@@ -25,6 +25,15 @@
 - input:
     rr:burgerlijk_wetboek_gezag#individuals.gezag_relaties_item:
     - rr:burgerlijk_wetboek_gezag#input.is_in_gezag_relaties: true
+  name: Kind van 18 jaar of ouder wordt niet meegenomen
+  output:
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: false
+    rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_subject_ids: '[]'
+  period:
+    start: 2025-03-01
+- input:
+    rr:burgerlijk_wetboek_gezag#individuals.gezag_relaties_item:
+    - rr:burgerlijk_wetboek_gezag#input.is_in_gezag_relaties: true
   name: Voogd heeft delegatie
   output:
     rr:burgerlijk_wetboek_gezag#burgerlijk_wetboek_gezag_heeft_delegaties: true

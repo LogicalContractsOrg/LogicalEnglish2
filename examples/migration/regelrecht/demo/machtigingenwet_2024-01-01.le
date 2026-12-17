@@ -224,7 +224,15 @@ scenario Ondernemer_met_meerdere_bedrijven_heeft_meerdere_delegaties is, as stat
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Gemengde_rollen___alleen_bevoegde_functies_krijgen_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 4:
+scenario Commissaris_heeft_geen_vertegenwoordigingsbevoegdheid is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 4:
+    functionarissen_item_1 is a functionarissen_item.
+    functionarissen_item_1 is in functionarissen.
+    % pending — waits for residue r2:
+    % q_machtigingenwet_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_machtigingenwet_subject_ids expects answers ["the machtigingenwet subject ids is []"].
+
+scenario Gemengde_rollen___alleen_bevoegde_functies_krijgen_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 5:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     functionarissen_item_2 is a functionarissen_item.
@@ -234,73 +242,73 @@ scenario Gemengde_rollen___alleen_bevoegde_functies_krijgen_delegatie is, as sta
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Bestuurder_van_BV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 5:
+scenario Bestuurder_van_BV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 6:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Gemachtigde_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 6:
+scenario Gemachtigde_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 7:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Bestuurder_van_NV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 7:
+scenario Bestuurder_van_NV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 8:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Directeur_van_NV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 8:
+scenario Directeur_van_NV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 9:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Bestuurder_van_Stichting_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 9:
+scenario Bestuurder_van_Stichting_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 10:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Stichting_met_beperkte_bevoegdheid is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 10:
+scenario Stichting_met_beperkte_bevoegdheid is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 11:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Bestuurder_van_Vereniging_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 11:
+scenario Bestuurder_van_Vereniging_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 12:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Voorzitter_van_Vereniging_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 12:
+scenario Voorzitter_van_Vereniging_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 13:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Bestuurder_van_Coöperatie_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 13:
+scenario Bestuurder_van_Coöperatie_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 14:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Maat_in_Maatschap_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 14:
+scenario Maat_in_Maatschap_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 15:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Beherend_vennoot_van_CV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 15:
+scenario Beherend_vennoot_van_CV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 16:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
-scenario Commanditair_vennoot_van_CV_heeft_GEEN_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 16:
+scenario Commanditair_vennoot_van_CV_heeft_GEEN_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 17:
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
@@ -308,4 +316,7 @@ scenario Commanditair_vennoot_van_CV_heeft_GEEN_delegatie is, as stated in "sour
 
 query q_machtigingenwet_heeft_delegaties is:
     the rule machtigingenwet heeft delegaties holds.
+
+query q_machtigingenwet_subject_ids is:
+    the machtigingenwet subject ids is which number.
 

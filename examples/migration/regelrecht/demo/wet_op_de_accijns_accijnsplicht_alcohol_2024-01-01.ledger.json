@@ -309,8 +309,32 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":19,
+    "passed":31,
     "tests": [
+      {
+	"detail":"",
+	"query":"q_accijnscategorie",
+	"result":"pass",
+	"scenario":"Bier_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af"
+      },
+      {
+	"detail":"",
+	"query":"q_is_accijnsgoed",
+	"result":"pass",
+	"scenario":"Bier_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af"
+      },
+      {
+	"detail":"",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
+	"result":"pass",
+	"scenario":"Bier_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af"
+      },
+      {
+	"detail":"",
+	"query":"q_verschuldigde_accijns_in_eurocent",
+	"result":"pass",
+	"scenario":"Bier_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af"
+      },
       {
 	"detail":"",
 	"query":"q_tarief_per_hectoliter_in_eurocent",
@@ -385,6 +409,24 @@
       },
       {
 	"detail":"",
+	"query":"q_accijnscategorie",
+	"result":"pass",
+	"scenario":"Wijn_boven_8_5_vol_valt_onder_het_hoge_tarief_van_artikel_10"
+      },
+      {
+	"detail":"",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
+	"result":"pass",
+	"scenario":"Wijn_boven_8_5_vol_valt_onder_het_hoge_tarief_van_artikel_10"
+      },
+      {
+	"detail":"",
+	"query":"q_verschuldigde_accijns_in_eurocent",
+	"result":"pass",
+	"scenario":"Wijn_boven_8_5_vol_valt_onder_het_hoge_tarief_van_artikel_10"
+      },
+      {
+	"detail":"",
 	"query":"q_tarief_per_hectoliter_in_eurocent",
 	"result":"pass",
 	"scenario":"Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10"
@@ -394,6 +436,36 @@
 	"query":"q_tarief_per_hectoliter_in_eurocent",
 	"result":"pass",
 	"scenario":"Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende"
+      },
+      {
+	"detail":"",
+	"query":"q_accijnscategorie",
+	"result":"pass",
+	"scenario":"Tussenproduct_boven_15_vol_valt_onder_het_hoge_tarief_van_artikel_11d"
+      },
+      {
+	"detail":"",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
+	"result":"pass",
+	"scenario":"Tussenproduct_boven_15_vol_valt_onder_het_hoge_tarief_van_artikel_11d"
+      },
+      {
+	"detail":"",
+	"query":"q_verschuldigde_accijns_in_eurocent",
+	"result":"pass",
+	"scenario":"Tussenproduct_boven_15_vol_valt_onder_het_hoge_tarief_van_artikel_11d"
+      },
+      {
+	"detail":"",
+	"query":"q_accijnscategorie",
+	"result":"pass",
+	"scenario":"Gedistilleerd_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af"
+      },
+      {
+	"detail":"",
+	"query":"q_tarief_per_hectoliter_in_eurocent",
+	"result":"pass",
+	"scenario":"Gedistilleerd_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af"
       },
       {
 	"detail":"",
@@ -437,5 +509,5 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":10
+  "source_tests":14
 }

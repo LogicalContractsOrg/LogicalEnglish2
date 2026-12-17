@@ -14,7 +14,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 22 |
 | **total** | 64 |
 
-Fidelity: **5 of 5** source test expectation(s) reproduced (100%).
+Fidelity: **7 of 7** source test expectation(s) reproduced (100%).
+
+**5 further expectation(s) are pending** (it reads residue (laatste_dag_termijn), which the translation does not write; it reads residue (wettelijke_beslistermijn), which the translation does not write; waits for residue r2; waits for residue r3; waits for residue r4): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -118,16 +120,18 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|
 | Objection_comes_first_against_a_decision_not_taken_on_objection | q_bezwaar_gaat_voor | pass |  |
 | No_objection_against_a_decision_taken_on_objection | q_bezwaar_gaat_voor | pass |  |
+| The_announcement_states_the_statutory_basis_and_the_last_day_of_the_period | q_wettelijk_voorschrift | pass |  |
 | An_addressee_who_made_it_known_may_receive_the_message_electronically | q_elektronisch_verzenden_toegestaan | pass |  |
 | An_addressee_who_did_not_make_it_known_may_not | q_elektronisch_verzenden_toegestaan | pass |  |
 | An_addressee_of_whom_it_is_not_known_may_not | q_elektronisch_verzenden_toegestaan | pass |  |
+| Whether_the_addressee_made_it_known_is_a_fact_the_caller_supplies | q_elektronisch_verzenden_toegestaan | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 20 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 5 (5 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 29 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 7 (7 pass, 0 fail) and keeps 5 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 5 |
-| not taken: a findings step | 15 |
+| taken: checked or pending | 12 |
+| not taken: a findings step | 17 |

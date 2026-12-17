@@ -1,5 +1,20 @@
 - input:
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.activiteit: handel
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.alcoholpercentage: 5.28
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.heeft_agp_vergunning_register: false
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.hoeveelheid_hectoliter: 1
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.is_kleine_brouwerij: false
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: bier
+  name: Bier met een gebroken alcoholpercentage rondt naar beneden af
+  output:
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#accijnscategorie: bier
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#is_accijnsgoed: true
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 4222
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent: 4222
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.activiteit: handel
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.alcoholpercentage: 5
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.heeft_agp_vergunning_register: false
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.hoeveelheid_hectoliter: 10
@@ -78,6 +93,19 @@
     start: 2024-06-01
 - input:
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.activiteit: handel
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.alcoholpercentage: 12
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.heeft_agp_vergunning_register: false
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.hoeveelheid_hectoliter: 5
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: wijn_niet_mousserend
+  name: Wijn boven 8,5%vol valt onder het hoge tarief van artikel 10
+  output:
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#accijnscategorie: wijn
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 9569
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent: 47845
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.activiteit: handel
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.alcoholpercentage: 8
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.heeft_agp_vergunning_register: false
     rr:wet_op_de_accijns/accijnsplicht_alcohol#input.hoeveelheid_hectoliter: 5
@@ -96,6 +124,31 @@
   name: Mousserende wijn betaalt hetzelfde als niet-mousserende
   output:
     rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 9569
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.activiteit: handel
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.alcoholpercentage: 18
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.heeft_agp_vergunning_register: false
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.hoeveelheid_hectoliter: 2
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: tussenproduct_niet_mousserend
+  name: Tussenproduct boven 15%vol valt onder het hoge tarief van artikel 11d
+  output:
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#accijnscategorie: tussenproducten
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 16180
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#verschuldigde_accijns_in_eurocent: 32360
+  period:
+    start: 2024-06-01
+- input:
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.activiteit: handel
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.alcoholpercentage: 40.37
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.heeft_agp_vergunning_register: false
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.hoeveelheid_hectoliter: 1
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#input.type_product: overige_alcohol
+  name: Gedistilleerd met een gebroken alcoholpercentage rondt naar beneden af
+  output:
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#accijnscategorie: overige_alcoholhoudende_producten
+    rr:wet_op_de_accijns/accijnsplicht_alcohol#tarief_per_hectoliter_in_eurocent: 73628
   period:
     start: 2024-06-01
 - input:

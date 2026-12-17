@@ -226,7 +226,25 @@ scenario Curator_beheert_meerdere_failliete_boedels is, as stated in "sources/rr
     % pending — waits for residue r2:
     % q_faillissementswet_curator_voldoet_aan_voorwaarden expects answers ["the rule faillissementswet curator voldoet aan voorwaarden holds"].
 
-scenario Curator_met_mix_van_actieve_en_opgeheven_faillissementen is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 4:
+scenario Curator_met_opgeheven_faillissement_heeft_geen_actieve_delegatie is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 4:
+    faillissement_registraties_item_1 is a faillissement_registraties_item.
+    faillissement_registraties_item_1 is in faillissement registraties.
+    % pending — waits for residue r3:
+    % q_faillissementswet_curator_heeft_delegaties expects answers [].
+    % pending — waits for residue r4:
+    % q_faillissementswet_curator_subject_ids expects answers ["the faillissementswet curator subject ids is []"].
+    % pending — waits for residue r2:
+    % q_faillissementswet_curator_voldoet_aan_voorwaarden expects answers [].
+
+scenario Persoon_zonder_curator_registraties_heeft_geen_delegaties is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 5:
+    % pending — waits for residue r3:
+    % q_faillissementswet_curator_heeft_delegaties expects answers [].
+    % pending — waits for residue r4:
+    % q_faillissementswet_curator_subject_ids expects answers ["the faillissementswet curator subject ids is []"].
+    % pending — waits for residue r2:
+    % q_faillissementswet_curator_voldoet_aan_voorwaarden expects answers [].
+
+scenario Curator_met_mix_van_actieve_en_opgeheven_faillissementen is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 6:
     faillissement_registraties_item_1 is a faillissement_registraties_item.
     faillissement_registraties_item_1 is in faillissement registraties.
     faillissement_registraties_item_2 is a faillissement_registraties_item.
@@ -236,7 +254,7 @@ scenario Curator_met_mix_van_actieve_en_opgeheven_faillissementen is, as stated 
     % pending — waits for residue r2:
     % q_faillissementswet_curator_voldoet_aan_voorwaarden expects answers ["the rule faillissementswet curator voldoet aan voorwaarden holds"].
 
-scenario Curator_krijgt_juiste_rechten_voor_boedelbeheer is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 5:
+scenario Curator_krijgt_juiste_rechten_voor_boedelbeheer is, as stated in "sources/rr/faillissementswet_curator.test.yaml" at case 7:
     faillissement_registraties_item_1 is a faillissement_registraties_item.
     faillissement_registraties_item_1 is in faillissement registraties.
     % pending — waits for residue r2:
@@ -244,6 +262,9 @@ scenario Curator_krijgt_juiste_rechten_voor_boedelbeheer is, as stated in "sourc
 
 query q_faillissementswet_curator_heeft_delegaties is:
     the rule faillissementswet curator heeft delegaties holds.
+
+query q_faillissementswet_curator_subject_ids is:
+    the faillissementswet curator subject ids is which number.
 
 query q_faillissementswet_curator_voldoet_aan_voorwaarden is:
     the rule faillissementswet curator voldoet aan voorwaarden holds.

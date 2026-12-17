@@ -92,7 +92,23 @@ the rule verouderde technologie te beoordelen holds if
     and the case is nieuwe installatie
     and the technologie beschrijving is a second text.
 
-scenario Bezit_van_splijtstoffen_met_te_hoge_stralingsdosis is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 1:
+scenario Transport_van_splijtstoffen_met_voldoende_dosis_en_financiële_zekerheid is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 1:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 2.
+    the activiteit type is "transport".
+    the dosis buiten locatie is 0.05.
+    the financiele zekerheid bedrag is 100000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    the verwachte dosis huid is 10.
+    the verwachte dosis jaar is 0.5.
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan expects answers ["the rule vergunning toegestaan holds"].
+    q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
+    % pending — waits for residue r1:
+    % q_weigeringsgronden expects answers ["the weigeringsgronden is []"].
+
+scenario Bezit_van_splijtstoffen_met_te_hoge_stralingsdosis is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 2:
     the calculation date is 2024-07-01.
     the aantal deskundigen is 2.
     the activiteit type is "bezit".
@@ -106,7 +122,7 @@ scenario Bezit_van_splijtstoffen_met_te_hoge_stralingsdosis is, as stated in "so
     % q_vergunning_toegestaan expects answers [].
     q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
 
-scenario Nieuwe_kerninstallatie_zonder_financiële_zekerheid is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 2:
+scenario Nieuwe_kerninstallatie_zonder_financiële_zekerheid is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 3:
     the calculation date is 2024-07-01.
     the aantal deskundigen is 2.
     the activiteit type is "inrichting_oprichten".
@@ -121,7 +137,39 @@ scenario Nieuwe_kerninstallatie_zonder_financiële_zekerheid is, as stated in "s
     % q_vergunning_toegestaan expects answers [].
     q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
 
-scenario Weigering_wegens_onvoldoende_beveiliging__art__15b_lid_1_onder_c_ is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 3:
+scenario Exploitatie_van_kerninstallatie_met_alle_voorwaarden_voldaan is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 4:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 5.
+    the activiteit type is "inrichting_exploiteren".
+    the dosis buiten locatie is 0.02.
+    the financiele zekerheid bedrag is 200000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    the verwachte dosis huid is 5.
+    the verwachte dosis jaar is 0.3.
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan expects answers ["the rule vergunning toegestaan holds"].
+    q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
+    % pending — waits for residue r1:
+    % q_weigeringsgronden expects answers ["the weigeringsgronden is []"].
+
+scenario Transport_van_ertsen_met_lage_stralingsdosis is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 5:
+    the calculation date is 2024-07-01.
+    the aantal deskundigen is 1.
+    the activiteit type is "transport".
+    the dosis buiten locatie is 0.01.
+    the financiele zekerheid bedrag is 100000000.
+    the rule heeft beveiligingsplan holds.
+    the rule heeft noodplan holds.
+    the verwachte dosis huid is 1.
+    the verwachte dosis jaar is 0.1.
+    % pending — waits for residue r2:
+    % q_vergunning_toegestaan expects answers ["the rule vergunning toegestaan holds"].
+    q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
+    % pending — waits for residue r1:
+    % q_weigeringsgronden expects answers ["the weigeringsgronden is []"].
+
+scenario Weigering_wegens_onvoldoende_beveiliging__art__15b_lid_1_onder_c_ is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 6:
     the calculation date is 2024-07-01.
     the aantal deskundigen is 5.
     the activiteit type is "inrichting_exploiteren".
@@ -134,7 +182,7 @@ scenario Weigering_wegens_onvoldoende_beveiliging__art__15b_lid_1_onder_c_ is, a
     % q_vergunning_toegestaan expects answers [].
     q_vergunning_vereist expects answers ["the rule vergunning vereist holds"].
 
-scenario Verouderde_technologie_te_beoordelen_bij_oprichting_nieuwe_installatie__art__15b_lid_2_ is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 4:
+scenario Verouderde_technologie_te_beoordelen_bij_oprichting_nieuwe_installatie__art__15b_lid_2_ is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 7:
     the calculation date is 2024-07-01.
     the aantal deskundigen is 5.
     the activiteit type is "inrichting_oprichten".
@@ -148,7 +196,7 @@ scenario Verouderde_technologie_te_beoordelen_bij_oprichting_nieuwe_installatie_
     the verwachte dosis jaar is 0.3.
     q_verouderde_technologie_te_beoordelen expects answers ["the rule verouderde technologie te beoordelen holds"].
 
-scenario Geen_beoordeling_verouderde_technologie_zonder_technologiebeschrijving is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 5:
+scenario Geen_beoordeling_verouderde_technologie_zonder_technologiebeschrijving is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 8:
     the calculation date is 2024-07-01.
     the aantal deskundigen is 5.
     the activiteit type is "inrichting_oprichten".
@@ -161,7 +209,7 @@ scenario Geen_beoordeling_verouderde_technologie_zonder_technologiebeschrijving 
     the verwachte dosis jaar is 0.3.
     q_verouderde_technologie_te_beoordelen expects answers [].
 
-scenario Meerdere_weigeringsgronden_tegelijk__hoge_dosis_en_geen_financiële_zekerheid_ is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 6:
+scenario Meerdere_weigeringsgronden_tegelijk__hoge_dosis_en_geen_financiële_zekerheid_ is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 9:
     the calculation date is 2024-07-01.
     the aantal deskundigen is 1.
     the activiteit type is "invoer".
@@ -183,4 +231,7 @@ query q_vergunning_vereist is:
 
 query q_verouderde_technologie_te_beoordelen is:
     the rule verouderde technologie te beoordelen holds.
+
+query q_weigeringsgronden is:
+    the weigeringsgronden is which number.
 

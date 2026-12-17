@@ -1,1 +1,51 @@
-[]
+- input:
+    rr:wet_brp#input.adres: present
+    rr:wet_brp#input.adres_huisnummer: !!str 1
+    rr:wet_brp#input.adres_postcode: 1012NX
+    rr:wet_brp#input.adres_straat: Kalverstraat
+    rr:wet_brp#input.adres_type: WOONADRES
+    rr:wet_brp#input.adres_woonplaats: Amsterdam
+    rr:wet_brp#input.bsn: 999993653
+    rr:wet_brp#input.referentiedatum: 2025-03-01
+  name: Wie op het adres van een ouder woont, is thuiswonend
+  output:
+    rr:wet_brp#woonsituatie: THUIS
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_brp#input.adres: present
+    rr:wet_brp#input.adres_huisnummer: !!str 1
+    rr:wet_brp#input.adres_postcode: 1012NX
+    rr:wet_brp#input.adres_straat: Kalverstraat
+    rr:wet_brp#input.adres_type: WOONADRES
+    rr:wet_brp#input.adres_woonplaats: Amsterdam
+    rr:wet_brp#input.bsn: 999993653
+    rr:wet_brp#input.referentiedatum: 2025-03-01
+  name: Wie in dezelfde plaats als een ouder woont maar op een ander adres, woont
+    uit
+  output:
+    rr:wet_brp#woonsituatie: UIT
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_brp#input.bsn: 999993653
+    rr:wet_brp#input.referentiedatum: 2025-03-01
+  name: Wie geen adres heeft, woont niet bij een ouder
+  output:
+    rr:wet_brp#woonsituatie: UIT
+  period:
+    start: 2025-03-01
+- input:
+    rr:wet_brp#input.adres: present
+    rr:wet_brp#input.adres_huisnummer: !!str 1
+    rr:wet_brp#input.adres_postcode: 1012NX
+    rr:wet_brp#input.adres_straat: Kalverstraat
+    rr:wet_brp#input.adres_type: WOONADRES
+    rr:wet_brp#input.adres_woonplaats: Amsterdam
+    rr:wet_brp#input.bsn: 999993653
+    rr:wet_brp#input.referentiedatum: 2025-03-01
+  name: Wie geen ouders met een adres in de BRP heeft, woont uit
+  output:
+    rr:wet_brp#woonsituatie: UIT
+  period:
+    start: 2025-03-01

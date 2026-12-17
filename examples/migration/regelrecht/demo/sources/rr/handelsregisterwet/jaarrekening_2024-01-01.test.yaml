@@ -1,10 +1,41 @@
 - input:
     rr:handelsregisterwet/jaarrekening#input.laatste_boekjaar_einde: 2023-12-31
+    rr:handelsregisterwet/jaarrekening#input.rechtsvorm: BV
+  name: BV met deponeringsplicht - deadline is twaalf maanden na boekjaareinde
+  output:
+    rr:handelsregisterwet/jaarrekening#handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden: true
+    rr:handelsregisterwet/jaarrekening#handelsregisterwet_jaarrekening_volgende_deadline: 2024-12-31
+    rr:handelsregisterwet/jaarrekening#heeft_deponeringsplicht: true
+  period:
+    start: 2024-06-01
+- input:
+    rr:handelsregisterwet/jaarrekening#input.laatste_boekjaar_einde: 2023-12-31
     rr:handelsregisterwet/jaarrekening#input.rechtsvorm: Eenmanszaak
   name: Eenmanszaak heeft geen deponeringsplicht
   output:
     rr:handelsregisterwet/jaarrekening#handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden: false
     rr:handelsregisterwet/jaarrekening#heeft_deponeringsplicht: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:handelsregisterwet/jaarrekening#input.laatste_boekjaar_einde: 2023-12-31
+    rr:handelsregisterwet/jaarrekening#input.ontheffing_verleend: true
+    rr:handelsregisterwet/jaarrekening#input.rechtsvorm: NV
+  name: Ministeriële ontheffing verleend - vrijstelling lid 5
+  output:
+    rr:handelsregisterwet/jaarrekening#reden_vrijstelling: 'Lid 5: ministeriële ontheffing
+      verleend (art. 58/101/210 BW2)'
+  period:
+    start: 2024-06-01
+- input:
+    rr:handelsregisterwet/jaarrekening#input.afm_toezending_gedaan: true
+    rr:handelsregisterwet/jaarrekening#input.laatste_boekjaar_einde: 2023-12-31
+    rr:handelsregisterwet/jaarrekening#input.ontheffing_verleend: false
+    rr:handelsregisterwet/jaarrekening#input.rechtsvorm: NV
+  name: Toezending aan AFM - vrijstelling lid 8
+  output:
+    rr:handelsregisterwet/jaarrekening#reden_vrijstelling: 'Lid 8: toezending aan
+      AFM op grond van art. 5:25o Wft'
   period:
     start: 2024-06-01
 - input:

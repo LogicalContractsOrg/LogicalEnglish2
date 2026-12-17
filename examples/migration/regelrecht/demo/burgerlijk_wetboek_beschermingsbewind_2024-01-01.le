@@ -214,21 +214,39 @@ scenario Bewindvoerder_met_meerdere_rechthebbenden is, as stated in "sources/rr/
 scenario Persoon_is_geen_bewindvoerder___geen_registraties is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 3:
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers [].
 
-scenario Bewind_met_toekomstige_einddatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 4:
+scenario Bewind_is_beeindigd_door_datum_einde_in_het_verleden is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 4:
+    bewind_registraties_item_1 is a bewind_registraties_item.
+    bewind_registraties_item_1 is in bewind registraties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_beschermingsbewind_subject_ids expects answers ["the burgerlijk wetboek beschermingsbewind subject ids is []"].
+    q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
+
+scenario Bewind_is_beeindigd_door_status_BEEINDIGD is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 5:
+    bewind_registraties_item_1 is a bewind_registraties_item.
+    bewind_registraties_item_1 is in bewind registraties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_beschermingsbewind_subject_ids expects answers ["the burgerlijk wetboek beschermingsbewind subject ids is []"].
+    q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
+
+scenario Bewind_met_toekomstige_einddatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 6:
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties expects answers ["the rule burgerlijk wetboek beschermingsbewind heeft delegaties holds"].
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
-scenario Gedeeltelijk_bewind___beperkt_tot_specifieke_goederen is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 5:
+scenario Gedeeltelijk_bewind___beperkt_tot_specifieke_goederen is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 7:
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties expects answers ["the rule burgerlijk wetboek beschermingsbewind heeft delegaties holds"].
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
-scenario Combinatie_van_actief_en_beeindigd_bewind is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 6:
+scenario Combinatie_van_actief_en_beeindigd_bewind is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 8:
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     bewind_registraties_item_2 is a bewind_registraties_item.
@@ -237,21 +255,21 @@ scenario Combinatie_van_actief_en_beeindigd_bewind is, as stated in "sources/rr/
     % q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties expects answers ["the rule burgerlijk wetboek beschermingsbewind heeft delegaties holds"].
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
-scenario Bewindvoerder_krijgt_volledige_rechten_voor_financiele_zaken__Art__1_441_BW_ is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 7:
+scenario Bewindvoerder_krijgt_volledige_rechten_voor_financiele_zaken__Art__1_441_BW_ is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 9:
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties expects answers ["the rule burgerlijk wetboek beschermingsbewind heeft delegaties holds"].
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
-scenario Bewind_ingegaan_voor_peildatum_is_actief is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 8:
+scenario Bewind_ingegaan_voor_peildatum_is_actief is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 10:
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties expects answers ["the rule burgerlijk wetboek beschermingsbewind heeft delegaties holds"].
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
-scenario Bewind_met_einddatum_na_peildatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 9:
+scenario Bewind_met_einddatum_na_peildatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 11:
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
@@ -260,6 +278,9 @@ scenario Bewind_met_einddatum_na_peildatum_is_nog_actief is, as stated in "sourc
 
 query q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties is:
     the rule burgerlijk wetboek beschermingsbewind heeft delegaties holds.
+
+query q_burgerlijk_wetboek_beschermingsbewind_subject_ids is:
+    the burgerlijk wetboek beschermingsbewind subject ids is which number.
 
 query q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden is:
     the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds.

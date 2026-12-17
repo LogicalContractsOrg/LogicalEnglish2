@@ -8,6 +8,26 @@
   period:
     start: 2025-03-01
 - input:
+    rr:burgerlijk_wetboek_mentorschap#individuals.mentorschap_registraties_item: []
+  name: Persoon is geen mentor
+  output:
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_heeft_delegaties: false
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_subject_ids: '[]'
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_subject_names: '[]'
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden: false
+  period:
+    start: 2025-03-01
+- input:
+    rr:burgerlijk_wetboek_mentorschap#individuals.mentorschap_registraties_item:
+    - rr:burgerlijk_wetboek_mentorschap#input.is_in_mentorschap_registraties: true
+  name: Beeindigd mentorschap geeft geen actieve delegaties
+  output:
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_heeft_delegaties: false
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_subject_ids: '[]'
+    rr:burgerlijk_wetboek_mentorschap#burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input:
     rr:burgerlijk_wetboek_mentorschap#individuals.mentorschap_registraties_item:
     - rr:burgerlijk_wetboek_mentorschap#input.is_in_mentorschap_registraties: true
     - rr:burgerlijk_wetboek_mentorschap#input.is_in_mentorschap_registraties: true

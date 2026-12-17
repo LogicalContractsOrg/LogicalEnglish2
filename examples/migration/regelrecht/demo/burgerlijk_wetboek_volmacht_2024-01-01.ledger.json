@@ -109,7 +109,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":10,
+    "passed":12,
     "tests": [
       {
 	"detail":"",
@@ -134,6 +134,18 @@
 	"query":"q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden",
 	"result":"pass",
 	"scenario":"Bijzondere_volmacht_geeft_beperkte_rechten__alleen_LEZEN_"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Persoon_zonder_volmacht_registratie_is_geen_gevolmachtigde"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Herroepen_volmacht_geeft_geen_bevoegdheid"
       },
       {
 	"detail":"",
@@ -200,6 +212,26 @@
     {
       "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
       "reason":"waits for residue r2",
+      "scenario":"Persoon_zonder_volmacht_registratie_is_geen_gevolmachtigde"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Persoon_zonder_volmacht_registratie_is_geen_gevolmachtigde"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Herroepen_volmacht_geeft_geen_bevoegdheid"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Herroepen_volmacht_geeft_geen_bevoegdheid"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_volmacht_heeft_delegaties",
+      "reason":"waits for residue r2",
       "scenario":"Inactieve_volmacht_geeft_geen_bevoegdheid"
     },
     {
@@ -223,6 +255,6 @@
       "scenario":"Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht"
     }
   ],
-  "pending_expectations":8,
-  "source_tests":10
+  "pending_expectations":12,
+  "source_tests":12
 }

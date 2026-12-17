@@ -16,7 +16,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
-**9 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**11 further expectation(s) are pending** (waits for residue r2; waits for residue r3): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -59,9 +59,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 10 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 9 as pending comments.
+The law's feature files state 11 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 11 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 9 |
-| not taken: a step the reader does not take | 1 |
+| taken: checked or pending | 11 |

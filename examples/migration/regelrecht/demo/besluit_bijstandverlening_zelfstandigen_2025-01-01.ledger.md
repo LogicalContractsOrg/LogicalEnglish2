@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 178 |
 
-Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
+Fidelity: **33 of 33** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -205,19 +205,45 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Gevestigde_zelfstandige_met_levensvatbaar_bedrijf_krijgt_bijstand | q_bedrijfskapitaal_max_in_eurocent | pass |  |
+| Gevestigde_zelfstandige_met_levensvatbaar_bedrijf_krijgt_bijstand | q_bedrijfskapitaal_type | pass |  |
+| Gevestigde_zelfstandige_met_levensvatbaar_bedrijf_krijgt_bijstand | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Gevestigde_zelfstandige_met_levensvatbaar_bedrijf_krijgt_bijstand | q_categorie_zelfstandige | pass |  |
+| Gevestigde_zelfstandige_met_levensvatbaar_bedrijf_krijgt_bijstand | q_max_duur_maanden | pass |  |
 | Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
 | Gevestigde_zelfstandige_met_niet_levensvatbaar_bedrijf_krijgt_geen_bijstand | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Beginnende_zelfstandige_na_WW_uitkering_krijgt_36_maanden_bijstand | q_bedrijfskapitaal_max_in_eurocent | pass |  |
+| Beginnende_zelfstandige_na_WW_uitkering_krijgt_36_maanden_bijstand | q_bedrijfskapitaal_type | pass |  |
+| Beginnende_zelfstandige_na_WW_uitkering_krijgt_36_maanden_bijstand | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Beginnende_zelfstandige_na_WW_uitkering_krijgt_36_maanden_bijstand | q_categorie_zelfstandige | pass |  |
+| Beginnende_zelfstandige_na_WW_uitkering_krijgt_36_maanden_bijstand | q_max_duur_maanden | pass |  |
 | Beginnende_zelfstandige_zonder_WW_uitkering_krijgt_geen_bijstand | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Oudere_zelfstandige__geboren_voor_1960__met_niet_levensvatbaar_bedrijf_krijgt_onbeperkte_bijstand | q_bedrijfskapitaal_max_in_eurocent | pass |  |
+| Oudere_zelfstandige__geboren_voor_1960__met_niet_levensvatbaar_bedrijf_krijgt_onbeperkte_bijstand | q_bedrijfskapitaal_type | pass |  |
+| Oudere_zelfstandige__geboren_voor_1960__met_niet_levensvatbaar_bedrijf_krijgt_onbeperkte_bijstand | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Oudere_zelfstandige__geboren_voor_1960__met_niet_levensvatbaar_bedrijf_krijgt_onbeperkte_bijstand | q_categorie_zelfstandige | pass |  |
+| Oudere_zelfstandige__geboren_voor_1960__met_niet_levensvatbaar_bedrijf_krijgt_onbeperkte_bijstand | q_max_duur_maanden | pass |  |
+| Oudere_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Oudere_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ | q_categorie_zelfstandige | pass |  |
 | Oudere_zelfstandige_geboren_na_1960_komt_niet_in_aanmerking_als_oudere | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
 | Oudere_zelfstandige_met_minder_dan_10_jaar_ondernemerschap_komt_niet_in_aanmerking | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Beeindigende_zelfstandige_krijgt_uitloopbijstand_zonder_bedrijfskapitaal | q_bedrijfskapitaal_max_in_eurocent | pass |  |
+| Beeindigende_zelfstandige_krijgt_uitloopbijstand_zonder_bedrijfskapitaal | q_bedrijfskapitaal_type | pass |  |
+| Beeindigende_zelfstandige_krijgt_uitloopbijstand_zonder_bedrijfskapitaal | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Beeindigende_zelfstandige_krijgt_uitloopbijstand_zonder_bedrijfskapitaal | q_categorie_zelfstandige | pass |  |
+| Beeindigende_zelfstandige_krijgt_uitloopbijstand_zonder_bedrijfskapitaal | q_max_duur_maanden | pass |  |
+| Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_aantal_gewerkte_uren | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_aantal_gewerkte_uren | q_categorie_zelfstandige | pass |  |
 | Persoon_zonder_actieve_onderneming_krijgt_geen_Bbz | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Beginnende_zelfstandige_zonder_eigen_WW_maar_met_echtgenoot_met_WW_krijgt_bijstand | q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden | pass |  |
+| Beginnende_zelfstandige_zonder_eigen_WW_maar_met_echtgenoot_met_WW_krijgt_bijstand | q_categorie_zelfstandige | pass |  |
+| Beginnende_zelfstandige_zonder_eigen_WW_maar_met_echtgenoot_met_WW_krijgt_bijstand | q_max_duur_maanden | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 22 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 33 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 33 (33 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 6 |
-| not taken: a step the reader does not take | 16 |
+| taken: checked or pending | 33 |

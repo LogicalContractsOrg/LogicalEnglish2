@@ -217,28 +217,44 @@ scenario Bijzondere_volmacht_geeft_beperkte_rechten__alleen_LEZEN_ is, as stated
     volmacht_registraties_item_1 is in volmacht registraties.
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
-scenario Inactieve_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 5:
+scenario Persoon_zonder_volmacht_registratie_is_geen_gevolmachtigde is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 5:
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_volmacht_subject_ids expects answers ["the burgerlijk wetboek volmacht subject ids is []"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers [].
+
+scenario Herroepen_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 6:
+    volmacht_registraties_item_1 is a volmacht_registraties_item.
+    volmacht_registraties_item_1 is in volmacht registraties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_volmacht_subject_ids expects answers ["the burgerlijk wetboek volmacht subject ids is []"].
+    q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
+
+scenario Inactieve_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 7:
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers [].
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
-scenario Verlopen_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 6:
+scenario Verlopen_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 8:
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers [].
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
-scenario Volmacht_met_toekomstige_einddatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 7:
+scenario Volmacht_met_toekomstige_einddatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 9:
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers ["the rule burgerlijk wetboek volmacht heeft delegaties holds"].
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
-scenario Gevolmachtigde_met_meerdere_volmachten_van_verschillende_volmachtgevers is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 8:
+scenario Gevolmachtigde_met_meerdere_volmachten_van_verschillende_volmachtgevers is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 10:
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     volmacht_registraties_item_2 is a volmacht_registraties_item.
@@ -247,7 +263,7 @@ scenario Gevolmachtigde_met_meerdere_volmachten_van_verschillende_volmachtgevers
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers ["the rule burgerlijk wetboek volmacht heeft delegaties holds"].
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
-scenario Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 9:
+scenario Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 11:
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     volmacht_registraties_item_2 is a volmacht_registraties_item.
@@ -256,13 +272,16 @@ scenario Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht is, as stated 
     % q_burgerlijk_wetboek_volmacht_heeft_delegaties expects answers ["the rule burgerlijk wetboek volmacht heeft delegaties holds"].
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
-scenario Volmacht_geldig_vanaf_ingangsdatum_wordt_correct_geregistreerd is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 10:
+scenario Volmacht_geldig_vanaf_ingangsdatum_wordt_correct_geregistreerd is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 12:
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 query q_burgerlijk_wetboek_volmacht_heeft_delegaties is:
     the rule burgerlijk wetboek volmacht heeft delegaties holds.
+
+query q_burgerlijk_wetboek_volmacht_subject_ids is:
+    the burgerlijk wetboek volmacht subject ids is which number.
 
 query q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden is:
     the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds.

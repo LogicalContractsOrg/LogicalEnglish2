@@ -216,31 +216,39 @@ scenario Ouder_met_meerdere_kinderen_heeft_meerdere_delegaties is, as stated in 
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers ["the rule burgerlijk wetboek gezag heeft delegaties holds"].
 
-scenario Voogd_heeft_delegatie is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 4:
+scenario Kind_van_18_jaar_of_ouder_wordt_niet_meegenomen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 4:
+    gezag_relaties_item_1 is a gezag_relaties_item.
+    gezag_relaties_item_1 is in gezag relaties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_gezag_subject_ids expects answers ["the burgerlijk wetboek gezag subject ids is []"].
+
+scenario Voogd_heeft_delegatie is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 5:
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers ["the rule burgerlijk wetboek gezag heeft delegaties holds"].
 
-scenario Gezamenlijk_gezag___ouder_heeft_delegatie is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 5:
+scenario Gezamenlijk_gezag___ouder_heeft_delegatie is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 6:
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers ["the rule burgerlijk wetboek gezag heeft delegaties holds"].
 
-scenario Inactief_gezag_wordt_niet_meegenomen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 6:
+scenario Inactief_gezag_wordt_niet_meegenomen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 7:
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers [].
 
-scenario Beeindigd_gezag_wordt_niet_meegenomen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 7:
+scenario Beeindigd_gezag_wordt_niet_meegenomen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 8:
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers [].
 
-scenario Mix_van_minderjarige_en_meerderjarige_kinderen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 8:
+scenario Mix_van_minderjarige_en_meerderjarige_kinderen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 9:
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     gezag_relaties_item_2 is a gezag_relaties_item.
@@ -248,7 +256,7 @@ scenario Mix_van_minderjarige_en_meerderjarige_kinderen is, as stated in "source
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers ["the rule burgerlijk wetboek gezag heeft delegaties holds"].
 
-scenario Kind_met_handlichting___ouder_heeft_beperkte_rechten is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 9:
+scenario Kind_met_handlichting___ouder_heeft_beperkte_rechten is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 10:
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
@@ -256,4 +264,7 @@ scenario Kind_met_handlichting___ouder_heeft_beperkte_rechten is, as stated in "
 
 query q_burgerlijk_wetboek_gezag_heeft_delegaties is:
     the rule burgerlijk wetboek gezag heeft delegaties holds.
+
+query q_burgerlijk_wetboek_gezag_subject_ids is:
+    the burgerlijk wetboek gezag subject ids is which number.
 

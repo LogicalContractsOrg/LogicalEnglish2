@@ -251,6 +251,45 @@ scenario Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar is, as stated in "s
     q_beroep_mogelijk expects answers ["the rule beroep mogelijk holds"].
     q_beroepstermijn expects answers ["the beroepstermijn is 6"].
 
+scenario Geen_beroep_mogelijk_zonder_afwijzende_beslissing_op_bezwaar is, as stated in "sources/rr/awb/beroep.test.yaml" at case 2:
+    gebeurtenissen_item_1 is a gebeurtenissen_item.
+    the gebeurtenissen event type of gebeurtenissen_item_1 is "Objected".
+    gebeurtenissen_item_1 is in gebeurtenissen.
+    the jurisdictie rechtbank is "RECHTBANK_DEN_HAAG".
+    the wet decision type is "TOEKENNING".
+    the wet legal character is "BESCHIKKING".
+    the wet name is "participatiewet".
+    the wet voorbereidingsprocedure is "REGULIER".
+    the zaak status is "IN_REVIEW".
+    q_awb_beroep_reden_niet_mogelijk expects answers ["the awb beroep reden niet mogelijk is er is nog geen afwijzende beslissing op bezwaar"].
+    q_beroep_mogelijk expects answers [].
+
+scenario Direct_beroep_bij_uitgebreide_voorbereidingsprocedure is, as stated in "sources/rr/awb/beroep.test.yaml" at case 3:
+    the jurisdictie rechtbank is "RECHTBANK_DEN_HAAG".
+    the wet decision type is "TOEKENNING".
+    the wet legal character is "BESCHIKKING".
+    the wet name is "participatiewet".
+    the wet voorbereidingsprocedure is "UITGEBREID".
+    the zaak status is "IN_REVIEW".
+    q_beroep_mogelijk expects answers ["the rule beroep mogelijk holds"].
+    q_direct_beroep expects answers ["the rule direct beroep holds"].
+    q_reden_direct_beroep expects answers ["the reden direct beroep is besluit is voorbereid met uitgebreide procedure"].
+
+scenario Vreemdelingenzaak_loopt_via_de_rechtbank_als_categorie__niet_als_vaste_naam is, as stated in "sources/rr/awb/beroep.test.yaml" at case 4:
+    gebeurtenissen_item_1 is a gebeurtenissen_item.
+    the gebeurtenissen event type of gebeurtenissen_item_1 is "Objected".
+    gebeurtenissen_item_1 is in gebeurtenissen.
+    the adres is "present".
+    the jurisdictie rechtbank is "RECHTBANK_MIDDEN_NEDERLAND".
+    the wet decision type is "TOEKENNING".
+    the wet legal character is "BESCHIKKING".
+    the wet name is "vreemdelingenwet".
+    the wet voorbereidingsprocedure is "REGULIER".
+    the zaak approved is 0.
+    the zaak status is "DECIDED".
+    q_bevoegde_rechtbank expects answers ["the bevoegde rechtbank is RECHTBANK_MIDDEN_NEDERLAND"].
+    q_type_rechter expects answers ["the type rechter is RECHTBANK"].
+
 query q_awb_beroep_reden_niet_mogelijk is:
     the awb beroep reden niet mogelijk is which text.
 
@@ -259,4 +298,16 @@ query q_beroep_mogelijk is:
 
 query q_beroepstermijn is:
     the beroepstermijn is which number.
+
+query q_bevoegde_rechtbank is:
+    the bevoegde rechtbank is which text.
+
+query q_direct_beroep is:
+    the rule direct beroep holds.
+
+query q_reden_direct_beroep is:
+    the reden direct beroep is which text.
+
+query q_type_rechter is:
+    the type rechter is which text.
 

@@ -200,7 +200,25 @@ scenario Mentor_heeft_actief_mentorschap is, as stated in "sources/rr/burgerlijk
     % q_burgerlijk_wetboek_mentorschap_heeft_delegaties expects answers ["the rule burgerlijk wetboek mentorschap heeft delegaties holds"].
     q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
 
-scenario Mentor_met_meerdere_betrokkenen is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 2:
+scenario Persoon_is_geen_mentor is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 2:
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_mentorschap_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_mentorschap_subject_ids expects answers ["the burgerlijk wetboek mentorschap subject ids is []"].
+    % pending — waits for residue r4:
+    % q_burgerlijk_wetboek_mentorschap_subject_names expects answers ["the burgerlijk wetboek mentorschap subject names is []"].
+    q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers [].
+
+scenario Beeindigd_mentorschap_geeft_geen_actieve_delegaties is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 3:
+    mentorschap_registraties_item_1 is a mentorschap_registraties_item.
+    mentorschap_registraties_item_1 is in mentorschap registraties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_mentorschap_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_mentorschap_subject_ids expects answers ["the burgerlijk wetboek mentorschap subject ids is []"].
+    q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
+
+scenario Mentor_met_meerdere_betrokkenen is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 4:
     mentorschap_registraties_item_1 is a mentorschap_registraties_item.
     mentorschap_registraties_item_1 is in mentorschap registraties.
     mentorschap_registraties_item_2 is a mentorschap_registraties_item.
@@ -209,7 +227,7 @@ scenario Mentor_met_meerdere_betrokkenen is, as stated in "sources/rr/burgerlijk
     % q_burgerlijk_wetboek_mentorschap_heeft_delegaties expects answers ["the rule burgerlijk wetboek mentorschap heeft delegaties holds"].
     q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
 
-scenario Mentor_met_mix_van_actief_en_beeindigd_mentorschap is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 3:
+scenario Mentor_met_mix_van_actief_en_beeindigd_mentorschap is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 5:
     mentorschap_registraties_item_1 is a mentorschap_registraties_item.
     mentorschap_registraties_item_1 is in mentorschap registraties.
     mentorschap_registraties_item_2 is a mentorschap_registraties_item.
@@ -218,7 +236,7 @@ scenario Mentor_met_mix_van_actief_en_beeindigd_mentorschap is, as stated in "so
     % q_burgerlijk_wetboek_mentorschap_heeft_delegaties expects answers ["the rule burgerlijk wetboek mentorschap heeft delegaties holds"].
     q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
 
-scenario Mentorschap_met_einddatum_in_de_toekomst_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 4:
+scenario Mentorschap_met_einddatum_in_de_toekomst_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 6:
     mentorschap_registraties_item_1 is a mentorschap_registraties_item.
     mentorschap_registraties_item_1 is in mentorschap registraties.
     % pending — waits for residue r2:
@@ -227,6 +245,12 @@ scenario Mentorschap_met_einddatum_in_de_toekomst_is_nog_actief is, as stated in
 
 query q_burgerlijk_wetboek_mentorschap_heeft_delegaties is:
     the rule burgerlijk wetboek mentorschap heeft delegaties holds.
+
+query q_burgerlijk_wetboek_mentorschap_subject_ids is:
+    the burgerlijk wetboek mentorschap subject ids is which number.
+
+query q_burgerlijk_wetboek_mentorschap_subject_names is:
+    the burgerlijk wetboek mentorschap subject names is which number.
 
 query q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden is:
     the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds.

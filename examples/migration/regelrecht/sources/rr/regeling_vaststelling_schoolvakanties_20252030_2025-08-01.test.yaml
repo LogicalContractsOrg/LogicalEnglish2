@@ -1,4 +1,140 @@
 - input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Haarlem
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Noord-Holland
+  name: Een gemeente in Noord-Holland ligt in regio Noord
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Noord
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Zeewolde
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Flevoland
+  name: Zeewolde ligt in regio Midden, de rest van Flevoland in Noord
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Midden
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Almere
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Flevoland
+  name: Almere ligt in regio Noord
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Noord
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Eemnes
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Utrecht
+  name: Eemnes ligt in regio Noord, de rest van Utrecht in Midden
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Noord
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: Abcoude
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: De Ronde Venen
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Utrecht
+  name: De voormalige gemeente Abcoude ligt in regio Noord
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Noord
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Amersfoort
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Utrecht
+  name: Amersfoort ligt in regio Midden
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Midden
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Hattem
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Gelderland
+  name: Hattem ligt als enige gemeente van Gelderland in regio Noord
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Noord
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Apeldoorn
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Gelderland
+  name: Apeldoorn ligt in regio Midden
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Midden
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Nijmegen
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Gelderland
+  name: Nijmegen ligt in regio Zuid
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Zuid
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: Didam
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Montferland
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Gelderland
+  name: De voormalige gemeente Didam in Montferland ligt in regio Zuid
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Zuid
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Montferland
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Gelderland
+  name: Montferland buiten Didam ligt in regio Midden
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Midden
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: Dussen
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Altena
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Noord-Brabant
+  name: De kern Dussen in Altena ligt in regio Zuid
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Zuid
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Altena
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Noord-Brabant
+  name: Altena buiten Aalburg, Hank en Dussen ligt in regio Midden
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Midden
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Maastricht
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Limburg
+  name: Een gemeente in Limburg ligt in regio Zuid
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Zuid
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Bonaire
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: absent
+  name: Bonaire ligt in regio Caribisch Nederland
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Caribisch Nederland
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
     rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: West Betuwe
     rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Gelderland
   name: West Betuwe noemt artikel 3 niet, dus ligt het in geen regio
@@ -14,6 +150,17 @@
     start: 2026-10-20
 - input:
     rr:regeling_vaststelling_schoolvakanties_20252030#input.eerste_jaar_schooljaar: 2026
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.regio: Zuid
+  name: De kerstvakantie van het schooljaar 2026–2027 geldt voor elke regio
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#kerstvakantie_eerste_dag: 2026-12-19
+    rr:regeling_vaststelling_schoolvakanties_20252030#kerstvakantie_laatste_dag: 2027-01-03
+    rr:regeling_vaststelling_schoolvakanties_20252030#meivakantie_eerste_dag: 2027-04-24
+    rr:regeling_vaststelling_schoolvakanties_20252030#meivakantie_laatste_dag: 2027-05-02
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.eerste_jaar_schooljaar: 2026
     rr:regeling_vaststelling_schoolvakanties_20252030#input.regio: Caribisch Nederland
   name: Caribisch Nederland heeft geen kerst- en meivakantie uit artikel 5
   output:
@@ -22,10 +169,73 @@
   period:
     start: 2026-10-20
 - input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.jaar: 2027
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.regio: Noord
+  name: De zomervakantie van 2027 verschilt per regio
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_eerste_dag: 2027-07-10
+    rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_laatste_dag: 2027-08-22
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.jaar: 2027
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.regio: Zuid
+  name: In regio Zuid loopt de zomervakantie van 2027 tot in september
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_eerste_dag: 2027-07-24
+    rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_laatste_dag: 2027-09-05
+  period:
+    start: 2026-10-20
+- input:
     rr:regeling_vaststelling_schoolvakanties_20252030#input.jaar: 2031
     rr:regeling_vaststelling_schoolvakanties_20252030#input.regio: Noord
   name: Voor een jaar buiten de regeling stelt zij geen zomervakantie vast
   output:
     rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_eerste_dag: $no_answer
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: Aalburg
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Altena
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Noord-Brabant
+  name: De voormalige gemeente Aalburg in Altena ligt in regio Zuid
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Zuid
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: Hank
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Altena
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Noord-Brabant
+  name: De kern Hank in Altena ligt in regio Zuid
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Zuid
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: absent
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Neder-Betuwe
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Gelderland
+  name: Neder-Betuwe ligt in regio Midden
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Midden
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.deel_van_gemeente: Dodewaard
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.gemeente: Neder-Betuwe
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.provincie: Gelderland
+  name: De voormalige gemeente Dodewaard in Neder-Betuwe ligt in regio Zuid
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#regio: Zuid
+  period:
+    start: 2026-10-20
+- input:
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.jaar: 2028
+    rr:regeling_vaststelling_schoolvakanties_20252030#input.regio: Caribisch Nederland
+  name: De grote vakantie van 2028 in Caribisch Nederland
+  output:
+    rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_eerste_dag: 2028-07-08
+    rr:regeling_vaststelling_schoolvakanties_20252030#zomervakantie_laatste_dag: 2028-08-20
   period:
     start: 2026-10-20

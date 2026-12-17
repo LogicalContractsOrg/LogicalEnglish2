@@ -15,6 +15,16 @@
   period:
     start: 2026-03-12
 - input:
+    rr:algemene_wet_bestuursrecht#input.bekendmaking_datum: 2026-03-12
+    rr:algemene_wet_bestuursrecht#input.besluit_basis: fictieve_vergunningswet#3
+    rr:algemene_wet_bestuursrecht#input.besluit_taken_on: fictieve_vergunningswet#3
+  name: The announcement states the statutory basis and the last day of the period
+  output:
+    rr:algemene_wet_bestuursrecht#termijn_einddatum: 2026-04-23
+    rr:algemene_wet_bestuursrecht#wettelijk_voorschrift: fictieve_vergunningswet#3
+  period:
+    start: 2026-03-12
+- input:
     rr:algemene_wet_bestuursrecht#input.elektronisch_bereikbaar_kenbaar_gemaakt: true
   name: An addressee who made it known may receive the message electronically
   output:
@@ -34,3 +44,27 @@
     rr:algemene_wet_bestuursrecht#elektronisch_verzenden_toegestaan: false
   period:
     start: 2026-03-02
+- input: {}
+  name: Whether the addressee made it known is a fact the caller supplies
+  output:
+    rr:algemene_wet_bestuursrecht#elektronisch_verzenden_toegestaan: unknown for lack
+      of "elektronisch_bereikbaar_kenbaar_gemaakt"
+  period:
+    start: 2026-03-02
+- input:
+    rr:algemene_wet_bestuursrecht#input.bekendmaking_datum: 2026-03-12
+  name: The objection term ends six weeks after the decision is made known
+  output:
+    rr:algemene_wet_bestuursrecht#laatste_dag_termijn: 2026-04-23
+    rr:algemene_wet_bestuursrecht#termijn_startdatum: 2026-03-13
+  period:
+    start: 2026-03-12
+- input:
+    rr:algemene_wet_bestuursrecht#input.datum_ontvangst: 2026-01-05
+  name: Without a term set by statutory provision the decision is due eight weeks
+    after receipt
+  output:
+    rr:algemene_wet_bestuursrecht#algemene_wet_bestuursrecht_uiterste_beslisdatum: 2026-03-02
+    rr:algemene_wet_bestuursrecht#redelijke_beslistermijn_einddatum: 2026-03-02
+  period:
+    start: 2026-03-12

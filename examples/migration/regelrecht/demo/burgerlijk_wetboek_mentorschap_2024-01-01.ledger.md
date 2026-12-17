@@ -14,9 +14,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 9 |
 | **total** | 13 |
 
-Fidelity: **4 of 4** source test expectation(s) reproduced (100%).
+Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
 
-**4 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**9 further expectation(s) are pending** (waits for residue r2; waits for residue r3; waits for residue r4): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -55,6 +55,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source test | Query | Result | Detail |
 |---|---|---|---|
 | Mentor_heeft_actief_mentorschap | q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden | pass |  |
+| Persoon_is_geen_mentor | q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden | pass |  |
+| Beeindigd_mentorschap_geeft_geen_actieve_delegaties | q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden | pass |  |
 | Mentor_met_meerdere_betrokkenen | q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden | pass |  |
 | Mentor_met_mix_van_actief_en_beeindigd_mentorschap | q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden | pass |  |
 | Mentorschap_met_einddatum_in_de_toekomst_is_nog_actief | q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden | pass |  |
@@ -62,9 +64,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 12 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 4 (4 pass, 0 fail) and keeps 4 as pending comments.
+The law's feature files state 15 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 9 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 8 |
-| not taken: a step the reader does not take | 4 |
+| taken: checked or pending | 15 |

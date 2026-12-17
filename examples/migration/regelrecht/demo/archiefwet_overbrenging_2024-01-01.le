@@ -103,9 +103,19 @@ the uiterste overbrengdatum is a date if
     the rule moet overgebracht worden holds
     and the aanmaakdatum is a second date
     and the uiterste leeftijd jaren is a number N
-    and the date is N * 12 months after the second date.
+    and a number M = N * 12
+    and the date is M months after the second date.
 
-scenario Document_van_19_jaar_oud_hoeft_nog_niet_overgebracht_te_worden is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 1:
+scenario Document_van_21_jaar_oud_moet_overgebracht_worden is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the aanmaakdatum is 2003-01-01.
+    the opschortingsmachtiging is "absent".
+    the veelvuldig gebruik is "absent".
+    the voor vernietiging is "no".
+    q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
+    q_uiterste_overbrengdatum expects answers ["the uiterste overbrengdatum is 2033-01-01"].
+
+scenario Document_van_19_jaar_oud_hoeft_nog_niet_overgebracht_te_worden is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 2:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2005-01-01.
     the opschortingsmachtiging is "absent".
@@ -113,7 +123,7 @@ scenario Document_van_19_jaar_oud_hoeft_nog_niet_overgebracht_te_worden is, as s
     the voor vernietiging is "no".
     q_moet_overgebracht_worden expects answers [].
 
-scenario Document_voor_vernietiging_wordt_niet_overgebracht is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 2:
+scenario Document_voor_vernietiging_wordt_niet_overgebracht is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 3:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
     the opschortingsmachtiging is "absent".
@@ -121,7 +131,7 @@ scenario Document_voor_vernietiging_wordt_niet_overgebracht is, as stated in "so
     the voor vernietiging is "yes".
     q_moet_overgebracht_worden expects answers [].
 
-scenario Overbrenging_kan_opgeschort_worden_bij_veelvuldig_gebruik_met_machtiging_binnen_de_termijn is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 3:
+scenario Overbrenging_kan_opgeschort_worden_bij_veelvuldig_gebruik_met_machtiging_binnen_de_termijn is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 4:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
     the machtiging datum is 2020-01-01.
@@ -130,7 +140,7 @@ scenario Overbrenging_kan_opgeschort_worden_bij_veelvuldig_gebruik_met_machtigin
     the voor vernietiging is "no".
     q_moet_overgebracht_worden expects answers [].
 
-scenario Overbrenging_kan_niet_opgeschort_worden_zonder_machtiging is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 4:
+scenario Overbrenging_kan_niet_opgeschort_worden_zonder_machtiging is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 5:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
     the opschortingsmachtiging is "no".
@@ -138,7 +148,7 @@ scenario Overbrenging_kan_niet_opgeschort_worden_zonder_machtiging is, as stated
     the voor vernietiging is "no".
     q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
 
-scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_ouder_is_dan_tien_jaar is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 5:
+scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_ouder_is_dan_tien_jaar is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 6:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
     the machtiging datum is 2013-01-01.
@@ -147,7 +157,7 @@ scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_ouder_is_dan_
     the voor vernietiging is "no".
     q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
 
-scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_geen_verleningsdatum_heeft is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 6:
+scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_geen_verleningsdatum_heeft is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 7:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
     the opschortingsmachtiging is "yes".
@@ -157,4 +167,7 @@ scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_geen_verlenin
 
 query q_moet_overgebracht_worden is:
     the rule moet overgebracht worden holds.
+
+query q_uiterste_overbrengdatum is:
+    the uiterste overbrengdatum is which date.
 

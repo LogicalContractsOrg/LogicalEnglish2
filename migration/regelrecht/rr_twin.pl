@@ -58,7 +58,7 @@
 :- use_module('../rulespec/rulespec_twin').
 
 :- dynamic lib_/2, upload_law_/3, missing_law_/1, built_with_pending_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
-:- thread_local unit_suffix_/2, out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2, inst_ctx_/3, inst_input_/1, inst_done_/1.
+:- thread_local unit_suffix_/2, out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2, inst_ctx_/3, inst_input_/1, inst_done_/1, null_tested_/1.
 
 %   The state of one lowering, over the law and the laws it cites:
 %     gname_(Law, Name, Global)  a name of Law (a parameter, a data input, a
@@ -216,7 +216,7 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     retractall(bridge_(_, _, _)), retractall(strip_(_)), retractall(include_(_)),
     retractall(dep_(_, _)), retractall(residue_out_(_)), retractall(residue_in_(_, _)),
     retractall(extra_rule_(_)), retractall(list_ent_(_, _, _)), retractall(item_field_(_, _, _, _)),
-    retractall(inst_ctx_(_, _, _)), retractall(inst_input_(_)), retractall(inst_done_(_)),
+    retractall(inst_ctx_(_, _, _)), retractall(inst_input_(_)), retractall(inst_done_(_)), retractall(null_tested_(_)),
     nb_setval(rr_item, none), nb_setval(rr_noas, false),
     findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs0),
     (   AMRs0 == [] -> throw(rr_twin_refused("no article has machine_readable")) ; true ),
@@ -786,9 +786,19 @@ inst_facts(Steps, Ps, Facts) :-
                  member(data(_, Key, Recs), Steps), atom_string(KA, Key),
                  member(Rec, Recs), member(K0-KV0, Rec), atom_string(KA, K0), param_input(KV0, KV), key_eq(KV, V),
                  member(C0-CV0, Rec), atom_string(C, C0), C \== KA,
-                 member(Old-New, InMap), gname_(_, C, Old),
-                 param_input(CV0, CV), F = New-CV ), Fs0),
+                 inst_cell(C, CV0, InMap, F) ), Fs0),
     sort(1, @<, Fs0, Facts).
+
+%   inst_cell(+Column, +Value, +InMap, -Fact): a cell of the other
+%   person's row as a fact of the instance: the input of the column's name,
+%   or a field of a record (a JSON object cell) that a rule reads.
+inst_cell(C, CV0, InMap, New-CV) :-
+    member(Old-New, InMap), gname_(_, C, Old),
+    param_input(CV0, CV), \+ json_cell(CV).
+inst_cell(C, CV0, InMap, New-FV) :-
+    json_cell(CV0), catch(atom_json_dict(CV0, JD, []), _, fail), is_dict(JD),
+    gname_(_, C, G0), field_input_(Old, G0-F, _), memberchk(Old-New, InMap),
+    get_dict(F, JD, FV), FV \== null, \+ is_dict(FV), \+ is_list(FV).
 
 other_key(Steps, Ps, V) :-
     findall(K-DV, ( member(data(_, Key, _), Steps), atom_string(K, Key), memberchk(K-DV, Ps) ), KDs),
@@ -1029,8 +1039,8 @@ f(ref(N0), T) :- !, ref_name(N0, T).
 f(if(Cases, Default), T) :- !, if_text(Cases, Default, T).
 f(cmp(Op, ref(N0), lit(null)), T) :- memberchk(Op-O, ['EQUALS'-'==', 'NOT_EQUALS'-'!=']), ref_tri(N0), !,   % (a null the case states)
     ref_name(N0, G), format(atom(T), "(~w ~w \"absent\")", [G, O]).
-f(cmp('EQUALS', ref(N), lit(null)), T) :- !, presence_name(N, TN), format(atom(T), "absent(~w)", [TN]).
-f(cmp('NOT_EQUALS', ref(N), lit(null)), T) :- !, presence_name(N, TN), format(atom(T), "(not absent(~w))", [TN]).
+f(cmp('EQUALS', ref(N), lit(null)), T) :- !, presence_name(N, TN), note_null_test(TN), format(atom(T), "absent(~w)", [TN]).
+f(cmp('NOT_EQUALS', ref(N), lit(null)), T) :- !, presence_name(N, TN), note_null_test(TN), format(atom(T), "(not absent(~w))", [TN]).
 f(cmp(Op, S, lit(null)), _) :- memberchk(Op, ['EQUALS', 'NOT_EQUALS']), !,
     format(string(M), "an absence test of ~w", [S]), throw(rr_twin_unsupported(M)).
 f(cmp(Op, ref(N0), lit(B)), T) :-                       % a yes-or-no of three values
@@ -1282,6 +1292,8 @@ ref_name(N0, T) :-
     ;   true
     ).
 
+note_null_test(G) :- ( null_tested_(G) -> true ; assertz(null_tested_(G)) ).
+
 %   A name tested for absence: a record or a list that a rule only tests
 %   for absence is a text, "present" when the case gives it.
 presence_name(N0, T) :-
@@ -1350,9 +1362,14 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
     append(All00, IFs, All),
     findall(K-V, ( member(P-V10, All),
                    ( field_input_(P, _, _) -> G = P ; inst_input_(P) -> G = P ; declared_input(P, G) ), module_name_(G),
-                   ( V10 == null -> tri_(G) ; true ),          % (a null stated: "absent", for a yes-or-no of three values)
+                   %  a null stated: "absent", for a yes-or-no of three values, and
+                   %  for a text the law only compares (null is equal to no text,
+                   %  so `NOT EQUALS "Didam"` holds, as on RegelRecht's engine)
+                   ( V10 == null -> ( tri_(G) -> true ; dtype_(G, "Text"), \+ null_tested_(G), \+ presence_(G) ) ; true ),
                    ( json_cell(V10) -> presence_(G), V1 = "present" ; V1 = V10 ),
-                   ( tri_(G) -> ( V1 == true -> V = "yes" ; V1 == false -> V = "no" ; V1 == null -> V = "absent" ; V = V1 ) ; V = V1 ),
+                   ( tri_(G) -> ( V1 == true -> V = "yes" ; V1 == false -> V = "no" ; V1 == null -> V = "absent" ; V = V1 )
+                   ; V1 == null -> V = "absent"
+                   ; V = V1 ),
                    format(atom(K), "~w#input.~w", [Id, G]) ), Ins0),
     findall(K-Items, ( member(P-V0, All), json_cell(V0), atom_string(PA, P),
                        declared_list(PA, G, Ent, Member),

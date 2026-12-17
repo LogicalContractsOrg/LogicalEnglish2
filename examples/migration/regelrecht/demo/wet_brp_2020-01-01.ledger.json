@@ -330,7 +330,7 @@
       "verdict":"encoded"
     }
   ],
-  "fidelity":null,
+  "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
   "meta": {
     "artifacts": ["sources/rr/wet_brp.yaml" ],
     "date":"2026-12-17",
@@ -339,7 +339,28 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending": [],
-  "pending_expectations":0,
-  "source_tests":0
+  "pending": [
+    {
+      "query":"q_woonsituatie",
+      "reason":"waits for residue r2",
+      "scenario":"Wie_op_het_adres_van_een_ouder_woont__is_thuiswonend"
+    },
+    {
+      "query":"q_woonsituatie",
+      "reason":"waits for residue r2",
+      "scenario":"Wie_in_dezelfde_plaats_als_een_ouder_woont_maar_op_een_ander_adres__woont_uit"
+    },
+    {
+      "query":"q_woonsituatie",
+      "reason":"waits for residue r2",
+      "scenario":"Wie_geen_adres_heeft__woont_niet_bij_een_ouder"
+    },
+    {
+      "query":"q_woonsituatie",
+      "reason":"waits for residue r2",
+      "scenario":"Wie_geen_ouders_met_een_adres_in_de_BRP_heeft__woont_uit"
+    }
+  ],
+  "pending_expectations":4,
+  "source_tests":4
 }

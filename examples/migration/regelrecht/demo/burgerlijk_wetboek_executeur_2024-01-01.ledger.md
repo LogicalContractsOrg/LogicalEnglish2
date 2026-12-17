@@ -14,9 +14,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 9 |
 | **total** | 13 |
 
-Fidelity: **5 of 5** source test expectation(s) reproduced (100%).
+Fidelity: **9 of 9** source test expectation(s) reproduced (100%).
 
-**4 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**12 further expectation(s) are pending** (waits for residue r2; waits for residue r3): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -55,17 +55,20 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source test | Query | Result | Detail |
 |---|---|---|---|
 | Executeur_heeft_actieve_nalatenschap | q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden | pass |  |
+| Persoon_is_geen_executeur | q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden | pass |  |
+| Nalatenschap_is_afgewikkeld__status_AFGEWIKKELD_ | q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden | pass |  |
+| Executeur_heeft_benoeming_afgewezen | q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden | pass |  |
 | Executeur_met_meerdere_actieve_nalatenschappen | q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden | pass |  |
 | Executeur_met_mix_van_actieve_en_afgewikkelde_nalatenschappen | q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden | pass |  |
 | Executeurschap_met_einddatum_in_de_toekomst_blijft_actief | q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden | pass |  |
+| Executeurschap_met_einddatum_in_het_verleden_is_niet_meer_actief | q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden | pass |  |
 | Executeur_heeft_correct_rechten_voor_nalatenschap_beheer | q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 17 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 5 (5 pass, 0 fail) and keeps 4 as pending comments.
+The law's feature files state 21 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 9 (9 pass, 0 fail) and keeps 12 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 9 |
-| not taken: a step the reader does not take | 8 |
+| taken: checked or pending | 21 |

@@ -105,7 +105,69 @@ rule onderzoekstermijn_maanden with provenance "Besluit basisregistratie persone
 the onderzoekstermijn maanden is a number if
     the onderzoekstermijn maanden is the number.
 
-scenario Normaal_adres_zonder_meldingen_of_profielen___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 1:
+scenario Belastingdienst_meldt_twijfel_over_adres___genereert_signaal_type_MELDING is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    the aantal bewoners is 0.
+    the aantal onbestelbaar is 0.
+    the adres huisnummer is "10".
+    the adres postcode is "1234AB".
+    the belasting adres is "present".
+    the belasting adres huisnummer is "1".
+    the belasting adres postcode is "9999ZZ".
+    the langdurig afwezig is "absent".
+    the onbestelbaar retour is "absent".
+    the toeslag adres is "present".
+    the toeslag adres huisnummer is "10".
+    the toeslag adres postcode is "1234AB".
+    q_genereer_signaal expects answers ["the rule genereer signaal holds"].
+    q_signaal_type expects answers ["the signaal type is MELDING"].
+
+scenario Toeslagen_meldt_twijfel_over_adres___genereert_signaal_type_MELDING is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+    the aantal bewoners is 0.
+    the aantal onbestelbaar is 0.
+    the adres huisnummer is "25".
+    the adres postcode is "5678CD".
+    the langdurig afwezig is "absent".
+    the onbestelbaar retour is "absent".
+    q_genereer_signaal expects answers ["the rule genereer signaal holds"].
+    q_signaal_type expects answers ["the signaal type is MELDING"].
+
+scenario CJIB_meldt_twijfel_over_adres___genereert_signaal_type_MELDING is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+    the aantal bewoners is 0.
+    the aantal onbestelbaar is 1.
+    the adres huisnummer is "42".
+    the adres postcode is "9012EF".
+    the langdurig afwezig is "absent".
+    the onbestelbaar retour is "yes".
+    the toeslag adres is "present".
+    the toeslag adres huisnummer is "42".
+    the toeslag adres postcode is "9012EF".
+    q_genereer_signaal expects answers ["the rule genereer signaal holds"].
+    q_signaal_type expects answers ["the signaal type is MELDING"].
+
+scenario Profiel__Overbewoning____hoog_aantal_bewoners_op_adres_zonder_woonfunctie is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+    the aantal bewoners is 8.
+    the aantal onbestelbaar is 0.
+    the adres huisnummer is "100".
+    the adres postcode is "3456GH".
+    the belasting adres is "present".
+    the belasting adres huisnummer is "100".
+    the belasting adres postcode is "3456GH".
+    the langdurig afwezig is "absent".
+    the onbestelbaar retour is "absent".
+    the toeslag adres is "present".
+    the toeslag adres huisnummer is "100".
+    the toeslag adres postcode is "3456GH".
+    the verblijfsobject gebruiksdoel is "kantoorfunctie".
+    the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
+    q_genereer_signaal expects answers ["the rule genereer signaal holds"].
+    q_signaal_type expects answers ["the signaal type is PROFIEL"].
+
+scenario Normaal_adres_zonder_meldingen_of_profielen___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 5:
     the calculation date is 2025-03-01.
     the aantal bewoners is 3.
     the aantal onbestelbaar is 0.
@@ -121,7 +183,7 @@ scenario Normaal_adres_zonder_meldingen_of_profielen___geen_signaal is, as state
     the toeslag adres postcode is "7890IJ".
     q_genereer_signaal expects answers [].
 
-scenario Hoog_aantal_bewoners_maar_met_woonfunctie___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 2:
+scenario Hoog_aantal_bewoners_maar_met_woonfunctie___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 6:
     the calculation date is 2025-03-01.
     the aantal bewoners is 8.
     the aantal onbestelbaar is 0.
@@ -137,9 +199,10 @@ scenario Hoog_aantal_bewoners_maar_met_woonfunctie___geen_signaal is, as stated 
     the toeslag adres postcode is "2345KL".
     the verblijfsobject gebruiksdoel is "woonfunctie".
     the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
     q_genereer_signaal expects answers [].
 
-scenario Adres_zonder_woonfunctie_maar_met_laag_aantal_bewoners___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 3:
+scenario Adres_zonder_woonfunctie_maar_met_laag_aantal_bewoners___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 7:
     the calculation date is 2025-03-01.
     the aantal bewoners is 2.
     the aantal onbestelbaar is 0.
@@ -155,6 +218,20 @@ scenario Adres_zonder_woonfunctie_maar_met_laag_aantal_bewoners___geen_signaal i
     the toeslag adres postcode is "6789MN".
     q_genereer_signaal expects answers [].
 
+scenario Combinatie_van_melding_en_profiel___signaal_type_blijft_MELDING is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 8:
+    the calculation date is 2025-03-01.
+    the aantal bewoners is 10.
+    the aantal onbestelbaar is 0.
+    the adres huisnummer is "75".
+    the adres postcode is "4567OP".
+    the langdurig afwezig is "absent".
+    the onbestelbaar retour is "absent".
+    q_genereer_signaal expects answers ["the rule genereer signaal holds"].
+    q_signaal_type expects answers ["the signaal type is MELDING"].
+
 query q_genereer_signaal is:
     the rule genereer signaal holds.
+
+query q_signaal_type is:
+    the signaal type is which text.
 

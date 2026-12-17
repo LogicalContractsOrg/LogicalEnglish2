@@ -14,7 +14,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 13 |
 
-Fidelity: **4 of 4** source test expectation(s) reproduced (100%).
+Fidelity: **10 of 10** source test expectation(s) reproduced (100%).
+
+**1 further expectation(s) are pending** (RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -41,17 +43,23 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source test | Query | Result | Detail |
 |---|---|---|---|
 | Overgebracht_document_zonder_beperking_is_openbaar | q_is_openbaar | pass |  |
+| Document_met_privacybeperking_is_niet_openbaar_binnen_de_termijn | q_beperking_reden | pass |  |
+| Document_met_privacybeperking_is_niet_openbaar_binnen_de_termijn | q_is_openbaar | pass |  |
+| Document_met_privacybeperking_is_niet_openbaar_binnen_de_termijn | q_openbaar_vanaf_datum | pass |  |
 | Document_met_privacybeperking_wordt_openbaar_na_75_jaar | q_is_openbaar | pass |  |
+| Document_met_staatsbelang_beperking_en_ministerraadsbesluit_blijft_beperkt_na_75_jaar | q_beperking_reden | pass |  |
+| Document_met_staatsbelang_beperking_en_ministerraadsbesluit_blijft_beperkt_na_75_jaar | q_is_openbaar | pass |  |
 | Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_openbaar_na_75_jaar | q_is_openbaar | pass |  |
+| Document_met_privacybeperking_blijft_beperkt_na_75_jaar_bij_ministerbesluit | q_is_openbaar | pass |  |
 | Document_met_korte_beperking_wordt_openbaar_na_termijn | q_is_openbaar | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 24 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 4 (4 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 35 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 10 (10 pass, 0 fail) and keeps 1 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 4 |
-| not taken: a When on another law | 9 |
-| not taken: a step the reader does not take | 11 |
+| taken: checked or pending | 10 |
+| not taken: a When on another law | 24 |
+| taken: is absent or is unknown (an expectation of no answer, when the twin computes the output) | 1 |

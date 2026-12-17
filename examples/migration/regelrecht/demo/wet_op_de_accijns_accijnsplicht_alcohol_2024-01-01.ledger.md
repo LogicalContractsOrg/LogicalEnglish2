@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 38 |
 
-Fidelity: **19 of 19** source test expectation(s) reproduced (100%).
+Fidelity: **31 of 31** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -65,6 +65,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Bier_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af | q_accijnscategorie | pass |  |
+| Bier_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af | q_is_accijnsgoed | pass |  |
+| Bier_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Bier_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af | q_verschuldigde_accijns_in_eurocent | pass |  |
 | Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 | q_tarief_per_hectoliter_in_eurocent | pass |  |
 | Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 | q_verschuldigde_accijns_in_eurocent | pass |  |
 | Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 | q_tarief_per_hectoliter_in_eurocent | pass |  |
@@ -77,8 +81,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Alcoholvrij_bier_is_geen_accijnsgoed | q_is_accijnsgoed | pass |  |
 | Alcoholvrij_bier_is_geen_accijnsgoed | q_verschuldigde_accijns_in_eurocent | pass |  |
 | Alcoholvrij_bier_is_geen_accijnsgoed | q_wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden | pass |  |
+| Wijn_boven_8_5_vol_valt_onder_het_hoge_tarief_van_artikel_10 | q_accijnscategorie | pass |  |
+| Wijn_boven_8_5_vol_valt_onder_het_hoge_tarief_van_artikel_10 | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Wijn_boven_8_5_vol_valt_onder_het_hoge_tarief_van_artikel_10 | q_verschuldigde_accijns_in_eurocent | pass |  |
 | Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 | q_tarief_per_hectoliter_in_eurocent | pass |  |
 | Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Tussenproduct_boven_15_vol_valt_onder_het_hoge_tarief_van_artikel_11d | q_accijnscategorie | pass |  |
+| Tussenproduct_boven_15_vol_valt_onder_het_hoge_tarief_van_artikel_11d | q_tarief_per_hectoliter_in_eurocent | pass |  |
+| Tussenproduct_boven_15_vol_valt_onder_het_hoge_tarief_van_artikel_11d | q_verschuldigde_accijns_in_eurocent | pass |  |
+| Gedistilleerd_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af | q_accijnscategorie | pass |  |
+| Gedistilleerd_met_een_gebroken_alcoholpercentage_rondt_naar_beneden_af | q_tarief_per_hectoliter_in_eurocent | pass |  |
 | Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht | q_agp_vergunning_vereist | pass |  |
 | Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht | q_heeft_agp_vergunning | pass |  |
 | Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht | q_voldoet_aan_vergunningsplicht | pass |  |
@@ -88,9 +100,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 27 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 19 (19 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 31 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 31 (31 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 19 |
-| not taken: a step the reader does not take | 8 |
+| taken: checked or pending | 31 |

@@ -229,8 +229,56 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":3,
+    "passed":13,
     "tests": [
+      {
+	"detail":"",
+	"query":"q_genereer_signaal",
+	"result":"pass",
+	"scenario":"Belastingdienst_meldt_twijfel_over_adres___genereert_signaal_type_MELDING"
+      },
+      {
+	"detail":"",
+	"query":"q_signaal_type",
+	"result":"pass",
+	"scenario":"Belastingdienst_meldt_twijfel_over_adres___genereert_signaal_type_MELDING"
+      },
+      {
+	"detail":"",
+	"query":"q_genereer_signaal",
+	"result":"pass",
+	"scenario":"Toeslagen_meldt_twijfel_over_adres___genereert_signaal_type_MELDING"
+      },
+      {
+	"detail":"",
+	"query":"q_signaal_type",
+	"result":"pass",
+	"scenario":"Toeslagen_meldt_twijfel_over_adres___genereert_signaal_type_MELDING"
+      },
+      {
+	"detail":"",
+	"query":"q_genereer_signaal",
+	"result":"pass",
+	"scenario":"CJIB_meldt_twijfel_over_adres___genereert_signaal_type_MELDING"
+      },
+      {
+	"detail":"",
+	"query":"q_signaal_type",
+	"result":"pass",
+	"scenario":"CJIB_meldt_twijfel_over_adres___genereert_signaal_type_MELDING"
+      },
+      {
+	"detail":"",
+	"query":"q_genereer_signaal",
+	"result":"pass",
+	"scenario":"Profiel__Overbewoning____hoog_aantal_bewoners_op_adres_zonder_woonfunctie"
+      },
+      {
+	"detail":"",
+	"query":"q_signaal_type",
+	"result":"pass",
+	"scenario":"Profiel__Overbewoning____hoog_aantal_bewoners_op_adres_zonder_woonfunctie"
+      },
       {
 	"detail":"",
 	"query":"q_genereer_signaal",
@@ -248,6 +296,18 @@
 	"query":"q_genereer_signaal",
 	"result":"pass",
 	"scenario":"Adres_zonder_woonfunctie_maar_met_laag_aantal_bewoners___geen_signaal"
+      },
+      {
+	"detail":"",
+	"query":"q_genereer_signaal",
+	"result":"pass",
+	"scenario":"Combinatie_van_melding_en_profiel___signaal_type_blijft_MELDING"
+      },
+      {
+	"detail":"",
+	"query":"q_signaal_type",
+	"result":"pass",
+	"scenario":"Combinatie_van_melding_en_profiel___signaal_type_blijft_MELDING"
       }
     ]
   },
@@ -261,5 +321,5 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":3
+  "source_tests":8
 }

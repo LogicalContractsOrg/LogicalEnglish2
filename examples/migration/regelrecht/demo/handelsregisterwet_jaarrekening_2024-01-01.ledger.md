@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 11 |
 
-Fidelity: **2 of 2** source test expectation(s) reproduced (100%).
+Fidelity: **7 of 7** source test expectation(s) reproduced (100%).
 
 **1 further expectation(s) are pending** (RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
@@ -40,16 +40,20 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| BV_met_deponeringsplicht___deadline_is_twaalf_maanden_na_boekjaareinde | q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden | pass |  |
+| BV_met_deponeringsplicht___deadline_is_twaalf_maanden_na_boekjaareinde | q_handelsregisterwet_jaarrekening_volgende_deadline | pass |  |
+| BV_met_deponeringsplicht___deadline_is_twaalf_maanden_na_boekjaareinde | q_heeft_deponeringsplicht | pass |  |
 | Eenmanszaak_heeft_geen_deponeringsplicht | q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden | pass |  |
 | Eenmanszaak_heeft_geen_deponeringsplicht | q_heeft_deponeringsplicht | pass |  |
+| Ministeriële_ontheffing_verleend___vrijstelling_lid_5 | q_reden_vrijstelling | pass |  |
+| Toezending_aan_AFM___vrijstelling_lid_8 | q_reden_vrijstelling | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 5 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 2 (2 pass, 0 fail) and keeps 1 as pending comments.
+The law's feature files state 8 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 7 (7 pass, 0 fail) and keeps 1 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 2 |
-| not taken: a step the reader does not take | 2 |
+| taken: checked or pending | 7 |
 | taken: is absent or is unknown (an expectation of no answer, when the twin computes the output) | 1 |

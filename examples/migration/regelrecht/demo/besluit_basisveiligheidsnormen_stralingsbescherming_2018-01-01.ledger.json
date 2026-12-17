@@ -103,6 +103,36 @@
     {
       "query":"q_dosislimiet_overschreden",
       "reason":"waits for residue r2",
+      "scenario":"Stralingsdosis_onder_alle_limieten"
+    },
+    {
+      "query":"q_overschreden_limieten",
+      "reason":"waits for residue r1",
+      "scenario":"Stralingsdosis_onder_alle_limieten"
+    },
+    {
+      "query":"q_vergunning_toegestaan_straling",
+      "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
+      "scenario":"Stralingsdosis_onder_alle_limieten"
+    },
+    {
+      "query":"q_dosislimiet_overschreden",
+      "reason":"waits for residue r2",
+      "scenario":"Effectieve_dosis_net_op_de_limiet__1_mSv_jaar_"
+    },
+    {
+      "query":"q_overschreden_limieten",
+      "reason":"waits for residue r1",
+      "scenario":"Effectieve_dosis_net_op_de_limiet__1_mSv_jaar_"
+    },
+    {
+      "query":"q_vergunning_toegestaan_straling",
+      "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
+      "scenario":"Effectieve_dosis_net_op_de_limiet__1_mSv_jaar_"
+    },
+    {
+      "query":"q_dosislimiet_overschreden",
+      "reason":"waits for residue r2",
       "scenario":"Effectieve_dosis_overschrijdt_algemene_limiet___1_mSv_jaar_"
     },
     {
@@ -139,6 +169,36 @@
       "query":"q_vergunning_toegestaan_straling",
       "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
       "scenario":"Meerdere_dosislimieten_overschreden"
+    },
+    {
+      "query":"q_dosislimiet_overschreden",
+      "reason":"waits for residue r2",
+      "scenario":"Zeer_lage_stralingsdosis__optimalisatie_"
+    },
+    {
+      "query":"q_overschreden_limieten",
+      "reason":"waits for residue r1",
+      "scenario":"Zeer_lage_stralingsdosis__optimalisatie_"
+    },
+    {
+      "query":"q_vergunning_toegestaan_straling",
+      "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
+      "scenario":"Zeer_lage_stralingsdosis__optimalisatie_"
+    },
+    {
+      "query":"q_dosislimiet_overschreden",
+      "reason":"waits for residue r2",
+      "scenario":"Alleen_algemene_dosis_opgegeven__andere_waarden_niet_ingevuld_"
+    },
+    {
+      "query":"q_overschreden_limieten",
+      "reason":"waits for residue r1",
+      "scenario":"Alleen_algemene_dosis_opgegeven__andere_waarden_niet_ingevuld_"
+    },
+    {
+      "query":"q_vergunning_toegestaan_straling",
+      "reason":"it reads residue (dosislimiet_overschreden), which the translation does not write",
+      "scenario":"Alleen_algemene_dosis_opgegeven__andere_waarden_niet_ingevuld_"
     },
     {
       "query":"q_dosislimiet_overschreden",
@@ -151,6 +211,6 @@
       "scenario":"Hoge_algemene_dosis_met_alleen_algemene_waarde_opgegeven"
     }
   ],
-  "pending_expectations":10,
-  "source_tests":5
+  "pending_expectations":22,
+  "source_tests":9
 }

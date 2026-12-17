@@ -213,3 +213,48 @@ a kinderen_gegevens_item is in kinderen gegevens 0 if
     and the kind max leeftijd combinatiekorting is a number M
     and N // 12 < M.
 
+scenario Wie_op_het_adres_van_een_ouder_woont__is_thuiswonend is, as stated in "sources/rr/wet_brp.test.yaml" at case 1:
+    the adres is "present".
+    the adres huisnummer is "1".
+    the adres postcode is "1012NX".
+    the adres straat is "Kalverstraat".
+    the adres type is "WOONADRES".
+    the adres woonplaats is "Amsterdam".
+    the bsn is 999993653.
+    the referentiedatum is 2025-03-01.
+    % pending — waits for residue r2:
+    % q_woonsituatie expects answers ["the woonsituatie is THUIS"].
+
+scenario Wie_in_dezelfde_plaats_als_een_ouder_woont_maar_op_een_ander_adres__woont_uit is, as stated in "sources/rr/wet_brp.test.yaml" at case 2:
+    the adres is "present".
+    the adres huisnummer is "1".
+    the adres postcode is "1012NX".
+    the adres straat is "Kalverstraat".
+    the adres type is "WOONADRES".
+    the adres woonplaats is "Amsterdam".
+    the bsn is 999993653.
+    the referentiedatum is 2025-03-01.
+    % pending — waits for residue r2:
+    % q_woonsituatie expects answers ["the woonsituatie is UIT"].
+
+scenario Wie_geen_adres_heeft__woont_niet_bij_een_ouder is, as stated in "sources/rr/wet_brp.test.yaml" at case 3:
+    the bsn is 999993653.
+    the referentiedatum is 2025-03-01.
+    % pending — waits for residue r2:
+    % q_woonsituatie expects answers ["the woonsituatie is UIT"].
+
+scenario Wie_geen_ouders_met_een_adres_in_de_BRP_heeft__woont_uit is, as stated in "sources/rr/wet_brp.test.yaml" at case 4:
+    the adres is "present".
+    the adres huisnummer is "1".
+    the adres postcode is "1012NX".
+    the adres straat is "Kalverstraat".
+    the adres type is "WOONADRES".
+    the adres woonplaats is "Amsterdam".
+    the bsn is 999993653.
+    the referentiedatum is 2025-03-01.
+    % pending — waits for residue r2:
+    % q_woonsituatie expects answers ["the woonsituatie is UIT"].
+
+query q_woonsituatie is:
+    the woonsituatie is which text.
+

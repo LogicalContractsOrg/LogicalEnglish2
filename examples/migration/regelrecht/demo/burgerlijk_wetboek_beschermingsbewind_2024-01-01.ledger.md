@@ -14,9 +14,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 9 |
 | **total** | 13 |
 
-Fidelity: **9 of 9** source test expectation(s) reproduced (100%).
+Fidelity: **11 of 11** source test expectation(s) reproduced (100%).
 
-**8 further expectation(s) are pending** (waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+**12 further expectation(s) are pending** (waits for residue r2; waits for residue r3): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -57,6 +57,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Bewindvoerder_heeft_actief_volledig_bewind_voor_rechthebbende | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
 | Bewindvoerder_met_meerdere_rechthebbenden | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
 | Persoon_is_geen_bewindvoerder___geen_registraties | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Bewind_is_beeindigd_door_datum_einde_in_het_verleden | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
+| Bewind_is_beeindigd_door_status_BEEINDIGD | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
 | Bewind_met_toekomstige_einddatum_is_nog_actief | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
 | Gedeeltelijk_bewind___beperkt_tot_specifieke_goederen | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
 | Combinatie_van_actief_en_beeindigd_bewind | q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden | pass |  |
@@ -67,9 +69,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 21 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 9 (9 pass, 0 fail) and keeps 8 as pending comments.
+The law's feature files state 23 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 11 (11 pass, 0 fail) and keeps 12 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 17 |
-| not taken: a step the reader does not take | 4 |
+| taken: checked or pending | 23 |

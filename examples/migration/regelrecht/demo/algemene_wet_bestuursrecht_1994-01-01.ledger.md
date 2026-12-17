@@ -14,7 +14,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 2 |
 | **total** | 32 |
 
-Fidelity: **22 of 22** source test expectation(s) reproduced (100%).
+Fidelity: **32 of 32** source test expectation(s) reproduced (100%).
+
+**2 further expectation(s) are pending** (waits for residue r1; waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -84,15 +86,24 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Organisatie_met_publieke_bevoegdheid_niet_bij_wet_is_geen_bestuursorgaan | q_is_bestuursorgaan | pass |  |
 | ZBO_met_publieke_bevoegdheid_is_bestuursorgaan__B_orgaan_ | q_is_bestuursorgaan | pass |  |
 | Havenbedrijf_Rotterdam_is_geen_bestuursorgaan__privatized_port_authority_ | q_is_bestuursorgaan | pass |  |
+| Wetgevende_macht_is_geen_bestuursorgaan__lid_2_onder_a_ | q_exclusion_reason | pass |  |
+| Wetgevende_macht_is_geen_bestuursorgaan__lid_2_onder_a_ | q_is_bestuursorgaan | pass |  |
+| Raad_van_State_is_geen_bestuursorgaan__lid_2_onder_d_ | q_exclusion_reason | pass |  |
+| Raad_van_State_is_geen_bestuursorgaan__lid_2_onder_d_ | q_is_bestuursorgaan | pass |  |
+| Procureur_generaal_bij_de_Hoge_Raad_is_geen_bestuursorgaan__lid_2_onder_g_ | q_exclusion_reason | pass |  |
+| Procureur_generaal_bij_de_Hoge_Raad_is_geen_bestuursorgaan__lid_2_onder_g_ | q_is_bestuursorgaan | pass |  |
+| CTIVD_is_geen_bestuursorgaan__lid_2_onder_h_ | q_exclusion_reason | pass |  |
+| CTIVD_is_geen_bestuursorgaan__lid_2_onder_h_ | q_is_bestuursorgaan | pass |  |
+| TIB_is_geen_bestuursorgaan__lid_2_onder_i_ | q_exclusion_reason | pass |  |
+| TIB_is_geen_bestuursorgaan__lid_2_onder_i_ | q_is_bestuursorgaan | pass |  |
 | Uitgezonderd_orgaan_is_toch_bestuursorgaan_voor_ambtenarenrechtelijk_besluit_over_eigen_personeel__lid_3_ | q_is_bestuursorgaan | pass |  |
 | Voor_het_leven_benoemde_ambtenaar_bij_de_Raad_van_State_blijft_uitgezonderd__lid_3_terug_uitzondering_ | q_is_bestuursorgaan | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 27 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 22 (22 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 34 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 32 (32 pass, 0 fail) and keeps 2 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 22 |
-| not taken: a step the reader does not take | 5 |
+| taken: checked or pending | 34 |

@@ -561,7 +561,66 @@ rule heeft_recht_op_ww_for_partner_bsn with provenance "Werkloosheidswet, articl
 the rule heeft recht op ww for partner bsn holds if
     the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds.
 
-scenario Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 1:
+scenario Gevestigde_zelfstandige_met_levensvatbaar_bedrijf_krijgt_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    inschrijvingen_item_1 is an inschrijvingen_item.
+    the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
+    the inschrijvingen status of inschrijvingen_item_1 is "ACTIEF".
+    inschrijvingen_item_1 is in inschrijvingen.
+    the aantal studerend gezin is 0.
+    the bbz aanvraag is "present".
+    the bbz aanvraag bedrijf levensvatbaar is 1.
+    the bbz aanvraag jaren ondernemerschap is 5.
+    the bbz aanvraag type zelfstandige is "GEVESTIGD".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1985-01-01.
+    the inrichting type is "absent".
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onderwijstype is "absent".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 5000000.
+    the status is "absent".
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
+    the vergunning gegevens ingangsdatum is 2015-01-01.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_bedrijfskapitaal_max_in_eurocent expects answers ["the bedrijfskapitaal max in eurocent is 25342000"].
+    q_bedrijfskapitaal_type expects answers ["the bedrijfskapitaal type is LENING_RENTE"].
+    q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers ["the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds"].
+    q_categorie_zelfstandige expects answers ["the categorie zelfstandige is GEVESTIGD"].
+    q_max_duur_maanden expects answers ["the max duur maanden is 12"].
+
+scenario Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 2:
     the calculation date is 2025-03-01.
     inschrijvingen_item_1 is an inschrijvingen_item.
     the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
@@ -577,16 +636,20 @@ scenario Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_
     the buitenlands inkomen is 0.
     the eigen woning is 0.
     the geboortedatum is 1985-01-01.
+    the inrichting type is "absent".
     the land verblijf is "".
     the loon uit dienstbetrekking is 0.
     the nationaliteit is "".
+    the onderwijstype is "absent".
     the onroerend goed is 0.
     the partner aantal studerend gezin is 0.
     the partner beleggingen is 0.
+    the partner bsn is "absent".
     the partner buitenlands inkomen is 0.
     the partner eigen woning is 0.
     the partner geboortedatum is "".
     the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
     the partner onroerend goed is 0.
     the partner reguliere voordelen is 0.
     the partner resultaat overige werkzaamheden is 0.
@@ -601,7 +664,9 @@ scenario Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_
     the resultaat overige werkzaamheden is 0.
     the schulden is 0.
     the spaargeld is 250000000.
+    the status is "absent".
     the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
     the vergunning gegevens ingangsdatum is 2015-01-01.
     the vergunning gegevens status is "VERLEEND".
     the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
@@ -610,7 +675,7 @@ scenario Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_
     the winst uit onderneming is 0.
     q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers ["the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds"].
 
-scenario Gevestigde_zelfstandige_met_niet_levensvatbaar_bedrijf_krijgt_geen_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 2:
+scenario Gevestigde_zelfstandige_met_niet_levensvatbaar_bedrijf_krijgt_geen_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 3:
     the calculation date is 2025-03-01.
     inschrijvingen_item_1 is an inschrijvingen_item.
     the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
@@ -626,16 +691,20 @@ scenario Gevestigde_zelfstandige_met_niet_levensvatbaar_bedrijf_krijgt_geen_bijs
     the buitenlands inkomen is 0.
     the eigen woning is 0.
     the geboortedatum is 1985-01-01.
+    the inrichting type is "absent".
     the land verblijf is "".
     the loon uit dienstbetrekking is 0.
     the nationaliteit is "".
+    the onderwijstype is "absent".
     the onroerend goed is 0.
     the partner aantal studerend gezin is 0.
     the partner beleggingen is 0.
+    the partner bsn is "absent".
     the partner buitenlands inkomen is 0.
     the partner eigen woning is 0.
     the partner geboortedatum is "".
     the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
     the partner onroerend goed is 0.
     the partner reguliere voordelen is 0.
     the partner resultaat overige werkzaamheden is 0.
@@ -650,7 +719,9 @@ scenario Gevestigde_zelfstandige_met_niet_levensvatbaar_bedrijf_krijgt_geen_bijs
     the resultaat overige werkzaamheden is 0.
     the schulden is 0.
     the spaargeld is 1000000.
+    the status is "absent".
     the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
     the vergunning gegevens ingangsdatum is 2015-01-01.
     the vergunning gegevens status is "VERLEEND".
     the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
@@ -659,7 +730,7 @@ scenario Gevestigde_zelfstandige_met_niet_levensvatbaar_bedrijf_krijgt_geen_bijs
     the winst uit onderneming is 0.
     q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers [].
 
-scenario Beginnende_zelfstandige_zonder_WW_uitkering_krijgt_geen_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 3:
+scenario Beginnende_zelfstandige_na_WW_uitkering_krijgt_36_maanden_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 4:
     the calculation date is 2025-03-01.
     inschrijvingen_item_1 is an inschrijvingen_item.
     the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
@@ -675,16 +746,20 @@ scenario Beginnende_zelfstandige_zonder_WW_uitkering_krijgt_geen_bijstand is, as
     the buitenlands inkomen is 0.
     the eigen woning is 0.
     the geboortedatum is 1990-01-01.
+    the inrichting type is "absent".
     the land verblijf is "NEDERLAND".
     the loon uit dienstbetrekking is 0.
     the nationaliteit is "NEDERLANDS".
+    the onderwijstype is "absent".
     the onroerend goed is 0.
     the partner aantal studerend gezin is 0.
     the partner beleggingen is 0.
+    the partner bsn is "absent".
     the partner buitenlands inkomen is 0.
     the partner eigen woning is 0.
     the partner geboortedatum is "".
     the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
     the partner onroerend goed is 0.
     the partner reguliere voordelen is 0.
     the partner resultaat overige werkzaamheden is 0.
@@ -700,7 +775,75 @@ scenario Beginnende_zelfstandige_zonder_WW_uitkering_krijgt_geen_bijstand is, as
     the resultaat overige werkzaamheden is 0.
     the schulden is 0.
     the spaargeld is 500000.
+    the status is "absent".
     the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
+    the vergunning gegevens ingangsdatum is 2015-01-01.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the werkgegevens arbeidsverleden jaren is 5.
+    the werkgegevens gemiddeld uren per week is 40.
+    the werkgegevens gewerkte weken 36 is 30.
+    the werkgegevens huidige uren per week is 0.
+    the werkgegevens jaarloon is 3600000.
+    the winst uit onderneming is 0.
+    the zw uitkering heeft ziektewet uitkering is 0.
+    q_bedrijfskapitaal_max_in_eurocent expects answers ["the bedrijfskapitaal max in eurocent is 4665600"].
+    q_bedrijfskapitaal_type expects answers ["the bedrijfskapitaal type is LENING_RENTE"].
+    q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers ["the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds"].
+    q_categorie_zelfstandige expects answers ["the categorie zelfstandige is BEGINNEND"].
+    q_max_duur_maanden expects answers ["the max duur maanden is 36"].
+
+scenario Beginnende_zelfstandige_zonder_WW_uitkering_krijgt_geen_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 5:
+    the calculation date is 2025-03-01.
+    inschrijvingen_item_1 is an inschrijvingen_item.
+    the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
+    the inschrijvingen status of inschrijvingen_item_1 is "ACTIEF".
+    inschrijvingen_item_1 is in inschrijvingen.
+    the aantal studerend gezin is 0.
+    the bbz aanvraag is "present".
+    the bbz aanvraag bedrijf levensvatbaar is 1.
+    the bbz aanvraag jaren ondernemerschap is 0.
+    the bbz aanvraag type zelfstandige is "BEGINNEND".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1990-01-01.
+    the inrichting type is "absent".
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "NEDERLANDS".
+    the onderwijstype is "absent".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the pensioengegevens pensioenleeftijd is 67.
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 500000.
+    the status is "absent".
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
     the vergunning gegevens ingangsdatum is 2015-01-01.
     the vergunning gegevens status is "VERLEEND".
     the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
@@ -715,7 +858,122 @@ scenario Beginnende_zelfstandige_zonder_WW_uitkering_krijgt_geen_bijstand is, as
     the zw uitkering heeft ziektewet uitkering is 0.
     q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers [].
 
-scenario Oudere_zelfstandige_geboren_na_1960_komt_niet_in_aanmerking_als_oudere is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 4:
+scenario Oudere_zelfstandige__geboren_voor_1960__met_niet_levensvatbaar_bedrijf_krijgt_onbeperkte_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 6:
+    the calculation date is 2025-03-01.
+    inschrijvingen_item_1 is an inschrijvingen_item.
+    the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
+    the inschrijvingen status of inschrijvingen_item_1 is "ACTIEF".
+    inschrijvingen_item_1 is in inschrijvingen.
+    the aantal studerend gezin is 0.
+    the bbz aanvraag is "present".
+    the bbz aanvraag bedrijf levensvatbaar is 0.
+    the bbz aanvraag jaren ondernemerschap is 25.
+    the bbz aanvraag type zelfstandige is "OUDER".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1958-06-15.
+    the inrichting type is "absent".
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onderwijstype is "absent".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 10000000.
+    the status is "absent".
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
+    the vergunning gegevens ingangsdatum is 2015-01-01.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_bedrijfskapitaal_max_in_eurocent expects answers ["the bedrijfskapitaal max in eurocent is 1267100"].
+    q_bedrijfskapitaal_type expects answers ["the bedrijfskapitaal type is OM_NIET"].
+    q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers ["the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds"].
+    q_categorie_zelfstandige expects answers ["the categorie zelfstandige is OUDER"].
+    q_max_duur_maanden expects answers ["the max duur maanden is 0"].
+
+scenario Oudere_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 7:
+    the calculation date is 2025-03-01.
+    inschrijvingen_item_1 is an inschrijvingen_item.
+    the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
+    the inschrijvingen status of inschrijvingen_item_1 is "ACTIEF".
+    inschrijvingen_item_1 is in inschrijvingen.
+    the aantal studerend gezin is 0.
+    the bbz aanvraag is "present".
+    the bbz aanvraag bedrijf levensvatbaar is 0.
+    the bbz aanvraag jaren ondernemerschap is 30.
+    the bbz aanvraag type zelfstandige is "OUDER".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1958-06-15.
+    the inrichting type is "absent".
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onderwijstype is "absent".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 180000000.
+    the status is "absent".
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
+    the vergunning gegevens ingangsdatum is 2015-01-01.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers ["the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds"].
+    q_categorie_zelfstandige expects answers ["the categorie zelfstandige is OUDER"].
+
+scenario Oudere_zelfstandige_geboren_na_1960_komt_niet_in_aanmerking_als_oudere is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 8:
     the calculation date is 2025-03-01.
     inschrijvingen_item_1 is an inschrijvingen_item.
     the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
@@ -731,16 +989,20 @@ scenario Oudere_zelfstandige_geboren_na_1960_komt_niet_in_aanmerking_als_oudere 
     the buitenlands inkomen is 0.
     the eigen woning is 0.
     the geboortedatum is 1965-03-20.
+    the inrichting type is "absent".
     the land verblijf is "".
     the loon uit dienstbetrekking is 0.
     the nationaliteit is "".
+    the onderwijstype is "absent".
     the onroerend goed is 0.
     the partner aantal studerend gezin is 0.
     the partner beleggingen is 0.
+    the partner bsn is "absent".
     the partner buitenlands inkomen is 0.
     the partner eigen woning is 0.
     the partner geboortedatum is "".
     the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
     the partner onroerend goed is 0.
     the partner reguliere voordelen is 0.
     the partner resultaat overige werkzaamheden is 0.
@@ -755,7 +1017,9 @@ scenario Oudere_zelfstandige_geboren_na_1960_komt_niet_in_aanmerking_als_oudere 
     the resultaat overige werkzaamheden is 0.
     the schulden is 0.
     the spaargeld is 5000000.
+    the status is "absent".
     the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
     the vergunning gegevens ingangsdatum is 2015-01-01.
     the vergunning gegevens status is "VERLEEND".
     the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
@@ -764,7 +1028,7 @@ scenario Oudere_zelfstandige_geboren_na_1960_komt_niet_in_aanmerking_als_oudere 
     the winst uit onderneming is 0.
     q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers [].
 
-scenario Oudere_zelfstandige_met_minder_dan_10_jaar_ondernemerschap_komt_niet_in_aanmerking is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 5:
+scenario Oudere_zelfstandige_met_minder_dan_10_jaar_ondernemerschap_komt_niet_in_aanmerking is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 9:
     the calculation date is 2025-03-01.
     inschrijvingen_item_1 is an inschrijvingen_item.
     the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
@@ -780,16 +1044,20 @@ scenario Oudere_zelfstandige_met_minder_dan_10_jaar_ondernemerschap_komt_niet_in
     the buitenlands inkomen is 0.
     the eigen woning is 0.
     the geboortedatum is 1958-06-15.
+    the inrichting type is "absent".
     the land verblijf is "".
     the loon uit dienstbetrekking is 0.
     the nationaliteit is "".
+    the onderwijstype is "absent".
     the onroerend goed is 0.
     the partner aantal studerend gezin is 0.
     the partner beleggingen is 0.
+    the partner bsn is "absent".
     the partner buitenlands inkomen is 0.
     the partner eigen woning is 0.
     the partner geboortedatum is "".
     the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
     the partner onroerend goed is 0.
     the partner reguliere voordelen is 0.
     the partner resultaat overige werkzaamheden is 0.
@@ -804,7 +1072,9 @@ scenario Oudere_zelfstandige_met_minder_dan_10_jaar_ondernemerschap_komt_niet_in
     the resultaat overige werkzaamheden is 0.
     the schulden is 0.
     the spaargeld is 5000000.
+    the status is "absent".
     the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
     the vergunning gegevens ingangsdatum is 2015-01-01.
     the vergunning gegevens status is "VERLEEND".
     the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
@@ -813,7 +1083,123 @@ scenario Oudere_zelfstandige_met_minder_dan_10_jaar_ondernemerschap_komt_niet_in
     the winst uit onderneming is 0.
     q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers [].
 
-scenario Persoon_zonder_actieve_onderneming_krijgt_geen_Bbz is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 6:
+scenario Beeindigende_zelfstandige_krijgt_uitloopbijstand_zonder_bedrijfskapitaal is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 10:
+    the calculation date is 2025-03-01.
+    inschrijvingen_item_1 is an inschrijvingen_item.
+    the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
+    the inschrijvingen status of inschrijvingen_item_1 is "ACTIEF".
+    inschrijvingen_item_1 is in inschrijvingen.
+    the aantal studerend gezin is 0.
+    the bbz aanvraag is "present".
+    the bbz aanvraag bedrijf levensvatbaar is 0.
+    the bbz aanvraag beeindigingsdatum is 2025-12-01.
+    the bbz aanvraag jaren ondernemerschap is 7.
+    the bbz aanvraag type zelfstandige is "BEEINDIGEND".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1980-01-01.
+    the inrichting type is "absent".
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onderwijstype is "absent".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 2000000.
+    the status is "absent".
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
+    the vergunning gegevens ingangsdatum is 2015-01-01.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_bedrijfskapitaal_max_in_eurocent expects answers ["the bedrijfskapitaal max in eurocent is 0"].
+    q_bedrijfskapitaal_type expects answers ["the bedrijfskapitaal type is GEEN"].
+    q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers ["the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds"].
+    q_categorie_zelfstandige expects answers ["the categorie zelfstandige is BEEINDIGEND"].
+    q_max_duur_maanden expects answers ["the max duur maanden is 12"].
+
+scenario Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_aantal_gewerkte_uren is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 11:
+    the calculation date is 2025-03-01.
+    inschrijvingen_item_1 is an inschrijvingen_item.
+    the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
+    the inschrijvingen status of inschrijvingen_item_1 is "ACTIEF".
+    inschrijvingen_item_1 is in inschrijvingen.
+    the aantal studerend gezin is 0.
+    the bbz aanvraag is "present".
+    the bbz aanvraag bedrijf levensvatbaar is 1.
+    the bbz aanvraag jaren ondernemerschap is 5.
+    the bbz aanvraag type zelfstandige is "GEVESTIGD".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1985-01-01.
+    the inrichting type is "absent".
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onderwijstype is "absent".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 500000.
+    the status is "absent".
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
+    the vergunning gegevens ingangsdatum is 2015-01-01.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers ["the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds"].
+    q_categorie_zelfstandige expects answers ["the categorie zelfstandige is GEVESTIGD"].
+
+scenario Persoon_zonder_actieve_onderneming_krijgt_geen_Bbz is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 12:
     the calculation date is 2025-03-01.
     inschrijvingen_item_1 is an inschrijvingen_item.
     the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
@@ -829,16 +1215,20 @@ scenario Persoon_zonder_actieve_onderneming_krijgt_geen_Bbz is, as stated in "so
     the buitenlands inkomen is 0.
     the eigen woning is 0.
     the geboortedatum is 1985-01-01.
+    the inrichting type is "absent".
     the land verblijf is "".
     the loon uit dienstbetrekking is 0.
     the nationaliteit is "".
+    the onderwijstype is "absent".
     the onroerend goed is 0.
     the partner aantal studerend gezin is 0.
     the partner beleggingen is 0.
+    the partner bsn is "absent".
     the partner buitenlands inkomen is 0.
     the partner eigen woning is 0.
     the partner geboortedatum is "".
     the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
     the partner onroerend goed is 0.
     the partner reguliere voordelen is 0.
     the partner resultaat overige werkzaamheden is 0.
@@ -853,7 +1243,9 @@ scenario Persoon_zonder_actieve_onderneming_krijgt_geen_Bbz is, as stated in "so
     the resultaat overige werkzaamheden is 0.
     the schulden is 0.
     the spaargeld is 500000.
+    the status is "absent".
     the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
     the vergunning gegevens ingangsdatum is 2015-01-01.
     the vergunning gegevens status is "VERLEEND".
     the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
@@ -862,6 +1254,95 @@ scenario Persoon_zonder_actieve_onderneming_krijgt_geen_Bbz is, as stated in "so
     the winst uit onderneming is 0.
     q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers [].
 
+scenario Beginnende_zelfstandige_zonder_eigen_WW_maar_met_echtgenoot_met_WW_krijgt_bijstand is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 13:
+    the calculation date is 2025-03-01.
+    inschrijvingen_item_1 is an inschrijvingen_item.
+    the inschrijvingen rechtsvorm of inschrijvingen_item_1 is "EENMANSZAAK".
+    the inschrijvingen status of inschrijvingen_item_1 is "ACTIEF".
+    inschrijvingen_item_1 is in inschrijvingen.
+    the aantal studerend gezin is 0.
+    the bbz aanvraag is "present".
+    the bbz aanvraag bedrijf levensvatbaar is 1.
+    the bbz aanvraag jaren ondernemerschap is 0.
+    the bbz aanvraag type zelfstandige is "BEGINNEND".
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1990-01-01.
+    the geboortedatum for partner bsn is 1988-01-01.
+    the inrichting type is "absent".
+    the inrichting type for partner bsn is "absent".
+    the land verblijf is "NEDERLAND".
+    the land verblijf for partner bsn is "NEDERLAND".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "NEDERLANDS".
+    the nationaliteit for partner bsn is "NEDERLANDS".
+    the onderwijstype is "absent".
+    the onroerend goed is 0.
+    the partner aantal studerend gezin is 0.
+    the partner beleggingen is 0.
+    the partner bsn is 999993872.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is 1988-01-01.
+    the partner loon uit dienstbetrekking is 0.
+    the partner onderwijstype is "absent".
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "HUWELIJK".
+    the pensioengegevens pensioenleeftijd is 67.
+    the pensioengegevens pensioenleeftijd for partner bsn is 67.
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 500000.
+    the status is "absent".
+    the status for partner bsn is "absent".
+    the uitkeringen en pensioenen is 0.
+    the vergunning gegevens einddatum is "absent".
+    the vergunning gegevens ingangsdatum is 2015-01-01.
+    the vergunning gegevens ingangsdatum for partner bsn is 2015-01-01.
+    the vergunning gegevens status is "VERLEEND".
+    the vergunning gegevens status for partner bsn is "VERLEEND".
+    the vergunning gegevens type is "ONBEPAALDE_TIJD_REGULIER".
+    the vergunning gegevens type for partner bsn is "ONBEPAALDE_TIJD_REGULIER".
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the werkgegevens arbeidsverleden jaren is 0.
+    the werkgegevens gemiddeld uren per week is 0.
+    the werkgegevens gemiddeld uren per week for partner bsn is 40.
+    the werkgegevens gewerkte weken 36 is 0.
+    the werkgegevens gewerkte weken 36 for partner bsn is 30.
+    the werkgegevens huidige uren per week is 0.
+    the werkgegevens huidige uren per week for partner bsn is 0.
+    the werkgegevens jaarloon is 0.
+    the winst uit onderneming is 0.
+    the zw uitkering heeft ziektewet uitkering is 0.
+    the zw uitkering heeft ziektewet uitkering for partner bsn is 0.
+    q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden expects answers ["the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds"].
+    q_categorie_zelfstandige expects answers ["the categorie zelfstandige is BEGINNEND"].
+    q_max_duur_maanden expects answers ["the max duur maanden is 36"].
+
+query q_bedrijfskapitaal_max_in_eurocent is:
+    the bedrijfskapitaal max in eurocent is which number.
+
+query q_bedrijfskapitaal_type is:
+    the bedrijfskapitaal type is which text.
+
 query q_besluit_bijstandverlening_zelfstandigen_voldoet_aan_voorwaarden is:
     the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds.
+
+query q_categorie_zelfstandige is:
+    the categorie zelfstandige is which text.
+
+query q_max_duur_maanden is:
+    the max duur maanden is which number.
 

@@ -68,13 +68,32 @@ the reden vrijstelling is a text if
     and the text is equal to "Lid 8: toezending aan AFM op grond van art. 5:25o Wft"
     otherwise the text is equal to "".
 
-scenario Eenmanszaak_heeft_geen_deponeringsplicht is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 1:
+scenario BV_met_deponeringsplicht___deadline_is_twaalf_maanden_na_boekjaareinde is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 1:
+    the laatste boekjaar einde is 2023-12-31.
+    the rechtsvorm is "BV".
+    q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden expects answers ["the rule handelsregisterwet jaarrekening voldoet aan voorwaarden holds"].
+    q_handelsregisterwet_jaarrekening_volgende_deadline expects answers ["the handelsregisterwet jaarrekening volgende deadline is 2024-12-31"].
+    q_heeft_deponeringsplicht expects answers ["the rule heeft deponeringsplicht holds"].
+
+scenario Eenmanszaak_heeft_geen_deponeringsplicht is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 2:
     the laatste boekjaar einde is 2023-12-31.
     the rechtsvorm is "Eenmanszaak".
     q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden expects answers [].
     q_heeft_deponeringsplicht expects answers [].
 
-scenario Geen_ontheffings__of_AFM_register___reden_vrijstelling_onbekend is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 2:
+scenario Ministeriële_ontheffing_verleend___vrijstelling_lid_5 is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 3:
+    the laatste boekjaar einde is 2023-12-31.
+    the rule ontheffing verleend holds.
+    the rechtsvorm is "NV".
+    q_reden_vrijstelling expects answers ["the reden vrijstelling is Lid 5: ministeriële ontheffing verleend (art. 58/101/210 BW2)"].
+
+scenario Toezending_aan_AFM___vrijstelling_lid_8 is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 4:
+    the rule afm toezending gedaan holds.
+    the laatste boekjaar einde is 2023-12-31.
+    the rechtsvorm is "NV".
+    q_reden_vrijstelling expects answers ["the reden vrijstelling is Lid 8: toezending aan AFM op grond van art. 5:25o Wft"].
+
+scenario Geen_ontheffings__of_AFM_register___reden_vrijstelling_onbekend is, as stated in "sources/rr/handelsregisterwet/jaarrekening.test.yaml" at case 5:
     the laatste boekjaar einde is 2023-12-31.
     the rechtsvorm is "BV".
     % pending — RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed:
@@ -82,6 +101,9 @@ scenario Geen_ontheffings__of_AFM_register___reden_vrijstelling_onbekend is, as 
 
 query q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden is:
     the rule handelsregisterwet jaarrekening voldoet aan voorwaarden holds.
+
+query q_handelsregisterwet_jaarrekening_volgende_deadline is:
+    the handelsregisterwet jaarrekening volgende deadline is which date.
 
 query q_heeft_deponeringsplicht is:
     the rule heeft deponeringsplicht holds.

@@ -141,6 +141,36 @@
     {
       "query":"q_faillissementswet_curator_heeft_delegaties",
       "reason":"waits for residue r3",
+      "scenario":"Curator_met_opgeheven_faillissement_heeft_geen_actieve_delegatie"
+    },
+    {
+      "query":"q_faillissementswet_curator_subject_ids",
+      "reason":"waits for residue r4",
+      "scenario":"Curator_met_opgeheven_faillissement_heeft_geen_actieve_delegatie"
+    },
+    {
+      "query":"q_faillissementswet_curator_voldoet_aan_voorwaarden",
+      "reason":"waits for residue r2",
+      "scenario":"Curator_met_opgeheven_faillissement_heeft_geen_actieve_delegatie"
+    },
+    {
+      "query":"q_faillissementswet_curator_heeft_delegaties",
+      "reason":"waits for residue r3",
+      "scenario":"Persoon_zonder_curator_registraties_heeft_geen_delegaties"
+    },
+    {
+      "query":"q_faillissementswet_curator_subject_ids",
+      "reason":"waits for residue r4",
+      "scenario":"Persoon_zonder_curator_registraties_heeft_geen_delegaties"
+    },
+    {
+      "query":"q_faillissementswet_curator_voldoet_aan_voorwaarden",
+      "reason":"waits for residue r2",
+      "scenario":"Persoon_zonder_curator_registraties_heeft_geen_delegaties"
+    },
+    {
+      "query":"q_faillissementswet_curator_heeft_delegaties",
+      "reason":"waits for residue r3",
       "scenario":"Curator_met_mix_van_actieve_en_opgeheven_faillissementen"
     },
     {
@@ -154,6 +184,6 @@
       "scenario":"Curator_krijgt_juiste_rechten_voor_boedelbeheer"
     }
   ],
-  "pending_expectations":9,
-  "source_tests":5
+  "pending_expectations":15,
+  "source_tests":7
 }

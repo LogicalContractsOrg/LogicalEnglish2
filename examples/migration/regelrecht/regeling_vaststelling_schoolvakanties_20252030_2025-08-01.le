@@ -468,28 +468,175 @@ the zomervakantie laatste dag is a date D if
     and NX = 2030
     and D = 2030-08-18.
 
-scenario West_Betuwe_noemt_artikel_3_niet__dus_ligt_het_in_geen_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 1:
+scenario Een_gemeente_in_Noord_Holland_ligt_in_regio_Noord is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 1:
+    the deel van gemeente is "absent".
+    the gemeente is "Haarlem".
+    the provincie is "Noord-Holland".
+    q_regio expects answers ["the regio is Noord"].
+
+scenario Zeewolde_ligt_in_regio_Midden__de_rest_van_Flevoland_in_Noord is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 2:
+    the deel van gemeente is "absent".
+    the gemeente is "Zeewolde".
+    the provincie is "Flevoland".
+    q_regio expects answers ["the regio is Midden"].
+
+scenario Almere_ligt_in_regio_Noord is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 3:
+    the deel van gemeente is "absent".
+    the gemeente is "Almere".
+    the provincie is "Flevoland".
+    q_regio expects answers ["the regio is Noord"].
+
+scenario Eemnes_ligt_in_regio_Noord__de_rest_van_Utrecht_in_Midden is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 4:
+    the deel van gemeente is "absent".
+    the gemeente is "Eemnes".
+    the provincie is "Utrecht".
+    q_regio expects answers ["the regio is Noord"].
+
+scenario De_voormalige_gemeente_Abcoude_ligt_in_regio_Noord is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 5:
+    the deel van gemeente is "Abcoude".
+    the gemeente is "De Ronde Venen".
+    the provincie is "Utrecht".
+    q_regio expects answers ["the regio is Noord"].
+
+scenario Amersfoort_ligt_in_regio_Midden is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 6:
+    the deel van gemeente is "absent".
+    the gemeente is "Amersfoort".
+    the provincie is "Utrecht".
+    q_regio expects answers ["the regio is Midden"].
+
+scenario Hattem_ligt_als_enige_gemeente_van_Gelderland_in_regio_Noord is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 7:
+    the deel van gemeente is "absent".
+    the gemeente is "Hattem".
+    the provincie is "Gelderland".
+    q_regio expects answers ["the regio is Noord"].
+
+scenario Apeldoorn_ligt_in_regio_Midden is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 8:
+    the deel van gemeente is "absent".
+    the gemeente is "Apeldoorn".
+    the provincie is "Gelderland".
+    q_regio expects answers ["the regio is Midden"].
+
+scenario Nijmegen_ligt_in_regio_Zuid is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 9:
+    the deel van gemeente is "absent".
+    the gemeente is "Nijmegen".
+    the provincie is "Gelderland".
+    q_regio expects answers ["the regio is Zuid"].
+
+scenario De_voormalige_gemeente_Didam_in_Montferland_ligt_in_regio_Zuid is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 10:
+    the deel van gemeente is "Didam".
+    the gemeente is "Montferland".
+    the provincie is "Gelderland".
+    q_regio expects answers ["the regio is Zuid"].
+
+scenario Montferland_buiten_Didam_ligt_in_regio_Midden is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 11:
+    the deel van gemeente is "absent".
+    the gemeente is "Montferland".
+    the provincie is "Gelderland".
+    q_regio expects answers ["the regio is Midden"].
+
+scenario De_kern_Dussen_in_Altena_ligt_in_regio_Zuid is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 12:
+    the deel van gemeente is "Dussen".
+    the gemeente is "Altena".
+    the provincie is "Noord-Brabant".
+    q_regio expects answers ["the regio is Zuid"].
+
+scenario Altena_buiten_Aalburg__Hank_en_Dussen_ligt_in_regio_Midden is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 13:
+    the deel van gemeente is "absent".
+    the gemeente is "Altena".
+    the provincie is "Noord-Brabant".
+    q_regio expects answers ["the regio is Midden"].
+
+scenario Een_gemeente_in_Limburg_ligt_in_regio_Zuid is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 14:
+    the deel van gemeente is "absent".
+    the gemeente is "Maastricht".
+    the provincie is "Limburg".
+    q_regio expects answers ["the regio is Zuid"].
+
+scenario Bonaire_ligt_in_regio_Caribisch_Nederland is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 15:
+    the deel van gemeente is "absent".
+    the gemeente is "Bonaire".
+    the provincie is "absent".
+    q_regio expects answers ["the regio is Caribisch Nederland"].
+
+scenario West_Betuwe_noemt_artikel_3_niet__dus_ligt_het_in_geen_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 16:
+    the deel van gemeente is "absent".
     the gemeente is "West Betuwe".
     the provincie is "Gelderland".
     q_regio expects answers [].
 
-scenario Zonder_plaats_van_vestiging_behoort_de_school_tot_geen_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 2:
+scenario Zonder_plaats_van_vestiging_behoort_de_school_tot_geen_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 17:
     % pending — waits for residue r1:
     % q_regio_van_school expects answers [].
 
-scenario Caribisch_Nederland_heeft_geen_kerst__en_meivakantie_uit_artikel_5 is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 3:
+scenario De_kerstvakantie_van_het_schooljaar_2026_2027_geldt_voor_elke_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 18:
+    the eerste jaar schooljaar is 2026.
+    the regio given is "Zuid".
+    q_kerstvakantie_eerste_dag expects answers ["the kerstvakantie eerste dag is 2026-12-19"].
+    q_kerstvakantie_laatste_dag expects answers ["the kerstvakantie laatste dag is 2027-01-03"].
+    q_meivakantie_eerste_dag expects answers ["the meivakantie eerste dag is 2027-04-24"].
+    q_meivakantie_laatste_dag expects answers ["the meivakantie laatste dag is 2027-05-02"].
+
+scenario Caribisch_Nederland_heeft_geen_kerst__en_meivakantie_uit_artikel_5 is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 19:
     the eerste jaar schooljaar is 2026.
     the regio given is "Caribisch Nederland".
     q_kerstvakantie_eerste_dag expects answers [].
     q_meivakantie_laatste_dag expects answers [].
 
-scenario Voor_een_jaar_buiten_de_regeling_stelt_zij_geen_zomervakantie_vast is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 4:
+scenario De_zomervakantie_van_2027_verschilt_per_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 20:
+    the jaar is 2027.
+    the regio given is "Noord".
+    q_zomervakantie_eerste_dag expects answers ["the zomervakantie eerste dag is 2027-07-10"].
+    q_zomervakantie_laatste_dag expects answers ["the zomervakantie laatste dag is 2027-08-22"].
+
+scenario In_regio_Zuid_loopt_de_zomervakantie_van_2027_tot_in_september is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 21:
+    the jaar is 2027.
+    the regio given is "Zuid".
+    q_zomervakantie_eerste_dag expects answers ["the zomervakantie eerste dag is 2027-07-24"].
+    q_zomervakantie_laatste_dag expects answers ["the zomervakantie laatste dag is 2027-09-05"].
+
+scenario Voor_een_jaar_buiten_de_regeling_stelt_zij_geen_zomervakantie_vast is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 22:
     the jaar is 2031.
     the regio given is "Noord".
     q_zomervakantie_eerste_dag expects answers [].
 
+scenario De_voormalige_gemeente_Aalburg_in_Altena_ligt_in_regio_Zuid is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 23:
+    the deel van gemeente is "Aalburg".
+    the gemeente is "Altena".
+    the provincie is "Noord-Brabant".
+    q_regio expects answers ["the regio is Zuid"].
+
+scenario De_kern_Hank_in_Altena_ligt_in_regio_Zuid is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 24:
+    the deel van gemeente is "Hank".
+    the gemeente is "Altena".
+    the provincie is "Noord-Brabant".
+    q_regio expects answers ["the regio is Zuid"].
+
+scenario Neder_Betuwe_ligt_in_regio_Midden is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 25:
+    the deel van gemeente is "absent".
+    the gemeente is "Neder-Betuwe".
+    the provincie is "Gelderland".
+    q_regio expects answers ["the regio is Midden"].
+
+scenario De_voormalige_gemeente_Dodewaard_in_Neder_Betuwe_ligt_in_regio_Zuid is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 26:
+    the deel van gemeente is "Dodewaard".
+    the gemeente is "Neder-Betuwe".
+    the provincie is "Gelderland".
+    q_regio expects answers ["the regio is Zuid"].
+
+scenario De_grote_vakantie_van_2028_in_Caribisch_Nederland is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 27:
+    the jaar is 2028.
+    the regio given is "Caribisch Nederland".
+    q_zomervakantie_eerste_dag expects answers ["the zomervakantie eerste dag is 2028-07-08"].
+    q_zomervakantie_laatste_dag expects answers ["the zomervakantie laatste dag is 2028-08-20"].
+
 query q_kerstvakantie_eerste_dag is:
     the kerstvakantie eerste dag is which date.
+
+query q_kerstvakantie_laatste_dag is:
+    the kerstvakantie laatste dag is which date.
+
+query q_meivakantie_eerste_dag is:
+    the meivakantie eerste dag is which date.
 
 query q_meivakantie_laatste_dag is:
     the meivakantie laatste dag is which date.
@@ -502,4 +649,7 @@ query q_regio_van_school is:
 
 query q_zomervakantie_eerste_dag is:
     the zomervakantie eerste dag is which date.
+
+query q_zomervakantie_laatste_dag is:
+    the zomervakantie laatste dag is which date.
 

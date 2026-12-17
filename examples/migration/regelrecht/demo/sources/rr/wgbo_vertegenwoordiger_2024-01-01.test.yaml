@@ -19,6 +19,16 @@
 - input:
     rr:wgbo_vertegenwoordiger#individuals.familie_relaties_item:
     - rr:wgbo_vertegenwoordiger#input.is_in_familie_relaties: true
+  name: Patient is wilsbekwaam - geen WGBO vertegenwoordiging
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: false
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_ids: '[]'
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input:
+    rr:wgbo_vertegenwoordiger#individuals.familie_relaties_item:
+    - rr:wgbo_vertegenwoordiger#input.is_in_familie_relaties: true
   name: Ouder is WGBO vertegenwoordiger voor wilsonbekwaam meerderjarig kind
   output:
     rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
@@ -82,6 +92,16 @@
 - input:
     rr:wgbo_vertegenwoordiger#individuals.familie_relaties_item:
     - rr:wgbo_vertegenwoordiger#input.is_in_familie_relaties: true
+  name: Neef/nicht is geen geldige WGBO vertegenwoordiger
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: false
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_ids: '[]'
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input:
+    rr:wgbo_vertegenwoordiger#individuals.familie_relaties_item:
+    - rr:wgbo_vertegenwoordiger#input.is_in_familie_relaties: true
   name: WGBO vertegenwoordiger krijgt volledige medische beslissingsrechten
   output:
     rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
@@ -103,6 +123,17 @@
   name: Schriftelijk gemachtigde is WGBO vertegenwoordiger (art. 7:465 lid 3 BW)
   output:
     rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: true
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
+  period:
+    start: 2025-03-01
+- input:
+    rr:wgbo_vertegenwoordiger#individuals.familie_relaties_item:
+    - rr:wgbo_vertegenwoordiger#input.is_in_familie_relaties: true
+  name: Echtgenoot die niet wenst op te treden is geen WGBO vertegenwoordiger (art.
+    7:465 lid 3 BW)
+  output:
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_heeft_delegaties: false
+    rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_subject_ids: '[]'
     rr:wgbo_vertegenwoordiger#wgbo_vertegenwoordiger_voldoet_aan_voorwaarden: true
   period:
     start: 2025-03-01

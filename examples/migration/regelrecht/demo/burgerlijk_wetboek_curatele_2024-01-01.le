@@ -205,7 +205,25 @@ scenario Curator_heeft_actieve_curatele_voor_curandus is, as stated in "sources/
 scenario Persoon_zonder_curatele_registraties_heeft_geen_delegaties is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 2:
     q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden expects answers [].
 
-scenario Curator_met_meerdere_curandussen_heeft_meerdere_delegaties is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 3:
+scenario Beeindigde_curatele_met_status_BEEINDIGD_geeft_geen_delegaties is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 3:
+    curatele_registraties_item_1 is a curatele_registraties_item.
+    curatele_registraties_item_1 is in curatele registraties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_curatele_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_curatele_subject_ids expects answers ["the burgerlijk wetboek curatele subject ids is []"].
+    q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek curatele voldoet aan voorwaarden holds"].
+
+scenario Curatele_met_einddatum_in_het_verleden_geeft_geen_delegaties is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 4:
+    curatele_registraties_item_1 is a curatele_registraties_item.
+    curatele_registraties_item_1 is in curatele registraties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_curatele_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_curatele_subject_ids expects answers ["the burgerlijk wetboek curatele subject ids is []"].
+    q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek curatele voldoet aan voorwaarden holds"].
+
+scenario Curator_met_meerdere_curandussen_heeft_meerdere_delegaties is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 5:
     curatele_registraties_item_1 is a curatele_registraties_item.
     curatele_registraties_item_1 is in curatele registraties.
     curatele_registraties_item_2 is a curatele_registraties_item.
@@ -214,7 +232,7 @@ scenario Curator_met_meerdere_curandussen_heeft_meerdere_delegaties is, as state
     % q_burgerlijk_wetboek_curatele_heeft_delegaties expects answers ["the rule burgerlijk wetboek curatele heeft delegaties holds"].
     q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek curatele voldoet aan voorwaarden holds"].
 
-scenario Mix_van_actieve_en_beeindigde_curatele is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 4:
+scenario Mix_van_actieve_en_beeindigde_curatele is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 6:
     curatele_registraties_item_1 is a curatele_registraties_item.
     curatele_registraties_item_1 is in curatele registraties.
     curatele_registraties_item_2 is a curatele_registraties_item.
@@ -223,7 +241,7 @@ scenario Mix_van_actieve_en_beeindigde_curatele is, as stated in "sources/rr/bur
     % q_burgerlijk_wetboek_curatele_heeft_delegaties expects answers ["the rule burgerlijk wetboek curatele heeft delegaties holds"].
     q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek curatele voldoet aan voorwaarden holds"].
 
-scenario Curatele_met_toekomstige_einddatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 5:
+scenario Curatele_met_toekomstige_einddatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_curatele.test.yaml" at case 7:
     curatele_registraties_item_1 is a curatele_registraties_item.
     curatele_registraties_item_1 is in curatele registraties.
     % pending — waits for residue r2:
@@ -232,6 +250,9 @@ scenario Curatele_met_toekomstige_einddatum_is_nog_actief is, as stated in "sour
 
 query q_burgerlijk_wetboek_curatele_heeft_delegaties is:
     the rule burgerlijk wetboek curatele heeft delegaties holds.
+
+query q_burgerlijk_wetboek_curatele_subject_ids is:
+    the burgerlijk wetboek curatele subject ids is which number.
 
 query q_burgerlijk_wetboek_curatele_voldoet_aan_voorwaarden is:
     the rule burgerlijk wetboek curatele voldoet aan voorwaarden holds.

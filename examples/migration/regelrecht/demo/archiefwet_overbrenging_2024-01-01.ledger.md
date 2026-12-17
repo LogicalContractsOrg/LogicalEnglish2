@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 10 |
 
-Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
+Fidelity: **8 of 8** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -37,6 +37,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Document_van_21_jaar_oud_moet_overgebracht_worden | q_moet_overgebracht_worden | pass |  |
+| Document_van_21_jaar_oud_moet_overgebracht_worden | q_uiterste_overbrengdatum | pass |  |
 | Document_van_19_jaar_oud_hoeft_nog_niet_overgebracht_te_worden | q_moet_overgebracht_worden | pass |  |
 | Document_voor_vernietiging_wordt_niet_overgebracht | q_moet_overgebracht_worden | pass |  |
 | Overbrenging_kan_opgeschort_worden_bij_veelvuldig_gebruik_met_machtiging_binnen_de_termijn | q_moet_overgebracht_worden | pass |  |
@@ -47,10 +49,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 24 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 35 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 8 (8 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 6 |
-| not taken: a When on another law | 7 |
-| not taken: a step the reader does not take | 11 |
+| taken: checked or pending | 8 |
+| not taken: a When on another law | 27 |

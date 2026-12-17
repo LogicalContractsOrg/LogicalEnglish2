@@ -117,8 +117,38 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":11,
+    "passed":19,
     "tests": [
+      {
+	"detail":"",
+	"query":"q_heeft_haccp_verplichting",
+	"result":"pass",
+	"scenario":"Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting"
+      },
+      {
+	"detail":"",
+	"query":"q_is_levensmiddelenbedrijf",
+	"result":"pass",
+	"scenario":"Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting"
+      },
+      {
+	"detail":"",
+	"query":"q_voldoet_aan_verplichting",
+	"result":"pass",
+	"scenario":"Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting"
+      },
+      {
+	"detail":"",
+	"query":"q_warenwet_haccp_is_geregistreerd",
+	"result":"pass",
+	"scenario":"Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting"
+      },
+      {
+	"detail":"",
+	"query":"q_warenwet_haccp_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting"
+      },
       {
 	"detail":"",
 	"query":"q_heeft_haccp_verplichting",
@@ -142,6 +172,24 @@
 	"query":"q_warenwet_haccp_voldoet_aan_voorwaarden",
 	"result":"pass",
 	"scenario":"Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet"
+      },
+      {
+	"detail":"",
+	"query":"q_is_levensmiddelenbedrijf",
+	"result":"pass",
+	"scenario":"Supermarkt__SBI_4711__met_eigen_HACCP_plan___voldoet"
+      },
+      {
+	"detail":"",
+	"query":"q_voldoet_aan_verplichting",
+	"result":"pass",
+	"scenario":"Supermarkt__SBI_4711__met_eigen_HACCP_plan___voldoet"
+      },
+      {
+	"detail":"",
+	"query":"q_warenwet_haccp_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Supermarkt__SBI_4711__met_eigen_HACCP_plan___voldoet"
       },
       {
 	"detail":"",
@@ -197,5 +245,5 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":4
+  "source_tests":6
 }

@@ -109,7 +109,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":4,
+    "passed":10,
     "tests": [
       {
 	"detail":"",
@@ -119,15 +119,51 @@
       },
       {
 	"detail":"",
+	"query":"q_beperking_reden",
+	"result":"pass",
+	"scenario":"Document_met_privacybeperking_is_niet_openbaar_binnen_de_termijn"
+      },
+      {
+	"detail":"",
+	"query":"q_is_openbaar",
+	"result":"pass",
+	"scenario":"Document_met_privacybeperking_is_niet_openbaar_binnen_de_termijn"
+      },
+      {
+	"detail":"",
+	"query":"q_openbaar_vanaf_datum",
+	"result":"pass",
+	"scenario":"Document_met_privacybeperking_is_niet_openbaar_binnen_de_termijn"
+      },
+      {
+	"detail":"",
 	"query":"q_is_openbaar",
 	"result":"pass",
 	"scenario":"Document_met_privacybeperking_wordt_openbaar_na_75_jaar"
       },
       {
 	"detail":"",
+	"query":"q_beperking_reden",
+	"result":"pass",
+	"scenario":"Document_met_staatsbelang_beperking_en_ministerraadsbesluit_blijft_beperkt_na_75_jaar"
+      },
+      {
+	"detail":"",
+	"query":"q_is_openbaar",
+	"result":"pass",
+	"scenario":"Document_met_staatsbelang_beperking_en_ministerraadsbesluit_blijft_beperkt_na_75_jaar"
+      },
+      {
+	"detail":"",
 	"query":"q_is_openbaar",
 	"result":"pass",
 	"scenario":"Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_openbaar_na_75_jaar"
+      },
+      {
+	"detail":"",
+	"query":"q_is_openbaar",
+	"result":"pass",
+	"scenario":"Document_met_privacybeperking_blijft_beperkt_na_75_jaar_bij_ministerbesluit"
       },
       {
 	"detail":"",
@@ -145,7 +181,13 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending": [],
-  "pending_expectations":0,
-  "source_tests":4
+  "pending": [
+    {
+      "query":"q_openbaar_vanaf_datum",
+      "reason":"RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed",
+      "scenario":"Document_met_privacybeperking_blijft_beperkt_na_75_jaar_bij_ministerbesluit"
+    }
+  ],
+  "pending_expectations":1,
+  "source_tests":7
 }

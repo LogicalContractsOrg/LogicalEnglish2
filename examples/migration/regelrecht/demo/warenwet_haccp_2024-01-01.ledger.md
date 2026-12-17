@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 14 |
 
-Fidelity: **11 of 11** source test expectation(s) reproduced (100%).
+Fidelity: **19 of 19** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -41,10 +41,18 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting | q_heeft_haccp_verplichting | pass |  |
+| Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting | q_is_levensmiddelenbedrijf | pass |  |
+| Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting | q_voldoet_aan_verplichting | pass |  |
+| Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting | q_warenwet_haccp_is_geregistreerd | pass |  |
+| Horecabedrijf__SBI_56102__met_hygiënecode___voldoet_aan_verplichting | q_warenwet_haccp_voldoet_aan_voorwaarden | pass |  |
 | Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet | q_heeft_haccp_verplichting | pass |  |
 | Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet | q_is_levensmiddelenbedrijf | pass |  |
 | Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet | q_voldoet_aan_verplichting | pass |  |
 | Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet | q_warenwet_haccp_voldoet_aan_voorwaarden | pass |  |
+| Supermarkt__SBI_4711__met_eigen_HACCP_plan___voldoet | q_is_levensmiddelenbedrijf | pass |  |
+| Supermarkt__SBI_4711__met_eigen_HACCP_plan___voldoet | q_voldoet_aan_verplichting | pass |  |
+| Supermarkt__SBI_4711__met_eigen_HACCP_plan___voldoet | q_warenwet_haccp_voldoet_aan_voorwaarden | pass |  |
 | Bedrijf_met_niet_voedings_SBI_maar_serveert_wel_voedsel___verplichting_geldt | q_heeft_haccp_verplichting | pass |  |
 | Bedrijf_met_niet_voedings_SBI_maar_serveert_wel_voedsel___verplichting_geldt | q_is_levensmiddelenbedrijf | pass |  |
 | Bedrijf_met_niet_voedings_SBI_maar_serveert_wel_voedsel___verplichting_geldt | q_voldoet_aan_verplichting | pass |  |
@@ -56,10 +64,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 21 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 11 (11 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 24 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 19 (19 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| not written: an output the twin does not compute, or a scenario with no expectation it can state | 1 |
-| taken: checked or pending | 11 |
-| not taken: a step the reader does not take | 9 |
+| not written: an output the twin does not compute, or a scenario with no expectation it can state | 5 |
+| taken: checked or pending | 19 |

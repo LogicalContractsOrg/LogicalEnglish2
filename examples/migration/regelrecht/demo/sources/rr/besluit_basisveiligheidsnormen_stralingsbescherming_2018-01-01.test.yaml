@@ -1,4 +1,26 @@
 - input:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.dosis_buiten_locatie: 0.05
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_huid: 20
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 0.5
+  name: Stralingsdosis onder alle limieten
+  output:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: false
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten: '[]'
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.dosis_buiten_locatie: 0.08
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_huid: 30
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 1
+  name: Effectieve dosis net op de limiet (1 mSv/jaar)
+  output:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: false
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten: '[]'
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: true
+  period:
+    start: 2024-07-01
+- input:
     rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.dosis_buiten_locatie: 0.08
     rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_huid: 30
     rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 1.5
@@ -36,6 +58,26 @@
   output:
     rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: true
     rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: false
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.dosis_buiten_locatie: 0.0001
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_huid: 0.1
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 0.001
+  name: Zeer lage stralingsdosis (optimalisatie)
+  output:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: false
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten: '[]'
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: true
+  period:
+    start: 2024-07-01
+- input:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#input.verwachte_dosis_jaar: 0.8
+  name: Alleen algemene dosis opgegeven (andere waarden niet ingevuld)
+  output:
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#dosislimiet_overschreden: false
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#overschreden_limieten: '[]'
+    rr:besluit_basisveiligheidsnormen_stralingsbescherming#vergunning_toegestaan_straling: true
   period:
     start: 2024-07-01
 - input:

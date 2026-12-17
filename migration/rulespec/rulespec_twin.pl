@@ -1958,7 +1958,10 @@ scalar(call(days_between, [A, B]), Ctx, D, G0, G) :- !,
 %   A date a number of months after another (a Catala duration, in months):
 %   LE's `*a date* is *a number* months after *a date*`.
 scalar(call(add_months, [A, N]), Ctx, L, G0, G) :- !,
-    scalar(A, Ctx, DA, G0, G1), scalar(N, Ctx, XN, G1, [le_is_months_after(L, XN, DA)|G]).
+    scalar(A, Ctx, DA, G0, G1), scalar(N, Ctx, XN0, G1, G2),
+    (   ( var(XN0) ; number(XN0) ) -> XN = XN0, G2 = [le_is_months_after(L, XN, DA)|G]
+    ;   G2 = [XN is XN0, le_is_months_after(L, XN, DA)|G]          % (a number of months computed: `N * 12`)
+    ).
 %   An age in whole years from a date to another: the whole months between
 %   them (LE's `*a date* is *a number* months after *a date*`), divided by 12.
 scalar(call(whole_years, [A, B]), Ctx, M // 12, G0, G) :- !,

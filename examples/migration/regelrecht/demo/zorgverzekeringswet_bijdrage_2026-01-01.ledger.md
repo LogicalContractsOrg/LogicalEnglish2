@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 59 |
 
-Fidelity: **1 of 1** source test expectation(s) reproduced (100%).
+Fidelity: **16 of 16** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -86,14 +86,28 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Werknemer_met_hoog_tarief__werkgeversheffing_ | q_bijdrage_type | pass |  |
+| Werknemer_met_hoog_tarief__werkgeversheffing_ | q_verschuldigde_bijdrage_in_eurocent | pass |  |
+| Werknemer_met_hoog_tarief__werkgeversheffing_ | q_zorgverzekeringswet_bijdrage_bijdrage_inkomen_in_eurocent | pass |  |
+| Werknemer_met_hoog_tarief__werkgeversheffing_ | q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden | pass |  |
+| AOW_gerechtigde_met_laag_tarief | q_bijdrage_type | pass |  |
+| AOW_gerechtigde_met_laag_tarief | q_is_aow_gerechtigd | pass |  |
+| AOW_gerechtigde_met_laag_tarief | q_verschuldigde_bijdrage_in_eurocent | pass |  |
+| AOW_gerechtigde_met_laag_tarief | q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden | pass |  |
+| Zelfstandige_zonder_werkgever | q_bijdrage_type | pass |  |
+| Zelfstandige_zonder_werkgever | q_verschuldigde_bijdrage_in_eurocent | pass |  |
+| Zelfstandige_zonder_werkgever | q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden | pass |  |
+| Werknemer_met_inkomen_boven_maximum | q_bijdrage_inkomen_begrensd_in_eurocent | pass |  |
+| Werknemer_met_inkomen_boven_maximum | q_bijdrage_type | pass |  |
+| Werknemer_met_inkomen_boven_maximum | q_verschuldigde_bijdrage_in_eurocent | pass |  |
+| Werknemer_met_inkomen_boven_maximum | q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden | pass |  |
 | Persoon_zonder_inkomen_is_toch_bijdrageplichtig__art__41_onvoorwaardelijk_ | q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 12 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 1 (1 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 16 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 16 (16 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 1 |
-| not taken: a step the reader does not take | 11 |
+| taken: checked or pending | 16 |

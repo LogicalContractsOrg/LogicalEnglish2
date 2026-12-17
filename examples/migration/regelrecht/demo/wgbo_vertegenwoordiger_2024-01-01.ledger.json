@@ -125,7 +125,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":14,
+    "passed":17,
     "tests": [
       {
 	"detail":"",
@@ -138,6 +138,12 @@
 	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
 	"result":"pass",
 	"scenario":"Geregistreerd_partner_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Patient_is_wilsbekwaam___geen_WGBO_vertegenwoordiging"
       },
       {
 	"detail":"",
@@ -185,6 +191,12 @@
 	"detail":"",
 	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
 	"result":"pass",
+	"scenario":"Neef_nicht_is_geen_geldige_WGBO_vertegenwoordiger"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
 	"scenario":"WGBO_vertegenwoordiger_krijgt_volledige_medische_beslissingsrechten"
       },
       {
@@ -198,6 +210,12 @@
 	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
 	"result":"pass",
 	"scenario":"Schriftelijk_gemachtigde_is_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_"
+      },
+      {
+	"detail":"",
+	"query":"q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Echtgenoot_die_niet_wenst_op_te_treden_is_geen_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_"
       },
       {
 	"detail":"",
@@ -231,6 +249,16 @@
       "query":"q_wgbo_vertegenwoordiger_heeft_delegaties",
       "reason":"waits for residue r2",
       "scenario":"Geregistreerd_partner_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner"
+    },
+    {
+      "query":"q_wgbo_vertegenwoordiger_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Patient_is_wilsbekwaam___geen_WGBO_vertegenwoordiging"
+    },
+    {
+      "query":"q_wgbo_vertegenwoordiger_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Patient_is_wilsbekwaam___geen_WGBO_vertegenwoordiging"
     },
     {
       "query":"q_wgbo_vertegenwoordiger_heeft_delegaties",
@@ -270,12 +298,32 @@
     {
       "query":"q_wgbo_vertegenwoordiger_heeft_delegaties",
       "reason":"waits for residue r2",
+      "scenario":"Neef_nicht_is_geen_geldige_WGBO_vertegenwoordiger"
+    },
+    {
+      "query":"q_wgbo_vertegenwoordiger_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Neef_nicht_is_geen_geldige_WGBO_vertegenwoordiger"
+    },
+    {
+      "query":"q_wgbo_vertegenwoordiger_heeft_delegaties",
+      "reason":"waits for residue r2",
       "scenario":"Persoon_met_zowel_wilsbekwame_als_wilsonbekwame_familieleden"
     },
     {
       "query":"q_wgbo_vertegenwoordiger_heeft_delegaties",
       "reason":"waits for residue r2",
       "scenario":"Schriftelijk_gemachtigde_is_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_"
+    },
+    {
+      "query":"q_wgbo_vertegenwoordiger_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Echtgenoot_die_niet_wenst_op_te_treden_is_geen_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_"
+    },
+    {
+      "query":"q_wgbo_vertegenwoordiger_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Echtgenoot_die_niet_wenst_op_te_treden_is_geen_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_"
     },
     {
       "query":"q_wgbo_vertegenwoordiger_heeft_delegaties",
@@ -288,6 +336,6 @@
       "scenario":"Kleinkind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_grootouder__art__7_465_lid_3_BW_"
     }
   ],
-  "pending_expectations":13,
-  "source_tests":14
+  "pending_expectations":19,
+  "source_tests":17
 }

@@ -208,7 +208,35 @@ scenario WSNP_bewindvoerder_heeft_actieve_schuldsanering is, as stated in "sourc
     % pending — waits for residue r2:
     % q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden expects answers ["the rule faillissementswet wsnp bewindvoerder voldoet aan voorwaarden holds"].
 
-scenario Bewindvoerder_heeft_meerdere_actieve_WSNP_zaken is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 2:
+scenario Persoon_is_geen_WSNP_bewindvoerder is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 2:
+    % pending — waits for residue r3:
+    % q_faillissementswet_wsnp_bewindvoerder_heeft_delegaties expects answers [].
+    % pending — waits for residue r4:
+    % q_faillissementswet_wsnp_bewindvoerder_subject_ids expects answers ["the faillissementswet wsnp bewindvoerder subject ids is []"].
+    % pending — waits for residue r2:
+    % q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden expects answers [].
+
+scenario Voltooide_WSNP_met_schone_lei___bewindvoerder_heeft_geen_actieve_delegaties_meer is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 3:
+    wsnp_registraties_item_1 is a wsnp_registraties_item.
+    wsnp_registraties_item_1 is in wsnp registraties.
+    % pending — waits for residue r3:
+    % q_faillissementswet_wsnp_bewindvoerder_heeft_delegaties expects answers [].
+    % pending — waits for residue r4:
+    % q_faillissementswet_wsnp_bewindvoerder_subject_ids expects answers ["the faillissementswet wsnp bewindvoerder subject ids is []"].
+    % pending — waits for residue r2:
+    % q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden expects answers [].
+
+scenario WSNP_beeindigd_zonder_schone_lei is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 4:
+    wsnp_registraties_item_1 is a wsnp_registraties_item.
+    wsnp_registraties_item_1 is in wsnp registraties.
+    % pending — waits for residue r3:
+    % q_faillissementswet_wsnp_bewindvoerder_heeft_delegaties expects answers [].
+    % pending — waits for residue r4:
+    % q_faillissementswet_wsnp_bewindvoerder_subject_ids expects answers ["the faillissementswet wsnp bewindvoerder subject ids is []"].
+    % pending — waits for residue r2:
+    % q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden expects answers [].
+
+scenario Bewindvoerder_heeft_meerdere_actieve_WSNP_zaken is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 5:
     wsnp_registraties_item_1 is a wsnp_registraties_item.
     wsnp_registraties_item_1 is in wsnp registraties.
     wsnp_registraties_item_2 is a wsnp_registraties_item.
@@ -220,7 +248,7 @@ scenario Bewindvoerder_heeft_meerdere_actieve_WSNP_zaken is, as stated in "sourc
     % pending — waits for residue r2:
     % q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden expects answers ["the rule faillissementswet wsnp bewindvoerder voldoet aan voorwaarden holds"].
 
-scenario Mix_van_actieve_en_voltooide_WSNP_zaken___alleen_actieve_tellen_mee is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 3:
+scenario Mix_van_actieve_en_voltooide_WSNP_zaken___alleen_actieve_tellen_mee is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 6:
     wsnp_registraties_item_1 is a wsnp_registraties_item.
     wsnp_registraties_item_1 is in wsnp registraties.
     wsnp_registraties_item_2 is a wsnp_registraties_item.
@@ -230,7 +258,7 @@ scenario Mix_van_actieve_en_voltooide_WSNP_zaken___alleen_actieve_tellen_mee is,
     % pending — waits for residue r2:
     % q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden expects answers ["the rule faillissementswet wsnp bewindvoerder voldoet aan voorwaarden holds"].
 
-scenario WSNP_met_einddatum_in_de_toekomst_is_nog_actief is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 4:
+scenario WSNP_met_einddatum_in_de_toekomst_is_nog_actief is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 7:
     wsnp_registraties_item_1 is a wsnp_registraties_item.
     wsnp_registraties_item_1 is in wsnp registraties.
     % pending — waits for residue r3:
@@ -238,7 +266,7 @@ scenario WSNP_met_einddatum_in_de_toekomst_is_nog_actief is, as stated in "sourc
     % pending — waits for residue r2:
     % q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden expects answers ["the rule faillissementswet wsnp bewindvoerder voldoet aan voorwaarden holds"].
 
-scenario WSNP_bewindvoerder_heeft_correcte_rechten_voor_boedelbeheer is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 5:
+scenario WSNP_bewindvoerder_heeft_correcte_rechten_voor_boedelbeheer is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 8:
     wsnp_registraties_item_1 is a wsnp_registraties_item.
     wsnp_registraties_item_1 is in wsnp registraties.
     % pending — waits for residue r3:
@@ -246,13 +274,13 @@ scenario WSNP_bewindvoerder_heeft_correcte_rechten_voor_boedelbeheer is, as stat
     % pending — waits for residue r2:
     % q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden expects answers ["the rule faillissementswet wsnp bewindvoerder voldoet aan voorwaarden holds"].
 
-scenario WSNP_standaardduur_van_18_maanden is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 6:
+scenario WSNP_standaardduur_van_18_maanden is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 9:
     wsnp_registraties_item_1 is a wsnp_registraties_item.
     wsnp_registraties_item_1 is in wsnp registraties.
     % pending — waits for residue r2:
     % q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden expects answers ["the rule faillissementswet wsnp bewindvoerder voldoet aan voorwaarden holds"].
 
-scenario Sanietnamen_bevatten_WSNP_Boedel_prefix is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 7:
+scenario Sanietnamen_bevatten_WSNP_Boedel_prefix is, as stated in "sources/rr/faillissementswet_wsnp_bewindvoerder.test.yaml" at case 10:
     wsnp_registraties_item_1 is a wsnp_registraties_item.
     wsnp_registraties_item_1 is in wsnp registraties.
     % pending — waits for residue r2:
@@ -260,6 +288,9 @@ scenario Sanietnamen_bevatten_WSNP_Boedel_prefix is, as stated in "sources/rr/fa
 
 query q_faillissementswet_wsnp_bewindvoerder_heeft_delegaties is:
     the rule faillissementswet wsnp bewindvoerder heeft delegaties holds.
+
+query q_faillissementswet_wsnp_bewindvoerder_subject_ids is:
+    the faillissementswet wsnp bewindvoerder subject ids is which number.
 
 query q_faillissementswet_wsnp_bewindvoerder_voldoet_aan_voorwaarden is:
     the rule faillissementswet wsnp bewindvoerder voldoet aan voorwaarden holds.

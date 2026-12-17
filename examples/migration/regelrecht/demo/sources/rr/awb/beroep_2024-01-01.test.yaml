@@ -16,3 +16,53 @@
     rr:awb/beroep#beroepstermijn: 6
   period:
     start: 2024-06-01
+- input:
+    rr:awb/beroep#individuals.gebeurtenissen_item:
+    - rr:awb/beroep#input.gebeurtenissen_event_type: Objected
+      rr:awb/beroep#input.is_in_gebeurtenissen: true
+    rr:awb/beroep#input.jurisdictie_rechtbank: RECHTBANK_DEN_HAAG
+    rr:awb/beroep#input.wet_decision_type: TOEKENNING
+    rr:awb/beroep#input.wet_legal_character: BESCHIKKING
+    rr:awb/beroep#input.wet_name: participatiewet
+    rr:awb/beroep#input.wet_voorbereidingsprocedure: REGULIER
+    rr:awb/beroep#input.zaak_status: IN_REVIEW
+  name: Geen beroep mogelijk zonder afwijzende beslissing op bezwaar
+  output:
+    rr:awb/beroep#awb_beroep_reden_niet_mogelijk: er is nog geen afwijzende beslissing
+      op bezwaar
+    rr:awb/beroep#beroep_mogelijk: false
+  period:
+    start: 2024-06-01
+- input:
+    rr:awb/beroep#individuals.gebeurtenissen_item: []
+    rr:awb/beroep#input.jurisdictie_rechtbank: RECHTBANK_DEN_HAAG
+    rr:awb/beroep#input.wet_decision_type: TOEKENNING
+    rr:awb/beroep#input.wet_legal_character: BESCHIKKING
+    rr:awb/beroep#input.wet_name: participatiewet
+    rr:awb/beroep#input.wet_voorbereidingsprocedure: UITGEBREID
+    rr:awb/beroep#input.zaak_status: IN_REVIEW
+  name: Direct beroep bij uitgebreide voorbereidingsprocedure
+  output:
+    rr:awb/beroep#beroep_mogelijk: true
+    rr:awb/beroep#direct_beroep: true
+    rr:awb/beroep#reden_direct_beroep: besluit is voorbereid met uitgebreide procedure
+  period:
+    start: 2024-06-01
+- input:
+    rr:awb/beroep#individuals.gebeurtenissen_item:
+    - rr:awb/beroep#input.gebeurtenissen_event_type: Objected
+      rr:awb/beroep#input.is_in_gebeurtenissen: true
+    rr:awb/beroep#input.adres: present
+    rr:awb/beroep#input.jurisdictie_rechtbank: RECHTBANK_MIDDEN_NEDERLAND
+    rr:awb/beroep#input.wet_decision_type: TOEKENNING
+    rr:awb/beroep#input.wet_legal_character: BESCHIKKING
+    rr:awb/beroep#input.wet_name: vreemdelingenwet
+    rr:awb/beroep#input.wet_voorbereidingsprocedure: REGULIER
+    rr:awb/beroep#input.zaak_approved: false
+    rr:awb/beroep#input.zaak_status: DECIDED
+  name: Vreemdelingenzaak loopt via de rechtbank als categorie, niet als vaste naam
+  output:
+    rr:awb/beroep#bevoegde_rechtbank: RECHTBANK_MIDDEN_NEDERLAND
+    rr:awb/beroep#type_rechter: RECHTBANK
+  period:
+    start: 2024-06-01

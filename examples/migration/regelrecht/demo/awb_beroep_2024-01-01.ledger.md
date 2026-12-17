@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 27 |
 
-Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
+Fidelity: **10 of 10** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -57,14 +57,20 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar | q_awb_beroep_reden_niet_mogelijk | pass |  |
 | Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar | q_beroep_mogelijk | pass |  |
 | Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar | q_beroepstermijn | pass |  |
+| Geen_beroep_mogelijk_zonder_afwijzende_beslissing_op_bezwaar | q_awb_beroep_reden_niet_mogelijk | pass |  |
+| Geen_beroep_mogelijk_zonder_afwijzende_beslissing_op_bezwaar | q_beroep_mogelijk | pass |  |
+| Direct_beroep_bij_uitgebreide_voorbereidingsprocedure | q_beroep_mogelijk | pass |  |
+| Direct_beroep_bij_uitgebreide_voorbereidingsprocedure | q_direct_beroep | pass |  |
+| Direct_beroep_bij_uitgebreide_voorbereidingsprocedure | q_reden_direct_beroep | pass |  |
+| Vreemdelingenzaak_loopt_via_de_rechtbank_als_categorie__niet_als_vaste_naam | q_bevoegde_rechtbank | pass |  |
+| Vreemdelingenzaak_loopt_via_de_rechtbank_als_categorie__niet_als_vaste_naam | q_type_rechter | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 6 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 3 (3 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 10 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 10 (10 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 2 |
-| not taken: a step the reader does not take | 3 |
+| taken: checked or pending | 9 |
 | taken: is absent or is unknown (an expectation of no answer, when the twin computes the output) | 1 |

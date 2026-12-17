@@ -120,7 +120,8 @@ the openbaar vanaf datum is a date if
     it is not the case that the case is openbaar
     and the aanmaakdatum is a second date
     and the maximale beperking jaren is a number N
-    and the date is N * 12 months after the second date.
+    and a number M = N * 12
+    and the date is M months after the second date.
 
 scenario Overgebracht_document_zonder_beperking_is_openbaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 1:
     the calculation date is 2024-06-01.
@@ -130,7 +131,19 @@ scenario Overgebracht_document_zonder_beperking_is_openbaar is, as stated in "so
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
-scenario Document_met_privacybeperking_wordt_openbaar_na_75_jaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 2:
+scenario Document_met_privacybeperking_is_niet_openbaar_binnen_de_termijn is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    the aanmaakdatum is 2000-01-01.
+    the beperking termijn jaren is 75.
+    the beperking type is "PRIVACY".
+    the minister of gs besluit anders is "absent".
+    the ministerraad besluit staatsbelang is "absent".
+    the overbrengdatum is 2020-01-01.
+    q_beperking_reden expects answers ["the beperking reden is Beperkt vanwege eerbiediging van de persoonlijke levenssfeer"].
+    q_is_openbaar expects answers [].
+    q_openbaar_vanaf_datum expects answers ["the openbaar vanaf datum is 2075-01-01"].
+
+scenario Document_met_privacybeperking_wordt_openbaar_na_75_jaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 3:
     the calculation date is 2076-01-01.
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 75.
@@ -140,7 +153,18 @@ scenario Document_met_privacybeperking_wordt_openbaar_na_75_jaar is, as stated i
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
-scenario Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_openbaar_na_75_jaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 3:
+scenario Document_met_staatsbelang_beperking_en_ministerraadsbesluit_blijft_beperkt_na_75_jaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 4:
+    the calculation date is 2076-01-01.
+    the aanmaakdatum is 2000-01-01.
+    the beperking termijn jaren is 75.
+    the beperking type is "STAATSBELANG".
+    the minister of gs besluit anders is "absent".
+    the ministerraad besluit staatsbelang is "yes".
+    the overbrengdatum is 2020-01-01.
+    q_beperking_reden expects answers ["the beperking reden is Beperkt vanwege het belang van de Staat of zijn bondgenoten"].
+    q_is_openbaar expects answers [].
+
+scenario Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_openbaar_na_75_jaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 5:
     the calculation date is 2076-01-01.
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 75.
@@ -150,7 +174,19 @@ scenario Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_o
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
-scenario Document_met_korte_beperking_wordt_openbaar_na_termijn is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 4:
+scenario Document_met_privacybeperking_blijft_beperkt_na_75_jaar_bij_ministerbesluit is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 6:
+    the calculation date is 2076-01-01.
+    the aanmaakdatum is 2000-01-01.
+    the beperking termijn jaren is 75.
+    the beperking type is "PRIVACY".
+    the minister of gs besluit anders is "yes".
+    the ministerraad besluit staatsbelang is "absent".
+    the overbrengdatum is 2020-01-01.
+    q_is_openbaar expects answers [].
+    % pending — RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed:
+    % q_openbaar_vanaf_datum expects answers [].
+
+scenario Document_met_korte_beperking_wordt_openbaar_na_termijn is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 7:
     the calculation date is 2030-01-01.
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 10.
@@ -160,6 +196,12 @@ scenario Document_met_korte_beperking_wordt_openbaar_na_termijn is, as stated in
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
+query q_beperking_reden is:
+    the beperking reden is which text.
+
 query q_is_openbaar is:
     the case is openbaar.
+
+query q_openbaar_vanaf_datum is:
+    the openbaar vanaf datum is which date.
 

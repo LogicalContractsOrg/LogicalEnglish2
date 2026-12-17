@@ -15,9 +15,39 @@
     rr:archiefwet/openbaarheid#input.minister_of_gs_besluit_anders: absent
     rr:archiefwet/openbaarheid#input.ministerraad_besluit_staatsbelang: absent
     rr:archiefwet/openbaarheid#input.overbrengdatum: 2020-01-01
+  name: Document met privacybeperking is niet openbaar binnen de termijn
+  output:
+    rr:archiefwet/openbaarheid#beperking_reden: Beperkt vanwege eerbiediging van de
+      persoonlijke levenssfeer
+    rr:archiefwet/openbaarheid#is_openbaar: false
+    rr:archiefwet/openbaarheid#openbaar_vanaf_datum: 2075-01-01
+  period:
+    start: 2024-06-01
+- input:
+    rr:archiefwet/openbaarheid#input.aanmaakdatum: 2000-01-01
+    rr:archiefwet/openbaarheid#input.beperking_termijn_jaren: 75
+    rr:archiefwet/openbaarheid#input.beperking_type: PRIVACY
+    rr:archiefwet/openbaarheid#input.minister_of_gs_besluit_anders: absent
+    rr:archiefwet/openbaarheid#input.ministerraad_besluit_staatsbelang: absent
+    rr:archiefwet/openbaarheid#input.overbrengdatum: 2020-01-01
   name: Document met privacybeperking wordt openbaar na 75 jaar
   output:
     rr:archiefwet/openbaarheid#is_openbaar: true
+  period:
+    start: 2076-01-01
+- input:
+    rr:archiefwet/openbaarheid#input.aanmaakdatum: 2000-01-01
+    rr:archiefwet/openbaarheid#input.beperking_termijn_jaren: 75
+    rr:archiefwet/openbaarheid#input.beperking_type: STAATSBELANG
+    rr:archiefwet/openbaarheid#input.minister_of_gs_besluit_anders: absent
+    rr:archiefwet/openbaarheid#input.ministerraad_besluit_staatsbelang: yes
+    rr:archiefwet/openbaarheid#input.overbrengdatum: 2020-01-01
+  name: Document met staatsbelang beperking en ministerraadsbesluit blijft beperkt
+    na 75 jaar
+  output:
+    rr:archiefwet/openbaarheid#beperking_reden: Beperkt vanwege het belang van de
+      Staat of zijn bondgenoten
+    rr:archiefwet/openbaarheid#is_openbaar: false
   period:
     start: 2076-01-01
 - input:
@@ -31,6 +61,19 @@
     na 75 jaar
   output:
     rr:archiefwet/openbaarheid#is_openbaar: true
+  period:
+    start: 2076-01-01
+- input:
+    rr:archiefwet/openbaarheid#input.aanmaakdatum: 2000-01-01
+    rr:archiefwet/openbaarheid#input.beperking_termijn_jaren: 75
+    rr:archiefwet/openbaarheid#input.beperking_type: PRIVACY
+    rr:archiefwet/openbaarheid#input.minister_of_gs_besluit_anders: yes
+    rr:archiefwet/openbaarheid#input.ministerraad_besluit_staatsbelang: absent
+    rr:archiefwet/openbaarheid#input.overbrengdatum: 2020-01-01
+  name: Document met privacybeperking blijft beperkt na 75 jaar bij ministerbesluit
+  output:
+    rr:archiefwet/openbaarheid#is_openbaar: false
+    rr:archiefwet/openbaarheid#openbaar_vanaf_datum: $no_answer
   period:
     start: 2076-01-01
 - input:

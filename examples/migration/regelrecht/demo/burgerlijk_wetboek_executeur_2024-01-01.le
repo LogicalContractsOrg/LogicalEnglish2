@@ -196,7 +196,32 @@ scenario Executeur_heeft_actieve_nalatenschap is, as stated in "sources/rr/burge
     % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers ["the rule burgerlijk wetboek executeur heeft delegaties holds"].
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
-scenario Executeur_met_meerdere_actieve_nalatenschappen is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 2:
+scenario Persoon_is_geen_executeur is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 2:
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_executeur_subject_ids expects answers ["the burgerlijk wetboek executeur subject ids is []"].
+    q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers [].
+
+scenario Nalatenschap_is_afgewikkeld__status_AFGEWIKKELD_ is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 3:
+    executeur_registraties_item_1 is an executeur_registraties_item.
+    executeur_registraties_item_1 is in executeur registraties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_executeur_subject_ids expects answers ["the burgerlijk wetboek executeur subject ids is []"].
+    q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
+
+scenario Executeur_heeft_benoeming_afgewezen is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 4:
+    executeur_registraties_item_1 is an executeur_registraties_item.
+    executeur_registraties_item_1 is in executeur registraties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_executeur_subject_ids expects answers ["the burgerlijk wetboek executeur subject ids is []"].
+    q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
+
+scenario Executeur_met_meerdere_actieve_nalatenschappen is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 5:
     executeur_registraties_item_1 is an executeur_registraties_item.
     executeur_registraties_item_1 is in executeur registraties.
     executeur_registraties_item_2 is an executeur_registraties_item.
@@ -205,7 +230,7 @@ scenario Executeur_met_meerdere_actieve_nalatenschappen is, as stated in "source
     % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers ["the rule burgerlijk wetboek executeur heeft delegaties holds"].
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
-scenario Executeur_met_mix_van_actieve_en_afgewikkelde_nalatenschappen is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 3:
+scenario Executeur_met_mix_van_actieve_en_afgewikkelde_nalatenschappen is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 6:
     executeur_registraties_item_1 is an executeur_registraties_item.
     executeur_registraties_item_1 is in executeur registraties.
     executeur_registraties_item_2 is an executeur_registraties_item.
@@ -214,20 +239,32 @@ scenario Executeur_met_mix_van_actieve_en_afgewikkelde_nalatenschappen is, as st
     % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers ["the rule burgerlijk wetboek executeur heeft delegaties holds"].
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
-scenario Executeurschap_met_einddatum_in_de_toekomst_blijft_actief is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 4:
+scenario Executeurschap_met_einddatum_in_de_toekomst_blijft_actief is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 7:
     executeur_registraties_item_1 is an executeur_registraties_item.
     executeur_registraties_item_1 is in executeur registraties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers ["the rule burgerlijk wetboek executeur heeft delegaties holds"].
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
-scenario Executeur_heeft_correct_rechten_voor_nalatenschap_beheer is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 5:
+scenario Executeurschap_met_einddatum_in_het_verleden_is_niet_meer_actief is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 8:
+    executeur_registraties_item_1 is an executeur_registraties_item.
+    executeur_registraties_item_1 is in executeur registraties.
+    % pending — waits for residue r2:
+    % q_burgerlijk_wetboek_executeur_heeft_delegaties expects answers [].
+    % pending — waits for residue r3:
+    % q_burgerlijk_wetboek_executeur_subject_ids expects answers ["the burgerlijk wetboek executeur subject ids is []"].
+    q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
+
+scenario Executeur_heeft_correct_rechten_voor_nalatenschap_beheer is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 9:
     executeur_registraties_item_1 is an executeur_registraties_item.
     executeur_registraties_item_1 is in executeur registraties.
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 query q_burgerlijk_wetboek_executeur_heeft_delegaties is:
     the rule burgerlijk wetboek executeur heeft delegaties holds.
+
+query q_burgerlijk_wetboek_executeur_subject_ids is:
+    the burgerlijk wetboek executeur subject ids is which number.
 
 query q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden is:
     the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds.

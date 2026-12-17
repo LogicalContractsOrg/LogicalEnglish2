@@ -119,8 +119,9 @@ step(T, Rows, data(Table, Key, Recs)) :-
     table_records(Rows, Recs).
 step(T, _, eval(O, L)) :- quoted_after(T, "I evaluate ", [O, L]), !.
 step(T, _, expect(O, V)) :-
-    quoted_after(T, "output ", [O]), !,
-    split_string(T, "\"", "", Parts), last(Parts, Tail0),   % the text after the last quote
+    quoted_after(T, "output ", [O|_]), !,
+    format(string(Head), "output \"~w\"", [O]),               % the text after the output's name
+    sub_string(T, B, HL, _, Head), B1 is B + HL, sub_string(T, B1, _, 0, Tail0),
     normalize_space(string(Tail), Tail0),
     (   sub_string(Tail, 0, _, _, "equals ") -> sub_string(Tail, 7, _, 0, V0), value(V0, V)
     ;   sub_string(Tail, 0, _, _, "is ") -> sub_string(Tail, 3, _, 0, V0), value(V0, V)
@@ -141,6 +142,7 @@ value(S0, V) :-
     ;   S == "unknown" -> V = unknown
     ;   ( S == "absent" ; S == "null" ) -> V = null
     ;   number_string(N, S) -> V = N
+    ;   S == "\"null\"" -> V = null                       % (`equals "null"`: the runner reads no value)
     ;   sub_string(S, 0, 1, _, "\""), sub_string(S, 1, _, 1, In) -> V = In
     ;   V = S
     ).

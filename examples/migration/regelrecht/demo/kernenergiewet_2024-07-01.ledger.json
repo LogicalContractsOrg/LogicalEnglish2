@@ -165,8 +165,14 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":6,
+    "passed":9,
     "tests": [
+      {
+	"detail":"",
+	"query":"q_vergunning_vereist",
+	"result":"pass",
+	"scenario":"Transport_van_splijtstoffen_met_voldoende_dosis_en_financiële_zekerheid"
+      },
       {
 	"detail":"",
 	"query":"q_vergunning_vereist",
@@ -178,6 +184,18 @@
 	"query":"q_vergunning_vereist",
 	"result":"pass",
 	"scenario":"Nieuwe_kerninstallatie_zonder_financiële_zekerheid"
+      },
+      {
+	"detail":"",
+	"query":"q_vergunning_vereist",
+	"result":"pass",
+	"scenario":"Exploitatie_van_kerninstallatie_met_alle_voorwaarden_voldaan"
+      },
+      {
+	"detail":"",
+	"query":"q_vergunning_vereist",
+	"result":"pass",
+	"scenario":"Transport_van_ertsen_met_lage_stralingsdosis"
       },
       {
 	"detail":"",
@@ -217,12 +235,42 @@
     {
       "query":"q_vergunning_toegestaan",
       "reason":"waits for residue r2",
+      "scenario":"Transport_van_splijtstoffen_met_voldoende_dosis_en_financiële_zekerheid"
+    },
+    {
+      "query":"q_weigeringsgronden",
+      "reason":"waits for residue r1",
+      "scenario":"Transport_van_splijtstoffen_met_voldoende_dosis_en_financiële_zekerheid"
+    },
+    {
+      "query":"q_vergunning_toegestaan",
+      "reason":"waits for residue r2",
       "scenario":"Bezit_van_splijtstoffen_met_te_hoge_stralingsdosis"
     },
     {
       "query":"q_vergunning_toegestaan",
       "reason":"waits for residue r2",
       "scenario":"Nieuwe_kerninstallatie_zonder_financiële_zekerheid"
+    },
+    {
+      "query":"q_vergunning_toegestaan",
+      "reason":"waits for residue r2",
+      "scenario":"Exploitatie_van_kerninstallatie_met_alle_voorwaarden_voldaan"
+    },
+    {
+      "query":"q_weigeringsgronden",
+      "reason":"waits for residue r1",
+      "scenario":"Exploitatie_van_kerninstallatie_met_alle_voorwaarden_voldaan"
+    },
+    {
+      "query":"q_vergunning_toegestaan",
+      "reason":"waits for residue r2",
+      "scenario":"Transport_van_ertsen_met_lage_stralingsdosis"
+    },
+    {
+      "query":"q_weigeringsgronden",
+      "reason":"waits for residue r1",
+      "scenario":"Transport_van_ertsen_met_lage_stralingsdosis"
     },
     {
       "query":"q_vergunning_toegestaan",
@@ -235,6 +283,6 @@
       "scenario":"Meerdere_weigeringsgronden_tegelijk__hoge_dosis_en_geen_financiële_zekerheid_"
     }
   ],
-  "pending_expectations":4,
-  "source_tests":6
+  "pending_expectations":10,
+  "source_tests":9
 }

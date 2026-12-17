@@ -140,18 +140,19 @@ rule referentiedatum with provenance "zorgverzekeringswet/bijdrage, what it pass
 the referentiedatum is a date if
     the calculation date is the date.
 
-scenario Persoon_zonder_inkomen_is_toch_bijdrageplichtig__art__41_onvoorwaardelijk_ is, as stated in "sources/rr/zorgverzekeringswet/bijdrage.test.yaml" at case 1:
+scenario Werknemer_met_hoog_tarief__werkgeversheffing_ is, as stated in "sources/rr/zorgverzekeringswet/bijdrage.test.yaml" at case 1:
     the calculation date is 2026-07-01.
     the beleggingen is 0.
-    the bsn is 999200005.
+    the bsn is 999200001.
     the buitenlands inkomen is 0.
     the eigen woning is 0.
-    the geboortedatum is 1990-06-15.
+    the geboortedatum is 1985-05-20.
     the land verblijf is "".
-    the loon uit dienstbetrekking is 0.
+    the loon uit dienstbetrekking is 5000000.
     the nationaliteit is "".
     the onroerend goed is 0.
     the partner beleggingen is 0.
+    the partner bsn is "absent".
     the partner buitenlands inkomen is 0.
     the partner eigen woning is 0.
     the partner geboortedatum is "".
@@ -164,6 +165,166 @@ scenario Persoon_zonder_inkomen_is_toch_bijdrageplichtig__art__41_onvoorwaardeli
     the partner uitkeringen en pensioenen is 0.
     the partner vervreemdingsvoordelen is 0.
     the partner winst uit onderneming is 0.
+    the partnerschap type is "absent".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_bijdrage_type expects answers ["the bijdrage type is HOOG"].
+    q_verschuldigde_bijdrage_in_eurocent expects answers ["the verschuldigde bijdrage in eurocent is 325000"].
+    q_zorgverzekeringswet_bijdrage_bijdrage_inkomen_in_eurocent expects answers ["the zorgverzekeringswet bijdrage bijdrage inkomen in eurocent is 5000000"].
+    q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden expects answers ["the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds"].
+
+scenario AOW_gerechtigde_met_laag_tarief is, as stated in "sources/rr/zorgverzekeringswet/bijdrage.test.yaml" at case 2:
+    the calculation date is 2026-07-01.
+    the beleggingen is 0.
+    the bsn is 999200002.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1958-03-15.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "absent".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 3000000.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_bijdrage_type expects answers ["the bijdrage type is LAAG"].
+    q_is_aow_gerechtigd expects answers ["the case is aow gerechtigd"].
+    q_verschuldigde_bijdrage_in_eurocent expects answers ["the verschuldigde bijdrage in eurocent is 157500"].
+    q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden expects answers ["the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds"].
+
+scenario Zelfstandige_zonder_werkgever is, as stated in "sources/rr/zorgverzekeringswet/bijdrage.test.yaml" at case 3:
+    the calculation date is 2026-07-01.
+    the beleggingen is 0.
+    the bsn is 999200003.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1975-08-10.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "absent".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 7000000.
+    q_bijdrage_type expects answers ["the bijdrage type is HOOG"].
+    q_verschuldigde_bijdrage_in_eurocent expects answers ["the verschuldigde bijdrage in eurocent is 455000"].
+    q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden expects answers ["the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds"].
+
+scenario Werknemer_met_inkomen_boven_maximum is, as stated in "sources/rr/zorgverzekeringswet/bijdrage.test.yaml" at case 4:
+    the calculation date is 2026-07-01.
+    the beleggingen is 0.
+    the bsn is 999200004.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1980-01-01.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 10000000.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "absent".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_bijdrage_inkomen_begrensd_in_eurocent expects answers ["the bijdrage inkomen begrensd in eurocent is 7541200"].
+    q_bijdrage_type expects answers ["the bijdrage type is HOOG"].
+    q_verschuldigde_bijdrage_in_eurocent expects answers ["the verschuldigde bijdrage in eurocent is 490178"].
+    q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden expects answers ["the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds"].
+
+scenario Persoon_zonder_inkomen_is_toch_bijdrageplichtig__art__41_onvoorwaardelijk_ is, as stated in "sources/rr/zorgverzekeringswet/bijdrage.test.yaml" at case 5:
+    the calculation date is 2026-07-01.
+    the beleggingen is 0.
+    the bsn is 999200005.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1990-06-15.
+    the land verblijf is "".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "absent".
     the persoonsgebonden aftrek is 0.
     the reguliere voordelen is 0.
     the resultaat overige werkzaamheden is 0.
@@ -174,6 +335,21 @@ scenario Persoon_zonder_inkomen_is_toch_bijdrageplichtig__art__41_onvoorwaardeli
     the verwachting 65 is 20.5.
     the winst uit onderneming is 0.
     q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden expects answers ["the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds"].
+
+query q_bijdrage_inkomen_begrensd_in_eurocent is:
+    the bijdrage inkomen begrensd in eurocent is which number.
+
+query q_bijdrage_type is:
+    the bijdrage type is which text.
+
+query q_is_aow_gerechtigd is:
+    the case is aow gerechtigd.
+
+query q_verschuldigde_bijdrage_in_eurocent is:
+    the verschuldigde bijdrage in eurocent is which number.
+
+query q_zorgverzekeringswet_bijdrage_bijdrage_inkomen_in_eurocent is:
+    the zorgverzekeringswet bijdrage bijdrage inkomen in eurocent is which number.
 
 query q_zorgverzekeringswet_bijdrage_voldoet_aan_voorwaarden is:
     the rule zorgverzekeringswet bijdrage voldoet aan voorwaarden holds.

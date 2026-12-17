@@ -109,7 +109,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":9,
+    "passed":11,
     "tests": [
       {
 	"detail":"",
@@ -128,6 +128,18 @@
 	"query":"q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden",
 	"result":"pass",
 	"scenario":"Persoon_is_geen_bewindvoerder___geen_registraties"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Bewind_is_beeindigd_door_datum_einde_in_het_verleden"
+      },
+      {
+	"detail":"",
+	"query":"q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"Bewind_is_beeindigd_door_status_BEEINDIGD"
       },
       {
 	"detail":"",
@@ -189,6 +201,26 @@
     {
       "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
       "reason":"waits for residue r2",
+      "scenario":"Bewind_is_beeindigd_door_datum_einde_in_het_verleden"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Bewind_is_beeindigd_door_datum_einde_in_het_verleden"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
+      "scenario":"Bewind_is_beeindigd_door_status_BEEINDIGD"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_subject_ids",
+      "reason":"waits for residue r3",
+      "scenario":"Bewind_is_beeindigd_door_status_BEEINDIGD"
+    },
+    {
+      "query":"q_burgerlijk_wetboek_beschermingsbewind_heeft_delegaties",
+      "reason":"waits for residue r2",
       "scenario":"Bewind_met_toekomstige_einddatum_is_nog_actief"
     },
     {
@@ -217,6 +249,6 @@
       "scenario":"Bewind_met_einddatum_na_peildatum_is_nog_actief"
     }
   ],
-  "pending_expectations":8,
-  "source_tests":9
+  "pending_expectations":12,
+  "source_tests":11
 }

@@ -93,8 +93,26 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":2,
+    "passed":7,
     "tests": [
+      {
+	"detail":"",
+	"query":"q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden",
+	"result":"pass",
+	"scenario":"BV_met_deponeringsplicht___deadline_is_twaalf_maanden_na_boekjaareinde"
+      },
+      {
+	"detail":"",
+	"query":"q_handelsregisterwet_jaarrekening_volgende_deadline",
+	"result":"pass",
+	"scenario":"BV_met_deponeringsplicht___deadline_is_twaalf_maanden_na_boekjaareinde"
+      },
+      {
+	"detail":"",
+	"query":"q_heeft_deponeringsplicht",
+	"result":"pass",
+	"scenario":"BV_met_deponeringsplicht___deadline_is_twaalf_maanden_na_boekjaareinde"
+      },
       {
 	"detail":"",
 	"query":"q_handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden",
@@ -106,6 +124,18 @@
 	"query":"q_heeft_deponeringsplicht",
 	"result":"pass",
 	"scenario":"Eenmanszaak_heeft_geen_deponeringsplicht"
+      },
+      {
+	"detail":"",
+	"query":"q_reden_vrijstelling",
+	"result":"pass",
+	"scenario":"Ministeriële_ontheffing_verleend___vrijstelling_lid_5"
+      },
+      {
+	"detail":"",
+	"query":"q_reden_vrijstelling",
+	"result":"pass",
+	"scenario":"Toezending_aan_AFM___vrijstelling_lid_8"
       }
     ]
   },
@@ -125,5 +155,5 @@
     }
   ],
   "pending_expectations":1,
-  "source_tests":2
+  "source_tests":5
 }
