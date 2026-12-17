@@ -6,8 +6,8 @@
     rr:wet_brp/laa#input.belasting_adres: present
     rr:wet_brp/laa#input.belasting_adres_huisnummer: !!str 1
     rr:wet_brp/laa#input.belasting_adres_postcode: 9999ZZ
-    rr:wet_brp/laa#input.langdurig_afwezig: absent
-    rr:wet_brp/laa#input.onbestelbaar_retour: absent
+    rr:wet_brp/laa#input.langdurig_afwezig: false
+    rr:wet_brp/laa#input.onbestelbaar_retour: false
     rr:wet_brp/laa#input.toeslag_adres: present
     rr:wet_brp/laa#input.toeslag_adres_huisnummer: !!str 10
     rr:wet_brp/laa#input.toeslag_adres_postcode: 1234AB
@@ -22,8 +22,8 @@
     rr:wet_brp/laa#input.aantal_onbestelbaar: 0
     rr:wet_brp/laa#input.adres_huisnummer: !!str 25
     rr:wet_brp/laa#input.adres_postcode: 5678CD
-    rr:wet_brp/laa#input.langdurig_afwezig: absent
-    rr:wet_brp/laa#input.onbestelbaar_retour: absent
+    rr:wet_brp/laa#input.langdurig_afwezig: false
+    rr:wet_brp/laa#input.onbestelbaar_retour: false
   name: Toeslagen meldt twijfel over adres - genereert signaal type MELDING
   output:
     rr:wet_brp/laa#genereer_signaal: true
@@ -35,8 +35,8 @@
     rr:wet_brp/laa#input.aantal_onbestelbaar: 1
     rr:wet_brp/laa#input.adres_huisnummer: !!str 42
     rr:wet_brp/laa#input.adres_postcode: 9012EF
-    rr:wet_brp/laa#input.langdurig_afwezig: absent
-    rr:wet_brp/laa#input.onbestelbaar_retour: yes
+    rr:wet_brp/laa#input.langdurig_afwezig: false
+    rr:wet_brp/laa#input.onbestelbaar_retour: true
     rr:wet_brp/laa#input.toeslag_adres: present
     rr:wet_brp/laa#input.toeslag_adres_huisnummer: !!str 42
     rr:wet_brp/laa#input.toeslag_adres_postcode: 9012EF
@@ -54,8 +54,8 @@
     rr:wet_brp/laa#input.belasting_adres: present
     rr:wet_brp/laa#input.belasting_adres_huisnummer: !!str 100
     rr:wet_brp/laa#input.belasting_adres_postcode: 3456GH
-    rr:wet_brp/laa#input.langdurig_afwezig: absent
-    rr:wet_brp/laa#input.onbestelbaar_retour: absent
+    rr:wet_brp/laa#input.langdurig_afwezig: false
+    rr:wet_brp/laa#input.onbestelbaar_retour: false
     rr:wet_brp/laa#input.toeslag_adres: present
     rr:wet_brp/laa#input.toeslag_adres_huisnummer: !!str 100
     rr:wet_brp/laa#input.toeslag_adres_postcode: 3456GH
@@ -76,8 +76,8 @@
     rr:wet_brp/laa#input.belasting_adres: present
     rr:wet_brp/laa#input.belasting_adres_huisnummer: !!str 15
     rr:wet_brp/laa#input.belasting_adres_postcode: 7890IJ
-    rr:wet_brp/laa#input.langdurig_afwezig: absent
-    rr:wet_brp/laa#input.onbestelbaar_retour: absent
+    rr:wet_brp/laa#input.langdurig_afwezig: false
+    rr:wet_brp/laa#input.onbestelbaar_retour: false
     rr:wet_brp/laa#input.toeslag_adres: present
     rr:wet_brp/laa#input.toeslag_adres_huisnummer: !!str 15
     rr:wet_brp/laa#input.toeslag_adres_postcode: 7890IJ
@@ -94,8 +94,8 @@
     rr:wet_brp/laa#input.belasting_adres: present
     rr:wet_brp/laa#input.belasting_adres_huisnummer: !!str 200
     rr:wet_brp/laa#input.belasting_adres_postcode: 2345KL
-    rr:wet_brp/laa#input.langdurig_afwezig: absent
-    rr:wet_brp/laa#input.onbestelbaar_retour: absent
+    rr:wet_brp/laa#input.langdurig_afwezig: false
+    rr:wet_brp/laa#input.onbestelbaar_retour: false
     rr:wet_brp/laa#input.toeslag_adres: present
     rr:wet_brp/laa#input.toeslag_adres_huisnummer: !!str 200
     rr:wet_brp/laa#input.toeslag_adres_postcode: 2345KL
@@ -115,8 +115,8 @@
     rr:wet_brp/laa#input.belasting_adres: present
     rr:wet_brp/laa#input.belasting_adres_huisnummer: !!str 50
     rr:wet_brp/laa#input.belasting_adres_postcode: 6789MN
-    rr:wet_brp/laa#input.langdurig_afwezig: absent
-    rr:wet_brp/laa#input.onbestelbaar_retour: absent
+    rr:wet_brp/laa#input.langdurig_afwezig: false
+    rr:wet_brp/laa#input.onbestelbaar_retour: false
     rr:wet_brp/laa#input.toeslag_adres: present
     rr:wet_brp/laa#input.toeslag_adres_huisnummer: !!str 50
     rr:wet_brp/laa#input.toeslag_adres_postcode: 6789MN
@@ -130,8 +130,8 @@
     rr:wet_brp/laa#input.aantal_onbestelbaar: 0
     rr:wet_brp/laa#input.adres_huisnummer: !!str 75
     rr:wet_brp/laa#input.adres_postcode: 4567OP
-    rr:wet_brp/laa#input.langdurig_afwezig: absent
-    rr:wet_brp/laa#input.onbestelbaar_retour: absent
+    rr:wet_brp/laa#input.langdurig_afwezig: false
+    rr:wet_brp/laa#input.onbestelbaar_retour: false
   name: Combinatie van melding en profiel - signaal type blijft MELDING
   output:
     rr:wet_brp/laa#genereer_signaal: true

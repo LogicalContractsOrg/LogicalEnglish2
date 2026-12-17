@@ -1,0 +1,54 @@
+% wet_basisregistratie_personen — a twin of the RegelRecht law wet_basisregistratie_personen (valid from 2025-02-12; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/wet_basisregistratie_personen/2025-02-12.yaml (sha256 88ee5f3b5fd7e1ab69d573cff801ae33af1cf9dc91d020a0e57de5d5ddc2b41a).
+% RegelRecht law: {"$id":"wet_basisregistratie_personen","bwb_id":"BWBR0033715","name":"#wet_naam","publication_date":"2021-08-26","regulatory_layer":"WET","source":"sources/wet_basisregistratie_personen/2025-02-12.yaml","url":"https://wetten.overheid.nl/BWBR0033715/2025-02-12","valid_from":"2025-02-12"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the geboortedatum is *a text*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the peildatum is *a date*; scenario element.
+    the wet basisregistratie personen leeftijd is *a number*.
+    the rule wet basisregistratie personen heeft partner holds.
+    the wet basisregistratie personen wet naam is *a text*.
+
+the knowledge base rr_wet_basisregistratie_personen includes:
+
+
+% wet_basisregistratie_personen — rr:wet_basisregistratie_personen
+the text of "wet_basisregistratie_personen, article 2.7" is at "https://wetten.overheid.nl/BWBR0033715/2025-02-12#Artikel2.7".
+
+the text of "wet_basisregistratie_personen, article 2.8" is at "https://wetten.overheid.nl/BWBR0033715/2025-02-12#Artikel2.8".
+
+the text of "wet_basisregistratie_personen, article 4.21" is at "https://wetten.overheid.nl/BWBR0033715/2025-02-12#Artikel4.21".
+
+rule wet_basisregistratie_personen_leeftijd with provenance "wet_basisregistratie_personen, article 2.7":
+the wet basisregistratie personen leeftijd is a number N if
+    the geboortedatum is a text
+    and the peildatum is a date
+    and the date is a number M months after the text
+    and N = M // 12.
+
+rule wet_basisregistratie_personen_heeft_partner_1 with provenance "wet_basisregistratie_personen, article 2.8":
+the rule wet basisregistratie personen heeft partner holds if
+    the partnerschap type is a text
+    and the text is equal to "HUWELIJK".
+
+rule wet_basisregistratie_personen_heeft_partner_2 with provenance "wet_basisregistratie_personen, article 2.8":
+the rule wet basisregistratie personen heeft partner holds if
+    the partnerschap type is a text
+    and the text is equal to "GEREGISTREERD_PARTNERSCHAP".
+
+rule wet_basisregistratie_personen_wet_naam with provenance "wet_basisregistratie_personen, article 4.21":
+the wet basisregistratie personen wet naam is a text if
+    the text is equal to "Wet basisregistratie personen".
+

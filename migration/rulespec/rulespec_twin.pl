@@ -963,6 +963,12 @@ template_item(N, input(scalar), info(_, _, E, _), template(F, Text, [undefined])
     ;   entity_noun(E, Noun), article(Noun, A), format(string(Text), "the ~w of *~w ~w* is *~w ~w*", [W, A, Noun, VA, VN])
     ).
 
+%   A yes-or-no that a case may leave open (`assumable: true`, rr_twin:
+%   RegelRecht's unknown, RFC-036): an answer that needs it rests on it as
+%   an unknown; a case states its "no" as `it is not the case that …`.
+template_item(N, input(judgment), info(_, R, E, _), template(F, Text, [assumable])) :-
+    is_dict(R), get_dict(assumable, R, true), !,
+    functor_of(N, F), judgment_text(N, E, Text).
 template_item(N, input(judgment), info(_, _, E, _), template(F, Text, [undefined])) :-
     functor_of(N, F), judgment_text(N, E, Text).
 template_item(N, relation(As), _, template(F, Text, Adds)) :-
@@ -2626,7 +2632,13 @@ input_target(E, QE, _, G) :-
     entity_constant(E, 1, G).
 
 input_fact(N, judgment, E, X, V, Facts) :-
-    (   truthy(V) -> head_args(E, X, [], As), lit(N, As, L), Facts = [L] ; Facts = [] ).
+    (   truthy(V) -> head_args(E, X, [], As), lit(N, As, L), Facts = [L]
+    ;   ( V == false ; V == "false" ), assumable_input(N)       % (its "no" stated: not assumed)
+    ->  head_args(E, X, [], As), lit(N, As, L), Facts = [not(L)]
+    ;   Facts = []
+    ).
+
+assumable_input(N) :- sym(N, input(judgment), info(_, R, _, _)), is_dict(R), get_dict(assumable, R, true), !.
 input_fact(N, scalar, E, X, V0, [L]) :-
     number_input_value(V0, V), head_args(E, X, [V], As), lit(N, As, L).
 
@@ -2740,6 +2752,12 @@ expectation(K, V, X, Status, Exp) :-
     (   by_period(N), nb_current(rs_case_period, CP), CP \== none -> Per = [CP] ; Per = [] ),
     (   ( V == '$no_answer' ; V == "$no_answer" )   % an expectation of no answer (RegelRecht's absent or unknown)
     ->  Answers = []
+    ;   ( V == '$unknown' ; V == "$unknown" ), Kind = derived(judgment)   % RegelRecht's unknown: an answer on condition (rr_twin)
+    ->  head_args(E, X, Per, As), lit(N, As, L0),
+        ( Per = [CP] -> L = and(rs_calculation_period(CP), L0) ; L = L0 ),
+        Answers = [L], Unknowns = any
+    ;   ( V == '$unknown' ; V == "$unknown" )
+    ->  Answers = []
     ;   Kind = derived(judgment)
     ->  judgment_value(V, J),
         ( J == holds -> head_args(E, X, Per, As), lit(N, As, L0),
@@ -2752,7 +2770,7 @@ expectation(K, V, X, Status, Exp) :-
         ( Per = [CP] -> L = and(rs_calculation_period(CP), L0) ; L = L0 ),
         Answers = [L]
     ),
-    (   residue_rule(N, _) -> Exp0 = expects(Q, Answers)
+    (   Unknowns == any -> Exp0 = expects(Q, Answers, any)
     ;   Exp0 = expects(Q, Answers)
     ),
     (   nb_current(rs_pending_outputs, PO), memberchk(N-PW, PO)
@@ -2784,11 +2802,14 @@ merged(Es0, Q, E) :-
     rebuild(E1, All, E).
 
 exp_query(expects(Q, _), Q).
-exp_query(pending(_, expects(Q, _)), Q).
+exp_query(expects(Q, _, _), Q).
+exp_query(pending(_, E), Q) :- exp_query(E, Q).
 exp_answers(expects(_, A), A).
-exp_answers(pending(_, expects(_, A)), A).
+exp_answers(expects(_, A, _), A).
+exp_answers(pending(_, E), A) :- exp_answers(E, A).
 rebuild(expects(Q, _), A, expects(Q, A)).
-rebuild(pending(W, expects(Q, _)), A, pending(W, expects(Q, A))).
+rebuild(expects(Q, _, U), A, expects(Q, A, U)).
+rebuild(pending(W, E0), A, pending(W, E)) :- rebuild(E0, A, E).
 
 
 		 /*******************************

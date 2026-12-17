@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:wet_bibob#advies_uitgebracht",
-      "in_program":"the advies uitgebracht is *a text*",
+      "in_program":"the rule advies uitgebracht holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:wet_bibob#financieringsrisico",
-      "in_program":"the financieringsrisico is *a text*",
+      "in_program":"the rule financieringsrisico holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -27,7 +27,7 @@
     },
     {
       "element":"rr:wet_bibob#relatie_tot_strafbare_feiten",
-      "in_program":"the relatie tot strafbare feiten is *a text*",
+      "in_program":"the rule relatie tot strafbare feiten holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -35,7 +35,7 @@
     },
     {
       "element":"rr:wet_bibob#voorschriften_geadviseerd",
-      "in_program":"the voorschriften geadviseerd is *a text*",
+      "in_program":"the rule voorschriften geadviseerd holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -67,9 +67,9 @@
     },
     {
       "element":"rr:wet_bibob#advies_uitgebracht",
-      "in_program":"the advies uitgebracht is *a text*",
+      "in_program":"the rule advies uitgebracht holds",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },
@@ -107,9 +107,9 @@
     },
     {
       "element":"rr:wet_bibob#financieringsrisico",
-      "in_program":"the financieringsrisico is *a text*",
+      "in_program":"the rule financieringsrisico holds",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },

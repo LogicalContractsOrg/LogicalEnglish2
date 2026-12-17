@@ -24,9 +24,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|---|---|
 | rr:archiefwet/overbrenging#aanmaakdatum | input | encoded | input -> a fact the scenario states | the aanmaakdatum is *a date* |  |
 | rr:archiefwet/overbrenging#machtiging_datum | input | encoded | input -> a fact the scenario states | the machtiging datum is *a date* |  |
-| rr:archiefwet/overbrenging#opschortingsmachtiging | input | encoded | input -> a fact the scenario states | the opschortingsmachtiging is *a text* |  |
-| rr:archiefwet/overbrenging#veelvuldig_gebruik | input | encoded | input -> a fact the scenario states | the veelvuldig gebruik is *a text* |  |
-| rr:archiefwet/overbrenging#voor_vernietiging | input | encoded | input -> a fact the scenario states | the voor vernietiging is *a text* |  |
+| rr:archiefwet/overbrenging#opschortingsmachtiging | input | encoded | input -> a fact the scenario states | the rule opschortingsmachtiging holds |  |
+| rr:archiefwet/overbrenging#veelvuldig_gebruik | input | encoded | input -> a fact the scenario states | the rule veelvuldig gebruik holds |  |
+| rr:archiefwet/overbrenging#voor_vernietiging | input | encoded | input -> a fact the scenario states | the rule voor vernietiging holds |  |
 | rr:archiefwet/overbrenging#maximale_termijn_machtiging_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions | the maximale termijn machtiging jaren is *a number* |  |
 | rr:archiefwet/overbrenging#minimale_leeftijd_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions | the minimale leeftijd jaren is *a number* |  |
 | rr:archiefwet/overbrenging#uiterste_leeftijd_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions | the uiterste leeftijd jaren is *a number* |  |

@@ -22,7 +22,8 @@ rules:
 - dtype: Judgment
   kind: input
   name: heeft_niet_tijdig_geregistreerd_uwv
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: heeft_pensioengerechtigde_leeftijd_bereikt
 - dtype: Judgment

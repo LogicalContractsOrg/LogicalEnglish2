@@ -11,7 +11,7 @@
     },
     {
       "element":"rr:warenwet/haccp#heeft_haccp_systeem",
-      "in_program":"the heeft haccp systeem is *a text*",
+      "in_program":"the rule heeft haccp systeem holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -19,7 +19,7 @@
     },
     {
       "element":"rr:warenwet/haccp#is_geregistreerd_nvwa",
-      "in_program":"the is geregistreerd nvwa is *a text*",
+      "in_program":"the case is geregistreerd nvwa",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -83,9 +83,9 @@
     },
     {
       "element":"rr:warenwet/haccp#heeft_haccp_systeem",
-      "in_program":"the heeft haccp systeem is *a text*",
+      "in_program":"the rule heeft haccp systeem holds",
       "kind":"derived",
-      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     },

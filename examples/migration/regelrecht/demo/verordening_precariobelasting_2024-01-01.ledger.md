@@ -23,8 +23,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | rr:verordening_precariobelasting#heeft_actieve_vergunning | input | encoded | input -> a fact the scenario states | the rule heeft actieve vergunning holds |  |
-| rr:verordening_precariobelasting#heeft_terras | input | encoded | input -> a fact the scenario states | the heeft terras is *a text* |  |
-| rr:verordening_precariobelasting#is_openbare_weg | input | encoded | input -> a fact the scenario states | the is openbare weg is *a text* |  |
+| rr:verordening_precariobelasting#heeft_terras | input | encoded | input -> a fact the scenario states | the rule heeft terras holds |  |
+| rr:verordening_precariobelasting#is_openbare_weg | input | encoded | input -> a fact the scenario states | the case is openbare weg |  |
 | rr:verordening_precariobelasting#organisatie_gegevens_aantal_werknemers | input | encoded | input -> a fact the scenario states | the organisatie gegevens aantal werknemers is *a number* |  |
 | rr:verordening_precariobelasting#organisatie_gegevens_datum_aanvang | input | encoded | input -> a fact the scenario states | the organisatie gegevens datum aanvang is *a date* |  |
 | rr:verordening_precariobelasting#organisatie_gegevens_rechtsvorm | input | encoded | input -> a fact the scenario states | the organisatie gegevens rechtsvorm is *a text* |  |

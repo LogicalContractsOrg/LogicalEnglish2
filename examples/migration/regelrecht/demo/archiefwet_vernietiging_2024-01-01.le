@@ -17,9 +17,9 @@ the templates are:
     the calculation date is *a date*; scenario element.
     the aanmaakdatum is *a date*; scenario element.
     the bewaartermijn jaren is *a number*; scenario element.
-    the op selectielijst vernietiging is *a text*; scenario element.
-    the selectielijst gepubliceerd is *a text*; scenario element.
-    the selectielijst vastgesteld is *a text*; scenario element.
+    the rule op selectielijst vernietiging holds; unknown.
+    the rule selectielijst gepubliceerd holds; unknown.
+    the rule selectielijst vastgesteld holds; unknown.
     the rule mag vernietigd worden holds.
     the vernietig vanaf datum is *a date*.
     the reden niet vernietigen is *a text*.
@@ -34,22 +34,13 @@ the text of "Archiefwet 1995, article 5" is at "https://wetten.overheid.nl/BWBR0
 
 rule mag_vernietigd_worden with provenance "Archiefwet 1995, article 3":
 the rule mag vernietigd worden holds if
-    it is not the case that
-        the op selectielijst vernietiging is a text
-        and the text is equal to "no"
-    and it is not the case that
-        the selectielijst vastgesteld is a second text
-        and the second text is equal to "no"
-    and it is not the case that
-        the selectielijst gepubliceerd is a third text
-        and the third text is equal to "no"
+    the rule op selectielijst vernietiging holds
+    and the rule selectielijst vastgesteld holds
+    and the rule selectielijst gepubliceerd holds
     and the bewaartermijn jaren is a number
-    and the op selectielijst vernietiging is a fourth text
-    and the fourth text is equal to "yes"
-    and the selectielijst vastgesteld is a fifth text
-    and the fifth text is equal to "yes"
-    and the selectielijst gepubliceerd is a sixth text
-    and the sixth text is equal to "yes"
+    and the rule op selectielijst vernietiging holds
+    and the rule selectielijst vastgesteld holds
+    and the rule selectielijst gepubliceerd holds
     and the aanmaakdatum is a date
     and the calculation date is a second date
     and the second date is a number N months after the date
@@ -58,8 +49,7 @@ the rule mag vernietigd worden holds if
 
 rule vernietig_vanaf_datum with provenance "Archiefwet 1995, article 5":
 the vernietig vanaf datum is a date if
-    the op selectielijst vernietiging is a text
-    and the text is equal to "yes"
+    the rule op selectielijst vernietiging holds
     and the bewaartermijn jaren is a number
     and the aanmaakdatum is a second date
     and the bewaartermijn jaren is a number N
@@ -69,16 +59,13 @@ the vernietig vanaf datum is a date if
 rule reden_niet_vernietigen with provenance "Archiefwet 1995, article 5":
 the reden niet vernietigen is a text if
     it is not the case that the rule mag vernietigd worden holds
-    and the op selectielijst vernietiging is a second text
-    and the second text is equal to "no"
+    and it is not the case that the rule op selectielijst vernietiging holds
     and the text is equal to "Archiefstuk komt niet voor op een selectielijst voor vernietiging (mogelijk blijvend te bewaren)"
     otherwise it is not the case that the rule mag vernietigd worden holds
-    and the selectielijst vastgesteld is a third text
-    and the third text is equal to "no"
+    and it is not the case that the rule selectielijst vastgesteld holds
     and the text is equal to "Selectielijst is niet formeel vastgesteld volgens artikel 5 lid 2 Archiefwet"
     otherwise it is not the case that the rule mag vernietigd worden holds
-    and the selectielijst gepubliceerd is a fourth text
-    and the fourth text is equal to "no"
+    and it is not the case that the rule selectielijst gepubliceerd holds
     and the text is equal to "Selectielijst is niet bekendgemaakt in de Staatscourant volgens artikel 5 lid 3 Archiefwet"
     otherwise it is not the case that the rule mag vernietigd worden holds
     and the aanmaakdatum is a date
@@ -94,9 +81,9 @@ scenario Document_op_selectielijst_mag_vernietigd_worden_na_bewaartermijn is, as
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2015-01-01.
     the bewaartermijn jaren is 7.
-    the op selectielijst vernietiging is "yes".
-    the selectielijst gepubliceerd is "yes".
-    the selectielijst vastgesteld is "yes".
+    the rule op selectielijst vernietiging holds.
+    the rule selectielijst gepubliceerd holds.
+    the rule selectielijst vastgesteld holds.
     q_mag_vernietigd_worden expects answers ["the rule mag vernietigd worden holds"].
     q_vernietig_vanaf_datum expects answers ["the vernietig vanaf datum is 2022-01-01"].
 
@@ -104,18 +91,18 @@ scenario Document_op_selectielijst_mag_nog_niet_vernietigd_worden_voor_einde_bew
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2020-01-01.
     the bewaartermijn jaren is 7.
-    the op selectielijst vernietiging is "yes".
-    the selectielijst gepubliceerd is "yes".
-    the selectielijst vastgesteld is "yes".
+    the rule op selectielijst vernietiging holds.
+    the rule selectielijst gepubliceerd holds.
+    the rule selectielijst vastgesteld holds.
     q_mag_vernietigd_worden expects answers [].
     q_reden_niet_vernietigen expects answers ["the reden niet vernietigen is Bewaartermijn is nog niet verstreken"].
 
 scenario Document_niet_op_selectielijst_mag_niet_vernietigd_worden is, as stated in "sources/rr/archiefwet/vernietiging.test.yaml" at case 3:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
-    the op selectielijst vernietiging is "no".
-    the selectielijst gepubliceerd is "yes".
-    the selectielijst vastgesteld is "yes".
+    it is not the case that the rule op selectielijst vernietiging holds.
+    the rule selectielijst gepubliceerd holds.
+    the rule selectielijst vastgesteld holds.
     q_mag_vernietigd_worden expects answers [].
     q_reden_niet_vernietigen expects answers ["the reden niet vernietigen is Archiefstuk komt niet voor op een selectielijst voor vernietiging (mogelijk blijvend te bewaren)"].
 
@@ -123,9 +110,9 @@ scenario Document_mag_niet_vernietigd_worden_als_selectielijst_niet_is_vastgeste
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2015-01-01.
     the bewaartermijn jaren is 7.
-    the op selectielijst vernietiging is "yes".
-    the selectielijst gepubliceerd is "yes".
-    the selectielijst vastgesteld is "no".
+    the rule op selectielijst vernietiging holds.
+    the rule selectielijst gepubliceerd holds.
+    it is not the case that the rule selectielijst vastgesteld holds.
     q_mag_vernietigd_worden expects answers [].
     q_reden_niet_vernietigen expects answers ["the reden niet vernietigen is Selectielijst is niet formeel vastgesteld volgens artikel 5 lid 2 Archiefwet"].
 
@@ -133,9 +120,9 @@ scenario Document_mag_niet_vernietigd_worden_als_selectielijst_niet_is_gepublice
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2015-01-01.
     the bewaartermijn jaren is 7.
-    the op selectielijst vernietiging is "yes".
-    the selectielijst gepubliceerd is "no".
-    the selectielijst vastgesteld is "yes".
+    the rule op selectielijst vernietiging holds.
+    it is not the case that the rule selectielijst gepubliceerd holds.
+    the rule selectielijst vastgesteld holds.
     q_mag_vernietigd_worden expects answers [].
     q_reden_niet_vernietigen expects answers ["the reden niet vernietigen is Selectielijst is niet bekendgemaakt in de Staatscourant volgens artikel 5 lid 3 Archiefwet"].
 

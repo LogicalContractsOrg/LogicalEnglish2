@@ -1,0 +1,39 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: wet_basisregistratie_personen
+rules:
+- dtype: Text
+  kind: input
+  name: geboortedatum
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Date
+  kind: input
+  name: peildatum
+- dtype: Decimal
+  kind: derived
+  name: wet_basisregistratie_personen_leeftijd
+  source: wet_basisregistratie_personen, article 2.7
+  source_document: https://wetten.overheid.nl/BWBR0033715/2025-02-12#Artikel2.7
+  versions:
+  - effective_from: 1900-01-01
+    formula: whole_years(geboortedatum, peildatum)
+- dtype: Judgment
+  kind: derived
+  name: wet_basisregistratie_personen_heeft_partner
+  source: wet_basisregistratie_personen, article 2.8
+  source_document: https://wetten.overheid.nl/BWBR0033715/2025-02-12#Artikel2.8
+  versions:
+  - effective_from: 1900-01-01
+    formula: (partnerschap_type == "HUWELIJK" or partnerschap_type == "GEREGISTREERD_PARTNERSCHAP")
+- dtype: Text
+  kind: derived
+  name: wet_basisregistratie_personen_wet_naam
+  source: wet_basisregistratie_personen, article 4.21
+  source_document: https://wetten.overheid.nl/BWBR0033715/2025-02-12#Artikel4.21
+  versions:
+  - effective_from: 1900-01-01
+    formula: '"Wet basisregistratie personen"'

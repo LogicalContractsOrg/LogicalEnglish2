@@ -1,7 +1,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 0
     rr:participatiewet#input.gemeente_code: GM0384
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 35
   name: Alleenstaande burger krijgt volledige bijstand
@@ -13,7 +13,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 0
     rr:participatiewet#input.gemeente_code: GM0384
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: false
     rr:participatiewet#input.leeftijd: 42
   name: Gehuwde burger krijgt volledige bijstand
@@ -25,7 +25,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 1
     rr:participatiewet#input.gemeente_code: GM0384
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 28
   name: Burger met gedragscategorie 1 krijgt 5% verlaging (Diemen)
@@ -37,7 +37,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 2
     rr:participatiewet#input.gemeente_code: GM0384
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 45
   name: Burger met gedragscategorie 2 krijgt 30% verlaging (Diemen)
@@ -49,7 +49,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 3
     rr:participatiewet#input.gemeente_code: GM0384
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 30
   name: Burger met gedragscategorie 3 krijgt 100% verlaging (Diemen)
@@ -61,7 +61,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 0
     rr:participatiewet#input.gemeente_code: GM0384
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 19
   name: Burger jonger dan 21 krijgt geen bijstand
@@ -73,7 +73,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 0
     rr:participatiewet#input.gemeente_code: GM0384
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 21
   name: Bijstand op exact leeftijd 21 — grens wordt geaccepteerd
@@ -85,7 +85,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 0
     rr:participatiewet#input.gemeente_code: GM0384
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 20
   name: Bijstand op leeftijd 20 — grens wordt afgewezen
@@ -97,7 +97,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 1
     rr:participatiewet#input.gemeente_code: GM9999
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 35
   name: Burger uit gemeente zonder verordening krijgt volledige bijstand
@@ -108,7 +108,7 @@
     start: 2024-06-01
 - input:
     rr:participatiewet#input.gedragscategorie: 0
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 35
   name: Bijstand zonder gemeente_code valt terug op volledige bijstand
@@ -120,7 +120,7 @@
 - input:
     rr:participatiewet#input.gedragscategorie: 3
     rr:participatiewet#input.gemeente_code: GM9999
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: no
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_alleenstaande: true
     rr:participatiewet#input.leeftijd: 35
   name: Bijstand zonder verordening — verlaging valt weg
@@ -134,7 +134,7 @@
     - rr:participatiewet#input.is_in_medebewoners: true
     - rr:participatiewet#input.is_in_medebewoners: true
     - rr:participatiewet#input.is_in_medebewoners: true
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_gehuwd: false
     rr:participatiewet#input.leeftijd: 35
   name: Een alleenstaande van 21 of ouder met drie medebewoners
@@ -148,7 +148,7 @@
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
     - rr:participatiewet#input.is_in_medebewoners: true
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_gehuwd: false
     rr:participatiewet#input.leeftijd: 19
   name: Een belanghebbende jonger dan 21 valt buiten dit artikel
@@ -160,7 +160,7 @@
 - input:
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_gehuwd: true
     rr:participatiewet#input.leeftijd: 35
     rr:participatiewet#input.leeftijd_echtgenoot: 33
@@ -172,7 +172,7 @@
 - input:
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_gehuwd: true
     rr:participatiewet#input.leeftijd: 35
     rr:participatiewet#input.leeftijd_echtgenoot: 19
@@ -184,7 +184,7 @@
 - input:
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_gehuwd: true
     rr:participatiewet#input.leeftijd: 35
     rr:participatiewet#input.leeftijd_echtgenoot: 19
@@ -195,7 +195,7 @@
     start: 2025-01-01
 - input:
     rr:participatiewet#individuals.medebewoners_item: []
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_gehuwd: false
     rr:participatiewet#input.leeftijd: 35
   name: Zonder medebewoners is de kostendelersnorm niet van toepassing
@@ -208,7 +208,7 @@
     rr:participatiewet#individuals.medebewoners_item:
     - rr:participatiewet#input.is_in_medebewoners: true
     - rr:participatiewet#input.is_in_medebewoners: true
-    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: absent
+    rr:participatiewet#input.heeft_pensioengerechtigde_leeftijd_bereikt: false
     rr:participatiewet#input.is_gehuwd: false
     rr:participatiewet#input.leeftijd: 35
   name: Medebewoners onder de 21 tellen gewoon mee

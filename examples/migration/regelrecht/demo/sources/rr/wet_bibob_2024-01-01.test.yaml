@@ -1,9 +1,9 @@
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: absent
-    rr:wet_bibob#input.advies_uitgebracht: no
-    rr:wet_bibob#input.financieringsrisico: no
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
-    rr:wet_bibob#input.voorschriften_geadviseerd: no
+    rr:wet_bibob#input.advies_uitgebracht: false
+    rr:wet_bibob#input.financieringsrisico: false
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: false
+    rr:wet_bibob#input.voorschriften_geadviseerd: false
   name: Geen Bibob-advies aangevraagd - verlening niet belemmerd
   output:
     rr:wet_bibob#verlening_geadviseerd: true
@@ -13,10 +13,10 @@
     start: 2024-06-01
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: geen_gevaar
-    rr:wet_bibob#input.advies_uitgebracht: yes
-    rr:wet_bibob#input.financieringsrisico: no
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
-    rr:wet_bibob#input.voorschriften_geadviseerd: no
+    rr:wet_bibob#input.advies_uitgebracht: true
+    rr:wet_bibob#input.financieringsrisico: false
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: false
+    rr:wet_bibob#input.voorschriften_geadviseerd: false
   name: Bibob-advies uitgebracht - geen gevaar gebleken
   output:
     rr:wet_bibob#mate_van_gevaar: geen_gevaar
@@ -27,10 +27,10 @@
     start: 2024-06-01
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: mindere_mate
-    rr:wet_bibob#input.advies_uitgebracht: yes
-    rr:wet_bibob#input.financieringsrisico: no
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: yes
-    rr:wet_bibob#input.voorschriften_geadviseerd: yes
+    rr:wet_bibob#input.advies_uitgebracht: true
+    rr:wet_bibob#input.financieringsrisico: false
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: true
+    rr:wet_bibob#input.voorschriften_geadviseerd: true
   name: Bibob-advies uitgebracht - mindere mate van gevaar
   output:
     rr:wet_bibob#mate_van_gevaar: mindere_mate
@@ -41,10 +41,10 @@
     start: 2024-06-01
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: ernstig_gevaar
-    rr:wet_bibob#input.advies_uitgebracht: yes
-    rr:wet_bibob#input.financieringsrisico: yes
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: yes
-    rr:wet_bibob#input.voorschriften_geadviseerd: no
+    rr:wet_bibob#input.advies_uitgebracht: true
+    rr:wet_bibob#input.financieringsrisico: true
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: true
+    rr:wet_bibob#input.voorschriften_geadviseerd: false
   name: Bibob-advies uitgebracht - ernstig gevaar (weigering mogelijk)
   output:
     rr:wet_bibob#mate_van_gevaar: ernstig_gevaar
@@ -55,10 +55,10 @@
     start: 2024-06-01
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: ernstig_gevaar
-    rr:wet_bibob#input.advies_uitgebracht: yes
-    rr:wet_bibob#input.financieringsrisico: no
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: yes
-    rr:wet_bibob#input.voorschriften_geadviseerd: yes
+    rr:wet_bibob#input.advies_uitgebracht: true
+    rr:wet_bibob#input.financieringsrisico: false
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: true
+    rr:wet_bibob#input.voorschriften_geadviseerd: true
   name: Bibob-advies uitgebracht - ernstig gevaar maar weigering niet proportioneel
   output:
     rr:wet_bibob#mate_van_gevaar: ernstig_gevaar
@@ -68,10 +68,10 @@
     start: 2024-06-01
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: geen_gevaar
-    rr:wet_bibob#input.advies_uitgebracht: yes
-    rr:wet_bibob#input.financieringsrisico: no
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
-    rr:wet_bibob#input.voorschriften_geadviseerd: no
+    rr:wet_bibob#input.advies_uitgebracht: true
+    rr:wet_bibob#input.financieringsrisico: false
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: false
+    rr:wet_bibob#input.voorschriften_geadviseerd: false
   name: Bibob-advies voor natuurlijk persoon (exploitant)
   output:
     rr:wet_bibob#mate_van_gevaar: geen_gevaar
@@ -80,10 +80,10 @@
     start: 2024-06-01
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: ernstig_gevaar
-    rr:wet_bibob#input.advies_uitgebracht: yes
-    rr:wet_bibob#input.financieringsrisico: yes
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
-    rr:wet_bibob#input.voorschriften_geadviseerd: no
+    rr:wet_bibob#input.advies_uitgebracht: true
+    rr:wet_bibob#input.financieringsrisico: true
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: false
+    rr:wet_bibob#input.voorschriften_geadviseerd: false
   name: Bibob-advies met financieringsrisico (witwassen)
   output:
     rr:wet_bibob#mate_van_gevaar: ernstig_gevaar
@@ -92,10 +92,10 @@
     start: 2024-06-01
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: ernstig_gevaar
-    rr:wet_bibob#input.advies_uitgebracht: yes
-    rr:wet_bibob#input.financieringsrisico: no
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: yes
-    rr:wet_bibob#input.voorschriften_geadviseerd: no
+    rr:wet_bibob#input.advies_uitgebracht: true
+    rr:wet_bibob#input.financieringsrisico: false
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: true
+    rr:wet_bibob#input.voorschriften_geadviseerd: false
   name: Bibob-advies met relatie tot strafbare feiten
   output:
     rr:wet_bibob#mate_van_gevaar: ernstig_gevaar
@@ -105,10 +105,10 @@
     start: 2024-06-01
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: geen_gevaar
-    rr:wet_bibob#input.advies_uitgebracht: yes
-    rr:wet_bibob#input.financieringsrisico: no
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
-    rr:wet_bibob#input.voorschriften_geadviseerd: no
+    rr:wet_bibob#input.advies_uitgebracht: true
+    rr:wet_bibob#input.financieringsrisico: false
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: false
+    rr:wet_bibob#input.voorschriften_geadviseerd: false
   name: Bibob-advies voor horecavergunning
   output:
     rr:wet_bibob#mate_van_gevaar: geen_gevaar
@@ -117,10 +117,10 @@
     start: 2024-06-01
 - input:
     rr:wet_bibob#input.advies_mate_van_gevaar: mindere_mate
-    rr:wet_bibob#input.advies_uitgebracht: yes
-    rr:wet_bibob#input.financieringsrisico: yes
-    rr:wet_bibob#input.relatie_tot_strafbare_feiten: no
-    rr:wet_bibob#input.voorschriften_geadviseerd: yes
+    rr:wet_bibob#input.advies_uitgebracht: true
+    rr:wet_bibob#input.financieringsrisico: true
+    rr:wet_bibob#input.relatie_tot_strafbare_feiten: false
+    rr:wet_bibob#input.voorschriften_geadviseerd: true
   name: Bibob-advies voor vastgoedtransactie
   output:
     rr:wet_bibob#mate_van_gevaar: mindere_mate

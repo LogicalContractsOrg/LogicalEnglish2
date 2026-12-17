@@ -266,17 +266,25 @@ test(exports_validate_against_the_schema, [condition(have_schema)]) :-
 %   given. RegelRecht: heeft_stemrecht is unknown. The twin answers neither
 %   the exception nor its "no", so not heeft stemrecht either; a resident of
 %   the Netherlands has the exception's "no".
-test(unknown_is_not_no) :-
+%   RegelRecht's unknown as LE's conditional answers (the user's choice,
+%   17 December 2026): a yes-or-no input the law negates or compares with
+%   false, and never tests for null, is assumable. kieswet's Aruba voter
+%   with public service not stated: the answer to *heeft stemrecht* rests
+%   on public service, and so do the exception and its "no", each the
+%   other way round; a case that states public service false is answered
+%   outright.
+test(unknown_is_a_conditional_answer) :-
     le2_paths:twins_dir(regelrecht, D),
     atomic_list_concat([D, '/demo/kieswet_2024-01-01.le'], F),
     read_file_to_string(F, T0, []),
     sub_string(T0, B, _, _, "\nscenario "), sub_string(T0, 0, B, _, Head),
-    Sc = "\nscenario aruba is:\n    the calculation date is 2025-03-15.\n    the bsn is 999993653.\n    the geboortedatum is 1990-01-01.\n    the land verblijf is \"ARUBA\".\n    the nationaliteit is \"NEDERLANDS\".\n    the verkiezingsdatum is 2025-10-29.\n    q1 expects answers [].\n    q2 expects answers [].\n    q3 expects answers [].\n\nscenario netherlands is:\n    the calculation date is 2025-03-15.\n    the bsn is 999993653.\n    the geboortedatum is 1990-01-01.\n    the land verblijf is \"NLD\".\n    the nationaliteit is \"NEDERLANDS\".\n    the verkiezingsdatum is 2025-10-29.\n    q3 expects answers [\"the rule not uitzondering caribisch nederland van toepassing holds\"].\n\nquery q1 is:\n    the rule heeft stemrecht holds.\n\nquery q2 is:\n    the rule uitzondering caribisch nederland van toepassing holds.\n\nquery q3 is:\n    the rule not uitzondering caribisch nederland van toepassing holds.\n",
+    W = "the rule werkzaam in nederlandse openbare dienst holds",
+    format(string(Sc), "\nscenario aruba is:\n    the calculation date is 2025-03-15.\n    the bsn is 999993653.\n    the geboortedatum is 1990-01-01.\n    the land verblijf is \"ARUBA\".\n    the nationaliteit is \"NEDERLANDS\".\n    the verkiezingsdatum is 2025-10-29.\n    q1 expects answers [\"the rule heeft stemrecht holds\"] and unknowns [\"~w\"].\n    q2 expects answers [\"the rule uitzondering caribisch nederland van toepassing holds\"] and unknowns [\"it is not the case that ~w\"].\n    q3 expects answers [\"the rule not uitzondering caribisch nederland van toepassing holds\"] and unknowns [\"~w\"].\n\nscenario aruba_not_in_service is:\n    the calculation date is 2025-03-15.\n    the bsn is 999993653.\n    the geboortedatum is 1990-01-01.\n    the land verblijf is \"ARUBA\".\n    the nationaliteit is \"NEDERLANDS\".\n    the verkiezingsdatum is 2025-10-29.\n    it is not the case that ~w.\n    q1 expects answers [].\n    q2 expects answers [\"the rule uitzondering caribisch nederland van toepassing holds\"].\n\nscenario netherlands is:\n    the calculation date is 2025-03-15.\n    the bsn is 999993653.\n    the geboortedatum is 1990-01-01.\n    the land verblijf is \"NLD\".\n    the nationaliteit is \"NEDERLANDS\".\n    the verkiezingsdatum is 2025-10-29.\n    q3 expects answers [\"the rule not uitzondering caribisch nederland van toepassing holds\"].\n\nquery q1 is:\n    the rule heeft stemrecht holds.\n\nquery q2 is:\n    the rule uitzondering caribisch nederland van toepassing holds.\n\nquery q3 is:\n    the rule not uitzondering caribisch nederland van toepassing holds.\n", [W, W, W, W]),
     string_concat(Head, Sc, Text),
     atomic_list_concat([D, '/demo/kieswet_aruba_probe.le'], Probe),
     setup_call_cleanup(( open(Probe, write, S, [encoding(utf8)]), write(S, Text), close(S) ),
         le_kbs:runTestsFor(Probe, test_file(_, Results)),
         delete_file(Probe)),
-    length(Results, 4), forall(member(X, Results), X = pass(_, _)).
+    length(Results, 6), forall(member(X, Results), X = pass(_, _)).
 
 :- end_tests(regelrecht).

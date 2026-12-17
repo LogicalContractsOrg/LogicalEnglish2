@@ -23,7 +23,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | rr:wet_brp/terugmelding/cjib#aantal_onbestelbaar | input | encoded | input -> a fact the scenario states | the aantal onbestelbaar is *a number* |  |
-| rr:wet_brp/terugmelding/cjib#onbestelbaar_retour | input | encoded | input -> a fact the scenario states | the onbestelbaar retour is *a text* |  |
+| rr:wet_brp/terugmelding/cjib#onbestelbaar_retour | input | encoded | input -> a fact the scenario states | the rule onbestelbaar retour holds |  |
 | rr:wet_brp/terugmelding/cjib#obr_drempel_herhaald | derived | encoded | derived value -> a rule, the formula's names as conditions | the obr drempel herhaald is *a number* |  |
 | rr:wet_brp/terugmelding/cjib#twijfel_obr_enkel | derived | encoded | derived value -> a rule, the formula's names as conditions | the twijfel obr enkel is *a text* |  |
 | rr:wet_brp/terugmelding/cjib#twijfel_obr_herhaald | derived | encoded | derived value -> a rule, the formula's names as conditions | the twijfel obr herhaald is *a text* |  |

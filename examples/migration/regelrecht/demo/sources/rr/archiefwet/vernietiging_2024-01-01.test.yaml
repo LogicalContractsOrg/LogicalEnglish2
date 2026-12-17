@@ -1,9 +1,9 @@
 - input:
     rr:archiefwet/vernietiging#input.aanmaakdatum: 2015-01-01
     rr:archiefwet/vernietiging#input.bewaartermijn_jaren: 7
-    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: yes
-    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: yes
-    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: yes
+    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: true
+    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: true
+    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: true
   name: Document op selectielijst mag vernietigd worden na bewaartermijn
   output:
     rr:archiefwet/vernietiging#mag_vernietigd_worden: true
@@ -13,9 +13,9 @@
 - input:
     rr:archiefwet/vernietiging#input.aanmaakdatum: 2020-01-01
     rr:archiefwet/vernietiging#input.bewaartermijn_jaren: 7
-    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: yes
-    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: yes
-    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: yes
+    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: true
+    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: true
+    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: true
   name: Document op selectielijst mag nog niet vernietigd worden voor einde bewaartermijn
   output:
     rr:archiefwet/vernietiging#mag_vernietigd_worden: false
@@ -24,9 +24,9 @@
     start: 2024-06-01
 - input:
     rr:archiefwet/vernietiging#input.aanmaakdatum: 2000-01-01
-    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: no
-    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: yes
-    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: yes
+    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: false
+    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: true
+    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: true
   name: Document niet op selectielijst mag niet vernietigd worden
   output:
     rr:archiefwet/vernietiging#mag_vernietigd_worden: false
@@ -37,9 +37,9 @@
 - input:
     rr:archiefwet/vernietiging#input.aanmaakdatum: 2015-01-01
     rr:archiefwet/vernietiging#input.bewaartermijn_jaren: 7
-    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: yes
-    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: yes
-    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: no
+    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: true
+    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: true
+    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: false
   name: Document mag niet vernietigd worden als selectielijst niet is vastgesteld
   output:
     rr:archiefwet/vernietiging#mag_vernietigd_worden: false
@@ -50,9 +50,9 @@
 - input:
     rr:archiefwet/vernietiging#input.aanmaakdatum: 2015-01-01
     rr:archiefwet/vernietiging#input.bewaartermijn_jaren: 7
-    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: yes
-    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: no
-    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: yes
+    rr:archiefwet/vernietiging#input.op_selectielijst_vernietiging: true
+    rr:archiefwet/vernietiging#input.selectielijst_gepubliceerd: false
+    rr:archiefwet/vernietiging#input.selectielijst_vastgesteld: true
   name: Document mag niet vernietigd worden als selectielijst niet is gepubliceerd
   output:
     rr:archiefwet/vernietiging#mag_vernietigd_worden: false

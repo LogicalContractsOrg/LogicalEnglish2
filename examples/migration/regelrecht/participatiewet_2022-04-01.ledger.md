@@ -31,7 +31,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet#heeft_niet_meegewerkt_plan_van_aanpak | input | encoded | input -> a fact the scenario states | the rule heeft niet meegewerkt plan van aanpak holds |  |
 | rr:participatiewet#heeft_niet_naar_vermogen_arbeid_getracht_te_verkrijgen | input | encoded | input -> a fact the scenario states | the rule heeft niet naar vermogen arbeid getracht te verkrijgen holds |  |
 | rr:participatiewet#heeft_niet_tijdig_geregistreerd_uwv | input | encoded | input -> a fact the scenario states | the rule heeft niet tijdig geregistreerd uwv holds |  |
-| rr:participatiewet#heeft_pensioengerechtigde_leeftijd_bereikt | input | encoded | input -> a fact the scenario states | the heeft pensioengerechtigde leeftijd bereikt is *a text* |  |
+| rr:participatiewet#heeft_pensioengerechtigde_leeftijd_bereikt | input | encoded | input -> a fact the scenario states | the rule heeft pensioengerechtigde leeftijd bereikt holds |  |
 | rr:participatiewet#heeft_tegenprestatie_niet_verricht | input | encoded | input -> a fact the scenario states | the rule heeft tegenprestatie niet verricht holds |  |
 | rr:participatiewet#is_alleenstaande | input | encoded | input -> a fact the scenario states | the case is alleenstaande |  |
 | rr:participatiewet#is_gehuwd | input | encoded | input -> a fact the scenario states | the case is gehuwd |  |

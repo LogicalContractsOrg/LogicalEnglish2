@@ -24,7 +24,7 @@ the templates are:
     the rule heeft niet meegewerkt plan van aanpak holds; scenario element.
     the rule heeft niet naar vermogen arbeid getracht te verkrijgen holds; scenario element.
     the rule heeft niet tijdig geregistreerd uwv holds; scenario element.
-    the heeft pensioengerechtigde leeftijd bereikt is *a text*; scenario element.
+    the rule heeft pensioengerechtigde leeftijd bereikt holds; unknown.
     the rule heeft tegenprestatie niet verricht holds; scenario element.
     the case is alleenstaande; scenario element.
     the case is gehuwd; scenario element.
@@ -112,8 +112,7 @@ the rule voldoet aan voorwaarden artikel 21 holds if
     and 2022-04-01 <= D
     and the leeftijd is a number N
     and N >= 21
-    and the heeft pensioengerechtigde leeftijd bereikt is a text
-    and the text is equal to "no".
+    and it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
 
 rule normbedrag_artikel_21_in_eurocent with provenance "participatiewet, article 21":
 the normbedrag artikel 21 in eurocent is a number if
@@ -186,14 +185,13 @@ rule not_voldoet_aan_voorwaarden_artikel_21_2 with provenance "participatiewet, 
 the rule not voldoet aan voorwaarden artikel 21 holds if
     the calculation date is a date D
     and 2022-04-01 <= D
-    and the heeft pensioengerechtigde leeftijd bereikt is a text
-    and the text is not equal to "no".
+    and the rule heeft pensioengerechtigde leeftijd bereikt holds.
 
 scenario Alleenstaande_burger_krijgt_volledige_bijstand is, as stated in "sources/rr/participatiewet.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the gedragscategorie is 0.
     the gemeente code is "GM0384".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 35.
     q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
@@ -203,7 +201,7 @@ scenario Gehuwde_burger_krijgt_volledige_bijstand is, as stated in "sources/rr/p
     the calculation date is 2024-06-01.
     the gedragscategorie is 0.
     the gemeente code is "GM0384".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the leeftijd is 42.
     q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
     q_uitkering_bedrag_in_eurocent expects answers ["the uitkering bedrag in eurocent is 155958"].
@@ -212,7 +210,7 @@ scenario Burger_met_gedragscategorie_1_krijgt_5__verlaging__Diemen_ is, as state
     the calculation date is 2024-06-01.
     the gedragscategorie is 1.
     the gemeente code is "GM0384".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 28.
     q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
@@ -222,7 +220,7 @@ scenario Burger_met_gedragscategorie_2_krijgt_30__verlaging__Diemen_ is, as stat
     the calculation date is 2024-06-01.
     the gedragscategorie is 2.
     the gemeente code is "GM0384".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 45.
     q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
@@ -232,7 +230,7 @@ scenario Burger_met_gedragscategorie_3_krijgt_100__verlaging__Diemen_ is, as sta
     the calculation date is 2024-06-01.
     the gedragscategorie is 3.
     the gemeente code is "GM0384".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 30.
     q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
@@ -242,7 +240,7 @@ scenario Burger_jonger_dan_21_krijgt_geen_bijstand is, as stated in "sources/rr/
     the calculation date is 2024-06-01.
     the gedragscategorie is 0.
     the gemeente code is "GM0384".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 19.
     q_heeft_recht_op_bijstand expects answers [].
@@ -252,7 +250,7 @@ scenario Bijstand_op_exact_leeftijd_21___grens_wordt_geaccepteerd is, as stated 
     the calculation date is 2024-06-01.
     the gedragscategorie is 0.
     the gemeente code is "GM0384".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 21.
     q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
@@ -262,7 +260,7 @@ scenario Bijstand_op_leeftijd_20___grens_wordt_afgewezen is, as stated in "sourc
     the calculation date is 2024-06-01.
     the gedragscategorie is 0.
     the gemeente code is "GM0384".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 20.
     q_heeft_recht_op_bijstand expects answers [].
@@ -272,7 +270,7 @@ scenario Burger_uit_gemeente_zonder_verordening_krijgt_volledige_bijstand is, as
     the calculation date is 2024-06-01.
     the gedragscategorie is 1.
     the gemeente code is "GM9999".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 35.
     q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
@@ -281,7 +279,7 @@ scenario Burger_uit_gemeente_zonder_verordening_krijgt_volledige_bijstand is, as
 scenario Bijstand_zonder_gemeente_code_valt_terug_op_volledige_bijstand is, as stated in "sources/rr/participatiewet.test.yaml" at case 10:
     the calculation date is 2024-06-01.
     the gedragscategorie is 0.
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 35.
     q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
@@ -291,7 +289,7 @@ scenario Bijstand_zonder_verordening___verlaging_valt_weg is, as stated in "sour
     the calculation date is 2024-06-01.
     the gedragscategorie is 3.
     the gemeente code is "GM9999".
-    the heeft pensioengerechtigde leeftijd bereikt is "no".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is alleenstaande.
     the leeftijd is 35.
     q_heeft_recht_op_bijstand expects answers ["the rule heeft recht op bijstand holds"].
@@ -305,7 +303,7 @@ scenario Een_alleenstaande_van_21_of_ouder_met_drie_medebewoners is, as stated i
     medebewoners_item_2 is in medebewoners.
     medebewoners_item_3 is a medebewoners_item.
     medebewoners_item_3 is in medebewoners.
-    the heeft pensioengerechtigde leeftijd bereikt is "absent".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the leeftijd is 35.
     q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 3"].
     q_is_kostendelersnorm_van_toepassing expects answers ["the case is kostendelersnorm van toepassing"].
@@ -317,7 +315,7 @@ scenario Een_belanghebbende_jonger_dan_21_valt_buiten_dit_artikel is, as stated 
     medebewoners_item_1 is in medebewoners.
     medebewoners_item_2 is a medebewoners_item.
     medebewoners_item_2 is in medebewoners.
-    the heeft pensioengerechtigde leeftijd bereikt is "absent".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the leeftijd is 19.
     q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 2"].
     q_is_kostendelersnorm_van_toepassing expects answers [].
@@ -326,7 +324,7 @@ scenario Een_echtgenoot_van_21_of_ouder_telt_mee_in_A is, as stated in "sources/
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
-    the heeft pensioengerechtigde leeftijd bereikt is "absent".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is gehuwd.
     the leeftijd is 35.
     the leeftijd echtgenoot is 33.
@@ -336,7 +334,7 @@ scenario Een_echtgenoot_jonger_dan_21_telt_niet_mee_in_A is, as stated in "sourc
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
-    the heeft pensioengerechtigde leeftijd bereikt is "absent".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is gehuwd.
     the leeftijd is 35.
     the leeftijd echtgenoot is 19.
@@ -346,7 +344,7 @@ scenario Bij_een_echtgenoot_van_18__19_of_20_jaar_geldt_lid_3__niet_lid_1 is, as
     the calculation date is 2025-01-01.
     medebewoners_item_1 is a medebewoners_item.
     medebewoners_item_1 is in medebewoners.
-    the heeft pensioengerechtigde leeftijd bereikt is "absent".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the case is gehuwd.
     the leeftijd is 35.
     the leeftijd echtgenoot is 19.
@@ -354,7 +352,7 @@ scenario Bij_een_echtgenoot_van_18__19_of_20_jaar_geldt_lid_3__niet_lid_1 is, as
 
 scenario Zonder_medebewoners_is_de_kostendelersnorm_niet_van_toepassing is, as stated in "sources/rr/participatiewet.test.yaml" at case 17:
     the calculation date is 2025-01-01.
-    the heeft pensioengerechtigde leeftijd bereikt is "absent".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the leeftijd is 35.
     q_aantal_kostendelende_medebewoners expects answers ["the aantal kostendelende medebewoners is 0"].
     q_is_kostendelersnorm_van_toepassing expects answers [].
@@ -365,7 +363,7 @@ scenario Medebewoners_onder_de_21_tellen_gewoon_mee is, as stated in "sources/rr
     medebewoners_item_1 is in medebewoners.
     medebewoners_item_2 is a medebewoners_item.
     medebewoners_item_2 is in medebewoners.
-    the heeft pensioengerechtigde leeftijd bereikt is "absent".
+    it is not the case that the rule heeft pensioengerechtigde leeftijd bereikt holds.
     the leeftijd is 35.
     q_is_kostendelersnorm_van_toepassing expects answers ["the case is kostendelersnorm van toepassing"].
     q_rekengetal_a expects answers ["the rekengetal_a is 3"].

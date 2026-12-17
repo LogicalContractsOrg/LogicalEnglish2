@@ -7,52 +7,68 @@ rules:
 - dtype: Date
   kind: input
   name: bekendmaking_datum
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: bevoegdheid_bij_of_krachtens_wet
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: criteria_door_overheid_bepaald
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: heeft_publiekrechtelijke_bevoegdheid
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_algemene_rekenkamer
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_ambtenarenrechtelijk_besluit_eigen_personeel
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_ctivd
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_functionaris_uitgezonderd_orgaan
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_ombudsman
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_orgaan_van_rechtspersoon
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_raad_van_state
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_rechterlijk_orgaan
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_tib
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_uitsluitend_financiele_uitkering
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_volksvertegenwoordigend_orgaan
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_voor_het_leven_benoemde_ambtenaar_rvs_of_rekenkamer
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: is_wetgevende_macht
 - dtype: Decimal
@@ -76,10 +92,10 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
   - effective_from: 1900-01-01
-    formula: ((is_wetgevende_macht == "yes") or (is_volksvertegenwoordigend_orgaan
-      == "yes") or (is_rechterlijk_orgaan == "yes") or (is_raad_van_state == "yes")
-      or (is_algemene_rekenkamer == "yes") or (is_ombudsman == "yes") or (is_functionaris_uitgezonderd_orgaan
-      == "yes") or (is_ctivd == "yes") or (is_tib == "yes"))
+    formula: ((is_wetgevende_macht == true) or (is_volksvertegenwoordigend_orgaan
+      == true) or (is_rechterlijk_orgaan == true) or (is_raad_van_state == true) or
+      (is_algemene_rekenkamer == true) or (is_ombudsman == true) or (is_functionaris_uitgezonderd_orgaan
+      == true) or (is_ctivd == true) or (is_tib == true))
 - dtype: Judgment
   kind: derived
   name: qualifies_as_bestuursorgaan
@@ -87,13 +103,13 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
   - effective_from: 1900-01-01
-    formula: (((is_orgaan_van_rechtspersoon == "yes") and (publiekrechtelijke_rechtspersoon_type
+    formula: (((is_orgaan_van_rechtspersoon == true) and (publiekrechtelijke_rechtspersoon_type
       == "RIJK" or publiekrechtelijke_rechtspersoon_type == "PROVINCIE" or publiekrechtelijke_rechtspersoon_type
       == "WATERSCHAP" or publiekrechtelijke_rechtspersoon_type == "GEMEENTE" or publiekrechtelijke_rechtspersoon_type
-      == "OPENBAAR_LICHAAM")) or ((heeft_publiekrechtelijke_bevoegdheid == "yes")
-      and (bevoegdheid_bij_of_krachtens_wet == "yes") and (is_uitsluitend_financiele_uitkering
-      == "no")) or ((is_uitsluitend_financiele_uitkering == "yes") and (overheidsfinanciering_percentage
-      >= twee_derde_drempel) and (criteria_door_overheid_bepaald == "yes")))
+      == "OPENBAAR_LICHAAM")) or ((heeft_publiekrechtelijke_bevoegdheid == true) and
+      (bevoegdheid_bij_of_krachtens_wet == true) and (is_uitsluitend_financiele_uitkering
+      == false)) or ((is_uitsluitend_financiele_uitkering == true) and (overheidsfinanciering_percentage
+      >= twee_derde_drempel) and (criteria_door_overheid_bepaald == true)))
 - dtype: Judgment
   kind: derived
   name: is_bestuursorgaan
@@ -102,8 +118,8 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: (((qualifies_as_bestuursorgaan == true) and not_is_excluded) or ((is_excluded
-      == true) and (is_ambtenarenrechtelijk_besluit_eigen_personeel == "yes") and
-      (is_voor_het_leven_benoemde_ambtenaar_rvs_of_rekenkamer != "yes")))
+      == true) and (is_ambtenarenrechtelijk_besluit_eigen_personeel == true) and (not
+      (is_voor_het_leven_benoemde_ambtenaar_rvs_of_rekenkamer == true))))
 - dtype: Judgment
   kind: derived
   name: is_a_orgaan
@@ -111,7 +127,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
   - effective_from: 1900-01-01
-    formula: ((is_orgaan_van_rechtspersoon == "yes") and (publiekrechtelijke_rechtspersoon_type
+    formula: ((is_orgaan_van_rechtspersoon == true) and (publiekrechtelijke_rechtspersoon_type
       == "RIJK" or publiekrechtelijke_rechtspersoon_type == "PROVINCIE" or publiekrechtelijke_rechtspersoon_type
       == "WATERSCHAP" or publiekrechtelijke_rechtspersoon_type == "GEMEENTE" or publiekrechtelijke_rechtspersoon_type
       == "OPENBAAR_LICHAAM"))
@@ -122,10 +138,10 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
   - effective_from: 1900-01-01
-    formula: (((heeft_publiekrechtelijke_bevoegdheid == "yes") and (bevoegdheid_bij_of_krachtens_wet
-      == "yes") and (is_uitsluitend_financiele_uitkering == "no")) or ((is_uitsluitend_financiele_uitkering
-      == "yes") and (overheidsfinanciering_percentage >= twee_derde_drempel) and (criteria_door_overheid_bepaald
-      == "yes")))
+    formula: (((heeft_publiekrechtelijke_bevoegdheid == true) and (bevoegdheid_bij_of_krachtens_wet
+      == true) and (is_uitsluitend_financiele_uitkering == false)) or ((is_uitsluitend_financiele_uitkering
+      == true) and (overheidsfinanciering_percentage >= twee_derde_drempel) and (criteria_door_overheid_bepaald
+      == true)))
 - dtype: Text
   kind: derived
   name: bestuursorgaan_type
@@ -143,13 +159,12 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
   - effective_from: 1900-01-01
-    formula: '(if (is_wetgevende_macht == "yes"): "WETGEVENDE_MACHT" elif (is_volksvertegenwoordigend_orgaan
-      == "yes"): "VOLKSVERTEGENWOORDIGEND_ORGAAN" elif (is_rechterlijk_orgaan == "yes"):
-      "RECHTERLIJK_ORGAAN" elif (is_raad_van_state == "yes"): "RAAD_VAN_STATE" elif
-      (is_algemene_rekenkamer == "yes"): "ALGEMENE_REKENKAMER" elif (is_ombudsman
-      == "yes"): "OMBUDSMAN" elif (is_functionaris_uitgezonderd_orgaan == "yes"):
-      "FUNCTIONARIS_UITGEZONDERD_ORGAAN" elif (is_ctivd == "yes"): "CTIVD" elif (is_tib
-      == "yes"): "TIB")'
+    formula: '(if (is_wetgevende_macht == true): "WETGEVENDE_MACHT" elif (is_volksvertegenwoordigend_orgaan
+      == true): "VOLKSVERTEGENWOORDIGEND_ORGAAN" elif (is_rechterlijk_orgaan == true):
+      "RECHTERLIJK_ORGAAN" elif (is_raad_van_state == true): "RAAD_VAN_STATE" elif
+      (is_algemene_rekenkamer == true): "ALGEMENE_REKENKAMER" elif (is_ombudsman ==
+      true): "OMBUDSMAN" elif (is_functionaris_uitgezonderd_orgaan == true): "FUNCTIONARIS_UITGEZONDERD_ORGAAN"
+      elif (is_ctivd == true): "CTIVD" elif (is_tib == true): "TIB")'
 - dtype: Judgment
   kind: derived
   name: motivering_vereist
@@ -189,7 +204,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
   - effective_from: 1900-01-01
-    formula: ((is_wetgevende_macht != "yes") and (is_volksvertegenwoordigend_orgaan
-      != "yes") and (is_rechterlijk_orgaan != "yes") and (is_raad_van_state != "yes")
-      and (is_algemene_rekenkamer != "yes") and (is_ombudsman != "yes") and (is_functionaris_uitgezonderd_orgaan
-      != "yes") and (is_ctivd != "yes") and (is_tib != "yes"))
+    formula: ((not (is_wetgevende_macht == true)) and (not (is_volksvertegenwoordigend_orgaan
+      == true)) and (not (is_rechterlijk_orgaan == true)) and (not (is_raad_van_state
+      == true)) and (not (is_algemene_rekenkamer == true)) and (not (is_ombudsman
+      == true)) and (not (is_functionaris_uitgezonderd_orgaan == true)) and (not (is_ctivd
+      == true)) and (not (is_tib == true)))

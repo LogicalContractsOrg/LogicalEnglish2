@@ -19,7 +19,8 @@ rules:
 - dtype: Text
   kind: input
   name: belasting_adres_postcode
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: langdurig_afwezig
 - dtype: Text
@@ -47,7 +48,7 @@ rules:
   - effective_from: 1900-01-01
     formula: (((not absent(belasting_adres)) and ((adres_postcode != belasting_adres_postcode)
       or (adres_huisnummer != belasting_adres_huisnummer))) or (langdurig_afwezig
-      == "yes"))
+      == true))
 - dtype: Text
   kind: derived
   name: wet_brp_terugmelding_belastingdienst_twijfel_reden
@@ -57,4 +58,4 @@ rules:
   - effective_from: 1900-01-01
     formula: '(if ((not absent(belasting_adres)) and ((adres_postcode != belasting_adres_postcode)
       or (adres_huisnummer != belasting_adres_huisnummer))): wet_brp_terugmelding_belastingdienst_twijfel_adres_afwijking
-      elif (langdurig_afwezig == "yes"): twijfel_langdurig_afwezig)'
+      elif (langdurig_afwezig == true): twijfel_langdurig_afwezig)'

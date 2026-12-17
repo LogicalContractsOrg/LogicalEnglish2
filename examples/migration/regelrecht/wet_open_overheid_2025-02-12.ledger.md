@@ -23,21 +23,21 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | rr:wet_open_overheid#bedrijfsgegevens_ernstig_geschaad | input | encoded | input -> a fact the scenario states | the rule bedrijfsgegevens ernstig geschaad holds |  |
-| rr:wet_open_overheid#belang_openbaarheid_weegt_zwaarder | input | encoded | input -> a fact the scenario states | the belang openbaarheid weegt zwaarder is *a text* |  |
+| rr:wet_open_overheid#belang_openbaarheid_weegt_zwaarder | input | encoded | input -> a fact the scenario states | the rule belang openbaarheid weegt zwaarder holds |  |
 | rr:wet_open_overheid#betreft_emissies | input | encoded | input -> a fact the scenario states | the rule betreft emissies holds |  |
-| rr:wet_open_overheid#betrokkene_heeft_toestemming | input | encoded | input -> a fact the scenario states | the betrokkene heeft toestemming is *a text* |  |
+| rr:wet_open_overheid#betrokkene_heeft_toestemming | input | encoded | input -> a fact the scenario states | the rule betrokkene heeft toestemming holds |  |
 | rr:wet_open_overheid#bevat_bijzondere_persoonsgegevens | input | encoded | input -> a fact the scenario states | the rule bevat bijzondere persoonsgegevens holds |  |
 | rr:wet_open_overheid#bevat_identificatienummers | input | encoded | input -> a fact the scenario states | the rule bevat identificatienummers holds |  |
 | rr:wet_open_overheid#bevat_vertrouwelijke_bedrijfsgegevens | input | encoded | input -> a fact the scenario states | the rule bevat vertrouwelijke bedrijfsgegevens holds |  |
 | rr:wet_open_overheid#heeft_derde_belanghebbende | input | encoded | input -> a fact the scenario states | the rule heeft derde belanghebbende holds |  |
 | rr:wet_open_overheid#informatie_datum | input | encoded | input -> a fact the scenario states | the informatie datum is *a date* |  |
-| rr:wet_open_overheid#is_milieu_informatie | input | encoded | input -> a fact the scenario states | the is milieu informatie is *a text* |  |
+| rr:wet_open_overheid#is_milieu_informatie | input | encoded | input -> a fact the scenario states | the case is milieu informatie |  |
 | rr:wet_open_overheid#is_verdaagd | input | encoded | input -> a fact the scenario states | the case is verdaagd |  |
-| rr:wet_open_overheid#milieu_belang_openbaarheid_weegt_op | input | encoded | input -> a fact the scenario states | the milieu belang openbaarheid weegt op is *a text* |  |
+| rr:wet_open_overheid#milieu_belang_openbaarheid_weegt_op | input | encoded | input -> a fact the scenario states | the rule milieu belang openbaarheid weegt op holds |  |
 | rr:wet_open_overheid#onevenredige_benadeling_ander_belang | input | encoded | input -> a fact the scenario states | the rule onevenredige benadeling ander belang holds |  |
 | rr:wet_open_overheid#opschorting_dagen | input | encoded | input -> a fact the scenario states | the opschorting dagen is *a number* |  |
 | rr:wet_open_overheid#peildatum | input | encoded | input -> a fact the scenario states | the peildatum is *a date* |  |
-| rr:wet_open_overheid#persoonsgegevens_kennelijk_openbaar_gemaakt | input | encoded | input -> a fact the scenario states | the persoonsgegevens kennelijk openbaar gemaakt is *a text* |  |
+| rr:wet_open_overheid#persoonsgegevens_kennelijk_openbaar_gemaakt | input | encoded | input -> a fact the scenario states | the rule persoonsgegevens kennelijk openbaar gemaakt holds |  |
 | rr:wet_open_overheid#raakt_beveiliging_personen | input | encoded | input -> a fact the scenario states | the rule raakt beveiliging personen holds |  |
 | rr:wet_open_overheid#raakt_concurrentiegevoelige_gegevens | input | encoded | input -> a fact the scenario states | the rule raakt concurrentiegevoelige gegevens holds |  |
 | rr:wet_open_overheid#raakt_economische_belangen | input | encoded | input -> a fact the scenario states | the rule raakt economische belangen holds |  |
@@ -49,7 +49,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_open_overheid#raakt_opsporing_vervolging | input | encoded | input -> a fact the scenario states | the rule raakt opsporing vervolging holds |  |
 | rr:wet_open_overheid#raakt_persoonlijke_levenssfeer | input | encoded | input -> a fact the scenario states | the rule raakt persoonlijke levenssfeer holds |  |
 | rr:wet_open_overheid#raakt_veiligheid_staat | input | encoded | input -> a fact the scenario states | the rule raakt veiligheid staat holds |  |
-| rr:wet_open_overheid#verstrekking_geen_inbreuk_levenssfeer | input | encoded | input -> a fact the scenario states | the verstrekking geen inbreuk levenssfeer is *a text* |  |
+| rr:wet_open_overheid#verstrekking_geen_inbreuk_levenssfeer | input | encoded | input -> a fact the scenario states | the rule verstrekking geen inbreuk levenssfeer holds |  |
 | rr:wet_open_overheid#verzoek_ontvangst_datum | input | encoded | input -> a fact the scenario states | the verzoek ontvangst datum is *a date* |  |
 | rr:wet_open_overheid#wet_open_overheid_wet_naam | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet open overheid wet naam is *a number* |  |
 | rr:wet_open_overheid#wet_open_overheid_bevoegd_gezag | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet open overheid bevoegd gezag is *a number* |  |

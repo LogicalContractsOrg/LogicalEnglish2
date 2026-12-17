@@ -4675,7 +4675,11 @@ run_one_test_body(KBmodule, QueryName, ScenarioName, ExpectedStrings, ExpectedUn
                     (   ActualResults == timeout -> 
                             Result = error(QueryName, ScenarioName, 'Timeout exceeded')
                         ; 
-                        pairs_keys_values(ActualResults, ActualStrings, ActualUnknownsLists),
+                        %  an answer proved without unknowns subsumes the same answer
+                        %  proved on condition (`X holds` makes `X holds, if Y`
+                        %  redundant: an `or` with one branch proved and one open)
+                        exclude([S1-U1]>>( U1 \== [], memberchk(S1-[], ActualResults) ), ActualResults, ActualResults1),
+                        pairs_keys_values(ActualResults1, ActualStrings, ActualUnknownsLists),
                         flatten(ActualUnknownsLists, FlatActualUnknowns),
                         sort(FlatActualUnknowns, SortedActualUnknowns),
                         maplist(normalize_string, ExpectedStrings, NormExpected),
@@ -4723,7 +4727,11 @@ run_one_test_body(KBmodule, QueryName, ScenarioName, ExpectedStrings, ExpectedUn
                     ), time_limit_exceeded, (ActualResults = timeout)) ->
                     (   ActualResults == timeout -> Result = error(QueryName, ScenarioName, 'Timeout exceeded')
                     ;   
-                        pairs_keys_values(ActualResults, ActualStrings, ActualUnknownsLists),
+                        %  an answer proved without unknowns subsumes the same answer
+                        %  proved on condition (`X holds` makes `X holds, if Y`
+                        %  redundant: an `or` with one branch proved and one open)
+                        exclude([S1-U1]>>( U1 \== [], memberchk(S1-[], ActualResults) ), ActualResults, ActualResults1),
+                        pairs_keys_values(ActualResults1, ActualStrings, ActualUnknownsLists),
                         flatten(ActualUnknownsLists, FlatActualUnknowns),
                         sort(FlatActualUnknowns, SortedActualUnknowns),
                         maplist(normalize_string, ExpectedStrings, NormExpected),

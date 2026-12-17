@@ -18,8 +18,8 @@ the templates are:
     the aanmaakdatum is *a date*; scenario element.
     the beperking termijn jaren is *a number*; scenario element.
     the beperking type is *a text*; scenario element.
-    the minister of gs besluit anders is *a text*; scenario element.
-    the ministerraad besluit staatsbelang is *a text*; scenario element.
+    the rule minister of gs besluit anders holds; unknown.
+    the rule ministerraad besluit staatsbelang holds; unknown.
     the overbrengdatum is *a date*; scenario element.
     the beperking onevenredige gevolgen is *a text*.
     the beperking privacy is *a text*.
@@ -65,8 +65,7 @@ the case is openbaar if
     and the second date is a number N months after the date
     and the maximale beperking jaren is a number M
     and N // 12 >= M
-    and the minister of gs besluit anders is a text
-    and the text is not equal to "yes"
+    and it is not the case that the rule minister of gs besluit anders holds
     and the beperking type is a text T
     and the beperking staatsbelang is a text K
     and it is not the case that T = K.
@@ -78,13 +77,11 @@ the case is openbaar if
     and the second date is a number N months after the date
     and the maximale beperking jaren is a number M
     and N // 12 >= M
-    and the minister of gs besluit anders is a text
-    and the text is not equal to "yes"
+    and it is not the case that the rule minister of gs besluit anders holds
     and the beperking type is a text T
     and the beperking staatsbelang is a text K
     and T = K
-    and the ministerraad besluit staatsbelang is a fourth text
-    and the fourth text is equal to "no".
+    and it is not the case that the rule ministerraad besluit staatsbelang holds.
 
 rule is_openbaar_4 with provenance "Archiefwet 1995, article 15":
 the case is openbaar if
@@ -126,8 +123,8 @@ the openbaar vanaf datum is a date if
 scenario Overgebracht_document_zonder_beperking_is_openbaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
-    the minister of gs besluit anders is "absent".
-    the ministerraad besluit staatsbelang is "absent".
+    it is not the case that the rule minister of gs besluit anders holds.
+    it is not the case that the rule ministerraad besluit staatsbelang holds.
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
@@ -136,8 +133,8 @@ scenario Document_met_privacybeperking_is_niet_openbaar_binnen_de_termijn is, as
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 75.
     the beperking type is "PRIVACY".
-    the minister of gs besluit anders is "absent".
-    the ministerraad besluit staatsbelang is "absent".
+    it is not the case that the rule minister of gs besluit anders holds.
+    it is not the case that the rule ministerraad besluit staatsbelang holds.
     the overbrengdatum is 2020-01-01.
     q_beperking_reden expects answers ["the beperking reden is Beperkt vanwege eerbiediging van de persoonlijke levenssfeer"].
     q_is_openbaar expects answers [].
@@ -148,8 +145,8 @@ scenario Document_met_privacybeperking_wordt_openbaar_na_75_jaar is, as stated i
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 75.
     the beperking type is "PRIVACY".
-    the minister of gs besluit anders is "absent".
-    the ministerraad besluit staatsbelang is "absent".
+    it is not the case that the rule minister of gs besluit anders holds.
+    it is not the case that the rule ministerraad besluit staatsbelang holds.
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
@@ -158,8 +155,8 @@ scenario Document_met_staatsbelang_beperking_en_ministerraadsbesluit_blijft_bepe
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 75.
     the beperking type is "STAATSBELANG".
-    the minister of gs besluit anders is "absent".
-    the ministerraad besluit staatsbelang is "yes".
+    it is not the case that the rule minister of gs besluit anders holds.
+    the rule ministerraad besluit staatsbelang holds.
     the overbrengdatum is 2020-01-01.
     q_beperking_reden expects answers ["the beperking reden is Beperkt vanwege het belang van de Staat of zijn bondgenoten"].
     q_is_openbaar expects answers [].
@@ -169,8 +166,8 @@ scenario Document_met_staatsbelang_beperking_zonder_ministerraadsbesluit_wordt_o
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 75.
     the beperking type is "STAATSBELANG".
-    the minister of gs besluit anders is "absent".
-    the ministerraad besluit staatsbelang is "no".
+    it is not the case that the rule minister of gs besluit anders holds.
+    it is not the case that the rule ministerraad besluit staatsbelang holds.
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 
@@ -179,8 +176,8 @@ scenario Document_met_privacybeperking_blijft_beperkt_na_75_jaar_bij_ministerbes
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 75.
     the beperking type is "PRIVACY".
-    the minister of gs besluit anders is "yes".
-    the ministerraad besluit staatsbelang is "absent".
+    the rule minister of gs besluit anders holds.
+    it is not the case that the rule ministerraad besluit staatsbelang holds.
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers [].
     % pending — RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed:
@@ -191,8 +188,8 @@ scenario Document_met_korte_beperking_wordt_openbaar_na_termijn is, as stated in
     the aanmaakdatum is 2000-01-01.
     the beperking termijn jaren is 10.
     the beperking type is "ONEVENREDIGE_GEVOLGEN".
-    the minister of gs besluit anders is "absent".
-    the ministerraad besluit staatsbelang is "absent".
+    it is not the case that the rule minister of gs besluit anders holds.
+    it is not the case that the rule ministerraad besluit staatsbelang holds.
     the overbrengdatum is 2020-01-01.
     q_is_openbaar expects answers ["the case is openbaar"].
 

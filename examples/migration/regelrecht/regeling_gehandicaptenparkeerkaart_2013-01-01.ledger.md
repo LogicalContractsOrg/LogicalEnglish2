@@ -22,11 +22,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:regeling_gehandicaptenparkeerkaart#bekend_dat_aanvrager_nog_steeds_voldoet | input | encoded | input -> a fact the scenario states | the bekend dat aanvrager nog steeds voldoet is *a text* |  |
+| rr:regeling_gehandicaptenparkeerkaart#bekend_dat_aanvrager_nog_steeds_voldoet | input | encoded | input -> a fact the scenario states | the rule bekend dat aanvrager nog steeds voldoet holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#continu_afhankelijk_van_hulp_bestuurder | input | encoded | input -> a fact the scenario states | the rule continu afhankelijk van hulp bestuurder holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#ernstige_beperkingen_andere_dan_loopbeperkingen | input | encoded | input -> a fact the scenario states | the rule ernstige beperkingen andere dan loopbeperkingen holds |  |
-| rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_achterwege_gelaten | input | encoded | input -> a fact the scenario states | the geneeskundig onderzoek achterwege gelaten is *a text* |  |
-| rr:regeling_gehandicaptenparkeerkaart#keurende_instantie_oordeelt_dat_aanvrager_nog_steeds_voldoet | input | encoded | input -> a fact the scenario states | the keurende instantie oordeelt dat aanvrager nog steeds voldoet is *a text* |  |
+| rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_achterwege_gelaten | input | encoded | input -> a fact the scenario states | the rule geneeskundig onderzoek achterwege gelaten holds |  |
+| rr:regeling_gehandicaptenparkeerkaart#keurende_instantie_oordeelt_dat_aanvrager_nog_steeds_voldoet | input | encoded | input -> a fact the scenario states | the rule keurende instantie oordeelt dat aanvrager nog steeds voldoet holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#langdurige_loopbeperking | input | encoded | input -> a fact the scenario states | the rule langdurige loopbeperking holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#permanent_rolstoelgebonden | input | encoded | input -> a fact the scenario states | the rule permanent rolstoelgebonden holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_bestuurder | derived | encoded | derived judgment -> a rule concluding a sentence | the rule komt in aanmerking als bestuurder holds |  |

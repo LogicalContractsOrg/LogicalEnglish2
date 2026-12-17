@@ -14,12 +14,12 @@
 the target language is: prolog.
 
 the templates are:
-    the heeft bemoeienis bedrijfsvoering is *a text*; scenario element.
-    the is ingeschreven svh register is *a text*; scenario element.
-    the is onder curatele is *a text*; scenario element.
-    the is van slecht levensgedrag is *a text*; scenario element.
+    the rule heeft bemoeienis bedrijfsvoering holds; unknown.
+    the case is ingeschreven svh register; unknown.
+    the case is onder curatele; unknown.
+    the case is van slecht levensgedrag; unknown.
     the leeftijd leidinggevende is *a number*; scenario element.
-    the schriftelijke verklaring bevestigd is *a text*; scenario element.
+    the rule schriftelijke verklaring bevestigd holds; unknown.
     the type bedrijf is *a text*; scenario element.
     the vloeroppervlakte is *a number*; scenario element.
     the minimale leeftijd is *a number*.
@@ -74,8 +74,7 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
     the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and the is onder curatele is a text
-    and the text is equal to "no"
+    and it is not the case that the case is onder curatele
     and the type bedrijf is a text T
     and the type horecabedrijf is a text K
     and it is not the case that T = K
@@ -88,8 +87,7 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
     the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and the is onder curatele is a text
-    and the text is equal to "no"
+    and it is not the case that the case is onder curatele
     and the type bedrijf is a text T
     and the type horecabedrijf is a text K
     and it is not the case that T = K
@@ -102,8 +100,7 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
     the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and the is onder curatele is a text
-    and the text is equal to "no"
+    and it is not the case that the case is onder curatele
     and the vloeroppervlakte is a number K
     and the minimale vloeroppervlakte horeca is a number P
     and K >= P
@@ -116,8 +113,7 @@ the rule alcoholwet vergunning voldoet aan voorwaarden holds if
     the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and the is onder curatele is a text
-    and the text is equal to "no"
+    and it is not the case that the case is onder curatele
     and the vloeroppervlakte is a number K
     and the minimale vloeroppervlakte horeca is a number P
     and K >= P
@@ -133,28 +129,21 @@ the rule voldoet aan leeftijdseis holds if
 
 rule voldoet_aan_curatele_eis with provenance "Alcoholwet, article 8":
 the rule voldoet aan curatele eis holds if
-    the is onder curatele is a text
-    and the text is equal to "no".
+    it is not the case that the case is onder curatele.
 
 rule voldoet_aan_levensgedrag_eis with provenance "Alcoholwet, article 8":
 the rule voldoet aan levensgedrag eis holds if
-    the is van slecht levensgedrag is a text
-    and the text is equal to "no".
+    it is not the case that the case is van slecht levensgedrag.
 
 rule voldoet_aan_svh_eis_1 with provenance "Alcoholwet, article 8":
 the rule voldoet aan svh eis holds if
-    the is ingeschreven svh register is a text
-    and the text is equal to "yes".
+    the case is ingeschreven svh register.
 
 rule voldoet_aan_svh_eis_2 with provenance "Alcoholwet, article 8":
 the rule voldoet aan svh eis holds if
-    it is not the case that
-        the is ingeschreven svh register is a text
-        and the text is equal to "yes"
-    and the heeft bemoeienis bedrijfsvoering is a second text
-    and the second text is equal to "no"
-    and the schriftelijke verklaring bevestigd is a third text
-    and the third text is equal to "yes".
+    it is not the case that the case is ingeschreven svh register
+    and it is not the case that the rule heeft bemoeienis bedrijfsvoering holds
+    and the rule schriftelijke verklaring bevestigd holds.
 
 rule voldoet_aan_inrichtingseis_1 with provenance "Alcoholwet, article 10":
 the rule voldoet aan inrichtingseis holds if
@@ -264,8 +253,7 @@ the rule voldoet aan artikel 8 holds if
     the leeftijd leidinggevende is a number N
     and the minimale leeftijd is a number M
     and N >= M
-    and the is onder curatele is a text
-    and the text is equal to "no".
+    and it is not the case that the case is onder curatele.
 
 rule voldoet_aan_nationale_eisen with provenance "Alcoholwet, article 27":
 the rule voldoet aan nationale eisen holds.
@@ -276,8 +264,7 @@ the weigeringsgrond nationaal is a text if
     and the minimale leeftijd is a number M
     and N < M
     and the text is equal to "Leidinggevende heeft de leeftijd van 21 jaar niet bereikt (artikel 8 lid 1 onder a)"
-    otherwise the is onder curatele is a second text
-    and the second text is equal to "yes"
+    otherwise the case is onder curatele
     and the text is equal to "Leidinggevende staat onder curatele (artikel 8 lid 1 onder c)"
     otherwise the type bedrijf is a text T
     and the type horecabedrijf is a text K
@@ -296,45 +283,45 @@ the weigeringsgrond nationaal is a text if
     otherwise the text is equal to "".
 
 scenario Ingeschreven_in_het_Register_sociale_hygiëne__artikel_8_lid_3_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 1:
-    the heeft bemoeienis bedrijfsvoering is "absent".
-    the is ingeschreven svh register is "yes".
-    the is onder curatele is "no".
-    the is van slecht levensgedrag is "no".
+    it is not the case that the rule heeft bemoeienis bedrijfsvoering holds.
+    the case is ingeschreven svh register.
+    it is not the case that the case is onder curatele.
+    it is not the case that the case is van slecht levensgedrag.
     the leeftijd leidinggevende is 30.
-    the schriftelijke verklaring bevestigd is "absent".
+    it is not the case that the rule schriftelijke verklaring bevestigd holds.
     the type bedrijf is "horecabedrijf".
     the vloeroppervlakte is 50.
     q_voldoet_aan_svh_eis expects answers ["the rule voldoet aan svh eis holds"].
 
 scenario Niet_ingeschreven__maar_uitzondering_lid_4_van_toepassing is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 2:
-    the heeft bemoeienis bedrijfsvoering is "no".
-    the is ingeschreven svh register is "no".
-    the is onder curatele is "no".
-    the is van slecht levensgedrag is "no".
+    it is not the case that the rule heeft bemoeienis bedrijfsvoering holds.
+    it is not the case that the case is ingeschreven svh register.
+    it is not the case that the case is onder curatele.
+    it is not the case that the case is van slecht levensgedrag.
     the leeftijd leidinggevende is 30.
-    the schriftelijke verklaring bevestigd is "yes".
+    the rule schriftelijke verklaring bevestigd holds.
     the type bedrijf is "horecabedrijf".
     the vloeroppervlakte is 50.
     q_voldoet_aan_svh_eis expects answers ["the rule voldoet aan svh eis holds"].
 
 scenario Niet_ingeschreven_en_wel_bemoeienis_met_de_bedrijfsvoering__uitzondering_geldt_niet_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 3:
-    the heeft bemoeienis bedrijfsvoering is "yes".
-    the is ingeschreven svh register is "no".
-    the is onder curatele is "no".
-    the is van slecht levensgedrag is "no".
+    the rule heeft bemoeienis bedrijfsvoering holds.
+    it is not the case that the case is ingeschreven svh register.
+    it is not the case that the case is onder curatele.
+    it is not the case that the case is van slecht levensgedrag.
     the leeftijd leidinggevende is 30.
-    the schriftelijke verklaring bevestigd is "yes".
+    the rule schriftelijke verklaring bevestigd holds.
     the type bedrijf is "horecabedrijf".
     the vloeroppervlakte is 50.
     q_voldoet_aan_svh_eis expects answers [].
 
 scenario Niet_ingeschreven__geen_schriftelijke_verklaring__uitzondering_geldt_niet_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 4:
-    the heeft bemoeienis bedrijfsvoering is "no".
-    the is ingeschreven svh register is "no".
-    the is onder curatele is "no".
-    the is van slecht levensgedrag is "no".
+    it is not the case that the rule heeft bemoeienis bedrijfsvoering holds.
+    it is not the case that the case is ingeschreven svh register.
+    it is not the case that the case is onder curatele.
+    it is not the case that the case is van slecht levensgedrag.
     the leeftijd leidinggevende is 30.
-    the schriftelijke verklaring bevestigd is "no".
+    it is not the case that the rule schriftelijke verklaring bevestigd holds.
     the type bedrijf is "horecabedrijf".
     the vloeroppervlakte is 50.
     q_voldoet_aan_svh_eis expects answers [].

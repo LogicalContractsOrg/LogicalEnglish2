@@ -31,7 +31,8 @@ rules:
 - dtype: Judgment
   kind: input
   name: heeft_niet_tijdig_geregistreerd_uwv
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: heeft_pensioengerechtigde_leeftijd_bereikt
 - dtype: Judgment
@@ -118,7 +119,7 @@ rules:
   - effective_from: 1900-01-01
     effective_to: 2022-03-31
     formula: ((leeftijd >= 21) and (heeft_pensioengerechtigde_leeftijd_bereikt ==
-      "no"))
+      false))
 - dtype: Decimal
   kind: derived
   name: normbedrag_artikel_21_in_eurocent
@@ -193,4 +194,5 @@ rules:
   versions:
   - effective_from: 1900-01-01
     effective_to: 2022-03-31
-    formula: ((leeftijd < 21) or (heeft_pensioengerechtigde_leeftijd_bereikt != "no"))
+    formula: ((leeftijd < 21) or (not (heeft_pensioengerechtigde_leeftijd_bereikt
+      == false)))

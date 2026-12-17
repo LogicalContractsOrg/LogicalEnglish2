@@ -58,7 +58,7 @@
 :- use_module('../rulespec/rulespec_twin').
 
 :- dynamic lib_/2, upload_law_/3, missing_law_/1, built_with_pending_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
-:- thread_local unit_suffix_/2, out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2, inst_ctx_/3, inst_input_/1, inst_done_/1, null_tested_/1.
+:- thread_local unit_suffix_/2, out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2, inst_ctx_/3, inst_input_/1, inst_done_/1, null_tested_/1, assum_/1.
 
 %   The state of one lowering, over the law and the laws it cites:
 %     gname_(Law, Name, Global)  a name of Law (a parameter, a data input, a
@@ -198,7 +198,8 @@ snapshot(F, Id, Module, Tests, lib(LawId, VF, Names, Types, Tris, Fields, Inputs
     findall(G, tri_(G), Tris00), findall(opt(G), optional_(G), Opts), append(Tris00, Opts, Tris0), findall(pres(G), presence_(G), Pres),
     findall(list(G, E, M), list_ent_(G, E, M), Lists), findall(item(E, Fd, FG, T), item_field_(E, Fd, FG, T), Items),
     findall(ovr(L, N), overr_(L, N), Ovr),
-    append([Tris0, Pres, Lists, Items, Ovr], Tris),
+    findall(assum(G), assum_(G), Assum),
+    append([Tris0, Pres, Lists, Items, Ovr, Assum], Tris),
     findall(G-BF-T, field_input_(G, BF, T), Fields).
 
 lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
@@ -216,7 +217,7 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     retractall(bridge_(_, _, _)), retractall(strip_(_)), retractall(include_(_)),
     retractall(dep_(_, _)), retractall(residue_out_(_)), retractall(residue_in_(_, _)),
     retractall(extra_rule_(_)), retractall(list_ent_(_, _, _)), retractall(item_field_(_, _, _, _)),
-    retractall(inst_ctx_(_, _, _)), retractall(inst_input_(_)), retractall(inst_done_(_)), retractall(null_tested_(_)),
+    retractall(inst_ctx_(_, _, _)), retractall(inst_input_(_)), retractall(inst_done_(_)), retractall(null_tested_(_)), retractall(assum_(_)),
     nb_setval(rr_item, none), nb_setval(rr_noas, false),
     findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs0),
     (   AMRs0 == [] -> throw(rr_twin_refused("no article has machine_readable")) ; true ),
@@ -249,7 +250,8 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
               atom_string(X, F), version(VF, F, V) ), Bridges),
     findall(PG, bridge_(_, PG, _), Bridged),
     findall(R, ( input_of_(LawId, N), \+ alias_(LawId, N, _), gname_(LawId, N, G), memberchk(G, Read), dtype_(G, T), T \= bad(_),
-                 \+ memberchk(G, Bridged), R0 = _{name: G, kind: input, dtype: T}, R = G-R0 ), IRs0),
+                 \+ memberchk(G, Bridged), R00 = _{name: G, kind: input, dtype: T},
+                 ( assum_(G) -> R0 = R00.put(assumable, true) ; R0 = R00 ), R = G-R0 ), IRs0),
     findall(G-_{name: G, kind: input, dtype: T}, field_input_(G, _, T), FRs),      % fields of records the rules read
     %  the outputs of a law it reads, and the inputs of the twins it includes,
     %  declared here too (the same templates); the first taken out of the
@@ -450,6 +452,7 @@ cited_names(RF, Direct) :-
                                  ; X = list(G, E, M) -> ( list_ent_(G, E, M) -> true ; assertz(list_ent_(G, E, M)) )
                                  ; X = item(E, F, FG, T) -> ( item_field_(E, F, FG, _) -> true ; assertz(item_field_(E, F, FG, T)) )
                                  ; X = ovr(OL, ON) -> ( overr_(OL, ON) -> true ; assertz(overr_(OL, ON)) )
+                                 ; X = assum(AG) -> ( assum_(AG) -> true ; assertz(assum_(AG)) )
                                  ; tri_(X) -> true ; assertz(tri_(X)) )),
         forall(member(G-BF-T, Fields), ( field_input_(G, _, _) -> true ; assertz(field_input_(G, BF, T)) )),
         forall(member(G-Rs, Deps), assertz(dep_(G, Rs))),
@@ -727,12 +730,13 @@ inst_rules(Old, New, Map, Rules) :-
     ),
     ( dtype_(Old, T) -> ( dtype_(New, _) -> true ; assertz(dtype_(New, T)) ) ; true ),
     ( derived_in(Old, Rules) -> ( kind_(New, _) -> true ; assertz(kind_(New, output)) ) ; ( kind_(New, _) -> true ; assertz(kind_(New, input)) ) ),
-    forall(member(X-Y, [tri-tri, opt-opt, pres-pres]), inst_flag(X-Y, Old, New)),
+    forall(member(X-Y, [tri-tri, opt-opt, pres-pres, assum-assum]), inst_flag(X-Y, Old, New)),
     ( residue_out_(Old) -> assertz(residue_out_(New)) ; true ),
     ( dep_(Old, Ds) -> maplist([A, B]>>( memberchk(A-B0, Map) -> B = B0 ; B = A ), Ds, Ds1), assertz(dep_(New, Ds1)) ; true ).
 
 del_dict_if(K, D0, D) :- ( del_dict(K, D0, _, D1) -> D = D1 ; D = D0 ).
 
+inst_flag(assum-_, Old, New) :- ( assum_(Old), \+ assum_(New) -> assertz(assum_(New)) ; true ).
 inst_flag(tri-_, Old, New) :- ( tri_(Old), \+ tri_(New) -> assertz(tri_(New)) ; true ).
 inst_flag(opt-_, Old, New) :- ( optional_(Old), \+ optional_(New) -> assertz(optional_(New)) ; true ).
 inst_flag(pres-_, Old, New) :- ( presence_(Old), \+ presence_(New) -> assertz(presence_(New)) ; true ).
@@ -892,20 +896,37 @@ pass_parameter(L, R, P0, X0) :-
 %   input the law compares with false or negates, and one the law declares
 %   `nullable`: "no" must be stated, and an input not given gives no answer
 %   either way (RegelRecht's unknown), not a "no" by negation as failure.
+%
+%   Of these, one the law never tests for null is an assumable sentence
+%   (assum_/1), as LE's conditional answers have it: a case states its
+%   "yes" (a fact) or its "no" (`it is not the case that …`); a case that
+%   gives neither leaves it open, and an answer that needs it rests on it,
+%   listed as an unknown (RegelRecht's unknown, RFC-036, for an output
+%   computed by an IF and for a value of an included twin too, which the
+%   texts "yes"/"no" could not give). One the law tests for null keeps the
+%   three texts ("absent" is not unknown).
 law_tri(law(L, _, _, AMRs)) :-
+    findall(G, ( law_actions(AMRs, Acts), member(_-_-E, Acts), sub_term(cmp(Op, ref(N0), lit(null)), E),
+                 memberchk(Op, ['EQUALS', 'NOT_EQUALS']), atom_string(N, N0), resolve(L, N, G) ), NullT0),
+    sort(NullT0, NullT),
     forall(( law_actions(AMRs, Acts), member(_-_-E, Acts), tri_use(E, N0), atom_string(N, N0),
-             resolve(L, N, G), kind_(G, input), dtype_(G, "Judgment"), \+ tri_(G) ),
-           ( assertz(tri_(G)), retractall(dtype_(G, _)), assertz(dtype_(G, "Text")) )),
+             resolve(L, N, G), kind_(G, input), dtype_(G, "Judgment"), \+ tri_(G), \+ assum_(G) ),
+           tri_or_assumable(G, NullT)),
     forall(( member(_-MR, AMRs), ( member(P, MR.parameters) ; member(P, MR.inputs) ), is_dict(P),
              get_dict(nullable, P, true), \+ get_dict(required, P, false), get_dict(name, P, N0), atom_string(N, N0),
-             resolve(L, N, G), kind_(G, input), dtype_(G, "Judgment"), \+ tri_(G) ),
-           ( assertz(tri_(G)), retractall(dtype_(G, _)), assertz(dtype_(G, "Text")) )),
+             resolve(L, N, G), kind_(G, input), dtype_(G, "Judgment"), \+ tri_(G), \+ assum_(G) ),
+           tri_or_assumable(G, NullT)),
     %  an input that is not required: a case that does not give it gives
     %  null (absent), not unknown
     forall(( member(_-MR, AMRs), ( member(P, MR.parameters) ; member(P, MR.inputs) ), is_dict(P),
              get_dict(required, P, false), get_dict(name, P, N0), atom_string(N, N0),
-             resolve(L, N, G), tri_(G), \+ optional_(G) ),
+             resolve(L, N, G), ( tri_(G) ; assum_(G) ), \+ optional_(G) ),
            assertz(optional_(G))).
+
+tri_or_assumable(G, NullT) :-
+    (   memberchk(G, NullT) -> assertz(tri_(G)), retractall(dtype_(G, _)), assertz(dtype_(G, "Text"))
+    ;   assertz(assum_(G))
+    ).
 
 tri_use(E, N) :- sub_term(cmp(Op, ref(N), lit(null)), E), memberchk(Op, ['EQUALS', 'NOT_EQUALS']).
 tri_use(E, N) :- sub_term(cmp(Op, ref(N), lit(B)), E), memberchk(Op-B, ['EQUALS'-false, 'NOT_EQUALS'-true]).
@@ -1368,9 +1389,10 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
                    %  a null stated: "absent", for a yes-or-no of three values, and
                    %  for a text the law only compares (null is equal to no text,
                    %  so `NOT EQUALS "Didam"` holds, as on RegelRecht's engine)
-                   ( V10 == null -> ( tri_(G) -> true ; dtype_(G, "Text"), \+ null_tested_(G), \+ presence_(G) ) ; true ),
+                   ( V10 == null -> ( tri_(G) -> true ; assum_(G) -> true ; dtype_(G, "Text"), \+ null_tested_(G), \+ presence_(G) ) ; true ),
                    ( json_cell(V10) -> presence_(G), V1 = "present" ; V1 = V10 ),
                    ( tri_(G) -> ( V1 == true -> V = "yes" ; V1 == false -> V = "no" ; V1 == null -> V = "absent" ; V = V1 )
+                   ; assum_(G) -> ( V1 == null -> V = false ; V = V1 )     % (null: absent, a "no", not an open question)
                    ; V1 == null -> V = "absent"
                    ; V = V1 ),
                    format(atom(K), "~w#input.~w", [Id, G]) ), Ins0),
@@ -1379,8 +1401,8 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
                        catch(atom_json_dict(V0, JL, []), _, fail), is_list(JL),
                        format(atom(K), "~w#individuals.~w", [Id, Ent]),
                        maplist(member_record(Id, Ent, Member), JL, Items) ), Lists),
-    findall(K-"absent", ( optional_(G), module_name_(G), format(atom(K), "~w#input.~w", [Id, G]),
-                          \+ memberchk(K-_, Ins0) ), Absent),         % (sort/4 keeps the first: the stated value)
+    findall(K-AV, ( optional_(G), module_name_(G), format(atom(K), "~w#input.~w", [Id, G]),
+                    \+ memberchk(K-_, Ins0), ( assum_(G) -> AV = false ; AV = "absent" ) ), Absent),         % (sort/4 keeps the first: the stated value)
     append([Ins0, Lists, Absent], Ins1),
     sort(1, @<, Ins1, Ins),
     expects(Steps, LawId, Id, Outs0, Left),
@@ -1449,7 +1471,9 @@ expects(Steps, LawId, Id, Outs, Left) :-
 
 expect_step(_, eval(_, L0), _-Acc, L-Acc) :- !, atom_string(L, L0).
 expect_step(Id, expect(O0, V), L-(Os-N), L-Acc) :- !,
-    (   ( V == null ; V == unknown ), atom_string(O, O0), gname_(L, O, G), kind_(G, output), module_name_(G)
+    (   V == unknown, atom_string(O, O0), gname_(L, O, G), kind_(G, output), module_name_(G), dtype_(G, "Judgment")
+    ->  format(atom(K), "~w#~w", [Id, G]), Acc = [K-'$unknown'|Os]-N         % unknown: an answer that rests on unknowns
+    ;   ( V == null ; V == unknown ), atom_string(O, O0), gname_(L, O, G), kind_(G, output), module_name_(G)
     ->  format(atom(K), "~w#~w", [Id, G]), Acc = [K-'$no_answer'|Os]-N       % no answer: stated (guru review, 3)
     ;   ( V == null ; V == unknown ) -> N1 is N + 1, Acc = Os-N1
     ;   V = step(_) -> Acc = Os-N
@@ -1526,7 +1550,7 @@ twin_file(F) :-
 %   written pending whether they pass or fail (a pass would rest on what is
 %   not translated), and its rule is `approximated` in the ledger with a
 %   note naming the residue it reads. No scenario is removed.
-build(F, Id, Module0, Cases, Left) :-
+build(F, Id, Module0, Cases0, Left) :-
     taint_set(Tainted),
     findall(G-Why, ( member(G, Tainted), \+ residue_out_(G), residue_roots(G, Roots0), Roots0 \== [],
                      maplist([X, Y]>>( residue_in_(X, T) -> format(atom(Y), "~w of the twin ~w", [X, T]) ; Y = X ), Roots0, Roots),
@@ -1535,6 +1559,7 @@ build(F, Id, Module0, Cases, Left) :-
     get_dict(rules, Module0, Rules0),
     maplist(mark_approximated(Pending), Rules0, Rules),
     Module = Module0.put(rules, Rules),
+    Cases00 = Cases0,
     nb_setval(rr_pending, Pending), nb_setval(rr_pending_cases, []),
     %  a law with several versions in its corpus: each rule keeps its dates
     %  (no constraint that refuses an earlier case), so that a twin that
@@ -1542,7 +1567,17 @@ build(F, Id, Module0, Cases, Left) :-
     (   other_versions(F, F2), F2 \== F -> nb_setval(rs_no_common_start, true) ; nb_setval(rs_no_common_start, false) ),
     %  a twin that includes others states the case's date (their rules may read it)
     (   include_(_) -> nb_setval(rs_always_calculation_date, true) ; nb_setval(rs_always_calculation_date, false) ),
-    build_once(F, Id, Module, Cases, LE0, Report0),
+    build_once(F, Id, Module, Cases00, LE00, Report00),
+    %  RegelRecht's unknown of a yes-or-no is an answer on condition when an
+    %  assumable yes-or-no is what is missing; when a number is missing (LE
+    %  assumes no numbers), the twin gives no answer, which is RegelRecht's
+    %  "no value" too: such an expectation is written as one of no answer
+    (   Report00 = report(_, _, _, fidelity(_, _, _, Rows0)),
+        findall(S-G, ( member(row(S, Q, fail, _), Rows0), atom_concat(q_, G, Q), unknown_case(Cases00, S, Id, G) ), SGs), SGs \== []
+    ->  maplist(no_answer_for(SGs, Id), Cases00, Cases),
+        build_once(F, Id, Module, Cases, LE0, Report0)
+    ;   Cases = Cases00, LE0 = LE00, Report0 = Report00
+    ),
     %  an expectation of no answer (absent, unknown) that the twin answers:
     %  a difference from the engine, written pending with the reason, not
     %  removed (guru review, recommendation 3)
@@ -1611,6 +1646,17 @@ expectation_class(Steps, V, LawId, VF, Until, Why) :-
     ;   V = step(_) -> Why = 'not taken: a value the reader does not take'
     ;   Why = 'taken (checked or pending)'
     ).
+
+unknown_case(Cases, S, Id, G) :-
+    member(C, Cases), get_dict(name, C, N0), atom_string(N1, N0), rulespec_twin:case_name(N1, S1), S1 == S,
+    format(atom(K), "~w#~w", [Id, G]), get_dict(output, C, Out), get_dict(K, Out, V),
+    ( V == '$unknown' ; V == "$unknown" ), !.
+
+no_answer_for(SGs, Id, C0, C) :-
+    get_dict(name, C0, N0), atom_string(N1, N0), rulespec_twin:case_name(N1, S1),
+    get_dict(output, C0, Out0), dict_pairs(Out0, T, Ps0),
+    maplist({S1, SGs, Id}/[K-V0, K-V]>>( ( V0 == '$unknown', member(S1-G, SGs), format(atom(K), "~w#~w", [Id, G]) ) -> V = '$no_answer' ; V = V0 ), Ps0, Ps),
+    dict_pairs(Out, T, Ps), C = C0.put(output, Out).
 
 no_answer_case(Cases, S, Id, G) :-
     member(C, Cases), get_dict(name, C, N0), atom_string(N1, N0), rulespec_twin:case_name(N1, S1), S1 == S,

@@ -24,9 +24,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 |---|---|---|---|---|---|
 | rr:archiefwet/vernietiging#aanmaakdatum | input | encoded | input -> a fact the scenario states | the aanmaakdatum is *a date* |  |
 | rr:archiefwet/vernietiging#bewaartermijn_jaren | input | encoded | input -> a fact the scenario states | the bewaartermijn jaren is *a number* |  |
-| rr:archiefwet/vernietiging#op_selectielijst_vernietiging | input | encoded | input -> a fact the scenario states | the op selectielijst vernietiging is *a text* |  |
-| rr:archiefwet/vernietiging#selectielijst_gepubliceerd | input | encoded | input -> a fact the scenario states | the selectielijst gepubliceerd is *a text* |  |
-| rr:archiefwet/vernietiging#selectielijst_vastgesteld | input | encoded | input -> a fact the scenario states | the selectielijst vastgesteld is *a text* |  |
+| rr:archiefwet/vernietiging#op_selectielijst_vernietiging | input | encoded | input -> a fact the scenario states | the rule op selectielijst vernietiging holds |  |
+| rr:archiefwet/vernietiging#selectielijst_gepubliceerd | input | encoded | input -> a fact the scenario states | the rule selectielijst gepubliceerd holds |  |
+| rr:archiefwet/vernietiging#selectielijst_vastgesteld | input | encoded | input -> a fact the scenario states | the rule selectielijst vastgesteld holds |  |
 | rr:archiefwet/vernietiging#mag_vernietigd_worden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule mag vernietigd worden holds |  |
 | rr:archiefwet/vernietiging#vernietig_vanaf_datum | derived | encoded | derived value -> a rule, the formula's names as conditions | the vernietig vanaf datum is *a date* |  |
 | rr:archiefwet/vernietiging#reden_niet_vernietigen | derived | encoded | derived value -> a rule, the formula's names as conditions | the reden niet vernietigen is *a text* |  |

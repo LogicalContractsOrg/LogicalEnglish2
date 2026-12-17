@@ -28,8 +28,8 @@ the templates are:
     the belasting adres is *a text*; scenario element.
     the belasting adres huisnummer is *a text*; scenario element.
     the belasting adres postcode is *a text*; scenario element.
-    the langdurig afwezig is *a text*; scenario element.
-    the onbestelbaar retour is *a text*; scenario element.
+    the rule langdurig afwezig holds; unknown.
+    the rule onbestelbaar retour holds; unknown.
     the toeslag adres is *a text*; scenario element.
     the toeslag adres huisnummer is *a text*; scenario element.
     the toeslag adres postcode is *a text*; scenario element.
@@ -114,8 +114,8 @@ scenario Belastingdienst_meldt_twijfel_over_adres___genereert_signaal_type_MELDI
     the belasting adres is "present".
     the belasting adres huisnummer is "1".
     the belasting adres postcode is "9999ZZ".
-    the langdurig afwezig is "absent".
-    the onbestelbaar retour is "absent".
+    it is not the case that the rule langdurig afwezig holds.
+    it is not the case that the rule onbestelbaar retour holds.
     the toeslag adres is "present".
     the toeslag adres huisnummer is "10".
     the toeslag adres postcode is "1234AB".
@@ -128,8 +128,8 @@ scenario Toeslagen_meldt_twijfel_over_adres___genereert_signaal_type_MELDING is,
     the aantal onbestelbaar is 0.
     the adres huisnummer is "25".
     the adres postcode is "5678CD".
-    the langdurig afwezig is "absent".
-    the onbestelbaar retour is "absent".
+    it is not the case that the rule langdurig afwezig holds.
+    it is not the case that the rule onbestelbaar retour holds.
     q_genereer_signaal expects answers ["the rule genereer signaal holds"].
     q_signaal_type expects answers ["the signaal type is MELDING"].
 
@@ -139,8 +139,8 @@ scenario CJIB_meldt_twijfel_over_adres___genereert_signaal_type_MELDING is, as s
     the aantal onbestelbaar is 1.
     the adres huisnummer is "42".
     the adres postcode is "9012EF".
-    the langdurig afwezig is "absent".
-    the onbestelbaar retour is "yes".
+    it is not the case that the rule langdurig afwezig holds.
+    the rule onbestelbaar retour holds.
     the toeslag adres is "present".
     the toeslag adres huisnummer is "42".
     the toeslag adres postcode is "9012EF".
@@ -156,8 +156,8 @@ scenario Profiel__Overbewoning____hoog_aantal_bewoners_op_adres_zonder_woonfunct
     the belasting adres is "present".
     the belasting adres huisnummer is "100".
     the belasting adres postcode is "3456GH".
-    the langdurig afwezig is "absent".
-    the onbestelbaar retour is "absent".
+    it is not the case that the rule langdurig afwezig holds.
+    it is not the case that the rule onbestelbaar retour holds.
     the toeslag adres is "present".
     the toeslag adres huisnummer is "100".
     the toeslag adres postcode is "3456GH".
@@ -176,8 +176,8 @@ scenario Normaal_adres_zonder_meldingen_of_profielen___geen_signaal is, as state
     the belasting adres is "present".
     the belasting adres huisnummer is "15".
     the belasting adres postcode is "7890IJ".
-    the langdurig afwezig is "absent".
-    the onbestelbaar retour is "absent".
+    it is not the case that the rule langdurig afwezig holds.
+    it is not the case that the rule onbestelbaar retour holds.
     the toeslag adres is "present".
     the toeslag adres huisnummer is "15".
     the toeslag adres postcode is "7890IJ".
@@ -192,8 +192,8 @@ scenario Hoog_aantal_bewoners_maar_met_woonfunctie___geen_signaal is, as stated 
     the belasting adres is "present".
     the belasting adres huisnummer is "200".
     the belasting adres postcode is "2345KL".
-    the langdurig afwezig is "absent".
-    the onbestelbaar retour is "absent".
+    it is not the case that the rule langdurig afwezig holds.
+    it is not the case that the rule onbestelbaar retour holds.
     the toeslag adres is "present".
     the toeslag adres huisnummer is "200".
     the toeslag adres postcode is "2345KL".
@@ -211,8 +211,8 @@ scenario Adres_zonder_woonfunctie_maar_met_laag_aantal_bewoners___geen_signaal i
     the belasting adres is "present".
     the belasting adres huisnummer is "50".
     the belasting adres postcode is "6789MN".
-    the langdurig afwezig is "absent".
-    the onbestelbaar retour is "absent".
+    it is not the case that the rule langdurig afwezig holds.
+    it is not the case that the rule onbestelbaar retour holds.
     the toeslag adres is "present".
     the toeslag adres huisnummer is "50".
     the toeslag adres postcode is "6789MN".
@@ -224,8 +224,8 @@ scenario Combinatie_van_melding_en_profiel___signaal_type_blijft_MELDING is, as 
     the aantal onbestelbaar is 0.
     the adres huisnummer is "75".
     the adres postcode is "4567OP".
-    the langdurig afwezig is "absent".
-    the onbestelbaar retour is "absent".
+    it is not the case that the rule langdurig afwezig holds.
+    it is not the case that the rule onbestelbaar retour holds.
     q_genereer_signaal expects answers ["the rule genereer signaal holds"].
     q_signaal_type expects answers ["the signaal type is MELDING"].
 

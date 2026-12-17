@@ -28,10 +28,12 @@ rules:
 - dtype: Judgment
   kind: input
   name: is_woonfunctie
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: langdurig_afwezig
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: onbestelbaar_retour
 - dtype: Text

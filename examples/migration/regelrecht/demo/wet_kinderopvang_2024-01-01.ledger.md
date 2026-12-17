@@ -31,7 +31,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_kinderopvang#adres_woonplaats | input | encoded | input -> a fact the scenario states | the adres woonplaats is *a text* |  |
 | rr:wet_kinderopvang#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number* |  |
 | rr:wet_kinderopvang#beleggingen | input | encoded | input -> a fact the scenario states | the beleggingen is *a number* |  |
-| rr:wet_kinderopvang#binnen_aanloopperiode | input | encoded | input -> a fact the scenario states | the binnen aanloopperiode is *a text* |  |
+| rr:wet_kinderopvang#binnen_aanloopperiode | input | encoded | input -> a fact the scenario states | the rule binnen aanloopperiode holds |  |
 | rr:wet_kinderopvang#bsn | input | encoded | input -> a fact the scenario states | the bsn is *a text* |  |
 | rr:wet_kinderopvang#buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the buitenlands inkomen is *a number* |  |
 | rr:wet_kinderopvang#dienstverbandperiodes_end_date | input | encoded | input -> a fact the scenario states | the dienstverbandperiodes end date of *a dienstverbandperiodes_item* is *a text* |  |

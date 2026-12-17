@@ -27,7 +27,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_brp/terugmelding/belastingdienst#belasting_adres | input | encoded | input -> a fact the scenario states | the belasting adres is *a text* |  |
 | rr:wet_brp/terugmelding/belastingdienst#belasting_adres_huisnummer | input | encoded | input -> a fact the scenario states | the belasting adres huisnummer is *a text* |  |
 | rr:wet_brp/terugmelding/belastingdienst#belasting_adres_postcode | input | encoded | input -> a fact the scenario states | the belasting adres postcode is *a text* |  |
-| rr:wet_brp/terugmelding/belastingdienst#langdurig_afwezig | input | encoded | input -> a fact the scenario states | the langdurig afwezig is *a text* |  |
+| rr:wet_brp/terugmelding/belastingdienst#langdurig_afwezig | input | encoded | input -> a fact the scenario states | the rule langdurig afwezig holds |  |
 | rr:wet_brp/terugmelding/belastingdienst#wet_brp_terugmelding_belastingdienst_twijfel_adres_afwijking | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet brp terugmelding belastingdienst twijfel adres afwijking is *a text* |  |
 | rr:wet_brp/terugmelding/belastingdienst#twijfel_langdurig_afwezig | derived | encoded | derived value -> a rule, the formula's names as conditions | the twijfel langdurig afwezig is *a text* |  |
 | rr:wet_brp/terugmelding/belastingdienst#wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres | derived | encoded | derived judgment -> a rule concluding a sentence | the rule wet brp terugmelding belastingdienst heeft gerede twijfel adres holds |  |

@@ -4,7 +4,8 @@ module:
     the laws it reads are twins of their own, which it includes.
   title: regeling_gehandicaptenparkeerkaart
 rules:
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: bekend_dat_aanvrager_nog_steeds_voldoet
 - dtype: Judgment
@@ -13,10 +14,12 @@ rules:
 - dtype: Judgment
   kind: input
   name: ernstige_beperkingen_andere_dan_loopbeperkingen
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: geneeskundig_onderzoek_achterwege_gelaten
-- dtype: Text
+- assumable: true
+  dtype: Judgment
   kind: input
   name: keurende_instantie_oordeelt_dat_aanvrager_nog_steeds_voldoet
 - dtype: Judgment

@@ -14,9 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 16 |
 
-Fidelity: **20 of 20** source test expectation(s) reproduced (100%).
-
-**1 further expectation(s) are pending** (RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+Fidelity: **21 of 21** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -61,6 +59,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Geoorloofdheid_is_onbekend_zonder_gegevens_over_toestemming_of_erf | q_beplanting_geoorloofd | pass |  |
 | De_nabuur_kan_zich_niet_verzetten_tegen_beplanting_niet_hoger_dan_de_scheidsmuur | q_nabuur_kan_zich_verzetten | pass |  |
 | De_nabuur_kan_zich_wel_verzetten_tegen_beplanting_hoger_dan_de_scheidsmuur | q_nabuur_kan_zich_verzetten | pass |  |
+| Het_verzetsrecht_is_onbekend_zonder_gegeven_over_de_hoogte | q_nabuur_kan_zich_verzetten | pass |  |
 | Schade_ontstaan_na_de_aanmaning_is_vergoedbaar | q_vergoedbare_schade | pass |  |
 | Schade_ontstaan_voor_de_aanmaning_is_niet_vergoedbaar | q_vergoedbare_schade | pass |  |
 | Vergoedbare_schade_is_onbekend_zonder_gegeven_over_de_aanmaning | q_vergoedbare_schade | pass |  |
@@ -69,7 +68,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 21 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 20 (20 pass, 0 fail) and keeps 1 as pending comments.
+The law's feature files state 21 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 21 (21 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|

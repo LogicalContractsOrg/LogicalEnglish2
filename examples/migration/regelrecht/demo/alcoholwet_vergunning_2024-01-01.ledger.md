@@ -22,12 +22,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
-| rr:alcoholwet/vergunning#heeft_bemoeienis_bedrijfsvoering | input | encoded | input -> a fact the scenario states | the heeft bemoeienis bedrijfsvoering is *a text* |  |
-| rr:alcoholwet/vergunning#is_ingeschreven_svh_register | input | encoded | input -> a fact the scenario states | the is ingeschreven svh register is *a text* |  |
-| rr:alcoholwet/vergunning#is_onder_curatele | input | encoded | input -> a fact the scenario states | the is onder curatele is *a text* |  |
-| rr:alcoholwet/vergunning#is_van_slecht_levensgedrag | input | encoded | input -> a fact the scenario states | the is van slecht levensgedrag is *a text* |  |
+| rr:alcoholwet/vergunning#heeft_bemoeienis_bedrijfsvoering | input | encoded | input -> a fact the scenario states | the rule heeft bemoeienis bedrijfsvoering holds |  |
+| rr:alcoholwet/vergunning#is_ingeschreven_svh_register | input | encoded | input -> a fact the scenario states | the case is ingeschreven svh register |  |
+| rr:alcoholwet/vergunning#is_onder_curatele | input | encoded | input -> a fact the scenario states | the case is onder curatele |  |
+| rr:alcoholwet/vergunning#is_van_slecht_levensgedrag | input | encoded | input -> a fact the scenario states | the case is van slecht levensgedrag |  |
 | rr:alcoholwet/vergunning#leeftijd_leidinggevende | input | encoded | input -> a fact the scenario states | the leeftijd leidinggevende is *a number* |  |
-| rr:alcoholwet/vergunning#schriftelijke_verklaring_bevestigd | input | encoded | input -> a fact the scenario states | the schriftelijke verklaring bevestigd is *a text* |  |
+| rr:alcoholwet/vergunning#schriftelijke_verklaring_bevestigd | input | encoded | input -> a fact the scenario states | the rule schriftelijke verklaring bevestigd holds |  |
 | rr:alcoholwet/vergunning#type_bedrijf | input | encoded | input -> a fact the scenario states | the type bedrijf is *a text* |  |
 | rr:alcoholwet/vergunning#vloeroppervlakte | input | encoded | input -> a fact the scenario states | the vloeroppervlakte is *a number* |  |
 | rr:alcoholwet/vergunning#minimale_leeftijd | derived | encoded | derived value -> a rule, the formula's names as conditions | the minimale leeftijd is *a number* |  |

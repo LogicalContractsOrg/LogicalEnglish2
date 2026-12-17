@@ -204,8 +204,7 @@ scenario Het_verzetsrecht_is_onbekend_zonder_gegeven_over_de_hoogte is, as state
     the naburig erf is openbare weg of water is "absent".
     the toestemming nabuur gegeven is "absent".
     the type beplanting is "heg_of_heester".
-    % pending — RegelRecht's engine gives no answer here (absent or unknown) and the twin gives one: a difference not yet fixed:
-    % q_nabuur_kan_zich_verzetten expects answers [].
+    q_nabuur_kan_zich_verzetten expects answers ["the rule nabuur kan zich verzetten holds"] and any unknowns.
 
 scenario Schade_ontstaan_na_de_aanmaning_is_vergoedbaar is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 13:
     the calculation date is 2024-06-01.

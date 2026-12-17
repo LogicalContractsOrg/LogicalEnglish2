@@ -60,7 +60,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_nabestaandenwet#partner_spaargeld | input | encoded | input -> a fact the scenario states | the partner spaargeld is *a number* |  |
 | rr:algemene_nabestaandenwet#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the partner uitkeringen en pensioenen is *a number* |  |
 | rr:algemene_nabestaandenwet#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the partner vervreemdingsvoordelen is *a number* |  |
-| rr:algemene_nabestaandenwet#partner_verzekerd | input | encoded | input -> a fact the scenario states | the partner verzekerd is *a text* |  |
+| rr:algemene_nabestaandenwet#partner_verzekerd | input | encoded | input -> a fact the scenario states | the rule partner verzekerd holds |  |
 | rr:algemene_nabestaandenwet#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the partner winst uit onderneming is *a number* |  |
 | rr:algemene_nabestaandenwet#partnerschap_type | input | encoded | input -> a fact the scenario states | the partnerschap type is *a text* |  |
 | rr:algemene_nabestaandenwet#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | the persoonsgebonden aftrek is *a number* |  |

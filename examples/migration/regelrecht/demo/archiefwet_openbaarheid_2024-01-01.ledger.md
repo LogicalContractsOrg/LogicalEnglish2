@@ -27,8 +27,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:archiefwet/openbaarheid#aanmaakdatum | input | encoded | input -> a fact the scenario states | the aanmaakdatum is *a date* |  |
 | rr:archiefwet/openbaarheid#beperking_termijn_jaren | input | encoded | input -> a fact the scenario states | the beperking termijn jaren is *a number* |  |
 | rr:archiefwet/openbaarheid#beperking_type | input | encoded | input -> a fact the scenario states | the beperking type is *a text* |  |
-| rr:archiefwet/openbaarheid#minister_of_gs_besluit_anders | input | encoded | input -> a fact the scenario states | the minister of gs besluit anders is *a text* |  |
-| rr:archiefwet/openbaarheid#ministerraad_besluit_staatsbelang | input | encoded | input -> a fact the scenario states | the ministerraad besluit staatsbelang is *a text* |  |
+| rr:archiefwet/openbaarheid#minister_of_gs_besluit_anders | input | encoded | input -> a fact the scenario states | the rule minister of gs besluit anders holds |  |
+| rr:archiefwet/openbaarheid#ministerraad_besluit_staatsbelang | input | encoded | input -> a fact the scenario states | the rule ministerraad besluit staatsbelang holds |  |
 | rr:archiefwet/openbaarheid#overbrengdatum | input | encoded | input -> a fact the scenario states | the overbrengdatum is *a date* |  |
 | rr:archiefwet/openbaarheid#beperking_onevenredige_gevolgen | derived | encoded | derived value -> a rule, the formula's names as conditions | the beperking onevenredige gevolgen is *a text* |  |
 | rr:archiefwet/openbaarheid#beperking_privacy | derived | encoded | derived value -> a rule, the formula's names as conditions | the beperking privacy is *a text* |  |

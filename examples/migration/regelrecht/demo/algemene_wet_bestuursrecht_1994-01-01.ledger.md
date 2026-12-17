@@ -25,22 +25,22 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | rr:algemene_wet_bestuursrecht#bekendmaking_datum | input | encoded | input -> a fact the scenario states | the bekendmaking datum is *a date* |  |
-| rr:algemene_wet_bestuursrecht#bevoegdheid_bij_of_krachtens_wet | input | encoded | input -> a fact the scenario states | the bevoegdheid bij of krachtens wet is *a text* |  |
-| rr:algemene_wet_bestuursrecht#criteria_door_overheid_bepaald | input | encoded | input -> a fact the scenario states | the criteria door overheid bepaald is *a text* |  |
-| rr:algemene_wet_bestuursrecht#heeft_publiekrechtelijke_bevoegdheid | input | encoded | input -> a fact the scenario states | the heeft publiekrechtelijke bevoegdheid is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_algemene_rekenkamer | input | encoded | input -> a fact the scenario states | the is algemene rekenkamer is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_ambtenarenrechtelijk_besluit_eigen_personeel | input | encoded | input -> a fact the scenario states | the is ambtenarenrechtelijk besluit eigen personeel is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_ctivd | input | encoded | input -> a fact the scenario states | the is ctivd is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_functionaris_uitgezonderd_orgaan | input | encoded | input -> a fact the scenario states | the is functionaris uitgezonderd orgaan is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_ombudsman | input | encoded | input -> a fact the scenario states | the is ombudsman is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_orgaan_van_rechtspersoon | input | encoded | input -> a fact the scenario states | the is orgaan van rechtspersoon is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_raad_van_state | input | encoded | input -> a fact the scenario states | the is raad van state is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_rechterlijk_orgaan | input | encoded | input -> a fact the scenario states | the is rechterlijk orgaan is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_tib | input | encoded | input -> a fact the scenario states | the is tib is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_uitsluitend_financiele_uitkering | input | encoded | input -> a fact the scenario states | the is uitsluitend financiele uitkering is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_volksvertegenwoordigend_orgaan | input | encoded | input -> a fact the scenario states | the is volksvertegenwoordigend orgaan is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_voor_het_leven_benoemde_ambtenaar_rvs_of_rekenkamer | input | encoded | input -> a fact the scenario states | the is voor het leven benoemde ambtenaar rvs of rekenkamer is *a text* |  |
-| rr:algemene_wet_bestuursrecht#is_wetgevende_macht | input | encoded | input -> a fact the scenario states | the is wetgevende macht is *a text* |  |
+| rr:algemene_wet_bestuursrecht#bevoegdheid_bij_of_krachtens_wet | input | encoded | input -> a fact the scenario states | the rule bevoegdheid bij of krachtens wet holds |  |
+| rr:algemene_wet_bestuursrecht#criteria_door_overheid_bepaald | input | encoded | input -> a fact the scenario states | the rule criteria door overheid bepaald holds |  |
+| rr:algemene_wet_bestuursrecht#heeft_publiekrechtelijke_bevoegdheid | input | encoded | input -> a fact the scenario states | the rule heeft publiekrechtelijke bevoegdheid holds |  |
+| rr:algemene_wet_bestuursrecht#is_algemene_rekenkamer | input | encoded | input -> a fact the scenario states | the case is algemene rekenkamer |  |
+| rr:algemene_wet_bestuursrecht#is_ambtenarenrechtelijk_besluit_eigen_personeel | input | encoded | input -> a fact the scenario states | the case is ambtenarenrechtelijk besluit eigen personeel |  |
+| rr:algemene_wet_bestuursrecht#is_ctivd | input | encoded | input -> a fact the scenario states | the case is ctivd |  |
+| rr:algemene_wet_bestuursrecht#is_functionaris_uitgezonderd_orgaan | input | encoded | input -> a fact the scenario states | the case is functionaris uitgezonderd orgaan |  |
+| rr:algemene_wet_bestuursrecht#is_ombudsman | input | encoded | input -> a fact the scenario states | the case is ombudsman |  |
+| rr:algemene_wet_bestuursrecht#is_orgaan_van_rechtspersoon | input | encoded | input -> a fact the scenario states | the case is orgaan van rechtspersoon |  |
+| rr:algemene_wet_bestuursrecht#is_raad_van_state | input | encoded | input -> a fact the scenario states | the case is raad van state |  |
+| rr:algemene_wet_bestuursrecht#is_rechterlijk_orgaan | input | encoded | input -> a fact the scenario states | the case is rechterlijk orgaan |  |
+| rr:algemene_wet_bestuursrecht#is_tib | input | encoded | input -> a fact the scenario states | the case is tib |  |
+| rr:algemene_wet_bestuursrecht#is_uitsluitend_financiele_uitkering | input | encoded | input -> a fact the scenario states | the case is uitsluitend financiele uitkering |  |
+| rr:algemene_wet_bestuursrecht#is_volksvertegenwoordigend_orgaan | input | encoded | input -> a fact the scenario states | the case is volksvertegenwoordigend orgaan |  |
+| rr:algemene_wet_bestuursrecht#is_voor_het_leven_benoemde_ambtenaar_rvs_of_rekenkamer | input | encoded | input -> a fact the scenario states | the case is voor het leven benoemde ambtenaar rvs of rekenkamer |  |
+| rr:algemene_wet_bestuursrecht#is_wetgevende_macht | input | encoded | input -> a fact the scenario states | the case is wetgevende macht |  |
 | rr:algemene_wet_bestuursrecht#overheidsfinanciering_percentage | input | encoded | input -> a fact the scenario states | the overheidsfinanciering percentage is *a number* |  |
 | rr:algemene_wet_bestuursrecht#publiekrechtelijke_rechtspersoon_type | input | encoded | input -> a fact the scenario states | the publiekrechtelijke rechtspersoon type is *a text* |  |
 | rr:algemene_wet_bestuursrecht#twee_derde_drempel | derived | encoded | derived value -> a rule, the formula's names as conditions | the twee derde drempel is *a number* |  |

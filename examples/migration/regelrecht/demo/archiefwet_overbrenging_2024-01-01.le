@@ -17,9 +17,9 @@ the templates are:
     the calculation date is *a date*; scenario element.
     the aanmaakdatum is *a date*; scenario element.
     the machtiging datum is *a date*; scenario element.
-    the opschortingsmachtiging is *a text*; scenario element.
-    the veelvuldig gebruik is *a text*; scenario element.
-    the voor vernietiging is *a text*; scenario element.
+    the rule opschortingsmachtiging holds; unknown.
+    the rule veelvuldig gebruik holds; unknown.
+    the rule voor vernietiging holds; unknown.
     the maximale termijn machtiging jaren is *a number*.
     the minimale leeftijd jaren is *a number*.
     the uiterste leeftijd jaren is *a number*.
@@ -50,20 +50,17 @@ the uiterste leeftijd jaren is a number N if
 
 rule moet_overgebracht_worden_1 with provenance "Archiefwet 1995, article 12":
 the rule moet overgebracht worden holds if
-    the voor vernietiging is a text
-    and the text is equal to "no"
+    it is not the case that the rule voor vernietiging holds
     and the aanmaakdatum is a date
     and the calculation date is a second date
     and the second date is a number N months after the date
     and the minimale leeftijd jaren is a number M
     and N // 12 >= M
-    and the opschortingsmachtiging is a second text
-    and the second text is not equal to "yes".
+    and it is not the case that the rule opschortingsmachtiging holds.
 
 rule moet_overgebracht_worden_2 with provenance "Archiefwet 1995, article 12":
 the rule moet overgebracht worden holds if
-    the voor vernietiging is a text
-    and the text is equal to "no"
+    it is not the case that the rule voor vernietiging holds
     and the aanmaakdatum is a date
     and the calculation date is a second date
     and the second date is a number N months after the date
@@ -73,8 +70,7 @@ the rule moet overgebracht worden holds if
 
 rule moet_overgebracht_worden_3 with provenance "Archiefwet 1995, article 12":
 the rule moet overgebracht worden holds if
-    the voor vernietiging is a text
-    and the text is equal to "no"
+    it is not the case that the rule voor vernietiging holds
     and the aanmaakdatum is a date
     and the calculation date is a second date
     and the second date is a number N months after the date
@@ -88,15 +84,13 @@ the rule moet overgebracht worden holds if
 
 rule moet_overgebracht_worden_4 with provenance "Archiefwet 1995, article 12":
 the rule moet overgebracht worden holds if
-    the voor vernietiging is a text
-    and the text is equal to "no"
+    it is not the case that the rule voor vernietiging holds
     and the aanmaakdatum is a date
     and the calculation date is a second date
     and the second date is a number N months after the date
     and the minimale leeftijd jaren is a number M
     and N // 12 >= M
-    and the veelvuldig gebruik is a second text
-    and the second text is not equal to "yes".
+    and it is not the case that the rule veelvuldig gebruik holds.
 
 rule uiterste_overbrengdatum with provenance "Archiefbesluit 1995, article 11":
 the uiterste overbrengdatum is a date if
@@ -109,60 +103,60 @@ the uiterste overbrengdatum is a date if
 scenario Document_van_21_jaar_oud_moet_overgebracht_worden is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2003-01-01.
-    the opschortingsmachtiging is "absent".
-    the veelvuldig gebruik is "absent".
-    the voor vernietiging is "no".
+    it is not the case that the rule opschortingsmachtiging holds.
+    it is not the case that the rule veelvuldig gebruik holds.
+    it is not the case that the rule voor vernietiging holds.
     q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
     q_uiterste_overbrengdatum expects answers ["the uiterste overbrengdatum is 2033-01-01"].
 
 scenario Document_van_19_jaar_oud_hoeft_nog_niet_overgebracht_te_worden is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 2:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2005-01-01.
-    the opschortingsmachtiging is "absent".
-    the veelvuldig gebruik is "absent".
-    the voor vernietiging is "no".
+    it is not the case that the rule opschortingsmachtiging holds.
+    it is not the case that the rule veelvuldig gebruik holds.
+    it is not the case that the rule voor vernietiging holds.
     q_moet_overgebracht_worden expects answers [].
 
 scenario Document_voor_vernietiging_wordt_niet_overgebracht is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 3:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
-    the opschortingsmachtiging is "absent".
-    the veelvuldig gebruik is "absent".
-    the voor vernietiging is "yes".
+    it is not the case that the rule opschortingsmachtiging holds.
+    it is not the case that the rule veelvuldig gebruik holds.
+    the rule voor vernietiging holds.
     q_moet_overgebracht_worden expects answers [].
 
 scenario Overbrenging_kan_opgeschort_worden_bij_veelvuldig_gebruik_met_machtiging_binnen_de_termijn is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 4:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
     the machtiging datum is 2020-01-01.
-    the opschortingsmachtiging is "yes".
-    the veelvuldig gebruik is "yes".
-    the voor vernietiging is "no".
+    the rule opschortingsmachtiging holds.
+    the rule veelvuldig gebruik holds.
+    it is not the case that the rule voor vernietiging holds.
     q_moet_overgebracht_worden expects answers [].
 
 scenario Overbrenging_kan_niet_opgeschort_worden_zonder_machtiging is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 5:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
-    the opschortingsmachtiging is "no".
-    the veelvuldig gebruik is "yes".
-    the voor vernietiging is "no".
+    it is not the case that the rule opschortingsmachtiging holds.
+    the rule veelvuldig gebruik holds.
+    it is not the case that the rule voor vernietiging holds.
     q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
 
 scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_ouder_is_dan_tien_jaar is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 6:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
     the machtiging datum is 2013-01-01.
-    the opschortingsmachtiging is "yes".
-    the veelvuldig gebruik is "yes".
-    the voor vernietiging is "no".
+    the rule opschortingsmachtiging holds.
+    the rule veelvuldig gebruik holds.
+    it is not the case that the rule voor vernietiging holds.
     q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
 
 scenario Overbrenging_kan_niet_opgeschort_worden_als_de_machtiging_geen_verleningsdatum_heeft is, as stated in "sources/rr/archiefwet/overbrenging.test.yaml" at case 7:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.
-    the opschortingsmachtiging is "yes".
-    the veelvuldig gebruik is "yes".
-    the voor vernietiging is "no".
+    the rule opschortingsmachtiging holds.
+    the rule veelvuldig gebruik holds.
+    it is not the case that the rule voor vernietiging holds.
     q_moet_overgebracht_worden expects answers ["the rule moet overgebracht worden holds"].
 
 query q_moet_overgebracht_worden is:

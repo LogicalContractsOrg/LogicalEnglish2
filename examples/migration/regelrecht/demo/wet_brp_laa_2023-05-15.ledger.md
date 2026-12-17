@@ -30,8 +30,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_brp/laa#belasting_adres_huisnummer | input | encoded | input -> a fact the scenario states | the belasting adres huisnummer is *a text* |  |
 | rr:wet_brp/laa#belasting_adres_postcode | input | encoded | input -> a fact the scenario states | the belasting adres postcode is *a text* |  |
 | rr:wet_brp/laa#is_woonfunctie | input | encoded | input -> a fact the scenario states | the case is woonfunctie |  |
-| rr:wet_brp/laa#langdurig_afwezig | input | encoded | input -> a fact the scenario states | the langdurig afwezig is *a text* |  |
-| rr:wet_brp/laa#onbestelbaar_retour | input | encoded | input -> a fact the scenario states | the onbestelbaar retour is *a text* |  |
+| rr:wet_brp/laa#langdurig_afwezig | input | encoded | input -> a fact the scenario states | the rule langdurig afwezig holds |  |
+| rr:wet_brp/laa#onbestelbaar_retour | input | encoded | input -> a fact the scenario states | the rule onbestelbaar retour holds |  |
 | rr:wet_brp/laa#toeslag_adres | input | encoded | input -> a fact the scenario states | the toeslag adres is *a text* |  |
 | rr:wet_brp/laa#toeslag_adres_huisnummer | input | encoded | input -> a fact the scenario states | the toeslag adres huisnummer is *a text* |  |
 | rr:wet_brp/laa#toeslag_adres_postcode | input | encoded | input -> a fact the scenario states | the toeslag adres postcode is *a text* |  |

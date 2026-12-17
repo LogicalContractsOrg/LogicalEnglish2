@@ -23,8 +23,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | rr:warenwet/haccp#bereidt_of_serveert_voedsel | input | encoded | input -> a fact the scenario states | the rule bereidt of serveert voedsel holds |  |
-| rr:warenwet/haccp#heeft_haccp_systeem | input | encoded | input -> a fact the scenario states | the heeft haccp systeem is *a text* |  |
-| rr:warenwet/haccp#is_geregistreerd_nvwa | input | encoded | input -> a fact the scenario states | the is geregistreerd nvwa is *a text* |  |
+| rr:warenwet/haccp#heeft_haccp_systeem | input | encoded | input -> a fact the scenario states | the rule heeft haccp systeem holds |  |
+| rr:warenwet/haccp#is_geregistreerd_nvwa | input | encoded | input -> a fact the scenario states | the case is geregistreerd nvwa |  |
 | rr:warenwet/haccp#sbi_code | input | encoded | input -> a fact the scenario states | the sbi code is *a text* |  |
 | rr:warenwet/haccp#type_haccp_systeem | input | encoded | input -> a fact the scenario states | the type haccp systeem is *a text* |  |
 | rr:warenwet/haccp#warenwet_haccp_toezichthouder | derived | encoded | derived value -> a rule, the formula's names as conditions | the warenwet haccp toezichthouder is *a text* |  |
@@ -32,7 +32,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:warenwet/haccp#is_levensmiddelenbedrijf | derived | encoded | derived judgment -> a rule concluding a sentence | the case is levensmiddelenbedrijf |  |
 | rr:warenwet/haccp#heeft_haccp_verplichting | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft haccp verplichting holds |  |
 | rr:warenwet/haccp#warenwet_haccp_is_geregistreerd | derived | encoded | derived judgment -> a rule concluding a sentence | the rule warenwet haccp is geregistreerd holds |  |
-| rr:warenwet/haccp#heeft_haccp_systeem | derived | encoded | derived value -> a rule, the formula's names as conditions | the heeft haccp systeem is *a text* |  |
+| rr:warenwet/haccp#heeft_haccp_systeem | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft haccp systeem holds |  |
 | rr:warenwet/haccp#voldoet_aan_verplichting | derived | encoded | derived judgment -> a rule concluding a sentence | the rule voldoet aan verplichting holds |  |
 | rr:warenwet/haccp#type_haccp_systeem | derived | encoded | derived value -> a rule, the formula's names as conditions | the type haccp systeem is *a text* |  |
 | rr:warenwet/haccp#warenwet_haccp_toezichthouder | derived | encoded | derived value -> a rule, the formula's names as conditions | the warenwet haccp toezichthouder is *a text* |  |
